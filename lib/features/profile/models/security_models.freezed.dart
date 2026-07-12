@@ -669,6 +669,372 @@ abstract class _AuthLink implements AuthLink {
       throw _privateConstructorUsedError;
 }
 
+WebAuthnRegisterOptions _$WebAuthnRegisterOptionsFromJson(
+  Map<String, dynamic> json,
+) {
+  return _WebAuthnRegisterOptions.fromJson(json);
+}
+
+/// @nodoc
+mixin _$WebAuthnRegisterOptions {
+  /// Raw JSON map of PublicKeyCredentialCreationOptions from backend.
+  /// Stored as-is for future platform channel consumption.
+  Map<String, dynamic> get options => throw _privateConstructorUsedError;
+
+  /// Serializes this WebAuthnRegisterOptions to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of WebAuthnRegisterOptions
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $WebAuthnRegisterOptionsCopyWith<WebAuthnRegisterOptions> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $WebAuthnRegisterOptionsCopyWith<$Res> {
+  factory $WebAuthnRegisterOptionsCopyWith(
+    WebAuthnRegisterOptions value,
+    $Res Function(WebAuthnRegisterOptions) then,
+  ) = _$WebAuthnRegisterOptionsCopyWithImpl<$Res, WebAuthnRegisterOptions>;
+  @useResult
+  $Res call({Map<String, dynamic> options});
+}
+
+/// @nodoc
+class _$WebAuthnRegisterOptionsCopyWithImpl<
+  $Res,
+  $Val extends WebAuthnRegisterOptions
+>
+    implements $WebAuthnRegisterOptionsCopyWith<$Res> {
+  _$WebAuthnRegisterOptionsCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of WebAuthnRegisterOptions
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? options = null}) {
+    return _then(
+      _value.copyWith(
+            options: null == options
+                ? _value.options
+                : options // ignore: cast_nullable_to_non_nullable
+                      as Map<String, dynamic>,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$WebAuthnRegisterOptionsImplCopyWith<$Res>
+    implements $WebAuthnRegisterOptionsCopyWith<$Res> {
+  factory _$$WebAuthnRegisterOptionsImplCopyWith(
+    _$WebAuthnRegisterOptionsImpl value,
+    $Res Function(_$WebAuthnRegisterOptionsImpl) then,
+  ) = __$$WebAuthnRegisterOptionsImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({Map<String, dynamic> options});
+}
+
+/// @nodoc
+class __$$WebAuthnRegisterOptionsImplCopyWithImpl<$Res>
+    extends
+        _$WebAuthnRegisterOptionsCopyWithImpl<
+          $Res,
+          _$WebAuthnRegisterOptionsImpl
+        >
+    implements _$$WebAuthnRegisterOptionsImplCopyWith<$Res> {
+  __$$WebAuthnRegisterOptionsImplCopyWithImpl(
+    _$WebAuthnRegisterOptionsImpl _value,
+    $Res Function(_$WebAuthnRegisterOptionsImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of WebAuthnRegisterOptions
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? options = null}) {
+    return _then(
+      _$WebAuthnRegisterOptionsImpl(
+        options: null == options
+            ? _value._options
+            : options // ignore: cast_nullable_to_non_nullable
+                  as Map<String, dynamic>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$WebAuthnRegisterOptionsImpl implements _WebAuthnRegisterOptions {
+  const _$WebAuthnRegisterOptionsImpl({
+    final Map<String, dynamic> options = const {},
+  }) : _options = options;
+
+  factory _$WebAuthnRegisterOptionsImpl.fromJson(Map<String, dynamic> json) =>
+      _$$WebAuthnRegisterOptionsImplFromJson(json);
+
+  /// Raw JSON map of PublicKeyCredentialCreationOptions from backend.
+  /// Stored as-is for future platform channel consumption.
+  final Map<String, dynamic> _options;
+
+  /// Raw JSON map of PublicKeyCredentialCreationOptions from backend.
+  /// Stored as-is for future platform channel consumption.
+  @override
+  @JsonKey()
+  Map<String, dynamic> get options {
+    if (_options is EqualUnmodifiableMapView) return _options;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_options);
+  }
+
+  @override
+  String toString() {
+    return 'WebAuthnRegisterOptions(options: $options)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$WebAuthnRegisterOptionsImpl &&
+            const DeepCollectionEquality().equals(other._options, _options));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, const DeepCollectionEquality().hash(_options));
+
+  /// Create a copy of WebAuthnRegisterOptions
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$WebAuthnRegisterOptionsImplCopyWith<_$WebAuthnRegisterOptionsImpl>
+  get copyWith =>
+      __$$WebAuthnRegisterOptionsImplCopyWithImpl<
+        _$WebAuthnRegisterOptionsImpl
+      >(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$WebAuthnRegisterOptionsImplToJson(this);
+  }
+}
+
+abstract class _WebAuthnRegisterOptions implements WebAuthnRegisterOptions {
+  const factory _WebAuthnRegisterOptions({final Map<String, dynamic> options}) =
+      _$WebAuthnRegisterOptionsImpl;
+
+  factory _WebAuthnRegisterOptions.fromJson(Map<String, dynamic> json) =
+      _$WebAuthnRegisterOptionsImpl.fromJson;
+
+  /// Raw JSON map of PublicKeyCredentialCreationOptions from backend.
+  /// Stored as-is for future platform channel consumption.
+  @override
+  Map<String, dynamic> get options;
+
+  /// Create a copy of WebAuthnRegisterOptions
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$WebAuthnRegisterOptionsImplCopyWith<_$WebAuthnRegisterOptionsImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+WebAuthnAttestationRequest _$WebAuthnAttestationRequestFromJson(
+  Map<String, dynamic> json,
+) {
+  return _WebAuthnAttestationRequest.fromJson(json);
+}
+
+/// @nodoc
+mixin _$WebAuthnAttestationRequest {
+  Map<String, dynamic> get credential => throw _privateConstructorUsedError;
+
+  /// Serializes this WebAuthnAttestationRequest to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of WebAuthnAttestationRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $WebAuthnAttestationRequestCopyWith<WebAuthnAttestationRequest>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $WebAuthnAttestationRequestCopyWith<$Res> {
+  factory $WebAuthnAttestationRequestCopyWith(
+    WebAuthnAttestationRequest value,
+    $Res Function(WebAuthnAttestationRequest) then,
+  ) =
+      _$WebAuthnAttestationRequestCopyWithImpl<
+        $Res,
+        WebAuthnAttestationRequest
+      >;
+  @useResult
+  $Res call({Map<String, dynamic> credential});
+}
+
+/// @nodoc
+class _$WebAuthnAttestationRequestCopyWithImpl<
+  $Res,
+  $Val extends WebAuthnAttestationRequest
+>
+    implements $WebAuthnAttestationRequestCopyWith<$Res> {
+  _$WebAuthnAttestationRequestCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of WebAuthnAttestationRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? credential = null}) {
+    return _then(
+      _value.copyWith(
+            credential: null == credential
+                ? _value.credential
+                : credential // ignore: cast_nullable_to_non_nullable
+                      as Map<String, dynamic>,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$WebAuthnAttestationRequestImplCopyWith<$Res>
+    implements $WebAuthnAttestationRequestCopyWith<$Res> {
+  factory _$$WebAuthnAttestationRequestImplCopyWith(
+    _$WebAuthnAttestationRequestImpl value,
+    $Res Function(_$WebAuthnAttestationRequestImpl) then,
+  ) = __$$WebAuthnAttestationRequestImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({Map<String, dynamic> credential});
+}
+
+/// @nodoc
+class __$$WebAuthnAttestationRequestImplCopyWithImpl<$Res>
+    extends
+        _$WebAuthnAttestationRequestCopyWithImpl<
+          $Res,
+          _$WebAuthnAttestationRequestImpl
+        >
+    implements _$$WebAuthnAttestationRequestImplCopyWith<$Res> {
+  __$$WebAuthnAttestationRequestImplCopyWithImpl(
+    _$WebAuthnAttestationRequestImpl _value,
+    $Res Function(_$WebAuthnAttestationRequestImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of WebAuthnAttestationRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? credential = null}) {
+    return _then(
+      _$WebAuthnAttestationRequestImpl(
+        credential: null == credential
+            ? _value._credential
+            : credential // ignore: cast_nullable_to_non_nullable
+                  as Map<String, dynamic>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$WebAuthnAttestationRequestImpl implements _WebAuthnAttestationRequest {
+  const _$WebAuthnAttestationRequestImpl({
+    required final Map<String, dynamic> credential,
+  }) : _credential = credential;
+
+  factory _$WebAuthnAttestationRequestImpl.fromJson(
+    Map<String, dynamic> json,
+  ) => _$$WebAuthnAttestationRequestImplFromJson(json);
+
+  final Map<String, dynamic> _credential;
+  @override
+  Map<String, dynamic> get credential {
+    if (_credential is EqualUnmodifiableMapView) return _credential;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_credential);
+  }
+
+  @override
+  String toString() {
+    return 'WebAuthnAttestationRequest(credential: $credential)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$WebAuthnAttestationRequestImpl &&
+            const DeepCollectionEquality().equals(
+              other._credential,
+              _credential,
+            ));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    const DeepCollectionEquality().hash(_credential),
+  );
+
+  /// Create a copy of WebAuthnAttestationRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$WebAuthnAttestationRequestImplCopyWith<_$WebAuthnAttestationRequestImpl>
+  get copyWith =>
+      __$$WebAuthnAttestationRequestImplCopyWithImpl<
+        _$WebAuthnAttestationRequestImpl
+      >(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$WebAuthnAttestationRequestImplToJson(this);
+  }
+}
+
+abstract class _WebAuthnAttestationRequest
+    implements WebAuthnAttestationRequest {
+  const factory _WebAuthnAttestationRequest({
+    required final Map<String, dynamic> credential,
+  }) = _$WebAuthnAttestationRequestImpl;
+
+  factory _WebAuthnAttestationRequest.fromJson(Map<String, dynamic> json) =
+      _$WebAuthnAttestationRequestImpl.fromJson;
+
+  @override
+  Map<String, dynamic> get credential;
+
+  /// Create a copy of WebAuthnAttestationRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$WebAuthnAttestationRequestImplCopyWith<_$WebAuthnAttestationRequestImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
 WebAuthnCredential _$WebAuthnCredentialFromJson(Map<String, dynamic> json) {
   return _WebAuthnCredential.fromJson(json);
 }
@@ -944,5 +1310,566 @@ abstract class _WebAuthnCredential implements WebAuthnCredential {
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$WebAuthnCredentialImplCopyWith<_$WebAuthnCredentialImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+UserSession _$UserSessionFromJson(Map<String, dynamic> json) {
+  return _UserSession.fromJson(json);
+}
+
+/// @nodoc
+mixin _$UserSession {
+  String get id => throw _privateConstructorUsedError;
+  DateTime get createdAt => throw _privateConstructorUsedError;
+  String? get deviceLabel => throw _privateConstructorUsedError;
+  DateTime? get expiresAt => throw _privateConstructorUsedError;
+  String get ipAddress => throw _privateConstructorUsedError;
+  bool get isCurrent => throw _privateConstructorUsedError;
+  String get userAgent => throw _privateConstructorUsedError;
+
+  /// Serializes this UserSession to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of UserSession
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $UserSessionCopyWith<UserSession> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $UserSessionCopyWith<$Res> {
+  factory $UserSessionCopyWith(
+    UserSession value,
+    $Res Function(UserSession) then,
+  ) = _$UserSessionCopyWithImpl<$Res, UserSession>;
+  @useResult
+  $Res call({
+    String id,
+    DateTime createdAt,
+    String? deviceLabel,
+    DateTime? expiresAt,
+    String ipAddress,
+    bool isCurrent,
+    String userAgent,
+  });
+}
+
+/// @nodoc
+class _$UserSessionCopyWithImpl<$Res, $Val extends UserSession>
+    implements $UserSessionCopyWith<$Res> {
+  _$UserSessionCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of UserSession
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? createdAt = null,
+    Object? deviceLabel = freezed,
+    Object? expiresAt = freezed,
+    Object? ipAddress = null,
+    Object? isCurrent = null,
+    Object? userAgent = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            createdAt: null == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+            deviceLabel: freezed == deviceLabel
+                ? _value.deviceLabel
+                : deviceLabel // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            expiresAt: freezed == expiresAt
+                ? _value.expiresAt
+                : expiresAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            ipAddress: null == ipAddress
+                ? _value.ipAddress
+                : ipAddress // ignore: cast_nullable_to_non_nullable
+                      as String,
+            isCurrent: null == isCurrent
+                ? _value.isCurrent
+                : isCurrent // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            userAgent: null == userAgent
+                ? _value.userAgent
+                : userAgent // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$UserSessionImplCopyWith<$Res>
+    implements $UserSessionCopyWith<$Res> {
+  factory _$$UserSessionImplCopyWith(
+    _$UserSessionImpl value,
+    $Res Function(_$UserSessionImpl) then,
+  ) = __$$UserSessionImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    DateTime createdAt,
+    String? deviceLabel,
+    DateTime? expiresAt,
+    String ipAddress,
+    bool isCurrent,
+    String userAgent,
+  });
+}
+
+/// @nodoc
+class __$$UserSessionImplCopyWithImpl<$Res>
+    extends _$UserSessionCopyWithImpl<$Res, _$UserSessionImpl>
+    implements _$$UserSessionImplCopyWith<$Res> {
+  __$$UserSessionImplCopyWithImpl(
+    _$UserSessionImpl _value,
+    $Res Function(_$UserSessionImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of UserSession
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? createdAt = null,
+    Object? deviceLabel = freezed,
+    Object? expiresAt = freezed,
+    Object? ipAddress = null,
+    Object? isCurrent = null,
+    Object? userAgent = null,
+  }) {
+    return _then(
+      _$UserSessionImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        createdAt: null == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        deviceLabel: freezed == deviceLabel
+            ? _value.deviceLabel
+            : deviceLabel // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        expiresAt: freezed == expiresAt
+            ? _value.expiresAt
+            : expiresAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        ipAddress: null == ipAddress
+            ? _value.ipAddress
+            : ipAddress // ignore: cast_nullable_to_non_nullable
+                  as String,
+        isCurrent: null == isCurrent
+            ? _value.isCurrent
+            : isCurrent // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        userAgent: null == userAgent
+            ? _value.userAgent
+            : userAgent // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$UserSessionImpl implements _UserSession {
+  const _$UserSessionImpl({
+    required this.id,
+    required this.createdAt,
+    this.deviceLabel,
+    this.expiresAt,
+    this.ipAddress = '',
+    this.isCurrent = false,
+    this.userAgent = '',
+  });
+
+  factory _$UserSessionImpl.fromJson(Map<String, dynamic> json) =>
+      _$$UserSessionImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final DateTime createdAt;
+  @override
+  final String? deviceLabel;
+  @override
+  final DateTime? expiresAt;
+  @override
+  @JsonKey()
+  final String ipAddress;
+  @override
+  @JsonKey()
+  final bool isCurrent;
+  @override
+  @JsonKey()
+  final String userAgent;
+
+  @override
+  String toString() {
+    return 'UserSession(id: $id, createdAt: $createdAt, deviceLabel: $deviceLabel, expiresAt: $expiresAt, ipAddress: $ipAddress, isCurrent: $isCurrent, userAgent: $userAgent)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$UserSessionImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.deviceLabel, deviceLabel) ||
+                other.deviceLabel == deviceLabel) &&
+            (identical(other.expiresAt, expiresAt) ||
+                other.expiresAt == expiresAt) &&
+            (identical(other.ipAddress, ipAddress) ||
+                other.ipAddress == ipAddress) &&
+            (identical(other.isCurrent, isCurrent) ||
+                other.isCurrent == isCurrent) &&
+            (identical(other.userAgent, userAgent) ||
+                other.userAgent == userAgent));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    createdAt,
+    deviceLabel,
+    expiresAt,
+    ipAddress,
+    isCurrent,
+    userAgent,
+  );
+
+  /// Create a copy of UserSession
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$UserSessionImplCopyWith<_$UserSessionImpl> get copyWith =>
+      __$$UserSessionImplCopyWithImpl<_$UserSessionImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$UserSessionImplToJson(this);
+  }
+}
+
+abstract class _UserSession implements UserSession {
+  const factory _UserSession({
+    required final String id,
+    required final DateTime createdAt,
+    final String? deviceLabel,
+    final DateTime? expiresAt,
+    final String ipAddress,
+    final bool isCurrent,
+    final String userAgent,
+  }) = _$UserSessionImpl;
+
+  factory _UserSession.fromJson(Map<String, dynamic> json) =
+      _$UserSessionImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  DateTime get createdAt;
+  @override
+  String? get deviceLabel;
+  @override
+  DateTime? get expiresAt;
+  @override
+  String get ipAddress;
+  @override
+  bool get isCurrent;
+  @override
+  String get userAgent;
+
+  /// Create a copy of UserSession
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$UserSessionImplCopyWith<_$UserSessionImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+SecurityEvent _$SecurityEventFromJson(Map<String, dynamic> json) {
+  return _SecurityEvent.fromJson(json);
+}
+
+/// @nodoc
+mixin _$SecurityEvent {
+  String get id => throw _privateConstructorUsedError;
+  DateTime get createdAt => throw _privateConstructorUsedError;
+  String get eventType => throw _privateConstructorUsedError;
+  String get ipAddress => throw _privateConstructorUsedError;
+  Map<String, dynamic> get metadata => throw _privateConstructorUsedError;
+
+  /// Serializes this SecurityEvent to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of SecurityEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $SecurityEventCopyWith<SecurityEvent> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $SecurityEventCopyWith<$Res> {
+  factory $SecurityEventCopyWith(
+    SecurityEvent value,
+    $Res Function(SecurityEvent) then,
+  ) = _$SecurityEventCopyWithImpl<$Res, SecurityEvent>;
+  @useResult
+  $Res call({
+    String id,
+    DateTime createdAt,
+    String eventType,
+    String ipAddress,
+    Map<String, dynamic> metadata,
+  });
+}
+
+/// @nodoc
+class _$SecurityEventCopyWithImpl<$Res, $Val extends SecurityEvent>
+    implements $SecurityEventCopyWith<$Res> {
+  _$SecurityEventCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of SecurityEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? createdAt = null,
+    Object? eventType = null,
+    Object? ipAddress = null,
+    Object? metadata = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            createdAt: null == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+            eventType: null == eventType
+                ? _value.eventType
+                : eventType // ignore: cast_nullable_to_non_nullable
+                      as String,
+            ipAddress: null == ipAddress
+                ? _value.ipAddress
+                : ipAddress // ignore: cast_nullable_to_non_nullable
+                      as String,
+            metadata: null == metadata
+                ? _value.metadata
+                : metadata // ignore: cast_nullable_to_non_nullable
+                      as Map<String, dynamic>,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$SecurityEventImplCopyWith<$Res>
+    implements $SecurityEventCopyWith<$Res> {
+  factory _$$SecurityEventImplCopyWith(
+    _$SecurityEventImpl value,
+    $Res Function(_$SecurityEventImpl) then,
+  ) = __$$SecurityEventImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    DateTime createdAt,
+    String eventType,
+    String ipAddress,
+    Map<String, dynamic> metadata,
+  });
+}
+
+/// @nodoc
+class __$$SecurityEventImplCopyWithImpl<$Res>
+    extends _$SecurityEventCopyWithImpl<$Res, _$SecurityEventImpl>
+    implements _$$SecurityEventImplCopyWith<$Res> {
+  __$$SecurityEventImplCopyWithImpl(
+    _$SecurityEventImpl _value,
+    $Res Function(_$SecurityEventImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of SecurityEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? createdAt = null,
+    Object? eventType = null,
+    Object? ipAddress = null,
+    Object? metadata = null,
+  }) {
+    return _then(
+      _$SecurityEventImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        createdAt: null == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        eventType: null == eventType
+            ? _value.eventType
+            : eventType // ignore: cast_nullable_to_non_nullable
+                  as String,
+        ipAddress: null == ipAddress
+            ? _value.ipAddress
+            : ipAddress // ignore: cast_nullable_to_non_nullable
+                  as String,
+        metadata: null == metadata
+            ? _value._metadata
+            : metadata // ignore: cast_nullable_to_non_nullable
+                  as Map<String, dynamic>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$SecurityEventImpl implements _SecurityEvent {
+  const _$SecurityEventImpl({
+    required this.id,
+    required this.createdAt,
+    required this.eventType,
+    this.ipAddress = '',
+    final Map<String, dynamic> metadata = const {},
+  }) : _metadata = metadata;
+
+  factory _$SecurityEventImpl.fromJson(Map<String, dynamic> json) =>
+      _$$SecurityEventImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final DateTime createdAt;
+  @override
+  final String eventType;
+  @override
+  @JsonKey()
+  final String ipAddress;
+  final Map<String, dynamic> _metadata;
+  @override
+  @JsonKey()
+  Map<String, dynamic> get metadata {
+    if (_metadata is EqualUnmodifiableMapView) return _metadata;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_metadata);
+  }
+
+  @override
+  String toString() {
+    return 'SecurityEvent(id: $id, createdAt: $createdAt, eventType: $eventType, ipAddress: $ipAddress, metadata: $metadata)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$SecurityEventImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.eventType, eventType) ||
+                other.eventType == eventType) &&
+            (identical(other.ipAddress, ipAddress) ||
+                other.ipAddress == ipAddress) &&
+            const DeepCollectionEquality().equals(other._metadata, _metadata));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    createdAt,
+    eventType,
+    ipAddress,
+    const DeepCollectionEquality().hash(_metadata),
+  );
+
+  /// Create a copy of SecurityEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$SecurityEventImplCopyWith<_$SecurityEventImpl> get copyWith =>
+      __$$SecurityEventImplCopyWithImpl<_$SecurityEventImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$SecurityEventImplToJson(this);
+  }
+}
+
+abstract class _SecurityEvent implements SecurityEvent {
+  const factory _SecurityEvent({
+    required final String id,
+    required final DateTime createdAt,
+    required final String eventType,
+    final String ipAddress,
+    final Map<String, dynamic> metadata,
+  }) = _$SecurityEventImpl;
+
+  factory _SecurityEvent.fromJson(Map<String, dynamic> json) =
+      _$SecurityEventImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  DateTime get createdAt;
+  @override
+  String get eventType;
+  @override
+  String get ipAddress;
+  @override
+  Map<String, dynamic> get metadata;
+
+  /// Create a copy of SecurityEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$SecurityEventImplCopyWith<_$SecurityEventImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

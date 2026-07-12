@@ -71,7 +71,7 @@ class ToolsScreen extends ConsumerWidget {
             onTap:
                 state.isSubmitting
                     ? null
-                    : () => _onRunUtility(context, ref, 'ensure-asset-ids'),
+                    : () => _onEnsureAssetIds(context, ref),
           ),
           ListTile(
             leading: const Icon(Icons.photo_outlined),
@@ -81,29 +81,27 @@ class ToolsScreen extends ConsumerWidget {
             onTap:
                 state.isSubmitting
                     ? null
-                    : () =>
-                        _onRunUtility(context, ref, 'set-primary-photos'),
+                    : () => _onSetPrimaryPhotos(context, ref),
           ),
           ListTile(
             leading: const Icon(Icons.image_outlined),
-            title: const Text('Create Thumbnails'),
+            title: const Text('Create Missing Thumbnails'),
             trailing:
                 state.isSubmitting ? const CircularProgressIndicator() : null,
             onTap:
                 state.isSubmitting
                     ? null
-                    : () =>
-                        _onRunUtility(context, ref, 'create-thumbnails'),
+                    : () => _onCreateMissingThumbnails(context, ref),
           ),
           ListTile(
             leading: const Icon(Icons.schedule_outlined),
-            title: const Text('Zero Datetimes'),
+            title: const Text('Zero Item Time Fields'),
             trailing:
                 state.isSubmitting ? const CircularProgressIndicator() : null,
             onTap:
                 state.isSubmitting
                     ? null
-                    : () => _onRunUtility(context, ref, 'zero-datetimes'),
+                    : () => _onZeroItemTimeFields(context, ref),
           ),
           ListTile(
             leading: const Icon(Icons.numbers_outlined),
@@ -114,8 +112,7 @@ class ToolsScreen extends ConsumerWidget {
             onTap:
                 state.isSubmitting
                     ? null
-                    : () =>
-                        _onRunUtility(context, ref, 'ensure-import-refs'),
+                    : () => _onEnsureImportRefs(context, ref),
           ),
           const Divider(),
           // Section: Danger Zone
@@ -280,19 +277,59 @@ class ToolsScreen extends ConsumerWidget {
     );
   }
 
-  Future<void> _onRunUtility(
+  Future<void> _onEnsureAssetIds(BuildContext context, WidgetRef ref) async {
+    final ok = await ref
+        .read(toolsControllerProvider.notifier)
+        .runEnsureAssetIds();
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(ok ? 'Done.' : 'Operation failed.')),
+    );
+  }
+
+  Future<void> _onSetPrimaryPhotos(BuildContext context, WidgetRef ref) async {
+    final ok = await ref
+        .read(toolsControllerProvider.notifier)
+        .runSetPrimaryPhotos();
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(ok ? 'Done.' : 'Operation failed.')),
+    );
+  }
+
+  Future<void> _onCreateMissingThumbnails(
     BuildContext context,
     WidgetRef ref,
-    String action,
   ) async {
     final ok = await ref
         .read(toolsControllerProvider.notifier)
-        .runUtility(action);
+        .runCreateMissingThumbnails();
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(ok ? 'Done.' : 'Operation failed.'),
-      ),
+      SnackBar(content: Text(ok ? 'Done.' : 'Operation failed.')),
+    );
+  }
+
+  Future<void> _onZeroItemTimeFields(
+    BuildContext context,
+    WidgetRef ref,
+  ) async {
+    final ok = await ref
+        .read(toolsControllerProvider.notifier)
+        .runZeroItemTimeFields();
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(ok ? 'Done.' : 'Operation failed.')),
+    );
+  }
+
+  Future<void> _onEnsureImportRefs(BuildContext context, WidgetRef ref) async {
+    final ok = await ref
+        .read(toolsControllerProvider.notifier)
+        .runEnsureImportRefs();
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(ok ? 'Done.' : 'Operation failed.')),
     );
   }
 

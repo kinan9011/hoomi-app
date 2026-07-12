@@ -1038,3 +1038,259 @@ abstract class _NotificationTrigger implements NotificationTrigger {
   _$$NotificationTriggerImplCopyWith<_$NotificationTriggerImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
+
+NotificationChannelSettings _$NotificationChannelSettingsFromJson(
+  Map<String, dynamic> json,
+) {
+  return _NotificationChannelSettings.fromJson(json);
+}
+
+/// @nodoc
+mixin _$NotificationChannelSettings {
+  bool get pushEnabled => throw _privateConstructorUsedError;
+  bool get emailDigestEnabled => throw _privateConstructorUsedError;
+  String? get quietHoursStart =>
+      throw _privateConstructorUsedError; // HH:MM format, nullable
+  String? get quietHoursEnd => throw _privateConstructorUsedError;
+
+  /// Serializes this NotificationChannelSettings to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of NotificationChannelSettings
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $NotificationChannelSettingsCopyWith<NotificationChannelSettings>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $NotificationChannelSettingsCopyWith<$Res> {
+  factory $NotificationChannelSettingsCopyWith(
+    NotificationChannelSettings value,
+    $Res Function(NotificationChannelSettings) then,
+  ) =
+      _$NotificationChannelSettingsCopyWithImpl<
+        $Res,
+        NotificationChannelSettings
+      >;
+  @useResult
+  $Res call({
+    bool pushEnabled,
+    bool emailDigestEnabled,
+    String? quietHoursStart,
+    String? quietHoursEnd,
+  });
+}
+
+/// @nodoc
+class _$NotificationChannelSettingsCopyWithImpl<
+  $Res,
+  $Val extends NotificationChannelSettings
+>
+    implements $NotificationChannelSettingsCopyWith<$Res> {
+  _$NotificationChannelSettingsCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of NotificationChannelSettings
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? pushEnabled = null,
+    Object? emailDigestEnabled = null,
+    Object? quietHoursStart = freezed,
+    Object? quietHoursEnd = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            pushEnabled: null == pushEnabled
+                ? _value.pushEnabled
+                : pushEnabled // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            emailDigestEnabled: null == emailDigestEnabled
+                ? _value.emailDigestEnabled
+                : emailDigestEnabled // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            quietHoursStart: freezed == quietHoursStart
+                ? _value.quietHoursStart
+                : quietHoursStart // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            quietHoursEnd: freezed == quietHoursEnd
+                ? _value.quietHoursEnd
+                : quietHoursEnd // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$NotificationChannelSettingsImplCopyWith<$Res>
+    implements $NotificationChannelSettingsCopyWith<$Res> {
+  factory _$$NotificationChannelSettingsImplCopyWith(
+    _$NotificationChannelSettingsImpl value,
+    $Res Function(_$NotificationChannelSettingsImpl) then,
+  ) = __$$NotificationChannelSettingsImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    bool pushEnabled,
+    bool emailDigestEnabled,
+    String? quietHoursStart,
+    String? quietHoursEnd,
+  });
+}
+
+/// @nodoc
+class __$$NotificationChannelSettingsImplCopyWithImpl<$Res>
+    extends
+        _$NotificationChannelSettingsCopyWithImpl<
+          $Res,
+          _$NotificationChannelSettingsImpl
+        >
+    implements _$$NotificationChannelSettingsImplCopyWith<$Res> {
+  __$$NotificationChannelSettingsImplCopyWithImpl(
+    _$NotificationChannelSettingsImpl _value,
+    $Res Function(_$NotificationChannelSettingsImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of NotificationChannelSettings
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? pushEnabled = null,
+    Object? emailDigestEnabled = null,
+    Object? quietHoursStart = freezed,
+    Object? quietHoursEnd = freezed,
+  }) {
+    return _then(
+      _$NotificationChannelSettingsImpl(
+        pushEnabled: null == pushEnabled
+            ? _value.pushEnabled
+            : pushEnabled // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        emailDigestEnabled: null == emailDigestEnabled
+            ? _value.emailDigestEnabled
+            : emailDigestEnabled // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        quietHoursStart: freezed == quietHoursStart
+            ? _value.quietHoursStart
+            : quietHoursStart // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        quietHoursEnd: freezed == quietHoursEnd
+            ? _value.quietHoursEnd
+            : quietHoursEnd // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$NotificationChannelSettingsImpl
+    implements _NotificationChannelSettings {
+  const _$NotificationChannelSettingsImpl({
+    this.pushEnabled = true,
+    this.emailDigestEnabled = false,
+    this.quietHoursStart,
+    this.quietHoursEnd,
+  });
+
+  factory _$NotificationChannelSettingsImpl.fromJson(
+    Map<String, dynamic> json,
+  ) => _$$NotificationChannelSettingsImplFromJson(json);
+
+  @override
+  @JsonKey()
+  final bool pushEnabled;
+  @override
+  @JsonKey()
+  final bool emailDigestEnabled;
+  @override
+  final String? quietHoursStart;
+  // HH:MM format, nullable
+  @override
+  final String? quietHoursEnd;
+
+  @override
+  String toString() {
+    return 'NotificationChannelSettings(pushEnabled: $pushEnabled, emailDigestEnabled: $emailDigestEnabled, quietHoursStart: $quietHoursStart, quietHoursEnd: $quietHoursEnd)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$NotificationChannelSettingsImpl &&
+            (identical(other.pushEnabled, pushEnabled) ||
+                other.pushEnabled == pushEnabled) &&
+            (identical(other.emailDigestEnabled, emailDigestEnabled) ||
+                other.emailDigestEnabled == emailDigestEnabled) &&
+            (identical(other.quietHoursStart, quietHoursStart) ||
+                other.quietHoursStart == quietHoursStart) &&
+            (identical(other.quietHoursEnd, quietHoursEnd) ||
+                other.quietHoursEnd == quietHoursEnd));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    pushEnabled,
+    emailDigestEnabled,
+    quietHoursStart,
+    quietHoursEnd,
+  );
+
+  /// Create a copy of NotificationChannelSettings
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$NotificationChannelSettingsImplCopyWith<_$NotificationChannelSettingsImpl>
+  get copyWith =>
+      __$$NotificationChannelSettingsImplCopyWithImpl<
+        _$NotificationChannelSettingsImpl
+      >(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$NotificationChannelSettingsImplToJson(this);
+  }
+}
+
+abstract class _NotificationChannelSettings
+    implements NotificationChannelSettings {
+  const factory _NotificationChannelSettings({
+    final bool pushEnabled,
+    final bool emailDigestEnabled,
+    final String? quietHoursStart,
+    final String? quietHoursEnd,
+  }) = _$NotificationChannelSettingsImpl;
+
+  factory _NotificationChannelSettings.fromJson(Map<String, dynamic> json) =
+      _$NotificationChannelSettingsImpl.fromJson;
+
+  @override
+  bool get pushEnabled;
+  @override
+  bool get emailDigestEnabled;
+  @override
+  String? get quietHoursStart; // HH:MM format, nullable
+  @override
+  String? get quietHoursEnd;
+
+  /// Create a copy of NotificationChannelSettings
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$NotificationChannelSettingsImplCopyWith<_$NotificationChannelSettingsImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}

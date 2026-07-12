@@ -112,3 +112,19 @@ class UnblockRequest with _$UnblockRequest {
   factory UnblockRequest.fromJson(Map<String, dynamic> json) =>
       _$UnblockRequestFromJson(json);
 }
+
+/// Public subscription tier — returned by GET /api/v1/tiers (no auth required).
+/// Backend schema: SubscriptionTierOut {id, name, description, price, features[]}.
+@freezed
+class PublicTier with _$PublicTier {
+  const factory PublicTier({
+    required String id,
+    required String name,
+    String? description,
+    @Default(0.0) double price,
+    @Default([]) List<String> features,
+  }) = _PublicTier;
+
+  factory PublicTier.fromJson(Map<String, dynamic> json) =>
+      _$PublicTierFromJson(json);
+}

@@ -56,6 +56,26 @@ Map<String, dynamic> _$$AuthLinkImplToJson(_$AuthLinkImpl instance) =>
       'updatedAt': instance.updatedAt.toIso8601String(),
     };
 
+_$WebAuthnRegisterOptionsImpl _$$WebAuthnRegisterOptionsImplFromJson(
+  Map<String, dynamic> json,
+) => _$WebAuthnRegisterOptionsImpl(
+  options: json['options'] as Map<String, dynamic>? ?? const {},
+);
+
+Map<String, dynamic> _$$WebAuthnRegisterOptionsImplToJson(
+  _$WebAuthnRegisterOptionsImpl instance,
+) => <String, dynamic>{'options': instance.options};
+
+_$WebAuthnAttestationRequestImpl _$$WebAuthnAttestationRequestImplFromJson(
+  Map<String, dynamic> json,
+) => _$WebAuthnAttestationRequestImpl(
+  credential: json['credential'] as Map<String, dynamic>,
+);
+
+Map<String, dynamic> _$$WebAuthnAttestationRequestImplToJson(
+  _$WebAuthnAttestationRequestImpl instance,
+) => <String, dynamic>{'credential': instance.credential};
+
 _$WebAuthnCredentialImpl _$$WebAuthnCredentialImplFromJson(
   Map<String, dynamic> json,
 ) => _$WebAuthnCredentialImpl(
@@ -79,3 +99,45 @@ Map<String, dynamic> _$$WebAuthnCredentialImplToJson(
   'lastUsedAt': instance.lastUsedAt?.toIso8601String(),
   'createdAt': instance.createdAt.toIso8601String(),
 };
+
+_$UserSessionImpl _$$UserSessionImplFromJson(Map<String, dynamic> json) =>
+    _$UserSessionImpl(
+      id: json['id'] as String,
+      createdAt: DateTime.parse(json['createdAt'] as String),
+      deviceLabel: json['deviceLabel'] as String?,
+      expiresAt: json['expiresAt'] == null
+          ? null
+          : DateTime.parse(json['expiresAt'] as String),
+      ipAddress: json['ipAddress'] as String? ?? '',
+      isCurrent: json['isCurrent'] as bool? ?? false,
+      userAgent: json['userAgent'] as String? ?? '',
+    );
+
+Map<String, dynamic> _$$UserSessionImplToJson(_$UserSessionImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'createdAt': instance.createdAt.toIso8601String(),
+      'deviceLabel': instance.deviceLabel,
+      'expiresAt': instance.expiresAt?.toIso8601String(),
+      'ipAddress': instance.ipAddress,
+      'isCurrent': instance.isCurrent,
+      'userAgent': instance.userAgent,
+    };
+
+_$SecurityEventImpl _$$SecurityEventImplFromJson(Map<String, dynamic> json) =>
+    _$SecurityEventImpl(
+      id: json['id'] as String,
+      createdAt: DateTime.parse(json['createdAt'] as String),
+      eventType: json['eventType'] as String,
+      ipAddress: json['ipAddress'] as String? ?? '',
+      metadata: json['metadata'] as Map<String, dynamic>? ?? const {},
+    );
+
+Map<String, dynamic> _$$SecurityEventImplToJson(_$SecurityEventImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'createdAt': instance.createdAt.toIso8601String(),
+      'eventType': instance.eventType,
+      'ipAddress': instance.ipAddress,
+      'metadata': instance.metadata,
+    };

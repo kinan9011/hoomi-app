@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_error_mapper.dart';
 import '../../../core/api/dio_provider.dart';
+import '../../../core/api/group_api_paths.dart';
 import '../../../core/logging/logs.dart';
+import '../../settings/models/settings_models.dart' show GroupRole;
 import '../models/admin_models.dart';
 
 final adminRepositoryProvider = Provider<AdminRepository>((ref) {
@@ -214,6 +216,84 @@ class AdminRepository {
     await _guard(
       () => _dio.delete<void>('/api/v1/admin/collections/$collectionId', cancelToken: cancelToken),
     );
+  }
+
+  // --- Collection Member Management ---
+
+  /// Fetches members of a collection via GET /api/v1/admin/collections/{id}/members.
+  Future<List<MemberDetail>> fetchCollectionMembers(
+    String collectionId, {
+    CancelToken? cancelToken,
+  }) async {
+    final r = await _guard(
+      () => _dio.get<dynamic>(
+        '${GroupApiPaths.adminCollectionMembersBase}$collectionId/members',
+        cancelToken: cancelToken,
+      ),
+    );
+    final data = r.data;
+    final items = data is List
+        ? data
+        : (data as Map<String, dynamic>)['items'] as List? ?? [];
+    return items
+        .cast<Map<String, dynamic>>()
+        .map(MemberDetail.fromJson)
+        .toList();
+  }
+
+  /// Removes a member from a collection via
+  /// DELETE /api/v1/admin/collections/{id}/members/{userId} (204 No Content).
+  Future<void> removeCollectionMember(
+    String collectionId,
+    String userId, {
+    CancelToken? cancelToken,
+  }) async {
+    await _guard(
+      () => _dio.delete<void>(
+        '${GroupApiPaths.adminCollectionMembersBase}$collectionId/members/$userId',
+        cancelToken: cancelToken,
+      ),
+    );
+  }
+
+  /// Updates a member's role in a collection via
+  /// PUT /api/v1/admin/collections/{id}/members/{userId}/role (204 No Content).
+  Future<void> updateCollectionMemberRole(
+    String collectionId,
+    String userId,
+    String role, {
+    CancelToken? cancelToken,
+  }) async {
+    await _guard(
+      () => _dio.put<void>(
+        '${GroupApiPaths.adminCollectionMembersBase}$collectionId/members/$userId/role',
+        data: {'role': role},
+        cancelToken: cancelToken,
+      ),
+    );
+  }
+
+  /// Fetches the available roles for a collection via
+  /// GET /api/v1/admin/collections/{id}/roles.
+  /// Reuses GroupRole from settings_models.dart (same schema).
+  Future<List<GroupRole>> fetchCollectionRoles(
+    String collectionId, {
+    CancelToken? cancelToken,
+  }) async {
+    final r = await _guard(
+      () => _dio.get<dynamic>(
+        '${GroupApiPaths.adminCollectionRolesBase}$collectionId/roles',
+        cancelToken: cancelToken,
+      ),
+    );
+    final data = r.data;
+    final items = data is List
+        ? data
+        : (data as Map<String, dynamic>)['items'] as List? ?? [];
+    return items
+        .cast<Map<String, dynamic>>()
+        .map(GroupRole.fromJson)
+        .toList();
   }
 
   // --- Branding ---

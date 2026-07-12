@@ -33,18 +33,34 @@ class GroupInfo with _$GroupInfo {
 }
 
 /// A member of a group returned by GET /api/v1/groups/members.
+/// Backend returns UserSummary: { id, name, email, isOwner }.
+/// role and joinedAt are optional — not in the UserSummary schema.
 @freezed
 class GroupMember with _$GroupMember {
   const factory GroupMember({
     required String id,
     required String name,
     required String email,
-    required String role,
-    required DateTime joinedAt,
+    @Default(false) bool isOwner,
+    @Default(null) String? role,
+    @Default(null) DateTime? joinedAt,
   }) = _GroupMember;
 
   factory GroupMember.fromJson(Map<String, dynamic> json) =>
       _$GroupMemberFromJson(json);
+}
+
+/// Storage quota for the group returned by GET /api/v1/groups/storage.
+@freezed
+class GroupStorageInfo with _$GroupStorageInfo {
+  const factory GroupStorageInfo({
+    required int usedBytes,
+    required int limitBytes,
+    required double percentUsed,
+  }) = _GroupStorageInfo;
+
+  factory GroupStorageInfo.fromJson(Map<String, dynamic> json) =>
+      _$GroupStorageInfoFromJson(json);
 }
 
 /// An invitation to a group returned by GET /api/v1/groups/invitations.

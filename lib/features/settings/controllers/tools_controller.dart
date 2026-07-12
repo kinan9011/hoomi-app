@@ -111,22 +111,31 @@ class ToolsController extends StateNotifier<ToolsState> {
   }
 
   /// Runs a server-side maintenance utility. Returns true on success.
-  Future<bool> runUtility(String action) async {
+  Future<bool> runEnsureAssetIds() => _runUtility(_repository.runEnsureAssetIds);
+  Future<bool> runEnsureImportRefs() => _runUtility(_repository.runEnsureImportRefs);
+  Future<bool> runZeroItemTimeFields() => _runUtility(_repository.runZeroItemTimeFields);
+  Future<bool> runSetPrimaryPhotos() => _runUtility(_repository.runSetPrimaryPhotos);
+  Future<bool> runCreateMissingThumbnails() =>
+      _runUtility(_repository.runCreateMissingThumbnails);
+
+  Future<bool> _runUtility(
+    Future<void> Function({CancelToken? cancelToken}) action,
+  ) async {
     state = state.copyWith(isSubmitting: true, clearSectionError: true);
     try {
-      await _repository.runUtility(action, cancelToken: _cancelToken);
+      await action(cancelToken: _cancelToken);
       state = state.copyWith(isSubmitting: false);
       return true;
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return false;
-      printError(e, null, '[ToolsController] runUtility failed');
+      printError(e, null, '[ToolsController] utility action failed');
       state = state.copyWith(
         isSubmitting: false,
         sectionError: e.toString(),
       );
       return false;
     } catch (error) {
-      printError(error, null, '[ToolsController] runUtility failed');
+      printError(error, null, '[ToolsController] utility action failed');
       state = state.copyWith(
         isSubmitting: false,
         sectionError: error.toString(),

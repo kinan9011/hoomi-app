@@ -87,3 +87,21 @@ Map<String, dynamic> _$$NotificationTriggerImplToJson(
   'notifierId': instance.notifierId,
   'enabled': instance.enabled,
 };
+
+_$NotificationChannelSettingsImpl _$$NotificationChannelSettingsImplFromJson(
+  Map<String, dynamic> json,
+) => _$NotificationChannelSettingsImpl(
+  pushEnabled: json['pushEnabled'] as bool? ?? true,
+  emailDigestEnabled: json['emailDigestEnabled'] as bool? ?? false,
+  quietHoursStart: json['quietHoursStart'] as String?,
+  quietHoursEnd: json['quietHoursEnd'] as String?,
+);
+
+Map<String, dynamic> _$$NotificationChannelSettingsImplToJson(
+  _$NotificationChannelSettingsImpl instance,
+) => <String, dynamic>{
+  'pushEnabled': instance.pushEnabled,
+  'emailDigestEnabled': instance.emailDigestEnabled,
+  'quietHoursStart': instance.quietHoursStart,
+  'quietHoursEnd': instance.quietHoursEnd,
+};

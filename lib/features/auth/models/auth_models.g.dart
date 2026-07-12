@@ -146,3 +146,25 @@ const _$UnblockStatusEnumMap = {
   UnblockStatus.pending: 'pending',
   UnblockStatus.denied: 'denied',
 };
+
+_$PublicTierImpl _$$PublicTierImplFromJson(Map<String, dynamic> json) =>
+    _$PublicTierImpl(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      description: json['description'] as String?,
+      price: (json['price'] as num?)?.toDouble() ?? 0.0,
+      features:
+          (json['features'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const [],
+    );
+
+Map<String, dynamic> _$$PublicTierImplToJson(_$PublicTierImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'name': instance.name,
+      'description': instance.description,
+      'price': instance.price,
+      'features': instance.features,
+    };

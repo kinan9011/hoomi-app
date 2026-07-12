@@ -403,3 +403,35 @@ Map<String, dynamic> _$$AppModuleImplToJson(_$AppModuleImpl instance) =>
       'description': instance.description,
       'enabled': instance.enabled,
     };
+
+_$MemberDetailImpl _$$MemberDetailImplFromJson(Map<String, dynamic> json) =>
+    _$MemberDetailImpl(
+      id: json['id'] as String,
+      userId: json['userId'] as String,
+      userName: json['userName'] as String,
+      userEmail: json['userEmail'] as String,
+      groupId: json['groupId'] as String,
+      groupName: json['groupName'] as String,
+      roleId: json['roleId'] as String,
+      roleName: json['roleName'] as String,
+      joinedAt: DateTime.parse(json['joinedAt'] as String),
+      has2fa: json['has2fa'] as bool? ?? false,
+      isSuperuser: json['isSuperuser'] as bool? ?? false,
+      isBlocked: json['isBlocked'] as bool? ?? false,
+    );
+
+Map<String, dynamic> _$$MemberDetailImplToJson(_$MemberDetailImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'userId': instance.userId,
+      'userName': instance.userName,
+      'userEmail': instance.userEmail,
+      'groupId': instance.groupId,
+      'groupName': instance.groupName,
+      'roleId': instance.roleId,
+      'roleName': instance.roleName,
+      'joinedAt': instance.joinedAt.toIso8601String(),
+      'has2fa': instance.has2fa,
+      'isSuperuser': instance.isSuperuser,
+      'isBlocked': instance.isBlocked,
+    };

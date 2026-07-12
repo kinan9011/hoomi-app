@@ -674,6 +674,8 @@ _$ConditionEntryImpl _$$ConditionEntryImplFromJson(Map<String, dynamic> json) =>
       itemId: json['item_id'] as String?,
       condition: json['condition'] as String,
       notes: json['notes'] as String?,
+      userId: json['userId'] as String?,
+      userName: json['userName'] as String?,
       createdAt: _nullableDateTimeFromJson(json['created_at']),
       updatedAt: _nullableDateTimeFromJson(json['updated_at']),
     );
@@ -685,6 +687,8 @@ Map<String, dynamic> _$$ConditionEntryImplToJson(
   'item_id': instance.itemId,
   'condition': instance.condition,
   'notes': instance.notes,
+  'userId': instance.userId,
+  'userName': instance.userName,
   'created_at': _utcDateOnlyToJson(instance.createdAt),
   'updated_at': _utcDateOnlyToJson(instance.updatedAt),
 };
@@ -876,3 +880,121 @@ Map<String, dynamic> _$$OcrReceiptResultImplToJson(
   'vendor': instance.vendor,
   'purchaseDate': _utcDateOnlyToJson(instance.purchaseDate),
 };
+
+_$ItemTrashOutImpl _$$ItemTrashOutImplFromJson(Map<String, dynamic> json) =>
+    _$ItemTrashOutImpl(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      description: json['description'] as String?,
+      quantity: (json['quantity'] as num?)?.toInt() ?? 0,
+      condition: json['condition'] as String?,
+      archived: json['archived'] as bool? ?? false,
+      assetId: json['assetId'] as String?,
+      itemType: json['itemType'] as String?,
+      insured: json['insured'] as bool? ?? false,
+      insuranceProvider: json['insuranceProvider'] as String?,
+      insurancePolicyNumber: json['insurancePolicyNumber'] as String?,
+      insuranceValue: _nullableNumFromJson(json['insuranceValue']),
+      lowStockThreshold: (json['lowStockThreshold'] as num?)?.toInt() ?? 0,
+      imageId: json['imageId'] as String?,
+      thumbnailId: json['thumbnailId'] as String?,
+      warrantyExpires: _nullableDateTimeFromJson(json['warrantyExpires']),
+      soldTime: _nullableDateTimeFromJson(json['soldTime']),
+      deletedAt: _nullableDateTimeFromJson(json['deletedAt']),
+      expiresAt: _nullableDateTimeFromJson(json['expiresAt']),
+      createdAt: _nullableDateTimeFromJson(json['createdAt']),
+      updatedAt: _nullableDateTimeFromJson(json['updatedAt']),
+      purchasePrice: _nullableNumFromJson(json['purchasePrice']),
+      location: json['location'] == null
+          ? null
+          : ItemLocationSummary.fromJson(
+              json['location'] as Map<String, dynamic>,
+            ),
+      tags:
+          (json['tags'] as List<dynamic>?)
+              ?.map((e) => ItemTagSummary.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const <ItemTagSummary>[],
+    );
+
+Map<String, dynamic> _$$ItemTrashOutImplToJson(_$ItemTrashOutImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'name': instance.name,
+      'description': instance.description,
+      'quantity': instance.quantity,
+      'condition': instance.condition,
+      'archived': instance.archived,
+      'assetId': instance.assetId,
+      'itemType': instance.itemType,
+      'insured': instance.insured,
+      'insuranceProvider': instance.insuranceProvider,
+      'insurancePolicyNumber': instance.insurancePolicyNumber,
+      'insuranceValue': _nullableNumToJson(instance.insuranceValue),
+      'lowStockThreshold': instance.lowStockThreshold,
+      'imageId': instance.imageId,
+      'thumbnailId': instance.thumbnailId,
+      'warrantyExpires': _utcDateOnlyToJson(instance.warrantyExpires),
+      'soldTime': _utcDateOnlyToJson(instance.soldTime),
+      'deletedAt': _utcDateOnlyToJson(instance.deletedAt),
+      'expiresAt': _utcDateOnlyToJson(instance.expiresAt),
+      'createdAt': _utcDateOnlyToJson(instance.createdAt),
+      'updatedAt': _utcDateOnlyToJson(instance.updatedAt),
+      'purchasePrice': _nullableNumToJson(instance.purchasePrice),
+      'location': instance.location,
+      'tags': instance.tags,
+    };
+
+_$TrashItemsResultImpl _$$TrashItemsResultImplFromJson(
+  Map<String, dynamic> json,
+) => _$TrashItemsResultImpl(
+  items:
+      (json['items'] as List<dynamic>?)
+          ?.map((e) => ItemTrashOut.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <ItemTrashOut>[],
+);
+
+Map<String, dynamic> _$$TrashItemsResultImplToJson(
+  _$TrashItemsResultImpl instance,
+) => <String, dynamic>{'items': instance.items};
+
+_$BarcodeProductImpl _$$BarcodeProductImplFromJson(Map<String, dynamic> json) =>
+    _$BarcodeProductImpl(
+      barcode: json['barcode'] as String?,
+      imageBase64: json['imageBase64'] as String?,
+      imageUrl: json['imageURL'] as String?,
+      manufacturer: json['manufacturer'] as String?,
+      modelNumber: json['modelNumber'] as String?,
+      notes: json['notes'] as String?,
+      searchEngineName: json['search_engine_name'] as String?,
+      item: json['item'] as Map<String, dynamic>?,
+    );
+
+Map<String, dynamic> _$$BarcodeProductImplToJson(
+  _$BarcodeProductImpl instance,
+) => <String, dynamic>{
+  'barcode': instance.barcode,
+  'imageBase64': instance.imageBase64,
+  'imageURL': instance.imageUrl,
+  'manufacturer': instance.manufacturer,
+  'modelNumber': instance.modelNumber,
+  'notes': instance.notes,
+  'search_engine_name': instance.searchEngineName,
+  if (instance.item case final value?) 'item': value,
+};
+
+_$ActiveLendingResponseImpl _$$ActiveLendingResponseImplFromJson(
+  Map<String, dynamic> json,
+) => _$ActiveLendingResponseImpl(
+  count: (json['count'] as num?)?.toInt() ?? 0,
+  items:
+      (json['items'] as List<dynamic>?)
+          ?.map((e) => LendingRecord.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <LendingRecord>[],
+);
+
+Map<String, dynamic> _$$ActiveLendingResponseImplToJson(
+  _$ActiveLendingResponseImpl instance,
+) => <String, dynamic>{'count': instance.count, 'items': instance.items};

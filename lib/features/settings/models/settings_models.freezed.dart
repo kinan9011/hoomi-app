@@ -410,8 +410,9 @@ mixin _$GroupMember {
   String get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
   String get email => throw _privateConstructorUsedError;
-  String get role => throw _privateConstructorUsedError;
-  DateTime get joinedAt => throw _privateConstructorUsedError;
+  bool get isOwner => throw _privateConstructorUsedError;
+  String? get role => throw _privateConstructorUsedError;
+  DateTime? get joinedAt => throw _privateConstructorUsedError;
 
   /// Serializes this GroupMember to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -434,8 +435,9 @@ abstract class $GroupMemberCopyWith<$Res> {
     String id,
     String name,
     String email,
-    String role,
-    DateTime joinedAt,
+    bool isOwner,
+    String? role,
+    DateTime? joinedAt,
   });
 }
 
@@ -457,8 +459,9 @@ class _$GroupMemberCopyWithImpl<$Res, $Val extends GroupMember>
     Object? id = null,
     Object? name = null,
     Object? email = null,
-    Object? role = null,
-    Object? joinedAt = null,
+    Object? isOwner = null,
+    Object? role = freezed,
+    Object? joinedAt = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -474,14 +477,18 @@ class _$GroupMemberCopyWithImpl<$Res, $Val extends GroupMember>
                 ? _value.email
                 : email // ignore: cast_nullable_to_non_nullable
                       as String,
-            role: null == role
+            isOwner: null == isOwner
+                ? _value.isOwner
+                : isOwner // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            role: freezed == role
                 ? _value.role
                 : role // ignore: cast_nullable_to_non_nullable
-                      as String,
-            joinedAt: null == joinedAt
+                      as String?,
+            joinedAt: freezed == joinedAt
                 ? _value.joinedAt
                 : joinedAt // ignore: cast_nullable_to_non_nullable
-                      as DateTime,
+                      as DateTime?,
           )
           as $Val,
     );
@@ -501,8 +508,9 @@ abstract class _$$GroupMemberImplCopyWith<$Res>
     String id,
     String name,
     String email,
-    String role,
-    DateTime joinedAt,
+    bool isOwner,
+    String? role,
+    DateTime? joinedAt,
   });
 }
 
@@ -523,8 +531,9 @@ class __$$GroupMemberImplCopyWithImpl<$Res>
     Object? id = null,
     Object? name = null,
     Object? email = null,
-    Object? role = null,
-    Object? joinedAt = null,
+    Object? isOwner = null,
+    Object? role = freezed,
+    Object? joinedAt = freezed,
   }) {
     return _then(
       _$GroupMemberImpl(
@@ -540,14 +549,18 @@ class __$$GroupMemberImplCopyWithImpl<$Res>
             ? _value.email
             : email // ignore: cast_nullable_to_non_nullable
                   as String,
-        role: null == role
+        isOwner: null == isOwner
+            ? _value.isOwner
+            : isOwner // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        role: freezed == role
             ? _value.role
             : role // ignore: cast_nullable_to_non_nullable
-                  as String,
-        joinedAt: null == joinedAt
+                  as String?,
+        joinedAt: freezed == joinedAt
             ? _value.joinedAt
             : joinedAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime,
+                  as DateTime?,
       ),
     );
   }
@@ -560,8 +573,9 @@ class _$GroupMemberImpl implements _GroupMember {
     required this.id,
     required this.name,
     required this.email,
-    required this.role,
-    required this.joinedAt,
+    this.isOwner = false,
+    this.role = null,
+    this.joinedAt = null,
   });
 
   factory _$GroupMemberImpl.fromJson(Map<String, dynamic> json) =>
@@ -574,13 +588,18 @@ class _$GroupMemberImpl implements _GroupMember {
   @override
   final String email;
   @override
-  final String role;
+  @JsonKey()
+  final bool isOwner;
   @override
-  final DateTime joinedAt;
+  @JsonKey()
+  final String? role;
+  @override
+  @JsonKey()
+  final DateTime? joinedAt;
 
   @override
   String toString() {
-    return 'GroupMember(id: $id, name: $name, email: $email, role: $role, joinedAt: $joinedAt)';
+    return 'GroupMember(id: $id, name: $name, email: $email, isOwner: $isOwner, role: $role, joinedAt: $joinedAt)';
   }
 
   @override
@@ -591,6 +610,7 @@ class _$GroupMemberImpl implements _GroupMember {
             (identical(other.id, id) || other.id == id) &&
             (identical(other.name, name) || other.name == name) &&
             (identical(other.email, email) || other.email == email) &&
+            (identical(other.isOwner, isOwner) || other.isOwner == isOwner) &&
             (identical(other.role, role) || other.role == role) &&
             (identical(other.joinedAt, joinedAt) ||
                 other.joinedAt == joinedAt));
@@ -598,7 +618,8 @@ class _$GroupMemberImpl implements _GroupMember {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, id, name, email, role, joinedAt);
+  int get hashCode =>
+      Object.hash(runtimeType, id, name, email, isOwner, role, joinedAt);
 
   /// Create a copy of GroupMember
   /// with the given fields replaced by the non-null parameter values.
@@ -619,8 +640,9 @@ abstract class _GroupMember implements GroupMember {
     required final String id,
     required final String name,
     required final String email,
-    required final String role,
-    required final DateTime joinedAt,
+    final bool isOwner,
+    final String? role,
+    final DateTime? joinedAt,
   }) = _$GroupMemberImpl;
 
   factory _GroupMember.fromJson(Map<String, dynamic> json) =
@@ -633,15 +655,219 @@ abstract class _GroupMember implements GroupMember {
   @override
   String get email;
   @override
-  String get role;
+  bool get isOwner;
   @override
-  DateTime get joinedAt;
+  String? get role;
+  @override
+  DateTime? get joinedAt;
 
   /// Create a copy of GroupMember
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$GroupMemberImplCopyWith<_$GroupMemberImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+GroupStorageInfo _$GroupStorageInfoFromJson(Map<String, dynamic> json) {
+  return _GroupStorageInfo.fromJson(json);
+}
+
+/// @nodoc
+mixin _$GroupStorageInfo {
+  int get usedBytes => throw _privateConstructorUsedError;
+  int get limitBytes => throw _privateConstructorUsedError;
+  double get percentUsed => throw _privateConstructorUsedError;
+
+  /// Serializes this GroupStorageInfo to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of GroupStorageInfo
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $GroupStorageInfoCopyWith<GroupStorageInfo> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $GroupStorageInfoCopyWith<$Res> {
+  factory $GroupStorageInfoCopyWith(
+    GroupStorageInfo value,
+    $Res Function(GroupStorageInfo) then,
+  ) = _$GroupStorageInfoCopyWithImpl<$Res, GroupStorageInfo>;
+  @useResult
+  $Res call({int usedBytes, int limitBytes, double percentUsed});
+}
+
+/// @nodoc
+class _$GroupStorageInfoCopyWithImpl<$Res, $Val extends GroupStorageInfo>
+    implements $GroupStorageInfoCopyWith<$Res> {
+  _$GroupStorageInfoCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of GroupStorageInfo
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? usedBytes = null,
+    Object? limitBytes = null,
+    Object? percentUsed = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            usedBytes: null == usedBytes
+                ? _value.usedBytes
+                : usedBytes // ignore: cast_nullable_to_non_nullable
+                      as int,
+            limitBytes: null == limitBytes
+                ? _value.limitBytes
+                : limitBytes // ignore: cast_nullable_to_non_nullable
+                      as int,
+            percentUsed: null == percentUsed
+                ? _value.percentUsed
+                : percentUsed // ignore: cast_nullable_to_non_nullable
+                      as double,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$GroupStorageInfoImplCopyWith<$Res>
+    implements $GroupStorageInfoCopyWith<$Res> {
+  factory _$$GroupStorageInfoImplCopyWith(
+    _$GroupStorageInfoImpl value,
+    $Res Function(_$GroupStorageInfoImpl) then,
+  ) = __$$GroupStorageInfoImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({int usedBytes, int limitBytes, double percentUsed});
+}
+
+/// @nodoc
+class __$$GroupStorageInfoImplCopyWithImpl<$Res>
+    extends _$GroupStorageInfoCopyWithImpl<$Res, _$GroupStorageInfoImpl>
+    implements _$$GroupStorageInfoImplCopyWith<$Res> {
+  __$$GroupStorageInfoImplCopyWithImpl(
+    _$GroupStorageInfoImpl _value,
+    $Res Function(_$GroupStorageInfoImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of GroupStorageInfo
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? usedBytes = null,
+    Object? limitBytes = null,
+    Object? percentUsed = null,
+  }) {
+    return _then(
+      _$GroupStorageInfoImpl(
+        usedBytes: null == usedBytes
+            ? _value.usedBytes
+            : usedBytes // ignore: cast_nullable_to_non_nullable
+                  as int,
+        limitBytes: null == limitBytes
+            ? _value.limitBytes
+            : limitBytes // ignore: cast_nullable_to_non_nullable
+                  as int,
+        percentUsed: null == percentUsed
+            ? _value.percentUsed
+            : percentUsed // ignore: cast_nullable_to_non_nullable
+                  as double,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$GroupStorageInfoImpl implements _GroupStorageInfo {
+  const _$GroupStorageInfoImpl({
+    required this.usedBytes,
+    required this.limitBytes,
+    required this.percentUsed,
+  });
+
+  factory _$GroupStorageInfoImpl.fromJson(Map<String, dynamic> json) =>
+      _$$GroupStorageInfoImplFromJson(json);
+
+  @override
+  final int usedBytes;
+  @override
+  final int limitBytes;
+  @override
+  final double percentUsed;
+
+  @override
+  String toString() {
+    return 'GroupStorageInfo(usedBytes: $usedBytes, limitBytes: $limitBytes, percentUsed: $percentUsed)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$GroupStorageInfoImpl &&
+            (identical(other.usedBytes, usedBytes) ||
+                other.usedBytes == usedBytes) &&
+            (identical(other.limitBytes, limitBytes) ||
+                other.limitBytes == limitBytes) &&
+            (identical(other.percentUsed, percentUsed) ||
+                other.percentUsed == percentUsed));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, usedBytes, limitBytes, percentUsed);
+
+  /// Create a copy of GroupStorageInfo
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$GroupStorageInfoImplCopyWith<_$GroupStorageInfoImpl> get copyWith =>
+      __$$GroupStorageInfoImplCopyWithImpl<_$GroupStorageInfoImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$GroupStorageInfoImplToJson(this);
+  }
+}
+
+abstract class _GroupStorageInfo implements GroupStorageInfo {
+  const factory _GroupStorageInfo({
+    required final int usedBytes,
+    required final int limitBytes,
+    required final double percentUsed,
+  }) = _$GroupStorageInfoImpl;
+
+  factory _GroupStorageInfo.fromJson(Map<String, dynamic> json) =
+      _$GroupStorageInfoImpl.fromJson;
+
+  @override
+  int get usedBytes;
+  @override
+  int get limitBytes;
+  @override
+  double get percentUsed;
+
+  /// Create a copy of GroupStorageInfo
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$GroupStorageInfoImplCopyWith<_$GroupStorageInfoImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 

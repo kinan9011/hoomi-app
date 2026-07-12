@@ -5234,3 +5234,410 @@ abstract class _AppModule implements AppModule {
   _$$AppModuleImplCopyWith<_$AppModuleImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
+
+MemberDetail _$MemberDetailFromJson(Map<String, dynamic> json) {
+  return _MemberDetail.fromJson(json);
+}
+
+/// @nodoc
+mixin _$MemberDetail {
+  String get id => throw _privateConstructorUsedError;
+  String get userId => throw _privateConstructorUsedError;
+  String get userName => throw _privateConstructorUsedError;
+  String get userEmail => throw _privateConstructorUsedError;
+  String get groupId => throw _privateConstructorUsedError;
+  String get groupName => throw _privateConstructorUsedError;
+  String get roleId => throw _privateConstructorUsedError;
+  String get roleName => throw _privateConstructorUsedError;
+  DateTime get joinedAt => throw _privateConstructorUsedError;
+  bool get has2fa => throw _privateConstructorUsedError;
+  bool get isSuperuser => throw _privateConstructorUsedError;
+  bool get isBlocked => throw _privateConstructorUsedError;
+
+  /// Serializes this MemberDetail to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of MemberDetail
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $MemberDetailCopyWith<MemberDetail> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $MemberDetailCopyWith<$Res> {
+  factory $MemberDetailCopyWith(
+    MemberDetail value,
+    $Res Function(MemberDetail) then,
+  ) = _$MemberDetailCopyWithImpl<$Res, MemberDetail>;
+  @useResult
+  $Res call({
+    String id,
+    String userId,
+    String userName,
+    String userEmail,
+    String groupId,
+    String groupName,
+    String roleId,
+    String roleName,
+    DateTime joinedAt,
+    bool has2fa,
+    bool isSuperuser,
+    bool isBlocked,
+  });
+}
+
+/// @nodoc
+class _$MemberDetailCopyWithImpl<$Res, $Val extends MemberDetail>
+    implements $MemberDetailCopyWith<$Res> {
+  _$MemberDetailCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of MemberDetail
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? userId = null,
+    Object? userName = null,
+    Object? userEmail = null,
+    Object? groupId = null,
+    Object? groupName = null,
+    Object? roleId = null,
+    Object? roleName = null,
+    Object? joinedAt = null,
+    Object? has2fa = null,
+    Object? isSuperuser = null,
+    Object? isBlocked = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            userId: null == userId
+                ? _value.userId
+                : userId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            userName: null == userName
+                ? _value.userName
+                : userName // ignore: cast_nullable_to_non_nullable
+                      as String,
+            userEmail: null == userEmail
+                ? _value.userEmail
+                : userEmail // ignore: cast_nullable_to_non_nullable
+                      as String,
+            groupId: null == groupId
+                ? _value.groupId
+                : groupId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            groupName: null == groupName
+                ? _value.groupName
+                : groupName // ignore: cast_nullable_to_non_nullable
+                      as String,
+            roleId: null == roleId
+                ? _value.roleId
+                : roleId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            roleName: null == roleName
+                ? _value.roleName
+                : roleName // ignore: cast_nullable_to_non_nullable
+                      as String,
+            joinedAt: null == joinedAt
+                ? _value.joinedAt
+                : joinedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+            has2fa: null == has2fa
+                ? _value.has2fa
+                : has2fa // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            isSuperuser: null == isSuperuser
+                ? _value.isSuperuser
+                : isSuperuser // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            isBlocked: null == isBlocked
+                ? _value.isBlocked
+                : isBlocked // ignore: cast_nullable_to_non_nullable
+                      as bool,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$MemberDetailImplCopyWith<$Res>
+    implements $MemberDetailCopyWith<$Res> {
+  factory _$$MemberDetailImplCopyWith(
+    _$MemberDetailImpl value,
+    $Res Function(_$MemberDetailImpl) then,
+  ) = __$$MemberDetailImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String userId,
+    String userName,
+    String userEmail,
+    String groupId,
+    String groupName,
+    String roleId,
+    String roleName,
+    DateTime joinedAt,
+    bool has2fa,
+    bool isSuperuser,
+    bool isBlocked,
+  });
+}
+
+/// @nodoc
+class __$$MemberDetailImplCopyWithImpl<$Res>
+    extends _$MemberDetailCopyWithImpl<$Res, _$MemberDetailImpl>
+    implements _$$MemberDetailImplCopyWith<$Res> {
+  __$$MemberDetailImplCopyWithImpl(
+    _$MemberDetailImpl _value,
+    $Res Function(_$MemberDetailImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of MemberDetail
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? userId = null,
+    Object? userName = null,
+    Object? userEmail = null,
+    Object? groupId = null,
+    Object? groupName = null,
+    Object? roleId = null,
+    Object? roleName = null,
+    Object? joinedAt = null,
+    Object? has2fa = null,
+    Object? isSuperuser = null,
+    Object? isBlocked = null,
+  }) {
+    return _then(
+      _$MemberDetailImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        userId: null == userId
+            ? _value.userId
+            : userId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        userName: null == userName
+            ? _value.userName
+            : userName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        userEmail: null == userEmail
+            ? _value.userEmail
+            : userEmail // ignore: cast_nullable_to_non_nullable
+                  as String,
+        groupId: null == groupId
+            ? _value.groupId
+            : groupId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        groupName: null == groupName
+            ? _value.groupName
+            : groupName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        roleId: null == roleId
+            ? _value.roleId
+            : roleId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        roleName: null == roleName
+            ? _value.roleName
+            : roleName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        joinedAt: null == joinedAt
+            ? _value.joinedAt
+            : joinedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        has2fa: null == has2fa
+            ? _value.has2fa
+            : has2fa // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        isSuperuser: null == isSuperuser
+            ? _value.isSuperuser
+            : isSuperuser // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        isBlocked: null == isBlocked
+            ? _value.isBlocked
+            : isBlocked // ignore: cast_nullable_to_non_nullable
+                  as bool,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$MemberDetailImpl implements _MemberDetail {
+  const _$MemberDetailImpl({
+    required this.id,
+    required this.userId,
+    required this.userName,
+    required this.userEmail,
+    required this.groupId,
+    required this.groupName,
+    required this.roleId,
+    required this.roleName,
+    required this.joinedAt,
+    this.has2fa = false,
+    this.isSuperuser = false,
+    this.isBlocked = false,
+  });
+
+  factory _$MemberDetailImpl.fromJson(Map<String, dynamic> json) =>
+      _$$MemberDetailImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String userId;
+  @override
+  final String userName;
+  @override
+  final String userEmail;
+  @override
+  final String groupId;
+  @override
+  final String groupName;
+  @override
+  final String roleId;
+  @override
+  final String roleName;
+  @override
+  final DateTime joinedAt;
+  @override
+  @JsonKey()
+  final bool has2fa;
+  @override
+  @JsonKey()
+  final bool isSuperuser;
+  @override
+  @JsonKey()
+  final bool isBlocked;
+
+  @override
+  String toString() {
+    return 'MemberDetail(id: $id, userId: $userId, userName: $userName, userEmail: $userEmail, groupId: $groupId, groupName: $groupName, roleId: $roleId, roleName: $roleName, joinedAt: $joinedAt, has2fa: $has2fa, isSuperuser: $isSuperuser, isBlocked: $isBlocked)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$MemberDetailImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.userId, userId) || other.userId == userId) &&
+            (identical(other.userName, userName) ||
+                other.userName == userName) &&
+            (identical(other.userEmail, userEmail) ||
+                other.userEmail == userEmail) &&
+            (identical(other.groupId, groupId) || other.groupId == groupId) &&
+            (identical(other.groupName, groupName) ||
+                other.groupName == groupName) &&
+            (identical(other.roleId, roleId) || other.roleId == roleId) &&
+            (identical(other.roleName, roleName) ||
+                other.roleName == roleName) &&
+            (identical(other.joinedAt, joinedAt) ||
+                other.joinedAt == joinedAt) &&
+            (identical(other.has2fa, has2fa) || other.has2fa == has2fa) &&
+            (identical(other.isSuperuser, isSuperuser) ||
+                other.isSuperuser == isSuperuser) &&
+            (identical(other.isBlocked, isBlocked) ||
+                other.isBlocked == isBlocked));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    userId,
+    userName,
+    userEmail,
+    groupId,
+    groupName,
+    roleId,
+    roleName,
+    joinedAt,
+    has2fa,
+    isSuperuser,
+    isBlocked,
+  );
+
+  /// Create a copy of MemberDetail
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$MemberDetailImplCopyWith<_$MemberDetailImpl> get copyWith =>
+      __$$MemberDetailImplCopyWithImpl<_$MemberDetailImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$MemberDetailImplToJson(this);
+  }
+}
+
+abstract class _MemberDetail implements MemberDetail {
+  const factory _MemberDetail({
+    required final String id,
+    required final String userId,
+    required final String userName,
+    required final String userEmail,
+    required final String groupId,
+    required final String groupName,
+    required final String roleId,
+    required final String roleName,
+    required final DateTime joinedAt,
+    final bool has2fa,
+    final bool isSuperuser,
+    final bool isBlocked,
+  }) = _$MemberDetailImpl;
+
+  factory _MemberDetail.fromJson(Map<String, dynamic> json) =
+      _$MemberDetailImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get userId;
+  @override
+  String get userName;
+  @override
+  String get userEmail;
+  @override
+  String get groupId;
+  @override
+  String get groupName;
+  @override
+  String get roleId;
+  @override
+  String get roleName;
+  @override
+  DateTime get joinedAt;
+  @override
+  bool get has2fa;
+  @override
+  bool get isSuperuser;
+  @override
+  bool get isBlocked;
+
+  /// Create a copy of MemberDetail
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$MemberDetailImplCopyWith<_$MemberDetailImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}

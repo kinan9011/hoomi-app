@@ -125,6 +125,17 @@ class ItemsRepository {
         .toList(growable: false);
   }
 
+  Future<Uint8List> fetchItemQrCode(String id, {CancelToken? cancelToken}) async {
+    final response = await _guard(
+      () => _dio.get<List<int>>(
+        '/api/v1/items/$id/qrcode',
+        options: Options(responseType: ResponseType.bytes),
+        cancelToken: cancelToken,
+      ),
+    );
+    return Uint8List.fromList(response.data ?? const []);
+  }
+
   Future<List<MaintenanceEntrySummary>> fetchItemMaintenance(String id, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.get<List<dynamic>>('/api/v1/items/$id/maintenance', cancelToken: cancelToken),
@@ -242,6 +253,15 @@ class ItemsRepository {
         .toList(growable: false);
   }
 
+  Future<List<String>> fetchCustomFieldValues({CancelToken? cancelToken}) async {
+    final response = await _guard(
+      () => _dio.get<List<dynamic>>('/api/v1/items/fields/values', cancelToken: cancelToken),
+    );
+    return (response.data ?? const <dynamic>[])
+        .whereType<String>()
+        .toList(growable: false);
+  }
+
   Future<ItemSummary?> getItemByAssetId(String assetId, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
@@ -252,6 +272,18 @@ class ItemsRepository {
     );
     final page = ItemsPage.fromJson(response.data ?? const {});
     return page.items.isNotEmpty ? page.items.first : null;
+  }
+
+  /// Direct asset-ID lookup via `GET /api/v1/assets/{id}`.
+  /// Returns the paginated list of items that carry the given asset ID.
+  Future<ItemsPage> fetchItemsByAssetId(String assetId, {CancelToken? cancelToken}) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        '/api/v1/assets/$assetId',
+        cancelToken: cancelToken,
+      ),
+    );
+    return ItemsPage.fromJson(response.data ?? const {});
   }
 
   // Phase 11: Lending
@@ -385,6 +417,72 @@ class ItemsRepository {
         cancelToken: cancelToken,
       ),
     );
+  }
+
+  // Phase 116: Labelmaker, Barcode, QR code, Trash, Active Lending
+
+  Future<Uint8List> fetchAssetLabel(String assetId, {bool print = false, CancelToken? cancelToken}) async {
+    final response = await _guard(
+      () => _dio.get<List<int>>(
+        '/api/v1/labelmaker/assets/$assetId',
+        queryParameters: print ? {'print': true} : null,
+        options: Options(responseType: ResponseType.bytes),
+        cancelToken: cancelToken,
+      ),
+    );
+    return Uint8List.fromList(response.data ?? const []);
+  }
+
+  Future<List<BarcodeProduct>> searchFromBarcode(String data, {CancelToken? cancelToken}) async {
+    final response = await _guard(
+      () => _dio.get<List<dynamic>>(
+        '/api/v1/products/search-from-barcode',
+        queryParameters: {'data': data},
+        cancelToken: cancelToken,
+      ),
+    );
+    return (response.data ?? const <dynamic>[])
+        .whereType<Map<String, dynamic>>()
+        .map(BarcodeProduct.fromJson)
+        .toList(growable: false);
+  }
+
+  Future<Uint8List> fetchQrCode(String data, {CancelToken? cancelToken}) async {
+    final response = await _guard(
+      () => _dio.get<List<int>>(
+        '/api/v1/qrcode',
+        queryParameters: {'data': data},
+        options: Options(responseType: ResponseType.bytes),
+        cancelToken: cancelToken,
+      ),
+    );
+    return Uint8List.fromList(response.data ?? const []);
+  }
+
+  Future<TrashItemsResult> fetchTrashItems({CancelToken? cancelToken}) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>('/api/v1/trash/items', cancelToken: cancelToken),
+    );
+    return TrashItemsResult.fromJson(response.data ?? const {});
+  }
+
+  Future<void> permanentlyDeleteTrashItem(String id, {CancelToken? cancelToken}) async {
+    await _guard(
+      () => _dio.delete<void>('/api/v1/trash/items/$id/permanent', cancelToken: cancelToken),
+    );
+  }
+
+  Future<void> restoreTrashItem(String id, {CancelToken? cancelToken}) async {
+    await _guard(
+      () => _dio.post<void>('/api/v1/trash/items/$id/restore', cancelToken: cancelToken),
+    );
+  }
+
+  Future<ActiveLendingResponse> fetchActiveLendingCount({CancelToken? cancelToken}) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>('/api/v1/lending/active-count', cancelToken: cancelToken),
+    );
+    return ActiveLendingResponse.fromJson(response.data ?? const {});
   }
 
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {

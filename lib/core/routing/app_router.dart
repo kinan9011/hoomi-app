@@ -6,11 +6,13 @@ import '../analytics/analytics_service.dart';
 import '../env.dart';
 
 import '../../features/notifications/ui/notification_preferences_screen.dart';
+import '../../features/notifications/ui/notification_channel_settings_screen.dart';
 import '../../features/notifications/ui/notifications_screen.dart';
 import '../../features/settings/ui/api_keys_screen.dart';
 import '../../features/admin/ui/admin_ai_screen.dart';
 import '../../features/admin/ui/admin_auth_screen.dart';
 import '../../features/admin/ui/admin_instance_settings_screen.dart';
+import '../../features/admin/ui/admin_mcp_config_screen.dart';
 import '../../features/admin/ui/admin_support_links_screen.dart';
 import '../../features/admin/ui/admin_backup_screen.dart';
 import '../../features/admin/ui/admin_branding_screen.dart';
@@ -38,6 +40,7 @@ import '../../features/items/ui/item_detail_screen.dart';
 import '../../features/items/ui/item_form_screen.dart';
 import '../../features/items/ui/item_lending_screen.dart';
 import '../../features/items/ui/items_list_screen.dart';
+import '../../features/items/ui/trash_bin_screen.dart';
 import '../../features/locations/ui/floor_plan_screen.dart';
 import '../../features/locations/ui/location_detail_screen.dart';
 import '../../features/locations/ui/locations_screen.dart';
@@ -357,6 +360,11 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'notification-log',
                     builder: (context, state) => const NotificationLogScreen(),
+                  ),
+                  GoRoute(
+                    path: 'notification-channels',
+                    builder: (context, state) =>
+                        const NotificationChannelSettingsScreen(),
                   ),
                 ],
               ),
@@ -1241,6 +1249,10 @@ final goRouterProvider = Provider<GoRouter>((ref) {
             path: AppRoutes.adminInstanceSettings,
             builder: (context, state) => const AdminInstanceSettingsScreen(),
           ),
+          GoRoute(
+            path: AppRoutes.adminMcpConfig,
+            builder: (context, state) => const AdminMcpConfigScreen(),
+          ),
         ],
       ),
       // Public shared-item viewer — outside auth shell, no login required
@@ -1286,6 +1298,8 @@ abstract final class AppRoutes {
   static const settingsTrash = '/settings/trash';
   static const settingsImports = '/settings/imports';
   static const settingsNotificationLog = '/settings/notification-log';
+  static const settingsNotificationChannels =
+      '/settings/notification-channels';
   static const pantry = '/pantry';
   static const shopping = '/shopping';
   static const recipes = '/recipes';
@@ -1399,6 +1413,7 @@ abstract final class AppRoutes {
   static const adminModules = '/admin/modules';
   static const adminSupportLinks = '/admin/support-links';
   static const adminInstanceSettings = '/admin/settings';
+  static const adminMcpConfig = '/admin/mcp-config';
 
   static const onboarding = '/onboarding';
   static const tags = '/tags';
@@ -1599,6 +1614,7 @@ const _protectedPaths = <String>{
   AppRoutes.adminModules,
   AppRoutes.adminSupportLinks,
   AppRoutes.adminInstanceSettings,
+  AppRoutes.adminMcpConfig,
   AppRoutes.apiKeys,
   AppRoutes.more,
   AppRoutes.appearance,

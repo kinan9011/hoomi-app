@@ -5,6 +5,7 @@ import '../../../core/theme/hoomi_spacing.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/ui/auth_error_banner.dart';
 import '../data/security_controller.dart';
+import '../models/security_models.dart';
 import 'widgets/security_auth_links_section.dart';
 import 'widgets/security_danger_zone.dart';
 import 'widgets/security_totp_section.dart';
@@ -22,6 +23,7 @@ class _SecurityScreenState extends ConsumerState<SecurityScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(securityControllerProvider);
+    final notifier = ref.read(securityControllerProvider.notifier);
 
     return Scaffold(
       appBar: AppBar(
@@ -29,7 +31,7 @@ class _SecurityScreenState extends ConsumerState<SecurityScreen> {
       ),
       body: RefreshIndicator(
         onRefresh: () async {
-          await ref.read(securityControllerProvider.notifier).load();
+          await notifier.load();
         },
         child: SafeArea(
           child: SingleChildScrollView(
@@ -46,6 +48,10 @@ class _SecurityScreenState extends ConsumerState<SecurityScreen> {
                 const SizedBox(height: HoomiSpacing.lg),
                 const SecurityAuthLinksSection(),
                 const SizedBox(height: HoomiSpacing.lg),
+                _SessionsExpansionTile(notifier: notifier, state: state),
+                const SizedBox(height: HoomiSpacing.sm),
+                _SecurityEventsExpansionTile(notifier: notifier, state: state),
+                const SizedBox(height: HoomiSpacing.lg),
                 const SecurityDangerZone(),
                 const SizedBox(height: HoomiSpacing.xl),
               ],
@@ -54,5 +60,199 @@ class _SecurityScreenState extends ConsumerState<SecurityScreen> {
         ),
       ),
     );
+  }
+}
+
+// ── Active Sessions ────────────────────────────────────────────────────────────
+
+class _SessionsExpansionTile extends StatefulWidget {
+  const _SessionsExpansionTile({
+    required this.notifier,
+    required this.state,
+  });
+
+  final SecurityController notifier;
+  final SecurityState state;
+
+  @override
+  State<_SessionsExpansionTile> createState() => _SessionsExpansionTileState();
+}
+
+class _SessionsExpansionTileState extends State<_SessionsExpansionTile> {
+  bool _loaded = false;
+
+  void _onExpand(bool expanded) {
+    if (expanded && !_loaded) {
+      _loaded = true;
+      widget.notifier.loadSessions();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      margin: EdgeInsets.zero,
+      child: ExpansionTile(
+        leading: const Icon(Icons.devices_outlined),
+        title: const Text('Active Sessions'),
+        onExpansionChanged: _onExpand,
+        children: [
+          widget.state.sessions.when(
+            loading: () => const Padding(
+              padding: EdgeInsets.all(HoomiSpacing.md),
+              child: Center(child: CircularProgressIndicator()),
+            ),
+            error: (e, _) => Padding(
+              padding: const EdgeInsets.all(HoomiSpacing.md),
+              child: Text('Failed to load sessions', style: TextStyle(color: theme.colorScheme.error)),
+            ),
+            data: (sessions) {
+              if (sessions.isEmpty) {
+                return const Padding(
+                  padding: EdgeInsets.all(HoomiSpacing.md),
+                  child: Text('No active sessions found.'),
+                );
+              }
+              return Column(
+                children: sessions.map((s) => _SessionTile(session: s, notifier: widget.notifier)).toList(),
+              );
+            },
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SessionTile extends StatelessWidget {
+  const _SessionTile({required this.session, required this.notifier});
+
+  final UserSession session;
+  final SecurityController notifier;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final label = (session.deviceLabel?.isNotEmpty == true ? session.deviceLabel! : null) ?? (session.userAgent.isNotEmpty ? session.userAgent : 'Unknown device');
+    return ListTile(
+      leading: Icon(
+        session.isCurrent ? Icons.phone_android : Icons.devices_other,
+        color: session.isCurrent ? theme.colorScheme.primary : null,
+      ),
+      title: Text(
+        label.length > 40 ? '${label.substring(0, 40)}…' : label,
+        style: theme.textTheme.bodyMedium,
+      ),
+      subtitle: Text(
+        [
+          if (session.ipAddress.isNotEmpty) session.ipAddress,
+          if (session.isCurrent) 'This device',
+        ].join(' · '),
+        style: theme.textTheme.bodySmall,
+      ),
+      trailing: session.isCurrent
+          ? null
+          : TextButton(
+              onPressed: () => notifier.revokeSession(session.id),
+              style: TextButton.styleFrom(foregroundColor: theme.colorScheme.error),
+              child: const Text('Revoke'),
+            ),
+    );
+  }
+}
+
+// ── Security Events ───────────────────────────────────────────────────────────
+
+class _SecurityEventsExpansionTile extends StatefulWidget {
+  const _SecurityEventsExpansionTile({
+    required this.notifier,
+    required this.state,
+  });
+
+  final SecurityController notifier;
+  final SecurityState state;
+
+  @override
+  State<_SecurityEventsExpansionTile> createState() => _SecurityEventsExpansionTileState();
+}
+
+class _SecurityEventsExpansionTileState extends State<_SecurityEventsExpansionTile> {
+  bool _loaded = false;
+
+  void _onExpand(bool expanded) {
+    if (expanded && !_loaded) {
+      _loaded = true;
+      widget.notifier.loadSecurityEvents();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      margin: EdgeInsets.zero,
+      child: ExpansionTile(
+        leading: const Icon(Icons.history_outlined),
+        title: const Text('Recent Security Events'),
+        onExpansionChanged: _onExpand,
+        children: [
+          widget.state.securityEvents.when(
+            loading: () => const Padding(
+              padding: EdgeInsets.all(HoomiSpacing.md),
+              child: Center(child: CircularProgressIndicator()),
+            ),
+            error: (e, _) => Padding(
+              padding: const EdgeInsets.all(HoomiSpacing.md),
+              child: Text('Failed to load events', style: TextStyle(color: theme.colorScheme.error)),
+            ),
+            data: (events) {
+              if (events.isEmpty) {
+                return const Padding(
+                  padding: EdgeInsets.all(HoomiSpacing.md),
+                  child: Text('No recent security events.'),
+                );
+              }
+              return Column(
+                children: events.take(5).map((e) => _EventTile(event: e)).toList(),
+              );
+            },
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _EventTile extends StatelessWidget {
+  const _EventTile({required this.event});
+
+  final SecurityEvent event;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return ListTile(
+      leading: const Icon(Icons.security_outlined),
+      title: Text(
+        event.eventType.replaceAll('_', ' '),
+        style: theme.textTheme.bodyMedium,
+      ),
+      subtitle: Text(
+        [
+          if (event.ipAddress.isNotEmpty) event.ipAddress,
+          _formatDate(event.createdAt),
+        ].join(' · '),
+        style: theme.textTheme.bodySmall,
+      ),
+    );
+  }
+
+  String _formatDate(DateTime dt) {
+    final now = DateTime.now();
+    final diff = now.difference(dt);
+    if (diff.inDays > 0) return '${diff.inDays}d ago';
+    if (diff.inHours > 0) return '${diff.inHours}h ago';
+    return '${diff.inMinutes}m ago';
   }
 }

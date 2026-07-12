@@ -2,8 +2,10 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_error_mapper.dart';
+import '../../../core/api/auth_api_paths.dart';
 import '../../../core/api/dio_provider.dart';
 import '../../../core/logging/logs.dart';
+import '../../admin/models/admin_models.dart' as admin;
 import '../models/auth_models.dart';
 
 final Provider<AuthRepository> authRepositoryProvider = Provider<AuthRepository>((ref) {
@@ -36,7 +38,7 @@ class AuthRepository {
   }) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
-        '/api/v1/users/login',
+        AuthApiPaths.login,
         data: LoginRequest(
           email: email,
           password: password,
@@ -51,14 +53,14 @@ class AuthRepository {
 
   Future<void> register(RegisterRequest request, {CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.post<void>('/api/v1/users/register', data: request.toJson(), cancelToken: cancelToken),
+      () => _dio.post<void>(AuthApiPaths.register, data: request.toJson(), cancelToken: cancelToken),
     );
   }
 
   Future<AuthUser> currentUser({CancelToken? cancelToken}) async {
     printLog('[AuthRepository] currentUser baseUrl: ${_dio.options.baseUrl}');
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>('/api/v1/users/self', cancelToken: cancelToken),
+      () => _dio.get<Map<String, dynamic>>(AuthApiPaths.self, cancelToken: cancelToken),
     );
 
     return WrappedAuthUser.fromJson(response.data ?? const {}).item;
@@ -72,7 +74,7 @@ class AuthRepository {
   }) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
-        '/api/v1/users/self/2fa/verify',
+        AuthApiPaths.twoFaVerify,
         data: TwoFactorVerifyRequest(method: method, code: code).toJson(),
         options: Options(headers: {'Authorization': pendingToken}),
         cancelToken: cancelToken,
@@ -84,13 +86,13 @@ class AuthRepository {
 
   Future<TokenResponse> refreshToken({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.post<Map<String, dynamic>>('/api/v1/users/self/api-token/refresh', cancelToken: cancelToken),
+      () => _dio.post<Map<String, dynamic>>(AuthApiPaths.refresh, cancelToken: cancelToken),
     );
     return TokenResponse.fromJson(response.data ?? const {});
   }
 
   Future<void> logout({CancelToken? cancelToken}) async {
-    await _guard(() => _dio.post<void>('/api/v1/users/logout', cancelToken: cancelToken));
+    await _guard(() => _dio.post<void>(AuthApiPaths.logout, cancelToken: cancelToken));
   }
 
   Future<List<OidcProvider>> fetchOidcProviders() async {
@@ -159,6 +161,31 @@ class AuthRepository {
       printLog('[AuthRepository] fetchUnblockRequest failed: $e');
       return null;
     }
+  }
+
+  /// GET /api/v1/tiers — public (no auth), returns available subscription tiers.
+  /// Used by PaywallScreen before the user is authenticated.
+  Future<List<PublicTier>> fetchPublicTiers({CancelToken? cancelToken}) async {
+    final response = await _guard(
+      () => _dio.get<dynamic>(AuthApiPaths.publicTiers, cancelToken: cancelToken),
+    );
+    final data = response.data;
+    final List<dynamic> items = data is List
+        ? data
+        : ((data as Map<String, dynamic>)['items'] as List?) ?? [];
+    return items
+        .cast<Map<String, dynamic>>()
+        .map(PublicTier.fromJson)
+        .toList();
+  }
+
+  /// GET /api/v1/landing-page — public (no auth), returns landing page content.
+  /// Used by pre-auth landing screen to display server-configured content.
+  Future<admin.LandingPageContent> fetchLandingPage({CancelToken? cancelToken}) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(AuthApiPaths.landingPage, cancelToken: cancelToken),
+    );
+    return admin.LandingPageContent.fromJson(response.data ?? const {});
   }
 
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {

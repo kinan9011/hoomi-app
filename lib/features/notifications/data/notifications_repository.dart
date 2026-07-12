@@ -1,8 +1,11 @@
+import 'dart:typed_data';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_error_mapper.dart';
 import '../../../core/api/dio_provider.dart';
+import '../../../core/api/notifications_api_paths.dart';
 import '../../../core/logging/logs.dart';
 import '../models/notification_models.dart';
 
@@ -24,7 +27,7 @@ class NotificationsRepository {
   }) async {
     final response = await _guard(
       () => _dio.get<dynamic>(
-        '/api/v1/notifications',
+        NotificationsApiPaths.notifications,
         queryParameters: {'page': page, 'pageSize': pageSize},
         cancelToken: cancelToken,
       ),
@@ -49,7 +52,10 @@ class NotificationsRepository {
   /// Fetches the count of unread notifications.
   Future<int> fetchUnreadCount({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>('/api/v1/notifications/unread-count', cancelToken: cancelToken),
+      () => _dio.get<Map<String, dynamic>>(
+        NotificationsApiPaths.unreadCount,
+        cancelToken: cancelToken,
+      ),
     );
     return (response.data?['count'] as int?) ?? 0;
   }
@@ -57,14 +63,21 @@ class NotificationsRepository {
   /// Deletes a single notification by [id].
   Future<void> deleteNotification(String id, {CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.delete<void>('/api/v1/notifications/$id', cancelToken: cancelToken),
+      () => _dio.delete<void>(
+        NotificationsApiPaths.notification(id),
+        cancelToken: cancelToken,
+      ),
     );
   }
 
   /// Marks all notifications as read.
   Future<void> markAllRead({CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.post<void>('/api/v1/notifications/mark-all-read', data: {}, cancelToken: cancelToken),
+      () => _dio.post<void>(
+        NotificationsApiPaths.markAllRead,
+        data: {},
+        cancelToken: cancelToken,
+      ),
     );
   }
 
@@ -72,7 +85,7 @@ class NotificationsRepository {
   /// GET /api/v1/notifications/preferences → JSON array of NotificationPreference.
   Future<List<NotificationPreference>> fetchPreferencesList({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<dynamic>('/api/v1/notifications/preferences', cancelToken: cancelToken),
+      () => _dio.get<dynamic>(NotificationsApiPaths.preferences, cancelToken: cancelToken),
     );
     final data = response.data;
     final items = data is List
@@ -88,7 +101,7 @@ class NotificationsRepository {
   Future<void> updatePreferencesList(List<NotificationPreference> prefs, {CancelToken? cancelToken}) async {
     await _guard(
       () => _dio.put<void>(
-        '/api/v1/notifications/preferences',
+        NotificationsApiPaths.preferences,
         data: {
           'preferences': prefs
               .map((p) => {
@@ -108,7 +121,7 @@ class NotificationsRepository {
   /// GET /api/v1/notifications/triggers → JSON array of NotificationTrigger.
   Future<List<NotificationTrigger>> fetchTriggers({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<dynamic>('/api/v1/notifications/triggers', cancelToken: cancelToken),
+      () => _dio.get<dynamic>(NotificationsApiPaths.triggers, cancelToken: cancelToken),
     );
     final data = response.data;
     final items = data is List
@@ -124,7 +137,7 @@ class NotificationsRepository {
   Future<void> updateTriggers(List<NotificationTrigger> triggers, {CancelToken? cancelToken}) async {
     await _guard(
       () => _dio.put<void>(
-        '/api/v1/notifications/triggers',
+        NotificationsApiPaths.triggers,
         data: {
           'triggers': triggers
               .map((t) => {
@@ -137,6 +150,54 @@ class NotificationsRepository {
         cancelToken: cancelToken,
       ),
     );
+  }
+
+  /// GET /api/v1/notifications/log/export → text/csv bytes.
+  Future<Uint8List> exportLog({String? topic, String? status, int? limit}) async {
+    final response = await _guard(
+      () => _dio.get<List<int>>(
+        NotificationsApiPaths.logExport,
+        queryParameters: {
+          if (topic != null) 'topic': topic,
+          if (status != null) 'status': status,
+          if (limit != null) 'limit': limit,
+        },
+        options: Options(responseType: ResponseType.bytes),
+      ),
+    );
+    return Uint8List.fromList(response.data!);
+  }
+
+  /// POST /api/v1/notifications/log/retry → returns the number of
+  /// notifications the server re-queued for delivery.
+  Future<int> retryFailedNotifications() async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(NotificationsApiPaths.logRetry),
+    );
+    return (response.data?['retried'] as int?) ?? 0;
+  }
+
+  /// GET /api/v1/users/self/notification-channels.
+  Future<NotificationChannelSettings> fetchChannelSettings() async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        NotificationsApiPaths.notificationChannels,
+      ),
+    );
+    return NotificationChannelSettings.fromJson(response.data!);
+  }
+
+  /// PUT /api/v1/users/self/notification-channels.
+  Future<NotificationChannelSettings> updateChannelSettings(
+    NotificationChannelSettings settings,
+  ) async {
+    final response = await _guard(
+      () => _dio.put<Map<String, dynamic>>(
+        NotificationsApiPaths.notificationChannels,
+        data: settings.toJson(),
+      ),
+    );
+    return NotificationChannelSettings.fromJson(response.data!);
   }
 
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {
