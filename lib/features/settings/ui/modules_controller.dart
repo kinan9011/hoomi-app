@@ -1,13 +1,27 @@
 import 'dart:async';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../preferences/data/preferences_controller.dart';
 import '../../preferences/models/user_preferences.dart';
+
+final modulesControllerProvider = Provider.autoDispose<ModulesController>((
+  ref,
+) {
+  final controller = ModulesController(
+    read: () => ref.read(preferencesControllerProvider),
+    patch: ref.read(preferencesControllerProvider.notifier).patch,
+  );
+  ref.onDispose(controller.dispose);
+  return controller;
+});
 
 class ModulesController {
   ModulesController({
     required UserPreferences Function() read,
     required Future<void> Function(UserPreferences) patch,
-  })  : _read = read,
-        _patch = patch;
+  }) : _read = read,
+       _patch = patch;
 
   final UserPreferences Function() _read;
   final Future<void> Function(UserPreferences) _patch;

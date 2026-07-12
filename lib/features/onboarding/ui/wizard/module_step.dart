@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../_shared/module_card.dart';
 import '../../../_shared/module_definitions.dart';
 import '../../data/onboarding_flow_controller.dart';
 import 'wizard_scaffold.dart';
@@ -22,8 +23,7 @@ class ModuleStep extends ConsumerWidget {
     final width = MediaQuery.of(context).size.width;
 
     final optional = HoomiModule.values.where((m) => !m.isCore).toList();
-    final optionalPicked =
-        optional.where((m) => picked.contains(m.id)).length;
+    final optionalPicked = optional.where((m) => picked.contains(m.id)).length;
 
     return WizardScaffold(
       key: const ValueKey('wizard.modules'),
@@ -61,10 +61,7 @@ class ModuleStep extends ConsumerWidget {
               Padding(
                 padding: const EdgeInsets.only(right: HoomiSpacing.sm),
                 child: Text(
-                  l.onboardingStepModulesCount(
-                    optionalPicked,
-                    optional.length,
-                  ),
+                  l.onboardingStepModulesCount(optionalPicked, optional.length),
                   style: TextStyle(color: colors.inkMuted, fontSize: 12),
                 ),
               ),
@@ -76,8 +73,8 @@ class ModuleStep extends ConsumerWidget {
               final cols = width > 1200
                   ? 6
                   : width > 800
-                      ? 5
-                      : 3;
+                  ? 5
+                  : 3;
               return GridView.builder(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
@@ -91,11 +88,11 @@ class ModuleStep extends ConsumerWidget {
                 itemBuilder: (context, i) {
                   final m = HoomiModule.values[i];
                   final on = picked.contains(m.id);
-                  return _ModuleCard(
+                  return ModuleCard(
                     key: ValueKey('wizard.module.${m.id}'),
                     module: m,
                     enabled: on,
-                    colors: colors,
+                    locked: m.isCore,
                     onToggle: () {
                       final next = {...picked};
                       if (on) {
@@ -117,90 +114,6 @@ class ModuleStep extends ConsumerWidget {
       showBack: flow.stepIndex > 0,
       backCta: l.onboardingCommonBack,
       onBack: flowCtl.back,
-    );
-  }
-}
-
-class _ModuleCard extends StatelessWidget {
-  const _ModuleCard({
-    super.key,
-    required this.module,
-    required this.enabled,
-    required this.colors,
-    required this.onToggle,
-  });
-
-  final HoomiModule module;
-  final bool enabled;
-  final HoomiColors colors;
-  final VoidCallback onToggle;
-
-  @override
-  Widget build(BuildContext context) {
-    return Tooltip(
-      message: module.isCore
-          ? AppLocalizations.of(context)!.onboardingStepModulesCoreLocked
-          : '',
-      child: InkWell(
-        onTap: module.isCore ? null : onToggle,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-        child: Container(
-          padding: const EdgeInsets.all(HoomiSpacing.sm),
-          decoration: BoxDecoration(
-            color: colors.surface,
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-            border: Border.all(
-              color: enabled ? colors.accent : colors.hairline,
-              width: enabled ? 1.5 : 1,
-            ),
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(
-                module.icon,
-                color: enabled ? colors.accent : colors.inkMuted,
-                size: 28,
-              ),
-              const SizedBox(height: HoomiSpacing.xs),
-              Text(
-                module.id,
-                style: TextStyle(
-                  color: colors.ink,
-                  fontSize: 12,
-                  fontWeight: enabled ? FontWeight.w600 : FontWeight.w400,
-                ),
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-              if (module.isCore) ...[
-                const SizedBox(height: HoomiSpacing.xs),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: HoomiSpacing.xs,
-                    vertical: 2,
-                  ),
-                  decoration: BoxDecoration(
-                    color: colors.accentSoft,
-                    borderRadius:
-                        BorderRadius.circular(HoomiSpacing.radiusXs),
-                  ),
-                  child: Text(
-                    AppLocalizations.of(context)!
-                        .onboardingStepModulesCoreLocked,
-                    style: TextStyle(
-                      color: colors.accent,
-                      fontSize: 10,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-              ],
-            ],
-          ),
-        ),
-      ),
     );
   }
 }
