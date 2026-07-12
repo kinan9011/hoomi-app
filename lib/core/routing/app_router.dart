@@ -107,14 +107,6 @@ import '../../features/expenses/ui/expenses_explorer_results_screen.dart';
 import '../../features/expenses/ui/expenses_format_preferences_screen.dart';
 import '../../features/expenses/ui/expenses_mcp_info_screen.dart';
 import '../../features/expenses/ui/expenses_transactions_map_view.dart';
-import '../../features/utilities/ui/utilities_dashboard_screen.dart';
-import '../../features/utilities/ui/utilities_contract_form_screen.dart';
-import '../../features/utilities/ui/utilities_contract_list_screen.dart';
-import '../../features/utilities/ui/utilities_meter_form_screen.dart';
-import '../../features/utilities/ui/utilities_meter_detail_screen.dart';
-import '../../features/utilities/ui/utilities_device_list_screen.dart';
-import '../../features/utilities/ui/utilities_reading_history_screen.dart';
-import '../../features/utilities/ui/utilities_stats_screen.dart';
 import '../../features/subscription_tracker/ui/subscription_tracker_list_screen.dart';
 import '../../features/tags/ui/tag_detail_screen.dart';
 import '../../features/tags/ui/tags_list_screen.dart';
@@ -660,8 +652,12 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   ),
                 ],
               ),
+              // Utilities subtree — wired from `manifest.yaml` via the
+              // `screenFactories` registry (Task 7).
               GoRoute(
-                path: AppRoutes.utilities,
+                path: routeManifest
+                    .firstWhere((r) => r.id == 'utilitiesRoot')
+                    .path,
                 redirect: (context, state) {
                   final tier = ref
                       .read(subscriptionStatusNotifierProvider)
@@ -673,62 +669,50 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   }
                   return null;
                 },
-                builder: (context, state) => const UtilitiesDashboardScreen(),
+                builder: (c, s) => screenFactories['utilitiesRoot']!(c, s),
                 routes: [
                   GoRoute(
                     path: 'meters/create',
-                    builder: (c, s) => const UtilitiesMeterFormScreen(),
+                    builder: (c, s) => screenFactories['metersCreate']!(c, s),
                   ),
                   GoRoute(
                     path: 'meters/:id',
-                    builder: (c, s) => UtilitiesMeterDetailScreen(
-                      meterId: s.pathParameters['id']!,
-                    ),
+                    builder: (c, s) => screenFactories['meterDetail']!(c, s),
                     routes: [
                       GoRoute(
                         path: 'edit',
-                        builder: (c, s) => UtilitiesMeterFormScreen(
-                          meterId: s.pathParameters['id']!,
-                        ),
+                        builder: (c, s) => screenFactories['meterEdit']!(c, s),
                       ),
                       GoRoute(
                         path: 'contracts',
-                        builder: (c, s) => UtilitiesContractListScreen(
-                          meterId: s.pathParameters['id']!,
-                        ),
+                        builder: (c, s) =>
+                            screenFactories['meterContracts']!(c, s),
                         routes: [
                           GoRoute(
                             path: 'create',
-                            builder: (c, s) => UtilitiesContractFormScreen(
-                              meterId: s.pathParameters['id']!,
-                            ),
+                            builder: (c, s) =>
+                                screenFactories['meterContractCreate']!(c, s),
                           ),
                           GoRoute(
                             path: ':cid/edit',
-                            builder: (c, s) => UtilitiesContractFormScreen(
-                              meterId: s.pathParameters['id']!,
-                              contractId: s.pathParameters['cid']!,
-                            ),
+                            builder: (c, s) =>
+                                screenFactories['meterContractEdit']!(c, s),
                           ),
                         ],
                       ),
                       GoRoute(
                         path: 'readings',
-                        builder: (c, s) => UtilitiesReadingHistoryScreen(
-                          meterId: s.pathParameters['id']!,
-                        ),
+                        builder: (c, s) =>
+                            screenFactories['meterReadings']!(c, s),
                       ),
                       GoRoute(
                         path: 'devices',
-                        builder: (c, s) => UtilitiesDeviceListScreen(
-                          meterId: s.pathParameters['id']!,
-                        ),
+                        builder: (c, s) =>
+                            screenFactories['meterDevices']!(c, s),
                       ),
                       GoRoute(
                         path: 'stats',
-                        builder: (c, s) => UtilitiesStatsScreen(
-                          meterId: s.pathParameters['id']!,
-                        ),
+                        builder: (c, s) => screenFactories['meterStats']!(c, s),
                       ),
                     ],
                   ),

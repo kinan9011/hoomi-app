@@ -105,6 +105,26 @@ class Routes {
   static String printingSpoolDetail_({required String id}) => '/3d-printing/$id';
   static const printingSpoolWeightHistory = RouteRef('/3d-printing/:id/weight-history', <String>['id']);
   static String printingSpoolWeightHistory_({required String id}) => '/3d-printing/$id/weight-history';
+  static const utilitiesRoot = RouteRef('/utilities', []);
+  static String utilitiesRoot_() => '/utilities';
+  static const metersCreate = RouteRef('/utilities/meters/create', []);
+  static String metersCreate_() => '/utilities/meters/create';
+  static const meterDetail = RouteRef('/utilities/meters/:id', <String>['id']);
+  static String meterDetail_({required String id}) => '/utilities/meters/$id';
+  static const meterEdit = RouteRef('/utilities/meters/:id/edit', <String>['id']);
+  static String meterEdit_({required String id}) => '/utilities/meters/$id/edit';
+  static const meterContracts = RouteRef('/utilities/meters/:id/contracts', <String>['id']);
+  static String meterContracts_({required String id}) => '/utilities/meters/$id/contracts';
+  static const meterContractCreate = RouteRef('/utilities/meters/:id/contracts/create', <String>['id']);
+  static String meterContractCreate_({required String id}) => '/utilities/meters/$id/contracts/create';
+  static const meterContractEdit = RouteRef('/utilities/meters/:id/contracts/:cid/edit', <String>['id', 'cid']);
+  static String meterContractEdit_({required String id, required String cid}) => '/utilities/meters/$id/contracts/$cid/edit';
+  static const meterReadings = RouteRef('/utilities/meters/:id/readings', <String>['id']);
+  static String meterReadings_({required String id}) => '/utilities/meters/$id/readings';
+  static const meterDevices = RouteRef('/utilities/meters/:id/devices', <String>['id']);
+  static String meterDevices_({required String id}) => '/utilities/meters/$id/devices';
+  static const meterStats = RouteRef('/utilities/meters/:id/stats', <String>['id']);
+  static String meterStats_({required String id}) => '/utilities/meters/$id/stats';
 }
 typedef ScreenFactory = Widget Function(BuildContext, GoRouterState);
 class RouteSpec {
@@ -167,4 +187,14 @@ final routeManifest = <RouteSpec>[
   RouteSpec(id: 'printingLocations', path: '/3d-printing/locations', module: 'threeDPrinting', screenFactory: (c, s) => screenFactories['printingLocations']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'printingRoot', params: [], redirectTo: null),
   RouteSpec(id: 'printingSpoolDetail', path: '/3d-printing/:id', module: 'threeDPrinting', screenFactory: (c, s) => screenFactories['printingSpoolDetail']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'printingRoot', params: <String>['id'], redirectTo: null),
   RouteSpec(id: 'printingSpoolWeightHistory', path: '/3d-printing/:id/weight-history', module: 'threeDPrinting', screenFactory: (c, s) => screenFactories['printingSpoolWeightHistory']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'printingSpoolDetail', params: <String>['id'], redirectTo: null),
+  RouteSpec(id: 'utilitiesRoot', path: '/utilities', module: 'utilities', screenFactory: (c, s) => screenFactories['utilitiesRoot']!(c, s), fullscreen: false, showInDrawer: true, primary: true, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'metersCreate', path: '/utilities/meters/create', module: 'utilities', screenFactory: (c, s) => screenFactories['metersCreate']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'utilitiesRoot', params: [], redirectTo: null),
+  RouteSpec(id: 'meterDetail', path: '/utilities/meters/:id', module: 'utilities', screenFactory: (c, s) => screenFactories['meterDetail']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'utilitiesRoot', params: <String>['id'], redirectTo: null),
+  RouteSpec(id: 'meterEdit', path: '/utilities/meters/:id/edit', module: 'utilities', screenFactory: (c, s) => screenFactories['meterEdit']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'meterDetail', params: <String>['id'], redirectTo: null),
+  RouteSpec(id: 'meterContracts', path: '/utilities/meters/:id/contracts', module: 'utilities', screenFactory: (c, s) => screenFactories['meterContracts']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'meterDetail', params: <String>['id'], redirectTo: null),
+  RouteSpec(id: 'meterContractCreate', path: '/utilities/meters/:id/contracts/create', module: 'utilities', screenFactory: (c, s) => screenFactories['meterContractCreate']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'meterContracts', params: <String>['id'], redirectTo: null),
+  RouteSpec(id: 'meterContractEdit', path: '/utilities/meters/:id/contracts/:cid/edit', module: 'utilities', screenFactory: (c, s) => screenFactories['meterContractEdit']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'meterContracts', params: <String>['id', 'cid'], redirectTo: null),
+  RouteSpec(id: 'meterReadings', path: '/utilities/meters/:id/readings', module: 'utilities', screenFactory: (c, s) => screenFactories['meterReadings']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'meterDetail', params: <String>['id'], redirectTo: null),
+  RouteSpec(id: 'meterDevices', path: '/utilities/meters/:id/devices', module: 'utilities', screenFactory: (c, s) => screenFactories['meterDevices']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'meterDetail', params: <String>['id'], redirectTo: null),
+  RouteSpec(id: 'meterStats', path: '/utilities/meters/:id/stats', module: 'utilities', screenFactory: (c, s) => screenFactories['meterStats']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'meterDetail', params: <String>['id'], redirectTo: null),
 ];

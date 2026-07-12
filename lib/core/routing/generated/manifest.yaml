@@ -304,3 +304,72 @@ routes:
     screen: PrintingWeightHistoryScreen
     params: { id: uuid }
     show_in_drawer: false
+  - id: utilitiesRoot
+    path: /utilities
+    module: utilities
+    screen: UtilitiesDashboardScreen
+    primary: true
+    show_in_drawer: true
+    premium: true
+  - id: metersCreate
+    path: /utilities/meters/create
+    module: utilities
+    parent: utilitiesRoot
+    screen: UtilitiesMeterFormScreen
+    show_in_drawer: false
+  - id: meterDetail
+    path: /utilities/meters/:id
+    module: utilities
+    parent: utilitiesRoot
+    screen: UtilitiesMeterDetailScreen
+    params: { id: uuid }
+    show_in_drawer: false
+  - id: meterEdit
+    path: /utilities/meters/:id/edit
+    module: utilities
+    parent: meterDetail
+    screen: UtilitiesMeterFormScreen
+    params: { id: uuid }
+    show_in_drawer: false
+  - id: meterContracts
+    path: /utilities/meters/:id/contracts
+    module: utilities
+    parent: meterDetail
+    screen: UtilitiesContractListScreen
+    params: { id: uuid }
+    show_in_drawer: false
+  - id: meterContractCreate
+    path: /utilities/meters/:id/contracts/create
+    module: utilities
+    parent: meterContracts
+    screen: UtilitiesContractFormScreen
+    params: { id: uuid }
+    show_in_drawer: false
+  - id: meterContractEdit
+    path: /utilities/meters/:id/contracts/:cid/edit
+    module: utilities
+    parent: meterContracts
+    screen: UtilitiesContractFormScreen
+    params: { id: uuid, cid: uuid }
+    show_in_drawer: false
+  - id: meterReadings
+    path: /utilities/meters/:id/readings
+    module: utilities
+    parent: meterDetail
+    screen: UtilitiesReadingHistoryScreen
+    params: { id: uuid }
+    show_in_drawer: false
+  - id: meterDevices
+    path: /utilities/meters/:id/devices
+    module: utilities
+    parent: meterDetail
+    screen: UtilitiesDeviceListScreen
+    params: { id: uuid }
+    show_in_drawer: false
+  - id: meterStats
+    path: /utilities/meters/:id/stats
+    module: utilities
+    parent: meterDetail
+    screen: UtilitiesStatsScreen
+    params: { id: uuid }
+    show_in_drawer: false

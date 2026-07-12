@@ -38,6 +38,14 @@ import '../../features/supplies/ui/supplies_categories_screen.dart';
 import '../../features/supplies/ui/supplies_list_screen.dart';
 import '../../features/supplies/ui/supply_item_create_screen.dart';
 import '../../features/supplies/ui/supply_item_detail_screen.dart';
+import '../../features/utilities/ui/utilities_contract_form_screen.dart';
+import '../../features/utilities/ui/utilities_contract_list_screen.dart';
+import '../../features/utilities/ui/utilities_dashboard_screen.dart';
+import '../../features/utilities/ui/utilities_device_list_screen.dart';
+import '../../features/utilities/ui/utilities_meter_detail_screen.dart';
+import '../../features/utilities/ui/utilities_meter_form_screen.dart';
+import '../../features/utilities/ui/utilities_reading_history_screen.dart';
+import '../../features/utilities/ui/utilities_stats_screen.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/feature_placeholder_view.dart';
 import 'navigation_destinations.dart';
@@ -146,4 +154,24 @@ final Map<String, ScreenFactory> screenFactories = {
       PrintingSpoolDetailScreen(spoolId: s.pathParameters['id']!),
   'printingSpoolWeightHistory': (c, s) =>
       PrintingWeightHistoryScreen(spoolId: s.pathParameters['id']!),
+  'utilitiesRoot': (c, s) => const UtilitiesDashboardScreen(),
+  'metersCreate': (c, s) => const UtilitiesMeterFormScreen(),
+  'meterDetail': (c, s) =>
+      UtilitiesMeterDetailScreen(meterId: s.pathParameters['id']!),
+  'meterEdit': (c, s) =>
+      UtilitiesMeterFormScreen(meterId: s.pathParameters['id']!),
+  'meterContracts': (c, s) =>
+      UtilitiesContractListScreen(meterId: s.pathParameters['id']!),
+  'meterContractCreate': (c, s) =>
+      UtilitiesContractFormScreen(meterId: s.pathParameters['id']!),
+  'meterContractEdit': (c, s) => UtilitiesContractFormScreen(
+        meterId: s.pathParameters['id']!,
+        contractId: s.pathParameters['cid']!,
+      ),
+  'meterReadings': (c, s) =>
+      UtilitiesReadingHistoryScreen(meterId: s.pathParameters['id']!),
+  'meterDevices': (c, s) =>
+      UtilitiesDeviceListScreen(meterId: s.pathParameters['id']!),
+  'meterStats': (c, s) =>
+      UtilitiesStatsScreen(meterId: s.pathParameters['id']!),
 };
