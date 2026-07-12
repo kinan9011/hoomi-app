@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../features/_shared/providers.dart';
 import '../../features/auth/auth_controller.dart';
 import '../../features/onboarding/data/onboarding_notifier.dart';
+import '../../features/preferences/data/preferences_controller.dart';
 import 'generated/manifest.dart';
 
 /// Auth-aware redirect used by go_router's top-level `redirect:` callback.
@@ -216,6 +217,11 @@ bool _isProtectedPath(String path) {
 }
 
 String? _moduleRedirect(Ref ref, String path) {
+  // Wait for the first GET /preferences to complete before deciding — the
+  // controller starts with empty locale/currency (see `PreferencesController.loaded`),
+  // so reading `enabledModulesProvider` before load resolves would yield the
+  // empty defaults and bounce every protected route to /dashboard.
+  if (!ref.read(preferencesControllerProvider.notifier).loaded) return null;
   final enabled = ref.read(enabledModulesProvider);
   return moduleRedirectForPath(path, enabled);
 }

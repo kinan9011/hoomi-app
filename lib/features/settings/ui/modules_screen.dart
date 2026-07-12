@@ -5,7 +5,7 @@ import '../../../core/theme/hoomi_spacing.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../_shared/module_card.dart';
 import '../../_shared/module_definitions.dart';
-import '../../preferences/data/preferences_controller.dart';
+import '../../_shared/providers.dart';
 import 'modules_controller.dart';
 
 class ModulesScreen extends ConsumerWidget {
@@ -14,7 +14,7 @@ class ModulesScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final preferences = ref.watch(preferencesControllerProvider);
+    final enabledModules = ref.watch(enabledModulesProvider);
     final width = MediaQuery.sizeOf(context).width;
     final columns = width > 1200
         ? 6
@@ -53,7 +53,7 @@ class ModulesScreen extends ConsumerWidget {
                   module: module,
                   enabled:
                       module.isCore ||
-                      preferences.enabledModules.contains(module.id),
+                      enabledModules.contains(module.id),
                   locked: module.isCore,
                   onToggle: () =>
                       ref.read(modulesControllerProvider).toggle(module.id),
