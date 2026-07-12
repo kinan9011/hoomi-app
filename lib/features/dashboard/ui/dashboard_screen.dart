@@ -13,6 +13,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../auth/auth_controller.dart';
 import '../../settings/controllers/collection_controller.dart';
 import '../../../core/theme/appearance_notifier.dart';
+import '../../_shared/providers.dart';
 import '../data/dashboard_controller.dart';
 import 'no_collections_screen.dart';
 import 'widgets/dashboard_header.dart';
@@ -202,17 +203,22 @@ class DashboardScreen extends ConsumerWidget {
   }
 }
 
-class _UtilitiesDashboardWidgets extends StatelessWidget {
+class _UtilitiesDashboardWidgets extends ConsumerWidget {
   const _UtilitiesDashboardWidgets();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final enabled = ref.watch(enabledModulesProvider);
+    final visible = utilitiesDashboardWidgets
+        .where((w) => enabled.contains(w.module.id))
+        .toList(growable: false);
+    if (visible.isEmpty) return const SizedBox.shrink();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (var i = 0; i < utilitiesDashboardWidgets.length; i++) ...[
-          utilitiesDashboardWidgets[i].builder(),
-          if (i != utilitiesDashboardWidgets.length - 1)
+        for (var i = 0; i < visible.length; i++) ...[
+          visible[i].builder(),
+          if (i != visible.length - 1)
             const SizedBox(height: HoomiSpacing.md),
         ],
       ],
@@ -220,17 +226,22 @@ class _UtilitiesDashboardWidgets extends StatelessWidget {
   }
 }
 
-class _PantryDashboardWidgets extends StatelessWidget {
+class _PantryDashboardWidgets extends ConsumerWidget {
   const _PantryDashboardWidgets();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final enabled = ref.watch(enabledModulesProvider);
+    final visible = pantryDashboardWidgets
+        .where((w) => enabled.contains(w.module.id))
+        .toList(growable: false);
+    if (visible.isEmpty) return const SizedBox.shrink();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (var i = 0; i < pantryDashboardWidgets.length; i++) ...[
-          pantryDashboardWidgets[i].builder(),
-          if (i != pantryDashboardWidgets.length - 1)
+        for (var i = 0; i < visible.length; i++) ...[
+          visible[i].builder(),
+          if (i != visible.length - 1)
             const SizedBox(height: HoomiSpacing.md),
         ],
       ],

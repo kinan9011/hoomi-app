@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/_shared/providers.dart';
 import '../../features/auth/auth_controller.dart';
 import '../../features/onboarding/data/onboarding_notifier.dart';
 import 'generated/manifest.dart';
@@ -45,6 +46,11 @@ String? authRedirect(Ref ref, GoRouterState state) {
         currentLocation == Routes.loading_) {
       return redirectTarget ?? Routes.dashboard_;
     }
+
+    // Module gate: bounce to /dashboard if the user navigated to a route whose
+    // module isn't in their enabledModules set.
+    final moduleRedirect = _moduleRedirect(ref, currentLocation);
+    if (moduleRedirect != null) return moduleRedirect;
   }
 
   if (auth.status == AuthStatus.unauthenticated ||
@@ -206,4 +212,62 @@ bool _isProtectedPath(String path) {
       path.startsWith('${Routes.recipesRoot_}/') ||
       path.startsWith('${Routes.printingRoot_}/') ||
       path.startsWith('${Routes.subscriptionTrackerRoot_}/');
+}
+
+String? _moduleRedirect(Ref ref, String path) {
+  // ponytail: linear scan of routeManifest is fine — manifest has ~140 entries
+  // and is rarely mutated; upgrade to a Map<path, RouteSpec> if this becomes a
+  // hot path. Walk parents to resolve subroute paths like /pantry/food/:id.
+  RouteSpec? spec;
+  for (final r in routeManifest) {
+    if (r.path == path) {
+      spec = r;
+      break;
+    }
+  }
+  if (spec == null) {
+    final parents = <RouteSpec>[];
+    for (final r in routeManifest) {
+      if (r.path != '/' && path.startsWith('${r.path}/')) {
+        parents.add(r);
+      }
+    }
+    if (parents.isEmpty) return null;
+    parents.sort((a, b) => b.path.length.compareTo(a.path.length));
+    spec = parents.first;
+  }
+
+  final module = spec.module;
+  if (module == 'standalone' || module == 'footer') return null;
+
+  final enabled = ref.read(enabledModulesProvider);
+  if (_isModuleAllowed(module, enabled)) return null;
+  return Routes.dashboard_;
+}
+
+bool _isModuleAllowed(String manifestModule, Set<String> enabled) {
+  switch (manifestModule) {
+    case 'dashboard':
+    case 'items':
+    case 'locations':
+    case 'tags':
+    case 'settings':
+    case 'more':
+    case 'profile':
+    case 'appearance':
+    case 'billing':
+    case 'notifications':
+    case 'apiKeys':
+    case 'admin':
+      return true;
+    case 'threeDPrinting':
+      return enabled.contains('printing');
+    case 'pantry':
+      return enabled.contains('food') ||
+          enabled.contains('supplies') ||
+          enabled.contains('shopping') ||
+          enabled.contains('recipes');
+    default:
+      return enabled.contains(manifestModule);
+  }
 }

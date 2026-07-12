@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../features/_shared/providers.dart';
 import '../../features/auth/auth_controller.dart';
 import '../../features/payments/models/subscription_models.dart';
 import '../../features/payments/ui/widgets/subscription_guard.dart';
@@ -25,14 +26,56 @@ final RouteSpec _signOutDestination = RouteSpec(
 );
 
 /// Drawer entries — sourced from the manifest, filtering on [showInDrawer].
-List<RouteSpec> drawerEntries() =>
-    routeManifest.where((r) => r.showInDrawer).toList(growable: false);
+///
+/// When [enabled] is non-null, also drops entries whose module isn't enabled
+/// (treats the synthetic 'footer' module and any non-gateable module as
+/// always-visible).
+List<RouteSpec> drawerEntries({Set<String>? enabled}) {
+  final base = routeManifest.where((r) => r.showInDrawer);
+  if (enabled == null) return base.toList(growable: false);
+  return base
+      .where((r) => _isModuleEnabled(r.module, enabled))
+      .toList(growable: false);
+}
+
+/// True if a manifest module string is allowed through for the given enabled
+/// set. Modules that aren't tracked per-user (sign-out footer, core app
+/// sections, admin, standalone subroutes) are always allowed.
+bool _isModuleEnabled(String manifestModule, Set<String> enabled) {
+  switch (manifestModule) {
+    case 'footer':
+    case 'dashboard':
+    case 'items':
+    case 'locations':
+    case 'tags':
+    case 'settings':
+    case 'more':
+    case 'profile':
+    case 'appearance':
+    case 'billing':
+    case 'notifications':
+    case 'apiKeys':
+    case 'admin':
+    case 'standalone':
+      return true;
+    case 'threeDPrinting':
+      return enabled.contains('printing');
+    case 'pantry':
+      // Pantry spans food/supplies/shopping/recipes — show if any is enabled.
+      return enabled.contains('food') ||
+          enabled.contains('supplies') ||
+          enabled.contains('shopping') ||
+          enabled.contains('recipes');
+    default:
+      return enabled.contains(manifestModule);
+  }
+}
 
 /// Build a tree of drawer entries from the flat manifest. Roots are entries
 /// whose parent is null or whose parent isn't itself a drawer entry. Children
 /// are drawer entries nested under those roots via [RouteSpec.parent].
-List<_DrawerNode> _drawerTree(String? selectedRoute) {
-  final entries = drawerEntries();
+List<_DrawerNode> _drawerTree(String? selectedRoute, {Set<String>? enabled}) {
+  final entries = drawerEntries(enabled: enabled);
   final byId = {for (final e in entries) e.id: e};
   final children = <String, List<RouteSpec>>{};
   final roots = <RouteSpec>[];
@@ -92,6 +135,7 @@ class ModuleDrawer extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final isSuperuser =
         ref.watch(authControllerProvider).user?.isSuperuser ?? false;
+    final enabled = ref.watch(enabledModulesProvider);
 
     return Drawer(
       child: SafeArea(
@@ -100,6 +144,7 @@ class ModuleDrawer extends ConsumerWidget {
           selectedRoute: selectedRoute,
           onNavigate: onNavigate,
           isSuperuser: isSuperuser,
+          enabledModules: enabled,
           onSignOut: () {
             ref.read(authControllerProvider.notifier).logout();
           },
@@ -117,6 +162,7 @@ class ModuleNavigationTree extends StatelessWidget {
     this.onSignOut,
     this.showHeader = true,
     this.isSuperuser = false,
+    this.enabledModules,
   });
 
   final String? selectedRoute;
@@ -124,6 +170,7 @@ class ModuleNavigationTree extends StatelessWidget {
   final VoidCallback? onSignOut;
   final bool showHeader;
   final bool isSuperuser;
+  final Set<String>? enabledModules;
 
   @override
   Widget build(BuildContext context) {
@@ -134,7 +181,7 @@ class ModuleNavigationTree extends StatelessWidget {
       padding: const EdgeInsets.all(HoomiSpacing.md),
       children: [
         if (showHeader) _DrawerHeader(title: l10n.appTitle),
-        ..._drawerTree(selectedRoute).map(
+        ..._drawerTree(selectedRoute, enabled: enabledModules).map(
           (node) => node.isLeaf
               ? _DestinationTile(
                   spec: node.spec,

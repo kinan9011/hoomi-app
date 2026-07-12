@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/auth/auth_controller.dart';
+import '../../features/_shared/providers.dart';
 import '../../features/notifications/controllers/notifications_controller.dart';
 import '../../features/printing/data/printing_spool_event_listener.dart';
 import '../../features/search/ui/global_search_overlay.dart';
@@ -342,6 +343,7 @@ class _DesktopSidebar extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final isSuperuser =
         ref.watch(authControllerProvider).user?.isSuperuser ?? false;
+    final enabledModules = ref.watch(enabledModulesProvider);
 
     return Padding(
       padding: const EdgeInsets.all(HoomiSpacing.md),
@@ -389,6 +391,7 @@ class _DesktopSidebar extends ConsumerWidget {
               onSignOut: onSignOut,
               showHeader: false,
               isSuperuser: isSuperuser,
+              enabledModules: enabledModules,
             ),
           ),
         ],
