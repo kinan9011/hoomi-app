@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
+import 'package:hoomi_app/core/api/backups_api_paths.dart';
 import 'package:hoomi_app/features/admin/data/admin_repository.dart';
 import 'package:hoomi_app/features/admin/models/admin_models.dart';
 
@@ -203,7 +204,7 @@ void main() {
       () async {
         when(
           () => mockDio.post<Map<String, dynamic>>(
-            '/api/v1/admin/backups/export',
+            BackupsApiPaths.export,
             data: any(named: 'data'),
           ),
         ).thenAnswer(
@@ -225,7 +226,7 @@ void main() {
       () async {
         when(
           () => mockDio.get<Map<String, dynamic>>(
-            '/api/v1/admin/backups/jobs/job1',
+            BackupsApiPaths.job('job1'),
           ),
         ).thenAnswer(
           (_) async => Response(
@@ -245,7 +246,7 @@ void main() {
       () async {
         when(
           () => mockDio.post<void>(
-            '/api/v1/admin/backups/import',
+            BackupsApiPaths.import_,
             data: any(named: 'data'),
           ),
         ).thenAnswer(
@@ -267,7 +268,7 @@ void main() {
       'REPO28-05d: deleteBackup(id) completes',
       () async {
         when(
-          () => mockDio.delete<void>('/api/v1/admin/backups/b1'),
+          () => mockDio.delete<void>(BackupsApiPaths.file('b1')),
         ).thenAnswer(
           (_) async => Response(
             data: null,
@@ -285,7 +286,7 @@ void main() {
       'REPO28-06a: fetchSchedules() returns List<BackupSchedule>',
       () async {
         when(
-          () => mockDio.get<dynamic>('/api/v1/admin/backups/schedules'),
+          () => mockDio.get<dynamic>(BackupsApiPaths.schedules),
         ).thenAnswer(
           (_) async => Response(
             data: [
@@ -312,7 +313,7 @@ void main() {
         final input = BackupScheduleInput(label: 'Daily', cron: '0 2 * * *');
         when(
           () => mockDio.post<Map<String, dynamic>>(
-            '/api/v1/admin/backups/schedules',
+            BackupsApiPaths.schedules,
             data: any(named: 'data'),
           ),
         ).thenAnswer(
@@ -339,7 +340,7 @@ void main() {
         final input = BackupScheduleInput(label: 'Weekly', cron: '0 2 * * 0');
         when(
           () => mockDio.put<Map<String, dynamic>>(
-            '/api/v1/admin/backups/schedules/s1',
+            BackupsApiPaths.schedule('s1'),
             data: any(named: 'data'),
           ),
         ).thenAnswer(
@@ -364,7 +365,7 @@ void main() {
       'REPO28-06d: deleteSchedule(id) completes',
       () async {
         when(
-          () => mockDio.delete<void>('/api/v1/admin/backups/schedules/s1'),
+          () => mockDio.delete<void>(BackupsApiPaths.schedule('s1')),
         ).thenAnswer(
           (_) async => Response(
             data: null,
