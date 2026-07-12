@@ -445,3 +445,359 @@ routes:
     module: subscriptionTracker
     parent: subscriptionTrackerRoot
     redirect_to: "/subscription-tracker/expenses"
+
+  # Settings sub-routes (Task 9) — paths preserved from hand-written route tree.
+  - id: settingsChangePassword
+    path: /settings/change-password
+    module: settings
+    screen: ChangePasswordScreen
+    show_in_drawer: false
+  - id: settingsEditProfile
+    path: /settings/edit-profile
+    module: settings
+    screen: EditProfileScreen
+    show_in_drawer: false
+  - id: settingsAbout
+    path: /settings/about
+    module: settings
+    screen: AboutScreen
+    show_in_drawer: false
+  - id: settingsCollection
+    path: /settings/collection
+    module: settings
+    screen: CollectionScreen
+    show_in_drawer: false
+  - id: settingsMembers
+    path: /settings/members
+    module: settings
+    screen: MembersScreen
+    show_in_drawer: false
+  - id: settingsInvites
+    path: /settings/invites
+    module: settings
+    screen: InvitesScreen
+    show_in_drawer: false
+  - id: settingsRoles
+    path: /settings/roles
+    module: settings
+    screen: RolesScreen
+    show_in_drawer: false
+  - id: settingsNotifiers
+    path: /settings/notifiers
+    module: settings
+    screen: NotifiersScreen
+    show_in_drawer: false
+  - id: settingsShares
+    path: /settings/shares
+    module: settings
+    screen: SharesScreen
+    show_in_drawer: false
+  - id: settingsTools
+    path: /settings/tools
+    module: settings
+    screen: ToolsScreen
+    show_in_drawer: false
+  - id: settingsSubscription
+    path: /settings/subscription
+    module: settings
+    screen: SubscriptionScreen
+    show_in_drawer: false
+  - id: settingsTrash
+    path: /settings/trash
+    module: settings
+    screen: TrashScreen
+    show_in_drawer: false
+  - id: settingsImports
+    path: /settings/imports
+    module: settings
+    screen: ImportsScreen
+    show_in_drawer: false
+  - id: settingsNotificationLog
+    path: /settings/notification-log
+    module: settings
+    screen: NotificationLogScreen
+    show_in_drawer: false
+  - id: settingsNotificationChannels
+    path: /settings/notification-channels
+    module: settings
+    screen: NotificationChannelSettingsScreen
+    show_in_drawer: false
+
+  # Expenses — wallets, categories, transactions, budgets, tags, templates, etc.
+  - id: expensesWallets
+    path: /expenses/wallets
+    module: expenses
+    screen: ExpensesAccountListScreen
+    show_in_drawer: false
+  - id: expensesWalletCreate
+    path: /expenses/wallets/create
+    module: expenses
+    parent: expensesWallets
+    screen: ExpensesAccountFormScreen
+    show_in_drawer: false
+  - id: expensesWalletDetail
+    path: /expenses/wallets/:id
+    module: expenses
+    parent: expensesWallets
+    screen: ExpensesAccountDetailScreen
+    params: { id: uuid }
+    show_in_drawer: false
+  - id: expensesWalletEdit
+    path: /expenses/wallets/:id/edit
+    module: expenses
+    parent: expensesWalletDetail
+    screen: ExpensesAccountFormScreen
+    params: { id: uuid }
+    show_in_drawer: false
+  - id: expensesWalletTransactions
+    path: /expenses/wallets/:id/transactions
+    module: expenses
+    parent: expensesWalletDetail
+    screen: ExpensesTransactionListScreen
+    params: { id: uuid }
+    show_in_drawer: false
+
+  - id: expensesCategories
+    path: /expenses/categories
+    module: expenses
+    screen: ExpensesCategoryListScreen
+    show_in_drawer: false
+  - id: expensesCategoryCreate
+    path: /expenses/categories/create
+    module: expenses
+    parent: expensesCategories
+    screen: ExpensesCategoryFormScreen
+    show_in_drawer: false
+  - id: expensesCategoryEdit
+    path: /expenses/categories/:id/edit
+    module: expenses
+    parent: expensesCategories
+    screen: ExpensesCategoryFormScreen
+    params: { id: uuid }
+    show_in_drawer: false
+
+  - id: expensesTransactionsList
+    path: /expenses/transactions
+    module: expenses
+    screen: ExpensesTransactionsPlaceholder
+    show_in_drawer: false
+    premium: true
+  - id: expensesTransactionCreate
+    path: /expenses/transactions/create
+    module: expenses
+    parent: expensesTransactionsList
+    screen: ExpensesTransactionFormScreen
+    show_in_drawer: false
+  - id: expensesTransactionDetail
+    path: /expenses/transactions/:txId
+    module: expenses
+    parent: expensesTransactionsList
+    screen: ExpensesTransactionDetailScreen
+    params: { txId: uuid }
+    show_in_drawer: false
+  - id: expensesTransactionEdit
+    path: /expenses/transactions/:txId/edit
+    module: expenses
+    parent: expensesTransactionDetail
+    screen: ExpensesTransactionFormScreen
+    params: { txId: uuid }
+    show_in_drawer: false
+
+  - id: expensesBudgets
+    path: /expenses/budgets
+    module: expenses
+    screen: ExpensesBudgetListScreen
+    show_in_drawer: false
+  - id: expensesBudgetCreate
+    path: /expenses/budgets/create
+    module: expenses
+    parent: expensesBudgets
+    screen: ExpensesBudgetFormScreen
+    show_in_drawer: false
+  - id: expensesBudgetCategoriesReorder
+    path: /expenses/budgets/categories/reorder
+    module: expenses
+    parent: expensesBudgets
+    screen: ExpensesCategoryReorderScreen
+    show_in_drawer: false
+  - id: expensesBudgetDetail
+    path: /expenses/budgets/:budgetId
+    module: expenses
+    parent: expensesBudgets
+    screen: ExpensesBudgetDetailScreen
+    params: { budgetId: uuid }
+    show_in_drawer: false
+  - id: expensesBudgetEdit
+    path: /expenses/budgets/:budgetId/edit
+    module: expenses
+    parent: expensesBudgetDetail
+    screen: ExpensesBudgetFormScreen
+    params: { budgetId: uuid }
+    show_in_drawer: false
+
+  - id: expensesTags
+    path: /expenses/tags
+    module: expenses
+    screen: ExpensesTagsScreen
+    show_in_drawer: false
+  - id: expensesTagGroups
+    path: /expenses/tags/groups
+    module: expenses
+    parent: expensesTags
+    screen: ExpensesTagGroupsScreen
+    show_in_drawer: false
+  - id: expensesTagGroupDetail
+    path: /expenses/tags/groups/:groupId
+    module: expenses
+    parent: expensesTagGroups
+    screen: ExpensesTagsScreen
+    params: { groupId: uuid }
+    show_in_drawer: false
+
+  - id: expensesTemplates
+    path: /expenses/templates
+    module: expenses
+    screen: ExpensesTemplatesScreen
+    show_in_drawer: false
+  - id: expensesTemplateCreate
+    path: /expenses/templates/create
+    module: expenses
+    parent: expensesTemplates
+    screen: ExpensesTemplateFormScreen
+    show_in_drawer: false
+  - id: expensesTemplateEdit
+    path: /expenses/templates/:templateId/edit
+    module: expenses
+    parent: expensesTemplates
+    screen: ExpensesTemplateFormScreen
+    params: { templateId: uuid }
+    show_in_drawer: false
+
+  - id: expensesExchangeRates
+    path: /expenses/exchange-rates
+    module: expenses
+    screen: ExpensesExchangeRatesScreen
+    show_in_drawer: false
+  - id: expensesImport
+    path: /expenses/import
+    module: expenses
+    screen: ExpensesImportScreen
+    show_in_drawer: false
+  - id: expensesStatistics
+    path: /expenses/statistics
+    module: expenses
+    screen: ExpensesStatisticsScreen
+    show_in_drawer: false
+  - id: expensesFormat
+    path: /expenses/format
+    module: expenses
+    screen: ExpensesFormatPreferencesScreen
+    show_in_drawer: false
+  - id: expensesMcp
+    path: /expenses/mcp
+    module: expenses
+    screen: ExpensesMcpInfoScreen
+    show_in_drawer: false
+  - id: expensesMap
+    path: /expenses/map
+    module: expenses
+    screen: ExpensesMapScreen
+    show_in_drawer: false
+  - id: expensesExplorers
+    path: /expenses/explorers
+    module: expenses
+    screen: ExpensesExplorersScreen
+    show_in_drawer: false
+  - id: expensesExplorerCreate
+    path: /expenses/explorers/create
+    module: expenses
+    parent: expensesExplorers
+    screen: ExpensesExplorerFormScreen
+    show_in_drawer: false
+  - id: expensesExplorerEdit
+    path: /expenses/explorers/:explorerId/edit
+    module: expenses
+    parent: expensesExplorers
+    screen: ExpensesExplorerFormScreen
+    params: { explorerId: uuid }
+    show_in_drawer: false
+  - id: expensesExplorerResults
+    path: /expenses/explorers/:explorerId/results
+    module: expenses
+    parent: expensesExplorers
+    screen: ExpensesExplorerResultsScreen
+    params: { explorerId: uuid }
+    show_in_drawer: false
+
+  # Notifications + maintenance + templates + calendar + reports + api-keys +
+  # profile + appearance + billing — stand-alone routes (Task 9).
+  - id: notifications
+    path: /notifications
+    module: notifications
+    screen: NotificationsScreen
+    show_in_drawer: false
+  - id: notificationsPreferences
+    path: /notifications/preferences
+    module: notifications
+    parent: notifications
+    screen: NotificationPreferencesScreen
+    show_in_drawer: false
+  - id: maintenance
+    path: /maintenance
+    module: maintenance
+    screen: MaintenanceScreen
+    show_in_drawer: false
+  - id: templatesRoot
+    path: /templates
+    module: templates
+    screen: TemplatesScreen
+    show_in_drawer: false
+  - id: templateDetail
+    path: /templates/:id
+    module: templates
+    parent: templatesRoot
+    screen: TemplateDetailScreen
+    params: { id: uuid }
+    show_in_drawer: false
+  - id: calendar
+    path: /calendar
+    module: calendar
+    screen: CalendarScreen
+    show_in_drawer: false
+  - id: reports
+    path: /reports
+    module: reports
+    screen: ReportsScreen
+    show_in_drawer: false
+  - id: apiKeys
+    path: /api-keys
+    module: apiKeys
+    screen: ApiKeysScreen
+    show_in_drawer: false
+  - id: profileRoot
+    path: /profile
+    module: profile
+    screen: ProfileScreen
+    show_in_drawer: false
+  - id: profileSecurity
+    path: /profile/security
+    module: profile
+    parent: profileRoot
+    screen: SecurityScreen
+    show_in_drawer: false
+  - id: appearance
+    path: /appearance
+    module: appearance
+    screen: AppearanceScreen
+    show_in_drawer: false
+  - id: billingRoot
+    path: /billing
+    module: billing
+    screen: PaywallScreen
+    show_in_drawer: false
+  - id: billingSelfHostPurchase
+    path: /billing/self-host-purchase
+    module: billing
+    parent: billingRoot
+    screen: SelfHostPurchaseScreen
+    show_in_drawer: false

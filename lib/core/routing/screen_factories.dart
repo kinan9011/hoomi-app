@@ -1,6 +1,32 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/calendar/ui/calendar_screen.dart';
+import '../../features/expenses/ui/expenses_account_detail_screen.dart';
+import '../../features/expenses/ui/expenses_account_form_screen.dart';
+import '../../features/expenses/ui/expenses_account_list_screen.dart';
+import '../../features/expenses/ui/expenses_budget_detail_screen.dart';
+import '../../features/expenses/ui/expenses_budget_form_screen.dart';
+import '../../features/expenses/ui/expenses_budget_list_screen.dart';
+import '../../features/expenses/ui/expenses_category_form_screen.dart';
+import '../../features/expenses/ui/expenses_category_list_screen.dart';
+import '../../features/expenses/ui/expenses_category_reorder_screen.dart';
+import '../../features/expenses/ui/expenses_exchange_rates_screen.dart';
+import '../../features/expenses/ui/expenses_explorer_form_screen.dart';
+import '../../features/expenses/ui/expenses_explorer_results_screen.dart';
+import '../../features/expenses/ui/expenses_explorers_screen.dart';
+import '../../features/expenses/ui/expenses_format_preferences_screen.dart';
+import '../../features/expenses/ui/expenses_import_screen.dart';
+import '../../features/expenses/ui/expenses_mcp_info_screen.dart';
+import '../../features/expenses/ui/expenses_statistics_screen.dart';
+import '../../features/expenses/ui/expenses_tag_groups_screen.dart';
+import '../../features/expenses/ui/expenses_tags_screen.dart';
+import '../../features/expenses/ui/expenses_template_form_screen.dart';
+import '../../features/expenses/ui/expenses_templates_screen.dart';
+import '../../features/expenses/ui/expenses_transaction_detail_screen.dart';
+import '../../features/expenses/ui/expenses_transaction_form_screen.dart';
+import '../../features/expenses/ui/expenses_transaction_list_screen.dart';
+import '../../features/expenses/ui/expenses_transactions_map_view.dart';
 import '../../features/food/ui/food_audit_screen.dart';
 import '../../features/food/ui/food_batches_screen.dart';
 import '../../features/food/ui/food_by_location_screen.dart';
@@ -9,6 +35,12 @@ import '../../features/food/ui/food_dashboard_screen.dart';
 import '../../features/food/ui/food_item_create_screen.dart';
 import '../../features/food/ui/food_item_detail_screen.dart';
 import '../../features/food/ui/food_items_list_screen.dart';
+import '../../features/maintenance/ui/maintenance_screen.dart';
+import '../../features/notifications/ui/notification_channel_settings_screen.dart';
+import '../../features/notifications/ui/notification_preferences_screen.dart';
+import '../../features/notifications/ui/notifications_screen.dart';
+import '../../features/payments/ui/screens/paywall_screen.dart';
+import '../../features/payments/ui/screens/self_host_purchase_screen.dart';
 import '../../features/printing/ui/printing_backup_screen.dart';
 import '../../features/printing/ui/printing_dashboard_config_screen.dart';
 import '../../features/printing/ui/printing_dashboard_screen.dart';
@@ -21,11 +53,30 @@ import '../../features/printing/ui/printing_settings_screen.dart';
 import '../../features/printing/ui/printing_spool_create_screen.dart';
 import '../../features/printing/ui/printing_spool_detail_screen.dart';
 import '../../features/printing/ui/printing_weight_history_screen.dart';
+import '../../features/profile/ui/edit_profile_screen.dart';
+import '../../features/profile/ui/profile_screen.dart';
+import '../../features/profile/ui/security_screen.dart';
 import '../../features/recipes/ui/meal_plan_calendar_screen.dart';
 import '../../features/recipes/ui/recipe_create_screen.dart';
 import '../../features/recipes/ui/recipe_detail_screen.dart';
 import '../../features/recipes/ui/recipe_tags_screen.dart';
 import '../../features/recipes/ui/recipes_screen.dart';
+import '../../features/reports/ui/reports_screen.dart';
+import '../../features/settings/ui/about_screen.dart';
+import '../../features/settings/ui/api_keys_screen.dart';
+import '../../features/settings/ui/appearance_screen.dart';
+import '../../features/settings/ui/change_password_screen.dart';
+import '../../features/settings/ui/collection_screen.dart';
+import '../../features/settings/ui/imports_screen.dart';
+import '../../features/settings/ui/invites_screen.dart';
+import '../../features/settings/ui/members_screen.dart';
+import '../../features/settings/ui/notification_log_screen.dart';
+import '../../features/settings/ui/notifiers_screen.dart';
+import '../../features/settings/ui/roles_screen.dart';
+import '../../features/settings/ui/shares_screen.dart';
+import '../../features/settings/ui/subscription_screen.dart';
+import '../../features/settings/ui/tools_screen.dart';
+import '../../features/settings/ui/trash_screen.dart';
 import '../../features/shopping/ui/shopping_analytics_screen.dart';
 import '../../features/shopping/ui/shopping_list_detail_screen.dart';
 import '../../features/shopping/ui/shopping_lists_screen.dart';
@@ -38,14 +89,6 @@ import '../../features/supplies/ui/supplies_categories_screen.dart';
 import '../../features/supplies/ui/supplies_list_screen.dart';
 import '../../features/supplies/ui/supply_item_create_screen.dart';
 import '../../features/supplies/ui/supply_item_detail_screen.dart';
-import '../../features/utilities/ui/utilities_contract_form_screen.dart';
-import '../../features/utilities/ui/utilities_contract_list_screen.dart';
-import '../../features/utilities/ui/utilities_dashboard_screen.dart';
-import '../../features/utilities/ui/utilities_device_list_screen.dart';
-import '../../features/utilities/ui/utilities_meter_detail_screen.dart';
-import '../../features/utilities/ui/utilities_meter_form_screen.dart';
-import '../../features/utilities/ui/utilities_reading_history_screen.dart';
-import '../../features/utilities/ui/utilities_stats_screen.dart';
 import '../../features/subscription_tracker/ui/subscription_tracker_budgets_screen.dart';
 import '../../features/subscription_tracker/ui/subscription_tracker_calendar_screen.dart';
 import '../../features/subscription_tracker/ui/subscription_tracker_create_screen.dart';
@@ -54,6 +97,16 @@ import '../../features/subscription_tracker/ui/subscription_tracker_detail_scree
 import '../../features/subscription_tracker/ui/subscription_tracker_expenses_screen.dart';
 import '../../features/subscription_tracker/ui/subscription_tracker_import_screen.dart';
 import '../../features/subscription_tracker/ui/subscription_tracker_list_screen.dart';
+import '../../features/templates/ui/template_detail_screen.dart';
+import '../../features/templates/ui/templates_screen.dart';
+import '../../features/utilities/ui/utilities_contract_form_screen.dart';
+import '../../features/utilities/ui/utilities_contract_list_screen.dart';
+import '../../features/utilities/ui/utilities_dashboard_screen.dart';
+import '../../features/utilities/ui/utilities_device_list_screen.dart';
+import '../../features/utilities/ui/utilities_meter_detail_screen.dart';
+import '../../features/utilities/ui/utilities_meter_form_screen.dart';
+import '../../features/utilities/ui/utilities_reading_history_screen.dart';
+import '../../features/utilities/ui/utilities_stats_screen.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/feature_placeholder_view.dart';
 import 'navigation_destinations.dart';
@@ -201,4 +254,116 @@ final Map<String, ScreenFactory> screenFactories = {
   'subscriptionTrackerEdit': (c, s) => SubscriptionTrackerCreateScreen(
         subscriptionId: s.pathParameters['id']!,
       ),
+
+  // Settings sub-routes (Task 9) — all hand-typed before, now from manifest.
+  'settingsChangePassword': (c, s) => const ChangePasswordScreen(),
+  'settingsEditProfile': (c, s) => const EditProfileScreen(),
+  'settingsAbout': (c, s) => const AboutScreen(),
+  'settingsCollection': (c, s) => const CollectionScreen(),
+  'settingsMembers': (c, s) => const MembersScreen(),
+  'settingsInvites': (c, s) => const InvitesScreen(),
+  'settingsRoles': (c, s) => const RolesScreen(),
+  'settingsNotifiers': (c, s) => const NotifiersScreen(),
+  'settingsShares': (c, s) => const SharesScreen(),
+  'settingsTools': (c, s) => const ToolsScreen(),
+  'settingsSubscription': (c, s) => const SubscriptionScreen(),
+  'settingsTrash': (c, s) => const TrashScreen(),
+  'settingsImports': (c, s) => const ImportsScreen(),
+  'settingsNotificationLog': (c, s) => const NotificationLogScreen(),
+  'settingsNotificationChannels': (c, s) =>
+      const NotificationChannelSettingsScreen(),
+
+  // Expenses (Task 9).
+  'expensesWallets': (c, s) => const ExpensesAccountListScreen(),
+  'expensesWalletCreate': (c, s) => const ExpensesAccountFormScreen(),
+  'expensesWalletDetail': (c, s) =>
+      ExpensesAccountDetailScreen(accountId: s.pathParameters['id']!),
+  'expensesWalletEdit': (c, s) =>
+      ExpensesAccountFormScreen(accountId: s.pathParameters['id']!),
+  'expensesWalletTransactions': (c, s) =>
+      ExpensesTransactionListScreen(accountId: s.pathParameters['id']!),
+
+  'expensesCategories': (c, s) => const ExpensesCategoryListScreen(),
+  'expensesCategoryCreate': (c, s) => const ExpensesCategoryFormScreen(),
+  'expensesCategoryEdit': (c, s) =>
+      ExpensesCategoryFormScreen(categoryId: s.pathParameters['id']!),
+
+  'expensesTransactionsList': (c, s) {
+    final l10n = AppLocalizations.of(c)!;
+    return FeaturePlaceholderView(
+      icon: Icons.swap_horiz_outlined,
+      title: l10n.featureComingNext,
+      body: l10n.modulePlaceholderBody,
+      actionLabel: l10n.comingSoon,
+    );
+  },
+  'expensesTransactionCreate': (c, s) =>
+      ExpensesTransactionFormScreen(accountId: s.uri.queryParameters['accountId']),
+  'expensesTransactionDetail': (c, s) => ExpensesTransactionDetailScreen(
+        transactionId: s.pathParameters['txId']!,
+      ),
+  'expensesTransactionEdit': (c, s) => ExpensesTransactionFormScreen(
+        transactionId: s.pathParameters['txId']!,
+        accountId: s.uri.queryParameters['accountId'],
+      ),
+
+  'expensesBudgets': (c, s) => const ExpensesBudgetListScreen(),
+  'expensesBudgetCreate': (c, s) => const ExpensesBudgetFormScreen(),
+  'expensesBudgetCategoriesReorder': (c, s) =>
+      const ExpensesCategoryReorderScreen(),
+  'expensesBudgetDetail': (c, s) =>
+      ExpensesBudgetDetailScreen(budgetId: s.pathParameters['budgetId']!),
+  'expensesBudgetEdit': (c, s) =>
+      ExpensesBudgetFormScreen(budgetId: s.pathParameters['budgetId']),
+
+  'expensesTags': (c, s) => const ExpensesTagsScreen(),
+  'expensesTagGroups': (c, s) => const ExpensesTagGroupsScreen(),
+  'expensesTagGroupDetail': (c, s) =>
+      ExpensesTagsScreen(groupId: s.pathParameters['groupId']),
+
+  'expensesTemplates': (c, s) => const ExpensesTemplatesScreen(),
+  'expensesTemplateCreate': (c, s) => const ExpensesTemplateFormScreen(),
+  'expensesTemplateEdit': (c, s) =>
+      ExpensesTemplateFormScreen(templateId: s.pathParameters['templateId']!),
+
+  'expensesExchangeRates': (c, s) => const ExpensesExchangeRatesScreen(),
+  'expensesImport': (c, s) => const ExpensesImportScreen(),
+  'expensesStatistics': (c, s) => const ExpensesStatisticsScreen(),
+  'expensesFormat': (c, s) => const ExpensesFormatPreferencesScreen(),
+  'expensesMcp': (c, s) => const ExpensesMcpInfoScreen(),
+  'expensesMap': (c, s) {
+    final l10n = AppLocalizations.of(c);
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(l10n?.expensesMapTitle ?? 'Map'),
+      ),
+      body: ExpensesTransactionsMapView(
+        accountId: s.uri.queryParameters['accountId'],
+      ),
+    );
+  },
+
+  'expensesExplorers': (c, s) => const ExpensesExplorersScreen(),
+  'expensesExplorerCreate': (c, s) => const ExpensesExplorerFormScreen(),
+  'expensesExplorerEdit': (c, s) =>
+      ExpensesExplorerFormScreen(explorerId: s.pathParameters['explorerId']!),
+  'expensesExplorerResults': (c, s) =>
+      ExpensesExplorerResultsScreen(explorerId: s.pathParameters['explorerId']!),
+
+  // Notifications + maintenance + templates + calendar + reports +
+  // api-keys + profile + appearance + billing (Task 9).
+  'notifications': (c, s) => const NotificationsScreen(),
+  'notificationsPreferences': (c, s) => const NotificationPreferencesScreen(),
+  'maintenance': (c, s) => const MaintenanceScreen(),
+  'templatesRoot': (c, s) => const TemplatesScreen(),
+  'templateDetail': (c, s) =>
+      TemplateDetailScreen(templateId: s.pathParameters['id']!),
+  'calendar': (c, s) => const CalendarScreen(),
+  'reports': (c, s) => const ReportsScreen(),
+  'apiKeys': (c, s) => const ApiKeysScreen(),
+  'profileRoot': (c, s) => const ProfileScreen(),
+  'profileSecurity': (c, s) => const SecurityScreen(),
+  'appearance': (c, s) => const AppearanceScreen(),
+  'billingRoot': (c, s) => const PaywallScreen(),
+  'billingSelfHostPurchase': (c, s) => const SelfHostPurchaseScreen(),
 };

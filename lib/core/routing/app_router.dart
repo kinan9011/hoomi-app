@@ -5,10 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../analytics/analytics_service.dart';
 import '../env.dart';
 
-import '../../features/notifications/ui/notification_preferences_screen.dart';
-import '../../features/notifications/ui/notification_channel_settings_screen.dart';
-import '../../features/notifications/ui/notifications_screen.dart';
-import '../../features/settings/ui/api_keys_screen.dart';
 import '../../features/admin/ui/admin_ai_screen.dart';
 import '../../features/admin/ui/admin_auth_screen.dart';
 import '../../features/admin/ui/admin_instance_settings_screen.dart';
@@ -44,69 +40,17 @@ import '../../features/items/ui/trash_bin_screen.dart';
 import '../../features/locations/ui/floor_plan_screen.dart';
 import '../../features/locations/ui/location_detail_screen.dart';
 import '../../features/locations/ui/locations_screen.dart';
-import '../../features/maintenance/ui/maintenance_screen.dart';
-import '../../features/calendar/ui/calendar_screen.dart';
-import '../../features/reports/ui/reports_screen.dart';
 import '../../features/shared/ui/shared_item_viewer_screen.dart';
-import '../../features/templates/ui/template_detail_screen.dart';
-import '../../features/templates/ui/templates_screen.dart';
-import '../../features/payments/ui/screens/paywall_screen.dart';
-import '../../features/payments/ui/screens/self_host_purchase_screen.dart';
-import '../../features/profile/ui/profile_screen.dart';
-import '../../features/profile/ui/security_screen.dart';
 import '../../features/scanner/ui/scanner_screen.dart';
 import '../../features/food/ui/food_barcode_scan_screen.dart';
 import '../../features/shell/ui/more_menu_screen.dart';
-import '../../features/settings/ui/appearance_screen.dart';
-import '../../features/profile/ui/edit_profile_screen.dart';
-import '../../features/settings/ui/about_screen.dart';
-import '../../features/settings/ui/change_password_screen.dart';
-import '../../features/settings/ui/collection_screen.dart';
-import '../../features/settings/ui/imports_screen.dart';
-import '../../features/settings/ui/invites_screen.dart';
-import '../../features/settings/ui/members_screen.dart';
-import '../../features/settings/ui/notifiers_screen.dart';
-import '../../features/settings/ui/roles_screen.dart';
 import '../../features/settings/ui/settings_screen.dart';
-import '../../features/settings/ui/notification_log_screen.dart';
-import '../../features/settings/ui/shares_screen.dart';
-import '../../features/settings/ui/subscription_screen.dart';
-import '../../features/settings/ui/tools_screen.dart';
 import '../../features/payments/data/subscription_status_notifier.dart';
 import '../../features/payments/models/subscription_models.dart';
-import '../../features/settings/ui/trash_screen.dart';
-import '../../features/expenses/ui/expenses_category_form_screen.dart';
-import '../../features/expenses/ui/expenses_category_list_screen.dart';
-import '../../features/expenses/ui/expenses_account_list_screen.dart';
-import '../../features/expenses/ui/expenses_account_detail_screen.dart';
-import '../../features/expenses/ui/expenses_account_form_screen.dart';
-import '../../features/expenses/ui/expenses_transaction_list_screen.dart';
-import '../../features/expenses/ui/expenses_transaction_detail_screen.dart';
-import '../../features/expenses/ui/expenses_transaction_form_screen.dart';
-import '../../features/expenses/ui/expenses_budget_list_screen.dart';
-import '../../features/expenses/ui/expenses_budget_form_screen.dart';
-import '../../features/expenses/ui/expenses_budget_detail_screen.dart';
-import '../../features/expenses/ui/expenses_category_reorder_screen.dart';
-import '../../features/expenses/ui/expenses_tag_groups_screen.dart';
-import '../../features/expenses/ui/expenses_tags_screen.dart';
-import '../../features/expenses/ui/expenses_templates_screen.dart';
-import '../../features/expenses/ui/expenses_template_form_screen.dart';
-import '../../features/expenses/ui/expenses_exchange_rates_screen.dart';
-import '../../features/expenses/ui/expenses_import_screen.dart';
-import '../../features/expenses/ui/expenses_statistics_screen.dart';
-import '../../features/expenses/ui/expenses_explorers_screen.dart';
-import '../../features/expenses/ui/expenses_explorer_form_screen.dart';
-import '../../features/expenses/ui/expenses_explorer_results_screen.dart';
-import '../../features/expenses/ui/expenses_format_preferences_screen.dart';
-import '../../features/expenses/ui/expenses_mcp_info_screen.dart';
-import '../../features/expenses/ui/expenses_transactions_map_view.dart';
 import '../../features/tags/ui/tag_detail_screen.dart';
 import '../../features/tags/ui/tags_list_screen.dart';
-import '../../l10n/app_localizations.dart';
-import '../widgets/feature_placeholder_view.dart';
 import 'adaptive_shell.dart';
 import 'generated/manifest.dart';
-import 'navigation_destinations.dart';
 import 'screen_factories.dart';
 
 final appRouterInitialLocationProvider = Provider<String?>((ref) => null);
@@ -260,64 +204,78 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                 routes: [
                   GoRoute(
                     path: 'change-password',
-                    builder: (context, state) => const ChangePasswordScreen(),
+                    builder: (c, s) =>
+                        screenFactories['settingsChangePassword']!(c, s),
                   ),
                   GoRoute(
                     path: 'edit-profile',
-                    builder: (context, state) => const EditProfileScreen(),
+                    builder: (c, s) =>
+                        screenFactories['settingsEditProfile']!(c, s),
                   ),
                   GoRoute(
                     path: 'about',
-                    builder: (context, state) => const AboutScreen(),
+                    builder: (c, s) =>
+                        screenFactories['settingsAbout']!(c, s),
                   ),
                   GoRoute(
                     path: 'collection',
-                    builder: (context, state) => const CollectionScreen(),
+                    builder: (c, s) =>
+                        screenFactories['settingsCollection']!(c, s),
                   ),
                   GoRoute(
                     path: 'members',
-                    builder: (context, state) => const MembersScreen(),
+                    builder: (c, s) =>
+                        screenFactories['settingsMembers']!(c, s),
                   ),
                   GoRoute(
                     path: 'invites',
-                    builder: (context, state) => const InvitesScreen(),
+                    builder: (c, s) =>
+                        screenFactories['settingsInvites']!(c, s),
                   ),
                   GoRoute(
                     path: 'roles',
-                    builder: (context, state) => const RolesScreen(),
+                    builder: (c, s) =>
+                        screenFactories['settingsRoles']!(c, s),
                   ),
                   GoRoute(
                     path: 'notifiers',
-                    builder: (context, state) => const NotifiersScreen(),
+                    builder: (c, s) =>
+                        screenFactories['settingsNotifiers']!(c, s),
                   ),
                   GoRoute(
                     path: 'shares',
-                    builder: (context, state) => const SharesScreen(),
+                    builder: (c, s) =>
+                        screenFactories['settingsShares']!(c, s),
                   ),
                   GoRoute(
                     path: 'tools',
-                    builder: (context, state) => const ToolsScreen(),
+                    builder: (c, s) =>
+                        screenFactories['settingsTools']!(c, s),
                   ),
                   GoRoute(
                     path: 'subscription',
-                    builder: (context, state) => const SubscriptionScreen(),
+                    builder: (c, s) =>
+                        screenFactories['settingsSubscription']!(c, s),
                   ),
                   GoRoute(
                     path: 'trash',
-                    builder: (context, state) => const TrashScreen(),
+                    builder: (c, s) =>
+                        screenFactories['settingsTrash']!(c, s),
                   ),
                   GoRoute(
                     path: 'imports',
-                    builder: (context, state) => const ImportsScreen(),
+                    builder: (c, s) =>
+                        screenFactories['settingsImports']!(c, s),
                   ),
                   GoRoute(
                     path: 'notification-log',
-                    builder: (context, state) => const NotificationLogScreen(),
+                    builder: (c, s) =>
+                        screenFactories['settingsNotificationLog']!(c, s),
                   ),
                   GoRoute(
                     path: 'notification-channels',
-                    builder: (context, state) =>
-                        const NotificationChannelSettingsScreen(),
+                    builder: (c, s) =>
+                        screenFactories['settingsNotificationChannels']!(c, s),
                   ),
                 ],
               ),
@@ -772,29 +730,27 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               ),
               GoRoute(
                 path: AppRoutes.expensesWallets,
-                builder: (c, s) => const ExpensesAccountListScreen(),
+                builder: (c, s) => screenFactories['expensesWallets']!(c, s),
                 routes: [
                   GoRoute(
                     path: 'create',
-                    builder: (c, s) => const ExpensesAccountFormScreen(),
+                    builder: (c, s) =>
+                        screenFactories['expensesWalletCreate']!(c, s),
                   ),
                   GoRoute(
                     path: ':id',
-                    builder: (c, s) => ExpensesAccountDetailScreen(
-                      accountId: s.pathParameters['id']!,
-                    ),
+                    builder: (c, s) =>
+                        screenFactories['expensesWalletDetail']!(c, s),
                     routes: [
                       GoRoute(
                         path: 'edit',
-                        builder: (c, s) => ExpensesAccountFormScreen(
-                          accountId: s.pathParameters['id']!,
-                        ),
+                        builder: (c, s) =>
+                            screenFactories['expensesWalletEdit']!(c, s),
                       ),
                       GoRoute(
                         path: 'transactions',
-                        builder: (c, s) => ExpensesTransactionListScreen(
-                          accountId: s.pathParameters['id']!,
-                        ),
+                        builder: (c, s) =>
+                            screenFactories['expensesWalletTransactions']!(c, s),
                       ),
                     ],
                   ),
@@ -802,128 +758,21 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               ),
               GoRoute(
                 path: AppRoutes.expensesCategories,
-                builder: (c, s) => const ExpensesCategoryListScreen(),
+                builder: (c, s) =>
+                    screenFactories['expensesCategories']!(c, s),
                 routes: [
                   GoRoute(
                     path: 'create',
-                    builder: (c, s) => const ExpensesCategoryFormScreen(),
+                    builder: (c, s) =>
+                        screenFactories['expensesCategoryCreate']!(c, s),
                   ),
                   GoRoute(
                     path: ':id/edit',
-                    builder: (c, s) => ExpensesCategoryFormScreen(
-                      categoryId: s.pathParameters['id']!,
-                    ),
-                  ),
-                ],
-              ),
-              GoRoute(
-                path: 'expenses/transactions/create',
-                builder: (c, s) => ExpensesTransactionFormScreen(
-                  accountId: s.uri.queryParameters['accountId'],
-                ),
-              ),
-              GoRoute(
-                path: 'expenses/transactions/:txId',
-                builder: (c, s) => ExpensesTransactionDetailScreen(
-                  transactionId: s.pathParameters['txId']!,
-                ),
-                routes: [
-                  GoRoute(
-                    path: 'edit',
-                    builder: (c, s) => ExpensesTransactionFormScreen(
-                      transactionId: s.pathParameters['txId']!,
-                      accountId: s.uri.queryParameters['accountId'],
-                    ),
-                  ),
-                ],
-              ),
-              GoRoute(
-                path: AppRoutes.expensesBudgetList(),
-                builder: (c, s) => const ExpensesBudgetListScreen(),
-                routes: [
-                  GoRoute(
-                    path: 'create',
-                    builder: (c, s) => const ExpensesBudgetFormScreen(),
-                  ),
-                  GoRoute(
-                    path: 'categories/reorder',
                     builder: (c, s) =>
-                        const ExpensesCategoryReorderScreen(),
-                  ),
-                  GoRoute(
-                    path: ':budgetId',
-                    builder: (c, s) => ExpensesBudgetDetailScreen(
-                      budgetId: s.pathParameters['budgetId']!,
-                    ),
-                    routes: [
-                      GoRoute(
-                        path: 'edit',
-                        builder: (c, s) => ExpensesBudgetFormScreen(
-                          budgetId: s.pathParameters['budgetId'],
-                        ),
-                      ),
-                    ],
+                        screenFactories['expensesCategoryEdit']!(c, s),
                   ),
                 ],
               ),
-              GoRoute(
-                path: 'expenses/tags',
-                builder: (c, s) => const ExpensesTagsScreen(),
-                routes: [
-                  GoRoute(
-                    path: 'groups',
-                    builder: (c, s) => const ExpensesTagGroupsScreen(),
-                    routes: [
-                      GoRoute(
-                        path: ':groupId',
-                        builder: (c, s) => ExpensesTagsScreen(
-                          groupId: s.pathParameters['groupId'],
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              GoRoute(
-                path: 'expenses/templates',
-                builder: (c, s) => const ExpensesTemplatesScreen(),
-                routes: [
-                  GoRoute(
-                    path: 'create',
-                    builder: (c, s) => const ExpensesTemplateFormScreen(),
-                  ),
-                  GoRoute(
-                    path: ':templateId/edit',
-                    builder: (c, s) => ExpensesTemplateFormScreen(
-                      templateId: s.pathParameters['templateId']!,
-                    ),
-                  ),
-                ],
-              ),
-              GoRoute(
-                path: 'expenses/exchange-rates',
-                builder: (c, s) =>
-                    const ExpensesExchangeRatesScreen(),
-              ),
-              GoRoute(
-                path: 'expenses/import',
-                builder: (c, s) => const ExpensesImportScreen(),
-              ),
-              GoRoute(
-                path: 'expenses/statistics',
-                builder: (c, s) => const ExpensesStatisticsScreen(),
-              ),
-              GoRoute(
-                path: 'expenses/format',
-                builder: (c, s) => const ExpensesFormatPreferencesScreen(),
-              ),
-              GoRoute(
-                path: 'expenses/mcp',
-                builder: (c, s) => const ExpensesMcpInfoScreen(),
-              ),
-              // Phase N: drawer sub-page target — cross-wallet transactions
-              // list. Placeholder for now; full list requires a new
-              // multi-wallet repository. Follow-up work.
               GoRoute(
                 path: AppRoutes.expensesTransactions,
                 redirect: (context, state) {
@@ -938,52 +787,149 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   return null;
                 },
                 builder: (c, s) =>
-                    _buildPlaceholderScreen(c, AppRoutes.expensesTransactions),
-              ),
-              GoRoute(
-                path: 'expenses/map',
-                builder: (c, s) {
-                  final l10n = AppLocalizations.of(c);
-                  return Scaffold(
-                    appBar: AppBar(
-                      title: Text(l10n?.expensesMapTitle ?? 'Map'),
-                    ),
-                    body: ExpensesTransactionsMapView(
-                      accountId: s.uri.queryParameters['accountId'],
-                    ),
-                  );
-                },
-              ),
-              GoRoute(
-                path: 'expenses/explorers',
-                builder: (c, s) => const ExpensesExplorersScreen(),
+                    screenFactories['expensesTransactionsList']!(c, s),
                 routes: [
                   GoRoute(
                     path: 'create',
-                    builder: (c, s) => const ExpensesExplorerFormScreen(),
+                    builder: (c, s) =>
+                        screenFactories['expensesTransactionCreate']!(c, s),
+                  ),
+                  GoRoute(
+                    path: ':txId',
+                    builder: (c, s) =>
+                        screenFactories['expensesTransactionDetail']!(c, s),
+                    routes: [
+                      GoRoute(
+                        path: 'edit',
+                        builder: (c, s) =>
+                            screenFactories['expensesTransactionEdit']!(c, s),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              GoRoute(
+                path: AppRoutes.expensesBudgetList(),
+                builder: (c, s) => screenFactories['expensesBudgets']!(c, s),
+                routes: [
+                  GoRoute(
+                    path: 'create',
+                    builder: (c, s) =>
+                        screenFactories['expensesBudgetCreate']!(c, s),
+                  ),
+                  GoRoute(
+                    path: 'categories/reorder',
+                    builder: (c, s) =>
+                        screenFactories['expensesBudgetCategoriesReorder']!(c, s),
+                  ),
+                  GoRoute(
+                    path: ':budgetId',
+                    builder: (c, s) =>
+                        screenFactories['expensesBudgetDetail']!(c, s),
+                    routes: [
+                      GoRoute(
+                        path: 'edit',
+                        builder: (c, s) =>
+                            screenFactories['expensesBudgetEdit']!(c, s),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              GoRoute(
+                path: AppRoutes.expensesTags,
+                builder: (c, s) => screenFactories['expensesTags']!(c, s),
+                routes: [
+                  GoRoute(
+                    path: 'groups',
+                    builder: (c, s) =>
+                        screenFactories['expensesTagGroups']!(c, s),
+                    routes: [
+                      GoRoute(
+                        path: ':groupId',
+                        builder: (c, s) =>
+                            screenFactories['expensesTagGroupDetail']!(c, s),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              GoRoute(
+                path: '/expenses/templates',
+                builder: (c, s) =>
+                    screenFactories['expensesTemplates']!(c, s),
+                routes: [
+                  GoRoute(
+                    path: 'create',
+                    builder: (c, s) =>
+                        screenFactories['expensesTemplateCreate']!(c, s),
+                  ),
+                  GoRoute(
+                    path: ':templateId/edit',
+                    builder: (c, s) =>
+                        screenFactories['expensesTemplateEdit']!(c, s),
+                  ),
+                ],
+              ),
+              GoRoute(
+                path: AppRoutes.expensesExchangeRates,
+                builder: (c, s) =>
+                    screenFactories['expensesExchangeRates']!(c, s),
+              ),
+              GoRoute(
+                path: AppRoutes.expensesImport,
+                builder: (c, s) =>
+                    screenFactories['expensesImport']!(c, s),
+              ),
+              GoRoute(
+                path: AppRoutes.expensesStatistics,
+                builder: (c, s) =>
+                    screenFactories['expensesStatistics']!(c, s),
+              ),
+              GoRoute(
+                path: AppRoutes.expensesFormat,
+                builder: (c, s) =>
+                    screenFactories['expensesFormat']!(c, s),
+              ),
+              GoRoute(
+                path: AppRoutes.expensesMcp,
+                builder: (c, s) => screenFactories['expensesMcp']!(c, s),
+              ),
+              GoRoute(
+                path: AppRoutes.expensesMap,
+                builder: (c, s) => screenFactories['expensesMap']!(c, s),
+              ),
+              GoRoute(
+                path: AppRoutes.expensesExplorers,
+                builder: (c, s) =>
+                    screenFactories['expensesExplorers']!(c, s),
+                routes: [
+                  GoRoute(
+                    path: 'create',
+                    builder: (c, s) =>
+                        screenFactories['expensesExplorerCreate']!(c, s),
                   ),
                   GoRoute(
                     path: ':explorerId/edit',
-                    builder: (c, s) => ExpensesExplorerFormScreen(
-                      explorerId: s.pathParameters['explorerId']!,
-                    ),
+                    builder: (c, s) =>
+                        screenFactories['expensesExplorerEdit']!(c, s),
                   ),
                   GoRoute(
                     path: ':explorerId/results',
-                    builder: (c, s) => ExpensesExplorerResultsScreen(
-                      explorerId: s.pathParameters['explorerId']!,
-                    ),
+                    builder: (c, s) =>
+                        screenFactories['expensesExplorerResults']!(c, s),
                   ),
                 ],
               ),
               // Recurring rules / debts / events / fx-transfer removed in Phase 101 (no backend support).
               GoRoute(
                 path: AppRoutes.billing,
-                builder: (context, state) => const PaywallScreen(),
+                builder: (c, s) => screenFactories['billingRoot']!(c, s),
                 routes: [
                   GoRoute(
                     path: 'self-host-purchase',
-                    builder: (context, state) => const SelfHostPurchaseScreen(),
+                    builder: (c, s) =>
+                        screenFactories['billingSelfHostPurchase']!(c, s),
                   ),
                 ],
               ),
@@ -1003,50 +949,50 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               ),
               GoRoute(
                 path: AppRoutes.notifications,
-                builder: (context, state) => const NotificationsScreen(),
+                builder: (c, s) => screenFactories['notifications']!(c, s),
                 routes: [
                   GoRoute(
                     path: 'preferences',
-                    builder: (context, state) =>
-                        const NotificationPreferencesScreen(),
+                    builder: (c, s) =>
+                        screenFactories['notificationsPreferences']!(c, s),
                   ),
                 ],
               ),
               GoRoute(
                 path: AppRoutes.maintenance,
-                builder: (context, state) => const MaintenanceScreen(),
+                builder: (c, s) => screenFactories['maintenance']!(c, s),
               ),
               GoRoute(
                 path: AppRoutes.templates,
-                builder: (context, state) => const TemplatesScreen(),
+                builder: (c, s) => screenFactories['templatesRoot']!(c, s),
                 routes: [
                   GoRoute(
                     path: ':id',
-                    builder: (context, state) => TemplateDetailScreen(
-                      templateId: state.pathParameters['id']!,
-                    ),
+                    builder: (c, s) =>
+                        screenFactories['templateDetail']!(c, s),
                   ),
                 ],
               ),
               GoRoute(
                 path: AppRoutes.calendar,
-                builder: (context, state) => const CalendarScreen(),
+                builder: (c, s) => screenFactories['calendar']!(c, s),
               ),
               GoRoute(
                 path: AppRoutes.reports,
-                builder: (context, state) => const ReportsScreen(),
+                builder: (c, s) => screenFactories['reports']!(c, s),
               ),
               GoRoute(
                 path: AppRoutes.apiKeys,
-                builder: (context, state) => const ApiKeysScreen(),
+                builder: (c, s) => screenFactories['apiKeys']!(c, s),
               ),
               GoRoute(
                 path: AppRoutes.profile,
-                builder: (context, state) => const ProfileScreen(),
+                builder: (c, s) => screenFactories['profileRoot']!(c, s),
                 routes: [
                   GoRoute(
                     path: 'security',
-                    builder: (context, state) => const SecurityScreen(),
+                    builder: (c, s) =>
+                        screenFactories['profileSecurity']!(c, s),
                   ),
                 ],
               ),
@@ -1157,7 +1103,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.appearance,
-        builder: (context, state) => const AppearanceScreen(),
+        builder: (c, s) => screenFactories['appearance']!(c, s),
       ),
       ShellRoute(
         builder: (context, state, child) => AdminShell(child: child),
@@ -1632,21 +1578,4 @@ bool _isProtectedPath(String path) {
       path.startsWith('${AppRoutes.recipes}/') ||
       path.startsWith('${AppRoutes.threeDPrinting}/') ||
       path.startsWith('${AppRoutes.subscriptionTracker}/');
-}
-
-Widget _buildPlaceholderScreen(BuildContext context, String route) {
-  final l10n = AppLocalizations.of(context)!;
-  final destination = destinationByRoute(route);
-
-  return FeaturePlaceholderView(
-    icon: destination?.icon ?? Icons.apps_outlined,
-    title:
-        destination?.placeholderTitleBuilder?.call(l10n) ??
-        destination?.labelBuilder(l10n) ??
-        l10n.featureComingNext,
-    body:
-        destination?.placeholderBodyBuilder?.call(l10n) ??
-        l10n.modulePlaceholderBody,
-    actionLabel: l10n.comingSoon,
-  );
 }
