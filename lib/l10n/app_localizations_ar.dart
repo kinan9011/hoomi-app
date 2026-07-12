@@ -9829,4 +9829,23 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get toastModuleDisabled => 'تم تعطيل الوحدة في الإعدادات → الوحدات';
+
+  @override
+  String get settingsMenuModules => 'الوحدات';
+
+  @override
+  String get settingsModulesTitle => 'الوحدات';
+
+  @override
+  String get settingsModulesSubtitle =>
+      'فعّل الوحدات أو عطّلها. الوحدات الأساسية مفعّلة دائمًا.';
+
+  @override
+  String get settingsModulesSaveSuccess => 'تم الحفظ';
+
+  @override
+  String get settingsModulesSaveFailed => 'تعذّر الحفظ. اسحب لإعادة المحاولة.';
+
+  @override
+  String get settingsModulesRetry => 'إعادة المحاولة';
 }

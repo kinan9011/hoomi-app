@@ -6852,5 +6852,11 @@
   "onboardingCommonNext": "Next",
   "onboardingCommonBack": "Back",
   "onboardingCommonFinish": "Finish",
-  "toastModuleDisabled": "Module disabled in Settings → Modules"
+  "toastModuleDisabled": "Module disabled in Settings → Modules",
+  "settingsMenuModules": "Modules",
+  "settingsModulesTitle": "Modules",
+  "settingsModulesSubtitle": "Turn modules on or off. Core modules are always on.",
+  "settingsModulesSaveSuccess": "Saved",
+  "settingsModulesSaveFailed": "Couldn't save. Pull to retry.",
+  "settingsModulesRetry": "Retry"
 }

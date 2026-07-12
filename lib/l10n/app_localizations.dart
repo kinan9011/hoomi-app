@@ -18319,6 +18319,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Module disabled in Settings → Modules'**
   String get toastModuleDisabled;
+
+  /// No description provided for @settingsMenuModules.
+  ///
+  /// In en, this message translates to:
+  /// **'Modules'**
+  String get settingsMenuModules;
+
+  /// No description provided for @settingsModulesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Modules'**
+  String get settingsModulesTitle;
+
+  /// No description provided for @settingsModulesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn modules on or off. Core modules are always on.'**
+  String get settingsModulesSubtitle;
+
+  /// No description provided for @settingsModulesSaveSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get settingsModulesSaveSuccess;
+
+  /// No description provided for @settingsModulesSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save. Pull to retry.'**
+  String get settingsModulesSaveFailed;
+
+  /// No description provided for @settingsModulesRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get settingsModulesRetry;
 }
 
 class _AppLocalizationsDelegate

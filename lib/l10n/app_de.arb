@@ -122,5 +122,11 @@
   "onboardingCommonNext": "Weiter",
   "onboardingCommonBack": "Zurück",
   "onboardingCommonFinish": "Fertig",
-  "toastModuleDisabled": "Modul in Einstellungen → Module deaktiviert"
+  "toastModuleDisabled": "Modul in Einstellungen → Module deaktiviert",
+  "settingsMenuModules": "Module",
+  "settingsModulesTitle": "Module",
+  "settingsModulesSubtitle": "Module ein- oder ausschalten. Kernmodule sind immer aktiv.",
+  "settingsModulesSaveSuccess": "Gespeichert",
+  "settingsModulesSaveFailed": "Speichern fehlgeschlagen. Zum Wiederholen ziehen.",
+  "settingsModulesRetry": "Wiederholen"
 }

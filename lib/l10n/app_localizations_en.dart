@@ -9860,4 +9860,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get toastModuleDisabled => 'Module disabled in Settings → Modules';
+
+  @override
+  String get settingsMenuModules => 'Modules';
+
+  @override
+  String get settingsModulesTitle => 'Modules';
+
+  @override
+  String get settingsModulesSubtitle =>
+      'Turn modules on or off. Core modules are always on.';
+
+  @override
+  String get settingsModulesSaveSuccess => 'Saved';
+
+  @override
+  String get settingsModulesSaveFailed => 'Couldn\'t save. Pull to retry.';
+
+  @override
+  String get settingsModulesRetry => 'Retry';
 }

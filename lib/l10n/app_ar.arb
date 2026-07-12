@@ -3215,5 +3215,11 @@
   "onboardingCommonNext": "التالي",
   "onboardingCommonBack": "السابق",
   "onboardingCommonFinish": "إنهاء",
-  "toastModuleDisabled": "تم تعطيل الوحدة في الإعدادات → الوحدات"
+  "toastModuleDisabled": "تم تعطيل الوحدة في الإعدادات → الوحدات",
+  "settingsMenuModules": "الوحدات",
+  "settingsModulesTitle": "الوحدات",
+  "settingsModulesSubtitle": "فعّل الوحدات أو عطّلها. الوحدات الأساسية مفعّلة دائمًا.",
+  "settingsModulesSaveSuccess": "تم الحفظ",
+  "settingsModulesSaveFailed": "تعذّر الحفظ. اسحب لإعادة المحاولة.",
+  "settingsModulesRetry": "إعادة المحاولة"
 }

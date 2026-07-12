@@ -9864,4 +9864,24 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get toastModuleDisabled =>
       'Modul in Einstellungen → Module deaktiviert';
+
+  @override
+  String get settingsMenuModules => 'Module';
+
+  @override
+  String get settingsModulesTitle => 'Module';
+
+  @override
+  String get settingsModulesSubtitle =>
+      'Module ein- oder ausschalten. Kernmodule sind immer aktiv.';
+
+  @override
+  String get settingsModulesSaveSuccess => 'Gespeichert';
+
+  @override
+  String get settingsModulesSaveFailed =>
+      'Speichern fehlgeschlagen. Zum Wiederholen ziehen.';
+
+  @override
+  String get settingsModulesRetry => 'Wiederholen';
 }
