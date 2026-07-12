@@ -71,12 +71,14 @@ class _RouteGenerator implements Builder {
     buffer.writeln('  const RouteSpec({required this.id, '
         'required this.path, required this.module, '
         'required this.screenFactory, required this.fullscreen, '
-        'required this.showInDrawer, required this.primary, '
+        'required this.showInDrawer, required this.showDrawer, '
+        'required this.showBackButton, required this.primary, '
         'this.parent, this.params = const [], this.redirectTo, '
         'this.premium = false});');
     buffer.writeln('  final String id, path, module;');
     buffer.writeln('  final ScreenFactory screenFactory;');
-    buffer.writeln('  final bool fullscreen, showInDrawer, primary, premium;');
+    buffer.writeln('  final bool fullscreen, showInDrawer, showDrawer, '
+        'showBackButton, primary, premium;');
     buffer.writeln('  final String? parent;');
     buffer.writeln('  final List<String> params;');
     buffer.writeln('  final String? redirectTo;');
@@ -93,6 +95,8 @@ class _RouteGenerator implements Builder {
       final params = _params(m);
       final fullscreen = (m['fullscreen'] as bool?) ?? false;
       final showInDrawer = (m['show_in_drawer'] as bool?) ?? false;
+      final showDrawer = (m['show_drawer'] as bool?) ?? false;
+      final showBackButton = (m['show_back_button'] as bool?) ?? false;
       final primary = (m['primary'] as bool?) ?? false;
       final premium = (m['premium'] as bool?) ?? false;
       final redirect = m['redirect_to'] as String?;
@@ -102,6 +106,7 @@ class _RouteGenerator implements Builder {
       buffer.writeln('  RouteSpec(id: \'$id\', path: \'$path\', '
           'module: \'$module\', screenFactory: $factoryExpr, '
           'fullscreen: $fullscreen, showInDrawer: $showInDrawer, '
+          'showDrawer: $showDrawer, showBackButton: $showBackButton, '
           'primary: $primary, premium: $premium, '
           'parent: ${parent == null ? 'null' : '\'$parent\''}, '
           'params: ${_paramListLiteral(params)}, '

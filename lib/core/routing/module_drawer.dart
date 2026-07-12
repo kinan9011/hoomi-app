@@ -18,6 +18,8 @@ final RouteSpec _signOutDestination = RouteSpec(
   screenFactory: (_, _) => const SizedBox.shrink(),
   fullscreen: false,
   showInDrawer: false,
+  showDrawer: false,
+  showBackButton: false,
   primary: false,
   premium: false,
 );

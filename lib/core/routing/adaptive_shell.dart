@@ -39,6 +39,17 @@ bool isFullscreen(String path) {
   return false;
 }
 
+/// Returns the chrome configuration for [path] from the manifest.
+/// Falls back to "drawer + no back button" for unknown routes.
+({bool showDrawer, bool showBackButton}) routeChrome(String path) {
+  for (final spec in routeManifest) {
+    if (path == spec.path || path.startsWith('${spec.path}/')) {
+      return (showDrawer: spec.showDrawer, showBackButton: spec.showBackButton);
+    }
+  }
+  return (showDrawer: true, showBackButton: false);
+}
+
 class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
     with WidgetsBindingObserver {
   @override
@@ -79,28 +90,42 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
       (d) => d.route == currentRoute,
     );
     final hasOwnHeader = isFullscreen(currentRoute);
+    final chrome = routeChrome(currentRoute);
+    final showDrawer = chrome.showDrawer && !hasOwnHeader;
+    final showBackButton = chrome.showBackButton && !hasOwnHeader;
+    final showAppBar = showDrawer || showBackButton;
 
     return _wrapWithShortcuts(
       context,
       isDesktop,
       switch (breakpoint) {
         LayoutBreakpoint.compact => Scaffold(
-          appBar: hasOwnHeader
-              ? null
-              : AppBar(
-                  leading: _DrawerButton(tooltip: l10n.openModuleDrawer),
+          appBar: showAppBar
+              ? AppBar(
+                  leading: showBackButton
+                      ? IconButton(
+                          icon: const Icon(Icons.arrow_back),
+                          tooltip: MaterialLocalizations.of(context)
+                              .backButtonTooltip,
+                          onPressed: () => _popOrGoParent(context, currentRoute),
+                        )
+                      : (showDrawer
+                          ? _DrawerButton(tooltip: l10n.openModuleDrawer)
+                          : null),
                   title: const CollectionSwitcherTitle(),
+                  automaticallyImplyLeading: showBackButton,
                   actions: [
                     _SearchButton(isDesktop: isDesktop),
                     const NotificationBell(),
                   ],
-                ),
-          drawer: hasOwnHeader
-              ? null
-              : ModuleDrawer(
+                )
+              : null,
+          drawer: showDrawer
+              ? ModuleDrawer(
                   selectedRoute: currentRoute,
                   onNavigate: (route) => _navigateFromDrawer(context, route),
-                ),
+                )
+              : null,
           body: Column(
             children: [
               const _WsReconnectionBanner(),
@@ -117,22 +142,32 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
               : null,
         ),
         LayoutBreakpoint.medium => Scaffold(
-          appBar: hasOwnHeader
-              ? null
-              : AppBar(
-                  leading: _DrawerButton(tooltip: l10n.openModuleDrawer),
+          appBar: showAppBar
+              ? AppBar(
+                  leading: showBackButton
+                      ? IconButton(
+                          icon: const Icon(Icons.arrow_back),
+                          tooltip: MaterialLocalizations.of(context)
+                              .backButtonTooltip,
+                          onPressed: () => _popOrGoParent(context, currentRoute),
+                        )
+                      : (showDrawer
+                          ? _DrawerButton(tooltip: l10n.openModuleDrawer)
+                          : null),
                   title: const CollectionSwitcherTitle(),
+                  automaticallyImplyLeading: showBackButton,
                   actions: [
                     _SearchButton(isDesktop: isDesktop),
                     const NotificationBell(),
                   ],
-                ),
-          drawer: hasOwnHeader
-              ? null
-              : ModuleDrawer(
+                )
+              : null,
+          drawer: showDrawer
+              ? ModuleDrawer(
                   selectedRoute: currentRoute,
                   onNavigate: (route) => _navigateFromDrawer(context, route),
-                ),
+                )
+              : null,
           body: Row(
             children: [
               NavigationRail(
@@ -245,6 +280,30 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
   void _navigateFromDrawer(BuildContext context, String route) {
     Navigator.of(context).pop();
     context.go(route);
+  }
+
+  /// Pop the current route; if no parent in the stack, navigate to the
+  /// declared parent route in the manifest. Prevents duplicate side-effects
+  /// by relying on GoRouter's natural pop semantics.
+  void _popOrGoParent(BuildContext context, String currentRoute) {
+    final router = GoRouter.of(context);
+    if (router.canPop()) {
+      router.pop();
+      return;
+    }
+    // No stack to pop: walk the manifest to find a parent route.
+    for (final spec in routeManifest) {
+      if (currentRoute == spec.path && spec.parent != null) {
+        final parent = routeManifest.firstWhere(
+          (s) => s.id == spec.parent,
+          orElse: () => spec,
+        );
+        context.go(parent.path);
+        return;
+      }
+    }
+    // Last resort: dashboard.
+    context.go(Routes.dashboard_);
   }
 
   List<NavigationRailDestination> _primaryRailDestinations(
