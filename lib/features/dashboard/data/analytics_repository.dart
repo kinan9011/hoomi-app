@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_error_mapper.dart';
 import '../../../core/api/dio_provider.dart';
+import '../../../core/api/statistics_api_paths.dart';
 import '../../../core/logging/logs.dart';
 import '../../items/models/item_models.dart' show ItemSummary;
 import '../models/analytics_models.dart';
@@ -16,9 +17,23 @@ class AnalyticsRepository {
 
   final Dio _dio;
 
+  /// Fetches generic group statistics aggregate via GET /api/v1/groups/statistics.
+  Future<Map<String, dynamic>> fetchGroupStatistics({CancelToken? cancelToken}) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        StatisticsApiPaths.groupsStatistics,
+        cancelToken: cancelToken,
+      ),
+    );
+    return response.data ?? const <String, dynamic>{};
+  }
+
   Future<List<TagStat>> fetchTagStats({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<List<dynamic>>('/api/v1/groups/statistics/tags', cancelToken: cancelToken),
+      () => _dio.get<List<dynamic>>(
+        StatisticsApiPaths.groupsStatisticsTags,
+        cancelToken: cancelToken,
+      ),
     );
     final data = response.data ?? [];
     return data
@@ -29,7 +44,10 @@ class AnalyticsRepository {
 
   Future<List<LocationStat>> fetchLocationStats({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<List<dynamic>>('/api/v1/groups/statistics/locations', cancelToken: cancelToken),
+      () => _dio.get<List<dynamic>>(
+        StatisticsApiPaths.groupsStatisticsLocations,
+        cancelToken: cancelToken,
+      ),
     );
     final data = response.data ?? [];
     return data
@@ -41,7 +59,7 @@ class AnalyticsRepository {
   Future<List<ItemSummary>> fetchMostExpensive({CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.get<List<dynamic>>(
-        '/api/v1/groups/statistics/most-expensive',
+        StatisticsApiPaths.groupsStatisticsMostExpensive,
         queryParameters: {'limit': 10},
         cancelToken: cancelToken,
       ),
@@ -56,7 +74,7 @@ class AnalyticsRepository {
   Future<List<ItemSummary>> fetchWarrantyExpiring({CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.get<List<dynamic>>(
-        '/api/v1/groups/statistics/warranty-expiring',
+        StatisticsApiPaths.groupsStatisticsWarrantyExpiring,
         queryParameters: {'days': 30},
         cancelToken: cancelToken,
       ),
@@ -70,7 +88,10 @@ class AnalyticsRepository {
 
   Future<ActiveLendingResponse> fetchActiveLending({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>('/api/v1/lending/active-count', cancelToken: cancelToken),
+      () => _dio.get<Map<String, dynamic>>(
+        StatisticsApiPaths.lendingActiveCount,
+        cancelToken: cancelToken,
+      ),
     );
     return ActiveLendingResponse.fromJson(response.data!);
   }
@@ -78,7 +99,7 @@ class AnalyticsRepository {
   Future<List<MaintenanceCostByPeriod>> fetchMaintenanceCosts({CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.get<List<dynamic>>(
-        '/api/v1/groups/statistics/maintenance-costs',
+        StatisticsApiPaths.groupsStatisticsMaintenanceCosts,
         queryParameters: {'months': 12},
         cancelToken: cancelToken,
       ),
@@ -97,7 +118,7 @@ class AnalyticsRepository {
   }) async {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
-        '/api/v1/groups/statistics/purchase-price',
+        StatisticsApiPaths.groupsStatisticsPurchasePrice,
         queryParameters: {'start': start, 'end': end},
         cancelToken: cancelToken,
       ),

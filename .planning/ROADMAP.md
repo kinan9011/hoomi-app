@@ -1916,11 +1916,13 @@ Plans:
 
 **Goal:** Audit admin / billing / branding surface.
 **Depends on:** Phase 113.
-**Plans:** TBD.
+**Plans:**
 
-Plans:
+- [x] 119-00 Path constants (Backups/AdminCollections/SubscriptionsAdmin/Statistics) + compliance tests
+- [x] 119-01 Backup path drift fix (`/api/v1/admin/backups/*` → `/api/v1/backups/*`) + 7 new repo methods
+- [x] 119-02 Admin subscription ops + statistics refactor + missing groups/statistics method
 
-- [ ] TBD (run /gsd-plan-phase 119 to break down)
+**Result:** 4 new `*ApiPaths` files; 39 compliance tests pass; flutter analyze = 174 issues (0 NEW vs. pre-119 baseline of 174); 0 references to `/api/v1/admin/backups/` remain in lib/.
 
 ### Phase 120: Ship gate + E2E + remaining polish
 

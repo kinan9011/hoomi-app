@@ -5,6 +5,7 @@ import '../../../core/api/admin_collections_api_paths.dart';
 import '../../../core/api/api_error_mapper.dart';
 import '../../../core/api/backups_api_paths.dart';
 import '../../../core/api/dio_provider.dart';
+import '../../../core/api/subscriptions_admin_api_paths.dart';
 import '../../../core/logging/logs.dart';
 import '../../settings/models/settings_models.dart' show GroupRole;
 import '../models/admin_models.dart';
@@ -107,6 +108,55 @@ class AdminRepository {
         cancelToken: cancelToken,
       ),
     );
+  }
+
+  // --- Subscription: Admin Ops ---
+
+  /// Bulk-assigns a tier across users via POST /api/v1/admin/subscription/bulk-assign.
+  Future<void> bulkAssignSubscriptionsAdmin(
+    Map<String, dynamic> payload, {
+    CancelToken? cancelToken,
+  }) async {
+    await _guard(
+      () => _dio.post<void>(
+        SubscriptionsAdminApiPaths.bulkAssign,
+        data: payload,
+        cancelToken: cancelToken,
+      ),
+    );
+  }
+
+  /// Fetches payment history for a user via
+  /// GET /api/v1/admin/subscription/payments/{userId}.
+  Future<List<dynamic>> fetchUserSubscriptionPayments(
+    String userId, {
+    CancelToken? cancelToken,
+  }) async {
+    final r = await _guard(
+      () => _dio.get<dynamic>(
+        SubscriptionsAdminApiPaths.payments(userId),
+        cancelToken: cancelToken,
+      ),
+    );
+    final data = r.data;
+    return data is List
+        ? data
+        : (data as Map<String, dynamic>)['items'] as List? ?? [];
+  }
+
+  /// Fetches usage stats for a user via
+  /// GET /api/v1/admin/subscription/usage/{userId}.
+  Future<Map<String, dynamic>> fetchUserSubscriptionUsage(
+    String userId, {
+    CancelToken? cancelToken,
+  }) async {
+    final r = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        SubscriptionsAdminApiPaths.usage(userId),
+        cancelToken: cancelToken,
+      ),
+    );
+    return r.data ?? const {};
   }
 
   // --- Subscription Tiers ---
