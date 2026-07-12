@@ -58,4 +58,4 @@ v7.4 App-Wide Compliance Cluster (Phases 113..120) — milestone complete, ready
 
 ## Next Action
 
-Archive milestone v7.4 (run `/gsd-complete-milestone` for v7.4).
+Milestone v7.4 archived. Awaiting next milestone direction.
