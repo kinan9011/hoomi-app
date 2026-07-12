@@ -224,9 +224,28 @@ String? _moduleRedirect(Ref ref, String path) {
 /// [enabled]; null when navigation is allowed.
 @visibleForTesting
 String? moduleRedirectForPath(String path, Set<String> enabled) {
-  // ponytail: linear scan of routeManifest is fine — manifest has ~140 entries
-  // and is rarely mutated; upgrade to a Map<path, RouteSpec> if this becomes a
-  // hot path. Walk parents to resolve subroute paths like /pantry/food/:id.
+  final resolved = resolvePathModule(path);
+  if (resolved == null) return null;
+  if (isManifestModuleAllowed(resolved, enabled)) return null;
+  return Routes.dashboard_;
+}
+
+/// Resolves a request path to the specific module that gates it (or null when
+/// the path is not module-gated).
+///
+/// Pantry subroutes need finer-grained resolution than the manifest's parent
+/// `'pantry'` module string: `/pantry/food*` is gated by `food`, supplies by
+/// `supplies`, etc. Anything else falls back to the manifest's module string.
+String? resolvePathModule(String path) {
+  // ponytail: ordered longest-prefix match covers all pantry children; the
+  // manifest has no deeper prefix overlap so a table beats a regex fan-out.
+  if (path == '/pantry' || path.startsWith('/pantry/food') ||
+      path.startsWith('/pantry/supplies')) {
+    if (path.startsWith('/pantry/food')) return 'food';
+    if (path.startsWith('/pantry/supplies')) return 'supplies';
+    return 'pantry';
+  }
+
   RouteSpec? spec;
   for (final r in routeManifest) {
     if (r.path == path) {
@@ -248,9 +267,7 @@ String? moduleRedirectForPath(String path, Set<String> enabled) {
 
   final module = spec.module;
   if (module == 'standalone' || module == 'footer') return null;
-
-  if (isManifestModuleAllowed(module, enabled)) return null;
-  return Routes.dashboard_;
+  return module;
 }
 
 /// True if a manifest module string is allowed through for the given enabled
@@ -281,6 +298,14 @@ bool isManifestModuleAllowed(String manifestModule, Set<String> enabled) {
           enabled.contains('supplies') ||
           enabled.contains('shopping') ||
           enabled.contains('recipes');
+    case 'food':
+      return enabled.contains('food');
+    case 'supplies':
+      return enabled.contains('supplies');
+    case 'shopping':
+      return enabled.contains('shopping');
+    case 'recipes':
+      return enabled.contains('recipes');
     default:
       return enabled.contains(manifestModule);
   }

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../analytics/analytics_service.dart';
 import '../env.dart';
 
+import '../../features/_shared/providers.dart';
 import '../../features/auth/auth_controller.dart';
 import '../../features/dashboard/ui/dashboard_screen.dart';
 import '../../features/onboarding/data/onboarding_notifier.dart';
@@ -23,6 +24,11 @@ final goRouterProvider = Provider<GoRouter>((ref) {
   final refresh = _RouterRefreshNotifier();
   ref.listen<AuthState>(authControllerProvider, (_, _) => refresh.notify());
   ref.listen<OnboardingState>(firstRunProvider, (_, _) => refresh.notify());
+  // ponytail: enabledModulesProvider starts empty and fills asynchronously
+  // (preferencesControllerProvider's load() fires-and-forgets); without this
+  // listener, valid gated deep links land before prefs resolve and the
+  // module guard bounces them to /dashboard.
+  ref.listen<Set<String>>(enabledModulesProvider, (_, _) => refresh.notify());
   ref.onDispose(refresh.dispose);
 
   final router = GoRouter(

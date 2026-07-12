@@ -40,6 +40,13 @@ void main() {
       expect(isManifestModuleAllowed('pantry', {'recipes'}), isTrue);
     });
 
+    test('pantry submodules check their own id', () {
+      expect(isManifestModuleAllowed('food', {'food'}), isTrue);
+      expect(isManifestModuleAllowed('food', {'recipes'}), isFalse);
+      expect(isManifestModuleAllowed('supplies', {'supplies'}), isTrue);
+      expect(isManifestModuleAllowed('supplies', {'food'}), isFalse);
+    });
+
     test('unknown module id must be in enabled set', () {
       expect(isManifestModuleAllowed('expenses', const {}), isFalse);
       expect(isManifestModuleAllowed('expenses', {'expenses'}), isTrue);
@@ -165,6 +172,68 @@ void main() {
         expect(disabledResult, Routes.dashboard_);
       },
     );
+
+    test(
+      '/pantry/food is gated by food module specifically '
+      '(recipes-enabled user is still blocked)',
+      () {
+        // Important 3: pantry leak fix — subroutes resolve to their specific
+        // submodule, not the umbrella 'pantry' id.
+        final r = moduleRedirectForPath(
+          '/pantry/food',
+          <String>{
+            'inventory',
+            'locations',
+            'tags',
+            'scanner',
+            'recipes',
+            'shopping',
+            'supplies',
+          },
+        );
+        expect(r, Routes.dashboard_);
+      },
+    );
+
+    test('/pantry/food passes when food module is enabled', () {
+      final r = moduleRedirectForPath(
+        '/pantry/food/abc-123',
+        <String>{
+          'inventory',
+          'locations',
+          'tags',
+          'scanner',
+          'food',
+        },
+      );
+      expect(r, isNull);
+    });
+
+    test('/pantry/supplies is gated by supplies module', () {
+      final blocked = moduleRedirectForPath(
+        '/pantry/supplies',
+        const <String>{
+          'inventory',
+          'locations',
+          'tags',
+          'scanner',
+          'food',
+        },
+      );
+      expect(blocked, Routes.dashboard_);
+
+      final ok = moduleRedirectForPath(
+        '/pantry/supplies',
+        <String>{
+          'inventory',
+          'locations',
+          'tags',
+          'scanner',
+          'supplies',
+        },
+      );
+      expect(ok, isNull);
+    });
 
     test('subroute /pantry/food resolves to pantry module', () {
       final r = moduleRedirectForPath(
