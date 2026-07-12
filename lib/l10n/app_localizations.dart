@@ -2200,6 +2200,30 @@ abstract class AppLocalizations {
   /// **'Expenses'**
   String get drawerSubExpensesSub;
 
+  /// No description provided for @drawerSubBudgets.
+  ///
+  /// In en, this message translates to:
+  /// **'Budgets'**
+  String get drawerSubBudgets;
+
+  /// No description provided for @drawerSubTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get drawerSubTags;
+
+  /// No description provided for @drawerSubTemplates.
+  ///
+  /// In en, this message translates to:
+  /// **'Templates'**
+  String get drawerSubTemplates;
+
+  /// No description provided for @drawerSubFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Format'**
+  String get drawerSubFormat;
+
   /// No description provided for @expensesTransactionsTitle.
   ///
   /// In en, this message translates to:

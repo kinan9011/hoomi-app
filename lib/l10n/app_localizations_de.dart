@@ -1137,6 +1137,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get drawerSubExpensesSub => 'Ausgaben';
 
   @override
+  String get drawerSubBudgets => 'Budgets';
+
+  @override
+  String get drawerSubTags => 'Tags';
+
+  @override
+  String get drawerSubTemplates => 'Vorlagen';
+
+  @override
+  String get drawerSubFormat => 'Format';
+
+  @override
   String get expensesTransactionsTitle => 'Alle Transaktionen';
 
   @override

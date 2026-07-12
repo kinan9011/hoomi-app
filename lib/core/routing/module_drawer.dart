@@ -26,6 +26,50 @@ final RouteSpec _signOutDestination = RouteSpec(
 List<RouteSpec> drawerEntries() =>
     routeManifest.where((r) => r.showInDrawer).toList(growable: false);
 
+/// Build a tree of drawer entries from the flat manifest. Roots are entries
+/// whose parent is null or whose parent isn't itself a drawer entry. Children
+/// are drawer entries nested under those roots via [RouteSpec.parent].
+List<_DrawerNode> _drawerTree(String? selectedRoute) {
+  final entries = drawerEntries();
+  final byId = {for (final e in entries) e.id: e};
+  final children = <String, List<RouteSpec>>{};
+  final roots = <RouteSpec>[];
+  for (final e in entries) {
+    final p = e.parent;
+    if (p != null && byId.containsKey(p)) {
+      children.putIfAbsent(p, () => []).add(e);
+    } else {
+      roots.add(e);
+    }
+  }
+  return [
+    for (final r in roots)
+      _DrawerNode(
+        spec: r,
+        children: children[r.id] ?? const [],
+        selectedRoute: selectedRoute,
+      ),
+  ];
+}
+
+class _DrawerNode {
+  const _DrawerNode({
+    required this.spec,
+    required this.children,
+    required this.selectedRoute,
+  });
+
+  final RouteSpec spec;
+  final List<RouteSpec> children;
+  final String? selectedRoute;
+
+  bool get isLeaf => children.isEmpty;
+  bool get isSelected =>
+      selectedRoute != null && selectedRoute!.startsWith(spec.path);
+  bool get isInitiallyExpanded =>
+      isSelected && children.any((c) => c.showInDrawer);
+}
+
 /// Footer entries — settings (real route) plus a synthetic sign-out action.
 /// Sign-out is not a route, so it lives outside the manifest.
 List<RouteSpec> footerEntries() {
@@ -88,12 +132,14 @@ class ModuleNavigationTree extends StatelessWidget {
       padding: const EdgeInsets.all(HoomiSpacing.md),
       children: [
         if (showHeader) _DrawerHeader(title: l10n.appTitle),
-        ...drawerEntries().map(
-          (spec) => _DestinationTile(
-            spec: spec,
-            selected: spec.path == selectedRoute,
-            onTap: () => onNavigate?.call(spec.path),
-          ),
+        ..._drawerTree(selectedRoute).map(
+          (node) => node.isLeaf
+              ? _DestinationTile(
+                  spec: node.spec,
+                  selected: node.spec.path == selectedRoute,
+                  onTap: () => onNavigate?.call(node.spec.path),
+                )
+              : _ExpandableGroup(node: node, onNavigate: onNavigate),
         ),
         if (isSuperuser) ...[
           const SizedBox(height: HoomiSpacing.md),
@@ -253,6 +299,86 @@ class _DestinationTile extends StatelessWidget {
   }
 }
 
+class _ExpandableGroup extends StatelessWidget {
+  const _ExpandableGroup({required this.node, required this.onNavigate});
+
+  final _DrawerNode node;
+  final void Function(String route)? onNavigate;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final label = _drawerLabel(node.spec.id, l10n);
+    final parentSelected = node.isSelected;
+
+    final children = <Widget>[
+      for (final child in node.children)
+        _DestinationTile(
+          spec: child,
+          selected: child.path == node.selectedRoute,
+          onTap: () => onNavigate?.call(child.path),
+        ),
+    ];
+
+    final tile = Theme(
+      data: theme.copyWith(
+        dividerColor: Colors.transparent,
+        splashColor: theme.colorScheme.primary.withValues(alpha: 0.08),
+        highlightColor: theme.colorScheme.primary.withValues(alpha: 0.05),
+      ),
+      child: ExpansionTile(
+        initiallyExpanded: node.isInitiallyExpanded,
+        tilePadding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
+        childrenPadding: const EdgeInsets.only(
+          left: HoomiSpacing.md,
+          bottom: HoomiSpacing.xs,
+        ),
+        shape: const RoundedRectangleBorder(
+          side: BorderSide(color: Colors.transparent),
+        ),
+        collapsedShape: const RoundedRectangleBorder(
+          side: BorderSide(color: Colors.transparent),
+        ),
+        iconColor: theme.colorScheme.primary,
+        collapsedIconColor: theme.colorScheme.onSurfaceVariant,
+        title: Text(
+          label,
+          style: TextStyle(
+            fontWeight: parentSelected ? FontWeight.bold : FontWeight.normal,
+            color: parentSelected
+                ? theme.colorScheme.primary
+                : theme.colorScheme.onSurface,
+          ),
+        ),
+        leading: Icon(
+          _drawerIcon(node.spec.id),
+          color: parentSelected
+              ? theme.colorScheme.primary
+              : theme.colorScheme.onSurface,
+        ),
+        trailing: node.spec.premium
+            ? Icon(
+                Icons.lock_outline,
+                size: 18,
+                color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.5),
+                semanticLabel: 'Requires Premium Subscription',
+              )
+            : null,
+        children: children,
+      ),
+    );
+
+    if (!node.spec.premium) return tile;
+
+    return SubscriptionGuard(
+      requiredTier: SubscriptionTier.premium,
+      featureName: l10n.payFeatureModules,
+      child: tile,
+    );
+  }
+}
+
 class _FooterTile extends StatelessWidget {
   const _FooterTile({
     required this.spec,
@@ -310,6 +436,22 @@ IconData _drawerIcon(String id) {
       return Icons.electrical_services_outlined;
     case 'subscriptionTrackerRoot':
       return Icons.receipt_long_outlined;
+    case 'expensesRoot':
+      return Icons.account_balance_wallet_outlined;
+    case 'expensesWallets':
+      return Icons.account_balance_wallet_outlined;
+    case 'expensesTransactionsList':
+      return Icons.swap_horiz_outlined;
+    case 'expensesCategories':
+      return Icons.category_outlined;
+    case 'expensesBudgets':
+      return Icons.savings_outlined;
+    case 'expensesTags':
+      return Icons.local_offer_outlined;
+    case 'expensesTemplates':
+      return Icons.description_outlined;
+    case 'expensesFormat':
+      return Icons.tune_outlined;
     case 'settings':
       return Icons.settings_outlined;
     case _signOutRouteId:
@@ -337,6 +479,22 @@ String _drawerLabel(String id, AppLocalizations l10n) {
       return l10n.utilities;
     case 'subscriptionTrackerRoot':
       return l10n.subscriptionsModule;
+    case 'expensesRoot':
+      return l10n.expensesModule;
+    case 'expensesWallets':
+      return l10n.drawerSubAccounts;
+    case 'expensesTransactionsList':
+      return l10n.drawerSubTransactions;
+    case 'expensesCategories':
+      return l10n.drawerSubCategories;
+    case 'expensesBudgets':
+      return l10n.drawerSubBudgets;
+    case 'expensesTags':
+      return l10n.drawerSubTags;
+    case 'expensesTemplates':
+      return l10n.drawerSubTemplates;
+    case 'expensesFormat':
+      return l10n.drawerSubFormat;
     default:
       return id;
   }

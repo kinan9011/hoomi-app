@@ -303,6 +303,7 @@ final Map<String, ScreenFactory> screenFactories = {
       const NotificationChannelSettingsScreen(),
 
   // Expenses (Task 9).
+  'expensesRoot': (c, s) => const ExpensesAccountListScreen(),
   'expensesWallets': (c, s) => const ExpensesAccountListScreen(),
   'expensesWalletCreate': (c, s) => const ExpensesAccountFormScreen(),
   'expensesWalletDetail': (c, s) =>

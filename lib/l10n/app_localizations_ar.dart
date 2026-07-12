@@ -1141,6 +1141,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get drawerSubExpensesSub => 'المصروفات';
 
   @override
+  String get drawerSubBudgets => 'الميزانيات';
+
+  @override
+  String get drawerSubTags => 'الوسوم';
+
+  @override
+  String get drawerSubTemplates => 'القوالب';
+
+  @override
+  String get drawerSubFormat => 'التنسيق';
+
+  @override
   String get expensesTransactionsTitle => 'كل المعاملات';
 
   @override

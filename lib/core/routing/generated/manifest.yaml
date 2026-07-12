@@ -643,12 +643,20 @@ routes:
     show_in_drawer: false
 
   # Expenses — wallets, categories, transactions, budgets, tags, templates, etc.
-  - id: expensesWallets
-    path: /expenses/wallets
+  - id: expensesRoot
+    path: /expenses
     module: expenses
     screen: ExpensesAccountListScreen
     fullscreen: true
-    show_in_drawer: false
+    show_in_drawer: true
+    premium: true
+  - id: expensesWallets
+    path: /expenses/wallets
+    module: expenses
+    parent: expensesRoot
+    screen: ExpensesAccountListScreen
+    fullscreen: true
+    show_in_drawer: true
   - id: expensesWalletCreate
     path: /expenses/wallets/create
     module: expenses
@@ -680,9 +688,10 @@ routes:
   - id: expensesCategories
     path: /expenses/categories
     module: expenses
+    parent: expensesRoot
     screen: ExpensesCategoryListScreen
     fullscreen: true
-    show_in_drawer: false
+    show_in_drawer: true
   - id: expensesCategoryCreate
     path: /expenses/categories/create
     module: expenses
@@ -700,9 +709,10 @@ routes:
   - id: expensesTransactionsList
     path: /expenses/transactions
     module: expenses
+    parent: expensesRoot
     screen: ExpensesTransactionsPlaceholder
     fullscreen: true
-    show_in_drawer: false
+    show_in_drawer: true
     premium: true
   - id: expensesTransactionCreate
     path: /expenses/transactions/create
@@ -728,9 +738,10 @@ routes:
   - id: expensesBudgets
     path: /expenses/budgets
     module: expenses
+    parent: expensesRoot
     screen: ExpensesBudgetListScreen
     fullscreen: true
-    show_in_drawer: false
+    show_in_drawer: true
   - id: expensesBudgetCreate
     path: /expenses/budgets/create
     module: expenses
@@ -761,9 +772,10 @@ routes:
   - id: expensesTags
     path: /expenses/tags
     module: expenses
+    parent: expensesRoot
     screen: ExpensesTagsScreen
     fullscreen: true
-    show_in_drawer: false
+    show_in_drawer: true
   - id: expensesTagGroups
     path: /expenses/tags/groups
     module: expenses
@@ -781,9 +793,10 @@ routes:
   - id: expensesTemplates
     path: /expenses/templates
     module: expenses
+    parent: expensesRoot
     screen: ExpensesTemplatesScreen
     fullscreen: true
-    show_in_drawer: false
+    show_in_drawer: true
   - id: expensesTemplateCreate
     path: /expenses/templates/create
     module: expenses
@@ -819,9 +832,10 @@ routes:
   - id: expensesFormat
     path: /expenses/format
     module: expenses
+    parent: expensesRoot
     screen: ExpensesFormatPreferencesScreen
     fullscreen: true
-    show_in_drawer: false
+    show_in_drawer: true
   - id: expensesMcp
     path: /expenses/mcp
     module: expenses

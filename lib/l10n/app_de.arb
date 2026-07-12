@@ -95,6 +95,10 @@
   "drawerSubManufacturers": "Hersteller",
   "drawerSubSubscriptions": "Abonnements",
   "drawerSubExpensesSub": "Ausgaben",
+  "drawerSubBudgets": "Budgets",
+  "drawerSubTags": "Tags",
+  "drawerSubTemplates": "Vorlagen",
+  "drawerSubFormat": "Format",
   "expensesTransactionsTitle": "Alle Transaktionen",
   "printingInventoryTitle": "Spulen / Flaschen",
   "printingLocationsTitle": "Standorte"

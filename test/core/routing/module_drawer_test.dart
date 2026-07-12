@@ -99,17 +99,34 @@ void main() {
     await tester.pumpWidget(buildHarness(controller, selectedRoute: '/pantry'));
     await tester.pumpAndSettle();
 
-    // Manifest entries marked showInDrawer: true render flat (no expandable
-    // children in the manifest model — the OLD HoomiNavigationDestination
-    // hierarchy was removed by Task 14 cleanup).
+    // Top-level drawer groups always visible.
     expect(find.text('Pantry'), findsOneWidget);
     expect(find.text('Shopping'), findsOneWidget);
-    expect(find.text('Stores'), findsOneWidget);
     expect(find.text('Recipes'), findsOneWidget);
     expect(find.text('3D Printing'), findsOneWidget);
-    expect(find.text('Printers'), findsOneWidget);
     expect(find.text('Utilities'), findsOneWidget);
     expect(find.text('Subscriptions'), findsOneWidget);
+    expect(find.text('Expenses'), findsOneWidget);
+
+    // Children render under their parent's ExpansionTile. Expand Shopping and
+    // 3D Printing and Expenses to reveal their children.
+    await tester.tap(find.text('Shopping'));
+    await tester.pumpAndSettle();
+    expect(find.text('Stores'), findsOneWidget);
+
+    await tester.tap(find.text('3D Printing'));
+    await tester.pumpAndSettle();
+    expect(find.text('Printers'), findsOneWidget);
+
+    await tester.tap(find.text('Expenses'));
+    await tester.pumpAndSettle();
+    expect(find.text('Accounts'), findsOneWidget);
+    expect(find.text('Transactions'), findsOneWidget);
+    expect(find.text('Categories'), findsOneWidget);
+    expect(find.text('Budgets'), findsOneWidget);
+    expect(find.text('Tags'), findsOneWidget);
+    expect(find.text('Templates'), findsOneWidget);
+    expect(find.text('Format'), findsOneWidget);
   });
 
   testWidgets('tapping a drawer entry invokes onNavigate', (tester) async {
