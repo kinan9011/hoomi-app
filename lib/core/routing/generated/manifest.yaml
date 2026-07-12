@@ -203,3 +203,104 @@ routes:
     screen: RecipeCreateScreen
     params: { id: uuid }
     show_in_drawer: false
+  - id: printingRoot
+    path: /3d-printing
+    module: threeDPrinting
+    screen: PrintingDashboardScreen
+    primary: true
+    show_in_drawer: true
+    premium: true
+  - id: printingCreate
+    path: /3d-printing/create
+    module: threeDPrinting
+    parent: printingRoot
+    screen: PrintingSpoolCreateScreen
+    show_in_drawer: false
+  - id: printingMaterials
+    path: /3d-printing/materials
+    module: threeDPrinting
+    parent: printingRoot
+    screen: PrintingMaterialsScreen
+    show_in_drawer: false
+  - id: printingManufacturers
+    path: /3d-printing/manufacturers
+    module: threeDPrinting
+    parent: printingRoot
+    screen: PrintingManufacturersScreen
+    show_in_drawer: false
+  - id: printingPrinters
+    path: /3d-printing/printers
+    module: threeDPrinting
+    parent: printingRoot
+    screen: PrintingPrintersListScreen
+    show_in_drawer: true
+  - id: printingPrintersCreate
+    path: /3d-printing/printers/create
+    module: threeDPrinting
+    parent: printingPrinters
+    screen: PrintingPrintersListScreen
+    show_in_drawer: false
+  - id: printingPrinterDetail
+    path: /3d-printing/printers/:id
+    module: threeDPrinting
+    parent: printingPrinters
+    screen: PrintingPrinterDetailScreen
+    params: { id: uuid }
+    show_in_drawer: false
+  - id: printingPrinterEdit
+    path: /3d-printing/printers/:id/edit
+    module: threeDPrinting
+    parent: printingPrinterDetail
+    screen: PrintingPrinterDetailScreen
+    params: { id: uuid }
+    show_in_drawer: false
+  - id: printingSettings
+    path: /3d-printing/settings
+    module: threeDPrinting
+    parent: printingRoot
+    screen: PrintingSettingsScreen
+    show_in_drawer: false
+  - id: printingExtraFieldDefs
+    path: /3d-printing/extra-field-defs
+    module: threeDPrinting
+    parent: printingRoot
+    screen: PrintingExtraFieldDefsScreen
+    show_in_drawer: false
+  - id: printingBackup
+    path: /3d-printing/backup
+    module: threeDPrinting
+    parent: printingRoot
+    screen: PrintingBackupScreen
+    show_in_drawer: false
+  - id: printingDashboardConfig
+    path: /3d-printing/dashboard-config
+    module: threeDPrinting
+    parent: printingRoot
+    screen: PrintingDashboardConfigScreen
+    show_in_drawer: false
+  - id: printingInventory
+    path: /3d-printing/inventory
+    module: threeDPrinting
+    parent: printingRoot
+    screen: PrintingInventoryPlaceholder
+    show_in_drawer: false
+  - id: printingLocations
+    path: /3d-printing/locations
+    module: threeDPrinting
+    parent: printingRoot
+    screen: PrintingLocationsPlaceholder
+    show_in_drawer: false
+  - id: printingSpoolDetail
+    path: /3d-printing/:id
+    module: threeDPrinting
+    parent: printingRoot
+    screen: PrintingSpoolDetailScreen
+    params: { id: uuid }
+    show_in_drawer: false
+  - id: printingSpoolWeightHistory
+    path: /3d-printing/:id/weight-history
+    module: threeDPrinting
+    parent: printingSpoolDetail
+    screen: PrintingWeightHistoryScreen
+    params: { id: uuid }
+    show_in_drawer: false

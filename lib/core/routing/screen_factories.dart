@@ -9,6 +9,18 @@ import '../../features/food/ui/food_dashboard_screen.dart';
 import '../../features/food/ui/food_item_create_screen.dart';
 import '../../features/food/ui/food_item_detail_screen.dart';
 import '../../features/food/ui/food_items_list_screen.dart';
+import '../../features/printing/ui/printing_backup_screen.dart';
+import '../../features/printing/ui/printing_dashboard_config_screen.dart';
+import '../../features/printing/ui/printing_dashboard_screen.dart';
+import '../../features/printing/ui/printing_extra_field_defs_screen.dart';
+import '../../features/printing/ui/printing_manufacturers_screen.dart';
+import '../../features/printing/ui/printing_materials_screen.dart';
+import '../../features/printing/ui/printing_printer_detail_screen.dart';
+import '../../features/printing/ui/printing_printers_list_screen.dart';
+import '../../features/printing/ui/printing_settings_screen.dart';
+import '../../features/printing/ui/printing_spool_create_screen.dart';
+import '../../features/printing/ui/printing_spool_detail_screen.dart';
+import '../../features/printing/ui/printing_weight_history_screen.dart';
 import '../../features/recipes/ui/meal_plan_calendar_screen.dart';
 import '../../features/recipes/ui/recipe_create_screen.dart';
 import '../../features/recipes/ui/recipe_detail_screen.dart';
@@ -90,4 +102,48 @@ final Map<String, ScreenFactory> screenFactories = {
       RecipeDetailScreen(recipeId: s.pathParameters['id']!),
   'recipesDetailEdit': (c, s) =>
       RecipeCreateScreen(recipeId: s.pathParameters['id']!),
+  'printingRoot': (c, s) => const PrintingDashboardScreen(),
+  'printingCreate': (c, s) => const PrintingSpoolCreateScreen(),
+  'printingMaterials': (c, s) => const PrintingMaterialsScreen(),
+  'printingManufacturers': (c, s) => const PrintingManufacturersScreen(),
+  'printingPrinters': (c, s) => const PrintingPrintersListScreen(),
+  'printingPrintersCreate': (c, s) => const PrintingPrintersListScreen(),
+  'printingPrinterDetail': (c, s) =>
+      PrintingPrinterDetailScreen(printerId: s.pathParameters['id']!),
+  'printingPrinterEdit': (c, s) =>
+      PrintingPrinterDetailScreen(printerId: s.pathParameters['id']!),
+  'printingSettings': (c, s) => const PrintingSettingsScreen(),
+  'printingExtraFieldDefs': (c, s) => const PrintingExtraFieldDefsScreen(),
+  'printingBackup': (c, s) => const PrintingBackupScreen(),
+  'printingDashboardConfig': (c, s) => const PrintingDashboardConfigScreen(),
+  'printingInventory': (c, s) {
+    final l10n = AppLocalizations.of(c)!;
+    final dest = destinationByRoute('/3d-printing/inventory');
+    return FeaturePlaceholderView(
+      icon: dest?.icon ?? Icons.inventory_2_outlined,
+      title: dest?.placeholderTitleBuilder?.call(l10n) ??
+          dest?.labelBuilder(l10n) ??
+          l10n.featureComingNext,
+      body: dest?.placeholderBodyBuilder?.call(l10n) ??
+          l10n.modulePlaceholderBody,
+      actionLabel: l10n.comingSoon,
+    );
+  },
+  'printingLocations': (c, s) {
+    final l10n = AppLocalizations.of(c)!;
+    final dest = destinationByRoute('/3d-printing/locations');
+    return FeaturePlaceholderView(
+      icon: dest?.icon ?? Icons.location_on_outlined,
+      title: dest?.placeholderTitleBuilder?.call(l10n) ??
+          dest?.labelBuilder(l10n) ??
+          l10n.featureComingNext,
+      body: dest?.placeholderBodyBuilder?.call(l10n) ??
+          l10n.modulePlaceholderBody,
+      actionLabel: l10n.comingSoon,
+    );
+  },
+  'printingSpoolDetail': (c, s) =>
+      PrintingSpoolDetailScreen(spoolId: s.pathParameters['id']!),
+  'printingSpoolWeightHistory': (c, s) =>
+      PrintingWeightHistoryScreen(spoolId: s.pathParameters['id']!),
 };

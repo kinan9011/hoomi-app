@@ -75,18 +75,6 @@ import '../../features/settings/ui/tools_screen.dart';
 import '../../features/payments/data/subscription_status_notifier.dart';
 import '../../features/payments/models/subscription_models.dart';
 import '../../features/settings/ui/trash_screen.dart';
-import '../../features/printing/ui/printing_backup_screen.dart';
-import '../../features/printing/ui/printing_dashboard_config_screen.dart';
-import '../../features/printing/ui/printing_dashboard_screen.dart';
-import '../../features/printing/ui/printing_extra_field_defs_screen.dart';
-import '../../features/printing/ui/printing_manufacturers_screen.dart';
-import '../../features/printing/ui/printing_materials_screen.dart';
-import '../../features/printing/ui/printing_printer_detail_screen.dart';
-import '../../features/printing/ui/printing_printers_list_screen.dart';
-import '../../features/printing/ui/printing_settings_screen.dart';
-import '../../features/printing/ui/printing_spool_create_screen.dart';
-import '../../features/printing/ui/printing_spool_detail_screen.dart';
-import '../../features/printing/ui/printing_weight_history_screen.dart';
 import '../../features/subscription_tracker/ui/subscription_tracker_create_screen.dart';
 import '../../features/subscription_tracker/ui/subscription_tracker_dashboard_screen.dart';
 import '../../features/subscription_tracker/ui/subscription_tracker_expenses_screen.dart';
@@ -563,8 +551,12 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   ),
                 ],
               ),
+              // 3D Printing subtree — wired from `manifest.yaml` via the
+              // `screenFactories` registry (Task 6).
               GoRoute(
-                path: AppRoutes.threeDPrinting,
+                path: routeManifest
+                    .firstWhere((r) => r.id == 'printingRoot')
+                    .path,
                 redirect: (context, state) {
                   final tier = ref
                       .read(subscriptionStatusNotifierProvider)
@@ -576,42 +568,45 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   }
                   return null;
                 },
-                builder: (context, state) => const PrintingDashboardScreen(),
+                builder: (c, s) => screenFactories['printingRoot']!(c, s),
                 routes: [
                   GoRoute(
                     path: 'create',
-                    builder: (c, s) => const PrintingSpoolCreateScreen(),
+                    builder: (c, s) =>
+                        screenFactories['printingCreate']!(c, s),
                   ),
                   GoRoute(
                     path: 'materials',
-                    builder: (c, s) => const PrintingMaterialsScreen(),
+                    builder: (c, s) =>
+                        screenFactories['printingMaterials']!(c, s),
                   ),
                   GoRoute(
                     path: 'manufacturers',
-                    builder: (c, s) => const PrintingManufacturersScreen(),
+                    builder: (c, s) =>
+                        screenFactories['printingManufacturers']!(c, s),
                   ),
                   GoRoute(
                     path: 'printers',
-                    builder: (c, s) => const PrintingPrintersListScreen(),
+                    builder: (c, s) =>
+                        screenFactories['printingPrinters']!(c, s),
                     routes: [
                       // Create + edit are modal sheets triggered from the
                       // list / detail screens; the sub-routes resolve to the
                       // nearest shell screen so deep links land somewhere.
                       GoRoute(
                         path: 'create',
-                        builder: (c, s) => const PrintingPrintersListScreen(),
+                        builder: (c, s) =>
+                            screenFactories['printingPrintersCreate']!(c, s),
                       ),
                       GoRoute(
                         path: ':id',
-                        builder: (c, s) => PrintingPrinterDetailScreen(
-                          printerId: s.pathParameters['id']!,
-                        ),
+                        builder: (c, s) =>
+                            screenFactories['printingPrinterDetail']!(c, s),
                         routes: [
                           GoRoute(
                             path: 'edit',
-                            builder: (c, s) => PrintingPrinterDetailScreen(
-                              printerId: s.pathParameters['id']!,
-                            ),
+                            builder: (c, s) =>
+                                screenFactories['printingPrinterEdit']!(c, s),
                           ),
                         ],
                       ),
@@ -619,19 +614,23 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   ),
                   GoRoute(
                     path: 'settings',
-                    builder: (c, s) => const PrintingSettingsScreen(),
+                    builder: (c, s) =>
+                        screenFactories['printingSettings']!(c, s),
                   ),
                   GoRoute(
                     path: 'extra-field-defs',
-                    builder: (c, s) => const PrintingExtraFieldDefsScreen(),
+                    builder: (c, s) =>
+                        screenFactories['printingExtraFieldDefs']!(c, s),
                   ),
                   GoRoute(
                     path: 'backup',
-                    builder: (c, s) => const PrintingBackupScreen(),
+                    builder: (c, s) =>
+                        screenFactories['printingBackup']!(c, s),
                   ),
                   GoRoute(
                     path: 'dashboard-config',
-                    builder: (c, s) => const PrintingDashboardConfigScreen(),
+                    builder: (c, s) =>
+                        screenFactories['printingDashboardConfig']!(c, s),
                   ),
                   // Phase N: drawer sub-page targets. Placeholder screens —
                   // full list views TBD. Existing dashboard already surfaces
@@ -639,29 +638,23 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   // destination without faking a navigation.
                   GoRoute(
                     path: 'inventory',
-                    builder: (c, s) => _buildPlaceholderScreen(
-                      c,
-                      AppRoutes.printingInventory,
-                    ),
+                    builder: (c, s) =>
+                        screenFactories['printingInventory']!(c, s),
                   ),
                   GoRoute(
                     path: 'locations',
-                    builder: (c, s) => _buildPlaceholderScreen(
-                      c,
-                      AppRoutes.printingLocations,
-                    ),
+                    builder: (c, s) =>
+                        screenFactories['printingLocations']!(c, s),
                   ),
                   GoRoute(
                     path: ':id',
-                    builder: (c, s) => PrintingSpoolDetailScreen(
-                      spoolId: s.pathParameters['id']!,
-                    ),
+                    builder: (c, s) =>
+                        screenFactories['printingSpoolDetail']!(c, s),
                     routes: [
                       GoRoute(
                         path: 'weight-history',
-                        builder: (c, s) => PrintingWeightHistoryScreen(
-                          spoolId: s.pathParameters['id']!,
-                        ),
+                        builder: (c, s) =>
+                            screenFactories['printingSpoolWeightHistory']!(c, s),
                       ),
                     ],
                   ),
