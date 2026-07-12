@@ -53,6 +53,7 @@ abstract final class ItemsApiPaths {
   static String templateCreateItem(String id)   => '/api/v1/templates/$id/create-item';
 
   // ── Maintenance (top-level resource) ─────────────────────────────────────
+  static const String maintenanceList            = '/api/v1/maintenance';
   static String maintenance(String id)          => '/api/v1/maintenance/$id';
 
   // ── Lending (top-level resource) ──────────────────────────────────────────

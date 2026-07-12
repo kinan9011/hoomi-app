@@ -38,6 +38,7 @@ import '../../features/items/ui/item_detail_screen.dart';
 import '../../features/items/ui/item_form_screen.dart';
 import '../../features/items/ui/item_lending_screen.dart';
 import '../../features/items/ui/items_list_screen.dart';
+import '../../features/items/ui/trash_bin_screen.dart';
 import '../../features/locations/ui/floor_plan_screen.dart';
 import '../../features/locations/ui/location_detail_screen.dart';
 import '../../features/locations/ui/locations_screen.dart';

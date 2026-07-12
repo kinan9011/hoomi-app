@@ -640,6 +640,8 @@ class ConditionEntry with _$ConditionEntry {
     @JsonKey(name: 'item_id') String? itemId,
     required String condition,
     String? notes,
+    String? userId,
+    String? userName,
     @JsonKey(
       name: 'created_at',
       fromJson: _nullableDateTimeFromJson,
@@ -877,4 +879,105 @@ class OcrReceiptResult with _$OcrReceiptResult {
 
   factory OcrReceiptResult.fromJson(Map<String, dynamic> json) =>
       _$OcrReceiptResultFromJson(json);
+}
+
+// Phase 116: Trash, Barcode, Active Lending
+
+@freezed
+class ItemTrashOut with _$ItemTrashOut {
+  const factory ItemTrashOut({
+    required String id,
+    required String name,
+    String? description,
+    @Default(0) int quantity,
+    String? condition,
+    @Default(false) bool archived,
+    String? assetId,
+    String? itemType,
+    @Default(false) bool insured,
+    String? insuranceProvider,
+    String? insurancePolicyNumber,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? insuranceValue,
+    @Default(0) int lowStockThreshold,
+    String? imageId,
+    String? thumbnailId,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _utcDateOnlyToJson,
+    )
+    DateTime? warrantyExpires,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _utcDateOnlyToJson,
+    )
+    DateTime? soldTime,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _utcDateOnlyToJson,
+    )
+    DateTime? deletedAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _utcDateOnlyToJson,
+    )
+    DateTime? expiresAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _utcDateOnlyToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _utcDateOnlyToJson,
+    )
+    DateTime? updatedAt,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? purchasePrice,
+    ItemLocationSummary? location,
+    @Default(<ItemTagSummary>[]) List<ItemTagSummary> tags,
+  }) = _ItemTrashOut;
+
+  factory ItemTrashOut.fromJson(Map<String, dynamic> json) =>
+      _$ItemTrashOutFromJson(json);
+}
+
+@freezed
+class TrashItemsResult with _$TrashItemsResult {
+  const factory TrashItemsResult({
+    @Default(<ItemTrashOut>[]) List<ItemTrashOut> items,
+  }) = _TrashItemsResult;
+
+  factory TrashItemsResult.fromJson(Map<String, dynamic> json) =>
+      _$TrashItemsResultFromJson(json);
+}
+
+@freezed
+class BarcodeProduct with _$BarcodeProduct {
+  const factory BarcodeProduct({
+    String? barcode,
+    String? imageBase64,
+    @JsonKey(name: 'imageURL') String? imageUrl,
+    String? manufacturer,
+    String? modelNumber,
+    String? notes,
+    @JsonKey(name: 'search_engine_name') String? searchEngineName,
+    // The nested item field matches repo.ItemCreate — modeled as raw map to
+    // avoid deep duplication of ItemCreateRequest.
+    @JsonKey(includeIfNull: false) Map<String, dynamic>? item,
+  }) = _BarcodeProduct;
+
+  factory BarcodeProduct.fromJson(Map<String, dynamic> json) =>
+      _$BarcodeProductFromJson(json);
+}
+
+@freezed
+class ActiveLendingResponse with _$ActiveLendingResponse {
+  const factory ActiveLendingResponse({
+    @Default(0) int count,
+    @Default(<LendingRecord>[]) List<LendingRecord> items,
+  }) = _ActiveLendingResponse;
+
+  factory ActiveLendingResponse.fromJson(Map<String, dynamic> json) =>
+      _$ActiveLendingResponseFromJson(json);
 }
