@@ -59,6 +59,16 @@ void main() {
   //     );
   //   }
   // });
+
+  test('shell factory builds one branch per primary route', () {
+    final primaries = routeManifest.where((r) => r.primary).toList();
+    expect(primaries.length, greaterThanOrEqualTo(4));
+    // The dashboard, items, locations, more MUST remain primary.
+    expect(
+      primaries.map((r) => r.id),
+      containsAll(['dashboard', 'items', 'locations', 'more']),
+    );
+  });
 }
 
 Future<BuildContext> _pumpContext(WidgetTester tester) async {

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/calendar/ui/calendar_screen.dart';
+import '../../features/dashboard/ui/dashboard_screen.dart';
 import '../../features/expenses/ui/expenses_account_detail_screen.dart';
 import '../../features/expenses/ui/expenses_account_form_screen.dart';
 import '../../features/expenses/ui/expenses_account_list_screen.dart';
@@ -61,7 +62,19 @@ import '../../features/recipes/ui/recipe_create_screen.dart';
 import '../../features/recipes/ui/recipe_detail_screen.dart';
 import '../../features/recipes/ui/recipe_tags_screen.dart';
 import '../../features/recipes/ui/recipes_screen.dart';
+import '../../features/locations/ui/floor_plan_screen.dart';
+import '../../features/locations/ui/location_detail_screen.dart';
+import '../../features/locations/ui/locations_screen.dart';
 import '../../features/reports/ui/reports_screen.dart';
+import '../../features/items/ui/item_activity_screen.dart';
+import '../../features/items/ui/item_detail_screen.dart';
+import '../../features/items/ui/item_form_screen.dart';
+import '../../features/items/ui/item_lending_screen.dart';
+import '../../features/items/ui/items_list_screen.dart';
+import '../../features/items/data/item_form_controller.dart';
+import '../../features/shell/ui/more_menu_screen.dart';
+import '../../features/tags/ui/tag_detail_screen.dart';
+import '../../features/tags/ui/tags_list_screen.dart';
 import '../../features/settings/ui/about_screen.dart';
 import '../../features/settings/ui/api_keys_screen.dart';
 import '../../features/settings/ui/appearance_screen.dart';
@@ -74,6 +87,7 @@ import '../../features/settings/ui/notification_log_screen.dart';
 import '../../features/settings/ui/notifiers_screen.dart';
 import '../../features/settings/ui/roles_screen.dart';
 import '../../features/settings/ui/shares_screen.dart';
+import '../../features/settings/ui/settings_screen.dart';
 import '../../features/settings/ui/subscription_screen.dart';
 import '../../features/settings/ui/tools_screen.dart';
 import '../../features/settings/ui/trash_screen.dart';
@@ -114,6 +128,34 @@ import 'navigation_destinations.dart';
 typedef ScreenFactory = Widget Function(BuildContext, GoRouterState);
 
 final Map<String, ScreenFactory> screenFactories = {
+  'dashboard': (c, s) => const DashboardScreen(),
+  'items': (c, s) => const ItemsListScreen(),
+  'itemsNew': (c, s) => ItemFormScreen(
+        args: ItemFormArgs.create(
+          initialBarcode: s.uri.queryParameters['barcode'],
+        ),
+      ),
+  'itemsDetail': (c, s) => ItemDetailScreen(itemId: s.pathParameters['id']!),
+  'itemsEdit': (c, s) => ItemFormScreen(
+        args: ItemFormArgs.edit(s.pathParameters['id']!),
+      ),
+  'itemsActivity': (c, s) =>
+      ItemActivityScreen(itemId: s.pathParameters['id']!),
+  'itemsLending': (c, s) =>
+      ItemLendingScreen(itemId: s.pathParameters['id']!),
+  'locations': (c, s) => const LocationsScreen(),
+  'locationsTags': (c, s) => const TagsListScreen(),
+  'locationDetail': (c, s) =>
+      LocationDetailScreen(locationId: s.pathParameters['id']!),
+  'locationFloorPlan': (c, s) => FloorPlanScreen(
+        locationId: s.pathParameters['id']!,
+        locationName: s.extra as String?,
+      ),
+  'tags': (c, s) => const TagsListScreen(),
+  'tagDetail': (c, s) =>
+      TagDetailScreen(tagId: s.pathParameters['id']!),
+  'more': (c, s) => const MoreMenuScreen(),
+  'settings': (c, s) => const SettingsScreen(),
   'pantryRoot': (c, s) => const FoodDashboardScreen(),
   'pantryFood': (c, s) => const FoodItemsListScreen(),
   'pantryFoodNew': (c, s) => const FoodItemCreateScreen(),

@@ -5,12 +5,107 @@ modules:
     premium: true
     drawer: { order: 40, icon: kitchen_outlined, label: pantryModule }
 routes:
+  - id: dashboard
+    path: /dashboard
+    module: dashboard
+    screen: DashboardScreen
+    primary: true
+    show_in_drawer: false
+
+  - id: items
+    path: /items
+    module: items
+    screen: ItemsListScreen
+    primary: true
+    show_in_drawer: false
+  - id: itemsNew
+    path: /items/new
+    parent: items
+    screen: ItemFormScreen
+    show_in_drawer: false
+  - id: itemsDetail
+    path: /items/:id
+    parent: items
+    screen: ItemDetailScreen
+    params: { id: uuid }
+    show_in_drawer: false
+  - id: itemsEdit
+    path: /items/:id/edit
+    parent: itemsDetail
+    screen: ItemFormScreen
+    params: { id: uuid }
+    show_in_drawer: false
+  - id: itemsActivity
+    path: /items/:id/activity
+    parent: itemsDetail
+    screen: ItemActivityScreen
+    params: { id: uuid }
+    show_in_drawer: false
+  - id: itemsLending
+    path: /items/:id/lending
+    parent: itemsDetail
+    screen: ItemLendingScreen
+    params: { id: uuid }
+    show_in_drawer: false
+
+  - id: locations
+    path: /locations
+    module: locations
+    screen: LocationsScreen
+    primary: true
+    show_in_drawer: false
+  - id: locationsTags
+    path: /locations/tags
+    parent: locations
+    screen: TagsListScreen
+    show_in_drawer: false
+  - id: locationDetail
+    path: /locations/:id
+    parent: locations
+    screen: LocationDetailScreen
+    params: { id: uuid }
+    show_in_drawer: false
+  - id: locationFloorPlan
+    path: /locations/:id/floor-plan
+    parent: locationDetail
+    screen: FloorPlanScreen
+    params: { id: uuid }
+    show_in_drawer: false
+
+  - id: tags
+    path: /tags
+    module: tags
+    screen: TagsListScreen
+    primary: true
+    show_in_drawer: false
+  - id: tagDetail
+    path: /tags/:id
+    parent: tags
+    screen: TagDetailScreen
+    params: { id: uuid }
+    show_in_drawer: false
+
+  - id: more
+    path: /more
+    module: more
+    screen: MoreMenuScreen
+    primary: true
+    show_in_drawer: false
+
+  - id: settings
+    path: /settings
+    module: settings
+    screen: SettingsScreen
+    primary: true
+    show_in_drawer: false
+
   - id: pantryRoot
     path: /pantry
     module: pantry
     screen: FoodDashboardScreen
     primary: true
     show_in_drawer: true
+    premium: true
   - id: pantryFood
     path: /pantry/food
     module: pantry
@@ -448,77 +543,92 @@ routes:
 
   # Settings sub-routes (Task 9) — paths preserved from hand-written route tree.
   - id: settingsChangePassword
-    path: /settings/change-password
+    path: change-password
+    parent: settings
     module: settings
     screen: ChangePasswordScreen
     show_in_drawer: false
   - id: settingsEditProfile
-    path: /settings/edit-profile
+    path: edit-profile
+    parent: settings
     module: settings
     screen: EditProfileScreen
     show_in_drawer: false
   - id: settingsAbout
-    path: /settings/about
+    path: about
+    parent: settings
     module: settings
     screen: AboutScreen
     show_in_drawer: false
   - id: settingsCollection
-    path: /settings/collection
+    path: collection
+    parent: settings
     module: settings
     screen: CollectionScreen
     show_in_drawer: false
   - id: settingsMembers
-    path: /settings/members
+    path: members
+    parent: settings
     module: settings
     screen: MembersScreen
     show_in_drawer: false
   - id: settingsInvites
-    path: /settings/invites
+    path: invites
+    parent: settings
     module: settings
     screen: InvitesScreen
     show_in_drawer: false
   - id: settingsRoles
-    path: /settings/roles
+    path: roles
+    parent: settings
     module: settings
     screen: RolesScreen
     show_in_drawer: false
   - id: settingsNotifiers
-    path: /settings/notifiers
+    path: notifiers
+    parent: settings
     module: settings
     screen: NotifiersScreen
     show_in_drawer: false
   - id: settingsShares
-    path: /settings/shares
+    path: shares
+    parent: settings
     module: settings
     screen: SharesScreen
     show_in_drawer: false
   - id: settingsTools
-    path: /settings/tools
+    path: tools
+    parent: settings
     module: settings
     screen: ToolsScreen
     show_in_drawer: false
   - id: settingsSubscription
-    path: /settings/subscription
+    path: subscription
+    parent: settings
     module: settings
     screen: SubscriptionScreen
     show_in_drawer: false
   - id: settingsTrash
-    path: /settings/trash
+    path: trash
+    parent: settings
     module: settings
     screen: TrashScreen
     show_in_drawer: false
   - id: settingsImports
-    path: /settings/imports
+    path: imports
+    parent: settings
     module: settings
     screen: ImportsScreen
     show_in_drawer: false
   - id: settingsNotificationLog
-    path: /settings/notification-log
+    path: notification-log
+    parent: settings
     module: settings
     screen: NotificationLogScreen
     show_in_drawer: false
   - id: settingsNotificationChannels
-    path: /settings/notification-channels
+    path: notification-channels
+    parent: settings
     module: settings
     screen: NotificationChannelSettingsScreen
     show_in_drawer: false
