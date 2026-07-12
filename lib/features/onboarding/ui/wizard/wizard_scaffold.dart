@@ -11,6 +11,8 @@ class WizardScaffold extends StatelessWidget {
     required this.body,
     required this.primaryCta,
     this.onPrimary,
+    this.secondaryCta,
+    this.onSecondary,
     required this.backCta,
     required this.onBack,
     required this.showBack,
@@ -23,6 +25,8 @@ class WizardScaffold extends StatelessWidget {
   final Widget body;
   final String primaryCta;
   final VoidCallback? onPrimary;
+  final String? secondaryCta;
+  final VoidCallback? onSecondary;
   final String backCta;
   final VoidCallback onBack;
   final bool showBack;
@@ -89,24 +93,36 @@ class WizardScaffold extends StatelessWidget {
               ),
               Padding(
                 padding: const EdgeInsets.all(HoomiSpacing.md),
-                child: Row(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    if (showBack) ...[
-                      OutlinedButton(
-                        onPressed: onBack,
-                        child: Text(backCta),
+                    if (secondaryCta != null && onSecondary != null) ...[
+                      TextButton(
+                        onPressed: onSecondary,
+                        child: Text(secondaryCta!),
                       ),
-                      const SizedBox(width: HoomiSpacing.sm),
+                      const SizedBox(height: HoomiSpacing.xs),
                     ],
-                    Expanded(
-                      child: ElevatedButton(
-                        onPressed: onPrimary,
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: colors.accent,
-                          foregroundColor: colors.accentInk,
+                    Row(
+                      children: [
+                        if (showBack) ...[
+                          OutlinedButton(
+                            onPressed: onBack,
+                            child: Text(backCta),
+                          ),
+                          const SizedBox(width: HoomiSpacing.sm),
+                        ],
+                        Expanded(
+                          child: ElevatedButton(
+                            onPressed: onPrimary,
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: colors.accent,
+                              foregroundColor: colors.accentInk,
+                            ),
+                            child: Text(primaryCta),
+                          ),
                         ),
-                        child: Text(primaryCta),
-                      ),
+                      ],
                     ),
                   ],
                 ),

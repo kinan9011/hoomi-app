@@ -66,10 +66,11 @@ class _DashboardPromptStepState extends ConsumerState<DashboardPromptStep> {
           ),
         ),
       ),
-      primaryCta: _busy
-          ? l.onboardingStepDashboardCta
-          : l.onboardingStepDashboardCta,
+      primaryCta:
+          _busy ? l.onboardingCommonFinish : l.onboardingStepDashboardCta,
       onPrimary: _busy ? null : _finish,
+      secondaryCta: l.onboardingStepDashboardSkip,
+      onSecondary: _busy ? null : _finish,
       showBack: flow.stepIndex > 0,
       backCta: l.onboardingCommonBack,
       onBack: () => ref.read(onboardingFlowProvider.notifier).back(),
