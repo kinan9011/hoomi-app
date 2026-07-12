@@ -72,7 +72,6 @@ routes:
   - id: foodBarcodeScan
     path: /pantry/food/barcode-scan
     module: pantry
-    parent: pantryFood
     screen: FoodBarcodeScanScreen
     fullscreen: true
     show_in_drawer: false

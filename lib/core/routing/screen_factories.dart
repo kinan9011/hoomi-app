@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/food/ui/food_audit_screen.dart';
-import '../../features/food/ui/food_barcode_scan_screen.dart';
 import '../../features/food/ui/food_batches_screen.dart';
 import '../../features/food/ui/food_by_location_screen.dart';
 import '../../features/food/ui/food_categories_screen.dart';
@@ -33,7 +32,6 @@ final Map<String, ScreenFactory> screenFactories = {
       FoodItemCreateScreen(itemId: s.pathParameters['id']!),
   'pantryFoodItemAudit': (c, s) =>
       FoodAuditScreen(itemId: s.pathParameters['id']),
-  'foodBarcodeScan': (c, s) => const FoodBarcodeScanScreen(),
   'pantrySupplies': (c, s) => const SuppliesListScreen(),
   'pantrySuppliesNew': (c, s) => const SupplyItemCreateScreen(),
   'pantrySuppliesCategories': (c, s) => const SuppliesCategoriesScreen(),
