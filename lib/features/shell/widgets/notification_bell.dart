@@ -26,7 +26,7 @@ class NotificationBell extends ConsumerWidget {
             ? Icons.notifications
             : Icons.notifications_outlined),
         tooltip: l10n.notifBell,
-        onPressed: () => context.push(AppRoutes.notifications),
+        onPressed: () => context.push(Routes.notifications_),
       ),
     );
   }

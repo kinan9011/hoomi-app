@@ -57,7 +57,7 @@ class _TemplateLocationPickerSheetState
       final l10n = AppLocalizations.of(context)!;
       Navigator.of(context).pop();
       if (!context.mounted) return;
-      context.push(AppRoutes.itemDetail(item.id));
+      context.push(Routes.itemsDetail_(id: item.id));
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(l10n.templatesItemCreatedSnackbar)),

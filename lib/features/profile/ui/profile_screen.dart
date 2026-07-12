@@ -157,7 +157,7 @@ class _ProfileBody extends StatelessWidget {
                         color: colors.inkSoft,
                         size: 20,
                       ),
-                      onTap: () => context.push(AppRoutes.profileSecurity),
+                      onTap: () => context.push(Routes.profileSecurity_),
                     ),
                   ],
                 ),

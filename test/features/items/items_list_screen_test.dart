@@ -274,10 +274,10 @@ void main() {
       ),
     );
     final router = GoRouter(
-      initialLocation: AppRoutes.items,
+      initialLocation: Routes.items_,
       routes: [
         GoRoute(
-          path: AppRoutes.items,
+          path: Routes.items_,
           builder: (context, state) => const ItemsListScreen(),
         ),
         GoRoute(

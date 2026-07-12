@@ -216,7 +216,7 @@ void main() {
   Future<void> pumpShellApp(
     WidgetTester tester, {
     required double width,
-    String initialLocation = AppRoutes.dashboard,
+    String initialLocation = Routes.dashboard_,
   }) async {
     tester.view.physicalSize = Size(width, 2400);
     tester.view.devicePixelRatio = 1;

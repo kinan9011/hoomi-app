@@ -76,7 +76,7 @@ class UtilitiesContractListScreen extends ConsumerWidget {
             const SizedBox(height: HoomiSpacing.xl),
             FilledButton(
               onPressed: () =>
-                  context.push(AppRoutes.utilitiesContractCreate(meterId)),
+                  context.push(Routes.meterContractCreate_(id: meterId)),
               child: Text(l10n.utilitiesAddContractCta),
             ),
           ],
@@ -106,7 +106,7 @@ class UtilitiesContractListScreen extends ConsumerWidget {
         backgroundColor: colors.accent,
         foregroundColor: colors.accentInk,
         onPressed: () =>
-            context.push(AppRoutes.utilitiesContractCreate(meterId)),
+            context.push(Routes.meterContractCreate_(id: meterId)),
         child: const Icon(Icons.add),
       ),
       body: SafeArea(child: body),
@@ -222,7 +222,7 @@ class _ContractCard extends StatelessWidget {
         button: true,
         child: InkWell(
           onTap: () => context.push(
-            AppRoutes.utilitiesContractEdit(meterId, contract.id),
+            Routes.meterContractEdit_(id: meterId, cid: contract.id),
           ),
           child: Padding(
             padding: const EdgeInsets.symmetric(

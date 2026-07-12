@@ -438,7 +438,7 @@ class ItemDetailSections extends ConsumerWidget {
                         title: Text(sub.name),
                         trailing: const Icon(Icons.chevron_right),
                         onTap: () =>
-                            context.push(AppRoutes.itemDetail(sub.id)),
+                            context.push(Routes.itemsDetail_(id: sub.id)),
                       ),
                   ],
                 ),

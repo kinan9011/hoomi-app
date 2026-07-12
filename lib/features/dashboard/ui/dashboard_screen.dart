@@ -140,8 +140,8 @@ class DashboardScreen extends ConsumerWidget {
                             section: state.recentItems,
                             onRetry: controller.reloadRecentItems,
                             onOpenItem: (itemId) =>
-                                context.go(AppRoutes.itemDetail(itemId)),
-                            onSeeAll: () => context.go(AppRoutes.items),
+                                context.go(Routes.itemsDetail_(id: itemId)),
+                            onSeeAll: () => context.go(Routes.items_),
                           ),
                           const SizedBox(height: HoomiSpacing.lg),
                           const SectionHeader(label: 'Pantry Snapshot'),

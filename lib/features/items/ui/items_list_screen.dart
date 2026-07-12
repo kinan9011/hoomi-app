@@ -385,7 +385,7 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
         items: state.items,
         sort: state.query.sort,
         onSort: controller.applySort,
-        onRowTap: (itemId) => context.go(AppRoutes.itemDetail(itemId)),
+        onRowTap: (itemId) => context.go(Routes.itemsDetail_(id: itemId)),
       );
     }
 
@@ -396,7 +396,7 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
       isSelectionMode: state.isSelectionMode,
       onLongPressItem: controller.enterSelection,
       onTapSelectedItem: controller.toggleSelection,
-      onOpenItem: (itemId) => context.go(AppRoutes.itemDetail(itemId)),
+      onOpenItem: (itemId) => context.go(Routes.itemsDetail_(id: itemId)),
     );
   }
 
@@ -482,7 +482,7 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
     if (!mounted) return;
 
     if (item != null) {
-      context.go(AppRoutes.itemDetail(item.id));
+      context.go(Routes.itemsDetail_(id: item.id));
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(l10n.itemsAssetIdNotFound(assetId))),

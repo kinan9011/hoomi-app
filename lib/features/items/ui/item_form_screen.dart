@@ -135,7 +135,7 @@ class ItemFormScreen extends ConsumerWidget {
               label: l10n.itemForm409ViewItem,
               onPressed: () {
                 if (context.mounted) {
-                  context.go(AppRoutes.itemDetail(postState.conflictItemId!));
+                  context.go(Routes.itemsDetail_(id: postState.conflictItemId!));
                 }
               },
             ),
@@ -188,7 +188,7 @@ class ItemFormScreen extends ConsumerWidget {
       await ref.read(dashboardControllerProvider.notifier).refresh();
       await ref.read(taxonomyControllerProvider.notifier).refresh();
       if (context.mounted) {
-        context.go(AppRoutes.itemDetail(savedItemId));
+        context.go(Routes.itemsDetail_(id: savedItemId));
       }
     }
 

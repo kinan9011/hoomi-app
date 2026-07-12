@@ -241,7 +241,7 @@ void main() {
             (ref) => _TestServerConfigController('http://localhost:7745'),
           ),
           appRouterInitialLocationProvider.overrideWith(
-            (ref) => AppRoutes.dashboard,
+            (ref) => Routes.dashboard_,
           ),
           dioProvider.overrideWith((ref) => Dio()),
           collectionControllerProvider.overrideWith(

@@ -60,20 +60,20 @@ class FoodDashboardScreen extends ConsumerWidget {
         appBar: AppBar(title: Text(l10n.foodDashboardTitle),
             leading: IconButton(
             icon: const Icon(Icons.arrow_back),
-        onPressed: () => context.go(AppRoutes.dashboard),
+        onPressed: () => context.go(Routes.dashboard_),
       ),),
         body: EmptyStateView(
           icon: Icons.set_meal_outlined,
           title: l10n.foodDashboardEmpty,
           subtitle: l10n.foodDashboardEmptyBody,
           action: FilledButton(
-            onPressed: () => context.push(AppRoutes.pantryFoodNew),
+            onPressed: () => context.push(Routes.pantryFoodNew_),
             child: Text(l10n.foodDashboardEmptyCta),
           ),
         ),
         floatingActionButton: FloatingActionButton(
           tooltip: l10n.addFoodItemTooltip,
-          onPressed: () => context.push(AppRoutes.pantryFoodNew),
+          onPressed: () => context.push(Routes.pantryFoodNew_),
           child: const Icon(Icons.add),
         ),
       );
@@ -93,7 +93,7 @@ class FoodDashboardScreen extends ConsumerWidget {
     return Scaffold(
       floatingActionButton: FloatingActionButton(
         tooltip: l10n.addFoodItemTooltip,
-        onPressed: () => context.push(AppRoutes.pantryFoodNew),
+        onPressed: () => context.push(Routes.pantryFoodNew_),
         child: const Icon(Icons.add),
       ),
       body: SafeArea(
@@ -127,7 +127,7 @@ class FoodDashboardScreen extends ConsumerWidget {
                       IconButton(
                         icon: const Icon(Icons.list),
                         tooltip: l10n.viewAllFoodItems,
-                        onPressed: () => context.push(AppRoutes.pantryFood),
+                        onPressed: () => context.push(Routes.pantryFood_),
                       ),
                       PopupMenuButton<String>(
                         itemBuilder: (_) => const [
@@ -150,10 +150,10 @@ class FoodDashboardScreen extends ConsumerWidget {
                         ],
                         onSelected: (v) {
                           if (v == 'audit') {
-                            context.push(AppRoutes.pantryFoodAuditGlobal);
+                            context.push(Routes.pantryFoodAuditGlobal_);
                           }
                           if (v == 'byLocation') {
-                            context.push(AppRoutes.foodByLocation);
+                            context.push(Routes.pantryFoodByLocation_);
                           }
                         },
                       ),
@@ -178,7 +178,7 @@ class FoodDashboardScreen extends ConsumerWidget {
                         SectionHeader(
                           label: l10n.foodExpiringSoon,
                           actionLabel: l10n.foodSeeAll,
-                          onAction: () => context.push(AppRoutes.pantryFood),
+                          onAction: () => context.push(Routes.pantryFood_),
                         ),
                         if (topExpiryItems.isNotEmpty) ...[
                           const SizedBox(height: HoomiSpacing.sm),
@@ -194,7 +194,7 @@ class FoodDashboardScreen extends ConsumerWidget {
                                       child: FoodExpiryAlertRow(
                                         item: item,
                                         onTap: () => context.push(
-                                          AppRoutes.pantryFoodDetail(item.id),
+                                          Routes.pantryFoodDetail_(id: item.id),
                                         ),
                                       ),
                                     ),
@@ -232,14 +232,14 @@ class FoodDashboardScreen extends ConsumerWidget {
                         SectionHeader(
                           label: l10n.foodRecentItems,
                           actionLabel: l10n.foodSeeAll,
-                          onAction: () => context.push(AppRoutes.pantryFood),
+                          onAction: () => context.push(Routes.pantryFood_),
                         ),
                         FoodRecentItemsSection(
                           items: state.items,
-                          onSeeAll: () => context.push(AppRoutes.pantryFood),
+                          onSeeAll: () => context.push(Routes.pantryFood_),
                           onOpenItem:
                               (id) => context.push(
-                                AppRoutes.pantryFoodDetail(id),
+                                Routes.pantryFoodDetail_(id: id),
                               ),
                         ),
                         const SizedBox(height: HoomiSpacing.xl2),

@@ -272,7 +272,7 @@ class _PrintingDashboardScreenState
         appBar: AppBar(title: Text(l10n.printingDashboardTitle),
           leading: IconButton(
             icon: const Icon(Icons.arrow_back),
-            onPressed: () => context.go(AppRoutes.dashboard),
+            onPressed: () => context.go(Routes.dashboard_),
           ),
         ),
         body: EmptyStateView(
@@ -280,13 +280,13 @@ class _PrintingDashboardScreenState
           title: l10n.printingEmptyHeading,
           subtitle: l10n.printingEmptyBody,
           action: FilledButton(
-            onPressed: () => context.push(AppRoutes.threeDPrintingCreate),
+            onPressed: () => context.push(Routes.printingCreate_),
             child: Text(l10n.printingEmptyCta),
           ),
         ),
         floatingActionButton: FloatingActionButton(
           tooltip: l10n.printingFabTooltip,
-          onPressed: () => context.push(AppRoutes.threeDPrintingCreate),
+          onPressed: () => context.push(Routes.printingCreate_),
           child: const Icon(Icons.add),
         ),
       );
@@ -316,7 +316,7 @@ class _PrintingDashboardScreenState
           ? null
           : FloatingActionButton(
               tooltip: l10n.printingFabTooltip,
-              onPressed: () => context.push(AppRoutes.threeDPrintingCreate),
+              onPressed: () => context.push(Routes.printingCreate_),
               child: const Icon(Icons.add),
             ),
       body: SafeArea(
@@ -378,13 +378,13 @@ class _PrintingDashboardScreenState
                               icon: const Icon(Icons.category_outlined),
                               tooltip: l10n.printingMaterialsTooltip,
                               onPressed: () => context.push(
-                                AppRoutes.threeDPrintingMaterials,
+                                Routes.printingMaterials_,
                               ),
                             ),
                             IconButton(
                               icon: const Icon(Icons.print_outlined),
                               tooltip: l10n.printingPrintersTooltip,
-                              onPressed: () => context.push(AppRoutes.printers),
+                              onPressed: () => context.push(Routes.printingPrinters_),
                             ),
                             IconButton(
                               icon: const Icon(Icons.tune),
@@ -401,7 +401,7 @@ class _PrintingDashboardScreenState
                               icon: const Icon(Icons.add_outlined),
                               tooltip: l10n.printingAddSpoolTooltip,
                               onPressed: () => context.push(
-                                AppRoutes.threeDPrintingCreate,
+                                Routes.printingCreate_,
                               ),
                             ),
                           ],
@@ -445,7 +445,7 @@ class _PrintingDashboardScreenState
                               onTap: _selecting
                                   ? () => _toggleSelected(s.id)
                                   : () => context.push(
-                                        AppRoutes.threeDPrintingDetail(s.id),
+                                        Routes.printingSpoolDetail_(id: s.id),
                                       ),
                               onLongPress: () {
                                 if (_selecting) {

@@ -13,6 +13,25 @@ class _RouteGenerator implements Builder {
     final yaml = loadYaml(input) as YamlMap;
 
     final routes = (yaml['routes'] as YamlList).toList();
+    final fullPath = <String, String>{};
+    for (final r in routes) {
+      final m = r as YamlMap;
+      final id = m['id'] as String;
+      final path = m['path'] as String;
+      final parent = m['parent'] as String?;
+      if (path.startsWith('/')) {
+        fullPath[id] = path;
+      } else if (parent != null) {
+        final parentPath = fullPath[parent];
+        if (parentPath != null) {
+          fullPath[id] = '$parentPath/$path';
+        } else {
+          fullPath[id] = '/$path';
+        }
+      } else {
+        fullPath[id] = '/$path';
+      }
+    }
 
     final buffer = StringBuffer();
     buffer.writeln('// GENERATED — do not edit by hand.');
@@ -36,8 +55,13 @@ class _RouteGenerator implements Builder {
       final camelId = _toCamel(id);
       buffer.writeln('  static const $camelId = RouteRef(\'$path\', '
           '${_paramListLiteral(params)});');
-      buffer.writeln('  static String ${camelId}_(${_paramSig(params)}) '
-          "=> '${_interpolate(path, params)}';");
+      if (params.isEmpty) {
+        buffer.writeln('  static const String ${camelId}_ = '
+            "'${_interpolate(fullPath[id] ?? path, params)}';");
+      } else {
+        buffer.writeln('  static String ${camelId}_(${_paramSig(params)}) '
+            "=> '${_interpolate(fullPath[id] ?? path, params)}';");
+      }
     }
     buffer.writeln('}');
 

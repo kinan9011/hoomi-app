@@ -167,7 +167,7 @@ class _SubscriptionTrackerListScreenState
           IconButton(
             icon: const Icon(Icons.add_outlined),
             tooltip: l10n.subTrackerAddSubscription,
-            onPressed: () => context.push(AppRoutes.subscriptionTrackerCreate),
+            onPressed: () => context.push(Routes.subscriptionTrackerCreate_),
           ),
         ],
       ),
@@ -288,7 +288,7 @@ class _SubscriptionTrackerListScreenState
           title: l10n.subTrackerNoSubscriptions,
           subtitle: l10n.subTrackerEmptyBodyList,
           action: FilledButton(
-            onPressed: () => context.push(AppRoutes.subscriptionTrackerCreate),
+            onPressed: () => context.push(Routes.subscriptionTrackerCreate_),
             child: Text(l10n.subTrackerAddSubscription),
           ),
         ),
@@ -307,7 +307,7 @@ class _SubscriptionTrackerListScreenState
           subscription: sub,
           density: density,
           onTap: () => context.push(
-            AppRoutes.subscriptionTrackerDetail(sub.id),
+            Routes.subscriptionTrackerDetail_(id: sub.id),
           ),
         );
       },

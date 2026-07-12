@@ -147,7 +147,7 @@ class RecipeDetailScreen extends ConsumerWidget {
               IconButton(
                 icon: const Icon(Icons.edit_outlined),
                 tooltip: 'Edit',
-                onPressed: () => context.push('${AppRoutes.recipeDetail(recipeId)}/edit'),
+                onPressed: () => context.push('${Routes.recipesDetail_(id: recipeId)}/edit'),
               ),
               IconButton(
                 icon: Icon(Icons.delete_outlined, color: colors.danger),
@@ -598,7 +598,7 @@ class RecipeDetailScreen extends ConsumerWidget {
                     Positioned.fill(
                       child: RecipeCard(
                         recipe: r,
-                        onTap: () => context.push(AppRoutes.recipeDetail(r.id)),
+                        onTap: () => context.push(Routes.recipesDetail_(id: r.id)),
                       ),
                     ),
                     Positioned(

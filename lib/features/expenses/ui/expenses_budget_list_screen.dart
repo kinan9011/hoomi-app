@@ -27,7 +27,7 @@ class ExpensesBudgetListScreen extends ConsumerWidget {
         tooltip: l10n.expensesBudgetAddTitle,
         backgroundColor: colors.accent,
         foregroundColor: colors.accentInk,
-        onPressed: () => context.push(AppRoutes.expensesBudgetCreate()),
+        onPressed: () => context.push(Routes.expensesBudgetCreate_),
         child: const Icon(Icons.add),
       ),
       body: SafeArea(child: _BudgetListBody(state: state)),
@@ -130,7 +130,7 @@ class _BudgetTile extends ConsumerWidget {
     final progressColor = _progressColor(ratio, colors);
 
     return InkWell(
-      onTap: () => context.push(AppRoutes.expensesBudgetDetail(budget.id)),
+      onTap: () => context.push(Routes.expensesBudgetDetail_(budgetId: budget.id)),
       onLongPress: () => _showDeleteDialog(context, ref, l10n, colors),
       child: Padding(
         padding: const EdgeInsets.symmetric(

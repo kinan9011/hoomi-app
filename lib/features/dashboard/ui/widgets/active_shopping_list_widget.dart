@@ -75,7 +75,7 @@ class ActiveShoppingListWidget extends ConsumerWidget {
           side: BorderSide(color: theme.colorScheme.outlineVariant),
         ),
         child: InkWell(
-          onTap: () => context.push(AppRoutes.shoppingListDetail(list.id)),
+          onTap: () => context.push(Routes.shoppingListDetail_(id: list.id)),
           child: Padding(
             padding: const EdgeInsets.all(HoomiSpacing.md),
             child: Column(

@@ -196,7 +196,7 @@ class _LocationDetailScreenState extends ConsumerState<LocationDetailScreen> {
               ),
               onPressed: () => context.push(
                 Uri(
-                  path: AppRoutes.itemsNew,
+                  path: Routes.itemsNew_,
                   queryParameters: {'locationId': widget.locationId},
                 ).toString(),
               ),
@@ -345,7 +345,7 @@ class _LocationDetailScreenState extends ConsumerState<LocationDetailScreen> {
         items: state.items,
         sort: state.query.sort,
         onSort: controller.applySort,
-        onRowTap: (id) => context.push(AppRoutes.itemDetail(id)),
+        onRowTap: (id) => context.push(Routes.itemsDetail_(id: id)),
       );
     }
 
@@ -356,7 +356,7 @@ class _LocationDetailScreenState extends ConsumerState<LocationDetailScreen> {
       isSelectionMode: state.isSelectionMode,
       onLongPressItem: controller.enterSelection,
       onTapSelectedItem: controller.toggleSelection,
-      onOpenItem: (id) => context.push(AppRoutes.itemDetail(id)),
+      onOpenItem: (id) => context.push(Routes.itemsDetail_(id: id)),
     );
   }
 

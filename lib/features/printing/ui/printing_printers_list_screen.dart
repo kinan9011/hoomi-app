@@ -154,7 +154,7 @@ class _PrintingPrintersListScreenState
         return _PrinterRow(
           printer: printer,
           onToggle: (value) => _onToggle(context, ref, l10n, notifier, printer, value),
-          onTap: () => context.push(AppRoutes.printersDetail(printer.id)),
+          onTap: () => context.push(Routes.printingPrinterDetail_(id: printer.id)),
         );
       },
     );

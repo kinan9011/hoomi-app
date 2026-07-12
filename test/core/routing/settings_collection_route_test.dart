@@ -175,7 +175,7 @@ void main() {
                 (ref) => _StubTaxonomyController(),
               ),
               appRouterInitialLocationProvider.overrideWith(
-                (ref) => AppRoutes.settingsCollection,
+                (ref) => Routes.settingsCollection_,
               ),
             ],
             child: const KeyedSubtree(

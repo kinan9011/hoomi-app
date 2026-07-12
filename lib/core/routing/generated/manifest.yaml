@@ -910,3 +910,221 @@ routes:
     parent: billingRoot
     screen: SelfHostPurchaseScreen
     show_in_drawer: false
+  - id: loading
+    path: /loading
+    module: standalone
+    show_in_drawer: false
+
+  - id: login
+    path: /login
+    module: standalone
+    show_in_drawer: false
+
+  - id: register
+    path: /register
+    module: standalone
+    show_in_drawer: false
+
+  - id: verifyTwoFactor
+    path: /verify-2fa
+    module: standalone
+    show_in_drawer: false
+
+  - id: forgotPassword
+    path: /forgot-password
+    module: standalone
+    show_in_drawer: false
+
+  - id: blocked
+    path: /blocked
+    module: standalone
+    show_in_drawer: false
+
+  - id: scan
+    path: /scan
+    module: standalone
+    show_in_drawer: false
+
+  - id: utilitiesCostEngine
+    path: /utilities/meters/:id/cost-engine
+    module: standalone
+    params: { id: uuid }
+    show_in_drawer: false
+
+  - id: chores
+    path: /chores
+    module: standalone
+    show_in_drawer: false
+
+  - id: equipment
+    path: /equipment
+    module: standalone
+    show_in_drawer: false
+
+  - id: backups
+    path: /backups
+    module: standalone
+    show_in_drawer: false
+
+  - id: collections
+    path: /collections
+    module: standalone
+    show_in_drawer: false
+
+  - id: sharedView
+    path: /shared
+    module: standalone
+    show_in_drawer: false
+
+  - id: admin
+    path: /admin
+    module: standalone
+    show_in_drawer: false
+
+  - id: adminUsers
+    path: /admin/users
+    module: standalone
+    show_in_drawer: false
+
+  - id: adminUnblockRequests
+    path: /admin/unblock-requests
+    module: standalone
+    show_in_drawer: false
+
+  - id: adminSubscriptions
+    path: /admin/subscriptions
+    module: standalone
+    show_in_drawer: false
+
+  - id: adminCollections
+    path: /admin/collections
+    module: standalone
+    show_in_drawer: false
+
+  - id: adminBranding
+    path: /admin/branding
+    module: standalone
+    show_in_drawer: false
+
+  - id: adminLandingPage
+    path: /admin/landing-page
+    module: standalone
+    show_in_drawer: false
+
+  - id: adminAuth
+    path: /admin/auth
+    module: standalone
+    show_in_drawer: false
+
+  - id: adminAi
+    path: /admin/ai
+    module: standalone
+    show_in_drawer: false
+
+  - id: adminBackup
+    path: /admin/backup
+    module: standalone
+    show_in_drawer: false
+
+  - id: adminModules
+    path: /admin/modules
+    module: standalone
+    show_in_drawer: false
+
+  - id: adminSupportLinks
+    path: /admin/support-links
+    module: standalone
+    show_in_drawer: false
+
+  - id: adminInstanceSettings
+    path: /admin/settings
+    module: standalone
+    show_in_drawer: false
+
+  - id: adminMcpConfig
+    path: /admin/mcp-config
+    module: standalone
+    show_in_drawer: false
+
+  - id: onboarding
+    path: /onboarding
+    module: standalone
+    show_in_drawer: false
+
+  - id: floorPlan
+    path: /locations/:locationId/floor-plan
+    module: standalone
+    params: { locationId: uuid }
+    show_in_drawer: false
+
+  - id: expensesTransactionFxCreate
+    path: /expenses/transactions/fx-transfer?walletId=:walletId
+    module: standalone
+    show_in_drawer: false
+
+  - id: recurringRuleList
+    path: /expenses/recurring-rules
+    module: standalone
+    show_in_drawer: false
+
+  - id: recurringRuleCreate
+    path: /expenses/recurring-rules/create
+    module: standalone
+    show_in_drawer: false
+
+  - id: recurringRuleDetail
+    path: /expenses/recurring-rules/:id
+    module: standalone
+    params: { id: uuid }
+    show_in_drawer: false
+
+  - id: recurringRuleEdit
+    path: /expenses/recurring-rules/:id/edit
+    module: standalone
+    params: { id: uuid }
+    show_in_drawer: false
+
+  - id: debtList
+    path: /expenses/debts
+    module: standalone
+    show_in_drawer: false
+
+  - id: debtCreate
+    path: /expenses/debts/create
+    module: standalone
+    show_in_drawer: false
+
+  - id: debtDetail
+    path: /expenses/debts/:id
+    module: standalone
+    params: { id: uuid }
+    show_in_drawer: false
+
+  - id: debtEdit
+    path: /expenses/debts/:id/edit
+    module: standalone
+    params: { id: uuid }
+    show_in_drawer: false
+
+  - id: eventList
+    path: /expenses/events
+    module: standalone
+    show_in_drawer: false
+
+  - id: eventCreate
+    path: /expenses/events/create
+    module: standalone
+    show_in_drawer: false
+
+  - id: eventDetail
+    path: /expenses/events/:id
+    module: standalone
+    params: { id: uuid }
+    show_in_drawer: false
+
+  - id: eventEdit
+    path: /expenses/events/:id/edit
+    module: standalone
+    params: { id: uuid }
+    show_in_drawer: false
+

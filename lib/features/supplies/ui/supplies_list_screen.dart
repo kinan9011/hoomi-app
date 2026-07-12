@@ -93,7 +93,7 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
             icon: const Icon(Icons.category_outlined),
             tooltip: l10n.pantrySuppliesCategoriesAction,
             onPressed: () =>
-                context.push(AppRoutes.pantrySuppliesCategories),
+                context.push(Routes.pantrySuppliesCategories_),
           ),
           Stack(
             alignment: Alignment.center,
@@ -201,7 +201,7 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
         title: l10n.pantrySuppliesEmpty,
         subtitle: l10n.pantrySuppliesEmptyBody,
         action: FilledButton(
-          onPressed: () => context.push(AppRoutes.pantrySuppliesNew),
+          onPressed: () => context.push(Routes.pantrySuppliesNew_),
           child: Text(l10n.suppliesAddItem),
         ),
       );
@@ -235,7 +235,7 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
           return SupplyItemCard(
             item: displayItems[i],
             onTap: () => context.push(
-              AppRoutes.pantrySuppliesDetail(displayItems[i].id),
+              Routes.pantrySuppliesDetail_(id: displayItems[i].id),
             ),
             onRestock: () =>
                 _showRestockSheet(context, displayItems[i].id),
@@ -254,7 +254,7 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
   FloatingActionButton _fab(BuildContext context, AppLocalizations l10n) {
     return FloatingActionButton(
       tooltip: l10n.addSupplyItemTooltip,
-      onPressed: () => context.push(AppRoutes.pantrySuppliesNew),
+      onPressed: () => context.push(Routes.pantrySuppliesNew_),
       child: const Icon(Icons.add),
     );
   }
@@ -286,6 +286,6 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
   }
 
   void _showRestockSheet(BuildContext context, String itemId) {
-    context.push(AppRoutes.pantrySuppliesDetail(itemId));
+    context.push(Routes.pantrySuppliesDetail_(id: itemId));
   }
 }

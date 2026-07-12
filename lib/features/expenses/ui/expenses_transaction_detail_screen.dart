@@ -64,7 +64,7 @@ class ExpensesTransactionDetailScreen extends ConsumerWidget {
             IconButton(
               icon: const Icon(Icons.edit_outlined),
               onPressed: () => context.push(
-                AppRoutes.expensesTransactionEdit(transactionId),
+                Routes.expensesTransactionEdit_(txId: transactionId),
               ),
             ),
             IconButton(

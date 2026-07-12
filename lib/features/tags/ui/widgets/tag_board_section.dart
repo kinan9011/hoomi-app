@@ -88,7 +88,7 @@ class _TagBoardSectionState extends ConsumerState<TagBoardSection> {
                   for (final tag in state.tags)
                     TagChip(
                       tag: tag,
-                      onTap: () => context.push(AppRoutes.tagDetail(tag.id)),
+                      onTap: () => context.push(Routes.tagDetail_(id: tag.id)),
                       onEdit: () => setState(() {
                         _editingTag = tag;
                         _isCreating = false;

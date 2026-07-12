@@ -61,7 +61,7 @@ class PrintingSpoolsWidget extends ConsumerWidget {
             ),
             const Spacer(),
             TextButton(
-              onPressed: () => context.push(AppRoutes.threeDPrinting),
+              onPressed: () => context.push(Routes.printingRoot_),
               child: Text(l10n.printingSpoolsWidgetViewAll),
             ),
           ],

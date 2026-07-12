@@ -59,7 +59,7 @@ class PrintingMaterialsScreen extends ConsumerWidget {
             icon: const Icon(Icons.business_outlined),
             tooltip: 'Manufacturers',
             onPressed: () =>
-                context.push(AppRoutes.threeDPrintingManufacturers),
+                context.push(Routes.printingManufacturers_),
           ),
           IconButton(
             icon: const Icon(Icons.add),

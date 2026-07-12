@@ -59,7 +59,7 @@ class _RecipeCreateScreenState extends ConsumerState<RecipeCreateScreen> {
       if (!mounted) return;
       setState(() => _isLoading = false);
       context.pop();
-      context.push(AppRoutes.recipeDetail(recipe.id));
+      context.push(Routes.recipesDetail_(id: recipe.id));
     } catch (_) {
       if (!mounted) return;
       setState(() => _isLoading = false);
@@ -170,7 +170,7 @@ class _RecipeCreateScreenState extends ConsumerState<RecipeCreateScreen> {
       if (!mounted) return;
       setState(() => _isImporting = false);
       context.pop();
-      context.push(AppRoutes.recipeDetail(recipe.id));
+      context.push(Routes.recipesDetail_(id: recipe.id));
     } catch (_) {
       if (!mounted) return;
       setState(() => _isImporting = false);

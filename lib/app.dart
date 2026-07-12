@@ -82,7 +82,7 @@ class _HoomiAppState extends ConsumerState<HoomiApp> {
         final status = ref.read(subscriptionStatusNotifierProvider).valueOrNull;
         final tier = _tierLabel(l10n, status?.tier ?? SubscriptionTier.premium);
 
-        router.go(AppRoutes.dashboard);
+        router.go(Routes.dashboard_);
         ScaffoldMessenger.of(
           context,
         ).showSnackBar(SnackBar(content: Text(l10n.payDeepLinkSuccessToast(tier))));
@@ -93,7 +93,7 @@ class _HoomiAppState extends ConsumerState<HoomiApp> {
           return;
         }
         final id = uri.pathSegments.first;
-        router.go(AppRoutes.itemDetail(id));
+        router.go(Routes.itemsDetail_(id: id));
 
       case 'locations':
         if (uri.pathSegments.isEmpty) {
@@ -101,7 +101,7 @@ class _HoomiAppState extends ConsumerState<HoomiApp> {
           return;
         }
         final locationId = uri.pathSegments.first;
-        router.go(AppRoutes.locationDetail(locationId));
+        router.go(Routes.locationDetail_(id: locationId));
 
       case 'shared':
         if (uri.pathSegments.isEmpty) {
@@ -109,7 +109,7 @@ class _HoomiAppState extends ConsumerState<HoomiApp> {
           return;
         }
         final token = uri.pathSegments.first;
-        router.go('${AppRoutes.sharedView}/$token');
+        router.go('${Routes.sharedView_}/$token');
 
       default:
         printLog('[App] unhandled deep link host: ${uri.host}');

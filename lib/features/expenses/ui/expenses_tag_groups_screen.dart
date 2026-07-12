@@ -196,7 +196,7 @@ class _TagGroupRow extends ConsumerWidget {
             Expanded(
               child: InkWell(
                 onTap: () => context.push(
-                  AppRoutes.expensesTagsByGroup(group.id),
+                  Routes.expensesTagGroupDetail_(groupId: group.id),
                 ),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(

@@ -337,10 +337,10 @@ void main() {
       ),
     );
     final router = GoRouter(
-      initialLocation: AppRoutes.dashboard,
+      initialLocation: Routes.dashboard_,
       routes: [
         GoRoute(
-          path: AppRoutes.dashboard,
+          path: Routes.dashboard_,
           builder: (context, state) => const DashboardScreen(),
         ),
         GoRoute(

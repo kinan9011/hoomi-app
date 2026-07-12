@@ -243,7 +243,7 @@ class ShoppingListDetailScreen extends ConsumerWidget {
             icon: const Icon(Icons.directions_walk_outlined),
             tooltip: 'Start trip',
             onPressed: () =>
-                context.push(AppRoutes.shoppingListTrip(listId)),
+                context.push(Routes.shoppingListTrip_(id: listId)),
           ),
           PopupMenuButton<_DetailAction>(
             itemBuilder: (_) => menuItems,

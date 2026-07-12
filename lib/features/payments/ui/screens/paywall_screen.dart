@@ -244,7 +244,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
         isLoading: _isLoading[SubscriptionTier.selfHost] ?? false,
         onTap: status.tier == SubscriptionTier.selfHost
             ? null
-            : () => context.push(AppRoutes.selfHostPurchase),
+            : () => context.push(Routes.billingSelfHostPurchase_),
         price: l10n.payTierPriceSelfHostOnetime,
         ctaLabel: status.tier == SubscriptionTier.selfHost
             ? l10n.payTierCtaCurrentPlan

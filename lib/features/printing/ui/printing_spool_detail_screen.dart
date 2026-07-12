@@ -86,7 +86,7 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
             icon: const Icon(Icons.history),
             tooltip: l10n.printingWeightHistoryTooltip,
             onPressed: () => context.push(
-              AppRoutes.threeDPrintingWeightHistory(spoolId),
+              Routes.printingSpoolWeightHistory_(id: spoolId),
             ),
           ),
           // Adjust weight icon

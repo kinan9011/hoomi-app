@@ -133,7 +133,7 @@ class _MeterSummaryRow extends StatelessWidget {
         : signedAmount(stats.balance);
 
     return InkWell(
-      onTap: () => context.push(AppRoutes.utilitiesMeterDetail(row.meter.id)),
+      onTap: () => context.push(Routes.meterDetail_(id: row.meter.id)),
       borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),

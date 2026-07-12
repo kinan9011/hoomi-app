@@ -207,7 +207,7 @@ void main() {
   Future<void> pumpShellApp(
     WidgetTester tester, {
     required double width,
-    String initialLocation = AppRoutes.dashboard,
+    String initialLocation = Routes.dashboard_,
   }) async {
     tester.view.physicalSize = Size(width, 2400);
     tester.view.devicePixelRatio = 1;
@@ -317,7 +317,7 @@ void main() {
   testWidgets('compact /items hides shell AppBar but keeps bottom bar', (
     tester,
   ) async {
-    await pumpShellApp(tester, width: 390, initialLocation: AppRoutes.items);
+    await pumpShellApp(tester, width: 390, initialLocation: Routes.items_);
 
     expect(find.byTooltip('Open Module Drawer'), findsNothing);
     expect(find.text('Scan'), findsOneWidget);
@@ -327,7 +327,7 @@ void main() {
   testWidgets('compact /settings hides shell AppBar and bottom bar', (
     tester,
   ) async {
-    await pumpShellApp(tester, width: 390, initialLocation: AppRoutes.settings);
+    await pumpShellApp(tester, width: 390, initialLocation: Routes.settings_);
 
     expect(find.byTooltip('Open Module Drawer'), findsNothing);
     expect(find.text('Scan'), findsNothing);
@@ -336,7 +336,7 @@ void main() {
   testWidgets('compact /profile hides shell AppBar and bottom bar', (
     tester,
   ) async {
-    await pumpShellApp(tester, width: 390, initialLocation: AppRoutes.profile);
+    await pumpShellApp(tester, width: 390, initialLocation: Routes.profileRoot_);
 
     expect(find.byTooltip('Open Module Drawer'), findsNothing);
     expect(find.text('Scan'), findsNothing);
@@ -377,7 +377,7 @@ void main() {
             (ref) => _TestServerConfigController('http://localhost:7745'),
           ),
           appRouterInitialLocationProvider.overrideWith(
-            (ref) => AppRoutes.locations,
+            (ref) => Routes.locations_,
           ),
         ],
         child: const HoomiApp(),

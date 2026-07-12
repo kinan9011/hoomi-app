@@ -91,7 +91,7 @@ class ExpensesCategoryListScreen extends ConsumerWidget {
         tooltip: l10n.expensesAddCategoryTooltip,
         backgroundColor: colors.accent,
         foregroundColor: colors.accentInk,
-        onPressed: () => context.push(AppRoutes.expensesCategoryCreate),
+        onPressed: () => context.push(Routes.expensesCategoryCreate_),
         child: const Icon(Icons.add),
       ),
       body: SafeArea(child: body),
@@ -136,7 +136,7 @@ class _CategoryEmptyState extends ConsumerWidget {
             ),
             const SizedBox(height: HoomiSpacing.xl),
             FilledButton(
-              onPressed: () => context.push(AppRoutes.expensesCategoryCreate),
+              onPressed: () => context.push(Routes.expensesCategoryCreate_),
               child: Text(l10n.expensesAddCategoryCta),
             ),
           ],
@@ -276,7 +276,7 @@ class _CategoryRow extends ConsumerWidget {
               size: 20,
             ),
             onTap: () =>
-                context.push(AppRoutes.expensesCategoryEdit(category.id)),
+                context.push(Routes.expensesCategoryEdit_(id: category.id)),
           ),
         ),
       ),

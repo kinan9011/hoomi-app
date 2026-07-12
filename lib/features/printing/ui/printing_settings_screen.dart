@@ -147,7 +147,7 @@ class _PrintingSettingsScreenState
                   icon: const Icon(Icons.extension_outlined),
                   label: const Text('Extra field definitions'),
                   onPressed: () =>
-                      context.push(AppRoutes.printingExtraFieldDefs),
+                      context.push(Routes.printingExtraFieldDefs_),
                 ),
               ],
             ),

@@ -63,7 +63,7 @@ class PrintingSettingsSheet extends StatelessWidget {
               title: Text(l10n.printingSettingsSheetSettingsEntry),
               onTap: () {
                 Navigator.of(context).pop();
-                context.push(AppRoutes.printingSettings);
+                context.push(Routes.printingSettings_);
               },
             ),
             ListTile(
@@ -71,7 +71,7 @@ class PrintingSettingsSheet extends StatelessWidget {
               title: Text(l10n.printingSettingsSheetDashboardEntry),
               onTap: () {
                 Navigator.of(context).pop();
-                context.push(AppRoutes.printingDashboardConfig);
+                context.push(Routes.printingDashboardConfig_);
               },
             ),
             ListTile(
@@ -79,7 +79,7 @@ class PrintingSettingsSheet extends StatelessWidget {
               title: Text(l10n.printingBackupSettingsSheetEntry),
               onTap: () {
                 Navigator.of(context).pop();
-                context.push(AppRoutes.printingBackup);
+                context.push(Routes.printingBackup_);
               },
             ),
           ],

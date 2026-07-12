@@ -58,7 +58,7 @@ class _RecipeRow extends StatelessWidget {
       leading: const Icon(Icons.menu_book_outlined),
       title: Text(recipeName),
       trailing: const Icon(Icons.chevron_right),
-      onTap: () => context.go(AppRoutes.recipeDetail(recipeId)),
+      onTap: () => context.go(Routes.recipesDetail_(id: recipeId)),
     );
   }
 }

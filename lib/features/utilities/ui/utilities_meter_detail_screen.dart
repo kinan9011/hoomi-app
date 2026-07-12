@@ -139,7 +139,7 @@ class _DetailScaffoldState extends ConsumerState<_DetailScaffold> {
       _showReadingSheet();
       return;
     }
-    context.push(AppRoutes.utilitiesContractCreate(widget.meterId));
+    context.push(Routes.meterContractCreate_(id: widget.meterId));
   }
 
   void _showReadingSheet() {
@@ -701,7 +701,7 @@ class _UsageSection extends ConsumerWidget {
     return SectionCard(
       title: l10n.utilitiesUsageSectionTitle,
       trailing: TextButton(
-        onPressed: () => context.push(AppRoutes.utilitiesStats(meter.id)),
+        onPressed: () => context.push(Routes.meterStats_(id: meter.id)),
         child: Text(l10n.utilitiesStatsSectionTitle),
       ),
       child: statsAsync.when(
@@ -899,7 +899,7 @@ class _DevicesSection extends ConsumerWidget {
             alignment: Alignment.centerRight,
             child: TextButton(
               onPressed: () =>
-                  context.push(AppRoutes.utilitiesDevices(meter.id)),
+                  context.push(Routes.meterDevices_(id: meter.id)),
               child: Text(l10n.utilitiesContractsManageCta),
             ),
           ),
@@ -976,7 +976,7 @@ class _ContractsSection extends ConsumerWidget {
             alignment: Alignment.centerRight,
             child: FilledButton.tonal(
               onPressed: () =>
-                  context.push(AppRoutes.utilitiesContracts(meter.id)),
+                  context.push(Routes.meterContracts_(id: meter.id)),
               child: Text(l10n.utilitiesAddContractCta),
             ),
           ),
@@ -1015,7 +1015,7 @@ class _ContractsSection extends ConsumerWidget {
             alignment: Alignment.centerRight,
             child: TextButton(
               onPressed: () =>
-                  context.push(AppRoutes.utilitiesContracts(meter.id)),
+                  context.push(Routes.meterContracts_(id: meter.id)),
               child: Text(l10n.utilitiesContractsManageCta),
             ),
           ),
@@ -1142,7 +1142,7 @@ class _ReadingsSectionState extends ConsumerState<_ReadingsSection> {
               alignment: Alignment.centerRight,
               child: TextButton(
                 onPressed: () =>
-                    context.push(AppRoutes.utilitiesReadings(widget.meter.id)),
+                    context.push(Routes.meterReadings_(id: widget.meter.id)),
                 child: Text(l10n.utilitiesContractsManageCta),
               ),
             ),

@@ -44,14 +44,14 @@ class PantryExpiryWidget extends ConsumerWidget {
             padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
             child: FoodExpiryAlertRow(
               item: item,
-              onTap: () => context.push(AppRoutes.pantryFood),
+              onTap: () => context.push(Routes.pantryFood_),
             ),
           ),
         ),
         Align(
           alignment: Alignment.centerRight,
           child: TextButton.icon(
-            onPressed: () => context.push(AppRoutes.pantryFood),
+            onPressed: () => context.push(Routes.pantryFood_),
             // UX IMPROVEMENT: Added an arrow to imply navigation
             icon: const Icon(Icons.arrow_forward, size: 16),
             label: const Text('See all'),

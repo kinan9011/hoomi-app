@@ -555,7 +555,7 @@ class _NotchedBottomBar extends StatelessWidget {
                 button: true,
                 label: 'Scan QR Code', // You can localize this string if needed
                 child: GestureDetector(
-                  onTap: () => context.push(AppRoutes.scan),
+                  onTap: () => context.push(Routes.scan_),
                   child: Container(
                     width: _buttonSize,
                     height: _buttonSize,

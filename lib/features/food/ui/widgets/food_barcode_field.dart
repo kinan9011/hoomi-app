@@ -22,9 +22,9 @@ class FoodBarcodeField extends StatefulWidget {
 
 class _FoodBarcodeFieldState extends State<FoodBarcodeField> {
   Future<void> _scanBarcode() async {
-    // Route literal — AppRoutes.foodBarcodeScan constant is added in plan 52-06.
+    // Route literal — Routes.foodBarcodeScan_ constant is added in plan 52-06.
     // Plan 52-06 registers this route and replaces this literal with the constant.
-    final result = await context.push<String>(AppRoutes.foodBarcodeScan);
+    final result = await context.push<String>(Routes.foodBarcodeScan_);
     if (result != null && mounted) widget.onScanned(result);
   }
 

@@ -291,7 +291,7 @@ void main() {
     await pumpRouterApp(
       tester,
       initialState: const AuthState(status: AuthStatus.unauthenticated),
-      initialLocation: AppRoutes.dashboard,
+      initialLocation: Routes.dashboard_,
     );
 
     expect(find.text('Welcome back'), findsOneWidget);
@@ -307,7 +307,7 @@ void main() {
     await pumpRouterApp(
       tester,
       initialState: const AuthState(status: AuthStatus.unauthenticated),
-      initialLocation: AppRoutes.pantry,
+      initialLocation: Routes.pantryRoot_,
     );
 
     expect(find.text('Welcome back'), findsOneWidget);
@@ -323,7 +323,7 @@ void main() {
     await pumpRouterApp(
       tester,
       initialState: const AuthState(status: AuthStatus.unauthenticated),
-      initialLocation: AppRoutes.itemsNew,
+      initialLocation: Routes.itemsNew_,
     );
 
     expect(find.text('Welcome back'), findsOneWidget);
@@ -342,13 +342,13 @@ void main() {
         status: AuthStatus.authenticated,
         user: _authenticatedUser,
       ),
-      initialLocation: AppRoutes.login,
+      initialLocation: Routes.login_,
     );
 
     expect(find.text('Home Pulse'), findsOneWidget);
     expect(
       currentLocation(tester, find.text('Home Pulse')),
-      AppRoutes.dashboard,
+      Routes.dashboard_,
     );
   });
 
@@ -358,7 +358,7 @@ void main() {
     await pumpRouterApp(
       tester,
       initialState: const AuthState(status: AuthStatus.checkingSession),
-      initialLocation: AppRoutes.dashboard,
+      initialLocation: Routes.dashboard_,
     );
 
     expect(find.text('Checking your Hoomi session...'), findsOneWidget);
@@ -391,7 +391,7 @@ void main() {
             (ref) => _TestServerConfigController('http://localhost:7745'),
           ),
           appRouterInitialLocationProvider.overrideWith(
-            (ref) => AppRoutes.dashboard,
+            (ref) => Routes.dashboard_,
           ),
         ],
         child: const HoomiApp(),
@@ -415,7 +415,7 @@ void main() {
     await pumpRouterApp(
       tester,
       initialState: const AuthState(status: AuthStatus.twoFactorRequired),
-      initialLocation: AppRoutes.dashboard,
+      initialLocation: Routes.dashboard_,
     );
 
     expect(find.text('Two-Factor Verification'), findsOneWidget);
@@ -425,12 +425,12 @@ void main() {
     tester,
   ) async {
     final routes = <String, String>{
-      AppRoutes.dashboard: 'Home Pulse',
-      AppRoutes.items: 'No inventory yet',
-      AppRoutes.locations: 'Locations Coming Next',
-      AppRoutes.pantry: 'Module Coming Next',
-      AppRoutes.shopping: 'Module Coming Next',
-      AppRoutes.recipes: 'Module Coming Next',
+      Routes.dashboard_: 'Home Pulse',
+      Routes.items_: 'No inventory yet',
+      Routes.locations_: 'Locations Coming Next',
+      Routes.pantryRoot_: 'Module Coming Next',
+      Routes.shoppingRoot_: 'Module Coming Next',
+      Routes.recipesRoot_: 'Module Coming Next',
     };
 
     for (final entry in routes.entries) {
@@ -457,14 +457,14 @@ void main() {
         status: AuthStatus.authenticated,
         user: _authenticatedUser,
       ),
-      initialLocation: AppRoutes.scan,
+      initialLocation: Routes.scan_,
     );
 
     expect(
       find.text('Camera scanning is available on mobile devices'),
       findsOneWidget,
     );
-    expect(currentLocation(tester, find.text('Look Up')), AppRoutes.scan);
+    expect(currentLocation(tester, find.text('Look Up')), Routes.scan_);
   });
 
   testWidgets('authenticated direct /locations renders locations screen', (
@@ -476,13 +476,13 @@ void main() {
         status: AuthStatus.authenticated,
         user: _authenticatedUser,
       ),
-      initialLocation: AppRoutes.locations,
+      initialLocation: Routes.locations_,
     );
 
     expect(find.byType(LocationsScreen), findsOneWidget);
     expect(
       currentLocation(tester, find.byType(LocationsScreen)),
-      AppRoutes.locations,
+      Routes.locations_,
     );
   });
 
@@ -495,13 +495,13 @@ void main() {
         status: AuthStatus.authenticated,
         user: _authenticatedUser,
       ),
-      initialLocation: AppRoutes.itemsNew,
+      initialLocation: Routes.itemsNew_,
     );
 
     expect(find.text('Create Item'), findsWidgets);
     expect(
       currentLocation(tester, find.text('Create Item').first),
-      AppRoutes.itemsNew,
+      Routes.itemsNew_,
     );
   });
 
@@ -514,13 +514,13 @@ void main() {
         status: AuthStatus.authenticated,
         user: _authenticatedUser,
       ),
-      initialLocation: AppRoutes.itemDetail('item-1'),
+      initialLocation: Routes.itemsDetail_(id: 'item-1'),
     );
 
     expect(find.text('Espresso Machine'), findsWidgets);
     expect(
       currentLocation(tester, find.text('Espresso Machine').first),
-      AppRoutes.itemDetail('item-1'),
+      Routes.itemsDetail_(id: 'item-1'),
     );
   });
 }

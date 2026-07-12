@@ -47,7 +47,7 @@ class ExpensesTemplatesScreen extends ConsumerWidget {
         tooltip: l10n.expensesAddTemplateCta,
         backgroundColor: colors.accent,
         foregroundColor: colors.accentInk,
-        onPressed: () => context.push(AppRoutes.expensesTemplatesCreate()),
+        onPressed: () => context.push(Routes.expensesTemplateCreate_),
         child: const Icon(Icons.add),
       ),
       body: SafeArea(child: body),
@@ -94,7 +94,7 @@ class _TemplatesEmptyState extends ConsumerWidget {
             ),
             const SizedBox(height: HoomiSpacing.xl),
             FilledButton(
-              onPressed: () => context.push(AppRoutes.expensesTemplatesCreate()),
+              onPressed: () => context.push(Routes.expensesTemplateCreate_),
               child: Text(l10n.expensesAddTemplateCta),
             ),
           ],
@@ -152,7 +152,7 @@ class _TemplateRow extends ConsumerWidget {
             Expanded(
               child: InkWell(
                 onTap: () => context.push(
-                  AppRoutes.expensesTemplateEdit(template.id),
+                  Routes.expensesTemplateEdit_(templateId: template.id),
                 ),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(

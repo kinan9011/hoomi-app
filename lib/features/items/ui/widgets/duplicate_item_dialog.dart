@@ -57,7 +57,7 @@ class _DuplicateItemDialogState extends ConsumerState<DuplicateItemDialog> {
       if (widget.onSuccess != null) {
         widget.onSuccess!();
       } else {
-        context.go(AppRoutes.itemDetail(newItem.id));
+        context.go(Routes.itemsDetail_(id: newItem.id));
       }
     }
   }

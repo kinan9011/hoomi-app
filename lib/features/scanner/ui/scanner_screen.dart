@@ -247,7 +247,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
       switch (result.type) {
         case ScanResultType.hoomiMatch:
         case ScanResultType.barcodeMatch:
-          context.push(AppRoutes.itemDetail(result.itemId!));
+          context.push(Routes.itemsDetail_(id: result.itemId!));
         case ScanResultType.notFound:
           final code = result.rawValue ?? rawValue;
           if (_isDesktop) {
@@ -263,7 +263,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
               onAddItem: () {
                 Navigator.of(context).pop();
                 context.push(
-                  '${AppRoutes.itemsNew}?barcode=${Uri.encodeComponent(code)}',
+                  '${Routes.itemsNew_}?barcode=${Uri.encodeComponent(code)}',
                 );
               },
             ),

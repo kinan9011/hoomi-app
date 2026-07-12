@@ -48,7 +48,7 @@ class ExpensesExplorersScreen extends ConsumerWidget {
         backgroundColor: colors.accent,
         foregroundColor: colors.accentInk,
         onPressed: () =>
-            context.push(AppRoutes.expensesExplorersCreate()),
+            context.push(Routes.expensesExplorerCreate_),
         child: const Icon(Icons.add),
       ),
       body: SafeArea(child: body),
@@ -96,7 +96,7 @@ class _ExplorersEmptyState extends ConsumerWidget {
             const SizedBox(height: HoomiSpacing.xl),
             FilledButton(
               onPressed: () =>
-                  context.push(AppRoutes.expensesExplorersCreate()),
+                  context.push(Routes.expensesExplorerCreate_),
               child: Text(l10n.expensesAddExplorerCta),
             ),
           ],
@@ -160,11 +160,11 @@ class _ExplorerRow extends ConsumerWidget {
         tooltip: l10n.expensesExplorerResultsRerun,
         icon: const Icon(Icons.play_arrow_outlined),
         onPressed: () => context.push(
-          AppRoutes.expensesExplorerResults(explorer.id),
+          Routes.expensesExplorerResults_(explorerId: explorer.id),
         ),
       ),
       onTap: () => context.push(
-        AppRoutes.expensesExplorerEdit(explorer.id),
+        Routes.expensesExplorerEdit_(explorerId: explorer.id),
       ),
     );
   }

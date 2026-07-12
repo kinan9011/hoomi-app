@@ -50,7 +50,7 @@ class NoCollectionsScreen extends StatelessWidget {
                   width: double.infinity,
                   child: ElevatedButton(
                     onPressed: () =>
-                        context.push(AppRoutes.settingsCollection),
+                        context.push(Routes.settingsCollection_),
                     child: const Text('Create Collection'),
                   ),
                 ),
@@ -59,7 +59,7 @@ class NoCollectionsScreen extends StatelessWidget {
                   width: double.infinity,
                   child: OutlinedButton(
                     onPressed: () =>
-                        context.push(AppRoutes.settingsInvites),
+                        context.push(Routes.settingsInvites_),
                     child: const Text('Join with Invite'),
                   ),
                 ),

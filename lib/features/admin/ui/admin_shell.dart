@@ -17,54 +17,54 @@ class AdminShell extends ConsumerWidget {
     final breakpoint = context.breakpoint;
     final l10n = AppLocalizations.of(context)!;
     final currentRoute = GoRouterState.of(context).uri.path;
-    final selectedIndex = currentRoute.startsWith(AppRoutes.adminUnblockRequests)
+    final selectedIndex = currentRoute.startsWith(Routes.adminUnblockRequests_)
         ? 1
-        : currentRoute.startsWith(AppRoutes.adminSubscriptions)
+        : currentRoute.startsWith(Routes.adminSubscriptions_)
             ? 2
-            : currentRoute.startsWith(AppRoutes.adminCollections)
+            : currentRoute.startsWith(Routes.adminCollections_)
                 ? 3
-                : currentRoute.startsWith(AppRoutes.adminBranding)
+                : currentRoute.startsWith(Routes.adminBranding_)
                     ? 4
-                    : currentRoute.startsWith(AppRoutes.adminLandingPage)
+                    : currentRoute.startsWith(Routes.adminLandingPage_)
                         ? 5
-                        : currentRoute.startsWith(AppRoutes.adminAuth)
+                        : currentRoute.startsWith(Routes.adminAuth_)
                             ? 6
-                            : currentRoute.startsWith(AppRoutes.adminAi)
+                            : currentRoute.startsWith(Routes.adminAi_)
                                 ? 7
-                                : currentRoute.startsWith(AppRoutes.adminBackup)
+                                : currentRoute.startsWith(Routes.adminBackup_)
                                     ? 8
                                     : currentRoute.startsWith(
-                                          AppRoutes.adminModules,
+                                          Routes.adminModules_,
                                         )
                                         ? 9
                                         : currentRoute.startsWith(
-                                              AppRoutes.adminSupportLinks,
+                                              Routes.adminSupportLinks_,
                                             )
                                             ? 10
                                             : currentRoute.startsWith(
-                                                  AppRoutes.adminInstanceSettings,
+                                                  Routes.adminInstanceSettings_,
                                                 )
                                                 ? 11
                                                 : currentRoute.startsWith(
-                                                      AppRoutes.adminMcpConfig,
+                                                      Routes.adminMcpConfig_,
                                                     )
                                                     ? 12
                                                     : 0;
 
     void onDestinationSelected(int i) => context.go(switch (i) {
-      1 => AppRoutes.adminUnblockRequests,
-      2 => AppRoutes.adminSubscriptions,
-      3 => AppRoutes.adminCollections,
-      4 => AppRoutes.adminBranding,
-      5 => AppRoutes.adminLandingPage,
-      6 => AppRoutes.adminAuth,
-      7 => AppRoutes.adminAi,
-      8 => AppRoutes.adminBackup,
-      9 => AppRoutes.adminModules,
-      10 => AppRoutes.adminSupportLinks,
-      11 => AppRoutes.adminInstanceSettings,
-      12 => AppRoutes.adminMcpConfig,
-      _ => AppRoutes.adminUsers,
+      1 => Routes.adminUnblockRequests_,
+      2 => Routes.adminSubscriptions_,
+      3 => Routes.adminCollections_,
+      4 => Routes.adminBranding_,
+      5 => Routes.adminLandingPage_,
+      6 => Routes.adminAuth_,
+      7 => Routes.adminAi_,
+      8 => Routes.adminBackup_,
+      9 => Routes.adminModules_,
+      10 => Routes.adminSupportLinks_,
+      11 => Routes.adminInstanceSettings_,
+      12 => Routes.adminMcpConfig_,
+      _ => Routes.adminUsers_,
     });
 
     final railDestinations = [
@@ -144,7 +144,7 @@ class AdminShell extends ConsumerWidget {
         ),
         title: Text(l10n.adminUsersTitle),
         selected: selectedIndex == 0,
-        onTap: () => context.go(AppRoutes.adminUsers),
+        onTap: () => context.go(Routes.adminUsers_),
       ),
       ListTile(
         leading: Icon(
@@ -152,7 +152,7 @@ class AdminShell extends ConsumerWidget {
         ),
         title: Text(l10n.adminUnblockTitle),
         selected: selectedIndex == 1,
-        onTap: () => context.go(AppRoutes.adminUnblockRequests),
+        onTap: () => context.go(Routes.adminUnblockRequests_),
       ),
       ListTile(
         leading: Icon(
@@ -162,7 +162,7 @@ class AdminShell extends ConsumerWidget {
         ),
         title: Text(l10n.adminSubscriptionsTitle),
         selected: selectedIndex == 2,
-        onTap: () => context.go(AppRoutes.adminSubscriptions),
+        onTap: () => context.go(Routes.adminSubscriptions_),
       ),
       ListTile(
         leading: Icon(
@@ -170,7 +170,7 @@ class AdminShell extends ConsumerWidget {
         ),
         title: Text(l10n.adminCollectionsTitle),
         selected: selectedIndex == 3,
-        onTap: () => context.go(AppRoutes.adminCollections),
+        onTap: () => context.go(Routes.adminCollections_),
       ),
       ListTile(
         leading: Icon(
@@ -178,7 +178,7 @@ class AdminShell extends ConsumerWidget {
         ),
         title: Text(l10n.adminBrandingTitle),
         selected: selectedIndex == 4,
-        onTap: () => context.go(AppRoutes.adminBranding),
+        onTap: () => context.go(Routes.adminBranding_),
       ),
       const Divider(
         height: 1,
@@ -191,7 +191,7 @@ class AdminShell extends ConsumerWidget {
         ),
         title: Text(l10n.adminLandingPageTitle),
         selected: selectedIndex == 5,
-        onTap: () => context.go(AppRoutes.adminLandingPage),
+        onTap: () => context.go(Routes.adminLandingPage_),
       ),
       ListTile(
         leading: Icon(
@@ -199,7 +199,7 @@ class AdminShell extends ConsumerWidget {
         ),
         title: Text(l10n.adminAuthTitle),
         selected: selectedIndex == 6,
-        onTap: () => context.go(AppRoutes.adminAuth),
+        onTap: () => context.go(Routes.adminAuth_),
       ),
       ListTile(
         leading: Icon(
@@ -207,7 +207,7 @@ class AdminShell extends ConsumerWidget {
         ),
         title: Text(l10n.adminAiTitle),
         selected: selectedIndex == 7,
-        onTap: () => context.go(AppRoutes.adminAi),
+        onTap: () => context.go(Routes.adminAi_),
       ),
       ListTile(
         leading: Icon(
@@ -215,7 +215,7 @@ class AdminShell extends ConsumerWidget {
         ),
         title: Text(l10n.adminBackupTitle),
         selected: selectedIndex == 8,
-        onTap: () => context.go(AppRoutes.adminBackup),
+        onTap: () => context.go(Routes.adminBackup_),
       ),
       ListTile(
         leading: Icon(
@@ -223,7 +223,7 @@ class AdminShell extends ConsumerWidget {
         ),
         title: Text(l10n.adminModulesTitle),
         selected: selectedIndex == 9,
-        onTap: () => context.go(AppRoutes.adminModules),
+        onTap: () => context.go(Routes.adminModules_),
       ),
       ListTile(
         leading: Icon(
@@ -231,7 +231,7 @@ class AdminShell extends ConsumerWidget {
         ),
         title: const Text('Support Links'), // TODO: add l10n key adminSupportLinksTitle
         selected: selectedIndex == 10,
-        onTap: () => context.go(AppRoutes.adminSupportLinks),
+        onTap: () => context.go(Routes.adminSupportLinks_),
       ),
       ListTile(
         leading: Icon(
@@ -239,7 +239,7 @@ class AdminShell extends ConsumerWidget {
         ),
         title: const Text('Instance Settings'),
         selected: selectedIndex == 11,
-        onTap: () => context.go(AppRoutes.adminInstanceSettings),
+        onTap: () => context.go(Routes.adminInstanceSettings_),
       ),
       ListTile(
         leading: Icon(
@@ -249,7 +249,7 @@ class AdminShell extends ConsumerWidget {
         ),
         title: const Text('MCP Configuration'),
         selected: selectedIndex == 12,
-        onTap: () => context.go(AppRoutes.adminMcpConfig),
+        onTap: () => context.go(Routes.adminMcpConfig_),
       ),
     ];
 
@@ -259,7 +259,7 @@ class AdminShell extends ConsumerWidget {
           title: Text(l10n.adminPanelTitle),
           leading: IconButton(
             icon: const Icon(Icons.arrow_back),
-            onPressed: () => context.go(AppRoutes.dashboard),
+            onPressed: () => context.go(Routes.dashboard_),
           ),
           actions: [
             Builder(
@@ -280,7 +280,7 @@ class AdminShell extends ConsumerWidget {
           title: Text(l10n.adminPanelTitle),
           leading: IconButton(
             icon: const Icon(Icons.arrow_back),
-            onPressed: () => context.go(AppRoutes.dashboard),
+            onPressed: () => context.go(Routes.dashboard_),
           ),
         ),
         body: Row(

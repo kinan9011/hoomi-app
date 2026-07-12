@@ -179,7 +179,7 @@ class ItemDetailScreen extends ConsumerWidget {
                   icon: const Icon(Icons.edit),
                   tooltip: l10n.edit,
                   onPressed: () {
-                    context.push(AppRoutes.itemEdit(itemId));
+                    context.push(Routes.itemsEdit_(id: itemId));
                   },
                 ),
                 if (showMenu)
@@ -206,7 +206,7 @@ class ItemDetailScreen extends ConsumerWidget {
                           if (context.mounted) {
                             context.push(
                               Uri(
-                                path: AppRoutes.itemsNew,
+                                path: Routes.itemsNew_,
                                 queryParameters: {'parentId': itemId},
                               ).toString(),
                             );

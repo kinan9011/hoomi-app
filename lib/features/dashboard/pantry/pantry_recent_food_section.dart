@@ -17,8 +17,8 @@ class PantryRecentFoodSection extends ConsumerWidget {
 
     return FoodRecentItemsSection(
       items: items,
-      onSeeAll: () => context.go(AppRoutes.pantryFood),
-      onOpenItem: (id) => context.go(AppRoutes.pantryFoodDetail(id)),
+      onSeeAll: () => context.go(Routes.pantryFood_),
+      onOpenItem: (id) => context.go(Routes.pantryFoodDetail_(id: id)),
     );
   }
 }

@@ -75,7 +75,7 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
             pinned: true,
             leading: IconButton(
             icon: const Icon(Icons.arrow_back),
-            onPressed: () => context.go(AppRoutes.dashboard),
+            onPressed: () => context.go(Routes.dashboard_),
           ),
             actions: [
               _gridListToggle(colors),
@@ -123,7 +123,7 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
           title: 'No recipes yet',
           subtitle: 'Add your first recipe to get started.',
           action: TextButton(
-            onPressed: () => context.push(AppRoutes.recipesNew),
+            onPressed: () => context.push(Routes.recipesNew_),
             child: const Text('Add Recipe'),
           ),
         ),
@@ -135,7 +135,7 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
         delegate: SliverChildBuilderDelegate(
           (ctx, i) => RecipeCard(
             recipe: state.recipes[i],
-            onTap: () => context.push(AppRoutes.recipeDetail(state.recipes[i].id)),
+            onTap: () => context.push(Routes.recipesDetail_(id: state.recipes[i].id)),
           ),
           childCount: state.recipes.length,
         ),
@@ -152,7 +152,7 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
       delegate: SliverChildBuilderDelegate(
         (ctx, i) => RecipeCard(
           recipe: state.recipes[i],
-          onTap: () => context.push(AppRoutes.recipeDetail(state.recipes[i].id)),
+          onTap: () => context.push(Routes.recipesDetail_(id: state.recipes[i].id)),
         ),
         childCount: state.recipes.length,
       ),
@@ -162,7 +162,7 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
   Widget _fab(BuildContext context) {
     return FloatingActionButton(
       tooltip: 'Add Recipe',
-      onPressed: () => context.push(AppRoutes.recipesNew),
+      onPressed: () => context.push(Routes.recipesNew_),
       child: const Icon(Icons.add),
     );
   }

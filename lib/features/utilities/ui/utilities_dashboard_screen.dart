@@ -178,7 +178,7 @@ class _UtilitiesDashboardScreenState
           title: Text(l10n.utilitiesTitle),
           leading: IconButton(
             icon: const Icon(Icons.arrow_back),
-            onPressed: () => context.go(AppRoutes.dashboard),
+            onPressed: () => context.go(Routes.dashboard_),
           ),
         ),
         body: RefreshIndicator(
@@ -189,7 +189,7 @@ class _UtilitiesDashboardScreenState
               title: l10n.utilitiesEmptyHeading,
               subtitle: l10n.utilitiesEmptyBody,
               action: FilledButton(
-                onPressed: () => context.push(AppRoutes.utilitiesMeterCreate),
+                onPressed: () => context.push(Routes.metersCreate_),
                 child: Text(l10n.utilitiesEmptyCta),
               ),
             ),
@@ -244,7 +244,7 @@ class _UtilitiesDashboardScreenState
                         icon: const Icon(Icons.add),
                         tooltip: l10n.utilitiesAddMeterTooltip,
                         onPressed: () =>
-                            context.push(AppRoutes.utilitiesMeterCreate),
+                            context.push(Routes.metersCreate_),
                       ),
                     ],
                   ),
@@ -353,7 +353,7 @@ class _UtilitiesDashboardScreenState
       meter: meter,
       stats: stats,
       statsLoading: statsLoading,
-      onTap: () => context.push(AppRoutes.utilitiesMeterDetail(meter.id)),
+      onTap: () => context.push(Routes.meterDetail_(id: meter.id)),
     );
   }
 
@@ -447,7 +447,7 @@ class _UtilitiesDashboardScreenState
       tooltip: l10n.utilitiesAddMeterTooltip,
       backgroundColor: colors.accent,
       foregroundColor: colors.accentInk,
-      onPressed: () => context.push(AppRoutes.utilitiesMeterCreate),
+      onPressed: () => context.push(Routes.metersCreate_),
       child: const Icon(Icons.add),
     );
   }

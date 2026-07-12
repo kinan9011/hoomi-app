@@ -54,7 +54,7 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
         ),
         floatingActionButton: FloatingActionButton(
           tooltip: l10n.addFoodItemTooltip,
-          onPressed: () => context.push(AppRoutes.pantryFoodNew),
+          onPressed: () => context.push(Routes.pantryFoodNew_),
           child: const Icon(Icons.add),
         ),
       );
@@ -70,7 +70,7 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
         ),
         floatingActionButton: FloatingActionButton(
           tooltip: l10n.addFoodItemTooltip,
-          onPressed: () => context.push(AppRoutes.pantryFoodNew),
+          onPressed: () => context.push(Routes.pantryFoodNew_),
           child: const Icon(Icons.add),
         ),
       );
@@ -136,7 +136,7 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
       ),
       floatingActionButton: FloatingActionButton(
         tooltip: l10n.addFoodItemTooltip,
-        onPressed: () => context.push(AppRoutes.pantryFoodNew),
+        onPressed: () => context.push(Routes.pantryFoodNew_),
         child: const Icon(Icons.add),
       ),
       body: Column(
@@ -207,7 +207,7 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
         title: l10n.foodItemsEmpty,
         subtitle: l10n.foodItemsEmptyBody,
         action: FilledButton(
-          onPressed: () => context.push(AppRoutes.pantryFoodNew),
+          onPressed: () => context.push(Routes.pantryFoodNew_),
           child: Text(l10n.foodAddItem),
         ),
       );
@@ -241,7 +241,7 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
           return FoodItemCard(
             item: displayItems[i],
             onTap: () =>
-                context.push(AppRoutes.pantryFoodDetail(displayItems[i].id)),
+                context.push(Routes.pantryFoodDetail_(id: displayItems[i].id)),
           );
         },
         separatorBuilder: (_, i) {

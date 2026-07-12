@@ -39,6 +39,8 @@ import 'generated/manifest.dart';
 import 'screen_factories.dart';
 import 'shell_factory.dart';
 
+export 'generated/manifest.dart';
+
 final appRouterInitialLocationProvider = Provider<String?>((ref) => null);
 
 final goRouterProvider = Provider<GoRouter>((ref) {
@@ -53,7 +55,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
 
   final router = GoRouter(
     initialLocation:
-        ref.watch(appRouterInitialLocationProvider) ?? AppRoutes.dashboard,
+        ref.watch(appRouterInitialLocationProvider) ?? Routes.dashboard_,
     refreshListenable: refresh,
     observers: [
       if (Env.enableAnalytics)
@@ -63,7 +65,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
       // ponytail: unknown deep links/typos land here instead of popping the
       // navigator off the screen. Bounce to dashboard so the user recovers.
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (context.mounted) context.go(AppRoutes.dashboard);
+        if (context.mounted) context.go(Routes.dashboard_);
       });
       return const DashboardScreen();
     },
@@ -79,29 +81,29 @@ final goRouterProvider = Provider<GoRouter>((ref) {
       );
 
       if (auth.status == AuthStatus.checkingSession &&
-          currentLocation != AppRoutes.loading) {
+          currentLocation != Routes.loading_) {
         final from = Uri.encodeComponent(state.uri.toString());
-        return '${AppRoutes.loading}?from=$from';
+        return '${Routes.loading_}?from=$from';
       }
 
       if (auth.status == AuthStatus.twoFactorRequired &&
-          currentLocation != AppRoutes.verifyTwoFactor) {
-        return AppRoutes.verifyTwoFactor;
+          currentLocation != Routes.verifyTwoFactor_) {
+        return Routes.verifyTwoFactor_;
       }
 
       if (auth.status == AuthStatus.blocked &&
-          currentLocation != AppRoutes.blocked) {
-        return AppRoutes.blocked;
+          currentLocation != Routes.blocked_) {
+        return Routes.blocked_;
       }
 
       if (auth.status == AuthStatus.authenticated) {
         if (currentLocation.startsWith('/admin') &&
             auth.user?.isSuperuser != true) {
-          return AppRoutes.dashboard;
+          return Routes.dashboard_;
         }
         if (_authOnlyPaths.contains(currentLocation) ||
-            currentLocation == AppRoutes.loading) {
-          return redirectTarget ?? AppRoutes.dashboard;
+            currentLocation == Routes.loading_) {
+          return redirectTarget ?? Routes.dashboard_;
         }
       }
 
@@ -110,27 +112,27 @@ final goRouterProvider = Provider<GoRouter>((ref) {
         // First-run check: redirect to /onboarding only after prefs have loaded.
         final onboardingState = ref.read(firstRunProvider);
         if (!onboardingState.isLoading && onboardingState.isFirstRun) {
-          if (currentLocation == AppRoutes.onboarding) {
+          if (currentLocation == Routes.onboarding_) {
             return null; // already there
           }
-          return AppRoutes.onboarding;
+          return Routes.onboarding_;
         }
 
         // Onboarding just completed — send to login.
-        if (currentLocation == AppRoutes.onboarding) {
-          return AppRoutes.login;
+        if (currentLocation == Routes.onboarding_) {
+          return Routes.login_;
         }
 
-        if (currentLocation == AppRoutes.loading && redirectTarget != null) {
+        if (currentLocation == Routes.loading_ && redirectTarget != null) {
           final from = Uri.encodeComponent(redirectTarget);
-          return '${AppRoutes.login}?from=$from';
+          return '${Routes.login_}?from=$from';
         }
         if (isProtected) {
           final from = Uri.encodeComponent(state.uri.toString());
-          return '${AppRoutes.login}?from=$from';
+          return '${Routes.login_}?from=$from';
         }
-        if (currentLocation == AppRoutes.loading) {
-          return AppRoutes.login;
+        if (currentLocation == Routes.loading_) {
+          return Routes.login_;
         }
       }
 
@@ -142,35 +144,35 @@ final goRouterProvider = Provider<GoRouter>((ref) {
     },
     routes: [
       GoRoute(
-        path: AppRoutes.loading,
+        path: Routes.loading_,
         builder: (context, state) => const SplashScreen(),
       ),
       GoRoute(
-        path: AppRoutes.login,
+        path: Routes.login_,
         builder: (context, state) => LoginScreen(
-          onCreateAccount: () => context.go(AppRoutes.register),
-          onResetPassword: () => context.push(AppRoutes.forgotPassword),
+          onCreateAccount: () => context.go(Routes.register_),
+          onResetPassword: () => context.push(Routes.forgotPassword_),
         ),
       ),
       GoRoute(
-        path: AppRoutes.register,
+        path: Routes.register_,
         builder: (context, state) =>
-            RegisterScreen(onSignIn: () => context.go(AppRoutes.login)),
+            RegisterScreen(onSignIn: () => context.go(Routes.login_)),
       ),
       GoRoute(
-        path: AppRoutes.verifyTwoFactor,
+        path: Routes.verifyTwoFactor_,
         builder: (context, state) => const TwoFactorScreen(),
       ),
       GoRoute(
-        path: AppRoutes.forgotPassword,
+        path: Routes.forgotPassword_,
         builder: (context, state) => const ForgotPasswordScreen(),
       ),
       GoRoute(
-        path: AppRoutes.blocked,
+        path: Routes.blocked_,
         builder: (context, state) => const BlockedScreen(),
       ),
       GoRoute(
-        path: AppRoutes.onboarding,
+        path: Routes.onboarding_,
         builder: (context, state) => const OnboardingScreen(),
       ),
       buildShell(
@@ -187,7 +189,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
       // Standalone siblings — previously wired inside the dashboard branch
       // before Task 10 extracted each primary root into its own shell branch.
       GoRoute(
-        path: AppRoutes.expensesWallets,
+        path: Routes.expensesWallets_,
         builder: (c, s) => screenFactories['expensesWallets']!(c, s),
         routes: [
           GoRoute(
@@ -212,7 +214,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
         ],
       ),
       GoRoute(
-        path: AppRoutes.expensesCategories,
+        path: Routes.expensesCategories_,
         builder: (c, s) => screenFactories['expensesCategories']!(c, s),
         routes: [
           GoRoute(
@@ -226,14 +228,14 @@ final goRouterProvider = Provider<GoRouter>((ref) {
         ],
       ),
       GoRoute(
-        path: AppRoutes.expensesTransactions,
+        path: Routes.expensesTransactionsList_,
         redirect: (context, state) {
           final tier = ref
               .read(subscriptionStatusNotifierProvider)
               .valueOrNull
               ?.tier;
           if (tier != null && !tier.hasAccess(SubscriptionTier.premium)) {
-            return AppRoutes.billing;
+            return Routes.billingRoot_;
           }
           return null;
         },
@@ -259,7 +261,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
         ],
       ),
       GoRoute(
-        path: AppRoutes.expensesBudgetList(),
+        path: Routes.expensesBudgets_,
         builder: (c, s) => screenFactories['expensesBudgets']!(c, s),
         routes: [
           GoRoute(
@@ -285,7 +287,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
         ],
       ),
       GoRoute(
-        path: AppRoutes.expensesTags,
+        path: Routes.expensesTags_,
         builder: (c, s) => screenFactories['expensesTags']!(c, s),
         routes: [
           GoRoute(
@@ -316,31 +318,31 @@ final goRouterProvider = Provider<GoRouter>((ref) {
         ],
       ),
       GoRoute(
-        path: AppRoutes.expensesExchangeRates,
+        path: Routes.expensesExchangeRates_,
         builder: (c, s) => screenFactories['expensesExchangeRates']!(c, s),
       ),
       GoRoute(
-        path: AppRoutes.expensesImport,
+        path: Routes.expensesImport_,
         builder: (c, s) => screenFactories['expensesImport']!(c, s),
       ),
       GoRoute(
-        path: AppRoutes.expensesStatistics,
+        path: Routes.expensesStatistics_,
         builder: (c, s) => screenFactories['expensesStatistics']!(c, s),
       ),
       GoRoute(
-        path: AppRoutes.expensesFormat,
+        path: Routes.expensesFormat_,
         builder: (c, s) => screenFactories['expensesFormat']!(c, s),
       ),
       GoRoute(
-        path: AppRoutes.expensesMcp,
+        path: Routes.expensesMcp_,
         builder: (c, s) => screenFactories['expensesMcp']!(c, s),
       ),
       GoRoute(
-        path: AppRoutes.expensesMap,
+        path: Routes.expensesMap_,
         builder: (c, s) => screenFactories['expensesMap']!(c, s),
       ),
       GoRoute(
-        path: AppRoutes.expensesExplorers,
+        path: Routes.expensesExplorers_,
         builder: (c, s) => screenFactories['expensesExplorers']!(c, s),
         routes: [
           GoRoute(
@@ -362,7 +364,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
       ),
       // Recurring rules / debts / events / fx-transfer removed in Phase 101 (no backend support).
       GoRoute(
-        path: AppRoutes.billing,
+        path: Routes.billingRoot_,
         builder: (c, s) => screenFactories['billingRoot']!(c, s),
         routes: [
           GoRoute(
@@ -374,19 +376,19 @@ final goRouterProvider = Provider<GoRouter>((ref) {
       ),
       // Subscriptions module aliases (legacy paths → real /subscription-tracker routes)
       GoRoute(
-        path: AppRoutes.subscriptions,
-        redirect: (context, state) => AppRoutes.subscriptionTracker,
+        path: Routes.subscriptionsLegacy_,
+        redirect: (context, state) => Routes.subscriptionTrackerRoot_,
       ),
       GoRoute(
-        path: AppRoutes.subscriptionsAll,
-        redirect: (context, state) => AppRoutes.subscriptionTrackerAll,
+        path: Routes.subscriptionsAllLegacy_,
+        redirect: (context, state) => Routes.subscriptionTrackerAll_,
       ),
       GoRoute(
-        path: AppRoutes.subscriptionsExpenses,
-        redirect: (context, state) => AppRoutes.subscriptionTrackerExpenses,
+        path: Routes.subscriptionsExpensesLegacy_,
+        redirect: (context, state) => Routes.subscriptionTrackerExpenses_,
       ),
       GoRoute(
-        path: AppRoutes.notifications,
+        path: Routes.notifications_,
         builder: (c, s) => screenFactories['notifications']!(c, s),
         routes: [
           GoRoute(
@@ -397,11 +399,11 @@ final goRouterProvider = Provider<GoRouter>((ref) {
         ],
       ),
       GoRoute(
-        path: AppRoutes.maintenance,
+        path: Routes.maintenance_,
         builder: (c, s) => screenFactories['maintenance']!(c, s),
       ),
       GoRoute(
-        path: AppRoutes.templates,
+        path: Routes.templatesRoot_,
         builder: (c, s) => screenFactories['templatesRoot']!(c, s),
         routes: [
           GoRoute(
@@ -411,19 +413,19 @@ final goRouterProvider = Provider<GoRouter>((ref) {
         ],
       ),
       GoRoute(
-        path: AppRoutes.calendar,
+        path: Routes.calendar_,
         builder: (c, s) => screenFactories['calendar']!(c, s),
       ),
       GoRoute(
-        path: AppRoutes.reports,
+        path: Routes.reports_,
         builder: (c, s) => screenFactories['reports']!(c, s),
       ),
       GoRoute(
-        path: AppRoutes.apiKeys,
+        path: Routes.apiKeys_,
         builder: (c, s) => screenFactories['apiKeys']!(c, s),
       ),
       GoRoute(
-        path: AppRoutes.profile,
+        path: Routes.profileRoot_,
         builder: (c, s) => screenFactories['profileRoot']!(c, s),
         routes: [
           GoRoute(
@@ -433,83 +435,83 @@ final goRouterProvider = Provider<GoRouter>((ref) {
         ],
       ),
       GoRoute(
-        path: AppRoutes.scan,
+        path: Routes.scan_,
         builder: (context, state) => const ScannerScreen(),
       ),
       // Barcode scan for food — registered at root navigator so it covers
-      // the full screen without the bottom nav bar (mirrors AppRoutes.scan).
+      // the full screen without the bottom nav bar (mirrors Routes.scan_).
       GoRoute(
-        path: AppRoutes.foodBarcodeScan,
+        path: Routes.foodBarcodeScan_,
         builder: (c, s) => const FoodBarcodeScanScreen(),
       ),
       GoRoute(
-        path: AppRoutes.appearance,
+        path: Routes.appearance_,
         builder: (c, s) => screenFactories['appearance']!(c, s),
       ),
       ShellRoute(
         builder: (context, state, child) => AdminShell(child: child),
         routes: [
           GoRoute(
-            path: AppRoutes.admin,
+            path: Routes.admin_,
             builder: (context, state) => const AdminUsersScreen(),
           ),
           GoRoute(
-            path: AppRoutes.adminUsers,
+            path: Routes.adminUsers_,
             builder: (context, state) => const AdminUsersScreen(),
           ),
           GoRoute(
-            path: AppRoutes.adminUnblockRequests,
+            path: Routes.adminUnblockRequests_,
             builder: (context, state) => const AdminUnblockScreen(),
           ),
           GoRoute(
-            path: AppRoutes.adminSubscriptions,
+            path: Routes.adminSubscriptions_,
             builder: (context, state) => const AdminSubscriptionsScreen(),
           ),
           GoRoute(
-            path: AppRoutes.adminCollections,
+            path: Routes.adminCollections_,
             builder: (context, state) => const AdminCollectionsScreen(),
           ),
           GoRoute(
-            path: AppRoutes.adminBranding,
+            path: Routes.adminBranding_,
             builder: (context, state) => const AdminBrandingScreen(),
           ),
           GoRoute(
-            path: AppRoutes.adminLandingPage,
+            path: Routes.adminLandingPage_,
             builder: (context, state) => const AdminLandingPageScreen(),
           ),
           GoRoute(
-            path: AppRoutes.adminAuth,
+            path: Routes.adminAuth_,
             builder: (context, state) => const AdminAuthScreen(),
           ),
           GoRoute(
-            path: AppRoutes.adminAi,
+            path: Routes.adminAi_,
             builder: (context, state) => const AdminAiScreen(),
           ),
           GoRoute(
-            path: AppRoutes.adminBackup,
+            path: Routes.adminBackup_,
             builder: (context, state) => const AdminBackupScreen(),
           ),
           GoRoute(
-            path: AppRoutes.adminModules,
+            path: Routes.adminModules_,
             builder: (context, state) => const AdminModulesScreen(),
           ),
           GoRoute(
-            path: AppRoutes.adminSupportLinks,
+            path: Routes.adminSupportLinks_,
             builder: (context, state) => const AdminSupportLinksScreen(),
           ),
           GoRoute(
-            path: AppRoutes.adminInstanceSettings,
+            path: Routes.adminInstanceSettings_,
             builder: (context, state) => const AdminInstanceSettingsScreen(),
           ),
           GoRoute(
-            path: AppRoutes.adminMcpConfig,
+            path: Routes.adminMcpConfig_,
             builder: (context, state) => const AdminMcpConfigScreen(),
           ),
         ],
       ),
       // Public shared-item viewer — outside auth shell, no login required
       GoRoute(
-        path: '${AppRoutes.sharedView}/:token',
+        path: '${Routes.sharedView_}/:token',
         builder: (context, state) =>
             SharedItemViewerScreen(token: state.pathParameters['token']!),
       ),
@@ -519,272 +521,6 @@ final goRouterProvider = Provider<GoRouter>((ref) {
   return router;
 });
 
-abstract final class AppRoutes {
-  static const loading = '/loading';
-  static const login = '/login';
-  static const register = '/register';
-  static const verifyTwoFactor = '/verify-2fa';
-  static const forgotPassword = '/forgot-password';
-  static const blocked = '/blocked';
-  static const dashboard = '/dashboard';
-  static const items = '/items';
-  static const itemsNew = '/items/new';
-  static const locations = '/locations';
-  static const scan = '/scan';
-  static const profile = '/profile';
-  static const profileSecurity = '/profile/security';
-  static const more = '/more';
-  static const appearance = '/appearance';
-  static const settings = '/settings';
-  static const settingsEditProfile = '/settings/edit-profile';
-  static const settingsChangePassword = '/settings/change-password';
-  static const settingsAbout = '/settings/about';
-  static const settingsCollection = '/settings/collection';
-  static const settingsMembers = '/settings/members';
-  static const settingsInvites = '/settings/invites';
-  static const settingsRoles = '/settings/roles';
-  static const settingsNotifiers = '/settings/notifiers';
-  static const settingsShares = '/settings/shares';
-  static const settingsTools = '/settings/tools';
-  static const settingsSubscription = '/settings/subscription';
-  static const settingsTrash = '/settings/trash';
-  static const settingsImports = '/settings/imports';
-  static const settingsNotificationLog = '/settings/notification-log';
-  static const settingsNotificationChannels =
-      '/settings/notification-channels';
-  static const pantry = '/pantry';
-  static const shopping = '/shopping';
-  static const recipes = '/recipes';
-
-  // Pantry sub-routes
-  static const String pantryFood = '/pantry/food';
-  static const String pantryFoodNew = '/pantry/food/new';
-  static const String pantryFoodCategories = '/pantry/food/categories';
-  static const String foodBarcodeScan = '/pantry/food/barcode-scan';
-  static const String pantryFoodAuditGlobal = '/pantry/food/audit';
-  static const String foodByLocation = '/pantry/food/by-location';
-  static const String pantrySupplies = '/pantry/supplies';
-  static const String pantrySuppliesNew = '/pantry/supplies/new';
-  static const String pantrySuppliesCategories = '/pantry/supplies/categories';
-  static const String shoppingNew = '/shopping/new';
-  static const String shoppingStores = '/shopping/stores';
-  static const String shoppingStoreNew = '/shopping/stores/new';
-  static const String shoppingTemplates = '/shopping/templates';
-  static const String shoppingAnalytics = '/shopping/analytics';
-  static const String recipesNew = '/recipes/new';
-  static const String recipesCategories = '/recipes/categories';
-  static const String recipesTags = '/recipes/tags';
-  static const String mealPlan = '/recipes/meal-plan';
-
-  // Pantry helper methods
-  static String pantryFoodDetail(String id) => '/pantry/food/$id';
-  static String pantryFoodBatches(String id) => '/pantry/food/$id/batches';
-  static String pantryFoodEdit(String id) => '/pantry/food/$id/edit';
-  static String pantryFoodItemAudit(String id) => '/pantry/food/$id/audit';
-  static String pantrySuppliesDetail(String id) => '/pantry/supplies/$id';
-  static String pantrySuppliesBatches(String id) =>
-      '/pantry/supplies/$id/batches';
-  static String shoppingListDetail(String id) => '/shopping/$id';
-  static String shoppingListTrip(String id) => '/shopping/$id/trip';
-  static String shoppingStoreDetail(String id) => '/shopping/stores/$id';
-  static String recipeDetail(String id) => '/recipes/$id';
-  static const threeDPrinting = '/3d-printing';
-  static const threeDPrintingCreate = '/3d-printing/create';
-  static const threeDPrintingMaterials = '/3d-printing/materials';
-  static const threeDPrintingManufacturers = '/3d-printing/manufacturers';
-  static String threeDPrintingDetail(String id) => '/3d-printing/$id';
-  // Weight-history (Phase 91) — appends under the spool-detail route.
-  static String threeDPrintingWeightHistory(String id) =>
-      '/3d-printing/$id/weight-history';
-  // Printers (Phase 89). Create + edit are modal sheets, but the URLs
-  // exist for deep-link + shareability and resolve to the parent screens.
-  static const printers = '/3d-printing/printers';
-  static const printersCreate = '/3d-printing/printers/create';
-  static String printersDetail(String id) => '/3d-printing/printers/$id';
-  static String printersEdit(String id) => '/3d-printing/printers/$id/edit';
-
-  // Settings + Dashboard-config (Phase 90). Both are full screens pushed
-  // from the printing dashboard's settings sheet (see
-  // printing_settings_sheet.dart).
-  static const printingSettings = '/3d-printing/settings';
-  static const printingDashboardConfig = '/3d-printing/dashboard-config';
-  static const printingExtraFieldDefs = '/3d-printing/extra-field-defs';
-  static const printingBackup = '/3d-printing/backup';
-  static const subscriptionTracker = '/subscription-tracker';
-  static const subscriptionTrackerAll = '/subscription-tracker/all';
-  static const subscriptionTrackerCreate = '/subscription-tracker/create';
-  static const subscriptionTrackerExpenses = '/subscription-tracker/expenses';
-  static const subscriptionTrackerCalendar = '/subscription-tracker/calendar';
-  static const subscriptionTrackerBudgets = '/subscription-tracker/budgets';
-  static const subscriptionTrackerImport = '/subscription-tracker/import';
-  static String subscriptionTrackerDetail(String id) =>
-      '/subscription-tracker/$id';
-  static String subscriptionTrackerEdit(String id) =>
-      '/subscription-tracker/$id/edit';
-  static const utilities = '/utilities';
-  static const utilitiesMeterCreate = '/utilities/meters/create';
-  static String utilitiesMeterDetail(String id) => '/utilities/meters/$id';
-  static String utilitiesMeterEdit(String id) => '/utilities/meters/$id/edit';
-  static String utilitiesContracts(String id) =>
-      '/utilities/meters/$id/contracts';
-  static String utilitiesContractCreate(String id) =>
-      '/utilities/meters/$id/contracts/create';
-  static String utilitiesContractEdit(String id, String cid) =>
-      '/utilities/meters/$id/contracts/$cid/edit';
-  static String utilitiesReadings(String id) =>
-      '/utilities/meters/$id/readings';
-  static String utilitiesDevices(String id) => '/utilities/meters/$id/devices';
-  static String utilitiesCostEngine(String id) =>
-      '/utilities/meters/$id/cost-engine';
-  static String utilitiesStats(String id) => '/utilities/meters/$id/stats';
-  static const subscriptions = '/subscriptions';
-  static const subscriptionsAll = '/subscriptions/all';
-  static const subscriptionsExpenses = '/subscriptions/expenses';
-  static const billing = '/billing';
-  static const selfHostPurchase = '/billing/self-host-purchase';
-  // ponytail: /subscriptions is the Subscriptions module parent (Statistics).
-  // Billing moved to /billing. Legacy /subscriptions/self-host-purchase kept as
-  // redirect target inside /billing for backward compat with deep links.
-
-  static const chores = '/chores';
-  static const equipment = '/equipment';
-  static const backups = '/backups';
-  static const notifications = '/notifications';
-  static const notificationPreferences = '/notifications/preferences';
-  static const apiKeys = '/api-keys';
-  static const collections = '/collections';
-  static const maintenance = '/maintenance';
-  static const templates = '/templates';
-  static const calendar = '/calendar';
-  static const reports = '/reports';
-  static const sharedView = '/shared';
-
-  static const admin = '/admin';
-  static const adminUsers = '/admin/users';
-  static const adminUnblockRequests = '/admin/unblock-requests';
-  static const adminSubscriptions = '/admin/subscriptions';
-  static const adminCollections = '/admin/collections';
-  static const adminBranding = '/admin/branding';
-  static const adminLandingPage = '/admin/landing-page';
-  static const adminAuth = '/admin/auth';
-  static const adminAi = '/admin/ai';
-  static const adminBackup = '/admin/backup';
-  static const adminModules = '/admin/modules';
-  static const adminSupportLinks = '/admin/support-links';
-  static const adminInstanceSettings = '/admin/settings';
-  static const adminMcpConfig = '/admin/mcp-config';
-
-  static const onboarding = '/onboarding';
-  static const tags = '/tags';
-
-  static String itemDetail(String id) => '/items/$id';
-
-  static String itemEdit(String id) => '/items/$id/edit';
-
-  static String itemActivity(String id) => '/items/$id/activity';
-
-  static String itemLending(String id) => '/items/$id/lending';
-
-  static String locationDetail(String id) => '/locations/$id';
-
-  static String floorPlan(String locationId) =>
-      '/locations/$locationId/floor-plan';
-
-  static String tagDetail(String id) => '/tags/$id';
-
-  static String templateDetail(String id) => '/templates/$id';
-
-  // Expenses — Wallets
-  static const String expensesWallets = '/expenses/wallets';
-  static const String expensesWalletCreate = '/expenses/wallets/create';
-  static String expensesWalletDetail(String id) => '/expenses/wallets/$id';
-  static String expensesWalletEdit(String id) => '/expenses/wallets/$id/edit';
-
-  // Expenses — Categories
-  static const String expensesCategories = '/expenses/categories';
-  static const String expensesCategoryCreate = '/expenses/categories/create';
-  static String expensesCategoryEdit(String id) =>
-      '/expenses/categories/$id/edit';
-
-  // Expenses — Transactions
-  static String expensesWalletTransactions(String walletId) =>
-      '/expenses/wallets/$walletId/transactions';
-  static const String expensesTransactionCreate =
-      '/expenses/transactions/create';
-  static String expensesTransactionDetail(String id) =>
-      '/expenses/transactions/$id';
-  static String expensesTransactionEdit(String id) =>
-      '/expenses/transactions/$id/edit';
-  static String expensesTransactionFxCreate({String? walletId}) =>
-      walletId != null
-      ? '/expenses/transactions/fx-transfer?walletId=$walletId'
-      : '/expenses/transactions/fx-transfer';
-
-  // Expenses — Budgets
-  static String expensesBudgetList() => '/expenses/budgets';
-  static String expensesBudgetCreate() => '/expenses/budgets/create';
-  static String expensesBudgetDetail(String id) => '/expenses/budgets/$id';
-  static String expensesBudgetEdit(String id) => '/expenses/budgets/$id/edit';
-
-  // Expenses — Tags / Tag Groups (Phase 103)
-  static const String expensesTags = '/expenses/tags';
-  static const String expensesTagGroups = '/expenses/tags/groups';
-  static String expensesTagsByGroup(String groupId) =>
-      '/expenses/tags/groups/$groupId';
-
-  // Expenses — Templates (Phase 104)
-  static String expensesTemplatesList() => '/expenses/templates';
-  static String expensesTemplatesCreate() => '/expenses/templates/create';
-  static String expensesTemplateEdit(String id) =>
-      '/expenses/templates/$id/edit';
-
-  // Expenses — Exchange Rates (Phase 105)
-  static const String expensesExchangeRates = '/expenses/exchange-rates';
-
-  // Expenses — Import wizard (Phase 106)
-  static const String expensesImport = '/expenses/import';
-
-  // Expenses — Statistics dashboard (Phase 108)
-  static const String expensesStatistics = '/expenses/statistics';
-
-  // Expenses — Explorers (Phase 109)
-  static const String expensesExplorers = '/expenses/explorers';
-  static String expensesExplorersCreate() => '/expenses/explorers/create';
-  static String expensesExplorerEdit(String id) =>
-      '/expenses/explorers/$id/edit';
-  static String expensesExplorerResults(String id) =>
-      '/expenses/explorers/$id/results';
-
-  // Expenses — Format / MCP / Map (Phase 111)
-  static const String expensesFormat = '/expenses/format';
-  static const String expensesMcp = '/expenses/mcp';
-  static const String expensesMap = '/expenses/map';
-  // Expenses — All transactions list (Phase N — drawer sub-page target)
-  static const String expensesTransactions = '/expenses/transactions';
-  // 3D Printing — Inventory + Locations sub-pages (drawer targets, placeholders)
-  static const String printingInventory = '/3d-printing/inventory';
-  static const String printingLocations = '/3d-printing/locations';
-
-  // Expenses — Recurring Rules
-  static String recurringRuleList() => '/expenses/recurring-rules';
-  static String recurringRuleCreate() => '/expenses/recurring-rules/create';
-  static String recurringRuleDetail(String id) =>
-      '/expenses/recurring-rules/$id';
-  static String recurringRuleEdit(String id) =>
-      '/expenses/recurring-rules/$id/edit';
-
-  // Expenses — Debts
-  static String debtList() => '/expenses/debts';
-  static String debtCreate() => '/expenses/debts/create';
-  static String debtDetail(String id) => '/expenses/debts/$id';
-  static String debtEdit(String id) => '/expenses/debts/$id/edit';
-
-  // Expenses — Finance Events
-  static String eventList() => '/expenses/events';
-  static String eventCreate() => '/expenses/events/create';
-  static String eventDetail(String id) => '/expenses/events/$id';
-  static String eventEdit(String id) => '/expenses/events/$id/edit';
-}
 
 class _RouterRefreshNotifier extends ChangeNotifier {
   void notify() {
@@ -793,102 +529,102 @@ class _RouterRefreshNotifier extends ChangeNotifier {
 }
 
 const _authOnlyPaths = <String>{
-  AppRoutes.login,
-  AppRoutes.register,
-  AppRoutes.verifyTwoFactor,
-  AppRoutes.forgotPassword,
-  AppRoutes.blocked,
+  Routes.login_,
+  Routes.register_,
+  Routes.verifyTwoFactor_,
+  Routes.forgotPassword_,
+  Routes.blocked_,
 };
 
 const _protectedPaths = <String>{
-  AppRoutes.dashboard,
-  AppRoutes.items,
-  AppRoutes.locations,
-  AppRoutes.scan,
-  AppRoutes.profile,
-  AppRoutes.profileSecurity,
-  AppRoutes.settings,
-  AppRoutes.settingsEditProfile,
-  AppRoutes.settingsChangePassword,
-  AppRoutes.settingsAbout,
-  AppRoutes.settingsCollection,
-  AppRoutes.settingsMembers,
-  AppRoutes.settingsInvites,
-  AppRoutes.pantry,
-  AppRoutes.pantryFood,
-  AppRoutes.pantryFoodNew,
-  AppRoutes.pantryFoodCategories,
-  AppRoutes.pantrySupplies,
-  AppRoutes.pantrySuppliesNew,
-  AppRoutes.pantrySuppliesCategories,
-  AppRoutes.shopping,
-  AppRoutes.shoppingNew,
-  AppRoutes.shoppingStores,
-  AppRoutes.shoppingStoreNew,
-  AppRoutes.shoppingTemplates,
-  AppRoutes.shoppingAnalytics,
-  AppRoutes.recipes,
-  AppRoutes.recipesNew,
-  AppRoutes.recipesCategories,
-  AppRoutes.recipesTags,
-  AppRoutes.mealPlan,
-  AppRoutes.threeDPrinting,
-  AppRoutes.printers,
-  AppRoutes.expensesWallets,
-  AppRoutes.expensesWalletCreate,
-  AppRoutes.expensesCategories,
-  AppRoutes.expensesCategoryCreate,
-  AppRoutes.expensesTags,
-  AppRoutes.expensesTagGroups,
+  Routes.dashboard_,
+  Routes.items_,
+  Routes.locations_,
+  Routes.scan_,
+  Routes.profileRoot_,
+  Routes.profileSecurity_,
+  Routes.settings_,
+  Routes.settingsEditProfile_,
+  Routes.settingsChangePassword_,
+  Routes.settingsAbout_,
+  Routes.settingsCollection_,
+  Routes.settingsMembers_,
+  Routes.settingsInvites_,
+  Routes.pantryRoot_,
+  Routes.pantryFood_,
+  Routes.pantryFoodNew_,
+  Routes.pantryFoodCategories_,
+  Routes.pantrySupplies_,
+  Routes.pantrySuppliesNew_,
+  Routes.pantrySuppliesCategories_,
+  Routes.shoppingRoot_,
+  Routes.shoppingNew_,
+  Routes.shoppingStores_,
+  Routes.shoppingStoreNew_,
+  Routes.shoppingTemplates_,
+  Routes.shoppingAnalytics_,
+  Routes.recipesRoot_,
+  Routes.recipesNew_,
+  Routes.recipesCategories_,
+  Routes.recipesTags_,
+  Routes.recipesMealPlan_,
+  Routes.printingRoot_,
+  Routes.printingPrinters_,
+  Routes.expensesWallets_,
+  Routes.expensesWalletCreate_,
+  Routes.expensesCategories_,
+  Routes.expensesCategoryCreate_,
+  Routes.expensesTags_,
+  Routes.expensesTagGroups_,
   '/expenses/templates',
-  AppRoutes.expensesExchangeRates,
-  AppRoutes.expensesImport,
-  AppRoutes.expensesStatistics,
-  AppRoutes.expensesExplorers,
-  AppRoutes.utilities,
-  AppRoutes.utilitiesMeterCreate,
+  Routes.expensesExchangeRates_,
+  Routes.expensesImport_,
+  Routes.expensesStatistics_,
+  Routes.expensesExplorers_,
+  Routes.utilitiesRoot_,
+  Routes.metersCreate_,
   '/utilities/meters',
-  AppRoutes.subscriptionTracker,
-  AppRoutes.subscriptionTrackerAll,
-  AppRoutes.subscriptionTrackerCreate,
-  AppRoutes.subscriptionTrackerExpenses,
-  AppRoutes.subscriptionTrackerCalendar,
-  AppRoutes.subscriptionTrackerBudgets,
-  AppRoutes.subscriptionTrackerImport,
-  AppRoutes.subscriptions,
-  AppRoutes.subscriptionsAll,
-  AppRoutes.subscriptionsExpenses,
-  AppRoutes.billing,
-  AppRoutes.selfHostPurchase,
-  AppRoutes.expensesTransactions,
-  AppRoutes.printingInventory,
-  AppRoutes.printingLocations,
-  AppRoutes.chores,
-  AppRoutes.equipment,
-  AppRoutes.backups,
-  AppRoutes.notifications,
-  AppRoutes.collections,
-  AppRoutes.maintenance,
-  AppRoutes.templates,
-  AppRoutes.calendar,
-  AppRoutes.reports,
-  AppRoutes.admin,
-  AppRoutes.adminUsers,
-  AppRoutes.adminUnblockRequests,
-  AppRoutes.adminSubscriptions,
-  AppRoutes.adminCollections,
-  AppRoutes.adminBranding,
-  AppRoutes.adminLandingPage,
-  AppRoutes.adminAuth,
-  AppRoutes.adminAi,
-  AppRoutes.adminBackup,
-  AppRoutes.adminModules,
-  AppRoutes.adminSupportLinks,
-  AppRoutes.adminInstanceSettings,
-  AppRoutes.adminMcpConfig,
-  AppRoutes.apiKeys,
-  AppRoutes.more,
-  AppRoutes.appearance,
+  Routes.subscriptionTrackerRoot_,
+  Routes.subscriptionTrackerAll_,
+  Routes.subscriptionTrackerCreate_,
+  Routes.subscriptionTrackerExpenses_,
+  Routes.subscriptionTrackerCalendar_,
+  Routes.subscriptionTrackerBudgets_,
+  Routes.subscriptionTrackerImport_,
+  Routes.subscriptionsLegacy_,
+  Routes.subscriptionsAllLegacy_,
+  Routes.subscriptionsExpensesLegacy_,
+  Routes.billingRoot_,
+  Routes.billingSelfHostPurchase_,
+  Routes.expensesTransactionsList_,
+  Routes.printingInventory_,
+  Routes.printingLocations_,
+  Routes.chores_,
+  Routes.equipment_,
+  Routes.backups_,
+  Routes.notifications_,
+  Routes.collections_,
+  Routes.maintenance_,
+  Routes.templatesRoot_,
+  Routes.calendar_,
+  Routes.reports_,
+  Routes.admin_,
+  Routes.adminUsers_,
+  Routes.adminUnblockRequests_,
+  Routes.adminSubscriptions_,
+  Routes.adminCollections_,
+  Routes.adminBranding_,
+  Routes.adminLandingPage_,
+  Routes.adminAuth_,
+  Routes.adminAi_,
+  Routes.adminBackup_,
+  Routes.adminModules_,
+  Routes.adminSupportLinks_,
+  Routes.adminInstanceSettings_,
+  Routes.adminMcpConfig_,
+  Routes.apiKeys_,
+  Routes.more_,
+  Routes.appearance_,
 };
 
 String? _sanitizeRestoreTarget(String? value) {
@@ -907,16 +643,16 @@ String? _sanitizeRestoreTarget(String? value) {
 
 bool _isProtectedPath(String path) {
   return _protectedPaths.contains(path) ||
-      path.startsWith('${AppRoutes.items}/') ||
-      path.startsWith('${AppRoutes.locations}/') ||
-      path.startsWith('${AppRoutes.tags}/') ||
-      path.startsWith('${AppRoutes.settings}/') ||
-      path.startsWith('${AppRoutes.templates}/') ||
-      path.startsWith('${AppRoutes.profile}/') ||
-      path.startsWith('${AppRoutes.admin}/') ||
-      path.startsWith('${AppRoutes.pantry}/') ||
-      path.startsWith('${AppRoutes.shopping}/') ||
-      path.startsWith('${AppRoutes.recipes}/') ||
-      path.startsWith('${AppRoutes.threeDPrinting}/') ||
-      path.startsWith('${AppRoutes.subscriptionTracker}/');
+      path.startsWith('${Routes.items_}/') ||
+      path.startsWith('${Routes.locations_}/') ||
+      path.startsWith('${Routes.tags_}/') ||
+      path.startsWith('${Routes.settings_}/') ||
+      path.startsWith('${Routes.templatesRoot_}/') ||
+      path.startsWith('${Routes.profileRoot_}/') ||
+      path.startsWith('${Routes.admin_}/') ||
+      path.startsWith('${Routes.pantryRoot_}/') ||
+      path.startsWith('${Routes.shoppingRoot_}/') ||
+      path.startsWith('${Routes.recipesRoot_}/') ||
+      path.startsWith('${Routes.printingRoot_}/') ||
+      path.startsWith('${Routes.subscriptionTrackerRoot_}/');
 }

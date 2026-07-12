@@ -177,7 +177,7 @@ class PrintingPrinterDetailScreen extends ConsumerWidget {
                         ),
                         trailing: const Icon(Icons.chevron_right),
                         onTap: () => context.push(
-                          AppRoutes.threeDPrintingDetail(printer.activeSpoolId!),
+                          Routes.printingSpoolDetail_(id: printer.activeSpoolId!),
                         ),
                       )
                     else

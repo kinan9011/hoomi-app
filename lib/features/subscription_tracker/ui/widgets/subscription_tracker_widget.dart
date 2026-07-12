@@ -81,7 +81,7 @@ class SubscriptionTrackerWidget extends ConsumerWidget {
                 message: l10n.subTrackerOpenTooltip,
                 child: IconButton(
                   icon: const Icon(Icons.arrow_forward_ios, size: 16),
-                  onPressed: () => context.push(AppRoutes.subscriptionTracker),
+                  onPressed: () => context.push(Routes.subscriptionTrackerRoot_),
                   visualDensity: VisualDensity.compact,
                 ),
               ),

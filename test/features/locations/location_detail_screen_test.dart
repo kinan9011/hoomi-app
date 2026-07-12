@@ -58,13 +58,13 @@ void main() {
   Future<void> pumpScreen(
     WidgetTester tester, {
     required LocationDetailState state,
-    String initialLocation = '${AppRoutes.locations}/loc-1',
+    String initialLocation = '${Routes.locations_}/loc-1',
   }) async {
     final router = GoRouter(
       initialLocation: initialLocation,
       routes: [
         GoRoute(
-          path: AppRoutes.locations,
+          path: Routes.locations_,
           builder: (context, state) =>
               const Scaffold(body: Text('locations-root')),
           routes: [
@@ -168,10 +168,10 @@ void main() {
   ) async {
     final initial = LocationDetailState.initial('loc-1');
     final router = GoRouter(
-      initialLocation: '${AppRoutes.locations}/loc-1',
+      initialLocation: '${Routes.locations_}/loc-1',
       routes: [
         GoRoute(
-          path: AppRoutes.locations,
+          path: Routes.locations_,
           builder: (context, state) =>
               const Scaffold(body: Text('locations-root')),
           routes: [

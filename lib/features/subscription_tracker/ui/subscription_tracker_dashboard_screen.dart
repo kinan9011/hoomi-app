@@ -96,7 +96,7 @@ class SubscriptionTrackerDashboardScreen extends ConsumerWidget {
           title: const Text('Subscriptions'),
           leading: IconButton(
             icon: const Icon(Icons.arrow_back),
-            onPressed: () => context.go(AppRoutes.dashboard),
+            onPressed: () => context.go(Routes.dashboard_),
           ),
           backgroundColor: colors.bgRaised,
         ),
@@ -115,7 +115,7 @@ class SubscriptionTrackerDashboardScreen extends ConsumerWidget {
                   subtitle: 'Track your recurring payments in one place.',
                   action: FilledButton(
                     onPressed: () =>
-                        context.push(AppRoutes.subscriptionTrackerCreate),
+                        context.push(Routes.subscriptionTrackerCreate_),
                     child: const Text('Add subscription'),
                   ),
                 ),
@@ -133,25 +133,25 @@ class SubscriptionTrackerDashboardScreen extends ConsumerWidget {
         backgroundColor: colors.bgRaised,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
-          onPressed: () => context.go(AppRoutes.dashboard),
+          onPressed: () => context.go(Routes.dashboard_),
         ),
         actions: [
           IconButton(
             icon: const Icon(Icons.list_outlined),
             tooltip: 'All subscriptions',
-            onPressed: () => context.push(AppRoutes.subscriptionTrackerAll),
+            onPressed: () => context.push(Routes.subscriptionTrackerAll_),
           ),
           IconButton(
             icon: const Icon(Icons.bar_chart_outlined),
             tooltip: 'Expenses',
             onPressed: () =>
-                context.push(AppRoutes.subscriptionTrackerExpenses),
+                context.push(Routes.subscriptionTrackerExpenses_),
           ),
         ],
       ),
       floatingActionButton: FloatingActionButton(
         tooltip: 'Add subscription',
-        onPressed: () => context.push(AppRoutes.subscriptionTrackerCreate),
+        onPressed: () => context.push(Routes.subscriptionTrackerCreate_),
         child: const Icon(Icons.add),
       ),
       body: RefreshIndicator(
@@ -214,7 +214,7 @@ class SubscriptionTrackerDashboardScreen extends ConsumerWidget {
                           subscription: sub,
                           density: density,
                           onTap: () => context.push(
-                            AppRoutes.subscriptionTrackerDetail(sub.id),
+                            Routes.subscriptionTrackerDetail_(id: sub.id),
                           ),
                         ),
                       ),

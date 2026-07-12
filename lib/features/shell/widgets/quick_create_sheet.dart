@@ -64,7 +64,7 @@ class QuickCreateSheet extends StatelessWidget {
                     label: l10n.quickCreateItem,
                     onTap: () {
                       Navigator.of(context).pop();
-                      context.go(AppRoutes.itemsNew);
+                      context.go(Routes.itemsNew_);
                     },
                   ),
                 if (canLocations)
@@ -73,7 +73,7 @@ class QuickCreateSheet extends StatelessWidget {
                     label: l10n.quickCreateLocation,
                     onTap: () {
                       Navigator.of(context).pop();
-                      context.go(AppRoutes.locations);
+                      context.go(Routes.locations_);
                     },
                   ),
                 if (canTags)
@@ -82,7 +82,7 @@ class QuickCreateSheet extends StatelessWidget {
                     label: l10n.quickCreateTag,
                     onTap: () {
                       Navigator.of(context).pop();
-                      context.go(AppRoutes.locations);
+                      context.go(Routes.locations_);
                     },
                   ),
                 if (canPantryFood)
@@ -91,7 +91,7 @@ class QuickCreateSheet extends StatelessWidget {
                     label: l10n.quickCreatePantryFood,
                     onTap: () {
                       Navigator.of(context).pop();
-                      context.go(AppRoutes.pantryFoodNew);
+                      context.go(Routes.pantryFoodNew_);
                     },
                   ),
                 if (canPantrySupplies)
@@ -100,7 +100,7 @@ class QuickCreateSheet extends StatelessWidget {
                     label: l10n.quickCreatePantrySupplies,
                     onTap: () {
                       Navigator.of(context).pop();
-                      context.go(AppRoutes.pantrySuppliesNew);
+                      context.go(Routes.pantrySuppliesNew_);
                     },
                   ),
                 if (canShopping)
@@ -109,7 +109,7 @@ class QuickCreateSheet extends StatelessWidget {
                     label: l10n.quickCreateShoppingList,
                     onTap: () {
                       Navigator.of(context).pop();
-                      context.go(AppRoutes.shoppingNew);
+                      context.go(Routes.shoppingNew_);
                     },
                   ),
                 if (canRecipes)
@@ -118,7 +118,7 @@ class QuickCreateSheet extends StatelessWidget {
                     label: l10n.quickCreateRecipe,
                     onTap: () {
                       Navigator.of(context).pop();
-                      context.go(AppRoutes.recipesNew);
+                      context.go(Routes.recipesNew_);
                     },
                   ),
               ],

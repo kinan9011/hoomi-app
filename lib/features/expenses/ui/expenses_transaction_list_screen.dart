@@ -27,7 +27,7 @@ class ExpensesTransactionListScreen extends ConsumerWidget {
       body: SafeArea(child: _buildBody(context, ref, state, l10n, colors)),
       floatingActionButton: FloatingActionButton(
         onPressed: () => context.push(
-          '${AppRoutes.expensesTransactionCreate}?accountId=$accountId',
+          '${Routes.expensesTransactionCreate_}?accountId=$accountId',
         ),
         child: const Icon(Icons.add),
       ),
@@ -118,7 +118,7 @@ class ExpensesTransactionListScreen extends ConsumerWidget {
             return _TransactionTile(
               transaction: tx,
               onTap: () =>
-                  context.push(AppRoutes.expensesTransactionDetail(tx.id)),
+                  context.push(Routes.expensesTransactionDetail_(txId: tx.id)),
             );
           },
         );

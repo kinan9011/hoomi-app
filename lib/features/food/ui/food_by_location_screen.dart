@@ -54,7 +54,7 @@ class FoodByLocationScreen extends ConsumerWidget {
                         ? {'locationId': group.locationId}
                         : {'noLocation': 'true'};
                     context.push(
-                      '${AppRoutes.pantryFood}?${Uri(queryParameters: qs).query}',
+                      '${Routes.pantryFood_}?${Uri(queryParameters: qs).query}',
                     );
                   },
                 );

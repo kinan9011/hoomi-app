@@ -76,7 +76,7 @@ class TemplateCard extends ConsumerWidget {
       label: l10n.semanticsOpenTemplate,
       button: true,
       child: GestureDetector(
-        onTap: () => context.push(AppRoutes.templateDetail(template.id)),
+        onTap: () => context.push(Routes.templateDetail_(id: template.id)),
         child: Container(
           decoration: BoxDecoration(
             color: colors.surfaceAlt,

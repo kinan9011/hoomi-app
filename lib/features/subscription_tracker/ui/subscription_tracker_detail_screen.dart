@@ -135,7 +135,7 @@ class SubscriptionTrackerDetailScreen extends ConsumerWidget {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(content: Text(l10n.subTrackerDeletedSuccess)),
               );
-              context.go(AppRoutes.subscriptionTrackerAll);
+              context.go(Routes.subscriptionTrackerAll_);
             }
           });
         },
@@ -267,7 +267,7 @@ class SubscriptionTrackerDetailScreen extends ConsumerWidget {
               tooltip: l10n.subTrackerEditTooltip,
               onPressed:
                   () =>
-                      context.push(AppRoutes.subscriptionTrackerEdit(subscriptionId)),
+                      context.push(Routes.subscriptionTrackerEdit_(id: subscriptionId)),
             ),
           if (isOwner)
             IconButton(

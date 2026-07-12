@@ -27,7 +27,7 @@ class ExpensesAccountListScreen extends ConsumerWidget {
           title: Text(l10n.expensesWalletsTitle),
           leading: IconButton(
           icon: const Icon(Icons.arrow_back),
-          onPressed: () => context.go(AppRoutes.dashboard),
+          onPressed: () => context.go(Routes.dashboard_),
         ),
           bottom: TabBar(
             tabs: [
@@ -43,7 +43,7 @@ class ExpensesAccountListScreen extends ConsumerWidget {
           tooltip: l10n.expensesAddWalletTooltip,
           backgroundColor: colors.accent,
           foregroundColor: colors.accentInk,
-          onPressed: () => context.push(AppRoutes.expensesWalletCreate),
+          onPressed: () => context.push(Routes.expensesWalletCreate_),
           child: const Icon(Icons.add),
         ),
         body: const TabBarView(
@@ -147,7 +147,7 @@ class _AccountCard extends StatelessWidget {
           '${account.status == AccountStatus.archived ? ', archived' : ''}',
       button: true,
       child: InkWell(
-        onTap: () => context.push(AppRoutes.expensesWalletDetail(account.id)),
+        onTap: () => context.push(Routes.expensesWalletDetail_(id: account.id)),
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: HoomiSpacing.md,
@@ -300,7 +300,7 @@ class _AccountEmptyState extends StatelessWidget {
             if (showCta) ...[
               const SizedBox(height: HoomiSpacing.xl),
               FilledButton(
-                onPressed: () => context.push(AppRoutes.expensesWalletCreate),
+                onPressed: () => context.push(Routes.expensesWalletCreate_),
                 child: Text(l10n.expensesAddWalletCta),
               ),
             ],

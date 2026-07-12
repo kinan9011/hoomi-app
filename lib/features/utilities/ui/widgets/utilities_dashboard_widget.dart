@@ -41,7 +41,7 @@ class UtilitiesDashboardWidget extends ConsumerWidget {
     if (data == null) return const SizedBox.shrink();
 
     return GestureDetector(
-      onTap: () => context.push(AppRoutes.utilitiesMeterDetail(data.meter.id)),
+      onTap: () => context.push(Routes.meterDetail_(id: data.meter.id)),
       child: HoomiCard(
         child: _buildCardContent(context, data, l10n, colors, theme),
       ),

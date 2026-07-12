@@ -58,7 +58,7 @@ class ShoppingStoresScreen extends ConsumerWidget {
               itemBuilder: (_, i) => ShoppingStoreCard(
                 store: state.stores[i],
                 onTap: () => context
-                    .push(AppRoutes.shoppingStoreDetail(state.stores[i].id)),
+                    .push(Routes.shoppingStoreDetail_(id: state.stores[i].id)),
               ),
               separatorBuilder: (_, __) => Divider(
                 height: 1,

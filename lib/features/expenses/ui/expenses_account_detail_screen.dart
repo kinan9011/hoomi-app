@@ -36,7 +36,7 @@ class ExpensesAccountDetailScreen extends ConsumerWidget {
               icon: const Icon(Icons.edit_outlined),
               tooltip: l10n.expensesEditWalletTooltip,
               onPressed: () =>
-                  context.push(AppRoutes.expensesWalletEdit(accountId)),
+                  context.push(Routes.expensesWalletEdit_(id: accountId)),
             ),
             if (account.status == AccountStatus.archived)
               IconButton(
@@ -398,7 +398,7 @@ class _AccountDetailBody extends StatelessWidget {
               title: Text(l10n.expensesTransactionViewTransactions),
               trailing: const Icon(Icons.chevron_right),
               onTap: () =>
-                  context.push(AppRoutes.expensesWalletTransactions(account.id)),
+                  context.push(Routes.expensesWalletTransactions_(id: account.id)),
             ),
             Divider(color: colors.hairlineSoft),
           ],

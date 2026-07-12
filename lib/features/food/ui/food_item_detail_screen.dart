@@ -118,7 +118,7 @@ class FoodItemDetailScreen extends ConsumerWidget {
               ),
             ],
             onSelected: (v) {
-              if (v == 'edit') context.push(AppRoutes.pantryFoodEdit(itemId));
+              if (v == 'edit') context.push(Routes.pantryFoodEdit_(id: itemId));
               if (v == 'delete') _showDeleteSheet(context, ref, l10n, colors);
             },
           ),
@@ -234,7 +234,7 @@ class FoodItemDetailScreen extends ConsumerWidget {
                 icon: const Icon(Icons.history, size: 18),
                 label: const Text('View history'),
                 onPressed: () =>
-                    context.push(AppRoutes.pantryFoodItemAudit(itemId)),
+                    context.push(Routes.pantryFoodItemAudit_(id: itemId)),
               ),
             ),
           ],

@@ -77,7 +77,7 @@ class _MaintenanceEntryCardState extends ConsumerState<MaintenanceEntryCard> {
         ),
         child: InkWell(
           borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-          onTap: () => context.push(AppRoutes.itemDetail(entry.itemId)),
+          onTap: () => context.push(Routes.itemsDetail_(id: entry.itemId)),
         child: Padding(
           padding: const EdgeInsets.all(HoomiSpacing.md),
           child: Column(
@@ -155,7 +155,7 @@ class _MaintenanceEntryCardState extends ConsumerState<MaintenanceEntryCard> {
                     ),
                     backgroundColor: colors.accentSoft,
                     onPressed: () =>
-                        context.push(AppRoutes.itemDetail(entry.itemId)),
+                        context.push(Routes.itemsDetail_(id: entry.itemId)),
                     visualDensity: VisualDensity.compact,
                   ),
                   const Spacer(),

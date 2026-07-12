@@ -80,12 +80,12 @@ class _ShoppingListsScreenState extends ConsumerState<ShoppingListsScreen>
           IconButton(
             icon: const Icon(Icons.store_outlined),
             tooltip: 'Stores',
-            onPressed: () => context.push(AppRoutes.shoppingStores),
+            onPressed: () => context.push(Routes.shoppingStores_),
           ),
           IconButton(
             icon: const Icon(Icons.analytics_outlined),
             tooltip: 'Analytics',
-            onPressed: () => context.push(AppRoutes.shoppingAnalytics),
+            onPressed: () => context.push(Routes.shoppingAnalytics_),
           ),
         ],
       ),
@@ -173,7 +173,7 @@ class _ActiveTab extends ConsumerWidget {
                   child: ShoppingListCard(
                     list: activeItems[i],
                     onTap: () => context
-                        .push(AppRoutes.shoppingListDetail(activeItems[i].id)),
+                        .push(Routes.shoppingListDetail_(id: activeItems[i].id)),
                   ),
                 ),
                 childCount: activeItems.length,
@@ -186,7 +186,7 @@ class _ActiveTab extends ConsumerWidget {
               child: SectionHeader(
                 label: 'Templates',
                 actionLabel: 'See all',
-                onAction: () => context.push(AppRoutes.shoppingTemplates),
+                onAction: () => context.push(Routes.shoppingTemplates_),
               ),
             ),
           ),
@@ -289,7 +289,7 @@ class _FilteredTab extends ConsumerWidget {
         itemBuilder: (context, i) => ShoppingListCard(
           list: filtered[i],
           onTap: () =>
-              context.push(AppRoutes.shoppingListDetail(filtered[i].id)),
+              context.push(Routes.shoppingListDetail_(id: filtered[i].id)),
         ),
       ),
     );

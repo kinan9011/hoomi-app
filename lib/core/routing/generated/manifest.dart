@@ -10,11 +10,11 @@ class RouteRef {
 }
 class Routes {
   static const dashboard = RouteRef('/dashboard', []);
-  static String dashboard_() => '/dashboard';
+  static const String dashboard_ = '/dashboard';
   static const items = RouteRef('/items', []);
-  static String items_() => '/items';
+  static const String items_ = '/items';
   static const itemsNew = RouteRef('/items/new', []);
-  static String itemsNew_() => '/items/new';
+  static const String itemsNew_ = '/items/new';
   static const itemsDetail = RouteRef('/items/:id', <String>['id']);
   static String itemsDetail_({required String id}) => '/items/$id';
   static const itemsEdit = RouteRef('/items/:id/edit', <String>['id']);
@@ -24,33 +24,33 @@ class Routes {
   static const itemsLending = RouteRef('/items/:id/lending', <String>['id']);
   static String itemsLending_({required String id}) => '/items/$id/lending';
   static const locations = RouteRef('/locations', []);
-  static String locations_() => '/locations';
+  static const String locations_ = '/locations';
   static const more = RouteRef('/more', []);
-  static String more_() => '/more';
+  static const String more_ = '/more';
   static const locationsTags = RouteRef('/locations/tags', []);
-  static String locationsTags_() => '/locations/tags';
+  static const String locationsTags_ = '/locations/tags';
   static const locationDetail = RouteRef('/locations/:id', <String>['id']);
   static String locationDetail_({required String id}) => '/locations/$id';
   static const locationFloorPlan = RouteRef('/locations/:id/floor-plan', <String>['id']);
   static String locationFloorPlan_({required String id}) => '/locations/$id/floor-plan';
   static const tags = RouteRef('/tags', []);
-  static String tags_() => '/tags';
+  static const String tags_ = '/tags';
   static const tagDetail = RouteRef('/tags/:id', <String>['id']);
   static String tagDetail_({required String id}) => '/tags/$id';
   static const settings = RouteRef('/settings', []);
-  static String settings_() => '/settings';
+  static const String settings_ = '/settings';
   static const pantryRoot = RouteRef('/pantry', []);
-  static String pantryRoot_() => '/pantry';
+  static const String pantryRoot_ = '/pantry';
   static const pantryFood = RouteRef('/pantry/food', []);
-  static String pantryFood_() => '/pantry/food';
+  static const String pantryFood_ = '/pantry/food';
   static const pantryFoodNew = RouteRef('/pantry/food/new', []);
-  static String pantryFoodNew_() => '/pantry/food/new';
+  static const String pantryFoodNew_ = '/pantry/food/new';
   static const pantryFoodCategories = RouteRef('/pantry/food/categories', []);
-  static String pantryFoodCategories_() => '/pantry/food/categories';
+  static const String pantryFoodCategories_ = '/pantry/food/categories';
   static const pantryFoodByLocation = RouteRef('/pantry/food/by-location', []);
-  static String pantryFoodByLocation_() => '/pantry/food/by-location';
+  static const String pantryFoodByLocation_ = '/pantry/food/by-location';
   static const pantryFoodAuditGlobal = RouteRef('/pantry/food/audit', []);
-  static String pantryFoodAuditGlobal_() => '/pantry/food/audit';
+  static const String pantryFoodAuditGlobal_ = '/pantry/food/audit';
   static const pantryFoodDetail = RouteRef('/pantry/food/:id', <String>['id']);
   static String pantryFoodDetail_({required String id}) => '/pantry/food/$id';
   static const pantryFoodBatches = RouteRef('/pantry/food/:id/batches', <String>['id']);
@@ -60,85 +60,85 @@ class Routes {
   static const pantryFoodItemAudit = RouteRef('/pantry/food/:id/audit', <String>['id']);
   static String pantryFoodItemAudit_({required String id}) => '/pantry/food/$id/audit';
   static const foodBarcodeScan = RouteRef('/pantry/food/barcode-scan', []);
-  static String foodBarcodeScan_() => '/pantry/food/barcode-scan';
+  static const String foodBarcodeScan_ = '/pantry/food/barcode-scan';
   static const pantrySupplies = RouteRef('/pantry/supplies', []);
-  static String pantrySupplies_() => '/pantry/supplies';
+  static const String pantrySupplies_ = '/pantry/supplies';
   static const pantrySuppliesNew = RouteRef('/pantry/supplies/new', []);
-  static String pantrySuppliesNew_() => '/pantry/supplies/new';
+  static const String pantrySuppliesNew_ = '/pantry/supplies/new';
   static const pantrySuppliesCategories = RouteRef('/pantry/supplies/categories', []);
-  static String pantrySuppliesCategories_() => '/pantry/supplies/categories';
+  static const String pantrySuppliesCategories_ = '/pantry/supplies/categories';
   static const pantrySuppliesDetail = RouteRef('/pantry/supplies/:id', <String>['id']);
   static String pantrySuppliesDetail_({required String id}) => '/pantry/supplies/$id';
   static const pantrySuppliesBatches = RouteRef('/pantry/supplies/:id/batches', <String>['id']);
   static String pantrySuppliesBatches_({required String id}) => '/pantry/supplies/$id/batches';
   static const shoppingRoot = RouteRef('/shopping', []);
-  static String shoppingRoot_() => '/shopping';
+  static const String shoppingRoot_ = '/shopping';
   static const shoppingNew = RouteRef('/shopping/new', []);
-  static String shoppingNew_() => '/shopping/new';
+  static const String shoppingNew_ = '/shopping/new';
   static const shoppingStores = RouteRef('/shopping/stores', []);
-  static String shoppingStores_() => '/shopping/stores';
+  static const String shoppingStores_ = '/shopping/stores';
   static const shoppingStoreNew = RouteRef('/shopping/stores/new', []);
-  static String shoppingStoreNew_() => '/shopping/stores/new';
+  static const String shoppingStoreNew_ = '/shopping/stores/new';
   static const shoppingStoreDetail = RouteRef('/shopping/stores/:id', <String>['id']);
   static String shoppingStoreDetail_({required String id}) => '/shopping/stores/$id';
   static const shoppingTemplates = RouteRef('/shopping/templates', []);
-  static String shoppingTemplates_() => '/shopping/templates';
+  static const String shoppingTemplates_ = '/shopping/templates';
   static const shoppingAnalytics = RouteRef('/shopping/analytics', []);
-  static String shoppingAnalytics_() => '/shopping/analytics';
+  static const String shoppingAnalytics_ = '/shopping/analytics';
   static const shoppingListDetail = RouteRef('/shopping/:id', <String>['id']);
   static String shoppingListDetail_({required String id}) => '/shopping/$id';
   static const shoppingListTrip = RouteRef('/shopping/:id/trip', <String>['id']);
   static String shoppingListTrip_({required String id}) => '/shopping/$id/trip';
   static const recipesRoot = RouteRef('/recipes', []);
-  static String recipesRoot_() => '/recipes';
+  static const String recipesRoot_ = '/recipes';
   static const recipesNew = RouteRef('/recipes/new', []);
-  static String recipesNew_() => '/recipes/new';
+  static const String recipesNew_ = '/recipes/new';
   static const recipesCategories = RouteRef('/recipes/categories', []);
-  static String recipesCategories_() => '/recipes/categories';
+  static const String recipesCategories_ = '/recipes/categories';
   static const recipesTags = RouteRef('/recipes/tags', []);
-  static String recipesTags_() => '/recipes/tags';
+  static const String recipesTags_ = '/recipes/tags';
   static const recipesMealPlan = RouteRef('/recipes/meal-plan', []);
-  static String recipesMealPlan_() => '/recipes/meal-plan';
+  static const String recipesMealPlan_ = '/recipes/meal-plan';
   static const recipesDetail = RouteRef('/recipes/:id', <String>['id']);
   static String recipesDetail_({required String id}) => '/recipes/$id';
   static const recipesDetailEdit = RouteRef('/recipes/:id/edit', <String>['id']);
   static String recipesDetailEdit_({required String id}) => '/recipes/$id/edit';
   static const printingRoot = RouteRef('/3d-printing', []);
-  static String printingRoot_() => '/3d-printing';
+  static const String printingRoot_ = '/3d-printing';
   static const printingCreate = RouteRef('/3d-printing/create', []);
-  static String printingCreate_() => '/3d-printing/create';
+  static const String printingCreate_ = '/3d-printing/create';
   static const printingMaterials = RouteRef('/3d-printing/materials', []);
-  static String printingMaterials_() => '/3d-printing/materials';
+  static const String printingMaterials_ = '/3d-printing/materials';
   static const printingManufacturers = RouteRef('/3d-printing/manufacturers', []);
-  static String printingManufacturers_() => '/3d-printing/manufacturers';
+  static const String printingManufacturers_ = '/3d-printing/manufacturers';
   static const printingPrinters = RouteRef('/3d-printing/printers', []);
-  static String printingPrinters_() => '/3d-printing/printers';
+  static const String printingPrinters_ = '/3d-printing/printers';
   static const printingPrintersCreate = RouteRef('/3d-printing/printers/create', []);
-  static String printingPrintersCreate_() => '/3d-printing/printers/create';
+  static const String printingPrintersCreate_ = '/3d-printing/printers/create';
   static const printingPrinterDetail = RouteRef('/3d-printing/printers/:id', <String>['id']);
   static String printingPrinterDetail_({required String id}) => '/3d-printing/printers/$id';
   static const printingPrinterEdit = RouteRef('/3d-printing/printers/:id/edit', <String>['id']);
   static String printingPrinterEdit_({required String id}) => '/3d-printing/printers/$id/edit';
   static const printingSettings = RouteRef('/3d-printing/settings', []);
-  static String printingSettings_() => '/3d-printing/settings';
+  static const String printingSettings_ = '/3d-printing/settings';
   static const printingExtraFieldDefs = RouteRef('/3d-printing/extra-field-defs', []);
-  static String printingExtraFieldDefs_() => '/3d-printing/extra-field-defs';
+  static const String printingExtraFieldDefs_ = '/3d-printing/extra-field-defs';
   static const printingBackup = RouteRef('/3d-printing/backup', []);
-  static String printingBackup_() => '/3d-printing/backup';
+  static const String printingBackup_ = '/3d-printing/backup';
   static const printingDashboardConfig = RouteRef('/3d-printing/dashboard-config', []);
-  static String printingDashboardConfig_() => '/3d-printing/dashboard-config';
+  static const String printingDashboardConfig_ = '/3d-printing/dashboard-config';
   static const printingInventory = RouteRef('/3d-printing/inventory', []);
-  static String printingInventory_() => '/3d-printing/inventory';
+  static const String printingInventory_ = '/3d-printing/inventory';
   static const printingLocations = RouteRef('/3d-printing/locations', []);
-  static String printingLocations_() => '/3d-printing/locations';
+  static const String printingLocations_ = '/3d-printing/locations';
   static const printingSpoolDetail = RouteRef('/3d-printing/:id', <String>['id']);
   static String printingSpoolDetail_({required String id}) => '/3d-printing/$id';
   static const printingSpoolWeightHistory = RouteRef('/3d-printing/:id/weight-history', <String>['id']);
   static String printingSpoolWeightHistory_({required String id}) => '/3d-printing/$id/weight-history';
   static const utilitiesRoot = RouteRef('/utilities', []);
-  static String utilitiesRoot_() => '/utilities';
+  static const String utilitiesRoot_ = '/utilities';
   static const metersCreate = RouteRef('/utilities/meters/create', []);
-  static String metersCreate_() => '/utilities/meters/create';
+  static const String metersCreate_ = '/utilities/meters/create';
   static const meterDetail = RouteRef('/utilities/meters/:id', <String>['id']);
   static String meterDetail_({required String id}) => '/utilities/meters/$id';
   static const meterEdit = RouteRef('/utilities/meters/:id/edit', <String>['id']);
@@ -156,63 +156,63 @@ class Routes {
   static const meterStats = RouteRef('/utilities/meters/:id/stats', <String>['id']);
   static String meterStats_({required String id}) => '/utilities/meters/$id/stats';
   static const subscriptionTrackerRoot = RouteRef('/subscription-tracker', []);
-  static String subscriptionTrackerRoot_() => '/subscription-tracker';
+  static const String subscriptionTrackerRoot_ = '/subscription-tracker';
   static const subscriptionTrackerAll = RouteRef('/subscription-tracker/all', []);
-  static String subscriptionTrackerAll_() => '/subscription-tracker/all';
+  static const String subscriptionTrackerAll_ = '/subscription-tracker/all';
   static const subscriptionTrackerCreate = RouteRef('/subscription-tracker/create', []);
-  static String subscriptionTrackerCreate_() => '/subscription-tracker/create';
+  static const String subscriptionTrackerCreate_ = '/subscription-tracker/create';
   static const subscriptionTrackerExpenses = RouteRef('/subscription-tracker/expenses', []);
-  static String subscriptionTrackerExpenses_() => '/subscription-tracker/expenses';
+  static const String subscriptionTrackerExpenses_ = '/subscription-tracker/expenses';
   static const subscriptionTrackerCalendar = RouteRef('/subscription-tracker/calendar', []);
-  static String subscriptionTrackerCalendar_() => '/subscription-tracker/calendar';
+  static const String subscriptionTrackerCalendar_ = '/subscription-tracker/calendar';
   static const subscriptionTrackerBudgets = RouteRef('/subscription-tracker/budgets', []);
-  static String subscriptionTrackerBudgets_() => '/subscription-tracker/budgets';
+  static const String subscriptionTrackerBudgets_ = '/subscription-tracker/budgets';
   static const subscriptionTrackerImport = RouteRef('/subscription-tracker/import', []);
-  static String subscriptionTrackerImport_() => '/subscription-tracker/import';
+  static const String subscriptionTrackerImport_ = '/subscription-tracker/import';
   static const subscriptionTrackerDetail = RouteRef('/subscription-tracker/:id', <String>['id']);
   static String subscriptionTrackerDetail_({required String id}) => '/subscription-tracker/$id';
   static const subscriptionTrackerEdit = RouteRef('/subscription-tracker/:id/edit', <String>['id']);
   static String subscriptionTrackerEdit_({required String id}) => '/subscription-tracker/$id/edit';
   static const subscriptionsLegacy = RouteRef('/subscriptions', []);
-  static String subscriptionsLegacy_() => '/subscriptions';
+  static const String subscriptionsLegacy_ = '/subscriptions';
   static const subscriptionsAllLegacy = RouteRef('/subscriptions/all', []);
-  static String subscriptionsAllLegacy_() => '/subscriptions/all';
+  static const String subscriptionsAllLegacy_ = '/subscriptions/all';
   static const subscriptionsExpensesLegacy = RouteRef('/subscriptions/expenses', []);
-  static String subscriptionsExpensesLegacy_() => '/subscriptions/expenses';
+  static const String subscriptionsExpensesLegacy_ = '/subscriptions/expenses';
   static const settingsChangePassword = RouteRef('change-password', []);
-  static String settingsChangePassword_() => 'change-password';
+  static const String settingsChangePassword_ = '/settings/change-password';
   static const settingsEditProfile = RouteRef('edit-profile', []);
-  static String settingsEditProfile_() => 'edit-profile';
+  static const String settingsEditProfile_ = '/settings/edit-profile';
   static const settingsAbout = RouteRef('about', []);
-  static String settingsAbout_() => 'about';
+  static const String settingsAbout_ = '/settings/about';
   static const settingsCollection = RouteRef('collection', []);
-  static String settingsCollection_() => 'collection';
+  static const String settingsCollection_ = '/settings/collection';
   static const settingsMembers = RouteRef('members', []);
-  static String settingsMembers_() => 'members';
+  static const String settingsMembers_ = '/settings/members';
   static const settingsInvites = RouteRef('invites', []);
-  static String settingsInvites_() => 'invites';
+  static const String settingsInvites_ = '/settings/invites';
   static const settingsRoles = RouteRef('roles', []);
-  static String settingsRoles_() => 'roles';
+  static const String settingsRoles_ = '/settings/roles';
   static const settingsNotifiers = RouteRef('notifiers', []);
-  static String settingsNotifiers_() => 'notifiers';
+  static const String settingsNotifiers_ = '/settings/notifiers';
   static const settingsShares = RouteRef('shares', []);
-  static String settingsShares_() => 'shares';
+  static const String settingsShares_ = '/settings/shares';
   static const settingsTools = RouteRef('tools', []);
-  static String settingsTools_() => 'tools';
+  static const String settingsTools_ = '/settings/tools';
   static const settingsSubscription = RouteRef('subscription', []);
-  static String settingsSubscription_() => 'subscription';
+  static const String settingsSubscription_ = '/settings/subscription';
   static const settingsTrash = RouteRef('trash', []);
-  static String settingsTrash_() => 'trash';
+  static const String settingsTrash_ = '/settings/trash';
   static const settingsImports = RouteRef('imports', []);
-  static String settingsImports_() => 'imports';
+  static const String settingsImports_ = '/settings/imports';
   static const settingsNotificationLog = RouteRef('notification-log', []);
-  static String settingsNotificationLog_() => 'notification-log';
+  static const String settingsNotificationLog_ = '/settings/notification-log';
   static const settingsNotificationChannels = RouteRef('notification-channels', []);
-  static String settingsNotificationChannels_() => 'notification-channels';
+  static const String settingsNotificationChannels_ = '/settings/notification-channels';
   static const expensesWallets = RouteRef('/expenses/wallets', []);
-  static String expensesWallets_() => '/expenses/wallets';
+  static const String expensesWallets_ = '/expenses/wallets';
   static const expensesWalletCreate = RouteRef('/expenses/wallets/create', []);
-  static String expensesWalletCreate_() => '/expenses/wallets/create';
+  static const String expensesWalletCreate_ = '/expenses/wallets/create';
   static const expensesWalletDetail = RouteRef('/expenses/wallets/:id', <String>['id']);
   static String expensesWalletDetail_({required String id}) => '/expenses/wallets/$id';
   static const expensesWalletEdit = RouteRef('/expenses/wallets/:id/edit', <String>['id']);
@@ -220,87 +220,171 @@ class Routes {
   static const expensesWalletTransactions = RouteRef('/expenses/wallets/:id/transactions', <String>['id']);
   static String expensesWalletTransactions_({required String id}) => '/expenses/wallets/$id/transactions';
   static const expensesCategories = RouteRef('/expenses/categories', []);
-  static String expensesCategories_() => '/expenses/categories';
+  static const String expensesCategories_ = '/expenses/categories';
   static const expensesCategoryCreate = RouteRef('/expenses/categories/create', []);
-  static String expensesCategoryCreate_() => '/expenses/categories/create';
+  static const String expensesCategoryCreate_ = '/expenses/categories/create';
   static const expensesCategoryEdit = RouteRef('/expenses/categories/:id/edit', <String>['id']);
   static String expensesCategoryEdit_({required String id}) => '/expenses/categories/$id/edit';
   static const expensesTransactionsList = RouteRef('/expenses/transactions', []);
-  static String expensesTransactionsList_() => '/expenses/transactions';
+  static const String expensesTransactionsList_ = '/expenses/transactions';
   static const expensesTransactionCreate = RouteRef('/expenses/transactions/create', []);
-  static String expensesTransactionCreate_() => '/expenses/transactions/create';
+  static const String expensesTransactionCreate_ = '/expenses/transactions/create';
   static const expensesTransactionDetail = RouteRef('/expenses/transactions/:txId', <String>['txId']);
   static String expensesTransactionDetail_({required String txId}) => '/expenses/transactions/$txId';
   static const expensesTransactionEdit = RouteRef('/expenses/transactions/:txId/edit', <String>['txId']);
   static String expensesTransactionEdit_({required String txId}) => '/expenses/transactions/$txId/edit';
   static const expensesBudgets = RouteRef('/expenses/budgets', []);
-  static String expensesBudgets_() => '/expenses/budgets';
+  static const String expensesBudgets_ = '/expenses/budgets';
   static const expensesBudgetCreate = RouteRef('/expenses/budgets/create', []);
-  static String expensesBudgetCreate_() => '/expenses/budgets/create';
+  static const String expensesBudgetCreate_ = '/expenses/budgets/create';
   static const expensesBudgetCategoriesReorder = RouteRef('/expenses/budgets/categories/reorder', []);
-  static String expensesBudgetCategoriesReorder_() => '/expenses/budgets/categories/reorder';
+  static const String expensesBudgetCategoriesReorder_ = '/expenses/budgets/categories/reorder';
   static const expensesBudgetDetail = RouteRef('/expenses/budgets/:budgetId', <String>['budgetId']);
   static String expensesBudgetDetail_({required String budgetId}) => '/expenses/budgets/$budgetId';
   static const expensesBudgetEdit = RouteRef('/expenses/budgets/:budgetId/edit', <String>['budgetId']);
   static String expensesBudgetEdit_({required String budgetId}) => '/expenses/budgets/$budgetId/edit';
   static const expensesTags = RouteRef('/expenses/tags', []);
-  static String expensesTags_() => '/expenses/tags';
+  static const String expensesTags_ = '/expenses/tags';
   static const expensesTagGroups = RouteRef('/expenses/tags/groups', []);
-  static String expensesTagGroups_() => '/expenses/tags/groups';
+  static const String expensesTagGroups_ = '/expenses/tags/groups';
   static const expensesTagGroupDetail = RouteRef('/expenses/tags/groups/:groupId', <String>['groupId']);
   static String expensesTagGroupDetail_({required String groupId}) => '/expenses/tags/groups/$groupId';
   static const expensesTemplates = RouteRef('/expenses/templates', []);
-  static String expensesTemplates_() => '/expenses/templates';
+  static const String expensesTemplates_ = '/expenses/templates';
   static const expensesTemplateCreate = RouteRef('/expenses/templates/create', []);
-  static String expensesTemplateCreate_() => '/expenses/templates/create';
+  static const String expensesTemplateCreate_ = '/expenses/templates/create';
   static const expensesTemplateEdit = RouteRef('/expenses/templates/:templateId/edit', <String>['templateId']);
   static String expensesTemplateEdit_({required String templateId}) => '/expenses/templates/$templateId/edit';
   static const expensesExchangeRates = RouteRef('/expenses/exchange-rates', []);
-  static String expensesExchangeRates_() => '/expenses/exchange-rates';
+  static const String expensesExchangeRates_ = '/expenses/exchange-rates';
   static const expensesImport = RouteRef('/expenses/import', []);
-  static String expensesImport_() => '/expenses/import';
+  static const String expensesImport_ = '/expenses/import';
   static const expensesStatistics = RouteRef('/expenses/statistics', []);
-  static String expensesStatistics_() => '/expenses/statistics';
+  static const String expensesStatistics_ = '/expenses/statistics';
   static const expensesFormat = RouteRef('/expenses/format', []);
-  static String expensesFormat_() => '/expenses/format';
+  static const String expensesFormat_ = '/expenses/format';
   static const expensesMcp = RouteRef('/expenses/mcp', []);
-  static String expensesMcp_() => '/expenses/mcp';
+  static const String expensesMcp_ = '/expenses/mcp';
   static const expensesMap = RouteRef('/expenses/map', []);
-  static String expensesMap_() => '/expenses/map';
+  static const String expensesMap_ = '/expenses/map';
   static const expensesExplorers = RouteRef('/expenses/explorers', []);
-  static String expensesExplorers_() => '/expenses/explorers';
+  static const String expensesExplorers_ = '/expenses/explorers';
   static const expensesExplorerCreate = RouteRef('/expenses/explorers/create', []);
-  static String expensesExplorerCreate_() => '/expenses/explorers/create';
+  static const String expensesExplorerCreate_ = '/expenses/explorers/create';
   static const expensesExplorerEdit = RouteRef('/expenses/explorers/:explorerId/edit', <String>['explorerId']);
   static String expensesExplorerEdit_({required String explorerId}) => '/expenses/explorers/$explorerId/edit';
   static const expensesExplorerResults = RouteRef('/expenses/explorers/:explorerId/results', <String>['explorerId']);
   static String expensesExplorerResults_({required String explorerId}) => '/expenses/explorers/$explorerId/results';
   static const notifications = RouteRef('/notifications', []);
-  static String notifications_() => '/notifications';
+  static const String notifications_ = '/notifications';
   static const notificationsPreferences = RouteRef('/notifications/preferences', []);
-  static String notificationsPreferences_() => '/notifications/preferences';
+  static const String notificationsPreferences_ = '/notifications/preferences';
   static const maintenance = RouteRef('/maintenance', []);
-  static String maintenance_() => '/maintenance';
+  static const String maintenance_ = '/maintenance';
   static const templatesRoot = RouteRef('/templates', []);
-  static String templatesRoot_() => '/templates';
+  static const String templatesRoot_ = '/templates';
   static const templateDetail = RouteRef('/templates/:id', <String>['id']);
   static String templateDetail_({required String id}) => '/templates/$id';
   static const calendar = RouteRef('/calendar', []);
-  static String calendar_() => '/calendar';
+  static const String calendar_ = '/calendar';
   static const reports = RouteRef('/reports', []);
-  static String reports_() => '/reports';
+  static const String reports_ = '/reports';
   static const apiKeys = RouteRef('/api-keys', []);
-  static String apiKeys_() => '/api-keys';
+  static const String apiKeys_ = '/api-keys';
   static const profileRoot = RouteRef('/profile', []);
-  static String profileRoot_() => '/profile';
+  static const String profileRoot_ = '/profile';
   static const profileSecurity = RouteRef('/profile/security', []);
-  static String profileSecurity_() => '/profile/security';
+  static const String profileSecurity_ = '/profile/security';
   static const appearance = RouteRef('/appearance', []);
-  static String appearance_() => '/appearance';
+  static const String appearance_ = '/appearance';
   static const billingRoot = RouteRef('/billing', []);
-  static String billingRoot_() => '/billing';
+  static const String billingRoot_ = '/billing';
   static const billingSelfHostPurchase = RouteRef('/billing/self-host-purchase', []);
-  static String billingSelfHostPurchase_() => '/billing/self-host-purchase';
+  static const String billingSelfHostPurchase_ = '/billing/self-host-purchase';
+  static const loading = RouteRef('/loading', []);
+  static const String loading_ = '/loading';
+  static const login = RouteRef('/login', []);
+  static const String login_ = '/login';
+  static const register = RouteRef('/register', []);
+  static const String register_ = '/register';
+  static const verifyTwoFactor = RouteRef('/verify-2fa', []);
+  static const String verifyTwoFactor_ = '/verify-2fa';
+  static const forgotPassword = RouteRef('/forgot-password', []);
+  static const String forgotPassword_ = '/forgot-password';
+  static const blocked = RouteRef('/blocked', []);
+  static const String blocked_ = '/blocked';
+  static const scan = RouteRef('/scan', []);
+  static const String scan_ = '/scan';
+  static const utilitiesCostEngine = RouteRef('/utilities/meters/:id/cost-engine', <String>['id']);
+  static String utilitiesCostEngine_({required String id}) => '/utilities/meters/$id/cost-engine';
+  static const chores = RouteRef('/chores', []);
+  static const String chores_ = '/chores';
+  static const equipment = RouteRef('/equipment', []);
+  static const String equipment_ = '/equipment';
+  static const backups = RouteRef('/backups', []);
+  static const String backups_ = '/backups';
+  static const collections = RouteRef('/collections', []);
+  static const String collections_ = '/collections';
+  static const sharedView = RouteRef('/shared', []);
+  static const String sharedView_ = '/shared';
+  static const admin = RouteRef('/admin', []);
+  static const String admin_ = '/admin';
+  static const adminUsers = RouteRef('/admin/users', []);
+  static const String adminUsers_ = '/admin/users';
+  static const adminUnblockRequests = RouteRef('/admin/unblock-requests', []);
+  static const String adminUnblockRequests_ = '/admin/unblock-requests';
+  static const adminSubscriptions = RouteRef('/admin/subscriptions', []);
+  static const String adminSubscriptions_ = '/admin/subscriptions';
+  static const adminCollections = RouteRef('/admin/collections', []);
+  static const String adminCollections_ = '/admin/collections';
+  static const adminBranding = RouteRef('/admin/branding', []);
+  static const String adminBranding_ = '/admin/branding';
+  static const adminLandingPage = RouteRef('/admin/landing-page', []);
+  static const String adminLandingPage_ = '/admin/landing-page';
+  static const adminAuth = RouteRef('/admin/auth', []);
+  static const String adminAuth_ = '/admin/auth';
+  static const adminAi = RouteRef('/admin/ai', []);
+  static const String adminAi_ = '/admin/ai';
+  static const adminBackup = RouteRef('/admin/backup', []);
+  static const String adminBackup_ = '/admin/backup';
+  static const adminModules = RouteRef('/admin/modules', []);
+  static const String adminModules_ = '/admin/modules';
+  static const adminSupportLinks = RouteRef('/admin/support-links', []);
+  static const String adminSupportLinks_ = '/admin/support-links';
+  static const adminInstanceSettings = RouteRef('/admin/settings', []);
+  static const String adminInstanceSettings_ = '/admin/settings';
+  static const adminMcpConfig = RouteRef('/admin/mcp-config', []);
+  static const String adminMcpConfig_ = '/admin/mcp-config';
+  static const onboarding = RouteRef('/onboarding', []);
+  static const String onboarding_ = '/onboarding';
+  static const floorPlan = RouteRef('/locations/:locationId/floor-plan', <String>['locationId']);
+  static String floorPlan_({required String locationId}) => '/locations/$locationId/floor-plan';
+  static const expensesTransactionFxCreate = RouteRef('/expenses/transactions/fx-transfer?walletId=:walletId', []);
+  static const String expensesTransactionFxCreate_ = '/expenses/transactions/fx-transfer?walletId=:walletId';
+  static const recurringRuleList = RouteRef('/expenses/recurring-rules', []);
+  static const String recurringRuleList_ = '/expenses/recurring-rules';
+  static const recurringRuleCreate = RouteRef('/expenses/recurring-rules/create', []);
+  static const String recurringRuleCreate_ = '/expenses/recurring-rules/create';
+  static const recurringRuleDetail = RouteRef('/expenses/recurring-rules/:id', <String>['id']);
+  static String recurringRuleDetail_({required String id}) => '/expenses/recurring-rules/$id';
+  static const recurringRuleEdit = RouteRef('/expenses/recurring-rules/:id/edit', <String>['id']);
+  static String recurringRuleEdit_({required String id}) => '/expenses/recurring-rules/$id/edit';
+  static const debtList = RouteRef('/expenses/debts', []);
+  static const String debtList_ = '/expenses/debts';
+  static const debtCreate = RouteRef('/expenses/debts/create', []);
+  static const String debtCreate_ = '/expenses/debts/create';
+  static const debtDetail = RouteRef('/expenses/debts/:id', <String>['id']);
+  static String debtDetail_({required String id}) => '/expenses/debts/$id';
+  static const debtEdit = RouteRef('/expenses/debts/:id/edit', <String>['id']);
+  static String debtEdit_({required String id}) => '/expenses/debts/$id/edit';
+  static const eventList = RouteRef('/expenses/events', []);
+  static const String eventList_ = '/expenses/events';
+  static const eventCreate = RouteRef('/expenses/events/create', []);
+  static const String eventCreate_ = '/expenses/events/create';
+  static const eventDetail = RouteRef('/expenses/events/:id', <String>['id']);
+  static String eventDetail_({required String id}) => '/expenses/events/$id';
+  static const eventEdit = RouteRef('/expenses/events/:id/edit', <String>['id']);
+  static String eventEdit_({required String id}) => '/expenses/events/$id/edit';
 }
 typedef ScreenFactory = Widget Function(BuildContext, GoRouterState);
 class RouteSpec {
@@ -464,4 +548,88 @@ final routeManifest = <RouteSpec>[
   RouteSpec(id: 'appearance', path: '/appearance', module: 'appearance', screenFactory: (c, s) => screenFactories['appearance']!(c, s), fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
   RouteSpec(id: 'billingRoot', path: '/billing', module: 'billing', screenFactory: (c, s) => screenFactories['billingRoot']!(c, s), fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
   RouteSpec(id: 'billingSelfHostPurchase', path: '/billing/self-host-purchase', module: 'billing', screenFactory: (c, s) => screenFactories['billingSelfHostPurchase']!(c, s), fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: 'billingRoot', params: [], redirectTo: null),
+  RouteSpec(id: 'loading', path: '/loading', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route loading'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'login', path: '/login', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route login'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'register', path: '/register', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route register'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'verifyTwoFactor', path: '/verify-2fa', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route verifyTwoFactor'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'forgotPassword', path: '/forgot-password', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route forgotPassword'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'blocked', path: '/blocked', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route blocked'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'scan', path: '/scan', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route scan'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'utilitiesCostEngine', path: '/utilities/meters/:id/cost-engine', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route utilitiesCostEngine'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: <String>['id'], redirectTo: null),
+  RouteSpec(id: 'chores', path: '/chores', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route chores'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'equipment', path: '/equipment', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route equipment'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'backups', path: '/backups', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route backups'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'collections', path: '/collections', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route collections'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'sharedView', path: '/shared', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route sharedView'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'admin', path: '/admin', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route admin'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'adminUsers', path: '/admin/users', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route adminUsers'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'adminUnblockRequests', path: '/admin/unblock-requests', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route adminUnblockRequests'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'adminSubscriptions', path: '/admin/subscriptions', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route adminSubscriptions'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'adminCollections', path: '/admin/collections', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route adminCollections'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'adminBranding', path: '/admin/branding', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route adminBranding'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'adminLandingPage', path: '/admin/landing-page', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route adminLandingPage'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'adminAuth', path: '/admin/auth', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route adminAuth'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'adminAi', path: '/admin/ai', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route adminAi'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'adminBackup', path: '/admin/backup', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route adminBackup'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'adminModules', path: '/admin/modules', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route adminModules'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'adminSupportLinks', path: '/admin/support-links', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route adminSupportLinks'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'adminInstanceSettings', path: '/admin/settings', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route adminInstanceSettings'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'adminMcpConfig', path: '/admin/mcp-config', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route adminMcpConfig'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'onboarding', path: '/onboarding', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route onboarding'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'floorPlan', path: '/locations/:locationId/floor-plan', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route floorPlan'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: <String>['locationId'], redirectTo: null),
+  RouteSpec(id: 'expensesTransactionFxCreate', path: '/expenses/transactions/fx-transfer?walletId=:walletId', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route expensesTransactionFxCreate'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'recurringRuleList', path: '/expenses/recurring-rules', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route recurringRuleList'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'recurringRuleCreate', path: '/expenses/recurring-rules/create', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route recurringRuleCreate'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'recurringRuleDetail', path: '/expenses/recurring-rules/:id', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route recurringRuleDetail'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: <String>['id'], redirectTo: null),
+  RouteSpec(id: 'recurringRuleEdit', path: '/expenses/recurring-rules/:id/edit', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route recurringRuleEdit'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: <String>['id'], redirectTo: null),
+  RouteSpec(id: 'debtList', path: '/expenses/debts', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route debtList'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'debtCreate', path: '/expenses/debts/create', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route debtCreate'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'debtDetail', path: '/expenses/debts/:id', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route debtDetail'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: <String>['id'], redirectTo: null),
+  RouteSpec(id: 'debtEdit', path: '/expenses/debts/:id/edit', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route debtEdit'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: <String>['id'], redirectTo: null),
+  RouteSpec(id: 'eventList', path: '/expenses/events', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route eventList'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'eventCreate', path: '/expenses/events/create', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route eventCreate'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'eventDetail', path: '/expenses/events/:id', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route eventDetail'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: <String>['id'], redirectTo: null),
+  RouteSpec(id: 'eventEdit', path: '/expenses/events/:id/edit', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route eventEdit'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: <String>['id'], redirectTo: null),
 ];

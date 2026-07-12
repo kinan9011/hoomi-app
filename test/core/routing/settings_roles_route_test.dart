@@ -186,7 +186,7 @@ void main() {
                 (ref) => _StubTaxonomyController(),
               ),
               appRouterInitialLocationProvider.overrideWith(
-                (ref) => AppRoutes.settingsRoles,
+                (ref) => Routes.settingsRoles_,
               ),
               rolesControllerProvider.overrideWith(
                 (ref) => RolesController(repository: mockSettingsRepo, cancelToken: CancelToken()),
@@ -246,7 +246,7 @@ void main() {
                 (ref) => _StubTaxonomyController(),
               ),
               appRouterInitialLocationProvider.overrideWith(
-                (ref) => AppRoutes.settingsNotifiers,
+                (ref) => Routes.settingsNotifiers_,
               ),
               notifiersControllerProvider.overrideWith(
                 (ref) => NotifiersController(repository: mockSettingsRepo, cancelToken: CancelToken()),
@@ -306,7 +306,7 @@ void main() {
                 (ref) => _StubTaxonomyController(),
               ),
               appRouterInitialLocationProvider.overrideWith(
-                (ref) => AppRoutes.settingsShares,
+                (ref) => Routes.settingsShares_,
               ),
               sharesControllerProvider.overrideWith(
                 (ref) => SharesController(repository: mockSettingsRepo, cancelToken: CancelToken()),

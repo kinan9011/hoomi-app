@@ -213,7 +213,7 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
 
   void _onResultTap(ItemSummary item) {
     Navigator.of(context).pop();
-    context.go(AppRoutes.itemDetail(item.id));
+    context.go(Routes.itemsDetail_(id: item.id));
   }
 
   void _onRecentTap(String query) {
@@ -458,7 +458,7 @@ class _PantrySearchSection extends StatelessWidget {
             title: Text(food.name),
             onTap: () {
               onClose();
-              onNavigate(AppRoutes.pantryFoodDetail(food.id));
+              onNavigate(Routes.pantryFoodDetail_(id: food.id));
             },
           ),
         );
@@ -477,7 +477,7 @@ class _PantrySearchSection extends StatelessWidget {
             subtitle: supply.category != null ? Text(supply.category!.name) : null,
             onTap: () {
               onClose();
-              onNavigate(AppRoutes.pantrySuppliesDetail(supply.id));
+              onNavigate(Routes.pantrySuppliesDetail_(id: supply.id));
             },
           ),
         );
@@ -496,7 +496,7 @@ class _PantrySearchSection extends StatelessWidget {
             subtitle: tag.description.isNotEmpty ? Text(tag.description) : null,
             onTap: () {
               onClose();
-              onNavigate(AppRoutes.tags);
+              onNavigate(Routes.tags_);
             },
           ),
         );
@@ -514,7 +514,7 @@ class _PantrySearchSection extends StatelessWidget {
             title: Text(location.name),
             onTap: () {
               onClose();
-              onNavigate(AppRoutes.locationDetail(location.id));
+              onNavigate(Routes.locationDetail_(id: location.id));
             },
           ),
         );
@@ -532,7 +532,7 @@ class _PantrySearchSection extends StatelessWidget {
             title: Text(recipe.name),
             onTap: () {
               onClose();
-              onNavigate(AppRoutes.recipeDetail(recipe.id));
+              onNavigate(Routes.recipesDetail_(id: recipe.id));
             },
           ),
         );
@@ -550,7 +550,7 @@ class _PantrySearchSection extends StatelessWidget {
             title: Text(list.name),
             onTap: () {
               onClose();
-              onNavigate(AppRoutes.shoppingListDetail(list.id));
+              onNavigate(Routes.shoppingListDetail_(id: list.id));
             },
           ),
         );

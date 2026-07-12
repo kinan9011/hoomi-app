@@ -380,7 +380,7 @@ class _UtilitiesMeterFormScreenState
 
   Widget _buildOnboarding(String meterId) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final detailRoute = AppRoutes.utilitiesMeterDetail(meterId);
+    final detailRoute = Routes.meterDetail_(id: meterId);
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.all(HoomiSpacing.lg),
