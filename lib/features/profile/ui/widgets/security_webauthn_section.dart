@@ -5,7 +5,6 @@ import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/security_controller.dart';
-import '../../data/security_repository.dart';
 
 class SecurityWebAuthnSection extends ConsumerWidget {
   const SecurityWebAuthnSection({super.key});
@@ -103,18 +102,16 @@ class SecurityWebAuthnSection extends ConsumerWidget {
                 width: double.infinity,
                 child: TextButton(
                   onPressed: () {
-                    final repo = ref.read(securityRepositoryProvider);
-                    repo.deleteWebAuthnCredential('').catchError((_) {});
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
                         content: Text(
-                          'Individual credential management requires listing'
-                          ' support — coming in a future release.',
+                          'Individual passkey management requires listing credentials'
+                          ' — full support coming in a future release.',
                         ),
                       ),
                     );
                   },
-                  child: const Text('Remove all passkeys'),
+                  child: const Text('Manage passkeys'),
                 ),
               ),
             ],
