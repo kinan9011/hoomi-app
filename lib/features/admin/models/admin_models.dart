@@ -265,7 +265,7 @@ class BackupFile with _$BackupFile {
       _$BackupFileFromJson(json);
 }
 
-/// A backup job (export/import) returned by POST /api/v1/admin/backups/export.
+/// A backup job (export/import) returned by POST /api/v1/backups/export.
 @freezed
 class BackupJob with _$BackupJob {
   const factory BackupJob({
@@ -277,7 +277,7 @@ class BackupJob with _$BackupJob {
       _$BackupJobFromJson(json);
 }
 
-/// Request body for POST /api/v1/admin/backups/export.
+/// Request body for POST /api/v1/backups/export.
 @freezed
 class BackupExportRequest with _$BackupExportRequest {
   const factory BackupExportRequest({
@@ -300,7 +300,7 @@ class BackupSchedule with _$BackupSchedule {
       _$BackupScheduleFromJson(json);
 }
 
-/// Request body for POST/PUT /api/v1/admin/backups/schedules.
+/// Request body for POST/PUT /api/v1/backups/schedules.
 @freezed
 class BackupScheduleInput with _$BackupScheduleInput {
   const factory BackupScheduleInput({

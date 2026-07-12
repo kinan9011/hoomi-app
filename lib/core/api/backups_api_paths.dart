@@ -13,10 +13,11 @@ abstract final class BackupsApiPaths {
   static String job(String id)             => '/api/v1/backups/jobs/$id';
   static String cancelJob(String id)       => '/api/v1/backups/jobs/$id/cancel';
 
-  // ── Import / Export / Validate ─────────────────────────────────────────────
+  // ── Import / Export / Validate / Modules ────────────────────────────────────
   static const String export               = '/api/v1/backups/export';
   static const String import_              = '/api/v1/backups/import';
   static const String validate             = '/api/v1/backups/validate';
+  static const String modules              = '/api/v1/backups/modules';
 
   // ── Schedules ──────────────────────────────────────────────────────────────
   static const String schedules            = '/api/v1/backups/schedules';

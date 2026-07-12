@@ -1,9 +1,10 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/admin_collections_api_paths.dart';
 import '../../../core/api/api_error_mapper.dart';
+import '../../../core/api/backups_api_paths.dart';
 import '../../../core/api/dio_provider.dart';
-import '../../../core/api/group_api_paths.dart';
 import '../../../core/logging/logs.dart';
 import '../../settings/models/settings_models.dart' show GroupRole;
 import '../models/admin_models.dart';
@@ -227,7 +228,7 @@ class AdminRepository {
   }) async {
     final r = await _guard(
       () => _dio.get<dynamic>(
-        '${GroupApiPaths.adminCollectionMembersBase}$collectionId/members',
+        AdminCollectionsApiPaths.members(collectionId),
         cancelToken: cancelToken,
       ),
     );
@@ -250,7 +251,7 @@ class AdminRepository {
   }) async {
     await _guard(
       () => _dio.delete<void>(
-        '${GroupApiPaths.adminCollectionMembersBase}$collectionId/members/$userId',
+        AdminCollectionsApiPaths.member(collectionId, userId),
         cancelToken: cancelToken,
       ),
     );
@@ -266,7 +267,7 @@ class AdminRepository {
   }) async {
     await _guard(
       () => _dio.put<void>(
-        '${GroupApiPaths.adminCollectionMembersBase}$collectionId/members/$userId/role',
+        AdminCollectionsApiPaths.memberRole(collectionId, userId),
         data: {'role': role},
         cancelToken: cancelToken,
       ),
@@ -282,7 +283,7 @@ class AdminRepository {
   }) async {
     final r = await _guard(
       () => _dio.get<dynamic>(
-        '${GroupApiPaths.adminCollectionRolesBase}$collectionId/roles',
+        AdminCollectionsApiPaths.roles(collectionId),
         cancelToken: cancelToken,
       ),
     );
@@ -415,10 +416,10 @@ class AdminRepository {
 
   // --- Backups ---
 
-  /// Fetches backup files from GET /api/v1/admin/backups.
+  /// Fetches backup files from GET /api/v1/backups/files.
   Future<List<BackupFile>> fetchBackups({CancelToken? cancelToken}) async {
     final r = await _guard(
-      () => _dio.get<dynamic>('/api/v1/admin/backups', cancelToken: cancelToken),
+      () => _dio.get<dynamic>(BackupsApiPaths.files, cancelToken: cancelToken),
     );
     final data = r.data;
     final items =
@@ -426,11 +427,64 @@ class AdminRepository {
     return items.cast<Map<String, dynamic>>().map(BackupFile.fromJson).toList();
   }
 
-  /// Starts a backup export job via POST /api/v1/admin/backups/export.
+  /// Fetches a single backup file metadata via GET /api/v1/backups/files/{id}.
+  Future<BackupFile> fetchBackupFile(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
+    final r = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        BackupsApiPaths.file(id),
+        cancelToken: cancelToken,
+      ),
+    );
+    return BackupFile.fromJson(r.data ?? {});
+  }
+
+  /// Deletes a backup file via DELETE /api/v1/backups/files/{id}.
+  Future<void> deleteBackup(String id, {CancelToken? cancelToken}) async {
+    await _guard(
+      () => _dio.delete<void>(BackupsApiPaths.file(id), cancelToken: cancelToken),
+    );
+  }
+
+  /// Lists all backup jobs via GET /api/v1/backups/jobs.
+  Future<List<BackupJob>> fetchBackupJobs({CancelToken? cancelToken}) async {
+    final r = await _guard(
+      () => _dio.get<dynamic>(BackupsApiPaths.jobs, cancelToken: cancelToken),
+    );
+    final data = r.data;
+    final items =
+        data is List ? data : (data as Map<String, dynamic>)['items'] as List? ?? [];
+    return items.cast<Map<String, dynamic>>().map(BackupJob.fromJson).toList();
+  }
+
+  /// Fetches backup job status via GET /api/v1/backups/jobs/{jobId}.
+  Future<BackupJob> fetchBackupJob(String jobId, {CancelToken? cancelToken}) async {
+    final r = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        BackupsApiPaths.job(jobId),
+        cancelToken: cancelToken,
+      ),
+    );
+    return BackupJob.fromJson(r.data ?? {});
+  }
+
+  /// Cancels an in-flight backup job via POST /api/v1/backups/jobs/{jobId}/cancel.
+  Future<void> cancelBackupJob(String jobId, {CancelToken? cancelToken}) async {
+    await _guard(
+      () => _dio.post<void>(
+        BackupsApiPaths.cancelJob(jobId),
+        cancelToken: cancelToken,
+      ),
+    );
+  }
+
+  /// Starts a backup export job via POST /api/v1/backups/export.
   Future<BackupJob> startExport(List<String> modules, {CancelToken? cancelToken}) async {
     final r = await _guard(
       () => _dio.post<Map<String, dynamic>>(
-        '/api/v1/admin/backups/export',
+        BackupsApiPaths.export,
         data: {'modules': modules},
         cancelToken: cancelToken,
       ),
@@ -438,20 +492,24 @@ class AdminRepository {
     return BackupJob.fromJson(r.data ?? {});
   }
 
-  /// Fetches backup job status via GET /api/v1/admin/backups/jobs/{jobId}.
-  Future<BackupJob> fetchBackupJob(String jobId, {CancelToken? cancelToken}) async {
-    final r = await _guard(
-      () => _dio.get<Map<String, dynamic>>('/api/v1/admin/backups/jobs/$jobId', cancelToken: cancelToken),
+  /// Validates a backup payload before import via POST /api/v1/backups/validate.
+  Future<void> validateBackup(String filePath, {CancelToken? cancelToken}) async {
+    final file = await MultipartFile.fromFile(filePath);
+    await _guard(
+      () => _dio.post<void>(
+        BackupsApiPaths.validate,
+        data: FormData.fromMap({'file': file}),
+        cancelToken: cancelToken,
+      ),
     );
-    return BackupJob.fromJson(r.data ?? {});
   }
 
-  /// Imports a backup via POST /api/v1/admin/backups/import (multipart).
+  /// Imports a backup via POST /api/v1/backups/import (multipart).
   Future<void> importBackup(String filePath, String strategy, {CancelToken? cancelToken}) async {
     final file = await MultipartFile.fromFile(filePath);
     await _guard(
       () => _dio.post<void>(
-        '/api/v1/admin/backups/import',
+        BackupsApiPaths.import_,
         data: FormData.fromMap({
           'file': file,
           'strategy': strategy,
@@ -461,19 +519,23 @@ class AdminRepository {
     );
   }
 
-  /// Deletes a backup file via DELETE /api/v1/admin/backups/{id}.
-  Future<void> deleteBackup(String id, {CancelToken? cancelToken}) async {
-    await _guard(
-      () => _dio.delete<void>('/api/v1/admin/backups/$id', cancelToken: cancelToken),
+  /// Lists data modules available for backup via GET /api/v1/backups/modules.
+  Future<List<AppModule>> fetchBackupModules({CancelToken? cancelToken}) async {
+    final r = await _guard(
+      () => _dio.get<dynamic>(BackupsApiPaths.modules, cancelToken: cancelToken),
     );
+    final data = r.data;
+    final items =
+        data is List ? data : (data as Map<String, dynamic>)['modules'] as List? ?? [];
+    return items.cast<Map<String, dynamic>>().map(AppModule.fromJson).toList();
   }
 
   // --- Backup Schedules ---
 
-  /// Fetches scheduled backups from GET /api/v1/admin/backups/schedules.
+  /// Fetches scheduled backups from GET /api/v1/backups/schedules.
   Future<List<BackupSchedule>> fetchSchedules({CancelToken? cancelToken}) async {
     final r = await _guard(
-      () => _dio.get<dynamic>('/api/v1/admin/backups/schedules', cancelToken: cancelToken),
+      () => _dio.get<dynamic>(BackupsApiPaths.schedules, cancelToken: cancelToken),
     );
     final data = r.data;
     final items =
@@ -481,11 +543,11 @@ class AdminRepository {
     return items.cast<Map<String, dynamic>>().map(BackupSchedule.fromJson).toList();
   }
 
-  /// Creates a backup schedule via POST /api/v1/admin/backups/schedules.
+  /// Creates a backup schedule via POST /api/v1/backups/schedules.
   Future<BackupSchedule> createSchedule(BackupScheduleInput input, {CancelToken? cancelToken}) async {
     final r = await _guard(
       () => _dio.post<Map<String, dynamic>>(
-        '/api/v1/admin/backups/schedules',
+        BackupsApiPaths.schedules,
         data: input.toJson(),
         cancelToken: cancelToken,
       ),
@@ -493,11 +555,11 @@ class AdminRepository {
     return BackupSchedule.fromJson(r.data ?? {});
   }
 
-  /// Updates a backup schedule via PUT /api/v1/admin/backups/schedules/{id}.
+  /// Updates a backup schedule via PUT /api/v1/backups/schedules/{id}.
   Future<BackupSchedule> updateSchedule(String id, BackupScheduleInput input, {CancelToken? cancelToken}) async {
     final r = await _guard(
       () => _dio.put<Map<String, dynamic>>(
-        '/api/v1/admin/backups/schedules/$id',
+        BackupsApiPaths.schedule(id),
         data: input.toJson(),
         cancelToken: cancelToken,
       ),
@@ -505,10 +567,21 @@ class AdminRepository {
     return BackupSchedule.fromJson(r.data ?? {});
   }
 
-  /// Deletes a backup schedule via DELETE /api/v1/admin/backups/schedules/{id}.
+  /// Deletes a backup schedule via DELETE /api/v1/backups/schedules/{id}.
   Future<void> deleteSchedule(String id, {CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.delete<void>('/api/v1/admin/backups/schedules/$id', cancelToken: cancelToken),
+      () => _dio.delete<void>(BackupsApiPaths.schedule(id), cancelToken: cancelToken),
+    );
+  }
+
+  /// Tests destinations for a schedule via
+  /// POST /api/v1/backups/schedules/{id}/test-destinations.
+  Future<void> testScheduleDestinations(String id, {CancelToken? cancelToken}) async {
+    await _guard(
+      () => _dio.post<void>(
+        BackupsApiPaths.scheduleDestinations(id),
+        cancelToken: cancelToken,
+      ),
     );
   }
 

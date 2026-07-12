@@ -38,6 +38,10 @@ void main() {
       expect(BackupsApiPaths.validate, equals('/api/v1/backups/validate'));
     });
 
+    test('modules path matches backend spec', () {
+      expect(BackupsApiPaths.modules, equals('/api/v1/backups/modules'));
+    });
+
     test('schedules path matches backend spec', () {
       expect(
         BackupsApiPaths.schedules,
