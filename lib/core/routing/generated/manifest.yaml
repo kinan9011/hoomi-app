@@ -1,0 +1,20 @@
+version: 1
+modules:
+  - id: pantry
+    primary: false
+    premium: true
+    drawer: { order: 40, icon: kitchen_outlined, label: pantryModule }
+routes:
+  - id: pantryRoot
+    path: /pantry
+    module: pantry
+    screen: FoodDashboardScreen
+    primary: true
+    show_in_drawer: true
+  - id: pantryFoodDetail
+    path: /pantry/food/:id
+    module: pantry
+    parent: pantryRoot
+    screen: FoodItemDetailScreen
+    params: { id: uuid }
+    show_in_drawer: false
