@@ -2,6 +2,7 @@
 // Regenerate: dart run build_runner build
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hoomi_app/core/routing/screen_factories.dart' show screenFactories;
 class RouteRef {
   const RouteRef(this.path, [this.params = const []]);
   final String path;
@@ -24,6 +25,6 @@ class RouteSpec {
   final String? redirectTo;
 }
 final routeManifest = <RouteSpec>[
-  RouteSpec(id: 'pantryRoot', path: '/pantry', module: 'pantry', screenFactory: (c, s) { throw UnimplementedError('Route pantryRoot: factories wired in Task 2'); }, fullscreen: false, showInDrawer: true, primary: true, parent: null, params: [], redirectTo: null),
-  RouteSpec(id: 'pantryFoodDetail', path: '/pantry/food/:id', module: 'pantry', screenFactory: (c, s) { throw UnimplementedError('Route pantryFoodDetail: factories wired in Task 2'); }, fullscreen: false, showInDrawer: false, primary: false, parent: 'pantryRoot', params: <String>['id'], redirectTo: null),
+  RouteSpec(id: 'pantryRoot', path: '/pantry', module: 'pantry', screenFactory: (c, s) => screenFactories['pantryRoot']!(c, s), fullscreen: false, showInDrawer: true, primary: true, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'pantryFoodDetail', path: '/pantry/food/:id', module: 'pantry', screenFactory: (c, s) => screenFactories['pantryFoodDetail']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'pantryRoot', params: <String>['id'], redirectTo: null),
 ];

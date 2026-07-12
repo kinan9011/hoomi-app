@@ -1,7 +1,18 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/routing/generated/manifest.dart';
+import 'package:hoomi_app/core/routing/screen_factories.dart';
+import 'package:hoomi_app/features/food/ui/food_dashboard_screen.dart';
+import 'package:hoomi_app/features/food/ui/food_item_detail_screen.dart';
+import 'package:mocktail/mocktail.dart';
+
+import 'helpers.dart';
 
 void main() {
+  setUpAll(() {
+    registerFallbackValue(<String, String>{});
+  });
+
   test('generator emits RouteRef + builder for declared route', () {
     expect(Routes.pantryFoodDetail.path, '/pantry/food/:id');
     expect(Routes.pantryFoodDetail_(id: 'abc'), '/pantry/food/abc');
@@ -12,14 +23,50 @@ void main() {
     expect(routeManifest.any((r) => r.id == 'pantryRoot'), isTrue);
   });
 
-  // TODO(Task 12): re-enable after factories registered
+  testWidgets('screenFactories pantryRoot builds FoodDashboardScreen',
+      (tester) async {
+    final ctx = await _pumpContext(tester);
+    final factory = screenFactories['pantryRoot'];
+    expect(factory, isNotNull);
+    final widget = factory!(ctx, MockGoRouterState());
+    expect(widget, isA<FoodDashboardScreen>());
+  });
+
+  testWidgets('screenFactories pantryFoodDetail passes parsed id',
+      (tester) async {
+    final ctx = await _pumpContext(tester);
+    final factory = screenFactories['pantryFoodDetail'];
+    expect(factory, isNotNull);
+    final state = MockGoRouterState();
+    when(() => state.pathParameters).thenReturn({'id': 'abc-123'});
+    final widget = factory!(ctx, state);
+    expect(widget, isA<FoodItemDetailScreen>());
+    expect((widget as FoodItemDetailScreen).itemId, 'abc-123');
+  });
+
+  // TODO(Task 12): re-enable after all factories registered
   // test('every manifest entry has a registered screen factory', () {
   //   for (final spec in routeManifest) {
   //     expect(
-  //       spec.screenFactory,
+  //       screenFactories[spec.id],
   //       isNotNull,
   //       reason: 'Route ${spec.id} has no factory',
   //     );
   //   }
   // });
+}
+
+Future<BuildContext> _pumpContext(WidgetTester tester) async {
+  late BuildContext ctx;
+  await tester.pumpWidget(
+    MaterialApp(
+      home: Scaffold(
+        body: Builder(builder: (c) {
+          ctx = c;
+          return const SizedBox.shrink();
+        }),
+      ),
+    ),
+  );
+  return ctx;
 }

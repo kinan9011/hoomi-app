@@ -19,6 +19,7 @@ class _RouteGenerator implements Builder {
     buffer.writeln('// Regenerate: dart run build_runner build');
     buffer.writeln("import 'package:flutter/material.dart';");
     buffer.writeln("import 'package:go_router/go_router.dart';");
+    buffer.writeln("import 'package:hoomi_app/core/routing/screen_factories.dart' show screenFactories;");
 
     buffer.writeln('class RouteRef {');
     buffer.writeln('  const RouteRef(this.path, [this.params = const []]);');
@@ -70,7 +71,7 @@ class _RouteGenerator implements Builder {
       final primary = (m['primary'] as bool?) ?? false;
       final redirect = m['redirect_to'] as String?;
       final factoryExpr = screen != null
-          ? "(c, s) { throw UnimplementedError('Route $id: factories wired in Task 2'); }"
+          ? "(c, s) => screenFactories['$id']!(c, s)"
           : "throw UnimplementedError('Route $id')";
       buffer.writeln('  RouteSpec(id: \'$id\', path: \'$path\', '
           'module: \'$module\', screenFactory: $factoryExpr, '
