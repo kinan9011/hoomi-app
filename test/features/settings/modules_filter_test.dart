@@ -1,5 +1,4 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/routing/auth_redirect.dart';
@@ -35,39 +34,35 @@ Set<String> _resolveEnabled(Set<String> persisted) =>
     <String>{for (final m in coreModules) m.id, ...persisted};
 
 void main() {
-  group('settings menu module filter', () {
+  group('settings module gating', () {
     test(
-      'subscription tile is hidden when subscriptionTracker is not enabled',
+      'settingsSubscription tile is NOT user-module-gated (account/billing)',
       () {
-        // Ponytail: simulate the filter the Settings screen applies by checking
-        // the same condition it watches — enabledModulesProvider containment.
-        final enabled = _resolveEnabled(const <String>{
-          'inventory',
-          'locations',
-          'tags',
-          'scanner',
-        });
+        // Important 5: /settings/subscription manages billing/plan/cancel —
+        // not the subscriptionTracker feature module. Keep the tile visible
+        // regardless of subscriptionTracker state.
+        final disabledEnabled = _resolveEnabled(const <String>{});
         expect(
-          enabled.contains(HoomiModule.subscriptionTracker.id),
+          disabledEnabled.contains(HoomiModule.subscriptionTracker.id),
           isFalse,
         );
+        // Route guard logic: settingsSubscription's resolved module is
+        // 'settings' (always allowed) — there is no module gate to add here.
+        final r = moduleRedirectForPath('/settings/subscription', disabledEnabled);
+        expect(r, isNull);
       },
     );
 
     test(
-      'subscription tile is visible when subscriptionTracker is enabled',
+      'subscriptionTracker route IS module-gated via redirect',
       () {
-        final enabled = _resolveEnabled(<String>{
-          'inventory',
-          'locations',
-          'tags',
-          'scanner',
-          'subscriptionTracker',
-        });
-        expect(
-          enabled.contains(HoomiModule.subscriptionTracker.id),
-          isTrue,
+        // Settings has no module-aware tile, but /subscription-tracker is
+        // the actual subscription module surface; the route guard catches it.
+        final r = moduleRedirectForPath(
+          '/subscription-tracker',
+          _resolveEnabled(const <String>{}),
         );
+        expect(r, '/dashboard');
       },
     );
 
@@ -91,20 +86,6 @@ void main() {
 
         final enabled = container.read(enabledModulesProvider);
         expect(enabled.contains('subscriptionTracker'), isTrue);
-      },
-    );
-
-    test(
-      'route guard redirects /subscription-tracker when module disabled',
-      () {
-        // Settings tile navigates to /subscription-tracker — when the user's
-        // module list excludes subscriptionTracker, the route guard catches
-        // it before the page mounts.
-        final redirect = moduleRedirectForPath(
-          '/subscription-tracker',
-          _resolveEnabled(const <String>{}),
-        );
-        expect(redirect, '/dashboard');
       },
     );
   });

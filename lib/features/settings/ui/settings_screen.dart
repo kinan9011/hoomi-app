@@ -7,8 +7,6 @@ import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../_shared/module_definitions.dart';
-import '../../_shared/providers.dart';
 import '../../auth/auth_controller.dart';
 import '../data/settings_repository.dart';
 import '../models/settings_models.dart';
@@ -32,8 +30,6 @@ class SettingsScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final theme = Theme.of(context);
-    final enabledModules = ref.watch(enabledModulesProvider);
-    final showSubscription = enabledModules.contains(HoomiModule.subscriptionTracker.id);
 
     Widget iconContainer(IconData icon) => Container(
           width: 40,
@@ -90,14 +86,13 @@ class SettingsScreen extends ConsumerWidget {
               trailing: chevron(),
               onTap: () => context.push(Routes.settingsChangePassword_),
             ),
-            if (showSubscription)
-              ListTile(
-                leading: iconContainer(Icons.workspace_premium_outlined),
-                title: Text(l10n.subscriptionTile,
-                    style: theme.textTheme.bodyMedium),
-                trailing: chevron(),
-                onTap: () => context.push(Routes.settingsSubscription_),
-              ),
+            ListTile(
+              leading: iconContainer(Icons.workspace_premium_outlined),
+              title: Text(l10n.subscriptionTile,
+                  style: theme.textTheme.bodyMedium),
+              trailing: chevron(),
+              onTap: () => context.push(Routes.settingsSubscription_),
+            ),
             ListTile(
               leading: const Icon(Icons.logout),
               title: Text(l10n.signOut, style: theme.textTheme.bodyMedium),
