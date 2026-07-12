@@ -184,6 +184,14 @@ final goRouterProvider = Provider<GoRouter>((ref) {
       if (Env.enableAnalytics)
         AnalyticsNavigatorObserver(AnalyticsService.instance),
     ],
+    errorBuilder: (context, state) {
+      // ponytail: unknown deep links/typos land here instead of popping the
+      // navigator off the screen. Bounce to dashboard so the user recovers.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (context.mounted) context.go(AppRoutes.dashboard);
+      });
+      return const DashboardScreen();
+    },
     redirect: (context, state) {
       final currentLocation = state.uri.path;
       // Public routes — no auth required; bypass all redirect logic
@@ -383,7 +391,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                       ?.tier;
                   if (tier != null &&
                       !tier.hasAccess(SubscriptionTier.premium)) {
-                    return AppRoutes.subscriptions;
+                    return AppRoutes.billing;
                   }
                   return null;
                 },
@@ -476,7 +484,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                       ?.tier;
                   if (tier != null &&
                       !tier.hasAccess(SubscriptionTier.premium)) {
-                    return AppRoutes.subscriptions;
+                    return AppRoutes.billing;
                   }
                   return null;
                 },
@@ -541,7 +549,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                       ?.tier;
                   if (tier != null &&
                       !tier.hasAccess(SubscriptionTier.premium)) {
-                    return AppRoutes.subscriptions;
+                    return AppRoutes.billing;
                   }
                   return null;
                 },
@@ -588,7 +596,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                       ?.tier;
                   if (tier != null &&
                       !tier.hasAccess(SubscriptionTier.premium)) {
-                    return AppRoutes.subscriptions;
+                    return AppRoutes.billing;
                   }
                   return null;
                 },
@@ -649,6 +657,24 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                     path: 'dashboard-config',
                     builder: (c, s) => const PrintingDashboardConfigScreen(),
                   ),
+                  // Phase N: drawer sub-page targets. Placeholder screens —
+                  // full list views TBD. Existing dashboard already surfaces
+                  // spool widgets; this entry gives the drawer a routable
+                  // destination without faking a navigation.
+                  GoRoute(
+                    path: 'inventory',
+                    builder: (c, s) => _buildPlaceholderScreen(
+                      c,
+                      AppRoutes.printingInventory,
+                    ),
+                  ),
+                  GoRoute(
+                    path: 'locations',
+                    builder: (c, s) => _buildPlaceholderScreen(
+                      c,
+                      AppRoutes.printingLocations,
+                    ),
+                  ),
                   GoRoute(
                     path: ':id',
                     builder: (c, s) => PrintingSpoolDetailScreen(
@@ -674,7 +700,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                       ?.tier;
                   if (tier != null &&
                       !tier.hasAccess(SubscriptionTier.premium)) {
-                    return AppRoutes.subscriptions;
+                    return AppRoutes.billing;
                   }
                   return null;
                 },
@@ -748,7 +774,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                       ?.tier;
                   if (tier != null &&
                       !tier.hasAccess(SubscriptionTier.premium)) {
-                    return AppRoutes.subscriptions;
+                    return AppRoutes.billing;
                   }
                   return null;
                 },
@@ -819,7 +845,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                 ],
               ),
               GoRoute(
-                path: 'expenses/wallets',
+                path: AppRoutes.expensesWallets,
                 builder: (c, s) => const ExpensesAccountListScreen(),
                 routes: [
                   GoRoute(
@@ -849,7 +875,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                 ],
               ),
               GoRoute(
-                path: 'expenses/categories',
+                path: AppRoutes.expensesCategories,
                 builder: (c, s) => const ExpensesCategoryListScreen(),
                 routes: [
                   GoRoute(
@@ -886,7 +912,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                 ],
               ),
               GoRoute(
-                path: 'expenses/budgets',
+                path: AppRoutes.expensesBudgetList(),
                 builder: (c, s) => const ExpensesBudgetListScreen(),
                 routes: [
                   GoRoute(
@@ -969,6 +995,25 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                 path: 'expenses/mcp',
                 builder: (c, s) => const ExpensesMcpInfoScreen(),
               ),
+              // Phase N: drawer sub-page target — cross-wallet transactions
+              // list. Placeholder for now; full list requires a new
+              // multi-wallet repository. Follow-up work.
+              GoRoute(
+                path: AppRoutes.expensesTransactions,
+                redirect: (context, state) {
+                  final tier = ref
+                      .read(subscriptionStatusNotifierProvider)
+                      .valueOrNull
+                      ?.tier;
+                  if (tier != null &&
+                      !tier.hasAccess(SubscriptionTier.premium)) {
+                    return AppRoutes.billing;
+                  }
+                  return null;
+                },
+                builder: (c, s) =>
+                    _buildPlaceholderScreen(c, AppRoutes.expensesTransactions),
+              ),
               GoRoute(
                 path: 'expenses/map',
                 builder: (c, s) {
@@ -1007,7 +1052,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               ),
               // Recurring rules / debts / events / fx-transfer removed in Phase 101 (no backend support).
               GoRoute(
-                path: AppRoutes.subscriptions,
+                path: AppRoutes.billing,
                 builder: (context, state) => const PaywallScreen(),
                 routes: [
                   GoRoute(
@@ -1015,6 +1060,20 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                     builder: (context, state) => const SelfHostPurchaseScreen(),
                   ),
                 ],
+              ),
+              // Subscriptions module aliases (legacy paths → real /subscription-tracker routes)
+              GoRoute(
+                path: AppRoutes.subscriptions,
+                redirect: (context, state) => AppRoutes.subscriptionTracker,
+              ),
+              GoRoute(
+                path: AppRoutes.subscriptionsAll,
+                redirect: (context, state) => AppRoutes.subscriptionTrackerAll,
+              ),
+              GoRoute(
+                path: AppRoutes.subscriptionsExpenses,
+                redirect: (context, state) =>
+                    AppRoutes.subscriptionTrackerExpenses,
               ),
               GoRoute(
                 path: AppRoutes.chores,
@@ -1386,7 +1445,14 @@ abstract final class AppRoutes {
       '/utilities/meters/$id/cost-engine';
   static String utilitiesStats(String id) => '/utilities/meters/$id/stats';
   static const subscriptions = '/subscriptions';
-  static const selfHostPurchase = '/subscriptions/self-host-purchase';
+  static const subscriptionsAll = '/subscriptions/all';
+  static const subscriptionsExpenses = '/subscriptions/expenses';
+  static const billing = '/billing';
+  static const selfHostPurchase = '/billing/self-host-purchase';
+  // ponytail: /subscriptions is the Subscriptions module parent (Statistics).
+  // Billing moved to /billing. Legacy /subscriptions/self-host-purchase kept as
+  // redirect target inside /billing for backward compat with deep links.
+
   static const chores = '/chores';
   static const equipment = '/equipment';
   static const backups = '/backups';
@@ -1500,6 +1566,11 @@ abstract final class AppRoutes {
   static const String expensesFormat = '/expenses/format';
   static const String expensesMcp = '/expenses/mcp';
   static const String expensesMap = '/expenses/map';
+  // Expenses — All transactions list (Phase N — drawer sub-page target)
+  static const String expensesTransactions = '/expenses/transactions';
+  // 3D Printing — Inventory + Locations sub-pages (drawer targets, placeholders)
+  static const String printingInventory = '/3d-printing/inventory';
+  static const String printingLocations = '/3d-printing/locations';
 
   // Expenses — Recurring Rules
   static String recurringRuleList() => '/expenses/recurring-rules';
@@ -1592,6 +1663,13 @@ const _protectedPaths = <String>{
   AppRoutes.subscriptionTrackerBudgets,
   AppRoutes.subscriptionTrackerImport,
   AppRoutes.subscriptions,
+  AppRoutes.subscriptionsAll,
+  AppRoutes.subscriptionsExpenses,
+  AppRoutes.billing,
+  AppRoutes.selfHostPurchase,
+  AppRoutes.expensesTransactions,
+  AppRoutes.printingInventory,
+  AppRoutes.printingLocations,
   AppRoutes.chores,
   AppRoutes.equipment,
   AppRoutes.backups,

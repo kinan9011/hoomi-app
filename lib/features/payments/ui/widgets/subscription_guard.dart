@@ -50,7 +50,7 @@ class SubscriptionGuard extends ConsumerWidget {
             ? _BlurOverlay(
           child: child,
           locked: true,
-          onTap: () => context.push(AppRoutes.subscriptions),
+          onTap: () => context.push(AppRoutes.billing),
         )
             : _UpgradePrompt(
           requiredTier: requiredTier,
@@ -128,7 +128,7 @@ class _UpgradePrompt extends StatelessWidget {
                   : l10n.payGuardUpgrade,
               child: FilledButton.icon(
                 icon: const Icon(Icons.workspace_premium, size: 18),
-                onPressed: () => context.push(AppRoutes.subscriptions),
+                onPressed: () => context.push(AppRoutes.billing),
                 label: Text(l10n.payGuardUpgrade),
                 style: FilledButton.styleFrom(
                   minimumSize: const Size(double.infinity, 48), // Easier mobile tap target

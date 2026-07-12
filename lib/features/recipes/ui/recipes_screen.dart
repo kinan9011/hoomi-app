@@ -73,6 +73,10 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
           SliverAppBar(
             title: const Text('Recipes'),
             pinned: true,
+            leading: IconButton(
+            icon: const Icon(Icons.arrow_back),
+            onPressed: () => context.go(AppRoutes.dashboard),
+          ),
             actions: [
               _gridListToggle(colors),
               _filterBadge(state, colors),

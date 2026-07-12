@@ -1074,7 +1074,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get printingWavelength => 'Wavelength (nm)';
 
   @override
-  String get subscriptionsModule => 'Subscriptions';
+  String get subscriptionsModule => 'Abonnements';
+
+  @override
+  String get expensesModule => 'Ausgaben';
 
   @override
   String get choresModule => 'Chores';
@@ -1089,7 +1092,58 @@ class AppLocalizationsDe extends AppLocalizations {
   String get notificationsModule => 'Notifications';
 
   @override
-  String get collectionsModule => 'Collections';
+  String get collectionsModule => 'Sammlungen';
+
+  @override
+  String get drawerSubOverview => 'Übersicht';
+
+  @override
+  String get drawerSubTransactions => 'Transaktionen';
+
+  @override
+  String get drawerSubAccounts => 'Konten';
+
+  @override
+  String get drawerSubCategories => 'Kategorien';
+
+  @override
+  String get drawerSubStatistics => 'Statistik';
+
+  @override
+  String get drawerSubMap => 'Karte';
+
+  @override
+  String get drawerSubSettings => 'Einstellungen';
+
+  @override
+  String get drawerSubSpools => 'Spulen / Flaschen';
+
+  @override
+  String get drawerSubPrinters => 'Drucker';
+
+  @override
+  String get drawerSubLocations => 'Standorte';
+
+  @override
+  String get drawerSubMaterials => 'Materialien';
+
+  @override
+  String get drawerSubManufacturers => 'Hersteller';
+
+  @override
+  String get drawerSubSubscriptions => 'Abonnements';
+
+  @override
+  String get drawerSubExpensesSub => 'Ausgaben';
+
+  @override
+  String get expensesTransactionsTitle => 'Alle Transaktionen';
+
+  @override
+  String get printingInventoryTitle => 'Spulen / Flaschen';
+
+  @override
+  String get printingLocationsTitle => 'Standorte';
 
   @override
   String get cancel => 'Cancel';

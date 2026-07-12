@@ -25,6 +25,10 @@ class ExpensesAccountListScreen extends ConsumerWidget {
       child: Scaffold(
         appBar: AppBar(
           title: Text(l10n.expensesWalletsTitle),
+          leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () => context.go(AppRoutes.dashboard),
+        ),
           bottom: TabBar(
             tabs: [
               Tab(text: l10n.expensesWalletsTabActive),

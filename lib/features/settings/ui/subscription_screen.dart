@@ -66,7 +66,7 @@ class SubscriptionScreen extends ConsumerWidget {
           l10n: l10n,
           theme: theme,
           colorScheme: colorScheme,
-          onUpgrade: () => context.push(AppRoutes.subscriptions),
+          onUpgrade: () => context.push(AppRoutes.billing),
         ),
         const SizedBox(height: 24),
 

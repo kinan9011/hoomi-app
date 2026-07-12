@@ -342,7 +342,7 @@ class _DesktopSidebar extends ConsumerWidget {
           }),
           const SizedBox(height: HoomiSpacing.md),
           Expanded(
-            child: ModuleNavigationSections(
+            child: ModuleNavigationTree(
               selectedRoute: currentRoute,
               onNavigate: onNavigate,
               onSignOut: onSignOut,

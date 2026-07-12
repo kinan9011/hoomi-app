@@ -21,7 +21,7 @@ class ModuleDrawer extends ConsumerWidget {
     return Drawer(
       child: SafeArea(
         bottom: false,
-        child: ModuleNavigationSections(
+        child: ModuleNavigationTree(
           selectedRoute: selectedRoute,
           onNavigate: onNavigate,
           isSuperuser: isSuperuser,
@@ -34,8 +34,8 @@ class ModuleDrawer extends ConsumerWidget {
   }
 }
 
-class ModuleNavigationSections extends StatelessWidget {
-  const ModuleNavigationSections({
+class ModuleNavigationTree extends StatefulWidget {
+  const ModuleNavigationTree({
     super.key,
     this.selectedRoute,
     this.onNavigate,
@@ -51,6 +51,43 @@ class ModuleNavigationSections extends StatelessWidget {
   final bool isSuperuser;
 
   @override
+  State<ModuleNavigationTree> createState() => _ModuleNavigationTreeState();
+}
+
+class _ModuleNavigationTreeState extends State<ModuleNavigationTree> {
+  final Set<String> _expandedIds = <String>{};
+
+  @override
+  void initState() {
+    super.initState();
+    _autoExpandFromSelection();
+  }
+
+  @override
+  void didUpdateWidget(covariant ModuleNavigationTree oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.selectedRoute != widget.selectedRoute) {
+      _autoExpandFromSelection();
+    }
+  }
+
+  void _autoExpandFromSelection() {
+    final selected = widget.selectedRoute;
+    if (selected == null) return;
+    for (final destination in moduleDestinations) {
+      if (destination.children.isEmpty) continue;
+      if (selected == destination.route ||
+          selected.startsWith('${destination.route}/')) {
+        _expandedIds.add(destination.id);
+      }
+    }
+  }
+
+  void _handleTap(String route) {
+    widget.onNavigate?.call(route);
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     if (l10n == null) return const SizedBox.shrink();
@@ -58,43 +95,42 @@ class ModuleNavigationSections extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(HoomiSpacing.md),
       children: [
-        if (showHeader) _DrawerHeader(title: l10n.appTitle),
-
-        _DestinationSection(
-          title: l10n.pinnedModules,
-          destinations: pinnedModuleDestinations,
-          selectedRoute: selectedRoute,
-          onTap: _handleTap,
+        if (widget.showHeader) _DrawerHeader(title: l10n.appTitle),
+        ...moduleDestinations.map(
+          (destination) => _ModuleEntry(
+            destination: destination,
+            selectedRoute: widget.selectedRoute,
+            expandedIds: _expandedIds,
+            onTap: _handleTap,
+            onExpansionChanged: (expanded) {
+              setState(() {
+                if (expanded) {
+                  _expandedIds.add(destination.id);
+                } else {
+                  _expandedIds.remove(destination.id);
+                }
+              });
+            },
+          ),
         ),
-        const SizedBox(height: HoomiSpacing.md),
-
-        _DestinationSection(
-          title: l10n.allModules,
-          destinations: allModuleDestinations,
-          selectedRoute: selectedRoute,
-          onTap: _handleTap,
-        ),
-
-        if (isSuperuser) ...[
+        if (widget.isSuperuser) ...[
           const SizedBox(height: HoomiSpacing.md),
           const Divider(),
           _AdminSection(
-            selectedRoute: selectedRoute,
+            selectedRoute: widget.selectedRoute,
             onTap: () => _handleTap('/admin/users'),
           ),
         ],
-
         const SizedBox(height: HoomiSpacing.lg),
         const Divider(),
-
         ...footerDestinations.map(
-              (destination) => _DestinationTile(
+          (destination) => _DestinationTile(
             destination: destination,
             label: destination.labelBuilder(l10n),
-            selected: destination.route == selectedRoute,
+            selected: destination.route == widget.selectedRoute,
             onTap: () {
               if (destination.route == signOutRoute) {
-                onSignOut?.call();
+                widget.onSignOut?.call();
               } else {
                 _handleTap(destination.route);
               }
@@ -105,9 +141,107 @@ class ModuleNavigationSections extends StatelessWidget {
       ],
     );
   }
+}
 
-  void _handleTap(String route) {
-    onNavigate?.call(route);
+class _ModuleEntry extends StatelessWidget {
+  const _ModuleEntry({
+    required this.destination,
+    required this.selectedRoute,
+    required this.expandedIds,
+    required this.onTap,
+    required this.onExpansionChanged,
+  });
+
+  final HoomiNavigationDestination destination;
+  final String? selectedRoute;
+  final Set<String> expandedIds;
+  final ValueChanged<String> onTap;
+  final ValueChanged<bool> onExpansionChanged;
+
+  bool get _hasChildren => destination.children.isNotEmpty;
+
+  bool _isParentSelected() {
+    final selected = selectedRoute;
+    if (selected == null) return false;
+    if (selected == destination.route) return true;
+    return selected.startsWith('${destination.route}/');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    if (!_hasChildren) {
+      return _DestinationTile(
+        destination: destination,
+        label: destination.labelBuilder(l10n),
+        selected: destination.route == selectedRoute,
+        onTap: () => onTap(destination.route),
+      );
+    }
+    return _ExpandableModuleTile(
+      destination: destination,
+      selectedRoute: selectedRoute,
+      isParentSelected: _isParentSelected(),
+      initiallyExpanded: expandedIds.contains(destination.id),
+      onTap: onTap,
+      onExpansionChanged: onExpansionChanged,
+    );
+  }
+}
+
+class _ExpandableModuleTile extends StatelessWidget {
+  const _ExpandableModuleTile({
+    required this.destination,
+    required this.selectedRoute,
+    required this.isParentSelected,
+    required this.initiallyExpanded,
+    required this.onTap,
+    required this.onExpansionChanged,
+  });
+
+  final HoomiNavigationDestination destination;
+  final String? selectedRoute;
+  final bool isParentSelected;
+  final bool initiallyExpanded;
+  final ValueChanged<String> onTap;
+  final ValueChanged<bool> onExpansionChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    return Theme(
+      data: theme.copyWith(dividerColor: Colors.transparent),
+      child: ExpansionTile(
+        key: ValueKey('module-${destination.id}'),
+        leading: Icon(destination.icon),
+        title: Text(
+          destination.labelBuilder(l10n),
+          style: TextStyle(
+            fontWeight: isParentSelected ? FontWeight.bold : FontWeight.normal,
+          ),
+        ),
+        initiallyExpanded: initiallyExpanded,
+        onExpansionChanged: onExpansionChanged,
+        tilePadding: const EdgeInsets.symmetric(
+          horizontal: HoomiSpacing.sm,
+        ),
+        childrenPadding: const EdgeInsets.only(left: HoomiSpacing.lg),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+        ),
+        children: [
+          ...destination.children.map(
+            (child) => _DestinationTile(
+              destination: child,
+              label: child.labelBuilder(l10n),
+              selected: child.route == selectedRoute,
+              onTap: () => onTap(child.route),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }
 
@@ -191,56 +325,6 @@ class _AdminSection extends StatelessWidget {
   }
 }
 
-class _DestinationSection extends StatelessWidget {
-  const _DestinationSection({
-    required this.title,
-    required this.destinations,
-    required this.selectedRoute,
-    required this.onTap,
-  });
-
-  final String title;
-  final List<HoomiNavigationDestination> destinations;
-  final String? selectedRoute;
-  final ValueChanged<String> onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: HoomiSpacing.sm,
-            vertical: HoomiSpacing.xs,
-          ),
-          child: Text(
-            title,
-            style: Theme.of(context).textTheme.titleSmall?.copyWith(
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
-            ),
-            semanticsLabel: 'Section: $title',
-          ),
-        ),
-        const SizedBox(height: HoomiSpacing.xs),
-        ...destinations.map(
-              (destination) => Padding(
-            padding: const EdgeInsets.only(bottom: 2.0),
-            child: _DestinationTile(
-              destination: destination,
-              label: destination.labelBuilder(l10n),
-              selected: destination.route == selectedRoute,
-              onTap: () => onTap(destination.route),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
 class _DestinationTile extends StatelessWidget {
   const _DestinationTile({
     required this.destination,
@@ -264,7 +348,9 @@ class _DestinationTile extends StatelessWidget {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
       ),
-      leading: Icon(destination.icon),
+      leading: destination.children.isEmpty
+          ? Icon(destination.icon)
+          : null,
       title: Text(
         label,
         style: TextStyle(

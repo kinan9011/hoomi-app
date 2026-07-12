@@ -1081,6 +1081,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subscriptionsModule => 'الاشتراكات';
 
   @override
+  String get expensesModule => 'المصروفات';
+
+  @override
   String get choresModule => 'المهام المنزلية';
 
   @override
@@ -1094,6 +1097,57 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get collectionsModule => 'المجموعات';
+
+  @override
+  String get drawerSubOverview => 'نظرة عامة';
+
+  @override
+  String get drawerSubTransactions => 'المعاملات';
+
+  @override
+  String get drawerSubAccounts => 'الحسابات';
+
+  @override
+  String get drawerSubCategories => 'الفئات';
+
+  @override
+  String get drawerSubStatistics => 'الإحصائيات';
+
+  @override
+  String get drawerSubMap => 'الخريطة';
+
+  @override
+  String get drawerSubSettings => 'الإعدادات';
+
+  @override
+  String get drawerSubSpools => 'البكرات / الزجاجات';
+
+  @override
+  String get drawerSubPrinters => 'الطابعات';
+
+  @override
+  String get drawerSubLocations => 'المواقع';
+
+  @override
+  String get drawerSubMaterials => 'المواد';
+
+  @override
+  String get drawerSubManufacturers => 'المصنعون';
+
+  @override
+  String get drawerSubSubscriptions => 'الاشتراكات';
+
+  @override
+  String get drawerSubExpensesSub => 'المصروفات';
+
+  @override
+  String get expensesTransactionsTitle => 'كل المعاملات';
+
+  @override
+  String get printingInventoryTitle => 'البكرات / الزجاجات';
+
+  @override
+  String get printingLocationsTitle => 'المواقع';
 
   @override
   String get cancel => 'إلغاء';

@@ -1077,6 +1077,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subscriptionsModule => 'Subscriptions';
 
   @override
+  String get expensesModule => 'Expenses';
+
+  @override
   String get choresModule => 'Chores';
 
   @override
@@ -1090,6 +1093,57 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get collectionsModule => 'Collections';
+
+  @override
+  String get drawerSubOverview => 'Overview';
+
+  @override
+  String get drawerSubTransactions => 'Transactions';
+
+  @override
+  String get drawerSubAccounts => 'Accounts';
+
+  @override
+  String get drawerSubCategories => 'Categories';
+
+  @override
+  String get drawerSubStatistics => 'Statistics';
+
+  @override
+  String get drawerSubMap => 'Map';
+
+  @override
+  String get drawerSubSettings => 'Settings';
+
+  @override
+  String get drawerSubSpools => 'Spools / Bottles';
+
+  @override
+  String get drawerSubPrinters => 'Printers';
+
+  @override
+  String get drawerSubLocations => 'Locations';
+
+  @override
+  String get drawerSubMaterials => 'Materials';
+
+  @override
+  String get drawerSubManufacturers => 'Manufacturers';
+
+  @override
+  String get drawerSubSubscriptions => 'Subscriptions';
+
+  @override
+  String get drawerSubExpensesSub => 'Expenses';
+
+  @override
+  String get expensesTransactionsTitle => 'All Transactions';
+
+  @override
+  String get printingInventoryTitle => 'Spools / Bottles';
+
+  @override
+  String get printingLocationsTitle => 'Locations';
 
   @override
   String get cancel => 'Cancel';

@@ -2080,6 +2080,12 @@ abstract class AppLocalizations {
   /// **'Subscriptions'**
   String get subscriptionsModule;
 
+  /// No description provided for @expensesModule.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get expensesModule;
+
   /// No description provided for @choresModule.
   ///
   /// In en, this message translates to:
@@ -2109,6 +2115,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Collections'**
   String get collectionsModule;
+
+  /// No description provided for @drawerSubOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get drawerSubOverview;
+
+  /// No description provided for @drawerSubTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get drawerSubTransactions;
+
+  /// No description provided for @drawerSubAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts'**
+  String get drawerSubAccounts;
+
+  /// No description provided for @drawerSubCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get drawerSubCategories;
+
+  /// No description provided for @drawerSubStatistics.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics'**
+  String get drawerSubStatistics;
+
+  /// No description provided for @drawerSubMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get drawerSubMap;
+
+  /// No description provided for @drawerSubSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get drawerSubSettings;
+
+  /// No description provided for @drawerSubSpools.
+  ///
+  /// In en, this message translates to:
+  /// **'Spools / Bottles'**
+  String get drawerSubSpools;
+
+  /// No description provided for @drawerSubPrinters.
+  ///
+  /// In en, this message translates to:
+  /// **'Printers'**
+  String get drawerSubPrinters;
+
+  /// No description provided for @drawerSubLocations.
+  ///
+  /// In en, this message translates to:
+  /// **'Locations'**
+  String get drawerSubLocations;
+
+  /// No description provided for @drawerSubMaterials.
+  ///
+  /// In en, this message translates to:
+  /// **'Materials'**
+  String get drawerSubMaterials;
+
+  /// No description provided for @drawerSubManufacturers.
+  ///
+  /// In en, this message translates to:
+  /// **'Manufacturers'**
+  String get drawerSubManufacturers;
+
+  /// No description provided for @drawerSubSubscriptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions'**
+  String get drawerSubSubscriptions;
+
+  /// No description provided for @drawerSubExpensesSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get drawerSubExpensesSub;
+
+  /// No description provided for @expensesTransactionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All Transactions'**
+  String get expensesTransactionsTitle;
+
+  /// No description provided for @printingInventoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spools / Bottles'**
+  String get printingInventoryTitle;
+
+  /// No description provided for @printingLocationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Locations'**
+  String get printingLocationsTitle;
 
   /// No description provided for @cancel.
   ///
