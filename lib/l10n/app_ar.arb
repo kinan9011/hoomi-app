@@ -2847,7 +2847,9 @@
   "dashboardShoppingListItemsCount": "{count, plural, =0{لا توجد عناصر} =1{عنصر واحد} other{{count} عناصر}}",
   "@dashboardShoppingListItemsCount": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "dashboardMaintenanceTitle": "تنبيهات الصيانة",
@@ -2856,8 +2858,12 @@
   "dashboardMaintenanceAlertSemantics": "تنبيه صيانة لـ {itemName}. الحالة: {status}.",
   "@dashboardMaintenanceAlertSemantics": {
     "placeholders": {
-      "itemName": { "type": "String" },
-      "status": { "type": "String" }
+      "itemName": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
     }
   },
   "upgradeToUnlock": "ترقية لفتح",
@@ -2950,7 +2956,9 @@
   "expensesTagCount": "{count, plural, zero{لا وسوم} one{وسم واحد} two{وسمان} few{{count} وسوم} many{{count} وسماً} other{{count} وسم}}",
   "@expensesTagCount": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "expensesTemplatesTitle": "القوالب",
@@ -2966,7 +2974,9 @@
   "expensesTemplateIntervalLabel": "كل {unit}",
   "@expensesTemplateIntervalLabel": {
     "placeholders": {
-      "unit": { "type": "String" }
+      "unit": {
+        "type": "String"
+      }
     }
   },
   "expensesTemplateSave": "حفظ القالب",
@@ -2991,8 +3001,12 @@
   "expensesExchangeRateRefreshSuccess": "تم التحديث من {count} مصدر{s}",
   "@expensesExchangeRateRefreshSuccess": {
     "placeholders": {
-      "count": { "type": "int" },
-      "s": { "type": "String" }
+      "count": {
+        "type": "int"
+      },
+      "s": {
+        "type": "String"
+      }
     }
   },
   "expensesExchangeRateSetDialogTitle": "تخصيص سعر الصرف",
@@ -3107,7 +3121,6 @@
   "expensesExplorerResultsEmptyBody": "أعد تشغيل هذا المستكشف لملء الصفوف.",
   "expensesExplorerResultsLoadError": "تعذّر تحميل النتائج.",
   "expensesExplorerResultsRerun": "إعادة التشغيل",
-
   "commonCopy": "نسخ",
   "commonCopied": "تم النسخ",
   "expensesFormatTitle": "تفضيلات التنسيق",
@@ -3156,7 +3169,11 @@
   "notificationLogRetryFailed": "إعادة محاولة الفاشلة",
   "notificationLogRetried": "تمت إعادة محاولة {count} إشعارات",
   "@notificationLogRetried": {
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "notificationChannelsTitle": "قنوات الإشعارات",
   "notificationChannelsPushEnabled": "الإشعارات الفورية",
@@ -3175,5 +3192,7 @@
   "mcpConfigAccessAdmin": "مسؤول",
   "mcpConfigAdminOperations": "السماح بعمليات المسؤول",
   "mcpConfigSaved": "تم حفظ إعدادات MCP",
-  "mcpConfigLoadError": "تعذّر تحميل إعدادات MCP."
+  "mcpConfigLoadError": "تعذّر تحميل إعدادات MCP.",
+  "safeAsyncBoundaryErrorTitle": "تعذّر تحميل هذا القسم",
+  "safeAsyncBoundaryErrorSubtitle": "اسحب للأسفل لإعادة المحاولة."
 }

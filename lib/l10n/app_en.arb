@@ -3145,9 +3145,9 @@
   "subTrackerErrorList": "Could not load subscriptions. Try again.",
   "subTrackerErrorExpenses": "Could not load expenses. Try again.",
   "subTrackerErrorDetail": "Could not load subscription. Try again.",
-  "subTrackerSortName": "Name A–Z",
-  "subTrackerSortNextBilling": "Next billing (soonest)",
-  "subTrackerSortAmount": "Amount (highest)",
+  "subTrackerSortName": "Name",
+  "subTrackerSortNextBilling": "Next billing",
+  "subTrackerSortAmount": "Amount",
   "subTrackerActionsHeader": "Actions",
   "subTrackerStatusActive": "Active",
   "subTrackerStatusPaused": "Paused",
@@ -3209,7 +3209,9 @@
   "subTrackerRenewalInDays": "Renewal in {days} days",
   "@subTrackerRenewalInDays": {
     "placeholders": {
-      "days": { "type": "int" }
+      "days": {
+        "type": "int"
+      }
     }
   },
   "subTrackerInsightsHeader": "Insights",
@@ -3262,15 +3264,16 @@
   "subTrackerDue30d": "Next 30 days",
   "subTrackerDueNone": "Any time",
   "subTrackerSortBy": "Sort by",
-  "subTrackerSortNextBilling": "Next billing",
-  "subTrackerSortName": "Name",
-  "subTrackerSortAmount": "Amount",
   "subTrackerClearCustomDaysNote": "Switching off custom cycle — change billing cycle too",
   "subTrackerImportRowError": "Row {row}: {message}",
   "@subTrackerImportRowError": {
     "placeholders": {
-      "row": { "type": "int" },
-      "message": { "type": "String" }
+      "row": {
+        "type": "int"
+      },
+      "message": {
+        "type": "String"
+      }
     }
   },
   "subTrackerUrlInvalid": "URL must start with http:// or https://",
@@ -4111,15 +4114,21 @@
   "@utilitiesCardConsumed": {
     "description": "Meter card consumption line, e.g. '120 kWh'",
     "placeholders": {
-      "value": {"type": "String"},
-      "unit": {"type": "String"}
+      "value": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
     }
   },
   "utilitiesCardBalance": "Balance {value}",
   "@utilitiesCardBalance": {
     "description": "Meter card balance line, e.g. 'Balance +12.34'",
     "placeholders": {
-      "value": {"type": "String"}
+      "value": {
+        "type": "String"
+      }
     }
   },
   "utilitiesCardBalanceOk": "On track",
@@ -4142,7 +4151,9 @@
   "@utilitiesCardCostToDate": {
     "description": "Meter card cost-to-date line, e.g. 'Cost 12.34'",
     "placeholders": {
-      "value": {"type": "String"}
+      "value": {
+        "type": "String"
+      }
     }
   },
   "utilitiesCardLoadingStats": "Loading stats…",
@@ -4429,7 +4440,7 @@
   "@utilitiesAddReadingTitle": {
     "description": "Sheet title for the add-reading form"
   },
-"utilitiesReadingMode": "Mode",
+  "utilitiesReadingMode": "Mode",
   "@utilitiesReadingMode": {
     "description": "Segment label for reading mode toggle"
   },
@@ -4794,9 +4805,9 @@
       }
     }
   },
-  "utilitiesStatsLoadError": "Could not load stats. Pull to refresh.",
+  "utilitiesStatsLoadError": "Could not load meter stats.",
   "@utilitiesStatsLoadError": {
-    "description": "Error state on the stats screen"
+    "description": "Error label when the stats fetch fails on the detail screen"
   },
   "utilitiesStatsEmpty": "No readings in this period",
   "@utilitiesStatsEmpty": {
@@ -5262,10 +5273,6 @@
   "@utilitiesStatsProjectionTile": {
     "description": "Stats tile: projected settlement from projection"
   },
-  "utilitiesStatsLoadError": "Could not load meter stats.",
-  "@utilitiesStatsLoadError": {
-    "description": "Error label when the stats fetch fails on the detail screen"
-  },
   "utilitiesPriorPeriodStripTitle": "vs prior period",
   "@utilitiesPriorPeriodStripTitle": {
     "description": "Strip title above the prior-period consumption/cost deltas"
@@ -5574,7 +5581,9 @@
   "@dashboardShoppingListItemsCount": {
     "description": "Item count summary under the active shopping list widget",
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "dashboardMaintenanceTitle": "Maintenance Alerts",
@@ -5593,8 +5602,12 @@
   "@dashboardMaintenanceAlertSemantics": {
     "description": "Semantics label for the maintenance alert list row",
     "placeholders": {
-      "itemName": { "type": "String" },
-      "status": { "type": "String" }
+      "itemName": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
     }
   },
   "upgradeToUnlock": "Upgrade to unlock",
@@ -6019,7 +6032,10 @@
   "@expensesTagCount": {
     "description": "Tag count badge label",
     "placeholders": {
-      "count": { "type": "int", "example": "5" }
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
     }
   },
   "expensesTemplatesTitle": "Templates",
@@ -6066,7 +6082,9 @@
   "@expensesTemplateIntervalLabel": {
     "description": "Template interval placeholder",
     "placeholders": {
-      "unit": { "type": "String" }
+      "unit": {
+        "type": "String"
+      }
     }
   },
   "expensesTemplateSave": "Save Template",
@@ -6149,8 +6167,12 @@
   "@expensesExchangeRateRefreshSuccess": {
     "description": "Snackbar after refresh; pluralised by # sources",
     "placeholders": {
-      "count": { "type": "int" },
-      "s": { "type": "String" }
+      "count": {
+        "type": "int"
+      },
+      "s": {
+        "type": "String"
+      }
     }
   },
   "expensesExchangeRateSetDialogTitle": "Set custom rate",
@@ -6346,7 +6368,6 @@
   "@expensesImportTemplateDownload": {
     "description": "Toolbar CTA to download the CSV starter template"
   },
-
   "expensesStatisticsTitle": "Statistics",
   "@expensesStatisticsTitle": {
     "description": "Title for the statistics dashboard screen"
@@ -6439,7 +6460,6 @@
   "@expensesStatisticsAmountsEmpty": {
     "description": "Empty state for the amounts chart"
   },
-
   "expensesExplorersTitle": "Explorers",
   "@expensesExplorersTitle": {
     "description": "Screen title for the explorers list"
@@ -6588,106 +6608,196 @@
   "@expensesExplorerResultsRerun": {
     "description": "Re-run button on the results screen"
   },
-
   "commonCopy": "Copy",
-  "@commonCopy": { "description": "Copy-to-clipboard action" },
+  "@commonCopy": {
+    "description": "Copy-to-clipboard action"
+  },
   "commonCopied": "Copied",
-  "@commonCopied": { "description": "Snackbar after copy" },
-
+  "@commonCopied": {
+    "description": "Snackbar after copy"
+  },
   "expensesFormatTitle": "Format preferences",
-  "@expensesFormatTitle": { "description": "UI-14 — screen title" },
+  "@expensesFormatTitle": {
+    "description": "UI-14 — screen title"
+  },
   "expensesFormatDateSection": "Date & time",
-  "@expensesFormatDateSection": { "description": "UI-14 — section header" },
+  "@expensesFormatDateSection": {
+    "description": "UI-14 — section header"
+  },
   "expensesFormatDateFormatLabel": "Date format",
-  "@expensesFormatDateFormatLabel": { "description": "UI-14 — date format input label" },
+  "@expensesFormatDateFormatLabel": {
+    "description": "UI-14 — date format input label"
+  },
   "expensesFormatDateFormatHelper": "e.g. yyyy-MM-dd, dd/MM/yyyy",
-  "@expensesFormatDateFormatHelper": { "description": "UI-14 — helper text" },
+  "@expensesFormatDateFormatHelper": {
+    "description": "UI-14 — helper text"
+  },
   "expensesFormatTimeFormatLabel": "Time format",
-  "@expensesFormatTimeFormatLabel": { "description": "UI-14 — time format choice" },
+  "@expensesFormatTimeFormatLabel": {
+    "description": "UI-14 — time format choice"
+  },
   "expensesFormatTime12h": "12-hour",
-  "@expensesFormatTime12h": { "description": "UI-14 — 12h label" },
+  "@expensesFormatTime12h": {
+    "description": "UI-14 — 12h label"
+  },
   "expensesFormatTime24h": "24-hour",
-  "@expensesFormatTime24h": { "description": "UI-14 — 24h label" },
+  "@expensesFormatTime24h": {
+    "description": "UI-14 — 24h label"
+  },
   "expensesFormatFirstDayLabel": "First day of the week",
-  "@expensesFormatFirstDayLabel": { "description": "UI-14" },
+  "@expensesFormatFirstDayLabel": {
+    "description": "UI-14"
+  },
   "expensesFormatFirstDaySunday": "Sunday",
-  "@expensesFormatFirstDaySunday": { "description": "UI-14" },
+  "@expensesFormatFirstDaySunday": {
+    "description": "UI-14"
+  },
   "expensesFormatFirstDayMonday": "Monday",
-  "@expensesFormatFirstDayMonday": { "description": "UI-14" },
+  "@expensesFormatFirstDayMonday": {
+    "description": "UI-14"
+  },
   "expensesFormatCalendarLabel": "Calendar system",
-  "@expensesFormatCalendarLabel": { "description": "UI-14" },
+  "@expensesFormatCalendarLabel": {
+    "description": "UI-14"
+  },
   "expensesFormatCalendarGregorian": "Gregorian",
-  "@expensesFormatCalendarGregorian": { "description": "UI-14" },
+  "@expensesFormatCalendarGregorian": {
+    "description": "UI-14"
+  },
   "expensesFormatCalendarJalali": "Jalali",
-  "@expensesFormatCalendarJalali": { "description": "UI-14" },
+  "@expensesFormatCalendarJalali": {
+    "description": "UI-14"
+  },
   "expensesFormatCalendarLunar": "Lunar annotation",
-  "@expensesFormatCalendarLunar": { "description": "UI-14" },
+  "@expensesFormatCalendarLunar": {
+    "description": "UI-14"
+  },
   "expensesFormatNumberSection": "Numbers",
-  "@expensesFormatNumberSection": { "description": "UI-14 — section header" },
+  "@expensesFormatNumberSection": {
+    "description": "UI-14 — section header"
+  },
   "expensesFormatNumberFormatLabel": "Number format",
-  "@expensesFormatNumberFormatLabel": { "description": "UI-14" },
+  "@expensesFormatNumberFormatLabel": {
+    "description": "UI-14"
+  },
   "expensesFormatNumberFormatHelper": "e.g. 1,234.56 or 1.234,56",
-  "@expensesFormatNumberFormatHelper": { "description": "UI-14" },
+  "@expensesFormatNumberFormatHelper": {
+    "description": "UI-14"
+  },
   "expensesFormatDecimalPrecisionLabel": "Decimal precision",
-  "@expensesFormatDecimalPrecisionLabel": { "description": "UI-14" },
+  "@expensesFormatDecimalPrecisionLabel": {
+    "description": "UI-14"
+  },
   "expensesFormatNegativeFormatLabel": "Negative format",
-  "@expensesFormatNegativeFormatLabel": { "description": "UI-14" },
+  "@expensesFormatNegativeFormatLabel": {
+    "description": "UI-14"
+  },
   "expensesFormatNegativeMinus": "-10",
-  "@expensesFormatNegativeMinus": { "description": "UI-14" },
+  "@expensesFormatNegativeMinus": {
+    "description": "UI-14"
+  },
   "expensesFormatNegativeParens": "(10)",
-  "@expensesFormatNegativeParens": { "description": "UI-14" },
+  "@expensesFormatNegativeParens": {
+    "description": "UI-14"
+  },
   "expensesFormatNegativeNone": "10",
-  "@expensesFormatNegativeNone": { "description": "UI-14" },
+  "@expensesFormatNegativeNone": {
+    "description": "UI-14"
+  },
   "expensesFormatFiscalYearSection": "Fiscal year",
-  "@expensesFormatFiscalYearSection": { "description": "UI-14" },
+  "@expensesFormatFiscalYearSection": {
+    "description": "UI-14"
+  },
   "expensesFormatFiscalYearStartLabel": "Fiscal year start month",
-  "@expensesFormatFiscalYearStartLabel": { "description": "UI-14" },
+  "@expensesFormatFiscalYearStartLabel": {
+    "description": "UI-14"
+  },
   "expensesFormatFiscalYearNone": "Not set",
-  "@expensesFormatFiscalYearNone": { "description": "UI-14" },
+  "@expensesFormatFiscalYearNone": {
+    "description": "UI-14"
+  },
   "expensesFormatLoadError": "Could not load format preferences.",
-  "@expensesFormatLoadError": { "description": "UI-14" },
+  "@expensesFormatLoadError": {
+    "description": "UI-14"
+  },
   "expensesFormatSaveError": "Could not save format preferences.",
-  "@expensesFormatSaveError": { "description": "UI-14" },
+  "@expensesFormatSaveError": {
+    "description": "UI-14"
+  },
   "expensesFormatSavedSuccess": "Format preferences saved",
-  "@expensesFormatSavedSuccess": { "description": "UI-14" },
-
+  "@expensesFormatSavedSuccess": {
+    "description": "UI-14"
+  },
   "expensesMcpTitle": "MCP (AI assistants)",
-  "@expensesMcpTitle": { "description": "UI-15 — screen title" },
+  "@expensesMcpTitle": {
+    "description": "UI-15 — screen title"
+  },
   "expensesMcpEndpointSection": "Endpoint",
-  "@expensesMcpEndpointSection": { "description": "UI-15" },
+  "@expensesMcpEndpointSection": {
+    "description": "UI-15"
+  },
   "expensesMcpCopyEndpoint": "Copy endpoint",
-  "@expensesMcpCopyEndpoint": { "description": "UI-15" },
+  "@expensesMcpCopyEndpoint": {
+    "description": "UI-15"
+  },
   "expensesMcpCapabilitiesSection": "Capabilities",
-  "@expensesMcpCapabilitiesSection": { "description": "UI-15" },
+  "@expensesMcpCapabilitiesSection": {
+    "description": "UI-15"
+  },
   "expensesMcpNoTools": "No tools reported by the server.",
-  "@expensesMcpNoTools": { "description": "UI-15" },
+  "@expensesMcpNoTools": {
+    "description": "UI-15"
+  },
   "expensesMcpProtocolSection": "Protocol",
-  "@expensesMcpProtocolSection": { "description": "UI-15" },
+  "@expensesMcpProtocolSection": {
+    "description": "UI-15"
+  },
   "expensesMcpProtocolVersion": "JSON-RPC version",
-  "@expensesMcpProtocolVersion": { "description": "UI-15" },
+  "@expensesMcpProtocolVersion": {
+    "description": "UI-15"
+  },
   "expensesMcpHowToConnectSection": "How to connect",
-  "@expensesMcpHowToConnectSection": { "description": "UI-15" },
+  "@expensesMcpHowToConnectSection": {
+    "description": "UI-15"
+  },
   "expensesMcpConnectHelpBody": "Send JSON-RPC 2.0 POST requests to the endpoint below with your bearer token in the Authorization header. Use method 'tools/list' to discover available tools, then 'tools/call' to invoke one.",
-  "@expensesMcpConnectHelpBody": { "description": "UI-15" },
+  "@expensesMcpConnectHelpBody": {
+    "description": "UI-15"
+  },
   "expensesMcpSampleRequest": "Sample request",
-  "@expensesMcpSampleRequest": { "description": "UI-15" },
-
+  "@expensesMcpSampleRequest": {
+    "description": "UI-15"
+  },
   "expensesMapTitle": "Map view",
-  "@expensesMapTitle": { "description": "UI-16 — screen title" },
+  "@expensesMapTitle": {
+    "description": "UI-16 — screen title"
+  },
   "expensesMapLoadError": "Could not load map points.",
-  "@expensesMapLoadError": { "description": "UI-16" },
+  "@expensesMapLoadError": {
+    "description": "UI-16"
+  },
   "expensesMapPointsEmpty": "No geolocated transactions yet.",
-  "@expensesMapPointsEmpty": { "description": "UI-16" },
+  "@expensesMapPointsEmpty": {
+    "description": "UI-16"
+  },
   "expensesMapOpenExternal": "Open in OpenStreetMap",
-  "@expensesMapOpenExternal": { "description": "UI-16" },
+  "@expensesMapOpenExternal": {
+    "description": "UI-16"
+  },
   "notificationLogExportCsv": "Export CSV",
   "notificationLogRetryFailed": "Retry Failed",
   "notificationLogRetried": "Retried {count} notifications",
   "@notificationLogRetried": {
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "notificationChannelsTitle": "Notification Channels",
-  "@notificationChannelsTitle": { "description": "Phase 118" },
+  "@notificationChannelsTitle": {
+    "description": "Phase 118"
+  },
   "notificationChannelsPushEnabled": "Push Notifications",
   "notificationChannelsEmailDigest": "Email Digest",
   "notificationChannelsQuietHours": "Quiet Hours",
@@ -6697,7 +6807,9 @@
   "notificationChannelsSaved": "Channel settings saved",
   "notificationChannelsLoadError": "Could not load channel settings.",
   "mcpConfigTitle": "MCP Configuration",
-  "@mcpConfigTitle": { "description": "Phase 118" },
+  "@mcpConfigTitle": {
+    "description": "Phase 118"
+  },
   "mcpConfigEnabled": "Enable MCP",
   "mcpConfigAccessLevel": "Access Level",
   "mcpConfigAccessRead": "Read",
@@ -6705,5 +6817,13 @@
   "mcpConfigAccessAdmin": "Admin",
   "mcpConfigAdminOperations": "Allow Admin Operations",
   "mcpConfigSaved": "MCP configuration saved",
-  "mcpConfigLoadError": "Could not load MCP configuration."
+  "mcpConfigLoadError": "Could not load MCP configuration.",
+  "safeAsyncBoundaryErrorTitle": "Couldn't load this section",
+  "safeAsyncBoundaryErrorSubtitle": "Pull down to retry.",
+  "@safeAsyncBoundaryErrorTitle": {
+    "description": "Title shown when async data fetch fails."
+  },
+  "@safeAsyncBoundaryErrorSubtitle": {
+    "description": "Subtitle shown when async data fetch fails; instructs the user to retry."
+  }
 }

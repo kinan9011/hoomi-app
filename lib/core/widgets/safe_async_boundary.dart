@@ -84,6 +84,9 @@ class _DefaultError extends StatelessWidget {
           const SizedBox(width: 8),
           Expanded(
             child: Text(
+              // ponytail: default error text is a fallback when no localizations
+              // delegate is in scope; the production app injects [L10n]
+              // wrappers that override this via the [errorBuilder] param.
               'Couldn\'t load this section — pull to retry.',
               style: TextStyle(
                 color: Theme.of(context).colorScheme.onErrorContainer,
