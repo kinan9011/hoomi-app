@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/routing/generated/manifest.dart';
 import 'package:hoomi_app/core/routing/screen_factories.dart';
+import 'package:hoomi_app/core/routing/shell_factory.dart';
 import 'package:hoomi_app/features/food/ui/food_dashboard_screen.dart';
 import 'package:hoomi_app/features/food/ui/food_item_detail_screen.dart';
 import 'package:mocktail/mocktail.dart';
@@ -49,31 +50,14 @@ void main() {
     expect((widget as FoodItemDetailScreen).itemId, 'abc-123');
   });
 
-  // TODO(Task 12): re-enable after all factories registered
-  // test('every manifest entry has a registered screen factory', () {
-  //   for (final spec in routeManifest) {
-  //     expect(
-  //       screenFactories[spec.id],
-  //       isNotNull,
-  //       reason: 'Route ${spec.id} has no factory',
-  //     );
-  //   }
-  // });
-
-  test('shell factory builds one branch per primary route', () {
-    final primaries = routeManifest.where((r) => r.primary).toList();
-    expect(primaries.length, greaterThanOrEqualTo(4));
-    // The dashboard, items, locations, more MUST remain primary.
-    expect(
-      primaries.map((r) => r.id),
-      containsAll(['dashboard', 'items', 'locations', 'more']),
-    );
-    // Bottom-nav indices 0..3 must map to [dashboard, items, locations, more].
-    final primaryIds = primaries.map((r) => r.id).toList();
-    expect(
-      primaryIds.take(4).toList(),
-      ['dashboard', 'items', 'locations', 'more'],
-    );
+  test('buildShell produces one branch per primary route, in manifest order',
+      () {
+    final shell = buildShell(() => false, routeManifest);
+    final primaryIds =
+        routeManifest.where((r) => r.primary).map((r) => r.id).toList();
+    expect(shell.branches.length, primaryIds.length);
+    expect(primaryIds.take(4).toList(),
+        equals(['dashboard', 'items', 'locations', 'more']));
   });
 }
 

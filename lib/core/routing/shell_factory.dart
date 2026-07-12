@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import 'adaptive_shell.dart';
@@ -50,10 +49,7 @@ List<RouteBase> _buildRoutes(
           builder: (ctx, s) {
             final factory = screenFactories[c.id];
             if (factory == null) {
-              // ponytail: leaf entries with no factory delegate to parent.
-              // Some sub-routes intentionally share a sibling screen and only
-              // exist so the URL resolves somewhere navigable.
-              return const SizedBox.shrink();
+              throw StateError('No screen factory registered for route "${c.id}"');
             }
             return factory(ctx, s);
           },
