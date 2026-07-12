@@ -123,7 +123,6 @@ import '../../features/utilities/ui/utilities_reading_history_screen.dart';
 import '../../features/utilities/ui/utilities_stats_screen.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/feature_placeholder_view.dart';
-import 'navigation_destinations.dart';
 
 typedef ScreenFactory = Widget Function(BuildContext, GoRouterState);
 
@@ -196,14 +195,10 @@ final Map<String, ScreenFactory> screenFactories = {
   'recipesNew': (c, s) => const RecipeCreateScreen(),
   'recipesCategories': (c, s) {
     final l10n = AppLocalizations.of(c)!;
-    final dest = destinationByRoute('/recipes/categories');
     return FeaturePlaceholderView(
-      icon: dest?.icon ?? Icons.apps_outlined,
-      title: dest?.placeholderTitleBuilder?.call(l10n) ??
-          dest?.labelBuilder(l10n) ??
-          l10n.featureComingNext,
-      body: dest?.placeholderBodyBuilder?.call(l10n) ??
-          l10n.modulePlaceholderBody,
+      icon: Icons.apps_outlined,
+      title: l10n.featureComingNext,
+      body: l10n.modulePlaceholderBody,
       actionLabel: l10n.comingSoon,
     );
   },
@@ -229,27 +224,19 @@ final Map<String, ScreenFactory> screenFactories = {
   'printingDashboardConfig': (c, s) => const PrintingDashboardConfigScreen(),
   'printingInventory': (c, s) {
     final l10n = AppLocalizations.of(c)!;
-    final dest = destinationByRoute('/3d-printing/inventory');
     return FeaturePlaceholderView(
-      icon: dest?.icon ?? Icons.inventory_2_outlined,
-      title: dest?.placeholderTitleBuilder?.call(l10n) ??
-          dest?.labelBuilder(l10n) ??
-          l10n.featureComingNext,
-      body: dest?.placeholderBodyBuilder?.call(l10n) ??
-          l10n.modulePlaceholderBody,
+      icon: Icons.inventory_2_outlined,
+      title: l10n.featureComingNext,
+      body: l10n.modulePlaceholderBody,
       actionLabel: l10n.comingSoon,
     );
   },
   'printingLocations': (c, s) {
     final l10n = AppLocalizations.of(c)!;
-    final dest = destinationByRoute('/3d-printing/locations');
     return FeaturePlaceholderView(
-      icon: dest?.icon ?? Icons.location_on_outlined,
-      title: dest?.placeholderTitleBuilder?.call(l10n) ??
-          dest?.labelBuilder(l10n) ??
-          l10n.featureComingNext,
-      body: dest?.placeholderBodyBuilder?.call(l10n) ??
-          l10n.modulePlaceholderBody,
+      icon: Icons.location_on_outlined,
+      title: l10n.featureComingNext,
+      body: l10n.modulePlaceholderBody,
       actionLabel: l10n.comingSoon,
     );
   },

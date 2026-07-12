@@ -79,8 +79,6 @@ void main() {
   }
 
   Future<void> useTallSurface(WidgetTester tester) async {
-    // Tall surface so all drawer entries fit on a single screen — avoids
-    // virtualization hiding off-screen items.
     tester.view.physicalSize = const Size(800, 1600);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(() {
@@ -89,9 +87,7 @@ void main() {
     });
   }
 
-  testWidgets('module drawer renders modules in a single merged tree', (
-    tester,
-  ) async {
+  testWidgets('module drawer renders manifest drawer entries', (tester) async {
     await useTallSurface(tester);
     final container = ProviderContainer();
     addTearDown(container.dispose);
@@ -103,23 +99,20 @@ void main() {
     await tester.pumpWidget(buildHarness(controller, selectedRoute: '/pantry'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Inventory'), findsOneWidget);
+    // Manifest entries marked showInDrawer: true render flat (no expandable
+    // children in the manifest model — the OLD HoomiNavigationDestination
+    // hierarchy was removed by Task 14 cleanup).
     expect(find.text('Pantry'), findsOneWidget);
     expect(find.text('Shopping'), findsOneWidget);
+    expect(find.text('Stores'), findsOneWidget);
     expect(find.text('Recipes'), findsOneWidget);
     expect(find.text('3D Printing'), findsOneWidget);
+    expect(find.text('Printers'), findsOneWidget);
+    expect(find.text('Utilities'), findsOneWidget);
     expect(find.text('Subscriptions'), findsOneWidget);
-    expect(find.text('Expenses'), findsOneWidget);
-    expect(find.text('Chores'), findsOneWidget);
-    expect(find.text('Equipment'), findsOneWidget);
-    expect(find.text('Backups'), findsOneWidget);
-    expect(find.text('Notifications'), findsOneWidget);
-    expect(find.text('Collections'), findsOneWidget);
   });
 
-  testWidgets('expandable parent shows children when expanded; child tap navigates', (
-    tester,
-  ) async {
+  testWidgets('tapping a drawer entry invokes onNavigate', (tester) async {
     await useTallSurface(tester);
     String? navigated;
     final container = ProviderContainer();
@@ -135,52 +128,9 @@ void main() {
     ));
     await tester.pumpAndSettle();
 
-    // Children are hidden by default for a non-selected root.
-    expect(find.text('Printers'), findsNothing);
-    // "Spools / Bottles" appears nowhere else in the tree.
-    expect(find.text('Spools / Bottles'), findsNothing);
-
-    // Tapping the parent expands its children.
-    await tester.tap(find.text('3D Printing'));
+    await tester.tap(find.text('Pantry'));
     await tester.pumpAndSettle();
-
-    expect(find.text('Overview'), findsOneWidget);
-    expect(find.text('Spools / Bottles'), findsOneWidget);
-    expect(find.text('Printers'), findsOneWidget);
-    // "Locations" also exists as a top-level module, so expect ≥1.
-    expect(find.text('Locations'), findsWidgets);
-    expect(find.text('Materials'), findsOneWidget);
-    expect(find.text('Manufacturers'), findsOneWidget);
-    expect(find.text('Settings'), findsWidgets);
-
-    // Tapping a child invokes onNavigate with the child route.
-    await tester.tap(find.text('Printers').last);
-    await tester.pumpAndSettle();
-    expect(navigated, '/3d-printing/printers');
-  });
-
-  testWidgets('auto-expands parent when selectedRoute is a child', (tester) async {
-    await useTallSurface(tester);
-    final container = ProviderContainer();
-    addTearDown(container.dispose);
-    final controller = _DrawerTestController(
-      read: container.read,
-      tokenStore: _FakeTokenStore(),
-    );
-
-    await tester.pumpWidget(buildHarness(
-      controller,
-      selectedRoute: '/expenses/statistics',
-    ));
-    await tester.pumpAndSettle();
-
-    // Expenses children visible without manual expansion.
-    expect(find.text('Overview'), findsOneWidget);
-    expect(find.text('Transactions'), findsOneWidget);
-    expect(find.text('Accounts'), findsOneWidget);
-    expect(find.text('Categories'), findsOneWidget);
-    expect(find.text('Statistics'), findsWidgets);
-    expect(find.text('Map'), findsOneWidget);
+    expect(navigated, '/pantry');
   });
 
   testWidgets('footer renders settings before sign out and sign out logs out', (

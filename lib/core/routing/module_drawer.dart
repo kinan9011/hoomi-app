@@ -6,7 +6,39 @@ import '../../features/payments/models/subscription_models.dart';
 import '../../features/payments/ui/widgets/subscription_guard.dart';
 import '../../l10n/app_localizations.dart';
 import '../theme/hoomi_spacing.dart';
-import 'navigation_destinations.dart';
+import 'generated/manifest.dart';
+
+const String _signOutRouteId = 'signOut';
+const String _signOutPath = 'sign-out';
+
+final RouteSpec _signOutDestination = RouteSpec(
+  id: _signOutRouteId,
+  path: _signOutPath,
+  module: 'footer',
+  screenFactory: (_, _) => const SizedBox.shrink(),
+  fullscreen: false,
+  showInDrawer: false,
+  primary: false,
+  premium: false,
+);
+
+/// Drawer entries — sourced from the manifest, filtering on [showInDrawer].
+List<RouteSpec> drawerEntries() =>
+    routeManifest.where((r) => r.showInDrawer).toList(growable: false);
+
+/// Footer entries — settings (real route) plus a synthetic sign-out action.
+/// Sign-out is not a route, so it lives outside the manifest.
+List<RouteSpec> footerEntries() {
+  final settings = routeManifest.where((r) => r.id == 'settings').firstOrNull;
+  return [
+    if (settings != null) settings,
+    _signOutDestination,
+  ];
+}
+
+extension<T> on Iterable<T> {
+  T? get firstOrNull => isEmpty ? null : first;
+}
 
 class ModuleDrawer extends ConsumerWidget {
   const ModuleDrawer({super.key, this.selectedRoute, this.onNavigate});
@@ -16,7 +48,8 @@ class ModuleDrawer extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final isSuperuser = ref.watch(authControllerProvider).user?.isSuperuser ?? false;
+    final isSuperuser =
+        ref.watch(authControllerProvider).user?.isSuperuser ?? false;
 
     return Drawer(
       child: SafeArea(
@@ -34,7 +67,7 @@ class ModuleDrawer extends ConsumerWidget {
   }
 }
 
-class ModuleNavigationTree extends StatefulWidget {
+class ModuleNavigationTree extends StatelessWidget {
   const ModuleNavigationTree({
     super.key,
     this.selectedRoute,
@@ -51,43 +84,6 @@ class ModuleNavigationTree extends StatefulWidget {
   final bool isSuperuser;
 
   @override
-  State<ModuleNavigationTree> createState() => _ModuleNavigationTreeState();
-}
-
-class _ModuleNavigationTreeState extends State<ModuleNavigationTree> {
-  final Set<String> _expandedIds = <String>{};
-
-  @override
-  void initState() {
-    super.initState();
-    _autoExpandFromSelection();
-  }
-
-  @override
-  void didUpdateWidget(covariant ModuleNavigationTree oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.selectedRoute != widget.selectedRoute) {
-      _autoExpandFromSelection();
-    }
-  }
-
-  void _autoExpandFromSelection() {
-    final selected = widget.selectedRoute;
-    if (selected == null) return;
-    for (final destination in moduleDestinations) {
-      if (destination.children.isEmpty) continue;
-      if (selected == destination.route ||
-          selected.startsWith('${destination.route}/')) {
-        _expandedIds.add(destination.id);
-      }
-    }
-  }
-
-  void _handleTap(String route) {
-    widget.onNavigate?.call(route);
-  }
-
-  @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     if (l10n == null) return const SizedBox.shrink();
@@ -95,152 +91,35 @@ class _ModuleNavigationTreeState extends State<ModuleNavigationTree> {
     return ListView(
       padding: const EdgeInsets.all(HoomiSpacing.md),
       children: [
-        if (widget.showHeader) _DrawerHeader(title: l10n.appTitle),
-        ...moduleDestinations.map(
-          (destination) => _ModuleEntry(
-            destination: destination,
-            selectedRoute: widget.selectedRoute,
-            expandedIds: _expandedIds,
-            onTap: _handleTap,
-            onExpansionChanged: (expanded) {
-              setState(() {
-                if (expanded) {
-                  _expandedIds.add(destination.id);
-                } else {
-                  _expandedIds.remove(destination.id);
-                }
-              });
-            },
+        if (showHeader) _DrawerHeader(title: l10n.appTitle),
+        ...drawerEntries().map(
+          (spec) => _DestinationTile(
+            spec: spec,
+            selected: spec.path == selectedRoute,
+            onTap: () => onNavigate?.call(spec.path),
           ),
         ),
-        if (widget.isSuperuser) ...[
+        if (isSuperuser) ...[
           const SizedBox(height: HoomiSpacing.md),
           const Divider(),
           _AdminSection(
-            selectedRoute: widget.selectedRoute,
-            onTap: () => _handleTap('/admin/users'),
+            selectedRoute: selectedRoute,
+            onTap: () => onNavigate?.call('/admin/users'),
           ),
         ],
         const SizedBox(height: HoomiSpacing.lg),
         const Divider(),
-        ...footerDestinations.map(
-          (destination) => _DestinationTile(
-            destination: destination,
-            label: destination.labelBuilder(l10n),
-            selected: destination.route == widget.selectedRoute,
-            onTap: () {
-              if (destination.route == signOutRoute) {
-                widget.onSignOut?.call();
-              } else {
-                _handleTap(destination.route);
-              }
-            },
+        ...footerEntries().map(
+          (spec) => _FooterTile(
+            spec: spec,
+            selected: spec.path == selectedRoute,
+            onTap: spec.id == _signOutRouteId
+                ? () => onSignOut?.call()
+                : () => onNavigate?.call(spec.path),
           ),
         ),
         const SizedBox(height: HoomiSpacing.xl),
       ],
-    );
-  }
-}
-
-class _ModuleEntry extends StatelessWidget {
-  const _ModuleEntry({
-    required this.destination,
-    required this.selectedRoute,
-    required this.expandedIds,
-    required this.onTap,
-    required this.onExpansionChanged,
-  });
-
-  final HoomiNavigationDestination destination;
-  final String? selectedRoute;
-  final Set<String> expandedIds;
-  final ValueChanged<String> onTap;
-  final ValueChanged<bool> onExpansionChanged;
-
-  bool get _hasChildren => destination.children.isNotEmpty;
-
-  bool _isParentSelected() {
-    final selected = selectedRoute;
-    if (selected == null) return false;
-    if (selected == destination.route) return true;
-    return selected.startsWith('${destination.route}/');
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    if (!_hasChildren) {
-      return _DestinationTile(
-        destination: destination,
-        label: destination.labelBuilder(l10n),
-        selected: destination.route == selectedRoute,
-        onTap: () => onTap(destination.route),
-      );
-    }
-    return _ExpandableModuleTile(
-      destination: destination,
-      selectedRoute: selectedRoute,
-      isParentSelected: _isParentSelected(),
-      initiallyExpanded: expandedIds.contains(destination.id),
-      onTap: onTap,
-      onExpansionChanged: onExpansionChanged,
-    );
-  }
-}
-
-class _ExpandableModuleTile extends StatelessWidget {
-  const _ExpandableModuleTile({
-    required this.destination,
-    required this.selectedRoute,
-    required this.isParentSelected,
-    required this.initiallyExpanded,
-    required this.onTap,
-    required this.onExpansionChanged,
-  });
-
-  final HoomiNavigationDestination destination;
-  final String? selectedRoute;
-  final bool isParentSelected;
-  final bool initiallyExpanded;
-  final ValueChanged<String> onTap;
-  final ValueChanged<bool> onExpansionChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    return Theme(
-      data: theme.copyWith(dividerColor: Colors.transparent),
-      child: ExpansionTile(
-        key: ValueKey('module-${destination.id}'),
-        leading: Icon(destination.icon),
-        title: Text(
-          destination.labelBuilder(l10n),
-          style: TextStyle(
-            fontWeight: isParentSelected ? FontWeight.bold : FontWeight.normal,
-          ),
-        ),
-        initiallyExpanded: initiallyExpanded,
-        onExpansionChanged: onExpansionChanged,
-        tilePadding: const EdgeInsets.symmetric(
-          horizontal: HoomiSpacing.sm,
-        ),
-        childrenPadding: const EdgeInsets.only(left: HoomiSpacing.lg),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-        ),
-        children: [
-          ...destination.children.map(
-            (child) => _DestinationTile(
-              destination: child,
-              label: child.labelBuilder(l10n),
-              selected: child.route == selectedRoute,
-              onTap: () => onTap(child.route),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }
@@ -327,14 +206,12 @@ class _AdminSection extends StatelessWidget {
 
 class _DestinationTile extends StatelessWidget {
   const _DestinationTile({
-    required this.destination,
-    required this.label,
+    required this.spec,
     required this.selected,
     required this.onTap,
   });
 
-  final HoomiNavigationDestination destination;
-  final String label;
+  final RouteSpec spec;
   final bool selected;
   final VoidCallback onTap;
 
@@ -342,28 +219,27 @@ class _DestinationTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
+    final label = _drawerLabel(spec.id, l10n);
 
     final tile = ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
       ),
-      leading: destination.children.isEmpty
-          ? Icon(destination.icon)
-          : null,
+      leading: Icon(_drawerIcon(spec.id)),
       title: Text(
         label,
         style: TextStyle(
           fontWeight: selected ? FontWeight.bold : FontWeight.normal,
         ),
       ),
-      trailing: destination.requiresPremium
+      trailing: spec.premium
           ? Icon(
-        Icons.lock_outline,
-        size: 18,
-        color: theme.colorScheme.onSurfaceVariant.withOpacity(0.5),
-        semanticLabel: 'Requires Premium Subscription',
-      )
+              Icons.lock_outline,
+              size: 18,
+              color: theme.colorScheme.onSurfaceVariant.withOpacity(0.5),
+              semanticLabel: 'Requires Premium Subscription',
+            )
           : null,
       selected: selected,
       selectedColor: theme.colorScheme.primary,
@@ -371,14 +247,101 @@ class _DestinationTile extends StatelessWidget {
       onTap: onTap,
     );
 
-    if (!destination.requiresPremium) {
-      return tile;
-    }
+    if (!spec.premium) return tile;
 
     return SubscriptionGuard(
       requiredTier: SubscriptionTier.premium,
       featureName: l10n.payFeatureModules,
       child: tile,
     );
+  }
+}
+
+class _FooterTile extends StatelessWidget {
+  const _FooterTile({
+    required this.spec,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final RouteSpec spec;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final label = spec.id == _signOutRouteId
+        ? l10n.signOut
+        : l10n.settings;
+    final theme = Theme.of(context);
+
+    return ListTile(
+      contentPadding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+      ),
+      leading: Icon(_drawerIcon(spec.id)),
+      title: Text(
+        label,
+        style: TextStyle(
+          fontWeight: selected ? FontWeight.bold : FontWeight.normal,
+        ),
+      ),
+      selected: selected,
+      selectedColor: theme.colorScheme.primary,
+      selectedTileColor: theme.colorScheme.primaryContainer.withOpacity(0.4),
+      onTap: onTap,
+    );
+  }
+}
+
+IconData _drawerIcon(String id) {
+  switch (id) {
+    case 'pantryRoot':
+      return Icons.kitchen_outlined;
+    case 'shoppingRoot':
+      return Icons.shopping_cart_outlined;
+    case 'shoppingStores':
+      return Icons.store_outlined;
+    case 'recipesRoot':
+      return Icons.menu_book_outlined;
+    case 'printingRoot':
+      return Icons.precision_manufacturing_outlined;
+    case 'printingPrinters':
+      return Icons.print_outlined;
+    case 'utilitiesRoot':
+      return Icons.electrical_services_outlined;
+    case 'subscriptionTrackerRoot':
+      return Icons.receipt_long_outlined;
+    case 'settings':
+      return Icons.settings_outlined;
+    case _signOutRouteId:
+      return Icons.logout_outlined;
+    default:
+      return Icons.circle_outlined;
+  }
+}
+
+String _drawerLabel(String id, AppLocalizations l10n) {
+  switch (id) {
+    case 'pantryRoot':
+      return l10n.pantryModule;
+    case 'shoppingRoot':
+      return l10n.shoppingModule;
+    case 'shoppingStores':
+      return l10n.shoppingStoresTitle;
+    case 'recipesRoot':
+      return l10n.recipesModule;
+    case 'printingRoot':
+      return l10n.threeDPrintingModule;
+    case 'printingPrinters':
+      return l10n.drawerSubPrinters;
+    case 'utilitiesRoot':
+      return l10n.utilities;
+    case 'subscriptionTrackerRoot':
+      return l10n.subscriptionsModule;
+    default:
+      return id;
   }
 }

@@ -18,8 +18,8 @@ import '../theme/hoomi_colors.dart';
 import '../theme/hoomi_spacing.dart';
 import 'app_router.dart';
 import '../websocket/websocket_service.dart';
+import 'bottom_nav_destinations.dart';
 import 'module_drawer.dart';
-import 'navigation_destinations.dart';
 
 class AdaptiveShell extends ConsumerStatefulWidget {
   const AdaptiveShell({super.key, required this.navigationShell});
@@ -75,7 +75,7 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
         (defaultTargetPlatform == TargetPlatform.macOS ||
             defaultTargetPlatform == TargetPlatform.linux ||
             defaultTargetPlatform == TargetPlatform.windows);
-    final isOnPrimaryDestination = primaryDestinations.any(
+    final isOnPrimaryDestination = bottomNavDestinations.any(
       (d) => d.route == currentRoute,
     );
     final hasOwnHeader = isFullscreen(currentRoute);
@@ -250,11 +250,11 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
   List<NavigationRailDestination> _primaryRailDestinations(
       AppLocalizations l10n,
       ) {
-    return primaryDestinations
+    return bottomNavDestinations
         .map(
           (destination) => NavigationRailDestination(
         icon: Icon(destination.icon),
-        label: Text(destination.labelBuilder(l10n)),
+        label: Text(destination.label(l10n)),
       ),
     )
         .toList(growable: false);
@@ -307,8 +307,8 @@ class _DesktopSidebar extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: HoomiSpacing.md),
-          ...List.generate(primaryDestinations.length, (index) {
-            final destination = primaryDestinations[index];
+          ...List.generate(bottomNavDestinations.length, (index) {
+            final destination = bottomNavDestinations[index];
             return ListTile(
               contentPadding: const EdgeInsets.symmetric(
                 horizontal: HoomiSpacing.sm,
@@ -317,7 +317,7 @@ class _DesktopSidebar extends ConsumerWidget {
                 borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
               ),
               leading: Icon(destination.icon),
-              title: Text(destination.labelBuilder(l10n)),
+              title: Text(destination.label(l10n)),
               selected: selectedIndex == index,
               onTap: () => onPrimarySelected(index),
             );
@@ -484,12 +484,12 @@ class _NotchedBottomBar extends StatelessWidget {
     final bottomPadding = MediaQuery.paddingOf(context).bottom;
     final colorScheme = Theme.of(context).colorScheme;
 
-    // Dynamically split tabs to prevent RangeErrors if primaryDestinations changes
-    final half = primaryDestinations.length ~/ 2;
+    // Dynamically split tabs to prevent RangeErrors if bottomNavDestinations changes
+    final half = bottomNavDestinations.length ~/ 2;
     final leftTabs = <Widget>[];
     final rightTabs = <Widget>[];
 
-    for (int i = 0; i < primaryDestinations.length; i++) {
+    for (int i = 0; i < bottomNavDestinations.length; i++) {
       final tabWidget = _buildTab(context, i, colorScheme);
       if (i < half) {
         leftTabs.add(tabWidget);
@@ -572,14 +572,14 @@ class _NotchedBottomBar extends StatelessWidget {
   }
 
   Widget _buildTab(BuildContext context, int index, ColorScheme colorScheme) {
-    final dest = primaryDestinations[index];
+    final dest = bottomNavDestinations[index];
     final isSelected = selectedIndex == index;
     final color = isSelected ? hoomiColors.accent : colorScheme.onSurfaceVariant;
 
     return Expanded(
       child: Semantics(
         selected: isSelected,
-        label: dest.labelBuilder(l10n),
+        label: dest.label(l10n),
         child: InkWell(
           onTap: () => onBranchSelected(index),
           // Keeps ink splash strictly inside the bounds of the tab
@@ -598,7 +598,7 @@ class _NotchedBottomBar extends StatelessWidget {
                 duration: const Duration(milliseconds: 200),
                 style: Theme.of(context).textTheme.labelSmall!.copyWith(color: color),
                 child: Text(
-                  dest.labelBuilder(l10n),
+                  dest.label(l10n),
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
