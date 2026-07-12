@@ -25,21 +25,20 @@ class ModulesController {
 
   final UserPreferences Function() _read;
   final Future<void> Function(UserPreferences) _patch;
-  Set<String>? _pending;
+  Set<String>? _enabledModules;
   Timer? _debounce;
 
   void toggle(String moduleId) {
-    final pending = _pending ??= _read().enabledModules.toSet();
-    pending.contains(moduleId)
-        ? pending.remove(moduleId)
-        : pending.add(moduleId);
+    final enabledModules = _enabledModules ??= _read().enabledModules.toSet();
+    enabledModules.contains(moduleId)
+        ? enabledModules.remove(moduleId)
+        : enabledModules.add(moduleId);
     _debounce?.cancel();
     _debounce = Timer(const Duration(milliseconds: 400), _flush);
   }
 
   Future<void> _flush() async {
-    final enabledModules = _pending?.toList() ?? const <String>[];
-    _pending = null;
+    final enabledModules = _enabledModules?.toList() ?? const <String>[];
     await _patch(_read().copyWith(enabledModules: enabledModules));
   }
 
