@@ -1,0 +1,182 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/routing/auth_redirect.dart';
+import 'package:hoomi_app/core/routing/generated/manifest.dart';
+
+void main() {
+  group('isManifestModuleAllowed', () {
+    test('core app sections are always allowed', () {
+      const enabled = <String>{};
+      for (final m in const [
+        'dashboard',
+        'items',
+        'locations',
+        'tags',
+        'settings',
+        'more',
+        'profile',
+        'appearance',
+        'billing',
+        'notifications',
+        'apiKeys',
+        'admin',
+        'standalone',
+        'footer',
+      ]) {
+        expect(isManifestModuleAllowed(m, enabled), isTrue,
+            reason: '$m should always be allowed');
+      }
+    });
+
+    test('threeDPrinting module string maps to printing id', () {
+      expect(isManifestModuleAllowed('threeDPrinting', const {}), isFalse);
+      expect(isManifestModuleAllowed('threeDPrinting', {'printing'}), isTrue);
+    });
+
+    test('pantry is allowed if any of food/supplies/shopping/recipes enabled', () {
+      expect(isManifestModuleAllowed('pantry', const {}), isFalse);
+      expect(isManifestModuleAllowed('pantry', {'food'}), isTrue);
+      expect(isManifestModuleAllowed('pantry', {'supplies'}), isTrue);
+      expect(isManifestModuleAllowed('pantry', {'shopping'}), isTrue);
+      expect(isManifestModuleAllowed('pantry', {'recipes'}), isTrue);
+    });
+
+    test('unknown module id must be in enabled set', () {
+      expect(isManifestModuleAllowed('expenses', const {}), isFalse);
+      expect(isManifestModuleAllowed('expenses', {'expenses'}), isTrue);
+    });
+  });
+
+  group('moduleRedirectForPath', () {
+    test(
+      'redirects /utilities to /dashboard when utilities module is disabled',
+      () {
+        final result = moduleRedirectForPath(
+          '/utilities',
+          const <String>{
+            'inventory',
+            'locations',
+            'tags',
+            'scanner',
+          },
+        );
+        expect(result, Routes.dashboard_);
+      },
+    );
+
+    test('allows /utilities when utilities module is enabled', () {
+      final result = moduleRedirectForPath(
+        '/utilities',
+        <String>{
+          'inventory',
+          'locations',
+          'tags',
+          'scanner',
+          'utilities',
+        },
+      );
+      expect(result, isNull);
+    });
+
+    test('redirects /subscription-tracker when subscriptionTracker disabled',
+        () {
+      final result = moduleRedirectForPath(
+        '/subscription-tracker',
+        const <String>{
+          'inventory',
+          'locations',
+          'tags',
+          'scanner',
+        },
+      );
+      expect(result, Routes.dashboard_);
+    });
+
+    test('always-allowed core paths are not gated', () {
+      for (final path in const [
+        '/dashboard',
+        '/items',
+        '/locations',
+        '/tags',
+        '/settings',
+        '/more',
+      ]) {
+        final result = moduleRedirectForPath(
+          path,
+          const <String>{
+            'inventory',
+            'locations',
+            'tags',
+            'scanner',
+          },
+        );
+        expect(result, isNull, reason: '$path should be allowed');
+      }
+    });
+
+    test('/3d-printing routes map manifest "threeDPrinting" → "printing"', () {
+      final disabledResult = moduleRedirectForPath(
+        '/3d-printing',
+        const <String>{
+          'inventory',
+          'locations',
+          'tags',
+          'scanner',
+        },
+      );
+      expect(disabledResult, Routes.dashboard_);
+
+      final enabledResult = moduleRedirectForPath(
+        '/3d-printing',
+        <String>{
+          'inventory',
+          'locations',
+          'tags',
+          'scanner',
+          'printing',
+        },
+      );
+      expect(enabledResult, isNull);
+    });
+
+    test(
+      '/pantry routes pass when any of food/supplies/shopping/recipes enabled',
+      () {
+        final enabledResult = moduleRedirectForPath(
+          '/pantry',
+          <String>{
+            'inventory',
+            'locations',
+            'tags',
+            'scanner',
+            'food',
+          },
+        );
+        expect(enabledResult, isNull);
+
+        final disabledResult = moduleRedirectForPath(
+          '/pantry/food',
+          const <String>{
+            'inventory',
+            'locations',
+            'tags',
+            'scanner',
+          },
+        );
+        expect(disabledResult, Routes.dashboard_);
+      },
+    );
+
+    test('subroute /pantry/food resolves to pantry module', () {
+      final r = moduleRedirectForPath(
+        '/pantry/food/abc-123',
+        const <String>{
+          'inventory',
+          'locations',
+          'tags',
+          'scanner',
+        },
+      );
+      expect(r, Routes.dashboard_);
+    });
+  });
+}
