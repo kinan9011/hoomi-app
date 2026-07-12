@@ -3,15 +3,15 @@ gsd_state_version: 1.1
 milestone: v7.4
 milestone_name: App-Wide Compliance Cluster
 status: executing
-stopped_at: Phase 114 complete (autonomous run delivered auth compliance fixes)
-last_updated: "2026-07-12T06:35:00.000Z"
+stopped_at: Phase 115 complete (group/user/sharing/permissions compliance)
+last_updated: "2026-07-12T07:30:00.000Z"
 last_activity: 2026-07-12
 progress:
   app_compliance_phases_planned: 8
-  app_compliance_completed: 2
+  app_compliance_completed: 3
   total_plans: 9
   completed_plans: 9
-  percent_app_compliance: 25
+  percent_app_compliance: 37
 ---
 
 # Project State: Hoomi Flutter App
@@ -25,8 +25,8 @@ See: `.planning/PROJECT.md` (updated 2026-07-11)
 
 ## Current Position
 
-Phase: 114 ✅ COMPLETE (auth compliance shipped — auth_api_paths.dart, refresh path fix, public tiers, landing page, WebAuthn stubs, security UI)
-Status: Phases 113-114 complete. Phases 115-120 remaining.
+Phase: 115 ✅ COMPLETE (group/user/sharing/permissions compliance — path constants, GroupMember fix, sessions, security events, group storage, admin collection members)
+Status: Phases 113-115 complete. Phases 116-120 remaining.
 Last activity: 2026-07-12
 
 ## Current focus
@@ -40,8 +40,8 @@ v7.4 App-Wide Compliance Cluster (Phases 113..120)
 |---|---|---|
 | 113 | App-wide compliance audit baseline | ✅ Complete |
 | 114 | Auth + 2FA + OIDC compliance | ✅ Complete |
-| 115 | User + Group + Sharing + Permissions compliance | ⏳ Next |
-| 116 | Items + Tags + Templates + Attachments compliance | ⏸ Pending |
+| 115 | User + Group + Sharing + Permissions compliance | ✅ Complete |
+| 116 | Items + Tags + Templates + Attachments compliance | ⏳ Next |
 | 117 | Locations + Floor Plans + Maintenance compliance | ⏸ Pending |
 | 118 | Notifications + Notifiers + Webhook + Reporting + MCP + Actions compliance | ⏸ Pending |
 | 119 | Backups + Admin + Branding + API Keys + Subscriptions + Statistics compliance | ⏸ Pending |
@@ -49,4 +49,4 @@ v7.4 App-Wide Compliance Cluster (Phases 113..120)
 
 ## Next Action
 
-Continue autonomous execution: phases 115-120.
+Continue autonomous execution: phase 116 — Items + Tags + Templates + Attachments compliance.
