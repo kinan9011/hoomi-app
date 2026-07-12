@@ -29,7 +29,7 @@ Future<void> main() async {
       // Background task scheduler — mobile only (WorkManager unsupported on desktop/web).
       // T-77-05-02: ExistingPeriodicWorkPolicy.keep prevents duplicate tasks
       // on every app restart.
-      if (Platform.isAndroid || Platform.isIOS) {
+      if (!kIsWeb && (Platform.isAndroid || Platform.isIOS)) {
         await Workmanager().initialize(callbackDispatcher);
         await Workmanager().registerPeriodicTask(
           kBackgroundNotifyTask,
