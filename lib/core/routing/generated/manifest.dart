@@ -179,6 +179,8 @@ class Routes {
   static const String subscriptionsAllLegacy_ = '/subscriptions/all';
   static const subscriptionsExpensesLegacy = RouteRef('/subscriptions/expenses', []);
   static const String subscriptionsExpensesLegacy_ = '/subscriptions/expenses';
+  static const settingsModules = RouteRef('modules', []);
+  static const String settingsModules_ = '/settings/modules';
   static const settingsChangePassword = RouteRef('change-password', []);
   static const String settingsChangePassword_ = '/settings/change-password';
   static const settingsEditProfile = RouteRef('edit-profile', []);
@@ -451,6 +453,7 @@ final routeManifest = <RouteSpec>[
           (c, s) { throw UnimplementedError('Route subscriptionsAllLegacy'); }, fullscreen: false, showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'subscriptionTrackerRoot', params: [], redirectTo: '/subscription-tracker/all'),
   RouteSpec(id: 'subscriptionsExpensesLegacy', path: '/subscriptions/expenses', module: 'subscriptionTracker', screenFactory: // ignore: dead_code
           (c, s) { throw UnimplementedError('Route subscriptionsExpensesLegacy'); }, fullscreen: false, showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'subscriptionTrackerRoot', params: [], redirectTo: '/subscription-tracker/expenses'),
+  RouteSpec(id: 'settingsModules', path: 'modules', module: 'settings', screenFactory: (c, s) => screenFactories['settingsModules']!(c, s), fullscreen: false, showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'settings', params: [], redirectTo: null),
   RouteSpec(id: 'settingsChangePassword', path: 'change-password', module: 'settings', screenFactory: (c, s) => screenFactories['settingsChangePassword']!(c, s), fullscreen: false, showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'settings', params: [], redirectTo: null),
   RouteSpec(id: 'settingsEditProfile', path: 'edit-profile', module: 'settings', screenFactory: (c, s) => screenFactories['settingsEditProfile']!(c, s), fullscreen: false, showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'settings', params: [], redirectTo: null),
   RouteSpec(id: 'settingsAbout', path: 'about', module: 'settings', screenFactory: (c, s) => screenFactories['settingsAbout']!(c, s), fullscreen: false, showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'settings', params: [], redirectTo: null),

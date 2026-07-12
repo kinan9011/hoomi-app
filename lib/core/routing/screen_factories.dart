@@ -83,6 +83,7 @@ import '../../features/settings/ui/collection_screen.dart';
 import '../../features/settings/ui/imports_screen.dart';
 import '../../features/settings/ui/invites_screen.dart';
 import '../../features/settings/ui/members_screen.dart';
+import '../../features/settings/ui/modules_screen.dart';
 import '../../features/settings/ui/notification_log_screen.dart';
 import '../../features/settings/ui/notifiers_screen.dart';
 import '../../features/settings/ui/roles_screen.dart';
@@ -286,6 +287,7 @@ final Map<String, ScreenFactory> screenFactories = {
 
   // Settings sub-routes (Task 9) — all hand-typed before, now from manifest.
   'settingsChangePassword': (c, s) => const ChangePasswordScreen(),
+  'settingsModules': (c, s) => const ModulesScreen(),
   'settingsEditProfile': (c, s) => const EditProfileScreen(),
   'settingsAbout': (c, s) => const AboutScreen(),
   'settingsCollection': (c, s) => const CollectionScreen(),

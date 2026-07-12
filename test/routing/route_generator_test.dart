@@ -5,6 +5,7 @@ import 'package:hoomi_app/core/routing/screen_factories.dart';
 import 'package:hoomi_app/core/routing/shell_factory.dart';
 import 'package:hoomi_app/features/food/ui/food_dashboard_screen.dart';
 import 'package:hoomi_app/features/food/ui/food_item_detail_screen.dart';
+import 'package:hoomi_app/features/settings/ui/modules_screen.dart';
 import 'package:mocktail/mocktail.dart';
 
 import 'helpers.dart';
@@ -48,6 +49,20 @@ void main() {
     final widget = factory!(ctx, state);
     expect(widget, isA<FoodItemDetailScreen>());
     expect((widget as FoodItemDetailScreen).itemId, 'abc-123');
+  });
+
+  testWidgets('settings modules route is generated and registered',
+      (tester) async {
+    expect(Routes.settingsModules_, '/settings/modules');
+    final route = routeManifest.singleWhere((r) => r.id == 'settingsModules');
+    expect(route.showBackButton, isTrue);
+    expect(route.showDrawer, isFalse);
+
+    final ctx = await _pumpContext(tester);
+    expect(
+      screenFactories['settingsModules']!(ctx, MockGoRouterState()),
+      isA<ModulesScreen>(),
+    );
   });
 
   test('buildShell produces one branch per primary route, in manifest order',

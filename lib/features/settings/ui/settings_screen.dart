@@ -198,9 +198,18 @@ class SettingsScreen extends ConsumerWidget {
 
           // ── Appearance ───────────────────────────────────────────────
           sectionHeader(l10n.settingsSectionAppearance),
-          sectionCard(const [
-            ThemeSelectorTile(),
-            LanguageSelectorTile(),
+          sectionCard([
+            const ThemeSelectorTile(),
+            const LanguageSelectorTile(),
+            ListTile(
+              leading: iconContainer(Icons.dashboard_customize_outlined),
+              title: Text(
+                l10n.settingsMenuModules,
+                style: theme.textTheme.bodyMedium,
+              ),
+              trailing: chevron(),
+              onTap: () => context.push(Routes.settingsModules_),
+            ),
           ]),
 
           const SizedBox(height: HoomiSpacing.md),

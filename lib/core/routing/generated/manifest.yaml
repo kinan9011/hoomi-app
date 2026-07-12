@@ -750,6 +750,14 @@ routes:
   redirect_to: /subscription-tracker/expenses
   show_drawer: false
   show_back_button: true
+- id: settingsModules
+  path: modules
+  parent: settings
+  module: settings
+  screen: ModulesScreen
+  show_in_drawer: false
+  show_drawer: false
+  show_back_button: true
 - id: settingsChangePassword
   path: change-password
   parent: settings
