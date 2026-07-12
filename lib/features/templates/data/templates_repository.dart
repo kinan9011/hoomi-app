@@ -70,6 +70,7 @@ class TemplatesRepository {
     await _guard(() => _dio.delete<void>('/api/v1/templates/$id', cancelToken: cancelToken));
   }
 
+  // ⚠ INVENTED: POST /api/v1/templates/{id}/duplicate is not in the swagger spec.
   Future<void> duplicateTemplate(String id, {CancelToken? cancelToken}) async {
     await _guard(
       () => _dio.post<void>('/api/v1/templates/$id/duplicate', cancelToken: cancelToken)
