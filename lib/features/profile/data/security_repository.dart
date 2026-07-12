@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/api/api_error_mapper.dart';
 import '../../../core/api/auth_api_paths.dart';
 import '../../../core/api/dio_provider.dart';
+import '../../../core/api/group_api_paths.dart';
 import '../../../core/logging/logs.dart';
 import '../models/security_models.dart';
 
@@ -111,7 +112,7 @@ class SecurityRepository {
   /// [CRITICAL: backend returns Results wrapper = {"items": [...]} — must decode items]
   Future<List<AuthLink>> fetchAuthLinks({CancelToken? cancelToken}) async {
     final r = await _guard(
-      () => _dio.get<Map<String, dynamic>>('/api/v1/users/self/auth-links', cancelToken: cancelToken),
+      () => _dio.get<Map<String, dynamic>>(GroupApiPaths.userAuthLinks, cancelToken: cancelToken),
     );
     final items = r.data?['items'] as List? ?? [];
     return items
@@ -122,7 +123,7 @@ class SecurityRepository {
   /// DELETE /api/v1/users/self/auth-links/{id} → 204 No Content
   Future<void> deleteAuthLink(String id, {CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.delete<void>('/api/v1/users/self/auth-links/$id', cancelToken: cancelToken),
+      () => _dio.delete<void>('${GroupApiPaths.userAuthLinkDelete}$id', cancelToken: cancelToken),
     );
   }
 
@@ -132,7 +133,7 @@ class SecurityRepository {
   Future<String?> initiateAuthLink(String slug, {CancelToken? cancelToken}) async {
     final r = await _guard(
       () => _dio.post<void>(
-        '/api/v1/users/self/auth-links/$slug',
+        '${GroupApiPaths.userAuthLinks}/$slug',
         options: Options(
           followRedirects: false,
           validateStatus: (s) => s != null && s < 400,
@@ -141,6 +142,37 @@ class SecurityRepository {
       ),
     );
     return r.headers.value('location');
+  }
+
+  /// GET /api/v1/users/self/sessions → List<UserSession>
+  Future<List<UserSession>> fetchSessions({CancelToken? cancelToken}) async {
+    final r = await _guard(
+      () => _dio.get<dynamic>(GroupApiPaths.userSessions, cancelToken: cancelToken),
+    );
+    final items = r.data?['items'] as List?
+        ?? (r.data is List ? r.data as List : <dynamic>[]);
+    return items
+        .map((e) => UserSession.fromJson(e as Map<String, dynamic>))
+        .toList();
+  }
+
+  /// DELETE /api/v1/users/self/sessions/{id} → 204 No Content
+  Future<void> revokeSession(String id, {CancelToken? cancelToken}) async {
+    await _guard(
+      () => _dio.delete<void>('${GroupApiPaths.userSessionDelete}$id', cancelToken: cancelToken),
+    );
+  }
+
+  /// GET /api/v1/users/self/security-events → List<SecurityEvent>
+  Future<List<SecurityEvent>> fetchSecurityEvents({CancelToken? cancelToken}) async {
+    final r = await _guard(
+      () => _dio.get<dynamic>(GroupApiPaths.userSecurityEvents, cancelToken: cancelToken),
+    );
+    final items = r.data?['items'] as List?
+        ?? (r.data is List ? r.data as List : <dynamic>[]);
+    return items
+        .map((e) => SecurityEvent.fromJson(e as Map<String, dynamic>))
+        .toList();
   }
 
   /// DELETE /api/v1/users/self → 204 No Content

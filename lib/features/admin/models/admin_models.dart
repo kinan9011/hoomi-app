@@ -323,3 +323,28 @@ class AppModule with _$AppModule {
   factory AppModule.fromJson(Map<String, dynamic> json) =>
       _$AppModuleFromJson(json);
 }
+
+/// Detailed member info for admin collection member management.
+/// Returned by GET /api/v1/admin/collections/{id}/members.
+/// Different from GroupMember (UserSummary shape) — this includes admin-level fields.
+@freezed
+class MemberDetail with _$MemberDetail {
+  const factory MemberDetail({
+    required String id,
+    required String userId,
+    required String userName,
+    required String userEmail,
+    required String groupId,
+    required String groupName,
+    required String roleId,
+    required String roleName,
+    required DateTime joinedAt,
+    @Default(false) bool has2fa,
+    @Default(false) bool isSuperuser,
+    @Default(false) bool isBlocked,
+  }) = _MemberDetail;
+
+  factory MemberDetail.fromJson(Map<String, dynamic> json) =>
+      _$MemberDetailFromJson(json);
+}
+

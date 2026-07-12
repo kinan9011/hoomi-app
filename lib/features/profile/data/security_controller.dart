@@ -25,6 +25,8 @@ class SecurityState {
     this.recoveryCodes,
     this.isDeleting = false,
     this.sectionError,
+    this.sessions = const AsyncLoading(),
+    this.securityEvents = const AsyncLoading(),
   });
 
   const SecurityState.initial()
@@ -34,7 +36,9 @@ class SecurityState {
       pendingSetup = null,
       recoveryCodes = null,
       isDeleting = false,
-      sectionError = null;
+      sectionError = null,
+      sessions = const AsyncLoading(),
+      securityEvents = const AsyncLoading();
 
   final AsyncValue<TwoFactorStatus> status;
   final AsyncValue<List<AuthLink>> authLinks;
@@ -43,6 +47,8 @@ class SecurityState {
   final List<String>? recoveryCodes;
   final bool isDeleting;
   final String? sectionError;
+  final AsyncValue<List<UserSession>> sessions;
+  final AsyncValue<List<SecurityEvent>> securityEvents;
 
   SecurityState copyWith({
     AsyncValue<TwoFactorStatus>? status,
@@ -55,6 +61,8 @@ class SecurityState {
     bool? isDeleting,
     String? sectionError,
     bool clearSectionError = false,
+    AsyncValue<List<UserSession>>? sessions,
+    AsyncValue<List<SecurityEvent>>? securityEvents,
   }) {
     return SecurityState(
       status: status ?? this.status,
@@ -67,6 +75,8 @@ class SecurityState {
       isDeleting: isDeleting ?? this.isDeleting,
       sectionError:
           clearSectionError ? null : (sectionError ?? this.sectionError),
+      sessions: sessions ?? this.sessions,
+      securityEvents: securityEvents ?? this.securityEvents,
     );
   }
 }
@@ -139,6 +149,51 @@ class SecurityController extends StateNotifier<SecurityState> {
     } catch (error, stack) {
       printError(error, stack, '[SecurityController] _loadAuthLinks failed');
       state = state.copyWith(authLinks: AsyncError(error, stack));
+    }
+  }
+
+  Future<void> loadSessions() async {
+    state = state.copyWith(sessions: const AsyncLoading());
+    try {
+      final data = await _repository.fetchSessions(cancelToken: _cancelToken);
+      state = state.copyWith(sessions: AsyncData(data));
+    } on DioException catch (error, stack) {
+      if (error.type == DioExceptionType.cancel) return;
+      printError(error, stack, '[SecurityController] loadSessions failed');
+      state = state.copyWith(sessions: AsyncError(error, stack));
+    } catch (error, stack) {
+      printError(error, stack, '[SecurityController] loadSessions failed');
+      state = state.copyWith(sessions: AsyncError(error, stack));
+    }
+  }
+
+  Future<void> revokeSession(String sessionId) async {
+    state = state.copyWith(clearSectionError: true);
+    try {
+      await _repository.revokeSession(sessionId, cancelToken: _cancelToken);
+      await loadSessions();
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) return;
+      printError(error, null, '[SecurityController] revokeSession failed');
+      state = state.copyWith(sectionError: error.toString());
+    } catch (error) {
+      printError(error, null, '[SecurityController] revokeSession failed');
+      state = state.copyWith(sectionError: error.toString());
+    }
+  }
+
+  Future<void> loadSecurityEvents() async {
+    state = state.copyWith(securityEvents: const AsyncLoading());
+    try {
+      final data = await _repository.fetchSecurityEvents(cancelToken: _cancelToken);
+      state = state.copyWith(securityEvents: AsyncData(data));
+    } on DioException catch (error, stack) {
+      if (error.type == DioExceptionType.cancel) return;
+      printError(error, stack, '[SecurityController] loadSecurityEvents failed');
+      state = state.copyWith(securityEvents: AsyncError(error, stack));
+    } catch (error, stack) {
+      printError(error, stack, '[SecurityController] loadSecurityEvents failed');
+      state = state.copyWith(securityEvents: AsyncError(error, stack));
     }
   }
 

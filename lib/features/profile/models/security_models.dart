@@ -95,3 +95,38 @@ class WebAuthnCredential with _$WebAuthnCredential {
   factory WebAuthnCredential.fromJson(Map<String, dynamic> json) =>
       _$WebAuthnCredentialFromJson(json);
 }
+
+/// An active user session — returned by GET /api/v1/users/self/sessions.
+/// Backend schema: repo.SessionOut
+@freezed
+class UserSession with _$UserSession {
+  const factory UserSession({
+    required String id,
+    required DateTime createdAt,
+    String? deviceLabel,
+    DateTime? expiresAt,
+    @Default('') String ipAddress,
+    @Default(false) bool isCurrent,
+    @Default('') String userAgent,
+  }) = _UserSession;
+
+  factory UserSession.fromJson(Map<String, dynamic> json) =>
+      _$UserSessionFromJson(json);
+}
+
+/// A security audit event — returned by GET /api/v1/users/self/security-events.
+/// Backend schema: repo.SecurityEventOut
+@freezed
+class SecurityEvent with _$SecurityEvent {
+  const factory SecurityEvent({
+    required String id,
+    required DateTime createdAt,
+    required String eventType,
+    @Default('') String ipAddress,
+    @Default({}) Map<String, dynamic> metadata,
+  }) = _SecurityEvent;
+
+  factory SecurityEvent.fromJson(Map<String, dynamic> json) =>
+      _$SecurityEventFromJson(json);
+}
+
