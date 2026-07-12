@@ -54,6 +54,12 @@ routes:
     screen: LocationsScreen
     primary: true
     show_in_drawer: false
+  - id: more
+    path: /more
+    module: more
+    screen: MoreMenuScreen
+    primary: true
+    show_in_drawer: false
   - id: locationsTags
     path: /locations/tags
     parent: locations
@@ -83,13 +89,6 @@ routes:
     parent: tags
     screen: TagDetailScreen
     params: { id: uuid }
-    show_in_drawer: false
-
-  - id: more
-    path: /more
-    module: more
-    screen: MoreMenuScreen
-    primary: true
     show_in_drawer: false
 
   - id: settings

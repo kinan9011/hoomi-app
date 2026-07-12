@@ -68,6 +68,12 @@ void main() {
       primaries.map((r) => r.id),
       containsAll(['dashboard', 'items', 'locations', 'more']),
     );
+    // Bottom-nav indices 0..3 must map to [dashboard, items, locations, more].
+    final primaryIds = primaries.map((r) => r.id).toList();
+    expect(
+      primaryIds.take(4).toList(),
+      ['dashboard', 'items', 'locations', 'more'],
+    );
   });
 }
 
