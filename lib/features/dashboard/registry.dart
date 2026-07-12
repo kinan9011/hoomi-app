@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../_shared/module_definitions.dart';
 import 'utilities/widget_consumption_trend.dart';
 import 'utilities/widget_cost_breakdown.dart';
 import 'utilities/widget_ingestion_health.dart';
@@ -27,12 +28,14 @@ class DashboardWidgetRegistration {
     required this.component,
     required this.order,
     required this.builder,
+    required this.module,
   });
 
   final String id;
   final String component;
   final int order;
   final Widget Function() builder;
+  final HoomiModule module;
 }
 
 const utilitiesDashboardModule = DashboardModuleRegistration(
@@ -49,23 +52,27 @@ final utilitiesDashboardWidgets = <DashboardWidgetRegistration>[
     component: 'Dashboard/Utilities/WidgetMeterSummary.vue',
     order: 0,
     builder: () => const WidgetMeterSummary(),
+    module: HoomiModule.utilities,
   ),
   DashboardWidgetRegistration(
     id: 'utilities.consumptionTrend',
     component: 'Dashboard/Utilities/WidgetConsumptionTrend.vue',
     order: 1,
     builder: () => const WidgetConsumptionTrend(),
+    module: HoomiModule.utilities,
   ),
   DashboardWidgetRegistration(
     id: 'utilities.costBreakdown',
     component: 'Dashboard/Utilities/WidgetCostBreakdown.vue',
     order: 2,
     builder: () => const WidgetCostBreakdown(),
+    module: HoomiModule.utilities,
   ),
   DashboardWidgetRegistration(
     id: 'utilities.ingestionHealth',
     component: 'Dashboard/Utilities/WidgetIngestionHealth.vue',
     order: 3,
     builder: () => const WidgetIngestionHealth(),
+    module: HoomiModule.utilities,
   ),
 ];
