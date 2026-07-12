@@ -1,19 +1,19 @@
 ---
 gsd_state_version: 1.0
-milestone: v7.5
-milestone_name: Stability & UX Audit
-current_phase: 128
+milestone: v7.5.1
+milestone_name: Onboarding & Module Personalization
+current_phase: 134
 status: in_milestone_lifecycle
-last_updated: "2026-07-12T18:43:15.026Z"
-last_activity: 2026-07-12
-last_activity_desc: Phase 128 Ship Gate complete; verification report at `.planning/v7.5/VERIFICATION.md`
+last_updated: "2026-07-13T00:00:00.000Z"
+last_activity: 2026-07-13
+last_activity_desc: Phase 134 Ship Gate complete; verification report at `.planning/v7.5.1/VERIFICATION.md`
 progress:
-  total_phases: 8
-  completed_phases: 8
-  total_plans: 8
-  completed_plans: 8
+  total_phases: 6
+  completed_phases: 6
+  total_plans: 6
+  completed_plans: 6
   percent: 100
-current_phase_name: Ship Gate (Phase 128 complete)
+current_phase_name: Ship Gate (Phase 134 complete)
 ---
 
 # Project State: Hoomi Flutter App
@@ -23,21 +23,21 @@ current_phase_name: Ship Gate (Phase 128 complete)
 See: `.planning/PROJECT.md` (updated 2026-07-11)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** v7.5 Stability & UX Audit — all 8 phases complete; running milestone audit → complete → cleanup
+**Current focus:** v7.5.1 Onboarding & Module Personalization — all 6 phases complete; running milestone audit → complete → cleanup
 
 ## Current Position
 
-Phase: 128 (complete)
+Phase: 134 (complete)
 Status: in_milestone_lifecycle
-Last activity: 2026-07-12 — Phase 128 Ship Gate complete; verification report at `.planning/v7.5/VERIFICATION.md`
+Last activity: 2026-07-13 — Phase 134 Ship Gate complete; verification report at `.planning/v7.5.1/VERIFICATION.md`
 
 ## Current focus
 
-v7.5 Stability & UX Audit (Phases 121..128) — 8 phases, 34 SCs:
+v7.5.1 Onboarding & Module Personalization (Phases 129..134) — 6 phases, 9 SCs:
 
-- 28 SCs fully met (82%)
-- 3 SCs partial (continuous-coverage work, accepted)
-- 3 SCs blocked on external (Sentry credentials, Gradle JVM env, pre-existing test arg)
+- 9 SCs fully met (100%)
+- 0 SCs blocked
+- Pre-existing test failures (14) and analyzer warnings unchanged from v7.5 baseline
 
 ## Milestone v7.5 — Summary
 
@@ -65,6 +65,33 @@ v7.5 Stability & UX Audit (Phases 121..128) — 8 phases, 34 SCs:
 | `flutter analyze` errors | 127 | 128 | +1 pre-existing |
 | New tests added | — | 23 | +23 |
 | Cold-start debug median | 3015ms | 3015ms | 0 (release BLOCKED) |
+
+## Milestone v7.5.1 Onboarding & Module Personalization — COMPLETE (2026-07-13)
+
+**Goal:** Ship a 5-step onboarding wizard that captures user preferences, then personalize the app surface by gating modules across the drawer, router, and dashboard.
+
+### Phase outcomes
+
+| Phase | Name | Status |
+|---|---|---|
+| 129 | Backend `user_preferences` schema + endpoints | ✅ Complete |
+| 130 | Flutter prefs layer + module taxonomy | ✅ Complete |
+| 131 | Module gating (drawer / router / settings / dashboard) | ✅ Complete |
+| 132 | Onboarding wizard (5 steps) | ✅ Complete |
+| 133 | Settings → Modules re-edit + 400ms debounce | ✅ Complete |
+| 134 | Ship gate | ✅ Complete |
+
+### Headline numbers
+
+| Metric | Before | After | Delta |
+|---|---|---|---|
+| Commits | 0 | 19 | +19 |
+| Files changed | 0 | 51 | +51 |
+| Net lines | — | +2626 | — |
+| `flutter analyze` errors | 127 | 127 | 0 (baseline held) |
+| New tests (Flutter + Backend) | — | 47 + 8 = 55 | +55 |
+| New i18n keys (en/ar/de) | — | 27 × 3 | +81 |
+| Backend endpoints | 0 | 2 (GET + PATCH prefs) | +2 |
 
 ## Milestone v7.4 App-Compliance Cluster — COMPLETE (2026-07-12, archived)
 

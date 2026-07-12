@@ -17,6 +17,7 @@
 - [x] **v7.3 Printing Module Compliance** — Phases 95-100 (shipped 2026-07-11)
 - [x] **v7.4 App-Wide Compliance Cluster** — Phases 113-120 (shipped 2026-07-12) — [archive](.planning/milestones/v7.4-ROADMAP.md)
 - [x] **v7.5 Stability & UX Audit** — Phases 121-128 (shipped 2026-07-12) — [archive](.planning/milestones/v7.5-ROADMAP.md)
+- [x] **v7.5.1 Onboarding & Module Personalization** — Phases 129-134 (shipped 2026-07-13) — [verification](.planning/v7.5.1/VERIFICATION.md)
 
 ## Phases
 
@@ -28,6 +29,12 @@
 - [x] **Phase 126: Accessibility** — Semantics, 44×44 touch targets, 200% text scale, WCAG AA contrast (completed 2026-07-12)
 - [x] **Phase 127: Test Coverage** — Repo unit + controller + widget smoke + flutter analyze + integration script (completed 2026-07-12)
 - [x] **Phase 128: Ship Gate** — E2E smoke, l10n sweep, verification report, archive (completed 2026-07-12)
+- [x] **Phase 129: Backend `user_preferences`** — GET/PATCH endpoints, migration (sqlite3 + postgres), partial-update upsert (completed 2026-07-12)
+- [x] **Phase 130: Flutter prefs layer + module taxonomy** — Module definitions, freezed model, repository, controller (completed 2026-07-12)
+- [x] **Phase 131: Module gating** — Drawer, router, settings tile, dashboard widgets filtered by enabled modules (completed 2026-07-12)
+- [x] **Phase 132: Onboarding wizard** — 5-step wizard (welcome → language → currency → modules → dashboard prompt) (completed 2026-07-13)
+- [x] **Phase 133: Settings re-edit** — `/settings/modules` screen with 400ms debounced `ModulesController` (completed 2026-07-13)
+- [x] **Phase 134: Ship Gate** — E2E smoke, analyzer + test capture, verification report (completed 2026-07-13)
 
 ## Progress
 
@@ -181,3 +188,111 @@
   4. All Phase 121-127 success criteria are confirmed green (or explicitly waived with reason) before milestone archive
 
 **Plans:** 1/0 plans complete
+
+### Phase 129: Backend `user_preferences`
+
+**Goal:** Persist per-user preferences (locale, currency, enabled modules, dashboard layout) on the backend with lazy default materialization and partial-update semantics.
+
+**Depends on:** v7.4 backend completion
+
+**Requirements:** PREFS-01, PREFS-02, PREFS-03
+
+**Success Criteria** (what must be TRUE):
+
+  1. SQLite + Postgres migrations create `user_preferences` table with TEXT/JSONB columns, FK to users, UUID PK
+  2. `GET /api/v1/users/self/preferences` returns sensible defaults when no row exists (no DB write on read)
+  3. `PATCH /api/v1/users/self/preferences` validates locale whitelist (`en/ar/de`) and currency registry; preserves untouched fields via `CASE WHEN ? IS NULL`
+  4. Repo round-trip test + HTTP test (5 HTTP, 3 repo, all passing)
+
+**Plans:** 1/1 plans complete
+
+### Phase 130: Flutter prefs layer + module taxonomy
+
+**Goal:** Flutter can read and write user preferences against the new backend endpoints and resolve which modules are enabled (core union persisted).
+
+**Depends on:** Phase 129
+
+**Requirements:** PREFS-04, PREFS-05
+
+**Success Criteria** (what must be TRUE):
+
+  1. `HoomiModule` enum exposes `id`, `isCore`, `labelKey`, and `icon` for every module
+  2. `UserPreferences` freezed model round-trips JSON correctly (snake_case wire ↔ camelCase Dart)
+  3. `PreferencesRepository` GET/PATCH through `Dio` HTTP client
+  4. `PreferencesController` is a `StateNotifier`; `load()` fires on first read
+  5. `enabledModulesProvider` resolves to `core ∪ persisted` (defensive against unknown ids)
+  6. 7 tests pass; 0 new analyzer errors
+
+**Plans:** 1/1 plans complete
+
+### Phase 131: Module gating
+
+**Goal:** Disabling a module removes it from the drawer, settings, dashboard widgets, and route targets; re-enabling restores all surfaces.
+
+**Depends on:** Phase 130
+
+**Requirements:** GATE-01, GATE-02, GATE-03, GATE-04
+
+**Success Criteria** (what must be TRUE):
+
+  1. `ModuleDrawer.drawerEntries({enabled})` filters out disabled-module entries
+  2. `auth_redirect.dart:_moduleRedirect` redirects deep links to disabled-module paths to `/dashboard`
+  3. `DashboardScreen` filters its widget loops and section headers by `enabledModulesProvider`
+  4. The 9 registry-backed widgets declare their module; the registry requires the field at compile time
+  5. 26 focused tests pass
+
+**Plans:** 1/1 plans complete
+
+### Phase 132: Onboarding wizard
+
+**Goal:** New users see a 5-step wizard (welcome → language → currency → modules → dashboard prompt) after install, ending with a `PATCH /preferences` + `firstRunProvider.complete()`.
+
+**Depends on:** Phase 130, Phase 131
+
+**Requirements:** ONB-01, ONB-02, ONB-03, ONB-04, ONB-05
+
+**Success Criteria** (what must be TRUE):
+
+  1. Wizard host renders step at `stepIndex` (5 steps)
+  2. Module step shows core 4 locked + 4 optional; select-all/clear actions present
+  3. Currency step falls back to a hardcoded 12-currency list
+  4. Finish wire-up calls `PreferencesController.patch` then `firstRunProvider.complete()`
+  5. Wizard l10n keys exist in en/ar/de
+  6. 12 focused tests pass; 0 new analyzer errors
+
+**Plans:** 1/1 plans complete
+
+### Phase 133: Settings re-edit
+
+**Goal:** Users can revisit their module selection at `/settings/modules` from Settings → Appearance → Modules, with rapid toggles coalesced via 400ms debounce.
+
+**Depends on:** Phase 131
+
+**Requirements:** SET-01, SET-02, SET-03
+
+**Success Criteria** (what must be TRUE):
+
+  1. `ModulesController` debounces 400ms with trailing edge; coalesces rapid toggles
+  2. Lost-update race regression test: second toggle during in-flight PATCH preserves both selections
+  3. `/settings/modules` route registered in manifest with back-button, no drawer
+  4. Settings → Modules tile visible; 6 l10n keys added in en/ar/de
+  5. 10 focused tests pass
+
+**Plans:** 1/1 plans complete
+
+### Phase 134: Ship Gate
+
+**Goal:** v7.5.1 milestone is verified — analyzer baseline held, focused tests pass, all 9 success criteria green.
+
+**Depends on:** Phase 133
+
+**Requirements:** none — milestone close.
+
+**Success Criteria** (what must be TRUE):
+
+  1. `flutter analyze --no-fatal-infos` reports ≤127 errors (baseline held)
+  2. Focused suites pass for prefs, gating, onboarding, settings
+  3. Verification report `.planning/v7.5.1/VERIFICATION.md` records headline numbers, per-phase results, SC roll-up, gaps, blockers, and recommendation
+  4. STATE.md + ROADMAP.md updated to reflect v7.5.1 completion
+
+**Plans:** 1/1 plans complete

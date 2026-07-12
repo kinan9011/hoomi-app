@@ -1,0 +1,393 @@
+Error: unable to find directory entry in pubspec.yaml: /home/kinan/Other/Develope/hoomi_app/assets/images/
+00:00 +0: loading /home/kinan/Other/Develope/hoomi_app/test/features/preferences/preferences_controller_test.dart
+00:00 +0: /home/kinan/Other/Develope/hoomi_app/test/features/preferences/preferences_controller_test.dart: controller exposes prefs state via initial load
+00:00 +1: /home/kinan/Other/Develope/hoomi_app/test/features/preferences/preferences_controller_test.dart: controller.patch updates state
+00:00 +2: /home/kinan/Other/Develope/hoomi_app/test/features/preferences/preferences_repository_test.dart: GET /api/v1/users/self/preferences decodes to UserPreferences
+00:00 +3: /home/kinan/Other/Develope/hoomi_app/test/features/preferences/preferences_repository_test.dart: PATCH sends and returns merged body
+00:00 +4: /home/kinan/Other/Develope/hoomi_app/test/features/_shared/module_definitions_test.dart: four core modules are always marked isCore
+00:00 +5: /home/kinan/Other/Develope/hoomi_app/test/features/_shared/module_definitions_test.dart: module id equals enum name
+00:00 +6: /home/kinan/Other/Develope/hoomi_app/test/features/_shared/module_definitions_test.dart: all modules expose a non-null icon
+test/features/dashboard/dashboard_controller_test.dart:60:37: Error: Required named parameter 'cancelToken' must be provided.
+    controller = DashboardController(repository: repository);
+                                    ^
+lib/features/dashboard/data/dashboard_controller.dart:148:3: Context: Found this candidate, but the arguments don't match.
+  DashboardController({required DashboardRepository repository, required CancelToken cancelToken})
+  ^^^^^^^^^^^^^^^^^^^
+00:01 +7 -1: loading /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/dashboard_controller_test.dart [E]
+  Failed to load "/home/kinan/Other/Develope/hoomi_app/test/features/dashboard/dashboard_controller_test.dart":
+  Compilation failed for testPath=/home/kinan/Other/Develope/hoomi_app/test/features/dashboard/dashboard_controller_test.dart: test/features/dashboard/dashboard_controller_test.dart:60:37: Error: Required named parameter 'cancelToken' must be provided.
+      controller = DashboardController(repository: repository);
+                                      ^
+  lib/features/dashboard/data/dashboard_controller.dart:148:3: Context: Found this candidate, but the arguments don't match.
+    DashboardController({required DashboardRepository repository, required CancelToken cancelToken})
+    ^^^^^^^^^^^^^^^^^^^
+  .
+00:01 +7 -1: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/widget_filter_test.dart: dashboard widget filter every registry widget declares a module
+00:01 +8 -1: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/widget_filter_test.dart: dashboard widget filter filtering by enabledModules drops widgets for disabled modules
+00:01 +9 -1: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/widget_filter_test.dart: dashboard widget filter shopping-only enabled set exposes only the shopping widget
+00:01 +10 -1: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/widget_filter_test.dart: dashboard widget filter enabledModulesProvider core + persisted ids combine
+00:01 +11 -1: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/widget_filter_test.dart: dashboard widget filter widget builders produce widgets whose types match the registry
+00:06 +12 -1: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/dashboard_models_test.dart: dashboard models GroupStatistics.fromJson parses totalItemPrice
+00:06 +13 -1: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/dashboard_models_test.dart: dashboard models RecentItemsPage.fromJson parses location, thumbnailId, and createdAt
+00:06 +14 -1: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/widgets/recent_transactions_widget_test.dart: renders loading state with skeleton
+00:07 +15 -1: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/widgets/recent_transactions_widget_test.dart: renders loading state with skeleton
+test/features/dashboard/dashboard_screen_test.dart:33:29: Error: The argument type '_MemoryStorage' can't be assigned to the parameter type 'FlutterSecureStorage'.
+ - '_MemoryStorage' is from 'test/features/dashboard/dashboard_screen_test.dart'.
+ - 'FlutterSecureStorage' is from 'package:flutter_secure_storage/flutter_secure_storage.dart' ('../../../.pub-cache/hosted/pub.dev/flutter_secure_storage-10.2.0/lib/flutter_secure_storage.dart').
+  _FakeTokenStore() : super(_MemoryStorage());
+                            ^
+test/features/dashboard/dashboard_screen_test.dart:47:20: Error: The super constructor has no corresponding named parameter.
+    required super.repository,
+                   ^
+test/features/dashboard/dashboard_screen_test.dart:60:12: Error: Required named parameter 'cancelToken' must be provided.
+    : super(repository: _FakeDashboardRepository()) {
+           ^
+00:08 +16 -1: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/widgets/expenses_dashboard_section_test.dart: renders loading state with skeleton by default
+00:08 +16 -2: loading /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/dashboard_screen_test.dart [E]
+  Failed to load "/home/kinan/Other/Develope/hoomi_app/test/features/dashboard/dashboard_screen_test.dart":
+  Compilation failed for testPath=/home/kinan/Other/Develope/hoomi_app/test/features/dashboard/dashboard_screen_test.dart: test/features/dashboard/dashboard_screen_test.dart:33:29: Error: The argument type '_MemoryStorage' can't be assigned to the parameter type 'FlutterSecureStorage'.
+   - '_MemoryStorage' is from 'test/features/dashboard/dashboard_screen_test.dart'.
+   - 'FlutterSecureStorage' is from 'package:flutter_secure_storage/flutter_secure_storage.dart' ('../../../.pub-cache/hosted/pub.dev/flutter_secure_storage-10.2.0/lib/flutter_secure_storage.dart').
+    _FakeTokenStore() : super(_MemoryStorage());
+                              ^
+  test/features/dashboard/dashboard_screen_test.dart:47:20: Error: The super constructor has no corresponding named parameter.
+      required super.repository,
+                     ^
+  test/features/dashboard/dashboard_screen_test.dart:60:12: Error: Required named parameter 'cancelToken' must be provided.
+      : super(repository: _FakeDashboardRepository()) {
+             ^
+  .
+00:08 +17 -2: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/widgets/expenses_dashboard_section_test.dart: renders loading state with skeleton by default
+00:09 +18 -2: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/widgets/expenses_dashboard_section_test.dart: renders loading state with skeleton by default
+00:09 +19 -2: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/widgets/expenses_dashboard_section_test.dart: renders loading state with skeleton by default
+00:10 +20 -2: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/widgets/budget_progress_widget_test.dart: renders loading skeleton
+00:10 +21 -2: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/widgets/budget_progress_widget_test.dart: renders loading skeleton
+00:10 +22 -2: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/widgets/budget_progress_widget_test.dart: renders loading skeleton
+00:10 +23 -2: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/widgets/budget_progress_widget_test.dart: renders loading skeleton
+00:10 +24 -2: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/widgets/expenses_dashboard_section_test.dart: see-all and retry callbacks wire through
+00:10 +25 -2: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/widgets/expenses_dashboard_section_test.dart: see-all and retry callbacks wire through
+00:10 +26 -2: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/widgets/low_balance_alert_widget_test.dart: renders nothing when no alerts
+00:10 +27 -2: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/widgets/low_balance_alert_widget_test.dart: renders nothing when no alerts
+00:10 +28 -2: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/widgets/low_balance_alert_widget_test.dart: renders nothing when no alerts
+00:11 +29 -2: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/widgets/low_balance_alert_widget_test.dart: renders alerts when present
+00:15 +30 -2: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/pantry_registry_test.dart: pantry dashboard registry contains 5 widgets in expected order
+00:15 +31 -2: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/pantry_registry_test.dart: pantry dashboard registry orders are sequential starting at 0
+00:15 +32 -2: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/pantry_registry_test.dart: pantry dashboard registry every builder returns the expected widget subtype
+00:15 +33 -2: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/pantry_registry_test.dart: pantry dashboard registry every component string points to a Dashboard/Pantry/* path
+00:15 +34 -2: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/phase_119_02_statistics_repo_test.dart: AnalyticsRepository phase 119 wiring fetchTagStats hits groupsStatisticsTags constant
+00:15 +35 -2: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/phase_119_02_statistics_repo_test.dart: AnalyticsRepository phase 119 wiring fetchLocationStats hits groupsStatisticsLocations constant
+00:15 +36 -2: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/phase_119_02_statistics_repo_test.dart: AnalyticsRepository phase 119 wiring fetchPurchasePrice hits groupsStatisticsPurchasePrice constant
+00:15 +37 -2: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/phase_119_02_statistics_repo_test.dart: AnalyticsRepository phase 119 wiring fetchGroupStatistics hits groupsStatistics base
+00:15 +38 -2: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/dashboard_repository_test.dart: fetchStatistics calls the group statistics endpoint
+00:15 +39 -2: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/dashboard_repository_test.dart: fetchRecentItems sends fixed page and createdAt ordering
+00:15 +40 -2: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/dashboard_repository_test.dart: fetchMaintenanceAlerts uses scheduled filter and truncates longer results
+test/features/shell/quick_create_fab_test.dart:23:10: Error: No named parameter with the name 'repository'.
+         repository: _MockAuthRepository(),
+         ^^^^^^^^^^
+00:15 +40 -3: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/dashboard_repository_test.dart: fetchMaintenanceAlerts uses scheduled filter and truncates longer results [E]
+  Expected: {'status': 'scheduled'}
+    Actual: {'status': 'scheduled', 'page': 1, 'pageSize': 2}
+     Which: has different length and has extra map key 'page'
+  
+  package:matcher                                               expect
+  package:flutter_test/src/widget_tester.dart 473:18            expect
+  test/features/dashboard/dashboard_repository_test.dart 150:7  main.<fn>
+  
+00:15 +40 -3: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/dashboard_repository_test.dart: Dio failures map to AppException through the repository guard
+[38;5;196m┌───────────────────────────────────────────────────────────────────────────────[0m
+[38;5;196m│ [DashboardRepository] request failed[0m
+[38;5;196m├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄[0m
+[38;5;196m│ #0   new RequestOptions (package:dio/src/options.dart:538:60)[0m
+[38;5;196m│ #1   main.<anonymous closure> (file:///home/kinan/Other/Develope/hoomi_app/test/features/dashboard/dashboard_repository_test.dart:158:30)[0m
+[38;5;196m│ #2   Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:25)[0m
+[38;5;196m│ #3   <asynchronous suspension>[0m
+[38;5;196m│ #4   Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)[0m
+[38;5;196m├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄[0m
+[38;5;196m│ 00:49:55.715 (+0:00:00.003054)[0m
+[38;5;196m├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄[0m
+[38;5;196m│ ⛔ DioException [connection error]: The connection errored: offline This indicates an error which most likely cannot be solved by the library.[0m
+[38;5;196m└───────────────────────────────────────────────────────────────────────────────[0m
+00:15 +41 -4: loading /home/kinan/Other/Develope/hoomi_app/test/features/shell/quick_create_fab_test.dart [E]
+  Failed to load "/home/kinan/Other/Develope/hoomi_app/test/features/shell/quick_create_fab_test.dart":
+  Compilation failed for testPath=/home/kinan/Other/Develope/hoomi_app/test/features/shell/quick_create_fab_test.dart: test/features/shell/quick_create_fab_test.dart:23:10: Error: No named parameter with the name 'repository'.
+           repository: _MockAuthRepository(),
+           ^^^^^^^^^^
+  .
+00:16 +41 -4: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/utilities/dashboard_utilities_widgets_test.dart: utilities dashboard registry mirrors module dashboard block
+00:16 +42 -4: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/utilities/dashboard_utilities_widgets_test.dart: meter summary lists stats and opens meter detail
+00:16 +43 -4: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/utilities/dashboard_utilities_widgets_test.dart: meter summary lists stats and opens meter detail
+00:16 +44 -4: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/utilities/dashboard_utilities_widgets_test.dart: meter summary lists stats and opens meter detail
+00:16 +45 -4: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/utilities/dashboard_utilities_widgets_test.dart: meter summary lists stats and opens meter detail
+00:16 +46 -4: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/utilities/dashboard_utilities_widgets_test.dart: meter summary lists stats and opens meter detail
+00:16 +47 -4: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/utilities/dashboard_utilities_widgets_test.dart: meter summary lists stats and opens meter detail
+00:16 +48 -4: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/utilities/dashboard_utilities_widgets_test.dart: meter summary lists stats and opens meter detail
+00:17 +49 -4: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/utilities/dashboard_utilities_widgets_test.dart: consumption trend renders one sparkline using last six buckets
+00:17 +50 -4: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/utilities/dashboard_utilities_widgets_test.dart: cost breakdown renders selector, doughnut, total and legend
+00:18 +51 -4: /home/kinan/Other/Develope/hoomi_app/test/features/dashboard/utilities/dashboard_utilities_widgets_test.dart: ingestion health marks fresh and stale meters
+00:20 +52 -4: /home/kinan/Other/Develope/hoomi_app/test/features/shell/quick_create_sheet_test.dart: QuickCreateSheet FAB-02a: shows 3 core options when only legacy flags true
+00:21 +53 -4: /home/kinan/Other/Develope/hoomi_app/test/features/shell/quick_create_sheet_test.dart: QuickCreateSheet FAB-02a: shows 3 core options when only legacy flags true
+00:21 +54 -4: /home/kinan/Other/Develope/hoomi_app/test/features/shell/quick_create_sheet_test.dart: QuickCreateSheet FAB-02a: shows 3 core options when only legacy flags true
+00:21 +55 -4: /home/kinan/Other/Develope/hoomi_app/test/features/shell/quick_create_sheet_test.dart: QuickCreateSheet FAB-02a: shows 3 core options when only legacy flags true
+00:21 +56 -4: /home/kinan/Other/Develope/hoomi_app/test/features/shell/quick_create_sheet_test.dart: QuickCreateSheet FAB-02a: shows 3 core options when only legacy flags true
+00:21 +57 -4: /home/kinan/Other/Develope/hoomi_app/test/features/shell/quick_create_sheet_test.dart: QuickCreateSheet FAB-02a: shows 3 core options when only legacy flags true
+00:21 +58 -4: /home/kinan/Other/Develope/hoomi_app/test/features/shell/quick_create_sheet_test.dart: QuickCreateSheet FAB-02a: shows 3 core options when only legacy flags true
+00:21 +59 -4: /home/kinan/Other/Develope/hoomi_app/test/features/shell/quick_create_sheet_test.dart: QuickCreateSheet FAB-02a: shows 3 core options when only legacy flags true
+00:21 +60 -4: /home/kinan/Other/Develope/hoomi_app/test/features/shell/quick_create_sheet_test.dart: QuickCreateSheet FAB-02a: shows 3 core options when only legacy flags true
+00:21 +61 -4: /home/kinan/Other/Develope/hoomi_app/test/features/shell/quick_create_sheet_test.dart: QuickCreateSheet FAB-02a: shows 3 core options when only legacy flags true
+00:21 +62 -4: /home/kinan/Other/Develope/hoomi_app/test/features/shell/quick_create_sheet_test.dart: QuickCreateSheet FAB-02a: shows 3 core options when only legacy flags true
+00:21 +63 -4: /home/kinan/Other/Develope/hoomi_app/test/features/shell/quick_create_sheet_test.dart: QuickCreateSheet FAB-02a: shows 3 core options when only legacy flags true
+00:21 +64 -4: /home/kinan/Other/Develope/hoomi_app/test/features/shell/quick_create_sheet_test.dart: QuickCreateSheet FAB-02a: shows 3 core options when only legacy flags true
+00:21 +65 -4: /home/kinan/Other/Develope/hoomi_app/test/features/shell/quick_create_sheet_test.dart: QuickCreateSheet FAB-02a: shows 3 core options when only legacy flags true
+00:21 +66 -4: /home/kinan/Other/Develope/hoomi_app/test/features/shell/quick_create_sheet_test.dart: QuickCreateSheet FAB-02a: shows 3 core options when only legacy flags true
+00:21 +67 -4: /home/kinan/Other/Develope/hoomi_app/test/features/shell/quick_create_sheet_test.dart: QuickCreateSheet FAB-02a: shows 3 core options when only legacy flags true
+00:21 +68 -4: /home/kinan/Other/Develope/hoomi_app/test/features/shell/quick_create_sheet_test.dart: QuickCreateSheet FAB-02a: shows 3 core options when only legacy flags true
+00:21 +69 -4: /home/kinan/Other/Develope/hoomi_app/test/features/shell/quick_create_sheet_test.dart: QuickCreateSheet FAB-02a: shows 3 core options when only legacy flags true
+00:21 +70 -4: /home/kinan/Other/Develope/hoomi_app/test/features/shell/quick_create_sheet_test.dart: QuickCreateSheet FAB-02a: shows 3 core options when only legacy flags true
+00:21 +71 -4: /home/kinan/Other/Develope/hoomi_app/test/features/shell/quick_create_sheet_test.dart: QuickCreateSheet FAB-02a: shows 3 core options when only legacy flags true
+00:21 +72 -4: /home/kinan/Other/Develope/hoomi_app/test/features/shell/quick_create_sheet_test.dart: QuickCreateSheet FAB-02a: shows 3 core options when only legacy flags true
+00:21 +73 -4: /home/kinan/Other/Develope/hoomi_app/test/routing/route_generator_test.dart: screenFactories pantryRoot builds FoodDashboardScreen
+test/features/settings/roles_controller_test.dart:43:35: Error: Required named parameter 'cancelToken' must be provided.
+          (ref) => RolesController(repository: mockRepo),
+                                  ^
+lib/features/settings/controllers/roles_controller.dart:61:3: Context: Found this candidate, but the arguments don't match.
+  RolesController({
+  ^^^^^^^^^^^^^^^
+00:21 +74 -4: /home/kinan/Other/Develope/hoomi_app/test/routing/route_generator_test.dart: screenFactories pantryRoot builds FoodDashboardScreen
+00:21 +75 -4: /home/kinan/Other/Develope/hoomi_app/test/routing/route_generator_test.dart: screenFactories pantryRoot builds FoodDashboardScreen
+00:22 +76 -4: /home/kinan/Other/Develope/hoomi_app/test/routing/route_generator_test.dart: screenFactories pantryRoot builds FoodDashboardScreen
+00:22 +76 -5: loading /home/kinan/Other/Develope/hoomi_app/test/features/settings/roles_controller_test.dart [E]
+  Failed to load "/home/kinan/Other/Develope/hoomi_app/test/features/settings/roles_controller_test.dart":
+  Compilation failed for testPath=/home/kinan/Other/Develope/hoomi_app/test/features/settings/roles_controller_test.dart: test/features/settings/roles_controller_test.dart:43:35: Error: Required named parameter 'cancelToken' must be provided.
+            (ref) => RolesController(repository: mockRepo),
+                                    ^
+  lib/features/settings/controllers/roles_controller.dart:61:3: Context: Found this candidate, but the arguments don't match.
+    RolesController({
+    ^^^^^^^^^^^^^^^
+  .
+00:22 +77 -5: /home/kinan/Other/Develope/hoomi_app/test/routing/route_generator_test.dart: screenFactories pantryRoot builds FoodDashboardScreen
+00:22 +78 -5: /home/kinan/Other/Develope/hoomi_app/test/routing/route_generator_test.dart: screenFactories pantryRoot builds FoodDashboardScreen
+00:22 +79 -5: /home/kinan/Other/Develope/hoomi_app/test/routing/route_generator_test.dart: screenFactories pantryRoot builds FoodDashboardScreen
+00:22 +80 -5: /home/kinan/Other/Develope/hoomi_app/test/features/settings/modules_controller_test.dart: toggle debounces multiple changes into one PATCH
+00:22 +81 -5: /home/kinan/Other/Develope/hoomi_app/test/features/settings/modules_controller_test.dart: toggle debounces multiple changes into one PATCH
+00:22 +82 -5: /home/kinan/Other/Develope/hoomi_app/test/features/settings/modules_controller_test.dart: toggle debounces multiple changes into one PATCH
+00:22 +83 -5: /home/kinan/Other/Develope/hoomi_app/test/features/settings/modules_controller_test.dart: toggle debounces multiple changes into one PATCH
+00:22 +84 -5: /home/kinan/Other/Develope/hoomi_app/test/features/settings/modules_controller_test.dart: toggle debounces multiple changes into one PATCH
+00:22 +85 -5: /home/kinan/Other/Develope/hoomi_app/test/features/settings/modules_controller_test.dart: toggle debounces multiple changes into one PATCH
+00:22 +86 -5: /home/kinan/Other/Develope/hoomi_app/test/features/settings/modules_controller_test.dart: toggle debounces multiple changes into one PATCH
+00:22 +87 -5: /home/kinan/Other/Develope/hoomi_app/test/features/settings/modules_controller_test.dart: toggle during PATCH keeps prior pending selection
+00:22 +88 -5: /home/kinan/Other/Develope/hoomi_app/test/features/settings/modules_controller_test.dart: toggle during PATCH keeps prior pending selection
+00:22 +89 -5: /home/kinan/Other/Develope/hoomi_app/test/features/settings/modules_controller_test.dart: toggle during PATCH keeps prior pending selection
+00:22 +90 -5: /home/kinan/Other/Develope/hoomi_app/test/features/settings/modules_controller_test.dart: toggle during PATCH keeps prior pending selection
+test/features/settings/invites_controller_test.dart:33:37: Error: Required named parameter 'cancelToken' must be provided.
+          (ref) => InvitesController(repository: mockRepo),
+                                    ^
+lib/features/settings/controllers/invites_controller.dart:56:3: Context: Found this candidate, but the arguments don't match.
+  InvitesController({
+  ^^^^^^^^^^^^^^^^^
+00:25 +91 -5: /home/kinan/Other/Develope/hoomi_app/test/features/settings/active_group_notifier_test.dart: ActiveGroupNotifier COL-SW-01: setGroup() updates state to provided GroupInfo
+00:25 +91 -6: loading /home/kinan/Other/Develope/hoomi_app/test/features/settings/invites_controller_test.dart [E]
+  Failed to load "/home/kinan/Other/Develope/hoomi_app/test/features/settings/invites_controller_test.dart":
+  Compilation failed for testPath=/home/kinan/Other/Develope/hoomi_app/test/features/settings/invites_controller_test.dart: test/features/settings/invites_controller_test.dart:33:37: Error: Required named parameter 'cancelToken' must be provided.
+            (ref) => InvitesController(repository: mockRepo),
+                                      ^
+  lib/features/settings/controllers/invites_controller.dart:56:3: Context: Found this candidate, but the arguments don't match.
+    InvitesController({
+    ^^^^^^^^^^^^^^^^^
+  .
+00:25 +91 -6: /home/kinan/Other/Develope/hoomi_app/test/features/settings/active_group_notifier_test.dart: ActiveGroupNotifier COL-SW-01: setGroup() updates state to provided GroupInfo
+[38;5;244m┌───────────────────────────────────────────────────────────────────────────────[0m
+[38;5;244m│ 00:50:05.016 (+0:00:00.001599)[0m
+[38;5;244m├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄[0m
+[38;5;244m│  [ActiveGroupNotifier] _persist: Binding has not yet been initialized.[0m
+[38;5;244m│  The "instance" getter on the ServicesBinding binding mixin is only available once that binding has been initialized.[0m
+[38;5;244m│  Typically, this is done by calling "WidgetsFlutterBinding.ensureInitialized()" or "runApp()" (the latter calls the former). Typically this call is done in the "void main()" method. The "ensureInitialized" method is idempotent; calling it multiple times is not harmful. After calling that method, the "instance" getter will return the binding.[0m
+[38;5;244m│  In a test, one can call "TestWidgetsFlutterBinding.ensureInitialized()" as the first line in the test's "main()" method to initialize the binding.[0m
+[38;5;244m│  If ServicesBinding is a custom binding mixin, there must also be a custom binding class, like WidgetsFlutterBinding, but that mixes in the selected binding, and that is the class that must be constructed before using the "instance" getter.[0m
+[38;5;244m└───────────────────────────────────────────────────────────────────────────────[0m
+00:25 +92 -6: /home/kinan/Other/Develope/hoomi_app/test/features/settings/about_screen_test.dart: AboutScreen displays environment['APP_VERSION'] string
+  Skip: Wave 0 stub
+00:25 +92 ~1 -6: /home/kinan/Other/Develope/hoomi_app/test/features/settings/about_screen_test.dart: AboutScreen has Open Source Licenses tile that calls showLicensePage
+  Skip: Wave 0 stub
+test/features/settings/api_keys_controller_test.dart:32:37: Error: Required named parameter 'cancelToken' must be provided.
+          (ref) => ApiKeysController(repository: mockRepo),
+                                    ^
+lib/features/settings/controllers/api_keys_controller.dart:56:3: Context: Found this candidate, but the arguments don't match.
+  ApiKeysController({
+  ^^^^^^^^^^^^^^^^^
+00:26 +92 ~2 -7: loading /home/kinan/Other/Develope/hoomi_app/test/features/settings/api_keys_controller_test.dart [E]
+  Failed to load "/home/kinan/Other/Develope/hoomi_app/test/features/settings/api_keys_controller_test.dart":
+  Compilation failed for testPath=/home/kinan/Other/Develope/hoomi_app/test/features/settings/api_keys_controller_test.dart: test/features/settings/api_keys_controller_test.dart:32:37: Error: Required named parameter 'cancelToken' must be provided.
+            (ref) => ApiKeysController(repository: mockRepo),
+                                      ^
+  lib/features/settings/controllers/api_keys_controller.dart:56:3: Context: Found this candidate, but the arguments don't match.
+    ApiKeysController({
+    ^^^^^^^^^^^^^^^^^
+  .
+test/features/settings/shares_controller_test.dart:34:36: Error: Required named parameter 'cancelToken' must be provided.
+          (ref) => SharesController(repository: mockRepo),
+                                   ^
+lib/features/settings/controllers/shares_controller.dart:56:3: Context: Found this candidate, but the arguments don't match.
+  SharesController({
+  ^^^^^^^^^^^^^^^^
+00:27 +92 ~2 -8: loading /home/kinan/Other/Develope/hoomi_app/test/features/settings/shares_controller_test.dart [E]
+  Failed to load "/home/kinan/Other/Develope/hoomi_app/test/features/settings/shares_controller_test.dart":
+  Compilation failed for testPath=/home/kinan/Other/Develope/hoomi_app/test/features/settings/shares_controller_test.dart: test/features/settings/shares_controller_test.dart:34:36: Error: Required named parameter 'cancelToken' must be provided.
+            (ref) => SharesController(repository: mockRepo),
+                                     ^
+  lib/features/settings/controllers/shares_controller.dart:56:3: Context: Found this candidate, but the arguments don't match.
+    SharesController({
+    ^^^^^^^^^^^^^^^^
+  .
+00:27 +92 ~2 -8: /home/kinan/Other/Develope/hoomi_app/test/features/settings/locale_notifier_test.dart: LocaleNotifier load() reads persisted locale from SharedPreferences
+  Skip: Wave 0 stub — implement in Wave 2
+00:27 +92 ~3 -8: /home/kinan/Other/Develope/hoomi_app/test/features/settings/locale_notifier_test.dart: LocaleNotifier setLocale() persists locale and updates state immediately
+  Skip: Wave 0 stub — implement in Wave 2
+00:27 +92 ~4 -8: /home/kinan/Other/Develope/hoomi_app/test/features/settings/locale_notifier_test.dart: LocaleNotifier clearLocale() removes persisted locale and resets to null
+  Skip: Wave 0 stub — implement in Wave 2
+00:27 +92 ~5 -8: /home/kinan/Other/Develope/hoomi_app/test/features/settings/locale_notifier_test.dart: LocaleNotifier load() defaults to null (device locale) when key is absent
+  Skip: Wave 0 stub — implement in Wave 2
+test/features/settings/collection_controller_test.dart:27:40: Error: Required named parameter 'cancelToken' must be provided.
+          (ref) => CollectionController(repository: mockRepo),
+                                       ^
+lib/features/settings/controllers/collection_controller.dart:50:3: Context: Found this candidate, but the arguments don't match.
+  CollectionController({
+  ^^^^^^^^^^^^^^^^^^^^
+00:29 +92 ~6 -9: loading /home/kinan/Other/Develope/hoomi_app/test/features/settings/collection_controller_test.dart [E]
+  Failed to load "/home/kinan/Other/Develope/hoomi_app/test/features/settings/collection_controller_test.dart":
+  Compilation failed for testPath=/home/kinan/Other/Develope/hoomi_app/test/features/settings/collection_controller_test.dart: test/features/settings/collection_controller_test.dart:27:40: Error: Required named parameter 'cancelToken' must be provided.
+            (ref) => CollectionController(repository: mockRepo),
+                                         ^
+  lib/features/settings/controllers/collection_controller.dart:50:3: Context: Found this candidate, but the arguments don't match.
+    CollectionController({
+    ^^^^^^^^^^^^^^^^^^^^
+  .
+00:30 +92 ~6 -9: /home/kinan/Other/Develope/hoomi_app/test/features/settings/settings_repository_test.dart: SettingsRepository fetchProfile calls GET /api/v1/users/self and returns AuthUser
+  Skip: Wave 0 stub — implement in Wave 2
+00:30 +92 ~7 -9: /home/kinan/Other/Develope/hoomi_app/test/features/settings/settings_repository_test.dart: SettingsRepository updateProfile calls PUT /api/v1/users/self then re-fetches via GET
+  Skip: Wave 0 stub — implement in Wave 2
+00:30 +92 ~8 -9: /home/kinan/Other/Develope/hoomi_app/test/features/settings/settings_repository_test.dart: SettingsRepository changePassword calls PUT /api/v1/users/change-password with void response
+  Skip: Wave 0 stub — implement in Wave 2
+00:30 +92 ~9 -9: /home/kinan/Other/Develope/hoomi_app/test/features/settings/settings_repository_test.dart: SettingsRepository changePassword surfaces error when current password is wrong
+  Skip: Wave 0 stub — implement in Wave 2
+00:30 +92 ~10 -9: /home/kinan/Other/Develope/hoomi_app/test/features/settings/group_compliance_test.dart: GroupApiPaths constants groupMembers is the correct backend path
+00:30 +93 ~10 -9: /home/kinan/Other/Develope/hoomi_app/test/features/settings/group_compliance_test.dart: GroupApiPaths constants groupStorage is defined
+00:30 +94 ~10 -9: /home/kinan/Other/Develope/hoomi_app/test/features/settings/group_compliance_test.dart: GroupApiPaths constants userSelfSessions is defined
+00:30 +95 ~10 -9: /home/kinan/Other/Develope/hoomi_app/test/features/settings/group_compliance_test.dart: GroupApiPaths constants userSelfSecurityEvents is defined
+00:30 +96 ~10 -9: /home/kinan/Other/Develope/hoomi_app/test/features/settings/group_compliance_test.dart: GroupApiPaths constants userSelfAuthLinks is defined (false-positive gap audit coverage)
+00:30 +97 ~10 -9: /home/kinan/Other/Develope/hoomi_app/test/features/settings/group_compliance_test.dart: GroupApiPaths constants groupRequire2fa is defined (501 backend stub, path constant only)
+00:30 +98 ~10 -9: /home/kinan/Other/Develope/hoomi_app/test/features/settings/group_compliance_test.dart: GroupMember schema (GAP-044 fix) GroupMember deserialises UserSummary with isOwner and no role
+test/features/settings/notifiers_controller_test.dart:41:39: Error: Required named parameter 'cancelToken' must be provided.
+          (ref) => NotifiersController(repository: mockRepo),
+                                      ^
+lib/features/settings/controllers/notifiers_controller.dart:62:3: Context: Found this candidate, but the arguments don't match.
+  NotifiersController({
+  ^^^^^^^^^^^^^^^^^^^
+00:30 +99 ~10 -9: /home/kinan/Other/Develope/hoomi_app/test/features/settings/group_compliance_test.dart: GroupMember schema (GAP-044 fix) GroupMember accepts optional role and joinedAt when present
+00:30 +100 ~10 -9: /home/kinan/Other/Develope/hoomi_app/test/features/settings/group_compliance_test.dart: GroupStorageInfo model (GAP-040) GroupStorageInfo deserialises correctly
+00:30 +101 ~10 -9: /home/kinan/Other/Develope/hoomi_app/test/features/settings/group_compliance_test.dart: UserSession model (GAP-082) UserSession deserialises SessionOut fields
+00:30 +102 ~10 -9: /home/kinan/Other/Develope/hoomi_app/test/features/settings/group_compliance_test.dart: UserSession model (GAP-082) UserSession works with missing optional fields
+00:30 +103 ~10 -9: /home/kinan/Other/Develope/hoomi_app/test/features/settings/group_compliance_test.dart: SecurityEvent model (GAP-081) SecurityEvent deserialises SecurityEventOut fields
+00:31 +104 ~10 -10: loading /home/kinan/Other/Develope/hoomi_app/test/features/settings/notifiers_controller_test.dart [E]
+  Failed to load "/home/kinan/Other/Develope/hoomi_app/test/features/settings/notifiers_controller_test.dart":
+  Compilation failed for testPath=/home/kinan/Other/Develope/hoomi_app/test/features/settings/notifiers_controller_test.dart: test/features/settings/notifiers_controller_test.dart:41:39: Error: Required named parameter 'cancelToken' must be provided.
+            (ref) => NotifiersController(repository: mockRepo),
+                                        ^
+  lib/features/settings/controllers/notifiers_controller.dart:62:3: Context: Found this candidate, but the arguments don't match.
+    NotifiersController({
+    ^^^^^^^^^^^^^^^^^^^
+  .
+test/features/settings/tools_controller_test.dart:19:35: Error: Required named parameter 'cancelToken' must be provided.
+          (ref) => ToolsController(repository: mockRepo),
+                                  ^
+lib/features/settings/controllers/tools_controller.dart:52:3: Context: Found this candidate, but the arguments don't match.
+  ToolsController({
+  ^^^^^^^^^^^^^^^
+00:32 +104 ~10 -11: loading /home/kinan/Other/Develope/hoomi_app/test/features/settings/tools_controller_test.dart [E]
+  Failed to load "/home/kinan/Other/Develope/hoomi_app/test/features/settings/tools_controller_test.dart":
+  Compilation failed for testPath=/home/kinan/Other/Develope/hoomi_app/test/features/settings/tools_controller_test.dart: test/features/settings/tools_controller_test.dart:19:35: Error: Required named parameter 'cancelToken' must be provided.
+            (ref) => ToolsController(repository: mockRepo),
+                                    ^
+  lib/features/settings/controllers/tools_controller.dart:52:3: Context: Found this candidate, but the arguments don't match.
+    ToolsController({
+    ^^^^^^^^^^^^^^^
+  .
+test/features/settings/subscription_controller_test.dart:35:42: Error: Required named parameter 'cancelToken' must be provided.
+          (ref) => SubscriptionController(repository: mockRepo)..load(),
+                                         ^
+lib/features/settings/controllers/subscription_controller.dart:60:3: Context: Found this candidate, but the arguments don't match.
+  SubscriptionController({
+  ^^^^^^^^^^^^^^^^^^^^^^
+00:34 +104 ~10 -12: loading /home/kinan/Other/Develope/hoomi_app/test/features/settings/subscription_controller_test.dart [E]
+  Failed to load "/home/kinan/Other/Develope/hoomi_app/test/features/settings/subscription_controller_test.dart":
+  Compilation failed for testPath=/home/kinan/Other/Develope/hoomi_app/test/features/settings/subscription_controller_test.dart: test/features/settings/subscription_controller_test.dart:35:42: Error: Required named parameter 'cancelToken' must be provided.
+            (ref) => SubscriptionController(repository: mockRepo)..load(),
+                                           ^
+  lib/features/settings/controllers/subscription_controller.dart:60:3: Context: Found this candidate, but the arguments don't match.
+    SubscriptionController({
+    ^^^^^^^^^^^^^^^^^^^^^^
+  .
+test/features/settings/trash_controller_test.dart:35:35: Error: Required named parameter 'cancelToken' must be provided.
+          (ref) => TrashController(repository: mockRepo)..load(),
+                                  ^
+lib/features/settings/controllers/trash_controller.dart:50:3: Context: Found this candidate, but the arguments don't match.
+  TrashController({
+  ^^^^^^^^^^^^^^^
+00:36 +104 ~10 -13: loading /home/kinan/Other/Develope/hoomi_app/test/features/settings/trash_controller_test.dart [E]
+  Failed to load "/home/kinan/Other/Develope/hoomi_app/test/features/settings/trash_controller_test.dart":
+  Compilation failed for testPath=/home/kinan/Other/Develope/hoomi_app/test/features/settings/trash_controller_test.dart: test/features/settings/trash_controller_test.dart:35:35: Error: Required named parameter 'cancelToken' must be provided.
+            (ref) => TrashController(repository: mockRepo)..load(),
+                                    ^
+  lib/features/settings/controllers/trash_controller.dart:50:3: Context: Found this candidate, but the arguments don't match.
+    TrashController({
+    ^^^^^^^^^^^^^^^
+  .
+00:38 +104 ~10 -13: /home/kinan/Other/Develope/hoomi_app/test/features/settings/theme_mode_notifier_test.dart: ThemeModeNotifier load() reads persisted theme mode from SharedPreferences
+  Skip: Wave 0 stub — implement in Wave 2
+00:38 +104 ~11 -13: /home/kinan/Other/Develope/hoomi_app/test/features/settings/theme_mode_notifier_test.dart: ThemeModeNotifier setThemeMode() persists selection and updates state
+  Skip: Wave 0 stub — implement in Wave 2
+00:38 +104 ~12 -13: /home/kinan/Other/Develope/hoomi_app/test/features/settings/theme_mode_notifier_test.dart: ThemeModeNotifier load() defaults to ThemeMode.system when key is absent
+  Skip: Wave 0 stub — implement in Wave 2
+00:38 +104 ~13 -13: /home/kinan/Other/Develope/hoomi_app/test/features/settings/theme_mode_notifier_test.dart: ThemeModeNotifier load() keeps ThemeMode.system on SharedPreferences error
+  Skip: Wave 0 stub — implement in Wave 2
+test/features/settings/members_controller_test.dart:35:37: Error: Required named parameter 'cancelToken' must be provided.
+          (ref) => MembersController(
+                                    ^
+lib/features/settings/controllers/members_controller.dart:63:3: Context: Found this candidate, but the arguments don't match.
+  MembersController({
+  ^^^^^^^^^^^^^^^^^
+00:39 +104 ~14 -14: loading /home/kinan/Other/Develope/hoomi_app/test/features/settings/members_controller_test.dart [E]
+  Failed to load "/home/kinan/Other/Develope/hoomi_app/test/features/settings/members_controller_test.dart":
+  Compilation failed for testPath=/home/kinan/Other/Develope/hoomi_app/test/features/settings/members_controller_test.dart: test/features/settings/members_controller_test.dart:35:37: Error: Required named parameter 'cancelToken' must be provided.
+            (ref) => MembersController(
+                                      ^
+  lib/features/settings/controllers/members_controller.dart:63:3: Context: Found this candidate, but the arguments don't match.
+    MembersController({
+    ^^^^^^^^^^^^^^^^^
+  .
+00:40 +104 ~14 -14: /home/kinan/Other/Develope/hoomi_app/test/features/settings/modules_screen_test.dart: toggle updates preferences after debounce
+00:41 +105 ~14 -14: /home/kinan/Other/Develope/hoomi_app/test/features/settings/change_password_screen_test.dart: ChangePasswordScreen disables submit when fields are blank
+  Skip: Wave 0 stub
+00:41 +105 ~15 -14: /home/kinan/Other/Develope/hoomi_app/test/features/settings/change_password_screen_test.dart: ChangePasswordScreen shows mismatch error when new != confirm
+  Skip: Wave 0 stub
+00:41 +105 ~16 -14: /home/kinan/Other/Develope/hoomi_app/test/features/onboarding/onboarding_test.dart: OnboardingState initial state has isLoading true
+00:41 +106 ~16 -14: /home/kinan/Other/Develope/hoomi_app/test/features/onboarding/onboarding_test.dart: OnboardingState initial state has isFirstRun true
+00:41 +107 ~16 -14: /home/kinan/Other/Develope/hoomi_app/test/features/onboarding/onboarding_test.dart: OnboardingState completed state has isFirstRun false
+00:41 +108 ~16 -14: /home/kinan/Other/Develope/hoomi_app/test/features/onboarding/onboarding_test.dart: OnboardingState completed state has isLoading false
+00:41 +109 ~16 -14: /home/kinan/Other/Develope/hoomi_app/test/features/onboarding/onboarding_test.dart: OnboardingNotifier initial state has isLoading true and isFirstRun true
+00:41 +110 ~16 -14: /home/kinan/Other/Develope/hoomi_app/test/features/onboarding/onboarding_test.dart: OnboardingNotifier load handles SharedPreferences failure gracefully
+[38;5;244m┌───────────────────────────────────────────────────────────────────────────────[0m
+[38;5;244m│ 00:50:21.710 (+0:00:00.001300)[0m
+[38;5;244m├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄[0m
+[38;5;244m│  [OnboardingNotifier] load failed: Binding has not yet been initialized.[0m
+[38;5;244m│  The "instance" getter on the ServicesBinding binding mixin is only available once that binding has been initialized.[0m
+[38;5;244m│  Typically, this is done by calling "WidgetsFlutterBinding.ensureInitialized()" or "runApp()" (the latter calls the former). Typically this call is done in the "void main()" method. The "ensureInitialized" method is idempotent; calling it multiple times is not harmful. After calling that method, the "instance" getter will return the binding.[0m
+[38;5;244m│  In a test, one can call "TestWidgetsFlutterBinding.ensureInitialized()" as the first line in the test's "main()" method to initialize the binding.[0m
+[38;5;244m│  If ServicesBinding is a custom binding mixin, there must also be a custom binding class, like WidgetsFlutterBinding, but that mixes in the selected binding, and that is the class that must be constructed before using the "instance" getter.[0m
+[38;5;244m└───────────────────────────────────────────────────────────────────────────────[0m
+00:43 +111 ~16 -14: /home/kinan/Other/Develope/hoomi_app/test/features/onboarding/wizard_step_navigation_test.dart: wizard host cycles through steps on Next taps
+00:43 +112 ~16 -14: /home/kinan/Other/Develope/hoomi_app/test/features/onboarding/wizard_step_navigation_test.dart: wizard host cycles through steps on Next taps
+00:43 +113 ~16 -14: /home/kinan/Other/Develope/hoomi_app/test/features/onboarding/wizard_step_navigation_test.dart: wizard host cycles through steps on Next taps
+00:43 +114 ~16 -14: /home/kinan/Other/Develope/hoomi_app/test/features/onboarding/wizard_step_navigation_test.dart: wizard host cycles through steps on Next taps
+00:43 +115 ~16 -14: /home/kinan/Other/Develope/hoomi_app/test/features/onboarding/wizard_step_navigation_test.dart: wizard host cycles through steps on Next taps
+00:44 +116 ~16 -14: /home/kinan/Other/Develope/hoomi_app/test/features/onboarding/wizard_step_navigation_test.dart: Back button returns to the previous step
+00:44 +117 ~16 -14: Some tests failed.

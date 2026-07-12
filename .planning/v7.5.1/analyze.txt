@@ -1,0 +1,439 @@
+Waiting for another flutter command to release the startup lock...
+Analyzing hoomi_app...                                          
+
+   info • Angle brackets will be interpreted as HTML • lib/core/env.dart:16:59 • unintended_html_in_doc_comment
+   info • 'WillPopScope' is deprecated and shouldn't be used. Use PopScope instead. The Android predictive back feature will not work with WillPopScope. This feature was deprecated after v3.12.0-1.0.pre • lib/core/force_update/force_update_dialog.dart:21:12 • deprecated_member_use
+   info • 'WillPopScope' is deprecated and shouldn't be used. Use PopScope instead. The Android predictive back feature will not work with WillPopScope. This feature was deprecated after v3.12.0-1.0.pre • lib/core/force_update/force_update_dialog.dart:91:12 • deprecated_member_use
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/core/routing/module_drawer.dart:123:5 • use_null_aware_elements
+warning • The '!' will have no effect because the receiver can't be null • lib/core/widgets/empty_state_view.dart:93:36 • unnecessary_non_null_assertion
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss • lib/core/widgets/empty_state_view.dart:143:22 • deprecated_member_use
+   info • Unnecessary braces in a string interpolation • lib/features/_shared/module_definitions.dart:35:34 • unnecessary_brace_in_string_interps
+   info • 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre • lib/features/admin/ui/admin_mcp_config_screen.dart:156:25 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss • lib/features/auth/ui/register_screen.dart:73:59 • deprecated_member_use
+   info • Statements in an if should be enclosed in a block • lib/features/dashboard/models/analytics_models.dart:17:34 • curly_braces_in_flow_control_structures
+warning • The value of the local variable 'colors' isn't used • lib/features/dashboard/ui/dashboard_screen.dart:46:11 • unused_local_variable
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/dashboard/ui/widgets/analytics_section_shell.dart:75:11 • use_null_aware_elements
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss • lib/features/dashboard/ui/widgets/dashboard_inline_error.dart:30:36 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss • lib/features/dashboard/ui/widgets/pantry_expiry_widget.dart:76:70 • deprecated_member_use
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/expenses/models/expenses_models.g.dart:1566:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/expenses/models/expenses_models.g.dart:1568:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/food/models/food_models.g.dart:76:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/food/models/food_models.g.dart:82:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/food/models/food_models.g.dart:104:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/food/models/food_models.g.dart:110:3 • use_null_aware_elements
+   info • Unnecessary use of multiple underscores • lib/features/food/ui/food_audit_screen.dart:49:37 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • lib/features/food/ui/food_by_location_screen.dart:25:20 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • lib/features/food/ui/food_by_location_screen.dart:41:37 • unnecessary_underscores
+   info • 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre • lib/features/food/ui/food_item_create_screen.dart:165:17 • deprecated_member_use
+   info • Use an initializing formal to assign a parameter to a field • lib/features/items/data/activity_tab_controller.dart:25:9 • prefer_initializing_formals
+   info • Use an initializing formal to assign a parameter to a field • lib/features/items/data/condition_history_tab_controller.dart:19:9 • prefer_initializing_formals
+   info • Use an initializing formal to assign a parameter to a field • lib/features/items/data/item_detail_controller.dart:38:7 • prefer_initializing_formals
+   info • Use an initializing formal to assign a parameter to a field • lib/features/items/data/lending_tab_controller.dart:22:7 • prefer_initializing_formals
+   info • Use an initializing formal to assign a parameter to a field • lib/features/items/data/maintenance_tab_controller.dart:24:7 • prefer_initializing_formals
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/items/models/item_models.g.dart:412:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/items/models/item_models.g.dart:422:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/items/models/item_models.g.dart:475:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/items/models/item_models.g.dart:476:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/items/models/item_models.g.dart:483:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/items/models/item_models.g.dart:485:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/items/models/item_models.g.dart:487:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/items/models/item_models.g.dart:498:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/items/models/item_models.g.dart:501:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/items/models/item_models.g.dart:504:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/items/models/item_models.g.dart:506:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/items/models/item_models.g.dart:509:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/items/models/item_models.g.dart:518:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/items/models/item_models.g.dart:533:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/items/models/item_models.g.dart:534:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/items/models/item_models.g.dart:610:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/items/models/item_models.g.dart:612:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/items/models/item_models.g.dart:614:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/items/models/item_models.g.dart:623:24 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/items/models/item_models.g.dart:711:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/items/models/item_models.g.dart:713:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/items/models/item_models.g.dart:716:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/items/models/item_models.g.dart:735:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/items/models/item_models.g.dart:737:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/items/models/item_models.g.dart:740:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/items/models/item_models.g.dart:761:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/items/models/item_models.g.dart:762:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/items/models/item_models.g.dart:763:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/items/models/item_models.g.dart:851:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/items/models/item_models.g.dart:865:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/items/models/item_models.g.dart:984:3 • use_null_aware_elements
+   info • Unnecessary braces in a string interpolation • lib/features/items/ui/item_detail_screen.dart:36:36 • unnecessary_brace_in_string_interps
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss • lib/features/items/ui/item_detail_screen.dart:442:32 • deprecated_member_use
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/items/ui/items_list_screen.dart:269:37 • use_null_aware_elements
+   info • Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check • lib/features/items/ui/items_list_screen.dart:508:43 • use_build_context_synchronously
+   info • Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check • lib/features/items/ui/items_list_screen.dart:510:9 • use_build_context_synchronously
+   info • Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check • lib/features/items/ui/items_list_screen.dart:518:38 • use_build_context_synchronously
+   info • Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check • lib/features/items/ui/items_list_screen.dart:521:7 • use_build_context_synchronously
+   info • Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check • lib/features/items/ui/items_list_screen.dart:540:20 • use_build_context_synchronously
+   info • Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check • lib/features/items/ui/items_list_screen.dart:542:9 • use_build_context_synchronously
+   info • Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check • lib/features/items/ui/items_list_screen.dart:549:20 • use_build_context_synchronously
+   info • Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check • lib/features/items/ui/items_list_screen.dart:551:9 • use_build_context_synchronously
+   info • Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check • lib/features/items/ui/items_list_screen.dart:573:9 • use_build_context_synchronously
+   info • Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check • lib/features/items/ui/items_list_screen.dart:601:9 • use_build_context_synchronously
+   info • 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre • lib/features/items/ui/widgets/duplicate_item_dialog.dart:123:15 • deprecated_member_use
+warning • Unused import: 'photo_card_with_star.dart' • lib/features/items/ui/widgets/item_detail_sections.dart:16:8 • unused_import
+warning • Dead code • lib/features/items/ui/widgets/item_detail_sections.dart:198:51 • dead_code
+warning • The left operand can't be null, so the right operand is never executed • lib/features/items/ui/widgets/item_detail_sections.dart:198:54 • dead_null_aware_expression
+warning • The left operand can't be null, so the right operand is never executed • lib/features/items/ui/widgets/item_detail_sections.dart:204:54 • dead_null_aware_expression
+   info • Unnecessary use of multiple underscores • lib/features/items/ui/widgets/items_results_grid.dart:43:35 • unnecessary_underscores
+   info • Don't use 'BuildContext's across async gaps • lib/features/items/ui/widgets/label_maker_dialog.dart:123:38 • use_build_context_synchronously
+   info • Don't use 'BuildContext's across async gaps • lib/features/items/ui/widgets/label_maker_dialog.dart:152:38 • use_build_context_synchronously
+   info • Don't use 'BuildContext's across async gaps • lib/features/items/ui/widgets/label_maker_dialog.dart:153:44 • use_build_context_synchronously
+warning • The value of the local variable 'l10n' isn't used • lib/features/items/ui/widgets/label_maker_dialog.dart:222:11 • unused_local_variable
+   info • Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check • lib/features/items/ui/widgets/lend_item_sheet.dart:237:30 • use_build_context_synchronously
+   info • Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check • lib/features/items/ui/widgets/lend_item_sheet.dart:244:20 • use_build_context_synchronously
+   info • Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check • lib/features/items/ui/widgets/lend_item_sheet.dart:248:28 • use_build_context_synchronously
+   info • Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check • lib/features/items/ui/widgets/lend_item_sheet.dart:249:52 • use_build_context_synchronously
+   info • Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check • lib/features/items/ui/widgets/maintenance_form_sheet.dart:239:30 • use_build_context_synchronously
+   info • Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check • lib/features/items/ui/widgets/maintenance_form_sheet.dart:240:54 • use_build_context_synchronously
+   info • Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check • lib/features/items/ui/widgets/maintenance_form_sheet.dart:246:20 • use_build_context_synchronously
+   info • Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check • lib/features/items/ui/widgets/maintenance_form_sheet.dart:250:28 • use_build_context_synchronously
+   info • Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check • lib/features/items/ui/widgets/maintenance_form_sheet.dart:251:52 • use_build_context_synchronously
+   info • Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check • lib/features/items/ui/widgets/tabs/lending_tab_view.dart:144:36 • use_build_context_synchronously
+   info • Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check • lib/features/items/ui/widgets/tabs/lending_tab_view.dart:200:34 • use_build_context_synchronously
+   info • Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check • lib/features/items/ui/widgets/tabs/maintenance_tab_view.dart:131:34 • use_build_context_synchronously
+warning • The value of the local variable 'horizontalPadding' isn't used • lib/features/locations/ui/locations_screen.dart:98:21 • unused_local_variable
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/notifications/data/notifications_repository.dart:161:11 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/notifications/data/notifications_repository.dart:162:11 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/notifications/data/notifications_repository.dart:163:11 • use_null_aware_elements
+   info • Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check • lib/features/notifications/ui/notifications_screen.dart:222:48 • use_build_context_synchronously
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss • lib/features/notifications/ui/widgets/notification_tile.dart:43:30 • deprecated_member_use
+   info • The 'child' argument should be last in widget constructor invocations • lib/features/payments/ui/widgets/subscription_guard.dart:36:26 • sort_child_properties_last
+   info • The 'child' argument should be last in widget constructor invocations • lib/features/payments/ui/widgets/subscription_guard.dart:41:26 • sort_child_properties_last
+   info • The 'child' argument should be last in widget constructor invocations • lib/features/payments/ui/widgets/subscription_guard.dart:51:11 • sort_child_properties_last
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss • lib/features/payments/ui/widgets/subscription_guard.dart:88:53 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss • lib/features/payments/ui/widgets/subscription_guard.dart:189:50 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss • lib/features/payments/ui/widgets/subscription_guard.dart:208:47 • deprecated_member_use
+warning • The annotation 'JsonKey.new' can only be used on fields or getters • lib/features/preferences/models/user_preferences.dart:11:6 • invalid_annotation_target
+warning • The annotation 'JsonKey.new' can only be used on fields or getters • lib/features/preferences/models/user_preferences.dart:13:6 • invalid_annotation_target
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/printing/models/printing_models.g.dart:477:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/printing/models/printing_models.g.dart:478:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/printing/models/printing_models.g.dart:494:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/printing/models/printing_models.g.dart:495:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/printing/models/printing_models.g.dart:496:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/printing/models/printing_models.g.dart:497:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/printing/models/printing_models.g.dart:499:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/printing/models/printing_models.g.dart:500:3 • use_null_aware_elements
+   info • Angle brackets will be interpreted as HTML • lib/features/profile/data/security_repository.dart:148:45 • unintended_html_in_doc_comment
+   info • Angle brackets will be interpreted as HTML • lib/features/profile/data/security_repository.dart:167:52 • unintended_html_in_doc_comment
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/recipes/data/recipe_detail_controller.dart:357:7 • use_null_aware_elements
+   info • 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre • lib/features/recipes/ui/widgets/meal_plan_day_sheet.dart:119:15 • deprecated_member_use
+   info • 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre • lib/features/recipes/ui/widgets/meal_plan_day_sheet.dart:144:15 • deprecated_member_use
+   info • 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre • lib/features/recipes/ui/widgets/recipe_add_to_list_sheet.dart:108:15 • deprecated_member_use
+   info • Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check • lib/features/scanner/ui/scanner_screen.dart:245:40 • use_build_context_synchronously
+   info • Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check • lib/features/scanner/ui/scanner_screen.dart:250:11 • use_build_context_synchronously
+   info • Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check • lib/features/scanner/ui/scanner_screen.dart:255:15 • use_build_context_synchronously
+   info • Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check • lib/features/scanner/ui/scanner_screen.dart:259:13 • use_build_context_synchronously
+   info • Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check • lib/features/scanner/ui/scanner_screen.dart:273:13 • use_build_context_synchronously
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/settings/data/settings_repository.dart:543:11 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/settings/data/settings_repository.dart:544:11 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/settings/data/settings_repository.dart:545:11 • use_null_aware_elements
+   info • Unnecessary use of '??' with 'null' • lib/features/settings/models/settings_models.g.dart:42:40 • unnecessary_null_in_if_null_operators
+   info • Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check • lib/features/settings/ui/api_keys_screen.dart:128:28 • use_build_context_synchronously
+   info • Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check • lib/features/settings/ui/api_keys_screen.dart:140:28 • use_build_context_synchronously
+   info • Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check • lib/features/settings/ui/api_keys_screen.dart:150:7 • use_build_context_synchronously
+   info • Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check • lib/features/settings/ui/api_keys_screen.dart:222:30 • use_build_context_synchronously
+warning • The declaration '_shoppingItemStatusToJson' isn't referenced • lib/features/shopping/models/shopping_models.dart:660:8 • unused_element
+   info • Unnecessary use of multiple underscores • lib/features/shopping/ui/shopping_list_detail_screen.dart:320:29 • unnecessary_underscores
+warning • Unused import: '../models/shopping_models.dart' • lib/features/shopping/ui/shopping_lists_screen.dart:15:8 • unused_import
+   info • Unnecessary use of multiple underscores • lib/features/shopping/ui/shopping_lists_screen.dart:197:24 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • lib/features/shopping/ui/shopping_lists_screen.dart:288:31 • unnecessary_underscores
+   info • Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check • lib/features/shopping/ui/shopping_store_detail_screen.dart:223:41 • use_build_context_synchronously
+   info • Unnecessary use of multiple underscores • lib/features/shopping/ui/shopping_stores_screen.dart:63:37 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • lib/features/shopping/ui/shopping_templates_screen.dart:35:20 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • lib/features/shopping/ui/shopping_templates_screen.dart:58:37 • unnecessary_underscores
+   info • 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre • lib/features/shopping/ui/widgets/shopping_add_item_sheet.dart:266:17 • deprecated_member_use
+   info • Unnecessary use of multiple underscores • lib/features/shopping/ui/widgets/shopping_add_item_sheet.dart:311:28 • unnecessary_underscores
+   info • 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre • lib/features/shopping/ui/widgets/shopping_create_list_sheet.dart:153:15 • deprecated_member_use
+   info • Unnecessary use of multiple underscores • lib/features/shopping/ui/widgets/shopping_store_picker.dart:62:39 • unnecessary_underscores
+   info • Use 'isEmpty' instead of 'length' to test whether the collection is empty • lib/features/subscription_tracker/data/subscription_tracker_repository.dart:583:9 • prefer_is_empty
+   info • 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre • lib/features/subscription_tracker/ui/subscription_tracker_create_screen.dart:328:23 • deprecated_member_use
+   info • 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre • lib/features/subscription_tracker/ui/subscription_tracker_create_screen.dart:346:17 • deprecated_member_use
+   info • 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre • lib/features/subscription_tracker/ui/subscription_tracker_create_screen.dart:365:23 • deprecated_member_use
+   info • 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre • lib/features/subscription_tracker/ui/subscription_tracker_create_screen.dart:386:17 • deprecated_member_use
+   info • 'groupValue' is deprecated and shouldn't be used. Use a RadioGroup ancestor to manage group value instead. This feature was deprecated after v3.32.0-0.0.pre • lib/features/subscription_tracker/ui/widgets/subscription_tracker_sheets.dart:378:13 • deprecated_member_use
+   info • 'onChanged' is deprecated and shouldn't be used. Use RadioGroup to handle value change instead. This feature was deprecated after v3.32.0-0.0.pre • lib/features/subscription_tracker/ui/widgets/subscription_tracker_sheets.dart:379:13 • deprecated_member_use
+   info • 'groupValue' is deprecated and shouldn't be used. Use a RadioGroup ancestor to manage group value instead. This feature was deprecated after v3.32.0-0.0.pre • lib/features/subscription_tracker/ui/widgets/subscription_tracker_sheets.dart:384:13 • deprecated_member_use
+   info • 'onChanged' is deprecated and shouldn't be used. Use RadioGroup to handle value change instead. This feature was deprecated after v3.32.0-0.0.pre • lib/features/subscription_tracker/ui/widgets/subscription_tracker_sheets.dart:385:13 • deprecated_member_use
+   info • 'groupValue' is deprecated and shouldn't be used. Use a RadioGroup ancestor to manage group value instead. This feature was deprecated after v3.32.0-0.0.pre • lib/features/subscription_tracker/ui/widgets/subscription_tracker_sheets.dart:391:13 • deprecated_member_use
+   info • 'onChanged' is deprecated and shouldn't be used. Use RadioGroup to handle value change instead. This feature was deprecated after v3.32.0-0.0.pre • lib/features/subscription_tracker/ui/widgets/subscription_tracker_sheets.dart:392:13 • deprecated_member_use
+   info • 'groupValue' is deprecated and shouldn't be used. Use a RadioGroup ancestor to manage group value instead. This feature was deprecated after v3.32.0-0.0.pre • lib/features/subscription_tracker/ui/widgets/subscription_tracker_sheets.dart:397:13 • deprecated_member_use
+   info • 'onChanged' is deprecated and shouldn't be used. Use RadioGroup to handle value change instead. This feature was deprecated after v3.32.0-0.0.pre • lib/features/subscription_tracker/ui/widgets/subscription_tracker_sheets.dart:398:13 • deprecated_member_use
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/supplies/models/supplies_models.g.dart:79:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/supplies/models/supplies_models.g.dart:104:3 • use_null_aware_elements
+   info • Use the null-aware marker '?' rather than a null check via an 'if' • lib/features/supplies/models/supplies_models.g.dart:319:3 • use_null_aware_elements
+   info • 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre • lib/features/supplies/ui/supply_item_create_screen.dart:150:17 • deprecated_member_use
+warning • The asset directory 'assets/images/' doesn't exist • pubspec.yaml:88:7 • asset_directory_does_not_exist
+warning • Unused import: 'package:hoomi_app/core/api/server_url.dart' • test/app_smoke_test.dart:8:8 • unused_import
+   info • The imported package 'shared_preferences_platform_interface' isn't a dependency of the importing package • test/app_smoke_test.dart:27:8 • depend_on_referenced_packages
+   info • The imported package 'shared_preferences_platform_interface' isn't a dependency of the importing package • test/app_smoke_test.dart:28:8 • depend_on_referenced_packages
+warning • The declaration '_FakeRepository' isn't referenced • test/app_smoke_test.dart:34:7 • unused_element
+  error • The named parameter 'dio' is required, but there's no corresponding argument • test/core/api/dio_provider_test.dart:29:27 • missing_required_argument
+  error • The named parameter 'onLogout' is required, but there's no corresponding argument • test/core/api/dio_provider_test.dart:29:27 • missing_required_argument
+  error • The named parameter 'refreshToken' is required, but there's no corresponding argument • test/core/api/dio_provider_test.dart:29:27 • missing_required_argument
+   info • Angle brackets will be interpreted as HTML • test/core/network/connectivity_service_test.dart:9:43 • unintended_html_in_doc_comment
+   info • Angle brackets will be interpreted as HTML • test/core/network/connectivity_service_test.dart:14:31 • unintended_html_in_doc_comment
+warning • Unused import: 'package:go_router/go_router.dart' • test/core/routing/adaptive_shell_shortcuts_test.dart:7:8 • unused_import
+warning • Unused import: 'package:hoomi_app/core/websocket/websocket_provider.dart' • test/core/routing/adaptive_shell_shortcuts_test.dart:13:8 • unused_import
+   info • The imported package 'shared_preferences_platform_interface' isn't a dependency of the importing package • test/core/routing/adaptive_shell_shortcuts_test.dart:28:8 • depend_on_referenced_packages
+   info • The imported package 'shared_preferences_platform_interface' isn't a dependency of the importing package • test/core/routing/adaptive_shell_shortcuts_test.dart:29:8 • depend_on_referenced_packages
+warning • The declaration '_FakeRepository' isn't referenced • test/core/routing/adaptive_shell_shortcuts_test.dart:37:7 • unused_element
+   info • The imported package 'shared_preferences_platform_interface' isn't a dependency of the importing package • test/core/routing/adaptive_shell_test.dart:29:8 • depend_on_referenced_packages
+   info • The imported package 'shared_preferences_platform_interface' isn't a dependency of the importing package • test/core/routing/adaptive_shell_test.dart:30:8 • depend_on_referenced_packages
+warning • The declaration '_FakeRepository' isn't referenced • test/core/routing/adaptive_shell_test.dart:36:7 • unused_element
+warning • The declaration '_FakeRepository' isn't referenced • test/core/routing/app_router_test.dart:32:7 • unused_element
+  error • 2 positional arguments expected by 'ServerConfigController.new', but 1 found • test/core/routing/app_router_test.dart:111:42 • not_enough_positional_arguments
+warning • Unused import: 'package:hoomi_app/features/items/models/item_models.dart' • test/core/routing/reports_route_test.dart:15:8 • unused_import
+warning • The declaration '_MockAuthRepository' isn't referenced • test/core/routing/reports_route_test.dart:31:7 • unused_element
+warning • Unused import: 'package:hoomi_app/features/items/models/item_models.dart' • test/core/routing/settings_collection_route_test.dart:15:8 • unused_import
+warning • The declaration '_MockAuthRepository' isn't referenced • test/core/routing/settings_collection_route_test.dart:27:7 • unused_element
+warning • Unused import: 'package:hoomi_app/features/items/models/item_models.dart' • test/core/routing/settings_roles_route_test.dart:15:8 • unused_import
+warning • The declaration '_MockAuthRepository' isn't referenced • test/core/routing/settings_roles_route_test.dart:33:7 • unused_element
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/core/websocket/websocket_provider_test.dart:41:36 • missing_required_argument
+   info • Unnecessary use of multiple underscores • test/core/websocket/websocket_provider_test.dart:73:51 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • test/core/websocket/websocket_provider_test.dart:104:51 • unnecessary_underscores
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/core/websocket/websocket_provider_test.dart:129:20 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/core/websocket/websocket_provider_test.dart:132:20 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/core/websocket/websocket_provider_test.dart:135:20 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/core/websocket/websocket_provider_test.dart:141:20 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/core/websocket/websocket_provider_test.dart:144:20 • missing_required_argument
+  error • Undefined name 'wsEventListenerProvider' • test/core/websocket/websocket_provider_test.dart:160:24 • undefined_identifier
+   info • Unnecessary use of multiple underscores • test/core/websocket/websocket_provider_test.dart:160:53 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • test/core/websocket/websocket_provider_test.dart:161:51 • unnecessary_underscores
+  error • Undefined name 'wsEventListenerProvider' • test/core/websocket/websocket_provider_test.dart:170:24 • undefined_identifier
+   info • Unnecessary use of multiple underscores • test/core/websocket/websocket_provider_test.dart:170:53 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • test/core/websocket/websocket_provider_test.dart:171:51 • unnecessary_underscores
+  error • Undefined name 'wsEventListenerProvider' • test/core/websocket/websocket_provider_test.dart:180:24 • undefined_identifier
+   info • Unnecessary use of multiple underscores • test/core/websocket/websocket_provider_test.dart:180:53 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • test/core/websocket/websocket_provider_test.dart:181:51 • unnecessary_underscores
+  error • Undefined name 'wsEventListenerProvider' • test/core/websocket/websocket_provider_test.dart:190:24 • undefined_identifier
+   info • Unnecessary use of multiple underscores • test/core/websocket/websocket_provider_test.dart:190:53 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • test/core/websocket/websocket_provider_test.dart:191:51 • unnecessary_underscores
+  error • Undefined name 'wsEventListenerProvider' • test/core/websocket/websocket_provider_test.dart:200:24 • undefined_identifier
+   info • Unnecessary use of multiple underscores • test/core/websocket/websocket_provider_test.dart:200:53 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • test/core/websocket/websocket_provider_test.dart:201:51 • unnecessary_underscores
+  error • Undefined name 'wsEventListenerProvider' • test/core/websocket/websocket_provider_test.dart:212:26 • undefined_identifier
+   info • Unnecessary use of multiple underscores • test/core/websocket/websocket_provider_test.dart:212:55 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • test/core/websocket/websocket_provider_test.dart:213:53 • unnecessary_underscores
+  error • Undefined name 'wsEventListenerProvider' • test/core/websocket/websocket_provider_test.dart:225:26 • undefined_identifier
+   info • Unnecessary use of multiple underscores • test/core/websocket/websocket_provider_test.dart:225:55 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • test/core/websocket/websocket_provider_test.dart:226:53 • unnecessary_underscores
+  error • Undefined name 'wsEventListenerProvider' • test/core/websocket/websocket_provider_test.dart:236:22 • undefined_identifier
+  error • Undefined name 'wsEventListenerProvider' • test/core/websocket/websocket_provider_test.dart:240:24 • undefined_identifier
+   info • Unnecessary use of multiple underscores • test/core/websocket/websocket_provider_test.dart:240:53 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • test/core/websocket/websocket_provider_test.dart:241:51 • unnecessary_underscores
+  error • Undefined name 'environment' • test/core/websocket/websocket_service_test.dart:44:44 • undefined_identifier
+  error • Undefined name 'environment' • test/core/websocket/websocket_service_test.dart:49:44 • undefined_identifier
+  error • Undefined name 'environment' • test/core/websocket/websocket_service_test.dart:54:44 • undefined_identifier
+  error • Undefined name 'environment' • test/core/websocket/websocket_service_test.dart:59:44 • undefined_identifier
+  error • Undefined name 'environment' • test/core/websocket/websocket_service_test.dart:65:44 • undefined_identifier
+  error • Undefined name 'environment' • test/core/websocket/websocket_service_test.dart:71:45 • undefined_identifier
+   info • Unnecessary use of multiple underscores • test/core/websocket/websocket_service_test.dart:117:31 • unnecessary_underscores
+warning • Unused import: 'package:hoomi_app/core/widgets/image_viewer/viewer_image.dart' • test/core/widgets/image_actions_test.dart:6:8 • unused_import
+  error • The named parameter 'wasPrimary' is required, but there's no corresponding argument • test/core/widgets/image_actions_test.dart:28:12 • missing_required_argument
+   info • Unnecessary use of multiple underscores • test/core/widgets/safe_async_boundary_test.dart:17:24 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • test/core/widgets/safe_async_boundary_test.dart:33:24 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • test/core/widgets/safe_async_boundary_test.dart:89:24 • unnecessary_underscores
+  error • The named parameter 'content' isn't defined • test/features/admin/admin_controllers_28_test.dart:43:49 • undefined_named_parameter
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/admin/admin_controllers_28_test.dart:49:24 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/admin/admin_controllers_28_test.dart:96:24 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/admin/admin_controllers_28_test.dart:144:24 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/admin/admin_controllers_28_test.dart:202:24 • missing_required_argument
+  error • The getter 'content' isn't defined for the type 'LandingPageContent' • test/features/admin/admin_repository_28_test.dart:39:23 • undefined_getter
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/admin/branding_controller_test.dart:33:20 • missing_required_argument
+  error • The named parameter 'ownerEmail' isn't defined • test/features/admin/collections_controller_test.dart:18:5 • undefined_named_parameter
+  error • The named parameter 'itemCount' isn't defined • test/features/admin/collections_controller_test.dart:19:5 • undefined_named_parameter
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/admin/collections_controller_test.dart:28:20 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/admin/subscription_tiers_controller_test.dart:35:20 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/admin/unblock_requests_controller_test.dart:28:20 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/admin/user_subscriptions_controller_test.dart:56:20 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/admin/users_controller_test.dart:52:20 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/analytics/analytics_controller_test.dart:59:20 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/analytics/analytics_controller_test.dart:82:20 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/analytics/analytics_controller_test.dart:136:20 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/analytics/analytics_controller_test.dart:156:20 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/analytics/analytics_controller_test.dart:182:20 • missing_required_argument
+  error • Target of URI doesn't exist: 'package:hoomi_app/core/app.dart' • test/features/auth/auth_app_flow_test.dart:5:8 • uri_does_not_exist
+  error • The argument type '_MemoryStorage' can't be assigned to the parameter type 'FlutterSecureStorage'.  • test/features/auth/auth_app_flow_test.dart:31:29 • argument_type_not_assignable
+  error • '_FakePaymentRepository.fetchSubscriptionStatus' ('Future<SubscriptionStatus> Function()') isn't a valid override of 'PaymentRepository.fetchSubscriptionStatus' ('Future<SubscriptionStatus> Function({CancelToken? cancelToken})') • test/features/auth/auth_app_flow_test.dart:49:30 • invalid_override
+  error • No associated named super constructor parameter • test/features/auth/auth_app_flow_test.dart:63:20 • super_formal_parameter_without_associated_named
+  error • 2 positional arguments expected by 'ServerConfigController.new', but 1 found • test/features/auth/auth_app_flow_test.dart:101:42 • not_enough_positional_arguments
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/auth/auth_app_flow_test.dart:114:7 • missing_required_argument
+  error • The name 'HoomiApp' isn't a class • test/features/auth/auth_app_flow_test.dart:184:22 • creation_with_non_type
+  error • The name 'HoomiApp' isn't a class • test/features/auth/auth_app_flow_test.dart:219:24 • creation_with_non_type
+  error • The name 'HoomiApp' isn't a class • test/features/auth/auth_app_flow_test.dart:256:22 • creation_with_non_type
+  error • The name 'HoomiApp' isn't a class • test/features/auth/auth_app_flow_test.dart:312:22 • creation_with_non_type
+  error • The named parameter 'repository' isn't defined • test/features/auth/auth_controller_blocked_test.dart:59:7 • undefined_named_parameter
+  error • The named parameter 'repository' isn't defined • test/features/auth/auth_controller_test.dart:58:7 • undefined_named_parameter
+warning • Unused import: 'package:dio/io.dart' • test/features/auth/auth_repository_oidc_test.dart:4:8 • unused_import
+  error • '_FakeAuthRepository.checkServerStatus' ('Future<bool> Function()') isn't a valid override of 'AuthRepository.checkServerStatus' ('Future<bool> Function({CancelToken? cancelToken})') • test/features/auth/login_screen_test.dart:19:16 • invalid_override
+  error • No associated named super constructor parameter • test/features/auth/login_screen_test.dart:25:20 • super_formal_parameter_without_associated_named
+  error • The argument type '_MemoryStorage' can't be assigned to the parameter type 'FlutterSecureStorage'.  • test/features/auth/login_screen_test.dart:45:29 • argument_type_not_assignable
+  error • 2 positional arguments expected by 'ServerConfigController.new', but 1 found • test/features/auth/login_screen_test.dart:63:42 • not_enough_positional_arguments
+  error • No associated named super constructor parameter • test/features/auth/register_screen_test.dart:15:20 • super_formal_parameter_without_associated_named
+  error • The argument type '_MemoryStorage' can't be assigned to the parameter type 'FlutterSecureStorage'.  • test/features/auth/register_screen_test.dart:53:29 • argument_type_not_assignable
+  error • The argument type '_MemoryStorage' can't be assigned to the parameter type 'FlutterSecureStorage'.  • test/features/auth/two_factor_screen_test.dart:24:29 • argument_type_not_assignable
+  error • No associated named super constructor parameter • test/features/auth/two_factor_screen_test.dart:34:20 • super_formal_parameter_without_associated_named
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/calendar/calendar_controller_test.dart:29:18 • missing_required_argument
+   info • Parameter 'repository' could be a super parameter • test/features/calendar/calendar_screen_test.dart:14:3 • use_super_parameters
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/calendar/calendar_screen_test.dart:17:8 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/dashboard/dashboard_controller_test.dart:60:18 • missing_required_argument
+  error • The argument type '_MemoryStorage' can't be assigned to the parameter type 'FlutterSecureStorage'.  • test/features/dashboard/dashboard_screen_test.dart:33:29 • argument_type_not_assignable
+  error • No associated named super constructor parameter • test/features/dashboard/dashboard_screen_test.dart:47:20 • super_formal_parameter_without_associated_named
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/dashboard/dashboard_screen_test.dart:60:7 • missing_required_argument
+warning • Unused import: 'package:flutter/widgets.dart' • test/features/dashboard/pantry_registry_test.dart:1:8 • unused_import
+warning • The operand can't be 'null', so the condition is always 'true' • test/features/dashboard/widget_filter_test.dart:123:39 • unnecessary_null_comparison
+   info • The local variable '_rate' starts with an underscore • test/features/expenses/exchange_rates_list_controller_test.dart:8:19 • no_leading_underscores_for_local_identifiers
+   info • The member 'seedFrom' overrides an inherited member but isn't annotated with '@override' • test/features/expenses/expenses_category_reorder_screen_test.dart:77:8 • annotate_overrides
+   info • The local variable '_wrap' starts with an underscore • test/features/expenses/expenses_exchange_rate_set_dialog_test.dart:9:10 • no_leading_underscores_for_local_identifiers
+   info • The local variable '_rate' starts with an underscore • test/features/expenses/expenses_exchange_rates_screen_test.dart:14:19 • no_leading_underscores_for_local_identifiers
+   info • The local variable '_wrap' starts with an underscore • test/features/expenses/expenses_exchange_rates_screen_test.dart:31:10 • no_leading_underscores_for_local_identifiers
+   info • The local variable '_wrap' starts with an underscore • test/features/expenses/expenses_explorers_screen_test.dart:28:10 • no_leading_underscores_for_local_identifiers
+warning • The value of the field '_stubRepo' isn't used • test/features/expenses/expenses_format_preferences_screen_test.dart:97:28 • unused_field
+   info • The local variable '_wrap' starts with an underscore • test/features/expenses/expenses_import_screen_test.dart:14:10 • no_leading_underscores_for_local_identifiers
+warning • The value of the field '_repo' isn't used • test/features/expenses/expenses_mcp_info_screen_test.dart:91:28 • unused_field
+   info • Unnecessary use of multiple underscores • test/features/expenses/expenses_repository_test.dart:98:29 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • test/features/expenses/expenses_repository_test.dart:313:27 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • test/features/expenses/expenses_repository_test.dart:334:27 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • test/features/expenses/expenses_repository_test.dart:467:27 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • test/features/expenses/expenses_repository_test.dart:516:27 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • test/features/expenses/expenses_repository_test.dart:535:27 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • test/features/expenses/expenses_repository_test.dart:571:27 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • test/features/expenses/expenses_repository_test.dart:646:27 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • test/features/expenses/expenses_repository_test.dart:702:27 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • test/features/expenses/expenses_repository_test.dart:793:28 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • test/features/expenses/expenses_repository_test.dart:913:28 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • test/features/expenses/expenses_repository_test.dart:926:27 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • test/features/expenses/expenses_repository_test.dart:1167:27 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • test/features/expenses/expenses_repository_test.dart:1282:25 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • test/features/expenses/expenses_repository_test.dart:1283:25 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • test/features/expenses/expenses_repository_test.dart:1284:26 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • test/features/expenses/expenses_repository_test.dart:1285:24 • unnecessary_underscores
+   info • The local variable '_wrap' starts with an underscore • test/features/expenses/expenses_statistics_screen_test.dart:20:10 • no_leading_underscores_for_local_identifiers
+   info • The local variable '_wrapRouter' starts with an underscore • test/features/expenses/expenses_tags_screen_test.dart:47:10 • no_leading_underscores_for_local_identifiers
+   info • The local variable '_wrap' starts with an underscore • test/features/expenses/expenses_tags_screen_test.dart:60:10 • no_leading_underscores_for_local_identifiers
+   info • The local variable '_stubRouter' starts with an underscore • test/features/expenses/expenses_tags_screen_test.dart:73:12 • no_leading_underscores_for_local_identifiers
+   info • The local variable '_wrap' starts with an underscore • test/features/expenses/expenses_templates_screen_test.dart:38:10 • no_leading_underscores_for_local_identifiers
+warning • The declaration 'makeRow' isn't referenced • test/features/expenses/explorer_results_controller_test.dart:8:19 • unused_element
+   info • Unnecessary use of multiple underscores • test/features/expenses/format_mcp_map_repository_test.dart:97:28 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • test/features/expenses/format_mcp_map_repository_test.dart:145:25 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • test/features/expenses/format_mcp_map_repository_test.dart:146:24 • unnecessary_underscores
+warning • A value for optional parameter 'amountsBuilder' isn't ever given • test/features/expenses/statistics_controller_test.dart:154:10 • unused_element_parameter
+warning • The declaration 'makeTpl' isn't referenced • test/features/expenses/templates_list_controller_test.dart:8:15 • unused_element
+   info • Unnecessary use of multiple underscores • test/features/food/food_audit_controller_test.dart:16:53 • unnecessary_underscores
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/food/food_controller_test.dart:47:20 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/items/activity_tab_controller_test.dart:35:12 • missing_required_argument
+   info • Invalid use of a private type in a public API • test/features/items/duplicate_item_dialog_test.dart:26:9 • library_private_types_in_public_api
+   info • Unnecessary use of multiple underscores • test/features/items/duplicate_item_dialog_test.dart:103:54 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • test/features/items/duplicate_item_dialog_test.dart:103:58 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • test/features/items/duplicate_item_dialog_test.dart:138:36 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • test/features/items/duplicate_item_dialog_test.dart:138:40 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • test/features/items/duplicate_item_dialog_test.dart:170:30 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • test/features/items/duplicate_item_dialog_test.dart:170:34 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • test/features/items/duplicate_item_dialog_test.dart:190:30 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • test/features/items/duplicate_item_dialog_test.dart:190:34 • unnecessary_underscores
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/items/item_detail_screen_test.dart:17:7 • missing_required_argument
+warning • The declaration '_wrap' isn't referenced • test/features/items/item_detail_sections_test.dart:132:8 • unused_element
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/items/item_form_screen_test.dart:31:8 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/items/item_form_screen_test.dart:41:7 • missing_required_argument
+   info • The import of 'package:flutter/foundation.dart' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/material.dart' • test/features/items/item_form_shortcuts_test.dart:2:8 • unnecessary_import
+   info • The imported package 'shared_preferences_platform_interface' isn't a dependency of the importing package • test/features/items/item_form_shortcuts_test.dart:16:8 • depend_on_referenced_packages
+   info • The imported package 'shared_preferences_platform_interface' isn't a dependency of the importing package • test/features/items/item_form_shortcuts_test.dart:17:8 • depend_on_referenced_packages
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/items/item_form_shortcuts_test.dart:35:8 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/items/item_form_shortcuts_test.dart:45:7 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/items/items_list_screen_test.dart:60:7 • missing_required_argument
+  error • The named parameter 'viewMode' is required, but there's no corresponding argument • test/features/items/items_list_screen_test.dart:141:14 • missing_required_argument
+  error • The named parameter 'viewMode' is required, but there's no corresponding argument • test/features/items/items_list_screen_test.dart:164:14 • missing_required_argument
+  error • The named parameter 'viewMode' is required, but there's no corresponding argument • test/features/items/items_list_screen_test.dart:184:14 • missing_required_argument
+  error • The named parameter 'viewMode' is required, but there's no corresponding argument • test/features/items/items_list_screen_test.dart:210:14 • missing_required_argument
+  error • The named parameter 'viewMode' is required, but there's no corresponding argument • test/features/items/items_list_screen_test.dart:230:14 • missing_required_argument
+  error • The named parameter 'viewMode' is required, but there's no corresponding argument • test/features/items/items_list_screen_test.dart:254:21 • missing_required_argument
+  error • The named parameter 'viewMode' is required, but there's no corresponding argument • test/features/items/items_list_screen_test.dart:318:14 • missing_required_argument
+   info • The imported package 'shared_preferences_platform_interface' isn't a dependency of the importing package • test/features/locations/location_detail_screen_test.dart:22:8 • depend_on_referenced_packages
+   info • The imported package 'shared_preferences_platform_interface' isn't a dependency of the importing package • test/features/locations/location_detail_screen_test.dart:23:8 • depend_on_referenced_packages
+   info • The imported package 'shared_preferences_platform_interface' isn't a dependency of the importing package • test/features/locations/locations_screen_test.dart:13:8 • depend_on_referenced_packages
+   info • The imported package 'shared_preferences_platform_interface' isn't a dependency of the importing package • test/features/locations/locations_screen_test.dart:14:8 • depend_on_referenced_packages
+   info • The imported package 'shared_preferences_platform_interface' isn't a dependency of the importing package • test/features/locations/taxonomy_controller_test.dart:14:8 • depend_on_referenced_packages
+   info • The imported package 'shared_preferences_platform_interface' isn't a dependency of the importing package • test/features/locations/taxonomy_controller_test.dart:15:8 • depend_on_referenced_packages
+  error • The getter 'showItems' isn't defined for the type 'TaxonomyState' • test/features/locations/taxonomy_controller_test.dart:317:31 • undefined_getter
+  error • The method 'toggleShowItems' isn't defined for the type 'TaxonomyController' • test/features/locations/taxonomy_controller_test.dart:319:24 • undefined_method
+  error • The getter 'showItems' isn't defined for the type 'TaxonomyState' • test/features/locations/taxonomy_controller_test.dart:321:31 • undefined_getter
+  error • The method 'toggleShowItems' isn't defined for the type 'TaxonomyController' • test/features/locations/taxonomy_controller_test.dart:340:24 • undefined_method
+   info • The imported package 'shared_preferences_platform_interface' isn't a dependency of the importing package • test/features/locations/taxonomy_picker_test.dart:12:8 • depend_on_referenced_packages
+   info • The imported package 'shared_preferences_platform_interface' isn't a dependency of the importing package • test/features/locations/taxonomy_picker_test.dart:13:8 • depend_on_referenced_packages
+   info • The imported package 'shared_preferences_platform_interface' isn't a dependency of the importing package • test/features/locations/widgets/location_bulk_action_sheet_test.dart:16:8 • depend_on_referenced_packages
+   info • The imported package 'shared_preferences_platform_interface' isn't a dependency of the importing package • test/features/locations/widgets/location_bulk_action_sheet_test.dart:17:8 • depend_on_referenced_packages
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/maintenance/maintenance_controller_test.dart:43:18 • missing_required_argument
+  error • The named parameter 'name' is required, but there's no corresponding argument • test/features/maintenance/maintenance_controller_test.dart:167:29 • missing_required_argument
+  error • The named parameter 'name' is required, but there's no corresponding argument • test/features/maintenance/maintenance_controller_test.dart:179:31 • missing_required_argument
+  error • The named parameter 'name' is required, but there's no corresponding argument • test/features/maintenance/maintenance_controller_test.dart:184:29 • missing_required_argument
+  error • The named parameter 'name' is required, but there's no corresponding argument • test/features/maintenance/maintenance_screen_test.dart:44:19 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/maintenance/maintenance_screen_test.dart:55:16 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/maintenance/maintenance_screen_test.dart:81:22 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/maintenance/maintenance_screen_test.dart:110:22 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/maintenance/maintenance_screen_test.dart:151:22 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/maintenance/maintenance_screen_test.dart:183:22 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/notifications/notifications_controller_test.dart:36:20 • missing_required_argument
+warning • Unused import: 'package:hoomi_app/features/printing/models/printing_models.dart' • test/features/printing/data/printing_repository_weight_history_test.dart:4:8 • unused_import
+   info • The import of 'package:flutter/services.dart' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/material.dart' • test/features/printing/ui/printing_batch_spool_form_sheet_test.dart:3:8 • unnecessary_import
+warning • The getter doesn't override an inherited getter • test/features/printing/ui/printing_batch_spool_form_sheet_test.dart:95:11 • override_on_non_overriding_member
+warning • Unused import: 'package:flutter/services.dart' • test/features/printing/ui/printing_filament_form_dialog_test.dart:3:8 • unused_import
+warning • The declaration '_openAdvanced' isn't referenced • test/features/printing/ui/printing_filament_form_dialog_test.dart:95:14 • unused_element
+   info • Parameters ''repository' and 'cancelToken'' could be super parameters • test/features/printing/ui/printing_job_form_sheet_test.dart:74:3 • use_super_parameters
+warning • Unused import: 'package:hoomi_app/features/printing/ui/widgets/printing_manufacturer_form_dialog.dart' • test/features/printing/ui/printing_manufacturers_screen_test.dart:12:8 • unused_import
+warning • The declaration '_RowActionProbe' isn't referenced • test/features/printing/ui/printing_manufacturers_screen_test.dart:209:6 • unused_element
+warning • The value of the field 'edit' isn't used • test/features/printing/ui/printing_manufacturers_screen_test.dart:209:24 • unused_field
+warning • The value of the field 'delete' isn't used • test/features/printing/ui/printing_manufacturers_screen_test.dart:209:30 • unused_field
+warning • The value of the field '_dio' isn't used • test/features/printing/ui/printing_printer_auto_jobs_section_test.dart:41:13 • unused_field
+warning • The getter doesn't override an inherited getter • test/features/printing/ui/printing_printer_form_sheet_test.dart:77:11 • override_on_non_overriding_member
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/profile/security_controller_test.dart:36:20 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/recipes/recipe_list_controller_test.dart:42:20 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/reports/bom_report_controller_test.dart:30:20 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/reports/bom_report_controller_test.dart:48:20 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/reports/bom_report_controller_test.dart:70:20 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/reports/insurance_report_controller_test.dart:36:20 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/reports/insurance_report_controller_test.dart:66:20 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/reports/insurance_report_controller_test.dart:83:20 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/reports/insurance_report_controller_test.dart:120:20 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/reports/reports_screen_test.dart:67:17 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/reports/reports_screen_test.dart:70:22 • missing_required_argument
+  error • 2 positional arguments expected by 'ScannerController.new', but 1 found • test/features/scanner/data/scanner_controller_test.dart:20:46 • not_enough_positional_arguments
+   info • The imported package 'shared_preferences_platform_interface' isn't a dependency of the importing package • test/features/search/global_search_overlay_test.dart:16:8 • depend_on_referenced_packages
+   info • The imported package 'shared_preferences_platform_interface' isn't a dependency of the importing package • test/features/search/global_search_overlay_test.dart:17:8 • depend_on_referenced_packages
+warning • A value for optional parameter 'fetchResult' isn't ever given • test/features/search/global_search_overlay_test.dart:22:30 • unused_element_parameter
+warning • A value for optional parameter 'items' isn't ever given • test/features/search/global_search_overlay_test.dart:36:33 • unused_element_parameter
+   info • The imported package 'shared_preferences_platform_interface' isn't a dependency of the importing package • test/features/search/recent_searches_store_test.dart:2:8 • depend_on_referenced_packages
+   info • The imported package 'shared_preferences_platform_interface' isn't a dependency of the importing package • test/features/search/recent_searches_store_test.dart:3:8 • depend_on_referenced_packages
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/settings/api_keys_controller_test.dart:32:20 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/settings/collection_controller_test.dart:27:20 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/settings/invites_controller_test.dart:33:20 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/settings/members_controller_test.dart:35:20 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/settings/notifiers_controller_test.dart:41:20 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/settings/roles_controller_test.dart:43:20 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/settings/shares_controller_test.dart:34:20 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/settings/subscription_controller_test.dart:35:20 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/settings/tools_controller_test.dart:19:20 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/settings/trash_controller_test.dart:35:20 • missing_required_argument
+  error • The named parameter 'repository' isn't defined • test/features/shell/quick_create_fab_test.dart:23:10 • undefined_named_parameter
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/shopping/shopping_lists_controller_test.dart:52:20 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/supplies/supplies_controller_test.dart:53:20 • missing_required_argument
+  error • The named parameter 'cancelToken' is required, but there's no corresponding argument • test/features/tags/tag_board_test.dart:22:7 • missing_required_argument
+   info • Parameter 'initialState' could be a super parameter • test/features/templates/templates_screen_test.dart:15:3 • use_super_parameters
+   info • Don't invoke 'print' in production code • tool/audit/generate_matrix.dart:357:3 • avoid_print
+   info • Don't invoke 'print' in production code • tool/audit/generate_matrix.dart:358:3 • avoid_print
+   info • Don't invoke 'print' in production code • tool/audit/generate_matrix.dart:359:3 • avoid_print
+   info • Don't invoke 'print' in production code • tool/audit/generate_matrix.dart:360:3 • avoid_print
+   info • Don't invoke 'print' in production code • tool/audit/generate_matrix.dart:361:3 • avoid_print
+   info • Don't invoke 'print' in production code • tool/audit/generate_matrix.dart:362:3 • avoid_print
+   info • Don't invoke 'print' in production code • tool/audit/generate_matrix.dart:363:3 • avoid_print
+   info • Don't invoke 'print' in production code • tool/audit/generate_matrix.dart:364:3 • avoid_print
+   info • Don't invoke 'print' in production code • tool/audit/generate_matrix.dart:365:3 • avoid_print
+   info • Don't invoke 'print' in production code • tool/audit/generate_matrix.dart:366:3 • avoid_print
+   info • Don't invoke 'print' in production code • tool/audit/load_spec.dart:151:5 • avoid_print
+   info • Don't invoke 'print' in production code • tool/audit/walk_flutter.dart:237:5 • avoid_print
+
+434 issues found. (ran in 21.9s)
