@@ -56,13 +56,6 @@ import '../../features/profile/ui/profile_screen.dart';
 import '../../features/profile/ui/security_screen.dart';
 import '../../features/scanner/ui/scanner_screen.dart';
 import '../../features/food/ui/food_barcode_scan_screen.dart';
-import '../../features/shopping/ui/shopping_analytics_screen.dart';
-import '../../features/shopping/ui/shopping_list_detail_screen.dart';
-import '../../features/shopping/ui/shopping_lists_screen.dart';
-import '../../features/shopping/ui/shopping_store_detail_screen.dart';
-import '../../features/shopping/ui/shopping_stores_screen.dart';
-import '../../features/shopping/ui/shopping_templates_screen.dart';
-import '../../features/shopping/ui/shopping_trip_screen.dart';
 import '../../features/recipes/ui/recipes_screen.dart';
 import '../../features/recipes/ui/recipe_detail_screen.dart';
 import '../../features/recipes/ui/recipe_create_screen.dart';
@@ -463,8 +456,10 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   ),
                 ],
               ),
+              // Shopping subtree — wired from `manifest.yaml` via the
+              // `screenFactories` registry (Task 4).
               GoRoute(
-                path: AppRoutes.shopping,
+                path: routeManifest.firstWhere((r) => r.id == 'shoppingRoot').path,
                 redirect: (context, state) {
                   final tier = ref
                       .read(subscriptionStatusNotifierProvider)
@@ -476,11 +471,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   }
                   return null;
                 },
-                builder: (context, state) {
-                  final showCreate =
-                      state.uri.queryParameters['showCreate'] == 'true';
-                  return ShoppingListsScreen(showCreateSheet: showCreate);
-                },
+                builder: (c, s) => screenFactories['shoppingRoot']!(c, s),
                 routes: [
                   GoRoute(
                     path: 'new',
@@ -489,7 +480,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   ),
                   GoRoute(
                     path: 'stores',
-                    builder: (c, s) => const ShoppingStoresScreen(),
+                    builder: (c, s) => screenFactories['shoppingStores']!(c, s),
                     routes: [
                       GoRoute(
                         path: 'new',
@@ -497,32 +488,30 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                       ),
                       GoRoute(
                         path: ':id',
-                        builder: (c, s) => ShoppingStoreDetailScreen(
-                          storeId: s.pathParameters['id']!,
-                        ),
+                        builder: (c, s) =>
+                            screenFactories['shoppingStoreDetail']!(c, s),
                       ),
                     ],
                   ),
                   GoRoute(
                     path: 'templates',
-                    builder: (c, s) => const ShoppingTemplatesScreen(),
+                    builder: (c, s) =>
+                        screenFactories['shoppingTemplates']!(c, s),
                   ),
                   GoRoute(
                     path: 'analytics',
-                    builder: (c, s) => const ShoppingAnalyticsScreen(),
+                    builder: (c, s) =>
+                        screenFactories['shoppingAnalytics']!(c, s),
                   ),
                   GoRoute(
                     path: ':id',
-                    builder: (c, s) => ShoppingListDetailScreen(
-                      listId: s.pathParameters['id']!,
-                    ),
+                    builder: (c, s) =>
+                        screenFactories['shoppingListDetail']!(c, s),
                     routes: [
                       GoRoute(
                         path: 'trip',
-                        builder: (c, s) => ShoppingTripScreen(
-                          listId: s.pathParameters['id']!,
-                          storeId: s.uri.queryParameters['storeId'],
-                        ),
+                        builder: (c, s) =>
+                            screenFactories['shoppingListTrip']!(c, s),
                       ),
                     ],
                   ),

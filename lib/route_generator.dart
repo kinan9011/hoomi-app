@@ -72,7 +72,7 @@ class _RouteGenerator implements Builder {
       final redirect = m['redirect_to'] as String?;
       final factoryExpr = screen != null
           ? "(c, s) => screenFactories['$id']!(c, s)"
-          : "throw UnimplementedError('Route $id')";
+          : "// ignore: dead_code\n          (c, s) { throw UnimplementedError('Route $id'); }";
       buffer.writeln('  RouteSpec(id: \'$id\', path: \'$path\', '
           'module: \'$module\', screenFactory: $factoryExpr, '
           'fullscreen: $fullscreen, showInDrawer: $showInDrawer, '

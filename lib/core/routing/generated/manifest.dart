@@ -41,6 +41,24 @@ class Routes {
   static String pantrySuppliesDetail_({required String id}) => '/pantry/supplies/$id';
   static const pantrySuppliesBatches = RouteRef('/pantry/supplies/:id/batches', <String>['id']);
   static String pantrySuppliesBatches_({required String id}) => '/pantry/supplies/$id/batches';
+  static const shoppingRoot = RouteRef('/shopping', []);
+  static String shoppingRoot_() => '/shopping';
+  static const shoppingNew = RouteRef('/shopping/new', []);
+  static String shoppingNew_() => '/shopping/new';
+  static const shoppingStores = RouteRef('/shopping/stores', []);
+  static String shoppingStores_() => '/shopping/stores';
+  static const shoppingStoreNew = RouteRef('/shopping/stores/new', []);
+  static String shoppingStoreNew_() => '/shopping/stores/new';
+  static const shoppingStoreDetail = RouteRef('/shopping/stores/:id', <String>['id']);
+  static String shoppingStoreDetail_({required String id}) => '/shopping/stores/$id';
+  static const shoppingTemplates = RouteRef('/shopping/templates', []);
+  static String shoppingTemplates_() => '/shopping/templates';
+  static const shoppingAnalytics = RouteRef('/shopping/analytics', []);
+  static String shoppingAnalytics_() => '/shopping/analytics';
+  static const shoppingListDetail = RouteRef('/shopping/:id', <String>['id']);
+  static String shoppingListDetail_({required String id}) => '/shopping/$id';
+  static const shoppingListTrip = RouteRef('/shopping/:id/trip', <String>['id']);
+  static String shoppingListTrip_({required String id}) => '/shopping/$id/trip';
 }
 typedef ScreenFactory = Widget Function(BuildContext, GoRouterState);
 class RouteSpec {
@@ -69,4 +87,15 @@ final routeManifest = <RouteSpec>[
   RouteSpec(id: 'pantrySuppliesCategories', path: '/pantry/supplies/categories', module: 'pantry', screenFactory: (c, s) => screenFactories['pantrySuppliesCategories']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'pantrySupplies', params: [], redirectTo: null),
   RouteSpec(id: 'pantrySuppliesDetail', path: '/pantry/supplies/:id', module: 'pantry', screenFactory: (c, s) => screenFactories['pantrySuppliesDetail']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'pantrySupplies', params: <String>['id'], redirectTo: null),
   RouteSpec(id: 'pantrySuppliesBatches', path: '/pantry/supplies/:id/batches', module: 'pantry', screenFactory: (c, s) => screenFactories['pantrySuppliesBatches']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'pantrySuppliesDetail', params: <String>['id'], redirectTo: null),
+  RouteSpec(id: 'shoppingRoot', path: '/shopping', module: 'shopping', screenFactory: (c, s) => screenFactories['shoppingRoot']!(c, s), fullscreen: false, showInDrawer: true, primary: true, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'shoppingNew', path: '/shopping/new', module: 'shopping', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route shoppingNew'); }, fullscreen: false, showInDrawer: false, primary: false, parent: 'shoppingRoot', params: [], redirectTo: '/shopping?showCreate=true'),
+  RouteSpec(id: 'shoppingStores', path: '/shopping/stores', module: 'shopping', screenFactory: (c, s) => screenFactories['shoppingStores']!(c, s), fullscreen: false, showInDrawer: true, primary: false, parent: 'shoppingRoot', params: [], redirectTo: null),
+  RouteSpec(id: 'shoppingStoreNew', path: '/shopping/stores/new', module: 'shopping', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route shoppingStoreNew'); }, fullscreen: false, showInDrawer: false, primary: false, parent: 'shoppingStores', params: [], redirectTo: '/shopping/stores'),
+  RouteSpec(id: 'shoppingStoreDetail', path: '/shopping/stores/:id', module: 'shopping', screenFactory: (c, s) => screenFactories['shoppingStoreDetail']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'shoppingStores', params: <String>['id'], redirectTo: null),
+  RouteSpec(id: 'shoppingTemplates', path: '/shopping/templates', module: 'shopping', screenFactory: (c, s) => screenFactories['shoppingTemplates']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'shoppingRoot', params: [], redirectTo: null),
+  RouteSpec(id: 'shoppingAnalytics', path: '/shopping/analytics', module: 'shopping', screenFactory: (c, s) => screenFactories['shoppingAnalytics']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'shoppingRoot', params: [], redirectTo: null),
+  RouteSpec(id: 'shoppingListDetail', path: '/shopping/:id', module: 'shopping', screenFactory: (c, s) => screenFactories['shoppingListDetail']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'shoppingRoot', params: <String>['id'], redirectTo: null),
+  RouteSpec(id: 'shoppingListTrip', path: '/shopping/:id/trip', module: 'shopping', screenFactory: (c, s) => screenFactories['shoppingListTrip']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'shoppingListDetail', params: <String>['id'], redirectTo: null),
 ];

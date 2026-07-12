@@ -9,6 +9,13 @@ import '../../features/food/ui/food_dashboard_screen.dart';
 import '../../features/food/ui/food_item_create_screen.dart';
 import '../../features/food/ui/food_item_detail_screen.dart';
 import '../../features/food/ui/food_items_list_screen.dart';
+import '../../features/shopping/ui/shopping_analytics_screen.dart';
+import '../../features/shopping/ui/shopping_list_detail_screen.dart';
+import '../../features/shopping/ui/shopping_lists_screen.dart';
+import '../../features/shopping/ui/shopping_store_detail_screen.dart';
+import '../../features/shopping/ui/shopping_stores_screen.dart';
+import '../../features/shopping/ui/shopping_templates_screen.dart';
+import '../../features/shopping/ui/shopping_trip_screen.dart';
 import '../../features/supplies/ui/supplies_batches_screen.dart';
 import '../../features/supplies/ui/supplies_categories_screen.dart';
 import '../../features/supplies/ui/supplies_list_screen.dart';
@@ -39,4 +46,19 @@ final Map<String, ScreenFactory> screenFactories = {
       SupplyItemDetailScreen(itemId: s.pathParameters['id']!),
   'pantrySuppliesBatches': (c, s) =>
       SuppliesBatchesScreen(itemId: s.pathParameters['id']!),
+  'shoppingRoot': (c, s) {
+    final showCreate = s.uri.queryParameters['showCreate'] == 'true';
+    return ShoppingListsScreen(showCreateSheet: showCreate);
+  },
+  'shoppingStores': (c, s) => const ShoppingStoresScreen(),
+  'shoppingStoreDetail': (c, s) =>
+      ShoppingStoreDetailScreen(storeId: s.pathParameters['id']!),
+  'shoppingTemplates': (c, s) => const ShoppingTemplatesScreen(),
+  'shoppingAnalytics': (c, s) => const ShoppingAnalyticsScreen(),
+  'shoppingListDetail': (c, s) =>
+      ShoppingListDetailScreen(listId: s.pathParameters['id']!),
+  'shoppingListTrip': (c, s) => ShoppingTripScreen(
+        listId: s.pathParameters['id']!,
+        storeId: s.uri.queryParameters['storeId'],
+      ),
 };

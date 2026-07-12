@@ -107,3 +107,54 @@ routes:
     screen: SuppliesBatchesScreen
     params: { id: uuid }
     show_in_drawer: false
+  - id: shoppingRoot
+    path: /shopping
+    module: shopping
+    screen: ShoppingListsScreen
+    primary: true
+    show_in_drawer: true
+    premium: true
+  - id: shoppingNew
+    path: /shopping/new
+    module: shopping
+    parent: shoppingRoot
+    redirect_to: "/shopping?showCreate=true"
+  - id: shoppingStores
+    path: /shopping/stores
+    module: shopping
+    parent: shoppingRoot
+    screen: ShoppingStoresScreen
+    show_in_drawer: true
+  - id: shoppingStoreNew
+    path: /shopping/stores/new
+    module: shopping
+    parent: shoppingStores
+    redirect_to: "/shopping/stores"
+  - id: shoppingStoreDetail
+    path: /shopping/stores/:id
+    module: shopping
+    parent: shoppingStores
+    screen: ShoppingStoreDetailScreen
+    params: { id: uuid }
+  - id: shoppingTemplates
+    path: /shopping/templates
+    module: shopping
+    parent: shoppingRoot
+    screen: ShoppingTemplatesScreen
+  - id: shoppingAnalytics
+    path: /shopping/analytics
+    module: shopping
+    parent: shoppingRoot
+    screen: ShoppingAnalyticsScreen
+  - id: shoppingListDetail
+    path: /shopping/:id
+    module: shopping
+    parent: shoppingRoot
+    screen: ShoppingListDetailScreen
+    params: { id: uuid }
+  - id: shoppingListTrip
+    path: /shopping/:id/trip
+    module: shopping
+    parent: shoppingListDetail
+    screen: ShoppingTripScreen
+    params: { id: uuid }
