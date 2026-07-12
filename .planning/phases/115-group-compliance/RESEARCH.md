@@ -7,258 +7,267 @@
 
 ---
 
-## 1. Scope: What the Audit Says
+## 1. Scope: Actual Gaps from Audit
 
-From `tool/audit/out/REQUIREMENTS-APP.md` [VERIFIED: codebase read]:
+From `tool/audit/out/AUDIT-APP.md` and `tool/audit/out/REQUIREMENTS-APP.md` [VERIFIED: codebase read]:
 
-| GAP | Method | Path | Tag |
-|-----|--------|------|-----|
-| GAP-012 | GET | `/api/v1/admin/collections/{collection_id}/members` | Admin/Group |
-| GAP-013 | DELETE | `/api/v1/admin/collections/{collection_id}/members/{user_id}` | Admin/Group |
-| GAP-014 | PUT | `/api/v1/admin/collections/{collection_id}/members/{user_id}/role` | Admin/Group |
-| GAP-015 | GET | `/api/v1/admin/collections/{collection_id}/roles` | Admin/Group |
-| GAP-044 | GET | `/api/v1/groups/members` | Group |
-| GAP-045 | POST | `/api/v1/groups/members` | Group |
-| GAP-046 | PUT | `/api/v1/groups/settings/require-2fa` | Group |
-| GAP-047 | GET | `/api/v1/groups/storage` | Group |
-| GAP-048 | PUT | `/api/v1/groups/storage` | Group |
-| GAP-089 | GET | `/api/v1/users/self/auth-links` | User |
-| GAP-090 | GET | `/api/v1/users/self/security-events` | User |
-| GAP-091 | GET | `/api/v1/users/self/sessions` | User |
-| GAP-092 | DELETE | `/api/v1/users/self/sessions/{id}` | User |
+| GAP | Method | Path | Tag | Audit Status |
+|-----|--------|------|-----|--------------|
+| GAP-037 | GET | `/api/v1/groups/members` | Group | ✗ MISS (but is really DRIFT) |
+| GAP-038 | POST | `/api/v1/groups/members` | Group | ✗ MISS |
+| GAP-039 | PUT | `/api/v1/groups/settings/require-2fa` | Group | ✗ MISS |
+| GAP-040 | GET | `/api/v1/groups/storage` | Group | ✗ MISS |
+| GAP-041 | PUT | `/api/v1/groups/storage` | Group | ✗ MISS |
+| GAP-080 | GET | `/api/v1/users/self/auth-links` | User | ✗ MISS |
+| GAP-081 | GET | `/api/v1/users/self/security-events` | User | ✗ MISS |
+| GAP-082 | GET | `/api/v1/users/self/sessions` | User | ✗ MISS |
+| GAP-083 | DELETE | `/api/v1/users/self/sessions/{id}` | User | ✗ MISS |
 
-**Sharing:** 4/4 MATCH — fully implemented. No gaps.
-**Permissions:** 1/1 MATCH — fully implemented. No gaps.
+**Sharing (4/4 MATCH):** Fully implemented — no work needed. [VERIFIED: AUDIT-APP.md]
+**Permissions (1/1 MATCH):** Fully implemented — no work needed. [VERIFIED: AUDIT-APP.md]
 
-**Total nominal gaps: 13 ops across User + Group + Admin (collection member ops).**
+**Admin collection member gaps (GAP-008..011)** are within the Admin tag — deferred to Phase 119.
 
 ---
 
-## 2. False Positive: GAP-089 (`GET /api/v1/users/self/auth-links`)
+## 2. False Positive: GAP-080 (`GET /api/v1/users/self/auth-links`)
 
-**Confidence: HIGH** [VERIFIED: codebase read — `lib/features/profile/data/security_repository.dart:64`]
+**Confidence: HIGH** [VERIFIED: codebase read — `lib/features/profile/data/security_repository.dart:112`]
 
-Same audit regex miss as GAP-001/002 in Phase 114. `fetchAuthLinks()` is **fully implemented**:
+The audit tool marked this as MISS. The method is **already fully implemented**:
 
 ```dart
+// security_repository.dart:112
 Future<List<AuthLink>> fetchAuthLinks({CancelToken? cancelToken}) async {
-  final r = await _guard(
+  return _guard(
     () => _dio.get<Map<String, dynamic>>('/api/v1/users/self/auth-links', cancelToken: cancelToken),
+    ...
   );
-  final items = r.data?['items'] as List? ?? [];
-  return items.map((e) => AuthLink.fromJson(e as Map<String, dynamic>)).toList();
 }
 ```
 
-The `<Map<String, dynamic>>` type arg terminates the audit regex before it reaches the path string.
+`SecurityController.load()` calls `fetchAuthLinks()` at line 133. `SecurityState.authLinks` stores the result. The auth-links section is rendered in the Security screen.
 
-**Action for planner:** Mark GAP-089 as **false positive** (N/A). Add path constant to `auth_api_paths.dart` (already being created in Phase 114 — if Phase 114 has shipped, add it there; if not, note the dependency). The `security_controller.dart` already calls `fetchAuthLinks()` and the UI (`security_webauthn_section.dart` / auth links widget) already displays the list.
+The audit tool's regex stops at the first `>` inside `Map<String, dynamic>` and never reaches the path string — same false-positive class as Phase 114's GAP-001/002.
 
----
-
-## 3. Architectural N/A: GAP-046 (`PUT /api/v1/groups/settings/require-2fa`)
-
-**Confidence: HIGH** [VERIFIED: swagger spec read]
-
-The backend endpoint `PUT /api/v1/groups/settings/require-2fa` returns **501 Not Implemented**. The swagger spec explicitly documents this response code with no success path. This endpoint is a stub in the backend — it exists in the spec but has no working implementation server-side.
-
-**Action for planner:** Mark GAP-046 as **architectural N/A** (backend unimplemented, 501). Add path constant for documentation parity but do NOT add UI or repo logic — there is nothing for the client to call.
+**Action:** Mark GAP-080 as false positive (N/A). Add path constant to ensure future audit scans catch it.
 
 ---
 
-## 4. Path Drift: GAP-044 (`GET /api/v1/groups/members`)
+## 3. Architectural N/A: GAP-039 (`PUT /api/v1/groups/settings/require-2fa`)
 
-**Confidence: HIGH** [VERIFIED: codebase read — `lib/features/settings/data/settings_repository.dart:101`]
+**Confidence: HIGH** [VERIFIED: swagger spec — response is `"501": {"description": "Not Implemented"}`]
 
-Flutter currently calls `/api/v1/groups/members/details` (an **invented path** not in the swagger spec). The correct endpoint is `GET /api/v1/groups/members`.
+The backend endpoint is a stub returning 501. No client-side implementation is possible.
 
-**What backend returns:** `UserSummary[]` with fields `{id, name, email, isOwner}`.
+**Action:** Mark GAP-039 as N/A (backend 501). Add path constant for documentation parity only.
 
-**What Flutter's existing model expects:**
+---
+
+## 4. Live Bug — Path Drift: GAP-037 (`GET /api/v1/groups/members`)
+
+**Confidence: HIGH** [VERIFIED: codebase read — `lib/features/settings/data/settings_repository.dart:104`]
+
+This is the **most critical gap** in Phase 115. The member list screen is broken in production.
+
+**Current Flutter code (wrong):**
 ```dart
-@freezed
-class GroupMember with _$GroupMember {
-  const factory GroupMember({
-    required String id,
-    required String name,
-    required String email,
-    required String role,       // ← NOT in UserSummary schema
-    required DateTime joinedAt, // ← NOT in UserSummary schema
-  }) = _GroupMember;
+// settings_repository.dart:104
+() => _dio.get<dynamic>('/api/v1/groups/members/details', cancelToken: cancelToken)
+```
+
+**Correct path:** `GET /api/v1/groups/members` — no `/details` suffix.
+
+The path `/api/v1/groups/members/details` appears in the audit's INVENTED list — it does not exist in the Swagger spec. In production, this call returns 404, causing the members screen to always show an error.
+
+**Schema mismatch:** Current `GroupMember` Freezed model [VERIFIED: `settings_models.dart:37-44`]:
+```dart
+class GroupMember {
+  required String id,
+  required String name,
+  required String email,
+  required String role,       // ← NOT in backend UserSummary
+  required DateTime joinedAt, // ← NOT in backend UserSummary
 }
 ```
 
-The `role` and `joinedAt` fields on `GroupMember` don't exist in `UserSummary`. This means the deserializer will silently drop them (required fields with no default will likely cause a `fromJson` null error in strict mode).
-
-**Correct approach:**
-1. Fix the path from `/api/v1/groups/members/details` to `/api/v1/groups/members`.
-2. Update `GroupMember` (or rename/add `GroupMemberSummary`) to add `isOwner: bool` and make `role` and `joinedAt` optional (nullable with defaults).
-3. The members UI (`members_screen.dart`) needs to handle the reduced schema (no `role` field from this endpoint — role comes from the roles endpoint).
-
-**Risk:** The `/api/v1/groups/members/details` path is invented and likely 404s in production. The UI currently shows an error or empty state for all members. **This is a live bug** — fixing it restores the member list screen.
-
----
-
-## 5. Real Gap: GAP-045 (`POST /api/v1/groups/members`) — Add Member
-
-**Confidence: HIGH** [VERIFIED: swagger spec read]
-
-**Request body:** `GroupMemberAdd { userId: string }` — simple one-field body.
-**Response:** 204 No Content.
-
-No `addMember()` method exists in `settings_repository.dart`. The members screen likely has no "Add member" action (or it's non-functional).
-
-**Note:** The backend requires `userId` not email/username. The invite flow (already implemented: `POST /api/v1/groups/invitations`) is the user-facing "invite by email" path. This endpoint is the direct-add-by-userId path, likely used after accepting invitations or in admin flows.
-
-**Action:** Add `addMember(String userId)` to `SettingsRepository`.
-
----
-
-## 6. Real Gap: GAP-047/048 — Group Storage
-
-**Confidence: HIGH** [VERIFIED: swagger spec read]
-
-**GAP-047** `GET /api/v1/groups/storage` — Returns `GroupStorageInfo`:
+Backend's `UserSummary` schema [VERIFIED: swagger spec]:
 ```
-{ usedBytes: integer, limitBytes: integer, percentUsed: number }
+{ id: string, name: string, email: string, isOwner: boolean }
 ```
 
-**GAP-048** `PUT /api/v1/groups/storage` — Updates storage limit (admin action). Request body likely `{ limitBytes: integer }` [ASSUMED — swagger body schema not confirmed for PUT]. This is an admin-facing endpoint for setting collection storage quotas.
+The `role` (required, no default) field will cause a null deserialisation crash when the response arrives from the real endpoint.
 
-Neither endpoint is implemented. The Freezed model `GroupStorageInfo` does not exist.
+**Fix:**
+1. Change path from `/api/v1/groups/members/details` → `/api/v1/groups/members`
+2. Update `GroupMember` to add `isOwner: bool` and make `role` + `joinedAt` optional (nullable with `@Default(null)`)
+3. Update `MemberListTile` — it reads `member.name` and `member.email` (safe), but verify role-based logic
 
-**Action:** Add `GroupStorageInfo` Freezed model + `fetchGroupStorage()` repo method. Wire a storage info widget into the settings home screen. `PUT /api/v1/groups/storage` is admin-only — add `updateGroupStorage(int limitBytes)` to `admin_repository.dart` and wire into `AdminCollectionsScreen` if storage management is needed there.
+**Impact:** `member.role` is used in `members_controller.dart` for `updateMemberRole()`. That method calls `PUT /api/v1/groups/members/{id}/role` which **is** a valid MATCH endpoint — keep the method, just remove the expectation that `fetchMembers()` returns roles.
 
 ---
 
-## 7. Real Gaps: GAP-090..092 — Sessions + Security Events
+## 5. GAP-038 (`POST /api/v1/groups/members`) — Add Member
 
-**Confidence: HIGH** [VERIFIED: swagger spec read]
+**Confidence: HIGH** [VERIFIED: swagger spec]
 
-### Sessions (GAP-091, GAP-092)
+Request: `{ userId: string }` (`GroupMemberAdd` schema).
+Response: 204 No Content.
+
+No implementation exists. This is a direct-add-by-userId path (distinct from the invite flow, which accepts by email/token).
+
+**Action:** Add `addMember(String userId)` method to `SettingsRepository`. Low effort — one-field POST body.
+
+---
+
+## 6. GAP-040/041 (`GET/PUT /api/v1/groups/storage`) — Group Storage
+
+**Confidence: HIGH** [VERIFIED: swagger spec]
+
+Backend schemas:
+```
+repo.GroupStorageInfo: { usedBytes: integer, limitBytes: integer, percentUsed: number }
+repo.GroupStorageLimitUpdate: { limitBytes: integer }
+```
+
+No `GroupStorageInfo` model exists. No repo methods exist.
+
+**GET** (`/groups/storage`): Read storage quota and current usage.
+**PUT** (`/groups/storage`): Update the storage limit — this is an admin/owner-only action.
+
+**Action:**
+- New Freezed model: `GroupStorageInfo` (3 fields)
+- `SettingsRepository.fetchGroupStorage()` → `GroupStorageInfo`
+- `SettingsRepository.updateGroupStorageLimit(int limitBytes)` → `GroupStorageInfo`
+- Wire storage info display into the collection settings screen (read-only usage bar for regular members; edit action for owners)
+
+---
+
+## 7. GAP-081/082/083 — Sessions and Security Events
+
+**Confidence: HIGH** [VERIFIED: swagger spec + grep for SessionOut, SecurityEventOut in all lib/ files (zero matches)]
+
+### Sessions (GAP-082, GAP-083)
 
 Backend schema `repo.SessionOut`:
 ```
 { id, createdAt, deviceLabel, expiresAt, ipAddress, isCurrent, userAgent }
 ```
 
-No `UserSession` model exists. No session list/revoke UI exists. The `security_screen.dart` shows TOTP and WebAuthn sections but no active session list.
+Endpoints:
+- `GET /api/v1/users/self/sessions` → `Array<SessionOut>`
+- `DELETE /api/v1/users/self/sessions/{id}` → 204
 
-**What to build:**
-- `UserSession` Freezed model (7 fields above)
-- `SecurityRepository.fetchSessions()` → `List<UserSession>`
-- `SecurityRepository.revokeSession(String sessionId)` → `void`
-- Session list card UI in Security screen: shows `deviceLabel`, `ipAddress`, `isCurrent` badge, `expiresAt`, revoke button
+No model. No repo methods. No UI.
 
-### Security Events (GAP-090)
+**What to build:** `UserSession` Freezed model + `fetchSessions()` + `revokeSession(String id)` in `SecurityRepository`. UI: a "Active Sessions" section in `security_screen.dart`. Each row shows `deviceLabel` (or `userAgent` truncated), `ipAddress`, relative time from `createdAt`, and a "Revoke" button disabled on `isCurrent` sessions.
+
+### Security Events (GAP-081)
 
 Backend schema `repo.SecurityEventOut`:
 ```
 { id, createdAt, eventType, ipAddress, metadata: Map<String, dynamic> }
 ```
 
-No `SecurityEvent` model exists. No security event log screen exists.
+Endpoint: `GET /api/v1/users/self/security-events` → read-only audit log.
 
-**What to build:**
-- `SecurityEvent` Freezed model (5 fields above)
-- `SecurityRepository.fetchSecurityEvents()` → `List<SecurityEvent>`
-- Security events list UI (read-only log): shows `eventType`, `ipAddress`, `createdAt` timestamp
+**What to build:** `SecurityEvent` Freezed model + `fetchSecurityEvents()` in `SecurityRepository`. UI: a "Recent Activity" read-only section in `security_screen.dart`. Show `eventType` as a label with icon, `ipAddress`, `createdAt` timestamp.
 
-**Scope note:** Security events is a read-only audit log — no write operations. Sessions has one write (revoke). Both are natural additions to the existing Security screen as collapsible sections or a new "Security" sub-screen.
+**Controller integration:** Extend `SecurityState` with two new `AsyncValue` fields:
+```dart
+final AsyncValue<List<UserSession>> sessions;       // new
+final AsyncValue<List<SecurityEvent>> securityEvents; // new
+```
+
+`SecurityController.load()` already uses `Future.wait()` — add the two new fetches to that parallel batch.
 
 ---
 
-## 8. Real Gaps: GAP-012..015 — Admin Collection Member Management
-
-**Confidence: HIGH** [VERIFIED: swagger spec + codebase read]
-
-`AdminRepository` currently only has `fetchCollections()` and `deleteCollection()`. Four member-management endpoints are missing:
-
-| GAP | Method | Path | Schema |
-|-----|--------|------|--------|
-| GAP-012 | GET | `/api/v1/admin/collections/{id}/members` | `MemberDetail[]` |
-| GAP-013 | DELETE | `/api/v1/admin/collections/{id}/members/{user_id}` | 204 |
-| GAP-014 | PUT | `/api/v1/admin/collections/{id}/members/{user_id}/role` | 204 |
-| GAP-015 | GET | `/api/v1/admin/collections/{id}/roles` | `GroupRole[]` |
-
-**`MemberDetail` schema** [VERIFIED: swagger spec]:
-```
-{ id, userId, userName, userEmail, groupId, groupName, roleId, roleName,
-  joinedAt, has2fa, isSuperuser, isBlocked }
-```
-
-`GroupRole` already exists in `settings_models.dart` (used by the settings roles screen). No new model needed for GAP-015.
-
-`AdminCollection` model likely lacks a `members` sub-page. The admin collections screen shows a list of collections but no drill-through to member management.
-
-**Action:** Add `MemberDetail` Freezed model + 4 repo methods to `admin_repository.dart`. Add an `AdminCollectionDetailScreen` (or bottom sheet) that shows member list with revoke/role-change actions.
-
----
-
-## 9. Existing Code Inventory (User/Group/Sharing Domain)
+## 8. Existing Patterns to Follow
 
 **Confidence: HIGH** [VERIFIED: codebase read]
 
-| File | Contents |
-|------|----------|
-| `lib/features/settings/data/settings_repository.dart` | groups CRUD, members (wrong path), invitations, roles, permissions, shares, API keys, notifiers |
-| `lib/features/settings/models/settings_models.dart` | `GroupInfo`, `GroupMember` (wrong schema), `GroupInvitation`, `GroupRole`, `RolePermissionCategory` |
-| `lib/features/settings/controllers/members_controller.dart` | Member list + remove |
-| `lib/features/settings/controllers/roles_controller.dart` | Roles list + CRUD |
-| `lib/features/settings/controllers/invites_controller.dart` | Invitations list + create/delete/accept |
-| `lib/features/settings/ui/members_screen.dart` | Member list screen (broken — wrong path) |
-| `lib/features/profile/data/security_repository.dart` | auth-links (implemented), TOTP, WebAuthn stubs |
-| `lib/features/profile/models/security_models.dart` | `TotpSetupResponse`, `TwoFactorStatus`, `AuthLink`, `WebAuthnCredential` |
-| `lib/features/shared/data/shared_view_repository.dart` | Public shared viewer (complete) |
-| `lib/features/admin/data/admin_repository.dart` | Admin collections list/delete (missing member ops) |
-| `lib/features/admin/ui/admin_collections_screen.dart` | Collections list screen (no member drill-down) |
+### Repository `_guard()` pattern
+```dart
+Future<T> method({CancelToken? cancelToken}) => _guard(
+  () => _dio.verb<SomeType>('/api/v1/path', cancelToken: cancelToken),
+  mapper: (data) => parseResponse(data),
+);
+```
 
-**No `group_api_paths.dart` or `user_api_paths.dart` exists.** Paths are inline strings.
+### `SecurityController.load()` parallel pattern
+```dart
+// lib/features/profile/data/security_controller.dart
+Future<void> load() async {
+  final results = await Future.wait([
+    _repository.fetch2FAStatus(cancelToken: _cancelToken),
+    _repository.fetchAuthLinks(cancelToken: _cancelToken),
+    // Phase 115 adds:
+    _repository.fetchSessions(cancelToken: _cancelToken),
+    _repository.fetchSecurityEvents(cancelToken: _cancelToken),
+  ]);
+  // destructure results, update state
+}
+```
+
+### Path constants file (Phase 114 pattern)
+Phase 114 established `lib/core/api/auth_api_paths.dart`. Phase 115 should add Group/User path constants to a new `lib/core/api/group_api_paths.dart` (or extend `auth_api_paths.dart` for user-scoped paths). Using named constants ensures the audit tool can detect them in the next run.
+
+---
+
+## 9. Test Strategy
+
+Phase 114's compliance test at `test/features/auth/auth_compliance_test.dart` uses `DioAdapter` to assert correct paths. Phase 115 adds:
+
+- `test/features/settings/group_compliance_test.dart` — asserts `fetchMembers()` calls `/groups/members` (not `/members/details`), `fetchGroupStorage()` path, `addMember()` body
+- Extend `test/features/profile/security_compliance_test.dart` (or create it) — asserts `fetchSessions()` path and `revokeSession()` DELETE path
+
+Pattern:
+```dart
+test('fetchMembers calls correct path /groups/members', () async {
+  adapter.onGet('/api/v1/groups/members').reply(200, []);
+  await repo.fetchMembers();
+  // If this passes, the path is correct.
+});
+```
 
 ---
 
 ## 10. Summary for Planner
 
-| Item | Real Gap? | Effort | Recommendation |
-|------|-----------|--------|----------------|
-| GAP-089: auth-links GET | ❌ False positive | Trivial | Add path constant only |
-| GAP-090: security-events | ✅ Real | Low | Model + repo method + read-only UI |
-| GAP-091: sessions list | ✅ Real | Medium | Model + repo method + list UI with revoke |
-| GAP-092: session revoke | ✅ Real (with 091) | — | Bundled with 091 |
-| GAP-044: groups/members path | ✅ Path drift | Low | Fix path + update model schema |
-| GAP-045: add group member | ✅ Real | Low | 1-field POST method |
-| GAP-046: require-2fa | ❌ Backend 501 | Trivial | N/A — add constant only |
-| GAP-047: group storage GET | ✅ Real | Low | Model + repo + settings widget |
-| GAP-048: group storage PUT | ✅ Real (admin) | Low | Admin repo method |
-| GAP-012: admin coll members | ✅ Real | Medium | Model + repo + admin screen section |
-| GAP-013: admin remove member | ✅ Real (with 012) | — | Bundled with 012 |
-| GAP-014: admin update role | ✅ Real (with 012) | — | Bundled with 012 |
-| GAP-015: admin coll roles | ✅ Real | Low | Repo method (model exists) |
+**Real work by effort:**
 
-**Net real work:** 1 live-bug path fix, 5 new repo methods, 2 new Freezed models, 1 model schema fix, sessions+security-events UI, admin collection detail UI.
+| Gap | Type | Effort |
+|-----|------|--------|
+| GAP-037: members path drift | Path fix + model fix | Low — 2 files |
+| GAP-038: add member | New repo method | Trivial |
+| GAP-039: require-2fa | N/A (backend 501) | Trivial — constant only |
+| GAP-040/041: group storage | New model + 2 repo methods + settings UI | Low |
+| GAP-080: auth-links GET | False positive | Trivial — constant only |
+| GAP-081: security events | New model + repo + read-only UI | Low |
+| GAP-082/083: sessions | New model + 2 repo methods + interactive UI | Medium |
 
----
+**Recommended plan structure:**
 
-## 11. Recommended Plan Structure (for Planner)
-
-- **Plan-00** (TDD RED): Create `lib/core/api/group_api_paths.dart` with all Group + User + Sharing + Permissions path constants. Write failing tests.
-- **Plan-01** (Group fixes): Fix `fetchMembers()` path drift (`/members/details` → `/members`). Update `GroupMember` schema to match `UserSummary` (add `isOwner`, make `role`/`joinedAt` optional). Add `addMember(userId)`. Add `fetchGroupStorage()` + `GroupStorageInfo` model + `updateGroupStorage(limitBytes)`.
-- **Plan-02** (Sessions + Security Events): Add `UserSession` + `SecurityEvent` Freezed models + repo methods. Add session list section to Security screen with revoke action. Add security events log section (read-only).
-- **Plan-03** (Admin collection members): Add `MemberDetail` Freezed model. Add 4 admin repo methods. Add collection detail/members view to `AdminCollectionsScreen` (tap into member list, remove, update role).
-- **Plan-04** (Ship gate): Re-run audit tool. `flutter analyze`. All tests pass. Update requirements file with resolution notes.
+| Plan | Concern | Key files |
+|------|---------|-----------|
+| 115-00 | TDD RED baseline: path constants + model stubs + failing tests | `group_api_paths.dart`, test files |
+| 115-01 | Members path fix + `GroupMember` schema fix + add-member repo | `settings_models.dart`, `settings_repository.dart`, `members_controller.dart` |
+| 115-02 | Group storage model + repo + settings screen widget | `settings_models.dart`, `settings_repository.dart`, `collection_screen.dart` |
+| 115-03 | Sessions + security events: models + repo methods + controller extension | `security_models.dart`, `security_repository.dart`, `security_controller.dart` |
+| 115-04 | Sessions UI section + security events UI section in SecurityScreen | `security_screen.dart`, new section widgets |
+| 115-05 | Ship gate: tests green + `flutter analyze` + requirements update | compliance tests, `REQUIREMENTS-APP.md` |
 
 ---
 
-## 12. Key Pitfalls
+## 11. Key Pitfalls
 
-1. **`GroupMember` schema mismatch:** The existing model has `role` (required) and `joinedAt` (required) which don't exist in the `UserSummary` spec. Changing these to optional/nullable will affect `members_screen.dart` display logic — verify the UI gracefully handles null role.
+1. **`role` field on `GroupMember` is required**: Changing it to nullable breaks existing code that uses `member.role` without null checks. Audit all usages before changing the model.
 
-2. **`/api/v1/groups/members/details` is an invented path:** Grep confirms no other code calls it. Safe to remove (the path string can be replaced in one location).
+2. **`/groups/members/details` is only called in one place** (`settings_repository.dart:104`) — safe to change without side effects.
 
-3. **Session `isCurrent` field:** When displaying sessions, mark the current session distinctly (no revoke button, "This device" label). The `isCurrent: bool` field handles this.
+3. **Sessions `isCurrent`:** The current session must not have a revoke button (or use a disabled state with "This device" label). Missing this is a UX bug.
 
-4. **Admin collection member ops vs settings member ops:** Both domains manage "members" but at different scopes — `/api/v1/admin/collections/{id}/members` is admin-level cross-collection management. `/api/v1/groups/members` is user-level own-group management. Do NOT conflate the two `MemberDetail` and `GroupMember` models — they have different shapes.
+4. **Security events `metadata` field is `Map<String, dynamic>`:** Use `@JsonKey(includeIfNull: false)` or `Map<String, dynamic>?` to avoid serialization issues.
 
-5. **`GroupRole` model already exists** in `settings_models.dart` — GAP-015 (`GET /api/v1/admin/collections/{id}/roles`) returns `GroupRole[]`. Re-use the existing model for the admin repo method response type.
-
-6. **Phase 114 dependency:** If Phase 114 has not yet shipped (i.e., `auth_api_paths.dart` doesn't exist), Plan-00 should create `group_api_paths.dart` independently. The auth paths file will be merged when Phase 114 ships. If Phase 114 is already committed, add User + Group path constants directly to `auth_api_paths.dart` or create a separate `group_api_paths.dart`.
+5. **Phase 114 ships `auth_api_paths.dart`** — Phase 115 plan must check whether Phase 114 is already merged. If yes, add User-scoped paths there. If not, create `group_api_paths.dart` independently.

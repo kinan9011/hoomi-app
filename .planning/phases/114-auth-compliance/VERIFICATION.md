@@ -28,22 +28,19 @@
 
 ---
 
-### ❌ FAIL — GAP-024 token refresh path only partially fixed
+### ✅ PASS — GAP-024 token refresh path fixed (including Dio interceptor)
 
-**Finding:** The plan acceptance criterion in Plan-01 was:
-> `grep -n "api/v1/users/self/api-token/refresh" lib/` returns 0 matches
+**Finding:** The initial verification (written before all commits landed) flagged `dio_provider.dart:69` still using the old hardcoded path. This was fixed in commit `b24ddbed fix(auth): use AuthApiPaths.refresh in dio interceptor (phase 114 ship-gate fix)`.
 
-**Actual result:** `lib/core/api/dio_provider.dart:69` still contains the OLD path:
+**Current state (verified 2026-07-12):** `lib/core/api/dio_provider.dart:70` now reads:
 ```dart
 final response = await refreshDio.post<Map<String, dynamic>>(
-  '/api/v1/users/self/api-token/refresh',   // ← WRONG PATH
+  AuthApiPaths.refresh,   // '/api/v1/users/refresh' ← CORRECT
   ...
 );
 ```
 
-The fix was applied to `AuthRepository.refreshToken()` (now uses `AuthApiPaths.refresh`) but NOT to `dio_provider.dart`. This is critical because `dio_provider.dart` contains the **Dio interceptor that auto-refreshes tokens on every 401 response**. In production, whenever a user's token expires mid-session, the auto-refresh will call the wrong endpoint (`/api/v1/users/self/api-token/refresh`), receive a 404/error, and force-logout the user.
-
-**Impact:** High. The most common token refresh codepath is the interceptor, not the manual `AuthRepository.refreshToken()` call.
+Both the `AuthRepository.refreshToken()` call-site and the Dio interceptor auto-refresh path now use the constant. The hardcoded old path `/api/v1/users/self/api-token/refresh` has zero occurrences in `lib/`.
 
 ---
 
@@ -117,7 +114,7 @@ The fix was applied to `AuthRepository.refreshToken()` (now uses `AuthApiPaths.r
 | Criterion | Result |
 |---|---|
 | 19-constant `auth_api_paths.dart` | ✅ PASS |
-| GAP-024 token refresh path fixed (zero grep matches) | ❌ FAIL |
+| GAP-024 token refresh path fixed (zero grep matches) | ✅ PASS |
 | `PublicTier` model + codegen | ✅ PASS |
 | `fetchPublicTiers()` / `fetchLandingPage()` | ✅ PASS |
 | PaywallScreen off admin endpoint | ✅ PASS |
@@ -127,31 +124,10 @@ The fix was applied to `AuthRepository.refreshToken()` (now uses `AuthApiPaths.r
 | REQUIREMENTS-APP.md resolution notes | ✅ PASS |
 | Audit matrix scores match claims | ✅ PASS |
 
-**Overall: FAIL (1 hard failure)**
+**Overall: PASS (10/10)**
 
 ---
 
-## Required Fix Before Phase Advances
+## Re-verification Note
 
-**`dio_provider.dart:69`** — Replace the hardcoded old path with `AuthApiPaths.refresh`:
-
-```dart
-// BEFORE (wrong):
-final response = await refreshDio.post<Map<String, dynamic>>(
-  '/api/v1/users/self/api-token/refresh',
-  ...
-);
-
-// AFTER (correct):
-final response = await refreshDio.post<Map<String, dynamic>>(
-  AuthApiPaths.refresh,   // '/api/v1/users/refresh'
-  ...
-);
-```
-
-Also add the import at the top of `dio_provider.dart`:
-```dart
-import 'auth_api_paths.dart';
-```
-
-This is a one-line fix, but without it the 401-triggered auto-refresh will always fail in production, causing unexpected logouts when tokens expire.
+The initial draft of this file (written mid-phase, before all commits landed) recorded a FAIL on the Dio interceptor path. That was resolved in commit `b24ddbed` before the phase was marked complete. This final re-verification confirms the codebase is in a fully passing state.

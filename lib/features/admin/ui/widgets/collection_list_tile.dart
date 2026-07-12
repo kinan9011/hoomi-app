@@ -2,60 +2,159 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../controllers/collections_controller.dart';
+import '../../data/admin_repository.dart';
 import '../../models/admin_models.dart';
 
-class CollectionListTile extends ConsumerWidget {
+class CollectionListTile extends ConsumerStatefulWidget {
   const CollectionListTile({super.key, required this.collection});
 
   final AdminCollection collection;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    final state = ref.watch(collectionsControllerProvider);
-    final isDeleting = state.deletingId == collection.id;
+  ConsumerState<CollectionListTile> createState() => _CollectionListTileState();
+}
 
-    return ListTile(
-      leading: CircleAvatar(
-        radius: 20,
-        backgroundColor: colorScheme.primaryContainer,
-        child: const Icon(Icons.folder_outlined),
-      ),
-      title: Text(collection.name, style: theme.textTheme.bodyLarge),
-      subtitle: Row(
-        children: [
-          Flexible(
-            child: Text(
-              collection.owners.isNotEmpty ? collection.owners.first : '',
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: colorScheme.onSurfaceVariant,
-              ),
-              overflow: TextOverflow.ellipsis,
-            ),
+class _CollectionListTileState extends ConsumerState<CollectionListTile> {
+  bool _expanded = false;
+  Future<List<MemberDetail>>? _membersFuture;
+
+  void _onExpansionChanged(bool expanded) {
+    setState(() {
+      _expanded = expanded;
+      if (expanded && _membersFuture == null) {
+        _membersFuture = ref
+            .read(adminRepositoryProvider)
+            .fetchCollectionMembers(widget.collection.id);
+      }
+    });
+  }
+
+  Future<void> _removeMember(MemberDetail member) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Remove member?'),
+        content: Text('Remove ${member.userName} from this collection?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancel'),
           ),
-          Text(
-            ' · ${collection.memberCount} members',
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: colorScheme.onSurfaceVariant,
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            style: TextButton.styleFrom(
+              foregroundColor: Theme.of(ctx).colorScheme.error,
             ),
+            child: const Text('Remove'),
           ),
         ],
       ),
-      trailing: isDeleting
-          ? const SizedBox(
-              width: 20,
-              height: 20,
-              child: CircularProgressIndicator(strokeWidth: 2),
-            )
-          : IconButton(
-              icon: const Icon(Icons.delete_outline),
-              color: colorScheme.error,
-              onPressed: () => _confirmDelete(context, ref),
+    );
+    if (confirmed != true || !mounted) return;
+    await ref
+        .read(adminRepositoryProvider)
+        .removeCollectionMember(widget.collection.id, member.userId);
+    if (!mounted) return;
+    setState(() {
+      _membersFuture = ref
+          .read(adminRepositoryProvider)
+          .fetchCollectionMembers(widget.collection.id);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final state = ref.watch(collectionsControllerProvider);
+    final isDeleting = state.deletingId == widget.collection.id;
+    final hoomiColors = theme.extension<HoomiColors>();
+
+    return Card(
+      margin: EdgeInsets.zero,
+      child: ExpansionTile(
+        leading: CircleAvatar(
+          radius: 20,
+          backgroundColor: colorScheme.primaryContainer,
+          child: const Icon(Icons.folder_outlined),
+        ),
+        title: Text(widget.collection.name, style: theme.textTheme.bodyLarge),
+        subtitle: Row(
+          children: [
+            Flexible(
+              child: Text(
+                widget.collection.owners.isNotEmpty
+                    ? widget.collection.owners.first
+                    : '',
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: colorScheme.onSurfaceVariant,
+                ),
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
-      onTap: null,
+            Text(
+              ' · ${widget.collection.memberCount} members',
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ],
+        ),
+        trailing: isDeleting
+            ? const SizedBox(
+                width: 20,
+                height: 20,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              )
+            : IconButton(
+                icon: const Icon(Icons.delete_outline),
+                color: colorScheme.error,
+                onPressed: () => _confirmDelete(context, ref),
+              ),
+        onExpansionChanged: _onExpansionChanged,
+        children: [
+          if (_expanded)
+            FutureBuilder<List<MemberDetail>>(
+              future: _membersFuture,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return const Padding(
+                    padding: EdgeInsets.all(HoomiSpacing.md),
+                    child: Center(child: CircularProgressIndicator()),
+                  );
+                }
+                if (snapshot.hasError) {
+                  return Padding(
+                    padding: const EdgeInsets.all(HoomiSpacing.md),
+                    child: Text(
+                      'Failed to load members',
+                      style: theme.textTheme.bodyMedium
+                          ?.copyWith(color: colorScheme.error),
+                    ),
+                  );
+                }
+                final members = snapshot.data ?? [];
+                if (members.isEmpty) {
+                  return const Padding(
+                    padding: EdgeInsets.all(HoomiSpacing.md),
+                    child: Center(child: Text('No members in this collection')),
+                  );
+                }
+                return Column(
+                  children: members
+                      .map((m) => _MemberTile(
+                            member: m,
+                            onRemove: () => _removeMember(m),
+                          ))
+                      .toList(),
+                );
+              },
+            ),
+        ],
+      ),
     );
   }
 
@@ -90,7 +189,34 @@ class CollectionListTile extends ConsumerWidget {
       if (!context.mounted) return;
       ref
           .read(collectionsControllerProvider.notifier)
-          .deleteCollection(collection.id);
+          .deleteCollection(widget.collection.id);
     }
+  }
+}
+
+class _MemberTile extends StatelessWidget {
+  const _MemberTile({required this.member, required this.onRemove});
+
+  final MemberDetail member;
+  final VoidCallback onRemove;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return ListTile(
+      leading: CircleAvatar(
+        child: Text(
+          member.userName.isNotEmpty ? member.userName[0].toUpperCase() : '?',
+        ),
+      ),
+      title: Text(member.userName, style: theme.textTheme.bodyMedium),
+      subtitle: Text('${member.userEmail} · ${member.roleName}'),
+      trailing: IconButton(
+        icon: Icon(Icons.person_remove_outlined,
+            color: theme.colorScheme.error),
+        tooltip: 'Remove member',
+        onPressed: onRemove,
+      ),
+    );
   }
 }
