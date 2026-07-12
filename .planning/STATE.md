@@ -48,8 +48,8 @@ Last activity: 2026-07-12 — Phase 106 delivered import wizard: 31 new tests (8
 | 107 | Receipts + pictures | MOD-10, API-10, UI-10 | ⏸ Deferred |
 | 108 | Statistics (6 charts) | MOD-11, API-11, UI-11 | ⏸ Deferred |
 | 109 | Explorers | MOD-12, API-12, UI-12 | ⏸ Deferred |
-| 110 | Budgets progress + Categories reorder | MOD-13, API-13, API-02, UI-03/13 | ⏸ Deferred |
-| 111 | Format + MCP + Map | MOD-14, API-14/15/16, UI-14..16 | ⏸ Deferred |
+| 110 | Budgets progress + Categories reorder | MOD-13, API-13, API-02, UI-03/13 | ✅ Complete |
+| 111 | Format + MCP + Map | MOD-14, API-14/15/16, UI-14..16 | ✅ Complete |
 | 112 | Polish + dashboard + l10n + E2E | L10N-01, TEST-01..07 | ✅ Complete |
 
 ### Phase 112 ship gate — final scoreboard
