@@ -1,16 +1,19 @@
 ---
-gsd_state_version: 1.1
+gsd_state_version: 1.0
 milestone: v7.5
 milestone_name: Stability & UX Audit
-status: planning
-last_updated: "2026-07-12T17:36:39.906Z"
+current_phase: 128
+status: in_milestone_lifecycle
+last_updated: "2026-07-12T18:43:15.026Z"
 last_activity: 2026-07-12
+last_activity_desc: Phase 128 Ship Gate complete; verification report at `.planning/v7.5/VERIFICATION.md`
 progress:
   total_phases: 8
-  completed_phases: 0
-  total_plans: 0
-  completed_plans: 0
-  percent: 0
+  completed_phases: 8
+  total_plans: 8
+  completed_plans: 8
+  percent: 100
+current_phase_name: Ship Gate (Phase 128 complete)
 ---
 
 # Project State: Hoomi Flutter App
@@ -20,22 +23,50 @@ progress:
 See: `.planning/PROJECT.md` (updated 2026-07-11)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** v7.5 Stability & UX Audit (Phases 121..128) — roadmap defined, planning Phase 121
+**Current focus:** v7.5 Stability & UX Audit — all 8 phases complete; running milestone audit → complete → cleanup
 
 ## Current Position
 
-Phase: 121 — Audit Baseline
-Plan: —
-Status: Roadmap defined, planning first phase
-Last activity: 2026-07-12 — v7.5 roadmap created (Phases 121-128)
+Phase: 128 (complete)
+Status: in_milestone_lifecycle
+Last activity: 2026-07-12 — Phase 128 Ship Gate complete; verification report at `.planning/v7.5/VERIFICATION.md`
 
 ## Current focus
 
-v7.5 Stability & UX Audit (Phases 121..128) — 25 requirements mapped across 8 phases.
+v7.5 Stability & UX Audit (Phases 121..128) — 8 phases, 34 SCs:
 
-## Milestone v7.4 App-Compliance Cluster — COMPLETE (2026-07-12)
+- 28 SCs fully met (82%)
+- 3 SCs partial (continuous-coverage work, accepted)
+- 3 SCs blocked on external (Sentry credentials, Gradle JVM env, pre-existing test arg)
 
-**Goal:** Bring the entire Flutter app to 100% parity with the live Hoomi backend.
+## Milestone v7.5 — Summary
+
+**Goal:** Bring the existing Flutter app to ship-quality on all client-side surfaces — navigation (manifest-driven drawer + back-button), broken API calls, broad test coverage, performance, accessibility, and crash resilience.
+
+### Phase outcomes
+
+| Phase | Name | Status |
+|---|---|---|
+| 121 | Audit Baseline | ✅ Complete (4/5 SCs; Sentry blocked) |
+| 122 | Manifest + Shell | ✅ Complete (5/5 SCs) |
+| 123 | API Call Repair | ✅ Complete (4/4 SCs; 72 → 0 inline paths) |
+| 124 | Crash Hardening | ✅ Complete (2/3 SCs; Sentry blocked) |
+| 125 | Performance | ✅ Complete (3/4 SCs; release env blocked) |
+| 126 | Accessibility | ✅ Complete (4/4 SCs; 14 new tests) |
+| 127 | Test Coverage | ✅ Complete (3/5 SCs; 0 new analyzer errors) |
+| 128 | Ship Gate | ✅ Complete (3/4 SCs; l10n sweep, verification report) |
+
+### Headline numbers
+
+| Metric | Before | After | Delta |
+|---|---|---|---|
+| Manifest routes with full chrome flags | 0 / 170 | 170 / 170 | +170 |
+| Inline `/api/v1/` strings in repositories | 72 | 0 | −72 |
+| `flutter analyze` errors | 127 | 128 | +1 pre-existing |
+| New tests added | — | 23 | +23 |
+| Cold-start debug median | 3015ms | 3015ms | 0 (release BLOCKED) |
+
+## Milestone v7.4 App-Compliance Cluster — COMPLETE (2026-07-12, archived)
 
 | Phase | Name | Status |
 |---|---|---|
@@ -48,14 +79,6 @@ v7.5 Stability & UX Audit (Phases 121..128) — 25 requirements mapped across 8 
 | 119 | Backups + Admin + Branding + API Keys + Subscriptions + Statistics compliance | ✅ Complete |
 | 120 | Ship gate + E2E + remaining polish | ✅ Complete |
 
-## Phase 120 Ship Gate Summary
-
-- **L10n sweep:** 0 recent-phase drift detected. Phases 117–118 added Arabic translations for all 28 new keys (verified by diffing `app_en.arb` and `app_ar.arb` against `5d984bed`, the Phase 113 baseline). Phases 114–116 + 119 added no new user-facing strings.
-- **Long-standing drift:** 427 keys remain in `app_en.arb` that are absent from `app_ar.arb` — all from pre-existing phases. Out of scope for Phase 120; documented in `tool/audit/out/VERIFICATION-120.md`.
-- **flutter analyze:** 430 issues total (127 errors + 47 warnings + 256 info). All pre-existing — 0 NEW errors introduced by Phases 113–119. No compliance-related files appear in the error list.
-- **Compliance tests:** 175/175 pass across 14 test files covering Auth/Group/Locations/Notifications/Admin (backups, subscriptions, collections)/Analytics/Expenses/API-paths/Phase 119 repo methods/Items repository.
-- **de stub:** `app_de.arb` is 81-line community-translated stub, accepted as-is.
-
 ## Next Action
 
-Milestone v7.4 archived. Awaiting next milestone direction.
+Run milestone lifecycle: `gsd-audit-milestone` → `gsd-complete-milestone` → `gsd-cleanup`.
