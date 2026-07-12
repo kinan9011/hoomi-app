@@ -158,3 +158,48 @@ routes:
     parent: shoppingListDetail
     screen: ShoppingTripScreen
     params: { id: uuid }
+  - id: recipesRoot
+    path: /recipes
+    module: recipes
+    screen: RecipesScreen
+    primary: true
+    show_in_drawer: true
+    premium: true
+  - id: recipesNew
+    path: /recipes/new
+    module: recipes
+    parent: recipesRoot
+    screen: RecipeCreateScreen
+    show_in_drawer: false
+  - id: recipesCategories
+    path: /recipes/categories
+    module: recipes
+    parent: recipesRoot
+    screen: RecipesCategoriesPlaceholder
+    show_in_drawer: false
+  - id: recipesTags
+    path: /recipes/tags
+    module: recipes
+    parent: recipesRoot
+    screen: RecipeTagsScreen
+    show_in_drawer: false
+  - id: recipesMealPlan
+    path: /recipes/meal-plan
+    module: recipes
+    parent: recipesRoot
+    screen: MealPlanCalendarScreen
+    show_in_drawer: false
+  - id: recipesDetail
+    path: /recipes/:id
+    module: recipes
+    parent: recipesRoot
+    screen: RecipeDetailScreen
+    params: { id: uuid }
+    show_in_drawer: false
+  - id: recipesDetailEdit
+    path: /recipes/:id/edit
+    module: recipes
+    parent: recipesDetail
+    screen: RecipeCreateScreen
+    params: { id: uuid }
+    show_in_drawer: false

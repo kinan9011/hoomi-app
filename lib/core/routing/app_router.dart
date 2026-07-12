@@ -56,11 +56,6 @@ import '../../features/profile/ui/profile_screen.dart';
 import '../../features/profile/ui/security_screen.dart';
 import '../../features/scanner/ui/scanner_screen.dart';
 import '../../features/food/ui/food_barcode_scan_screen.dart';
-import '../../features/recipes/ui/recipes_screen.dart';
-import '../../features/recipes/ui/recipe_detail_screen.dart';
-import '../../features/recipes/ui/recipe_create_screen.dart';
-import '../../features/recipes/ui/recipe_tags_screen.dart';
-import '../../features/recipes/ui/meal_plan_calendar_screen.dart';
 import '../../features/shell/ui/more_menu_screen.dart';
 import '../../features/settings/ui/appearance_screen.dart';
 import '../../features/profile/ui/edit_profile_screen.dart';
@@ -518,7 +513,9 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                 ],
               ),
               GoRoute(
-                path: AppRoutes.recipes,
+                path: routeManifest
+                    .firstWhere((r) => r.id == 'recipesRoot')
+                    .path,
                 redirect: (context, state) {
                   final tier = ref
                       .read(subscriptionStatusNotifierProvider)
@@ -530,35 +527,37 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   }
                   return null;
                 },
-                builder: (context, state) => const RecipesScreen(),
+                builder: (c, s) => screenFactories['recipesRoot']!(c, s),
                 routes: [
                   GoRoute(
                     path: 'new',
-                    builder: (c, s) => const RecipeCreateScreen(),
+                    builder: (c, s) =>
+                        screenFactories['recipesNew']!(c, s),
                   ),
                   GoRoute(
                     path: 'categories',
                     builder: (c, s) =>
-                        _buildPlaceholderScreen(c, AppRoutes.recipesCategories),
+                        screenFactories['recipesCategories']!(c, s),
                   ),
                   GoRoute(
                     path: 'tags',
-                    builder: (c, s) => const RecipeTagsScreen(),
+                    builder: (c, s) =>
+                        screenFactories['recipesTags']!(c, s),
                   ),
                   GoRoute(
                     path: 'meal-plan',
-                    builder: (c, s) => const MealPlanCalendarScreen(),
+                    builder: (c, s) =>
+                        screenFactories['recipesMealPlan']!(c, s),
                   ),
                   GoRoute(
                     path: ':id',
                     builder: (c, s) =>
-                        RecipeDetailScreen(recipeId: s.pathParameters['id']!),
+                        screenFactories['recipesDetail']!(c, s),
                     routes: [
                       GoRoute(
                         path: 'edit',
-                        builder: (c, s) => RecipeCreateScreen(
-                          recipeId: s.pathParameters['id']!,
-                        ),
+                        builder: (c, s) =>
+                            screenFactories['recipesDetailEdit']!(c, s),
                       ),
                     ],
                   ),

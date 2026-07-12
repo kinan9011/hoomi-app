@@ -59,6 +59,20 @@ class Routes {
   static String shoppingListDetail_({required String id}) => '/shopping/$id';
   static const shoppingListTrip = RouteRef('/shopping/:id/trip', <String>['id']);
   static String shoppingListTrip_({required String id}) => '/shopping/$id/trip';
+  static const recipesRoot = RouteRef('/recipes', []);
+  static String recipesRoot_() => '/recipes';
+  static const recipesNew = RouteRef('/recipes/new', []);
+  static String recipesNew_() => '/recipes/new';
+  static const recipesCategories = RouteRef('/recipes/categories', []);
+  static String recipesCategories_() => '/recipes/categories';
+  static const recipesTags = RouteRef('/recipes/tags', []);
+  static String recipesTags_() => '/recipes/tags';
+  static const recipesMealPlan = RouteRef('/recipes/meal-plan', []);
+  static String recipesMealPlan_() => '/recipes/meal-plan';
+  static const recipesDetail = RouteRef('/recipes/:id', <String>['id']);
+  static String recipesDetail_({required String id}) => '/recipes/$id';
+  static const recipesDetailEdit = RouteRef('/recipes/:id/edit', <String>['id']);
+  static String recipesDetailEdit_({required String id}) => '/recipes/$id/edit';
 }
 typedef ScreenFactory = Widget Function(BuildContext, GoRouterState);
 class RouteSpec {
@@ -98,4 +112,11 @@ final routeManifest = <RouteSpec>[
   RouteSpec(id: 'shoppingAnalytics', path: '/shopping/analytics', module: 'shopping', screenFactory: (c, s) => screenFactories['shoppingAnalytics']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'shoppingRoot', params: [], redirectTo: null),
   RouteSpec(id: 'shoppingListDetail', path: '/shopping/:id', module: 'shopping', screenFactory: (c, s) => screenFactories['shoppingListDetail']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'shoppingRoot', params: <String>['id'], redirectTo: null),
   RouteSpec(id: 'shoppingListTrip', path: '/shopping/:id/trip', module: 'shopping', screenFactory: (c, s) => screenFactories['shoppingListTrip']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'shoppingListDetail', params: <String>['id'], redirectTo: null),
+  RouteSpec(id: 'recipesRoot', path: '/recipes', module: 'recipes', screenFactory: (c, s) => screenFactories['recipesRoot']!(c, s), fullscreen: false, showInDrawer: true, primary: true, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'recipesNew', path: '/recipes/new', module: 'recipes', screenFactory: (c, s) => screenFactories['recipesNew']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'recipesRoot', params: [], redirectTo: null),
+  RouteSpec(id: 'recipesCategories', path: '/recipes/categories', module: 'recipes', screenFactory: (c, s) => screenFactories['recipesCategories']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'recipesRoot', params: [], redirectTo: null),
+  RouteSpec(id: 'recipesTags', path: '/recipes/tags', module: 'recipes', screenFactory: (c, s) => screenFactories['recipesTags']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'recipesRoot', params: [], redirectTo: null),
+  RouteSpec(id: 'recipesMealPlan', path: '/recipes/meal-plan', module: 'recipes', screenFactory: (c, s) => screenFactories['recipesMealPlan']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'recipesRoot', params: [], redirectTo: null),
+  RouteSpec(id: 'recipesDetail', path: '/recipes/:id', module: 'recipes', screenFactory: (c, s) => screenFactories['recipesDetail']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'recipesRoot', params: <String>['id'], redirectTo: null),
+  RouteSpec(id: 'recipesDetailEdit', path: '/recipes/:id/edit', module: 'recipes', screenFactory: (c, s) => screenFactories['recipesDetailEdit']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'recipesDetail', params: <String>['id'], redirectTo: null),
 ];
