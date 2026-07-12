@@ -23,6 +23,11 @@ void main() {
     expect(routeManifest.any((r) => r.id == 'pantryRoot'), isTrue);
   });
 
+  test('manifest is consumable by shell factory', () {
+    expect(routeManifest.where((r) => r.id == 'pantryRoot').first.path,
+        equals('/pantry'));
+  });
+
   testWidgets('screenFactories pantryRoot builds FoodDashboardScreen',
       (tester) async {
     final ctx = await _pumpContext(tester);

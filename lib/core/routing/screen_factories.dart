@@ -1,13 +1,44 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/food/ui/food_audit_screen.dart';
+import '../../features/food/ui/food_barcode_scan_screen.dart';
+import '../../features/food/ui/food_batches_screen.dart';
+import '../../features/food/ui/food_by_location_screen.dart';
+import '../../features/food/ui/food_categories_screen.dart';
 import '../../features/food/ui/food_dashboard_screen.dart';
+import '../../features/food/ui/food_item_create_screen.dart';
 import '../../features/food/ui/food_item_detail_screen.dart';
+import '../../features/food/ui/food_items_list_screen.dart';
+import '../../features/supplies/ui/supplies_batches_screen.dart';
+import '../../features/supplies/ui/supplies_categories_screen.dart';
+import '../../features/supplies/ui/supplies_list_screen.dart';
+import '../../features/supplies/ui/supply_item_create_screen.dart';
+import '../../features/supplies/ui/supply_item_detail_screen.dart';
 
 typedef ScreenFactory = Widget Function(BuildContext, GoRouterState);
 
 final Map<String, ScreenFactory> screenFactories = {
   'pantryRoot': (c, s) => const FoodDashboardScreen(),
+  'pantryFood': (c, s) => const FoodItemsListScreen(),
+  'pantryFoodNew': (c, s) => const FoodItemCreateScreen(),
+  'pantryFoodCategories': (c, s) => const FoodCategoriesScreen(),
+  'pantryFoodByLocation': (c, s) => const FoodByLocationScreen(),
+  'pantryFoodAuditGlobal': (c, s) => const FoodAuditScreen(),
   'pantryFoodDetail': (c, s) =>
       FoodItemDetailScreen(itemId: s.pathParameters['id']!),
+  'pantryFoodBatches': (c, s) =>
+      FoodBatchesScreen(itemId: s.pathParameters['id']!),
+  'pantryFoodEdit': (c, s) =>
+      FoodItemCreateScreen(itemId: s.pathParameters['id']!),
+  'pantryFoodItemAudit': (c, s) =>
+      FoodAuditScreen(itemId: s.pathParameters['id']),
+  'foodBarcodeScan': (c, s) => const FoodBarcodeScanScreen(),
+  'pantrySupplies': (c, s) => const SuppliesListScreen(),
+  'pantrySuppliesNew': (c, s) => const SupplyItemCreateScreen(),
+  'pantrySuppliesCategories': (c, s) => const SuppliesCategoriesScreen(),
+  'pantrySuppliesDetail': (c, s) =>
+      SupplyItemDetailScreen(itemId: s.pathParameters['id']!),
+  'pantrySuppliesBatches': (c, s) =>
+      SuppliesBatchesScreen(itemId: s.pathParameters['id']!),
 };

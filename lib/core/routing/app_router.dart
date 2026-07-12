@@ -55,20 +55,7 @@ import '../../features/payments/ui/screens/self_host_purchase_screen.dart';
 import '../../features/profile/ui/profile_screen.dart';
 import '../../features/profile/ui/security_screen.dart';
 import '../../features/scanner/ui/scanner_screen.dart';
-import '../../features/food/ui/food_dashboard_screen.dart';
-import '../../features/food/ui/food_item_create_screen.dart';
-import '../../features/food/ui/food_item_detail_screen.dart';
-import '../../features/food/ui/food_items_list_screen.dart';
-import '../../features/food/ui/food_categories_screen.dart';
-import '../../features/food/ui/food_batches_screen.dart';
-import '../../features/food/ui/food_audit_screen.dart';
-import '../../features/food/ui/food_by_location_screen.dart';
 import '../../features/food/ui/food_barcode_scan_screen.dart';
-import '../../features/supplies/ui/supplies_list_screen.dart';
-import '../../features/supplies/ui/supply_item_create_screen.dart';
-import '../../features/supplies/ui/supply_item_detail_screen.dart';
-import '../../features/supplies/ui/supplies_categories_screen.dart';
-import '../../features/supplies/ui/supplies_batches_screen.dart';
 import '../../features/shopping/ui/shopping_analytics_screen.dart';
 import '../../features/shopping/ui/shopping_list_detail_screen.dart';
 import '../../features/shopping/ui/shopping_lists_screen.dart';
@@ -158,7 +145,9 @@ import '../../features/tags/ui/tags_list_screen.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/feature_placeholder_view.dart';
 import 'adaptive_shell.dart';
+import 'generated/manifest.dart';
 import 'navigation_destinations.dart';
+import 'screen_factories.dart';
 
 /// UUID v4 pattern used to validate deep-link subscription ID path parameters (SEC-20).
 const _uuidPattern =
@@ -376,14 +365,11 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   ),
                 ],
               ),
-              // Deep-link routes: /pantry, /pantry/food, /pantry/food/:id,
-              // /pantry/supplies, /pantry/supplies/:id, /shopping, /shopping/:id,
-              // /shopping/stores, /shopping/stores/:id, /shopping/templates,
-              // /shopping/analytics, /recipes, /recipes/:id, /recipes/meal-plan
-              // All registered and verified Phase 61. No manifest changes needed
-              // (deep-link URI scheme configured in Phase 49).
+              // Pantry subtree — wired from `manifest.yaml` via the
+              // `screenFactories` registry (Task 3). Other branches remain
+              // hand-typed and are migrated in later tasks.
               GoRoute(
-                path: AppRoutes.pantry,
+                path: routeManifest.firstWhere((r) => r.id == 'pantryRoot').path,
                 redirect: (context, state) {
                   final tier = ref
                       .read(subscriptionStatusNotifierProvider)
@@ -395,51 +381,52 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   }
                   return null;
                 },
-                builder: (context, state) => const FoodDashboardScreen(),
+                builder: (c, s) =>
+                    screenFactories['pantryRoot']!(c, s),
                 routes: [
                   GoRoute(
                     path: 'food',
-                    builder: (c, s) => const FoodItemsListScreen(),
+                    builder: (c, s) => screenFactories['pantryFood']!(c, s),
                     routes: [
                       GoRoute(
                         path: 'new',
-                        builder: (c, s) => const FoodItemCreateScreen(),
+                        builder: (c, s) =>
+                            screenFactories['pantryFoodNew']!(c, s),
                       ),
                       GoRoute(
                         path: 'categories',
-                        builder: (c, s) => const FoodCategoriesScreen(),
+                        builder: (c, s) =>
+                            screenFactories['pantryFoodCategories']!(c, s),
                       ),
                       GoRoute(
                         path: 'audit',
-                        builder: (c, s) => const FoodAuditScreen(),
+                        builder: (c, s) =>
+                            screenFactories['pantryFoodAuditGlobal']!(c, s),
                       ),
                       GoRoute(
                         path: 'by-location',
-                        builder: (c, s) => const FoodByLocationScreen(),
+                        builder: (c, s) =>
+                            screenFactories['pantryFoodByLocation']!(c, s),
                       ),
                       GoRoute(
                         path: ':id',
-                        builder: (c, s) => FoodItemDetailScreen(
-                          itemId: s.pathParameters['id']!,
-                        ),
+                        builder: (c, s) =>
+                            screenFactories['pantryFoodDetail']!(c, s),
                         routes: [
                           GoRoute(
                             path: 'batches',
-                            builder: (c, s) => FoodBatchesScreen(
-                              itemId: s.pathParameters['id']!,
-                            ),
+                            builder: (c, s) =>
+                                screenFactories['pantryFoodBatches']!(c, s),
                           ),
                           GoRoute(
                             path: 'edit',
-                            builder: (c, s) => FoodItemCreateScreen(
-                              itemId: s.pathParameters['id']!,
-                            ),
+                            builder: (c, s) =>
+                                screenFactories['pantryFoodEdit']!(c, s),
                           ),
                           GoRoute(
                             path: 'audit',
-                            builder: (c, s) => FoodAuditScreen(
-                              itemId: s.pathParameters['id'],
-                            ),
+                            builder: (c, s) =>
+                                screenFactories['pantryFoodItemAudit']!(c, s),
                           ),
                         ],
                       ),
@@ -447,27 +434,28 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   ),
                   GoRoute(
                     path: 'supplies',
-                    builder: (c, s) => const SuppliesListScreen(),
+                    builder: (c, s) =>
+                        screenFactories['pantrySupplies']!(c, s),
                     routes: [
                       GoRoute(
                         path: 'new',
-                        builder: (c, s) => const SupplyItemCreateScreen(),
+                        builder: (c, s) =>
+                            screenFactories['pantrySuppliesNew']!(c, s),
                       ),
                       GoRoute(
                         path: 'categories',
-                        builder: (c, s) => const SuppliesCategoriesScreen(),
+                        builder: (c, s) =>
+                            screenFactories['pantrySuppliesCategories']!(c, s),
                       ),
                       GoRoute(
                         path: ':id',
-                        builder: (c, s) => SupplyItemDetailScreen(
-                          itemId: s.pathParameters['id']!,
-                        ),
+                        builder: (c, s) =>
+                            screenFactories['pantrySuppliesDetail']!(c, s),
                         routes: [
                           GoRoute(
                             path: 'batches',
-                            builder: (c, s) => SuppliesBatchesScreen(
-                              itemId: s.pathParameters['id']!,
-                            ),
+                            builder: (c, s) =>
+                                screenFactories['pantrySuppliesBatches']!(c, s),
                           ),
                         ],
                       ),

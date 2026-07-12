@@ -11,10 +11,100 @@ routes:
     screen: FoodDashboardScreen
     primary: true
     show_in_drawer: true
+  - id: pantryFood
+    path: /pantry/food
+    module: pantry
+    parent: pantryRoot
+    screen: FoodItemsListScreen
+    show_in_drawer: false
+  - id: pantryFoodNew
+    path: /pantry/food/new
+    module: pantry
+    parent: pantryFood
+    screen: FoodItemCreateScreen
+    show_in_drawer: false
+  - id: pantryFoodCategories
+    path: /pantry/food/categories
+    module: pantry
+    parent: pantryFood
+    screen: FoodCategoriesScreen
+    show_in_drawer: false
+  - id: pantryFoodByLocation
+    path: /pantry/food/by-location
+    module: pantry
+    parent: pantryFood
+    screen: FoodByLocationScreen
+    show_in_drawer: false
+  - id: pantryFoodAuditGlobal
+    path: /pantry/food/audit
+    module: pantry
+    parent: pantryFood
+    screen: FoodAuditScreen
+    show_in_drawer: false
   - id: pantryFoodDetail
     path: /pantry/food/:id
     module: pantry
-    parent: pantryRoot
+    parent: pantryFood
     screen: FoodItemDetailScreen
+    params: { id: uuid }
+    show_in_drawer: false
+  - id: pantryFoodBatches
+    path: /pantry/food/:id/batches
+    module: pantry
+    parent: pantryFoodDetail
+    screen: FoodBatchesScreen
+    params: { id: uuid }
+    show_in_drawer: false
+  - id: pantryFoodEdit
+    path: /pantry/food/:id/edit
+    module: pantry
+    parent: pantryFoodDetail
+    screen: FoodItemCreateScreen
+    params: { id: uuid }
+    show_in_drawer: false
+  - id: pantryFoodItemAudit
+    path: /pantry/food/:id/audit
+    module: pantry
+    parent: pantryFoodDetail
+    screen: FoodAuditScreen
+    params: { id: uuid }
+    show_in_drawer: false
+  - id: foodBarcodeScan
+    path: /pantry/food/barcode-scan
+    module: pantry
+    parent: pantryFood
+    screen: FoodBarcodeScanScreen
+    fullscreen: true
+    show_in_drawer: false
+  - id: pantrySupplies
+    path: /pantry/supplies
+    module: pantry
+    parent: pantryRoot
+    screen: SuppliesListScreen
+    show_in_drawer: false
+  - id: pantrySuppliesNew
+    path: /pantry/supplies/new
+    module: pantry
+    parent: pantrySupplies
+    screen: SupplyItemCreateScreen
+    show_in_drawer: false
+  - id: pantrySuppliesCategories
+    path: /pantry/supplies/categories
+    module: pantry
+    parent: pantrySupplies
+    screen: SuppliesCategoriesScreen
+    show_in_drawer: false
+  - id: pantrySuppliesDetail
+    path: /pantry/supplies/:id
+    module: pantry
+    parent: pantrySupplies
+    screen: SupplyItemDetailScreen
+    params: { id: uuid }
+    show_in_drawer: false
+  - id: pantrySuppliesBatches
+    path: /pantry/supplies/:id/batches
+    module: pantry
+    parent: pantrySuppliesDetail
+    screen: SuppliesBatchesScreen
     params: { id: uuid }
     show_in_drawer: false
