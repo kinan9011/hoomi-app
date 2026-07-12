@@ -51,3 +51,4 @@ android/key.properties
 
 # Audit tool outputs (generated — do not commit)
 tool/audit/out/
+gsd-core/

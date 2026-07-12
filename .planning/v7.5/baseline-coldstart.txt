@@ -1,0 +1,46 @@
+# Cold-Start Baseline — v7.5 Phase 121 SC5
+
+**Captured:** 2026-07-12
+**Reference device:** Samsung Galaxy S24 Ultra (SM-S928B), Android 16 (API 36), wireless adb
+**Build:** `flutter build apk --debug --target-platform android-arm64` (debug mode)
+**Method:** `adb shell am start -W -n com.swovo.hoomi/.MainActivity` after `am force-stop`
+**Metric:** `WaitTime` from `am start -W` (milliseconds from intent → first frame)
+
+## Results
+
+```
+Run | WaitTime(ms) | Status
+----+--------------+--------
+1   | 3198         | ok
+2   | 3012         | ok
+3   | 3015         | ok
+
+Median: 3015 ms (3.015 s)
+```
+
+## Analysis
+
+- Baseline median cold start: **3015 ms** — already very close to the Phase 125 SC1 target of ≤ 3000 ms.
+- Debug build inflates startup time vs release mode (~10-30% typical). Release mode will likely be 2.2-2.7 s.
+- **Risk flag:** if release-mode cold start does not drop below 3.0 s, Phase 125 SC1 fails. The Flutter initialization chain (`main()` → `WidgetsFlutterBinding.ensureInitialized()` → `bootstrap()` → `runApp()`) is the primary candidate for trimming; secondary candidates are initial Sentry and Firebase Analytics plugins loaded eagerly at startup.
+
+## Caveats
+
+1. **WaitTime** captures ActivityManager → first window drawn, not Flutter's "first interactive frame". The two usually agree within ±200 ms for Flutter apps but the gap widens with deferred work in `main()`.
+2. **Debug mode** includes hot-reload server overhead. Re-run with `--release` once release build artifact exists to get a more production-aligned number.
+3. Single device, single OS version, single screen resolution. Variance across device tiers (low-end Android) is expected to be substantially higher.
+
+## Phase 121 SC5
+
+✓ Baseline captured (median of 3 runs, 3015 ms)
+✓ Reference device serial recorded
+✓ Capture method documented for replay
+⚠ Debug build only — release baseline deferred to Phase 125
+
+## Replay command (for release-mode baseline)
+
+```bash
+flutter build apk --release --target-platform android-arm64
+adb install -r build/app/outputs/flutter-apk/app-release.apk
+/tmp/coldstart2.sh   # waits 3 runs and prints median
+```

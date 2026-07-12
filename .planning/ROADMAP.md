@@ -19,14 +19,14 @@
 
 ## Phases
 
-- [x] **Phase 121: Audit Baseline** — Inventory manifest routes, broken API calls, Sentry top crashes, pre-milestone flutter analyze — completed 2026-07-12
-- [x] **Phase 122: Manifest + Shell** — Add `show_drawer` / `show_back_button` flags; drawer routing per context; AppBar back button driven by manifest — completed 2026-07-12
-- [x] **Phase 123: API Call Repair** — Fix wrong/invented repo paths, error message handling, defensive null-safety on DTO fields — completed 2026-07-12
-- [x] **Phase 124: Crash Hardening** — Top 10 Sentry fixes, async error boundaries, nullable-field guards — completed 2026-07-12
-- [x] **Phase 125: Performance** — Cold start ≤3s, list 60fps @ 1000 items, heavy screens ≤500ms, image cache no flicker — completed 2026-07-12
-- [x] **Phase 126: Accessibility** — Semantics, 44×44 touch targets, 200% text scale, WCAG AA contrast — completed 2026-07-12
-- [x] **Phase 127: Test Coverage** — Repo unit + controller + widget smoke + flutter analyze + integration script — completed 2026-07-12
-- [x] **Phase 128: Ship Gate** — E2E smoke, l10n sweep, verification report, archive — completed 2026-07-12
+- [ ] **Phase 121: Audit Baseline** — Inventory manifest routes, broken API calls, Sentry top crashes, pre-milestone flutter analyze
+- [ ] **Phase 122: Manifest + Shell** — Add `show_drawer` / `show_back_button` flags; drawer routing per context; AppBar back button driven by manifest
+- [ ] **Phase 123: API Call Repair** — Fix wrong/invented repo paths, error message handling, defensive null-safety on DTO fields
+- [ ] **Phase 124: Crash Hardening** — Top 10 Sentry fixes, async error boundaries, nullable-field guards
+- [ ] **Phase 125: Performance** — Cold start ≤3s, list 60fps @ 1000 items, heavy screens ≤500ms, image cache no flicker
+- [ ] **Phase 126: Accessibility** — Semantics, 44×44 touch targets, 200% text scale, WCAG AA contrast
+- [ ] **Phase 127: Test Coverage** — Repo unit + controller + widget smoke + flutter analyze + integration script
+- [ ] **Phase 128: Ship Gate** — E2E smoke, l10n sweep, verification report, archive
 
 ## Progress
 
@@ -41,6 +41,17 @@
 | 127. Test Coverage | TBD | Not started | - |
 | 128. Ship Gate | TBD | Not started | - |
 
+### Phase 129: Audit Baseline
+
+**Goal:** [To be planned]
+**Requirements**: TBD
+**Depends on:** Phase 128
+**Plans:** 0 plans
+
+Plans:
+
+- [ ] TBD (run /gsd-plan-phase 129 to break down)
+
 ---
 
 ## Phase Details
@@ -54,6 +65,7 @@
 **Requirements:** none — tooling/inventory phase; produces the audit report consumed by Phases 122-127.
 
 **Success Criteria** (what must be TRUE):
+
   1. `manifest.yaml` is fully parsed and every route entry is listed in the audit report with current back/drawer behavior
   2. Every repository method has been diffed against the live backend OpenAPI / route table, and every invented, deprecated, or wrong path is logged with file + line + intended vs actual
   3. The top 10 Sentry crash signatures (by 7-day volume) are exported with stack-trace summary and suspected root cause
@@ -71,6 +83,7 @@
 **Requirements:** NAV-01, NAV-02, NAV-03, NAV-04, NAV-05
 
 **Success Criteria** (what must be TRUE):
+
   1. Every route entry in `manifest.yaml` declares `show_drawer: bool` and `show_back_button: bool` — schema-validated at build time
   2. Routes with `show_drawer: true` render the side drawer and skip the AppBar back button regardless of stack depth
   3. Sub-page routes (`show_drawer: false`, has declared parent) render the AppBar back button and suppress the drawer
@@ -89,6 +102,7 @@
 **Requirements:** API-01, API-02, API-03, API-04
 
 **Success Criteria** (what must be TRUE):
+
   1. Every repository method's path matches a route in the live backend (no invented / mistyped / deprecated paths)
   2. 401 / 403 / 404 / 5xx responses surface a user-facing SnackBar / dialog with localized, actionable text — never a raw `DioException`
   3. Failed calls show actionable text (e.g. "Couldn't load items — pull to retry", "You don't have access to this") rather than a stack trace
@@ -105,6 +119,7 @@
 **Requirements:** CRASH-01, CRASH-02, CRASH-03
 
 **Success Criteria** (what must be TRUE):
+
   1. Each of the top 10 Sentry crashes from the Phase 121 inventory has either a merged fix commit or an explicit fallback + retry guard, and the crash signature no longer fires in the post-milestone 7-day window
   2. Every async UI call (`FutureBuilder`, `ref.listen`, `Notifier` actions, post-frame callbacks) is wrapped in `try`/`catch` or an error boundary that surfaces a user-facing message instead of a red screen
   3. Optional / nullable fields on every Freezed DTO are defended at the read site (default safe values), and `?.` chains or null-aware operators are the rule, not the exception, on optional model fields
@@ -120,6 +135,7 @@
 **Requirements:** PERF-01, PERF-02, PERF-03, PERF-04
 
 **Success Criteria** (what must be TRUE):
+
   1. Median cold-start time on the target reference device is ≤3.0s (post-init splash → first interactive frame, 3-run median)
   2. The items list maintains ≥58fps median (with ≤2 dropped frames per second) when scrolling 1000+ items
   3. Heavy screens (item detail, location tree) paint within ≤500ms after their data Future completes
@@ -136,6 +152,7 @@
 **Requirements:** A11Y-01, A11Y-02, A11Y-03, A11Y-04
 
 **Success Criteria** (what must be TRUE):
+
   1. Every interactive widget exposes a `Semantics` label so TalkBack / VoiceOver announces a meaningful name and role
   2. All primary-surface touch targets measure ≥44×44 px (verified by automated widget tests on drawer items, list rows, AppBar actions, FABs, primary buttons)
   3. Setting system text scale to 200% does not break layout — no overflow exceptions, no clipped text, no truncated icons on any of the changed screens
@@ -153,6 +170,7 @@
 **Requirements:** TEST-01, TEST-02, TEST-03, TEST-04, TEST-05
 
 **Success Criteria** (what must be TRUE):
+
   1. Every repository method has a unit test that mocks HTTP and asserts request path, method, body, and parsed response
   2. Every controller / StateNotifier has state-transition tests covering loading → success → error paths and any user-initiated mutations
   3. Every screen touched by v7.5 has a widget smoke test that pumps the widget with a mocked controller and verifies the primary user-visible behaviors
@@ -170,6 +188,7 @@
 **Requirements:** none — milestone close; ensures every previous phase's success criteria are green before archive.
 
 **Success Criteria** (what must be TRUE):
+
   1. End-to-end smoke (Linux debug build → install → launch → exercise auth, nav, items, search) completes with 0 unhandled exceptions in logs
   2. Localization sweep confirms every changed user-visible string has both `app_en.arb` and `app_ar.arb` entries (no missing keys)
   3. Verification report `.planning/v7.5/VERIFICATION.md` records cold-start delta, top Sentry crash deltas, `flutter analyze` delta, accessibility-audit delta, and test-coverage delta vs the Phase 121 baseline
