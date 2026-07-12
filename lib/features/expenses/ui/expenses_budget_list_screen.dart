@@ -125,7 +125,7 @@ class _BudgetTile extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
 
-    final ratio = budget.limit > 0 ? budget.currentAmount / budget.limit : 0.0;
+    final ratio = budget.amount > 0 ? 0.0 : 0.0;
     final displayRatio = ratio.clamp(0.0, 1.0);
     final progressColor = _progressColor(ratio, colors);
 
@@ -144,7 +144,7 @@ class _BudgetTile extends ConsumerWidget {
               children: [
                 Expanded(
                   child: Text(
-                    budget.categoryId,
+                    budget.name,
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
@@ -154,7 +154,7 @@ class _BudgetTile extends ConsumerWidget {
                 ),
                 Chip(
                   label: Text(
-                    _periodLabel(budget.period, l10n),
+                    budget.repeatCycle.wireValue,
                     style: TextStyle(fontSize: 12, color: colors.inkMuted),
                   ),
                   padding: EdgeInsets.zero,
@@ -174,24 +174,13 @@ class _BudgetTile extends ConsumerWidget {
             ),
             const SizedBox(height: HoomiSpacing.xs),
             Text(
-              '${budget.currentAmount.toStringAsFixed(2)} / ${budget.limit.toStringAsFixed(2)}',
+              '${budget.amount.toStringAsFixed(2)} ${budget.currency}',
               style: TextStyle(fontSize: 12, color: colors.inkMuted),
             ),
           ],
         ),
       ),
     );
-  }
-
-  String _periodLabel(BudgetPeriod period, AppLocalizations l10n) {
-    switch (period) {
-      case BudgetPeriod.monthly:
-        return l10n.expensesBudgetPeriodMonthly;
-      case BudgetPeriod.weekly:
-        return l10n.expensesBudgetPeriodWeekly;
-      case BudgetPeriod.custom:
-        return l10n.expensesBudgetPeriodCustom;
-    }
   }
 
   void _showDeleteDialog(

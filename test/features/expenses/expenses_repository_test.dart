@@ -1208,6 +1208,72 @@ void main() {
       );
     });
   });
+
+  group('Budget progress (Phase 110 — API-13)', () {
+    test('fetchBudgetProgress GETs /budgets/{id}/progress', () async {
+      adapter.onGet = (_) => {
+        'spent': '12500',
+        'limit': '25000',
+        'percent': 50.0,
+        'remaining': '12500',
+        'currency': 'EUR',
+        'periodStart': '1704067200000',
+        'periodEnd': '1706745600000',
+      };
+      final p = await repo.fetchBudgetProgress('b1');
+      expect(p.spent, '12500');
+      expect(p.limit, '25000');
+      expect(p.percent, 50.0);
+      expect(p.currency, 'EUR');
+      expect(adapter.lastGet, '/api/v1/expenses/budgets/b1/progress');
+    });
+  });
+
+  group('Categories reset + reorder (Phase 110 — API-02)', () {
+    test('resetCategoryDefaults POSTs /categories/reset-defaults', () async {
+      adapter.onPost = (_) => [
+        {
+          'id': 'c1',
+          'name': 'Food',
+          'parentId': null,
+          'color': '#F44336',
+          'icon': 'restaurant_outlined',
+          'transactionCount': 0,
+          'createdAt': null,
+          'updatedAt': null,
+        },
+      ];
+      final out = await repo.resetCategoryDefaults();
+      expect(out, hasLength(1));
+      expect(out.first.name, 'Food');
+      expect(
+        adapter.lastPost,
+        '/api/v1/expenses/categories/reset-defaults',
+      );
+    });
+
+    test('reorderCategories PUTs /categories/reorder with ReorderRequest', () async {
+      adapter.onPut = (_, body) {
+        adapter.lastPutBody = body;
+        return null;
+      };
+      await repo.reorderCategories(
+        const ReorderRequest(items: [
+          ReorderItem(id: 'c2', displayOrder: 0),
+          ReorderItem(id: 'c1', displayOrder: 1),
+        ]),
+      );
+      expect(adapter.lastPatch, '/api/v1/expenses/categories/reorder');
+      final body = adapter.lastPutBody!;
+      final items = (body['items'] as List)
+          .map((e) => (e as ReorderItem).toJson())
+          .toList();
+      expect(items, [
+        {'id': 'c2', 'displayOrder': 0},
+        {'id': 'c1', 'displayOrder': 1},
+      ]);
+    });
+  });
 }
 
 /// Minimal mock adapter that records the last request and returns canned data.
@@ -1263,25 +1329,35 @@ class MockAdapter implements HttpClientAdapter {
         } on NoSuchMethodError {
           result = onGet(path);
         }
+        break;
       case 'POST':
         lastPost = path;
         lastPostBody = body;
         lastPostWasMultipart = isMultipart;
-        result = isMultipart
-            ? onPostMultipartJson(path)
-            : onPost(path, body);
+        try {
+          result = isMultipart
+              ? onPostMultipartJson(path)
+              : onPost(path, body);
+        } on NoSuchMethodError {
+          // Allow 1-arg onPost handlers (e.g. (_) => [...])
+          result = onPost(path);
+        }
+        break;
       case 'PATCH':
         lastPatch = path;
         result = onPatch(path, body);
+        break;
       case 'PUT':
         lastPut = path;
         lastPatch = path;
         lastPutBody = body;
         result = onPut(path, body);
+        break;
       case 'DELETE':
         lastDelete = path;
         onDelete?.call(path);
         result = onDeleteJson(path);
+        break;
     }
     final headers = <String, List<String>>{
       'content-type': ['application/json'],

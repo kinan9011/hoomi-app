@@ -12700,6 +12700,90 @@ abstract class AppLocalizations {
   /// **'{current} of {limit}'**
   String expensesBudgetProgressOf(String current, String limit);
 
+  /// No description provided for @expensesBudgetNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget Name'**
+  String get expensesBudgetNameLabel;
+
+  /// No description provided for @expensesBudgetNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Name is required'**
+  String get expensesBudgetNameRequired;
+
+  /// No description provided for @expensesBudgetAmountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get expensesBudgetAmountLabel;
+
+  /// No description provided for @expensesBudgetAmountInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid positive amount'**
+  String get expensesBudgetAmountInvalid;
+
+  /// No description provided for @expensesBudgetCurrencyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get expensesBudgetCurrencyLabel;
+
+  /// No description provided for @expensesBudgetPeriodStartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Period Start (YYYY-MM-DD)'**
+  String get expensesBudgetPeriodStartLabel;
+
+  /// No description provided for @expensesBudgetPeriodEndLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Period End (YYYY-MM-DD)'**
+  String get expensesBudgetPeriodEndLabel;
+
+  /// No description provided for @expensesBudgetRepeatCycleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get expensesBudgetRepeatCycleLabel;
+
+  /// No description provided for @expensesBudgetRolloverLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll over unused budget'**
+  String get expensesBudgetRolloverLabel;
+
+  /// No description provided for @expensesCategoryReorderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reorder Categories'**
+  String get expensesCategoryReorderTitle;
+
+  /// No description provided for @expensesCategoryReorderEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No categories to reorder'**
+  String get expensesCategoryReorderEmpty;
+
+  /// No description provided for @expensesCategoryResetDefaults.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to defaults'**
+  String get expensesCategoryResetDefaults;
+
+  /// No description provided for @expensesCategoryResetDefaultsConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'This will replace all categories with the default set. Continue?'**
+  String get expensesCategoryResetDefaultsConfirm;
+
+  /// No description provided for @commonCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get commonCancel;
+
   /// No description provided for @expensesRecurringTitle.
   ///
   /// In en, this message translates to:

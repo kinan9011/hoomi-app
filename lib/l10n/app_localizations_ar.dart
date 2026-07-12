@@ -6740,6 +6740,49 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get expensesBudgetNameLabel => 'اسم الميزانية';
+
+  @override
+  String get expensesBudgetNameRequired => 'الاسم مطلوب';
+
+  @override
+  String get expensesBudgetAmountLabel => 'المبلغ';
+
+  @override
+  String get expensesBudgetAmountInvalid => 'أدخل مبلغاً موجباً صحيحاً';
+
+  @override
+  String get expensesBudgetCurrencyLabel => 'العملة';
+
+  @override
+  String get expensesBudgetPeriodStartLabel => 'بداية الفترة (YYYY-MM-DD)';
+
+  @override
+  String get expensesBudgetPeriodEndLabel => 'نهاية الفترة (YYYY-MM-DD)';
+
+  @override
+  String get expensesBudgetRepeatCycleLabel => 'التكرار';
+
+  @override
+  String get expensesBudgetRolloverLabel => 'ترحيل الميزانية غير المستخدمة';
+
+  @override
+  String get expensesCategoryReorderTitle => 'إعادة ترتيب الفئات';
+
+  @override
+  String get expensesCategoryReorderEmpty => 'لا توجد فئات لإعادة ترتيبها';
+
+  @override
+  String get expensesCategoryResetDefaults => 'إعادة التعيين إلى الافتراضي';
+
+  @override
+  String get expensesCategoryResetDefaultsConfirm =>
+      'سيؤدي ذلك إلى استبدال جميع الفئات بالمجموعة الافتراضية. هل تريد المتابعة؟';
+
+  @override
+  String get commonCancel => 'إلغاء';
+
+  @override
   String get expensesRecurringTitle => 'القواعد المتكررة';
 
   @override

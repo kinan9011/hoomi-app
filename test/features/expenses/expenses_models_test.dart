@@ -1121,9 +1121,112 @@ void main() {
         'name': 'X',
         'settingsJson': '{}',
         'displayOrder': 0,
+        'createdAt': null,
+        'updatedAt': null,
       });
       expect(r.createdAt, isNull);
       expect(r.updatedAt, isNull);
+    });
+  });
+
+  group('RepeatCycle enum (Phase 110 — MOD-13)', () {
+    test('wireValue round-trips all 5 cases', () {
+      expect(RepeatCycle.none.wireValue, 'none');
+      expect(RepeatCycle.weekly.wireValue, 'weekly');
+      expect(RepeatCycle.monthly.wireValue, 'monthly');
+      expect(RepeatCycle.quarterly.wireValue, 'quarterly');
+      expect(RepeatCycle.yearly.wireValue, 'yearly');
+    });
+  });
+
+  group('BudgetCreate / BudgetUpdate / BudgetOut JSON (Phase 110 — MOD-13)', () {
+    test('BudgetCreate serializes all required + optional fields', () {
+      const c = BudgetCreate(
+        name: 'Groceries',
+        amount: 250.0,
+        currency: 'EUR',
+        periodStart: '2026-01-01',
+        periodEnd: '2026-01-31',
+        repeatCycle: RepeatCycle.monthly,
+        rollover: false,
+        categoryId: 'cat-1',
+        walletId: 'acc-1',
+      );
+      final j = c.toJson();
+      expect(j['name'], 'Groceries');
+      expect(j['amount'], 250.0);
+      expect(j['currency'], 'EUR');
+      expect(j['periodStart'], '2026-01-01');
+      expect(j['periodEnd'], '2026-01-31');
+      expect(j['repeatCycle'], 'monthly');
+      expect(j['rollover'], false);
+      expect(j['categoryId'], 'cat-1');
+      expect(j['walletId'], 'acc-1');
+    });
+
+    test('BudgetUpdate emits null for unset optional fields', () {
+      const u = BudgetUpdate(name: 'Renamed', amount: 300.0);
+      final j = u.toJson();
+      expect(j['name'], 'Renamed');
+      expect(j['amount'], 300.0);
+      expect(j['currency'], isNull);
+      expect(j['periodStart'], isNull);
+      expect(j['periodEnd'], isNull);
+      expect(j['repeatCycle'], isNull);
+      expect(j['rollover'], isNull);
+      expect(j['categoryId'], isNull);
+      expect(j['walletId'], isNull);
+    });
+
+    test('BudgetOut parses full backend shape including nullable categoryId', () {
+      final r = BudgetOut.fromJson(<String, dynamic>{
+        'id': 'b1',
+        'groupId': 'g1',
+        'name': 'Groceries',
+        'amount': 250.0,
+        'currency': 'EUR',
+        'periodStart': '2026-01-01',
+        'periodEnd': '2026-01-31',
+        'repeatCycle': 'monthly',
+        'rollover': false,
+        'categoryId': 'cat-1',
+        'walletId': null,
+        'createdAt': '2026-01-01T00:00:00Z',
+        'updatedAt': '2026-02-01T00:00:00Z',
+      });
+      expect(r.id, 'b1');
+      expect(r.groupId, 'g1');
+      expect(r.name, 'Groceries');
+      expect(r.amount, 250.0);
+      expect(r.currency, 'EUR');
+      expect(r.periodStart, '2026-01-01');
+      expect(r.periodEnd, '2026-01-31');
+      expect(r.repeatCycle, RepeatCycle.monthly);
+      expect(r.rollover, false);
+      expect(r.categoryId, 'cat-1');
+      expect(r.walletId, isNull);
+      expect(r.createdAt, isA<DateTime>());
+      expect(r.updatedAt, isA<DateTime>());
+    });
+
+    test('BudgetProgressOut parses Int64String fields + percent', () {
+      final p = BudgetProgressOut.fromJson(<String, dynamic>{
+        'spent': '12500',
+        'limit': '25000',
+        'percent': 50.0,
+        'remaining': '12500',
+        'currency': 'EUR',
+        'periodStart': '1704067200000',
+        'periodEnd': '1706745600000',
+      });
+      expect(p.spent, '12500');
+      expect(p.limit, '25000');
+      expect(p.percent, 50.0);
+      expect(p.remaining, '12500');
+      expect(p.currency, 'EUR');
+      expect(p.displaySpent, closeTo(12500.0, 1e-9));
+      expect(p.displayLimit, closeTo(25000.0, 1e-9));
+      expect(p.displayRemaining, closeTo(12500.0, 1e-9));
     });
   });
 }

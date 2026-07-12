@@ -127,6 +127,7 @@ import '../../features/expenses/ui/expenses_transaction_form_screen.dart';
 import '../../features/expenses/ui/expenses_budget_list_screen.dart';
 import '../../features/expenses/ui/expenses_budget_form_screen.dart';
 import '../../features/expenses/ui/expenses_budget_detail_screen.dart';
+import '../../features/expenses/ui/expenses_category_reorder_screen.dart';
 import '../../features/expenses/ui/expenses_tag_groups_screen.dart';
 import '../../features/expenses/ui/expenses_tags_screen.dart';
 import '../../features/expenses/ui/expenses_templates_screen.dart';
@@ -880,6 +881,11 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'create',
                     builder: (c, s) => const ExpensesBudgetFormScreen(),
+                  ),
+                  GoRoute(
+                    path: 'categories/reorder',
+                    builder: (c, s) =>
+                        const ExpensesCategoryReorderScreen(),
                   ),
                   GoRoute(
                     path: ':budgetId',

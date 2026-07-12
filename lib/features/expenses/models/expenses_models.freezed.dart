@@ -11748,16 +11748,21 @@ BudgetCreate _$BudgetCreateFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$BudgetCreate {
-  @JsonKey(name: 'category_id')
-  String get categoryId => throw _privateConstructorUsedError;
-  BudgetPeriod get period => throw _privateConstructorUsedError;
-  double get limit => throw _privateConstructorUsedError;
-  @JsonKey(name: 'alert_threshold')
-  double get alertThreshold => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get startDate => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get endDate => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  @JsonKey(name: 'categoryId')
+  String? get categoryId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'walletId')
+  String? get walletId => throw _privateConstructorUsedError;
+  double get amount => throw _privateConstructorUsedError;
+  String get currency => throw _privateConstructorUsedError;
+  @JsonKey(name: 'periodStart')
+  String get periodStart => throw _privateConstructorUsedError;
+  @JsonKey(name: 'periodEnd')
+  String get periodEnd => throw _privateConstructorUsedError;
+  @JsonKey(name: 'repeatCycle')
+  RepeatCycle get repeatCycle => throw _privateConstructorUsedError;
+  @JsonKey(name: 'rollover')
+  bool get rollover => throw _privateConstructorUsedError;
 
   /// Serializes this BudgetCreate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -11777,20 +11782,15 @@ abstract class $BudgetCreateCopyWith<$Res> {
   ) = _$BudgetCreateCopyWithImpl<$Res, BudgetCreate>;
   @useResult
   $Res call({
-    @JsonKey(name: 'category_id') String categoryId,
-    BudgetPeriod period,
-    double limit,
-    @JsonKey(name: 'alert_threshold') double alertThreshold,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? startDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? endDate,
+    String name,
+    @JsonKey(name: 'categoryId') String? categoryId,
+    @JsonKey(name: 'walletId') String? walletId,
+    double amount,
+    String currency,
+    @JsonKey(name: 'periodStart') String periodStart,
+    @JsonKey(name: 'periodEnd') String periodEnd,
+    @JsonKey(name: 'repeatCycle') RepeatCycle repeatCycle,
+    @JsonKey(name: 'rollover') bool rollover,
   });
 }
 
@@ -11809,39 +11809,54 @@ class _$BudgetCreateCopyWithImpl<$Res, $Val extends BudgetCreate>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? categoryId = null,
-    Object? period = null,
-    Object? limit = null,
-    Object? alertThreshold = null,
-    Object? startDate = freezed,
-    Object? endDate = freezed,
+    Object? name = null,
+    Object? categoryId = freezed,
+    Object? walletId = freezed,
+    Object? amount = null,
+    Object? currency = null,
+    Object? periodStart = null,
+    Object? periodEnd = null,
+    Object? repeatCycle = null,
+    Object? rollover = null,
   }) {
     return _then(
       _value.copyWith(
-            categoryId: null == categoryId
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            categoryId: freezed == categoryId
                 ? _value.categoryId
                 : categoryId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            walletId: freezed == walletId
+                ? _value.walletId
+                : walletId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            amount: null == amount
+                ? _value.amount
+                : amount // ignore: cast_nullable_to_non_nullable
+                      as double,
+            currency: null == currency
+                ? _value.currency
+                : currency // ignore: cast_nullable_to_non_nullable
                       as String,
-            period: null == period
-                ? _value.period
-                : period // ignore: cast_nullable_to_non_nullable
-                      as BudgetPeriod,
-            limit: null == limit
-                ? _value.limit
-                : limit // ignore: cast_nullable_to_non_nullable
-                      as double,
-            alertThreshold: null == alertThreshold
-                ? _value.alertThreshold
-                : alertThreshold // ignore: cast_nullable_to_non_nullable
-                      as double,
-            startDate: freezed == startDate
-                ? _value.startDate
-                : startDate // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
-            endDate: freezed == endDate
-                ? _value.endDate
-                : endDate // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
+            periodStart: null == periodStart
+                ? _value.periodStart
+                : periodStart // ignore: cast_nullable_to_non_nullable
+                      as String,
+            periodEnd: null == periodEnd
+                ? _value.periodEnd
+                : periodEnd // ignore: cast_nullable_to_non_nullable
+                      as String,
+            repeatCycle: null == repeatCycle
+                ? _value.repeatCycle
+                : repeatCycle // ignore: cast_nullable_to_non_nullable
+                      as RepeatCycle,
+            rollover: null == rollover
+                ? _value.rollover
+                : rollover // ignore: cast_nullable_to_non_nullable
+                      as bool,
           )
           as $Val,
     );
@@ -11858,20 +11873,15 @@ abstract class _$$BudgetCreateImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    @JsonKey(name: 'category_id') String categoryId,
-    BudgetPeriod period,
-    double limit,
-    @JsonKey(name: 'alert_threshold') double alertThreshold,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? startDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? endDate,
+    String name,
+    @JsonKey(name: 'categoryId') String? categoryId,
+    @JsonKey(name: 'walletId') String? walletId,
+    double amount,
+    String currency,
+    @JsonKey(name: 'periodStart') String periodStart,
+    @JsonKey(name: 'periodEnd') String periodEnd,
+    @JsonKey(name: 'repeatCycle') RepeatCycle repeatCycle,
+    @JsonKey(name: 'rollover') bool rollover,
   });
 }
 
@@ -11889,39 +11899,54 @@ class __$$BudgetCreateImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? categoryId = null,
-    Object? period = null,
-    Object? limit = null,
-    Object? alertThreshold = null,
-    Object? startDate = freezed,
-    Object? endDate = freezed,
+    Object? name = null,
+    Object? categoryId = freezed,
+    Object? walletId = freezed,
+    Object? amount = null,
+    Object? currency = null,
+    Object? periodStart = null,
+    Object? periodEnd = null,
+    Object? repeatCycle = null,
+    Object? rollover = null,
   }) {
     return _then(
       _$BudgetCreateImpl(
-        categoryId: null == categoryId
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        categoryId: freezed == categoryId
             ? _value.categoryId
             : categoryId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        walletId: freezed == walletId
+            ? _value.walletId
+            : walletId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        amount: null == amount
+            ? _value.amount
+            : amount // ignore: cast_nullable_to_non_nullable
+                  as double,
+        currency: null == currency
+            ? _value.currency
+            : currency // ignore: cast_nullable_to_non_nullable
                   as String,
-        period: null == period
-            ? _value.period
-            : period // ignore: cast_nullable_to_non_nullable
-                  as BudgetPeriod,
-        limit: null == limit
-            ? _value.limit
-            : limit // ignore: cast_nullable_to_non_nullable
-                  as double,
-        alertThreshold: null == alertThreshold
-            ? _value.alertThreshold
-            : alertThreshold // ignore: cast_nullable_to_non_nullable
-                  as double,
-        startDate: freezed == startDate
-            ? _value.startDate
-            : startDate // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-        endDate: freezed == endDate
-            ? _value.endDate
-            : endDate // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
+        periodStart: null == periodStart
+            ? _value.periodStart
+            : periodStart // ignore: cast_nullable_to_non_nullable
+                  as String,
+        periodEnd: null == periodEnd
+            ? _value.periodEnd
+            : periodEnd // ignore: cast_nullable_to_non_nullable
+                  as String,
+        repeatCycle: null == repeatCycle
+            ? _value.repeatCycle
+            : repeatCycle // ignore: cast_nullable_to_non_nullable
+                  as RepeatCycle,
+        rollover: null == rollover
+            ? _value.rollover
+            : rollover // ignore: cast_nullable_to_non_nullable
+                  as bool,
       ),
     );
   }
@@ -11931,45 +11956,48 @@ class __$$BudgetCreateImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$BudgetCreateImpl implements _BudgetCreate {
   const _$BudgetCreateImpl({
-    @JsonKey(name: 'category_id') required this.categoryId,
-    required this.period,
-    required this.limit,
-    @JsonKey(name: 'alert_threshold') this.alertThreshold = 0.75,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    this.startDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    this.endDate,
+    required this.name,
+    @JsonKey(name: 'categoryId') this.categoryId,
+    @JsonKey(name: 'walletId') this.walletId,
+    required this.amount,
+    required this.currency,
+    @JsonKey(name: 'periodStart') required this.periodStart,
+    @JsonKey(name: 'periodEnd') required this.periodEnd,
+    @JsonKey(name: 'repeatCycle') required this.repeatCycle,
+    @JsonKey(name: 'rollover') required this.rollover,
   });
 
   factory _$BudgetCreateImpl.fromJson(Map<String, dynamic> json) =>
       _$$BudgetCreateImplFromJson(json);
 
   @override
-  @JsonKey(name: 'category_id')
-  final String categoryId;
+  final String name;
   @override
-  final BudgetPeriod period;
+  @JsonKey(name: 'categoryId')
+  final String? categoryId;
   @override
-  final double limit;
+  @JsonKey(name: 'walletId')
+  final String? walletId;
   @override
-  @JsonKey(name: 'alert_threshold')
-  final double alertThreshold;
+  final double amount;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  final DateTime? startDate;
+  final String currency;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  final DateTime? endDate;
+  @JsonKey(name: 'periodStart')
+  final String periodStart;
+  @override
+  @JsonKey(name: 'periodEnd')
+  final String periodEnd;
+  @override
+  @JsonKey(name: 'repeatCycle')
+  final RepeatCycle repeatCycle;
+  @override
+  @JsonKey(name: 'rollover')
+  final bool rollover;
 
   @override
   String toString() {
-    return 'BudgetCreate(categoryId: $categoryId, period: $period, limit: $limit, alertThreshold: $alertThreshold, startDate: $startDate, endDate: $endDate)';
+    return 'BudgetCreate(name: $name, categoryId: $categoryId, walletId: $walletId, amount: $amount, currency: $currency, periodStart: $periodStart, periodEnd: $periodEnd, repeatCycle: $repeatCycle, rollover: $rollover)';
   }
 
   @override
@@ -11977,27 +12005,37 @@ class _$BudgetCreateImpl implements _BudgetCreate {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$BudgetCreateImpl &&
+            (identical(other.name, name) || other.name == name) &&
             (identical(other.categoryId, categoryId) ||
                 other.categoryId == categoryId) &&
-            (identical(other.period, period) || other.period == period) &&
-            (identical(other.limit, limit) || other.limit == limit) &&
-            (identical(other.alertThreshold, alertThreshold) ||
-                other.alertThreshold == alertThreshold) &&
-            (identical(other.startDate, startDate) ||
-                other.startDate == startDate) &&
-            (identical(other.endDate, endDate) || other.endDate == endDate));
+            (identical(other.walletId, walletId) ||
+                other.walletId == walletId) &&
+            (identical(other.amount, amount) || other.amount == amount) &&
+            (identical(other.currency, currency) ||
+                other.currency == currency) &&
+            (identical(other.periodStart, periodStart) ||
+                other.periodStart == periodStart) &&
+            (identical(other.periodEnd, periodEnd) ||
+                other.periodEnd == periodEnd) &&
+            (identical(other.repeatCycle, repeatCycle) ||
+                other.repeatCycle == repeatCycle) &&
+            (identical(other.rollover, rollover) ||
+                other.rollover == rollover));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode => Object.hash(
     runtimeType,
+    name,
     categoryId,
-    period,
-    limit,
-    alertThreshold,
-    startDate,
-    endDate,
+    walletId,
+    amount,
+    currency,
+    periodStart,
+    periodEnd,
+    repeatCycle,
+    rollover,
   );
 
   /// Create a copy of BudgetCreate
@@ -12016,41 +12054,44 @@ class _$BudgetCreateImpl implements _BudgetCreate {
 
 abstract class _BudgetCreate implements BudgetCreate {
   const factory _BudgetCreate({
-    @JsonKey(name: 'category_id') required final String categoryId,
-    required final BudgetPeriod period,
-    required final double limit,
-    @JsonKey(name: 'alert_threshold') final double alertThreshold,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    final DateTime? startDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    final DateTime? endDate,
+    required final String name,
+    @JsonKey(name: 'categoryId') final String? categoryId,
+    @JsonKey(name: 'walletId') final String? walletId,
+    required final double amount,
+    required final String currency,
+    @JsonKey(name: 'periodStart') required final String periodStart,
+    @JsonKey(name: 'periodEnd') required final String periodEnd,
+    @JsonKey(name: 'repeatCycle') required final RepeatCycle repeatCycle,
+    @JsonKey(name: 'rollover') required final bool rollover,
   }) = _$BudgetCreateImpl;
 
   factory _BudgetCreate.fromJson(Map<String, dynamic> json) =
       _$BudgetCreateImpl.fromJson;
 
   @override
-  @JsonKey(name: 'category_id')
-  String get categoryId;
+  String get name;
   @override
-  BudgetPeriod get period;
+  @JsonKey(name: 'categoryId')
+  String? get categoryId;
   @override
-  double get limit;
+  @JsonKey(name: 'walletId')
+  String? get walletId;
   @override
-  @JsonKey(name: 'alert_threshold')
-  double get alertThreshold;
+  double get amount;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get startDate;
+  String get currency;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get endDate;
+  @JsonKey(name: 'periodStart')
+  String get periodStart;
+  @override
+  @JsonKey(name: 'periodEnd')
+  String get periodEnd;
+  @override
+  @JsonKey(name: 'repeatCycle')
+  RepeatCycle get repeatCycle;
+  @override
+  @JsonKey(name: 'rollover')
+  bool get rollover;
 
   /// Create a copy of BudgetCreate
   /// with the given fields replaced by the non-null parameter values.
@@ -12066,14 +12107,21 @@ BudgetUpdate _$BudgetUpdateFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$BudgetUpdate {
-  BudgetPeriod? get period => throw _privateConstructorUsedError;
-  double? get limit => throw _privateConstructorUsedError;
-  @JsonKey(name: 'alert_threshold')
-  double? get alertThreshold => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get startDate => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get endDate => throw _privateConstructorUsedError;
+  String? get name => throw _privateConstructorUsedError;
+  @JsonKey(name: 'categoryId')
+  String? get categoryId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'walletId')
+  String? get walletId => throw _privateConstructorUsedError;
+  double? get amount => throw _privateConstructorUsedError;
+  String? get currency => throw _privateConstructorUsedError;
+  @JsonKey(name: 'periodStart')
+  String? get periodStart => throw _privateConstructorUsedError;
+  @JsonKey(name: 'periodEnd')
+  String? get periodEnd => throw _privateConstructorUsedError;
+  @JsonKey(name: 'repeatCycle')
+  RepeatCycle? get repeatCycle => throw _privateConstructorUsedError;
+  @JsonKey(name: 'rollover')
+  bool? get rollover => throw _privateConstructorUsedError;
 
   /// Serializes this BudgetUpdate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -12093,19 +12141,15 @@ abstract class $BudgetUpdateCopyWith<$Res> {
   ) = _$BudgetUpdateCopyWithImpl<$Res, BudgetUpdate>;
   @useResult
   $Res call({
-    BudgetPeriod? period,
-    double? limit,
-    @JsonKey(name: 'alert_threshold') double? alertThreshold,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? startDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? endDate,
+    String? name,
+    @JsonKey(name: 'categoryId') String? categoryId,
+    @JsonKey(name: 'walletId') String? walletId,
+    double? amount,
+    String? currency,
+    @JsonKey(name: 'periodStart') String? periodStart,
+    @JsonKey(name: 'periodEnd') String? periodEnd,
+    @JsonKey(name: 'repeatCycle') RepeatCycle? repeatCycle,
+    @JsonKey(name: 'rollover') bool? rollover,
   });
 }
 
@@ -12124,34 +12168,54 @@ class _$BudgetUpdateCopyWithImpl<$Res, $Val extends BudgetUpdate>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? period = freezed,
-    Object? limit = freezed,
-    Object? alertThreshold = freezed,
-    Object? startDate = freezed,
-    Object? endDate = freezed,
+    Object? name = freezed,
+    Object? categoryId = freezed,
+    Object? walletId = freezed,
+    Object? amount = freezed,
+    Object? currency = freezed,
+    Object? periodStart = freezed,
+    Object? periodEnd = freezed,
+    Object? repeatCycle = freezed,
+    Object? rollover = freezed,
   }) {
     return _then(
       _value.copyWith(
-            period: freezed == period
-                ? _value.period
-                : period // ignore: cast_nullable_to_non_nullable
-                      as BudgetPeriod?,
-            limit: freezed == limit
-                ? _value.limit
-                : limit // ignore: cast_nullable_to_non_nullable
+            name: freezed == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            categoryId: freezed == categoryId
+                ? _value.categoryId
+                : categoryId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            walletId: freezed == walletId
+                ? _value.walletId
+                : walletId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            amount: freezed == amount
+                ? _value.amount
+                : amount // ignore: cast_nullable_to_non_nullable
                       as double?,
-            alertThreshold: freezed == alertThreshold
-                ? _value.alertThreshold
-                : alertThreshold // ignore: cast_nullable_to_non_nullable
-                      as double?,
-            startDate: freezed == startDate
-                ? _value.startDate
-                : startDate // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
-            endDate: freezed == endDate
-                ? _value.endDate
-                : endDate // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
+            currency: freezed == currency
+                ? _value.currency
+                : currency // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            periodStart: freezed == periodStart
+                ? _value.periodStart
+                : periodStart // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            periodEnd: freezed == periodEnd
+                ? _value.periodEnd
+                : periodEnd // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            repeatCycle: freezed == repeatCycle
+                ? _value.repeatCycle
+                : repeatCycle // ignore: cast_nullable_to_non_nullable
+                      as RepeatCycle?,
+            rollover: freezed == rollover
+                ? _value.rollover
+                : rollover // ignore: cast_nullable_to_non_nullable
+                      as bool?,
           )
           as $Val,
     );
@@ -12168,19 +12232,15 @@ abstract class _$$BudgetUpdateImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    BudgetPeriod? period,
-    double? limit,
-    @JsonKey(name: 'alert_threshold') double? alertThreshold,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? startDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? endDate,
+    String? name,
+    @JsonKey(name: 'categoryId') String? categoryId,
+    @JsonKey(name: 'walletId') String? walletId,
+    double? amount,
+    String? currency,
+    @JsonKey(name: 'periodStart') String? periodStart,
+    @JsonKey(name: 'periodEnd') String? periodEnd,
+    @JsonKey(name: 'repeatCycle') RepeatCycle? repeatCycle,
+    @JsonKey(name: 'rollover') bool? rollover,
   });
 }
 
@@ -12198,34 +12258,54 @@ class __$$BudgetUpdateImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? period = freezed,
-    Object? limit = freezed,
-    Object? alertThreshold = freezed,
-    Object? startDate = freezed,
-    Object? endDate = freezed,
+    Object? name = freezed,
+    Object? categoryId = freezed,
+    Object? walletId = freezed,
+    Object? amount = freezed,
+    Object? currency = freezed,
+    Object? periodStart = freezed,
+    Object? periodEnd = freezed,
+    Object? repeatCycle = freezed,
+    Object? rollover = freezed,
   }) {
     return _then(
       _$BudgetUpdateImpl(
-        period: freezed == period
-            ? _value.period
-            : period // ignore: cast_nullable_to_non_nullable
-                  as BudgetPeriod?,
-        limit: freezed == limit
-            ? _value.limit
-            : limit // ignore: cast_nullable_to_non_nullable
+        name: freezed == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        categoryId: freezed == categoryId
+            ? _value.categoryId
+            : categoryId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        walletId: freezed == walletId
+            ? _value.walletId
+            : walletId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        amount: freezed == amount
+            ? _value.amount
+            : amount // ignore: cast_nullable_to_non_nullable
                   as double?,
-        alertThreshold: freezed == alertThreshold
-            ? _value.alertThreshold
-            : alertThreshold // ignore: cast_nullable_to_non_nullable
-                  as double?,
-        startDate: freezed == startDate
-            ? _value.startDate
-            : startDate // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-        endDate: freezed == endDate
-            ? _value.endDate
-            : endDate // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
+        currency: freezed == currency
+            ? _value.currency
+            : currency // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        periodStart: freezed == periodStart
+            ? _value.periodStart
+            : periodStart // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        periodEnd: freezed == periodEnd
+            ? _value.periodEnd
+            : periodEnd // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        repeatCycle: freezed == repeatCycle
+            ? _value.repeatCycle
+            : repeatCycle // ignore: cast_nullable_to_non_nullable
+                  as RepeatCycle?,
+        rollover: freezed == rollover
+            ? _value.rollover
+            : rollover // ignore: cast_nullable_to_non_nullable
+                  as bool?,
       ),
     );
   }
@@ -12235,41 +12315,48 @@ class __$$BudgetUpdateImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$BudgetUpdateImpl implements _BudgetUpdate {
   const _$BudgetUpdateImpl({
-    this.period,
-    this.limit,
-    @JsonKey(name: 'alert_threshold') this.alertThreshold,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    this.startDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    this.endDate,
+    this.name,
+    @JsonKey(name: 'categoryId') this.categoryId,
+    @JsonKey(name: 'walletId') this.walletId,
+    this.amount,
+    this.currency,
+    @JsonKey(name: 'periodStart') this.periodStart,
+    @JsonKey(name: 'periodEnd') this.periodEnd,
+    @JsonKey(name: 'repeatCycle') this.repeatCycle,
+    @JsonKey(name: 'rollover') this.rollover,
   });
 
   factory _$BudgetUpdateImpl.fromJson(Map<String, dynamic> json) =>
       _$$BudgetUpdateImplFromJson(json);
 
   @override
-  final BudgetPeriod? period;
+  final String? name;
   @override
-  final double? limit;
+  @JsonKey(name: 'categoryId')
+  final String? categoryId;
   @override
-  @JsonKey(name: 'alert_threshold')
-  final double? alertThreshold;
+  @JsonKey(name: 'walletId')
+  final String? walletId;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  final DateTime? startDate;
+  final double? amount;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  final DateTime? endDate;
+  final String? currency;
+  @override
+  @JsonKey(name: 'periodStart')
+  final String? periodStart;
+  @override
+  @JsonKey(name: 'periodEnd')
+  final String? periodEnd;
+  @override
+  @JsonKey(name: 'repeatCycle')
+  final RepeatCycle? repeatCycle;
+  @override
+  @JsonKey(name: 'rollover')
+  final bool? rollover;
 
   @override
   String toString() {
-    return 'BudgetUpdate(period: $period, limit: $limit, alertThreshold: $alertThreshold, startDate: $startDate, endDate: $endDate)';
+    return 'BudgetUpdate(name: $name, categoryId: $categoryId, walletId: $walletId, amount: $amount, currency: $currency, periodStart: $periodStart, periodEnd: $periodEnd, repeatCycle: $repeatCycle, rollover: $rollover)';
   }
 
   @override
@@ -12277,24 +12364,37 @@ class _$BudgetUpdateImpl implements _BudgetUpdate {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$BudgetUpdateImpl &&
-            (identical(other.period, period) || other.period == period) &&
-            (identical(other.limit, limit) || other.limit == limit) &&
-            (identical(other.alertThreshold, alertThreshold) ||
-                other.alertThreshold == alertThreshold) &&
-            (identical(other.startDate, startDate) ||
-                other.startDate == startDate) &&
-            (identical(other.endDate, endDate) || other.endDate == endDate));
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.categoryId, categoryId) ||
+                other.categoryId == categoryId) &&
+            (identical(other.walletId, walletId) ||
+                other.walletId == walletId) &&
+            (identical(other.amount, amount) || other.amount == amount) &&
+            (identical(other.currency, currency) ||
+                other.currency == currency) &&
+            (identical(other.periodStart, periodStart) ||
+                other.periodStart == periodStart) &&
+            (identical(other.periodEnd, periodEnd) ||
+                other.periodEnd == periodEnd) &&
+            (identical(other.repeatCycle, repeatCycle) ||
+                other.repeatCycle == repeatCycle) &&
+            (identical(other.rollover, rollover) ||
+                other.rollover == rollover));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode => Object.hash(
     runtimeType,
-    period,
-    limit,
-    alertThreshold,
-    startDate,
-    endDate,
+    name,
+    categoryId,
+    walletId,
+    amount,
+    currency,
+    periodStart,
+    periodEnd,
+    repeatCycle,
+    rollover,
   );
 
   /// Create a copy of BudgetUpdate
@@ -12313,37 +12413,44 @@ class _$BudgetUpdateImpl implements _BudgetUpdate {
 
 abstract class _BudgetUpdate implements BudgetUpdate {
   const factory _BudgetUpdate({
-    final BudgetPeriod? period,
-    final double? limit,
-    @JsonKey(name: 'alert_threshold') final double? alertThreshold,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    final DateTime? startDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    final DateTime? endDate,
+    final String? name,
+    @JsonKey(name: 'categoryId') final String? categoryId,
+    @JsonKey(name: 'walletId') final String? walletId,
+    final double? amount,
+    final String? currency,
+    @JsonKey(name: 'periodStart') final String? periodStart,
+    @JsonKey(name: 'periodEnd') final String? periodEnd,
+    @JsonKey(name: 'repeatCycle') final RepeatCycle? repeatCycle,
+    @JsonKey(name: 'rollover') final bool? rollover,
   }) = _$BudgetUpdateImpl;
 
   factory _BudgetUpdate.fromJson(Map<String, dynamic> json) =
       _$BudgetUpdateImpl.fromJson;
 
   @override
-  BudgetPeriod? get period;
+  String? get name;
   @override
-  double? get limit;
+  @JsonKey(name: 'categoryId')
+  String? get categoryId;
   @override
-  @JsonKey(name: 'alert_threshold')
-  double? get alertThreshold;
+  @JsonKey(name: 'walletId')
+  String? get walletId;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get startDate;
+  double? get amount;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get endDate;
+  String? get currency;
+  @override
+  @JsonKey(name: 'periodStart')
+  String? get periodStart;
+  @override
+  @JsonKey(name: 'periodEnd')
+  String? get periodEnd;
+  @override
+  @JsonKey(name: 'repeatCycle')
+  RepeatCycle? get repeatCycle;
+  @override
+  @JsonKey(name: 'rollover')
+  bool? get rollover;
 
   /// Create a copy of BudgetUpdate
   /// with the given fields replaced by the non-null parameter values.
@@ -12360,18 +12467,25 @@ BudgetOut _$BudgetOutFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$BudgetOut {
   String get id => throw _privateConstructorUsedError;
-  @JsonKey(name: 'category_id')
-  String get categoryId => throw _privateConstructorUsedError;
-  BudgetPeriod get period => throw _privateConstructorUsedError;
-  double get limit => throw _privateConstructorUsedError;
-  @JsonKey(name: 'current_amount')
-  double get currentAmount => throw _privateConstructorUsedError;
-  @JsonKey(name: 'alert_threshold')
-  double get alertThreshold => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get startDate => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get endDate => throw _privateConstructorUsedError;
+  @JsonKey(name: 'groupId')
+  String get groupId => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  @JsonKey(name: 'categoryId')
+  String? get categoryId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'walletId')
+  String? get walletId => throw _privateConstructorUsedError;
+  double get amount => throw _privateConstructorUsedError;
+  String get currency => throw _privateConstructorUsedError;
+  @JsonKey(name: 'periodStart')
+  String get periodStart => throw _privateConstructorUsedError;
+  @JsonKey(name: 'periodEnd')
+  String get periodEnd => throw _privateConstructorUsedError;
+  @JsonKey(name: 'repeatCycle')
+  RepeatCycle get repeatCycle => throw _privateConstructorUsedError;
+  @JsonKey(name: 'rollover')
+  bool get rollover => throw _privateConstructorUsedError;
+  DateTime? get createdAt => throw _privateConstructorUsedError;
+  DateTime? get updatedAt => throw _privateConstructorUsedError;
 
   /// Serializes this BudgetOut to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -12390,21 +12504,18 @@ abstract class $BudgetOutCopyWith<$Res> {
   @useResult
   $Res call({
     String id,
-    @JsonKey(name: 'category_id') String categoryId,
-    BudgetPeriod period,
-    double limit,
-    @JsonKey(name: 'current_amount') double currentAmount,
-    @JsonKey(name: 'alert_threshold') double alertThreshold,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? startDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? endDate,
+    @JsonKey(name: 'groupId') String groupId,
+    String name,
+    @JsonKey(name: 'categoryId') String? categoryId,
+    @JsonKey(name: 'walletId') String? walletId,
+    double amount,
+    String currency,
+    @JsonKey(name: 'periodStart') String periodStart,
+    @JsonKey(name: 'periodEnd') String periodEnd,
+    @JsonKey(name: 'repeatCycle') RepeatCycle repeatCycle,
+    @JsonKey(name: 'rollover') bool rollover,
+    DateTime? createdAt,
+    DateTime? updatedAt,
   });
 }
 
@@ -12424,13 +12535,18 @@ class _$BudgetOutCopyWithImpl<$Res, $Val extends BudgetOut>
   @override
   $Res call({
     Object? id = null,
-    Object? categoryId = null,
-    Object? period = null,
-    Object? limit = null,
-    Object? currentAmount = null,
-    Object? alertThreshold = null,
-    Object? startDate = freezed,
-    Object? endDate = freezed,
+    Object? groupId = null,
+    Object? name = null,
+    Object? categoryId = freezed,
+    Object? walletId = freezed,
+    Object? amount = null,
+    Object? currency = null,
+    Object? periodStart = null,
+    Object? periodEnd = null,
+    Object? repeatCycle = null,
+    Object? rollover = null,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -12438,33 +12554,53 @@ class _$BudgetOutCopyWithImpl<$Res, $Val extends BudgetOut>
                 ? _value.id
                 : id // ignore: cast_nullable_to_non_nullable
                       as String,
-            categoryId: null == categoryId
+            groupId: null == groupId
+                ? _value.groupId
+                : groupId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            categoryId: freezed == categoryId
                 ? _value.categoryId
                 : categoryId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            walletId: freezed == walletId
+                ? _value.walletId
+                : walletId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            amount: null == amount
+                ? _value.amount
+                : amount // ignore: cast_nullable_to_non_nullable
+                      as double,
+            currency: null == currency
+                ? _value.currency
+                : currency // ignore: cast_nullable_to_non_nullable
                       as String,
-            period: null == period
-                ? _value.period
-                : period // ignore: cast_nullable_to_non_nullable
-                      as BudgetPeriod,
-            limit: null == limit
-                ? _value.limit
-                : limit // ignore: cast_nullable_to_non_nullable
-                      as double,
-            currentAmount: null == currentAmount
-                ? _value.currentAmount
-                : currentAmount // ignore: cast_nullable_to_non_nullable
-                      as double,
-            alertThreshold: null == alertThreshold
-                ? _value.alertThreshold
-                : alertThreshold // ignore: cast_nullable_to_non_nullable
-                      as double,
-            startDate: freezed == startDate
-                ? _value.startDate
-                : startDate // ignore: cast_nullable_to_non_nullable
+            periodStart: null == periodStart
+                ? _value.periodStart
+                : periodStart // ignore: cast_nullable_to_non_nullable
+                      as String,
+            periodEnd: null == periodEnd
+                ? _value.periodEnd
+                : periodEnd // ignore: cast_nullable_to_non_nullable
+                      as String,
+            repeatCycle: null == repeatCycle
+                ? _value.repeatCycle
+                : repeatCycle // ignore: cast_nullable_to_non_nullable
+                      as RepeatCycle,
+            rollover: null == rollover
+                ? _value.rollover
+                : rollover // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            createdAt: freezed == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
                       as DateTime?,
-            endDate: freezed == endDate
-                ? _value.endDate
-                : endDate // ignore: cast_nullable_to_non_nullable
+            updatedAt: freezed == updatedAt
+                ? _value.updatedAt
+                : updatedAt // ignore: cast_nullable_to_non_nullable
                       as DateTime?,
           )
           as $Val,
@@ -12483,21 +12619,18 @@ abstract class _$$BudgetOutImplCopyWith<$Res>
   @useResult
   $Res call({
     String id,
-    @JsonKey(name: 'category_id') String categoryId,
-    BudgetPeriod period,
-    double limit,
-    @JsonKey(name: 'current_amount') double currentAmount,
-    @JsonKey(name: 'alert_threshold') double alertThreshold,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? startDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? endDate,
+    @JsonKey(name: 'groupId') String groupId,
+    String name,
+    @JsonKey(name: 'categoryId') String? categoryId,
+    @JsonKey(name: 'walletId') String? walletId,
+    double amount,
+    String currency,
+    @JsonKey(name: 'periodStart') String periodStart,
+    @JsonKey(name: 'periodEnd') String periodEnd,
+    @JsonKey(name: 'repeatCycle') RepeatCycle repeatCycle,
+    @JsonKey(name: 'rollover') bool rollover,
+    DateTime? createdAt,
+    DateTime? updatedAt,
   });
 }
 
@@ -12516,13 +12649,18 @@ class __$$BudgetOutImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? id = null,
-    Object? categoryId = null,
-    Object? period = null,
-    Object? limit = null,
-    Object? currentAmount = null,
-    Object? alertThreshold = null,
-    Object? startDate = freezed,
-    Object? endDate = freezed,
+    Object? groupId = null,
+    Object? name = null,
+    Object? categoryId = freezed,
+    Object? walletId = freezed,
+    Object? amount = null,
+    Object? currency = null,
+    Object? periodStart = null,
+    Object? periodEnd = null,
+    Object? repeatCycle = null,
+    Object? rollover = null,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
   }) {
     return _then(
       _$BudgetOutImpl(
@@ -12530,33 +12668,53 @@ class __$$BudgetOutImplCopyWithImpl<$Res>
             ? _value.id
             : id // ignore: cast_nullable_to_non_nullable
                   as String,
-        categoryId: null == categoryId
+        groupId: null == groupId
+            ? _value.groupId
+            : groupId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        categoryId: freezed == categoryId
             ? _value.categoryId
             : categoryId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        walletId: freezed == walletId
+            ? _value.walletId
+            : walletId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        amount: null == amount
+            ? _value.amount
+            : amount // ignore: cast_nullable_to_non_nullable
+                  as double,
+        currency: null == currency
+            ? _value.currency
+            : currency // ignore: cast_nullable_to_non_nullable
                   as String,
-        period: null == period
-            ? _value.period
-            : period // ignore: cast_nullable_to_non_nullable
-                  as BudgetPeriod,
-        limit: null == limit
-            ? _value.limit
-            : limit // ignore: cast_nullable_to_non_nullable
-                  as double,
-        currentAmount: null == currentAmount
-            ? _value.currentAmount
-            : currentAmount // ignore: cast_nullable_to_non_nullable
-                  as double,
-        alertThreshold: null == alertThreshold
-            ? _value.alertThreshold
-            : alertThreshold // ignore: cast_nullable_to_non_nullable
-                  as double,
-        startDate: freezed == startDate
-            ? _value.startDate
-            : startDate // ignore: cast_nullable_to_non_nullable
+        periodStart: null == periodStart
+            ? _value.periodStart
+            : periodStart // ignore: cast_nullable_to_non_nullable
+                  as String,
+        periodEnd: null == periodEnd
+            ? _value.periodEnd
+            : periodEnd // ignore: cast_nullable_to_non_nullable
+                  as String,
+        repeatCycle: null == repeatCycle
+            ? _value.repeatCycle
+            : repeatCycle // ignore: cast_nullable_to_non_nullable
+                  as RepeatCycle,
+        rollover: null == rollover
+            ? _value.rollover
+            : rollover // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        createdAt: freezed == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
                   as DateTime?,
-        endDate: freezed == endDate
-            ? _value.endDate
-            : endDate // ignore: cast_nullable_to_non_nullable
+        updatedAt: freezed == updatedAt
+            ? _value.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
                   as DateTime?,
       ),
     );
@@ -12568,21 +12726,18 @@ class __$$BudgetOutImplCopyWithImpl<$Res>
 class _$BudgetOutImpl implements _BudgetOut {
   const _$BudgetOutImpl({
     required this.id,
-    @JsonKey(name: 'category_id') required this.categoryId,
-    required this.period,
-    required this.limit,
-    @JsonKey(name: 'current_amount') this.currentAmount = 0.0,
-    @JsonKey(name: 'alert_threshold') this.alertThreshold = 0.75,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    this.startDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    this.endDate,
+    @JsonKey(name: 'groupId') required this.groupId,
+    required this.name,
+    @JsonKey(name: 'categoryId') this.categoryId,
+    @JsonKey(name: 'walletId') this.walletId,
+    required this.amount,
+    required this.currency,
+    @JsonKey(name: 'periodStart') required this.periodStart,
+    @JsonKey(name: 'periodEnd') required this.periodEnd,
+    @JsonKey(name: 'repeatCycle') required this.repeatCycle,
+    @JsonKey(name: 'rollover') required this.rollover,
+    this.createdAt,
+    this.updatedAt,
   });
 
   factory _$BudgetOutImpl.fromJson(Map<String, dynamic> json) =>
@@ -12591,28 +12746,40 @@ class _$BudgetOutImpl implements _BudgetOut {
   @override
   final String id;
   @override
-  @JsonKey(name: 'category_id')
-  final String categoryId;
+  @JsonKey(name: 'groupId')
+  final String groupId;
   @override
-  final BudgetPeriod period;
+  final String name;
   @override
-  final double limit;
+  @JsonKey(name: 'categoryId')
+  final String? categoryId;
   @override
-  @JsonKey(name: 'current_amount')
-  final double currentAmount;
+  @JsonKey(name: 'walletId')
+  final String? walletId;
   @override
-  @JsonKey(name: 'alert_threshold')
-  final double alertThreshold;
+  final double amount;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  final DateTime? startDate;
+  final String currency;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  final DateTime? endDate;
+  @JsonKey(name: 'periodStart')
+  final String periodStart;
+  @override
+  @JsonKey(name: 'periodEnd')
+  final String periodEnd;
+  @override
+  @JsonKey(name: 'repeatCycle')
+  final RepeatCycle repeatCycle;
+  @override
+  @JsonKey(name: 'rollover')
+  final bool rollover;
+  @override
+  final DateTime? createdAt;
+  @override
+  final DateTime? updatedAt;
 
   @override
   String toString() {
-    return 'BudgetOut(id: $id, categoryId: $categoryId, period: $period, limit: $limit, currentAmount: $currentAmount, alertThreshold: $alertThreshold, startDate: $startDate, endDate: $endDate)';
+    return 'BudgetOut(id: $id, groupId: $groupId, name: $name, categoryId: $categoryId, walletId: $walletId, amount: $amount, currency: $currency, periodStart: $periodStart, periodEnd: $periodEnd, repeatCycle: $repeatCycle, rollover: $rollover, createdAt: $createdAt, updatedAt: $updatedAt)';
   }
 
   @override
@@ -12621,17 +12788,27 @@ class _$BudgetOutImpl implements _BudgetOut {
         (other.runtimeType == runtimeType &&
             other is _$BudgetOutImpl &&
             (identical(other.id, id) || other.id == id) &&
+            (identical(other.groupId, groupId) || other.groupId == groupId) &&
+            (identical(other.name, name) || other.name == name) &&
             (identical(other.categoryId, categoryId) ||
                 other.categoryId == categoryId) &&
-            (identical(other.period, period) || other.period == period) &&
-            (identical(other.limit, limit) || other.limit == limit) &&
-            (identical(other.currentAmount, currentAmount) ||
-                other.currentAmount == currentAmount) &&
-            (identical(other.alertThreshold, alertThreshold) ||
-                other.alertThreshold == alertThreshold) &&
-            (identical(other.startDate, startDate) ||
-                other.startDate == startDate) &&
-            (identical(other.endDate, endDate) || other.endDate == endDate));
+            (identical(other.walletId, walletId) ||
+                other.walletId == walletId) &&
+            (identical(other.amount, amount) || other.amount == amount) &&
+            (identical(other.currency, currency) ||
+                other.currency == currency) &&
+            (identical(other.periodStart, periodStart) ||
+                other.periodStart == periodStart) &&
+            (identical(other.periodEnd, periodEnd) ||
+                other.periodEnd == periodEnd) &&
+            (identical(other.repeatCycle, repeatCycle) ||
+                other.repeatCycle == repeatCycle) &&
+            (identical(other.rollover, rollover) ||
+                other.rollover == rollover) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -12639,13 +12816,18 @@ class _$BudgetOutImpl implements _BudgetOut {
   int get hashCode => Object.hash(
     runtimeType,
     id,
+    groupId,
+    name,
     categoryId,
-    period,
-    limit,
-    currentAmount,
-    alertThreshold,
-    startDate,
-    endDate,
+    walletId,
+    amount,
+    currency,
+    periodStart,
+    periodEnd,
+    repeatCycle,
+    rollover,
+    createdAt,
+    updatedAt,
   );
 
   /// Create a copy of BudgetOut
@@ -12665,21 +12847,18 @@ class _$BudgetOutImpl implements _BudgetOut {
 abstract class _BudgetOut implements BudgetOut {
   const factory _BudgetOut({
     required final String id,
-    @JsonKey(name: 'category_id') required final String categoryId,
-    required final BudgetPeriod period,
-    required final double limit,
-    @JsonKey(name: 'current_amount') final double currentAmount,
-    @JsonKey(name: 'alert_threshold') final double alertThreshold,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    final DateTime? startDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    final DateTime? endDate,
+    @JsonKey(name: 'groupId') required final String groupId,
+    required final String name,
+    @JsonKey(name: 'categoryId') final String? categoryId,
+    @JsonKey(name: 'walletId') final String? walletId,
+    required final double amount,
+    required final String currency,
+    @JsonKey(name: 'periodStart') required final String periodStart,
+    @JsonKey(name: 'periodEnd') required final String periodEnd,
+    @JsonKey(name: 'repeatCycle') required final RepeatCycle repeatCycle,
+    @JsonKey(name: 'rollover') required final bool rollover,
+    final DateTime? createdAt,
+    final DateTime? updatedAt,
   }) = _$BudgetOutImpl;
 
   factory _BudgetOut.fromJson(Map<String, dynamic> json) =
@@ -12688,30 +12867,362 @@ abstract class _BudgetOut implements BudgetOut {
   @override
   String get id;
   @override
-  @JsonKey(name: 'category_id')
-  String get categoryId;
+  @JsonKey(name: 'groupId')
+  String get groupId;
   @override
-  BudgetPeriod get period;
+  String get name;
   @override
-  double get limit;
+  @JsonKey(name: 'categoryId')
+  String? get categoryId;
   @override
-  @JsonKey(name: 'current_amount')
-  double get currentAmount;
+  @JsonKey(name: 'walletId')
+  String? get walletId;
   @override
-  @JsonKey(name: 'alert_threshold')
-  double get alertThreshold;
+  double get amount;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get startDate;
+  String get currency;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get endDate;
+  @JsonKey(name: 'periodStart')
+  String get periodStart;
+  @override
+  @JsonKey(name: 'periodEnd')
+  String get periodEnd;
+  @override
+  @JsonKey(name: 'repeatCycle')
+  RepeatCycle get repeatCycle;
+  @override
+  @JsonKey(name: 'rollover')
+  bool get rollover;
+  @override
+  DateTime? get createdAt;
+  @override
+  DateTime? get updatedAt;
 
   /// Create a copy of BudgetOut
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$BudgetOutImplCopyWith<_$BudgetOutImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+BudgetProgressOut _$BudgetProgressOutFromJson(Map<String, dynamic> json) {
+  return _BudgetProgressOut.fromJson(json);
+}
+
+/// @nodoc
+mixin _$BudgetProgressOut {
+  @JsonKey(name: 'spent')
+  String get spent => throw _privateConstructorUsedError;
+  @JsonKey(name: 'limit')
+  String get limit => throw _privateConstructorUsedError;
+  @JsonKey(name: 'percent')
+  double get percent => throw _privateConstructorUsedError;
+  @JsonKey(name: 'remaining')
+  String get remaining => throw _privateConstructorUsedError;
+  @JsonKey(name: 'currency')
+  String get currency => throw _privateConstructorUsedError;
+  @JsonKey(name: 'periodStart')
+  String get periodStart => throw _privateConstructorUsedError;
+  @JsonKey(name: 'periodEnd')
+  String get periodEnd => throw _privateConstructorUsedError;
+
+  /// Serializes this BudgetProgressOut to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of BudgetProgressOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $BudgetProgressOutCopyWith<BudgetProgressOut> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $BudgetProgressOutCopyWith<$Res> {
+  factory $BudgetProgressOutCopyWith(
+    BudgetProgressOut value,
+    $Res Function(BudgetProgressOut) then,
+  ) = _$BudgetProgressOutCopyWithImpl<$Res, BudgetProgressOut>;
+  @useResult
+  $Res call({
+    @JsonKey(name: 'spent') String spent,
+    @JsonKey(name: 'limit') String limit,
+    @JsonKey(name: 'percent') double percent,
+    @JsonKey(name: 'remaining') String remaining,
+    @JsonKey(name: 'currency') String currency,
+    @JsonKey(name: 'periodStart') String periodStart,
+    @JsonKey(name: 'periodEnd') String periodEnd,
+  });
+}
+
+/// @nodoc
+class _$BudgetProgressOutCopyWithImpl<$Res, $Val extends BudgetProgressOut>
+    implements $BudgetProgressOutCopyWith<$Res> {
+  _$BudgetProgressOutCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of BudgetProgressOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? spent = null,
+    Object? limit = null,
+    Object? percent = null,
+    Object? remaining = null,
+    Object? currency = null,
+    Object? periodStart = null,
+    Object? periodEnd = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            spent: null == spent
+                ? _value.spent
+                : spent // ignore: cast_nullable_to_non_nullable
+                      as String,
+            limit: null == limit
+                ? _value.limit
+                : limit // ignore: cast_nullable_to_non_nullable
+                      as String,
+            percent: null == percent
+                ? _value.percent
+                : percent // ignore: cast_nullable_to_non_nullable
+                      as double,
+            remaining: null == remaining
+                ? _value.remaining
+                : remaining // ignore: cast_nullable_to_non_nullable
+                      as String,
+            currency: null == currency
+                ? _value.currency
+                : currency // ignore: cast_nullable_to_non_nullable
+                      as String,
+            periodStart: null == periodStart
+                ? _value.periodStart
+                : periodStart // ignore: cast_nullable_to_non_nullable
+                      as String,
+            periodEnd: null == periodEnd
+                ? _value.periodEnd
+                : periodEnd // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$BudgetProgressOutImplCopyWith<$Res>
+    implements $BudgetProgressOutCopyWith<$Res> {
+  factory _$$BudgetProgressOutImplCopyWith(
+    _$BudgetProgressOutImpl value,
+    $Res Function(_$BudgetProgressOutImpl) then,
+  ) = __$$BudgetProgressOutImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(name: 'spent') String spent,
+    @JsonKey(name: 'limit') String limit,
+    @JsonKey(name: 'percent') double percent,
+    @JsonKey(name: 'remaining') String remaining,
+    @JsonKey(name: 'currency') String currency,
+    @JsonKey(name: 'periodStart') String periodStart,
+    @JsonKey(name: 'periodEnd') String periodEnd,
+  });
+}
+
+/// @nodoc
+class __$$BudgetProgressOutImplCopyWithImpl<$Res>
+    extends _$BudgetProgressOutCopyWithImpl<$Res, _$BudgetProgressOutImpl>
+    implements _$$BudgetProgressOutImplCopyWith<$Res> {
+  __$$BudgetProgressOutImplCopyWithImpl(
+    _$BudgetProgressOutImpl _value,
+    $Res Function(_$BudgetProgressOutImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of BudgetProgressOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? spent = null,
+    Object? limit = null,
+    Object? percent = null,
+    Object? remaining = null,
+    Object? currency = null,
+    Object? periodStart = null,
+    Object? periodEnd = null,
+  }) {
+    return _then(
+      _$BudgetProgressOutImpl(
+        spent: null == spent
+            ? _value.spent
+            : spent // ignore: cast_nullable_to_non_nullable
+                  as String,
+        limit: null == limit
+            ? _value.limit
+            : limit // ignore: cast_nullable_to_non_nullable
+                  as String,
+        percent: null == percent
+            ? _value.percent
+            : percent // ignore: cast_nullable_to_non_nullable
+                  as double,
+        remaining: null == remaining
+            ? _value.remaining
+            : remaining // ignore: cast_nullable_to_non_nullable
+                  as String,
+        currency: null == currency
+            ? _value.currency
+            : currency // ignore: cast_nullable_to_non_nullable
+                  as String,
+        periodStart: null == periodStart
+            ? _value.periodStart
+            : periodStart // ignore: cast_nullable_to_non_nullable
+                  as String,
+        periodEnd: null == periodEnd
+            ? _value.periodEnd
+            : periodEnd // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$BudgetProgressOutImpl implements _BudgetProgressOut {
+  const _$BudgetProgressOutImpl({
+    @JsonKey(name: 'spent') required this.spent,
+    @JsonKey(name: 'limit') required this.limit,
+    @JsonKey(name: 'percent') required this.percent,
+    @JsonKey(name: 'remaining') required this.remaining,
+    @JsonKey(name: 'currency') required this.currency,
+    @JsonKey(name: 'periodStart') required this.periodStart,
+    @JsonKey(name: 'periodEnd') required this.periodEnd,
+  });
+
+  factory _$BudgetProgressOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$BudgetProgressOutImplFromJson(json);
+
+  @override
+  @JsonKey(name: 'spent')
+  final String spent;
+  @override
+  @JsonKey(name: 'limit')
+  final String limit;
+  @override
+  @JsonKey(name: 'percent')
+  final double percent;
+  @override
+  @JsonKey(name: 'remaining')
+  final String remaining;
+  @override
+  @JsonKey(name: 'currency')
+  final String currency;
+  @override
+  @JsonKey(name: 'periodStart')
+  final String periodStart;
+  @override
+  @JsonKey(name: 'periodEnd')
+  final String periodEnd;
+
+  @override
+  String toString() {
+    return 'BudgetProgressOut(spent: $spent, limit: $limit, percent: $percent, remaining: $remaining, currency: $currency, periodStart: $periodStart, periodEnd: $periodEnd)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$BudgetProgressOutImpl &&
+            (identical(other.spent, spent) || other.spent == spent) &&
+            (identical(other.limit, limit) || other.limit == limit) &&
+            (identical(other.percent, percent) || other.percent == percent) &&
+            (identical(other.remaining, remaining) ||
+                other.remaining == remaining) &&
+            (identical(other.currency, currency) ||
+                other.currency == currency) &&
+            (identical(other.periodStart, periodStart) ||
+                other.periodStart == periodStart) &&
+            (identical(other.periodEnd, periodEnd) ||
+                other.periodEnd == periodEnd));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    spent,
+    limit,
+    percent,
+    remaining,
+    currency,
+    periodStart,
+    periodEnd,
+  );
+
+  /// Create a copy of BudgetProgressOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$BudgetProgressOutImplCopyWith<_$BudgetProgressOutImpl> get copyWith =>
+      __$$BudgetProgressOutImplCopyWithImpl<_$BudgetProgressOutImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$BudgetProgressOutImplToJson(this);
+  }
+}
+
+abstract class _BudgetProgressOut implements BudgetProgressOut {
+  const factory _BudgetProgressOut({
+    @JsonKey(name: 'spent') required final String spent,
+    @JsonKey(name: 'limit') required final String limit,
+    @JsonKey(name: 'percent') required final double percent,
+    @JsonKey(name: 'remaining') required final String remaining,
+    @JsonKey(name: 'currency') required final String currency,
+    @JsonKey(name: 'periodStart') required final String periodStart,
+    @JsonKey(name: 'periodEnd') required final String periodEnd,
+  }) = _$BudgetProgressOutImpl;
+
+  factory _BudgetProgressOut.fromJson(Map<String, dynamic> json) =
+      _$BudgetProgressOutImpl.fromJson;
+
+  @override
+  @JsonKey(name: 'spent')
+  String get spent;
+  @override
+  @JsonKey(name: 'limit')
+  String get limit;
+  @override
+  @JsonKey(name: 'percent')
+  double get percent;
+  @override
+  @JsonKey(name: 'remaining')
+  String get remaining;
+  @override
+  @JsonKey(name: 'currency')
+  String get currency;
+  @override
+  @JsonKey(name: 'periodStart')
+  String get periodStart;
+  @override
+  @JsonKey(name: 'periodEnd')
+  String get periodEnd;
+
+  /// Create a copy of BudgetProgressOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$BudgetProgressOutImplCopyWith<_$BudgetProgressOutImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 

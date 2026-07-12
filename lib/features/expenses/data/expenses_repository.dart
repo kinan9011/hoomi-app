@@ -770,6 +770,54 @@ class ExpensesRepository {
     );
   }
 
+  /// Phase 110 — API-13: progress (spent / limit / percent) for a budget.
+  Future<BudgetProgressOut> fetchBudgetProgress(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        ExpensesApiPaths.budgetProgress(id),
+        cancelToken: cancelToken,
+      ),
+    );
+    return BudgetProgressOut.fromJson(response.data ?? const {});
+  }
+
+  // ─── Categories: reset + reorder (Phase 110, API-02) ──────────────────────
+
+  /// POST /categories/reset-defaults — returns the freshly seeded category list.
+  Future<List<CategoryOut>> resetCategoryDefaults({
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<List<dynamic>>(
+        ExpensesApiPaths.categoriesResetDefaults,
+        data: const <String, dynamic>{},
+        cancelToken: cancelToken,
+      ),
+    );
+    final data = response.data ?? const <dynamic>[];
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(CategoryOut.fromJson)
+        .toList(growable: false);
+  }
+
+  /// PUT /categories/reorder with ReorderRequest payload.
+  Future<void> reorderCategories(
+    ReorderRequest request, {
+    CancelToken? cancelToken,
+  }) async {
+    await _guard(
+      () => _dio.put<void>(
+        ExpensesApiPaths.categoriesReorder,
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+  }
+
   // ─── Exchange Rates (Phase 105, API-08) ───────────────────────────────────
 
   Future<List<ExchangeRateOut>> fetchExchangeRates({

@@ -935,71 +935,128 @@ Map<String, dynamic> _$$ReceiptResultImplToJson(_$ReceiptResultImpl instance) =>
 
 _$BudgetCreateImpl _$$BudgetCreateImplFromJson(Map<String, dynamic> json) =>
     _$BudgetCreateImpl(
-      categoryId: json['category_id'] as String,
-      period: $enumDecode(_$BudgetPeriodEnumMap, json['period']),
-      limit: (json['limit'] as num).toDouble(),
-      alertThreshold: (json['alert_threshold'] as num?)?.toDouble() ?? 0.75,
-      startDate: _nullableDateTimeFromJson(json['startDate']),
-      endDate: _nullableDateTimeFromJson(json['endDate']),
+      name: json['name'] as String,
+      categoryId: json['categoryId'] as String?,
+      walletId: json['walletId'] as String?,
+      amount: (json['amount'] as num).toDouble(),
+      currency: json['currency'] as String,
+      periodStart: json['periodStart'] as String,
+      periodEnd: json['periodEnd'] as String,
+      repeatCycle: $enumDecode(_$RepeatCycleEnumMap, json['repeatCycle']),
+      rollover: json['rollover'] as bool,
     );
 
 Map<String, dynamic> _$$BudgetCreateImplToJson(_$BudgetCreateImpl instance) =>
     <String, dynamic>{
-      'category_id': instance.categoryId,
-      'period': _$BudgetPeriodEnumMap[instance.period]!,
-      'limit': instance.limit,
-      'alert_threshold': instance.alertThreshold,
-      'startDate': _nullableDateTimeToJson(instance.startDate),
-      'endDate': _nullableDateTimeToJson(instance.endDate),
+      'name': instance.name,
+      'categoryId': instance.categoryId,
+      'walletId': instance.walletId,
+      'amount': instance.amount,
+      'currency': instance.currency,
+      'periodStart': instance.periodStart,
+      'periodEnd': instance.periodEnd,
+      'repeatCycle': _$RepeatCycleEnumMap[instance.repeatCycle]!,
+      'rollover': instance.rollover,
     };
 
-const _$BudgetPeriodEnumMap = {
-  BudgetPeriod.monthly: 'monthly',
-  BudgetPeriod.weekly: 'weekly',
-  BudgetPeriod.custom: 'custom',
+const _$RepeatCycleEnumMap = {
+  RepeatCycle.none: 'none',
+  RepeatCycle.weekly: 'weekly',
+  RepeatCycle.monthly: 'monthly',
+  RepeatCycle.quarterly: 'quarterly',
+  RepeatCycle.yearly: 'yearly',
 };
 
 _$BudgetUpdateImpl _$$BudgetUpdateImplFromJson(Map<String, dynamic> json) =>
     _$BudgetUpdateImpl(
-      period: $enumDecodeNullable(_$BudgetPeriodEnumMap, json['period']),
-      limit: (json['limit'] as num?)?.toDouble(),
-      alertThreshold: (json['alert_threshold'] as num?)?.toDouble(),
-      startDate: _nullableDateTimeFromJson(json['startDate']),
-      endDate: _nullableDateTimeFromJson(json['endDate']),
+      name: json['name'] as String?,
+      categoryId: json['categoryId'] as String?,
+      walletId: json['walletId'] as String?,
+      amount: (json['amount'] as num?)?.toDouble(),
+      currency: json['currency'] as String?,
+      periodStart: json['periodStart'] as String?,
+      periodEnd: json['periodEnd'] as String?,
+      repeatCycle: $enumDecodeNullable(
+        _$RepeatCycleEnumMap,
+        json['repeatCycle'],
+      ),
+      rollover: json['rollover'] as bool?,
     );
 
 Map<String, dynamic> _$$BudgetUpdateImplToJson(_$BudgetUpdateImpl instance) =>
     <String, dynamic>{
-      'period': _$BudgetPeriodEnumMap[instance.period],
-      'limit': instance.limit,
-      'alert_threshold': instance.alertThreshold,
-      'startDate': _nullableDateTimeToJson(instance.startDate),
-      'endDate': _nullableDateTimeToJson(instance.endDate),
+      'name': instance.name,
+      'categoryId': instance.categoryId,
+      'walletId': instance.walletId,
+      'amount': instance.amount,
+      'currency': instance.currency,
+      'periodStart': instance.periodStart,
+      'periodEnd': instance.periodEnd,
+      'repeatCycle': _$RepeatCycleEnumMap[instance.repeatCycle],
+      'rollover': instance.rollover,
     };
 
 _$BudgetOutImpl _$$BudgetOutImplFromJson(Map<String, dynamic> json) =>
     _$BudgetOutImpl(
       id: json['id'] as String,
-      categoryId: json['category_id'] as String,
-      period: $enumDecode(_$BudgetPeriodEnumMap, json['period']),
-      limit: (json['limit'] as num).toDouble(),
-      currentAmount: (json['current_amount'] as num?)?.toDouble() ?? 0.0,
-      alertThreshold: (json['alert_threshold'] as num?)?.toDouble() ?? 0.75,
-      startDate: _nullableDateTimeFromJson(json['startDate']),
-      endDate: _nullableDateTimeFromJson(json['endDate']),
+      groupId: json['groupId'] as String,
+      name: json['name'] as String,
+      categoryId: json['categoryId'] as String?,
+      walletId: json['walletId'] as String?,
+      amount: (json['amount'] as num).toDouble(),
+      currency: json['currency'] as String,
+      periodStart: json['periodStart'] as String,
+      periodEnd: json['periodEnd'] as String,
+      repeatCycle: $enumDecode(_$RepeatCycleEnumMap, json['repeatCycle']),
+      rollover: json['rollover'] as bool,
+      createdAt: json['createdAt'] == null
+          ? null
+          : DateTime.parse(json['createdAt'] as String),
+      updatedAt: json['updatedAt'] == null
+          ? null
+          : DateTime.parse(json['updatedAt'] as String),
     );
 
 Map<String, dynamic> _$$BudgetOutImplToJson(_$BudgetOutImpl instance) =>
     <String, dynamic>{
       'id': instance.id,
-      'category_id': instance.categoryId,
-      'period': _$BudgetPeriodEnumMap[instance.period]!,
-      'limit': instance.limit,
-      'current_amount': instance.currentAmount,
-      'alert_threshold': instance.alertThreshold,
-      'startDate': _nullableDateTimeToJson(instance.startDate),
-      'endDate': _nullableDateTimeToJson(instance.endDate),
+      'groupId': instance.groupId,
+      'name': instance.name,
+      'categoryId': instance.categoryId,
+      'walletId': instance.walletId,
+      'amount': instance.amount,
+      'currency': instance.currency,
+      'periodStart': instance.periodStart,
+      'periodEnd': instance.periodEnd,
+      'repeatCycle': _$RepeatCycleEnumMap[instance.repeatCycle]!,
+      'rollover': instance.rollover,
+      'createdAt': instance.createdAt?.toIso8601String(),
+      'updatedAt': instance.updatedAt?.toIso8601String(),
     };
+
+_$BudgetProgressOutImpl _$$BudgetProgressOutImplFromJson(
+  Map<String, dynamic> json,
+) => _$BudgetProgressOutImpl(
+  spent: json['spent'] as String,
+  limit: json['limit'] as String,
+  percent: (json['percent'] as num).toDouble(),
+  remaining: json['remaining'] as String,
+  currency: json['currency'] as String,
+  periodStart: json['periodStart'] as String,
+  periodEnd: json['periodEnd'] as String,
+);
+
+Map<String, dynamic> _$$BudgetProgressOutImplToJson(
+  _$BudgetProgressOutImpl instance,
+) => <String, dynamic>{
+  'spent': instance.spent,
+  'limit': instance.limit,
+  'percent': instance.percent,
+  'remaining': instance.remaining,
+  'currency': instance.currency,
+  'periodStart': instance.periodStart,
+  'periodEnd': instance.periodEnd,
+};
 
 _$ExchangeRateOutImpl _$$ExchangeRateOutImplFromJson(
   Map<String, dynamic> json,

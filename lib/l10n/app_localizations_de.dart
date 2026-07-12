@@ -6761,6 +6761,49 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get expensesBudgetNameLabel => 'Budget Name';
+
+  @override
+  String get expensesBudgetNameRequired => 'Name is required';
+
+  @override
+  String get expensesBudgetAmountLabel => 'Amount';
+
+  @override
+  String get expensesBudgetAmountInvalid => 'Enter a valid positive amount';
+
+  @override
+  String get expensesBudgetCurrencyLabel => 'Currency';
+
+  @override
+  String get expensesBudgetPeriodStartLabel => 'Period Start (YYYY-MM-DD)';
+
+  @override
+  String get expensesBudgetPeriodEndLabel => 'Period End (YYYY-MM-DD)';
+
+  @override
+  String get expensesBudgetRepeatCycleLabel => 'Repeat';
+
+  @override
+  String get expensesBudgetRolloverLabel => 'Roll over unused budget';
+
+  @override
+  String get expensesCategoryReorderTitle => 'Reorder Categories';
+
+  @override
+  String get expensesCategoryReorderEmpty => 'No categories to reorder';
+
+  @override
+  String get expensesCategoryResetDefaults => 'Reset to defaults';
+
+  @override
+  String get expensesCategoryResetDefaultsConfirm =>
+      'This will replace all categories with the default set. Continue?';
+
+  @override
+  String get commonCancel => 'Cancel';
+
+  @override
   String get expensesRecurringTitle => 'Recurring Rules';
 
   @override

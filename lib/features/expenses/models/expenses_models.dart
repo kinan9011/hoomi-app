@@ -669,8 +669,10 @@ class ReceiptResult with _$ReceiptResult {
       _$ReceiptResultFromJson(json);
 }
 
-// ─── Budget Models (kept; refined in Phase 110) ─────────────────────────────
+// ─── Budget Models (Phase 110 — MOD-13) ──────────────────────────────────────
 
+/// Kept as transitional helper for the budget form UI; maps to [RepeatCycle]
+/// values for backend serialization. New code should use [RepeatCycle].
 enum BudgetPeriod {
   @JsonValue('monthly')
   monthly,
@@ -680,17 +682,46 @@ enum BudgetPeriod {
   custom,
 }
 
+extension BudgetPeriodToRepeatCycle on BudgetPeriod {
+  RepeatCycle toRepeatCycle() {
+    switch (this) {
+      case BudgetPeriod.weekly:
+        return RepeatCycle.weekly;
+      case BudgetPeriod.monthly:
+        return RepeatCycle.monthly;
+      case BudgetPeriod.custom:
+        return RepeatCycle.none;
+    }
+  }
+}
+
+enum RepeatCycle {
+  @JsonValue('none')
+  none,
+  @JsonValue('weekly')
+  weekly,
+  @JsonValue('monthly')
+  monthly,
+  @JsonValue('quarterly')
+  quarterly,
+  @JsonValue('yearly')
+  yearly;
+
+  String get wireValue => name;
+}
+
 @freezed
 class BudgetCreate with _$BudgetCreate {
   const factory BudgetCreate({
-    @JsonKey(name: 'category_id') required String categoryId,
-    required BudgetPeriod period,
-    required double limit,
-    @JsonKey(name: 'alert_threshold') @Default(0.75) double alertThreshold,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-    DateTime? startDate,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-    DateTime? endDate,
+    required String name,
+    @JsonKey(name: 'categoryId') String? categoryId,
+    @JsonKey(name: 'walletId') String? walletId,
+    required double amount,
+    required String currency,
+    @JsonKey(name: 'periodStart') required String periodStart,
+    @JsonKey(name: 'periodEnd') required String periodEnd,
+    @JsonKey(name: 'repeatCycle') required RepeatCycle repeatCycle,
+    @JsonKey(name: 'rollover') required bool rollover,
   }) = _BudgetCreate;
 
   factory BudgetCreate.fromJson(Map<String, dynamic> json) =>
@@ -700,13 +731,15 @@ class BudgetCreate with _$BudgetCreate {
 @freezed
 class BudgetUpdate with _$BudgetUpdate {
   const factory BudgetUpdate({
-    BudgetPeriod? period,
-    double? limit,
-    @JsonKey(name: 'alert_threshold') double? alertThreshold,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-    DateTime? startDate,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-    DateTime? endDate,
+    String? name,
+    @JsonKey(name: 'categoryId') String? categoryId,
+    @JsonKey(name: 'walletId') String? walletId,
+    double? amount,
+    String? currency,
+    @JsonKey(name: 'periodStart') String? periodStart,
+    @JsonKey(name: 'periodEnd') String? periodEnd,
+    @JsonKey(name: 'repeatCycle') RepeatCycle? repeatCycle,
+    @JsonKey(name: 'rollover') bool? rollover,
   }) = _BudgetUpdate;
 
   factory BudgetUpdate.fromJson(Map<String, dynamic> json) =>
@@ -717,19 +750,44 @@ class BudgetUpdate with _$BudgetUpdate {
 class BudgetOut with _$BudgetOut {
   const factory BudgetOut({
     required String id,
-    @JsonKey(name: 'category_id') required String categoryId,
-    required BudgetPeriod period,
-    required double limit,
-    @JsonKey(name: 'current_amount') @Default(0.0) double currentAmount,
-    @JsonKey(name: 'alert_threshold') @Default(0.75) double alertThreshold,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-    DateTime? startDate,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-    DateTime? endDate,
+    @JsonKey(name: 'groupId') required String groupId,
+    required String name,
+    @JsonKey(name: 'categoryId') String? categoryId,
+    @JsonKey(name: 'walletId') String? walletId,
+    required double amount,
+    required String currency,
+    @JsonKey(name: 'periodStart') required String periodStart,
+    @JsonKey(name: 'periodEnd') required String periodEnd,
+    @JsonKey(name: 'repeatCycle') required RepeatCycle repeatCycle,
+    @JsonKey(name: 'rollover') required bool rollover,
+    DateTime? createdAt,
+    DateTime? updatedAt,
   }) = _BudgetOut;
 
   factory BudgetOut.fromJson(Map<String, dynamic> json) =>
       _$BudgetOutFromJson(json);
+}
+
+@freezed
+class BudgetProgressOut with _$BudgetProgressOut {
+  const factory BudgetProgressOut({
+    @JsonKey(name: 'spent') required String spent,
+    @JsonKey(name: 'limit') required String limit,
+    @JsonKey(name: 'percent') required double percent,
+    @JsonKey(name: 'remaining') required String remaining,
+    @JsonKey(name: 'currency') required String currency,
+    @JsonKey(name: 'periodStart') required String periodStart,
+    @JsonKey(name: 'periodEnd') required String periodEnd,
+  }) = _BudgetProgressOut;
+
+  factory BudgetProgressOut.fromJson(Map<String, dynamic> json) =>
+      _$BudgetProgressOutFromJson(json);
+}
+
+extension BudgetProgressOutX on BudgetProgressOut {
+  double get displaySpent => double.tryParse(spent) ?? 0.0;
+  double get displayLimit => double.tryParse(limit) ?? 0.0;
+  double get displayRemaining => double.tryParse(remaining) ?? 0.0;
 }
 
 // ─── Exchange Rate Models (Phase 105, MOD-08) ────────────────────────────────
