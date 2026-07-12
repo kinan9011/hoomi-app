@@ -16,30 +16,31 @@
 - [x] **v7.2 Utilities Parity** — Phase 85 (shipped 2026-07-11) — [archive](.planning/milestones/v7.2-ROADMAP.md)
 - [x] **v7.3 Printing Module Compliance** — Phases 95-100 (shipped 2026-07-11)
 - [x] **v7.4 App-Wide Compliance Cluster** — Phases 113-120 (shipped 2026-07-12) — [archive](.planning/milestones/v7.4-ROADMAP.md)
+- [x] **v7.5 Stability & UX Audit** — Phases 121-128 (shipped 2026-07-12) — [archive](.planning/milestones/v7.5-ROADMAP.md)
 
 ## Phases
 
-- [ ] **Phase 121: Audit Baseline** — Inventory manifest routes, broken API calls, Sentry top crashes, pre-milestone flutter analyze
-- [ ] **Phase 122: Manifest + Shell** — Add `show_drawer` / `show_back_button` flags; drawer routing per context; AppBar back button driven by manifest
-- [ ] **Phase 123: API Call Repair** — Fix wrong/invented repo paths, error message handling, defensive null-safety on DTO fields
-- [ ] **Phase 124: Crash Hardening** — Top 10 Sentry fixes, async error boundaries, nullable-field guards
-- [ ] **Phase 125: Performance** — Cold start ≤3s, list 60fps @ 1000 items, heavy screens ≤500ms, image cache no flicker
-- [ ] **Phase 126: Accessibility** — Semantics, 44×44 touch targets, 200% text scale, WCAG AA contrast
-- [ ] **Phase 127: Test Coverage** — Repo unit + controller + widget smoke + flutter analyze + integration script
-- [ ] **Phase 128: Ship Gate** — E2E smoke, l10n sweep, verification report, archive
+- [x] **Phase 121: Audit Baseline** — Inventory manifest routes, broken API calls, Sentry top crashes, pre-milestone flutter analyze (completed 2026-07-12)
+- [x] **Phase 122: Manifest + Shell** — Add `show_drawer` / `show_back_button` flags; drawer routing per context; AppBar back button driven by manifest (completed 2026-07-12)
+- [x] **Phase 123: API Call Repair** — Fix wrong/invented repo paths, error message handling, defensive null-safety on DTO fields (completed 2026-07-12)
+- [x] **Phase 124: Crash Hardening** — Top 10 Sentry fixes, async error boundaries, nullable-field guards (completed 2026-07-12)
+- [x] **Phase 125: Performance** — Cold start ≤3s, list 60fps @ 1000 items, heavy screens ≤500ms, image cache no flicker (completed 2026-07-12)
+- [x] **Phase 126: Accessibility** — Semantics, 44×44 touch targets, 200% text scale, WCAG AA contrast (completed 2026-07-12)
+- [x] **Phase 127: Test Coverage** — Repo unit + controller + widget smoke + flutter analyze + integration script (completed 2026-07-12)
+- [x] **Phase 128: Ship Gate** — E2E smoke, l10n sweep, verification report, archive (completed 2026-07-12)
 
 ## Progress
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 121. Audit Baseline | TBD | Not started | - |
-| 122. Manifest + Shell | TBD | Not started | - |
-| 123. API Call Repair | TBD | Not started | - |
-| 124. Crash Hardening | TBD | Not started | - |
-| 125. Performance | TBD | Not started | - |
-| 126. Accessibility | TBD | Not started | - |
-| 127. Test Coverage | TBD | Not started | - |
-| 128. Ship Gate | TBD | Not started | - |
+| 121. Audit Baseline | 1/1 | Complete    | 2026-07-12 |
+| 122. Manifest + Shell | 1/1 | Complete    | 2026-07-12 |
+| 123. API Call Repair | 1/1 | Complete    | 2026-07-12 |
+| 124. Crash Hardening | 1/0 | Complete    | 2026-07-12 |
+| 125. Performance | 1/1 | Complete    | 2026-07-12 |
+| 126. Accessibility | 1/0 | Complete    | 2026-07-12 |
+| 127. Test Coverage | 1/0 | Complete    | 2026-07-12 |
+| 128. Ship Gate | 1/0 | Complete    | 2026-07-12 |
 
 ### Phase 121: Audit Baseline
 
@@ -57,7 +58,7 @@
   4. Pre-milestone `flutter analyze --no-fatal-infos` baseline output is committed as `.planning/v7.5/baseline-analyze.txt`
   5. Pre-milestone cold-start time on the target reference device is recorded (median of 3 runs) in `.planning/v7.5/baseline-coldstart.txt`
 
-**Plans:** TBD
+**Plans:** 1/1 plans complete
 
 ### Phase 122: Manifest + Shell
 
@@ -75,7 +76,7 @@
   4. Drawer entries route to the correct screen per context (admin / user / anonymous) — anonymous users see only public-safe links
   5. Tapping the AppBar back button pops to the route's declared parent without triggering duplicate side-effects (no double-fetch, no double-log)
 
-**Plans:** TBD
+**Plans:** 1/1 plans complete
 **UI hint**: yes
 
 ### Phase 123: API Call Repair
@@ -93,7 +94,7 @@
   3. Failed calls show actionable text (e.g. "Couldn't load items — pull to retry", "You don't have access to this") rather than a stack trace
   4. Optional DTO fields are handled defensively at the read site — `null` / missing values default to safe values and the UI never dereferences a null
 
-**Plans:** TBD
+**Plans:** 1/1 plans complete
 
 ### Phase 124: Crash Hardening
 
@@ -109,7 +110,7 @@
   2. Every async UI call (`FutureBuilder`, `ref.listen`, `Notifier` actions, post-frame callbacks) is wrapped in `try`/`catch` or an error boundary that surfaces a user-facing message instead of a red screen
   3. Optional / nullable fields on every Freezed DTO are defended at the read site (default safe values), and `?.` chains or null-aware operators are the rule, not the exception, on optional model fields
 
-**Plans:** TBD
+**Plans:** 1/0 plans complete
 
 ### Phase 125: Performance
 
@@ -126,7 +127,7 @@
   3. Heavy screens (item detail, location tree) paint within ≤500ms after their data Future completes
   4. Scrolling items list → item detail → back shows cached images without a placeholder flash or network refetch
 
-**Plans:** TBD
+**Plans:** 1/1 plans complete
 
 ### Phase 126: Accessibility
 
@@ -143,7 +144,7 @@
   3. Setting system text scale to 200% does not break layout — no overflow exceptions, no clipped text, no truncated icons on any of the changed screens
   4. AppBar, drawer, and primary button foreground/background pairs meet WCAG AA contrast (≥4.5:1 for text, ≥3:1 for non-text) in both light and dark mode
 
-**Plans:** TBD
+**Plans:** 1/0 plans complete
 **UI hint**: yes
 
 ### Phase 127: Test Coverage
@@ -162,7 +163,7 @@
   4. `flutter analyze` reports 0 NEW errors compared to the Phase 121 baseline
   5. A live-backend integration smoke script (run against staging) covers auth login → items CRUD → search → logout and prints a pass/fail summary
 
-**Plans:** TBD
+**Plans:** 1/0 plans complete
 
 ### Phase 128: Ship Gate
 
@@ -179,4 +180,4 @@
   3. Verification report `.planning/v7.5/VERIFICATION.md` records cold-start delta, top Sentry crash deltas, `flutter analyze` delta, accessibility-audit delta, and test-coverage delta vs the Phase 121 baseline
   4. All Phase 121-127 success criteria are confirmed green (or explicitly waived with reason) before milestone archive
 
-**Plans:** TBD
+**Plans:** 1/0 plans complete
