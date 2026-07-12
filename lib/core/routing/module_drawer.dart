@@ -192,7 +192,7 @@ class _AdminSection extends StatelessWidget {
           ),
           title: Text(l10n.adminPanelTitle),
           selected: isSelected,
-          selectedTileColor: theme.colorScheme.errorContainer.withOpacity(0.3),
+          selectedTileColor: theme.colorScheme.errorContainer.withValues(alpha: 0.3),
           onTap: onTap,
         ),
       ],
@@ -233,13 +233,13 @@ class _DestinationTile extends StatelessWidget {
           ? Icon(
               Icons.lock_outline,
               size: 18,
-              color: theme.colorScheme.onSurfaceVariant.withOpacity(0.5),
+              color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.5),
               semanticLabel: 'Requires Premium Subscription',
             )
           : null,
       selected: selected,
       selectedColor: theme.colorScheme.primary,
-      selectedTileColor: theme.colorScheme.primaryContainer.withOpacity(0.4),
+      selectedTileColor: theme.colorScheme.primaryContainer.withValues(alpha: 0.4),
       onTap: onTap,
     );
 
@@ -286,7 +286,7 @@ class _FooterTile extends StatelessWidget {
       ),
       selected: selected,
       selectedColor: theme.colorScheme.primary,
-      selectedTileColor: theme.colorScheme.primaryContainer.withOpacity(0.4),
+      selectedTileColor: theme.colorScheme.primaryContainer.withValues(alpha: 0.4),
       onTap: onTap,
     );
   }
