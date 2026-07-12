@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/api/api_error_mapper.dart';
 import '../../../core/api/auth_api_paths.dart';
 import '../../../core/api/dio_provider.dart';
+import '../../../core/api/settings_api_paths.dart';
 import '../../../core/api/group_api_paths.dart';
 import '../../../core/logging/logs.dart';
 import '../models/security_models.dart';
@@ -179,7 +180,7 @@ class SecurityRepository {
   /// After success, caller must invoke authController.logout() to clear tokens
   /// and trigger GoRouter redirect to /login (see RESEARCH.md Pitfall 7).
   Future<void> deleteSelf({CancelToken? cancelToken}) async {
-    await _guard(() => _dio.delete<void>('/api/v1/users/self', cancelToken: cancelToken));
+    await _guard(() => _dio.delete<void>(SettingsApiPaths.usersSelf, cancelToken: cancelToken));
   }
 
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {

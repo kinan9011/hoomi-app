@@ -30,4 +30,12 @@ abstract final class AuthApiPaths {
   // ── Public (unauthenticated) ──────────────────────────────────────────────
   static const String publicTiers        = '/api/v1/tiers';
   static const String landingPage        = '/api/v1/landing-page';
+  static const String status             = '/api/v1/status';
+
+  // ── Password recovery & unblock ─────────────────────────────────────────
+  static const String forgotPassword     = '/api/v1/users/forgot-password';
+  static const String unblockRequest     = '/api/v1/users/self/unblock-request';
+
+  // ── OIDC provider list (admin reads, app fetches unauthenticated for login UI) ─
+  static const String authProviders      = '/api/v1/auth/providers';
 }

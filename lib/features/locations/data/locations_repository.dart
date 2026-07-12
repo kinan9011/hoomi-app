@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/api/api_error_mapper.dart';
 import '../../../core/api/app_exception.dart';
 import '../../../core/api/dio_provider.dart';
+import '../../../core/api/locations_api_paths.dart';
 import '../../../core/logging/logs.dart';
 import '../models/location_models.dart';
 
@@ -19,7 +20,7 @@ class LocationsRepository {
   Future<List<LocationTreeNode>> fetchLocationTree({CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.get<List<dynamic>>(
-        '/api/v1/locations/tree',
+        LocationsApiPaths.locationsTree,
         queryParameters: const {'withItems': true},
         cancelToken: cancelToken,
       ),
@@ -35,7 +36,7 @@ class LocationsRepository {
 
   Future<LocationSummary> getLocation(String id, {CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>('/api/v1/locations/$id', cancelToken: cancelToken),
+      () => _dio.get<Map<String, dynamic>>(LocationsApiPaths.location(id), cancelToken: cancelToken),
     );
     return LocationSummary.fromJson(response.data ?? const {});
   }
@@ -46,7 +47,7 @@ class LocationsRepository {
   }) async {
     final response = await _guard(
       () => _dio.get<List<dynamic>>(
-        '/api/v1/locations',
+        LocationsApiPaths.locations,
         queryParameters: filterChildren ? const {'filterChildren': true} : null,
         cancelToken: cancelToken,
       ),
@@ -61,7 +62,7 @@ class LocationsRepository {
   Future<LocationSummary> createLocation(LocationCreateInput input, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
-        '/api/v1/locations',
+        LocationsApiPaths.locations,
         data: {
           'name': input.name,
           'description': input.description,
@@ -81,7 +82,7 @@ class LocationsRepository {
   }) async {
     final response = await _guard(
       () => _dio.put<Map<String, dynamic>>(
-        '/api/v1/locations/$id',
+        LocationsApiPaths.location(id),
         data: {
           'name': input.name,
           'description': input.description,
@@ -95,14 +96,14 @@ class LocationsRepository {
   }
 
   Future<void> deleteLocation(String id, {CancelToken? cancelToken}) async {
-    await _guard(() => _dio.delete<void>('/api/v1/locations/$id', cancelToken: cancelToken));
+    await _guard(() => _dio.delete<void>(LocationsApiPaths.location(id), cancelToken: cancelToken));
   }
 
   Future<FloorPlan?> fetchFloorPlan(String locationId, {CancelToken? cancelToken}) async {
     try {
       final response = await _guard(
         () => _dio.get<Map<String, dynamic>>(
-          '/api/v1/locations/$locationId/floor-plan',
+          LocationsApiPaths.floorPlan(locationId),
           cancelToken: cancelToken,
         ),
       );
@@ -118,7 +119,7 @@ class LocationsRepository {
       filename: filePath.split('/').last,
     );
     final response = await _dio.post<Map<String, dynamic>>(
-      '/api/v1/locations/$locationId/floor-plan',
+      LocationsApiPaths.floorPlan(locationId),
       data: FormData.fromMap({'file': multipartFile}),
       cancelToken: cancelToken,
       options: Options(contentType: 'multipart/form-data'),
@@ -136,7 +137,7 @@ class LocationsRepository {
     // just sent, so it builds the new state locally — no response parsing.
     await _guard(
       () => _dio.put<void>(
-        '/api/v1/locations/$locationId/floor-plan/markers',
+        LocationsApiPaths.floorPlanMarkers(locationId),
         data: {'markers': markers.map((m) => m.toJson()).toList()},
         cancelToken: cancelToken,
       ),
@@ -145,7 +146,7 @@ class LocationsRepository {
 
   Future<void> deleteFloorPlan(String locationId, {CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.delete<void>('/api/v1/locations/$locationId/floor-plan', cancelToken: cancelToken),
+      () => _dio.delete<void>(LocationsApiPaths.floorPlan(locationId), cancelToken: cancelToken),
     );
   }
 

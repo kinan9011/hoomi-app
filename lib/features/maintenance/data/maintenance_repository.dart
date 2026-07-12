@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_error_mapper.dart';
 import '../../../core/api/dio_provider.dart';
+import '../../../core/api/items_api_paths.dart';
 import '../../../core/logging/logs.dart';
 import '../../items/models/item_models.dart';
 
@@ -23,7 +24,7 @@ class MaintenanceRepository {
   }) async {
     final response = await _guard(
       () => _dio.get<dynamic>(
-        '/api/v1/maintenance',
+        ItemsApiPaths.maintenanceList,
         queryParameters: {
           'status': status,
           'page': page,
@@ -63,7 +64,7 @@ class MaintenanceRepository {
   }) async {
     final response = await _guard(
       () => _dio.put<Map<String, dynamic>>(
-        '/api/v1/maintenance/$entryId',
+        ItemsApiPaths.maintenance(entryId),
         data: {
           'name': name,
           'completedDate': DateTime.now().toUtc().toIso8601String(),
@@ -82,7 +83,7 @@ class MaintenanceRepository {
   }) async {
     final response = await _guard(
       () => _dio.put<Map<String, dynamic>>(
-        '/api/v1/maintenance/$entryId',
+        ItemsApiPaths.maintenance(entryId),
         data: {
           'name': name,
           'scheduledDate': newScheduledDate.toUtc().toIso8601String(),
@@ -94,7 +95,7 @@ class MaintenanceRepository {
   }
 
   Future<void> deleteEntry(String entryId, {CancelToken? cancelToken}) async {
-    await _guard(() => _dio.delete<void>('/api/v1/maintenance/$entryId', cancelToken: cancelToken));
+    await _guard(() => _dio.delete<void>(ItemsApiPaths.maintenance(entryId), cancelToken: cancelToken));
   }
 
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {

@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/admin_api_paths.dart';
 import '../../../core/api/admin_collections_api_paths.dart';
 import '../../../core/api/api_error_mapper.dart';
 import '../../../core/api/backups_api_paths.dart';
@@ -28,7 +29,7 @@ class AdminRepository {
   }) async {
     final r = await _guard(
       () => _dio.get<dynamic>(
-        '/api/v1/admin/users',
+        AdminApiPaths.users,
         queryParameters: {
           'page': page,
           'pageSize': pageSize,
@@ -48,21 +49,21 @@ class AdminRepository {
   /// Blocks a user via PUT /api/v1/admin/users/{id}/block (204 No Content).
   Future<void> blockUser(String userId, {CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.put<void>('/api/v1/admin/users/$userId/block', cancelToken: cancelToken),
+      () => _dio.put<void>(AdminApiPaths.userBlock(userId), cancelToken: cancelToken),
     );
   }
 
   /// Unblocks a user via PUT /api/v1/admin/users/{id}/unblock (204 No Content).
   Future<void> unblockUser(String userId, {CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.put<void>('/api/v1/admin/users/$userId/unblock', cancelToken: cancelToken),
+      () => _dio.put<void>(AdminApiPaths.userUnblock(userId), cancelToken: cancelToken),
     );
   }
 
   /// Deletes a user via DELETE /api/v1/admin/users/{id} (204 No Content).
   Future<void> deleteUser(String userId, {CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.delete<void>('/api/v1/admin/users/$userId', cancelToken: cancelToken),
+      () => _dio.delete<void>(AdminApiPaths.user(userId), cancelToken: cancelToken),
     );
   }
 
@@ -70,7 +71,7 @@ class AdminRepository {
   Future<void> assignRole(String userId, String role, {CancelToken? cancelToken}) async {
     await _guard(
       () => _dio.put<void>(
-        '/api/v1/admin/users/$userId/role',
+        AdminApiPaths.userRole(userId),
         data: {'role': role},
         cancelToken: cancelToken,
       ),
@@ -81,7 +82,7 @@ class AdminRepository {
   /// Handles both List and {items:[...]} response shapes.
   Future<List<UnblockRequest>> fetchUnblockRequests({CancelToken? cancelToken}) async {
     final r = await _guard(
-      () => _dio.get<dynamic>('/api/v1/admin/unblock-requests', cancelToken: cancelToken),
+      () => _dio.get<dynamic>(AdminApiPaths.unblockRequests, cancelToken: cancelToken),
     );
     final data = r.data;
     final items =
@@ -95,7 +96,7 @@ class AdminRepository {
   /// Approves an unblock request via PUT /api/v1/admin/unblock-requests/{id}/approve.
   Future<void> approveUnblockRequest(String requestId, {CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.put<void>('/api/v1/admin/unblock-requests/$requestId/approve', cancelToken: cancelToken),
+      () => _dio.put<void>(AdminApiPaths.unblockApprove(requestId), cancelToken: cancelToken),
     );
   }
 
@@ -103,7 +104,7 @@ class AdminRepository {
   Future<void> denyUnblockRequest(String requestId, String reason, {CancelToken? cancelToken}) async {
     await _guard(
       () => _dio.put<void>(
-        '/api/v1/admin/unblock-requests/$requestId/deny',
+        AdminApiPaths.unblockDeny(requestId),
         data: {'reason': reason},
         cancelToken: cancelToken,
       ),
@@ -164,7 +165,7 @@ class AdminRepository {
   /// Fetches all subscription tiers from GET /api/v1/admin/subscription/tiers.
   Future<List<AdminSubscriptionTier>> fetchTiers({CancelToken? cancelToken}) async {
     final r = await _guard(
-      () => _dio.get<dynamic>('/api/v1/admin/subscription/tiers', cancelToken: cancelToken),
+      () => _dio.get<dynamic>(AdminApiPaths.subscriptionTiers, cancelToken: cancelToken),
     );
     final data = r.data;
     final items =
@@ -176,7 +177,7 @@ class AdminRepository {
   Future<AdminSubscriptionTier> createTier(AdminSubscriptionTierInput input, {CancelToken? cancelToken}) async {
     final r = await _guard(
       () => _dio.post<Map<String, dynamic>>(
-        '/api/v1/admin/subscription/tiers',
+        AdminApiPaths.subscriptionTiers,
         data: input.toJson(),
         cancelToken: cancelToken,
       ),
@@ -189,7 +190,7 @@ class AdminRepository {
       String id, AdminSubscriptionTierInput input, {CancelToken? cancelToken}) async {
     final r = await _guard(
       () => _dio.put<Map<String, dynamic>>(
-        '/api/v1/admin/subscription/tiers/$id',
+        AdminApiPaths.subscriptionTier(id),
         data: input.toJson(),
         cancelToken: cancelToken,
       ),
@@ -200,7 +201,7 @@ class AdminRepository {
   /// Deletes a subscription tier via DELETE /api/v1/admin/subscription/tiers/{id}.
   Future<void> deleteTier(String id, {CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.delete<void>('/api/v1/admin/subscription/tiers/$id', cancelToken: cancelToken),
+      () => _dio.delete<void>(AdminApiPaths.subscriptionTier(id), cancelToken: cancelToken),
     );
   }
 
@@ -214,7 +215,7 @@ class AdminRepository {
   }) async {
     final r = await _guard(
       () => _dio.get<dynamic>(
-        '/api/v1/admin/subscription/users',
+        AdminApiPaths.subscriptionUsers,
         queryParameters: {'page': page, 'pageSize': pageSize},
         cancelToken: cancelToken,
       ),
@@ -231,7 +232,7 @@ class AdminRepository {
   Future<void> assignUserTier(String userId, String tierId, {CancelToken? cancelToken}) async {
     await _guard(
       () => _dio.put<void>(
-        '/api/v1/admin/subscription/users/$userId',
+        AdminApiPaths.subscriptionUser(userId),
         data: {'tierId': tierId},
         cancelToken: cancelToken,
       ),
@@ -242,7 +243,7 @@ class AdminRepository {
   Future<void> bulkAssignTier(List<String> userIds, String tierId, {CancelToken? cancelToken}) async {
     await _guard(
       () => _dio.post<void>(
-        '/api/v1/admin/subscription/users/bulk',
+        AdminApiPaths.subscriptionBulkAssign,
         data: {'userIds': userIds, 'tierId': tierId},
         cancelToken: cancelToken,
       ),
@@ -254,7 +255,7 @@ class AdminRepository {
   /// Fetches all collections from GET /api/v1/admin/collections.
   Future<List<AdminCollection>> fetchCollections({CancelToken? cancelToken}) async {
     final r = await _guard(
-      () => _dio.get<dynamic>('/api/v1/admin/collections', cancelToken: cancelToken),
+      () => _dio.get<dynamic>(AdminApiPaths.collections, cancelToken: cancelToken),
     );
     final data = r.data;
     final items =
@@ -265,7 +266,7 @@ class AdminRepository {
   /// Deletes a collection via DELETE /api/v1/admin/collections/{collectionId}.
   Future<void> deleteCollection(String collectionId, {CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.delete<void>('/api/v1/admin/collections/$collectionId', cancelToken: cancelToken),
+      () => _dio.delete<void>(AdminApiPaths.collection(collectionId), cancelToken: cancelToken),
     );
   }
 
@@ -352,7 +353,7 @@ class AdminRepository {
   /// Fetches branding settings from GET /api/v1/branding.
   Future<BrandingSettings> fetchBranding({CancelToken? cancelToken}) async {
     final r = await _guard(
-      () => _dio.get<Map<String, dynamic>>('/api/v1/branding', cancelToken: cancelToken),
+      () => _dio.get<Map<String, dynamic>>(AdminApiPaths.branding, cancelToken: cancelToken),
     );
     return BrandingSettings.fromJson(r.data ?? {});
   }
@@ -360,7 +361,7 @@ class AdminRepository {
   /// Saves branding text fields via PUT /api/v1/branding.
   Future<void> saveBranding(BrandingInput input, {CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.put<void>('/api/v1/branding', data: input.toJson(), cancelToken: cancelToken),
+      () => _dio.put<void>(AdminApiPaths.branding, data: input.toJson(), cancelToken: cancelToken),
     );
   }
 
@@ -368,7 +369,7 @@ class AdminRepository {
   Future<void> uploadLogo(String filePath, {CancelToken? cancelToken}) async {
     await _guard(
       () => _dio.post<void>(
-        '/api/v1/branding/logo',
+        AdminApiPaths.brandingLogo,
         data: FormData.fromMap({'file': MultipartFile.fromFileSync(filePath)}),
         cancelToken: cancelToken,
       ),
@@ -378,7 +379,7 @@ class AdminRepository {
   /// Deletes the logo via DELETE /api/v1/branding/logo.
   Future<void> deleteLogo({CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.delete<void>('/api/v1/branding/logo', cancelToken: cancelToken),
+      () => _dio.delete<void>(AdminApiPaths.brandingLogo, cancelToken: cancelToken),
     );
   }
 
@@ -387,7 +388,7 @@ class AdminRepository {
   /// Fetches landing page HTML from GET /api/v1/admin/landing-page.
   Future<LandingPageContent> fetchLandingPage({CancelToken? cancelToken}) async {
     final r = await _guard(
-      () => _dio.get<Map<String, dynamic>>('/api/v1/admin/landing-page', cancelToken: cancelToken),
+      () => _dio.get<Map<String, dynamic>>(AdminApiPaths.landingPage, cancelToken: cancelToken),
     );
     return LandingPageContent.fromJson(r.data ?? {});
   }
@@ -396,7 +397,7 @@ class AdminRepository {
   Future<void> saveLandingPage(String content, {CancelToken? cancelToken}) async {
     await _guard(
       () => _dio.put<void>(
-        '/api/v1/admin/landing-page',
+        AdminApiPaths.landingPage,
         data: {'mode': 'code', 'customHtml': content},
         cancelToken: cancelToken,
       ),
@@ -408,7 +409,7 @@ class AdminRepository {
   /// Fetches auth providers from GET /api/v1/admin/auth/providers.
   Future<List<AuthProvider>> fetchAuthProviders({CancelToken? cancelToken}) async {
     final r = await _guard(
-      () => _dio.get<dynamic>('/api/v1/admin/auth/providers', cancelToken: cancelToken),
+      () => _dio.get<dynamic>(AdminApiPaths.authProviders, cancelToken: cancelToken),
     );
     final data = r.data;
     final items =
@@ -420,7 +421,7 @@ class AdminRepository {
   Future<AuthProvider> createAuthProvider(AuthProviderInput input, {CancelToken? cancelToken}) async {
     final r = await _guard(
       () => _dio.post<Map<String, dynamic>>(
-        '/api/v1/admin/auth/providers',
+        AdminApiPaths.authProviders,
         data: input.toJson(),
         cancelToken: cancelToken,
       ),
@@ -432,7 +433,7 @@ class AdminRepository {
   Future<AuthProvider> updateAuthProvider(String id, AuthProviderInput input, {CancelToken? cancelToken}) async {
     final r = await _guard(
       () => _dio.put<Map<String, dynamic>>(
-        '/api/v1/admin/auth/providers/$id',
+        AdminApiPaths.authProvider(id),
         data: input.toJson(),
         cancelToken: cancelToken,
       ),
@@ -443,7 +444,7 @@ class AdminRepository {
   /// Deletes an auth provider via DELETE /api/v1/admin/auth/providers/{id}.
   Future<void> deleteAuthProvider(String id, {CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.delete<void>('/api/v1/admin/auth/providers/$id', cancelToken: cancelToken),
+      () => _dio.delete<void>(AdminApiPaths.authProvider(id), cancelToken: cancelToken),
     );
   }
 
@@ -452,7 +453,7 @@ class AdminRepository {
   /// Fetches MCP configuration from GET /api/v1/admin/mcp/config.
   Future<McpConfig> fetchMcpConfig({CancelToken? cancelToken}) async {
     final r = await _guard(
-      () => _dio.get<Map<String, dynamic>>('/api/v1/admin/mcp/config', cancelToken: cancelToken),
+      () => _dio.get<Map<String, dynamic>>(AdminApiPaths.mcpConfig, cancelToken: cancelToken),
     );
     return McpConfig.fromJson(r.data ?? {});
   }
@@ -460,7 +461,7 @@ class AdminRepository {
   /// Saves MCP configuration via PUT /api/v1/admin/mcp/config.
   Future<void> saveMcpConfig(McpConfig config, {CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.put<void>('/api/v1/admin/mcp/config', data: config.settings, cancelToken: cancelToken),
+      () => _dio.put<void>(AdminApiPaths.mcpConfig, data: config.settings, cancelToken: cancelToken),
     );
   }
 
@@ -640,7 +641,7 @@ class AdminRepository {
   /// Fetches app modules from GET /api/v1/admin/modules.
   Future<List<AppModule>> fetchModules({CancelToken? cancelToken}) async {
     final r = await _guard(
-      () => _dio.get<dynamic>('/api/v1/admin/modules', cancelToken: cancelToken),
+      () => _dio.get<dynamic>(AdminApiPaths.modules, cancelToken: cancelToken),
     );
     final data = r.data;
     final items =
@@ -652,7 +653,7 @@ class AdminRepository {
   Future<void> toggleModule(String id, bool enabled, {CancelToken? cancelToken}) async {
     await _guard(
       () => _dio.put<void>(
-        '/api/v1/admin/modules/$id',
+        AdminApiPaths.module(id),
         data: {'enabled': enabled},
         cancelToken: cancelToken,
       ),
@@ -669,7 +670,7 @@ class AdminRepository {
         .toList();
     await _guard(
       () => _dio.put<void>(
-        '/api/v1/branding/support-links',
+        AdminApiPaths.brandingSupportLinks,
         data: {
           'links': filtered
               .map((l) => {'label': l.label, 'url': l.url, 'icon': l.icon})
@@ -684,7 +685,7 @@ class AdminRepository {
   Future<void> updateHelpLinks(HelpLinks links, {CancelToken? cancelToken}) async {
     await _guard(
       () => _dio.put<void>(
-        '/api/v1/branding/help-links',
+        AdminApiPaths.brandingHelpLinks,
         data: {
           'documentation': links.documentation,
           'reportBug': links.reportBug,
@@ -701,7 +702,7 @@ class AdminRepository {
   /// Returns raw map — fields are read directly by the controller.
   Future<Map<String, dynamic>> fetchInstanceSettings({CancelToken? cancelToken}) async {
     final r = await _guard(
-      () => _dio.get<Map<String, dynamic>>('/api/v1/admin/settings', cancelToken: cancelToken),
+      () => _dio.get<Map<String, dynamic>>(AdminApiPaths.settings, cancelToken: cancelToken),
     );
     return r.data ?? {};
   }
@@ -709,7 +710,7 @@ class AdminRepository {
   /// Updates instance settings via PUT /api/v1/admin/settings.
   Future<void> updateInstanceSettings(Map<String, dynamic> settings, {CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.put<void>('/api/v1/admin/settings', data: settings, cancelToken: cancelToken),
+      () => _dio.put<void>(AdminApiPaths.settings, data: settings, cancelToken: cancelToken),
     );
   }
 

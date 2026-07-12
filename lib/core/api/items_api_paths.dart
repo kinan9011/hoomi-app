@@ -33,6 +33,7 @@ abstract final class ItemsApiPaths {
   // ── Barcode / QR code ─────────────────────────────────────────────────────
   static const String barcodeSearch             = '/api/v1/products/search-from-barcode';
   static const String qrcode                    = '/api/v1/qrcode';
+  static const String ocrReceipt                = '/api/v1/ocr/receipt';
 
   // ── Labelmaker ────────────────────────────────────────────────────────────
   static String labelmakerItem(String id)       => '/api/v1/labelmaker/item/$id';
@@ -60,4 +61,10 @@ abstract final class ItemsApiPaths {
   static const String lendingActiveCount        = '/api/v1/lending/active-count';
   static String lending(String id)              => '/api/v1/lending/$id';
   static String lendingReturn(String id)        => '/api/v1/lending/$id/return';
+
+  // ── Templates (additional) ───────────────────────────────────────────────
+  static String templateDuplicate(String id)     => '/api/v1/templates/$id/duplicate';
+
+  // ── Shared view ─────────────────────────────────────────────────────────
+  static String shared(String token)            => '/api/v1/shared/$token';
 }

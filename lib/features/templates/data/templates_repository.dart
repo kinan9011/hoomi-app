@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_error_mapper.dart';
 import '../../../core/api/dio_provider.dart';
+import '../../../core/api/items_api_paths.dart';
 import '../../../core/logging/logs.dart';
 import '../../items/models/item_models.dart';
 
@@ -22,7 +23,7 @@ class TemplatesRepository {
   }) async {
     final response = await _guard(
       () => _dio.get<List<dynamic>>(
-        '/api/v1/templates',
+        ItemsApiPaths.templates,
         cancelToken: cancelToken,
       ),
     );
@@ -36,7 +37,7 @@ class TemplatesRepository {
 
   Future<ItemTemplateOut> fetchTemplate(String id, {CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>('/api/v1/templates/$id', cancelToken: cancelToken)
+      () => _dio.get<Map<String, dynamic>>(ItemsApiPaths.template(id), cancelToken: cancelToken)
     );
     return ItemTemplateOut.fromJson(response.data ?? const {});
   }
@@ -44,7 +45,7 @@ class TemplatesRepository {
   Future<ItemTemplateOut> createTemplate(TemplateCreateBody body, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
-        '/api/v1/templates',
+        ItemsApiPaths.templates,
         data: body.toJson(),
         cancelToken: cancelToken,
       ),
@@ -58,7 +59,7 @@ class TemplatesRepository {
   {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.put<Map<String, dynamic>>(
-        '/api/v1/templates/$id',
+        ItemsApiPaths.template(id),
         data: body.toJson(),
         cancelToken: cancelToken,
       ),
@@ -67,13 +68,13 @@ class TemplatesRepository {
   }
 
   Future<void> deleteTemplate(String id, {CancelToken? cancelToken}) async {
-    await _guard(() => _dio.delete<void>('/api/v1/templates/$id', cancelToken: cancelToken));
+    await _guard(() => _dio.delete<void>(ItemsApiPaths.template(id), cancelToken: cancelToken));
   }
 
   // ⚠ INVENTED: POST /api/v1/templates/{id}/duplicate is not in the swagger spec.
   Future<void> duplicateTemplate(String id, {CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.post<void>('/api/v1/templates/$id/duplicate', cancelToken: cancelToken)
+      () => _dio.post<void>(ItemsApiPaths.templateDuplicate(id), cancelToken: cancelToken)
     );
   }
 
@@ -87,7 +88,7 @@ class TemplatesRepository {
   }) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
-        '/api/v1/templates/$id/create-item',
+        ItemsApiPaths.templateCreateItem(id),
         data: locationId != null ? {'locationId': locationId} : const <String, dynamic>{},
         cancelToken: cancelToken,
       ),

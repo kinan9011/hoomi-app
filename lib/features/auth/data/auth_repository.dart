@@ -25,7 +25,7 @@ class AuthRepository {
 
   Future<bool> checkServerStatus({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>('/api/v1/status', cancelToken: cancelToken),
+      () => _dio.get<Map<String, dynamic>>(AuthApiPaths.status, cancelToken: cancelToken),
     );
     return response.statusCode == 200;
   }
@@ -99,7 +99,7 @@ class AuthRepository {
     if (_oidcDisabled) return const [];
 
     try {
-      final status = await _dio.get<Map<String, dynamic>>('/api/v1/status');
+      final status = await _dio.get<Map<String, dynamic>>(AuthApiPaths.status);
       final oidc = (status.data?['oidc'] as Map?)?.cast<String, dynamic>();
       if (oidc != null && oidc['enabled'] == false) {
         _oidcDisabled = true;
@@ -111,7 +111,7 @@ class AuthRepository {
 
     try {
       final r = await _guard(
-        () => _dio.get<dynamic>('/api/v1/auth/providers'),
+        () => _dio.get<dynamic>(AuthApiPaths.authProviders),
       );
       final data = r.data;
       final List<dynamic> items = data is List
@@ -131,7 +131,7 @@ class AuthRepository {
   Future<void> forgotPassword(String email, {CancelToken? cancelToken}) async {
     await _guard(
       () => _dio.post<void>(
-        '/api/v1/users/forgot-password',
+        AuthApiPaths.forgotPassword,
         data: {'email': email},
         cancelToken: cancelToken,
       ),
@@ -141,7 +141,7 @@ class AuthRepository {
   Future<void> submitUnblockRequest(String reason, {CancelToken? cancelToken}) async {
     await _guard(
       () => _dio.post<void>(
-        '/api/v1/users/self/unblock-request',
+        AuthApiPaths.unblockRequest,
         data: {'reason': reason},
         cancelToken: cancelToken,
       ),
@@ -152,7 +152,7 @@ class AuthRepository {
     try {
       final r = await _guard(
         () => _dio.get<Map<String, dynamic>>(
-          '/api/v1/users/self/unblock-request',
+          AuthApiPaths.unblockRequest,
           cancelToken: cancelToken,
         ),
       );
