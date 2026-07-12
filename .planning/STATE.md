@@ -1,17 +1,19 @@
 ---
-gsd_state_version: 1.0
+gsd_state_version: 1.1
 milestone: v7.4
-milestone_name: Expenses Module Compliance
+milestone_name: Expenses Module Compliance + App-Wide Audit Cluster
 status: executing
-stopped_at: Phase 106 complete (autonomous run delivered import wizard end-to-end)
-last_updated: "2026-07-12T00:30:00.000Z"
+stopped_at: Phase 113 complete (audit baseline tooling + parity matrix)
+last_updated: "2026-07-12T04:00:00.000Z"
 last_activity: 2026-07-12
 progress:
-  total_phases: 12
-  completed_phases: 7
+  v7_4_phases: 12
+  v7_4_completed: 7
+  app_compliance_phases_planned: 8
+  app_compliance_completed: 1
   total_plans: 16
   completed_plans: 16
-  percent: 58
+  percent_v7_4: 58
 ---
 
 # Project State: Hoomi Flutter App
@@ -25,9 +27,9 @@ See: `.planning/PROJECT.md` (updated 2026-07-11)
 
 ## Current Position
 
-Phase: 106 ✅ COMPLETE (autonomous end-to-end run)
-Status: Phases 101-106 + 112 complete. Phases 107-111 NOT executed (deferred).
-Last activity: 2026-07-12 — Phase 106 delivered import wizard: 31 new tests (8 models + 9 repo + 5 batches controller + 5 rules controller + 3 widget smoke + 1 helper), 9 repo methods, 2 controllers, 1 wizard screen, 30 l10n keys, +X-Batch-Id header capture, multipart upload.
+Phase: 113 ✅ COMPLETE (audit baseline tooling + parity matrix)
+Status: Phases 101-106 + 110-112 complete. Phases 107-109 NOT executed (deferred). Phase 113 complete.
+Last activity: 2026-07-12 — Phase 113 delivered: 3 Dart audit tools, 5 passing tests, parity matrix (233 backend ops: 140 ✓ MATCH 60.1%, 93 ✗ MISS → 93 GAP-NNN requirements, 147 ? INVENTED Flutter-only paths).
 
 ## Milestone v7.4 — EXECUTING (2026-07-11)
 
@@ -98,6 +100,8 @@ Backend reference: `/home/kinan/Other/Develope/Hoomi-Test/hoomi/modules/expenses
 
 ## Next Action
 
+**Phase 113 ready to execute.** Plan: `.planning/phases/113-app-compliance-audit-baseline/PLAN.md`. Run `/gsd-execute-phase 113` (autonomous) to ship the audit baseline tooling + matrix.
+
 To complete the milestone, run the deferred phases 102-111 in a follow-up worktree:
 
 ```
@@ -106,5 +110,17 @@ To complete the milestone, run the deferred phases 102-111 in a follow-up worktr
 
 Then merge 112's dashboard wiring updates from this branch into the new state.
 
+After 113 ships, chain cluster phases:
+
+```
+/gsd-execute-phase 113 && /gsd-execute-phase 114 && /gsd-execute-phase 115 && ...
+```
+
+or run the full audit cluster autonomously:
+
+```
+/gsd-autonomous --from 113 --to 120
+```
+
 ---
-*Last updated: 2026-07-11T23:15:00.000Z — phase 112 ship-gate complete*
+*Last updated: 2026-07-12T01:15:00.000Z — phase 113 plan added*
