@@ -625,9 +625,90 @@ git commit -m "refactor(routing): migrate shopping module to manifest"
 - Modify: `lib/core/routing/screen_factories.dart`
 - Modify: `lib/core/routing/app_router.dart:543-589`
 
-- [ ] Same 5 steps as Task 4, substituting `recipes` for `shopping`. Routes to migrate: `recipesRoot`, `recipesNew`, `recipesCategories`, `recipesTags`, `recipesMealPlan`, `recipesDetail`, `recipesDetailEdit`. Watch for `:id` route nesting under detail for `edit`.
+**Interfaces:**
+- Consumes: from Tasks 1-3 — `Routes` class, `routeManifest`, `screenFactories` map, `buildShell` (Task 10, not yet — for now wire subtree by direct lookup).
+- Produces: `recipesRoot` (primary), 7 sub-routes under it.
 
-- [ ] Commit: `git commit -m "refactor(routing): migrate recipes module to manifest"`
+- [ ] **Step 1: Add recipes routes to `routes.yaml`**
+
+Append to `routes.yaml`:
+
+```yaml
+  - id: recipesRoot
+    path: /recipes
+    module: recipes
+    screen: RecipesScreen
+    primary: true
+    show_in_drawer: true
+    premium: true
+  - id: recipesNew
+    path: /recipes/new
+    module: recipes
+    parent: recipesRoot
+    screen: RecipeCreateScreen
+  - id: recipesCategories
+    path: /recipes/categories
+    module: recipes
+    parent: recipesRoot
+    screen: RecipesCategoriesPlaceholder
+  - id: recipesTags
+    path: /recipes/tags
+    module: recipes
+    parent: recipesRoot
+    screen: RecipeTagsScreen
+  - id: recipesMealPlan
+    path: /recipes/meal-plan
+    module: recipes
+    parent: recipesRoot
+    screen: MealPlanCalendarScreen
+  - id: recipesDetail
+    path: /recipes/:id
+    module: recipes
+    parent: recipesRoot
+    screen: RecipeDetailScreen
+    params: { id: uuid }
+  - id: recipesDetailEdit
+    path: /recipes/:id/edit
+    module: recipes
+    parent: recipesDetail
+    screen: RecipeCreateScreen
+    params: { id: uuid }
+```
+
+- [ ] **Step 2: Register recipes factories in `screen_factories.dart`**
+
+```dart
+'recipesRoot': (c, s) => const RecipesScreen(),
+'recipesNew': (c, s) => const RecipeCreateScreen(),
+'recipesCategories': (c, s) =>
+    _buildPlaceholderScreen(c, AppRoutes.recipesCategories),
+'recipesTags': (c, s) => const RecipeTagsScreen(),
+'recipesMealPlan': (c, s) => const MealPlanCalendarScreen(),
+'recipesDetail': (c, s) =>
+    RecipeDetailScreen(recipeId: s.pathParameters['id']!),
+'recipesDetailEdit': (c, s) =>
+    RecipeCreateScreen(recipeId: s.pathParameters['id']!),
+```
+
+- [ ] **Step 3: Replace recipes subtree in `app_router.dart`**
+
+Find lines 543-589 (existing recipes `GoRoute` block). Replace with manifest-driven wiring using `routeManifest.firstWhere(...)` (per Task 3 pattern).
+
+- [ ] **Step 4: Regenerate, analyze, smoke**
+
+```bash
+dart run build_runner build --delete-conflicting-outputs
+flutter analyze
+flutter test test/routing/
+./run_dev.sh  # tap drawer → Recipes → list → detail → back stack works
+```
+
+- [ ] **Step 5: Commit**
+
+```bash
+git add lib/core/routing/
+git commit -m "refactor(routing): migrate recipes module to manifest"
+```
 
 ---
 
@@ -1123,3 +1204,20 @@ git commit -m "refactor(routing): cleanup — delete navigation_destinations, sh
 - Task 4-9 cover 6 modules. Each takes ~10-20 minutes for an engineer familiar with Dart. Total wall-clock estimate for the whole plan: 6-8 hours across an experienced Flutter dev.
 - Plan is bite-sized: 14 tasks + Task 0.5, each with self-contained commits. Review per task in PR form.
 - All commits are conventional-commits format; squash-merge per phase if user prefers.
+
+## Plan corrections (apply to all subsequent tasks)
+
+After Task 1 review (commit 238e5768), the following paths changed from the original brief:
+
+| Original brief path | Actual location | Reason |
+|---|---|---|
+| `lib/core/routing/routes.yaml` (input) | `lib/core/routing/generated/manifest.yaml` | build_runner `buildExtensions` constrains output basename to match input basename. Input `manifest.yaml` → output `manifest.dart` (same dir). |
+| `tool/route_generator.dart` | `lib/route_generator.dart` | build_runner resolves `import:` via `package:` URIs, only `lib/` is importable |
+| `tool/build.yaml` | `build.yaml` (root) | build_runner reads only the package root config |
+
+Subsequent tasks referencing the original paths should use the corrected locations. The public generated path (`lib/core/routing/generated/manifest.dart`) is unchanged.
+
+Other Task 1 actuals:
+- `routeManifest` is `final` (not `const`) — closures cannot be const. Consumers cannot use `routeManifest` in const contexts.
+- Factories are `UnimplementedError` placeholders — Task 2 wires real factories.
+- Generator only supports a single input file (hardcoded output path). Future multi-file expansion is a separate concern.
