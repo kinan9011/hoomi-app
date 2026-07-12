@@ -17,6 +17,7 @@ routes:
     module: items
     screen: ItemsListScreen
     primary: true
+    fullscreen: true
     show_in_drawer: false
   - id: itemsNew
     path: /items/new
@@ -53,12 +54,14 @@ routes:
     module: locations
     screen: LocationsScreen
     primary: true
+    fullscreen: true
     show_in_drawer: false
   - id: more
     path: /more
     module: more
     screen: MoreMenuScreen
     primary: true
+    fullscreen: true
     show_in_drawer: false
   - id: locationsTags
     path: /locations/tags
@@ -96,6 +99,7 @@ routes:
     module: settings
     screen: SettingsScreen
     primary: true
+    fullscreen: true
     show_in_drawer: false
 
   - id: pantryRoot
@@ -103,6 +107,7 @@ routes:
     module: pantry
     screen: FoodDashboardScreen
     primary: true
+    fullscreen: true
     show_in_drawer: true
     premium: true
   - id: pantryFood
@@ -206,6 +211,7 @@ routes:
     module: shopping
     screen: ShoppingListsScreen
     primary: true
+    fullscreen: true
     show_in_drawer: true
     premium: true
   - id: shoppingNew
@@ -257,6 +263,7 @@ routes:
     module: recipes
     screen: RecipesScreen
     primary: true
+    fullscreen: true
     show_in_drawer: true
     premium: true
   - id: recipesNew
@@ -302,6 +309,7 @@ routes:
     module: threeDPrinting
     screen: PrintingDashboardScreen
     primary: true
+    fullscreen: true
     show_in_drawer: true
     premium: true
   - id: printingCreate
@@ -403,6 +411,7 @@ routes:
     module: utilities
     screen: UtilitiesDashboardScreen
     primary: true
+    fullscreen: true
     show_in_drawer: true
     premium: true
   - id: metersCreate
@@ -472,6 +481,7 @@ routes:
     module: subscriptionTracker
     screen: SubscriptionTrackerDashboardScreen
     primary: true
+    fullscreen: true
     show_in_drawer: true
     premium: true
   - id: subscriptionTrackerAll
@@ -637,6 +647,7 @@ routes:
     path: /expenses/wallets
     module: expenses
     screen: ExpensesAccountListScreen
+    fullscreen: true
     show_in_drawer: false
   - id: expensesWalletCreate
     path: /expenses/wallets/create
@@ -670,6 +681,7 @@ routes:
     path: /expenses/categories
     module: expenses
     screen: ExpensesCategoryListScreen
+    fullscreen: true
     show_in_drawer: false
   - id: expensesCategoryCreate
     path: /expenses/categories/create
@@ -689,6 +701,7 @@ routes:
     path: /expenses/transactions
     module: expenses
     screen: ExpensesTransactionsPlaceholder
+    fullscreen: true
     show_in_drawer: false
     premium: true
   - id: expensesTransactionCreate
@@ -716,6 +729,7 @@ routes:
     path: /expenses/budgets
     module: expenses
     screen: ExpensesBudgetListScreen
+    fullscreen: true
     show_in_drawer: false
   - id: expensesBudgetCreate
     path: /expenses/budgets/create
@@ -748,6 +762,7 @@ routes:
     path: /expenses/tags
     module: expenses
     screen: ExpensesTagsScreen
+    fullscreen: true
     show_in_drawer: false
   - id: expensesTagGroups
     path: /expenses/tags/groups
@@ -767,6 +782,7 @@ routes:
     path: /expenses/templates
     module: expenses
     screen: ExpensesTemplatesScreen
+    fullscreen: true
     show_in_drawer: false
   - id: expensesTemplateCreate
     path: /expenses/templates/create
@@ -786,36 +802,43 @@ routes:
     path: /expenses/exchange-rates
     module: expenses
     screen: ExpensesExchangeRatesScreen
+    fullscreen: true
     show_in_drawer: false
   - id: expensesImport
     path: /expenses/import
     module: expenses
     screen: ExpensesImportScreen
+    fullscreen: true
     show_in_drawer: false
   - id: expensesStatistics
     path: /expenses/statistics
     module: expenses
     screen: ExpensesStatisticsScreen
+    fullscreen: true
     show_in_drawer: false
   - id: expensesFormat
     path: /expenses/format
     module: expenses
     screen: ExpensesFormatPreferencesScreen
+    fullscreen: true
     show_in_drawer: false
   - id: expensesMcp
     path: /expenses/mcp
     module: expenses
     screen: ExpensesMcpInfoScreen
+    fullscreen: true
     show_in_drawer: false
   - id: expensesMap
     path: /expenses/map
     module: expenses
     screen: ExpensesMapScreen
+    fullscreen: true
     show_in_drawer: false
   - id: expensesExplorers
     path: /expenses/explorers
     module: expenses
     screen: ExpensesExplorersScreen
+    fullscreen: true
     show_in_drawer: false
   - id: expensesExplorerCreate
     path: /expenses/explorers/create
@@ -844,6 +867,7 @@ routes:
     path: /notifications
     module: notifications
     screen: NotificationsScreen
+    fullscreen: true
     show_in_drawer: false
   - id: notificationsPreferences
     path: /notifications/preferences
@@ -855,11 +879,13 @@ routes:
     path: /maintenance
     module: maintenance
     screen: MaintenanceScreen
+    fullscreen: true
     show_in_drawer: false
   - id: templatesRoot
     path: /templates
     module: templates
     screen: TemplatesScreen
+    fullscreen: true
     show_in_drawer: false
   - id: templateDetail
     path: /templates/:id
@@ -872,11 +898,13 @@ routes:
     path: /calendar
     module: calendar
     screen: CalendarScreen
+    fullscreen: true
     show_in_drawer: false
   - id: reports
     path: /reports
     module: reports
     screen: ReportsScreen
+    fullscreen: true
     show_in_drawer: false
   - id: apiKeys
     path: /api-keys
@@ -887,6 +915,7 @@ routes:
     path: /profile
     module: profile
     screen: ProfileScreen
+    fullscreen: true
     show_in_drawer: false
   - id: profileSecurity
     path: /profile/security
@@ -898,6 +927,7 @@ routes:
     path: /appearance
     module: appearance
     screen: AppearanceScreen
+    fullscreen: true
     show_in_drawer: false
   - id: billingRoot
     path: /billing
@@ -1065,6 +1095,7 @@ routes:
   - id: recurringRuleList
     path: /expenses/recurring-rules
     module: standalone
+    fullscreen: true
     show_in_drawer: false
 
   - id: recurringRuleCreate
@@ -1087,6 +1118,7 @@ routes:
   - id: debtList
     path: /expenses/debts
     module: standalone
+    fullscreen: true
     show_in_drawer: false
 
   - id: debtCreate
@@ -1109,6 +1141,7 @@ routes:
   - id: eventList
     path: /expenses/events
     module: standalone
+    fullscreen: true
     show_in_drawer: false
 
   - id: eventCreate

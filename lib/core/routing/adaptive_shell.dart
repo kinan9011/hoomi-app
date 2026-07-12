@@ -30,32 +30,14 @@ class AdaptiveShell extends ConsumerStatefulWidget {
   ConsumerState<AdaptiveShell> createState() => _AdaptiveShellState();
 }
 
-/// Routes whose inner screen provides its own AppBar/SliverAppBar.
-/// AdaptiveShell hides its AppBar on these to avoid double chrome.
-const _selfHeaderedRoots = <String>{
-  '/items',
-  '/locations',
-  '/settings',
-  '/profile',
-  '/more',
-  '/pantry',
-  '/shopping',
-  '/recipes',
-  '/3d-printing',
-  '/utilities',
-  '/templates',
-  '/notifications',
-  '/calendar',
-  '/maintenance',
-  '/reports',
-  '/appearance',
-  '/subscription-tracker',
-  '/subscriptions',
-  '/expenses',
-};
-
-bool _hasOwnHeader(String path) =>
-    _selfHeaderedRoots.any((r) => path == r || path.startsWith('$r/'));
+bool isFullscreen(String path) {
+  for (final spec in routeManifest) {
+    if (path == spec.path || path.startsWith('${spec.path}/')) {
+      return spec.fullscreen;
+    }
+  }
+  return false;
+}
 
 class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
     with WidgetsBindingObserver {
@@ -96,7 +78,7 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
     final isOnPrimaryDestination = primaryDestinations.any(
       (d) => d.route == currentRoute,
     );
-    final hasOwnHeader = _hasOwnHeader(currentRoute);
+    final hasOwnHeader = isFullscreen(currentRoute);
 
     return _wrapWithShortcuts(
       context,
