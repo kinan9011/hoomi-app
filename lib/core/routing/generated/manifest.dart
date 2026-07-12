@@ -125,6 +125,30 @@ class Routes {
   static String meterDevices_({required String id}) => '/utilities/meters/$id/devices';
   static const meterStats = RouteRef('/utilities/meters/:id/stats', <String>['id']);
   static String meterStats_({required String id}) => '/utilities/meters/$id/stats';
+  static const subscriptionTrackerRoot = RouteRef('/subscription-tracker', []);
+  static String subscriptionTrackerRoot_() => '/subscription-tracker';
+  static const subscriptionTrackerAll = RouteRef('/subscription-tracker/all', []);
+  static String subscriptionTrackerAll_() => '/subscription-tracker/all';
+  static const subscriptionTrackerCreate = RouteRef('/subscription-tracker/create', []);
+  static String subscriptionTrackerCreate_() => '/subscription-tracker/create';
+  static const subscriptionTrackerExpenses = RouteRef('/subscription-tracker/expenses', []);
+  static String subscriptionTrackerExpenses_() => '/subscription-tracker/expenses';
+  static const subscriptionTrackerCalendar = RouteRef('/subscription-tracker/calendar', []);
+  static String subscriptionTrackerCalendar_() => '/subscription-tracker/calendar';
+  static const subscriptionTrackerBudgets = RouteRef('/subscription-tracker/budgets', []);
+  static String subscriptionTrackerBudgets_() => '/subscription-tracker/budgets';
+  static const subscriptionTrackerImport = RouteRef('/subscription-tracker/import', []);
+  static String subscriptionTrackerImport_() => '/subscription-tracker/import';
+  static const subscriptionTrackerDetail = RouteRef('/subscription-tracker/:id', <String>['id']);
+  static String subscriptionTrackerDetail_({required String id}) => '/subscription-tracker/$id';
+  static const subscriptionTrackerEdit = RouteRef('/subscription-tracker/:id/edit', <String>['id']);
+  static String subscriptionTrackerEdit_({required String id}) => '/subscription-tracker/$id/edit';
+  static const subscriptionsLegacy = RouteRef('/subscriptions', []);
+  static String subscriptionsLegacy_() => '/subscriptions';
+  static const subscriptionsAllLegacy = RouteRef('/subscriptions/all', []);
+  static String subscriptionsAllLegacy_() => '/subscriptions/all';
+  static const subscriptionsExpensesLegacy = RouteRef('/subscriptions/expenses', []);
+  static String subscriptionsExpensesLegacy_() => '/subscriptions/expenses';
 }
 typedef ScreenFactory = Widget Function(BuildContext, GoRouterState);
 class RouteSpec {
@@ -197,4 +221,19 @@ final routeManifest = <RouteSpec>[
   RouteSpec(id: 'meterReadings', path: '/utilities/meters/:id/readings', module: 'utilities', screenFactory: (c, s) => screenFactories['meterReadings']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'meterDetail', params: <String>['id'], redirectTo: null),
   RouteSpec(id: 'meterDevices', path: '/utilities/meters/:id/devices', module: 'utilities', screenFactory: (c, s) => screenFactories['meterDevices']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'meterDetail', params: <String>['id'], redirectTo: null),
   RouteSpec(id: 'meterStats', path: '/utilities/meters/:id/stats', module: 'utilities', screenFactory: (c, s) => screenFactories['meterStats']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'meterDetail', params: <String>['id'], redirectTo: null),
+  RouteSpec(id: 'subscriptionTrackerRoot', path: '/subscription-tracker', module: 'subscriptionTracker', screenFactory: (c, s) => screenFactories['subscriptionTrackerRoot']!(c, s), fullscreen: false, showInDrawer: true, primary: true, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'subscriptionTrackerAll', path: '/subscription-tracker/all', module: 'subscriptionTracker', screenFactory: (c, s) => screenFactories['subscriptionTrackerAll']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'subscriptionTrackerRoot', params: [], redirectTo: null),
+  RouteSpec(id: 'subscriptionTrackerCreate', path: '/subscription-tracker/create', module: 'subscriptionTracker', screenFactory: (c, s) => screenFactories['subscriptionTrackerCreate']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'subscriptionTrackerRoot', params: [], redirectTo: null),
+  RouteSpec(id: 'subscriptionTrackerExpenses', path: '/subscription-tracker/expenses', module: 'subscriptionTracker', screenFactory: (c, s) => screenFactories['subscriptionTrackerExpenses']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'subscriptionTrackerRoot', params: [], redirectTo: null),
+  RouteSpec(id: 'subscriptionTrackerCalendar', path: '/subscription-tracker/calendar', module: 'subscriptionTracker', screenFactory: (c, s) => screenFactories['subscriptionTrackerCalendar']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'subscriptionTrackerRoot', params: [], redirectTo: null),
+  RouteSpec(id: 'subscriptionTrackerBudgets', path: '/subscription-tracker/budgets', module: 'subscriptionTracker', screenFactory: (c, s) => screenFactories['subscriptionTrackerBudgets']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'subscriptionTrackerRoot', params: [], redirectTo: null),
+  RouteSpec(id: 'subscriptionTrackerImport', path: '/subscription-tracker/import', module: 'subscriptionTracker', screenFactory: (c, s) => screenFactories['subscriptionTrackerImport']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'subscriptionTrackerRoot', params: [], redirectTo: null),
+  RouteSpec(id: 'subscriptionTrackerDetail', path: '/subscription-tracker/:id', module: 'subscriptionTracker', screenFactory: (c, s) => screenFactories['subscriptionTrackerDetail']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'subscriptionTrackerRoot', params: <String>['id'], redirectTo: null),
+  RouteSpec(id: 'subscriptionTrackerEdit', path: '/subscription-tracker/:id/edit', module: 'subscriptionTracker', screenFactory: (c, s) => screenFactories['subscriptionTrackerEdit']!(c, s), fullscreen: false, showInDrawer: false, primary: false, parent: 'subscriptionTrackerDetail', params: <String>['id'], redirectTo: null),
+  RouteSpec(id: 'subscriptionsLegacy', path: '/subscriptions', module: 'subscriptionTracker', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route subscriptionsLegacy'); }, fullscreen: false, showInDrawer: false, primary: false, parent: 'subscriptionTrackerRoot', params: [], redirectTo: '/subscription-tracker'),
+  RouteSpec(id: 'subscriptionsAllLegacy', path: '/subscriptions/all', module: 'subscriptionTracker', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route subscriptionsAllLegacy'); }, fullscreen: false, showInDrawer: false, primary: false, parent: 'subscriptionTrackerRoot', params: [], redirectTo: '/subscription-tracker/all'),
+  RouteSpec(id: 'subscriptionsExpensesLegacy', path: '/subscriptions/expenses', module: 'subscriptionTracker', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route subscriptionsExpensesLegacy'); }, fullscreen: false, showInDrawer: false, primary: false, parent: 'subscriptionTrackerRoot', params: [], redirectTo: '/subscription-tracker/expenses'),
 ];

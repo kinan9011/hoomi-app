@@ -46,6 +46,14 @@ import '../../features/utilities/ui/utilities_meter_detail_screen.dart';
 import '../../features/utilities/ui/utilities_meter_form_screen.dart';
 import '../../features/utilities/ui/utilities_reading_history_screen.dart';
 import '../../features/utilities/ui/utilities_stats_screen.dart';
+import '../../features/subscription_tracker/ui/subscription_tracker_budgets_screen.dart';
+import '../../features/subscription_tracker/ui/subscription_tracker_calendar_screen.dart';
+import '../../features/subscription_tracker/ui/subscription_tracker_create_screen.dart';
+import '../../features/subscription_tracker/ui/subscription_tracker_dashboard_screen.dart';
+import '../../features/subscription_tracker/ui/subscription_tracker_detail_screen.dart';
+import '../../features/subscription_tracker/ui/subscription_tracker_expenses_screen.dart';
+import '../../features/subscription_tracker/ui/subscription_tracker_import_screen.dart';
+import '../../features/subscription_tracker/ui/subscription_tracker_list_screen.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/feature_placeholder_view.dart';
 import 'navigation_destinations.dart';
@@ -174,4 +182,23 @@ final Map<String, ScreenFactory> screenFactories = {
       UtilitiesDeviceListScreen(meterId: s.pathParameters['id']!),
   'meterStats': (c, s) =>
       UtilitiesStatsScreen(meterId: s.pathParameters['id']!),
+  'subscriptionTrackerRoot': (c, s) =>
+      const SubscriptionTrackerDashboardScreen(),
+  'subscriptionTrackerAll': (c, s) => const SubscriptionTrackerListScreen(),
+  'subscriptionTrackerCreate': (c, s) =>
+      const SubscriptionTrackerCreateScreen(),
+  'subscriptionTrackerExpenses': (c, s) =>
+      const SubscriptionTrackerExpensesScreen(),
+  'subscriptionTrackerCalendar': (c, s) =>
+      const SubscriptionTrackerCalendarScreen(),
+  'subscriptionTrackerBudgets': (c, s) =>
+      const SubscriptionTrackerBudgetsScreen(),
+  'subscriptionTrackerImport': (c, s) =>
+      const SubscriptionTrackerImportScreen(),
+  'subscriptionTrackerDetail': (c, s) => SubscriptionTrackerDetailScreen(
+        subscriptionId: s.pathParameters['id']!,
+      ),
+  'subscriptionTrackerEdit': (c, s) => SubscriptionTrackerCreateScreen(
+        subscriptionId: s.pathParameters['id']!,
+      ),
 };

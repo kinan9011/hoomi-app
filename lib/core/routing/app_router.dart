@@ -75,13 +75,6 @@ import '../../features/settings/ui/tools_screen.dart';
 import '../../features/payments/data/subscription_status_notifier.dart';
 import '../../features/payments/models/subscription_models.dart';
 import '../../features/settings/ui/trash_screen.dart';
-import '../../features/subscription_tracker/ui/subscription_tracker_create_screen.dart';
-import '../../features/subscription_tracker/ui/subscription_tracker_dashboard_screen.dart';
-import '../../features/subscription_tracker/ui/subscription_tracker_expenses_screen.dart';
-import '../../features/subscription_tracker/ui/subscription_tracker_calendar_screen.dart';
-import '../../features/subscription_tracker/ui/subscription_tracker_budgets_screen.dart';
-import '../../features/subscription_tracker/ui/subscription_tracker_import_screen.dart';
-import '../../features/subscription_tracker/ui/subscription_tracker_detail_screen.dart';
 import '../../features/expenses/ui/expenses_category_form_screen.dart';
 import '../../features/expenses/ui/expenses_category_list_screen.dart';
 import '../../features/expenses/ui/expenses_account_list_screen.dart';
@@ -107,7 +100,6 @@ import '../../features/expenses/ui/expenses_explorer_results_screen.dart';
 import '../../features/expenses/ui/expenses_format_preferences_screen.dart';
 import '../../features/expenses/ui/expenses_mcp_info_screen.dart';
 import '../../features/expenses/ui/expenses_transactions_map_view.dart';
-import '../../features/subscription_tracker/ui/subscription_tracker_list_screen.dart';
 import '../../features/tags/ui/tag_detail_screen.dart';
 import '../../features/tags/ui/tags_list_screen.dart';
 import '../../l10n/app_localizations.dart';
@@ -116,10 +108,6 @@ import 'adaptive_shell.dart';
 import 'generated/manifest.dart';
 import 'navigation_destinations.dart';
 import 'screen_factories.dart';
-
-/// UUID v4 pattern used to validate deep-link subscription ID path parameters (SEC-20).
-const _uuidPattern =
-    r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$';
 
 final appRouterInitialLocationProvider = Provider<String?>((ref) => null);
 
@@ -718,8 +706,12 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   ),
                 ],
               ),
+              // Subscription tracker subtree — wired from `manifest.yaml` via the
+              // `screenFactories` registry (Task 8).
               GoRoute(
-                path: AppRoutes.subscriptionTracker,
+                path: routeManifest
+                    .firstWhere((r) => r.id == 'subscriptionTrackerRoot')
+                    .path,
                 redirect: (context, state) {
                   final tier = ref
                       .read(subscriptionStatusNotifierProvider)
@@ -731,67 +723,48 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   }
                   return null;
                 },
-                builder: (context, state) =>
-                    const SubscriptionTrackerDashboardScreen(),
+                builder: (c, s) =>
+                    screenFactories['subscriptionTrackerRoot']!(c, s),
                 routes: [
                   GoRoute(
                     path: 'all',
-                    builder: (c, s) => const SubscriptionTrackerListScreen(),
+                    builder: (c, s) =>
+                        screenFactories['subscriptionTrackerAll']!(c, s),
                   ),
                   GoRoute(
                     path: 'create',
-                    builder: (c, s) => const SubscriptionTrackerCreateScreen(),
+                    builder: (c, s) =>
+                        screenFactories['subscriptionTrackerCreate']!(c, s),
                   ),
                   GoRoute(
                     path: 'expenses',
                     builder: (c, s) =>
-                        const SubscriptionTrackerExpensesScreen(),
+                        screenFactories['subscriptionTrackerExpenses']!(c, s),
                   ),
                   GoRoute(
                     path: 'calendar',
                     builder: (c, s) =>
-                        const SubscriptionTrackerCalendarScreen(),
+                        screenFactories['subscriptionTrackerCalendar']!(c, s),
                   ),
                   GoRoute(
                     path: 'budgets',
                     builder: (c, s) =>
-                        const SubscriptionTrackerBudgetsScreen(),
+                        screenFactories['subscriptionTrackerBudgets']!(c, s),
                   ),
                   GoRoute(
                     path: 'import',
                     builder: (c, s) =>
-                        const SubscriptionTrackerImportScreen(),
+                        screenFactories['subscriptionTrackerImport']!(c, s),
                   ),
                   GoRoute(
                     path: ':id',
-                    builder: (c, s) {
-                      final rawId = s.pathParameters['id'] ?? '';
-                      final isValid = RegExp(
-                        _uuidPattern,
-                        caseSensitive: false,
-                      ).hasMatch(rawId);
-                      return SubscriptionTrackerDetailScreen(
-                        subscriptionId: isValid ? rawId : '',
-                      );
-                    },
+                    builder: (c, s) =>
+                        screenFactories['subscriptionTrackerDetail']!(c, s),
                     routes: [
                       GoRoute(
                         path: 'edit',
-                        builder: (c, s) {
-                          final rawId = s.pathParameters['id'] ?? '';
-                          final isValid = RegExp(
-                            _uuidPattern,
-                            caseSensitive: false,
-                          ).hasMatch(rawId);
-                          if (!isValid) {
-                            return SubscriptionTrackerDetailScreen(
-                              subscriptionId: '',
-                            );
-                          }
-                          return SubscriptionTrackerCreateScreen(
-                            subscriptionId: rawId,
-                          );
-                        },
+                        builder: (c, s) =>
+                            screenFactories['subscriptionTrackerEdit']!(c, s),
                       ),
                     ],
                   ),

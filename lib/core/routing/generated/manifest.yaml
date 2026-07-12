@@ -373,3 +373,75 @@ routes:
     screen: UtilitiesStatsScreen
     params: { id: uuid }
     show_in_drawer: false
+  - id: subscriptionTrackerRoot
+    path: /subscription-tracker
+    module: subscriptionTracker
+    screen: SubscriptionTrackerDashboardScreen
+    primary: true
+    show_in_drawer: true
+    premium: true
+  - id: subscriptionTrackerAll
+    path: /subscription-tracker/all
+    module: subscriptionTracker
+    parent: subscriptionTrackerRoot
+    screen: SubscriptionTrackerListScreen
+    show_in_drawer: false
+  - id: subscriptionTrackerCreate
+    path: /subscription-tracker/create
+    module: subscriptionTracker
+    parent: subscriptionTrackerRoot
+    screen: SubscriptionTrackerCreateScreen
+    show_in_drawer: false
+  - id: subscriptionTrackerExpenses
+    path: /subscription-tracker/expenses
+    module: subscriptionTracker
+    parent: subscriptionTrackerRoot
+    screen: SubscriptionTrackerExpensesScreen
+    show_in_drawer: false
+  - id: subscriptionTrackerCalendar
+    path: /subscription-tracker/calendar
+    module: subscriptionTracker
+    parent: subscriptionTrackerRoot
+    screen: SubscriptionTrackerCalendarScreen
+    show_in_drawer: false
+  - id: subscriptionTrackerBudgets
+    path: /subscription-tracker/budgets
+    module: subscriptionTracker
+    parent: subscriptionTrackerRoot
+    screen: SubscriptionTrackerBudgetsScreen
+    show_in_drawer: false
+  - id: subscriptionTrackerImport
+    path: /subscription-tracker/import
+    module: subscriptionTracker
+    parent: subscriptionTrackerRoot
+    screen: SubscriptionTrackerImportScreen
+    show_in_drawer: false
+  - id: subscriptionTrackerDetail
+    path: /subscription-tracker/:id
+    module: subscriptionTracker
+    parent: subscriptionTrackerRoot
+    screen: SubscriptionTrackerDetailScreen
+    params: { id: uuid }
+    show_in_drawer: false
+  - id: subscriptionTrackerEdit
+    path: /subscription-tracker/:id/edit
+    module: subscriptionTracker
+    parent: subscriptionTrackerDetail
+    screen: SubscriptionTrackerCreateScreen
+    params: { id: uuid }
+    show_in_drawer: false
+  - id: subscriptionsLegacy
+    path: /subscriptions
+    module: subscriptionTracker
+    parent: subscriptionTrackerRoot
+    redirect_to: "/subscription-tracker"
+  - id: subscriptionsAllLegacy
+    path: /subscriptions/all
+    module: subscriptionTracker
+    parent: subscriptionTrackerRoot
+    redirect_to: "/subscription-tracker/all"
+  - id: subscriptionsExpensesLegacy
+    path: /subscriptions/expenses
+    module: subscriptionTracker
+    parent: subscriptionTrackerRoot
+    redirect_to: "/subscription-tracker/expenses"
