@@ -20,6 +20,10 @@ import 'package:hoomi_app/features/items/data/items_repository.dart';
 import 'package:hoomi_app/features/items/models/item_models.dart';
 import 'package:hoomi_app/features/payments/data/payment_repository.dart';
 import 'package:hoomi_app/features/payments/models/subscription_models.dart';
+import 'package:hoomi_app/features/preferences/data/preferences_controller.dart';
+import 'package:hoomi_app/features/preferences/data/preferences_repository.dart';
+import 'package:hoomi_app/features/preferences/data/preferences_api.dart';
+import 'package:hoomi_app/features/preferences/models/user_preferences.dart';
 import 'package:hoomi_app/features/settings/data/settings_repository.dart';
 import 'package:hoomi_app/features/settings/models/settings_models.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
@@ -243,6 +247,11 @@ void main() {
           appRouterInitialLocationProvider.overrideWith(
             (ref) => initialLocation,
           ),
+          // ponytail: shell tests need every module visible so drawer/sidebar
+          // assertions still cover all showInDrawer entries.
+          preferencesControllerProvider.overrideWith(
+            (ref) => _ShellAllModulesPrefs(),
+          ),
         ],
         child: const HoomiApp(),
       ),
@@ -391,4 +400,38 @@ void main() {
     expect(find.byTooltip('Open Module Drawer'), findsNothing);
     expect(find.text('Scan'), findsOneWidget);
   });
+}
+
+/// Preferences stub that flags every HoomiModule as opted-in, so the
+/// drawer/sidebar renders the full set of showInDrawer entries.
+class _ShellAllModulesPrefs extends PreferencesController {
+  _ShellAllModulesPrefs()
+    : super(_ShellAllModulesRepo()) {
+    state = const UserPreferences(
+      locale: 'en',
+      currency: 'USD',
+      enabledModules: <String>[
+        'printing',
+        'utilities',
+        'expenses',
+        'subscriptionTracker',
+        'maintenance',
+        'reports',
+        'calendar',
+        'templates',
+        'food',
+        'supplies',
+        'shopping',
+        'recipes',
+      ],
+    );
+  }
+}
+
+class _ShellAllModulesRepo extends PreferencesRepository {
+  _ShellAllModulesRepo() : super(_ShellAllModulesApi());
+}
+
+class _ShellAllModulesApi extends PreferencesApi {
+  _ShellAllModulesApi() : super(Dio());
 }
