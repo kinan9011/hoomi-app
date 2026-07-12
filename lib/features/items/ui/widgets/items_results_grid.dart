@@ -33,13 +33,16 @@ class ItemsResultsGrid extends ConsumerWidget {
       builder: (context, constraints) {
         final breakpoint = constraints.breakpoint;
         if (breakpoint == LayoutBreakpoint.compact) {
-          return Column(
-            children: [
-              for (var i = 0; i < items.length; i++) ...[
-                if (i > 0) const SizedBox(height: HoomiSpacing.md),
-                _buildCard(context, ref, items[i]),
-              ],
-            ],
+          // Lazy list — only builds visible cards. For 1000+ items this
+          // keeps first-frame bounded; the eager Column+for pattern was
+          // a perf trap identified in Phase 125 audit.
+          return ListView.separated(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: items.length,
+            separatorBuilder: (_, __) =>
+                const SizedBox(height: HoomiSpacing.md),
+            itemBuilder: (_, i) => _buildCard(context, ref, items[i]),
           );
         }
 
