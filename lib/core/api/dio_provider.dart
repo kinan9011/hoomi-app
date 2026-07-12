@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../env.dart';
 import '../logging/logs.dart';
 import 'app_exception.dart';
+import 'auth_api_paths.dart';
 import 'auth_token_store.dart';
 import 'interceptors/auth_interceptor.dart';
 import 'interceptors/error_interceptor.dart';
@@ -66,7 +67,7 @@ final Provider<Dio> dioProvider = Provider<Dio>((ref) {
             ),
           );
           final response = await refreshDio.post<Map<String, dynamic>>(
-            '/api/v1/users/self/api-token/refresh',
+            AuthApiPaths.refresh,
             options: Options(
               headers: {'Authorization': currentToken},
             ),
