@@ -312,36 +312,6 @@ const moduleDestinations = <HoomiNavigationDestination>[
     requiresPremium: true,
   ),
   HoomiNavigationDestination(
-    id: 'chores',
-    route: '/chores',
-    icon: Icons.checklist_outlined,
-    section: HoomiDestinationSection.allModules,
-    labelBuilder: _choresModuleLabel,
-    placeholderTitleBuilder: _modulePlaceholderTitle,
-    placeholderBodyBuilder: _modulePlaceholderBody,
-    requiresPremium: true,
-  ),
-  HoomiNavigationDestination(
-    id: 'equipment',
-    route: '/equipment',
-    icon: Icons.handyman_outlined,
-    section: HoomiDestinationSection.allModules,
-    labelBuilder: _equipmentModuleLabel,
-    placeholderTitleBuilder: _modulePlaceholderTitle,
-    placeholderBodyBuilder: _modulePlaceholderBody,
-    requiresPremium: true,
-  ),
-  HoomiNavigationDestination(
-    id: 'backups',
-    route: '/backups',
-    icon: Icons.backup_outlined,
-    section: HoomiDestinationSection.allModules,
-    labelBuilder: _backupsModuleLabel,
-    placeholderTitleBuilder: _modulePlaceholderTitle,
-    placeholderBodyBuilder: _modulePlaceholderBody,
-    requiresPremium: true,
-  ),
-  HoomiNavigationDestination(
     id: 'notifications',
     route: '/notifications',
     icon: Icons.notifications_outlined,
@@ -349,16 +319,6 @@ const moduleDestinations = <HoomiNavigationDestination>[
     labelBuilder: _notificationsModuleLabel,
     placeholderTitleBuilder: _modulePlaceholderTitle,
     placeholderBodyBuilder: _modulePlaceholderBody,
-  ),
-  HoomiNavigationDestination(
-    id: 'collections',
-    route: '/collections',
-    icon: Icons.collections_bookmark_outlined,
-    section: HoomiDestinationSection.allModules,
-    labelBuilder: _collectionsModuleLabel,
-    placeholderTitleBuilder: _modulePlaceholderTitle,
-    placeholderBodyBuilder: _modulePlaceholderBody,
-    requiresPremium: true,
   ),
 ];
 
@@ -427,12 +387,8 @@ String _threeDPrintingModuleLabel(AppLocalizations l10n) =>
     l10n.threeDPrintingModule;
 String _subscriptionsModuleLabel(AppLocalizations l10n) =>
     l10n.subscriptionsModule;
-String _choresModuleLabel(AppLocalizations l10n) => l10n.choresModule;
-String _equipmentModuleLabel(AppLocalizations l10n) => l10n.equipmentModule;
-String _backupsModuleLabel(AppLocalizations l10n) => l10n.backupsModule;
 String _notificationsModuleLabel(AppLocalizations l10n) =>
     l10n.notificationsModule;
-String _collectionsModuleLabel(AppLocalizations l10n) => l10n.collectionsModule;
 String _utilitiesModuleLabel(AppLocalizations l10n) => l10n.utilities;
 String _maintenanceModuleLabel(AppLocalizations l10n) => l10n.maintenanceModule;
 String _templatesModuleLabel(AppLocalizations l10n) => l10n.templatesModule;

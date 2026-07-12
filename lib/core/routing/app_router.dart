@@ -1076,21 +1076,6 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                     AppRoutes.subscriptionTrackerExpenses,
               ),
               GoRoute(
-                path: AppRoutes.chores,
-                builder: (context, state) =>
-                    _buildPlaceholderScreen(context, AppRoutes.chores),
-              ),
-              GoRoute(
-                path: AppRoutes.equipment,
-                builder: (context, state) =>
-                    _buildPlaceholderScreen(context, AppRoutes.equipment),
-              ),
-              GoRoute(
-                path: AppRoutes.backups,
-                builder: (context, state) =>
-                    _buildPlaceholderScreen(context, AppRoutes.backups),
-              ),
-              GoRoute(
                 path: AppRoutes.notifications,
                 builder: (context, state) => const NotificationsScreen(),
                 routes: [
@@ -1100,11 +1085,6 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                         const NotificationPreferencesScreen(),
                   ),
                 ],
-              ),
-              GoRoute(
-                path: AppRoutes.collections,
-                builder: (context, state) =>
-                    _buildPlaceholderScreen(context, AppRoutes.collections),
               ),
               GoRoute(
                 path: AppRoutes.maintenance,
