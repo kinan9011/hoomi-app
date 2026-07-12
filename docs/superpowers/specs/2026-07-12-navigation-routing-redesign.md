@@ -286,6 +286,6 @@ Existing `integration_test/*.dart` and `test/app_smoke_test.dart` must still pas
 - **Why per-module `StatefulShellBranch`:** deep links must restore the correct bottom-nav tab. Today every non-primary route sits in the dashboard branch, which is why back navigation misbehaves on pantry/recipes/3d-printing/utilities.
 - **Why delete `AppRoutes`:** two parallel route-constant classes would drift. Codemod is one-shot, takes 15 min, removes a class that's already inflated.
 
-## Open question to confirm before plan
+## Deferred placeholder routes
 
-- **`/chores`, `/equipment`, `/backups`, `/collections`** — today these are `FeaturePlaceholderView` placeholders. Keep as placeholders (premium-marked, show `comingSoon` body) or delete from manifest entirely?
+The four `/chores`, `/equipment`, `/backups`, `/collections` routes are deleted from `routes.yaml` entirely. The corresponding `FeaturePlaceholderView` builders and their `AppRoutes.*` constants are removed in Phase 8 cleanup. Drawer entries for these four modules (currently in `navigation_destinations.dart`) are dropped — they come back later as real routes, not placeholders. No dashboard still-creates these via state restoration because the manifest boot assertion throws on missing factories.
