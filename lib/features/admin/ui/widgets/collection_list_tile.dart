@@ -71,8 +71,6 @@ class _CollectionListTileState extends ConsumerState<CollectionListTile> {
     final colorScheme = theme.colorScheme;
     final state = ref.watch(collectionsControllerProvider);
     final isDeleting = state.deletingId == widget.collection.id;
-    final hoomiColors = theme.extension<HoomiColors>();
-
     return Card(
       margin: EdgeInsets.zero,
       child: ExpansionTile(
