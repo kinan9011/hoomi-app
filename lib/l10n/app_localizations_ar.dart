@@ -9762,4 +9762,71 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get safeAsyncBoundaryErrorSubtitle => 'اسحب للأسفل لإعادة المحاولة.';
+
+  @override
+  String get onboardingWelcomeTitle => 'مرحبًا بك في Hoomi';
+
+  @override
+  String get onboardingWelcomeBody => 'منزلك، منظَّم بطريقتك.';
+
+  @override
+  String get onboardingWelcomeCta => 'ابدأ';
+
+  @override
+  String get onboardingStepLanguageTitle => 'اختر لغتك';
+
+  @override
+  String get onboardingStepLanguageSubtitle => 'سنُترجم التطبيق بالكامل.';
+
+  @override
+  String get onboardingStepCurrencyTitle => 'اختر عملتك';
+
+  @override
+  String get onboardingStepCurrencySubtitle => 'تُستخدم للأسعار والتقارير.';
+
+  @override
+  String get onboardingStepModulesTitle => 'اختر ما ستتابعه';
+
+  @override
+  String get onboardingStepModulesSubtitle =>
+      'أطفئ ما لا تحتاجه — يمكنك التغيير لاحقًا.';
+
+  @override
+  String get onboardingStepModulesCoreLocked => 'مفعّل دائمًا';
+
+  @override
+  String get onboardingStepModulesSelectAll => 'اختر الكل (الاختياري)';
+
+  @override
+  String get onboardingStepModulesClear => 'إلغاء الاختياري';
+
+  @override
+  String onboardingStepModulesCount(int n, int total) {
+    return '$n من $total مختار';
+  }
+
+  @override
+  String get onboardingStepDashboardTitle => 'لوحتك';
+
+  @override
+  String get onboardingStepDashboardBody =>
+      'سنختار الأدوات بناءً على ما اخترت.';
+
+  @override
+  String get onboardingStepDashboardCta => 'استخدام الافتراضي';
+
+  @override
+  String get onboardingStepDashboardSkip => 'تخطّي';
+
+  @override
+  String get onboardingCommonNext => 'التالي';
+
+  @override
+  String get onboardingCommonBack => 'السابق';
+
+  @override
+  String get onboardingCommonFinish => 'إنهاء';
+
+  @override
+  String get toastModuleDisabled => 'تم تعطيل الوحدة في الإعدادات → الوحدات';
 }

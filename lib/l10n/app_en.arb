@@ -6825,5 +6825,32 @@
   },
   "@safeAsyncBoundaryErrorSubtitle": {
     "description": "Subtitle shown when async data fetch fails; instructs the user to retry."
-  }
+  },
+  "onboardingWelcomeTitle": "Welcome to Hoomi",
+  "onboardingWelcomeBody": "Your home, organized your way.",
+  "onboardingWelcomeCta": "Get started",
+  "onboardingStepLanguageTitle": "Choose your language",
+  "onboardingStepLanguageSubtitle": "We'll translate the whole app.",
+  "onboardingStepCurrencyTitle": "Choose your currency",
+  "onboardingStepCurrencySubtitle": "Used for prices and reports.",
+  "onboardingStepModulesTitle": "Pick what you'll track",
+  "onboardingStepModulesSubtitle": "Turn off anything you don't need — change anytime.",
+  "onboardingStepModulesCoreLocked": "Always on",
+  "onboardingStepModulesSelectAll": "Select optional",
+  "onboardingStepModulesClear": "Clear optional",
+  "@onboardingStepModulesCount": {
+    "placeholders": {
+      "n": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "onboardingStepModulesCount": "{n} of {total} picked",
+  "onboardingStepDashboardTitle": "Your dashboard",
+  "onboardingStepDashboardBody": "We'll pick widgets based on what you chose.",
+  "onboardingStepDashboardCta": "Use defaults",
+  "onboardingStepDashboardSkip": "Skip",
+  "onboardingCommonNext": "Next",
+  "onboardingCommonBack": "Back",
+  "onboardingCommonFinish": "Finish",
+  "toastModuleDisabled": "Module disabled in Settings → Modules"
 }

@@ -18193,6 +18193,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pull down to retry.'**
   String get safeAsyncBoundaryErrorSubtitle;
+
+  /// No description provided for @onboardingWelcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Hoomi'**
+  String get onboardingWelcomeTitle;
+
+  /// No description provided for @onboardingWelcomeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your home, organized your way.'**
+  String get onboardingWelcomeBody;
+
+  /// No description provided for @onboardingWelcomeCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get onboardingWelcomeCta;
+
+  /// No description provided for @onboardingStepLanguageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your language'**
+  String get onboardingStepLanguageTitle;
+
+  /// No description provided for @onboardingStepLanguageSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll translate the whole app.'**
+  String get onboardingStepLanguageSubtitle;
+
+  /// No description provided for @onboardingStepCurrencyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your currency'**
+  String get onboardingStepCurrencyTitle;
+
+  /// No description provided for @onboardingStepCurrencySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Used for prices and reports.'**
+  String get onboardingStepCurrencySubtitle;
+
+  /// No description provided for @onboardingStepModulesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick what you\'ll track'**
+  String get onboardingStepModulesTitle;
+
+  /// No description provided for @onboardingStepModulesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off anything you don\'t need — change anytime.'**
+  String get onboardingStepModulesSubtitle;
+
+  /// No description provided for @onboardingStepModulesCoreLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Always on'**
+  String get onboardingStepModulesCoreLocked;
+
+  /// No description provided for @onboardingStepModulesSelectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select optional'**
+  String get onboardingStepModulesSelectAll;
+
+  /// No description provided for @onboardingStepModulesClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear optional'**
+  String get onboardingStepModulesClear;
+
+  /// No description provided for @onboardingStepModulesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {total} picked'**
+  String onboardingStepModulesCount(int n, int total);
+
+  /// No description provided for @onboardingStepDashboardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your dashboard'**
+  String get onboardingStepDashboardTitle;
+
+  /// No description provided for @onboardingStepDashboardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll pick widgets based on what you chose.'**
+  String get onboardingStepDashboardBody;
+
+  /// No description provided for @onboardingStepDashboardCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Use defaults'**
+  String get onboardingStepDashboardCta;
+
+  /// No description provided for @onboardingStepDashboardSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingStepDashboardSkip;
+
+  /// No description provided for @onboardingCommonNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get onboardingCommonNext;
+
+  /// No description provided for @onboardingCommonBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get onboardingCommonBack;
+
+  /// No description provided for @onboardingCommonFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get onboardingCommonFinish;
+
+  /// No description provided for @toastModuleDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Module disabled in Settings → Modules'**
+  String get toastModuleDisabled;
 }
 
 class _AppLocalizationsDelegate

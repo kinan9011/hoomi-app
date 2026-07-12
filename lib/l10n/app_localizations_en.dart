@@ -9792,4 +9792,72 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get safeAsyncBoundaryErrorSubtitle => 'Pull down to retry.';
+
+  @override
+  String get onboardingWelcomeTitle => 'Welcome to Hoomi';
+
+  @override
+  String get onboardingWelcomeBody => 'Your home, organized your way.';
+
+  @override
+  String get onboardingWelcomeCta => 'Get started';
+
+  @override
+  String get onboardingStepLanguageTitle => 'Choose your language';
+
+  @override
+  String get onboardingStepLanguageSubtitle =>
+      'We\'ll translate the whole app.';
+
+  @override
+  String get onboardingStepCurrencyTitle => 'Choose your currency';
+
+  @override
+  String get onboardingStepCurrencySubtitle => 'Used for prices and reports.';
+
+  @override
+  String get onboardingStepModulesTitle => 'Pick what you\'ll track';
+
+  @override
+  String get onboardingStepModulesSubtitle =>
+      'Turn off anything you don\'t need — change anytime.';
+
+  @override
+  String get onboardingStepModulesCoreLocked => 'Always on';
+
+  @override
+  String get onboardingStepModulesSelectAll => 'Select optional';
+
+  @override
+  String get onboardingStepModulesClear => 'Clear optional';
+
+  @override
+  String onboardingStepModulesCount(int n, int total) {
+    return '$n of $total picked';
+  }
+
+  @override
+  String get onboardingStepDashboardTitle => 'Your dashboard';
+
+  @override
+  String get onboardingStepDashboardBody =>
+      'We\'ll pick widgets based on what you chose.';
+
+  @override
+  String get onboardingStepDashboardCta => 'Use defaults';
+
+  @override
+  String get onboardingStepDashboardSkip => 'Skip';
+
+  @override
+  String get onboardingCommonNext => 'Next';
+
+  @override
+  String get onboardingCommonBack => 'Back';
+
+  @override
+  String get onboardingCommonFinish => 'Finish';
+
+  @override
+  String get toastModuleDisabled => 'Module disabled in Settings → Modules';
 }

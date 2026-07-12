@@ -9795,4 +9795,73 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get safeAsyncBoundaryErrorSubtitle => 'Pull down to retry.';
+
+  @override
+  String get onboardingWelcomeTitle => 'Willkommen bei Hoomi';
+
+  @override
+  String get onboardingWelcomeBody =>
+      'Dein Zuhause, auf deine Weise organisiert.';
+
+  @override
+  String get onboardingWelcomeCta => 'Loslegen';
+
+  @override
+  String get onboardingStepLanguageTitle => 'Wähle deine Sprache';
+
+  @override
+  String get onboardingStepLanguageSubtitle => 'Wir übersetzen die ganze App.';
+
+  @override
+  String get onboardingStepCurrencyTitle => 'Wähle deine Währung';
+
+  @override
+  String get onboardingStepCurrencySubtitle => 'Für Preise und Berichte.';
+
+  @override
+  String get onboardingStepModulesTitle => 'Wähle, was du trackst';
+
+  @override
+  String get onboardingStepModulesSubtitle =>
+      'Schalte ab, was du nicht brauchst — jederzeit änderbar.';
+
+  @override
+  String get onboardingStepModulesCoreLocked => 'Immer aktiv';
+
+  @override
+  String get onboardingStepModulesSelectAll => 'Alle optionalen wählen';
+
+  @override
+  String get onboardingStepModulesClear => 'Optionale leeren';
+
+  @override
+  String onboardingStepModulesCount(int n, int total) {
+    return '$n von $total ausgewählt';
+  }
+
+  @override
+  String get onboardingStepDashboardTitle => 'Dein Dashboard';
+
+  @override
+  String get onboardingStepDashboardBody =>
+      'Wir wählen Widgets basierend auf deiner Auswahl.';
+
+  @override
+  String get onboardingStepDashboardCta => 'Standard verwenden';
+
+  @override
+  String get onboardingStepDashboardSkip => 'Überspringen';
+
+  @override
+  String get onboardingCommonNext => 'Weiter';
+
+  @override
+  String get onboardingCommonBack => 'Zurück';
+
+  @override
+  String get onboardingCommonFinish => 'Fertig';
+
+  @override
+  String get toastModuleDisabled =>
+      'Modul in Einstellungen → Module deaktiviert';
 }
