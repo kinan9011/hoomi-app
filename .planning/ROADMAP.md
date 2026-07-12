@@ -1928,13 +1928,15 @@ Plans:
 
 **Goal:** Close residual gaps from any cluster, l10n sweep, full E2E smoke.
 **Depends on:** Phase 119.
-**Plans:** TBD.
+**Plans:** 1/1 plans complete
 
 Plans:
 
-- [ ] TBD (run /gsd-plan-phase 120 to break down)
+- [x] 120-00 L10n sweep + final verification + STATE/ROADMAP update (completed 2026-07-12)
+
+**Result:** L10n sweep confirmed 0 recent-phase drift (Phases 117–118 added Arabic translations for all 28 new keys; Phases 114–116 + 119 added no new user-facing strings). Residual 427 missing ar keys are long-standing drift from pre-existing phases (out of scope). `flutter analyze --no-fatal-infos` = 430 issues (127 errors + 47 warnings + 256 info) — all pre-existing, 0 NEW from Phases 113–119. Compliance tests: 175/175 pass across 14 test files (auth/group/locations/notifications/admin/analytics/expenses/api-paths + phase_119 repo tests + items_repository). Verification artifact: `.planning/phases/120-ship-gate/VERIFICATION-120.md`.
 
 ---
 
 *Roadmap created: 2026-05-08*
-*Last updated: 2026-07-12 — App-wide compliance cluster added (Phases 113..120)*
+*Last updated: 2026-07-12 — Phase 120 ship gate complete; v7.4 milestone ships*
