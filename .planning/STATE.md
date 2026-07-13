@@ -4,9 +4,9 @@ milestone: v7.6
 milestone_name: App Correctness & Real Testing
 current_phase: 6
 status: Awaiting next milestone
-last_updated: "2026-07-13T17:08:19.381Z"
+last_updated: "2026-07-13T17:45:00.000Z"
 last_activity: 2026-07-13
-last_activity_desc: Milestone v7.6 completed and archived
+last_activity_desc: Phase 144 ship gate retry — BLOCKED (unchanged from first run; 81 pre-existing test failures persist)
 progress:
   total_phases: 5
   completed_phases: 3
@@ -146,7 +146,7 @@ v7.6 App Correctness & Real Testing — 5 phases, 13 requirements:
 
 ## Next Action
 
-Execute Phase 142: `.planning/phases/hoomi_app-142-api-correctness-sweep/142-PLAN.md` (API Correctness Sweep — API-01..02).
+Open v7.7 Test Infrastructure Modernization (81 pre-existing failures) or accept ship-with-known-debt for v7.6.
 
 ## Operator Next Steps
 
