@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/api/auth_token_store.dart';
 import 'package:hoomi_app/core/routing/app_router.dart';
+import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/features/auth/auth_controller.dart';
 import 'package:hoomi_app/features/auth/models/auth_models.dart';
 import 'package:hoomi_app/features/dashboard/data/dashboard_controller.dart';
@@ -195,6 +196,7 @@ void main() {
           ),
         ],
         child: MaterialApp(
+          theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const DashboardScreen(),
