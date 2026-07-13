@@ -38,7 +38,9 @@ void main() {
   group('CollectionController', () {
     test('COL-01: load() populates groupInfo with AsyncData<GroupInfo>',
         () async {
-      when(() => mockRepo.fetchGroup()).thenAnswer((_) async => testGroup);
+      when(() => mockRepo.fetchGroup(
+              cancelToken: any(named: 'cancelToken'),
+            )).thenAnswer((_) async => testGroup);
 
       await container.read(collectionControllerProvider.notifier).load();
 
@@ -52,7 +54,9 @@ void main() {
 
     test('COL-02: save() calls updateGroup once and clears sectionError',
         () async {
-      when(() => mockRepo.fetchGroup()).thenAnswer((_) async => testGroup);
+      when(() => mockRepo.fetchGroup(
+              cancelToken: any(named: 'cancelToken'),
+            )).thenAnswer((_) async => testGroup);
       when(
         () => mockRepo.updateGroup(
           name: any(named: 'name'),

@@ -82,7 +82,8 @@ void main() {
     test(
       'STR-03: createTier(input) calls repo.createTier then load()',
       () async {
-        when(() => mockRepo.createTier(tInput)).thenAnswer((_) async => tTier);
+        when(() => mockRepo.createTier(tInput,
+              cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => tTier);
         when(() => mockRepo.fetchTiers()).thenAnswer((_) async => [tTier]);
 
         final notifier = container.read(
@@ -90,7 +91,8 @@ void main() {
         );
         await notifier.createTier(tInput);
 
-        verify(() => mockRepo.createTier(tInput)).called(1);
+        verify(() => mockRepo.createTier(tInput,
+              cancelToken: any(named: 'cancelToken'))).called(1);
       },
     );
 
@@ -107,14 +109,16 @@ void main() {
         );
         await notifier.updateTier('t1', tInput);
 
-        verify(() => mockRepo.updateTier('t1', tInput)).called(1);
+        verify(() => mockRepo.updateTier('t1', tInput,
+              cancelToken: any(named: 'cancelToken'))).called(1);
       },
     );
 
     test(
       'STR-05: deleteTier(id) calls repo.deleteTier then load()',
       () async {
-        when(() => mockRepo.deleteTier('t1')).thenAnswer((_) async {});
+        when(() => mockRepo.deleteTier('t1',
+              cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async {});
         when(() => mockRepo.fetchTiers()).thenAnswer((_) async => [tTier]);
 
         final notifier = container.read(
@@ -122,7 +126,8 @@ void main() {
         );
         await notifier.deleteTier('t1');
 
-        verify(() => mockRepo.deleteTier('t1')).called(1);
+        verify(() => mockRepo.deleteTier('t1',
+              cancelToken: any(named: 'cancelToken'))).called(1);
       },
     );
   });

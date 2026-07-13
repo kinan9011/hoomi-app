@@ -53,7 +53,8 @@ List<Override> _loadedOverrides({
       name: 'Done',
     ),
   );
-  when(() => repo.deleteEntry(any())).thenAnswer((_) async {});
+  when(() => repo.deleteEntry(any(),
+              cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async {});
 
   return [
     maintenanceControllerProvider.overrideWith(

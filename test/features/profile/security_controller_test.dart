@@ -56,7 +56,9 @@ void main() {
   // SEC-01: 2FA status loads on screen open
   test('SEC-01: load() populates status with AsyncData<TwoFactorStatus>',
       () async {
-    when(() => mockRepo.fetch2FAStatus()).thenAnswer(
+    when(() => mockRepo.fetch2FAStatus(
+              cancelToken: any(named: 'cancelToken'),
+            )).thenAnswer(
       (_) async => const TwoFactorStatus(
         totpEnabled: false,
         webauthnCount: 0,
@@ -73,7 +75,9 @@ void main() {
 
   // SEC-02: TOTP setup fetches QR and transitions to TotpStep.setup
   test('SEC-02: setupTotp() sets totpStep=setup and pendingSetup', () async {
-    when(() => mockRepo.fetch2FAStatus()).thenAnswer(
+    when(() => mockRepo.fetch2FAStatus(
+              cancelToken: any(named: 'cancelToken'),
+            )).thenAnswer(
       (_) async => const TwoFactorStatus(
         totpEnabled: false,
         webauthnCount: 0,
@@ -81,7 +85,9 @@ void main() {
       ),
     );
     when(() => mockRepo.fetchAuthLinks()).thenAnswer((_) async => []);
-    when(() => mockRepo.setupTotp()).thenAnswer(
+    when(() => mockRepo.setupTotp(
+              cancelToken: any(named: 'cancelToken'),
+            )).thenAnswer(
       (_) async => const TotpSetupResponse(
         secret: 'ABC',
         qrCodeURI: 'otpauth://totp/test',
@@ -100,7 +106,9 @@ void main() {
   // SEC-03: TOTP verify stores recovery codes and transitions to enabled
   test('SEC-03: verifyTotp() sets recoveryCodes and totpStep=enabled',
       () async {
-    when(() => mockRepo.fetch2FAStatus()).thenAnswer(
+    when(() => mockRepo.fetch2FAStatus(
+              cancelToken: any(named: 'cancelToken'),
+            )).thenAnswer(
       (_) async => const TwoFactorStatus(
         totpEnabled: true,
         webauthnCount: 0,
@@ -123,7 +131,9 @@ void main() {
 
   // SEC-04: TOTP disable resets to idle
   test('SEC-04: disableTotp() resets totpStep to idle', () async {
-    when(() => mockRepo.fetch2FAStatus()).thenAnswer(
+    when(() => mockRepo.fetch2FAStatus(
+              cancelToken: any(named: 'cancelToken'),
+            )).thenAnswer(
       (_) async => const TwoFactorStatus(
         totpEnabled: false,
         webauthnCount: 0,
@@ -131,7 +141,9 @@ void main() {
       ),
     );
     when(() => mockRepo.fetchAuthLinks()).thenAnswer((_) async => []);
-    when(() => mockRepo.disableTotp()).thenAnswer((_) async {});
+    when(() => mockRepo.disableTotp(
+              cancelToken: any(named: 'cancelToken'),
+            )).thenAnswer((_) async {});
 
     await triggerLoad();
     await container.read(securityControllerProvider.notifier).disableTotp();
@@ -143,7 +155,9 @@ void main() {
 
   // SEC-05: Auth links load and decode Results wrapper
   test('SEC-05: load() populates authLinks with decoded items list', () async {
-    when(() => mockRepo.fetch2FAStatus()).thenAnswer(
+    when(() => mockRepo.fetch2FAStatus(
+              cancelToken: any(named: 'cancelToken'),
+            )).thenAnswer(
       (_) async => const TwoFactorStatus(
         totpEnabled: false,
         webauthnCount: 0,
@@ -182,7 +196,9 @@ void main() {
       createdAt: DateTime(2024),
       updatedAt: DateTime(2024),
     );
-    when(() => mockRepo.fetch2FAStatus()).thenAnswer(
+    when(() => mockRepo.fetch2FAStatus(
+              cancelToken: any(named: 'cancelToken'),
+            )).thenAnswer(
       (_) async => const TwoFactorStatus(
         totpEnabled: false,
         webauthnCount: 0,
@@ -190,7 +206,8 @@ void main() {
       ),
     );
     when(() => mockRepo.fetchAuthLinks()).thenAnswer((_) async => [link]);
-    when(() => mockRepo.deleteAuthLink('id1')).thenAnswer((_) async {});
+    when(() => mockRepo.deleteAuthLink('id1',
+              cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async {});
 
     await triggerLoad();
     await container
@@ -206,7 +223,9 @@ void main() {
   test(
       'SEC-07: deleteAccount() calls authController.logout() after deleteSelf()',
       () async {
-    when(() => mockRepo.fetch2FAStatus()).thenAnswer(
+    when(() => mockRepo.fetch2FAStatus(
+              cancelToken: any(named: 'cancelToken'),
+            )).thenAnswer(
       (_) async => const TwoFactorStatus(
         totpEnabled: false,
         webauthnCount: 0,
@@ -214,7 +233,9 @@ void main() {
       ),
     );
     when(() => mockRepo.fetchAuthLinks()).thenAnswer((_) async => []);
-    when(() => mockRepo.deleteSelf()).thenAnswer((_) async {});
+    when(() => mockRepo.deleteSelf(
+              cancelToken: any(named: 'cancelToken'),
+            )).thenAnswer((_) async {});
     when(() => mockAuth.logout()).thenAnswer((_) async {});
 
     await triggerLoad();
@@ -227,7 +248,9 @@ void main() {
   test(
       'SEC-08: regenerateRecoveryCodes() stores codes in state.recoveryCodes',
       () async {
-    when(() => mockRepo.fetch2FAStatus()).thenAnswer(
+    when(() => mockRepo.fetch2FAStatus(
+              cancelToken: any(named: 'cancelToken'),
+            )).thenAnswer(
       (_) async => const TwoFactorStatus(
         totpEnabled: false,
         webauthnCount: 0,

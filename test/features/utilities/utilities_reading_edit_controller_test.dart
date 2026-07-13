@@ -49,7 +49,8 @@ void main() {
 
   group('ReadingEditController', () {
     test('RE-01: patch() succeeds and returns reading', () async {
-      when(() => repo.patchReading('m1', 'r1', any())).thenAnswer((_) async {
+      when(() => repo.patchReading('m1', 'r1', any(),
+              cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async {
         final base = _reading('r1');
         return base.copyWith(value: 200);
       });

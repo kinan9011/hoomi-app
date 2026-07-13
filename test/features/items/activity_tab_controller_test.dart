@@ -50,7 +50,8 @@ void main() {
       expect(controller.state.totalCount, 0);
       expect(controller.state.selectedFilter, isNull);
       expect(controller.state.isLoadingMore, isFalse);
-      verifyNever(() => repository.fetchActivity(any(), page: any(named: 'page')));
+      verifyNever(() => repository.fetchActivity(any(), page: any(named: 'page'),
+              cancelToken: any(named: 'cancelToken')));
     });
 
     test('2. load() transitions initial→loading→loaded, sets entries and totalCount', () async {
@@ -161,7 +162,8 @@ void main() {
       await controller.loadMore();
 
       // Only 1 call (from load) — loadMore is a no-op
-      verify(() => repository.fetchActivity('item-1', page: 1, pageSize: 25, eventType: null)).called(1);
+      verify(() => repository.fetchActivity('item-1', page: 1, pageSize: 25, eventType: null,
+              cancelToken: any(named: 'cancelToken'))).called(1);
     });
 
     test('8. loadMore() when isLoadingMore=true: no second API call (guard)', () async {
@@ -188,7 +190,8 @@ void main() {
       await Future.wait<void>([f1, f2]);
 
       // Only page 2 fetched once despite two calls
-      verify(() => repository.fetchActivity('item-1', page: 2, pageSize: 25, eventType: null)).called(1);
+      verify(() => repository.fetchActivity('item-1', page: 2, pageSize: 25, eventType: null,
+              cancelToken: any(named: 'cancelToken'))).called(1);
     });
 
     test('9. After setFilter then loadMore: loadMore uses the new filter (not old)', () async {
@@ -206,7 +209,8 @@ void main() {
 
       await controller.loadMore();
 
-      verify(() => repository.fetchActivity('item-1', page: 2, pageSize: 25, eventType: 'EventTypeMove')).called(1);
+      verify(() => repository.fetchActivity('item-1', page: 2, pageSize: 25, eventType: 'EventTypeMove',
+              cancelToken: any(named: 'cancelToken'))).called(1);
       expect(controller.state.entries, [...moveEntries, ...page2MoveEntries]);
     });
   });

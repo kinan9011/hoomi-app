@@ -61,7 +61,8 @@ void main() {
     test('INV-02: createInvitation() prepends new invite to list', () async {
       when(() => mockRepo.fetchInvitations())
           .thenAnswer((_) async => [invite1]);
-      when(() => mockRepo.createInvitation(role: any(named: 'role')))
+      when(() => mockRepo.createInvitation(role: any(named: 'role'),
+              cancelToken: any(named: 'cancelToken')))
           .thenAnswer((_) async => invite2);
 
       final notifier = container.read(invitesControllerProvider.notifier);
@@ -78,7 +79,8 @@ void main() {
     test('INV-03: deleteInvitation() removes invite optimistically', () async {
       when(() => mockRepo.fetchInvitations())
           .thenAnswer((_) async => [invite1, invite2]);
-      when(() => mockRepo.deleteInvitation(any())).thenAnswer((_) async {});
+      when(() => mockRepo.deleteInvitation(any(),
+              cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async {});
 
       final notifier = container.read(invitesControllerProvider.notifier);
       await notifier.load();

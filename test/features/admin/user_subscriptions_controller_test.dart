@@ -128,7 +128,8 @@ void main() {
         );
         await notifier.assignTier('u1', 't1');
 
-        verify(() => mockRepo.assignUserTier('u1', 't1')).called(1);
+        verify(() => mockRepo.assignUserTier('u1', 't1',
+              cancelToken: any(named: 'cancelToken'))).called(1);
       },
     );
 

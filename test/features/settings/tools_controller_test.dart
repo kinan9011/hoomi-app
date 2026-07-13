@@ -41,12 +41,18 @@ void main() {
 
         // Wrong confirmation — repo must NOT be called.
         await notifier.wipeInventory('WRONG');
-        verifyNever(() => mockRepo.wipeInventory());
+        verifyNever(() => mockRepo.wipeInventory(
+              cancelToken: any(named: 'cancelToken'),
+            ));
 
         // Correct confirmation — repo must be called exactly once.
-        when(() => mockRepo.wipeInventory()).thenAnswer((_) async {});
+        when(() => mockRepo.wipeInventory(
+              cancelToken: any(named: 'cancelToken'),
+            )).thenAnswer((_) async {});
         await notifier.wipeInventory('DELETE');
-        verify(() => mockRepo.wipeInventory()).called(1);
+        verify(() => mockRepo.wipeInventory(
+              cancelToken: any(named: 'cancelToken'),
+            )).called(1);
       },
     );
   });

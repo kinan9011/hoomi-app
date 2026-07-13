@@ -19,7 +19,9 @@ void _stubAllMethods(MockAnalyticsRepository mock) {
   when(() => mock.fetchMostExpensive()).thenAnswer((_) async => <ItemSummary>[]);
   when(() => mock.fetchWarrantyExpiring())
       .thenAnswer((_) async => <ItemSummary>[]);
-  when(() => mock.fetchActiveLending()).thenAnswer(
+  when(() => mock.fetchActiveLending(
+              cancelToken: any(named: 'cancelToken'),
+            )).thenAnswer(
     (_) async => const ActiveLendingResponse(count: 0, items: []),
   );
   when(() => mock.fetchMaintenanceCosts())
@@ -98,7 +100,9 @@ void main() {
     verify(() => mockRepo.fetchLocationStats()).called(1);
     verify(() => mockRepo.fetchMostExpensive()).called(1);
     verify(() => mockRepo.fetchWarrantyExpiring()).called(1);
-    verify(() => mockRepo.fetchActiveLending()).called(1);
+    verify(() => mockRepo.fetchActiveLending(
+              cancelToken: any(named: 'cancelToken'),
+            )).called(1);
     verify(() => mockRepo.fetchMaintenanceCosts()).called(1);
     verify(
       () => mockRepo.fetchPurchasePrice(
@@ -117,7 +121,9 @@ void main() {
         .thenAnswer((_) async => <ItemSummary>[]);
     when(() => mockRepo.fetchWarrantyExpiring())
         .thenAnswer((_) async => <ItemSummary>[]);
-    when(() => mockRepo.fetchActiveLending()).thenAnswer(
+    when(() => mockRepo.fetchActiveLending(
+              cancelToken: any(named: 'cancelToken'),
+            )).thenAnswer(
       (_) async => const ActiveLendingResponse(count: 0, items: []),
     );
     when(() => mockRepo.fetchMaintenanceCosts())

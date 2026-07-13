@@ -72,7 +72,8 @@ void main() {
       () async {
         when(() => mockRepo.fetchNotifiers())
             .thenAnswer((_) async => [notifier1]);
-        when(() => mockRepo.createNotifier(any(), any(), any()))
+        when(() => mockRepo.createNotifier(any(), any(), any(),
+              cancelToken: any(named: 'cancelToken')))
             .thenAnswer((_) async => notifier2);
 
         final notifier = container.read(notifiersControllerProvider.notifier);

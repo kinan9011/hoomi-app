@@ -51,7 +51,8 @@ void main() {
     test(
       'CSV-03: valid rows sum imported across repository responses',
       () async {
-        when(() => repo.importReadings('m1', any())).thenAnswer(
+        when(() => repo.importReadings('m1', any(),
+              cancelToken: any(named: 'cancelToken'))).thenAnswer(
           (_) async => ImportReadingsResult(imported: 2, failed: const []),
         );
 
@@ -72,7 +73,8 @@ void main() {
     test(
       'CSV-04: bad row is reported in failed[] and total still counts it',
       () async {
-        when(() => repo.importReadings('m1', any())).thenAnswer(
+        when(() => repo.importReadings('m1', any(),
+              cancelToken: any(named: 'cancelToken'))).thenAnswer(
           (_) async => const ImportReadingsResult(imported: 1, failed: []),
         );
 
@@ -93,7 +95,8 @@ void main() {
     test(
       'CSV-05: returns {imported, failed[], total} aggregate shape',
       () async {
-        when(() => repo.importReadings('m1', any())).thenAnswer(
+        when(() => repo.importReadings('m1', any(),
+              cancelToken: any(named: 'cancelToken'))).thenAnswer(
           (_) async => const ImportReadingsResult(imported: 1, failed: []),
         );
 

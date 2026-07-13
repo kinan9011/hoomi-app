@@ -118,7 +118,8 @@ void main() {
     test(
       'USR-04: blockUser(id) calls repo.blockUser then calls load()',
       () async {
-        when(() => mockRepo.blockUser('u1')).thenAnswer((_) async {});
+        when(() => mockRepo.blockUser('u1',
+              cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async {});
         when(
           () => mockRepo.fetchUsers(page: 1, pageSize: 20, query: ''),
         ).thenAnswer((_) async => tPage);
@@ -126,14 +127,16 @@ void main() {
         final notifier = container.read(usersControllerProvider.notifier);
         await notifier.blockUser('u1');
 
-        verify(() => mockRepo.blockUser('u1')).called(1);
+        verify(() => mockRepo.blockUser('u1',
+              cancelToken: any(named: 'cancelToken'))).called(1);
       },
     );
 
     test(
       'USR-05: deleteUser(id) calls repo.deleteUser then calls load()',
       () async {
-        when(() => mockRepo.deleteUser('u1')).thenAnswer((_) async {});
+        when(() => mockRepo.deleteUser('u1',
+              cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async {});
         when(
           () => mockRepo.fetchUsers(page: 1, pageSize: 20, query: ''),
         ).thenAnswer((_) async => tPage);
@@ -141,7 +144,8 @@ void main() {
         final notifier = container.read(usersControllerProvider.notifier);
         await notifier.deleteUser('u1');
 
-        verify(() => mockRepo.deleteUser('u1')).called(1);
+        verify(() => mockRepo.deleteUser('u1',
+              cancelToken: any(named: 'cancelToken'))).called(1);
       },
     );
   });

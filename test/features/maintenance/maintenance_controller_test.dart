@@ -80,7 +80,7 @@ void main() {
             status: any(named: 'status'),
             page: any(named: 'page'),
             pageSize: any(named: 'pageSize'),
-          ));
+              cancelToken: any(named: 'cancelToken')));
     });
   });
 
@@ -201,7 +201,8 @@ void main() {
 
   group('deleteEntry()', () {
     test('calls repository.deleteEntry with correct id then reloads', () async {
-      when(() => repository.deleteEntry(any())).thenAnswer((_) async {});
+      when(() => repository.deleteEntry(any(),
+              cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async {});
       when(
         () => repository.fetchMaintenance(
           status: any(named: 'status'),
@@ -212,12 +213,14 @@ void main() {
 
       await controller.deleteEntry('maint-1');
 
-      verify(() => repository.deleteEntry('maint-1')).called(1);
+      verify(() => repository.deleteEntry('maint-1',
+              cancelToken: any(named: 'cancelToken'))).called(1);
       expect(controller.state.isSubmitting, false);
     });
 
     test('sets mutationError and clears isSubmitting on delete failure', () async {
-      when(() => repository.deleteEntry(any()))
+      when(() => repository.deleteEntry(any(),
+              cancelToken: any(named: 'cancelToken')))
           .thenThrow(Exception('delete failed'));
 
       await controller.deleteEntry('maint-1');

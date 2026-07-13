@@ -77,7 +77,8 @@ void main() {
           .thenAnswer((_) async => [role1]);
       when(() => mockRepo.fetchPermissions())
           .thenAnswer((_) async => [cat1]);
-      when(() => mockRepo.createRole(any(), any(), any()))
+      when(() => mockRepo.createRole(any(), any(), any(),
+              cancelToken: any(named: 'cancelToken')))
           .thenAnswer((_) async => role2);
 
       final notifier = container.read(rolesControllerProvider.notifier);

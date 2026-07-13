@@ -72,7 +72,8 @@ void main() {
             container.read(unblockRequestsControllerProvider.notifier);
         await notifier.approveRequest('r1');
 
-        verify(() => mockRepo.approveUnblockRequest('r1')).called(1);
+        verify(() => mockRepo.approveUnblockRequest('r1',
+              cancelToken: any(named: 'cancelToken'))).called(1);
       },
     );
 
@@ -90,7 +91,8 @@ void main() {
             container.read(unblockRequestsControllerProvider.notifier);
         await notifier.denyRequest('r1', 'spam');
 
-        verify(() => mockRepo.denyUnblockRequest('r1', 'spam')).called(1);
+        verify(() => mockRepo.denyUnblockRequest('r1', 'spam',
+              cancelToken: any(named: 'cancelToken'))).called(1);
       },
     );
   });

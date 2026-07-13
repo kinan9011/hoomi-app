@@ -65,7 +65,8 @@ void main() {
       () async {
         when(() => mockRepo.fetchShares())
             .thenAnswer((_) async => [share1, share2]);
-        when(() => mockRepo.deleteShare(any()))
+        when(() => mockRepo.deleteShare(any(),
+              cancelToken: any(named: 'cancelToken')))
             .thenThrow(Exception('Network error'));
 
         final notifier = container.read(sharesControllerProvider.notifier);

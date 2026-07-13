@@ -65,7 +65,9 @@ void main() {
     test(
       'BRD-02: load() sets AsyncError when repo throws',
       () async {
-        when(() => mockRepo.fetchBranding()).thenThrow(Exception('network'));
+        when(() => mockRepo.fetchBranding(
+              cancelToken: any(named: 'cancelToken'),
+            )).thenThrow(Exception('network'));
 
         final notifier = container.read(brandingControllerProvider.notifier);
         await notifier.load();
@@ -80,7 +82,8 @@ void main() {
     test(
       'BRD-03: save(input) calls repo.saveBranding then load() when no pendingLogoPath',
       () async {
-        when(() => mockRepo.saveBranding(tInput)).thenAnswer((_) async {});
+        when(() => mockRepo.saveBranding(tInput,
+              cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async {});
         when(
           () => mockRepo.fetchBranding(),
         ).thenAnswer((_) async => tBranding);
@@ -88,15 +91,18 @@ void main() {
         final notifier = container.read(brandingControllerProvider.notifier);
         await notifier.save(tInput);
 
-        verify(() => mockRepo.saveBranding(tInput)).called(1);
-        verifyNever(() => mockRepo.uploadLogo(any()));
+        verify(() => mockRepo.saveBranding(tInput,
+              cancelToken: any(named: 'cancelToken'))).called(1);
+        verifyNever(() => mockRepo.uploadLogo(any(),
+              cancelToken: any(named: 'cancelToken')));
       },
     );
 
     test(
       'BRD-04: save(input) calls uploadLogo when pendingLogoPath is set',
       () async {
-        when(() => mockRepo.saveBranding(tInput)).thenAnswer((_) async {});
+        when(() => mockRepo.saveBranding(tInput,
+              cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async {});
         when(
           () => mockRepo.uploadLogo('/path/to/logo.png'),
         ).thenAnswer((_) async {});
@@ -108,14 +114,17 @@ void main() {
         notifier.pickLogo('/path/to/logo.png');
         await notifier.save(tInput);
 
-        verify(() => mockRepo.uploadLogo('/path/to/logo.png')).called(1);
+        verify(() => mockRepo.uploadLogo('/path/to/logo.png',
+              cancelToken: any(named: 'cancelToken'))).called(1);
       },
     );
 
     test(
       'BRD-05: deleteLogo() calls repo.deleteLogo then load()',
       () async {
-        when(() => mockRepo.deleteLogo()).thenAnswer((_) async {});
+        when(() => mockRepo.deleteLogo(
+              cancelToken: any(named: 'cancelToken'),
+            )).thenAnswer((_) async {});
         when(
           () => mockRepo.fetchBranding(),
         ).thenAnswer((_) async => tBranding);
@@ -123,7 +132,9 @@ void main() {
         final notifier = container.read(brandingControllerProvider.notifier);
         await notifier.deleteLogo();
 
-        verify(() => mockRepo.deleteLogo()).called(1);
+        verify(() => mockRepo.deleteLogo(
+              cancelToken: any(named: 'cancelToken'),
+            )).called(1);
       },
     );
   });

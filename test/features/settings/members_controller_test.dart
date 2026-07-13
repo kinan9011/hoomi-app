@@ -68,7 +68,8 @@ void main() {
         () async {
       when(() => mockRepo.fetchMembers())
           .thenAnswer((_) async => [member1, member2]);
-      when(() => mockRepo.removeMember(any())).thenAnswer((_) async {});
+      when(() => mockRepo.removeMember(any(),
+              cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async {});
 
       final notifier = container.read(membersControllerProvider.notifier);
       await notifier.load();
@@ -82,14 +83,16 @@ void main() {
         () async {
       when(() => mockRepo.fetchMembers())
           .thenAnswer((_) async => [member1, member2]);
-      when(() => mockRepo.updateMemberRole(any(), any()))
+      when(() => mockRepo.updateMemberRole(any(), any(),
+              cancelToken: any(named: 'cancelToken')))
           .thenAnswer((_) async {});
 
       final notifier = container.read(membersControllerProvider.notifier);
       await notifier.load();
       await notifier.updateMemberRole(member1.id, 'viewer');
 
-      verify(() => mockRepo.updateMemberRole(member1.id, 'viewer')).called(1);
+      verify(() => mockRepo.updateMemberRole(member1.id, 'viewer',
+              cancelToken: any(named: 'cancelToken'))).called(1);
     });
 
     test('MEM-04: filteredMembers returns subset matching searchQuery',

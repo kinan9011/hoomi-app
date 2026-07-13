@@ -65,7 +65,9 @@ void main() {
   });
 
   test('load calls all three repository methods', () async {
-    when(() => repository.fetchStatistics()).thenAnswer((_) async => stats);
+    when(() => repository.fetchStatistics(
+              cancelToken: any(named: 'cancelToken'),
+            )).thenAnswer((_) async => stats);
     when(
       () => repository.fetchRecentItems(pageSize: any(named: 'pageSize')),
     ).thenAnswer(
@@ -78,7 +80,9 @@ void main() {
 
     await controller.load();
 
-    verify(() => repository.fetchStatistics()).called(1);
+    verify(() => repository.fetchStatistics(
+              cancelToken: any(named: 'cancelToken'),
+            )).called(1);
     verify(
       () => repository.fetchRecentItems(pageSize: any(named: 'pageSize')),
     ).called(1);
@@ -88,7 +92,9 @@ void main() {
   });
 
   test('full success sets sections to loaded states', () async {
-    when(() => repository.fetchStatistics()).thenAnswer((_) async => stats);
+    when(() => repository.fetchStatistics(
+              cancelToken: any(named: 'cancelToken'),
+            )).thenAnswer((_) async => stats);
     when(
       () => repository.fetchRecentItems(pageSize: any(named: 'pageSize')),
     ).thenAnswer(
@@ -165,7 +171,9 @@ void main() {
   test(
     'refresh keeps previous loaded data while isRefreshing is true',
     () async {
-      when(() => repository.fetchStatistics()).thenAnswer((_) async => stats);
+      when(() => repository.fetchStatistics(
+              cancelToken: any(named: 'cancelToken'),
+            )).thenAnswer((_) async => stats);
       when(
         () => repository.fetchRecentItems(pageSize: any(named: 'pageSize')),
       ).thenAnswer(

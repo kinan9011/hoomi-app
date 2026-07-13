@@ -87,7 +87,8 @@ void main() {
         final notifier = container.read(collectionsControllerProvider.notifier);
         await notifier.deleteCollection('c1');
 
-        verify(() => mockRepo.deleteCollection('c1')).called(1);
+        verify(() => mockRepo.deleteCollection('c1',
+              cancelToken: any(named: 'cancelToken'))).called(1);
       },
     );
   });

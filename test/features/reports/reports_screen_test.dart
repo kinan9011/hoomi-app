@@ -49,7 +49,9 @@ void main() {
         insuredOnly: any(named: 'insuredOnly'),
       ),
     ).thenAnswer((_) async => Uint8List(0));
-    when(() => mockReportsRepo.getBomCsv())
+    when(() => mockReportsRepo.getBomCsv(
+              cancelToken: any(named: 'cancelToken'),
+            ))
         .thenAnswer((_) async => Uint8List(0));
   });
 

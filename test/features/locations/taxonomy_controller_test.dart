@@ -225,7 +225,8 @@ void main() {
       ).thenAnswer((_) async => tags);
       await controller.load();
 
-      when(() => tagsRepository.deleteTag('tag-1')).thenAnswer((_) async {});
+      when(() => tagsRepository.deleteTag('tag-1',
+              cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async {});
       when(
         () => locationsRepository.fetchLocationTree(
           cancelToken: any(named: 'cancelToken'),
@@ -342,7 +343,8 @@ void main() {
       ).thenAnswer((_) async => tags);
       await controller.load();
 
-      when(() => locationsRepository.updateLocation('root', any())).thenAnswer(
+      when(() => locationsRepository.updateLocation('root', any(),
+              cancelToken: any(named: 'cancelToken'))).thenAnswer(
         (_) async => LocationSummary(
           id: 'root',
           name: 'Home',

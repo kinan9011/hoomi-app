@@ -61,7 +61,8 @@ void main() {
     });
 
     test('load sets empty state when no items', () async {
-      when(() => repository.fetchFoodItems(any())).thenAnswer(
+      when(() => repository.fetchFoodItems(any(),
+              cancelToken: any(named: 'cancelToken'))).thenAnswer(
         (_) async => const FoodItemPaginatedResult(items: [], total: 0),
       );
       await controller.load();
@@ -69,14 +70,16 @@ void main() {
     });
 
     test('load sets failure state on error', () async {
-      when(() => repository.fetchFoodItems(any()))
+      when(() => repository.fetchFoodItems(any(),
+              cancelToken: any(named: 'cancelToken')))
           .thenThrow(Exception('network error'));
       await controller.load();
       expect(controller.state.status, FoodStatus.failure);
     });
 
     test('load clears error on success', () async {
-      when(() => repository.fetchFoodItems(any())).thenAnswer(
+      when(() => repository.fetchFoodItems(any(),
+              cancelToken: any(named: 'cancelToken'))).thenAnswer(
         (_) async => const FoodItemPaginatedResult(items: [], total: 0),
       );
       await controller.load();

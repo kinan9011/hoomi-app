@@ -24,7 +24,9 @@ void main() {
 
   // RPT-04: download() calls getBomCsv and triggers share
   test('RPT-04: download() calls getBomCsv and triggers share', () async {
-    when(() => mockRepo.getBomCsv())
+    when(() => mockRepo.getBomCsv(
+              cancelToken: any(named: 'cancelToken'),
+            ))
         .thenAnswer((_) async => Uint8List.fromList([65, 66, 67]));
 
     container = ProviderContainer(
@@ -41,7 +43,9 @@ void main() {
     // Catch the error and verify repo was called.
     await controller.download().catchError((_) {});
 
-    verify(() => mockRepo.getBomCsv()).called(1);
+    verify(() => mockRepo.getBomCsv(
+              cancelToken: any(named: 'cancelToken'),
+            )).called(1);
   });
 
   test('RPT-04b: initial state has isLoading false and no error', () {
@@ -65,7 +69,9 @@ void main() {
   });
 
   test('RPT-04d: download() sets error on repository failure', () async {
-    when(() => mockRepo.getBomCsv()).thenThrow(Exception('network error'));
+    when(() => mockRepo.getBomCsv(
+              cancelToken: any(named: 'cancelToken'),
+            )).thenThrow(Exception('network error'));
 
     container = ProviderContainer(
       overrides: [

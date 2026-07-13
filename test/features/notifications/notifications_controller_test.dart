@@ -101,7 +101,8 @@ void main() {
           total: 2,
         ),
       );
-      when(() => mockRepo.deleteNotification(any())).thenAnswer((_) async {});
+      when(() => mockRepo.deleteNotification(any(),
+              cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async {});
 
       final notifier =
           container.read(notificationsControllerProvider.notifier);
@@ -117,20 +118,30 @@ void main() {
     test(
       'NOT-04: markAllRead() calls repo.markAllRead then fetchUnreadCount',
       () async {
-        when(() => mockRepo.markAllRead()).thenAnswer((_) async {});
-        when(() => mockRepo.fetchUnreadCount()).thenAnswer((_) async => 0);
+        when(() => mockRepo.markAllRead(
+              cancelToken: any(named: 'cancelToken'),
+            )).thenAnswer((_) async {});
+        when(() => mockRepo.fetchUnreadCount(
+              cancelToken: any(named: 'cancelToken'),
+            )).thenAnswer((_) async => 0);
 
         await container
             .read(notificationsControllerProvider.notifier)
             .markAllRead();
 
-        verify(() => mockRepo.markAllRead()).called(1);
-        verify(() => mockRepo.fetchUnreadCount()).called(1);
+        verify(() => mockRepo.markAllRead(
+              cancelToken: any(named: 'cancelToken'),
+            )).called(1);
+        verify(() => mockRepo.fetchUnreadCount(
+              cancelToken: any(named: 'cancelToken'),
+            )).called(1);
       },
     );
 
     test('NOT-05: fetchUnreadCount() updates unreadCount in state', () async {
-      when(() => mockRepo.fetchUnreadCount()).thenAnswer((_) async => 3);
+      when(() => mockRepo.fetchUnreadCount(
+              cancelToken: any(named: 'cancelToken'),
+            )).thenAnswer((_) async => 3);
 
       await container
           .read(notificationsControllerProvider.notifier)

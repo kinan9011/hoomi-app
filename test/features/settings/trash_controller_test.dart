@@ -56,7 +56,8 @@ void main() {
     test('TRS-02: restoreItem removes the item from state list', () async {
       await container.read(trashControllerProvider.notifier).load();
 
-      when(() => mockRepo.restoreTrashItem('a')).thenAnswer((_) async {});
+      when(() => mockRepo.restoreTrashItem('a',
+              cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async {});
       await container.read(trashControllerProvider.notifier).restoreItem('a');
 
       final state = container.read(trashControllerProvider);

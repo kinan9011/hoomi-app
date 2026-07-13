@@ -64,7 +64,8 @@ void main() {
 
     test('KEY-03: deleteKey() removes key from list', () async {
       when(() => mockRepo.fetchApiKeys()).thenAnswer((_) async => [key1]);
-      when(() => mockRepo.deleteApiKey(any())).thenAnswer((_) async {});
+      when(() => mockRepo.deleteApiKey(any(),
+              cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async {});
 
       final notifier = container.read(apiKeysControllerProvider.notifier);
       await notifier.load();

@@ -67,7 +67,8 @@ void main() {
     });
 
     test('load sets empty state when no items', () async {
-      when(() => repository.fetchSupplyItems(any())).thenAnswer(
+      when(() => repository.fetchSupplyItems(any(),
+              cancelToken: any(named: 'cancelToken'))).thenAnswer(
         (_) async => const SupplyItemPaginatedResult(
           items: [],
           total: 0,
@@ -80,14 +81,16 @@ void main() {
     });
 
     test('load sets failure state on error', () async {
-      when(() => repository.fetchSupplyItems(any()))
+      when(() => repository.fetchSupplyItems(any(),
+              cancelToken: any(named: 'cancelToken')))
           .thenThrow(Exception('network error'));
       await controller.load();
       expect(controller.state.status, SuppliesStatus.failure);
     });
 
     test('load clears error on success', () async {
-      when(() => repository.fetchSupplyItems(any())).thenAnswer(
+      when(() => repository.fetchSupplyItems(any(),
+              cancelToken: any(named: 'cancelToken'))).thenAnswer(
         (_) async => const SupplyItemPaginatedResult(
           items: [],
           total: 0,

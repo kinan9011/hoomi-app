@@ -66,12 +66,16 @@ void main() {
     await controller.checkSession();
 
     expect(controller.state.status, AuthStatus.unauthenticated);
-    verifyNever(() => repository.currentUser());
+    verifyNever(() => repository.currentUser(
+              cancelToken: any(named: 'cancelToken'),
+            ));
   });
 
   test('stored final token plus current user leads to authenticated', () async {
     when(() => tokenStore.readToken()).thenAnswer((_) async => 'Bearer final');
-    when(() => repository.currentUser()).thenAnswer((_) async => user);
+    when(() => repository.currentUser(
+              cancelToken: any(named: 'cancelToken'),
+            )).thenAnswer((_) async => user);
 
     final controller = createController();
     await controller.checkSession();
@@ -114,7 +118,9 @@ void main() {
           expiresAt: DateTime.parse('2026-05-09T12:34:56.000Z'),
         ),
       );
-      when(() => repository.currentUser()).thenAnswer((_) async => user);
+      when(() => repository.currentUser(
+              cancelToken: any(named: 'cancelToken'),
+            )).thenAnswer((_) async => user);
       when(() => tokenStore.clearToken()).thenAnswer((_) async {});
 
       final controller = createController();
@@ -144,7 +150,9 @@ void main() {
           expiresAt: DateTime.parse('2026-05-09T12:34:56.000Z'),
         ),
       );
-      when(() => repository.currentUser()).thenAnswer((_) async => user);
+      when(() => repository.currentUser(
+              cancelToken: any(named: 'cancelToken'),
+            )).thenAnswer((_) async => user);
       when(
         () => tokenStore.writeToken('Bearer final'),
       ).thenAnswer((_) async {});
@@ -218,7 +226,9 @@ void main() {
           expiresAt: DateTime.parse('2026-05-09T12:34:56.000Z'),
         ),
       );
-      when(() => repository.currentUser()).thenAnswer((_) async => user);
+      when(() => repository.currentUser(
+              cancelToken: any(named: 'cancelToken'),
+            )).thenAnswer((_) async => user);
       when(
         () => tokenStore.writeToken('Bearer verified'),
       ).thenAnswer((_) async {});
@@ -237,7 +247,9 @@ void main() {
   );
 
   test('logout clears token and emits unauthenticated', () async {
-    when(() => repository.logout()).thenAnswer((_) async {});
+    when(() => repository.logout(
+              cancelToken: any(named: 'cancelToken'),
+            )).thenAnswer((_) async {});
     when(() => tokenStore.clearToken()).thenAnswer((_) async {});
 
     final controller = createController();

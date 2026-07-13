@@ -66,7 +66,8 @@ void main() {
     });
 
     test('load sets empty state when no items', () async {
-      when(() => repository.fetchLists(any())).thenAnswer(
+      when(() => repository.fetchLists(any(),
+              cancelToken: any(named: 'cancelToken'))).thenAnswer(
         (_) async => const ShoppingListPaginatedResult(
           total: 0,
           page: 1,
@@ -78,7 +79,8 @@ void main() {
     });
 
     test('load sets failure state on error', () async {
-      when(() => repository.fetchLists(any()))
+      when(() => repository.fetchLists(any(),
+              cancelToken: any(named: 'cancelToken')))
           .thenThrow(Exception('network error'));
       await controller.load();
       expect(controller.state.status, ShoppingListsStatus.failure);

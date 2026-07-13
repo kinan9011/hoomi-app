@@ -74,7 +74,9 @@ void main() {
         stayLoggedIn: any(named: 'stayLoggedIn'),
       ),
     ).thenAnswer((_) async => tokenResponse);
-    when(() => repository.currentUser()).thenAnswer((_) async => blockedUser);
+    when(() => repository.currentUser(
+              cancelToken: any(named: 'cancelToken'),
+            )).thenAnswer((_) async => blockedUser);
 
     final controller = createController();
     await controller.login(
@@ -90,7 +92,9 @@ void main() {
   test('checkSession emits AuthStatus.blocked when stored user isBlocked',
       () async {
     when(() => tokenStore.readToken()).thenAnswer((_) async => 'stored-token');
-    when(() => repository.currentUser()).thenAnswer((_) async => blockedUser);
+    when(() => repository.currentUser(
+              cancelToken: any(named: 'cancelToken'),
+            )).thenAnswer((_) async => blockedUser);
 
     final controller = createController();
     await controller.checkSession();
