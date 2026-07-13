@@ -31,24 +31,49 @@ class AdaptiveShell extends ConsumerStatefulWidget {
   ConsumerState<AdaptiveShell> createState() => _AdaptiveShellState();
 }
 
-bool isFullscreen(String path) {
+/// Returns true if [resolvedPath] matches [specPath], treating spec segments
+/// that start with ':' as single-segment wildcards.
+bool _specMatches(String resolvedPath, String specPath) {
+  final urlSegs = resolvedPath.split('/').where((s) => s.isNotEmpty).toList();
+  final specSegs = specPath.split('/').where((s) => s.isNotEmpty).toList();
+  if (urlSegs.length != specSegs.length) return false;
+  for (int i = 0; i < specSegs.length; i++) {
+    if (specSegs[i].startsWith(':')) continue;
+    if (specSegs[i] != urlSegs[i]) return false;
+  }
+  return true;
+}
+
+/// Returns the most-specific manifest spec for [resolvedPath], or null if
+/// none match. "Most specific" = the spec with the most literal
+/// (non-wildcard) segments.
+RouteSpec? _bestMatch(String resolvedPath) {
+  RouteSpec? best;
+  int bestScore = -1;
   for (final spec in routeManifest) {
-    if (path == spec.path || path.startsWith('${spec.path}/')) {
-      return spec.fullscreen;
+    if (!_specMatches(resolvedPath, spec.path)) continue;
+    final score = spec.path
+        .split('/')
+        .where((s) => s.isNotEmpty && !s.startsWith(':'))
+        .length;
+    if (score > bestScore) {
+      bestScore = score;
+      best = spec;
     }
   }
-  return false;
+  return best;
+}
+
+bool isFullscreen(String path) {
+  return _bestMatch(path)?.fullscreen ?? false;
 }
 
 /// Returns the chrome configuration for [path] from the manifest.
 /// Falls back to "drawer + no back button" for unknown routes.
 ({bool showDrawer, bool showBackButton}) routeChrome(String path) {
-  for (final spec in routeManifest) {
-    if (path == spec.path || path.startsWith('${spec.path}/')) {
-      return (showDrawer: spec.showDrawer, showBackButton: spec.showBackButton);
-    }
-  }
-  return (showDrawer: true, showBackButton: false);
+  final spec = _bestMatch(path);
+  if (spec == null) return (showDrawer: true, showBackButton: false);
+  return (showDrawer: spec.showDrawer, showBackButton: spec.showBackButton);
 }
 
 class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
@@ -90,10 +115,9 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
     final isOnPrimaryDestination = bottomNavDestinations.any(
       (d) => d.route == currentRoute,
     );
-    final hasOwnHeader = isFullscreen(currentRoute);
     final chrome = routeChrome(currentRoute);
-    final showDrawer = chrome.showDrawer && !hasOwnHeader;
-    final showBackButton = chrome.showBackButton && !hasOwnHeader;
+    final showDrawer = chrome.showDrawer;
+    final showBackButton = chrome.showBackButton;
     final showAppBar = showDrawer || showBackButton;
 
     return _wrapWithShortcuts(
@@ -293,15 +317,14 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
       return;
     }
     // No stack to pop: walk the manifest to find a parent route.
-    for (final spec in routeManifest) {
-      if (currentRoute == spec.path && spec.parent != null) {
-        final parent = routeManifest.firstWhere(
-          (s) => s.id == spec.parent,
-          orElse: () => spec,
-        );
-        context.go(parent.path);
-        return;
-      }
+    final matched = _bestMatch(currentRoute);
+    if (matched != null && matched.parent != null) {
+      final parent = routeManifest.firstWhere(
+        (s) => s.id == matched.parent,
+        orElse: () => matched,
+      );
+      context.go(parent.path);
+      return;
     }
     // Last resort: dashboard.
     context.go(Routes.dashboard_);
