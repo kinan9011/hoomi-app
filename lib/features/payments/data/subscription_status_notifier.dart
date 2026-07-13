@@ -27,6 +27,10 @@ class SubscriptionStatusNotifier
       state = AsyncData(status);
     } on NotFoundException {
       // Endpoint absent on self-hosted/dev servers — default to free tier.
+      printLog(
+        '[SubscriptionStatusNotifier] subscription-status endpoint returned 404 — '
+        'defaulting to free tier',
+      );
       state = AsyncData(SubscriptionStatus.free());
     } catch (error, stackTrace) {
       printError(error, stackTrace, '[SubscriptionStatusNotifier] load failed');
