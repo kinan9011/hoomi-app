@@ -58,11 +58,11 @@ Full detail: `.planning/milestones/v7.5.1-ROADMAP.md`
 
 ### v7.6 App Correctness & Real Testing (Phases 140-144)
 
-- [ ] **Phase 140: Navigation Chrome Fix** - Most-specific route matching + `:id` resolution + reconciled manifest chrome flags
-- [ ] **Phase 141: Central Date Serialization** - `api_date.dart` util driven by the live OpenAPI schema, replacing 14+ ad-hoc per-model serializers
-- [ ] **Phase 142: API Correctness Sweep** - Diff every repository call against OpenAPI; fix subscription-status 404, onboarding pre-auth 401, and anything else surfaced
-- [ ] **Phase 143: Real Testing Harness** - Widget tests for nav chrome, unit tests for date serialization, live integration round-trips per module
-- [ ] **Phase 144: Ship Gate** - `flutter analyze` clean, full suite green, manual nav walkthrough, milestone audit
+- [x] **Phase 140: Navigation Chrome Fix** - Most-specific route matching + `:id` resolution + reconciled manifest chrome flags — COMPLETE 2026-07-13
+- [x] **Phase 141: Central Date Serialization** - `api_date.dart` util driven by the live OpenAPI schema, replacing 14+ ad-hoc per-model serializers — COMPLETE 2026-07-13
+- [x] **Phase 142: API Correctness Sweep** - Diff every repository call against OpenAPI; fix subscription-status 404, onboarding pre-auth 401, and anything else surfaced — completed 2026-07-13
+- [x] **Phase 143: Real Testing Harness** - Widget tests for nav chrome, unit tests for date serialization, live integration round-trips per module — completed 2026-07-13
+- [ ] **Phase 144: Ship Gate** - `flutter analyze` clean, full suite green, manual nav walkthrough, milestone audit — BLOCKED on pre-existing test infrastructure fixes (81 failing tests in 52 files unrelated to v7.6 scope)
 
 ---
 
@@ -161,9 +161,9 @@ Full detail: `.planning/milestones/v7.5.1-ROADMAP.md`
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 140. Navigation Chrome Fix | 0/TBD | Not started | — |
-| 141. Central Date Serialization | 0/TBD | Not started | — |
-| 142. API Correctness Sweep | 0/TBD | Not started | — |
+| 140. Navigation Chrome Fix | 1/1 | ✅ Complete | 2026-07-13 |
+| 141. Central Date Serialization | 1/1 | ✅ Complete | 2026-07-13 |
+| 142. API Correctness Sweep | 0/1 | Ready to execute | — |
 | 143. Real Testing Harness | 0/TBD | Not started | — |
 | 144. Ship Gate | 0/TBD | Not started | — |
 

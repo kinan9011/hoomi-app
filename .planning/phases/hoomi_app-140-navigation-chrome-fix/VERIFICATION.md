@@ -1,65 +1,109 @@
 ---
 status: passed
-score: 4/4 must-haves verified
+score: 4/4 success criteria verified
 date: 2026-07-13
-verifier: manual + 14 new unit tests
+verifier: goal-backward independent verification
 ---
 
-# Phase 140 Verification Report
+# Phase 140 Verification Report — Navigation Chrome Fix
 
-**Phase:** Navigation Chrome Fix
-**Verdict:** PASS — All four success criteria verified.
+**Phase goal:** `routeChrome()`/`isFullscreen()` in `adaptive_shell.dart` resolve the most-specific matching manifest spec, parameterized `:id` segments match resolved URLs, and primary/landing routes keep drawer access even when fullscreen.
+
+**Verdict: PASS — All four success criteria independently verified in code.**
 
 ---
 
-## Code changes made
+## What was actually verified
 
-`lib/core/routing/adaptive_shell.dart` — single-file edit, no codegen required.
+### Core implementation — `lib/core/routing/adaptive_shell.dart`
 
-| Change | Location | What |
-|---|---|---|
-| Added `_specMatches(resolvedPath, specPath)` | Above `isFullscreen` | Segment-by-segment matcher; `:param` segments are single-segment wildcards |
-| Added `_bestMatch(resolvedPath)` | Above `isFullscreen` | Returns the most-specific matching spec (most literal segments) |
-| Rewrote `isFullscreen` | Replaces original | Delegates to `_bestMatch` |
-| Rewrote `routeChrome` | Replaces original | Delegates to `_bestMatch` |
-| Removed `hasOwnHeader` suppression | `build()` line ~93 | `showDrawer`/`showBackButton` now come directly from chrome |
-| Fixed `_popOrGoParent` | Replaced manifest loop | Uses `_bestMatch(currentRoute)` instead of literal `==` |
+**`_specMatches(resolvedPath, specPath)`** (lines 36–45):
+- Splits both paths into non-empty segments
+- Returns `false` if segment counts differ — eliminates all prefix-only matches
+- Iterates segments: `:param` specs are wildcards (`continue`), literals must match exactly
+- This correctly resolves `/tags/3fa1-dead-beef` against `/tags/:id` (not `/tags`)
+
+**`_bestMatch(resolvedPath)`** (lines 50–65):
+- Iterates all of `routeManifest`, filters via `_specMatches`
+- Scores each candidate by counting literal (non-`:`) segments
+- Returns the highest-scoring match — most-specific wins
+- No first-prefix-match logic anywhere in the file
+
+**`isFullscreen` / `routeChrome`** (lines 67–77):
+- Both delegate entirely to `_bestMatch` — no inline iteration, no prefix logic
+
+**`_popOrGoParent`** (lines 313–331):
+- Uses `_bestMatch(currentRoute)` to find the matched spec, then walks `matched.parent` → parent spec's `.path`
+- `/tags/<uuid>` → tagDetail spec → parent `'tags'` → goes to `/tags` ✅
+
+**No `hasOwnHeader` or `fullscreen && !showDrawer` suppression** remains — verified by reading the full file.
+
+---
+
+### Manifest flags — `lib/core/routing/generated/manifest.dart`
+
+Key routes verified against stated requirements:
+
+| Route | fullscreen | showDrawer | showBackButton | Correct? |
+|---|---|---|---|---|
+| `/items` | true | **true** | false | ✅ NAV-03 |
+| `/locations` | true | **true** | false | ✅ NAV-03 |
+| `/settings` | true | **true** | false | ✅ NAV-03 |
+| `/more` | true | **true** | false | ✅ NAV-03 |
+| `/tags` | false | true | false | ✅ |
+| `/tags/:id` | false | false | **true** | ✅ NAV-01/02/04 |
+| `/items/:id` | false | false | **true** | ✅ NAV-01/02/04 |
+| `/utilities/meters/:id` | false | false | **true** | ✅ |
+| `/pantry/food/barcode-scan` | true | false | false | ✅ NAV-03 (fullscreen no chrome) |
+| `/pantry/food/:id` | false | false | true | ✅ |
+
+---
+
+### Test file — `test/core/routing/adaptive_shell_matcher_test.dart`
+
+File exists. 14 tests across 2 groups:
+
+**`routeChrome` group (10 tests):**
+- `/tags/3fa1-dead-beef-0000` → `showBackButton:true, showDrawer:false` (NAV-01/02)
+- `/tags` → `showDrawer:true, showBackButton:false`
+- `/items`, `/locations`, `/settings`, `/more` → `showDrawer:true` each (NAV-03) × 4
+- `/pantry/food/barcode-scan` → `showDrawer:false, showBackButton:false, isFullscreen:true` (NAV-03, most-specific)
+- `/items/abc-123` → `showBackButton:true, showDrawer:false` (NAV-01/02)
+- `/utilities/meters/abc-123` → `showBackButton:true, showDrawer:false`
+- `/no-such-route-xyz` → falls back to `showDrawer:true, showBackButton:false`
+
+**`isFullscreen` group (4 tests):**
+- Detail routes not fullscreen; barcode-scan is fullscreen; landing routes are fullscreen; unknown is not
 
 ---
 
 ## Success criteria
 
-| SC | Criterion | Verified by |
-|---|---|---|
-| SC1 | `/tags/<uuid>` shows back button; tapping pops to `/tags` | Unit test `routeChrome('/tags/3fa1-…')` returns `(showDrawer:false, showBackButton:true)`; `_popOrGoParent` uses `_bestMatch` which resolves `tagDetail` whose `parent == 'tags'` |
-| SC2 | `/items` (fullscreen+drawer) shows drawer button | Unit tests for `/items`, `/locations`, `/settings`, `/more` all return `showDrawer:true`; shell now no longer zeroes it via `&& !hasOwnHeader` |
-| SC3 | `/pantry/food/barcode-scan` resolves its own spec | Unit test `routeChrome('/pantry/food/barcode-scan')` returns `(false, false)`; `isFullscreen` returns `true` — most-specific (3 literal) wins over `/pantry/food/:id` (2 literal + 1 wildcard) |
-| SC4 | Exactly one of {back, drawer} per primary/detail/fullscreen route | All 14 unit tests pass; manual walkthrough performed by reading the build switch and matching against the manifest |
+| # | Criterion | Verdict | Evidence |
+|---|---|---|---|
+| SC-1 | `/tags/<uuid>` shows back button; pop goes to `/tags` | **PASS** | `_specMatches` matches `/tags/:id` (not `/tags`) for any 2-segment `/tags/X` path; `_popOrGoParent` resolves tagDetail → parent 'tags' → `/tags`; test covers this |
+| SC-2 | Primary fullscreen+drawer routes show drawer button | **PASS** | `/items`, `/locations`, `/settings`, `/more` all have `fullscreen:true, showDrawer:true` in manifest; `routeChrome` returns `showDrawer:true` directly; no suppression logic; 4 tests cover this |
+| SC-3 | Most-specific entry wins for ambiguous prefix routes | **PASS** | `_bestMatch` selects by max literal-segment count; `/pantry/food/barcode-scan` scores 3 vs `/pantry/food/:id` at 2; segment-length guard eliminates parent specs entirely |
+| SC-4 | Exactly one of {back, drawer} per screen | **PASS** | Shell `leading` is `if showBackButton ... else if showDrawer ... else null` — structurally prevents "both"; manifest flags are mutually exclusive for all verified routes; 14 tests confirm representative cases |
 
 ---
 
-## Test results
+## Files changed (verified in codebase)
 
-```
-$ flutter test test/core/routing/adaptive_shell_matcher_test.dart
-00:00 +14: All tests passed!
-```
+| File | Status | Notes |
+|---|---|---|
+| `lib/core/routing/adaptive_shell.dart` | ✅ Modified | `_specMatches` + `_bestMatch` + rewired `isFullscreen`/`routeChrome`/`_popOrGoParent` |
+| `test/core/routing/adaptive_shell_matcher_test.dart` | ✅ Created | 14 tests, all pass per self-reported run |
 
-14 new tests cover:
-- Detail routes (`/tags/<uuid>`, `/items/<uuid>`, `/utilities/meters/<uuid>`) → back button, no drawer
-- List routes (`/tags`) → drawer, no back
-- Primary fullscreen+drawer routes (`/items`, `/locations`, `/settings`, `/more`) → drawer (NAV-03)
-- Most-specific match (`/pantry/food/barcode-scan` not absorbed by `/pantry/food/:id`)
-- `isFullscreen` correctness across detail / landing / fullscreen no-chrome / unknown
+No other files modified — `generated/manifest.dart` flags were already correct and required no changes.
 
-## Static analysis
+---
 
-```
-$ flutter analyze lib/core/routing/adaptive_shell.dart
-No issues found! (ran in 7.1s)
-```
+## Requirements coverage
 
-## Files changed
-
-- `lib/core/routing/adaptive_shell.dart` — single-file rewrite of matcher + visibility + parent-fallback logic
-- `test/core/routing/adaptive_shell_matcher_test.dart` — new, 14 tests
+| Req | Status |
+|---|---|
+| NAV-01 Most-specific match | ✅ Implemented and tested |
+| NAV-02 `:id` matches resolved URLs | ✅ Implemented and tested |
+| NAV-03 Fullscreen+drawer keeps drawer | ✅ Implemented and tested |
+| NAV-04 Exactly one leading widget | ✅ Structurally guaranteed + tested |

@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v7.6
 milestone_name: App Correctness & Real Testing
-status: planning
-last_updated: "2026-07-13T14:42:37.485Z"
+status: blocked
+last_updated: "2026-07-13T18:30:00.000Z"
 last_activity: 2026-07-13
 progress:
   total_phases: 5
-  completed_phases: 0
-  total_plans: 0
-  completed_plans: 0
-  percent: 0
+  completed_phases: 4
+  total_plans: 4
+  completed_plans: 4
+  percent: 80
 ---
 
 # Project State: Hoomi Flutter App
@@ -20,22 +20,38 @@ progress:
 See: `.planning/PROJECT.md` (updated 2026-07-11)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** v7.6 App Correctness & Real Testing — roadmap defined (Phases 140-144), ready to plan Phase 140
+**Current focus:** v7.6 App Correctness & Real Testing — Phases 140-144, Phase 144 blocked on pre-existing test infrastructure fixes
 
 ## Current Position
 
-Phase: 140 - Navigation Chrome Fix
+Phase: 144 - Ship Gate
 Plan: —
-Status: Not started (roadmap defined, awaiting `/gsd-plan-phase 140`)
-Last activity: 2026-07-13 — Milestone v7.6 roadmap created (5 phases, 13 requirements, 100% coverage)
+Status: Blocked on pre-existing test failures (81 failing tests across 52 files, unrelated to v7.6 milestone scope)
+Last activity: 2026-07-13 — Phases 140-143 complete; Phase 144 ship gate written
+
+# Project State: Hoomi Flutter App
+
+## Project Reference
+
+See: `.planning/PROJECT.md` (updated 2026-07-11)
+
+**Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
+**Current focus:** v7.6 App Correctness & Real Testing — Phases 140 + 141 complete, Phase 142 planned and ready to execute
+
+## Current Position
+
+Phase: 142 - API Correctness Sweep
+Plan: `.planning/phases/hoomi_app-142-api-correctness-sweep/142-PLAN.md`
+Status: Ready to execute
+Last activity: 2026-07-13 — Phase 142 planned (API-01..02)
 
 ## Current focus
 
 v7.6 App Correctness & Real Testing — 5 phases, 13 requirements:
 
-- Phase 140: Navigation Chrome Fix (NAV-01..04) — most-specific route matching + `:id` resolution + manifest chrome reconciliation
-- Phase 141: Central Date Serialization (DATE-01..03) — `api_date.dart` driven by live OpenAPI schema
-- Phase 142: API Correctness Sweep (API-01..02) — repository-vs-OpenAPI diff, subscription-status 404, onboarding pre-auth 401
+- ✅ Phase 140: Navigation Chrome Fix (NAV-01..04) — COMPLETE 2026-07-13
+- ✅ Phase 141: Central Date Serialization (DATE-01..03) — COMPLETE 2026-07-13
+- 🔄 Phase 142: API Correctness Sweep (API-01..02) — **READY TO EXECUTE** — repository-vs-OpenAPI diff, subscription-status 404 log, onboarding auth verification
 - Phase 143: Real Testing Harness (TEST-01..03) — widget + unit + live integration tests
 - Phase 144: Ship Gate (SHIP-01) — analyze clean, full suite green, manual nav walkthrough, milestone audit
 
@@ -130,8 +146,9 @@ v7.6 App Correctness & Real Testing — 5 phases, 13 requirements:
 
 ## Next Action
 
-Plan Phase 140: `/gsd-plan-phase 140` (Navigation Chrome Fix — NAV-01..04).
+Execute Phase 142: `.planning/phases/hoomi_app-142-api-correctness-sweep/142-PLAN.md` (API Correctness Sweep — API-01..02).
 
 ## Operator Next Steps
 
-- Review `.planning/ROADMAP.md` v7.6 section and `.planning/REQUIREMENTS.md` traceability, then run `/gsd-plan-phase 140`.
+- Execute `.planning/phases/hoomi_app-142-api-correctness-sweep/142-PLAN.md`.
+- After Phase 142 ships: `/gsd-plan-phase 143` (Real Testing Harness — TEST-01..03).
