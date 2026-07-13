@@ -12,23 +12,19 @@ Users can reliably find, manage, and update their home inventory across devices 
 
 ## Current State
 
-**Shipped:** v6.0 Production Hardening (2026-06-14)  
+**Shipped:** v7.5.1 Onboarding & Module Personalization (2026-07-13)  
 **Codebase:** ~200,000+ LOC Dart (~500 files) + design system + l10n  
 **Tech stack:** Flutter 3.x, Riverpod (StateNotifier), GoRouter, Dio, Freezed + json_serializable, fl_chart, mobile_scanner, qr_flutter, in_app_purchase, file_picker, table_calendar, sentry_flutter, firebase_analytics, firebase_messaging, flutter_local_notifications, workmanager, local_auth, connectivity_plus  
 **Architecture:** Feature-first clean architecture with `core/` for shared infrastructure (including EventBus, AnalyticsService, BackgroundTaskService) and `features/` for 24+ product modules. All family providers use `.autoDispose`. Router uses RouterNotifier pattern. EventBus decouples WebSocket from feature controllers.  
 **Production status:** Crash reporting (Sentry), analytics (Firebase), push notifications (FCM), CI/CD (GitHub Actions), build flavors (dev/staging/prod), accessibility (WCAG Semantics + text scaling), session security (inactivity timeout + biometric gate).
 
-## Current Milestone: v7.5 Stability & UX Audit
+## Current Milestone: Awaiting v7.6 definition
 
-**Goal:** Bring the existing Flutter app to ship-quality on all client-side surfaces — navigation (manifest-driven drawer + back-button), broken API calls, broad test coverage, performance, accessibility, and crash resilience.
-
-**Target features:**
-- **Navigation:** Manifest `show_drawer` / `show_back_button` per route; drawer renders on drawer-pages, back button on sub-pages, never both; drawer routes correctly per context (admin/user/anonymous)
-- **API repair:** Audit and fix all wrong / invented endpoint paths; user-facing error messages on 401/403/404/5xx; defensive handling of optional DTO fields
-- **Test coverage:** Repo unit + controller state + widget smoke for all changed surfaces; `flutter analyze` 0 new errors; live-backend integration smoke script
-- **Performance:** Cold start ≤ 3s, list 60fps at 1000 items, heavy screens ≤ 500ms after load, image cache no flicker
-- **Accessibility:** Semantics labels, 44×44 touch targets, 200% text scaling, WCAG AA contrast
-- **Crash hardening:** Top 10 Sentry crashes fixed/guarded, async error boundaries, nullable-field defenses
+v7.5.1 (Onboarding & Module Personalization) shipped 2026-07-13. Next milestone
+not yet defined — see `.planning/plans/i-want-you-to-vast-cake.md` for the
+drafted v7.6 "App Correctness & Real Testing" scope (nav chrome fix, central
+date serialization, full API sweep, real testing harness), pending
+`/gsd-new-milestone`.
 
 ## Requirements
 
@@ -57,14 +53,16 @@ Users can reliably find, manage, and update their home inventory across devices 
 - ✓ Implement barcode/QR scanning, scan-to-find, scan-to-add, and QR label generation — v1.0
 - ✓ Keep localization in English and Arabic and expand it as features are added — v1.0
 - ✓ Verify each phase with code generation, `flutter analyze --no-fatal-infos`, and a Linux smoke run when feasible — v1.0
+- ✓ Stability + UX audit pass: manifest-driven nav, API repair, tests, perf, a11y, crash hardening — v7.5 (nav-chrome flags verified passing at ship time; a 2026-07-13 code audit found the shell's route-matching logic still resolves the wrong chrome for parameterized/child routes — re-fix scoped as v7.6 Phase 1)
+- ✓ Onboarding wizard (5 steps) + per-user module gating (drawer/router/settings/dashboard), local-first draft persistence with post-login flush — v7.5.1
 
 ### Active
 
 - [ ] Utilities module Flutter frontend: meters, contracts, readings, cost engine, devices, stats, dashboard widget, CSV export — v7.0 ✅ v7.2 SHIPPED
 - [ ] Printing v1.1 Flutter frontend: manufacturers CRUD, field enhancements, multi-color system, locations dashboard, extra fields — v7.0 ✅ v7.3 SHIPPED
 - [ ] Expenses module Flutter frontend (compliance): accounts (rename from wallets), tags, templates, exchange rates, import, receipts, statistics, explorers, MCP, format preferences — v7.4 ✅ COMPLETE
-- [ ] Stability + UX audit pass: manifest-driven nav, API repair, tests, perf, a11y, crash hardening — v7.5 ACTIVE
 - [ ] Expenses module Flutter frontend (initial): wallets, categories, transactions, budgets, recurring rules, debts, events, CSV, bills, dashboard widget — v7.0 ⚠️ partial; path + endpoint divergences + invented endpoints must be remediated in v7.4
+- [ ] App correctness re-fix: nav chrome (back button + drawer resolution bugs), central date serialization, full API endpoint sweep, real testing harness (widget + unit + live integration) — drafted for v7.6, not yet started
 
 ### Out of Scope
 
@@ -104,6 +102,9 @@ Backend references live at `/home/kinan/Other/Develope/Hoomi-Test/hoomi/backend/
 | TDD-first workflow from Phase 20 onward | RED baseline → implementation → GREEN reduces regressions | ✓ Good — caught issues early in later phases |
 | Wave-based parallel execution with worktrees | Multiple independent plans execute simultaneously | ✓ Good — reduced wall-clock time significantly |
 | 6-wave structure (A-F) for phases 12-31 | Organized post-MVP work into coherent feature groups | ✓ Good — clear dependency management |
+| Onboarding saves draft locally first, defers backend PATCH until post-login | Original design PATCHed pre-auth and 401'd, losing the user's picks on restart | ✓ Good — v7.5.1, zero data loss, flush verified retry-safe |
+| Onboarding step composition driven by `env.dart` flags/order instead of hardcoded wizard | Lets ops toggle/reorder steps without a code change | ✓ Good — v7.5.1 |
+| Run `/gsd-complete-milestone` retroactively for v7.5 and v7.5.1 together on 2026-07-13 | Both had shipped (ROADMAP.md marked `[x]`, ad-hoc VERIFICATION.md reports existed) but neither had gone through the formal audit/complete/cleanup lifecycle — MILESTONES.md had no entry for either | ✓ Good, but revealed the gap — going forward, run the closeout lifecycle before starting the next milestone, not after |
 
 ## Evolution
 
@@ -123,4 +124,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state.
 
 ---
-*Last updated: 2026-07-12 — v7.4 milestone complete, v7.5 Stability & UX Audit started*
+*Last updated: 2026-07-13 — v7.5.1 milestone complete (v7.5 retroactively archived alongside it); v7.6 not yet defined*

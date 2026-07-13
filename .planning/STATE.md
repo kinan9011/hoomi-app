@@ -2,17 +2,17 @@
 gsd_state_version: 1.0
 milestone: v7.5.1
 milestone_name: Onboarding & Module Personalization
-current_phase: 138
-status: in_milestone_lifecycle
-last_updated: "2026-07-13T00:00:00.000Z"
+current_phase: 5.1
+status: Awaiting next milestone
+last_updated: "2026-07-13T14:26:01.380Z"
 last_activity: 2026-07-13
-last_activity_desc: Phases 135-138 (onboarding local-first save + post-login flush) complete; ship gate verification at `.planning/phases/hoomi_app-138-.../138-VERIFICATION.md`
+last_activity_desc: Milestone v7.5.1 completed and archived
 progress:
-  total_phases: 6
-  completed_phases: 6
-  total_plans: 6
-  completed_plans: 6
-  percent: 100
+  total_phases: 18
+  completed_phases: 1
+  total_plans: 1
+  completed_plans: 4
+  percent: 6
 current_phase_name: Ship Gate (Phase 134 complete)
 ---
 
@@ -27,9 +27,10 @@ See: `.planning/PROJECT.md` (updated 2026-07-11)
 
 ## Current Position
 
-Phase: 134 (complete)
-Status: in_milestone_lifecycle
-Last activity: 2026-07-13 - Completed quick task 260713-kho: execute .planning/phases/hoomi_app-139-enabled-modules-are-device-local/139-PLAN.md
+Phase: Milestone v7.5.1 complete
+Plan: —
+Status: Awaiting next milestone
+Last activity: 2026-07-13 — Milestone v7.5.1 completed and archived
 
 ## Current focus
 
@@ -124,3 +125,7 @@ v7.5.1 Onboarding & Module Personalization (Phases 129..134) — 6 phases, 9 SCs
 ## Next Action
 
 Run milestone lifecycle: `gsd-audit-milestone` → `gsd-complete-milestone` → `gsd-cleanup` (for v7.5.1), then plan phase 135 onward: `/gsd-plan-phase 135`.
+
+## Operator Next Steps
+
+- Start the next milestone with /gsd-new-milestone

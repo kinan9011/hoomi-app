@@ -1,5 +1,42 @@
 # Milestones: Hoomi Flutter App
 
+## v7.5.1 Onboarding & Module Personalization (Shipped: 2026-07-13)
+
+**Phases completed:** 10 phases (129-138), 1 quick task (139) | 28 commits | 102 files (+6664/-776)
+
+**Key accomplishments:**
+
+- Backend `user_preferences` schema + GET/PATCH endpoints (sqlite3 + postgres migrations, 8 backend tests)
+- Flutter preferences layer + module taxonomy (freezed model, repository, controller)
+- Module gating across drawer, router, settings tile, and dashboard section headers
+- 5-step onboarding wizard (welcome → language → currency → modules → dashboard prompt)
+- Settings → Modules re-edit screen with 400ms debounced writes
+- Reworked onboarding to be config-driven via `env.dart` (intro slides + step toggles)
+- Onboarding now saves the draft locally first — no pre-auth backend PATCH (was causing 401s + data loss)
+- `OnboardingFlushService` flushes the pending draft exactly once on the next authenticated transition, retry-safe on failure
+- Enabled-modules set made fully device-local (phase 139)
+- 55 new tests (Flutter + backend); `flutter analyze` baseline held (127 errors, unchanged)
+
+**Known gaps carried forward:** 13 inline dashboard widgets not yet gated; hardcoded 12-currency onboarding fallback (no Flutter `/api/v1/currencies` client yet); GSD lifecycle (audit/complete/cleanup) was not run for this milestone or for v7.5 until 2026-07-13 — process debt, not a code defect (see RETROSPECTIVE.md).
+
+---
+
+## v7.5 Stability & UX Audit (Shipped: 2026-07-12, retroactively archived 2026-07-13)
+
+**Phases completed:** 8 phases (121-128)
+
+**Key accomplishments:**
+
+- Manifest-driven navigation: every route declares `show_drawer` / `show_back_button` (170/170 routes tagged)
+- Repaired 72 wrong/invented inline API paths down to 0
+- Top Sentry crash fixes + async error boundaries + nullable-field guards
+- Accessibility pass: Semantics, 44×44 touch targets, 200% text scale, WCAG AA contrast (14 new tests)
+- Ship gate: l10n sweep, verification report
+
+**Known gap:** the manifest flags from Phase 122 were verified as passing at the time, but a live code audit on 2026-07-13 found `routeChrome()`/`isFullscreen()` path-matching in `adaptive_shell.dart` still resolves the wrong spec for parameterized/child routes — the back button and drawer still don't render correctly on many pages in practice. Root-caused and scoped as v7.6 Phase 1 (see `.planning/v7.5.1-MILESTONE-AUDIT.md`). This milestone was archived retroactively — `/gsd-complete-milestone` was never run for it at the time it shipped.
+
+---
+
 ## v7.1 v7.1 (Shipped: 2026-07-06)
 
 **Phases completed:** 45 phases, 191 plans, 96 tasks
