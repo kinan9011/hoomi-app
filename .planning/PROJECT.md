@@ -18,13 +18,15 @@ Users can reliably find, manage, and update their home inventory across devices 
 **Architecture:** Feature-first clean architecture with `core/` for shared infrastructure (including EventBus, AnalyticsService, BackgroundTaskService) and `features/` for 24+ product modules. All family providers use `.autoDispose`. Router uses RouterNotifier pattern. EventBus decouples WebSocket from feature controllers.  
 **Production status:** Crash reporting (Sentry), analytics (Firebase), push notifications (FCM), CI/CD (GitHub Actions), build flavors (dev/staging/prod), accessibility (WCAG Semantics + text scaling), session security (inactivity timeout + biometric gate).
 
-## Current Milestone: Awaiting v7.6 definition
+## Current Milestone: v7.6 App Correctness & Real Testing
 
-v7.5.1 (Onboarding & Module Personalization) shipped 2026-07-13. Next milestone
-not yet defined — see `.planning/plans/i-want-you-to-vast-cake.md` for the
-drafted v7.6 "App Correctness & Real Testing" scope (nav chrome fix, central
-date serialization, full API sweep, real testing harness), pending
-`/gsd-new-milestone`.
+**Goal:** Fix confirmed live bugs in navigation chrome (back button + drawer resolution), unify date serialization to match the backend's actual schema, sweep and fix broken API calls, and add real testing (widget + unit + live integration) so regressions are caught going forward.
+
+**Target features:**
+- **Nav chrome fix:** `adaptive_shell.dart`'s `routeChrome()`/`isFullscreen()` resolve most-specific route (not first-prefix-match) and handle parameterized (`:id`) segments; reconcile `fullscreen`/`show_drawer`/`show_back_button` manifest flags so primary screens keep their drawer and detail screens get a back button
+- **Central date serialization:** new `lib/core/api/api_date.dart` (`apiDateOnly` / `apiDateTime`), field choice driven by the live backend OpenAPI schema (`/openapi.json`), replacing 5 divergent ad-hoc per-model date serializers
+- **API correctness sweep:** diff every repository call against the OpenAPI schema; fix confirmed breakages (subscription-status 404, onboarding pre-auth 401 legacy path) plus any newly surfaced
+- **Real testing harness:** widget tests for nav chrome per route class, unit tests for date serialization, live create/read/update integration round-trips per module against the real backend
 
 ## Requirements
 
@@ -62,7 +64,7 @@ date serialization, full API sweep, real testing harness), pending
 - [ ] Printing v1.1 Flutter frontend: manufacturers CRUD, field enhancements, multi-color system, locations dashboard, extra fields — v7.0 ✅ v7.3 SHIPPED
 - [ ] Expenses module Flutter frontend (compliance): accounts (rename from wallets), tags, templates, exchange rates, import, receipts, statistics, explorers, MCP, format preferences — v7.4 ✅ COMPLETE
 - [ ] Expenses module Flutter frontend (initial): wallets, categories, transactions, budgets, recurring rules, debts, events, CSV, bills, dashboard widget — v7.0 ⚠️ partial; path + endpoint divergences + invented endpoints must be remediated in v7.4
-- [ ] App correctness re-fix: nav chrome (back button + drawer resolution bugs), central date serialization, full API endpoint sweep, real testing harness (widget + unit + live integration) — drafted for v7.6, not yet started
+- [ ] App correctness re-fix: nav chrome (back button + drawer resolution bugs), central date serialization, full API endpoint sweep, real testing harness (widget + unit + live integration) — v7.6 ACTIVE
 
 ### Out of Scope
 

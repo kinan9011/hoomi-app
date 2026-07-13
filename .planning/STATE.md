@@ -1,19 +1,16 @@
 ---
 gsd_state_version: 1.0
-milestone: v7.5.1
-milestone_name: Onboarding & Module Personalization
-current_phase: 5.1
-status: Awaiting next milestone
-last_updated: "2026-07-13T14:26:01.380Z"
+milestone: v7.6
+milestone_name: App Correctness & Real Testing
+status: planning
+last_updated: "2026-07-13T14:42:37.485Z"
 last_activity: 2026-07-13
-last_activity_desc: Milestone v7.5.1 completed and archived
 progress:
-  total_phases: 18
-  completed_phases: 1
-  total_plans: 1
-  completed_plans: 4
-  percent: 6
-current_phase_name: Ship Gate (Phase 134 complete)
+  total_phases: 0
+  completed_phases: 0
+  total_plans: 0
+  completed_plans: 0
+  percent: 0
 ---
 
 # Project State: Hoomi Flutter App
@@ -27,10 +24,10 @@ See: `.planning/PROJECT.md` (updated 2026-07-11)
 
 ## Current Position
 
-Phase: Milestone v7.5.1 complete
+Phase: Not started (defining requirements)
 Plan: —
-Status: Awaiting next milestone
-Last activity: 2026-07-13 — Milestone v7.5.1 completed and archived
+Status: Defining requirements
+Last activity: 2026-07-13 — Milestone v7.6 started
 
 ## Current focus
 
