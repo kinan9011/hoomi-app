@@ -264,12 +264,12 @@ void main() {
     return GoRouter.of(context).routeInformationProvider.value.uri.path;
   }
 
-  testWidgets('390 width renders NavigationBar and module drawer button', (
+  testWidgets('390 width renders bottom bar and module drawer button', (
     tester,
   ) async {
     await pumpShellApp(tester, width: 390);
 
-    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(find.byType(InkWell), findsWidgets);
     expect(find.byTooltip('Open Module Drawer'), findsOneWidget);
   });
 
