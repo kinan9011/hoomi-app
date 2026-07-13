@@ -6,7 +6,7 @@ status: planning
 last_updated: "2026-07-13T14:42:37.485Z"
 last_activity: 2026-07-13
 progress:
-  total_phases: 0
+  total_phases: 5
   completed_phases: 0
   total_plans: 0
   completed_plans: 0
@@ -20,22 +20,55 @@ progress:
 See: `.planning/PROJECT.md` (updated 2026-07-11)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** v7.5.1 Onboarding & Module Personalization — all 6 phases complete; running milestone audit → complete → cleanup
+**Current focus:** v7.6 App Correctness & Real Testing — roadmap defined (Phases 140-144), ready to plan Phase 140
 
 ## Current Position
 
-Phase: Not started (defining requirements)
+Phase: 140 - Navigation Chrome Fix
 Plan: —
-Status: Defining requirements
-Last activity: 2026-07-13 — Milestone v7.6 started
+Status: Not started (roadmap defined, awaiting `/gsd-plan-phase 140`)
+Last activity: 2026-07-13 — Milestone v7.6 roadmap created (5 phases, 13 requirements, 100% coverage)
 
 ## Current focus
 
-v7.5.1 Onboarding & Module Personalization (Phases 129..134) — 6 phases, 9 SCs:
+v7.6 App Correctness & Real Testing — 5 phases, 13 requirements:
 
-- 9 SCs fully met (100%)
-- 0 SCs blocked
-- Pre-existing test failures (14) and analyzer warnings unchanged from v7.5 baseline
+- Phase 140: Navigation Chrome Fix (NAV-01..04) — most-specific route matching + `:id` resolution + manifest chrome reconciliation
+- Phase 141: Central Date Serialization (DATE-01..03) — `api_date.dart` driven by live OpenAPI schema
+- Phase 142: API Correctness Sweep (API-01..02) — repository-vs-OpenAPI diff, subscription-status 404, onboarding pre-auth 401
+- Phase 143: Real Testing Harness (TEST-01..03) — widget + unit + live integration tests
+- Phase 144: Ship Gate (SHIP-01) — analyze clean, full suite green, manual nav walkthrough, milestone audit
+
+## Milestone v7.5.1 Onboarding & Module Personalization — COMPLETE (2026-07-13)
+
+**Goal:** Ship a 5-step onboarding wizard that captures user preferences, then personalize the app surface by gating modules across the drawer, router, and dashboard.
+
+### Phase outcomes
+
+| Phase | Name | Status |
+|---|---|---|
+| 129 | Backend `user_preferences` schema + endpoints | ✅ Complete |
+| 130 | Flutter prefs layer + module taxonomy | ✅ Complete |
+| 131 | Module gating (drawer / router / settings / dashboard) | ✅ Complete |
+| 132 | Onboarding wizard (5 steps) | ✅ Complete |
+| 133 | Settings → Modules re-edit + 400ms debounce | ✅ Complete |
+| 134 | Ship gate | ✅ Complete |
+| 135 | Onboarding step config driven by env.dart | ✅ Complete |
+| 136 | Persist onboarding draft locally + Sign-in CTA | ✅ Complete |
+| 137 | Flush pending onboarding prefs on sign-in | ✅ Complete |
+| 138 | Ship Gate — onboarding local-first + flush | ✅ Complete |
+
+### Headline numbers
+
+| Metric | Before | After | Delta |
+|---|---|---|---|
+| Commits | 0 | 28 | +28 |
+| Files changed | 0 | 102 | +102 |
+| Net lines | — | +6664/-776 | — |
+| `flutter analyze` errors | 127 | 127 | 0 (baseline held) |
+| New tests (Flutter + Backend) | — | 47 + 8 = 55 | +55 |
+| New i18n keys (en/ar/de) | — | 27 × 3 | +81 |
+| Backend endpoints | 0 | 2 (GET + PATCH prefs) | +2 |
 
 ## Milestone v7.5 — Summary
 
@@ -64,32 +97,7 @@ v7.5.1 Onboarding & Module Personalization (Phases 129..134) — 6 phases, 9 SCs
 | New tests added | — | 23 | +23 |
 | Cold-start debug median | 3015ms | 3015ms | 0 (release BLOCKED) |
 
-## Milestone v7.5.1 Onboarding & Module Personalization — COMPLETE (2026-07-13)
-
-**Goal:** Ship a 5-step onboarding wizard that captures user preferences, then personalize the app surface by gating modules across the drawer, router, and dashboard.
-
-### Phase outcomes
-
-| Phase | Name | Status |
-|---|---|---|
-| 129 | Backend `user_preferences` schema + endpoints | ✅ Complete |
-| 130 | Flutter prefs layer + module taxonomy | ✅ Complete |
-| 131 | Module gating (drawer / router / settings / dashboard) | ✅ Complete |
-| 132 | Onboarding wizard (5 steps) | ✅ Complete |
-| 133 | Settings → Modules re-edit + 400ms debounce | ✅ Complete |
-| 134 | Ship gate | ✅ Complete |
-
-### Headline numbers
-
-| Metric | Before | After | Delta |
-|---|---|---|---|
-| Commits | 0 | 19 | +19 |
-| Files changed | 0 | 51 | +51 |
-| Net lines | — | +2626 | — |
-| `flutter analyze` errors | 127 | 127 | 0 (baseline held) |
-| New tests (Flutter + Backend) | — | 47 + 8 = 55 | +55 |
-| New i18n keys (en/ar/de) | — | 27 × 3 | +81 |
-| Backend endpoints | 0 | 2 (GET + PATCH prefs) | +2 |
+**Known gap (root of v7.6 Phase 140):** the manifest flags from Phase 122 were verified passing at ship time, but a 2026-07-13 code audit found `routeChrome()`/`isFullscreen()` in `adaptive_shell.dart` still resolve the wrong chrome spec for parameterized/child routes (first-prefix-match instead of most-specific, literal `:id` placeholders that never match resolved URLs) — re-fix scoped as v7.6 Phase 140.
 
 ## Milestone v7.4 App-Compliance Cluster — COMPLETE (2026-07-12, archived)
 
@@ -108,6 +116,7 @@ v7.5.1 Onboarding & Module Personalization (Phases 129..134) — 6 phases, 9 SCs
 
 ### Roadmap Evolution
 
+- v7.6 roadmap created 2026-07-13: 5 phases (140-144), 13 requirements, 100% coverage, sequential dependency chain (140 → 141 → 142 → 143 → 144)
 - Phase 135 added: Onboarding step config driven by env.dart (add/remove/reorder intro slides and hide/reorder functional steps)
 - Phase 136 added: Persist onboarding draft locally and end wizard with a Sign in CTA to /login (no pre-auth backend PATCH)
 - Phase 137 added: Flush pending onboarding prefs to backend on sign-in success, same session or later session
@@ -121,8 +130,8 @@ v7.5.1 Onboarding & Module Personalization (Phases 129..134) — 6 phases, 9 SCs
 
 ## Next Action
 
-Run milestone lifecycle: `gsd-audit-milestone` → `gsd-complete-milestone` → `gsd-cleanup` (for v7.5.1), then plan phase 135 onward: `/gsd-plan-phase 135`.
+Plan Phase 140: `/gsd-plan-phase 140` (Navigation Chrome Fix — NAV-01..04).
 
 ## Operator Next Steps
 
-- Start the next milestone with /gsd-new-milestone
+- Review `.planning/ROADMAP.md` v7.6 section and `.planning/REQUIREMENTS.md` traceability, then run `/gsd-plan-phase 140`.

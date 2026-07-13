@@ -38,16 +38,16 @@
 
 | Requirement | Phase | Status |
 |---|---|---|
-| NAV-01 | Phase 1 | Pending |
-| NAV-02 | Phase 1 | Pending |
-| NAV-03 | Phase 1 | Pending |
-| NAV-04 | Phase 1 | Pending |
-| DATE-01 | Phase 2 | Pending |
-| DATE-02 | Phase 2 | Pending |
-| DATE-03 | Phase 2 | Pending |
-| API-01 | Phase 3 | Pending |
-| API-02 | Phase 3 | Pending |
-| TEST-01 | Phase 4 | Pending |
-| TEST-02 | Phase 4 | Pending |
-| TEST-03 | Phase 4 | Pending |
-| SHIP-01 | Phase 5 | Pending |
+| NAV-01 | Phase 140 | Pending |
+| NAV-02 | Phase 140 | Pending |
+| NAV-03 | Phase 140 | Pending |
+| NAV-04 | Phase 140 | Pending |
+| DATE-01 | Phase 141 | Pending |
+| DATE-02 | Phase 141 | Pending |
+| DATE-03 | Phase 141 | Pending |
+| API-01 | Phase 142 | Pending |
+| API-02 | Phase 142 | Pending |
+| TEST-01 | Phase 143 | Pending |
+| TEST-02 | Phase 143 | Pending |
+| TEST-03 | Phase 143 | Pending |
+| SHIP-01 | Phase 144 | Pending |
