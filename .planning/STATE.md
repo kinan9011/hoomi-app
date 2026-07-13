@@ -29,7 +29,7 @@ See: `.planning/PROJECT.md` (updated 2026-07-11)
 
 Phase: 134 (complete)
 Status: in_milestone_lifecycle
-Last activity: 2026-07-13 — Phase 134 Ship Gate complete; verification report at `.planning/v7.5.1/VERIFICATION.md`
+Last activity: 2026-07-13 - Completed quick task 260713-kho: execute .planning/phases/hoomi_app-139-enabled-modules-are-device-local/139-PLAN.md
 
 ## Current focus
 
@@ -105,6 +105,12 @@ v7.5.1 Onboarding & Module Personalization (Phases 129..134) — 6 phases, 9 SCs
 | 118 | Notifications + Notifiers + Webhook + Reporting + MCP + Actions compliance | ✅ Complete |
 | 119 | Backups + Admin + Branding + API Keys + Subscriptions + Statistics compliance | ✅ Complete |
 | 120 | Ship gate + E2E + remaining polish | ✅ Complete |
+
+### Quick Tasks Completed
+
+| # | Description | Date | Commit | Directory |
+|---|-------------|------|--------|-----------|
+| 260713-kho | execute .planning/phases/hoomi_app-139-enabled-modules-are-device-local/139-PLAN.md | 2026-07-13 | fbe95e3b | [260713-kho-execute-planning-phases-hoomi-app-139-en](./quick/260713-kho-execute-planning-phases-hoomi-app-139-en/) |
 
 ## Next Action
 
