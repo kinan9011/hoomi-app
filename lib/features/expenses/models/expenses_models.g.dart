@@ -104,8 +104,8 @@ Map<String, dynamic> _$$AccountOutImplToJson(_$AccountOutImpl instance) =>
       'hidden': instance.hidden,
       'deleted': instance.deleted,
       'status': _$AccountStatusEnumMap[instance.status]!,
-      'createdAt': _nullableDateTimeToJson(instance.createdAt),
-      'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+      'createdAt': apiDateTimeOrNull(instance.createdAt),
+      'updatedAt': apiDateTimeOrNull(instance.updatedAt),
     };
 
 _$AccountBalanceOutImpl _$$AccountBalanceOutImplFromJson(
@@ -221,8 +221,8 @@ Map<String, dynamic> _$$CategoryOutImplToJson(_$CategoryOutImpl instance) =>
       'color': instance.color,
       'icon': instance.icon,
       'transaction_count': instance.transactionCount,
-      'createdAt': _nullableDateTimeToJson(instance.createdAt),
-      'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+      'createdAt': apiDateTimeOrNull(instance.createdAt),
+      'updatedAt': apiDateTimeOrNull(instance.updatedAt),
     };
 
 _$TagOutImpl _$$TagOutImplFromJson(Map<String, dynamic> json) => _$TagOutImpl(
@@ -246,8 +246,8 @@ Map<String, dynamic> _$$TagOutImplToJson(_$TagOutImpl instance) =>
       'hidden': instance.hidden,
       'deleted': instance.deleted,
       'tagGroupId': instance.tagGroupId,
-      'createdAt': _nullableDateTimeToJson(instance.createdAt),
-      'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+      'createdAt': apiDateTimeOrNull(instance.createdAt),
+      'updatedAt': apiDateTimeOrNull(instance.updatedAt),
     };
 
 _$AssignTagsRequestImpl _$$AssignTagsRequestImplFromJson(
@@ -308,8 +308,8 @@ Map<String, dynamic> _$$TagGroupOutImplToJson(_$TagGroupOutImpl instance) =>
       'displayOrder': instance.displayOrder,
       'hidden': instance.hidden,
       'deleted': instance.deleted,
-      'createdAt': _nullableDateTimeToJson(instance.createdAt),
-      'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+      'createdAt': apiDateTimeOrNull(instance.createdAt),
+      'updatedAt': apiDateTimeOrNull(instance.updatedAt),
     };
 
 _$TagCreateImpl _$$TagCreateImplFromJson(Map<String, dynamic> json) =>
@@ -559,8 +559,8 @@ Map<String, dynamic> _$$TemplateOutImplToJson(_$TemplateOutImpl instance) =>
       'scheduleEndDate': instance.scheduleEndDate,
       'scheduleOccurrenceCount': instance.scheduleOccurrenceCount,
       'tagIds': instance.tagIds,
-      'createdAt': _nullableDateTimeToJson(instance.createdAt),
-      'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+      'createdAt': apiDateTimeOrNull(instance.createdAt),
+      'updatedAt': apiDateTimeOrNull(instance.updatedAt),
     };
 
 _$TransactionSplitLineImpl _$$TransactionSplitLineImplFromJson(
@@ -786,8 +786,8 @@ Map<String, dynamic> _$$TransactionOutImplToJson(
   'referenceId': instance.referenceId,
   'tags': instance.tags,
   'splitLines': instance.splitLines,
-  'createdAt': _nullableDateTimeToJson(instance.createdAt),
-  'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+  'createdAt': apiDateTimeOrNull(instance.createdAt),
+  'updatedAt': apiDateTimeOrNull(instance.updatedAt),
 };
 
 _$CalendarOutImpl _$$CalendarOutImplFromJson(Map<String, dynamic> json) =>
@@ -907,8 +907,8 @@ Map<String, dynamic> _$$PictureOutImplToJson(_$PictureOutImpl instance) =>
       'fileSize': instance.fileSize,
       'mimeType': instance.mimeType,
       'deleted': instance.deleted,
-      'createdAt': _nullableDateTimeToJson(instance.createdAt),
-      'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+      'createdAt': apiDateTimeOrNull(instance.createdAt),
+      'updatedAt': apiDateTimeOrNull(instance.updatedAt),
     };
 
 _$ReceiptResultImpl _$$ReceiptResultImplFromJson(Map<String, dynamic> json) =>
@@ -1500,8 +1500,8 @@ Map<String, dynamic> _$$ExplorerOutImplToJson(_$ExplorerOutImpl instance) =>
       'name': instance.name,
       'settingsJson': instance.settingsJson,
       'displayOrder': instance.displayOrder,
-      'createdAt': _nullableDateTimeToJson(instance.createdAt),
-      'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+      'createdAt': apiDateTimeOrNull(instance.createdAt),
+      'updatedAt': apiDateTimeOrNull(instance.updatedAt),
     };
 
 _$FormatPreferencesImpl _$$FormatPreferencesImplFromJson(

@@ -45,7 +45,7 @@ _$ValueOverTimeEntryImpl _$$ValueOverTimeEntryImplFromJson(
 Map<String, dynamic> _$$ValueOverTimeEntryImplToJson(
   _$ValueOverTimeEntryImpl instance,
 ) => <String, dynamic>{
-  'date': _nullableDateTimeToJson(instance.date),
+  'date': apiDateOnlyOrNull(instance.date),
   'value': instance.value,
   'name': instance.name,
 };
@@ -69,8 +69,8 @@ Map<String, dynamic> _$$ValueOverTimeImplToJson(_$ValueOverTimeImpl instance) =>
     <String, dynamic>{
       'valueAtStart': instance.priceAtStart,
       'valueAtEnd': instance.priceAtEnd,
-      'start': _nullableDateTimeToJson(instance.start),
-      'end': _nullableDateTimeToJson(instance.end),
+      'start': apiDateOnlyOrNull(instance.start),
+      'end': apiDateOnlyOrNull(instance.end),
       'entries': instance.entries,
     };
 
@@ -101,8 +101,8 @@ Map<String, dynamic> _$$LendingSummaryImplToJson(
   'id': instance.id,
   'itemId': instance.itemId,
   'borrowerName': instance.borrowerName,
-  'lentDate': _nullableDateTimeToJson(instance.lentDate),
-  'expectedReturnDate': _nullableDateTimeToJson(instance.expectedReturnDate),
+  'lentDate': apiDateOnlyOrNull(instance.lentDate),
+  'expectedReturnDate': apiDateOnlyOrNull(instance.expectedReturnDate),
   'notes': instance.notes,
 };
 

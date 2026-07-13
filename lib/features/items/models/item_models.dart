@@ -1,6 +1,7 @@
 // ignore_for_file: invalid_annotation_target
 
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:hoomi_app/core/api/api_date.dart';
 
 part 'item_models.freezed.dart';
 part 'item_models.g.dart';
@@ -52,7 +53,7 @@ class ItemSummary with _$ItemSummary {
     @JsonKey(name: 'thumbnailId') String? thumbnailId,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _utcDateOnlyToJson,
+      toJson: apiDateOnlyOrNull,
     )
     DateTime? warrantyExpires,
     String? barcode,
@@ -128,7 +129,7 @@ class ItemDetail with _$ItemDetail {
     num? purchasePrice,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _utcDateOnlyToJson,
+      toJson: apiDateOnlyOrNull,
     )
     DateTime? purchaseTime,
     String? purchaseFrom,
@@ -139,19 +140,19 @@ class ItemDetail with _$ItemDetail {
     String? insurancePolicyNumber,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _utcDateOnlyToJson,
+      toJson: apiDateOnlyOrNull,
     )
     DateTime? insuranceStartDate,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _utcDateOnlyToJson,
+      toJson: apiDateOnlyOrNull,
     )
     DateTime? insuranceEndDate,
     String? insuranceNotes,
     @Default(false) bool lifetimeWarranty,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _utcDateOnlyToJson,
+      toJson: apiDateOnlyOrNull,
     )
     DateTime? warrantyExpires,
     String? warrantyDetails,
@@ -171,7 +172,7 @@ class ItemDetail with _$ItemDetail {
     @Default(false) bool syncChildItemsLocations,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _utcDateOnlyToJson,
+      toJson: apiDateOnlyOrNull,
     )
     DateTime? soldTime,
     String? soldTo,
@@ -348,12 +349,12 @@ class MaintenanceEntrySummary with _$MaintenanceEntrySummary {
     required String itemId,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _utcDateOnlyToJson,
+      toJson: apiDateOnlyOrNull,
     )
     DateTime? completedDate,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _utcDateOnlyToJson,
+      toJson: apiDateOnlyOrNull,
     )
     DateTime? scheduledDate,
     required String name,
@@ -415,13 +416,13 @@ class ItemUpdateRequest with _$ItemUpdateRequest {
     @Default('') String insurancePolicyNumber,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _utcDateOnlyToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? insuranceStartDate,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _utcDateOnlyToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? insuranceEndDate,
@@ -442,14 +443,14 @@ class ItemUpdateRequest with _$ItemUpdateRequest {
     @Default(false) bool lifetimeWarranty,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _utcDateOnlyToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? warrantyExpires,
     @Default('') String warrantyDetails,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _utcDateOnlyToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? purchaseTime,
@@ -462,7 +463,7 @@ class ItemUpdateRequest with _$ItemUpdateRequest {
     num? purchasePrice,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _utcDateOnlyToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? soldTime,
@@ -539,23 +540,23 @@ class LendingRecord with _$LendingRecord {
     required String borrowerName,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _utcDateOnlyToJson,
+      toJson: apiDateOnlyOrNull,
     )
     DateTime? lentDate,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _utcDateOnlyToJson,
+      toJson: apiDateOnlyOrNull,
     )
     DateTime? expectedReturnDate,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _utcDateOnlyToJson,
+      toJson: apiDateOnlyOrNull,
     )
     DateTime? returnedDate,
     String? notes,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _utcDateOnlyToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? createdAt,
   }) = _LendingRecord;
@@ -572,13 +573,13 @@ class LendingRecordCreate with _$LendingRecordCreate {
     required String borrowerName,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _utcDateOnlyToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? lentDate,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _utcDateOnlyToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? expectedReturnDate,
@@ -611,7 +612,7 @@ class ActivityLogEntry with _$ActivityLogEntry {
     String? userId,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _utcDateOnlyToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? createdAt,
   }) = _ActivityLogEntry;
@@ -645,13 +646,13 @@ class ConditionEntry with _$ConditionEntry {
     @JsonKey(
       name: 'created_at',
       fromJson: _nullableDateTimeFromJson,
-      toJson: _utcDateOnlyToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? createdAt,
     @JsonKey(
       name: 'updated_at',
       fromJson: _nullableDateTimeFromJson,
-      toJson: _utcDateOnlyToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? updatedAt,
   }) = _ConditionEntry;
@@ -666,13 +667,13 @@ class MaintenanceEntryCreate with _$MaintenanceEntryCreate {
     required String name,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _utcDateOnlyToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? scheduledDate,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _utcDateOnlyToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? completedDate,
@@ -693,13 +694,13 @@ class MaintenanceEntryUpdate with _$MaintenanceEntryUpdate {
     required String name,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _utcDateOnlyToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? scheduledDate,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _utcDateOnlyToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? completedDate,
@@ -734,12 +735,6 @@ DateTime? _nullableDateTimeFromJson(Object? value) {
   }
 
   return null;
-}
-
-// ponytail: helper name says "date only" but now emits full RFC3339 — rename when convenient.
-String? _utcDateOnlyToJson(DateTime? value) {
-  if (value == null) return null;
-  return value.toUtc().toIso8601String();
 }
 
 num? _nullableNumFromJson(Object? value) {
@@ -872,7 +867,7 @@ class OcrReceiptResult with _$OcrReceiptResult {
     String? vendor,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _utcDateOnlyToJson,
+      toJson: apiDateOnlyOrNull,
     )
     DateTime? purchaseDate,
   }) = _OcrReceiptResult;
@@ -904,32 +899,32 @@ class ItemTrashOut with _$ItemTrashOut {
     String? thumbnailId,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _utcDateOnlyToJson,
+      toJson: apiDateOnlyOrNull,
     )
     DateTime? warrantyExpires,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _utcDateOnlyToJson,
+      toJson: apiDateOnlyOrNull,
     )
     DateTime? soldTime,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _utcDateOnlyToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? deletedAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _utcDateOnlyToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? expiresAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _utcDateOnlyToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? createdAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _utcDateOnlyToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? updatedAt,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)

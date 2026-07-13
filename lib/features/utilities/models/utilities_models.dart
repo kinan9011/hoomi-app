@@ -1,6 +1,7 @@
 // ignore_for_file: invalid_annotation_target
 
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:hoomi_app/core/api/api_date.dart';
 
 part 'utilities_models.freezed.dart';
 part 'utilities_models.g.dart';
@@ -136,17 +137,17 @@ class MeterOut with _$MeterOut {
     @Default(true) bool active,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? createdAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? updatedAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? lastReadingAt,
   }) = _MeterOut;
@@ -165,13 +166,13 @@ class MeterContractCreate with _$MeterContractCreate {
     String? contractNumber,
     @Default('EUR') String currency,
     required PeriodKind periodKind,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
     required DateTime periodStart,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
     required DateTime validFrom,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
     )
     DateTime? validUntil,
     @Default(false) bool autoRenew,
@@ -200,17 +201,17 @@ class MeterContractUpdate with _$MeterContractUpdate {
     PeriodKind? periodKind,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
     )
     DateTime? periodStart,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
     )
     DateTime? validFrom,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
     )
     DateTime? validUntil,
     bool? autoRenew,
@@ -240,13 +241,13 @@ class MeterContractOut with _$MeterContractOut {
     String? contractNumber,
     required String currency,
     required PeriodKind periodKind,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
     required DateTime periodStart,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
     required DateTime validFrom,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
     )
     DateTime? validUntil,
     required bool autoRenew,
@@ -261,12 +262,12 @@ class MeterContractOut with _$MeterContractOut {
     @Default(90.0) double allowanceWarnPercent,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? createdAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? updatedAt,
   }) = _MeterContractOut;
@@ -281,7 +282,7 @@ class MeterContractOut with _$MeterContractOut {
 class PrepaymentAdjustmentCreate with _$PrepaymentAdjustmentCreate {
   const factory PrepaymentAdjustmentCreate({
     @Default(0.0) double amount,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
     required DateTime effectiveFrom,
     @Default('') String note,
   }) = _PrepaymentAdjustmentCreate;
@@ -296,7 +297,7 @@ class PrepaymentAdjustmentUpdate with _$PrepaymentAdjustmentUpdate {
     double? amount,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
     )
     DateTime? effectiveFrom,
     String? note,
@@ -313,17 +314,17 @@ class PrepaymentAdjustmentOut with _$PrepaymentAdjustmentOut {
     required String groupId,
     required String contractId,
     required double amount,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
     required DateTime effectiveFrom,
     @Default('') String note,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? createdAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? updatedAt,
   }) = _PrepaymentAdjustmentOut;
@@ -338,7 +339,7 @@ class PrepaymentAdjustmentOut with _$PrepaymentAdjustmentOut {
 class MeterPaymentCreate with _$MeterPaymentCreate {
   const factory MeterPaymentCreate({
     @Default(0.0) double amount,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
     required DateTime paidAt,
     @Default('') String note,
   }) = _MeterPaymentCreate;
@@ -353,7 +354,7 @@ class MeterPaymentUpdate with _$MeterPaymentUpdate {
     double? amount,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? paidAt,
     String? note,
@@ -370,17 +371,17 @@ class MeterPaymentOut with _$MeterPaymentOut {
     required String groupId,
     required String contractId,
     required double amount,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
     required DateTime paidAt,
     @Default('') String note,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? createdAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? updatedAt,
   }) = _MeterPaymentOut;
@@ -430,12 +431,12 @@ class MeterDeviceOut with _$MeterDeviceOut {
     @Default(true) bool active,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? createdAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? updatedAt,
   }) = _MeterDeviceOut;
@@ -453,7 +454,7 @@ class MeterReadingCreate with _$MeterReadingCreate {
     String? deviceId,
     required double value,
     required ReadingType readingType,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
     required DateTime readingAt,
     @Default(ReadingSource.manual) ReadingSource source,
   }) = _MeterReadingCreate;
@@ -468,7 +469,7 @@ class MeterReadingUpdate with _$MeterReadingUpdate {
     double? value,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? readingAt,
   }) = _MeterReadingUpdate;
@@ -480,7 +481,7 @@ class MeterReadingUpdate with _$MeterReadingUpdate {
 @freezed
 class ImportReadingRow with _$ImportReadingRow {
   const factory ImportReadingRow({
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
     required DateTime readingAt,
     required double value,
     required ReadingType readingType,
@@ -562,18 +563,18 @@ class MeterReadingOut with _$MeterReadingOut {
     String? deviceId,
     required double value,
     required ReadingType readingType,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
     required DateTime readingAt,
     required ReadingSource source,
     String? externalId,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? createdAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? updatedAt,
   }) = _MeterReadingOut;
@@ -606,9 +607,6 @@ DateTime? _nullableDateTimeFromJson(Object? value) {
   return null;
 }
 
-String? _nullableDateTimeToJson(DateTime? value) =>
-    value?.toUtc().toIso8601String();
-
 DateTime _dateTimeFromJson(Object? value) {
   final parsed = _nullableDateTimeFromJson(value);
   if (parsed == null) {
@@ -618,8 +616,6 @@ DateTime _dateTimeFromJson(Object? value) {
   }
   return parsed;
 }
-
-String _dateTimeToJson(DateTime value) => value.toUtc().toIso8601String();
 
 // ─── Stats Sub-Types ──────────────────────────────────────────────────────────
 
@@ -677,7 +673,7 @@ class AnomalyOut with _$AnomalyOut {
   const factory AnomalyOut({
     required String readingId,
     required double value,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
     required DateTime readingAt,
     @Default(0.0) double mean,
     @Default(0.0) double stdDev,
@@ -694,9 +690,9 @@ class AnomalyOut with _$AnomalyOut {
 class MeterStatsOut with _$MeterStatsOut {
   const factory MeterStatsOut({
     required String meterId,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
     required DateTime periodStart,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
     required DateTime periodEnd,
     @Default(0.0) double consumed,
     @Default(CostResult()) CostResult costToDate,

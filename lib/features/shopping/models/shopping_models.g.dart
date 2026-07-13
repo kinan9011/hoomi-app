@@ -92,8 +92,8 @@ Map<String, dynamic> _$$StoreOutImplToJson(_$StoreOutImpl instance) =>
       'address': instance.address,
       'description': instance.description,
       'aisleCount': instance.aisleCount,
-      'createdAt': _nullableDateTimeToJson(instance.createdAt),
-      'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+      'createdAt': apiDateTimeOrNull(instance.createdAt),
+      'updatedAt': apiDateTimeOrNull(instance.updatedAt),
     };
 
 _$AisleCreateImpl _$$AisleCreateImplFromJson(Map<String, dynamic> json) =>
@@ -130,8 +130,8 @@ Map<String, dynamic> _$$AisleOutImplToJson(_$AisleOutImpl instance) =>
       'storeId': instance.storeId,
       'name': instance.name,
       'order': instance.order,
-      'createdAt': _nullableDateTimeToJson(instance.createdAt),
-      'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+      'createdAt': apiDateTimeOrNull(instance.createdAt),
+      'updatedAt': apiDateTimeOrNull(instance.updatedAt),
     };
 
 _$AisleCategoryEntryImpl _$$AisleCategoryEntryImplFromJson(
@@ -263,9 +263,9 @@ Map<String, dynamic> _$$ShoppingListOutImplToJson(
   'sourceTemplateId': instance.sourceTemplateId,
   'estimatedTotal': _nullableNumToJson(instance.estimatedTotal),
   'actualTotal': _nullableNumToJson(instance.actualTotal),
-  'completedAt': _nullableDateTimeToJson(instance.completedAt),
-  'createdAt': _nullableDateTimeToJson(instance.createdAt),
-  'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+  'completedAt': apiDateTimeOrNull(instance.completedAt),
+  'createdAt': apiDateTimeOrNull(instance.createdAt),
+  'updatedAt': apiDateTimeOrNull(instance.updatedAt),
 };
 
 _$ShoppingListPaginatedResultImpl _$$ShoppingListPaginatedResultImplFromJson(
@@ -440,8 +440,8 @@ Map<String, dynamic> _$$ShoppingItemOutImplToJson(
   'foodItem': instance.foodItem?.toJson(),
   'suppliesItem': instance.suppliesItem?.toJson(),
   'sourceItemId': instance.sourceItemId,
-  'createdAt': _nullableDateTimeToJson(instance.createdAt),
-  'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+  'createdAt': apiDateTimeOrNull(instance.createdAt),
+  'updatedAt': apiDateTimeOrNull(instance.updatedAt),
 };
 
 _$ShoppingTemplateCreateImpl _$$ShoppingTemplateCreateImplFromJson(
@@ -496,8 +496,8 @@ Map<String, dynamic> _$$ShoppingTemplateOutImplToJson(
   'description': instance.description,
   'storeId': instance.storeId,
   'itemCount': instance.itemCount,
-  'createdAt': _nullableDateTimeToJson(instance.createdAt),
-  'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+  'createdAt': apiDateTimeOrNull(instance.createdAt),
+  'updatedAt': apiDateTimeOrNull(instance.updatedAt),
 };
 
 _$ShoppingTripItemImpl _$$ShoppingTripItemImplFromJson(

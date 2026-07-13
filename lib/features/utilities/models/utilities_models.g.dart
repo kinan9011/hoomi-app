@@ -87,9 +87,9 @@ Map<String, dynamic> _$$MeterOutImplToJson(_$MeterOutImpl instance) =>
       'meterNumber': instance.meterNumber,
       'notes': instance.notes,
       'active': instance.active,
-      'createdAt': _nullableDateTimeToJson(instance.createdAt),
-      'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
-      'lastReadingAt': _nullableDateTimeToJson(instance.lastReadingAt),
+      'createdAt': apiDateTimeOrNull(instance.createdAt),
+      'updatedAt': apiDateTimeOrNull(instance.updatedAt),
+      'lastReadingAt': apiDateTimeOrNull(instance.lastReadingAt),
     };
 
 _$MeterContractCreateImpl _$$MeterContractCreateImplFromJson(
@@ -131,9 +131,9 @@ Map<String, dynamic> _$$MeterContractCreateImplToJson(
   'contractNumber': instance.contractNumber,
   'currency': instance.currency,
   'periodKind': _$PeriodKindEnumMap[instance.periodKind]!,
-  'periodStart': _dateTimeToJson(instance.periodStart),
-  'validFrom': _dateTimeToJson(instance.validFrom),
-  'validUntil': _nullableDateTimeToJson(instance.validUntil),
+  'periodStart': apiDateOnly(instance.periodStart),
+  'validFrom': apiDateOnly(instance.validFrom),
+  'validUntil': apiDateOnlyOrNull(instance.validUntil),
   'autoRenew': instance.autoRenew,
   'basePrice': instance.basePrice,
   'includedUnits': instance.includedUnits,
@@ -212,9 +212,9 @@ Map<String, dynamic> _$$MeterContractUpdateImplToJson(
   'contractNumber': instance.contractNumber,
   'currency': instance.currency,
   'periodKind': _$PeriodKindEnumMap[instance.periodKind],
-  'periodStart': _nullableDateTimeToJson(instance.periodStart),
-  'validFrom': _nullableDateTimeToJson(instance.validFrom),
-  'validUntil': _nullableDateTimeToJson(instance.validUntil),
+  'periodStart': apiDateOnlyOrNull(instance.periodStart),
+  'validFrom': apiDateOnlyOrNull(instance.validFrom),
+  'validUntil': apiDateOnlyOrNull(instance.validUntil),
   'autoRenew': instance.autoRenew,
   'basePrice': instance.basePrice,
   'includedUnits': instance.includedUnits,
@@ -275,9 +275,9 @@ Map<String, dynamic> _$$MeterContractOutImplToJson(
   'contractNumber': instance.contractNumber,
   'currency': instance.currency,
   'periodKind': _$PeriodKindEnumMap[instance.periodKind]!,
-  'periodStart': _dateTimeToJson(instance.periodStart),
-  'validFrom': _dateTimeToJson(instance.validFrom),
-  'validUntil': _nullableDateTimeToJson(instance.validUntil),
+  'periodStart': apiDateOnly(instance.periodStart),
+  'validFrom': apiDateOnly(instance.validFrom),
+  'validUntil': apiDateOnlyOrNull(instance.validUntil),
   'autoRenew': instance.autoRenew,
   'basePrice': instance.basePrice,
   'includedUnits': instance.includedUnits,
@@ -289,8 +289,8 @@ Map<String, dynamic> _$$MeterContractOutImplToJson(
   'prepaymentCycle': _$PrepaymentCycleEnumMap[instance.prepaymentCycle]!,
   'notes': instance.notes,
   'allowanceWarnPercent': instance.allowanceWarnPercent,
-  'createdAt': _nullableDateTimeToJson(instance.createdAt),
-  'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+  'createdAt': apiDateTimeOrNull(instance.createdAt),
+  'updatedAt': apiDateTimeOrNull(instance.updatedAt),
 };
 
 _$PrepaymentAdjustmentCreateImpl _$$PrepaymentAdjustmentCreateImplFromJson(
@@ -305,7 +305,7 @@ Map<String, dynamic> _$$PrepaymentAdjustmentCreateImplToJson(
   _$PrepaymentAdjustmentCreateImpl instance,
 ) => <String, dynamic>{
   'amount': instance.amount,
-  'effectiveFrom': _dateTimeToJson(instance.effectiveFrom),
+  'effectiveFrom': apiDateOnly(instance.effectiveFrom),
   'note': instance.note,
 };
 
@@ -321,7 +321,7 @@ Map<String, dynamic> _$$PrepaymentAdjustmentUpdateImplToJson(
   _$PrepaymentAdjustmentUpdateImpl instance,
 ) => <String, dynamic>{
   'amount': instance.amount,
-  'effectiveFrom': _nullableDateTimeToJson(instance.effectiveFrom),
+  'effectiveFrom': apiDateOnlyOrNull(instance.effectiveFrom),
   'note': instance.note,
 };
 
@@ -345,10 +345,10 @@ Map<String, dynamic> _$$PrepaymentAdjustmentOutImplToJson(
   'groupId': instance.groupId,
   'contractId': instance.contractId,
   'amount': instance.amount,
-  'effectiveFrom': _dateTimeToJson(instance.effectiveFrom),
+  'effectiveFrom': apiDateOnly(instance.effectiveFrom),
   'note': instance.note,
-  'createdAt': _nullableDateTimeToJson(instance.createdAt),
-  'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+  'createdAt': apiDateTimeOrNull(instance.createdAt),
+  'updatedAt': apiDateTimeOrNull(instance.updatedAt),
 };
 
 _$MeterPaymentCreateImpl _$$MeterPaymentCreateImplFromJson(
@@ -363,7 +363,7 @@ Map<String, dynamic> _$$MeterPaymentCreateImplToJson(
   _$MeterPaymentCreateImpl instance,
 ) => <String, dynamic>{
   'amount': instance.amount,
-  'paidAt': _dateTimeToJson(instance.paidAt),
+  'paidAt': apiDateTime(instance.paidAt),
   'note': instance.note,
 };
 
@@ -379,7 +379,7 @@ Map<String, dynamic> _$$MeterPaymentUpdateImplToJson(
   _$MeterPaymentUpdateImpl instance,
 ) => <String, dynamic>{
   'amount': instance.amount,
-  'paidAt': _nullableDateTimeToJson(instance.paidAt),
+  'paidAt': apiDateTimeOrNull(instance.paidAt),
   'note': instance.note,
 };
 
@@ -403,10 +403,10 @@ Map<String, dynamic> _$$MeterPaymentOutImplToJson(
   'groupId': instance.groupId,
   'contractId': instance.contractId,
   'amount': instance.amount,
-  'paidAt': _dateTimeToJson(instance.paidAt),
+  'paidAt': apiDateTime(instance.paidAt),
   'note': instance.note,
-  'createdAt': _nullableDateTimeToJson(instance.createdAt),
-  'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+  'createdAt': apiDateTimeOrNull(instance.createdAt),
+  'updatedAt': apiDateTimeOrNull(instance.updatedAt),
 };
 
 _$MeterDeviceCreateImpl _$$MeterDeviceCreateImplFromJson(
@@ -470,8 +470,8 @@ Map<String, dynamic> _$$MeterDeviceOutImplToJson(
   'externalId': instance.externalId,
   'icon': instance.icon,
   'active': instance.active,
-  'createdAt': _nullableDateTimeToJson(instance.createdAt),
-  'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+  'createdAt': apiDateTimeOrNull(instance.createdAt),
+  'updatedAt': apiDateTimeOrNull(instance.updatedAt),
 };
 
 _$MeterReadingCreateImpl _$$MeterReadingCreateImplFromJson(
@@ -494,7 +494,7 @@ Map<String, dynamic> _$$MeterReadingCreateImplToJson(
   'deviceId': instance.deviceId,
   'value': instance.value,
   'readingType': _$ReadingTypeEnumMap[instance.readingType]!,
-  'readingAt': _dateTimeToJson(instance.readingAt),
+  'readingAt': apiDateTime(instance.readingAt),
   'source': _$ReadingSourceEnumMap[instance.source]!,
 };
 
@@ -521,7 +521,7 @@ Map<String, dynamic> _$$MeterReadingUpdateImplToJson(
   _$MeterReadingUpdateImpl instance,
 ) => <String, dynamic>{
   'value': instance.value,
-  'readingAt': _nullableDateTimeToJson(instance.readingAt),
+  'readingAt': apiDateTimeOrNull(instance.readingAt),
 };
 
 _$ImportReadingRowImpl _$$ImportReadingRowImplFromJson(
@@ -540,7 +540,7 @@ _$ImportReadingRowImpl _$$ImportReadingRowImplFromJson(
 Map<String, dynamic> _$$ImportReadingRowImplToJson(
   _$ImportReadingRowImpl instance,
 ) => <String, dynamic>{
-  'readingAt': _dateTimeToJson(instance.readingAt),
+  'readingAt': apiDateTime(instance.readingAt),
   'value': instance.value,
   'readingType': _$ReadingTypeEnumMap[instance.readingType]!,
   'source': _$ReadingSourceEnumMap[instance.source]!,
@@ -660,11 +660,11 @@ Map<String, dynamic> _$$MeterReadingOutImplToJson(
   'deviceId': instance.deviceId,
   'value': instance.value,
   'readingType': _$ReadingTypeEnumMap[instance.readingType]!,
-  'readingAt': _dateTimeToJson(instance.readingAt),
+  'readingAt': apiDateTime(instance.readingAt),
   'source': _$ReadingSourceEnumMap[instance.source]!,
   'externalId': instance.externalId,
-  'createdAt': _nullableDateTimeToJson(instance.createdAt),
-  'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+  'createdAt': apiDateTimeOrNull(instance.createdAt),
+  'updatedAt': apiDateTimeOrNull(instance.updatedAt),
 };
 
 _$CostResultImpl _$$CostResultImplFromJson(Map<String, dynamic> json) =>
@@ -744,7 +744,7 @@ Map<String, dynamic> _$$AnomalyOutImplToJson(_$AnomalyOutImpl instance) =>
     <String, dynamic>{
       'readingId': instance.readingId,
       'value': instance.value,
-      'readingAt': _dateTimeToJson(instance.readingAt),
+      'readingAt': apiDateTime(instance.readingAt),
       'mean': instance.mean,
       'stdDev': instance.stdDev,
       'deviation': instance.deviation,
@@ -789,8 +789,8 @@ _$MeterStatsOutImpl _$$MeterStatsOutImplFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$$MeterStatsOutImplToJson(_$MeterStatsOutImpl instance) =>
     <String, dynamic>{
       'meterId': instance.meterId,
-      'periodStart': _dateTimeToJson(instance.periodStart),
-      'periodEnd': _dateTimeToJson(instance.periodEnd),
+      'periodStart': apiDateOnly(instance.periodStart),
+      'periodEnd': apiDateOnly(instance.periodEnd),
       'consumed': instance.consumed,
       'costToDate': instance.costToDate,
       'prepaidToDate': instance.prepaidToDate,

@@ -159,8 +159,8 @@ _$FilamentOutImpl _$$FilamentOutImplFromJson(
 Map<String, dynamic> _$$FilamentOutImplToJson(_$FilamentOutImpl instance) =>
     <String, dynamic>{
       'id': instance.id,
-      'createdAt': _nullableDateTimeToJson(instance.createdAt),
-      'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+      'createdAt': apiDateTimeOrNull(instance.createdAt),
+      'updatedAt': apiDateTimeOrNull(instance.updatedAt),
       'name': instance.name,
       'material': instance.material,
       'manufacturerId': instance.manufacturerId,
@@ -244,8 +244,8 @@ Map<String, dynamic> _$$ManufacturerOutImplToJson(
   _$ManufacturerOutImpl instance,
 ) => <String, dynamic>{
   'id': instance.id,
-  'createdAt': _nullableDateTimeToJson(instance.createdAt),
-  'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+  'createdAt': apiDateTimeOrNull(instance.createdAt),
+  'updatedAt': apiDateTimeOrNull(instance.updatedAt),
   'name': instance.name,
   'comment': instance.comment,
   'emptySpoolWeight': instance.emptySpoolWeight,
@@ -279,7 +279,7 @@ Map<String, dynamic> _$$SpoolCreateImplToJson(_$SpoolCreateImpl instance) =>
       'weightTotal': _doubleToJson(instance.weightTotal),
       'weightUsed': _doubleToJson(instance.weightUsed),
       'price': _doubleToJson(instance.price),
-      'purchaseDate': _nullableDateTimeToJson(instance.purchaseDate),
+      'purchaseDate': apiDateOnlyOrNull(instance.purchaseDate),
       'lotNumber': instance.lotNumber,
       'notes': instance.notes,
       'visibility': instance.visibility,
@@ -319,7 +319,7 @@ Map<String, dynamic> _$$SpoolBatchCreateImplToJson(
   'weightTotal': _doubleToJson(instance.weightTotal),
   'weightUsed': _doubleToJson(instance.weightUsed),
   'price': _doubleToJson(instance.price),
-  'purchaseDate': _nullableDateTimeToJson(instance.purchaseDate),
+  'purchaseDate': apiDateOnlyOrNull(instance.purchaseDate),
   'lotNumber': instance.lotNumber,
   'notes': instance.notes,
   'visibility': instance.visibility,
@@ -355,8 +355,8 @@ Map<String, dynamic> _$$SpoolUpdateImplToJson(_$SpoolUpdateImpl instance) =>
     <String, dynamic>{
       'weightTotal': _nullableDoubleToJson(instance.weightTotal),
       'price': _nullableDoubleToJson(instance.price),
-      'purchaseDate': _nullableDateTimeToJson(instance.purchaseDate),
-      'openedAt': _nullableDateTimeToJson(instance.openedAt),
+      'purchaseDate': apiDateOnlyOrNull(instance.purchaseDate),
+      'openedAt': apiDateTimeOrNull(instance.openedAt),
       'archived': instance.archived,
       'lotNumber': instance.lotNumber,
       'notes': instance.notes,
@@ -417,8 +417,8 @@ Map<String, dynamic> _$$SpoolOutImplToJson(_$SpoolOutImpl instance) =>
       'weightRemaining': _doubleToJson(instance.weightRemaining),
       'percentRemaining': _doubleToJson(instance.percentRemaining),
       'price': _doubleToJson(instance.price),
-      'purchaseDate': _nullableDateTimeToJson(instance.purchaseDate),
-      'openedAt': _nullableDateTimeToJson(instance.openedAt),
+      'purchaseDate': apiDateOnlyOrNull(instance.purchaseDate),
+      'openedAt': apiDateTimeOrNull(instance.openedAt),
       'archived': instance.archived,
       'lotNumber': instance.lotNumber,
       'notes': instance.notes,
@@ -429,10 +429,10 @@ Map<String, dynamic> _$$SpoolOutImplToJson(_$SpoolOutImpl instance) =>
       'volumeUsed': _nullableDoubleToJson(instance.volumeUsed),
       'volumeRemaining': _nullableDoubleToJson(instance.volumeRemaining),
       'emptySpoolWeight': _nullableDoubleToJson(instance.emptySpoolWeight),
-      'lastUsedAt': _nullableDateTimeToJson(instance.lastUsedAt),
+      'lastUsedAt': apiDateTimeOrNull(instance.lastUsedAt),
       'extraFields': instance.extraFields,
-      'createdAt': _nullableDateTimeToJson(instance.createdAt),
-      'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+      'createdAt': apiDateTimeOrNull(instance.createdAt),
+      'updatedAt': apiDateTimeOrNull(instance.updatedAt),
     };
 
 _$SpoolQueryImpl _$$SpoolQueryImplFromJson(Map<String, dynamic> json) =>
@@ -494,7 +494,7 @@ Map<String, dynamic> _$$PrintJobUpdateImplToJson(
   if (instance.name case final value?) 'name': value,
   if (instance.durationMins case final value?) 'durationMins': value,
   if (instance.status case final value?) 'status': value,
-  if (_nullableDateTimeToJson(instance.printedAt) case final value?)
+  if (apiDateTimeOrNull(instance.printedAt) case final value?)
     'printedAt': value,
   if (instance.printerName case final value?) 'printerName': value,
   if (instance.notes case final value?) 'notes': value,
@@ -527,15 +527,15 @@ Map<String, dynamic> _$$PrintJobOutImplToJson(_$PrintJobOutImpl instance) =>
       'weightUsed': _doubleToJson(instance.weightUsed),
       'durationMins': instance.durationMins,
       'status': instance.status,
-      'printedAt': _nullableDateTimeToJson(instance.printedAt),
+      'printedAt': apiDateTimeOrNull(instance.printedAt),
       'printerName': instance.printerName,
       'notes': instance.notes,
       'spoolId': instance.spoolId,
       'source': instance.source,
       'moonrakerJobId': instance.moonrakerJobId,
       'printerId': instance.printerId,
-      'createdAt': _nullableDateTimeToJson(instance.createdAt),
-      'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+      'createdAt': apiDateTimeOrNull(instance.createdAt),
+      'updatedAt': apiDateTimeOrNull(instance.updatedAt),
     };
 
 _$PrintingStatsImpl _$$PrintingStatsImplFromJson(Map<String, dynamic> json) =>
@@ -906,7 +906,7 @@ Map<String, dynamic> _$$WeightHistoryEntryImplToJson(
   'delta': _doubleToJson(instance.delta),
   'resultingWeight': _doubleToJson(instance.resultingWeight),
   'printJobId': instance.printJobId,
-  'createdAt': _nullableDateTimeToJson(instance.createdAt),
+  'createdAt': apiDateTimeOrNull(instance.createdAt),
 };
 
 _$PaginatedResultImpl<T> _$$PaginatedResultImplFromJson<T>(
@@ -1044,8 +1044,8 @@ Map<String, dynamic> _$$PrinterOutImplToJson(_$PrinterOutImpl instance) =>
       'lastError': instance.lastError,
       'activeSpoolId': instance.activeSpoolId,
       'activeSpoolName': instance.activeSpoolName,
-      'createdAt': _nullableDateTimeToJson(instance.createdAt),
-      'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+      'createdAt': apiDateTimeOrNull(instance.createdAt),
+      'updatedAt': apiDateTimeOrNull(instance.updatedAt),
     };
 
 _$PrinterTestResultImpl _$$PrinterTestResultImplFromJson(
@@ -1082,7 +1082,7 @@ Map<String, dynamic> _$$BackupExportResponseImplToJson(
   _$BackupExportResponseImpl instance,
 ) => <String, dynamic>{
   'version': instance.version,
-  'exportedAt': _nullableDateTimeToJson(instance.exportedAt),
+  'exportedAt': apiDateTimeOrNull(instance.exportedAt),
   'filaments': instance.filaments,
   'spools': instance.spools,
   'printJobs': instance.printJobs,

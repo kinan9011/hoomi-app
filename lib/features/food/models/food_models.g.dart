@@ -51,8 +51,8 @@ Map<String, dynamic> _$$FoodCategoryOutImplToJson(
   'id': instance.id,
   'name': instance.name,
   'description': instance.description,
-  'createdAt': _nullableDateTimeToJson(instance.createdAt),
-  'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+  'createdAt': apiDateTimeOrNull(instance.createdAt),
+  'updatedAt': apiDateTimeOrNull(instance.updatedAt),
   'itemCount': instance.itemCount,
 };
 
@@ -73,13 +73,13 @@ Map<String, dynamic> _$$FoodItemBatchCreateImplToJson(
   _$FoodItemBatchCreateImpl instance,
 ) => <String, dynamic>{
   'quantity': _numToJson(instance.quantity),
-  if (_nullableDateTimeToJson(instance.expiryDate) case final value?)
+  if (apiDateOnlyOrNull(instance.expiryDate) case final value?)
     'expiryDate': value,
   'price': _nullableNumToJson(instance.price),
   'batchNumber': instance.batchNumber,
   'lotNumber': instance.lotNumber,
   'manufacturer': instance.manufacturer,
-  if (_nullableDateTimeToJson(instance.purchaseDate) case final value?)
+  if (apiDateOnlyOrNull(instance.purchaseDate) case final value?)
     'purchaseDate': value,
   'notes': instance.notes,
 };
@@ -101,13 +101,13 @@ Map<String, dynamic> _$$FoodItemBatchUpdateImplToJson(
   _$FoodItemBatchUpdateImpl instance,
 ) => <String, dynamic>{
   'quantity': _numToJson(instance.quantity),
-  if (_nullableDateTimeToJson(instance.expiryDate) case final value?)
+  if (apiDateOnlyOrNull(instance.expiryDate) case final value?)
     'expiryDate': value,
   'price': _nullableNumToJson(instance.price),
   'batchNumber': instance.batchNumber,
   'lotNumber': instance.lotNumber,
   'manufacturer': instance.manufacturer,
-  if (_nullableDateTimeToJson(instance.purchaseDate) case final value?)
+  if (apiDateOnlyOrNull(instance.purchaseDate) case final value?)
     'purchaseDate': value,
   'notes': instance.notes,
 };
@@ -134,16 +134,16 @@ Map<String, dynamic> _$$FoodItemBatchOutImplToJson(
 ) => <String, dynamic>{
   'id': instance.id,
   'quantity': _numToJson(instance.quantity),
-  'expiryDate': _nullableDateTimeToJson(instance.expiryDate),
+  'expiryDate': apiDateOnlyOrNull(instance.expiryDate),
   'price': _nullableNumToJson(instance.price),
   'batchNumber': instance.batchNumber,
   'lotNumber': instance.lotNumber,
   'manufacturer': instance.manufacturer,
-  'purchaseDate': _nullableDateTimeToJson(instance.purchaseDate),
+  'purchaseDate': apiDateOnlyOrNull(instance.purchaseDate),
   'notes': instance.notes,
-  'consumedAt': _nullableDateTimeToJson(instance.consumedAt),
-  'createdAt': _nullableDateTimeToJson(instance.createdAt),
-  'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+  'consumedAt': apiDateTimeOrNull(instance.consumedAt),
+  'createdAt': apiDateTimeOrNull(instance.createdAt),
+  'updatedAt': apiDateTimeOrNull(instance.updatedAt),
 };
 
 _$FoodItemCreateImpl _$$FoodItemCreateImplFromJson(Map<String, dynamic> json) =>
@@ -257,17 +257,17 @@ Map<String, dynamic> _$$FoodItemOutImplToJson(_$FoodItemOutImpl instance) =>
       'description': instance.description,
       'quantity': _numToJson(instance.quantity),
       'unit': _pantryUnitToJson(instance.unit),
-      'expiryDate': _nullableDateTimeToJson(instance.expiryDate),
+      'expiryDate': apiDateOnlyOrNull(instance.expiryDate),
       'lowStockThreshold': instance.lowStockThreshold,
       'price': _nullableNumToJson(instance.price),
       'barcode': instance.barcode,
       'notes': instance.notes,
       'icon': instance.icon,
       'imageURL': instance.imageURL,
-      'consumedAt': _nullableDateTimeToJson(instance.consumedAt),
+      'consumedAt': apiDateTimeOrNull(instance.consumedAt),
       'firedReminders': instance.firedReminders,
-      'createdAt': _nullableDateTimeToJson(instance.createdAt),
-      'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+      'createdAt': apiDateTimeOrNull(instance.createdAt),
+      'updatedAt': apiDateTimeOrNull(instance.updatedAt),
       'category': instance.category,
       'location': instance.location,
       'warnings': instance.warnings,
@@ -333,7 +333,7 @@ Map<String, dynamic> _$$FoodWarningOutImplToJson(
   'id': instance.id,
   'warningId': instance.warningId,
   'title': instance.title,
-  'publishedDate': _nullableDateTimeToJson(instance.publishedDate),
+  'publishedDate': apiDateOnlyOrNull(instance.publishedDate),
   'detailUrl': instance.detailUrl,
 };
 
@@ -401,8 +401,8 @@ Map<String, dynamic> _$$FoodLocationSummaryImplToJson(
   'id': instance.id,
   'name': instance.name,
   'description': instance.description,
-  'createdAt': _nullableDateTimeToJson(instance.createdAt),
-  'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+  'createdAt': apiDateTimeOrNull(instance.createdAt),
+  'updatedAt': apiDateTimeOrNull(instance.updatedAt),
 };
 
 _$FoodAuditLogOutImpl _$$FoodAuditLogOutImplFromJson(
@@ -423,7 +423,7 @@ Map<String, dynamic> _$$FoodAuditLogOutImplToJson(
   _$FoodAuditLogOutImpl instance,
 ) => <String, dynamic>{
   'id': instance.id,
-  'createdAt': _nullableDateTimeToJson(instance.createdAt),
+  'createdAt': apiDateTimeOrNull(instance.createdAt),
   'foodItemId': instance.foodItemId,
   'itemName': instance.itemName,
   'categoryName': instance.categoryName,

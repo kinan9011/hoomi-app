@@ -48,12 +48,12 @@ Map<String, dynamic> _$$TrackedSubscriptionCreateImplToJson(
   'currency': instance.currency,
   'billingCycle': instance.billingCycle,
   'customDays': instance.customDays,
-  'nextBilling': _dateTimeToJson(instance.nextBilling),
-  'startedAt': _dateTimeToJson(instance.startedAt),
+  'nextBilling': apiDateTime(instance.nextBilling),
+  'startedAt': apiDateTime(instance.startedAt),
   'autoRenew': instance.autoRenew,
   'paymentMethod': instance.paymentMethod,
   'contractDuration': instance.contractDuration,
-  'cancelBy': _nullableDateTimeToJson(instance.cancelBy),
+  'cancelBy': apiDateOnlyOrNull(instance.cancelBy),
   'notes': instance.notes,
   'tags': instance.tags,
   'visibility': _$SubscriptionVisibilityEnumMap[instance.visibility]!,
@@ -121,7 +121,7 @@ Map<String, dynamic> _$$TrackedSubscriptionUpdateImplToJson(
   'paymentMethod': instance.paymentMethod,
   'clearPaymentMethod': instance.clearPaymentMethod,
   'contractDuration': instance.contractDuration,
-  'cancelBy': _nullableDateTimeToJson(instance.cancelBy),
+  'cancelBy': apiDateOnlyOrNull(instance.cancelBy),
   'clearCancelBy': instance.clearCancelBy,
   'notes': instance.notes,
   'tags': instance.tags,
@@ -181,22 +181,22 @@ Map<String, dynamic> _$$TrackedSubscriptionOutImplToJson(
   'currency': instance.currency,
   'billingCycle': instance.billingCycle,
   'customDays': instance.customDays,
-  'nextBilling': _dateTimeToJson(instance.nextBilling),
-  'startedAt': _dateTimeToJson(instance.startedAt),
-  'cancelledAt': _nullableDateTimeToJson(instance.cancelledAt),
-  'pausedAt': _nullableDateTimeToJson(instance.pausedAt),
-  'pausedUntil': _nullableDateTimeToJson(instance.pausedUntil),
+  'nextBilling': apiDateTime(instance.nextBilling),
+  'startedAt': apiDateTime(instance.startedAt),
+  'cancelledAt': apiDateTimeOrNull(instance.cancelledAt),
+  'pausedAt': apiDateTimeOrNull(instance.pausedAt),
+  'pausedUntil': apiDateOnlyOrNull(instance.pausedUntil),
   'isPaused': instance.isPaused,
   'autoRenew': instance.autoRenew,
   'paymentMethod': instance.paymentMethod,
   'contractDuration': instance.contractDuration,
-  'cancelBy': _nullableDateTimeToJson(instance.cancelBy),
+  'cancelBy': apiDateOnlyOrNull(instance.cancelBy),
   'notes': instance.notes,
   'tags': instance.tags,
   'visibility': _$SubscriptionVisibilityEnumMap[instance.visibility]!,
   'monthlyAmount': _doubleToJson(instance.monthlyAmount),
-  'createdAt': _nullableDateTimeToJson(instance.createdAt),
-  'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+  'createdAt': apiDateTimeOrNull(instance.createdAt),
+  'updatedAt': apiDateTimeOrNull(instance.updatedAt),
 };
 
 _$TrackedSubscriptionPauseInputImpl
@@ -207,9 +207,7 @@ _$$TrackedSubscriptionPauseInputImplFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$$TrackedSubscriptionPauseInputImplToJson(
   _$TrackedSubscriptionPauseInputImpl instance,
-) => <String, dynamic>{
-  'pauseUntil': _nullableDateTimeToJson(instance.pauseUntil),
-};
+) => <String, dynamic>{'pauseUntil': apiDateOnlyOrNull(instance.pauseUntil)};
 
 _$PaginatedSubscriptionsImpl _$$PaginatedSubscriptionsImplFromJson(
   Map<String, dynamic> json,
@@ -332,7 +330,7 @@ _$SubscriptionRenewalForecastImpl _$$SubscriptionRenewalForecastImplFromJson(
 Map<String, dynamic> _$$SubscriptionRenewalForecastImplToJson(
   _$SubscriptionRenewalForecastImpl instance,
 ) => <String, dynamic>{
-  'nextBilling': _nullableDateTimeToJson(instance.nextBilling),
+  'nextBilling': apiDateTimeOrNull(instance.nextBilling),
   'daysUntil': instance.daysUntil,
   'monthlyAmount': _doubleToJson(instance.monthlyAmount),
   'annualizedAmount': _doubleToJson(instance.annualizedAmount),
@@ -357,7 +355,7 @@ Map<String, dynamic> _$$SubscriptionPriceEventOutImplToJson(
   'currency': instance.currency,
   'billingCycle': instance.billingCycle,
   'customDays': instance.customDays,
-  'createdAt': _nullableDateTimeToJson(instance.createdAt),
+  'createdAt': apiDateTimeOrNull(instance.createdAt),
 };
 
 _$SubscriptionActivityEventOutImpl _$$SubscriptionActivityEventOutImplFromJson(
@@ -379,7 +377,7 @@ Map<String, dynamic> _$$SubscriptionActivityEventOutImplToJson(
   'eventType': instance.eventType,
   'message': instance.message,
   'metadata': _activityMetadataToJson(instance.metadata),
-  'createdAt': _nullableDateTimeToJson(instance.createdAt),
+  'createdAt': apiDateTimeOrNull(instance.createdAt),
 };
 
 _$SubscriptionDetailInsightsImpl _$$SubscriptionDetailInsightsImplFromJson(
@@ -420,7 +418,7 @@ Map<String, dynamic> _$$SubscriptionDetailInsightsImplToJson(
   _$SubscriptionDetailInsightsImpl instance,
 ) => <String, dynamic>{
   'renewalForecast': instance.renewalForecast,
-  'cancelReminder': _nullableDateTimeToJson(instance.cancelReminder),
+  'cancelReminder': apiDateOnlyOrNull(instance.cancelReminder),
   'paymentHealth': instance.paymentHealth,
   'documents': instance.documents,
   'priceHistory': instance.priceHistory,
@@ -445,7 +443,7 @@ Map<String, dynamic> _$$SubscriptionDocumentOutImplToJson(
   'title': instance.title,
   'documentType': instance.documentType,
   'url': instance.url,
-  'documentDate': _nullableDateTimeToJson(instance.documentDate),
+  'documentDate': apiDateOnlyOrNull(instance.documentDate),
   'notes': instance.notes,
 };
 
@@ -465,7 +463,7 @@ Map<String, dynamic> _$$SubscriptionDocumentCreateImplToJson(
   'title': instance.title,
   'documentType': instance.documentType,
   'url': instance.url,
-  'documentDate': _nullableDateTimeToJson(instance.documentDate),
+  'documentDate': apiDateOnlyOrNull(instance.documentDate),
   'notes': instance.notes,
 };
 
@@ -609,23 +607,23 @@ Map<String, dynamic> _$$SubscriptionContractEndingOutImplToJson(
   'currency': instance.currency,
   'billingCycle': instance.billingCycle,
   'customDays': instance.customDays,
-  'nextBilling': _dateTimeToJson(instance.nextBilling),
-  'startedAt': _dateTimeToJson(instance.startedAt),
-  'cancelledAt': _nullableDateTimeToJson(instance.cancelledAt),
-  'pausedAt': _nullableDateTimeToJson(instance.pausedAt),
-  'pausedUntil': _nullableDateTimeToJson(instance.pausedUntil),
+  'nextBilling': apiDateTime(instance.nextBilling),
+  'startedAt': apiDateTime(instance.startedAt),
+  'cancelledAt': apiDateTimeOrNull(instance.cancelledAt),
+  'pausedAt': apiDateTimeOrNull(instance.pausedAt),
+  'pausedUntil': apiDateOnlyOrNull(instance.pausedUntil),
   'isPaused': instance.isPaused,
   'autoRenew': instance.autoRenew,
   'paymentMethod': instance.paymentMethod,
   'contractDuration': instance.contractDuration,
-  'cancelBy': _nullableDateTimeToJson(instance.cancelBy),
+  'cancelBy': apiDateOnlyOrNull(instance.cancelBy),
   'notes': instance.notes,
   'tags': instance.tags,
   'visibility': _$SubscriptionVisibilityEnumMap[instance.visibility]!,
   'monthlyAmount': _doubleToJson(instance.monthlyAmount),
-  'createdAt': _nullableDateTimeToJson(instance.createdAt),
-  'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
-  'contractEndDate': _nullableDateTimeToJson(instance.contractEndDate),
+  'createdAt': apiDateTimeOrNull(instance.createdAt),
+  'updatedAt': apiDateTimeOrNull(instance.updatedAt),
+  'contractEndDate': apiDateOnlyOrNull(instance.contractEndDate),
 };
 
 _$SubscriptionDashboardInsightsImpl
@@ -848,7 +846,7 @@ Map<String, dynamic> _$$SubscriptionBulkReminderRequestImplToJson(
   _$SubscriptionBulkReminderRequestImpl instance,
 ) => <String, dynamic>{
   'subscriptionIds': instance.subscriptionIds,
-  'reminderAt': _nullableDateTimeToJson(instance.reminderAt),
+  'reminderAt': apiDateTimeOrNull(instance.reminderAt),
   'note': instance.note,
 };
 

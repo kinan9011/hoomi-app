@@ -1,6 +1,7 @@
 // ignore_for_file: invalid_annotation_target
 
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:hoomi_app/core/api/api_date.dart';
 import 'package:hoomi_app/core/pantry/pantry_enums.dart';
 import 'package:hoomi_app/features/food/models/food_models.dart';
 import 'package:hoomi_app/features/shopping/models/shopping_models.dart';
@@ -26,8 +27,6 @@ DateTime? _nullableDateTimeFromJson(Object? value) {
   }
   return null;
 }
-
-String? _nullableDateTimeToJson(DateTime? value) => value?.toIso8601String();
 
 num? _nullableNumFromJson(Object? value) {
   if (value == null) return null;
@@ -81,7 +80,7 @@ class TagOut with _$TagOut {
     required String id,
     required String name,
     required int recipeCount,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
   }) = _TagOut;
 
@@ -161,9 +160,9 @@ class RecipeStepOut with _$RecipeStepOut {
     required int durationMinutes,
     required String imagePath,
     @Default(<SubStepData>[]) List<SubStepData> subSteps,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   }) = _RecipeStepOut;
 
@@ -182,7 +181,7 @@ class RecipePhotoOut with _$RecipePhotoOut {
     String? caption,
     required int position,
     required bool isCover,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
   }) = _RecipePhotoOut;
 
@@ -298,15 +297,15 @@ class RecipeOut with _$RecipeOut {
     required String sourceType,
     String? sourceName,
     String? sourceUrl,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? importedAt,
     String? notes,
     String? cuisine,
     int? calories,
     NutritionInfo? nutrition,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
     FoodCategoryOut? category,
     required int ingredientCount,
@@ -396,9 +395,9 @@ class RecipeIngredientOut with _$RecipeIngredientOut {
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required num quantity,
     required String unit,
     required bool optional,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
     FoodItemSummary? foodItem,
     SuppliesItemSummary? suppliesItem,

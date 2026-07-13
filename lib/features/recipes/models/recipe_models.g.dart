@@ -38,7 +38,7 @@ Map<String, dynamic> _$$TagOutImplToJson(_$TagOutImpl instance) =>
       'id': instance.id,
       'name': instance.name,
       'recipeCount': instance.recipeCount,
-      'createdAt': _nullableDateTimeToJson(instance.createdAt),
+      'createdAt': apiDateTimeOrNull(instance.createdAt),
     };
 
 _$TagCreateImpl _$$TagCreateImplFromJson(Map<String, dynamic> json) =>
@@ -133,8 +133,8 @@ Map<String, dynamic> _$$RecipeStepOutImplToJson(_$RecipeStepOutImpl instance) =>
       'durationMinutes': instance.durationMinutes,
       'imagePath': instance.imagePath,
       'subSteps': instance.subSteps.map((e) => e.toJson()).toList(),
-      'createdAt': _nullableDateTimeToJson(instance.createdAt),
-      'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+      'createdAt': apiDateTimeOrNull(instance.createdAt),
+      'updatedAt': apiDateTimeOrNull(instance.updatedAt),
     };
 
 _$RecipePhotoOutImpl _$$RecipePhotoOutImplFromJson(Map<String, dynamic> json) =>
@@ -157,7 +157,7 @@ Map<String, dynamic> _$$RecipePhotoOutImplToJson(
   'caption': instance.caption,
   'position': instance.position,
   'isCover': instance.isCover,
-  'createdAt': _nullableDateTimeToJson(instance.createdAt),
+  'createdAt': apiDateTimeOrNull(instance.createdAt),
 };
 
 _$RecipePhotoUpdateImpl _$$RecipePhotoUpdateImplFromJson(
@@ -348,13 +348,13 @@ Map<String, dynamic> _$$RecipeOutImplToJson(_$RecipeOutImpl instance) =>
       'sourceType': instance.sourceType,
       'sourceName': instance.sourceName,
       'sourceUrl': instance.sourceUrl,
-      'importedAt': _nullableDateTimeToJson(instance.importedAt),
+      'importedAt': apiDateTimeOrNull(instance.importedAt),
       'notes': instance.notes,
       'cuisine': instance.cuisine,
       'calories': instance.calories,
       'nutrition': instance.nutrition?.toJson(),
-      'createdAt': _nullableDateTimeToJson(instance.createdAt),
-      'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+      'createdAt': apiDateTimeOrNull(instance.createdAt),
+      'updatedAt': apiDateTimeOrNull(instance.updatedAt),
       'category': instance.category?.toJson(),
       'ingredientCount': instance.ingredientCount,
       'ingredients': instance.ingredients.map((e) => e.toJson()).toList(),
@@ -484,8 +484,8 @@ Map<String, dynamic> _$$RecipeIngredientOutImplToJson(
   'quantity': _numToJson(instance.quantity),
   'unit': instance.unit,
   'optional': instance.optional,
-  'createdAt': _nullableDateTimeToJson(instance.createdAt),
-  'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+  'createdAt': apiDateTimeOrNull(instance.createdAt),
+  'updatedAt': apiDateTimeOrNull(instance.updatedAt),
   'foodItem': instance.foodItem?.toJson(),
   'suppliesItem': instance.suppliesItem?.toJson(),
   'availabilityStatus': instance.availabilityStatus,

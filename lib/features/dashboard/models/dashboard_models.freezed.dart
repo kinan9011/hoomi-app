@@ -1150,9 +1150,9 @@ mixin _$MaintenanceAlert {
   String get itemId => throw _privateConstructorUsedError;
   String get itemName => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   DateTime? get scheduledDate => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   DateTime? get completedDate => throw _privateConstructorUsedError;
   String? get description => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _numFromJson)
@@ -1181,15 +1181,9 @@ abstract class $MaintenanceAlertCopyWith<$Res> {
     String itemId,
     String itemName,
     String name,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? scheduledDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? completedDate,
     String? description,
     @JsonKey(fromJson: _numFromJson) num cost,
@@ -1280,15 +1274,9 @@ abstract class _$$MaintenanceAlertImplCopyWith<$Res>
     String itemId,
     String itemName,
     String name,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? scheduledDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? completedDate,
     String? description,
     @JsonKey(fromJson: _numFromJson) num cost,
@@ -1371,15 +1359,9 @@ class _$MaintenanceAlertImpl implements _MaintenanceAlert {
     required this.itemId,
     required this.itemName,
     required this.name,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     required this.scheduledDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     this.completedDate,
     this.description,
     @JsonKey(fromJson: _numFromJson) this.cost = 0,
@@ -1398,10 +1380,10 @@ class _$MaintenanceAlertImpl implements _MaintenanceAlert {
   @override
   final String name;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   final DateTime? scheduledDate;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   final DateTime? completedDate;
   @override
   final String? description;
@@ -1476,15 +1458,9 @@ abstract class _MaintenanceAlert implements MaintenanceAlert {
     required final String itemId,
     required final String itemName,
     required final String name,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     required final DateTime? scheduledDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     final DateTime? completedDate,
     final String? description,
     @JsonKey(fromJson: _numFromJson) final num cost,
@@ -1503,10 +1479,10 @@ abstract class _MaintenanceAlert implements MaintenanceAlert {
   @override
   String get name;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   DateTime? get scheduledDate;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   DateTime? get completedDate;
   @override
   String? get description;

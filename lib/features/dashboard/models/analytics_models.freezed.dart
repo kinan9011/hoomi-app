@@ -390,7 +390,7 @@ ValueOverTimeEntry _$ValueOverTimeEntryFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$ValueOverTimeEntry {
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   DateTime? get date => throw _privateConstructorUsedError;
   double get value => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
@@ -413,10 +413,7 @@ abstract class $ValueOverTimeEntryCopyWith<$Res> {
   ) = _$ValueOverTimeEntryCopyWithImpl<$Res, ValueOverTimeEntry>;
   @useResult
   $Res call({
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? date,
     double value,
     String name,
@@ -472,10 +469,7 @@ abstract class _$$ValueOverTimeEntryImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? date,
     double value,
     String name,
@@ -523,10 +517,7 @@ class __$$ValueOverTimeEntryImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$ValueOverTimeEntryImpl implements _ValueOverTimeEntry {
   const _$ValueOverTimeEntryImpl({
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     required this.date,
     required this.value,
     required this.name,
@@ -536,7 +527,7 @@ class _$ValueOverTimeEntryImpl implements _ValueOverTimeEntry {
       _$$ValueOverTimeEntryImplFromJson(json);
 
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   final DateTime? date;
   @override
   final double value;
@@ -581,10 +572,7 @@ class _$ValueOverTimeEntryImpl implements _ValueOverTimeEntry {
 
 abstract class _ValueOverTimeEntry implements ValueOverTimeEntry {
   const factory _ValueOverTimeEntry({
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     required final DateTime? date,
     required final double value,
     required final String name,
@@ -594,7 +582,7 @@ abstract class _ValueOverTimeEntry implements ValueOverTimeEntry {
       _$ValueOverTimeEntryImpl.fromJson;
 
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   DateTime? get date;
   @override
   double get value;
@@ -619,9 +607,9 @@ mixin _$ValueOverTime {
   double get priceAtStart => throw _privateConstructorUsedError;
   @JsonKey(name: 'valueAtEnd')
   double get priceAtEnd => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   DateTime? get start => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   DateTime? get end => throw _privateConstructorUsedError;
   List<ValueOverTimeEntry> get entries => throw _privateConstructorUsedError;
 
@@ -645,15 +633,9 @@ abstract class $ValueOverTimeCopyWith<$Res> {
   $Res call({
     @JsonKey(name: 'valueAtStart') double priceAtStart,
     @JsonKey(name: 'valueAtEnd') double priceAtEnd,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? start,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? end,
     List<ValueOverTimeEntry> entries,
   });
@@ -720,15 +702,9 @@ abstract class _$$ValueOverTimeImplCopyWith<$Res>
   $Res call({
     @JsonKey(name: 'valueAtStart') double priceAtStart,
     @JsonKey(name: 'valueAtEnd') double priceAtEnd,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? start,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? end,
     List<ValueOverTimeEntry> entries,
   });
@@ -787,15 +763,9 @@ class _$ValueOverTimeImpl implements _ValueOverTime {
   const _$ValueOverTimeImpl({
     @JsonKey(name: 'valueAtStart') required this.priceAtStart,
     @JsonKey(name: 'valueAtEnd') required this.priceAtEnd,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     required this.start,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     required this.end,
     final List<ValueOverTimeEntry> entries = const [],
   }) : _entries = entries;
@@ -810,10 +780,10 @@ class _$ValueOverTimeImpl implements _ValueOverTime {
   @JsonKey(name: 'valueAtEnd')
   final double priceAtEnd;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   final DateTime? start;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   final DateTime? end;
   final List<ValueOverTimeEntry> _entries;
   @override
@@ -872,15 +842,9 @@ abstract class _ValueOverTime implements ValueOverTime {
   const factory _ValueOverTime({
     @JsonKey(name: 'valueAtStart') required final double priceAtStart,
     @JsonKey(name: 'valueAtEnd') required final double priceAtEnd,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     required final DateTime? start,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     required final DateTime? end,
     final List<ValueOverTimeEntry> entries,
   }) = _$ValueOverTimeImpl;
@@ -895,10 +859,10 @@ abstract class _ValueOverTime implements ValueOverTime {
   @JsonKey(name: 'valueAtEnd')
   double get priceAtEnd;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   DateTime? get start;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   DateTime? get end;
   @override
   List<ValueOverTimeEntry> get entries;
@@ -1103,9 +1067,9 @@ mixin _$LendingSummary {
   String get id => throw _privateConstructorUsedError;
   String get itemId => throw _privateConstructorUsedError;
   String get borrowerName => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   DateTime? get lentDate => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   DateTime? get expectedReturnDate => throw _privateConstructorUsedError;
   String? get notes => throw _privateConstructorUsedError;
 
@@ -1130,15 +1094,9 @@ abstract class $LendingSummaryCopyWith<$Res> {
     String id,
     String itemId,
     String borrowerName,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? lentDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? expectedReturnDate,
     String? notes,
   });
@@ -1211,15 +1169,9 @@ abstract class _$$LendingSummaryImplCopyWith<$Res>
     String id,
     String itemId,
     String borrowerName,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? lentDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? expectedReturnDate,
     String? notes,
   });
@@ -1284,15 +1236,9 @@ class _$LendingSummaryImpl implements _LendingSummary {
     required this.id,
     required this.itemId,
     required this.borrowerName,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     required this.lentDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     this.expectedReturnDate,
     this.notes,
   });
@@ -1307,10 +1253,10 @@ class _$LendingSummaryImpl implements _LendingSummary {
   @override
   final String borrowerName;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   final DateTime? lentDate;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   final DateTime? expectedReturnDate;
   @override
   final String? notes;
@@ -1370,15 +1316,9 @@ abstract class _LendingSummary implements LendingSummary {
     required final String id,
     required final String itemId,
     required final String borrowerName,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     required final DateTime? lentDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     final DateTime? expectedReturnDate,
     final String? notes,
   }) = _$LendingSummaryImpl;
@@ -1393,10 +1333,10 @@ abstract class _LendingSummary implements LendingSummary {
   @override
   String get borrowerName;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   DateTime? get lentDate;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   DateTime? get expectedReturnDate;
   @override
   String? get notes;

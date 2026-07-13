@@ -4,6 +4,7 @@
 import 'dart:convert';
 
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:hoomi_app/core/api/api_date.dart';
 
 part 'expenses_models.freezed.dart';
 part 'expenses_models.g.dart';
@@ -71,9 +72,9 @@ class AccountOut with _$AccountOut {
     @JsonKey(name: 'hidden') @Default(false) bool hidden,
     @JsonKey(name: 'deleted') @Default(false) bool deleted,
     @JsonKey(name: 'status') @Default(AccountStatus.active) AccountStatus status,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   }) = _AccountOut;
 
@@ -184,9 +185,9 @@ class CategoryOut with _$CategoryOut {
     @Default('#F44336') String color,
     @Default('category_outlined') String icon,
     @JsonKey(name: 'transaction_count') @Default(0) int transactionCount,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   }) = _CategoryOut;
 
@@ -206,9 +207,9 @@ class TagOut with _$TagOut {
     @Default(false) bool hidden,
     @Default(false) bool deleted,
     @JsonKey(name: 'tagGroupId') String? tagGroupId,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   }) = _TagOut;
 
@@ -256,9 +257,9 @@ class TagGroupOut with _$TagGroupOut {
     @JsonKey(name: 'displayOrder') @Default(0) int displayOrder,
     @JsonKey(name: 'hidden') @Default(false) bool hidden,
     @JsonKey(name: 'deleted') @Default(false) bool deleted,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   }) = _TagGroupOut;
 
@@ -404,9 +405,9 @@ class TemplateOut with _$TemplateOut {
     @JsonKey(name: 'scheduleEndDate') @Default('0') String scheduleEndDate,
     @JsonKey(name: 'scheduleOccurrenceCount') @Default(0) int scheduleOccurrenceCount,
     @JsonKey(name: 'tagIds') @Default(<String>[]) List<String> tagIds,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   }) = _TemplateOut;
 
@@ -544,9 +545,9 @@ class TransactionOut with _$TransactionOut {
     @JsonKey(name: 'splitLines')
     @Default(<TransactionSplitLine>[])
     List<TransactionSplitLine> splitLines,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   }) = _TransactionOut;
 
@@ -640,9 +641,9 @@ class PictureOut with _$PictureOut {
     @JsonKey(name: 'fileSize') @Default('0') String fileSize,
     @JsonKey(name: 'mimeType') @Default('') String mimeType,
     @Default(false) bool deleted,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   }) = _PictureOut;
 
@@ -1386,9 +1387,9 @@ class ExplorerOut with _$ExplorerOut {
     required String name,
     @JsonKey(name: 'settingsJson') required String settingsJson,
     @JsonKey(name: 'displayOrder') required int displayOrder,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   }) = _ExplorerOut;
 
@@ -1420,8 +1421,6 @@ DateTime? _nullableDateTimeFromJson(Object? value) {
   }
   return null;
 }
-
-String? _nullableDateTimeToJson(DateTime? value) => value?.toIso8601String();
 
 // ─── Format Preferences / JSON-RPC / Map (Phase 111, MOD-14) ────────────────
 

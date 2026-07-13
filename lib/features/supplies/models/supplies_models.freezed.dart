@@ -382,9 +382,9 @@ mixin _$SupplyCategoryOut {
   String get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
   String get description => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt => throw _privateConstructorUsedError;
   int get itemCount => throw _privateConstructorUsedError;
 
@@ -409,15 +409,9 @@ abstract class $SupplyCategoryOutCopyWith<$Res> {
     String id,
     String name,
     String description,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
     int itemCount,
   });
@@ -490,15 +484,9 @@ abstract class _$$SupplyCategoryOutImplCopyWith<$Res>
     String id,
     String name,
     String description,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
     int itemCount,
   });
@@ -563,15 +551,9 @@ class _$SupplyCategoryOutImpl implements _SupplyCategoryOut {
     required this.id,
     required this.name,
     required this.description,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.updatedAt,
     required this.itemCount,
   });
@@ -586,10 +568,10 @@ class _$SupplyCategoryOutImpl implements _SupplyCategoryOut {
   @override
   final String description;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? updatedAt;
   @override
   final int itemCount;
@@ -650,15 +632,9 @@ abstract class _SupplyCategoryOut implements SupplyCategoryOut {
     required final String id,
     required final String name,
     required final String description,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? updatedAt,
     required final int itemCount,
   }) = _$SupplyCategoryOutImpl;
@@ -673,10 +649,10 @@ abstract class _SupplyCategoryOut implements SupplyCategoryOut {
   @override
   String get description;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt;
   @override
   int get itemCount;
@@ -706,7 +682,7 @@ mixin _$SupplyItemBatchCreate {
   String get manufacturer => throw _privateConstructorUsedError;
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: apiDateOnlyOrNull,
     includeIfNull: false,
   )
   DateTime? get purchaseDate => throw _privateConstructorUsedError;
@@ -738,7 +714,7 @@ abstract class $SupplyItemBatchCreateCopyWith<$Res> {
     String manufacturer,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? purchaseDate,
@@ -826,7 +802,7 @@ abstract class _$$SupplyItemBatchCreateImplCopyWith<$Res>
     String manufacturer,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? purchaseDate,
@@ -905,7 +881,7 @@ class _$SupplyItemBatchCreateImpl implements _SupplyItemBatchCreate {
     required this.manufacturer,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     this.purchaseDate,
@@ -930,7 +906,7 @@ class _$SupplyItemBatchCreateImpl implements _SupplyItemBatchCreate {
   @override
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: apiDateOnlyOrNull,
     includeIfNull: false,
   )
   final DateTime? purchaseDate;
@@ -1003,7 +979,7 @@ abstract class _SupplyItemBatchCreate implements SupplyItemBatchCreate {
     required final String manufacturer,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     final DateTime? purchaseDate,
@@ -1028,7 +1004,7 @@ abstract class _SupplyItemBatchCreate implements SupplyItemBatchCreate {
   @override
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: apiDateOnlyOrNull,
     includeIfNull: false,
   )
   DateTime? get purchaseDate;
@@ -1060,7 +1036,7 @@ mixin _$SupplyItemBatchUpdate {
   String get manufacturer => throw _privateConstructorUsedError;
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: apiDateOnlyOrNull,
     includeIfNull: false,
   )
   DateTime? get purchaseDate => throw _privateConstructorUsedError;
@@ -1092,7 +1068,7 @@ abstract class $SupplyItemBatchUpdateCopyWith<$Res> {
     String manufacturer,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? purchaseDate,
@@ -1180,7 +1156,7 @@ abstract class _$$SupplyItemBatchUpdateImplCopyWith<$Res>
     String manufacturer,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? purchaseDate,
@@ -1259,7 +1235,7 @@ class _$SupplyItemBatchUpdateImpl implements _SupplyItemBatchUpdate {
     required this.manufacturer,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     this.purchaseDate,
@@ -1284,7 +1260,7 @@ class _$SupplyItemBatchUpdateImpl implements _SupplyItemBatchUpdate {
   @override
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: apiDateOnlyOrNull,
     includeIfNull: false,
   )
   final DateTime? purchaseDate;
@@ -1357,7 +1333,7 @@ abstract class _SupplyItemBatchUpdate implements SupplyItemBatchUpdate {
     required final String manufacturer,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     final DateTime? purchaseDate,
@@ -1382,7 +1358,7 @@ abstract class _SupplyItemBatchUpdate implements SupplyItemBatchUpdate {
   @override
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: apiDateOnlyOrNull,
     includeIfNull: false,
   )
   DateTime? get purchaseDate;
@@ -1411,12 +1387,12 @@ mixin _$SupplyItemBatchOut {
   String get batchNumber => throw _privateConstructorUsedError;
   String get lotNumber => throw _privateConstructorUsedError;
   String get manufacturer => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   DateTime? get purchaseDate => throw _privateConstructorUsedError;
   String get notes => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt => throw _privateConstructorUsedError;
 
   /// Serializes this SupplyItemBatchOut to a JSON map.
@@ -1444,21 +1420,12 @@ abstract class $SupplyItemBatchOutCopyWith<$Res> {
     String batchNumber,
     String lotNumber,
     String manufacturer,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? purchaseDate,
     String notes,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   });
 }
@@ -1554,21 +1521,12 @@ abstract class _$$SupplyItemBatchOutImplCopyWith<$Res>
     String batchNumber,
     String lotNumber,
     String manufacturer,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? purchaseDate,
     String notes,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   });
 }
@@ -1656,21 +1614,12 @@ class _$SupplyItemBatchOutImpl implements _SupplyItemBatchOut {
     required this.batchNumber,
     required this.lotNumber,
     required this.manufacturer,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     this.purchaseDate,
     required this.notes,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.updatedAt,
   });
 
@@ -1692,15 +1641,15 @@ class _$SupplyItemBatchOutImpl implements _SupplyItemBatchOut {
   @override
   final String manufacturer;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   final DateTime? purchaseDate;
   @override
   final String notes;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? updatedAt;
 
   @override
@@ -1775,21 +1724,12 @@ abstract class _SupplyItemBatchOut implements SupplyItemBatchOut {
     required final String batchNumber,
     required final String lotNumber,
     required final String manufacturer,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     final DateTime? purchaseDate,
     required final String notes,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? updatedAt,
   }) = _$SupplyItemBatchOutImpl;
 
@@ -1811,15 +1751,15 @@ abstract class _SupplyItemBatchOut implements SupplyItemBatchOut {
   @override
   String get manufacturer;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   DateTime? get purchaseDate;
   @override
   String get notes;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt;
 
   /// Create a copy of SupplyItemBatchOut
@@ -2549,9 +2489,9 @@ mixin _$SupplyItemOut {
   String get notes => throw _privateConstructorUsedError;
   String get icon => throw _privateConstructorUsedError;
   String get imageURL => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt => throw _privateConstructorUsedError;
   String? get categoryId => throw _privateConstructorUsedError;
   SupplyCategoryOut? get category => throw _privateConstructorUsedError;
@@ -2588,15 +2528,9 @@ abstract class $SupplyItemOutCopyWith<$Res> {
     String notes,
     String icon,
     String imageURL,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
     String? categoryId,
     SupplyCategoryOut? category,
@@ -2762,15 +2696,9 @@ abstract class _$$SupplyItemOutImplCopyWith<$Res>
     String notes,
     String icon,
     String imageURL,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
     String? categoryId,
     SupplyCategoryOut? category,
@@ -2902,15 +2830,9 @@ class _$SupplyItemOutImpl implements _SupplyItemOut {
     required this.notes,
     required this.icon,
     required this.imageURL,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.updatedAt,
     this.categoryId,
     this.category,
@@ -2945,10 +2867,10 @@ class _$SupplyItemOutImpl implements _SupplyItemOut {
   @override
   final String imageURL;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? updatedAt;
   @override
   final String? categoryId;
@@ -3052,15 +2974,9 @@ abstract class _SupplyItemOut implements SupplyItemOut {
     required final String notes,
     required final String icon,
     required final String imageURL,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? updatedAt,
     final String? categoryId,
     final SupplyCategoryOut? category,
@@ -3095,10 +3011,10 @@ abstract class _SupplyItemOut implements SupplyItemOut {
   @override
   String get imageURL;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt;
   @override
   String? get categoryId;
@@ -3128,9 +3044,9 @@ mixin _$SupplyLocationSummary {
   String get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
   String get description => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt => throw _privateConstructorUsedError;
 
   /// Serializes this SupplyLocationSummary to a JSON map.
@@ -3154,15 +3070,9 @@ abstract class $SupplyLocationSummaryCopyWith<$Res> {
     String id,
     String name,
     String description,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   });
 }
@@ -3232,15 +3142,9 @@ abstract class _$$SupplyLocationSummaryImplCopyWith<$Res>
     String id,
     String name,
     String description,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   });
 }
@@ -3300,15 +3204,9 @@ class _$SupplyLocationSummaryImpl implements _SupplyLocationSummary {
     required this.id,
     required this.name,
     required this.description,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.updatedAt,
   });
 
@@ -3322,10 +3220,10 @@ class _$SupplyLocationSummaryImpl implements _SupplyLocationSummary {
   @override
   final String description;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? updatedAt;
 
   @override
@@ -3376,15 +3274,9 @@ abstract class _SupplyLocationSummary implements SupplyLocationSummary {
     required final String id,
     required final String name,
     required final String description,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? updatedAt,
   }) = _$SupplyLocationSummaryImpl;
 
@@ -3398,10 +3290,10 @@ abstract class _SupplyLocationSummary implements SupplyLocationSummary {
   @override
   String get description;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt;
 
   /// Create a copy of SupplyLocationSummary
@@ -3912,7 +3804,7 @@ mixin _$SupplyRestockRequest {
   String get notes => throw _privateConstructorUsedError;
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: apiDateOnlyOrNull,
     includeIfNull: false,
   )
   DateTime? get purchaseDate => throw _privateConstructorUsedError;
@@ -3939,7 +3831,7 @@ abstract class $SupplyRestockRequestCopyWith<$Res> {
     String notes,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? purchaseDate,
@@ -4002,7 +3894,7 @@ abstract class _$$SupplyRestockRequestImplCopyWith<$Res>
     String notes,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? purchaseDate,
@@ -4054,7 +3946,7 @@ class _$SupplyRestockRequestImpl implements _SupplyRestockRequest {
     required this.notes,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     this.purchaseDate,
@@ -4071,7 +3963,7 @@ class _$SupplyRestockRequestImpl implements _SupplyRestockRequest {
   @override
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: apiDateOnlyOrNull,
     includeIfNull: false,
   )
   final DateTime? purchaseDate;
@@ -4122,7 +4014,7 @@ abstract class _SupplyRestockRequest implements SupplyRestockRequest {
     required final String notes,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     final DateTime? purchaseDate,
@@ -4139,7 +4031,7 @@ abstract class _SupplyRestockRequest implements SupplyRestockRequest {
   @override
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: apiDateOnlyOrNull,
     includeIfNull: false,
   )
   DateTime? get purchaseDate;

@@ -51,8 +51,8 @@ Map<String, dynamic> _$$SupplyCategoryOutImplToJson(
   'id': instance.id,
   'name': instance.name,
   'description': instance.description,
-  'createdAt': _nullableDateTimeToJson(instance.createdAt),
-  'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+  'createdAt': apiDateTimeOrNull(instance.createdAt),
+  'updatedAt': apiDateTimeOrNull(instance.updatedAt),
   'itemCount': instance.itemCount,
 };
 
@@ -76,7 +76,7 @@ Map<String, dynamic> _$$SupplyItemBatchCreateImplToJson(
   'batchNumber': instance.batchNumber,
   'lotNumber': instance.lotNumber,
   'manufacturer': instance.manufacturer,
-  if (_nullableDateTimeToJson(instance.purchaseDate) case final value?)
+  if (apiDateOnlyOrNull(instance.purchaseDate) case final value?)
     'purchaseDate': value,
   'notes': instance.notes,
 };
@@ -101,7 +101,7 @@ Map<String, dynamic> _$$SupplyItemBatchUpdateImplToJson(
   'batchNumber': instance.batchNumber,
   'lotNumber': instance.lotNumber,
   'manufacturer': instance.manufacturer,
-  if (_nullableDateTimeToJson(instance.purchaseDate) case final value?)
+  if (apiDateOnlyOrNull(instance.purchaseDate) case final value?)
     'purchaseDate': value,
   'notes': instance.notes,
 };
@@ -130,10 +130,10 @@ Map<String, dynamic> _$$SupplyItemBatchOutImplToJson(
   'batchNumber': instance.batchNumber,
   'lotNumber': instance.lotNumber,
   'manufacturer': instance.manufacturer,
-  'purchaseDate': _nullableDateTimeToJson(instance.purchaseDate),
+  'purchaseDate': apiDateOnlyOrNull(instance.purchaseDate),
   'notes': instance.notes,
-  'createdAt': _nullableDateTimeToJson(instance.createdAt),
-  'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+  'createdAt': apiDateTimeOrNull(instance.createdAt),
+  'updatedAt': apiDateTimeOrNull(instance.updatedAt),
 };
 
 _$SupplyItemCreateImpl _$$SupplyItemCreateImplFromJson(
@@ -235,8 +235,8 @@ Map<String, dynamic> _$$SupplyItemOutImplToJson(_$SupplyItemOutImpl instance) =>
       'notes': instance.notes,
       'icon': instance.icon,
       'imageURL': instance.imageURL,
-      'createdAt': _nullableDateTimeToJson(instance.createdAt),
-      'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+      'createdAt': apiDateTimeOrNull(instance.createdAt),
+      'updatedAt': apiDateTimeOrNull(instance.updatedAt),
       'categoryId': instance.categoryId,
       'category': instance.category,
       'location': instance.location,
@@ -259,8 +259,8 @@ Map<String, dynamic> _$$SupplyLocationSummaryImplToJson(
   'id': instance.id,
   'name': instance.name,
   'description': instance.description,
-  'createdAt': _nullableDateTimeToJson(instance.createdAt),
-  'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+  'createdAt': apiDateTimeOrNull(instance.createdAt),
+  'updatedAt': apiDateTimeOrNull(instance.updatedAt),
 };
 
 _$SupplyItemQueryImpl _$$SupplyItemQueryImplFromJson(
@@ -316,7 +316,7 @@ Map<String, dynamic> _$$SupplyRestockRequestImplToJson(
 ) => <String, dynamic>{
   'quantity': _numToJson(instance.quantity),
   'notes': instance.notes,
-  if (_nullableDateTimeToJson(instance.purchaseDate) case final value?)
+  if (apiDateOnlyOrNull(instance.purchaseDate) case final value?)
     'purchaseDate': value,
 };
 

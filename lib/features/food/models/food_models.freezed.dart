@@ -374,9 +374,9 @@ mixin _$FoodCategoryOut {
   String get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
   String get description => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt => throw _privateConstructorUsedError;
   int get itemCount => throw _privateConstructorUsedError;
 
@@ -401,15 +401,9 @@ abstract class $FoodCategoryOutCopyWith<$Res> {
     String id,
     String name,
     String description,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
     int itemCount,
   });
@@ -482,15 +476,9 @@ abstract class _$$FoodCategoryOutImplCopyWith<$Res>
     String id,
     String name,
     String description,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
     int itemCount,
   });
@@ -555,15 +543,9 @@ class _$FoodCategoryOutImpl implements _FoodCategoryOut {
     required this.id,
     required this.name,
     required this.description,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.updatedAt,
     required this.itemCount,
   });
@@ -578,10 +560,10 @@ class _$FoodCategoryOutImpl implements _FoodCategoryOut {
   @override
   final String description;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? updatedAt;
   @override
   final int itemCount;
@@ -642,15 +624,9 @@ abstract class _FoodCategoryOut implements FoodCategoryOut {
     required final String id,
     required final String name,
     required final String description,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? updatedAt,
     required final int itemCount,
   }) = _$FoodCategoryOutImpl;
@@ -665,10 +641,10 @@ abstract class _FoodCategoryOut implements FoodCategoryOut {
   @override
   String get description;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt;
   @override
   int get itemCount;
@@ -691,7 +667,7 @@ mixin _$FoodItemBatchCreate {
   num get quantity => throw _privateConstructorUsedError;
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: apiDateOnlyOrNull,
     includeIfNull: false,
   )
   DateTime? get expiryDate => throw _privateConstructorUsedError;
@@ -702,7 +678,7 @@ mixin _$FoodItemBatchCreate {
   String get manufacturer => throw _privateConstructorUsedError;
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: apiDateOnlyOrNull,
     includeIfNull: false,
   )
   DateTime? get purchaseDate => throw _privateConstructorUsedError;
@@ -729,7 +705,7 @@ abstract class $FoodItemBatchCreateCopyWith<$Res> {
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? expiryDate,
@@ -740,7 +716,7 @@ abstract class $FoodItemBatchCreateCopyWith<$Res> {
     String manufacturer,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? purchaseDate,
@@ -825,7 +801,7 @@ abstract class _$$FoodItemBatchCreateImplCopyWith<$Res>
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? expiryDate,
@@ -836,7 +812,7 @@ abstract class _$$FoodItemBatchCreateImplCopyWith<$Res>
     String manufacturer,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? purchaseDate,
@@ -914,7 +890,7 @@ class _$FoodItemBatchCreateImpl implements _FoodItemBatchCreate {
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required this.quantity,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     this.expiryDate,
@@ -925,7 +901,7 @@ class _$FoodItemBatchCreateImpl implements _FoodItemBatchCreate {
     required this.manufacturer,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     this.purchaseDate,
@@ -941,7 +917,7 @@ class _$FoodItemBatchCreateImpl implements _FoodItemBatchCreate {
   @override
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: apiDateOnlyOrNull,
     includeIfNull: false,
   )
   final DateTime? expiryDate;
@@ -957,7 +933,7 @@ class _$FoodItemBatchCreateImpl implements _FoodItemBatchCreate {
   @override
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: apiDateOnlyOrNull,
     includeIfNull: false,
   )
   final DateTime? purchaseDate;
@@ -1027,7 +1003,7 @@ abstract class _FoodItemBatchCreate implements FoodItemBatchCreate {
     required final num quantity,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     final DateTime? expiryDate,
@@ -1038,7 +1014,7 @@ abstract class _FoodItemBatchCreate implements FoodItemBatchCreate {
     required final String manufacturer,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     final DateTime? purchaseDate,
@@ -1054,7 +1030,7 @@ abstract class _FoodItemBatchCreate implements FoodItemBatchCreate {
   @override
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: apiDateOnlyOrNull,
     includeIfNull: false,
   )
   DateTime? get expiryDate;
@@ -1070,7 +1046,7 @@ abstract class _FoodItemBatchCreate implements FoodItemBatchCreate {
   @override
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: apiDateOnlyOrNull,
     includeIfNull: false,
   )
   DateTime? get purchaseDate;
@@ -1095,7 +1071,7 @@ mixin _$FoodItemBatchUpdate {
   num get quantity => throw _privateConstructorUsedError;
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: apiDateOnlyOrNull,
     includeIfNull: false,
   )
   DateTime? get expiryDate => throw _privateConstructorUsedError;
@@ -1106,7 +1082,7 @@ mixin _$FoodItemBatchUpdate {
   String get manufacturer => throw _privateConstructorUsedError;
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: apiDateOnlyOrNull,
     includeIfNull: false,
   )
   DateTime? get purchaseDate => throw _privateConstructorUsedError;
@@ -1133,7 +1109,7 @@ abstract class $FoodItemBatchUpdateCopyWith<$Res> {
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? expiryDate,
@@ -1144,7 +1120,7 @@ abstract class $FoodItemBatchUpdateCopyWith<$Res> {
     String manufacturer,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? purchaseDate,
@@ -1229,7 +1205,7 @@ abstract class _$$FoodItemBatchUpdateImplCopyWith<$Res>
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? expiryDate,
@@ -1240,7 +1216,7 @@ abstract class _$$FoodItemBatchUpdateImplCopyWith<$Res>
     String manufacturer,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? purchaseDate,
@@ -1318,7 +1294,7 @@ class _$FoodItemBatchUpdateImpl implements _FoodItemBatchUpdate {
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required this.quantity,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     this.expiryDate,
@@ -1329,7 +1305,7 @@ class _$FoodItemBatchUpdateImpl implements _FoodItemBatchUpdate {
     required this.manufacturer,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     this.purchaseDate,
@@ -1345,7 +1321,7 @@ class _$FoodItemBatchUpdateImpl implements _FoodItemBatchUpdate {
   @override
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: apiDateOnlyOrNull,
     includeIfNull: false,
   )
   final DateTime? expiryDate;
@@ -1361,7 +1337,7 @@ class _$FoodItemBatchUpdateImpl implements _FoodItemBatchUpdate {
   @override
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: apiDateOnlyOrNull,
     includeIfNull: false,
   )
   final DateTime? purchaseDate;
@@ -1431,7 +1407,7 @@ abstract class _FoodItemBatchUpdate implements FoodItemBatchUpdate {
     required final num quantity,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     final DateTime? expiryDate,
@@ -1442,7 +1418,7 @@ abstract class _FoodItemBatchUpdate implements FoodItemBatchUpdate {
     required final String manufacturer,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     final DateTime? purchaseDate,
@@ -1458,7 +1434,7 @@ abstract class _FoodItemBatchUpdate implements FoodItemBatchUpdate {
   @override
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: apiDateOnlyOrNull,
     includeIfNull: false,
   )
   DateTime? get expiryDate;
@@ -1474,7 +1450,7 @@ abstract class _FoodItemBatchUpdate implements FoodItemBatchUpdate {
   @override
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: apiDateOnlyOrNull,
     includeIfNull: false,
   )
   DateTime? get purchaseDate;
@@ -1498,21 +1474,21 @@ mixin _$FoodItemBatchOut {
   String get id => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
   num get quantity => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   DateTime? get expiryDate => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
   num? get price => throw _privateConstructorUsedError;
   String get batchNumber => throw _privateConstructorUsedError;
   String get lotNumber => throw _privateConstructorUsedError;
   String get manufacturer => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   DateTime? get purchaseDate => throw _privateConstructorUsedError;
   String get notes => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get consumedAt => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt => throw _privateConstructorUsedError;
 
   /// Serializes this FoodItemBatchOut to a JSON map.
@@ -1535,36 +1511,21 @@ abstract class $FoodItemBatchOutCopyWith<$Res> {
   $Res call({
     String id,
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? expiryDate,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
     num? price,
     String batchNumber,
     String lotNumber,
     String manufacturer,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? purchaseDate,
     String notes,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? consumedAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   });
 }
@@ -1665,36 +1626,21 @@ abstract class _$$FoodItemBatchOutImplCopyWith<$Res>
   $Res call({
     String id,
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? expiryDate,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
     num? price,
     String batchNumber,
     String lotNumber,
     String manufacturer,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? purchaseDate,
     String notes,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? consumedAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   });
 }
@@ -1787,36 +1733,21 @@ class _$FoodItemBatchOutImpl implements _FoodItemBatchOut {
   const _$FoodItemBatchOutImpl({
     required this.id,
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required this.quantity,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     this.expiryDate,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
     this.price,
     required this.batchNumber,
     required this.lotNumber,
     required this.manufacturer,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     this.purchaseDate,
     required this.notes,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.consumedAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.updatedAt,
   });
 
@@ -1829,7 +1760,7 @@ class _$FoodItemBatchOutImpl implements _FoodItemBatchOut {
   @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
   final num quantity;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   final DateTime? expiryDate;
   @override
   @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
@@ -1841,18 +1772,18 @@ class _$FoodItemBatchOutImpl implements _FoodItemBatchOut {
   @override
   final String manufacturer;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   final DateTime? purchaseDate;
   @override
   final String notes;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? consumedAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? updatedAt;
 
   @override
@@ -1928,36 +1859,21 @@ abstract class _FoodItemBatchOut implements FoodItemBatchOut {
     required final String id,
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
     required final num quantity,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     final DateTime? expiryDate,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
     final num? price,
     required final String batchNumber,
     required final String lotNumber,
     required final String manufacturer,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     final DateTime? purchaseDate,
     required final String notes,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? consumedAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? updatedAt,
   }) = _$FoodItemBatchOutImpl;
 
@@ -1970,7 +1886,7 @@ abstract class _FoodItemBatchOut implements FoodItemBatchOut {
   @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
   num get quantity;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   DateTime? get expiryDate;
   @override
   @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
@@ -1982,18 +1898,18 @@ abstract class _FoodItemBatchOut implements FoodItemBatchOut {
   @override
   String get manufacturer;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   DateTime? get purchaseDate;
   @override
   String get notes;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get consumedAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt;
 
   /// Create a copy of FoodItemBatchOut
@@ -2796,7 +2712,7 @@ mixin _$FoodItemOut {
   num get quantity => throw _privateConstructorUsedError;
   @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
   PantryUnit get unit => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   DateTime? get expiryDate => throw _privateConstructorUsedError;
   int get lowStockThreshold => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
@@ -2805,12 +2721,12 @@ mixin _$FoodItemOut {
   String get notes => throw _privateConstructorUsedError;
   String get icon => throw _privateConstructorUsedError;
   String get imageURL => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get consumedAt => throw _privateConstructorUsedError;
   List<int> get firedReminders => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt => throw _privateConstructorUsedError;
   FoodCategoryOut? get category => throw _privateConstructorUsedError;
   FoodLocationSummary? get location => throw _privateConstructorUsedError;
@@ -2841,10 +2757,7 @@ abstract class $FoodItemOutCopyWith<$Res> {
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
     @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
     PantryUnit unit,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? expiryDate,
     int lowStockThreshold,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
@@ -2853,21 +2766,12 @@ abstract class $FoodItemOutCopyWith<$Res> {
     String notes,
     String icon,
     String imageURL,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? consumedAt,
     List<int> firedReminders,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
     FoodCategoryOut? category,
     FoodLocationSummary? location,
@@ -3047,10 +2951,7 @@ abstract class _$$FoodItemOutImplCopyWith<$Res>
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
     @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
     PantryUnit unit,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? expiryDate,
     int lowStockThreshold,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
@@ -3059,21 +2960,12 @@ abstract class _$$FoodItemOutImplCopyWith<$Res>
     String notes,
     String icon,
     String imageURL,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? consumedAt,
     List<int> firedReminders,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
     FoodCategoryOut? category,
     FoodLocationSummary? location,
@@ -3219,10 +3111,7 @@ class _$FoodItemOutImpl implements _FoodItemOut {
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) this.quantity = 0,
     @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
     required this.unit,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     this.expiryDate,
     required this.lowStockThreshold,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
@@ -3231,21 +3120,12 @@ class _$FoodItemOutImpl implements _FoodItemOut {
     required this.notes,
     required this.icon,
     required this.imageURL,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.consumedAt,
     final List<int> firedReminders = const <int>[],
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.updatedAt,
     this.category,
     this.location,
@@ -3271,7 +3151,7 @@ class _$FoodItemOutImpl implements _FoodItemOut {
   @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
   final PantryUnit unit;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   final DateTime? expiryDate;
   @override
   final int lowStockThreshold;
@@ -3287,7 +3167,7 @@ class _$FoodItemOutImpl implements _FoodItemOut {
   @override
   final String imageURL;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? consumedAt;
   final List<int> _firedReminders;
   @override
@@ -3299,10 +3179,10 @@ class _$FoodItemOutImpl implements _FoodItemOut {
   }
 
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? updatedAt;
   @override
   final FoodCategoryOut? category;
@@ -3419,10 +3299,7 @@ abstract class _FoodItemOut implements FoodItemOut {
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) final num quantity,
     @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
     required final PantryUnit unit,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     final DateTime? expiryDate,
     required final int lowStockThreshold,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
@@ -3431,21 +3308,12 @@ abstract class _FoodItemOut implements FoodItemOut {
     required final String notes,
     required final String icon,
     required final String imageURL,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? consumedAt,
     final List<int> firedReminders,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? updatedAt,
     final FoodCategoryOut? category,
     final FoodLocationSummary? location,
@@ -3469,7 +3337,7 @@ abstract class _FoodItemOut implements FoodItemOut {
   @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
   PantryUnit get unit;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   DateTime? get expiryDate;
   @override
   int get lowStockThreshold;
@@ -3485,15 +3353,15 @@ abstract class _FoodItemOut implements FoodItemOut {
   @override
   String get imageURL;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get consumedAt;
   @override
   List<int> get firedReminders;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt;
   @override
   FoodCategoryOut? get category;
@@ -4199,7 +4067,7 @@ mixin _$FoodWarningOut {
   String get id => throw _privateConstructorUsedError;
   String get warningId => throw _privateConstructorUsedError;
   String get title => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   DateTime? get publishedDate => throw _privateConstructorUsedError;
   String get detailUrl => throw _privateConstructorUsedError;
 
@@ -4224,10 +4092,7 @@ abstract class $FoodWarningOutCopyWith<$Res> {
     String id,
     String warningId,
     String title,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? publishedDate,
     String detailUrl,
   });
@@ -4295,10 +4160,7 @@ abstract class _$$FoodWarningOutImplCopyWith<$Res>
     String id,
     String warningId,
     String title,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? publishedDate,
     String detailUrl,
   });
@@ -4358,10 +4220,7 @@ class _$FoodWarningOutImpl implements _FoodWarningOut {
     required this.id,
     required this.warningId,
     required this.title,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     this.publishedDate,
     required this.detailUrl,
   });
@@ -4376,7 +4235,7 @@ class _$FoodWarningOutImpl implements _FoodWarningOut {
   @override
   final String title;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   final DateTime? publishedDate;
   @override
   final String detailUrl;
@@ -4428,10 +4287,7 @@ abstract class _FoodWarningOut implements FoodWarningOut {
     required final String id,
     required final String warningId,
     required final String title,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     final DateTime? publishedDate,
     required final String detailUrl,
   }) = _$FoodWarningOutImpl;
@@ -4446,7 +4302,7 @@ abstract class _FoodWarningOut implements FoodWarningOut {
   @override
   String get title;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   DateTime? get publishedDate;
   @override
   String get detailUrl;
@@ -5080,9 +4936,9 @@ mixin _$FoodLocationSummary {
   String get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
   String get description => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt => throw _privateConstructorUsedError;
 
   /// Serializes this FoodLocationSummary to a JSON map.
@@ -5106,15 +4962,9 @@ abstract class $FoodLocationSummaryCopyWith<$Res> {
     String id,
     String name,
     String description,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   });
 }
@@ -5181,15 +5031,9 @@ abstract class _$$FoodLocationSummaryImplCopyWith<$Res>
     String id,
     String name,
     String description,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   });
 }
@@ -5248,15 +5092,9 @@ class _$FoodLocationSummaryImpl implements _FoodLocationSummary {
     required this.id,
     required this.name,
     required this.description,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.updatedAt,
   });
 
@@ -5270,10 +5108,10 @@ class _$FoodLocationSummaryImpl implements _FoodLocationSummary {
   @override
   final String description;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? updatedAt;
 
   @override
@@ -5323,15 +5161,9 @@ abstract class _FoodLocationSummary implements FoodLocationSummary {
     required final String id,
     required final String name,
     required final String description,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? updatedAt,
   }) = _$FoodLocationSummaryImpl;
 
@@ -5345,10 +5177,10 @@ abstract class _FoodLocationSummary implements FoodLocationSummary {
   @override
   String get description;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt;
 
   /// Create a copy of FoodLocationSummary
@@ -5366,7 +5198,7 @@ FoodAuditLogOut _$FoodAuditLogOutFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$FoodAuditLogOut {
   String get id => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt => throw _privateConstructorUsedError;
   String? get foodItemId => throw _privateConstructorUsedError;
   String get itemName => throw _privateConstructorUsedError;
@@ -5397,10 +5229,7 @@ abstract class $FoodAuditLogOutCopyWith<$Res> {
   @useResult
   $Res call({
     String id,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
     String? foodItemId,
     String itemName,
@@ -5493,10 +5322,7 @@ abstract class _$$FoodAuditLogOutImplCopyWith<$Res>
   @useResult
   $Res call({
     String id,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
     String? foodItemId,
     String itemName,
@@ -5581,10 +5407,7 @@ class __$$FoodAuditLogOutImplCopyWithImpl<$Res>
 class _$FoodAuditLogOutImpl implements _FoodAuditLogOut {
   const _$FoodAuditLogOutImpl({
     required this.id,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.createdAt,
     this.foodItemId,
     required this.itemName,
@@ -5602,7 +5425,7 @@ class _$FoodAuditLogOutImpl implements _FoodAuditLogOut {
   @override
   final String id;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? createdAt;
   @override
   final String? foodItemId;
@@ -5683,10 +5506,7 @@ class _$FoodAuditLogOutImpl implements _FoodAuditLogOut {
 abstract class _FoodAuditLogOut implements FoodAuditLogOut {
   const factory _FoodAuditLogOut({
     required final String id,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? createdAt,
     final String? foodItemId,
     required final String itemName,
@@ -5704,7 +5524,7 @@ abstract class _FoodAuditLogOut implements FoodAuditLogOut {
   @override
   String get id;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt;
   @override
   String? get foodItemId;

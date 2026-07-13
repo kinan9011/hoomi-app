@@ -1,6 +1,7 @@
 // ignore_for_file: invalid_annotation_target
 
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:hoomi_app/core/api/api_date.dart';
 import 'package:hoomi_app/core/pantry/pantry_enums.dart';
 
 part 'food_models.freezed.dart';
@@ -38,12 +39,12 @@ class FoodCategoryOut with _$FoodCategoryOut {
     required String description,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? createdAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? updatedAt,
     required int itemCount,
@@ -62,7 +63,7 @@ class FoodItemBatchCreate with _$FoodItemBatchCreate {
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required num quantity,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? expiryDate,
@@ -73,7 +74,7 @@ class FoodItemBatchCreate with _$FoodItemBatchCreate {
     required String manufacturer,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? purchaseDate,
@@ -91,7 +92,7 @@ class FoodItemBatchUpdate with _$FoodItemBatchUpdate {
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required num quantity,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? expiryDate,
@@ -102,7 +103,7 @@ class FoodItemBatchUpdate with _$FoodItemBatchUpdate {
     required String manufacturer,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? purchaseDate,
@@ -120,7 +121,7 @@ class FoodItemBatchOut with _$FoodItemBatchOut {
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required num quantity,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
     )
     DateTime? expiryDate,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
@@ -130,23 +131,23 @@ class FoodItemBatchOut with _$FoodItemBatchOut {
     required String manufacturer,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
     )
     DateTime? purchaseDate,
     required String notes,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? consumedAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? createdAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? updatedAt,
   }) = _FoodItemBatchOut;
@@ -211,7 +212,7 @@ class FoodItemOut with _$FoodItemOut {
     required PantryUnit unit,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
     )
     DateTime? expiryDate,
     required int lowStockThreshold,
@@ -223,18 +224,18 @@ class FoodItemOut with _$FoodItemOut {
     required String imageURL,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? consumedAt,
     @Default(<int>[]) List<int> firedReminders,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? createdAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? updatedAt,
     FoodCategoryOut? category,
@@ -314,7 +315,7 @@ class FoodWarningOut with _$FoodWarningOut {
     required String title,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
     )
     DateTime? publishedDate,
     required String detailUrl,
@@ -370,12 +371,12 @@ class FoodLocationSummary with _$FoodLocationSummary {
     required String description,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? createdAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? updatedAt,
   }) = _FoodLocationSummary;
@@ -392,7 +393,7 @@ class FoodAuditLogOut with _$FoodAuditLogOut {
     required String id,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? createdAt,
     String? foodItemId,
@@ -480,8 +481,6 @@ DateTime? _nullableDateTimeFromJson(Object? value) {
 
   return null;
 }
-
-String? _nullableDateTimeToJson(DateTime? value) => value?.toIso8601String();
 
 num? _nullableNumFromJson(Object? value) {
   if (value == null) {

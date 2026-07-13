@@ -1,6 +1,7 @@
 // ignore_for_file: invalid_annotation_target
 
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:hoomi_app/core/api/api_date.dart';
 import 'package:hoomi_app/core/pantry/pantry_enums.dart';
 
 part 'supplies_models.freezed.dart';
@@ -38,12 +39,12 @@ class SupplyCategoryOut with _$SupplyCategoryOut {
     required String description,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? createdAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? updatedAt,
     required int itemCount,
@@ -67,7 +68,7 @@ class SupplyItemBatchCreate with _$SupplyItemBatchCreate {
     required String manufacturer,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? purchaseDate,
@@ -90,7 +91,7 @@ class SupplyItemBatchUpdate with _$SupplyItemBatchUpdate {
     required String manufacturer,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? purchaseDate,
@@ -113,18 +114,18 @@ class SupplyItemBatchOut with _$SupplyItemBatchOut {
     required String manufacturer,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
     )
     DateTime? purchaseDate,
     required String notes,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? createdAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? updatedAt,
   }) = _SupplyItemBatchOut;
@@ -192,12 +193,12 @@ class SupplyItemOut with _$SupplyItemOut {
     required String imageURL,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? createdAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? updatedAt,
     String? categoryId,
@@ -220,12 +221,12 @@ class SupplyLocationSummary with _$SupplyLocationSummary {
     required String description,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? createdAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? updatedAt,
   }) = _SupplyLocationSummary;
@@ -284,7 +285,7 @@ class SupplyRestockRequest with _$SupplyRestockRequest {
     required String notes,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
       includeIfNull: false,
     )
     DateTime? purchaseDate,
@@ -344,8 +345,6 @@ DateTime? _nullableDateTimeFromJson(Object? value) {
 
   return null;
 }
-
-String? _nullableDateTimeToJson(DateTime? value) => value?.toIso8601String();
 
 num? _nullableNumFromJson(Object? value) {
   if (value == null) {

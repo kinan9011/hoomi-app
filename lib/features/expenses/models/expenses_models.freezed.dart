@@ -792,9 +792,9 @@ mixin _$AccountOut {
   bool get deleted => throw _privateConstructorUsedError;
   @JsonKey(name: 'status')
   AccountStatus get status => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt => throw _privateConstructorUsedError;
 
   /// Serializes this AccountOut to a JSON map.
@@ -829,15 +829,9 @@ abstract class $AccountOutCopyWith<$Res> {
     @JsonKey(name: 'hidden') bool hidden,
     @JsonKey(name: 'deleted') bool deleted,
     @JsonKey(name: 'status') AccountStatus status,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   });
 }
@@ -970,15 +964,9 @@ abstract class _$$AccountOutImplCopyWith<$Res>
     @JsonKey(name: 'hidden') bool hidden,
     @JsonKey(name: 'deleted') bool deleted,
     @JsonKey(name: 'status') AccountStatus status,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   });
 }
@@ -1103,15 +1091,9 @@ class _$AccountOutImpl implements _AccountOut {
     @JsonKey(name: 'hidden') this.hidden = false,
     @JsonKey(name: 'deleted') this.deleted = false,
     @JsonKey(name: 'status') this.status = AccountStatus.active,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.updatedAt,
   });
 
@@ -1159,10 +1141,10 @@ class _$AccountOutImpl implements _AccountOut {
   @JsonKey(name: 'status')
   final AccountStatus status;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? updatedAt;
 
   @override
@@ -1252,15 +1234,9 @@ abstract class _AccountOut implements AccountOut {
     @JsonKey(name: 'hidden') final bool hidden,
     @JsonKey(name: 'deleted') final bool deleted,
     @JsonKey(name: 'status') final AccountStatus status,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? updatedAt,
   }) = _$AccountOutImpl;
 
@@ -1307,10 +1283,10 @@ abstract class _AccountOut implements AccountOut {
   @JsonKey(name: 'status')
   AccountStatus get status;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt;
 
   /// Create a copy of AccountOut
@@ -2623,9 +2599,9 @@ mixin _$CategoryOut {
   String get icon => throw _privateConstructorUsedError;
   @JsonKey(name: 'transaction_count')
   int get transactionCount => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt => throw _privateConstructorUsedError;
 
   /// Serializes this CategoryOut to a JSON map.
@@ -2652,15 +2628,9 @@ abstract class $CategoryOutCopyWith<$Res> {
     String color,
     String icon,
     @JsonKey(name: 'transaction_count') int transactionCount,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   });
 }
@@ -2745,15 +2715,9 @@ abstract class _$$CategoryOutImplCopyWith<$Res>
     String color,
     String icon,
     @JsonKey(name: 'transaction_count') int transactionCount,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   });
 }
@@ -2830,15 +2794,9 @@ class _$CategoryOutImpl implements _CategoryOut {
     this.color = '#F44336',
     this.icon = 'category_outlined',
     @JsonKey(name: 'transaction_count') this.transactionCount = 0,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.updatedAt,
   });
 
@@ -2862,10 +2820,10 @@ class _$CategoryOutImpl implements _CategoryOut {
   @JsonKey(name: 'transaction_count')
   final int transactionCount;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? updatedAt;
 
   @override
@@ -2928,15 +2886,9 @@ abstract class _CategoryOut implements CategoryOut {
     final String color,
     final String icon,
     @JsonKey(name: 'transaction_count') final int transactionCount,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? updatedAt,
   }) = _$CategoryOutImpl;
 
@@ -2958,10 +2910,10 @@ abstract class _CategoryOut implements CategoryOut {
   @JsonKey(name: 'transaction_count')
   int get transactionCount;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt;
 
   /// Create a copy of CategoryOut
@@ -2986,9 +2938,9 @@ mixin _$TagOut {
   bool get deleted => throw _privateConstructorUsedError;
   @JsonKey(name: 'tagGroupId')
   String? get tagGroupId => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt => throw _privateConstructorUsedError;
 
   /// Serializes this TagOut to a JSON map.
@@ -3013,15 +2965,9 @@ abstract class $TagOutCopyWith<$Res> {
     bool hidden,
     bool deleted,
     @JsonKey(name: 'tagGroupId') String? tagGroupId,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   });
 }
@@ -3111,15 +3057,9 @@ abstract class _$$TagOutImplCopyWith<$Res> implements $TagOutCopyWith<$Res> {
     bool hidden,
     bool deleted,
     @JsonKey(name: 'tagGroupId') String? tagGroupId,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   });
 }
@@ -3202,15 +3142,9 @@ class _$TagOutImpl implements _TagOut {
     this.hidden = false,
     this.deleted = false,
     @JsonKey(name: 'tagGroupId') this.tagGroupId,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.updatedAt,
   });
 
@@ -3237,10 +3171,10 @@ class _$TagOutImpl implements _TagOut {
   @JsonKey(name: 'tagGroupId')
   final String? tagGroupId;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? updatedAt;
 
   @override
@@ -3306,15 +3240,9 @@ abstract class _TagOut implements TagOut {
     final bool hidden,
     final bool deleted,
     @JsonKey(name: 'tagGroupId') final String? tagGroupId,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? updatedAt,
   }) = _$TagOutImpl;
 
@@ -3336,10 +3264,10 @@ abstract class _TagOut implements TagOut {
   @JsonKey(name: 'tagGroupId')
   String? get tagGroupId;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt;
 
   /// Create a copy of TagOut
@@ -3915,9 +3843,9 @@ mixin _$TagGroupOut {
   bool get hidden => throw _privateConstructorUsedError;
   @JsonKey(name: 'deleted')
   bool get deleted => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt => throw _privateConstructorUsedError;
 
   /// Serializes this TagGroupOut to a JSON map.
@@ -3943,15 +3871,9 @@ abstract class $TagGroupOutCopyWith<$Res> {
     @JsonKey(name: 'displayOrder') int displayOrder,
     @JsonKey(name: 'hidden') bool hidden,
     @JsonKey(name: 'deleted') bool deleted,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   });
 }
@@ -4030,15 +3952,9 @@ abstract class _$$TagGroupOutImplCopyWith<$Res>
     @JsonKey(name: 'displayOrder') int displayOrder,
     @JsonKey(name: 'hidden') bool hidden,
     @JsonKey(name: 'deleted') bool deleted,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   });
 }
@@ -4109,15 +4025,9 @@ class _$TagGroupOutImpl implements _TagGroupOut {
     @JsonKey(name: 'displayOrder') this.displayOrder = 0,
     @JsonKey(name: 'hidden') this.hidden = false,
     @JsonKey(name: 'deleted') this.deleted = false,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.updatedAt,
   });
 
@@ -4138,10 +4048,10 @@ class _$TagGroupOutImpl implements _TagGroupOut {
   @JsonKey(name: 'deleted')
   final bool deleted;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? updatedAt;
 
   @override
@@ -4200,15 +4110,9 @@ abstract class _TagGroupOut implements TagGroupOut {
     @JsonKey(name: 'displayOrder') final int displayOrder,
     @JsonKey(name: 'hidden') final bool hidden,
     @JsonKey(name: 'deleted') final bool deleted,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? updatedAt,
   }) = _$TagGroupOutImpl;
 
@@ -4229,10 +4133,10 @@ abstract class _TagGroupOut implements TagGroupOut {
   @JsonKey(name: 'deleted')
   bool get deleted;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt;
 
   /// Create a copy of TagGroupOut
@@ -6401,9 +6305,9 @@ mixin _$TemplateOut {
   int get scheduleOccurrenceCount => throw _privateConstructorUsedError;
   @JsonKey(name: 'tagIds')
   List<String> get tagIds => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt => throw _privateConstructorUsedError;
 
   /// Serializes this TemplateOut to a JSON map.
@@ -6450,15 +6354,9 @@ abstract class $TemplateOutCopyWith<$Res> {
     @JsonKey(name: 'scheduleEndDate') String scheduleEndDate,
     @JsonKey(name: 'scheduleOccurrenceCount') int scheduleOccurrenceCount,
     @JsonKey(name: 'tagIds') List<String> tagIds,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   });
 }
@@ -6663,15 +6561,9 @@ abstract class _$$TemplateOutImplCopyWith<$Res>
     @JsonKey(name: 'scheduleEndDate') String scheduleEndDate,
     @JsonKey(name: 'scheduleOccurrenceCount') int scheduleOccurrenceCount,
     @JsonKey(name: 'tagIds') List<String> tagIds,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   });
 }
@@ -6868,15 +6760,9 @@ class _$TemplateOutImpl implements _TemplateOut {
     @JsonKey(name: 'scheduleEndDate') this.scheduleEndDate = '0',
     @JsonKey(name: 'scheduleOccurrenceCount') this.scheduleOccurrenceCount = 0,
     @JsonKey(name: 'tagIds') final List<String> tagIds = const <String>[],
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.updatedAt,
   }) : _tagIds = tagIds;
 
@@ -6964,10 +6850,10 @@ class _$TemplateOutImpl implements _TemplateOut {
   }
 
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? updatedAt;
 
   @override
@@ -7111,15 +6997,9 @@ abstract class _TemplateOut implements TemplateOut {
     @JsonKey(name: 'scheduleEndDate') final String scheduleEndDate,
     @JsonKey(name: 'scheduleOccurrenceCount') final int scheduleOccurrenceCount,
     @JsonKey(name: 'tagIds') final List<String> tagIds,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? updatedAt,
   }) = _$TemplateOutImpl;
 
@@ -7197,10 +7077,10 @@ abstract class _TemplateOut implements TemplateOut {
   @JsonKey(name: 'tagIds')
   List<String> get tagIds;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt;
 
   /// Create a copy of TemplateOut
@@ -9149,9 +9029,9 @@ mixin _$TransactionOut {
   @JsonKey(name: 'splitLines')
   List<TransactionSplitLine> get splitLines =>
       throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt => throw _privateConstructorUsedError;
 
   /// Serializes this TransactionOut to a JSON map.
@@ -9194,15 +9074,9 @@ abstract class $TransactionOutCopyWith<$Res> {
     @JsonKey(name: 'referenceId') String? referenceId,
     List<TagOut> tags,
     @JsonKey(name: 'splitLines') List<TransactionSplitLine> splitLines,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   });
 }
@@ -9383,15 +9257,9 @@ abstract class _$$TransactionOutImplCopyWith<$Res>
     @JsonKey(name: 'referenceId') String? referenceId,
     List<TagOut> tags,
     @JsonKey(name: 'splitLines') List<TransactionSplitLine> splitLines,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   });
 }
@@ -9566,15 +9434,9 @@ class _$TransactionOutImpl implements _TransactionOut {
     @JsonKey(name: 'splitLines')
     final List<TransactionSplitLine> splitLines =
         const <TransactionSplitLine>[],
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.updatedAt,
   }) : _tags = tags,
        _splitLines = splitLines;
@@ -9658,10 +9520,10 @@ class _$TransactionOutImpl implements _TransactionOut {
   }
 
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? updatedAt;
 
   @override
@@ -9791,15 +9653,9 @@ abstract class _TransactionOut implements TransactionOut {
     @JsonKey(name: 'referenceId') final String? referenceId,
     final List<TagOut> tags,
     @JsonKey(name: 'splitLines') final List<TransactionSplitLine> splitLines,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? updatedAt,
   }) = _$TransactionOutImpl;
 
@@ -9866,10 +9722,10 @@ abstract class _TransactionOut implements TransactionOut {
   @JsonKey(name: 'splitLines')
   List<TransactionSplitLine> get splitLines;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt;
 
   /// Create a copy of TransactionOut
@@ -11002,9 +10858,9 @@ mixin _$PictureOut {
   @JsonKey(name: 'mimeType')
   String get mimeType => throw _privateConstructorUsedError;
   bool get deleted => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt => throw _privateConstructorUsedError;
 
   /// Serializes this PictureOut to a JSON map.
@@ -11034,15 +10890,9 @@ abstract class $PictureOutCopyWith<$Res> {
     @JsonKey(name: 'fileSize') String fileSize,
     @JsonKey(name: 'mimeType') String mimeType,
     bool deleted,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   });
 }
@@ -11145,15 +10995,9 @@ abstract class _$$PictureOutImplCopyWith<$Res>
     @JsonKey(name: 'fileSize') String fileSize,
     @JsonKey(name: 'mimeType') String mimeType,
     bool deleted,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   });
 }
@@ -11248,15 +11092,9 @@ class _$PictureOutImpl implements _PictureOut {
     @JsonKey(name: 'fileSize') this.fileSize = '0',
     @JsonKey(name: 'mimeType') this.mimeType = '',
     this.deleted = false,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.updatedAt,
   });
 
@@ -11290,10 +11128,10 @@ class _$PictureOutImpl implements _PictureOut {
   @JsonKey()
   final bool deleted;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? updatedAt;
 
   @override
@@ -11369,15 +11207,9 @@ abstract class _PictureOut implements PictureOut {
     @JsonKey(name: 'fileSize') final String fileSize,
     @JsonKey(name: 'mimeType') final String mimeType,
     final bool deleted,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? updatedAt,
   }) = _$PictureOutImpl;
 
@@ -11410,10 +11242,10 @@ abstract class _PictureOut implements PictureOut {
   @override
   bool get deleted;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt;
 
   /// Create a copy of PictureOut
@@ -18795,9 +18627,9 @@ mixin _$ExplorerOut {
   String get settingsJson => throw _privateConstructorUsedError;
   @JsonKey(name: 'displayOrder')
   int get displayOrder => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt => throw _privateConstructorUsedError;
 
   /// Serializes this ExplorerOut to a JSON map.
@@ -18822,15 +18654,9 @@ abstract class $ExplorerOutCopyWith<$Res> {
     String name,
     @JsonKey(name: 'settingsJson') String settingsJson,
     @JsonKey(name: 'displayOrder') int displayOrder,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   });
 }
@@ -18903,15 +18729,9 @@ abstract class _$$ExplorerOutImplCopyWith<$Res>
     String name,
     @JsonKey(name: 'settingsJson') String settingsJson,
     @JsonKey(name: 'displayOrder') int displayOrder,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   });
 }
@@ -18976,15 +18796,9 @@ class _$ExplorerOutImpl extends _ExplorerOut {
     required this.name,
     @JsonKey(name: 'settingsJson') required this.settingsJson,
     @JsonKey(name: 'displayOrder') required this.displayOrder,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.updatedAt,
   }) : super._();
 
@@ -19002,10 +18816,10 @@ class _$ExplorerOutImpl extends _ExplorerOut {
   @JsonKey(name: 'displayOrder')
   final int displayOrder;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? updatedAt;
 
   @override
@@ -19062,15 +18876,9 @@ abstract class _ExplorerOut extends ExplorerOut {
     required final String name,
     @JsonKey(name: 'settingsJson') required final String settingsJson,
     @JsonKey(name: 'displayOrder') required final int displayOrder,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? updatedAt,
   }) = _$ExplorerOutImpl;
   const _ExplorerOut._() : super._();
@@ -19089,10 +18897,10 @@ abstract class _ExplorerOut extends ExplorerOut {
   @JsonKey(name: 'displayOrder')
   int get displayOrder;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt;
 
   /// Create a copy of ExplorerOut

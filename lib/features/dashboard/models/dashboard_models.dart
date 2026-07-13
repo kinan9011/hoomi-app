@@ -1,6 +1,7 @@
 // ignore_for_file: invalid_annotation_target
 
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:hoomi_app/core/api/api_date.dart';
 
 part 'dashboard_models.freezed.dart';
 part 'dashboard_models.g.dart';
@@ -74,12 +75,12 @@ class MaintenanceAlert with _$MaintenanceAlert {
     required String name,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
     )
     required DateTime? scheduledDate,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
     )
     DateTime? completedDate,
     String? description,
@@ -118,4 +119,3 @@ DateTime? _nullableDateTimeFromJson(Object? value) {
   return null;
 }
 
-String? _nullableDateTimeToJson(DateTime? value) => value?.toIso8601String();

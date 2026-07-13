@@ -3,6 +3,7 @@
 import 'dart:convert';
 
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:hoomi_app/core/api/api_date.dart';
 
 part 'subscription_tracker_models.freezed.dart';
 part 'subscription_tracker_models.g.dart';
@@ -33,14 +34,14 @@ class TrackedSubscriptionCreate with _$TrackedSubscriptionCreate {
     required String currency,
     required String billingCycle,
     int? customDays,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
     required DateTime nextBilling,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
     required DateTime startedAt,
     @Default(true) bool autoRenew,
     String? paymentMethod,
     @Default('') String contractDuration,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? cancelBy,
     @Default('') String notes,
     @Default(<String>[]) List<String> tags,
@@ -75,7 +76,7 @@ class TrackedSubscriptionUpdate with _$TrackedSubscriptionUpdate {
     String? paymentMethod,
     bool? clearPaymentMethod,
     String? contractDuration,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? cancelBy,
     bool? clearCancelBy,
     String? notes,
@@ -103,21 +104,21 @@ class TrackedSubscriptionOut with _$TrackedSubscriptionOut {
     @Default('USD') String currency,
     @Default('monthly') String billingCycle,
     int? customDays,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
     required DateTime nextBilling,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
     required DateTime startedAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? cancelledAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? pausedAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? pausedUntil,
     @Default(false) bool isPaused,
     @Default(true) bool autoRenew,
     String? paymentMethod,
     @Default('') String contractDuration,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? cancelBy,
     @Default('') String notes,
     @Default(<String>[]) List<String> tags,
@@ -125,9 +126,9 @@ class TrackedSubscriptionOut with _$TrackedSubscriptionOut {
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     @Default(0)
     double monthlyAmount,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   }) = _TrackedSubscriptionOut;
 
@@ -140,7 +141,7 @@ class TrackedSubscriptionOut with _$TrackedSubscriptionOut {
 @freezed
 class TrackedSubscriptionPauseInput with _$TrackedSubscriptionPauseInput {
   const factory TrackedSubscriptionPauseInput({
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? pauseUntil,
   }) = _TrackedSubscriptionPauseInput;
 
@@ -287,7 +288,7 @@ class MonthlySpend with _$MonthlySpend {
 @freezed
 class SubscriptionRenewalForecast with _$SubscriptionRenewalForecast {
   const factory SubscriptionRenewalForecast({
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? nextBilling,
     @Default(0) int daysUntil,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
@@ -312,7 +313,7 @@ class SubscriptionPriceEventOut with _$SubscriptionPriceEventOut {
     @Default('USD') String currency,
     @Default('monthly') String billingCycle,
     int? customDays,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
   }) = _SubscriptionPriceEventOut;
 
@@ -330,7 +331,7 @@ class SubscriptionActivityEventOut
     @JsonKey(fromJson: _activityMetadataFromJson, toJson: _activityMetadataToJson)
     @Default(<String, dynamic>{})
     Map<String, dynamic> metadata,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
   }) = _SubscriptionActivityEventOut;
 
@@ -343,7 +344,7 @@ class SubscriptionDetailInsights with _$SubscriptionDetailInsights {
   const factory SubscriptionDetailInsights({
     @Default(SubscriptionRenewalForecast())
     SubscriptionRenewalForecast renewalForecast,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? cancelReminder,
     @Default('') String paymentHealth,
     @Default(SubscriptionDocumentsSummary())
@@ -367,7 +368,7 @@ class SubscriptionDocumentOut with _$SubscriptionDocumentOut {
     required String title,
     @Default('document') String documentType,
     String? url,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? documentDate,
     @Default('') String notes,
   }) = _SubscriptionDocumentOut;
@@ -382,7 +383,7 @@ class SubscriptionDocumentCreate with _$SubscriptionDocumentCreate {
     required String title,
     @Default('document') String documentType,
     String? url,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? documentDate,
     @Default('') String notes,
   }) = _SubscriptionDocumentCreate;
@@ -466,21 +467,21 @@ class SubscriptionContractEndingOut
     @Default('USD') String currency,
     @Default('monthly') String billingCycle,
     int? customDays,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
     required DateTime nextBilling,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTime)
     required DateTime startedAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? cancelledAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? pausedAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? pausedUntil,
     @Default(false) bool isPaused,
     @Default(true) bool autoRenew,
     String? paymentMethod,
     @Default('') String contractDuration,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? cancelBy,
     @Default('') String notes,
     @Default(<String>[]) List<String> tags,
@@ -488,11 +489,11 @@ class SubscriptionContractEndingOut
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     @Default(0)
     double monthlyAmount,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? contractEndDate,
   }) = _SubscriptionContractEndingOut;
 
@@ -630,7 +631,7 @@ class SubscriptionBulkReminderRequest
     with _$SubscriptionBulkReminderRequest {
   const factory SubscriptionBulkReminderRequest({
     required List<String> subscriptionIds,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? reminderAt,
     @Default('') String note,
   }) = _SubscriptionBulkReminderRequest;
@@ -740,9 +741,6 @@ DateTime? _nullableDateTimeFromJson(Object? value) {
   return null;
 }
 
-String? _nullableDateTimeToJson(DateTime? value) =>
-    value?.toUtc().toIso8601String();
-
 DateTime _dateTimeFromJson(Object? value) {
   final parsed = _nullableDateTimeFromJson(value);
   if (parsed == null) {
@@ -752,8 +750,6 @@ DateTime _dateTimeFromJson(Object? value) {
   }
   return parsed;
 }
-
-String _dateTimeToJson(DateTime value) => value.toUtc().toIso8601String();
 
 double _doubleFromJson(Object? value) {
   if (value == null) return 0;

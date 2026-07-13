@@ -1,6 +1,7 @@
 // ignore_for_file: invalid_annotation_target
 
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:hoomi_app/core/api/api_date.dart';
 import 'package:hoomi_app/core/pantry/pantry_enums.dart';
 
 part 'shopping_models.freezed.dart';
@@ -72,12 +73,12 @@ class StoreOut with _$StoreOut {
     int? aisleCount,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? createdAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? updatedAt,
   }) = _StoreOut;
@@ -117,12 +118,12 @@ class AisleOut with _$AisleOut {
     required int order,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? createdAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? updatedAt,
   }) = _AisleOut;
@@ -222,17 +223,17 @@ class ShoppingListOut with _$ShoppingListOut {
     num? actualTotal,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? completedAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? createdAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? updatedAt,
   }) = _ShoppingListOut;
@@ -372,12 +373,12 @@ class ShoppingItemOut with _$ShoppingItemOut {
     String? sourceItemId,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? createdAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? updatedAt,
   }) = _ShoppingItemOut;
@@ -422,12 +423,12 @@ class ShoppingTemplateOut with _$ShoppingTemplateOut {
     required int itemCount,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? createdAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? updatedAt,
   }) = _ShoppingTemplateOut;
@@ -621,8 +622,6 @@ DateTime? _nullableDateTimeFromJson(Object? value) {
 
   return null;
 }
-
-String? _nullableDateTimeToJson(DateTime? value) => value?.toIso8601String();
 
 num? _nullableNumFromJson(Object? value) {
   if (value == null) {

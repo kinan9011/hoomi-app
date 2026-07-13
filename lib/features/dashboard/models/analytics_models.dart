@@ -1,6 +1,7 @@
 // ignore_for_file: invalid_annotation_target
 
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:hoomi_app/core/api/api_date.dart';
 
 part 'analytics_models.freezed.dart';
 part 'analytics_models.g.dart';
@@ -19,8 +20,6 @@ DateTime? _nullableDateTimeFromJson(Object? value) {
   }
   return null;
 }
-
-String? _nullableDateTimeToJson(DateTime? value) => value?.toIso8601String();
 
 @freezed
 class TagStat with _$TagStat {
@@ -51,7 +50,7 @@ class ValueOverTimeEntry with _$ValueOverTimeEntry {
   const factory ValueOverTimeEntry({
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
     )
     required DateTime? date,
     required double value,
@@ -69,12 +68,12 @@ class ValueOverTime with _$ValueOverTime {
     @JsonKey(name: 'valueAtEnd') required double priceAtEnd,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
     )
     required DateTime? start,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
     )
     required DateTime? end,
     @Default([]) List<ValueOverTimeEntry> entries,
@@ -103,12 +102,12 @@ class LendingSummary with _$LendingSummary {
     required String borrowerName,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
     )
     required DateTime? lentDate,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
     )
     DateTime? expectedReturnDate,
     String? notes,

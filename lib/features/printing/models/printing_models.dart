@@ -1,6 +1,7 @@
 // ignore_for_file: invalid_annotation_target
 
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:hoomi_app/core/api/api_date.dart';
 
 part 'printing_models.freezed.dart';
 part 'printing_models.g.dart';
@@ -83,12 +84,12 @@ class FilamentOut with _$FilamentOut {
     required String id,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? createdAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? updatedAt,
     required String name,
@@ -167,12 +168,12 @@ class ManufacturerOut with _$ManufacturerOut {
     required String id,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? createdAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? updatedAt,
     required String name,
@@ -207,7 +208,7 @@ class SpoolCreate with _$SpoolCreate {
     double price,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
     )
     DateTime? purchaseDate,
     String? lotNumber,
@@ -259,7 +260,7 @@ class SpoolBatchCreate with _$SpoolBatchCreate {
     double price,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
     )
     DateTime? purchaseDate,
     String? lotNumber,
@@ -292,12 +293,12 @@ class SpoolUpdate with _$SpoolUpdate {
     double? price,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
     )
     DateTime? purchaseDate,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? openedAt,
     bool? archived,
@@ -349,12 +350,12 @@ class SpoolOut with _$SpoolOut {
     double price,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateOnlyOrNull,
     )
     DateTime? purchaseDate,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? openedAt,
     @Default(false) bool archived,
@@ -373,18 +374,18 @@ class SpoolOut with _$SpoolOut {
     double? emptySpoolWeight,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? lastUsedAt,
     @Default(<String, dynamic>{}) Map<String, dynamic> extraFields,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? createdAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? updatedAt,
   }) = _SpoolOut;
@@ -455,7 +456,7 @@ class PrintJobUpdate with _$PrintJobUpdate {
     @JsonKey(includeIfNull: false) String? status,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
       includeIfNull: false,
     )
     DateTime? printedAt,
@@ -479,7 +480,7 @@ class PrintJobOut with _$PrintJobOut {
     @Default('completed') String status,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? printedAt,
     @Default('') String printerName,
@@ -490,12 +491,12 @@ class PrintJobOut with _$PrintJobOut {
     String? printerId,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? createdAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? updatedAt,
   }) = _PrintJobOut;
@@ -791,7 +792,7 @@ class WeightHistoryEntry with _$WeightHistoryEntry {
     String? printJobId,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? createdAt,
   }) = _WeightHistoryEntry;
@@ -947,12 +948,12 @@ class PrinterOut with _$PrinterOut {
     @Default('') String activeSpoolName,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? createdAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
     )
     DateTime? updatedAt,
   }) = _PrinterOut;
@@ -983,7 +984,7 @@ class PrinterTestResult with _$PrinterTestResult {
 class BackupExportResponse with _$BackupExportResponse {
   const factory BackupExportResponse({
     @Default(1) int version,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? exportedAt,
     @Default(<dynamic>[]) List<dynamic> filaments,
     @Default(<dynamic>[]) List<dynamic> spools,
@@ -1091,8 +1092,6 @@ DateTime? _nullableDateTimeFromJson(Object? value) {
 
   return null;
 }
-
-String? _nullableDateTimeToJson(DateTime? value) => value?.toIso8601String();
 
 double? _nullableDoubleFromJson(Object? value) {
   if (value == null) {

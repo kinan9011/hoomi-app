@@ -1324,9 +1324,9 @@ FilamentOut _$FilamentOutFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$FilamentOut {
   String get id => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
   String get material => throw _privateConstructorUsedError;
@@ -1372,15 +1372,9 @@ abstract class $FilamentOutCopyWith<$Res> {
   @useResult
   $Res call({
     String id,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
     String name,
     String material,
@@ -1589,15 +1583,9 @@ abstract class _$$FilamentOutImplCopyWith<$Res>
   @useResult
   $Res call({
     String id,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
     String name,
     String material,
@@ -1786,15 +1774,9 @@ class __$$FilamentOutImplCopyWithImpl<$Res>
 class _$FilamentOutImpl implements _FilamentOut {
   const _$FilamentOutImpl({
     required this.id,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.updatedAt,
     required this.name,
     required this.material,
@@ -1829,10 +1811,10 @@ class _$FilamentOutImpl implements _FilamentOut {
   @override
   final String id;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? updatedAt;
   @override
   final String name;
@@ -2006,15 +1988,9 @@ class _$FilamentOutImpl implements _FilamentOut {
 abstract class _FilamentOut implements FilamentOut {
   const factory _FilamentOut({
     required final String id,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? updatedAt,
     required final String name,
     required final String material,
@@ -2048,10 +2024,10 @@ abstract class _FilamentOut implements FilamentOut {
   @override
   String get id;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt;
   @override
   String get name;
@@ -2667,9 +2643,9 @@ ManufacturerOut _$ManufacturerOutFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$ManufacturerOut {
   String get id => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
   String get comment => throw _privateConstructorUsedError;
@@ -2695,15 +2671,9 @@ abstract class $ManufacturerOutCopyWith<$Res> {
   @useResult
   $Res call({
     String id,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
     String name,
     String comment,
@@ -2782,15 +2752,9 @@ abstract class _$$ManufacturerOutImplCopyWith<$Res>
   @useResult
   $Res call({
     String id,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
     String name,
     String comment,
@@ -2861,15 +2825,9 @@ class __$$ManufacturerOutImplCopyWithImpl<$Res>
 class _$ManufacturerOutImpl implements _ManufacturerOut {
   const _$ManufacturerOutImpl({
     required this.id,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.updatedAt,
     required this.name,
     this.comment = '',
@@ -2883,10 +2841,10 @@ class _$ManufacturerOutImpl implements _ManufacturerOut {
   @override
   final String id;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? updatedAt;
   @override
   final String name;
@@ -2962,15 +2920,9 @@ class _$ManufacturerOutImpl implements _ManufacturerOut {
 abstract class _ManufacturerOut implements ManufacturerOut {
   const factory _ManufacturerOut({
     required final String id,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? updatedAt,
     required final String name,
     final String comment,
@@ -2984,10 +2936,10 @@ abstract class _ManufacturerOut implements ManufacturerOut {
   @override
   String get id;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt;
   @override
   String get name;
@@ -3018,7 +2970,7 @@ mixin _$SpoolCreate {
   double get weightUsed => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get price => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   DateTime? get purchaseDate => throw _privateConstructorUsedError;
   String? get lotNumber => throw _privateConstructorUsedError;
   String get notes => throw _privateConstructorUsedError;
@@ -3054,10 +3006,7 @@ abstract class $SpoolCreateCopyWith<$Res> {
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     double weightUsed,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) double price,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? purchaseDate,
     String? lotNumber,
     String notes,
@@ -3171,10 +3120,7 @@ abstract class _$$SpoolCreateImplCopyWith<$Res>
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     double weightUsed,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) double price,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? purchaseDate,
     String? lotNumber,
     String notes,
@@ -3280,10 +3226,7 @@ class _$SpoolCreateImpl extends _SpoolCreate {
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     this.weightUsed = 0,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) this.price = 0,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     this.purchaseDate,
     this.lotNumber,
     this.notes = '',
@@ -3311,7 +3254,7 @@ class _$SpoolCreateImpl extends _SpoolCreate {
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   final double price;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   final DateTime? purchaseDate;
   @override
   final String? lotNumber;
@@ -3416,10 +3359,7 @@ abstract class _SpoolCreate extends SpoolCreate {
     final double weightUsed,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     final double price,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     final DateTime? purchaseDate,
     final String? lotNumber,
     final String notes,
@@ -3447,7 +3387,7 @@ abstract class _SpoolCreate extends SpoolCreate {
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get price;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   DateTime? get purchaseDate;
   @override
   String? get lotNumber;
@@ -3488,7 +3428,7 @@ mixin _$SpoolBatchCreate {
   double get weightUsed => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get price => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   DateTime? get purchaseDate => throw _privateConstructorUsedError;
   String? get lotNumber => throw _privateConstructorUsedError;
   String get notes => throw _privateConstructorUsedError;
@@ -3528,10 +3468,7 @@ abstract class $SpoolBatchCreateCopyWith<$Res> {
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     double weightUsed,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) double price,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? purchaseDate,
     String? lotNumber,
     String notes,
@@ -3651,10 +3588,7 @@ abstract class _$$SpoolBatchCreateImplCopyWith<$Res>
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     double weightUsed,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) double price,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? purchaseDate,
     String? lotNumber,
     String notes,
@@ -3766,10 +3700,7 @@ class _$SpoolBatchCreateImpl implements _SpoolBatchCreate {
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     this.weightUsed = 0,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) this.price = 0,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     this.purchaseDate,
     this.lotNumber,
     this.notes = '',
@@ -3797,7 +3728,7 @@ class _$SpoolBatchCreateImpl implements _SpoolBatchCreate {
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   final double price;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   final DateTime? purchaseDate;
   @override
   final String? lotNumber;
@@ -3913,10 +3844,7 @@ abstract class _SpoolBatchCreate implements SpoolBatchCreate {
     final double weightUsed,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     final double price,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     final DateTime? purchaseDate,
     final String? lotNumber,
     final String notes,
@@ -3944,7 +3872,7 @@ abstract class _SpoolBatchCreate implements SpoolBatchCreate {
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get price;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   DateTime? get purchaseDate;
   @override
   String? get lotNumber;
@@ -3988,9 +3916,9 @@ mixin _$SpoolUpdate {
   double? get weightTotal => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
   double? get price => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   DateTime? get purchaseDate => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get openedAt => throw _privateConstructorUsedError;
   bool? get archived => throw _privateConstructorUsedError;
   String? get lotNumber => throw _privateConstructorUsedError;
@@ -4038,15 +3966,9 @@ abstract class $SpoolUpdateCopyWith<$Res> {
     double? weightTotal,
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     double? price,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? purchaseDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? openedAt,
     bool? archived,
     String? lotNumber,
@@ -4184,15 +4106,9 @@ abstract class _$$SpoolUpdateImplCopyWith<$Res>
     double? weightTotal,
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     double? price,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? purchaseDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? openedAt,
     bool? archived,
     String? lotNumber,
@@ -4322,15 +4238,9 @@ class _$SpoolUpdateImpl extends _SpoolUpdate {
     this.weightTotal,
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     this.price,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     this.purchaseDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.openedAt,
     this.archived,
     this.lotNumber,
@@ -4360,10 +4270,10 @@ class _$SpoolUpdateImpl extends _SpoolUpdate {
   @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
   final double? price;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   final DateTime? purchaseDate;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? openedAt;
   @override
   final bool? archived;
@@ -4500,15 +4410,9 @@ abstract class _SpoolUpdate extends SpoolUpdate {
     final double? weightTotal,
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     final double? price,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     final DateTime? purchaseDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? openedAt,
     final bool? archived,
     final String? lotNumber,
@@ -4538,10 +4442,10 @@ abstract class _SpoolUpdate extends SpoolUpdate {
   @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
   double? get price;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   DateTime? get purchaseDate;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get openedAt;
   @override
   bool? get archived;
@@ -4604,9 +4508,9 @@ mixin _$SpoolOut {
   double get percentRemaining => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get price => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   DateTime? get purchaseDate => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get openedAt => throw _privateConstructorUsedError;
   bool get archived => throw _privateConstructorUsedError;
   String? get lotNumber => throw _privateConstructorUsedError;
@@ -4622,12 +4526,12 @@ mixin _$SpoolOut {
   double? get volumeRemaining => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
   double? get emptySpoolWeight => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get lastUsedAt => throw _privateConstructorUsedError;
   Map<String, dynamic> get extraFields => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt => throw _privateConstructorUsedError;
 
   /// Serializes this SpoolOut to a JSON map.
@@ -4656,15 +4560,9 @@ abstract class $SpoolOutCopyWith<$Res> {
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     double percentRemaining,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) double price,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? purchaseDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? openedAt,
     bool archived,
     String? lotNumber,
@@ -4680,21 +4578,12 @@ abstract class $SpoolOutCopyWith<$Res> {
     double? volumeRemaining,
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     double? emptySpoolWeight,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? lastUsedAt,
     Map<String, dynamic> extraFields,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   });
 
@@ -4869,15 +4758,9 @@ abstract class _$$SpoolOutImplCopyWith<$Res>
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     double percentRemaining,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) double price,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? purchaseDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? openedAt,
     bool archived,
     String? lotNumber,
@@ -4893,21 +4776,12 @@ abstract class _$$SpoolOutImplCopyWith<$Res>
     double? volumeRemaining,
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     double? emptySpoolWeight,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? lastUsedAt,
     Map<String, dynamic> extraFields,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   });
 
@@ -5062,15 +4936,9 @@ class _$SpoolOutImpl implements _SpoolOut {
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     this.percentRemaining = 0,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) this.price = 0,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     this.purchaseDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.openedAt,
     this.archived = false,
     this.lotNumber,
@@ -5086,21 +4954,12 @@ class _$SpoolOutImpl implements _SpoolOut {
     this.volumeRemaining,
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     this.emptySpoolWeight,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.lastUsedAt,
     final Map<String, dynamic> extraFields = const <String, dynamic>{},
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.updatedAt,
   }) : _extraFields = extraFields;
 
@@ -5125,10 +4984,10 @@ class _$SpoolOutImpl implements _SpoolOut {
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   final double price;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   final DateTime? purchaseDate;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? openedAt;
   @override
   @JsonKey()
@@ -5158,7 +5017,7 @@ class _$SpoolOutImpl implements _SpoolOut {
   @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
   final double? emptySpoolWeight;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? lastUsedAt;
   final Map<String, dynamic> _extraFields;
   @override
@@ -5170,10 +5029,10 @@ class _$SpoolOutImpl implements _SpoolOut {
   }
 
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? updatedAt;
 
   @override
@@ -5286,15 +5145,9 @@ abstract class _SpoolOut implements SpoolOut {
     final double percentRemaining,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     final double price,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     final DateTime? purchaseDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? openedAt,
     final bool archived,
     final String? lotNumber,
@@ -5310,21 +5163,12 @@ abstract class _SpoolOut implements SpoolOut {
     final double? volumeRemaining,
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     final double? emptySpoolWeight,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? lastUsedAt,
     final Map<String, dynamic> extraFields,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? updatedAt,
   }) = _$SpoolOutImpl;
 
@@ -5349,10 +5193,10 @@ abstract class _SpoolOut implements SpoolOut {
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get price;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
   DateTime? get purchaseDate;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get openedAt;
   @override
   bool get archived;
@@ -5379,15 +5223,15 @@ abstract class _SpoolOut implements SpoolOut {
   @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
   double? get emptySpoolWeight;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get lastUsedAt;
   @override
   Map<String, dynamic> get extraFields;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt;
 
   /// Create a copy of SpoolOut
@@ -6117,7 +5961,7 @@ mixin _$PrintJobUpdate {
   String? get status => throw _privateConstructorUsedError;
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: apiDateTimeOrNull,
     includeIfNull: false,
   )
   DateTime? get printedAt => throw _privateConstructorUsedError;
@@ -6149,7 +5993,7 @@ abstract class $PrintJobUpdateCopyWith<$Res> {
     @JsonKey(includeIfNull: false) String? status,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
       includeIfNull: false,
     )
     DateTime? printedAt,
@@ -6227,7 +6071,7 @@ abstract class _$$PrintJobUpdateImplCopyWith<$Res>
     @JsonKey(includeIfNull: false) String? status,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
       includeIfNull: false,
     )
     DateTime? printedAt,
@@ -6297,7 +6141,7 @@ class _$PrintJobUpdateImpl implements _PrintJobUpdate {
     @JsonKey(includeIfNull: false) this.status,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
       includeIfNull: false,
     )
     this.printedAt,
@@ -6320,7 +6164,7 @@ class _$PrintJobUpdateImpl implements _PrintJobUpdate {
   @override
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: apiDateTimeOrNull,
     includeIfNull: false,
   )
   final DateTime? printedAt;
@@ -6388,7 +6232,7 @@ abstract class _PrintJobUpdate implements PrintJobUpdate {
     @JsonKey(includeIfNull: false) final String? status,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: apiDateTimeOrNull,
       includeIfNull: false,
     )
     final DateTime? printedAt,
@@ -6411,7 +6255,7 @@ abstract class _PrintJobUpdate implements PrintJobUpdate {
   @override
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: apiDateTimeOrNull,
     includeIfNull: false,
   )
   DateTime? get printedAt;
@@ -6442,7 +6286,7 @@ mixin _$PrintJobOut {
   double get weightUsed => throw _privateConstructorUsedError;
   int get durationMins => throw _privateConstructorUsedError;
   String get status => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get printedAt => throw _privateConstructorUsedError;
   String get printerName => throw _privateConstructorUsedError;
   String get notes => throw _privateConstructorUsedError;
@@ -6450,9 +6294,9 @@ mixin _$PrintJobOut {
   String get source => throw _privateConstructorUsedError;
   String? get moonrakerJobId => throw _privateConstructorUsedError;
   String? get printerId => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt => throw _privateConstructorUsedError;
 
   /// Serializes this PrintJobOut to a JSON map.
@@ -6479,10 +6323,7 @@ abstract class $PrintJobOutCopyWith<$Res> {
     double weightUsed,
     int durationMins,
     String status,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? printedAt,
     String printerName,
     String notes,
@@ -6490,15 +6331,9 @@ abstract class $PrintJobOutCopyWith<$Res> {
     String source,
     String? moonrakerJobId,
     String? printerId,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   });
 }
@@ -6613,10 +6448,7 @@ abstract class _$$PrintJobOutImplCopyWith<$Res>
     double weightUsed,
     int durationMins,
     String status,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? printedAt,
     String printerName,
     String notes,
@@ -6624,15 +6456,9 @@ abstract class _$$PrintJobOutImplCopyWith<$Res>
     String source,
     String? moonrakerJobId,
     String? printerId,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   });
 }
@@ -6739,10 +6565,7 @@ class _$PrintJobOutImpl implements _PrintJobOut {
     this.weightUsed = 0,
     this.durationMins = 0,
     this.status = 'completed',
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.printedAt,
     this.printerName = '',
     this.notes = '',
@@ -6750,15 +6573,9 @@ class _$PrintJobOutImpl implements _PrintJobOut {
     this.source = 'manual',
     this.moonrakerJobId,
     this.printerId,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.updatedAt,
   });
 
@@ -6780,7 +6597,7 @@ class _$PrintJobOutImpl implements _PrintJobOut {
   @JsonKey()
   final String status;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? printedAt;
   @override
   @JsonKey()
@@ -6799,10 +6616,10 @@ class _$PrintJobOutImpl implements _PrintJobOut {
   @override
   final String? printerId;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? updatedAt;
 
   @override
@@ -6881,10 +6698,7 @@ abstract class _PrintJobOut implements PrintJobOut {
     final double weightUsed,
     final int durationMins,
     final String status,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? printedAt,
     final String printerName,
     final String notes,
@@ -6892,15 +6706,9 @@ abstract class _PrintJobOut implements PrintJobOut {
     final String source,
     final String? moonrakerJobId,
     final String? printerId,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? updatedAt,
   }) = _$PrintJobOutImpl;
 
@@ -6919,7 +6727,7 @@ abstract class _PrintJobOut implements PrintJobOut {
   @override
   String get status;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get printedAt;
   @override
   String get printerName;
@@ -6934,10 +6742,10 @@ abstract class _PrintJobOut implements PrintJobOut {
   @override
   String? get printerId;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt;
 
   /// Create a copy of PrintJobOut
@@ -10992,7 +10800,7 @@ mixin _$WeightHistoryEntry {
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get resultingWeight => throw _privateConstructorUsedError;
   String? get printJobId => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt => throw _privateConstructorUsedError;
 
   /// Serializes this WeightHistoryEntry to a JSON map.
@@ -11019,10 +10827,7 @@ abstract class $WeightHistoryEntryCopyWith<$Res> {
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     double resultingWeight,
     String? printJobId,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
   });
 }
@@ -11097,10 +10902,7 @@ abstract class _$$WeightHistoryEntryImplCopyWith<$Res>
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     double resultingWeight,
     String? printJobId,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
   });
 }
@@ -11167,10 +10969,7 @@ class _$WeightHistoryEntryImpl implements _WeightHistoryEntry {
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     this.resultingWeight = 0,
     this.printJobId,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.createdAt,
   });
 
@@ -11191,7 +10990,7 @@ class _$WeightHistoryEntryImpl implements _WeightHistoryEntry {
   @override
   final String? printJobId;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? createdAt;
 
   @override
@@ -11253,10 +11052,7 @@ abstract class _WeightHistoryEntry implements WeightHistoryEntry {
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     final double resultingWeight,
     final String? printJobId,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? createdAt,
   }) = _$WeightHistoryEntryImpl;
 
@@ -11276,7 +11072,7 @@ abstract class _WeightHistoryEntry implements WeightHistoryEntry {
   @override
   String? get printJobId;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt;
 
   /// Create a copy of WeightHistoryEntry
@@ -12788,9 +12584,9 @@ mixin _$PrinterOut {
   String get lastError => throw _privateConstructorUsedError;
   String? get activeSpoolId => throw _privateConstructorUsedError;
   String get activeSpoolName => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt => throw _privateConstructorUsedError;
 
   /// Serializes this PrinterOut to a JSON map.
@@ -12820,15 +12616,9 @@ abstract class $PrinterOutCopyWith<$Res> {
     String lastError,
     String? activeSpoolId,
     String activeSpoolName,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   });
 }
@@ -12931,15 +12721,9 @@ abstract class _$$PrinterOutImplCopyWith<$Res>
     String lastError,
     String? activeSpoolId,
     String activeSpoolName,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   });
 }
@@ -13034,15 +12818,9 @@ class _$PrinterOutImpl implements _PrinterOut {
     this.lastError = '',
     this.activeSpoolId,
     this.activeSpoolName = '',
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.updatedAt,
   });
 
@@ -13084,10 +12862,10 @@ class _$PrinterOutImpl implements _PrinterOut {
   @JsonKey()
   final String activeSpoolName;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? updatedAt;
 
   @override
@@ -13162,15 +12940,9 @@ abstract class _PrinterOut implements PrinterOut {
     final String lastError,
     final String? activeSpoolId,
     final String activeSpoolName,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? updatedAt,
   }) = _$PrinterOutImpl;
 
@@ -13205,10 +12977,10 @@ abstract class _PrinterOut implements PrinterOut {
   @override
   String get activeSpoolName;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get updatedAt;
 
   /// Create a copy of PrinterOut
@@ -13427,7 +13199,7 @@ BackupExportResponse _$BackupExportResponseFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$BackupExportResponse {
   int get version => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get exportedAt => throw _privateConstructorUsedError;
   List<dynamic> get filaments => throw _privateConstructorUsedError;
   List<dynamic> get spools => throw _privateConstructorUsedError;
@@ -13455,10 +13227,7 @@ abstract class $BackupExportResponseCopyWith<$Res> {
   @useResult
   $Res call({
     int version,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? exportedAt,
     List<dynamic> filaments,
     List<dynamic> spools,
@@ -13547,10 +13316,7 @@ abstract class _$$BackupExportResponseImplCopyWith<$Res>
   @useResult
   $Res call({
     int version,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? exportedAt,
     List<dynamic> filaments,
     List<dynamic> spools,
@@ -13628,10 +13394,7 @@ class __$$BackupExportResponseImplCopyWithImpl<$Res>
 class _$BackupExportResponseImpl implements _BackupExportResponse {
   const _$BackupExportResponseImpl({
     this.version = 1,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.exportedAt,
     final List<dynamic> filaments = const <dynamic>[],
     final List<dynamic> spools = const <dynamic>[],
@@ -13653,7 +13416,7 @@ class _$BackupExportResponseImpl implements _BackupExportResponse {
   @JsonKey()
   final int version;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? exportedAt;
   final List<dynamic> _filaments;
   @override
@@ -13777,10 +13540,7 @@ class _$BackupExportResponseImpl implements _BackupExportResponse {
 abstract class _BackupExportResponse implements BackupExportResponse {
   const factory _BackupExportResponse({
     final int version,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? exportedAt,
     final List<dynamic> filaments,
     final List<dynamic> spools,
@@ -13796,7 +13556,7 @@ abstract class _BackupExportResponse implements BackupExportResponse {
   @override
   int get version;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get exportedAt;
   @override
   List<dynamic> get filaments;

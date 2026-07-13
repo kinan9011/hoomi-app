@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/api_date.dart';
 import '../../../core/api/api_error_mapper.dart';
 import '../../../core/api/dio_provider.dart';
 import '../../../core/api/items_api_paths.dart';
@@ -67,7 +68,7 @@ class MaintenanceRepository {
         ItemsApiPaths.maintenance(entryId),
         data: {
           'name': name,
-          'completedDate': DateTime.now().toUtc().toIso8601String(),
+          'completedDate': apiDateOnly(DateTime.now()),
         },
         cancelToken: cancelToken,
       ),
@@ -86,7 +87,7 @@ class MaintenanceRepository {
         ItemsApiPaths.maintenance(entryId),
         data: {
           'name': name,
-          'scheduledDate': newScheduledDate.toUtc().toIso8601String(),
+          'scheduledDate': apiDateOnly(newScheduledDate),
         },
         cancelToken: cancelToken,
       ),
