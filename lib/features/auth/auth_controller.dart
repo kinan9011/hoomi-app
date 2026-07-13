@@ -9,8 +9,11 @@ import '../../core/api/dio_provider.dart';
 import '../../core/api/server_config_provider.dart';
 import '../../core/logging/logs.dart';
 import '../../core/notifications/notification_service.dart';
+import '../_shared/enabled_modules_store.dart';
+import '../preferences/data/preferences_controller.dart';
 import 'data/auth_repository.dart';
 import 'models/auth_models.dart';
+import '../onboarding/data/onboarding_flush_service.dart';
 
 enum AuthStatus {
   checkingSession,
@@ -116,6 +119,7 @@ class AuthController extends StateNotifier<AuthState> {
         user: user,
         keepSignedIn: true,
       );
+      _flushOnboardingDraft();
     } on SessionExpiredException {
       await _clearSession();
       state = const AuthState(status: AuthStatus.unauthenticated);
@@ -326,6 +330,7 @@ class AuthController extends StateNotifier<AuthState> {
         keepSignedIn: keepSignedIn,
         pendingEmail: pendingEmail,
       );
+      _flushOnboardingDraft();
       AnalyticsService.instance.logEvent('login');
       // Register FCM token with backend (fire-and-forget; failure is logged,
       // not surfaced to the user — T-75-02-01 mitigation).
@@ -346,6 +351,26 @@ class AuthController extends StateNotifier<AuthState> {
         pendingEmail: pendingEmail,
       );
     }
+  }
+
+  /// Fire-and-forget flush of any pending onboarding draft to the backend once
+  /// authenticated. Never blocks or fails the auth flow (Phase 137).
+  void _flushOnboardingDraft() {
+    unawaited(read(onboardingFlushServiceProvider).flushIfPending());
+    // ponytail: the initial PreferencesController.load() fires before auth and
+    // 401s. For users with no onboarding draft, nothing else populates prefs.
+    // Re-fire after every authenticated transition.
+    unawaited(read(preferencesControllerProvider.notifier).load());
+    // ponytail: one-time backfill of enabled modules from server prefs into
+    // the local module store so existing installs don't have to re-pick.
+    unawaited(_backfillLocalModules());
+  }
+
+  Future<void> _backfillLocalModules() async {
+    final prefs = read(preferencesControllerProvider);
+    final notifier =
+        read(enabledModulesControllerProvider.notifier);
+    await notifier.backfillFromServerPrefs(prefs.enabledModules);
   }
 
   Future<void> _clearSession() async {

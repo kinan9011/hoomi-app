@@ -31,7 +31,7 @@ human_verification:
 |---|-------|--------|----------|
 | 1 | SEC-01: Auth token never appears in WebSocket URI or logs | VERIFIED | `wsUri` built without `queryParameters`; token passed as `protocols: [token]` (line 86); log prints bare URI (line 81) |
 | 2 | SEC-02: Release build reads signing config from env vars with key.properties fallback | VERIFIED | `signingProp()` calls `System.getenv(envKey)` first (line 20); `hasReleaseKeystore` guard present (line 26); debug fallback only when all 4 vars absent |
-| 3 | SEC-04: DEFAULT_BASE_URL defaults to HTTPS; `assertHttpsInRelease()` enforces it | VERIFIED | `defaultValue: 'https://api.hoomi.app'` (env.dart line 12); `assertHttpsInRelease()` defined at line 118 using `kReleaseMode`; called from `main()` line 17 |
+| 3 | SEC-04: DEFAULT_BASE_URL defaults to HTTPS; `assertHttpsInRelease()` enforces it | VERIFIED | `defaultValue: 'https://hoomi-backend.kinan.me'` (env.dart line 12); `assertHttpsInRelease()` defined at line 118 using `kReleaseMode`; called from `main()` line 17 |
 | 4 | OPS-01: `runZonedGuarded`, `FlutterError.onError`, `PlatformDispatcher.instance.onError` all present | VERIFIED | main.dart line 13 (`runZonedGuarded`), line 19 (`FlutterError.onError`), line 27 (`PlatformDispatcher.instance.onError`) |
 | 5 | PROD-01: `sentry_flutter` in pubspec; `SentryFlutter.init` called; DSN from `environment['SENTRY_DSN']` | VERIFIED | pubspec.yaml line 56 (`sentry_flutter: ^8.13.2`); main.dart line 36 (`SentryFlutter.init`); DSN read from `environment['SENTRY_DSN']` at line 32 |
 
@@ -42,7 +42,7 @@ human_verification:
 | Artifact | Expected | Status | Details |
 |----------|----------|--------|---------|
 | `lib/core/websocket/websocket_service.dart` | Token via protocols, not query param | VERIFIED | Lines 76-87: URI has no queryParameters; `protocols: [token]` passed to `WebSocketChannel.connect` |
-| `lib/core/env.dart` | HTTPS default + `assertHttpsInRelease()` | VERIFIED | defaultValue is `'https://api.hoomi.app'`; function exists lines 118-128 |
+| `lib/core/env.dart` | HTTPS default + `assertHttpsInRelease()` | VERIFIED | defaultValue is `'https://hoomi-backend.kinan.me'`; function exists lines 118-128 |
 | `lib/main.dart` | runZonedGuarded + error handlers + SentryFlutter.init | VERIFIED | All present at lines 13, 19, 27, 36 |
 | `android/app/build.gradle.kts` | System.getenv() reading + hasReleaseKeystore guard | VERIFIED | Lines 19-26 implement signingProp() and hasReleaseKeystore |
 | `pubspec.yaml` | `sentry_flutter: ^8.13.2` | VERIFIED | Line 56 confirmed |

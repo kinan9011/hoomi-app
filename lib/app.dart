@@ -149,6 +149,7 @@ class _HoomiAppState extends ConsumerState<HoomiApp> {
         locale: locale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
+        debugShowCheckedModeBanner: false,
         routerConfig: router,
       ),
     );

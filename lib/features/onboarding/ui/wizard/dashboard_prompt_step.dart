@@ -5,7 +5,7 @@ import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/onboarding_notifier.dart';
-import '../../../preferences/data/preferences_controller.dart';
+import '../../data/onboarding_draft_store.dart';
 import '../../data/onboarding_flow_controller.dart';
 import 'wizard_scaffold.dart';
 
@@ -24,23 +24,12 @@ class _DashboardPromptStepState extends ConsumerState<DashboardPromptStep> {
     if (_busy) return;
     setState(() => _busy = true);
     final flow = ref.read(onboardingFlowProvider.notifier);
-    final prefsCtl = ref.read(preferencesControllerProvider.notifier);
+    final draftStore = ref.read(onboardingDraftStoreProvider);
     final firstRun = ref.read(firstRunProvider.notifier);
-    try {
-      await prefsCtl.patch(flow.finishSnapshot());
-    } catch (e) {
-      if (!mounted) return;
-      setState(() => _busy = false);
-      // ponytail: localized l10n key not yet added; show a clean message
-      // and let the user retry instead of leaking the raw exception type.
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: const Text("Couldn't save preferences. Please try again."),
-          action: SnackBarAction(label: 'Retry', onPressed: _finish),
-        ),
-      );
-      return;
-    }
+    // Persist the draft locally instead of PATCHing the backend — the user is
+    // not authenticated yet. Phase 137 flushes this draft after sign-in. A
+    // failed save is logged inside the store and must not block completion.
+    await draftStore.save(flow.finishSnapshot());
     await firstRun.complete();
   }
 
@@ -53,7 +42,7 @@ class _DashboardPromptStepState extends ConsumerState<DashboardPromptStep> {
     return WizardScaffold(
       key: const ValueKey('wizard.dashboard'),
       stepIndex: flow.stepIndex,
-      totalSteps: 5,
+      totalSteps: flow.totalSteps,
       title: l.onboardingStepDashboardTitle,
       subtitle: l.onboardingStepDashboardBody,
       body: Center(
@@ -71,11 +60,8 @@ class _DashboardPromptStepState extends ConsumerState<DashboardPromptStep> {
           ),
         ),
       ),
-      primaryCta:
-          _busy ? l.onboardingCommonFinish : l.onboardingStepDashboardCta,
+      primaryCta: _busy ? l.onboardingCommonFinish : l.signIn,
       onPrimary: _busy ? null : _finish,
-      secondaryCta: l.onboardingStepDashboardSkip,
-      onSecondary: _busy ? null : _finish,
       showBack: flow.stepIndex > 0,
       backCta: l.onboardingCommonBack,
       onBack: () => ref.read(onboardingFlowProvider.notifier).back(),

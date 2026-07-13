@@ -52,7 +52,7 @@ No change needed after removing query params from URI construction.
 ```dart
 'DEFAULT_BASE_URL': const String.fromEnvironment(
   'DEFAULT_BASE_URL',
-  defaultValue: 'https://api.hoomi.app',
+  defaultValue: 'https://hoomi-backend.kinan.me',
 ),
 ```
 
@@ -90,7 +90,7 @@ void assertHttpsInRelease() {
 
 Add `import 'package:flutter/foundation.dart';` to env.dart.
 
-**Validation:** `grep 'DEFAULT_BASE_URL' lib/core/env.dart` shows `https://api.hoomi.app`.
+**Validation:** `grep 'DEFAULT_BASE_URL' lib/core/env.dart` shows `https://hoomi-backend.kinan.me`.
 
 ---
 

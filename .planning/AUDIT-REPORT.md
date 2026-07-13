@@ -120,7 +120,7 @@ No refresh token is stored, no Dio interceptor retries after 401 with a refreshe
 
 `defaultValue: 'http://192.168.8.221:7745'` — a private LAN IP over HTTP. Any production build that does not override `DEFAULT_BASE_URL` will fail to connect AND would send credentials in cleartext if it somehow reached a server.
 
-**Remediation:** Change default to `'https://api.hoomi.app'` (or your actual production domain). Add a `kReleaseMode` assertion in the Dio provider that blocks HTTP URLs:
+**Remediation:** Change default to `'https://hoomi-backend.kinan.me'` (or your actual production domain). Add a `kReleaseMode` assertion in the Dio provider that blocks HTTP URLs:
 ```dart
 assert(!kReleaseMode || baseUrl.startsWith('https://'), 'HTTP URLs are forbidden in release builds');
 ```
@@ -583,7 +583,7 @@ Single 10-second retry with no exponential backoff. If the backend is down, this
 **Remediation:** Convert to a typed class:
 ```dart
 class Env {
-  static String get baseUrl => const String.fromEnvironment('DEFAULT_BASE_URL', defaultValue: 'https://api.hoomi.app');
+  static String get baseUrl => const String.fromEnvironment('DEFAULT_BASE_URL', defaultValue: 'https://hoomi-backend.kinan.me');
   static int get searchDebounceMsec => 400;
   // ...
 }
@@ -888,7 +888,7 @@ Release blockers. Ship nothing until these are done.
 |---|-----|------|
 | 1 | SEC-01 | Move WebSocket auth token from query param to protocol header or first-message auth |
 | 2 | SEC-02 | Configure Android release signing with production keystore |
-| 3 | SEC-04 | Change default base URL from `http://192.168.8.221:7745` to `https://api.hoomi.app` |
+| 3 | SEC-04 | Change default base URL from `http://192.168.8.221:7745` to `https://hoomi-backend.kinan.me` |
 | 4 | OPS-01 | Add `runZonedGuarded` + `FlutterError.onError` + `PlatformDispatcher.onError` in `main.dart` |
 | 5 | PROD-01 | Integrate Sentry (or Crashlytics); wire to global error handler |
 

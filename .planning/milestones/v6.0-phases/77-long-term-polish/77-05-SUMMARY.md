@@ -53,7 +53,7 @@ metrics:
 - `_runExpiryNotifications()` — full isolate-safe notification pipeline:
   1. Re-initializes `FlutterLocalNotificationsPlugin` directly (no Riverpod)
   2. Reads auth token from `FlutterSecureStorage(key: 'auth_token')` — returns early if null/empty
-  3. Reads server URL from `SharedPreferences(key: 'custom_server_url')`, falls back to `https://api.hoomi.app`
+  3. Reads server URL from `SharedPreferences(key: 'custom_server_url')`, falls back to `https://hoomi-backend.kinan.me`
   4. Instantiates `Dio` directly with `Authorization: Bearer $token` header
   5. GET `/api/v1/food/items?expiringSoon=true&pageSize=50` → fires "Pantry Alert" for items expiring within 3 days
   6. GET `/api/v1/users/self/subscription` → fires "Subscription Renewal" if `renewsAt` within 7 days

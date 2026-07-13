@@ -2,11 +2,11 @@
 gsd_state_version: 1.0
 milestone: v7.5.1
 milestone_name: Onboarding & Module Personalization
-current_phase: 134
+current_phase: 138
 status: in_milestone_lifecycle
 last_updated: "2026-07-13T00:00:00.000Z"
 last_activity: 2026-07-13
-last_activity_desc: Phase 134 Ship Gate complete; verification report at `.planning/v7.5.1/VERIFICATION.md`
+last_activity_desc: Phases 135-138 (onboarding local-first save + post-login flush) complete; ship gate verification at `.planning/phases/hoomi_app-138-.../138-VERIFICATION.md`
 progress:
   total_phases: 6
   completed_phases: 6
@@ -106,6 +106,15 @@ v7.5.1 Onboarding & Module Personalization (Phases 129..134) — 6 phases, 9 SCs
 | 119 | Backups + Admin + Branding + API Keys + Subscriptions + Statistics compliance | ✅ Complete |
 | 120 | Ship gate + E2E + remaining polish | ✅ Complete |
 
+## Accumulated Context
+
+### Roadmap Evolution
+
+- Phase 135 added: Onboarding step config driven by env.dart (add/remove/reorder intro slides and hide/reorder functional steps)
+- Phase 136 added: Persist onboarding draft locally and end wizard with a Sign in CTA to /login (no pre-auth backend PATCH)
+- Phase 137 added: Flush pending onboarding prefs to backend on sign-in success, same session or later session
+- Phase 138 added: Ship Gate: tests + e2e verification for onboarding local-first save and post-login flush
+
 ### Quick Tasks Completed
 
 | # | Description | Date | Commit | Directory |
@@ -114,4 +123,4 @@ v7.5.1 Onboarding & Module Personalization (Phases 129..134) — 6 phases, 9 SCs
 
 ## Next Action
 
-Run milestone lifecycle: `gsd-audit-milestone` → `gsd-complete-milestone` → `gsd-cleanup`.
+Run milestone lifecycle: `gsd-audit-milestone` → `gsd-complete-milestone` → `gsd-cleanup` (for v7.5.1), then plan phase 135 onward: `/gsd-plan-phase 135`.

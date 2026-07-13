@@ -18,20 +18,21 @@ void main() {
     repository = PreferencesRepository(PreferencesApi(dio));
   });
 
-  test('GET /api/v1/users/self/preferences decodes to UserPreferences',
-      () async {
+  Map<String, dynamic> wrap(Map<String, dynamic> item) => {'item': item};
+
+  test('GET unwraps the {item: ...} envelope', () async {
     when(
       () => dio.get<Map<String, dynamic>>(UserPreferencesApiPaths.preferences),
     ).thenAnswer(
       (_) async => Response<Map<String, dynamic>>(
         requestOptions: RequestOptions(path: UserPreferencesApiPaths.preferences),
         statusCode: 200,
-        data: const {
+        data: wrap(const {
           'locale': 'ar',
           'currency': 'AED',
           'enabled_modules': ['utilities', 'expenses'],
           'dashboard_layout': <String, dynamic>{},
-        },
+        }),
       ),
     );
 
@@ -41,21 +42,23 @@ void main() {
     expect(prefs.enabledModules, ['utilities', 'expenses']);
   });
 
-  test('PATCH sends and returns merged body', () async {
+  test('PATCH unwraps the {item: ...} envelope', () async {
     when(
       () => dio.patch<Map<String, dynamic>>(
         UserPreferencesApiPaths.preferences,
         data: any(named: 'data'),
       ),
     ).thenAnswer(
-      (inv) async {
-        final body = inv.namedArguments[#data] as Map<String, dynamic>;
-        return Response<Map<String, dynamic>>(
-          requestOptions: RequestOptions(path: UserPreferencesApiPaths.preferences),
-          statusCode: 200,
-          data: body,
-        );
-      },
+      (_) async => Response<Map<String, dynamic>>(
+        requestOptions: RequestOptions(path: UserPreferencesApiPaths.preferences),
+        statusCode: 200,
+        data: wrap(const {
+          'locale': 'de',
+          'currency': 'EUR',
+          'enabled_modules': <String>[],
+          'dashboard_layout': <String, dynamic>{},
+        }),
+      ),
     );
 
     final updated = await repository.patch(const UserPreferences(
@@ -66,5 +69,25 @@ void main() {
     ));
     expect(updated.locale, 'de');
     expect(updated.currency, 'EUR');
+  });
+
+  test('GET throws loudly when the envelope is missing', () async {
+    when(
+      () => dio.get<Map<String, dynamic>>(UserPreferencesApiPaths.preferences),
+    ).thenAnswer(
+      (_) async => Response<Map<String, dynamic>>(
+        requestOptions: RequestOptions(path: UserPreferencesApiPaths.preferences),
+        statusCode: 200,
+        // ponytail: backend envelope is `{item: ...}`. A bare root means the
+        // wire format changed — fail loud instead of silently dropping fields.
+        data: const {
+          'locale': 'en',
+          'currency': 'USD',
+          'enabled_modules': <String>[],
+        },
+      ),
+    );
+
+    expect(repository.get(), throwsA(isA<StateError>()));
   });
 }

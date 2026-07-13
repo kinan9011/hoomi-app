@@ -36,7 +36,7 @@ class CurrencyStep extends ConsumerWidget {
     return WizardScaffold(
       key: const ValueKey('wizard.currency'),
       stepIndex: flow.stepIndex,
-      totalSteps: 5,
+      totalSteps: flow.totalSteps,
       title: l.onboardingStepCurrencyTitle,
       subtitle: l.onboardingStepCurrencySubtitle,
       body: DropdownButtonFormField<String>(

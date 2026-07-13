@@ -4,7 +4,7 @@
 **Scope:** Full Flutter `lib/` vs Hoomi backend API surface.
 **Source of truth:** Static Swagger v2.0 spec at
 `/home/kinan/Other/Develope/Hoomi-Test/hoomi/backend/app/api/static/docs/swagger.json`
-(reachable base `https://api.hoomi.app/api`). Live binary not reachable from
+(reachable base `https://hoomi-backend.kinan.me/api`). Live binary not reachable from
 `hoomi-backend.kinan.me`; repo spec used.
 
 ## 1. Backend surface (canonical)

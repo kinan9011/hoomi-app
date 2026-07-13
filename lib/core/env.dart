@@ -6,10 +6,10 @@ import 'package:flutter/foundation.dart';
 abstract final class Env {
   // ── Server / API ──────────────────────────────────────────────────────────
   /// Default backend URL. Override at build time:
-  ///   --dart-define=DEFAULT_BASE_URL=https://api.hoomi.app
+  ///   --dart-define=DEFAULT_BASE_URL=https://hoomi-backend.kinan.me
   static const String defaultBaseUrl = String.fromEnvironment(
     'DEFAULT_BASE_URL',
-    defaultValue: 'https://api.hoomi.app',
+    defaultValue: 'https://hoomi-backend.kinan.me',
   );
 
   /// Pinned SHA-256 certificate fingerprint for production API.
@@ -129,7 +129,31 @@ abstract final class Env {
 
   // ── Splash / onboarding ───────────────────────────────────────────────────
   static const int splashDurationMsec = 1500;
-  static const int onboardingSlideCount = 3;
+
+  /// Ordered intro (informational) slides shown before the functional steps.
+  /// Each entry is an intro key that maps to `onboarding<Key>Title/Body/Cta`
+  /// l10n strings (see `IntroStep`). Add / remove / reorder entries here.
+  /// Empty = no intro slides.
+  static const List<String> onboardingIntroSlides = ['welcome'];
+
+  /// Per-step enable flags for the functional onboarding steps. Set to false
+  /// to hide a step from the wizard entirely.
+  static const bool enableOnboardingLanguageStep = true;
+  static const bool enableOnboardingCurrencyStep = true;
+  static const bool enableOnboardingModulesStep = true;
+  static const bool enableOnboardingDashboardStep = true;
+
+  /// Order of the functional steps. Valid ids: 'language', 'currency',
+  /// 'modules', 'dashboard'. Reorder to change sequence; unknown ids are
+  /// ignored; a step also needs its enable flag above to appear.
+  /// If the fully resolved step list ends up empty, the resolver falls back to
+  /// the default order (see `resolveOnboardingSteps`).
+  static const List<String> onboardingFunctionalStepOrder = [
+    'language',
+    'currency',
+    'modules',
+    'dashboard',
+  ];
 
   // ── SharedPreferences keys ────────────────────────────────────────────────
   static const String keyCustomServerUrl = 'custom_server_url';
@@ -143,6 +167,7 @@ abstract final class Env {
   static const String keyShowItems = 'locations_show_items';
   static const String keyRecentSearches = 'recent_searches';
   static const String keyOnboardingComplete = 'onboarding_complete';
+  static const String keyOnboardingDraft = 'onboarding_prefs_draft';
   // ponytail: enabled modules are device-local UI toggles, not server state.
   // Persisted here so onboarding picks and settings toggles survive app
   // restarts without round-tripping through the backend.

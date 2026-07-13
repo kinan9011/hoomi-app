@@ -6,7 +6,7 @@
 
 set -uo pipefail
 
-API="${API:-https://api.hoomi.app}"
+API="${API:-https://hoomi-backend.kinan.me}"
 EMAIL="${EXPENSES_EMAIL:-kinan@kinan.online}"
 PASSWORD="${EXPENSES_PASSWORD:?set EXPENSES_PASSWORD to the test account password}"
 

@@ -141,7 +141,7 @@ Navigator.of(context).pop();
 ```dart
 /// Default cloud backend URL. Must use HTTPS for production.
 /// Override with a purchased self-hosting URL via Settings > Server.
-static const String defaultBaseUrl = 'https://api.hoomi.app';
+static const String defaultBaseUrl = 'https://hoomi-backend.kinan.me';
 ```
 If localhost is intentional for local dev only, it must be injected at build time (e.g. via `--dart-define`) and not committed as a static constant in a class used by both production and dev builds.
 

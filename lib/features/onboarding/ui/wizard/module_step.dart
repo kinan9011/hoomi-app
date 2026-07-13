@@ -28,7 +28,7 @@ class ModuleStep extends ConsumerWidget {
     return WizardScaffold(
       key: const ValueKey('wizard.modules'),
       stepIndex: flow.stepIndex,
-      totalSteps: 5,
+      totalSteps: flow.totalSteps,
       title: l.onboardingStepModulesTitle,
       subtitle: l.onboardingStepModulesSubtitle,
       body: Column(

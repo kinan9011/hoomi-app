@@ -296,3 +296,28 @@
   4. STATE.md + ROADMAP.md updated to reflect v7.5.1 completion
 
 **Plans:** 1/1 plans complete
+
+### Phase 135: Onboarding step config driven by env.dart (add/remove/reorder intro slides and hide/reorder functional steps)
+
+**Goal:** Onboarding wizard step composition + order driven by `env.dart` (per-step enable flags + order list, intro slides as l10n-keyed entries, default fallback). Done 2026-07-13.
+**Depends on:** Phase 134
+**Plans:** 1/1 complete
+
+### Phase 136: Persist onboarding draft locally and end wizard with a Sign in CTA to /login (no pre-auth backend PATCH)
+
+**Goal:** `OnboardingDraftStore` persists the draft to SharedPreferences; final step uses a Sign-In CTA and removes the pre-auth backend PATCH. Done 2026-07-13.
+**Depends on:** Phase 135
+**Plans:** 1/1 complete
+
+### Phase 137: Flush pending onboarding prefs to backend on sign-in success, same session or later session
+
+**Goal:** `OnboardingFlushService` flushes the local draft on any authenticated transition; retry-safe (draft kept on PATCH failure), refreshes in-memory prefs. Done 2026-07-13.
+**Depends on:** Phase 136
+**Plans:** 1/1 complete
+
+### Phase 138: Ship Gate: tests + e2e verification for onboarding local-first save and post-login flush
+
+**Goal:** Ship gate — local-first + flush integration test, analyzer baseline held (127), onboarding suite green. Done 2026-07-13.
+**Depends on:** Phase 137
+**Plans:** 1/1 complete
+

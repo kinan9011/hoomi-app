@@ -85,7 +85,6 @@ flutter:
   uses-material-design: true
   assets:
     - assets/
-    - assets/images/
 flutter_assets_generator:
   output_dir: generated/
   output_filename: assets

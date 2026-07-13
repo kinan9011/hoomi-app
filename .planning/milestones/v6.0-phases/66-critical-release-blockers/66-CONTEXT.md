@@ -23,7 +23,7 @@ Use `Authorization` header via sub-protocol or first-message auth instead of que
 Gradle reads keystore config from environment variables (`KEY_ALIAS`, `KEY_PASSWORD`, `STORE_PASSWORD`, `KEY_STORE_PATH`). Locally falls back gracefully; CI injects secrets. Document in README.
 
 ### SEC-04: HTTPS enforcement
-`lib/core/env.dart` sets default API URL to `https://api.hoomi.app`. Add release-mode assertion that throws `StateError` if URL scheme ≠ `https`.
+`lib/core/env.dart` sets default API URL to `https://hoomi-backend.kinan.me`. Add release-mode assertion that throws `StateError` if URL scheme ≠ `https`.
 
 ### OPS-01: Global error handler
 Wrap entire `main()` async body in `runZonedGuarded`. Set `FlutterError.onError` and `PlatformDispatcher.instance.onError` to forward to crash reporter (Sentry).

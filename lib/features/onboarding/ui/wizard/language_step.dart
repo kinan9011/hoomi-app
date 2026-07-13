@@ -24,7 +24,7 @@ class LanguageStep extends ConsumerWidget {
     return WizardScaffold(
       key: const ValueKey('wizard.language'),
       stepIndex: flow.stepIndex,
-      totalSteps: 5,
+      totalSteps: flow.totalSteps,
       title: l.onboardingStepLanguageTitle,
       subtitle: l.onboardingStepLanguageSubtitle,
       body: Column(

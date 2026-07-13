@@ -50,11 +50,11 @@ Auth token removed from WebSocket URI, HTTPS enforced as default, Sentry crash r
 
 ### SEC-04 — HTTPS default + release assertion
 - **File:** `lib/core/env.dart`
-- `DEFAULT_BASE_URL` default changed from `http://192.168.8.221:7745` to `https://api.hoomi.app`
+- `DEFAULT_BASE_URL` default changed from `http://192.168.8.221:7745` to `https://hoomi-backend.kinan.me`
 - Added `SENTRY_DSN` and `APP_ENV` environment entries
 - Added `assertHttpsInRelease()` function — throws `StateError` in `kReleaseMode` if URL is not HTTPS
 - Commit: `169de56`
-- Validation: `grep 'DEFAULT_BASE_URL' lib/core/env.dart` shows `https://api.hoomi.app`
+- Validation: `grep 'DEFAULT_BASE_URL' lib/core/env.dart` shows `https://hoomi-backend.kinan.me`
 
 ### PROD-01 — sentry_flutter dependency
 - **File:** `pubspec.yaml`
@@ -90,7 +90,7 @@ Auth token removed from WebSocket URI, HTTPS enforced as default, Sentry crash r
 grep -r 'access_token' lib/core/websocket/ → CLEAN (no matches)
 
 # SEC-04
-grep 'DEFAULT_BASE_URL' lib/core/env.dart → shows https://api.hoomi.app
+grep 'DEFAULT_BASE_URL' lib/core/env.dart → shows https://hoomi-backend.kinan.me
 
 # OPS-01/PROD-01
 grep -n 'runZonedGuarded\|FlutterError.onError\|PlatformDispatcher' lib/main.dart
