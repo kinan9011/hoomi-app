@@ -1,18 +1,18 @@
 ---
 gsd_state_version: 1.0
-milestone: v7.6
-milestone_name: App Correctness & Real Testing
-current_phase: 6
-status: Awaiting next milestone
-last_updated: "2026-07-13T17:45:00.000Z"
+milestone: v7.7
+milestone_name: Test Infrastructure Modernization
+current_phase: 145
+status: Planning
+last_updated: "2026-07-13T18:00:00.000Z"
 last_activity: 2026-07-13
-last_activity_desc: Phase 144 ship gate retry — BLOCKED (unchanged from first run; 81 pre-existing test failures persist)
+last_activity_desc: v7.7 Test Infrastructure Modernization created (4 phases, TINF-01..04); 81 pre-existing failures categorized across 54 files
 progress:
-  total_phases: 5
-  completed_phases: 3
-  total_plans: 3
-  completed_plans: 5
-  percent: 60
+  total_phases: 4
+  completed_phases: 0
+  total_plans: 0
+  completed_plans: 0
+  percent: 0
 ---
 
 # Project State: Hoomi Flutter App
@@ -22,132 +22,71 @@ progress:
 See: `.planning/PROJECT.md` (updated 2026-07-11)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** v7.6 App Correctness & Real Testing — Phases 140-144, Phase 144 blocked on pre-existing test infrastructure fixes
+
+**Current focus:** v7.7 Test Infrastructure Modernization — fix the 81 pre-existing test failures (54 files) that blocked v7.6's ship gate, restoring a green `flutter test` baseline.
 
 ## Current Position
 
-Phase: Milestone v7.6 complete
-Plan: —
-Status: Awaiting next milestone
-Last activity: 2026-07-13 — Milestone v7.6 completed and archived
-
-## Project Reference
-
-See: `.planning/PROJECT.md` (updated 2026-07-11)
-
-**Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** v7.6 App Correctness & Real Testing — Phases 140 + 141 complete, Phase 142 planned and ready to execute
-
-## Current Position
-
-Phase: 142 - API Correctness Sweep
-Plan: `.planning/phases/hoomi_app-142-api-correctness-sweep/142-PLAN.md`
-Status: Ready to execute
-Last activity: 2026-07-13 — Phase 142 planned (API-01..02)
+Phase: 145 - Controller Test Stub Migration
+Plan: TBD
+Status: Not started
+Last activity: 2026-07-13 — v7.7 milestone created; Phase 145-148 roadmapped; 81 failures categorized
 
 ## Current focus
 
-v7.6 App Correctness & Real Testing — 5 phases, 13 requirements:
+v7.7 Test Infrastructure Modernization — 4 phases, 4 requirements:
 
-- ✅ Phase 140: Navigation Chrome Fix (NAV-01..04) — COMPLETE 2026-07-13
-- ✅ Phase 141: Central Date Serialization (DATE-01..03) — COMPLETE 2026-07-13
-- 🔄 Phase 142: API Correctness Sweep (API-01..02) — **READY TO EXECUTE** — repository-vs-OpenAPI diff, subscription-status 404 log, onboarding auth verification
-- Phase 143: Real Testing Harness (TEST-01..03) — widget + unit + live integration tests
-- Phase 144: Ship Gate (SHIP-01) — analyze clean, full suite green, manual nav walkthrough, milestone audit
+- ○ Phase 145: Controller Test Stub Migration (TINF-01) — ~40 controller test files missing required ctor params (cancelToken/viewMode/wasPrimary/dio); _instance mock init; mocktail `name:` arg
+- ○ Phase 146: Flutter 3.41 Widget & Storage Mocks (TINF-02) — `_MemoryStorage` → proper `FlutterSecureStorage` mock; `NavigationBar` / `Dashboard` finder migration; deprecated Material 3 API fixes
+- ○ Phase 147: Symbol & API Renames (TINF-03) — wsEventListenerProvider, environment map, HoomiApp, showItems, LandingPageContent, AdminCollection.ownerEmail, ScannerController positional args, super() arg lists
+- ○ Phase 148: Ship Gate (TINF-04) — `flutter analyze` baseline held; `flutter test` 0 failures; verification report
 
-## Milestone v7.5.1 Onboarding & Module Personalization — COMPLETE (2026-07-13)
+## v7.6 verdict (predecessor)
 
-**Goal:** Ship a 5-step onboarding wizard that captures user preferences, then personalize the app surface by gating modules across the drawer, router, and dashboard.
+**Source clean, ship gate blocked.** v7.6 source code (Phases 140-143) is verified clean by `flutter analyze lib --no-fatal-infos` (0 errors, 166 baseline info/warnings held). All 4 SCs of Phases 140-143 are satisfied with passing tests. The 81 pre-existing test failures in 54 files are unrelated to v7.6 scope — they're test infrastructure drift that predates Phases 140-143.
 
-### Phase outcomes
+**Verdict:** Shipped-with-known-debt. v7.7 reopened as the proper fix.
 
-| Phase | Name | Status |
-|---|---|---|
-| 129 | Backend `user_preferences` schema + endpoints | ✅ Complete |
-| 130 | Flutter prefs layer + module taxonomy | ✅ Complete |
-| 131 | Module gating (drawer / router / settings / dashboard) | ✅ Complete |
-| 132 | Onboarding wizard (5 steps) | ✅ Complete |
-| 133 | Settings → Modules re-edit + 400ms debounce | ✅ Complete |
-| 134 | Ship gate | ✅ Complete |
-| 135 | Onboarding step config driven by env.dart | ✅ Complete |
-| 136 | Persist onboarding draft locally + Sign-in CTA | ✅ Complete |
-| 137 | Flush pending onboarding prefs on sign-in | ✅ Complete |
-| 138 | Ship Gate — onboarding local-first + flush | ✅ Complete |
+## Failure inventory (current state)
 
-### Headline numbers
+Total: **81 failing tests across 54 files** (Phase 144 retry, commit c14d94b3, run 2026-07-13).
 
-| Metric | Before | After | Delta |
-|---|---|---|---|
-| Commits | 0 | 28 | +28 |
-| Files changed | 0 | 102 | +102 |
-| Net lines | — | +6664/-776 | — |
-| `flutter analyze` errors | 127 | 127 | 0 (baseline held) |
-| New tests (Flutter + Backend) | — | 47 + 8 = 55 | +55 |
-| New i18n keys (en/ar/de) | — | 27 × 3 | +81 |
-| Backend endpoints | 0 | 2 (GET + PATCH prefs) | +2 |
+| Bucket | Error pattern | Count | Files | v7.7 phase |
+|---|---|---|---|---|
+| Controller stubs | `Required named parameter 'cancelToken'` | 65 | ~37 | 145 |
+| Controller stubs | `Required named parameter 'viewMode'` | 7 | 1 | 145 |
+| Controller stubs | `Required named parameter 'name'` (mocktail) | 4 | 2 | 145 |
+| Controller stubs | `Required named parameter 'wasPrimary'` | 1 | 1 | 145 |
+| Controller stubs | `Required named parameter 'dio'` | 1 | 1 | 145 |
+| Mock init | `_instance@... has not been initialized` | 11+ | 4 | 145 |
+| Symbol rot | `Undefined name 'wsEventListenerProvider'` | 9 | 1 | 147 |
+| Symbol rot | `Undefined name 'environment'` | 6 | 1 | 147 |
+| Symbol rot | `Couldn't find constructor 'HoomiApp'` | 4 | 1 | 147 |
+| Storage mock | `_MemoryStorage can't be assigned to FlutterSecureStorage` | 5 | 5 | 146 |
+| API renames | `super constructor no corresponding named parameter` | 5 | 5 | 147 |
+| API renames | `Too few positional arguments: 2 required, 1 given` | 4 | 4 | 147 |
+| API renames | `No named parameter with the name 'repository'` | 3 | 3 | 147 |
+| API renames | `showItems` / `toggleShowItems` not defined | 4 | 1 | 147 |
+| API renames | `LandingPageContent.content` not defined | 1 | 1 | 147 |
+| Flutter 3.41 | `NavigationBar` finder / `Dashboard` text (runtime) | 7 | 1 | 146 |
 
-## Milestone v7.5 — Summary
+Raw data: `/tmp/failed_files.txt` (54 files), `/tmp/test_run.txt` (full test output).
 
-**Goal:** Bring the existing Flutter app to ship-quality on all client-side surfaces — navigation (manifest-driven drawer + back-button), broken API calls, broad test coverage, performance, accessibility, and crash resilience.
-
-### Phase outcomes
+## Milestone v7.6 App Correctness & Real Testing — SHIPPED-WITH-KNOWN-DEBT (2026-07-13)
 
 | Phase | Name | Status |
 |---|---|---|
-| 121 | Audit Baseline | ✅ Complete (4/5 SCs; Sentry blocked) |
-| 122 | Manifest + Shell | ✅ Complete (5/5 SCs) |
-| 123 | API Call Repair | ✅ Complete (4/4 SCs; 72 → 0 inline paths) |
-| 124 | Crash Hardening | ✅ Complete (2/3 SCs; Sentry blocked) |
-| 125 | Performance | ✅ Complete (3/4 SCs; release env blocked) |
-| 126 | Accessibility | ✅ Complete (4/4 SCs; 14 new tests) |
-| 127 | Test Coverage | ✅ Complete (3/5 SCs; 0 new analyzer errors) |
-| 128 | Ship Gate | ✅ Complete (3/4 SCs; l10n sweep, verification report) |
-
-### Headline numbers
-
-| Metric | Before | After | Delta |
-|---|---|---|---|
-| Manifest routes with full chrome flags | 0 / 170 | 170 / 170 | +170 |
-| Inline `/api/v1/` strings in repositories | 72 | 0 | −72 |
-| `flutter analyze` errors | 127 | 128 | +1 pre-existing |
-| New tests added | — | 23 | +23 |
-| Cold-start debug median | 3015ms | 3015ms | 0 (release BLOCKED) |
-
-**Known gap (root of v7.6 Phase 140):** the manifest flags from Phase 122 were verified passing at ship time, but a 2026-07-13 code audit found `routeChrome()`/`isFullscreen()` in `adaptive_shell.dart` still resolve the wrong chrome spec for parameterized/child routes (first-prefix-match instead of most-specific, literal `:id` placeholders that never match resolved URLs) — re-fix scoped as v7.6 Phase 140.
-
-## Milestone v7.4 App-Compliance Cluster — COMPLETE (2026-07-12, archived)
-
-| Phase | Name | Status |
-|---|---|---|
-| 113 | App-wide compliance audit baseline | ✅ Complete |
-| 114 | Auth + 2FA + OIDC compliance | ✅ Complete |
-| 115 | User + Group + Sharing + Permissions compliance | ✅ Complete |
-| 116 | Items + Tags + Templates + Attachments compliance | ✅ Complete |
-| 117 | Locations + Floor Plans + Maintenance compliance | ✅ Complete |
-| 118 | Notifications + Notifiers + Webhook + Reporting + MCP + Actions compliance | ✅ Complete |
-| 119 | Backups + Admin + Branding + API Keys + Subscriptions + Statistics compliance | ✅ Complete |
-| 120 | Ship gate + E2E + remaining polish | ✅ Complete |
-
-## Accumulated Context
-
-### Roadmap Evolution
-
-- v7.6 roadmap created 2026-07-13: 5 phases (140-144), 13 requirements, 100% coverage, sequential dependency chain (140 → 141 → 142 → 143 → 144)
-- Phase 135 added: Onboarding step config driven by env.dart (add/remove/reorder intro slides and hide/reorder functional steps)
-- Phase 136 added: Persist onboarding draft locally and end wizard with a Sign in CTA to /login (no pre-auth backend PATCH)
-- Phase 137 added: Flush pending onboarding prefs to backend on sign-in success, same session or later session
-- Phase 138 added: Ship Gate: tests + e2e verification for onboarding local-first save and post-login flush
-
-### Quick Tasks Completed
-
-| # | Description | Date | Commit | Directory |
-|---|-------------|------|--------|-----------|
-| 260713-kho | execute .planning/phases/hoomi_app-139-enabled-modules-are-device-local/139-PLAN.md | 2026-07-13 | fbe95e3b | [260713-kho-execute-planning-phases-hoomi-app-139-en](./quick/260713-kho-execute-planning-phases-hoomi-app-139-en/) |
+| 140 | Navigation Chrome Fix | ✅ Complete |
+| 141 | Central Date Serialization | ✅ Complete |
+| 142 | API Correctness Sweep | ✅ Complete |
+| 143 | Real Testing Harness | ✅ Complete |
+| 144 | Ship Gate | ✅ Complete (BLOCKED verdict — reopened as v7.7) |
 
 ## Next Action
 
-Open v7.7 Test Infrastructure Modernization (81 pre-existing failures) or accept ship-with-known-debt for v7.6.
+Execute Phase 145: `.planning/phases/hoomi_app-145-controller-test-stub-migration/145-PLAN.md` (TBD via `gsd-plan-phase`).
 
 ## Operator Next Steps
 
-- Start the next milestone with /gsd-new-milestone
+- Plan Phase 145: `/gsd-plan-phase 145`
+- Or run autonomously: `/gsd-autonomous --from 145`
