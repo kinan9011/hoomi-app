@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:hoomi_app/features/items/models/item_models.dart' show ItemsViewMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -60,6 +61,7 @@ class _ScreenTaxonomyController extends TaxonomyController {
     : super(
         locationsRepository: _FakeLocationsRepository(),
         tagsRepository: _FakeTagsRepository(),
+        cancelToken: CancelToken(),
       ) {
     state = initialState;
   }
@@ -147,7 +149,7 @@ void main() {
         isLoadingMore: false,
         selectedItemIds: const <String>{},
         bulkEditStatus: BulkEditStatus.idle,
-      ),
+        viewMode: ItemsViewMode.list,),
     );
 
     expect(find.text('Inventory'), findsOneWidget);
@@ -170,7 +172,7 @@ void main() {
         isLoadingMore: false,
         selectedItemIds: const <String>{},
         bulkEditStatus: BulkEditStatus.idle,
-      ),
+        viewMode: ItemsViewMode.list,),
     );
 
     expect(find.text('No matching inventory items'), findsOneWidget);
@@ -191,7 +193,7 @@ void main() {
         appendError: Exception('offline'),
         selectedItemIds: const <String>{},
         bulkEditStatus: BulkEditStatus.idle,
-      ),
+        viewMode: ItemsViewMode.list,),
     );
 
     expect(find.text('Workshop Lamp'), findsOneWidget);
@@ -216,7 +218,7 @@ void main() {
         isLoadingMore: false,
         selectedItemIds: const {'item-1'},
         bulkEditStatus: BulkEditStatus.idle,
-      ),
+        viewMode: ItemsViewMode.list,),
     );
 
     expect(find.byType(BulkSelectionBar), findsOneWidget);
@@ -236,7 +238,7 @@ void main() {
         isLoadingMore: false,
         selectedItemIds: const <String>{},
         bulkEditStatus: BulkEditStatus.idle,
-      ),
+        viewMode: ItemsViewMode.list,),
     );
 
     expect(find.text('Workshop Lamp'), findsOneWidget);
@@ -260,7 +262,7 @@ void main() {
         isLoadingMore: false,
         selectedItemIds: const <String>{},
         bulkEditStatus: BulkEditStatus.idle,
-      ),
+        viewMode: ItemsViewMode.list,),
     );
     final taxonomyController = _ScreenTaxonomyController(
       initialState: const TaxonomyState(
@@ -327,7 +329,7 @@ void main() {
         isLoadingMore: false,
         selectedItemIds: const <String>{},
         bulkEditStatus: BulkEditStatus.idle,
-      ),
+        viewMode: ItemsViewMode.list,),
       taxonomyState: TaxonomyState(
         locationTree: const [
           LocationTreeNode(

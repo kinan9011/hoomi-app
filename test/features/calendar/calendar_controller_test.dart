@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/features/calendar/data/calendar_controller.dart';
 import 'package:hoomi_app/features/calendar/data/calendar_repository.dart';
@@ -26,7 +27,10 @@ void main() {
 
   setUp(() {
     repository = _MockCalendarRepository();
-    controller = CalendarController(repository: repository);
+    controller = CalendarController(
+      repository: repository,
+      cancelToken: CancelToken(),
+    );
   });
 
   group('CalendarController', () {

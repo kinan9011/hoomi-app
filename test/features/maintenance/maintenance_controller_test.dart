@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/features/items/models/item_models.dart';
@@ -10,6 +11,7 @@ class _MockMaintenanceRepository extends Mock
 
 void main() {
   late _MockMaintenanceRepository repository;
+  late CancelToken cancelToken;
   late MaintenanceController controller;
 
   final entry1 = const MaintenanceEntrySummary(
@@ -39,8 +41,9 @@ void main() {
   );
 
   setUp(() {
+      cancelToken = CancelToken();
     repository = _MockMaintenanceRepository();
-    controller = MaintenanceController(repository: repository);
+    controller = MaintenanceController(repository: repository, cancelToken: cancelToken);
   });
 
   group('initial state', () {

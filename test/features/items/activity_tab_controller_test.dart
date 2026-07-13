@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/features/items/data/activity_tab_controller.dart';
 import 'package:hoomi_app/features/items/data/items_repository.dart';
@@ -35,6 +36,7 @@ void main() {
     return ActivityTabController(
       itemId: 'item-1',
       repository: repository,
+      cancelToken: CancelToken(),
     );
   }
 

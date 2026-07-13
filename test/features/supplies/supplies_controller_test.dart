@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/features/supplies/data/supplies_controller.dart';
 import 'package:hoomi_app/features/supplies/data/supplies_detail_controller.dart';
@@ -46,11 +47,13 @@ void main() {
 
   group('SuppliesController', () {
     late _MockSuppliesRepository repository;
+    late CancelToken cancelToken;
     late SuppliesController controller;
 
     setUp(() {
+      cancelToken = CancelToken();
       repository = _MockSuppliesRepository();
-      controller = SuppliesController(repository: repository);
+      controller = SuppliesController(repository: repository, cancelToken: cancelToken);
     });
 
     tearDown(() => controller.dispose());

@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/features/recipes/data/recipe_list_controller.dart';
 import 'package:hoomi_app/features/recipes/data/recipes_repository.dart';
@@ -35,11 +36,13 @@ void main() {
 
   group('RecipeListController', () {
     late _MockRecipesRepository repository;
+    late CancelToken cancelToken;
     late RecipeListController controller;
 
     setUp(() {
+      cancelToken = CancelToken();
       repository = _MockRecipesRepository();
-      controller = RecipeListController(repository: repository);
+      controller = RecipeListController(repository: repository, cancelToken: cancelToken);
     });
 
     tearDown(() => controller.dispose());

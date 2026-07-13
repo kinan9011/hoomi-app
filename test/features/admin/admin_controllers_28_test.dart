@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -46,7 +47,10 @@ void main() {
         final container = ProviderContainer(
           overrides: [
             landingPageControllerProvider.overrideWith(
-              (ref) => LandingPageController(repository: mockRepo),
+              (ref) => LandingPageController(
+                repository: mockRepo,
+                cancelToken: CancelToken(),
+              ),
             ),
           ],
         );
@@ -93,7 +97,10 @@ void main() {
         final container = ProviderContainer(
           overrides: [
             authProvidersControllerProvider.overrideWith(
-              (ref) => AuthProvidersController(repository: mockRepo),
+              (ref) => AuthProvidersController(
+                repository: mockRepo,
+                cancelToken: CancelToken(),
+              ),
             ),
           ],
         );
@@ -141,7 +148,10 @@ void main() {
         final container = ProviderContainer(
           overrides: [
             backupControllerProvider.overrideWith(
-              (ref) => BackupController(repository: mockRepo),
+              (ref) => BackupController(
+                repository: mockRepo,
+                cancelToken: CancelToken(),
+              ),
             ),
           ],
         );
@@ -199,7 +209,10 @@ void main() {
         final container = ProviderContainer(
           overrides: [
             modulesControllerProvider.overrideWith(
-              (ref) => ModulesController(repository: mockRepo),
+              (ref) => ModulesController(
+                repository: mockRepo,
+                cancelToken: CancelToken(),
+              ),
             ),
           ],
         );

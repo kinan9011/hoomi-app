@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -10,6 +11,7 @@ class MockSettingsRepository extends Mock implements SettingsRepository {}
 
 void main() {
   late MockSettingsRepository mockRepo;
+  late CancelToken cancelToken;
   late ProviderContainer container;
 
   final fakeSubscription = const UserSubscriptionDetail(
@@ -23,6 +25,7 @@ void main() {
   );
 
   setUp(() {
+      cancelToken = CancelToken();
     mockRepo = MockSettingsRepository();
     when(() => mockRepo.fetchSubscriptionDetail())
         .thenAnswer((_) async => fakeSubscription);
@@ -32,7 +35,7 @@ void main() {
     container = ProviderContainer(
       overrides: [
         subscriptionControllerProvider.overrideWith(
-          (ref) => SubscriptionController(repository: mockRepo)..load(),
+          (ref) => SubscriptionController(repository: mockRepo, cancelToken: cancelToken)..load(),
         ),
       ],
     );

@@ -14,7 +14,11 @@ class _FakeItemsRepository extends ItemsRepository {
 
 class _TestItemDetailController extends ItemDetailController {
   _TestItemDetailController({required this.initialState})
-    : super(itemId: initialState.itemId, repository: _FakeItemsRepository()) {
+    : super(
+        itemId: initialState.itemId,
+        repository: _FakeItemsRepository(),
+        cancelToken: CancelToken(),
+      ) {
     state = initialState;
   }
 

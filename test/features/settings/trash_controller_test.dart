@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -10,6 +11,7 @@ class MockSettingsRepository extends Mock implements SettingsRepository {}
 
 void main() {
   late MockSettingsRepository mockRepo;
+  late CancelToken cancelToken;
   late ProviderContainer container;
 
   final itemA = TrashItem(
@@ -26,13 +28,14 @@ void main() {
   );
 
   setUp(() {
+      cancelToken = CancelToken();
     mockRepo = MockSettingsRepository();
     when(() => mockRepo.fetchTrash()).thenAnswer((_) async => [itemA, itemB]);
 
     container = ProviderContainer(
       overrides: [
         trashControllerProvider.overrideWith(
-          (ref) => TrashController(repository: mockRepo)..load(),
+          (ref) => TrashController(repository: mockRepo, cancelToken: cancelToken)..load(),
         ),
       ],
     );

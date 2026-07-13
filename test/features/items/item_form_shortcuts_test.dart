@@ -32,7 +32,7 @@ class _TestItemFormController extends ItemFormController {
   _TestItemFormController({
     required super.args,
     required ItemFormState initialState,
-  }) : super(repository: _FakeItemsRepository()) {
+  }) : super(repository: _FakeItemsRepository(), cancelToken: CancelToken()) {
     state = initialState;
   }
 
@@ -45,6 +45,7 @@ class _TestTaxonomyController extends TaxonomyController {
     : super(
         locationsRepository: _FakeLocationsRepository(),
         tagsRepository: _FakeTagsRepository(),
+        cancelToken: CancelToken(),
       ) {
     state = TaxonomyState(
       locationTree: const [LocationTreeNode(id: 'loc-1', name: 'Garage')],

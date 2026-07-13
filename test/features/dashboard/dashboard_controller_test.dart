@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/features/dashboard/data/dashboard_controller.dart';
@@ -57,7 +58,10 @@ void main() {
 
   setUp(() {
     repository = _MockDashboardRepository();
-    controller = DashboardController(repository: repository);
+    controller = DashboardController(
+      repository: repository,
+      cancelToken: CancelToken(),
+    );
   });
 
   test('load calls all three repository methods', () async {

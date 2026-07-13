@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -10,6 +11,7 @@ class MockSettingsRepository extends Mock implements SettingsRepository {}
 
 void main() {
   late MockSettingsRepository mockRepo;
+  late CancelToken cancelToken;
   late ProviderContainer container;
 
   final notifier1 = GroupNotifier(
@@ -34,11 +36,12 @@ void main() {
   );
 
   setUp(() {
+      cancelToken = CancelToken();
     mockRepo = MockSettingsRepository();
     container = ProviderContainer(
       overrides: [
         notifiersControllerProvider.overrideWith(
-          (ref) => NotifiersController(repository: mockRepo),
+          (ref) => NotifiersController(repository: mockRepo, cancelToken: cancelToken),
         ),
       ],
     );

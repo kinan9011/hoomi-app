@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -10,6 +11,7 @@ class MockSettingsRepository extends Mock implements SettingsRepository {}
 
 void main() {
   late MockSettingsRepository mockRepo;
+  late CancelToken cancelToken;
   late ProviderContainer container;
 
   const testGroup = GroupInfo(
@@ -20,11 +22,12 @@ void main() {
   );
 
   setUp(() {
+      cancelToken = CancelToken();
     mockRepo = MockSettingsRepository();
     container = ProviderContainer(
       overrides: [
         collectionControllerProvider.overrideWith(
-          (ref) => CollectionController(repository: mockRepo),
+          (ref) => CollectionController(repository: mockRepo, cancelToken: cancelToken),
         ),
       ],
     );

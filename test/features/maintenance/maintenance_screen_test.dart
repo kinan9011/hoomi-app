@@ -1,4 +1,5 @@
 // ignore_for_file: avoid_print
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,6 +12,8 @@ import 'package:mocktail/mocktail.dart';
 
 class _MockMaintenanceRepository extends Mock
     implements MaintenanceRepository {}
+
+final CancelToken _cancelToken = CancelToken();
 
 /// Helper: wraps [child] with ProviderScope, MaterialApp, and localization.
 /// Pass [overrides] to inject mock providers.
@@ -52,7 +55,7 @@ List<Override> _loadedOverrides({
 
   return [
     maintenanceControllerProvider.overrideWith(
-      (ref) => MaintenanceController(repository: repo),
+      (ref) => MaintenanceController(repository: repo, cancelToken: _cancelToken),
     ),
   ];
 }
@@ -78,7 +81,7 @@ void main() {
         const MaintenanceScreen(),
         overrides: [
           maintenanceControllerProvider.overrideWith(
-            (ref) => MaintenanceController(repository: repo),
+            (ref) => MaintenanceController(repository: repo, cancelToken: _cancelToken),
           ),
         ],
       ),
@@ -107,7 +110,7 @@ void main() {
         const MaintenanceScreen(),
         overrides: [
           maintenanceControllerProvider.overrideWith(
-            (ref) => MaintenanceController(repository: repo),
+            (ref) => MaintenanceController(repository: repo, cancelToken: _cancelToken),
           ),
         ],
       ),
@@ -148,7 +151,7 @@ void main() {
         const MaintenanceScreen(),
         overrides: [
           maintenanceControllerProvider.overrideWith(
-            (ref) => MaintenanceController(repository: repo),
+            (ref) => MaintenanceController(repository: repo, cancelToken: _cancelToken),
           ),
         ],
       ),
@@ -180,7 +183,7 @@ void main() {
         const MaintenanceScreen(),
         overrides: [
           maintenanceControllerProvider.overrideWith(
-            (ref) => MaintenanceController(repository: repo),
+            (ref) => MaintenanceController(repository: repo, cancelToken: _cancelToken),
           ),
         ],
       ),

@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -49,7 +50,10 @@ void main() {
     container = ProviderContainer(
       overrides: [
         usersControllerProvider.overrideWith(
-          (ref) => UsersController(repository: mockRepo),
+          (ref) => UsersController(
+            repository: mockRepo,
+            cancelToken: CancelToken(),
+          ),
         ),
       ],
     );

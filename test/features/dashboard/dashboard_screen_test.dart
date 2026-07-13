@@ -57,7 +57,10 @@ class _ScreenAuthController extends AuthController {
 
 class _ScreenDashboardController extends DashboardController {
   _ScreenDashboardController({required DashboardState initialState})
-    : super(repository: _FakeDashboardRepository()) {
+    : super(
+        repository: _FakeDashboardRepository(),
+        cancelToken: CancelToken(),
+      ) {
     state = initialState;
   }
 

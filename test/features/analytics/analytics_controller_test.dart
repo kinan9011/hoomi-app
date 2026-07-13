@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hoomi_app/features/dashboard/data/analytics_controller.dart';
@@ -56,7 +57,10 @@ void main() {
     container = ProviderContainer(
       overrides: [
         analyticsControllerProvider.overrideWith(
-          (ref) => AnalyticsController(repository: mockRepo),
+          (ref) => AnalyticsController(
+            repository: mockRepo,
+            cancelToken: CancelToken(),
+          ),
         ),
       ],
     );
@@ -79,7 +83,10 @@ void main() {
     container = ProviderContainer(
       overrides: [
         analyticsControllerProvider.overrideWith(
-          (ref) => AnalyticsController(repository: mockRepo),
+          (ref) => AnalyticsController(
+            repository: mockRepo,
+            cancelToken: CancelToken(),
+          ),
         ),
       ],
     );
@@ -133,7 +140,10 @@ void main() {
     container = ProviderContainer(
       overrides: [
         analyticsControllerProvider.overrideWith(
-          (ref) => AnalyticsController(repository: mockRepo),
+          (ref) => AnalyticsController(
+            repository: mockRepo,
+            cancelToken: CancelToken(),
+          ),
         ),
       ],
     );
@@ -153,7 +163,10 @@ void main() {
     container = ProviderContainer(
       overrides: [
         analyticsControllerProvider.overrideWith(
-          (ref) => AnalyticsController(repository: mockRepo),
+          (ref) => AnalyticsController(
+            repository: mockRepo,
+            cancelToken: CancelToken(),
+          ),
         ),
       ],
     );
@@ -179,7 +192,10 @@ void main() {
     container = ProviderContainer(
       overrides: [
         analyticsControllerProvider.overrideWith(
-          (ref) => AnalyticsController(repository: mockRepo),
+          (ref) => AnalyticsController(
+            repository: mockRepo,
+            cancelToken: CancelToken(),
+          ),
         ),
       ],
     );

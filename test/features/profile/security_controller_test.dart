@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -21,10 +22,12 @@ class MockAuthController extends Mock implements AuthController {}
 
 void main() {
   late MockSecurityRepository mockRepo;
+  late CancelToken cancelToken;
   late MockAuthController mockAuth;
   late ProviderContainer container;
 
   setUp(() {
+      cancelToken = CancelToken();
     mockRepo = MockSecurityRepository();
     mockAuth = MockAuthController();
 
@@ -36,6 +39,7 @@ void main() {
           (ref) => SecurityController(
             repository: mockRepo,
             authController: mockAuth,
+            cancelToken: cancelToken,
           ),
         ),
       ],

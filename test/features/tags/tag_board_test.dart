@@ -22,6 +22,7 @@ class _TagBoardController extends TaxonomyController {
     : super(
         locationsRepository: _FakeLocationsRepository(),
         tagsRepository: _FakeTagsRepository(),
+        cancelToken: CancelToken(),
       ) {
     state = initialState;
   }

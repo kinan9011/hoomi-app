@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/websocket/websocket_event.dart';
@@ -38,7 +39,8 @@ class _MockNotificationsRepo extends Mock implements NotificationsRepository {}
 // -- Stub controllers that bypass real load() calls --
 
 class _StubNotificationsController extends NotificationsController {
-  _StubNotificationsController() : super(repository: _MockNotificationsRepo());
+  _StubNotificationsController()
+    : super(repository: _MockNotificationsRepo(), cancelToken: CancelToken());
 
   int fetchUnreadCountCalls = 0;
 
@@ -126,22 +128,35 @@ void main() {
         overrides: [
           webSocketServiceProvider.overrideWithValue(mockService),
           itemsControllerProvider.overrideWith(
-            (_) => ItemsController(repository: _MockItemsRepo()),
+            (_) => ItemsController(
+              repository: _MockItemsRepo(),
+              cancelToken: CancelToken(),
+            ),
           ),
           dashboardControllerProvider.overrideWith(
-            (_) => DashboardController(repository: _MockDashboardRepo()),
+            (_) => DashboardController(
+              repository: _MockDashboardRepo(),
+              cancelToken: CancelToken(),
+            ),
           ),
           taxonomyControllerProvider.overrideWith(
             (_) => TaxonomyController(
               locationsRepository: _MockLocationsRepo(),
               tagsRepository: _MockTagsRepo(),
+              cancelToken: CancelToken(),
             ),
           ),
           maintenanceControllerProvider.overrideWith(
-            (_) => MaintenanceController(repository: _MockMaintenanceRepo()),
+            (_) => MaintenanceController(
+              repository: _MockMaintenanceRepo(),
+              cancelToken: CancelToken(),
+            ),
           ),
           calendarControllerProvider.overrideWith(
-            (_) => CalendarController(repository: _MockCalendarRepo()),
+            (_) => CalendarController(
+              repository: _MockCalendarRepo(),
+              cancelToken: CancelToken(),
+            ),
           ),
           notificationsControllerProvider.overrideWith(
             (_) => stubNotifications,

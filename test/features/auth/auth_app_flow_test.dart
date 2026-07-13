@@ -111,7 +111,10 @@ class _TestServerConfigController extends ServerConfigController {
 
 class _AuthFlowDashboardController extends DashboardController {
   _AuthFlowDashboardController()
-    : super(repository: _FakeDashboardRepository()) {
+    : super(
+        repository: _FakeDashboardRepository(),
+        cancelToken: CancelToken(),
+      ) {
     state = DashboardState(
       stats: DashboardSection<GroupStatistics>.loaded(
         const GroupStatistics(

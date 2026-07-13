@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,9 +11,11 @@ class MockReportsRepository extends Mock implements ReportsRepository {}
 
 void main() {
   late MockReportsRepository mockRepo;
+  late CancelToken cancelToken;
   late ProviderContainer container;
 
   setUp(() {
+      cancelToken = CancelToken();
     mockRepo = MockReportsRepository();
   });
   tearDown(() {
@@ -27,7 +30,7 @@ void main() {
     container = ProviderContainer(
       overrides: [
         bomReportControllerProvider.overrideWith(
-          (ref) => BomReportController(repository: mockRepo),
+          (ref) => BomReportController(repository: mockRepo, cancelToken: cancelToken),
         ),
       ],
     );
@@ -45,7 +48,7 @@ void main() {
     container = ProviderContainer(
       overrides: [
         bomReportControllerProvider.overrideWith(
-          (ref) => BomReportController(repository: mockRepo),
+          (ref) => BomReportController(repository: mockRepo, cancelToken: cancelToken),
         ),
       ],
     );
@@ -67,7 +70,7 @@ void main() {
     container = ProviderContainer(
       overrides: [
         bomReportControllerProvider.overrideWith(
-          (ref) => BomReportController(repository: mockRepo),
+          (ref) => BomReportController(repository: mockRepo, cancelToken: cancelToken),
         ),
       ],
     );

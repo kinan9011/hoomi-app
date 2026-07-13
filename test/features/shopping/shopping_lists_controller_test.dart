@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/features/shopping/data/shopping_lists_controller.dart';
 import 'package:hoomi_app/features/shopping/data/shopping_repository.dart';
@@ -45,11 +46,13 @@ void main() {
 
   group('ShoppingListsController', () {
     late _MockShoppingRepository repository;
+    late CancelToken cancelToken;
     late ShoppingListsController controller;
 
     setUp(() {
+      cancelToken = CancelToken();
       repository = _MockShoppingRepository();
-      controller = ShoppingListsController(repository: repository);
+      controller = ShoppingListsController(repository: repository, cancelToken: cancelToken);
     });
 
     tearDown(() => controller.dispose());

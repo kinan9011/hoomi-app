@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -23,10 +24,12 @@ class MockTagsRepository extends Mock implements TagsRepository {}
 
 void main() {
   late MockReportsRepository mockReportsRepo;
+  late CancelToken cancelToken;
   late MockLocationsRepository mockLocationsRepo;
   late MockTagsRepository mockTagsRepo;
 
   setUp(() {
+      cancelToken = CancelToken();
     mockReportsRepo = MockReportsRepository();
     mockLocationsRepo = MockLocationsRepository();
     mockTagsRepo = MockTagsRepository();
@@ -64,10 +67,10 @@ void main() {
           // Controller providers — return default (idle) states.
           insuranceReportControllerProvider.overrideWith(
             (ref) =>
-                InsuranceReportController(repository: mockReportsRepo),
+                InsuranceReportController(repository: mockReportsRepo, cancelToken: cancelToken),
           ),
           bomReportControllerProvider.overrideWith(
-            (ref) => BomReportController(repository: mockReportsRepo),
+            (ref) => BomReportController(repository: mockReportsRepo, cancelToken: cancelToken),
           ),
           labelSheetControllerProvider.overrideWith(
             (ref) => LabelSheetController(),

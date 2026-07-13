@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -14,7 +15,7 @@ class _StubCalendarController extends CalendarController {
   _StubCalendarController({
     required CalendarState initialState,
     required CalendarRepository repository,
-  }) : super(repository: repository) {
+  }) : super(repository: repository, cancelToken: CancelToken()) {
     state = initialState;
   }
 

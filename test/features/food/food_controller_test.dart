@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/features/food/data/food_controller.dart';
 import 'package:hoomi_app/features/food/data/food_repository.dart';
@@ -40,11 +41,13 @@ void main() {
 
   group('FoodController', () {
     late _MockFoodRepository repository;
+    late CancelToken cancelToken;
     late FoodController controller;
 
     setUp(() {
+      cancelToken = CancelToken();
       repository = _MockFoodRepository();
-      controller = FoodController(repository: repository);
+      controller = FoodController(repository: repository, cancelToken: cancelToken);
     });
 
     tearDown(() => controller.dispose());
