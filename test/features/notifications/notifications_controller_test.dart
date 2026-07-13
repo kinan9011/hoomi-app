@@ -48,7 +48,7 @@ void main() {
   group('NotificationsController', () {
     test('NOT-01: load() populates notifications list', () async {
       when(
-        () => mockRepo.fetchNotifications(page: any(named: 'page'), pageSize: any(named: 'pageSize')),
+        () => mockRepo.fetchNotifications(page: any(named: 'page'), pageSize: any(named: 'pageSize'), cancelToken: any(named: 'cancelToken')),
       ).thenAnswer(
         (_) async => PaginatedNotifications(
           items: [notification1, notification2],
@@ -68,13 +68,13 @@ void main() {
 
     test('NOT-02: loadMore() appends next page items', () async {
       when(
-        () => mockRepo.fetchNotifications(page: 1, pageSize: any(named: 'pageSize')),
+        () => mockRepo.fetchNotifications(page: 1, pageSize: any(named: 'pageSize'), cancelToken: any(named: 'cancelToken')),
       ).thenAnswer(
         (_) async =>
             PaginatedNotifications(items: [notification1], total: 2),
       );
       when(
-        () => mockRepo.fetchNotifications(page: 2, pageSize: any(named: 'pageSize')),
+        () => mockRepo.fetchNotifications(page: 2, pageSize: any(named: 'pageSize'), cancelToken: any(named: 'cancelToken')),
       ).thenAnswer(
         (_) async =>
             PaginatedNotifications(items: [notification2], total: 2),
@@ -94,7 +94,7 @@ void main() {
 
     test('NOT-03: deleteNotification() removes item from list', () async {
       when(
-        () => mockRepo.fetchNotifications(page: any(named: 'page'), pageSize: any(named: 'pageSize')),
+        () => mockRepo.fetchNotifications(page: any(named: 'page'), pageSize: any(named: 'pageSize'), cancelToken: any(named: 'cancelToken')),
       ).thenAnswer(
         (_) async => PaginatedNotifications(
           items: [notification1, notification2],
