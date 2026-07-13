@@ -19,7 +19,7 @@
 - [x] **v7.5 Stability & UX Audit** — Phases 121-128 (shipped 2026-07-12) — [archive](.planning/milestones/v7.5-ROADMAP.md)
 - [x] **v7.5.1 Onboarding & Module Personalization** — Phases 129-138 (shipped 2026-07-13) — [archive](.planning/milestones/v7.5.1-ROADMAP.md)
 - [x] **v7.6 App Correctness & Real Testing** — Phases 140-144 (shipped-with-known-debt 2026-07-13) — [archive](.planning/milestones/v7.6-ROADMAP.md)
-- [x] **v7.7 Test Infrastructure Modernization** — Phases 145-148 (executed 2026-07-13) — partial: 1523 tests pass (94.5%); 91 runtime failures remain (HTTP/network mocks + label drift + auth platform channel). Ship gate blocked per SC-2.
+- [x] **v7.7 Test Infrastructure Modernization** — Phases 145-148 (executed 2026-07-13) — partial: 1523 tests pass (94.5%); 91 runtime failures remain (HTTP/network mocks + label drift + auth platform channel). Ship gate blocked per SC-2. — [archive](.planning/milestones/v7.7-ROADMAP.md)
 - [ ] **v7.7.1 Test Mocks Completion** — Recommended follow-up to address 91 remaining runtime failures (~1-2 days)
 
 ## Phases

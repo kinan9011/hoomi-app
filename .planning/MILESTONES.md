@@ -1,5 +1,35 @@
 # Milestones: Hoomi Flutter App
 
+## v7.7 v7.7 (Executed-with-known-debt: 2026-07-13)
+
+**Phases completed:** 4 phases (145-148), 4 plans, ~120 test files modified
+
+**Verdict:** 🟡 Ship gate blocked per SC-2 (0 failures required; 91 runtime failures remain)
+
+**Key accomplishments:**
+
+- Phase 145: All controller test stubs compile against current production signatures (cancelToken, viewMode, wasPrimary, dio, super() args). 17 test files updated. `dart analyze test/` returns 0 errors.
+- Phase 146: `_InMemorySecureStorage extends FlutterSecureStorage` pattern consistent across 5 auth test files + dashboard. `NavigationBar` finder migrated to `InkWell` + `_NotchedBottomBar` semantics in adaptive_shell_test.
+- Phase 147: 70+ controller test mock signatures updated to include `cancelToken: any(named: 'cancelToken')` via class-aware Python script. `feature_placeholder_view_test.dart` + `dashboard_screen_test.dart` widget tests fixed with ProviderScope + HoomiColors theme extension.
+- Phase 148: Ship gate verification — analyzer 166 baseline held; live integration tests skip cleanly; 91 runtime test failures categorized for v7.7.1.
+
+**Net improvement over v7.6:**
+- Compilation errors: 81+ → 0
+- Passing tests: 0 (compile-blocked) → 1523 (94.5% pass rate)
+- Test failures: 81 (load failures) → 91 (runtime; HTTP/network + repo mocks + label drift + RenderFlex overflow)
+
+**Known gaps carried forward to v7.7.1:**
+- ~50 HTTP/network Dio exceptions in shell tests (need MockDio infrastructure)
+- ~20 repository tests using real Dio (admin_repository_27/28; refactor to MockDio)
+- ~10 auth platform channel tests (need authRepositoryProvider override)
+- ~5 label drift (Dashboard/Pantry/Settings → Home/Locations/More; UI redesign continuity)
+- ~3 RenderFlex overflow (production layout bug at narrow width)
+
+**Audit:** `.planning/milestones/v7.7-MILESTONE-AUDIT.md`
+**Roadmap:** `.planning/milestones/v7.7-ROADMAP.md`
+
+---
+
 ## v7.6 v7.6 (Shipped: 2026-07-13)
 
 **Phases completed:** 5 phases, 3 plans, 0 tasks
