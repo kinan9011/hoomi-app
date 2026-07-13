@@ -42,7 +42,7 @@ void main() {
 
   group('ApiKeysController', () {
     test('KEY-01: load() populates apiKeys list', () async {
-      when(() => mockRepo.fetchApiKeys()).thenAnswer((_) async => [key1]);
+      when(() => mockRepo.fetchApiKeys(cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => [key1]);
 
       await container.read(apiKeysControllerProvider.notifier).load();
 
@@ -52,7 +52,7 @@ void main() {
 
     test('KEY-02: createKey() returns ApiKey with value field', () async {
       when(
-        () => mockRepo.createApiKey(any()),
+        () => mockRepo.createApiKey(any(), cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) async => key2);
 
       final result = await container
@@ -63,7 +63,7 @@ void main() {
     });
 
     test('KEY-03: deleteKey() removes key from list', () async {
-      when(() => mockRepo.fetchApiKeys()).thenAnswer((_) async => [key1]);
+      when(() => mockRepo.fetchApiKeys(cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => [key1]);
       when(() => mockRepo.deleteApiKey(any(),
               cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async {});
 

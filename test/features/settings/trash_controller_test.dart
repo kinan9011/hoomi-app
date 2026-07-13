@@ -30,7 +30,7 @@ void main() {
   setUp(() {
       cancelToken = CancelToken();
     mockRepo = MockSettingsRepository();
-    when(() => mockRepo.fetchTrash()).thenAnswer((_) async => [itemA, itemB]);
+    when(() => mockRepo.fetchTrash(cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => [itemA, itemB]);
 
     container = ProviderContainer(
       overrides: [

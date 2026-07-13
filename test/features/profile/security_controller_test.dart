@@ -65,7 +65,7 @@ void main() {
         recoveryCodesRemaining: 8,
       ),
     );
-    when(() => mockRepo.fetchAuthLinks()).thenAnswer((_) async => []);
+    when(() => mockRepo.fetchAuthLinks(cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => []);
 
     await triggerLoad();
 
@@ -84,7 +84,7 @@ void main() {
         recoveryCodesRemaining: 8,
       ),
     );
-    when(() => mockRepo.fetchAuthLinks()).thenAnswer((_) async => []);
+    when(() => mockRepo.fetchAuthLinks(cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => []);
     when(() => mockRepo.setupTotp(
               cancelToken: any(named: 'cancelToken'),
             )).thenAnswer(
@@ -115,8 +115,8 @@ void main() {
         recoveryCodesRemaining: 8,
       ),
     );
-    when(() => mockRepo.fetchAuthLinks()).thenAnswer((_) async => []);
-    when(() => mockRepo.verifyTotp(any()))
+    when(() => mockRepo.fetchAuthLinks(cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => []);
+    when(() => mockRepo.verifyTotp(any(), cancelToken: any(named: 'cancelToken')))
         .thenAnswer((_) async => ['code1', 'code2']);
 
     await triggerLoad();
@@ -140,7 +140,7 @@ void main() {
         recoveryCodesRemaining: 8,
       ),
     );
-    when(() => mockRepo.fetchAuthLinks()).thenAnswer((_) async => []);
+    when(() => mockRepo.fetchAuthLinks(cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => []);
     when(() => mockRepo.disableTotp(
               cancelToken: any(named: 'cancelToken'),
             )).thenAnswer((_) async {});
@@ -164,7 +164,7 @@ void main() {
         recoveryCodesRemaining: 8,
       ),
     );
-    when(() => mockRepo.fetchAuthLinks()).thenAnswer(
+    when(() => mockRepo.fetchAuthLinks(cancelToken: any(named: 'cancelToken'))).thenAnswer(
       (_) async => [
         AuthLink(
           id: 'id1',
@@ -205,7 +205,7 @@ void main() {
         recoveryCodesRemaining: 8,
       ),
     );
-    when(() => mockRepo.fetchAuthLinks()).thenAnswer((_) async => [link]);
+    when(() => mockRepo.fetchAuthLinks(cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => [link]);
     when(() => mockRepo.deleteAuthLink('id1',
               cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async {});
 
@@ -232,7 +232,7 @@ void main() {
         recoveryCodesRemaining: 8,
       ),
     );
-    when(() => mockRepo.fetchAuthLinks()).thenAnswer((_) async => []);
+    when(() => mockRepo.fetchAuthLinks(cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => []);
     when(() => mockRepo.deleteSelf(
               cancelToken: any(named: 'cancelToken'),
             )).thenAnswer((_) async {});
@@ -257,8 +257,8 @@ void main() {
         recoveryCodesRemaining: 8,
       ),
     );
-    when(() => mockRepo.fetchAuthLinks()).thenAnswer((_) async => []);
-    when(() => mockRepo.regenerateRecoveryCodes())
+    when(() => mockRepo.fetchAuthLinks(cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => []);
+    when(() => mockRepo.regenerateRecoveryCodes(cancelToken: any(named: 'cancelToken')))
         .thenAnswer((_) async => ['rcode1', 'rcode2', 'rcode3']);
 
     await triggerLoad();

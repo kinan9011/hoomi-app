@@ -53,7 +53,7 @@ void main() {
     test(
       'NOT-01: load() populates notifiers with AsyncData<List<GroupNotifier>>',
       () async {
-        when(() => mockRepo.fetchNotifiers())
+        when(() => mockRepo.fetchNotifiers(cancelToken: any(named: 'cancelToken')))
             .thenAnswer((_) async => [notifier1, notifier2]);
 
         await container.read(notifiersControllerProvider.notifier).load();
@@ -70,7 +70,7 @@ void main() {
     test(
       'NOT-02: createNotifier() prepends new notifier to front of list',
       () async {
-        when(() => mockRepo.fetchNotifiers())
+        when(() => mockRepo.fetchNotifiers(cancelToken: any(named: 'cancelToken')))
             .thenAnswer((_) async => [notifier1]);
         when(() => mockRepo.createNotifier(any(), any(), any(),
               cancelToken: any(named: 'cancelToken')))

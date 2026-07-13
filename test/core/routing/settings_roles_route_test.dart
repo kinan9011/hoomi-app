@@ -166,8 +166,8 @@ void main() {
           ),
         );
         final mockSettingsRepo = _MockSettingsRepository();
-        when(() => mockSettingsRepo.fetchRoles()).thenAnswer((_) async => []);
-        when(() => mockSettingsRepo.fetchPermissions()).thenAnswer((_) async => []);
+        when(() => mockSettingsRepo.fetchRoles(cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => []);
+        when(() => mockSettingsRepo.fetchPermissions(cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => []);
 
         await tester.pumpWidget(
           ProviderScope(
@@ -227,7 +227,7 @@ void main() {
           ),
         );
         final mockSettingsRepo = _MockSettingsRepository();
-        when(() => mockSettingsRepo.fetchNotifiers()).thenAnswer((_) async => []);
+        when(() => mockSettingsRepo.fetchNotifiers(cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => []);
 
         await tester.pumpWidget(
           ProviderScope(
@@ -287,7 +287,7 @@ void main() {
           ),
         );
         final mockSettingsRepo = _MockSettingsRepository();
-        when(() => mockSettingsRepo.fetchShares()).thenAnswer((_) async => []);
+        when(() => mockSettingsRepo.fetchShares(cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => []);
 
         await tester.pumpWidget(
           ProviderScope(

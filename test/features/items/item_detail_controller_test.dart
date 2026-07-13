@@ -67,7 +67,7 @@ void main() {
         ),
       ],
     );
-    when(() => repository.fetchItemMaintenance('item-1')).thenAnswer(
+    when(() => repository.fetchItemMaintenance('item-1', cancelToken: any(named: 'cancelToken'))).thenAnswer(
       (_) async => const [
         MaintenanceEntrySummary(
           id: 'maint-1',
@@ -111,7 +111,7 @@ void main() {
       ),
     ).thenAnswer((_) async => const []);
     when(
-      () => repository.fetchItemMaintenance('item-1'),
+      () => repository.fetchItemMaintenance('item-1', cancelToken: any(named: 'cancelToken')),
     ).thenAnswer((_) async => const []);
     await controller.load();
 
@@ -163,7 +163,7 @@ void main() {
       ),
     ).thenAnswer((_) async => const []);
     when(
-      () => repository.fetchItemMaintenance('item-1'),
+      () => repository.fetchItemMaintenance('item-1', cancelToken: any(named: 'cancelToken')),
     ).thenAnswer((_) async => const []);
     when(
       () => repository.uploadAttachment(

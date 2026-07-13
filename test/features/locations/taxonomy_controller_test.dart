@@ -190,7 +190,7 @@ void main() {
       controller.toggleExpanded('child');
 
       when(
-        () => locationsRepository.deleteLocation('child'),
+        () => locationsRepository.deleteLocation('child', cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) async {});
       when(
             () => locationsRepository.fetchLocationTree(
@@ -317,7 +317,7 @@ void main() {
       await controller.load();
 
       when(
-        () => tagsRepository.createTag(any()),
+        () => tagsRepository.createTag(any(), cancelToken: any(named: 'cancelToken')),
       ).thenThrow(const NetworkException(message: 'offline'));
 
       await controller.createTag(

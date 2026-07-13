@@ -46,7 +46,7 @@ void main() {
     test(
       'SHR-01: load() populates shares with AsyncData<List<GroupShare>>',
       () async {
-        when(() => mockRepo.fetchShares())
+        when(() => mockRepo.fetchShares(cancelToken: any(named: 'cancelToken')))
             .thenAnswer((_) async => [share1, share2]);
 
         await container.read(sharesControllerProvider.notifier).load();
@@ -63,7 +63,7 @@ void main() {
     test(
       'SHR-02: revokeShare() removes share optimistically and re-adds on backend error',
       () async {
-        when(() => mockRepo.fetchShares())
+        when(() => mockRepo.fetchShares(cancelToken: any(named: 'cancelToken')))
             .thenAnswer((_) async => [share1, share2]);
         when(() => mockRepo.deleteShare(any(),
               cancelToken: any(named: 'cancelToken')))

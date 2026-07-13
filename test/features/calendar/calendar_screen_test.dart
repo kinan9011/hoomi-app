@@ -49,7 +49,7 @@ Future<void> _pumpCalendarScreen(
   addTearDown(tester.view.resetDevicePixelRatio);
 
   final mockRepo = _MockCalendarRepository();
-  when(() => mockRepo.fetchMonthEvents(any()))
+  when(() => mockRepo.fetchMonthEvents(any(), cancelToken: any(named: 'cancelToken')))
       .thenAnswer((_) async => {});
 
   final controller = _StubCalendarController(
@@ -81,7 +81,7 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
 
       final mockRepo = _MockCalendarRepository();
-      when(() => mockRepo.fetchMonthEvents(any())).thenAnswer((_) async => {});
+      when(() => mockRepo.fetchMonthEvents(any(), cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => {});
       final controller = _StubCalendarController(
         initialState: const CalendarState(
           status: CalendarLoadStatus.loading,

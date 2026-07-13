@@ -29,8 +29,7 @@ void main() {
       () => mockRepo.getInsurancePdf(
         locationIds: any(named: 'locationIds'),
         tagIds: any(named: 'tagIds'),
-        insuredOnly: any(named: 'insuredOnly'),
-      ),
+        insuredOnly: any(named: 'insuredOnly'), cancelToken: any(named: 'cancelToken')),
     ).thenAnswer((_) async => Uint8List.fromList([1, 2, 3]));
 
     container = ProviderContainer(
@@ -57,8 +56,7 @@ void main() {
       () => mockRepo.getInsurancePdf(
         locationIds: ['loc-1'],
         tagIds: ['tag-1'],
-        insuredOnly: true,
-      ),
+        insuredOnly: true, cancelToken: any(named: 'cancelToken')),
     ).called(1);
   });
 
@@ -113,8 +111,7 @@ void main() {
       () => mockRepo.getInsurancePdf(
         locationIds: any(named: 'locationIds'),
         tagIds: any(named: 'tagIds'),
-        insuredOnly: any(named: 'insuredOnly'),
-      ),
+        insuredOnly: any(named: 'insuredOnly'), cancelToken: any(named: 'cancelToken')),
     ).thenThrow(Exception('network error'));
 
     container = ProviderContainer(

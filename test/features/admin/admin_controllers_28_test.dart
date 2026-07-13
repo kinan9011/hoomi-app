@@ -39,7 +39,7 @@ void main() {
       'CTR28-01: load() sets state.content to AsyncData<LandingPageContent>',
       () async {
         when(
-          () => mockRepo.fetchLandingPage(),
+          () => mockRepo.fetchLandingPage(cancelToken: any(named: 'cancelToken')),
         ).thenAnswer(
           (_) async => const LandingPageContent(customHtml: '<html></html>'),
         );
@@ -87,11 +87,11 @@ void main() {
         );
 
         when(
-          () => mockRepo.fetchAuthProviders(),
+          () => mockRepo.fetchAuthProviders(cancelToken: any(named: 'cancelToken')),
         ).thenAnswer((_) async => [provider]);
 
         when(
-          () => mockRepo.createAuthProvider(any()),
+          () => mockRepo.createAuthProvider(any(), cancelToken: any(named: 'cancelToken')),
         ).thenAnswer((_) async => provider);
 
         final container = ProviderContainer(
@@ -126,12 +126,12 @@ void main() {
         final completer = Completer<BackupJob>();
 
         when(
-          () => mockRepo.startExport(any()),
+          () => mockRepo.startExport(any(), cancelToken: any(named: 'cancelToken')),
         ).thenAnswer((_) => completer.future);
 
         // fetchBackupJob called during polling — returns completed job
         when(
-          () => mockRepo.fetchBackupJob(any()),
+          () => mockRepo.fetchBackupJob(any(), cancelToken: any(named: 'cancelToken')),
         ).thenAnswer(
           (_) async => BackupJob(
             id: 'job1',
@@ -142,7 +142,7 @@ void main() {
 
         // fetchBackups called by loadBackups() after timer completes
         when(
-          () => mockRepo.fetchBackups(),
+          () => mockRepo.fetchBackups(cancelToken: any(named: 'cancelToken')),
         ).thenAnswer((_) async => <BackupFile>[]);
 
         final container = ProviderContainer(
@@ -190,7 +190,7 @@ void main() {
       'CTR28-04: toggleModule(id, true) sets state.actionId == id during call',
       () async {
         when(
-          () => mockRepo.fetchModules(),
+          () => mockRepo.fetchModules(cancelToken: any(named: 'cancelToken')),
         ).thenAnswer(
           (_) async => [
             AppModule(
@@ -203,7 +203,7 @@ void main() {
         );
 
         when(
-          () => mockRepo.toggleModule(any(), any()),
+          () => mockRepo.toggleModule(any(), any(), cancelToken: any(named: 'cancelToken')),
         ).thenAnswer((_) async {});
 
         final container = ProviderContainer(

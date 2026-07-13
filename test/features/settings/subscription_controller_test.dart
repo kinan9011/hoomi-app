@@ -34,7 +34,7 @@ void main() {
     when(() => mockRepo.fetchUsage(
               cancelToken: any(named: 'cancelToken'),
             )).thenAnswer((_) async => fakeUsage);
-    when(() => mockRepo.fetchPayments()).thenAnswer((_) async => []);
+    when(() => mockRepo.fetchPayments(cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => []);
 
     container = ProviderContainer(
       overrides: [

@@ -90,8 +90,7 @@ void main() {
         () => repository.fetchMaintenance(
           status: any(named: 'status'),
           page: any(named: 'page'),
-          pageSize: any(named: 'pageSize'),
-        ),
+          pageSize: any(named: 'pageSize'), cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) async => page1);
 
       await controller.load();
@@ -106,8 +105,7 @@ void main() {
         () => repository.fetchMaintenance(
           status: 'scheduled',
           page: any(named: 'page'),
-          pageSize: any(named: 'pageSize'),
-        ),
+          pageSize: any(named: 'pageSize'), cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) async => emptyPage);
 
       await controller.load();
@@ -116,8 +114,7 @@ void main() {
         () => repository.fetchMaintenance(
           status: 'scheduled',
           page: 1,
-          pageSize: 25,
-        ),
+          pageSize: 25, cancelToken: any(named: 'cancelToken')),
       ).called(1);
     });
 
@@ -126,8 +123,7 @@ void main() {
         () => repository.fetchMaintenance(
           status: any(named: 'status'),
           page: any(named: 'page'),
-          pageSize: any(named: 'pageSize'),
-        ),
+          pageSize: any(named: 'pageSize'), cancelToken: any(named: 'cancelToken')),
       ).thenThrow(Exception('network error'));
 
       await controller.load();
@@ -144,8 +140,7 @@ void main() {
         () => repository.fetchMaintenance(
           status: any(named: 'status'),
           page: any(named: 'page'),
-          pageSize: any(named: 'pageSize'),
-        ),
+          pageSize: any(named: 'pageSize'), cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) async => emptyPage);
 
       await controller.load();
@@ -164,8 +159,7 @@ void main() {
         () => repository.fetchMaintenance(
           status: 'completed',
           page: any(named: 'page'),
-          pageSize: any(named: 'pageSize'),
-        ),
+          pageSize: any(named: 'pageSize'), cancelToken: any(named: 'cancelToken')),
       ).called(greaterThanOrEqualTo(1));
     });
   });
@@ -178,8 +172,7 @@ void main() {
         () => repository.fetchMaintenance(
           status: any(named: 'status'),
           page: any(named: 'page'),
-          pageSize: any(named: 'pageSize'),
-        ),
+          pageSize: any(named: 'pageSize'), cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) async => emptyPage);
 
       await controller.markComplete(entry1);
@@ -207,8 +200,7 @@ void main() {
         () => repository.fetchMaintenance(
           status: any(named: 'status'),
           page: any(named: 'page'),
-          pageSize: any(named: 'pageSize'),
-        ),
+          pageSize: any(named: 'pageSize'), cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) async => emptyPage);
 
       await controller.deleteEntry('maint-1');

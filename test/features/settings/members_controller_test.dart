@@ -50,7 +50,7 @@ void main() {
   group('MembersController', () {
     test('MEM-01: load() populates members with AsyncData<List<GroupMember>>',
         () async {
-      when(() => mockRepo.fetchMembers())
+      when(() => mockRepo.fetchMembers(cancelToken: any(named: 'cancelToken')))
           .thenAnswer((_) async => [member1, member2]);
 
       await container.read(membersControllerProvider.notifier).load();
@@ -66,7 +66,7 @@ void main() {
     test(
         'MEM-02: removeMember() removes member optimistically from state list',
         () async {
-      when(() => mockRepo.fetchMembers())
+      when(() => mockRepo.fetchMembers(cancelToken: any(named: 'cancelToken')))
           .thenAnswer((_) async => [member1, member2]);
       when(() => mockRepo.removeMember(any(),
               cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async {});
@@ -81,7 +81,7 @@ void main() {
 
     test('MEM-03: updateMemberRole() calls repo.updateMemberRole once',
         () async {
-      when(() => mockRepo.fetchMembers())
+      when(() => mockRepo.fetchMembers(cancelToken: any(named: 'cancelToken')))
           .thenAnswer((_) async => [member1, member2]);
       when(() => mockRepo.updateMemberRole(any(), any(),
               cancelToken: any(named: 'cancelToken')))
@@ -97,7 +97,7 @@ void main() {
 
     test('MEM-04: filteredMembers returns subset matching searchQuery',
         () async {
-      when(() => mockRepo.fetchMembers())
+      when(() => mockRepo.fetchMembers(cancelToken: any(named: 'cancelToken')))
           .thenAnswer((_) async => [member1, member2]);
 
       final notifier = container.read(membersControllerProvider.notifier);

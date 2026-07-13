@@ -36,9 +36,9 @@ void main() {
 
     // Stub repository calls so the FutureProviders inside InsuranceReportCard
     // return empty lists without network errors.
-    when(() => mockLocationsRepo.fetchLocations(filterChildren: any(named: 'filterChildren')))
+    when(() => mockLocationsRepo.fetchLocations(filterChildren: any(named: 'filterChildren'), cancelToken: any(named: 'cancelToken')))
         .thenAnswer((_) async => <LocationSummary>[]);
-    when(() => mockTagsRepo.fetchTags())
+    when(() => mockTagsRepo.fetchTags(cancelToken: any(named: 'cancelToken')))
         .thenAnswer((_) async => <InventoryTag>[]);
 
     // Stub insurance/BOM methods (not called in this test but provider reads repo)
@@ -46,8 +46,7 @@ void main() {
       () => mockReportsRepo.getInsurancePdf(
         locationIds: any(named: 'locationIds'),
         tagIds: any(named: 'tagIds'),
-        insuredOnly: any(named: 'insuredOnly'),
-      ),
+        insuredOnly: any(named: 'insuredOnly'), cancelToken: any(named: 'cancelToken')),
     ).thenAnswer((_) async => Uint8List(0));
     when(() => mockReportsRepo.getBomCsv(
               cancelToken: any(named: 'cancelToken'),

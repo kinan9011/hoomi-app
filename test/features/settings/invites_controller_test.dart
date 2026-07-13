@@ -45,7 +45,7 @@ void main() {
     test(
         'INV-01: load() populates invitations with AsyncData<List<GroupInvitation>>',
         () async {
-      when(() => mockRepo.fetchInvitations())
+      when(() => mockRepo.fetchInvitations(cancelToken: any(named: 'cancelToken')))
           .thenAnswer((_) async => [invite1, invite2]);
 
       await container.read(invitesControllerProvider.notifier).load();
@@ -59,7 +59,7 @@ void main() {
     });
 
     test('INV-02: createInvitation() prepends new invite to list', () async {
-      when(() => mockRepo.fetchInvitations())
+      when(() => mockRepo.fetchInvitations(cancelToken: any(named: 'cancelToken')))
           .thenAnswer((_) async => [invite1]);
       when(() => mockRepo.createInvitation(role: any(named: 'role'),
               cancelToken: any(named: 'cancelToken')))
@@ -77,7 +77,7 @@ void main() {
     });
 
     test('INV-03: deleteInvitation() removes invite optimistically', () async {
-      when(() => mockRepo.fetchInvitations())
+      when(() => mockRepo.fetchInvitations(cancelToken: any(named: 'cancelToken')))
           .thenAnswer((_) async => [invite1, invite2]);
       when(() => mockRepo.deleteInvitation(any(),
               cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async {});

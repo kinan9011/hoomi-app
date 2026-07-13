@@ -66,7 +66,7 @@ void main() {
       'USR-01: load() sets state.users to AsyncData<List<AdminUser>> when repo returns data',
       () async {
         when(
-          () => mockRepo.fetchUsers(page: 1, pageSize: 20, query: ''),
+          () => mockRepo.fetchUsers(page: 1, pageSize: 20, query: '', cancelToken: any(named: 'cancelToken')),
         ).thenAnswer((_) async => tPage);
 
         final notifier = container.read(usersControllerProvider.notifier);
@@ -82,10 +82,10 @@ void main() {
       'USR-02: loadMore() appends page 2 items to existing list without replacing page 1',
       () async {
         when(
-          () => mockRepo.fetchUsers(page: 1, pageSize: 20, query: ''),
+          () => mockRepo.fetchUsers(page: 1, pageSize: 20, query: '', cancelToken: any(named: 'cancelToken')),
         ).thenAnswer((_) async => tPage);
         when(
-          () => mockRepo.fetchUsers(page: 2, pageSize: 20, query: ''),
+          () => mockRepo.fetchUsers(page: 2, pageSize: 20, query: '', cancelToken: any(named: 'cancelToken')),
         ).thenAnswer((_) async => tPage2);
 
         final notifier = container.read(usersControllerProvider.notifier);
@@ -104,7 +104,7 @@ void main() {
       'USR-03: setSearchQuery() resets currentPage to 1 and triggers reload',
       () async {
         when(
-          () => mockRepo.fetchUsers(page: 1, pageSize: 20, query: 'bob'),
+          () => mockRepo.fetchUsers(page: 1, pageSize: 20, query: 'bob', cancelToken: any(named: 'cancelToken')),
         ).thenAnswer((_) async => tPage);
 
         final notifier = container.read(usersControllerProvider.notifier);
@@ -121,7 +121,7 @@ void main() {
         when(() => mockRepo.blockUser('u1',
               cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async {});
         when(
-          () => mockRepo.fetchUsers(page: 1, pageSize: 20, query: ''),
+          () => mockRepo.fetchUsers(page: 1, pageSize: 20, query: '', cancelToken: any(named: 'cancelToken')),
         ).thenAnswer((_) async => tPage);
 
         final notifier = container.read(usersControllerProvider.notifier);
@@ -138,7 +138,7 @@ void main() {
         when(() => mockRepo.deleteUser('u1',
               cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async {});
         when(
-          () => mockRepo.fetchUsers(page: 1, pageSize: 20, query: ''),
+          () => mockRepo.fetchUsers(page: 1, pageSize: 20, query: '', cancelToken: any(named: 'cancelToken')),
         ).thenAnswer((_) async => tPage);
 
         final notifier = container.read(usersControllerProvider.notifier);

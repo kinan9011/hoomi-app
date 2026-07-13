@@ -56,21 +56,21 @@ void main() {
     });
 
     test('load sets empty state when no recipes', () async {
-      when(() => repository.fetchRecipes(any()))
+      when(() => repository.fetchRecipes(any(), cancelToken: any(named: 'cancelToken')))
           .thenAnswer((_) async => const <RecipeOutSummary>[]);
       await controller.load();
       expect(controller.state.status, RecipeListStatus.empty);
     });
 
     test('load sets failure state on error', () async {
-      when(() => repository.fetchRecipes(any()))
+      when(() => repository.fetchRecipes(any(), cancelToken: any(named: 'cancelToken')))
           .thenThrow(Exception('network error'));
       await controller.load();
       expect(controller.state.status, RecipeListStatus.failure);
     });
 
     test('load clears error on success', () async {
-      when(() => repository.fetchRecipes(any()))
+      when(() => repository.fetchRecipes(any(), cancelToken: any(named: 'cancelToken')))
           .thenAnswer((_) async => const <RecipeOutSummary>[]);
       await controller.load();
       expect(controller.state.error, isNull);

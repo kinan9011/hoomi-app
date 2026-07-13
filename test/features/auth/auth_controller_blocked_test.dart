@@ -71,8 +71,7 @@ void main() {
       () => repository.login(
         email: any(named: 'email'),
         password: any(named: 'password'),
-        stayLoggedIn: any(named: 'stayLoggedIn'),
-      ),
+        stayLoggedIn: any(named: 'stayLoggedIn'), cancelToken: any(named: 'cancelToken')),
     ).thenAnswer((_) async => tokenResponse);
     when(() => repository.currentUser(
               cancelToken: any(named: 'cancelToken'),

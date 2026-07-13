@@ -47,7 +47,7 @@ void main() {
       'BRD-01: load() sets state.branding to AsyncData<BrandingSettings>',
       () async {
         when(
-          () => mockRepo.fetchBranding(),
+          () => mockRepo.fetchBranding(cancelToken: any(named: 'cancelToken')),
         ).thenAnswer((_) async => tBranding);
 
         final notifier = container.read(brandingControllerProvider.notifier);
@@ -85,7 +85,7 @@ void main() {
         when(() => mockRepo.saveBranding(tInput,
               cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async {});
         when(
-          () => mockRepo.fetchBranding(),
+          () => mockRepo.fetchBranding(cancelToken: any(named: 'cancelToken')),
         ).thenAnswer((_) async => tBranding);
 
         final notifier = container.read(brandingControllerProvider.notifier);
@@ -104,10 +104,10 @@ void main() {
         when(() => mockRepo.saveBranding(tInput,
               cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async {});
         when(
-          () => mockRepo.uploadLogo('/path/to/logo.png'),
+          () => mockRepo.uploadLogo('/path/to/logo.png', cancelToken: any(named: 'cancelToken')),
         ).thenAnswer((_) async {});
         when(
-          () => mockRepo.fetchBranding(),
+          () => mockRepo.fetchBranding(cancelToken: any(named: 'cancelToken')),
         ).thenAnswer((_) async => tBranding);
 
         final notifier = container.read(brandingControllerProvider.notifier);
@@ -126,7 +126,7 @@ void main() {
               cancelToken: any(named: 'cancelToken'),
             )).thenAnswer((_) async {});
         when(
-          () => mockRepo.fetchBranding(),
+          () => mockRepo.fetchBranding(cancelToken: any(named: 'cancelToken')),
         ).thenAnswer((_) async => tBranding);
 
         final notifier = container.read(brandingControllerProvider.notifier);

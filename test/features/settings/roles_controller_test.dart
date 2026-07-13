@@ -55,9 +55,9 @@ void main() {
     test(
       'ROL-01: load() populates roles with AsyncData<List<GroupRole>> and populates permissions list',
       () async {
-        when(() => mockRepo.fetchRoles())
+        when(() => mockRepo.fetchRoles(cancelToken: any(named: 'cancelToken')))
             .thenAnswer((_) async => [role1, role2]);
-        when(() => mockRepo.fetchPermissions())
+        when(() => mockRepo.fetchPermissions(cancelToken: any(named: 'cancelToken')))
             .thenAnswer((_) async => [cat1]);
 
         await container.read(rolesControllerProvider.notifier).load();
@@ -73,9 +73,9 @@ void main() {
     );
 
     test('ROL-02: createRole() prepends new role to front of list', () async {
-      when(() => mockRepo.fetchRoles())
+      when(() => mockRepo.fetchRoles(cancelToken: any(named: 'cancelToken')))
           .thenAnswer((_) async => [role1]);
-      when(() => mockRepo.fetchPermissions())
+      when(() => mockRepo.fetchPermissions(cancelToken: any(named: 'cancelToken')))
           .thenAnswer((_) async => [cat1]);
       when(() => mockRepo.createRole(any(), any(), any(),
               cancelToken: any(named: 'cancelToken')))

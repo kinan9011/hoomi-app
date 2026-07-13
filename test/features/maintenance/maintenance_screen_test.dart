@@ -41,8 +41,7 @@ List<Override> _loadedOverrides({
     () => repo.fetchMaintenance(
       status: any(named: 'status'),
       page: any(named: 'page'),
-      pageSize: any(named: 'pageSize'),
-    ),
+      pageSize: any(named: 'pageSize'), cancelToken: any(named: 'cancelToken')),
   ).thenAnswer((_) async => page);
   when(
     () => repo.markComplete(any(), name: any(named: 'name'), cancelToken: any(named: 'cancelToken')),
@@ -79,8 +78,7 @@ void main() {
       () => repo.fetchMaintenance(
         status: any(named: 'status'),
         page: any(named: 'page'),
-        pageSize: any(named: 'pageSize'),
-      ),
+        pageSize: any(named: 'pageSize'), cancelToken: any(named: 'cancelToken')),
     ).thenAnswer((_) async => const MaintenancePage(items: [], total: 0, page: 1));
 
     await tester.pumpWidget(
@@ -108,8 +106,7 @@ void main() {
       () => repo.fetchMaintenance(
         status: any(named: 'status'),
         page: any(named: 'page'),
-        pageSize: any(named: 'pageSize'),
-      ),
+        pageSize: any(named: 'pageSize'), cancelToken: any(named: 'cancelToken')),
     ).thenAnswer((_) async => const MaintenancePage(items: [], total: 0, page: 1));
 
     await tester.pumpWidget(
@@ -139,8 +136,7 @@ void main() {
       () => repo.fetchMaintenance(
         status: any(named: 'status'),
         page: any(named: 'page'),
-        pageSize: any(named: 'pageSize'),
-      ),
+        pageSize: any(named: 'pageSize'), cancelToken: any(named: 'cancelToken')),
     ).thenAnswer((_) async {
       callCount++;
       if (callCount == 1) {
@@ -181,8 +177,7 @@ void main() {
       () => repo.fetchMaintenance(
         status: any(named: 'status'),
         page: any(named: 'page'),
-        pageSize: any(named: 'pageSize'),
-      ),
+        pageSize: any(named: 'pageSize'), cancelToken: any(named: 'cancelToken')),
     ).thenAnswer((_) async => const MaintenancePage(items: [], total: 0, page: 1));
 
     await tester.pumpWidget(

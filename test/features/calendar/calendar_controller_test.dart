@@ -45,7 +45,7 @@ void main() {
       final day = DateTime.utc(2026, 5, 14);
       final entry = _makeEntry(id: 'e1', scheduledDate: day);
 
-      when(() => repository.fetchMonthEvents(any()))
+      when(() => repository.fetchMonthEvents(any(), cancelToken: any(named: 'cancelToken')))
           .thenAnswer((_) async => {day: [entry]});
 
       await controller.loadMonth(month);
@@ -59,14 +59,14 @@ void main() {
       final day = DateTime.utc(2026, 5, 14);
       final entry = _makeEntry(id: 'e1', scheduledDate: day);
 
-      when(() => repository.fetchMonthEvents(any()))
+      when(() => repository.fetchMonthEvents(any(), cancelToken: any(named: 'cancelToken')))
           .thenAnswer((_) async => {day: [entry]});
 
       await controller.loadMonth(month);
       await controller.loadMonth(month); // second call — should be skipped
 
       // fetchMonthEvents should only be called once
-      verify(() => repository.fetchMonthEvents(any())).called(1);
+      verify(() => repository.fetchMonthEvents(any(), cancelToken: any(named: 'cancelToken'))).called(1);
     });
 
     test('loadMonth merges events across months', () async {
@@ -79,7 +79,7 @@ void main() {
       final entryMay = _makeEntry(id: 'may', scheduledDate: mayDay);
       final entryJune = _makeEntry(id: 'june', scheduledDate: juneDay);
 
-      when(() => repository.fetchMonthEvents(any()))
+      when(() => repository.fetchMonthEvents(any(), cancelToken: any(named: 'cancelToken')))
           .thenAnswer((invocation) async {
         final arg = invocation.positionalArguments[0] as DateTime;
         if (arg.month == 5) return {mayDay: [entryMay]};
@@ -97,7 +97,7 @@ void main() {
     test('loadMonth sets failure status on error', () async {
       final month = DateTime(2026, 5);
 
-      when(() => repository.fetchMonthEvents(any()))
+      when(() => repository.fetchMonthEvents(any(), cancelToken: any(named: 'cancelToken')))
           .thenThrow(Exception('network error'));
 
       await controller.loadMonth(month);
@@ -111,7 +111,7 @@ void main() {
       final utcKey = DateTime.utc(2026, 5, 14);
       final entry = _makeEntry(id: 'e1', scheduledDate: utcKey);
 
-      when(() => repository.fetchMonthEvents(any()))
+      when(() => repository.fetchMonthEvents(any(), cancelToken: any(named: 'cancelToken')))
           .thenAnswer((_) async => {utcKey: [entry]});
 
       await controller.loadMonth(month);

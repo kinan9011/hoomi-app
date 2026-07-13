@@ -140,7 +140,7 @@ void main() {
       expect(controller.state.items, hasLength(3));
 
       when(
-        () => repository.fetchItems(const ItemsQuery(page: 3)),
+        () => repository.fetchItems(const ItemsQuery(page: 3), cancelToken: any(named: 'cancelToken')),
       ).thenThrow(const NetworkException(message: 'offline'));
 
       await controller.loadMore();
@@ -159,7 +159,7 @@ void main() {
 
     final completer = Completer<ItemsPage>();
     when(
-      () => repository.fetchItems(any()),
+      () => repository.fetchItems(any(), cancelToken: any(named: 'cancelToken')),
     ).thenAnswer((_) => completer.future);
 
     final refreshFuture = controller.refresh();
@@ -184,7 +184,7 @@ void main() {
         (_) async => ItemsPage(page: 1, pageSize: 25, total: 2, items: items),
       );
       when(
-        () => repository.bulkEdit(any()),
+        () => repository.bulkEdit(any(), cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) async => const BulkEditResult(updated: 2));
 
       await controller.load();

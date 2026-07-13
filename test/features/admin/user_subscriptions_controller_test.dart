@@ -70,9 +70,9 @@ void main() {
       'USR-SUB-01: load() sets state.users to AsyncData and loads tiers',
       () async {
         when(
-          () => mockRepo.fetchUserSubscriptions(page: 1, pageSize: 20),
+          () => mockRepo.fetchUserSubscriptions(page: 1, pageSize: 20, cancelToken: any(named: 'cancelToken')),
         ).thenAnswer((_) async => tPage);
-        when(() => mockRepo.fetchTiers()).thenAnswer((_) async => [tTier]);
+        when(() => mockRepo.fetchTiers(cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => [tTier]);
 
         final notifier = container.read(
           userSubscriptionsControllerProvider.notifier,
@@ -90,12 +90,12 @@ void main() {
       'USR-SUB-02: loadMore() appends page 2 items without replacing page 1',
       () async {
         when(
-          () => mockRepo.fetchUserSubscriptions(page: 1, pageSize: 20),
+          () => mockRepo.fetchUserSubscriptions(page: 1, pageSize: 20, cancelToken: any(named: 'cancelToken')),
         ).thenAnswer((_) async => tPage);
         when(
-          () => mockRepo.fetchUserSubscriptions(page: 2, pageSize: 20),
+          () => mockRepo.fetchUserSubscriptions(page: 2, pageSize: 20, cancelToken: any(named: 'cancelToken')),
         ).thenAnswer((_) async => tPage2);
-        when(() => mockRepo.fetchTiers()).thenAnswer((_) async => [tTier]);
+        when(() => mockRepo.fetchTiers(cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => [tTier]);
 
         final notifier = container.read(
           userSubscriptionsControllerProvider.notifier,
@@ -116,12 +116,12 @@ void main() {
       'USR-SUB-03: assignTier(userId, tierId) calls repo.assignUserTier then load()',
       () async {
         when(
-          () => mockRepo.assignUserTier('u1', 't1'),
+          () => mockRepo.assignUserTier('u1', 't1', cancelToken: any(named: 'cancelToken')),
         ).thenAnswer((_) async {});
         when(
-          () => mockRepo.fetchUserSubscriptions(page: 1, pageSize: 20),
+          () => mockRepo.fetchUserSubscriptions(page: 1, pageSize: 20, cancelToken: any(named: 'cancelToken')),
         ).thenAnswer((_) async => tPage);
-        when(() => mockRepo.fetchTiers()).thenAnswer((_) async => [tTier]);
+        when(() => mockRepo.fetchTiers(cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => [tTier]);
 
         final notifier = container.read(
           userSubscriptionsControllerProvider.notifier,
@@ -137,12 +137,12 @@ void main() {
       'USR-SUB-04: bulkAssign clears selectedUserIds after success',
       () async {
         when(
-          () => mockRepo.bulkAssignTier(['u1', 'u2'], 't1'),
+          () => mockRepo.bulkAssignTier(['u1', 'u2'], 't1', cancelToken: any(named: 'cancelToken')),
         ).thenAnswer((_) async {});
         when(
-          () => mockRepo.fetchUserSubscriptions(page: 1, pageSize: 20),
+          () => mockRepo.fetchUserSubscriptions(page: 1, pageSize: 20, cancelToken: any(named: 'cancelToken')),
         ).thenAnswer((_) async => tPage);
-        when(() => mockRepo.fetchTiers()).thenAnswer((_) async => [tTier]);
+        when(() => mockRepo.fetchTiers(cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => [tTier]);
 
         final notifier = container.read(
           userSubscriptionsControllerProvider.notifier,

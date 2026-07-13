@@ -91,7 +91,7 @@ void main() {
         () => tokenStore.readToken(),
       ).thenAnswer((_) async => 'Bearer stale');
       when(
-        () => repository.currentUser(),
+        () => repository.currentUser(cancelToken: any(named: 'cancelToken')),
       ).thenThrow(const SessionExpiredException(message: 'expired'));
       when(() => tokenStore.clearToken()).thenAnswer((_) async {});
 
@@ -110,8 +110,7 @@ void main() {
         () => repository.login(
           email: any(named: 'email'),
           password: any(named: 'password'),
-          stayLoggedIn: any(named: 'stayLoggedIn'),
-        ),
+          stayLoggedIn: any(named: 'stayLoggedIn'), cancelToken: any(named: 'cancelToken')),
       ).thenAnswer(
         (_) async => TokenResponse(
           token: 'Bearer final',
@@ -142,8 +141,7 @@ void main() {
         () => repository.login(
           email: any(named: 'email'),
           password: any(named: 'password'),
-          stayLoggedIn: any(named: 'stayLoggedIn'),
-        ),
+          stayLoggedIn: any(named: 'stayLoggedIn'), cancelToken: any(named: 'cancelToken')),
       ).thenAnswer(
         (_) async => TokenResponse(
           token: 'Bearer final',
@@ -176,8 +174,7 @@ void main() {
         () => repository.login(
           email: any(named: 'email'),
           password: any(named: 'password'),
-          stayLoggedIn: any(named: 'stayLoggedIn'),
-        ),
+          stayLoggedIn: any(named: 'stayLoggedIn'), cancelToken: any(named: 'cancelToken')),
       ).thenAnswer(
         (_) async => TokenResponse(
           token: 'Bearer pending',
@@ -205,8 +202,7 @@ void main() {
         () => repository.login(
           email: any(named: 'email'),
           password: any(named: 'password'),
-          stayLoggedIn: any(named: 'stayLoggedIn'),
-        ),
+          stayLoggedIn: any(named: 'stayLoggedIn'), cancelToken: any(named: 'cancelToken')),
       ).thenAnswer(
         (_) async => TokenResponse(
           token: 'Bearer pending',
@@ -218,8 +214,7 @@ void main() {
         () => repository.verifyTwoFactor(
           pendingToken: 'Bearer pending',
           method: 'totp',
-          code: '123456',
-        ),
+          code: '123456', cancelToken: any(named: 'cancelToken')),
       ).thenAnswer(
         (_) async => TokenResponse(
           token: 'Bearer verified',

@@ -57,7 +57,7 @@ void main() {
     test('2. load() transitions initial→loading→loaded, sets entries and totalCount', () async {
       final entries = [_makeEntry('e1'), _makeEntry('e2')];
       when(
-        () => repository.fetchActivity('item-1', page: 1, pageSize: 25, eventType: null),
+        () => repository.fetchActivity('item-1', page: 1, pageSize: 25, eventType: null, cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) async => _makePage(total: 50, items: entries));
 
       final controller = makeController();
@@ -71,7 +71,7 @@ void main() {
 
     test('3. load() transitions to failure on repository exception', () async {
       when(
-        () => repository.fetchActivity('item-1', page: 1, pageSize: 25, eventType: null),
+        () => repository.fetchActivity('item-1', page: 1, pageSize: 25, eventType: null, cancelToken: any(named: 'cancelToken')),
       ).thenThrow(Exception('network error'));
 
       final controller = makeController();
@@ -85,7 +85,7 @@ void main() {
       // First load some data
       final initial = [_makeEntry('e1'), _makeEntry('e2')];
       when(
-        () => repository.fetchActivity('item-1', page: 1, pageSize: 25, eventType: null),
+        () => repository.fetchActivity('item-1', page: 1, pageSize: 25, eventType: null, cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) async => _makePage(total: 50, items: initial));
       final controller = makeController();
       await controller.load();
@@ -93,7 +93,7 @@ void main() {
       // Now set filter
       final moveEntries = [_makeEntry('m1')];
       when(
-        () => repository.fetchActivity('item-1', page: 1, pageSize: 25, eventType: 'EventTypeMove'),
+        () => repository.fetchActivity('item-1', page: 1, pageSize: 25, eventType: 'EventTypeMove', cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) async => _makePage(total: 10, items: moveEntries));
 
       await controller.setFilter('EventTypeMove');
@@ -107,14 +107,14 @@ void main() {
     test('5. setFilter(null) after prior filter: entries replaced (not appended), currentPage=1', () async {
       final moveEntries = [_makeEntry('m1')];
       when(
-        () => repository.fetchActivity('item-1', page: 1, pageSize: 25, eventType: 'EventTypeMove'),
+        () => repository.fetchActivity('item-1', page: 1, pageSize: 25, eventType: 'EventTypeMove', cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) async => _makePage(total: 5, items: moveEntries));
       final controller = makeController();
       await controller.setFilter('EventTypeMove');
 
       final allEntries = [_makeEntry('e1'), _makeEntry('e2'), _makeEntry('e3')];
       when(
-        () => repository.fetchActivity('item-1', page: 1, pageSize: 25, eventType: null),
+        () => repository.fetchActivity('item-1', page: 1, pageSize: 25, eventType: null, cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) async => _makePage(total: 30, items: allEntries));
 
       await controller.setFilter(null);
@@ -129,7 +129,7 @@ void main() {
     test('6. loadMore() when hasMore: appends items to entries, increments currentPage', () async {
       final page1Items = [_makeEntry('e1'), _makeEntry('e2')];
       when(
-        () => repository.fetchActivity('item-1', page: 1, pageSize: 25, eventType: null),
+        () => repository.fetchActivity('item-1', page: 1, pageSize: 25, eventType: null, cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) async => _makePage(total: 50, items: page1Items));
       final controller = makeController();
       await controller.load();
@@ -138,7 +138,7 @@ void main() {
 
       final page2Items = [_makeEntry('e3'), _makeEntry('e4')];
       when(
-        () => repository.fetchActivity('item-1', page: 2, pageSize: 25, eventType: null),
+        () => repository.fetchActivity('item-1', page: 2, pageSize: 25, eventType: null, cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) async => _makePage(page: 2, total: 50, items: page2Items));
 
       await controller.loadMore();
@@ -152,7 +152,7 @@ void main() {
     test('7. loadMore() when hasMore=false (entries.length == totalCount): no API call', () async {
       final items = [_makeEntry('e1'), _makeEntry('e2')];
       when(
-        () => repository.fetchActivity('item-1', page: 1, pageSize: 25, eventType: null),
+        () => repository.fetchActivity('item-1', page: 1, pageSize: 25, eventType: null, cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) async => _makePage(total: 2, items: items));
       final controller = makeController();
       await controller.load();
@@ -169,7 +169,7 @@ void main() {
     test('8. loadMore() when isLoadingMore=true: no second API call (guard)', () async {
       final page1Items = [_makeEntry('e1')];
       when(
-        () => repository.fetchActivity('item-1', page: 1, pageSize: 25, eventType: null),
+        () => repository.fetchActivity('item-1', page: 1, pageSize: 25, eventType: null, cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) async => _makePage(total: 50, items: page1Items));
       final controller = makeController();
       await controller.load();
@@ -177,7 +177,7 @@ void main() {
       // Manually set isLoadingMore to simulate concurrent call
       // Call loadMore twice concurrently — the second should be a no-op
       when(
-        () => repository.fetchActivity('item-1', page: 2, pageSize: 25, eventType: null),
+        () => repository.fetchActivity('item-1', page: 2, pageSize: 25, eventType: null, cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) async {
         // Simulate some delay
         await Future<void>.delayed(const Duration(milliseconds: 10));
@@ -197,14 +197,14 @@ void main() {
     test('9. After setFilter then loadMore: loadMore uses the new filter (not old)', () async {
       final moveEntries = [_makeEntry('m1')];
       when(
-        () => repository.fetchActivity('item-1', page: 1, pageSize: 25, eventType: 'EventTypeMove'),
+        () => repository.fetchActivity('item-1', page: 1, pageSize: 25, eventType: 'EventTypeMove', cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) async => _makePage(total: 50, items: moveEntries));
       final controller = makeController();
       await controller.setFilter('EventTypeMove');
 
       final page2MoveEntries = [_makeEntry('m2')];
       when(
-        () => repository.fetchActivity('item-1', page: 2, pageSize: 25, eventType: 'EventTypeMove'),
+        () => repository.fetchActivity('item-1', page: 2, pageSize: 25, eventType: 'EventTypeMove', cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) async => _makePage(page: 2, total: 50, items: page2MoveEntries));
 
       await controller.loadMore();

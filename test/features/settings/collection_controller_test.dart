@@ -61,8 +61,7 @@ void main() {
         () => mockRepo.updateGroup(
           name: any(named: 'name'),
           currency: any(named: 'currency'),
-          warrantyAlertDays: any(named: 'warrantyAlertDays'),
-        ),
+          warrantyAlertDays: any(named: 'warrantyAlertDays'), cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) async {});
 
       final notifier = container.read(collectionControllerProvider.notifier);
@@ -77,8 +76,7 @@ void main() {
         () => mockRepo.updateGroup(
           name: any(named: 'name'),
           currency: any(named: 'currency'),
-          warrantyAlertDays: any(named: 'warrantyAlertDays'),
-        ),
+          warrantyAlertDays: any(named: 'warrantyAlertDays'), cancelToken: any(named: 'cancelToken')),
       ).called(1);
       expect(container.read(collectionControllerProvider).sectionError, isNull);
     });
