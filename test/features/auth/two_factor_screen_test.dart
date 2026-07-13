@@ -1,37 +1,66 @@
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:hoomi_app/core/api/auth_token_store.dart';
 import 'package:hoomi_app/features/auth/auth_controller.dart';
-import 'package:hoomi_app/features/auth/data/auth_repository.dart';
 import 'package:hoomi_app/features/auth/ui/two_factor_screen.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
-class _MemoryStorage {
-  String? token;
-  Future<String?> read({required String key}) async => token;
-  Future<void> write({required String key, required String value}) async {
-    token = value;
-  }
-
-  Future<void> delete({required String key}) async {
-    token = null;
-  }
-}
-
 class _FakeTokenStore extends AuthTokenStore {
-  _FakeTokenStore() : super(_MemoryStorage());
+  _FakeTokenStore() : super(_InMemorySecureStorage());
 }
 
-class _FakeRepository extends AuthRepository {
-  _FakeRepository() : super(Dio());
+class _InMemorySecureStorage extends FlutterSecureStorage {
+  final Map<String, String> _store = {};
+
+  @override
+  Future<String?> read({
+    required String key,
+    AppleOptions? iOptions,
+    AndroidOptions? aOptions,
+    LinuxOptions? lOptions,
+    WebOptions? webOptions,
+    AppleOptions? mOptions,
+    WindowsOptions? wOptions,
+  }) async =>
+      _store[key];
+
+  @override
+  Future<void> write({
+    required String key,
+    required String? value,
+    AppleOptions? iOptions,
+    AndroidOptions? aOptions,
+    LinuxOptions? lOptions,
+    WebOptions? webOptions,
+    AppleOptions? mOptions,
+    WindowsOptions? wOptions,
+  }) async {
+    if (value == null) {
+      _store.remove(key);
+    } else {
+      _store[key] = value;
+    }
+  }
+
+  @override
+  Future<void> delete({
+    required String key,
+    AppleOptions? iOptions,
+    AndroidOptions? aOptions,
+    LinuxOptions? lOptions,
+    WebOptions? webOptions,
+    AppleOptions? mOptions,
+    WindowsOptions? wOptions,
+  }) async {
+    _store.remove(key);
+  }
 }
 
 class _TwoFactorController extends AuthController {
   _TwoFactorController({
     required super.read,
-    required super.repository,
     required super.tokenStore,
   }) {
     state = const AuthState(
@@ -85,7 +114,6 @@ void main() {
     addTearDown(container.dispose);
     final controller = _TwoFactorController(
       read: container.read,
-      repository: _FakeRepository(),
       tokenStore: _FakeTokenStore(),
     );
 
@@ -112,7 +140,6 @@ void main() {
     addTearDown(container.dispose);
     final controller = _TwoFactorController(
       read: container.read,
-      repository: _FakeRepository(),
       tokenStore: _FakeTokenStore(),
     );
 
@@ -143,7 +170,6 @@ void main() {
     addTearDown(container.dispose);
     final controller = _TwoFactorController(
       read: container.read,
-      repository: _FakeRepository(),
       tokenStore: _FakeTokenStore(),
     )..shouldFail = true;
 

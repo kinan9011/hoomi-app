@@ -20,7 +20,6 @@ class _StubAuthController extends AuthController {
     required super.read,
     required AuthState initialState,
   }) : super(
-         repository: _MockAuthRepository(),
          tokenStore: _MockAuthTokenStore(),
        ) {
     state = initialState;

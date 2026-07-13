@@ -2,12 +2,12 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/api/auth_token_store.dart';
 import 'package:hoomi_app/core/routing/app_router.dart';
 import 'package:hoomi_app/features/auth/auth_controller.dart';
-import 'package:hoomi_app/features/auth/data/auth_repository.dart';
 import 'package:hoomi_app/features/auth/models/auth_models.dart';
 import 'package:hoomi_app/features/dashboard/data/dashboard_controller.dart';
 import 'package:hoomi_app/features/dashboard/data/dashboard_repository.dart';
@@ -16,25 +16,55 @@ import 'package:hoomi_app/features/dashboard/ui/dashboard_screen.dart';
 import 'package:hoomi_app/features/dashboard/ui/widgets/stat_card.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
-class _MemoryStorage {
-  String? token;
-
-  Future<String?> read({required String key}) async => token;
-  Future<void> write({required String key, required String value}) async {
-    token = value;
-  }
-
-  Future<void> delete({required String key}) async {
-    token = null;
-  }
-}
-
 class _FakeTokenStore extends AuthTokenStore {
-  _FakeTokenStore() : super(_MemoryStorage());
+  _FakeTokenStore() : super(_InMemorySecureStorage());
 }
 
-class _FakeAuthRepository extends AuthRepository {
-  _FakeAuthRepository() : super(Dio());
+class _InMemorySecureStorage extends FlutterSecureStorage {
+  final Map<String, String> _store = {};
+
+  @override
+  Future<String?> read({
+    required String key,
+    AppleOptions? iOptions,
+    AndroidOptions? aOptions,
+    LinuxOptions? lOptions,
+    WebOptions? webOptions,
+    AppleOptions? mOptions,
+    WindowsOptions? wOptions,
+  }) async =>
+      _store[key];
+
+  @override
+  Future<void> write({
+    required String key,
+    required String? value,
+    AppleOptions? iOptions,
+    AndroidOptions? aOptions,
+    LinuxOptions? lOptions,
+    WebOptions? webOptions,
+    AppleOptions? mOptions,
+    WindowsOptions? wOptions,
+  }) async {
+    if (value == null) {
+      _store.remove(key);
+    } else {
+      _store[key] = value;
+    }
+  }
+
+  @override
+  Future<void> delete({
+    required String key,
+    AppleOptions? iOptions,
+    AndroidOptions? aOptions,
+    LinuxOptions? lOptions,
+    WebOptions? webOptions,
+    AppleOptions? mOptions,
+    WindowsOptions? wOptions,
+  }) async {
+    _store.remove(key);
+  }
 }
 
 class _FakeDashboardRepository extends DashboardRepository {
@@ -44,13 +74,11 @@ class _FakeDashboardRepository extends DashboardRepository {
 class _ScreenAuthController extends AuthController {
   _ScreenAuthController({
     required super.read,
-    required super.repository,
     required super.tokenStore,
     required AuthState initialState,
   }) {
     state = initialState;
   }
-
   @override
   Future<void> checkSession() async {}
 }
@@ -150,7 +178,6 @@ void main() {
 
     final authController = _ScreenAuthController(
       read: container.read,
-      repository: _FakeAuthRepository(),
       tokenStore: _FakeTokenStore(),
       initialState: const AuthState(
         status: AuthStatus.authenticated,
@@ -321,7 +348,6 @@ void main() {
 
     final authController = _ScreenAuthController(
       read: container.read,
-      repository: _FakeAuthRepository(),
       tokenStore: _FakeTokenStore(),
       initialState: const AuthState(
         status: AuthStatus.authenticated,

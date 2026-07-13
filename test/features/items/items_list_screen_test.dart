@@ -149,7 +149,7 @@ void main() {
         isLoadingMore: false,
         selectedItemIds: const <String>{},
         bulkEditStatus: BulkEditStatus.idle,
-        viewMode: ItemsViewMode.list,),
+        viewMode: ItemsViewMode.grid,),
     );
 
     expect(find.text('Inventory'), findsOneWidget);
@@ -172,7 +172,7 @@ void main() {
         isLoadingMore: false,
         selectedItemIds: const <String>{},
         bulkEditStatus: BulkEditStatus.idle,
-        viewMode: ItemsViewMode.list,),
+        viewMode: ItemsViewMode.grid,),
     );
 
     expect(find.text('No matching inventory items'), findsOneWidget);
@@ -193,7 +193,7 @@ void main() {
         appendError: Exception('offline'),
         selectedItemIds: const <String>{},
         bulkEditStatus: BulkEditStatus.idle,
-        viewMode: ItemsViewMode.list,),
+        viewMode: ItemsViewMode.grid,),
     );
 
     expect(find.text('Workshop Lamp'), findsOneWidget);
@@ -218,7 +218,7 @@ void main() {
         isLoadingMore: false,
         selectedItemIds: const {'item-1'},
         bulkEditStatus: BulkEditStatus.idle,
-        viewMode: ItemsViewMode.list,),
+        viewMode: ItemsViewMode.grid,),
     );
 
     expect(find.byType(BulkSelectionBar), findsOneWidget);
@@ -238,7 +238,7 @@ void main() {
         isLoadingMore: false,
         selectedItemIds: const <String>{},
         bulkEditStatus: BulkEditStatus.idle,
-        viewMode: ItemsViewMode.list,),
+        viewMode: ItemsViewMode.grid,),
     );
 
     expect(find.text('Workshop Lamp'), findsOneWidget);
@@ -262,7 +262,7 @@ void main() {
         isLoadingMore: false,
         selectedItemIds: const <String>{},
         bulkEditStatus: BulkEditStatus.idle,
-        viewMode: ItemsViewMode.list,),
+        viewMode: ItemsViewMode.grid,),
     );
     final taxonomyController = _ScreenTaxonomyController(
       initialState: const TaxonomyState(
@@ -329,7 +329,7 @@ void main() {
         isLoadingMore: false,
         selectedItemIds: const <String>{},
         bulkEditStatus: BulkEditStatus.idle,
-        viewMode: ItemsViewMode.list,),
+        viewMode: ItemsViewMode.grid,),
       taxonomyState: TaxonomyState(
         locationTree: const [
           LocationTreeNode(

@@ -113,7 +113,7 @@ void main() {
     });
   });
 
-  group('wsEventListenerProvider', () {
+  group('wsEventStreamProvider', () {
     late StreamController<WsEvent> eventController;
     late _MockWebSocketService mockService;
     late _StubNotificationsController stubNotifications;
@@ -172,7 +172,7 @@ void main() {
     });
 
     test('WS-03a: item created event dispatches without error', () async {
-      container.listen(wsEventListenerProvider, (_, __) {});
+      container.listen(wsEventStreamProvider, (_, __) {});
       container.listen(wsEventStreamProvider, (_, __) {});
 
       eventController.add(const WsEvent.itemCreated(itemId: 'item-1'));
@@ -182,7 +182,7 @@ void main() {
     });
 
     test('WS-03a: item updated event dispatches without error', () async {
-      container.listen(wsEventListenerProvider, (_, __) {});
+      container.listen(wsEventStreamProvider, (_, __) {});
       container.listen(wsEventStreamProvider, (_, __) {});
 
       eventController.add(const WsEvent.itemUpdated(itemId: 'item-2'));
@@ -192,7 +192,7 @@ void main() {
     });
 
     test('WS-03a: item deleted event dispatches without error', () async {
-      container.listen(wsEventListenerProvider, (_, __) {});
+      container.listen(wsEventStreamProvider, (_, __) {});
       container.listen(wsEventStreamProvider, (_, __) {});
 
       eventController.add(const WsEvent.itemDeleted(itemId: 'item-3'));
@@ -202,7 +202,7 @@ void main() {
     });
 
     test('WS-03b: location mutated event dispatches without error', () async {
-      container.listen(wsEventListenerProvider, (_, __) {});
+      container.listen(wsEventStreamProvider, (_, __) {});
       container.listen(wsEventStreamProvider, (_, __) {});
 
       eventController.add(const WsEvent.locationMutated());
@@ -212,7 +212,7 @@ void main() {
     });
 
     test('WS-03b: tag mutated event dispatches without error', () async {
-      container.listen(wsEventListenerProvider, (_, __) {});
+      container.listen(wsEventStreamProvider, (_, __) {});
       container.listen(wsEventStreamProvider, (_, __) {});
 
       eventController.add(const WsEvent.tagMutated());
@@ -224,7 +224,7 @@ void main() {
     test(
       'WS-03c: maintenance mutated event dispatches without error',
       () async {
-        container.listen(wsEventListenerProvider, (_, __) {});
+        container.listen(wsEventStreamProvider, (_, __) {});
         container.listen(wsEventStreamProvider, (_, __) {});
 
         eventController.add(const WsEvent.maintenanceMutated());
@@ -237,7 +237,7 @@ void main() {
     test(
       'WS-03c: notification received event calls fetchUnreadCount',
       () async {
-        container.listen(wsEventListenerProvider, (_, __) {});
+        container.listen(wsEventStreamProvider, (_, __) {});
         container.listen(wsEventStreamProvider, (_, __) {});
 
         eventController.add(const WsEvent.notificationReceived());
@@ -248,11 +248,11 @@ void main() {
     );
 
     test('WS-03d: listener provider can be read without error', () {
-      container.read(wsEventListenerProvider);
+      container.read(wsEventStreamProvider);
     });
 
     test('handles multiple events sequentially', () async {
-      container.listen(wsEventListenerProvider, (_, __) {});
+      container.listen(wsEventStreamProvider, (_, __) {});
       container.listen(wsEventStreamProvider, (_, __) {});
 
       eventController

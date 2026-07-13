@@ -36,7 +36,7 @@ void main() {
 
         final result = await repository.fetchLandingPage();
         expect(result, isA<LandingPageContent>());
-        expect(result.content, isNotNull);
+        expect(result.customHtml, isNotNull);
       },
     );
 

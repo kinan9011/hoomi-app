@@ -41,7 +41,7 @@ void main() {
         when(
           () => mockRepo.fetchLandingPage(),
         ).thenAnswer(
-          (_) async => const LandingPageContent(content: '<html></html>'),
+          (_) async => const LandingPageContent(customHtml: '<html></html>'),
         );
 
         final container = ProviderContainer(

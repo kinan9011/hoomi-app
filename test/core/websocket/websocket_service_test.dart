@@ -41,34 +41,34 @@ void main() {
 
   group('Exponential backoff calculation', () {
     test('attempt 0 yields 1 second', () {
-      final delay = min(pow(2, 0).toInt(), environment['WS_MAX_BACKOFF_SECONDS'] as int);
+      final delay = min(pow(2, 0).toInt(), Env.wsMaxBackoffSeconds);
       expect(delay, 1);
     });
 
     test('attempt 1 yields 2 seconds', () {
-      final delay = min(pow(2, 1).toInt(), environment['WS_MAX_BACKOFF_SECONDS'] as int);
+      final delay = min(pow(2, 1).toInt(), Env.wsMaxBackoffSeconds);
       expect(delay, 2);
     });
 
     test('attempt 2 yields 4 seconds', () {
-      final delay = min(pow(2, 2).toInt(), environment['WS_MAX_BACKOFF_SECONDS'] as int);
+      final delay = min(pow(2, 2).toInt(), Env.wsMaxBackoffSeconds);
       expect(delay, 4);
     });
 
     test('attempt 3 yields 8 seconds', () {
-      final delay = min(pow(2, 3).toInt(), environment['WS_MAX_BACKOFF_SECONDS'] as int);
+      final delay = min(pow(2, 3).toInt(), Env.wsMaxBackoffSeconds);
       expect(delay, 8);
     });
 
     test('attempt 5 yields 30 seconds (capped)', () {
       // 2^5 = 32, but max is 30
-      final delay = min(pow(2, 5).toInt(), environment['WS_MAX_BACKOFF_SECONDS'] as int);
+      final delay = min(pow(2, 5).toInt(), Env.wsMaxBackoffSeconds);
       expect(delay, 30);
     });
 
     test('attempt 10 yields 30 seconds (capped)', () {
       // 2^10 = 1024, capped at 30
-      final delay = min(pow(2, 10).toInt(), environment['WS_MAX_BACKOFF_SECONDS'] as int);
+      final delay = min(pow(2, 10).toInt(), Env.wsMaxBackoffSeconds);
       expect(delay, 30);
     });
   });

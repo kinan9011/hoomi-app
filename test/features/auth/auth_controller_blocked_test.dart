@@ -56,7 +56,6 @@ void main() {
   AuthController createController() {
     return AuthController(
       read: container.read,
-      repository: repository,
       tokenStore: tokenStore,
     );
   }

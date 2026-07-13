@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:hoomi_app/core/api/auth_token_store.dart';
 import 'package:hoomi_app/core/api/server_config_provider.dart';
 import 'package:hoomi_app/core/api/server_url.dart';
@@ -16,13 +17,12 @@ class _FakeAuthRepository extends AuthRepository {
   final bool _connected;
 
   @override
-  Future<bool> checkServerStatus() async => _connected;
+  Future<bool> checkServerStatus({CancelToken? cancelToken}) async => _connected;
 }
 
 class _TestAuthController extends AuthController {
   _TestAuthController({
     required super.read,
-    required super.repository,
     required super.tokenStore,
   });
 
@@ -40,27 +40,60 @@ class _TestAuthController extends AuthController {
     );
   }
 }
-
 class _FakeTokenStore extends AuthTokenStore {
-  _FakeTokenStore() : super(_MemoryStorage());
+  _FakeTokenStore() : super(_InMemorySecureStorage());
 }
 
-class _MemoryStorage {
-  String? token;
+class _InMemorySecureStorage extends FlutterSecureStorage {
+  final Map<String, String> _store = {};
 
-  Future<String?> read({required String key}) async => token;
-  Future<void> write({required String key, required String value}) async {
-    token = value;
+  @override
+  Future<String?> read({
+    required String key,
+    AppleOptions? iOptions,
+    AndroidOptions? aOptions,
+    LinuxOptions? lOptions,
+    WebOptions? webOptions,
+    AppleOptions? mOptions,
+    WindowsOptions? wOptions,
+  }) async =>
+      _store[key];
+
+  @override
+  Future<void> write({
+    required String key,
+    required String? value,
+    AppleOptions? iOptions,
+    AndroidOptions? aOptions,
+    LinuxOptions? lOptions,
+    WebOptions? webOptions,
+    AppleOptions? mOptions,
+    WindowsOptions? wOptions,
+  }) async {
+    if (value == null) {
+      _store.remove(key);
+    } else {
+      _store[key] = value;
+    }
   }
 
-  Future<void> delete({required String key}) async {
-    token = null;
+  @override
+  Future<void> delete({
+    required String key,
+    AppleOptions? iOptions,
+    AndroidOptions? aOptions,
+    LinuxOptions? lOptions,
+    WebOptions? webOptions,
+    AppleOptions? mOptions,
+    WindowsOptions? wOptions,
+  }) async {
+    _store.remove(key);
   }
 }
 
 class _TestServerConfigController extends ServerConfigController {
   _TestServerConfigController(String url)
-    : super(_FakeServerPreferencesStore()) {
+    : super(_FakeServerPreferencesStore(), null) {
     state = AsyncData(
       ServerConfigState(
         currentBaseUrl: url,
@@ -124,7 +157,6 @@ void main() {
     addTearDown(container.dispose);
     final controller = _TestAuthController(
       read: container.read,
-      repository: _FakeAuthRepository(true),
       tokenStore: _FakeTokenStore(),
     );
 
@@ -151,7 +183,6 @@ void main() {
     addTearDown(container.dispose);
     final controller = _TestAuthController(
       read: container.read,
-      repository: _FakeAuthRepository(true),
       tokenStore: _FakeTokenStore(),
     );
 
@@ -186,7 +217,6 @@ void main() {
     addTearDown(container.dispose);
     final controller = _TestAuthController(
       read: container.read,
-      repository: _FakeAuthRepository(true),
       tokenStore: _FakeTokenStore(),
     );
 
@@ -217,7 +247,6 @@ void main() {
     addTearDown(container.dispose);
     final controller = _TestAuthController(
       read: container.read,
-      repository: _FakeAuthRepository(true),
       tokenStore: _FakeTokenStore(),
     );
 
@@ -255,7 +284,6 @@ void main() {
     addTearDown(container.dispose);
     final controller = _TestAuthController(
       read: container.read,
-      repository: _FakeAuthRepository(true),
       tokenStore: _FakeTokenStore(),
     );
 
@@ -287,7 +315,6 @@ void main() {
     addTearDown(container.dispose);
     final controller = _TestAuthController(
       read: container.read,
-      repository: _FakeAuthRepository(true),
       tokenStore: _FakeTokenStore(),
     );
 

@@ -108,7 +108,7 @@ class _FakeServerPreferencesStore implements ServerPreferencesStore {
 
 class _TestServerConfigController extends ServerConfigController {
   _TestServerConfigController(String url)
-    : super(_FakeServerPreferencesStore()) {
+    : super(_FakeServerPreferencesStore(), null) {
     state = AsyncData(
       ServerConfigState(
         currentBaseUrl: url,

@@ -16,8 +16,8 @@ void main() {
   final tCollection = AdminCollection(
     id: 'c1',
     name: 'My Home',
-    ownerEmail: 'a@test.com',
-    itemCount: 42,
+    owners: ['a@test.com'],
+    memberCount: 42,
     createdAt: DateTime(2026, 1, 1),
   );
 

@@ -303,51 +303,6 @@ void main() {
   });
 
   test(
-    'TREE-03: showItems defaults to true and toggle persists to SharedPreferences',
-    () async {
-      when(
-        () => locationsRepository.fetchLocationTree(
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenAnswer((_) async => locationTree);
-      when(
-        () => tagsRepository.fetchTags(cancelToken: any(named: 'cancelToken')),
-      ).thenAnswer((_) async => tags);
-
-      expect(controller.state.showItems, isTrue);
-
-      await controller.toggleShowItems();
-
-      expect(controller.state.showItems, isFalse);
-      // Verify the value was persisted in SharedPreferencesAsync backend
-      final asyncPrefs = SharedPreferencesAsync();
-      expect(await asyncPrefs.getBool('locations_show_items'), isFalse);
-    },
-  );
-
-  test(
-    'TREE-04: toggleShowItems triggers fetchLocationTree with withItems param',
-    () async {
-      when(
-        () => locationsRepository.fetchLocationTree(
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenAnswer((_) async => locationTree);
-      when(
-        () => tagsRepository.fetchTags(cancelToken: any(named: 'cancelToken')),
-      ).thenAnswer((_) async => tags);
-
-      await controller.toggleShowItems();
-
-      verify(
-        () => locationsRepository.fetchLocationTree(
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).called(1);
-    },
-  );
-
-  test(
     'mutation failure preserves loaded data and exposes mutationError',
     () async {
       when(

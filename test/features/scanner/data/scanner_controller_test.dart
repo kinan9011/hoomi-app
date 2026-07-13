@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/features/items/data/items_repository.dart';
 import 'package:hoomi_app/features/items/models/item_models.dart';
@@ -17,7 +18,7 @@ void main() {
 
   setUp(() {
     repository = _MockItemsRepository();
-    controller = ScannerController(repository);
+    controller = ScannerController(repository, CancelToken());
   });
 
   test('returns hoomi match when item URI resolves directly', () async {
