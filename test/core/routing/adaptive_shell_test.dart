@@ -323,22 +323,25 @@ void main() {
     expect(find.text('Scan'), findsOneWidget);
   });
 
-  testWidgets('compact /items hides shell AppBar but keeps bottom bar', (
+  testWidgets('compact /items shows drawer button + keeps bottom bar', (
     tester,
   ) async {
     await pumpShellApp(tester, width: 390, initialLocation: Routes.items_);
 
-    expect(find.byTooltip('Open Module Drawer'), findsNothing);
+    // Phase 140 fix: /items has fullscreen:true, showDrawer:true — drawer
+    // button must render so the screen's own AppBar can call openDrawer().
+    expect(find.byTooltip('Open Module Drawer'), findsOneWidget);
     expect(find.text('Scan'), findsOneWidget);
     expect(find.text('Inventory'), findsOneWidget);
   });
 
-  testWidgets('compact /settings hides shell AppBar and bottom bar', (
+  testWidgets('compact /settings shows drawer button (no bottom bar)', (
     tester,
   ) async {
     await pumpShellApp(tester, width: 390, initialLocation: Routes.settings_);
 
-    expect(find.byTooltip('Open Module Drawer'), findsNothing);
+    // Phase 140 fix: /settings has fullscreen:true, showDrawer:true.
+    expect(find.byTooltip('Open Module Drawer'), findsOneWidget);
     expect(find.text('Scan'), findsNothing);
   });
 
@@ -397,7 +400,8 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 16));
 
-    expect(find.byTooltip('Open Module Drawer'), findsNothing);
+    // Phase 140 fix: /locations has fullscreen:true, showDrawer:true.
+    expect(find.byTooltip('Open Module Drawer'), findsOneWidget);
     expect(find.text('Scan'), findsOneWidget);
   });
 }
