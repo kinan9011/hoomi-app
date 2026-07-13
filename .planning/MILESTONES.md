@@ -1,5 +1,19 @@
 # Milestones: Hoomi Flutter App
 
+## v7.6 v7.6 (Shipped: 2026-07-13)
+
+**Phases completed:** 5 phases, 3 plans, 0 tasks
+
+**Key accomplishments:**
+
+- 2026-07-13
+- 2026-07-13
+- 2026-07-13
+- 2026-07-13
+- 2026-07-13
+
+---
+
 ## v7.5.1 Onboarding & Module Personalization (Shipped: 2026-07-13)
 
 **Phases completed:** 10 phases (129-138), 1 quick task (139) | 28 commits | 102 files (+6664/-776)

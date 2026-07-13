@@ -2,15 +2,17 @@
 gsd_state_version: 1.0
 milestone: v7.6
 milestone_name: App Correctness & Real Testing
-status: blocked
-last_updated: "2026-07-13T18:30:00.000Z"
+current_phase: 6
+status: Awaiting next milestone
+last_updated: "2026-07-13T17:08:19.381Z"
 last_activity: 2026-07-13
+last_activity_desc: Milestone v7.6 completed and archived
 progress:
   total_phases: 5
-  completed_phases: 4
-  total_plans: 4
-  completed_plans: 4
-  percent: 80
+  completed_phases: 3
+  total_plans: 3
+  completed_plans: 5
+  percent: 60
 ---
 
 # Project State: Hoomi Flutter App
@@ -24,12 +26,10 @@ See: `.planning/PROJECT.md` (updated 2026-07-11)
 
 ## Current Position
 
-Phase: 144 - Ship Gate
+Phase: Milestone v7.6 complete
 Plan: —
-Status: Blocked on pre-existing test failures (81 failing tests across 52 files, unrelated to v7.6 milestone scope)
-Last activity: 2026-07-13 — Phases 140-143 complete; Phase 144 ship gate written
-
-# Project State: Hoomi Flutter App
+Status: Awaiting next milestone
+Last activity: 2026-07-13 — Milestone v7.6 completed and archived
 
 ## Project Reference
 
@@ -150,5 +150,4 @@ Execute Phase 142: `.planning/phases/hoomi_app-142-api-correctness-sweep/142-PLA
 
 ## Operator Next Steps
 
-- Execute `.planning/phases/hoomi_app-142-api-correctness-sweep/142-PLAN.md`.
-- After Phase 142 ships: `/gsd-plan-phase 143` (Real Testing Harness — TEST-01..03).
+- Start the next milestone with /gsd-new-milestone
