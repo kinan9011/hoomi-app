@@ -1,42 +1,52 @@
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
-import 'package:hoomi_app/features/preferences/data/preferences_api.dart';
+import 'package:hoomi_app/features/_shared/enabled_modules_store.dart';
+import 'package:hoomi_app/features/_shared/providers.dart';
 import 'package:hoomi_app/features/preferences/data/preferences_controller.dart';
 import 'package:hoomi_app/features/preferences/data/preferences_repository.dart';
 import 'package:hoomi_app/features/preferences/models/user_preferences.dart';
 import 'package:hoomi_app/features/settings/ui/modules_screen.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-class _StubPreferencesController extends PreferencesController {
-  _StubPreferencesController(UserPreferences initial)
-    : super(PreferencesRepository(PreferencesApi(Dio()))) {
-    state = initial;
-  }
+class _MockRepository extends Mock implements PreferencesRepository {}
 
-  @override
-  Future<void> patch(UserPreferences preferences) async {
-    state = preferences;
-  }
-}
+class _FakeUserPreferences extends Fake implements UserPreferences {}
 
 void main() {
-  testWidgets('toggle updates preferences after debounce', (tester) async {
-    final controller = _StubPreferencesController(
-      const UserPreferences(
-        locale: 'en',
-        currency: 'USD',
-        enabledModules: <String>[],
-      ),
+  setUpAll(() {
+    registerFallbackValue(_FakeUserPreferences());
+  });
+
+  setUp(() {
+    SharedPreferences.setMockInitialValues(<String, Object>{});
+  });
+
+  testWidgets('toggle persists to local store, never touches server prefs',
+      (tester) async {
+    final repo = _MockRepository();
+    final container = ProviderContainer(
+      overrides: [
+        preferencesControllerProvider.overrideWith((ref) {
+          final c = PreferencesController(repo);
+          c.state = const UserPreferences(
+            locale: 'en',
+            currency: 'USD',
+            enabledModules: <String>[],
+          );
+          return c;
+        }),
+      ],
     );
+    addTearDown(container.dispose);
+    await container.read(enabledModulesControllerProvider.notifier).load();
 
     await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          preferencesControllerProvider.overrideWith((ref) => controller),
-        ],
+      UncontrolledProviderScope(
+        container: container,
         child: MaterialApp(
           theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -50,8 +60,11 @@ void main() {
     await tester.ensureVisible(expenses);
     await tester.pump();
     await tester.tap(expenses);
-    await tester.pump(const Duration(milliseconds: 401));
+    await tester.pump();
 
-    expect(controller.state.enabledModules, <String>['expenses']);
+    expect(container.read(enabledModulesProvider), contains('expenses'));
+    final persisted = await container.read(enabledModulesStoreProvider).read();
+    expect(persisted, contains('expenses'));
+    verifyNever(() => repo.patch(any()));
   });
 }

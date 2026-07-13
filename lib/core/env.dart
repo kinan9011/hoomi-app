@@ -143,6 +143,10 @@ abstract final class Env {
   static const String keyShowItems = 'locations_show_items';
   static const String keyRecentSearches = 'recent_searches';
   static const String keyOnboardingComplete = 'onboarding_complete';
+  // ponytail: enabled modules are device-local UI toggles, not server state.
+  // Persisted here so onboarding picks and settings toggles survive app
+  // restarts without round-tripping through the backend.
+  static const String keyEnabledModules = 'enabled_modules';
 
   // ── SecureStorage keys ────────────────────────────────────────────────────
   static const String keyAuthToken = 'auth_token';

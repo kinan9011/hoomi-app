@@ -24,9 +24,9 @@ final goRouterProvider = Provider<GoRouter>((ref) {
   final refresh = _RouterRefreshNotifier();
   ref.listen<AuthState>(authControllerProvider, (_, _) => refresh.notify());
   ref.listen<OnboardingState>(firstRunProvider, (_, _) => refresh.notify());
-  // ponytail: enabledModulesProvider starts empty and fills asynchronously
-  // (preferencesControllerProvider's load() fires-and-forgets); without this
-  // listener, valid gated deep links land before prefs resolve and the
+  // ponytail: enabledModulesProvider starts with just core modules and
+  // fills asynchronously from SharedPreferences; without this listener,
+  // valid gated deep links land before the local load resolves and the
   // module guard bounces them to /dashboard.
   ref.listen<Set<String>>(enabledModulesProvider, (_, _) => refresh.notify());
   ref.onDispose(refresh.dispose);

@@ -1,34 +1,9 @@
-import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/routing/auth_redirect.dart';
+import 'package:hoomi_app/features/_shared/enabled_modules_store.dart';
 import 'package:hoomi_app/features/_shared/module_definitions.dart';
 import 'package:hoomi_app/features/_shared/providers.dart';
-import 'package:hoomi_app/features/preferences/data/preferences_controller.dart';
-import 'package:hoomi_app/features/preferences/data/preferences_repository.dart';
-import 'package:hoomi_app/features/preferences/data/preferences_api.dart';
-import 'package:hoomi_app/features/preferences/models/user_preferences.dart';
-import 'package:mocktail/mocktail.dart';
-
-class _MockDio extends Mock implements Dio {}
-
-class _NoopApi extends PreferencesApi {
-  _NoopApi() : super(_MockDio());
-}
-
-class _NoopRepo extends PreferencesRepository {
-  _NoopRepo(this._initial) : super(_NoopApi());
-  final UserPreferences _initial;
-  @override
-  Future<UserPreferences> get() async => _initial;
-}
-
-class _StubPrefsController extends PreferencesController {
-  _StubPrefsController(UserPreferences initial)
-    : super(_NoopRepo(initial)) {
-    state = initial;
-  }
-}
 
 Set<String> _resolveEnabled(Set<String> persisted) =>
     <String>{for (final m in coreModules) m.id, ...persisted};
@@ -71,13 +46,9 @@ void main() {
       () {
         final container = ProviderContainer(
           overrides: [
-            preferencesControllerProvider.overrideWith(
-              (ref) => _StubPrefsController(
-                const UserPreferences(
-                  locale: 'en',
-                  currency: 'USD',
-                  enabledModules: ['subscriptionTracker'],
-                ),
+            enabledModulesControllerProvider.overrideWith(
+              (ref) => _StubEnabledModulesController(
+                {'subscriptionTracker'},
               ),
             ),
           ],
@@ -89,4 +60,12 @@ void main() {
       },
     );
   });
+}
+
+class _StubEnabledModulesController extends EnabledModulesController {
+  _StubEnabledModulesController(Set<String> optional)
+      : super(const EnabledModulesStore()) {
+    state = <String>{for (final m in coreModules) m.id, ...optional};
+    loaded = true;
+  }
 }

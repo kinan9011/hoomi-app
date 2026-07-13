@@ -6,7 +6,6 @@ import '../../../l10n/app_localizations.dart';
 import '../../_shared/module_card.dart';
 import '../../_shared/module_definitions.dart';
 import '../../_shared/providers.dart';
-import 'modules_controller.dart';
 
 class ModulesScreen extends ConsumerWidget {
   const ModulesScreen({super.key});
@@ -55,8 +54,9 @@ class ModulesScreen extends ConsumerWidget {
                       module.isCore ||
                       enabledModules.contains(module.id),
                   locked: module.isCore,
-                  onToggle: () =>
-                      ref.read(modulesControllerProvider).toggle(module.id),
+                  onToggle: () => ref
+                      .read(enabledModulesControllerProvider.notifier)
+                      .toggle(module.id),
                 );
               },
             ),

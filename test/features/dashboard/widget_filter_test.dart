@@ -1,34 +1,17 @@
-import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/features/_shared/enabled_modules_store.dart';
 import 'package:hoomi_app/features/_shared/module_definitions.dart';
 import 'package:hoomi_app/features/_shared/providers.dart';
 import 'package:hoomi_app/features/dashboard/pantry_registry.dart';
 import 'package:hoomi_app/features/dashboard/registry.dart';
-import 'package:hoomi_app/features/preferences/data/preferences_api.dart';
-import 'package:hoomi_app/features/preferences/data/preferences_controller.dart';
-import 'package:hoomi_app/features/preferences/data/preferences_repository.dart';
-import 'package:hoomi_app/features/preferences/models/user_preferences.dart';
-import 'package:mocktail/mocktail.dart';
 
-class _MockDio extends Mock implements Dio {}
-
-class _StubApi extends PreferencesApi {
-  _StubApi() : super(_MockDio());
-}
-
-class _StubRepo extends PreferencesRepository {
-  _StubRepo(this._initial) : super(_StubApi());
-  final UserPreferences _initial;
-  @override
-  Future<UserPreferences> get() async => _initial;
-}
-
-class _StubController extends PreferencesController {
-  _StubController(UserPreferences initial)
-    : super(_StubRepo(initial)) {
-    state = initial;
+class _StubEnabledModulesController extends EnabledModulesController {
+  _StubEnabledModulesController(Set<String> optional)
+      : super(const EnabledModulesStore()) {
+    state = <String>{for (final m in coreModules) m.id, ...optional};
+    loaded = true;
   }
 }
 
@@ -85,13 +68,9 @@ void main() {
       () {
         final container = ProviderContainer(
           overrides: [
-            preferencesControllerProvider.overrideWith(
-              (ref) => _StubController(
-                const UserPreferences(
-                  locale: 'en',
-                  currency: 'USD',
-                  enabledModules: ['utilities', 'expenses'],
-                ),
+            enabledModulesControllerProvider.overrideWith(
+              (ref) => _StubEnabledModulesController(
+                {'utilities', 'expenses'},
               ),
             ),
           ],

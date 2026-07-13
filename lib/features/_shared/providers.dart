@@ -1,14 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../preferences/data/preferences_controller.dart';
-import 'module_definitions.dart';
+import 'enabled_modules_store.dart';
+
+export 'enabled_modules_store.dart' show enabledModulesControllerProvider;
 
 /// Effective set of module ids the user has enabled: every core module plus
-/// every module id the user has opted into via preferences.
-///
-/// Unknown ids from the backend are tolerated — they still count as enabled
-/// so app surfaces continue to render (defensive against stale persisted ids).
-final enabledModulesProvider = Provider<Set<String>>((ref) {
-  final saved = ref.watch(preferencesControllerProvider).enabledModules;
-  return <String>{for (final m in coreModules) m.id, ...saved};
-});
+/// every module id the user has opted into. Backed by [enabledModulesControllerProvider]
+/// (device-local SharedPreferences) — the server never owns this set.
+final enabledModulesProvider = Provider<Set<String>>(
+  (ref) => ref.watch(enabledModulesControllerProvider),
+);
