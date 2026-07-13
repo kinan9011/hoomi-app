@@ -30,6 +30,7 @@ void main() {
       canonicalFile: originalFile,
       originalBytes: original,
       heroTag: 'h',
+      wasPrimary: false,
     );
   }
 

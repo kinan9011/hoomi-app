@@ -27,8 +27,11 @@ void main() {
 
       final store = AuthTokenStore(mockStorage);
       final interceptor = AuthInterceptor(
+        dio: Dio(),
         tokenStore: store,
         readActiveToken: () async => null,
+        refreshToken: () async => null,
+        onLogout: () async {},
       );
       final handler = _RequestHandler();
       final options = RequestOptions(path: '/api/v1/users/self');

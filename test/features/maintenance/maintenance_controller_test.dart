@@ -10,6 +10,11 @@ class _MockMaintenanceRepository extends Mock
     implements MaintenanceRepository {}
 
 void main() {
+  setUpAll(() {
+    registerFallbackValue(const MaintenanceEntrySummary(id: '', itemId: '', name: ''));
+    registerFallbackValue(CancelToken());
+  });
+
   late _MockMaintenanceRepository repository;
   late CancelToken cancelToken;
   late MaintenanceController controller;
@@ -167,7 +172,7 @@ void main() {
 
   group('markComplete()', () {
     test('calls repository.markComplete with correct id then reloads', () async {
-      when(() => repository.markComplete(any()))
+      when(() => repository.markComplete(any(), name: any(named: 'name'), cancelToken: any(named: 'cancelToken')))
           .thenAnswer((_) async => entry1);
       when(
         () => repository.fetchMaintenance(
@@ -179,12 +184,12 @@ void main() {
 
       await controller.markComplete(entry1);
 
-      verify(() => repository.markComplete('maint-1')).called(1);
+      verify(() => repository.markComplete('maint-1', name: 'test-name', cancelToken: any(named: 'cancelToken'))).called(1);
       expect(controller.state.isSubmitting, false);
     });
 
     test('sets mutationError and clears isSubmitting on failure', () async {
-      when(() => repository.markComplete(any()))
+      when(() => repository.markComplete(any(), name: any(named: 'name'), cancelToken: any(named: 'cancelToken')))
           .thenThrow(Exception('mark complete failed'));
 
       await controller.markComplete(entry1);

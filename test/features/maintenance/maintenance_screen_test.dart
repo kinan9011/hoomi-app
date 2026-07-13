@@ -44,7 +44,9 @@ List<Override> _loadedOverrides({
       pageSize: any(named: 'pageSize'),
     ),
   ).thenAnswer((_) async => page);
-  when(() => repo.markComplete(any())).thenAnswer(
+  when(
+    () => repo.markComplete(any(), name: any(named: 'name'), cancelToken: any(named: 'cancelToken')),
+  ).thenAnswer(
     (_) async => const MaintenanceEntrySummary(
       id: 'maint-1',
       itemId: 'item-1',
@@ -61,6 +63,10 @@ List<Override> _loadedOverrides({
 }
 
 void main() {
+  setUpAll(() {
+    registerFallbackValue(CancelToken());
+  });
+
   // ---------------------------------------------------------------------------
   // Test 1: MaintenanceScreen renders AppBar with 'Maintenance' title
   // ---------------------------------------------------------------------------
