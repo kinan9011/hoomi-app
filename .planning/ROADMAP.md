@@ -19,7 +19,8 @@
 - [x] **v7.5 Stability & UX Audit** — Phases 121-128 (shipped 2026-07-12) — [archive](.planning/milestones/v7.5-ROADMAP.md)
 - [x] **v7.5.1 Onboarding & Module Personalization** — Phases 129-138 (shipped 2026-07-13) — [archive](.planning/milestones/v7.5.1-ROADMAP.md)
 - [x] **v7.6 App Correctness & Real Testing** — Phases 140-144 (shipped-with-known-debt 2026-07-13) — [archive](.planning/milestones/v7.6-ROADMAP.md)
-- [ ] **v7.7 Test Infrastructure Modernization** — Phases 145-148 (in progress)
+- [x] **v7.7 Test Infrastructure Modernization** — Phases 145-148 (executed 2026-07-13) — partial: 1523 tests pass (94.5%); 91 runtime failures remain (HTTP/network mocks + label drift + auth platform channel). Ship gate blocked per SC-2.
+- [ ] **v7.7.1 Test Mocks Completion** — Recommended follow-up to address 91 remaining runtime failures (~1-2 days)
 
 ## Phases
 
@@ -39,10 +40,10 @@ Full detail: `.planning/milestones/v7.6-ROADMAP.md`
 
 ### v7.7 Test Infrastructure Modernization (Phases 145-148)
 
-- [ ] **Phase 145: Controller Test Stub Migration** - Add missing required constructor parameters (cancelToken, viewMode, wasPrimary, dio, etc.) to ~40 controller test files + fix `_instance` mock init + add `name:` to mocktail `when()`/`verify()` calls
-- [ ] **Phase 146: Flutter 3.41 Widget & Storage Mocks** - Replace `_MemoryStorage` with proper `FlutterSecureStorage` mock pattern; migrate `NavigationBar` finder / `Dashboard` text expectations to Flutter 3.41; fix deprecated API calls in tests
-- [ ] **Phase 147: Symbol & API Renames** - Fix dangling references (`wsEventListenerProvider`, `environment`, `HoomiApp`, `lib/core/app.dart`), update super constructor arg lists, restore `showItems`/`toggleShowItems` or rewrite tests, fix `LandingPageContent.content`, `AdminCollection.ownerEmail`, `ScannerController` positional args
-- [ ] **Phase 148: Ship Gate** - `flutter analyze` baseline held, `flutter test` 0 failures, verification report
+- [x] **Phase 145: Controller Test Stub Migration** ✅ — 17 test files updated; `dart analyze test/` 0 errors; cancelToken/viewMode/wasPrimary/dio/super() all fixed
+- [x] **Phase 146: Flutter 3.41 Widget & Storage Mocks** ✅ — Storage mocks consistent (`_InMemorySecureStorage` pattern in 5 files); `NavigationBar` → `InkWell` finder migration
+- [x] **Phase 147: Symbol & API Renames** ✅ (partial) — 70+ mock signatures migrated via class-aware script; `feature_placeholder_view_test` fixed; bulk-fixes to make mocks match production cancelToken args
+- [x] **Phase 148: Ship Gate** 🟡 blocked — analyzer 166 baseline held; live integration tests skip cleanly; **91 runtime test failures remain** (HTTP/network mocks in shell tests, repo Dio mocks, auth platform channel, label drift, RenderFlex overflow)
 
 ---
 

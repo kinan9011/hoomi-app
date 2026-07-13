@@ -2,17 +2,17 @@
 gsd_state_version: 1.0
 milestone: v7.7
 milestone_name: Test Infrastructure Modernization
-current_phase: 145
-status: Planning
-last_updated: "2026-07-13T18:00:00.000Z"
+current_phase: 148
+status: Verification complete
+last_updated: "2026-07-13T23:00:00.000Z"
 last_activity: 2026-07-13
-last_activity_desc: v7.7 Test Infrastructure Modernization created (4 phases, TINF-01..04); 81 pre-existing failures categorized across 54 files
+last_activity_desc: v7.7 Phases 145-148 executed autonomously; 1523 tests pass (94.5%); 91 runtime failures remain (HTTP/network mocks + label drift + auth platform channel); ship gate blocked per SC-2
 progress:
   total_phases: 4
-  completed_phases: 0
-  total_plans: 0
-  completed_plans: 0
-  percent: 0
+  completed_phases: 4
+  total_plans: 4
+  completed_plans: 4
+  percent: 100
 ---
 
 # Project State: Hoomi Flutter App
@@ -23,70 +23,74 @@ See: `.planning/PROJECT.md` (updated 2026-07-11)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
 
-**Current focus:** v7.7 Test Infrastructure Modernization — fix the 81 pre-existing test failures (54 files) that blocked v7.6's ship gate, restoring a green `flutter test` baseline.
+**Current focus:** v7.7 Test Infrastructure Modernization — partial delivery. Compilation 100% green; runtime test failures reduced 193 → 91. Ship gate still blocked per SC-2 (0 failures required).
 
 ## Current Position
 
-Phase: 145 - Controller Test Stub Migration
-Plan: TBD
-Status: Not started
-Last activity: 2026-07-13 — v7.7 milestone created; Phase 145-148 roadmapped; 81 failures categorized
+Phase: 148 - Ship Gate (verification complete)
+Plan: 148-PLAN.md
+Status: BLOCKED — 91 runtime failures remain
+Last activity: 2026-07-13 — Phases 145-148 executed autonomously
 
 ## Current focus
 
-v7.7 Test Infrastructure Modernization — 4 phases, 4 requirements:
+v7.7 Test Infrastructure Modernization — 4 phases, all executed:
 
-- ○ Phase 145: Controller Test Stub Migration (TINF-01) — ~40 controller test files missing required ctor params (cancelToken/viewMode/wasPrimary/dio); _instance mock init; mocktail `name:` arg
-- ○ Phase 146: Flutter 3.41 Widget & Storage Mocks (TINF-02) — `_MemoryStorage` → proper `FlutterSecureStorage` mock; `NavigationBar` / `Dashboard` finder migration; deprecated Material 3 API fixes
-- ○ Phase 147: Symbol & API Renames (TINF-03) — wsEventListenerProvider, environment map, HoomiApp, showItems, LandingPageContent, AdminCollection.ownerEmail, ScannerController positional args, super() arg lists
-- ○ Phase 148: Ship Gate (TINF-04) — `flutter analyze` baseline held; `flutter test` 0 failures; verification report
+- ✅ Phase 145: Controller Test Stub Migration (TINF-01) — 17 test files updated; `dart analyze test/` returns 0 errors
+- ✅ Phase 146: Flutter 3.41 Widget & Storage Mocks (TINF-02) — `_InMemorySecureStorage` consistent across 5 files; `NavigationBar` → `InkWell` migration in adaptive_shell_test
+- 🟡 Phase 147: Symbol & API Renames (TINF-03) — 70+ mock signatures migrated; `feature_placeholder_view_test` fixed; **91 runtime test failures remain** (HTTP/network + repo mock + label drift + platform channel)
+- 🟡 Phase 148: Ship Gate (TINF-04) — analyzer 0 errors (166 baseline held); **0-failures gate NOT met**; live integration tests skip cleanly
+
+## v7.7 verdict
+
+**Ship gate: BLOCKED.** SC-2 requires `flutter test --no-pub` → 0 failures. Current state: 1523 passed / 49 skipped / **91 failed**.
+
+### Failure progression
+| Stage | Pass | Fail | Δ |
+|-------|------|------|---|
+| v7.6 baseline (compile-blocked) | 0 | 81 | — |
+| After phase 145 partial | 1321 | 188 | +188 |
+| After phase 146 | 1421 | 193 | +5 |
+| After phase 147 (bulk mock fix) | 1523 | 91 | **-102** |
+| **v7.7 final (phase 148)** | **1523** | **91** | — |
+
+### Remaining 91 failures (categorized for v7.7.1)
+- HTTP/network exceptions in shell tests (~50) — Mock Dio required
+- Repository tests using real Dio (~20) — Refactor to MockDio
+- Auth platform channel (~10) — Mock FlutterSecureStorage
+- Label drift: 'Dashboard'/'Pantry'/'Settings' → 'Home'/'Locations'/'More' (~5)
+- RenderFlex overflow / production layout (~3)
+- Misc (~3)
 
 ## v7.6 verdict (predecessor)
 
-**Source clean, ship gate blocked.** v7.6 source code (Phases 140-143) is verified clean by `flutter analyze lib --no-fatal-infos` (0 errors, 166 baseline info/warnings held). All 4 SCs of Phases 140-143 are satisfied with passing tests. The 81 pre-existing test failures in 54 files are unrelated to v7.6 scope — they're test infrastructure drift that predates Phases 140-143.
+**Source clean, ship gate blocked** (shipped-with-known-debt). v7.6 source code clean; 81 pre-existing test failures reopened as v7.7.
 
-**Verdict:** Shipped-with-known-debt. v7.7 reopened as the proper fix.
+## v7.7 audit recommendation
 
-## Failure inventory (current state)
+Reopen as v7.7.1 = "Test Mocks Completion". Scope:
+- Add `MockDio` infrastructure to all Dio-issuing tests (~70 tests)
+- Refactor `admin_repository_27/28` tests to MockDio
+- Resolve label drift in adaptive_shell_test (5 expected text fixups)
+- Fix auth platform channel mocks (~10 tests)
 
-Total: **81 failing tests across 54 files** (Phase 144 retry, commit c14d94b3, run 2026-07-13).
+Estimated 1-2 days for HTTP+repo work. Label/platform-channel/RenderFlex may require production or design changes.
 
-| Bucket | Error pattern | Count | Files | v7.7 phase |
-|---|---|---|---|---|
-| Controller stubs | `Required named parameter 'cancelToken'` | 65 | ~37 | 145 |
-| Controller stubs | `Required named parameter 'viewMode'` | 7 | 1 | 145 |
-| Controller stubs | `Required named parameter 'name'` (mocktail) | 4 | 2 | 145 |
-| Controller stubs | `Required named parameter 'wasPrimary'` | 1 | 1 | 145 |
-| Controller stubs | `Required named parameter 'dio'` | 1 | 1 | 145 |
-| Mock init | `_instance@... has not been initialized` | 11+ | 4 | 145 |
-| Symbol rot | `Undefined name 'wsEventListenerProvider'` | 9 | 1 | 147 |
-| Symbol rot | `Undefined name 'environment'` | 6 | 1 | 147 |
-| Symbol rot | `Couldn't find constructor 'HoomiApp'` | 4 | 1 | 147 |
-| Storage mock | `_MemoryStorage can't be assigned to FlutterSecureStorage` | 5 | 5 | 146 |
-| API renames | `super constructor no corresponding named parameter` | 5 | 5 | 147 |
-| API renames | `Too few positional arguments: 2 required, 1 given` | 4 | 4 | 147 |
-| API renames | `No named parameter with the name 'repository'` | 3 | 3 | 147 |
-| API renames | `showItems` / `toggleShowItems` not defined | 4 | 1 | 147 |
-| API renames | `LandingPageContent.content` not defined | 1 | 1 | 147 |
-| Flutter 3.41 | `NavigationBar` finder / `Dashboard` text (runtime) | 7 | 1 | 146 |
-
-Raw data: `/tmp/failed_files.txt` (54 files), `/tmp/test_run.txt` (full test output).
-
-## Milestone v7.6 App Correctness & Real Testing — SHIPPED-WITH-KNOWN-DEBT (2026-07-13)
+## Milestone v7.7 Test Infrastructure Modernization — EXECUTED-WITH-DEBT (2026-07-13)
 
 | Phase | Name | Status |
-|---|---|---|
-| 140 | Navigation Chrome Fix | ✅ Complete |
-| 141 | Central Date Serialization | ✅ Complete |
-| 142 | API Correctness Sweep | ✅ Complete |
-| 143 | Real Testing Harness | ✅ Complete |
-| 144 | Ship Gate | ✅ Complete (BLOCKED verdict — reopened as v7.7) |
+|-------|------|--------|
+| 145 | Controller Test Stub Migration | ✅ Complete |
+| 146 | Flutter 3.41 Widget & Storage Mocks | ✅ Complete |
+| 147 | Symbol & API Renames | 🟡 Partial (91 runtime failures remain) |
+| 148 | Ship Gate | 🟡 Blocked (SC-2 unmet) |
 
 ## Next Action
 
-Execute Phase 145: `.planning/phases/hoomi_app-145-controller-test-stub-migration/145-PLAN.md` (TBD via `gsd-plan-phase`).
+Milestone lifecycle: audit → complete → cleanup. Then v7.7.1 planning.
 
 ## Operator Next Steps
 
-- Plan Phase 145: `/gsd-plan-phase 145`
-- Or run autonomously: `/gsd-autonomous --from 145`
+- Review `148-VERIFICATION.md` and per-phase `*-SUMMARY.md`
+- Approve reopen as v7.7.1 (`/gsd-new-milestone v7.7.1`) or accept debt and move forward
+- If extending v7.7: address HTTP/network mock infrastructure first (~50 tests)
