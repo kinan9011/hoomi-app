@@ -120,27 +120,30 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
     final isOnPrimaryDestination = bottomNavDestinations.any(
       (d) => d.route == currentRoute,
     );
-    final chrome = routeChrome(currentRoute);
-    final showDrawer = chrome.showDrawer;
-    final showAppBar = showDrawer;
+    final variant = chromeVariantFor(currentRoute);
 
     return _wrapWithShortcuts(
       context,
       isDesktop,
       switch (breakpoint) {
         LayoutBreakpoint.compact => Scaffold(
-          appBar: showAppBar
-              ? AppBar(
-                  leading: _DrawerButton(tooltip: l10n.openModuleDrawer),
-                  title: const CollectionSwitcherTitle(),
-                  automaticallyImplyLeading: false,
-                  actions: [
-                    _SearchButton(isDesktop: isDesktop),
-                    const NotificationBell(),
-                  ],
-                )
-              : null,
-          drawer: showDrawer
+          appBar: switch (variant) {
+            ChromeVariant.moduleBar => AppBar(
+                leading: _DrawerButton(tooltip: l10n.openModuleDrawer),
+                title: const CollectionSwitcherTitle(),
+                automaticallyImplyLeading: false,
+                actions: [
+                  _SearchButton(isDesktop: isDesktop),
+                  const NotificationBell(),
+                ],
+              ),
+            ChromeVariant.backButton => AppBar(
+                leading: const BackButton(),
+                title: const CollectionSwitcherTitle(),
+              ),
+            ChromeVariant.none => null,
+          },
+          drawer: variant == ChromeVariant.moduleBar
               ? ModuleDrawer(
                   selectedRoute: currentRoute,
                   onNavigate: (route) => _navigateFromDrawer(context, route),
@@ -162,18 +165,23 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
               : null,
         ),
         LayoutBreakpoint.medium => Scaffold(
-          appBar: showAppBar
-              ? AppBar(
-                  leading: _DrawerButton(tooltip: l10n.openModuleDrawer),
-                  title: const CollectionSwitcherTitle(),
-                  automaticallyImplyLeading: false,
-                  actions: [
-                    _SearchButton(isDesktop: isDesktop),
-                    const NotificationBell(),
-                  ],
-                )
-              : null,
-          drawer: showDrawer
+          appBar: switch (variant) {
+            ChromeVariant.moduleBar => AppBar(
+                leading: _DrawerButton(tooltip: l10n.openModuleDrawer),
+                title: const CollectionSwitcherTitle(),
+                automaticallyImplyLeading: false,
+                actions: [
+                  _SearchButton(isDesktop: isDesktop),
+                  const NotificationBell(),
+                ],
+              ),
+            ChromeVariant.backButton => AppBar(
+                leading: const BackButton(),
+                title: const CollectionSwitcherTitle(),
+              ),
+            ChromeVariant.none => null,
+          },
+          drawer: variant == ChromeVariant.moduleBar
               ? ModuleDrawer(
                   selectedRoute: currentRoute,
                   onNavigate: (route) => _navigateFromDrawer(context, route),
