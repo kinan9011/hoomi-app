@@ -12,6 +12,8 @@ import 'package:hoomi_app/app.dart';
 import 'package:hoomi_app/core/routing/app_router.dart';
 import 'package:hoomi_app/core/websocket/websocket_provider.dart';
 import 'package:hoomi_app/core/websocket/websocket_service.dart';
+import 'package:hoomi_app/features/_shared/currencies/currencies_controller.dart';
+import 'package:hoomi_app/features/_shared/currencies/currencies_models.dart';
 import 'package:hoomi_app/features/auth/auth_controller.dart';
 import 'package:hoomi_app/features/auth/data/auth_repository.dart';
 import 'package:hoomi_app/features/auth/models/auth_models.dart';
@@ -25,6 +27,7 @@ import 'package:hoomi_app/features/payments/data/payment_repository.dart';
 import 'package:hoomi_app/features/payments/models/subscription_models.dart';
 import 'package:hoomi_app/features/settings/data/settings_repository.dart';
 import 'package:hoomi_app/features/settings/models/settings_models.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 
@@ -103,6 +106,13 @@ class _TestServerConfigController extends ServerConfigController {
         usesCustomUrl: false,
       ),
     );
+  }
+}
+
+class _StubCurrenciesController extends CurrenciesController {
+  _StubCurrenciesController({required super.prefs})
+      : super(repository: _FakeSettingsRepository()) {
+    state = const [CurrencyDto(code: 'USD', name: 'US Dollar', symbol: r'$')];
   }
 }
 
@@ -208,9 +218,13 @@ const _authenticatedUser = AuthUser(
 );
 
 void main() {
-  setUp(() {
+  late SharedPreferences prefs;
+
+  setUp(() async {
     SharedPreferencesAsyncPlatform.instance =
         InMemorySharedPreferencesAsync.empty();
+    SharedPreferences.setMockInitialValues({'onboarding_complete': true});
+    prefs = await SharedPreferences.getInstance();
   });
 
   Future<void> pumpShellApp(
@@ -254,6 +268,9 @@ void main() {
             (ref) => initialLocation,
           ),
           webSocketServiceProvider.overrideWithValue(fakeWsService),
+          currenciesControllerProvider.overrideWith(
+            (ref) => _StubCurrenciesController(prefs: prefs),
+          ),
         ],
         child: const HoomiApp(),
       ),

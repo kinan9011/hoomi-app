@@ -9,6 +9,8 @@ import 'package:hoomi_app/core/api/server_config_provider.dart';
 import 'package:hoomi_app/core/api/server_url.dart';
 import 'package:hoomi_app/app.dart';
 import 'package:hoomi_app/core/routing/app_router.dart';
+import 'package:hoomi_app/features/_shared/currencies/currencies_controller.dart';
+import 'package:hoomi_app/features/_shared/currencies/currencies_models.dart';
 import 'package:hoomi_app/features/auth/auth_controller.dart';
 import 'package:hoomi_app/features/auth/data/auth_repository.dart';
 import 'package:hoomi_app/features/auth/models/auth_models.dart';
@@ -24,6 +26,8 @@ import 'package:hoomi_app/features/locations/models/location_models.dart';
 import 'package:hoomi_app/features/locations/ui/locations_screen.dart';
 import 'package:hoomi_app/features/tags/data/tags_repository.dart';
 import 'package:hoomi_app/features/tags/models/tag_models.dart';
+import 'package:hoomi_app/features/settings/data/settings_repository.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class _FakeTokenStore extends AuthTokenStore {
   _FakeTokenStore() : super(const FlutterSecureStorage());
@@ -117,6 +121,17 @@ class _TestServerConfigController extends ServerConfigController {
       ),
     );
   }
+}
+
+class _StubCurrenciesController extends CurrenciesController {
+  _StubCurrenciesController({required super.prefs})
+      : super(repository: _FakeSettingsRepository()) {
+    state = const [CurrencyDto(code: 'USD', name: 'US Dollar', symbol: r'$')];
+  }
+}
+
+class _FakeSettingsRepository extends SettingsRepository {
+  _FakeSettingsRepository() : super(Dio());
 }
 
 class _RouterTestController extends AuthController {
@@ -230,6 +245,13 @@ const _authenticatedUser = AuthUser(
 );
 
 void main() {
+  late SharedPreferences prefs;
+
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({'onboarding_complete': true});
+    prefs = await SharedPreferences.getInstance();
+  });
+
   Future<void> pumpRouterApp(
     WidgetTester tester, {
     required AuthState initialState,
@@ -270,6 +292,9 @@ void main() {
           ),
           appRouterInitialLocationProvider.overrideWith(
             (ref) => initialLocation,
+          ),
+          currenciesControllerProvider.overrideWith(
+            (ref) => _StubCurrenciesController(prefs: prefs),
           ),
         ],
         child: KeyedSubtree(

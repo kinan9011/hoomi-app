@@ -4,6 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/auth_token_store.dart';
 import 'package:hoomi_app/app.dart';
 import 'package:hoomi_app/core/routing/app_router.dart';
+import 'package:hoomi_app/features/_shared/currencies/currencies_controller.dart';
+import 'package:hoomi_app/features/_shared/currencies/currencies_models.dart';
 import 'package:hoomi_app/features/auth/auth_controller.dart';
 import 'package:hoomi_app/features/auth/data/auth_repository.dart';
 import 'package:hoomi_app/features/auth/models/auth_models.dart';
@@ -27,12 +29,20 @@ import 'package:hoomi_app/features/tags/data/tags_repository.dart';
 import 'package:hoomi_app/features/tags/models/tag_models.dart';
 import 'package:dio/dio.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class _MockAuthTokenStore extends Mock implements AuthTokenStore {}
 
 class _MockAuthRepository extends Mock implements AuthRepository {}
 
 class _MockSettingsRepository extends Mock implements SettingsRepository {}
+
+class _StubCurrenciesController extends CurrenciesController {
+  _StubCurrenciesController({required super.prefs})
+      : super(repository: _MockSettingsRepository()) {
+    state = const [CurrencyDto(code: 'USD', name: 'US Dollar', symbol: r'$')];
+  }
+}
 
 class _StubAuthController extends AuthController {
   _StubAuthController({
@@ -143,6 +153,13 @@ const _authenticatedUser = AuthUser(
 );
 
 void main() {
+  late SharedPreferences prefs;
+
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({'onboarding_complete': true});
+    prefs = await SharedPreferences.getInstance();
+  });
+
   group('Settings Roles Routes', () {
     testWidgets(
       'RTE-02: navigating to /settings/roles renders RolesScreen',
@@ -190,6 +207,9 @@ void main() {
               ),
               rolesControllerProvider.overrideWith(
                 (ref) => RolesController(repository: mockSettingsRepo, cancelToken: CancelToken()),
+              ),
+              currenciesControllerProvider.overrideWith(
+                (ref) => _StubCurrenciesController(prefs: prefs),
               ),
             ],
             child: const KeyedSubtree(
@@ -251,6 +271,9 @@ void main() {
               notifiersControllerProvider.overrideWith(
                 (ref) => NotifiersController(repository: mockSettingsRepo, cancelToken: CancelToken()),
               ),
+              currenciesControllerProvider.overrideWith(
+                (ref) => _StubCurrenciesController(prefs: prefs),
+              ),
             ],
             child: const KeyedSubtree(
               key: ValueKey('/settings/notifiers'),
@@ -310,6 +333,9 @@ void main() {
               ),
               sharesControllerProvider.overrideWith(
                 (ref) => SharesController(repository: mockSettingsRepo, cancelToken: CancelToken()),
+              ),
+              currenciesControllerProvider.overrideWith(
+                (ref) => _StubCurrenciesController(prefs: prefs),
               ),
             ],
             child: const KeyedSubtree(

@@ -4,6 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/auth_token_store.dart';
 import 'package:hoomi_app/app.dart';
 import 'package:hoomi_app/core/routing/app_router.dart';
+import 'package:hoomi_app/features/_shared/currencies/currencies_controller.dart';
+import 'package:hoomi_app/features/_shared/currencies/currencies_models.dart';
 import 'package:hoomi_app/features/auth/auth_controller.dart';
 import 'package:hoomi_app/features/auth/data/auth_repository.dart';
 import 'package:hoomi_app/features/auth/models/auth_models.dart';
@@ -19,8 +21,10 @@ import 'package:hoomi_app/features/locations/models/location_models.dart';
 import 'package:hoomi_app/features/reports/ui/reports_screen.dart';
 import 'package:hoomi_app/features/tags/data/tags_repository.dart';
 import 'package:hoomi_app/features/tags/models/tag_models.dart';
+import 'package:hoomi_app/features/settings/data/settings_repository.dart';
 import 'package:dio/dio.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 // ---------------------------------------------------------------------------
 // Mocktail fakes — avoid FlutterSecureStorage construction
@@ -33,6 +37,15 @@ class _MockAuthRepository extends Mock implements AuthRepository {}
 // ---------------------------------------------------------------------------
 // Stub controllers
 // ---------------------------------------------------------------------------
+
+class _StubCurrenciesController extends CurrenciesController {
+  _StubCurrenciesController({required super.prefs})
+      : super(repository: _StubCurrenciesSettingsRepository()) {
+    state = const [CurrencyDto(code: 'USD', name: 'US Dollar', symbol: r'$')];
+  }
+}
+
+class _StubCurrenciesSettingsRepository extends Mock implements SettingsRepository {}
 
 class _StubAuthController extends AuthController {
   _StubAuthController({
@@ -151,6 +164,13 @@ const _authenticatedUser = AuthUser(
 // ---------------------------------------------------------------------------
 
 void main() {
+  late SharedPreferences prefs;
+
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({'onboarding_complete': true});
+    prefs = await SharedPreferences.getInstance();
+  });
+
   testWidgets('RPT-05: /reports route resolves to ReportsScreen', (
     tester,
   ) async {
@@ -191,6 +211,9 @@ void main() {
           ),
           appRouterInitialLocationProvider.overrideWith(
             (ref) => Routes.reports_,
+          ),
+          currenciesControllerProvider.overrideWith(
+            (ref) => _StubCurrenciesController(prefs: prefs),
           ),
         ],
         child: const KeyedSubtree(
