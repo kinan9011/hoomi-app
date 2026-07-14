@@ -411,6 +411,8 @@ mixin _$AccountUpdate {
   String? get category => throw _privateConstructorUsedError;
   @JsonKey(name: 'accountType')
   String? get accountType => throw _privateConstructorUsedError;
+  @JsonKey(name: 'currency')
+  String? get currency => throw _privateConstructorUsedError;
   @JsonKey(name: 'icon')
   String? get icon => throw _privateConstructorUsedError;
   @JsonKey(name: 'color')
@@ -445,6 +447,7 @@ abstract class $AccountUpdateCopyWith<$Res> {
     String? name,
     @JsonKey(name: 'category') String? category,
     @JsonKey(name: 'accountType') String? accountType,
+    @JsonKey(name: 'currency') String? currency,
     @JsonKey(name: 'icon') String? icon,
     @JsonKey(name: 'color') String? color,
     @JsonKey(name: 'comment') String? comment,
@@ -472,6 +475,7 @@ class _$AccountUpdateCopyWithImpl<$Res, $Val extends AccountUpdate>
     Object? name = freezed,
     Object? category = freezed,
     Object? accountType = freezed,
+    Object? currency = freezed,
     Object? icon = freezed,
     Object? color = freezed,
     Object? comment = freezed,
@@ -492,6 +496,10 @@ class _$AccountUpdateCopyWithImpl<$Res, $Val extends AccountUpdate>
             accountType: freezed == accountType
                 ? _value.accountType
                 : accountType // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            currency: freezed == currency
+                ? _value.currency
+                : currency // ignore: cast_nullable_to_non_nullable
                       as String?,
             icon: freezed == icon
                 ? _value.icon
@@ -536,6 +544,7 @@ abstract class _$$AccountUpdateImplCopyWith<$Res>
     String? name,
     @JsonKey(name: 'category') String? category,
     @JsonKey(name: 'accountType') String? accountType,
+    @JsonKey(name: 'currency') String? currency,
     @JsonKey(name: 'icon') String? icon,
     @JsonKey(name: 'color') String? color,
     @JsonKey(name: 'comment') String? comment,
@@ -562,6 +571,7 @@ class __$$AccountUpdateImplCopyWithImpl<$Res>
     Object? name = freezed,
     Object? category = freezed,
     Object? accountType = freezed,
+    Object? currency = freezed,
     Object? icon = freezed,
     Object? color = freezed,
     Object? comment = freezed,
@@ -582,6 +592,10 @@ class __$$AccountUpdateImplCopyWithImpl<$Res>
         accountType: freezed == accountType
             ? _value.accountType
             : accountType // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        currency: freezed == currency
+            ? _value.currency
+            : currency // ignore: cast_nullable_to_non_nullable
                   as String?,
         icon: freezed == icon
             ? _value.icon
@@ -619,6 +633,7 @@ class _$AccountUpdateImpl implements _AccountUpdate {
     this.name,
     @JsonKey(name: 'category') this.category,
     @JsonKey(name: 'accountType') this.accountType,
+    @JsonKey(name: 'currency') this.currency,
     @JsonKey(name: 'icon') this.icon,
     @JsonKey(name: 'color') this.color,
     @JsonKey(name: 'comment') this.comment,
@@ -638,6 +653,9 @@ class _$AccountUpdateImpl implements _AccountUpdate {
   @override
   @JsonKey(name: 'accountType')
   final String? accountType;
+  @override
+  @JsonKey(name: 'currency')
+  final String? currency;
   @override
   @JsonKey(name: 'icon')
   final String? icon;
@@ -659,7 +677,7 @@ class _$AccountUpdateImpl implements _AccountUpdate {
 
   @override
   String toString() {
-    return 'AccountUpdate(name: $name, category: $category, accountType: $accountType, icon: $icon, color: $color, comment: $comment, hidden: $hidden, displayOrder: $displayOrder, status: $status)';
+    return 'AccountUpdate(name: $name, category: $category, accountType: $accountType, currency: $currency, icon: $icon, color: $color, comment: $comment, hidden: $hidden, displayOrder: $displayOrder, status: $status)';
   }
 
   @override
@@ -672,6 +690,8 @@ class _$AccountUpdateImpl implements _AccountUpdate {
                 other.category == category) &&
             (identical(other.accountType, accountType) ||
                 other.accountType == accountType) &&
+            (identical(other.currency, currency) ||
+                other.currency == currency) &&
             (identical(other.icon, icon) || other.icon == icon) &&
             (identical(other.color, color) || other.color == color) &&
             (identical(other.comment, comment) || other.comment == comment) &&
@@ -688,6 +708,7 @@ class _$AccountUpdateImpl implements _AccountUpdate {
     name,
     category,
     accountType,
+    currency,
     icon,
     color,
     comment,
@@ -715,6 +736,7 @@ abstract class _AccountUpdate implements AccountUpdate {
     final String? name,
     @JsonKey(name: 'category') final String? category,
     @JsonKey(name: 'accountType') final String? accountType,
+    @JsonKey(name: 'currency') final String? currency,
     @JsonKey(name: 'icon') final String? icon,
     @JsonKey(name: 'color') final String? color,
     @JsonKey(name: 'comment') final String? comment,
@@ -734,6 +756,9 @@ abstract class _AccountUpdate implements AccountUpdate {
   @override
   @JsonKey(name: 'accountType')
   String? get accountType;
+  @override
+  @JsonKey(name: 'currency')
+  String? get currency;
   @override
   @JsonKey(name: 'icon')
   String? get icon;

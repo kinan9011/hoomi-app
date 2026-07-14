@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/currencies/currencies_controller.dart';
+import '../../settings/controllers/active_group_notifier.dart';
 import '../data/account_detail_controller.dart';
 import '../data/account_form_controller.dart';
 import '../models/expenses_models.dart';
@@ -23,18 +25,18 @@ class ExpensesAccountFormScreen extends ConsumerStatefulWidget {
 class _ExpensesAccountFormScreenState
     extends ConsumerState<ExpensesAccountFormScreen> {
   final _nameController = TextEditingController();
-  final _currencyController = TextEditingController();
   final _notesController = TextEditingController();
 
   bool _submitting = false;
   String? _nameError;
-  String? _currencyError;
+  String _currency = '';
 
   bool get _isEdit => widget.accountId != null;
 
   @override
   void initState() {
     super.initState();
+    _currency = ref.read(activeGroupNotifierProvider)?.currency ?? '';
     if (_isEdit) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _prefill());
     }
@@ -48,7 +50,7 @@ class _ExpensesAccountFormScreenState
       if (!mounted) return;
       setState(() {
         _nameController.text = account.name;
-        _currencyController.text = account.currency;
+        _currency = account.currency;
         _notesController.text = account.comment;
       });
     });
@@ -57,7 +59,6 @@ class _ExpensesAccountFormScreenState
   @override
   void dispose() {
     _nameController.dispose();
-    _currencyController.dispose();
     _notesController.dispose();
     super.dispose();
   }
@@ -65,21 +66,16 @@ class _ExpensesAccountFormScreenState
   bool _validate() {
     final l10n = AppLocalizations.of(context)!;
     String? nameErr;
-    String? currencyErr;
 
     if (_nameController.text.trim().isEmpty) {
       nameErr = l10n.expensesWalletNameRequired;
     }
-    if (!RegExp(r'^[A-Z]{3}$').hasMatch(_currencyController.text.trim())) {
-      currencyErr = l10n.expensesWalletCurrencyInvalid;
-    }
 
     setState(() {
       _nameError = nameErr;
-      _currencyError = currencyErr;
     });
 
-    return nameErr == null && currencyErr == null;
+    return nameErr == null;
   }
 
   Future<void> _submit() async {
@@ -89,7 +85,6 @@ class _ExpensesAccountFormScreenState
     setState(() {
       _submitting = true;
       _nameError = null;
-      _currencyError = null;
     });
 
     try {
@@ -97,11 +92,16 @@ class _ExpensesAccountFormScreenState
         accountFormControllerProvider(widget.accountId).notifier,
       );
 
+      final effectiveCurrency = _currency.isNotEmpty
+          ? _currency
+          : (ref.read(activeGroupNotifierProvider)?.currency ?? 'USD');
+
       if (_isEdit) {
         await controller.saveEdit(
           widget.accountId!,
           AccountUpdate(
             name: _nameController.text.trim(),
+            currency: effectiveCurrency,
             comment: _notesController.text.trim(),
           ),
         );
@@ -109,7 +109,7 @@ class _ExpensesAccountFormScreenState
         await controller.saveCreate(
           AccountCreate(
             name: _nameController.text.trim(),
-            currency: _currencyController.text.trim(),
+            currency: effectiveCurrency,
             comment: _notesController.text.trim(),
           ),
         );
@@ -161,17 +161,30 @@ class _ExpensesAccountFormScreenState
                 ),
                 const SizedBox(height: HoomiSpacing.md),
                 // Currency
-                TextFormField(
-                  controller: _currencyController,
-                  textCapitalization: TextCapitalization.characters,
-                  maxLength: 3,
-                  enabled: !_submitting,
-                  decoration: InputDecoration(
-                    labelText: l10n.expensesWalletCurrencyLabel,
-                    hintText: l10n.expensesWalletCurrencyHint,
-                    counterText: '',
-                    errorText: _currencyError,
-                  ),
+                Consumer(
+                  builder: (context, ref, _) {
+                    final currencies = ref.watch(currenciesControllerProvider);
+                    return DropdownButtonFormField<String>(
+                      initialValue: currencies.any((c) => c.code == _currency)
+                          ? _currency
+                          : null,
+                      decoration: InputDecoration(
+                        labelText: l10n.expensesWalletCurrencyLabel,
+                      ),
+                      items: currencies
+                          .map((c) => DropdownMenuItem<String>(
+                                value: c.code,
+                                child: Text(
+                                  '${c.code} — ${c.name} (${c.symbol})',
+                                ),
+                              ))
+                          .toList(),
+                      onChanged: (v) {
+                        if (v == null) return;
+                        setState(() => _currency = v);
+                      },
+                    );
+                  },
                 ),
                 const SizedBox(height: HoomiSpacing.md),
                 // Notes (optional)
