@@ -55,11 +55,12 @@ class CurrenciesController extends StateNotifier<List<CurrencyDto>> {
   Future<bool> refresh() async {
     try {
       final list = await _repository.fetchCurrencies();
-      state = list;
-      await _prefs.setString(
+      final cached = await _prefs.setString(
         _cacheKey,
         jsonEncode(list.map((c) => c.toJson()).toList()),
       );
+      if (!cached) return false;
+      state = list;
       return true;
     } catch (e, st) {
       printError(e, st, '[CurrenciesController] refresh failed');
