@@ -70,14 +70,14 @@ class _RouteGenerator implements Builder {
     buffer.writeln('class RouteSpec {');
     buffer.writeln('  const RouteSpec({required this.id, '
         'required this.path, required this.module, '
-        'required this.screenFactory, required this.fullscreen, '
+        'required this.screenFactory, '
         'required this.showInDrawer, required this.showDrawer, '
         'required this.showBackButton, required this.primary, '
         'this.parent, this.params = const [], this.redirectTo, '
         'this.premium = false});');
     buffer.writeln('  final String id, path, module;');
     buffer.writeln('  final ScreenFactory screenFactory;');
-    buffer.writeln('  final bool fullscreen, showInDrawer, showDrawer, '
+    buffer.writeln('  final bool showInDrawer, showDrawer, '
         'showBackButton, primary, premium;');
     buffer.writeln('  final String? parent;');
     buffer.writeln('  final List<String> params;');
@@ -93,7 +93,6 @@ class _RouteGenerator implements Builder {
       final parent = m['parent'] as String?;
       final screen = m['screen'] as String?;
       final params = _params(m);
-      final fullscreen = (m['fullscreen'] as bool?) ?? false;
       final showInDrawer = (m['show_in_drawer'] as bool?) ?? false;
       final showDrawer = (m['show_drawer'] as bool?) ?? false;
       final showBackButton = (m['show_back_button'] as bool?) ?? false;
@@ -105,7 +104,7 @@ class _RouteGenerator implements Builder {
           : "// ignore: dead_code\n          (c, s) { throw UnimplementedError('Route $id'); }";
       buffer.writeln('  RouteSpec(id: \'$id\', path: \'$path\', '
           'module: \'$module\', screenFactory: $factoryExpr, '
-          'fullscreen: $fullscreen, showInDrawer: $showInDrawer, '
+          'showInDrawer: $showInDrawer, '
           'showDrawer: $showDrawer, showBackButton: $showBackButton, '
           'primary: $primary, premium: $premium, '
           'parent: ${parent == null ? 'null' : '\'$parent\''}, '

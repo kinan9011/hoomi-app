@@ -10,8 +10,10 @@ void main() {
       () async {
     final yaml =
         File('lib/core/routing/generated/manifest.yaml').readAsStringSync();
-    final routeCount =
-        RegExp(r'^- id:', multiLine: true).allMatches(yaml).length - 1; // -1 module
+    final routeCount = RegExp(r'^[ \t]*- id:', multiLine: true)
+            .allMatches(yaml)
+            .length -
+        1; // -1 module
     final drawerCount = 'show_drawer:'.allMatches(yaml).length;
     final backCount = 'show_back_button:'.allMatches(yaml).length;
 
@@ -32,7 +34,7 @@ void main() {
     bool? back;
 
     for (final line in lines) {
-      final idMatch = RegExp(r'^- id:\s*(\S+)').firstMatch(line);
+      final idMatch = RegExp(r'^[ \t]*- id:\s*(\S+)').firstMatch(line);
       if (idMatch != null) {
         if (currentId != null && drawer != null && back != null) {
           routeBlocks[currentId] = {'drawer': drawer, 'back': back};

@@ -17,7 +17,6 @@ final RouteSpec _signOutDestination = RouteSpec(
   path: _signOutPath,
   module: 'footer',
   screenFactory: (_, _) => const SizedBox.shrink(),
-  fullscreen: false,
   showInDrawer: false,
   showDrawer: false,
   showBackButton: false,

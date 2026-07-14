@@ -40,7 +40,6 @@ void main() {
       final chrome = routeChrome('/pantry/food/barcode-scan');
       expect(chrome.showDrawer, isFalse);
       expect(chrome.showBackButton, isFalse);
-      expect(isFullscreen('/pantry/food/barcode-scan'), isTrue);
     });
 
     test('item detail /items/<uuid> shows back button (NAV-01/02)', () {
@@ -59,28 +58,6 @@ void main() {
       final chrome = routeChrome('/no-such-route-xyz');
       expect(chrome.showDrawer, isTrue);
       expect(chrome.showBackButton, isFalse);
-    });
-  });
-
-  group('isFullscreen — most-specific match', () {
-    test('detail routes are not fullscreen (chrome on)', () {
-      expect(isFullscreen('/tags/abc-123'), isFalse);
-      expect(isFullscreen('/items/abc-123'), isFalse);
-    });
-
-    test('barcode-scan is fullscreen', () {
-      expect(isFullscreen('/pantry/food/barcode-scan'), isTrue);
-    });
-
-    test('primary landing routes (items/locations/etc) are fullscreen', () {
-      expect(isFullscreen('/items'), isTrue);
-      expect(isFullscreen('/locations'), isTrue);
-      expect(isFullscreen('/settings'), isTrue);
-      expect(isFullscreen('/more'), isTrue);
-    });
-
-    test('unknown route is not fullscreen', () {
-      expect(isFullscreen('/xyz'), isFalse);
     });
   });
 }

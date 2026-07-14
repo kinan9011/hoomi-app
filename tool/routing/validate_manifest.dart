@@ -1,7 +1,7 @@
 // Validates lib/core/routing/generated/manifest.yaml against the v7.5
 // schema required by Phase 122: every route must declare show_drawer
 // and show_back_button; the two flags must be orthogonal; primary routes
-// always show the drawer; fullscreen routes never do.
+// always show the drawer.
 //
 // Usage: dart run tool/routing/validate_manifest.dart
 // Exits 0 on success, 1 on any error.
@@ -34,7 +34,6 @@ void main(List<String> args) {
     final showDrawer = r['show_drawer'] as bool?;
     final showBackButton = r['show_back_button'] as bool?;
     final isPrimary = (r['primary'] as bool?) ?? false;
-    final isFullscreen = (r['fullscreen'] as bool?) ?? false;
     final hasParent = r.containsKey('parent') && r['parent'] != null;
 
     if (!hasShowDrawer) {
@@ -50,10 +49,6 @@ void main(List<String> args) {
 
     if (isPrimary && showDrawer != true) {
       errors.add('$id: primary route must have show_drawer: true (got $showDrawer)');
-    }
-
-    if (isFullscreen && showBackButton == true) {
-      errors.add('$id: fullscreen route must have show_back_button: false (got $showBackButton)');
     }
 
     if (hasParent && showBackButton == false) {

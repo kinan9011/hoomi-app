@@ -64,10 +64,6 @@ RouteSpec? _bestMatch(String resolvedPath) {
   return best;
 }
 
-bool isFullscreen(String path) {
-  return _bestMatch(path)?.fullscreen ?? false;
-}
-
 /// Returns the chrome configuration for [path] from the manifest.
 /// Falls back to "drawer + no back button" for unknown routes.
 ({bool showDrawer, bool showBackButton}) routeChrome(String path) {
@@ -117,8 +113,7 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
     );
     final chrome = routeChrome(currentRoute);
     final showDrawer = chrome.showDrawer;
-    final showBackButton = chrome.showBackButton;
-    final showAppBar = showDrawer || showBackButton;
+    final showAppBar = showDrawer;
 
     return _wrapWithShortcuts(
       context,
@@ -127,18 +122,9 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
         LayoutBreakpoint.compact => Scaffold(
           appBar: showAppBar
               ? AppBar(
-                  leading: showBackButton
-                      ? IconButton(
-                          icon: const Icon(Icons.arrow_back),
-                          tooltip: MaterialLocalizations.of(context)
-                              .backButtonTooltip,
-                          onPressed: () => _popOrGoParent(context, currentRoute),
-                        )
-                      : (showDrawer
-                          ? _DrawerButton(tooltip: l10n.openModuleDrawer)
-                          : null),
+                  leading: _DrawerButton(tooltip: l10n.openModuleDrawer),
                   title: const CollectionSwitcherTitle(),
-                  automaticallyImplyLeading: showBackButton,
+                  automaticallyImplyLeading: false,
                   actions: [
                     _SearchButton(isDesktop: isDesktop),
                     const NotificationBell(),
@@ -169,18 +155,9 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
         LayoutBreakpoint.medium => Scaffold(
           appBar: showAppBar
               ? AppBar(
-                  leading: showBackButton
-                      ? IconButton(
-                          icon: const Icon(Icons.arrow_back),
-                          tooltip: MaterialLocalizations.of(context)
-                              .backButtonTooltip,
-                          onPressed: () => _popOrGoParent(context, currentRoute),
-                        )
-                      : (showDrawer
-                          ? _DrawerButton(tooltip: l10n.openModuleDrawer)
-                          : null),
+                  leading: _DrawerButton(tooltip: l10n.openModuleDrawer),
                   title: const CollectionSwitcherTitle(),
-                  automaticallyImplyLeading: showBackButton,
+                  automaticallyImplyLeading: false,
                   actions: [
                     _SearchButton(isDesktop: isDesktop),
                     const NotificationBell(),
@@ -305,29 +282,6 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
   void _navigateFromDrawer(BuildContext context, String route) {
     Navigator.of(context).pop();
     context.go(route);
-  }
-
-  /// Pop the current route; if no parent in the stack, navigate to the
-  /// declared parent route in the manifest. Prevents duplicate side-effects
-  /// by relying on GoRouter's natural pop semantics.
-  void _popOrGoParent(BuildContext context, String currentRoute) {
-    final router = GoRouter.of(context);
-    if (router.canPop()) {
-      router.pop();
-      return;
-    }
-    // No stack to pop: walk the manifest to find a parent route.
-    final matched = _bestMatch(currentRoute);
-    if (matched != null && matched.parent != null) {
-      final parent = routeManifest.firstWhere(
-        (s) => s.id == matched.parent,
-        orElse: () => matched,
-      );
-      context.go(parent.path);
-      return;
-    }
-    // Last resort: dashboard.
-    context.go(Routes.dashboard_);
   }
 
   List<NavigationRailDestination> _primaryRailDestinations(

@@ -196,11 +196,14 @@ final Map<String, ScreenFactory> screenFactories = {
   'recipesNew': (c, s) => const RecipeCreateScreen(),
   'recipesCategories': (c, s) {
     final l10n = AppLocalizations.of(c)!;
-    return FeaturePlaceholderView(
-      icon: Icons.apps_outlined,
-      title: l10n.featureComingNext,
-      body: l10n.modulePlaceholderBody,
-      actionLabel: l10n.comingSoon,
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.recipesCategoriesTitle)),
+      body: FeaturePlaceholderView(
+        icon: Icons.apps_outlined,
+        title: l10n.featureComingNext,
+        body: l10n.modulePlaceholderBody,
+        actionLabel: l10n.comingSoon,
+      ),
     );
   },
   'recipesTags': (c, s) => const RecipeTagsScreen(),
@@ -234,11 +237,14 @@ final Map<String, ScreenFactory> screenFactories = {
   },
   'printingLocations': (c, s) {
     final l10n = AppLocalizations.of(c)!;
-    return FeaturePlaceholderView(
-      icon: Icons.location_on_outlined,
-      title: l10n.featureComingNext,
-      body: l10n.modulePlaceholderBody,
-      actionLabel: l10n.comingSoon,
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.printingLocationsTitle)),
+      body: FeaturePlaceholderView(
+        icon: Icons.location_on_outlined,
+        title: l10n.featureComingNext,
+        body: l10n.modulePlaceholderBody,
+        actionLabel: l10n.comingSoon,
+      ),
     );
   },
   'printingSpoolDetail': (c, s) =>
