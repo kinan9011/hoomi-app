@@ -15,7 +15,7 @@ routes:
     primary: true
     show_in_drawer: true
     show_drawer: true
-    show_back_button: s
+    show_back_button: false
   - id: items
     path: /items
     module: items

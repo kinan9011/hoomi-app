@@ -61,4 +61,28 @@ void main() {
     expect(violations, isEmpty,
         reason: 'routes with both true: ${violations.join(', ')}');
   });
+
+  test('every show_drawer / show_back_button value is strict bool', () {
+    final lines =
+        File('lib/core/routing/generated/manifest.yaml').readAsLinesSync();
+    final bad = <String>[];
+    String? currentId;
+    for (final line in lines) {
+      final idMatch = RegExp(r'^[ \t]*- id:\s*(\S+)').firstMatch(line);
+      if (idMatch != null) {
+        currentId = idMatch.group(1);
+        continue;
+      }
+      for (final field in ['show_drawer', 'show_back_button']) {
+        final m = RegExp('^\\s*$field:\\s*(\\S+)\$').firstMatch(line);
+        if (m == null) continue;
+        final v = m.group(1)!;
+        if (v != 'true' && v != 'false') {
+          bad.add('$currentId.$field=$v');
+        }
+      }
+    }
+    expect(bad, isEmpty,
+        reason: 'non-bool chrome flags crash codegen: ${bad.join(', ')}');
+  });
 }
