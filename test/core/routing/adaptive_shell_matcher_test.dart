@@ -59,5 +59,34 @@ void main() {
       expect(chrome.showDrawer, isTrue);
       expect(chrome.showBackButton, isFalse);
     });
+
+    test('chromeVariantFor /items/<uuid> returns backButton', () {
+      expect(chromeVariantFor('/items/abc-123'), ChromeVariant.backButton);
+    });
+
+    test('chromeVariantFor /items returns moduleBar (primary with drawer)', () {
+      expect(chromeVariantFor('/items'), ChromeVariant.moduleBar);
+    });
+
+    test('chromeVariantFor /pantry/food/barcode-scan returns none', () {
+      expect(chromeVariantFor('/pantry/food/barcode-scan'),
+          ChromeVariant.none);
+    });
+
+    test('chromeVariantFor unknown route falls back to moduleBar', () {
+      expect(chromeVariantFor('/no-such-route-xyz'),
+          ChromeVariant.moduleBar);
+    });
+
+    test('chromeVariantFor — route spread covers back, bar, none, fallback',
+        () {
+      expect(chromeVariantFor('/utilities/meters/abc-123'),
+          ChromeVariant.backButton);
+      expect(chromeVariantFor('/tags'), ChromeVariant.moduleBar);
+      expect(chromeVariantFor('/pantry/food/barcode-scan'),
+          ChromeVariant.none);
+      expect(chromeVariantFor('/no-such-route-xyz'),
+          ChromeVariant.moduleBar);
+    });
   });
 }

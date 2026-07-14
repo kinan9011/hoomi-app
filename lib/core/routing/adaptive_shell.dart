@@ -72,6 +72,15 @@ RouteSpec? _bestMatch(String resolvedPath) {
   return (showDrawer: spec.showDrawer, showBackButton: spec.showBackButton);
 }
 
+enum ChromeVariant { moduleBar, backButton, none }
+
+ChromeVariant chromeVariantFor(String path) {
+  final chrome = routeChrome(path);
+  if (chrome.showBackButton) return ChromeVariant.backButton;
+  if (chrome.showDrawer) return ChromeVariant.moduleBar;
+  return ChromeVariant.none;
+}
+
 class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
     with WidgetsBindingObserver {
   @override
