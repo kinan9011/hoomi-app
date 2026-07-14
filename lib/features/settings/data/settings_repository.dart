@@ -12,6 +12,7 @@ import '../../../core/api/settings_api_paths.dart';
 import '../../../core/api/notifications_api_paths.dart';
 import '../../../core/logging/logs.dart';
 import '../../auth/models/auth_models.dart';
+import '../../_shared/currencies/currencies_models.dart';
 import '../models/mcp_models.dart';
 import '../models/settings_models.dart';
 
@@ -80,6 +81,20 @@ class SettingsRepository {
     final data = r.data;
     final items = data is List ? data : (data as Map<String, dynamic>)['items'] as List? ?? [];
     return items.cast<Map<String, dynamic>>().map(GroupInfo.fromJson).toList();
+  }
+
+  /// Fetches the supported currencies list from GET /api/v1/currencies.
+  /// Wire shape: `[{ code, name, symbol }, ...]`.
+  Future<List<CurrencyDto>> fetchCurrencies({CancelToken? cancelToken}) async {
+    final r = await _guard(
+      () => _dio.get<dynamic>(CurrenciesApiPaths.currencies, cancelToken: cancelToken),
+    );
+    final data = r.data;
+    final items = data is List ? data : (data as Map<String, dynamic>)['items'] as List? ?? [];
+    return items
+        .cast<Map<String, dynamic>>()
+        .map(CurrencyDto.fromJson)
+        .toList(growable: false);
   }
 
   /// Updates the group via PUT /api/v1/groups (204 No Content).

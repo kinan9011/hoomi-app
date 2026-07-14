@@ -6,6 +6,9 @@
 /// subscription.
 library;
 
+// Re-export the currencies path so SettingsRepository has a single import.
+export 'currencies_api_paths.dart' show CurrenciesApiPaths;
+
 class SettingsApiPaths {
   SettingsApiPaths._();
 
