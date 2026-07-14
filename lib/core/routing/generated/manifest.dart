@@ -307,6 +307,8 @@ class Routes {
   static const String billingSelfHostPurchase_ = '/billing/self-host-purchase';
   static const loading = RouteRef('/loading', []);
   static const String loading_ = '/loading';
+  static const currenciesBootstrap = RouteRef('/currencies-bootstrap', []);
+  static const String currenciesBootstrap_ = '/currencies-bootstrap';
   static const login = RouteRef('/login', []);
   static const String login_ = '/login';
   static const register = RouteRef('/register', []);
@@ -519,6 +521,8 @@ final routeManifest = <RouteSpec>[
   RouteSpec(id: 'billingSelfHostPurchase', path: '/billing/self-host-purchase', module: 'billing', screenFactory: (c, s) => screenFactories['billingSelfHostPurchase']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'billingRoot', params: [], redirectTo: null),
   RouteSpec(id: 'loading', path: '/loading', module: 'standalone', screenFactory: // ignore: dead_code
           (c, s) { throw UnimplementedError('Route loading'); }, showInDrawer: false, showDrawer: true, showBackButton: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'currenciesBootstrap', path: '/currencies-bootstrap', module: 'standalone', screenFactory: // ignore: dead_code
+          (c, s) { throw UnimplementedError('Route currenciesBootstrap'); }, showInDrawer: false, showDrawer: true, showBackButton: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
   RouteSpec(id: 'login', path: '/login', module: 'standalone', screenFactory: // ignore: dead_code
           (c, s) { throw UnimplementedError('Route login'); }, showInDrawer: false, showDrawer: true, showBackButton: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
   RouteSpec(id: 'register', path: '/register', module: 'standalone', screenFactory: // ignore: dead_code

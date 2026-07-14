@@ -1170,6 +1170,23 @@ class AppLocalizationsDe extends AppLocalizations {
   String get retry => 'Retry';
 
   @override
+  String get commonRetry => 'Wiederholen';
+
+  @override
+  String get commonLoading => 'Wird geladen...';
+
+  @override
+  String get currenciesBootstrapLoading => 'Währungen werden geladen...';
+
+  @override
+  String get currenciesBootstrapErrorTitle =>
+      'Währungen konnten nicht geladen werden';
+
+  @override
+  String get currenciesBootstrapErrorBody =>
+      'Wir müssen die Währungsliste laden, bevor du fortfahren kannst. Prüfe deine Verbindung und versuche es erneut.';
+
+  @override
   String get dismiss => 'Dismiss';
 
   @override

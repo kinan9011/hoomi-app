@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/_shared/currencies/currencies_controller.dart';
 import '../../features/_shared/providers.dart';
 import '../../features/auth/auth_controller.dart';
 import '../../features/onboarding/data/onboarding_notifier.dart';
@@ -42,6 +43,18 @@ String? authRedirect(Ref ref, GoRouterState state) {
     if (currentLocation.startsWith('/admin') &&
         auth.user?.isSuperuser != true) {
       return Routes.dashboard_;
+    }
+    // Currencies gate: bounce to bootstrap until the list lands.
+    final currencies = ref.read(currenciesControllerProvider);
+    final onBootstrap = currentLocation == Routes.currenciesBootstrap_;
+    if (currencies.isEmpty && !onBootstrap) {
+      return Routes.currenciesBootstrap_;
+    }
+    if (onBootstrap) {
+      // Bootstrap finished loading and routed us forward; the guard above
+      // already short-circuits, but explicit handling avoids re-entering the
+      // gate after refresh() succeeds.
+      return null;
     }
     if (_authOnlyPaths.contains(currentLocation) ||
         currentLocation == Routes.loading_) {
@@ -96,6 +109,7 @@ const _authOnlyPaths = <String>{
   Routes.verifyTwoFactor_,
   Routes.forgotPassword_,
   Routes.blocked_,
+  Routes.currenciesBootstrap_,
 };
 
 const _protectedPaths = <String>{

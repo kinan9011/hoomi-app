@@ -1170,6 +1170,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get retry => 'Retry';
 
   @override
+  String get commonRetry => 'Retry';
+
+  @override
+  String get commonLoading => 'Loading...';
+
+  @override
+  String get currenciesBootstrapLoading => 'Loading currencies...';
+
+  @override
+  String get currenciesBootstrapErrorTitle => 'Could not load currencies';
+
+  @override
+  String get currenciesBootstrapErrorBody =>
+      'We need to load the currency list before you continue. Check your connection and try again.';
+
+  @override
   String get dismiss => 'Dismiss';
 
   @override

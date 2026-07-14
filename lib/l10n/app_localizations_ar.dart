@@ -1174,6 +1174,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get retry => 'إعادة المحاولة';
 
   @override
+  String get commonRetry => 'إعادة المحاولة';
+
+  @override
+  String get commonLoading => 'جارٍ التحميل...';
+
+  @override
+  String get currenciesBootstrapLoading => 'جارٍ تحميل العملات...';
+
+  @override
+  String get currenciesBootstrapErrorTitle => 'تعذّر تحميل العملات';
+
+  @override
+  String get currenciesBootstrapErrorBody =>
+      'نحتاج إلى تحميل قائمة العملات قبل المتابعة. تحقّق من اتصالك وحاول مرة أخرى.';
+
+  @override
   String get dismiss => 'إخفاء';
 
   @override

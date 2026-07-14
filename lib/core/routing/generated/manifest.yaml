@@ -1261,6 +1261,12 @@ routes:
     show_in_drawer: false
     show_drawer: true
     show_back_button: false
+  - id: currenciesBootstrap
+    path: /currencies-bootstrap
+    module: standalone
+    show_in_drawer: false
+    show_drawer: true
+    show_back_button: false
   - id: login
     path: /login
     module: standalone

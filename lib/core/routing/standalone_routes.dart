@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/_shared/currencies/currencies_bootstrap_screen.dart';
 import '../../features/admin/ui/admin_ai_screen.dart';
 import '../../features/admin/ui/admin_auth_screen.dart';
 import '../../features/admin/ui/admin_instance_settings_screen.dart';
@@ -36,6 +37,10 @@ final List<RouteBase> authRoutes = [
   GoRoute(
     path: Routes.loading_,
     builder: (context, state) => const SplashScreen(),
+  ),
+  GoRoute(
+    path: Routes.currenciesBootstrap_,
+    builder: (context, state) => const CurrenciesBootstrapScreen(),
   ),
   GoRoute(
     path: Routes.login_,

@@ -128,5 +128,10 @@
   "settingsModulesSubtitle": "Module ein- oder ausschalten. Kernmodule sind immer aktiv.",
   "settingsModulesSaveSuccess": "Gespeichert",
   "settingsModulesSaveFailed": "Speichern fehlgeschlagen. Zum Wiederholen ziehen.",
-  "settingsModulesRetry": "Wiederholen"
+  "settingsModulesRetry": "Wiederholen",
+  "commonRetry": "Wiederholen",
+  "commonLoading": "Wird geladen...",
+  "currenciesBootstrapLoading": "Währungen werden geladen...",
+  "currenciesBootstrapErrorTitle": "Währungen konnten nicht geladen werden",
+  "currenciesBootstrapErrorBody": "Wir müssen die Währungsliste laden, bevor du fortfahren kannst. Prüfe deine Verbindung und versuche es erneut."
 }

@@ -2266,6 +2266,36 @@ abstract class AppLocalizations {
   /// **'Retry'**
   String get retry;
 
+  /// No description provided for @commonRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get commonRetry;
+
+  /// No description provided for @commonLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading...'**
+  String get commonLoading;
+
+  /// No description provided for @currenciesBootstrapLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading currencies...'**
+  String get currenciesBootstrapLoading;
+
+  /// No description provided for @currenciesBootstrapErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load currencies'**
+  String get currenciesBootstrapErrorTitle;
+
+  /// No description provided for @currenciesBootstrapErrorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We need to load the currency list before you continue. Check your connection and try again.'**
+  String get currenciesBootstrapErrorBody;
+
   /// No description provided for @dismiss.
   ///
   /// In en, this message translates to:
