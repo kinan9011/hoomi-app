@@ -117,10 +117,7 @@ class _DrawerNode {
 /// Footer entries — settings (real route) plus a synthetic sign-out action.
 /// Sign-out is not a route, so it lives outside the manifest.
 List<RouteSpec> footerEntries() {
-  final settings = routeManifest.where((r) => r.id == 'settings').firstOrNull;
   return [
-    if (settings != null) settings,
-    _signOutDestination,
   ];
 }
 
@@ -193,23 +190,13 @@ class ModuleNavigationTree extends ConsumerWidget {
                 )
               : _ExpandableGroup(node: node, onNavigate: onNavigate),
         ),
-        if (isSuperuser) ...[
-          const SizedBox(height: HoomiSpacing.md),
-          const Divider(),
-          _AdminSection(
-            selectedRoute: selectedRoute,
-            onTap: () => onNavigate?.call('/admin/users'),
-          ),
-        ],
         const SizedBox(height: HoomiSpacing.lg),
         const Divider(),
         ...footerEntries().map(
           (spec) => _FooterTile(
             spec: spec,
             selected: spec.path == selectedRoute,
-            onTap: spec.id == _signOutRouteId
-                ? () => onSignOut?.call()
-                : () => onNavigate?.call(spec.path),
+            onTap: () => onNavigate?.call(spec.path),
           ),
         ),
         const SizedBox(height: HoomiSpacing.xl),
@@ -244,55 +231,6 @@ class _DrawerHeader extends StatelessWidget {
           ),
         ),
         const SizedBox(height: HoomiSpacing.sm),
-      ],
-    );
-  }
-}
-
-class _AdminSection extends StatelessWidget {
-  const _AdminSection({
-    required this.selectedRoute,
-    required this.onTap,
-  });
-
-  final String? selectedRoute;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final isSelected = selectedRoute?.startsWith('/admin') ?? false;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: HoomiSpacing.sm,
-            vertical: HoomiSpacing.xs,
-          ),
-          child: Text(
-            l10n.adminDrawerLabel,
-            style: theme.textTheme.titleSmall?.copyWith(
-              color: theme.colorScheme.error,
-            ),
-          ),
-        ),
-        ListTile(
-          contentPadding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-          ),
-          leading: Icon(
-            Icons.admin_panel_settings_outlined,
-            color: theme.colorScheme.error,
-          ),
-          title: Text(l10n.adminPanelTitle),
-          selected: isSelected,
-          selectedTileColor: theme.colorScheme.errorContainer.withValues(alpha: 0.3),
-          onTap: onTap,
-        ),
       ],
     );
   }
@@ -444,10 +382,7 @@ class _FooterTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final label = spec.id == _signOutRouteId
-        ? l10n.signOut
-        : l10n.settings;
+    final label = spec.id;
     final theme = Theme.of(context);
 
     return ListTile(

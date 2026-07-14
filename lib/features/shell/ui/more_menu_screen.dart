@@ -21,6 +21,8 @@ class MoreMenuScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final typography = Theme.of(context).extension<HoomiTypography>()!;
+    final isSuperuser =
+        ref.watch(authControllerProvider).user?.isSuperuser ?? false;
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.more, style: typography.displayTitle)),
@@ -60,6 +62,21 @@ class MoreMenuScreen extends ConsumerWidget {
             Icons.shield_outlined,
             l10n.securityTitle,
             () => context.push(Routes.profileSecurity_),
+          ),
+          _tile(
+            context,
+            colors,
+            Icons.settings,
+            l10n.settings,
+            () => context.push(Routes.settings_),
+          ),
+          if (isSuperuser)
+          _tile(
+            context,
+            colors,
+            Icons.admin_panel_settings_outlined,
+            l10n.adminPanelTitle,
+            () => context.push(Routes.adminUsers_),
           ),
           _tile(
             context,
