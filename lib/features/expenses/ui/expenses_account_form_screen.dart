@@ -179,7 +179,7 @@ class _ExpensesAccountFormScreenState
                                 ),
                               ))
                           .toList(),
-                      onChanged: (v) {
+                      onChanged: _submitting ? null : (v) {
                         if (v == null) return;
                         setState(() => _currency = v);
                       },
