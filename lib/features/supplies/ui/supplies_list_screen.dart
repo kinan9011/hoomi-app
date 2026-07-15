@@ -110,9 +110,11 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
 
     if (state.status == SuppliesStatus.loading && state.items.isEmpty) {
       return Scaffold(
-        body: LoadingView(
-          message: l10n.pantrySuppliesLoading,
-          semanticsLabel: l10n.pantrySuppliesLoading,
+        body: SafeArea(
+          child: LoadingView(
+            message: l10n.pantrySuppliesLoading,
+            semanticsLabel: l10n.pantrySuppliesLoading,
+          ),
         ),
         floatingActionButton: _buildFab(context),
       );
@@ -120,10 +122,12 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
 
     if (state.status == SuppliesStatus.failure && state.items.isEmpty) {
       return Scaffold(
-        body: ErrorView(
-          message: l10n.pantrySuppliesError,
-          retryLabel: l10n.commonRetry,
-          onRetry: controller.retry,
+        body: SafeArea(
+          child: ErrorView(
+            message: l10n.pantrySuppliesError,
+            retryLabel: l10n.commonRetry,
+            onRetry: controller.retry,
+          ),
         ),
         floatingActionButton: _buildFab(context),
       );
@@ -137,135 +141,139 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
 
     return Scaffold(
       floatingActionButton: _buildFab(context),
-      body: RefreshIndicator(
-        onRefresh: controller.refresh,
-        child: CustomScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          slivers: [
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  HoomiSpacing.md,
-                  HoomiSpacing.sm,
-                  HoomiSpacing.md,
-                  0,
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: TextField(
-                        controller: _searchController,
-                        focusNode: _searchFocusNode,
-                        decoration: InputDecoration(
-                          hintText: l10n.pantrySuppliesSearchHint,
-                          prefixIcon: const Icon(Icons.search_outlined),
-                          suffixIcon:
-                              _searchFocusNode.hasFocus ||
-                                  _searchController.text.isNotEmpty
-                                  ? IconButton(
-                                      icon: const Icon(Icons.clear),
-                                      onPressed: () {
-                                        if (_searchController
-                                            .text.isNotEmpty) {
-                                          _searchController.clear();
-                                        } else {
-                                          _searchFocusNode.unfocus();
-                                        }
-                                        setState(() {});
-                                      },
-                                    )
-                                  : null,
-                          filled: true,
-                          fillColor: colors.surfaceAlt,
-                          border: OutlineInputBorder(
-                            borderRadius:
-                                BorderRadius.circular(HoomiSpacing.radiusMd),
-                            borderSide: BorderSide.none,
+      body: SafeArea(
+        child: RefreshIndicator(
+          onRefresh: controller.refresh,
+          child: CustomScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            slivers: [
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    HoomiSpacing.md,
+                    HoomiSpacing.sm,
+                    HoomiSpacing.md,
+                    0,
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          controller: _searchController,
+                          focusNode: _searchFocusNode,
+                          decoration: InputDecoration(
+                            hintText: l10n.pantrySuppliesSearchHint,
+                            prefixIcon: const Icon(Icons.search_outlined),
+                            suffixIcon:
+                                _searchFocusNode.hasFocus ||
+                                    _searchController.text.isNotEmpty
+                                ? IconButton(
+                                    icon: const Icon(Icons.clear),
+                                    onPressed: () {
+                                      if (_searchController.text.isNotEmpty) {
+                                        _searchController.clear();
+                                      } else {
+                                        _searchFocusNode.unfocus();
+                                      }
+                                      setState(() {});
+                                    },
+                                  )
+                                : null,
+                            filled: true,
+                            fillColor: colors.surfaceAlt,
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(
+                                HoomiSpacing.radiusMd,
+                              ),
+                              borderSide: BorderSide.none,
+                            ),
                           ),
+                          onChanged: (_) => setState(() {}),
                         ),
-                        onChanged: (_) => setState(() {}),
                       ),
-                    ),
-                    AnimatedSize(
-                      duration: const Duration(milliseconds: 300),
-                      curve: Curves.easeOutCubic,
-                      child: _searchFocusNode.hasFocus
-                          ? const SizedBox(width: 0)
-                          : SingleChildScrollView(
-                              scrollDirection: Axis.horizontal,
-                              physics: const NeverScrollableScrollPhysics(),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Stack(
-                                    alignment: Alignment.center,
-                                    children: [
-                                      IconButton(
-                                        icon: const Icon(Icons.tune_outlined),
-                                        tooltip: l10n.pantrySuppliesFilterTooltip,
-                                        onPressed: () =>
-                                            _showFilterSheet(context),
-                                      ),
-                                      if (activeFilterCount > 0)
-                                        Positioned(
-                                          top: 8,
-                                          right: 8,
-                                          child: Container(
-                                            width: 16,
-                                            height: 16,
-                                            decoration: BoxDecoration(
-                                              color: colors.accent,
-                                              shape: BoxShape.circle,
-                                            ),
-                                            child: Center(
-                                              child: Text(
-                                                '$activeFilterCount',
-                                                style: TextStyle(
-                                                  fontSize: 10,
-                                                  fontWeight: FontWeight.w700,
-                                                  color: colors.accentInk,
+                      AnimatedSize(
+                        duration: const Duration(milliseconds: 300),
+                        curve: Curves.easeOutCubic,
+                        child: _searchFocusNode.hasFocus
+                            ? const SizedBox(width: 0)
+                            : SingleChildScrollView(
+                                scrollDirection: Axis.horizontal,
+                                physics: const NeverScrollableScrollPhysics(),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Stack(
+                                      alignment: Alignment.center,
+                                      children: [
+                                        IconButton(
+                                          icon: const Icon(Icons.tune_outlined),
+                                          tooltip:
+                                              l10n.pantrySuppliesFilterTooltip,
+                                          onPressed: () =>
+                                              _showFilterSheet(context),
+                                        ),
+                                        if (activeFilterCount > 0)
+                                          Positioned(
+                                            top: 8,
+                                            right: 8,
+                                            child: Container(
+                                              width: 16,
+                                              height: 16,
+                                              decoration: BoxDecoration(
+                                                color: colors.accent,
+                                                shape: BoxShape.circle,
+                                              ),
+                                              child: Center(
+                                                child: Text(
+                                                  '$activeFilterCount',
+                                                  style: TextStyle(
+                                                    fontSize: 10,
+                                                    fontWeight: FontWeight.w700,
+                                                    color: colors.accentInk,
+                                                  ),
                                                 ),
                                               ),
                                             ),
                                           ),
-                                        ),
-                                    ],
-                                  ),
-                                  IconButton(
-                                    icon: const Icon(Icons.swap_vert),
-                                    tooltip: l10n.foodSortBy,
-                                    onPressed: _showSortSheet,
-                                  ),
-                                  IconButton(
-                                    tooltip: l10n.pantrySuppliesCategoriesAction,
-                                    icon: const Icon(Icons.category_outlined),
-                                    onPressed: () => context.push(
-                                      Routes.pantrySuppliesCategories_,
+                                      ],
                                     ),
-                                  ),
-                                ],
+                                    IconButton(
+                                      icon: const Icon(Icons.swap_vert),
+                                      tooltip: l10n.foodSortBy,
+                                      onPressed: _showSortSheet,
+                                    ),
+                                    IconButton(
+                                      tooltip:
+                                          l10n.pantrySuppliesCategoriesAction,
+                                      icon: const Icon(Icons.category_outlined),
+                                      onPressed: () => context.push(
+                                        Routes.pantrySuppliesCategories_,
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
-                            ),
-                    ),
-                  ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-            SliverToBoxAdapter(
-              child: _buildControlsRow(context, state),
-            ),
-            const SliverToBoxAdapter(child: SizedBox(height: HoomiSpacing.sm)),
-            ..._buildItemsSlivers(context, l10n, colors, state),
-            SliverToBoxAdapter(
-              child: ItemsPaginationFooter(
-                hasMore: state.hasMore,
-                isLoadingMore: state.isLoadingMore,
-                appendError: state.appendError,
-                onLoadMore: controller.loadMore,
-                onRetryLoadMore: controller.loadMore,
+              SliverToBoxAdapter(child: _buildControlsRow(context, state)),
+              const SliverToBoxAdapter(
+                child: SizedBox(height: HoomiSpacing.sm),
               ),
-            ),
-          ],
+              ..._buildItemsSlivers(context, l10n, colors, state),
+              SliverToBoxAdapter(
+                child: ItemsPaginationFooter(
+                  hasMore: state.hasMore,
+                  isLoadingMore: state.isLoadingMore,
+                  appendError: state.appendError,
+                  onLoadMore: controller.loadMore,
+                  onRetryLoadMore: controller.loadMore,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -357,21 +365,17 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
               crossAxisSpacing: HoomiSpacing.sm,
               mainAxisSpacing: HoomiSpacing.sm,
             ),
-            delegate: SliverChildBuilderDelegate(
-              (_, i) {
-                final item = sorted[i];
-                return SupplyItemGridCard(
-                  item: item,
-                  onTap: () => context.push(
-                    Routes.pantrySuppliesDetail_(id: item.id),
-                  ),
-                  onRestock: () => _showRestockDialog(context, item),
-                  onEdit: () => _openEditScreen(context, item),
-                  onDelete: () => _confirmDelete(context, item),
-                );
-              },
-              childCount: sorted.length,
-            ),
+            delegate: SliverChildBuilderDelegate((_, i) {
+              final item = sorted[i];
+              return SupplyItemGridCard(
+                item: item,
+                onTap: () =>
+                    context.push(Routes.pantrySuppliesDetail_(id: item.id)),
+                onRestock: () => _showRestockDialog(context, item),
+                onEdit: () => _openEditScreen(context, item),
+                onDelete: () => _confirmDelete(context, item),
+              );
+            }, childCount: sorted.length),
           ),
         ),
       ];
@@ -413,7 +417,8 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
             final item = sorted[i];
             return SupplyItemCard(
               item: item,
-              onTap: () => context.push(Routes.pantrySuppliesDetail_(id: item.id)),
+              onTap: () =>
+                  context.push(Routes.pantrySuppliesDetail_(id: item.id)),
               onRestock: () => _showRestockDialog(context, item),
               onEdit: () => _openEditScreen(context, item),
               onDelete: () => _confirmDelete(context, item),
@@ -432,9 +437,11 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
     final term = _searchController.text.trim().toLowerCase();
     if (term.isEmpty) return items;
     return items
-        .where((i) =>
-            i.name.toLowerCase().contains(term) ||
-            i.description.toLowerCase().contains(term))
+        .where(
+          (i) =>
+              i.name.toLowerCase().contains(term) ||
+              i.description.toLowerCase().contains(term),
+        )
         .toList(growable: false);
   }
 
@@ -479,35 +486,37 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
       ),
       builder: (_) => SuppliesFilterSheet(
         initialQuery: currentState.query,
-        onApply: ({
-          required String? categoryId,
-          required String? locationId,
-          required bool lowStock,
-        }) async {
-          await ctrl.applyFilters(
-            categoryId: categoryId,
-            locationId: locationId,
-            lowStock: lowStock,
-          );
-        },
+        onApply:
+            ({
+              required String? categoryId,
+              required String? locationId,
+              required bool lowStock,
+            }) async {
+              await ctrl.applyFilters(
+                categoryId: categoryId,
+                locationId: locationId,
+                lowStock: lowStock,
+              );
+            },
       ),
     );
   }
 
   Future<void> _showSortSheet() async {
     final currentState = ref.read(suppliesControllerProvider);
-    final picked = await showModalBottomSheet<({SuppliesSortKey key, bool asc})>(
-      context: context,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusXl),
-        ),
-      ),
-      builder: (_) => SuppliesSortSheet(
-        currentKey: currentState.sortKey,
-        currentAsc: currentState.sortAsc,
-      ),
-    );
+    final picked =
+        await showModalBottomSheet<({SuppliesSortKey key, bool asc})>(
+          context: context,
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(
+              top: Radius.circular(HoomiSpacing.radiusXl),
+            ),
+          ),
+          builder: (_) => SuppliesSortSheet(
+            currentKey: currentState.sortKey,
+            currentAsc: currentState.sortAsc,
+          ),
+        );
     if (picked != null) {
       ref
           .read(suppliesControllerProvider.notifier)
@@ -530,7 +539,9 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
           setState(() {
             _visibleColumns = columns;
           });
-          ref.read(serverPreferencesStoreProvider).setString(
+          ref
+              .read(serverPreferencesStoreProvider)
+              .setString(
                 Env.keySuppliesVisibleColumns,
                 columns.map((c) => c.name).join(','),
               );
@@ -540,7 +551,9 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
   }
 
   Future<void> _showRestockDialog(
-      BuildContext context, SupplyItemOut item) async {
+    BuildContext context,
+    SupplyItemOut item,
+  ) async {
     final qty = await SupplyRestockDialog.show(context, itemName: item.name);
     if (qty == null || !context.mounted) return;
     final l10n = AppLocalizations.of(context)!;
@@ -570,8 +583,7 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
     );
   }
 
-  Future<void> _confirmDelete(
-      BuildContext context, SupplyItemOut item) async {
+  Future<void> _confirmDelete(BuildContext context, SupplyItemOut item) async {
     final l10n = AppLocalizations.of(context)!;
     final confirmed = await showDialog<bool>(
       context: context,
@@ -585,8 +597,7 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
           ),
           FilledButton(
             style: FilledButton.styleFrom(
-              backgroundColor:
-                  Theme.of(ctx).extension<HoomiColors>()!.danger,
+              backgroundColor: Theme.of(ctx).extension<HoomiColors>()!.danger,
             ),
             onPressed: () => Navigator.of(ctx).pop(true),
             child: Text(l10n.pantrySuppliesDeleteItemMenu),
@@ -640,9 +651,7 @@ class _ViewToggle extends StatelessWidget {
       selected: {viewMode},
       onSelectionChanged: (s) => onChanged(s.first),
       showSelectedIcon: false,
-      style: const ButtonStyle(
-        visualDensity: VisualDensity.compact,
-      ),
+      style: const ButtonStyle(visualDensity: VisualDensity.compact),
     );
   }
 }
