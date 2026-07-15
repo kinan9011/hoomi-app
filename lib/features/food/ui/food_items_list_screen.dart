@@ -105,7 +105,7 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
 
     if (state.status == FoodStatus.loading && state.items.isEmpty) {
       return Scaffold(
-        appBar: _buildAppBar(context, l10n),
+        // appBar: _buildAppBar(context, l10n),
         body: LoadingView(
           message: l10n.foodItemsLoading,
           semanticsLabel: l10n.foodItemsLoading,
@@ -116,7 +116,7 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
 
     if (state.status == FoodStatus.failure && state.items.isEmpty) {
       return Scaffold(
-        appBar: _buildAppBar(context, l10n),
+        // appBar: _buildAppBar(context, l10n),
         body: ErrorView(
           message: l10n.foodItemsError,
           retryLabel: l10n.retry,
@@ -135,7 +135,7 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
     ].where((v) => v).length;
 
     return Scaffold(
-      appBar: _buildAppBar(context, l10n),
+      // appBar: _buildAppBar(context, l10n),
       floatingActionButton: _buildFab(context),
       body: RefreshIndicator(
         onRefresh: controller.refresh,
@@ -221,6 +221,11 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
                       tooltip: l10n.foodSortBy,
                       onPressed: _showSortSheet,
                     ),
+                    IconButton(
+                      tooltip: l10n.foodCategoriesManage,
+                      icon: const Icon(Icons.label_outline),
+                      onPressed: () => context.push(Routes.pantryFoodCategories_),
+                    ),
                   ],
                 ),
               ),
@@ -258,11 +263,6 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
     return AppBar(
       title: Text(l10n.foodItemsTitle),
       actions: [
-        IconButton(
-          tooltip: l10n.foodCategoriesManage,
-          icon: const Icon(Icons.label_outline),
-          onPressed: () => context.push(Routes.pantryFoodCategories_),
-        ),
       ],
     );
   }
@@ -322,7 +322,7 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
       ];
     }
 
-    final sorted = _sortItems(state.items);
+    final sorted = _sortItems(_applyLocalSearch(state.items));
 
     if (sorted.isEmpty && state.status == FoodStatus.loaded) {
       return [
@@ -394,6 +394,18 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
         ),
       ),
     ];
+  }
+
+  // ponytail: backend search via `q`/`name` params is unreliable (returns all
+  // items regardless of term on the current backend). Apply a local substring
+  // filter on the controller text so the list visibly narrows on every keystroke.
+  // Remove when backend filters food items by `q`.
+  List<FoodItemOut> _applyLocalSearch(List<FoodItemOut> items) {
+    final term = _searchController.text.trim().toLowerCase();
+    if (term.isEmpty) return items;
+    return items
+        .where((i) => i.name.toLowerCase().contains(term))
+        .toList(growable: false);
   }
 
   List<FoodItemOut> _sortItems(List<FoodItemOut> items) {
