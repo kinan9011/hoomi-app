@@ -455,6 +455,8 @@ git commit -m "feat(supplies): detail controller consume action + tests"
 - Consumes: `controller.consumeItem`, `state.consumeStatus`, new l10n keys (`pantrySuppliesConsume*`).
 - Produces: `SupplyItemDetailScreen` rendering an inline qty stepper + Consume button inside `_buildHeaderCard` when `item.quantity > 0`; SnackBar feedback for success/failure; submitting state disables the button.
 
+**Approach:** keep `SupplyItemDetailScreen` as `ConsumerWidget` (no refactor). Extract a small private stateful widget `_ConsumeStepper` for the header row; pass callbacks. Minimal diff to existing screen code.
+
 - [ ] **Step 1: Add the consume listener next to the delete listener**
 
 In `SupplyItemDetailScreen.build`, directly below the existing `ref.listen` block for `deleteStatus`, add:
@@ -485,112 +487,7 @@ In `SupplyItemDetailScreen.build`, directly below the existing `ref.listen` bloc
     );
 ```
 
-`SupplyItemDetailScreen` is currently `ConsumerWidget` (stateless). To hold the qty controller + validation, convert it into a `ConsumerStatefulWidget`. The full refactor below assumes this conversion. If you want to avoid that, push the stateful chunk into a private widget — see **Alternative** at the end of this task before deciding.
-
-**Refactor path (chosen — keeps logic local):**
-
-Replace the existing class declaration (lines ~19–23 of `supply_item_detail_screen.dart`) with:
-
-```dart
-class SupplyItemDetailScreen extends ConsumerStatefulWidget {
-  const SupplyItemDetailScreen({super.key, required this.itemId});
-
-  final String itemId;
-
-  @override
-  ConsumerState<SupplyItemDetailScreen> createState() =>
-      _SupplyItemDetailScreenState();
-}
-```
-
-Then add a new state class below `_EditBatchSheetWrapper` (end of file) holding the qty controller, error text, increment/decrement/submit methods:
-
-```dart
-// ─── Screen State ─────────────────────────────────────────────────────────────
-
-class _SupplyItemDetailScreenState extends ConsumerState<SupplyItemDetailScreen> {
-  final _consumeQtyCtrl = TextEditingController(text: '1');
-  String? _consumeQtyError;
-
-  @override
-  void dispose() {
-    _consumeQtyCtrl.dispose();
-    super.dispose();
-  }
-
-  num? _parseQty() {
-    final raw = _consumeQtyCtrl.text.trim();
-    final n = num.tryParse(raw);
-    if (n == null || n <= 0) return null;
-    return n;
-  }
-
-  void _bumpQty(num delta, num available) {
-    final current = _parseQty() ?? 0;
-    final next = (current + delta).clamp(1, available);
-    _consumeQtyCtrl.text = next.toString();
-    _consumeQtyCtrl.selection = TextSelection.fromPosition(
-      TextPosition(offset: _consumeQtyCtrl.text.length),
-    );
-    if (_consumeQtyError != null) {
-      setState(() => _consumeQtyError = null);
-    }
-  }
-
-  Future<void> _submitConsume(SupplyItemOut item) async {
-    final l10n = AppLocalizations.of(context)!;
-    final qty = _parseQty();
-    if (qty == null) {
-      setState(() => _consumeQtyError = l10n.pantrySuppliesConsumeQtyRequired);
-      return;
-    }
-    if (qty > item.quantity) {
-      setState(() => _consumeQtyError = l10n.pantrySuppliesConsumeQtyTooLarge);
-      return;
-    }
-    setState(() => _consumeQtyError = null);
-    await ref
-        .read(suppliesDetailControllerProvider(widget.itemId).notifier)
-        .consumeItem(SupplyConsumeRequest(quantity: qty));
-    if (!mounted) return;
-    _consumeQtyCtrl.text = '1';
-  }
-
-  @override
-  Widget build(BuildContext context) =>
-      _SupplyItemDetailScreenView(state: this);
-}
-
-// ─── Screen View (stateless; reads state) ─────────────────────────────────────
-
-class _SupplyItemDetailScreenView extends ConsumerWidget {
-  const _SupplyItemDetailScreenView({required this.state});
-
-  final _SupplyItemDetailScreenState state;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final itemId = state.widget.itemId;
-    final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final detailState = ref.watch(suppliesDetailControllerProvider(itemId));
-    final controller =
-        ref.read(suppliesDetailControllerProvider(itemId).notifier);
-
-    // (existing delete listener + state guard cascade, copied unchanged
-    //  but adapted to read from ref/context. They need `state.widget` for
-    //  itemId and `state` for mounted checks via state.mounted.)
-
-    // … [PASTE the existing build body here, replacing `this` with `state.widget`
-    //   where appropriate — every reference to `state` from the old class
-    //   becomes `detailState`, every `itemId` becomes `state.widget.itemId`.] …
-  }
-}
-```
-
-Actually, the refactor described above is intrusive and risky. **Take the simpler path instead:** keep `SupplyItemDetailScreen` as a `ConsumerWidget`, extract a small private stateful widget `_ConsumeStepper` for the header row, and pass callbacks. The screen file size grows by ~80 lines but stays flat.
-
-**Simpler path — use this.** Replace the original refactor with the snippet below.
+No change to the existing `ref.listen` for `deleteStatus`, no change to the `SupplyItemDetailScreen` class declaration.
 
 - [ ] **Step 2: Create the private `_ConsumeStepper` widget at the bottom of `supply_item_detail_screen.dart`**
 
@@ -717,7 +614,27 @@ class _ConsumeStepperState extends State<_ConsumeStepper> {
 
 - [ ] **Step 3: Embed the stepper inside `_buildHeaderCard`**
 
-In `_buildHeaderCard`, after the existing `if (item.description.isNotEmpty) ...[ const SizedBox(height: HoomiSpacing.md), Text(item.description, ...) ]` block and **before the closing `)` of `Column`**, insert:
+`_buildHeaderCard` currently takes `(BuildContext, SupplyItemOut, HoomiColors, AppLocalizations)` and reads `item` directly. To call `controller.consumeItem` from inside, pass two extra pieces: `state` (so the stepper observes `consumeStatus`) and the `itemId` string.
+
+Update the signature (line ~200 of `supply_item_detail_screen.dart`) to:
+
+```dart
+  Widget _buildHeaderCard(
+    BuildContext context,
+    SupplyItemOut item,
+    HoomiColors colors,
+    AppLocalizations l10n,
+    SuppliesDetailState state,
+  ) {
+```
+
+Update the call site (line ~142, the `_buildHeaderCard(context, item, colors, l10n)` invocation) to:
+
+```dart
+                      _buildHeaderCard(context, item, colors, l10n, state),
+```
+
+Then inside the body, after the existing `if (item.description.isNotEmpty) ...[ const SizedBox(height: HoomiSpacing.md), Text(item.description, ...) ]` block and **before the closing `)` of `Column`**, insert:
 
 ```dart
             if (item.quantity > 0) ...[
@@ -728,34 +645,15 @@ In `_buildHeaderCard`, after the existing `if (item.description.isNotEmpty) ...[
                 isSubmitting: state.consumeStatus ==
                     SuppliesMutationStatus.submitting,
                 onSubmit: (qty) async {
-                  await controller.consumeItem(
-                    SupplyConsumeRequest(quantity: qty),
-                  );
+                  await ref
+                      .read(suppliesDetailControllerProvider(itemId).notifier)
+                      .consumeItem(SupplyConsumeRequest(quantity: qty));
                 },
               ),
             ],
 ```
 
-This requires `_buildHeaderCard` to receive `WidgetRef ref` (or a `controller`+`state` pair). Change the signature and call site:
-
-- Update the signature at line ~200 of `supply_item_detail_screen.dart`:
-
-```dart
-  Widget _buildHeaderCard(
-    BuildContext context,
-    SuppliesDetailState state,
-    HoomiColors colors,
-    AppLocalizations l10n,
-  ) {
-```
-
-- Update the call site (line ~142, the `_buildHeaderCard(context, item, colors, l10n)` invocation):
-
-```dart
-                      _buildHeaderCard(context, state, colors, l10n),
-```
-
-- The new body reads `item = state.detail!;` at the top, then continues the existing Column building as before.
+(`itemId` is already in scope from the enclosing `SupplyItemDetailScreen`.)
 
 - [ ] **Step 4: Import `SupplyConsumeRequest`**
 
