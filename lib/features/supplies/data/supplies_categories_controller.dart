@@ -9,6 +9,8 @@ enum SuppliesCategoriesStatus { initial, loading, loaded, empty, failure }
 
 enum SuppliesCategoryMutationStatus { idle, submitting, success, failure }
 
+enum SuppliesCategoryNameSort { asc, desc }
+
 class SuppliesCategoriesState {
   const SuppliesCategoriesState({
     required this.categories,
@@ -16,6 +18,8 @@ class SuppliesCategoriesState {
     this.error,
     required this.mutationStatus,
     this.mutationError,
+    this.searchQuery = '',
+    this.nameSort = SuppliesCategoryNameSort.asc,
   });
 
   const SuppliesCategoriesState.initial()
@@ -23,13 +27,34 @@ class SuppliesCategoriesState {
       status = SuppliesCategoriesStatus.initial,
       error = null,
       mutationStatus = SuppliesCategoryMutationStatus.idle,
-      mutationError = null;
+      mutationError = null,
+      searchQuery = '',
+      nameSort = SuppliesCategoryNameSort.asc;
 
   final List<SupplyCategoryOut> categories;
   final SuppliesCategoriesStatus status;
   final Object? error;
   final SuppliesCategoryMutationStatus mutationStatus;
   final Object? mutationError;
+  final String searchQuery;
+  final SuppliesCategoryNameSort nameSort;
+
+  List<SupplyCategoryOut> get visibleCategories {
+    final query = searchQuery.trim().toLowerCase();
+    final filtered = query.isEmpty
+        ? categories
+        : categories
+            .where((c) =>
+                c.name.toLowerCase().contains(query) ||
+                c.description.toLowerCase().contains(query))
+            .toList(growable: false);
+    final sorted = [...filtered];
+    sorted.sort((a, b) {
+      final cmp = a.name.toLowerCase().compareTo(b.name.toLowerCase());
+      return nameSort == SuppliesCategoryNameSort.asc ? cmp : -cmp;
+    });
+    return sorted;
+  }
 
   SuppliesCategoriesState copyWith({
     List<SupplyCategoryOut>? categories,
@@ -39,6 +64,8 @@ class SuppliesCategoriesState {
     SuppliesCategoryMutationStatus? mutationStatus,
     Object? mutationError,
     bool clearMutationError = false,
+    String? searchQuery,
+    SuppliesCategoryNameSort? nameSort,
   }) {
     return SuppliesCategoriesState(
       categories: categories ?? this.categories,
@@ -47,6 +74,8 @@ class SuppliesCategoriesState {
       mutationStatus: mutationStatus ?? this.mutationStatus,
       mutationError:
           clearMutationError ? null : (mutationError ?? this.mutationError),
+      searchQuery: searchQuery ?? this.searchQuery,
+      nameSort: nameSort ?? this.nameSort,
     );
   }
 }
@@ -203,6 +232,18 @@ class SuppliesCategoriesController
     state = state.copyWith(
       mutationStatus: SuppliesCategoryMutationStatus.idle,
       clearMutationError: true,
+    );
+  }
+
+  void setSearch(String query) {
+    state = state.copyWith(searchQuery: query);
+  }
+
+  void toggleNameSort() {
+    state = state.copyWith(
+      nameSort: state.nameSort == SuppliesCategoryNameSort.asc
+          ? SuppliesCategoryNameSort.desc
+          : SuppliesCategoryNameSort.asc,
     );
   }
 

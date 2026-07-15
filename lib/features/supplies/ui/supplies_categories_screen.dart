@@ -26,9 +26,11 @@ class SuppliesCategoriesScreen extends ConsumerWidget {
     if (state.status == SuppliesCategoriesStatus.loading &&
         state.categories.isEmpty) {
       return Scaffold(
-        body: LoadingView(
-          message: l10n.pantryCategoriesLoading,
-          semanticsLabel: l10n.pantryCategoriesLoading,
+        body: SafeArea(
+          child: LoadingView(
+            message: l10n.pantryCategoriesLoading,
+            semanticsLabel: l10n.pantryCategoriesLoading,
+          ),
         ),
       );
     }
@@ -36,43 +38,64 @@ class SuppliesCategoriesScreen extends ConsumerWidget {
     if (state.status == SuppliesCategoriesStatus.failure &&
         state.categories.isEmpty) {
       return Scaffold(
-        body: ErrorView(
-          message: l10n.pantryCategoriesError,
-          retryLabel: l10n.retry,
-          onRetry: controller.retry,
+        body: SafeArea(
+          child: ErrorView(
+            message: l10n.pantryCategoriesError,
+            retryLabel: l10n.retry,
+            onRetry: controller.load,
+          ),
         ),
       );
     }
 
-   // ToDo: final visible = state.visibleCategories;
+    final visible = state.visibleCategories;
     final hasCategories = state.categories.isNotEmpty;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.pantryCategoriesTitle),
+      appBar: AppBar(title: Text(l10n.pantryCategoriesTitle)),
+      floatingActionButton: FloatingActionButton(
+        tooltip: l10n.addSupplyCategoryTooltip,
+        onPressed: () => _showCreateSheet(context, ref, l10n),
+        child: const Icon(Icons.add),
       ),
-      body: state.status == SuppliesCategoriesStatus.empty
-          ? EmptyStateView(
-              icon: Icons.category_outlined,
-              title: l10n.pantryCategoriesEmpty,
-              subtitle: l10n.pantryCategoriesEmptyBody,
-              action: FilledButton(
-                onPressed: () => _showCreateSheet(context, ref, l10n),
-                child: Text(l10n.addSupplyCategory),
-              ),
-            )
-          : ListView.separated(
-              itemCount: state.categories.length,
-              separatorBuilder: (_, _) =>
-                  Divider(height: 1, color: colors.hairlineSoft),
-              itemBuilder: (_, i) => SupplyCategoryRow(
-                category: state.categories[i],
-                onEdit: () =>
-                    _showEditSheet(context, ref, l10n, state.categories[i]),
-                onDelete: () =>
-                    _showDeleteSheet(context, ref, l10n, colors, state.categories[i]),
-              ),
+      body: SafeArea(
+        child: Column(
+          children: [
+            if (hasCategories) _CategoriesToolbar(state: state),
+            Expanded(
+              child: state.status == SuppliesCategoriesStatus.empty
+                  ? EmptyStateView(
+                      icon: Icons.category_outlined,
+                      title: l10n.pantryCategoriesEmpty,
+                      subtitle: l10n.pantryCategoriesEmptyBody,
+                      action: FilledButton(
+                        onPressed: () => _showCreateSheet(context, ref, l10n),
+                        child: Text(l10n.addSupplyCategory),
+                      ),
+                    )
+                  : visible.isEmpty
+                  ? EmptyStateView(
+                      icon: Icons.search_off_outlined,
+                      title: l10n.pantryCategoriesNoResults(state.searchQuery),
+                    )
+                  : ListView.separated(
+                      itemCount: visible.length,
+                      separatorBuilder: (_, _) =>
+                          Divider(height: 1, color: colors.hairlineSoft),
+                      itemBuilder: (_, i) {
+                        final cat = visible[i];
+                        return SupplyCategoryRow(
+                          category: cat,
+                          onEdit: () => _showEditSheet(context, ref, l10n, cat),
+                          onDelete: () =>
+                              _showDeleteSheet(context, ref, l10n, colors, cat),
+                        );
+                      },
+                    ),
             ),
+          ],
+        ),
+      ),
     );
   }
 
@@ -192,12 +215,12 @@ class _CategoryFormSheet extends ConsumerStatefulWidget {
   final String title;
   final String initialName;
   final String initialDescription;
+
   // Returns true on success, false on failure
   final Future<bool> Function(String name, String description) onSubmit;
 
   @override
-  ConsumerState<_CategoryFormSheet> createState() =>
-      _CategoryFormSheetState();
+  ConsumerState<_CategoryFormSheet> createState() => _CategoryFormSheetState();
 }
 
 class _CategoryFormSheetState extends ConsumerState<_CategoryFormSheet> {
@@ -303,6 +326,136 @@ class _CategoryFormSheetState extends ConsumerState<_CategoryFormSheet> {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+// ─── Toolbar (search + sort) ──────────────────────────────────────────────────
+
+class _CategoriesToolbar extends ConsumerStatefulWidget {
+  const _CategoriesToolbar({required this.state});
+
+  final SuppliesCategoriesState state;
+
+  @override
+  ConsumerState<_CategoriesToolbar> createState() => _CategoriesToolbarState();
+}
+
+class _CategoriesToolbarState extends ConsumerState<_CategoriesToolbar> {
+  late final TextEditingController _searchCtrl;
+  late final FocusNode _focusNode;
+  late bool _searchFocused;
+
+  @override
+  void initState() {
+    super.initState();
+    _searchCtrl = TextEditingController(text: widget.state.searchQuery);
+    _focusNode = FocusNode();
+    _searchFocused = _focusNode.hasFocus;
+    _focusNode.addListener(_onFocusChanged);
+  }
+
+  void _onFocusChanged() {
+    if (_focusNode.hasFocus != _searchFocused) {
+      setState(() => _searchFocused = _focusNode.hasFocus);
+    }
+  }
+
+  @override
+  void dispose() {
+    _focusNode.removeListener(_onFocusChanged);
+    _searchCtrl.dispose();
+    _focusNode.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        HoomiSpacing.md,
+        HoomiSpacing.sm,
+        HoomiSpacing.md,
+        HoomiSpacing.xs,
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: TextField(
+              controller: _searchCtrl,
+              focusNode: _focusNode,
+              onChanged: (v) => ref
+                  .read(suppliesCategoriesControllerProvider.notifier)
+                  .setSearch(v),
+              decoration: InputDecoration(
+                hintText: l10n.pantryCategoriesSearchHint,
+                hintStyle: TextStyle(color: colors.inkMuted),
+                prefixIcon: const Icon(Icons.search),
+                filled: true,
+                fillColor: colors.surfaceAlt,
+                isDense: true,
+                contentPadding: const EdgeInsets.symmetric(vertical: 12),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                  borderSide: BorderSide(color: colors.hairlineSoft, width: 1),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                  borderSide: BorderSide(color: colors.hairlineSoft, width: 1),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                  borderSide: BorderSide(color: colors.accent, width: 1.5),
+                ),
+                suffixIcon: _searchCtrl.text.isNotEmpty
+                    ? IconButton(
+                        tooltip: l10n.pantryCategoriesClearSearch,
+                        onPressed: () {
+                          _searchCtrl.clear();
+                          ref
+                              .read(suppliesCategoriesControllerProvider.notifier)
+                              .setSearch('');
+                          setState(() {});
+                        },
+                        icon: const Icon(Icons.close),
+                      )
+                    : null,
+              ),
+            ),
+          ),
+          AnimatedSize(
+            duration: const Duration(milliseconds: 300),
+            curve: Curves.easeOutCubic,
+            child: _searchFocused
+                ? const SizedBox(width: 0)
+                : SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    physics: const NeverScrollableScrollPhysics(),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const SizedBox(width: HoomiSpacing.sm),
+                        IconButton(
+                          tooltip: l10n.pantryCategoriesSortByName,
+                          icon: Icon(
+                            widget.state.nameSort == SuppliesCategoryNameSort.asc
+                                ? Icons.arrow_upward
+                                : Icons.arrow_downward,
+                          ),
+                          onPressed: () => ref
+                              .read(suppliesCategoriesControllerProvider.notifier)
+                              .toggleNameSort(),
+                        ),
+                      ],
+                    ),
+                  ),
+          ),
+        ],
       ),
     );
   }

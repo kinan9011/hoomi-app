@@ -8392,11 +8392,41 @@ abstract class AppLocalizations {
   /// **'Create a category to organise your supplies.'**
   String get pantryCategoriesEmptyBody;
 
+  /// No description provided for @pantryCategoriesSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search categories'**
+  String get pantryCategoriesSearchHint;
+
+  /// No description provided for @pantryCategoriesSortByName.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by name'**
+  String get pantryCategoriesSortByName;
+
+  /// No description provided for @pantryCategoriesClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get pantryCategoriesClearSearch;
+
+  /// No description provided for @pantryCategoriesNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No categories match \"{query}\"'**
+  String pantryCategoriesNoResults(String query);
+
   /// No description provided for @addSupplyCategory.
   ///
   /// In en, this message translates to:
   /// **'Add category'**
   String get addSupplyCategory;
+
+  /// No description provided for @addSupplyCategoryTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Add supply category'**
+  String get addSupplyCategoryTooltip;
 
   /// No description provided for @pantryCategoryEdit.
   ///

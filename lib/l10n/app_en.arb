@@ -1846,7 +1846,19 @@
   "pantryCategoriesError": "Could not load categories. Please try again.",
   "pantryCategoriesEmpty": "No categories yet",
   "pantryCategoriesEmptyBody": "Create a category to organise your supplies.",
+  "pantryCategoriesSearchHint": "Search categories",
+  "pantryCategoriesSortByName": "Sort by name",
+  "pantryCategoriesClearSearch": "Clear search",
+  "pantryCategoriesNoResults": "No categories match \"{query}\"",
+  "@pantryCategoriesNoResults": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
   "addSupplyCategory": "Add category",
+  "addSupplyCategoryTooltip": "Add supply category",
   "pantryCategoryEdit": "Edit category",
   "pantryCategoryDeleteTitle": "Delete category?",
   "pantryCategoryDeleteDescription": "\"{name}\" will be removed. Items in this category will become uncategorised.",

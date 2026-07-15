@@ -4472,7 +4472,24 @@ class AppLocalizationsEn extends AppLocalizations {
       'Create a category to organise your supplies.';
 
   @override
+  String get pantryCategoriesSearchHint => 'Search categories';
+
+  @override
+  String get pantryCategoriesSortByName => 'Sort by name';
+
+  @override
+  String get pantryCategoriesClearSearch => 'Clear search';
+
+  @override
+  String pantryCategoriesNoResults(String query) {
+    return 'No categories match \"$query\"';
+  }
+
+  @override
   String get addSupplyCategory => 'Add category';
+
+  @override
+  String get addSupplyCategoryTooltip => 'Add supply category';
 
   @override
   String get pantryCategoryEdit => 'Edit category';
