@@ -3238,5 +3238,6 @@
   "expiry": "تاريخ الانتهاء",
   "location": "الموقع",
   "actions": "الإجراءات",
-  "markConsumed": "تحديد كمستهلك"
+  "markConsumed": "تحديد كمستهلك",
+  "pantrySuppliesTotalStock": "إجمالي المخزون"
 }

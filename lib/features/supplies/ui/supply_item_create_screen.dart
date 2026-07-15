@@ -350,6 +350,8 @@ class _SupplyItemCreateScreenState
     if (!isEdit) {
       // PITFALL-04: refresh list so new item appears
       ctrl.refresh();
+    } else {
+      ref.invalidate(suppliesDetailControllerProvider(widget.initial!.id));
     }
     ctrl.clearCreateFeedback();
     if (mounted) {

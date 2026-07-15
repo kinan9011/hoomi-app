@@ -141,5 +141,6 @@
   "location": "Ort",
   "actions": "Aktionen",
   "markConsumed": "Als verbraucht markieren",
-  "delete": "Löschen"
+  "delete": "Löschen",
+  "pantrySuppliesTotalStock": "Gesamtbestand"
 }

@@ -9977,4 +9977,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get columns => 'Columns';
+
+  @override
+  String get pantrySuppliesTotalStock => 'إجمالي المخزون';
 }

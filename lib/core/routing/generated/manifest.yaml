@@ -277,6 +277,16 @@ routes:
     show_in_drawer: false
     show_drawer: false
     show_back_button: true
+  - id: pantrySuppliesEdit
+    path: /pantry/supplies/:id/edit
+    module: pantry
+    parent: pantrySuppliesDetail
+    screen: SupplyItemCreateScreen
+    params:
+      id: uuid
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: true
   - id: shoppingRoot
     path: /shopping
     module: shopping

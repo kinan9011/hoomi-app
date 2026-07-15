@@ -10008,4 +10008,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get columns => 'Columns';
+
+  @override
+  String get pantrySuppliesTotalStock => 'Total Stock';
 }

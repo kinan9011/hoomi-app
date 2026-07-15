@@ -18595,6 +18595,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Columns'**
   String get columns;
+
+  /// No description provided for @pantrySuppliesTotalStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Stock'**
+  String get pantrySuppliesTotalStock;
 }
 
 class _AppLocalizationsDelegate

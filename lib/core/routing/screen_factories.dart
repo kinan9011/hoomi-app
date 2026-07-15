@@ -104,6 +104,7 @@ import '../../features/supplies/ui/supplies_categories_screen.dart';
 import '../../features/supplies/ui/supplies_list_screen.dart';
 import '../../features/supplies/ui/supply_item_create_screen.dart';
 import '../../features/supplies/ui/supply_item_detail_screen.dart';
+import '../../features/supplies/models/supplies_models.dart';
 import '../../features/subscription_tracker/ui/subscription_tracker_budgets_screen.dart';
 import '../../features/subscription_tracker/ui/subscription_tracker_calendar_screen.dart';
 import '../../features/subscription_tracker/ui/subscription_tracker_create_screen.dart';
@@ -177,6 +178,8 @@ final Map<String, ScreenFactory> screenFactories = {
       SupplyItemDetailScreen(itemId: s.pathParameters['id']!),
   'pantrySuppliesBatches': (c, s) =>
       SuppliesBatchesScreen(itemId: s.pathParameters['id']!),
+  'pantrySuppliesEdit': (c, s) =>
+      SupplyItemCreateScreen(initial: s.extra as SupplyItemOut?),
   'shoppingRoot': (c, s) {
     final showCreate = s.uri.queryParameters['showCreate'] == 'true';
     return ShoppingListsScreen(showCreateSheet: showCreate);

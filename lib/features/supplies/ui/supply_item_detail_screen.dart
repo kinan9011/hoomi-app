@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/pantry/widgets/pantry_batch_card.dart';
 import '../../../core/pantry/widgets/pantry_batch_form_sheet.dart';
+import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/confirm_delete_sheet.dart';
@@ -95,6 +96,15 @@ class SupplyItemDetailScreen extends ConsumerWidget {
           PopupMenuButton<String>(
             itemBuilder: (_) => [
               PopupMenuItem(
+                value: 'edit',
+                child: ListTile(
+                  leading: const Icon(Icons.edit_outlined),
+                  title: Text(l10n.pantrySuppliesEditItemMenu),
+                  dense: true,
+                  contentPadding: EdgeInsets.zero,
+                ),
+              ),
+              PopupMenuItem(
                 value: 'delete',
                 child: ListTile(
                   leading: Icon(Icons.delete_outline, color: colors.danger),
@@ -103,55 +113,84 @@ class SupplyItemDetailScreen extends ConsumerWidget {
                     style: TextStyle(color: colors.danger),
                   ),
                   dense: true,
+                  contentPadding: EdgeInsets.zero,
                 ),
               ),
             ],
             onSelected: (v) {
-              if (v == 'delete') _showDeleteSheet(context, ref, l10n);
+              if (v == 'edit') {
+                context.push(Routes.pantrySuppliesEdit_(id: itemId), extra: item);
+              } else if (v == 'delete') {
+                _showDeleteSheet(context, ref, l10n);
+              }
             },
           ),
         ],
       ),
-      body: RefreshIndicator(
-        onRefresh: controller.refresh,
-        child: SingleChildScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.all(HoomiSpacing.md),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _buildHeaderCard(context, item, colors),
-              const SizedBox(height: HoomiSpacing.md),
-              SectionHeader(
-                label: l10n.pantrySuppliesDetailBatchesSection,
-                actionLabel: l10n.pantrySuppliesDetailAddBatch,
-                onAction: () => _showRestockSheet(context, ref, l10n, item),
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              if (item.batches.isEmpty)
-                Text(
-                  l10n.pantrySuppliesDetailNoBatches,
-                  style: Theme.of(context)
-                      .textTheme
-                      .bodySmall
-                      ?.copyWith(color: colors.inkMuted),
-                )
-              else
-                ...item.batches.map(
-                  (b) => Padding(
-                    padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
-                    child: PantryBatchCard(
-                      batch: b,
-                      unitName: item.unit.name,
-                      onEdit: () =>
-                          _showEditBatchSheet(context, ref, l10n, item, b),
-                      onDelete: () =>
-                          _showDeleteBatchSheet(context, ref, l10n, b.id),
-                    ),
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 800),
+          child: RefreshIndicator(
+            onRefresh: controller.refresh,
+            child: CustomScrollView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              slivers: [
+                SliverPadding(
+                  padding: const EdgeInsets.all(HoomiSpacing.md),
+                  sliver: SliverList(
+                    delegate: SliverChildListDelegate([
+                      _buildHeaderCard(context, item, colors, l10n),
+                      const SizedBox(height: HoomiSpacing.md),
+                      SectionHeader(
+                        label: l10n.pantrySuppliesDetailBatchesSection,
+                        actionLabel: l10n.pantrySuppliesDetailAddBatch,
+                        onAction: () => _showRestockSheet(context, ref, l10n, item),
+                      ),
+                      const SizedBox(height: HoomiSpacing.sm),
+                    ]),
                   ),
                 ),
-              const SizedBox(height: HoomiSpacing.xl2),
-            ],
+                if (item.batches.isEmpty)
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
+                      child: Text(
+                        l10n.pantrySuppliesDetailNoBatches,
+                        style: Theme.of(context)
+                            .textTheme
+                            .bodySmall
+                            ?.copyWith(color: colors.inkMuted),
+                      ),
+                    ),
+                  )
+                else
+                  SliverPadding(
+                    padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
+                    sliver: SliverList(
+                      delegate: SliverChildBuilderDelegate(
+                        (context, index) {
+                          final b = item.batches[index];
+                          return Padding(
+                            padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
+                            child: PantryBatchCard(
+                              batch: b,
+                              unitName: item.unit.name,
+                              onEdit: () =>
+                                  _showEditBatchSheet(context, ref, l10n, item, b),
+                              onDelete: () =>
+                                  _showDeleteBatchSheet(context, ref, l10n, b.id),
+                            ),
+                          );
+                        },
+                        childCount: item.batches.length,
+                      ),
+                    ),
+                  ),
+                const SliverToBoxAdapter(
+                  child: SizedBox(height: HoomiSpacing.xl2),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -162,17 +201,28 @@ class SupplyItemDetailScreen extends ConsumerWidget {
     BuildContext context,
     SupplyItemOut item,
     HoomiColors colors,
+    AppLocalizations l10n,
   ) {
     final textTheme = Theme.of(context).textTheme;
     final isLowStock = item.quantity < item.lowStockThreshold;
 
     return Card(
+      elevation: 0,
+      color: colors.surfaceAlt.withValues(alpha: 0.5),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
+        side: BorderSide(
+          color: isLowStock ? colors.warning.withValues(alpha: 0.3) : colors.inkMuted.withValues(alpha: 0.2),
+          width: 1,
+        ),
+      ),
       child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
+        padding: const EdgeInsets.all(HoomiSpacing.lg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 if (item.category != null)
                   Container(
@@ -181,32 +231,50 @@ class SupplyItemDetailScreen extends ConsumerWidget {
                       vertical: HoomiSpacing.xs,
                     ),
                     decoration: BoxDecoration(
-                      color: colors.surfaceAlt,
-                      borderRadius:
-                          BorderRadius.circular(HoomiSpacing.radiusXs),
+                      color: colors.surface,
+                      borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
+                      border: Border.all(color: colors.inkMuted.withValues(alpha: 0.2)),
                     ),
                     child: Text(
                       item.category!.name,
-                      style:
-                          textTheme.labelSmall?.copyWith(color: colors.inkSoft),
+                      style: textTheme.labelSmall?.copyWith(
+                        color: colors.inkSoft,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
-                  )
-                else
-                  const SizedBox.shrink(),
+                  ),
                 const Spacer(),
-                Text(
-                  '${item.quantity} ${item.unit.name}',
-                  style: textTheme.titleMedium,
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      l10n.pantrySuppliesTotalStock,
+                      style: textTheme.labelMedium?.copyWith(
+                        color: colors.inkMuted,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      '${item.quantity} ${item.unit.name}',
+                      style: textTheme.headlineSmall?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: isLowStock ? colors.warning : colors.ink,
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
             if (isLowStock) ...[
-              const SizedBox(height: HoomiSpacing.xs),
-              _lowStockChip(context, colors),
+              const SizedBox(height: HoomiSpacing.sm),
+              _lowStockChip(context, colors, l10n),
             ],
             if (item.description.isNotEmpty) ...[
-              const SizedBox(height: HoomiSpacing.sm),
-              Text(item.description, style: textTheme.bodyMedium),
+              const SizedBox(height: HoomiSpacing.md),
+              Text(
+                item.description, 
+                style: textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
+              ),
             ],
           ],
         ),
@@ -214,8 +282,7 @@ class SupplyItemDetailScreen extends ConsumerWidget {
     );
   }
 
-  Widget _lowStockChip(BuildContext context, HoomiColors colors) {
-    final l10n = AppLocalizations.of(context)!;
+  Widget _lowStockChip(BuildContext context, HoomiColors colors, AppLocalizations l10n) {
     return Container(
       padding: const EdgeInsets.symmetric(
         horizontal: HoomiSpacing.sm,
@@ -224,14 +291,28 @@ class SupplyItemDetailScreen extends ConsumerWidget {
       decoration: BoxDecoration(
         color: colors.warning.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
-      ),
-      child: Text(
-        l10n.pantrySuppliesLowStockChip,
-        style: TextStyle(
-          fontSize: 13,
-          fontWeight: FontWeight.w600,
-          color: colors.warning,
+        border: Border.all(
+          color: colors.warning.withValues(alpha: 0.3),
         ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            Icons.warning_amber_rounded,
+            size: 16,
+            color: colors.warning,
+          ),
+          const SizedBox(width: HoomiSpacing.xs),
+          Text(
+            l10n.pantrySuppliesLowStockChip,
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+              color: colors.warning,
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -245,6 +326,8 @@ class SupplyItemDetailScreen extends ConsumerWidget {
   ) {
     showModalBottomSheet<void>(
       context: context,
+      constraints: const BoxConstraints(maxWidth: 600),
+      useRootNavigator: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(HoomiSpacing.radiusXl),
@@ -257,8 +340,6 @@ class SupplyItemDetailScreen extends ConsumerWidget {
         destructiveLabel: l10n.delete,
         keepLabel: l10n.pantrySuppliesDetailGoBack,
         onConfirm: () {
-          // ConfirmDeleteSheet pops internally before calling onConfirm.
-          // Navigation after delete is handled by ref.listen above.
           ref
               .read(suppliesDetailControllerProvider(itemId).notifier)
               .deleteItem();
@@ -276,6 +357,8 @@ class SupplyItemDetailScreen extends ConsumerWidget {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
+      constraints: const BoxConstraints(maxWidth: 600),
+      useRootNavigator: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(HoomiSpacing.radiusXl),
@@ -295,6 +378,8 @@ class SupplyItemDetailScreen extends ConsumerWidget {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
+      constraints: const BoxConstraints(maxWidth: 600),
+      useRootNavigator: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(HoomiSpacing.radiusXl),
@@ -316,6 +401,8 @@ class SupplyItemDetailScreen extends ConsumerWidget {
   ) {
     showModalBottomSheet<void>(
       context: context,
+      constraints: const BoxConstraints(maxWidth: 600),
+      useRootNavigator: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(HoomiSpacing.radiusXl),
@@ -328,7 +415,6 @@ class SupplyItemDetailScreen extends ConsumerWidget {
         destructiveLabel: l10n.delete,
         keepLabel: l10n.pantrySuppliesDetailGoBack,
         onConfirm: () {
-          // Sheet pops itself before calling onConfirm.
           ref
               .read(suppliesDetailControllerProvider(itemId).notifier)
               .deleteBatch(batchId)
@@ -349,8 +435,6 @@ class SupplyItemDetailScreen extends ConsumerWidget {
 
 // ─── Restock Sheet Wrapper ────────────────────────────────────────────────────
 
-/// Private wrapper that re-attaches to Riverpod from inside a modal bottom
-/// sheet builder context, which is detached from the widget tree's ProviderScope.
 class _RestockSheetWrapper extends ConsumerWidget {
   const _RestockSheetWrapper({
     required this.itemId,
@@ -366,27 +450,35 @@ class _RestockSheetWrapper extends ConsumerWidget {
     final controller =
         ref.read(suppliesDetailControllerProvider(itemId).notifier);
 
+    ref.listen(
+      suppliesDetailControllerProvider(itemId).select((s) => s.restockStatus),
+      (prev, next) {
+        if (next == SuppliesMutationStatus.success) {
+          controller.clearRestockFeedback();
+          if (context.mounted) {
+            Navigator.of(context).pop();
+            ScaffoldMessenger.of(context)
+              ..clearSnackBars()
+              ..showSnackBar(
+                SnackBar(content: Text(l10n.pantrySuppliesRestockSuccess)),
+              );
+          }
+        } else if (next == SuppliesMutationStatus.failure) {
+          if (context.mounted) {
+            ScaffoldMessenger.of(context)
+              ..clearSnackBars()
+              ..showSnackBar(
+                SnackBar(content: Text(l10n.pantrySuppliesRestockError)),
+              );
+          }
+        }
+      },
+    );
+
     return PantryBatchFormSheet(
       mode: PantryBatchFormMode.restock,
       onRestockSubmit: (request) async {
         await controller.restockItem(request);
-        if (!context.mounted) return;
-        final state = ref.read(suppliesDetailControllerProvider(itemId));
-        if (state.restockStatus == SuppliesMutationStatus.success) {
-          controller.clearRestockFeedback();
-          Navigator.of(context).pop();
-          ScaffoldMessenger.of(context)
-            ..clearSnackBars()
-            ..showSnackBar(
-              SnackBar(content: Text(l10n.pantrySuppliesRestockSuccess)),
-            );
-        } else {
-          ScaffoldMessenger.of(context)
-            ..clearSnackBars()
-            ..showSnackBar(
-              SnackBar(content: Text(l10n.pantrySuppliesRestockError)),
-            );
-        }
       },
       onBatchSubmit: (food, supplies) async {},
     );
@@ -395,8 +487,6 @@ class _RestockSheetWrapper extends ConsumerWidget {
 
 // ─── Edit Batch Sheet Wrapper ─────────────────────────────────────────────────
 
-/// Private wrapper that re-attaches to Riverpod from inside a modal bottom
-/// sheet builder context for batch editing.
 class _EditBatchSheetWrapper extends ConsumerWidget {
   const _EditBatchSheetWrapper({
     required this.itemId,
@@ -413,6 +503,31 @@ class _EditBatchSheetWrapper extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final controller =
         ref.read(suppliesDetailControllerProvider(itemId).notifier);
+
+    ref.listen(
+      suppliesDetailControllerProvider(itemId).select((s) => s.batchStatus),
+      (prev, next) {
+        if (next == SuppliesMutationStatus.success) {
+          controller.clearBatchFeedback();
+          if (context.mounted) {
+            Navigator.of(context).pop();
+            ScaffoldMessenger.of(context)
+              ..clearSnackBars()
+              ..showSnackBar(
+                SnackBar(content: Text(l10n.pantryBatchFormEditTitle)),
+              );
+          }
+        } else if (next == SuppliesMutationStatus.failure) {
+          if (context.mounted) {
+            ScaffoldMessenger.of(context)
+              ..clearSnackBars()
+              ..showSnackBar(
+                SnackBar(content: Text(l10n.pantrySuppliesDetailError)),
+              );
+          }
+        }
+      },
+    );
 
     return PantryBatchFormSheet(
       mode: PantryBatchFormMode.editBatch,
@@ -431,23 +546,6 @@ class _EditBatchSheetWrapper extends ConsumerWidget {
             manufacturer: req.manufacturer,
           ),
         );
-        if (!context.mounted) return;
-        final state = ref.read(suppliesDetailControllerProvider(itemId));
-        if (state.batchStatus == SuppliesMutationStatus.success) {
-          controller.clearBatchFeedback();
-          Navigator.of(context).pop();
-          ScaffoldMessenger.of(context)
-            ..clearSnackBars()
-            ..showSnackBar(
-              SnackBar(content: Text(l10n.pantryBatchFormEditTitle)),
-            );
-        } else {
-          ScaffoldMessenger.of(context)
-            ..clearSnackBars()
-            ..showSnackBar(
-              SnackBar(content: Text(l10n.pantrySuppliesDetailError)),
-            );
-        }
       },
     );
   }

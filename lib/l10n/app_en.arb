@@ -6933,5 +6933,6 @@
   "location": "Location",
   "actions": "Actions",
   "markConsumed": "Mark Consumed",
-  "columns": "Columns"
+  "columns": "Columns",
+  "pantrySuppliesTotalStock": "Total Stock"
 }
