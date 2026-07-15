@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_card.dart';
-import '../../models/supplies_models.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../models/supplies_models.dart';
 
-class SupplyItemCard extends StatelessWidget {
+class SupplyItemCard extends ConsumerWidget {
   const SupplyItemCard({
     super.key,
     required this.item,
@@ -24,145 +25,131 @@ class SupplyItemCard extends StatelessWidget {
   final VoidCallback onDelete;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
     final isLowStock = item.quantity <= item.lowStockThreshold;
+    final hasIcon = item.icon.isNotEmpty;
 
     return Semantics(
       label:
           '${item.name}, ${item.quantity} ${item.unit.name}${isLowStock ? ", low stock" : ""}',
       child: HoomiCard(
         onTap: onTap,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _avatar(item.name, colors),
-                const SizedBox(width: HoomiSpacing.md),
-                Expanded(
-                  child: Column(
+            Container(
+              width: 48,
+              height: 48,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: colors.surfaceAlt,
+                borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+              ),
+              child: hasIcon
+                  ? Text(item.icon, style: const TextStyle(fontSize: 26))
+                  : Text(
+                      item.name.isNotEmpty ? item.name[0].toUpperCase() : '?',
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w700,
+                        color: colors.inkSoft,
+                      ),
+                    ),
+            ),
+            const SizedBox(width: HoomiSpacing.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        item.name,
-                        style: Theme.of(context).textTheme.titleLarge,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                      Expanded(
+                        child: Text(
+                          item.name,
+                          style: Theme.of(context).textTheme.titleLarge,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
-                      const SizedBox(height: HoomiSpacing.xs),
-                      Wrap(
-                        spacing: HoomiSpacing.sm,
-                        runSpacing: HoomiSpacing.xs,
-                        children: [
-                          if (item.category != null)
-                            _pill(item.category!.name, colors.surfaceAlt, colors.inkSoft),
-                          if (isLowStock)
-                            _pill(
-                              l10n.pantrySuppliesLowStockChip,
-                              colors.warning.withValues(alpha: 0.12),
-                              colors.warning,
-                            ),
-                        ],
+                      if (item.location != null)
+                        Text(
+                          item.location!.name,
+                          textAlign: TextAlign.end,
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodySmall
+                              ?.copyWith(color: colors.inkSoft),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: HoomiSpacing.xs),
+                  Row(
+                    children: [
+                      _categoryBadge(item.category?.name, colors),
+                      if (isLowStock) ...[
+                        const SizedBox(width: HoomiSpacing.xs),
+                        _lowStockBadge(l10n, colors),
+                      ],
+                      const Spacer(),
+                      Text(
+                        '${item.quantity} ${item.unit.name}',
+                        style: Theme.of(context)
+                            .textTheme
+                            .bodySmall
+                            ?.copyWith(color: colors.inkSoft),
                       ),
                     ],
                   ),
-                ),
-                PopupMenuButton<_SupplyAction>(
-                  tooltip: l10n.commonMore,
-                  onSelected: (value) {
-                    switch (value) {
-                      case _SupplyAction.edit:
-                        onEdit();
-                      case _SupplyAction.delete:
-                        onDelete();
-                      case _SupplyAction.restock:
-                        onRestock();
-                    }
-                  },
-                  itemBuilder: (_) => [
-                    PopupMenuItem(
-                      value: _SupplyAction.restock,
-                      child: Row(
-                        children: [
-                          const Icon(Icons.shopping_cart_outlined, size: 18),
-                          const SizedBox(width: HoomiSpacing.sm),
-                          Text(l10n.suppliesRestockAction),
-                        ],
-                      ),
-                    ),
-                    PopupMenuItem(
-                      value: _SupplyAction.edit,
-                      child: Row(
-                        children: [
-                          const Icon(Icons.edit_outlined, size: 18),
-                          const SizedBox(width: HoomiSpacing.sm),
-                          Text(l10n.pantrySuppliesEditItemMenu),
-                        ],
-                      ),
-                    ),
-                    PopupMenuItem(
-                      value: _SupplyAction.delete,
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.delete_outline,
-                            size: 18,
-                            color: colors.danger,
-                          ),
-                          const SizedBox(width: HoomiSpacing.sm),
-                          Text(
-                            l10n.pantrySuppliesDeleteItemMenu,
-                            style: TextStyle(color: colors.danger),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ],
+                  const SizedBox(height: HoomiSpacing.xs),
+                  _expiryChip(item.expiryDate, l10n, colors),
+                ],
+              ),
             ),
-            const SizedBox(height: HoomiSpacing.sm),
-            Row(
-              children: [
-                Expanded(
-                  child: _metric(
-                    context,
-                    l10n.pantrySuppliesQuantityLabel,
-                    '${item.quantity} ${item.unit.name}',
-                    colors,
+            PopupMenuButton<_SupplyAction>(
+              icon: const Icon(Icons.more_vert),
+              onSelected: (value) {
+                switch (value) {
+                  case _SupplyAction.restock:
+                    onRestock();
+                  case _SupplyAction.edit:
+                    onEdit();
+                  case _SupplyAction.delete:
+                    onDelete();
+                }
+              },
+              itemBuilder: (_) => [
+                PopupMenuItem(
+                  value: _SupplyAction.restock,
+                  child: ListTile(
+                    leading: const Icon(Icons.shopping_cart_outlined),
+                    title: Text(l10n.suppliesRestockAction),
+                    dense: true,
                   ),
                 ),
-                Expanded(
-                  child: _metric(
-                    context,
-                    l10n.pantrySuppliesLocationLabel,
-                    item.location?.name ?? '—',
-                    colors,
+                PopupMenuItem(
+                  value: _SupplyAction.edit,
+                  child: ListTile(
+                    leading: const Icon(Icons.edit_outlined),
+                    title: Text(l10n.pantrySuppliesEditItemMenu),
+                    dense: true,
                   ),
                 ),
-              ],
-            ),
-            const SizedBox(height: HoomiSpacing.xs),
-            Row(
-              children: [
-                Expanded(
-                  child: _metric(
-                    context,
-                    l10n.pantrySuppliesPriceLabel,
-                    _formatPrice(item.price),
-                    colors,
-                  ),
-                ),
-                Expanded(
-                  child: _metric(
-                    context,
-                    l10n.pantrySuppliesExpiryLabel,
-                    _formatExpiry(item.expiryDate),
-                    colors,
-                    accentExpiry: _isExpiringSoon(item.expiryDate),
+                PopupMenuItem(
+                  value: _SupplyAction.delete,
+                  child: ListTile(
+                    leading: Icon(
+                      Icons.delete_outline,
+                      color: colors.danger,
+                    ),
+                    title: Text(
+                      l10n.pantrySuppliesDeleteItemMenu,
+                      style: TextStyle(color: colors.danger),
+                    ),
+                    dense: true,
                   ),
                 ),
               ],
@@ -172,98 +159,90 @@ class SupplyItemCard extends StatelessWidget {
       ),
     );
   }
+}
 
-  Widget _avatar(String name, HoomiColors colors) {
-    return Container(
-      width: 44,
-      height: 44,
-      decoration: BoxDecoration(
-        color: colors.surfaceAlt,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+Widget _categoryBadge(String? name, HoomiColors colors) {
+  if (name == null) return const SizedBox.shrink();
+  return Container(
+    decoration: BoxDecoration(
+      color: colors.surfaceAlt,
+      borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
+    ),
+    padding: const EdgeInsets.symmetric(
+      horizontal: HoomiSpacing.sm,
+      vertical: HoomiSpacing.xs,
+    ),
+    child: Text(
+      name,
+      style: const TextStyle(
+        fontSize: 13,
+        fontWeight: FontWeight.w600,
       ),
-      child: Center(
-        child: Text(
-          name.isNotEmpty ? name[0].toUpperCase() : '?',
-          style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.w700,
-            color: colors.inkSoft,
-          ),
-        ),
+    ),
+  );
+}
+
+Widget _lowStockBadge(AppLocalizations l10n, HoomiColors colors) {
+  return Container(
+    decoration: BoxDecoration(
+      color: colors.warning.withValues(alpha: 0.12),
+      borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
+    ),
+    padding: const EdgeInsets.symmetric(
+      horizontal: HoomiSpacing.sm,
+      vertical: HoomiSpacing.xs,
+    ),
+    child: Text(
+      l10n.pantrySuppliesLowStockChip,
+      style: TextStyle(
+        fontSize: 13,
+        fontWeight: FontWeight.w600,
+        color: colors.warning,
       ),
-    );
+    ),
+  );
+}
+
+Widget _expiryChip(String? expiryIso, AppLocalizations l10n, HoomiColors colors) {
+  if (expiryIso == null || expiryIso.isEmpty) {
+    return const SizedBox.shrink();
   }
+  final expiry = DateTime.tryParse(expiryIso);
+  if (expiry == null) return const SizedBox.shrink();
+  final today = DateUtils.dateOnly(DateTime.now());
+  final daysUntilExpiry =
+      DateUtils.dateOnly(expiry).difference(today).inDays;
 
-  Widget _pill(String text, Color bg, Color fg) {
-    return Container(
-      decoration: BoxDecoration(
+  final String label;
+  final Color bg;
+  if (daysUntilExpiry < 0) {
+    label = 'Expired';
+    bg = colors.danger;
+  } else if (daysUntilExpiry <= 30) {
+    label = 'Expires in ${daysUntilExpiry}d';
+    bg = colors.warning;
+  } else {
+    label = 'Expires ${DateFormat('MMM d').format(expiry)}';
+    bg = colors.success;
+  }
+  return Container(
+    padding: const EdgeInsets.symmetric(
+      horizontal: HoomiSpacing.sm,
+      vertical: HoomiSpacing.xs,
+    ),
+    decoration: BoxDecoration(
+      color: bg.withValues(alpha: 0.12),
+      borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
+    ),
+    child: Text(
+      label,
+      style: TextStyle(
+        fontSize: 13,
+        fontWeight: FontWeight.w600,
         color: bg,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
       ),
-      padding: const EdgeInsets.symmetric(
-        horizontal: HoomiSpacing.sm,
-        vertical: 2,
-      ),
-      child: Text(
-        text,
-        style: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w600,
-          color: fg,
-        ),
-      ),
-    );
-  }
-
-  Widget _metric(
-    BuildContext context,
-    String label,
-    String value,
-    HoomiColors colors, {
-    bool accentExpiry = false,
-  }) {
-    final valueStyle = Theme.of(context).textTheme.bodyMedium?.copyWith(
-          fontWeight: FontWeight.w600,
-          color: accentExpiry ? colors.warning : null,
-        );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: TextStyle(fontSize: 11, color: colors.inkSoft),
-        ),
-        const SizedBox(height: 2),
-        Text(
-          value,
-          style: valueStyle,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
-      ],
-    );
-  }
-
-  String _formatPrice(num? price) {
-    if (price == null || price == 0) return '—';
-    // backend stores cents
-    return NumberFormat.simpleCurrency().format(price / 100);
-  }
-
-  String _formatExpiry(String? iso) {
-    if (iso == null || iso.isEmpty) return '—';
-    final d = DateTime.tryParse(iso);
-    if (d == null) return '—';
-    return DateFormat.yMMMd().format(d);
-  }
-
-  bool _isExpiringSoon(String? iso) {
-    if (iso == null || iso.isEmpty) return false;
-    final d = DateTime.tryParse(iso);
-    if (d == null) return false;
-    final cutoff = DateTime.now().add(const Duration(days: 30));
-    return d.isBefore(cutoff);
-  }
+    ),
+  );
 }
 
 enum _SupplyAction { restock, edit, delete }

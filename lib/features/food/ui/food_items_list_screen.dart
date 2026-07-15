@@ -244,7 +244,7 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
                                   ),
                                   IconButton(
                                     tooltip: l10n.foodCategoriesManage,
-                                    icon: const Icon(Icons.label_outline),
+                                    icon: const Icon(Icons.category_outlined),
                                     onPressed: () =>
                                         context.push(Routes.pantryFoodCategories_),
                                   ),

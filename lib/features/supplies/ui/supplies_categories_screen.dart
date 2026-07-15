@@ -44,16 +44,12 @@ class SuppliesCategoriesScreen extends ConsumerWidget {
       );
     }
 
+   // ToDo: final visible = state.visibleCategories;
+    final hasCategories = state.categories.isNotEmpty;
+
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.pantryCategoriesTitle),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.add),
-            tooltip: l10n.addSupplyCategory,
-            onPressed: () => _showCreateSheet(context, ref, l10n),
-          ),
-        ],
       ),
       body: state.status == SuppliesCategoriesStatus.empty
           ? EmptyStateView(
