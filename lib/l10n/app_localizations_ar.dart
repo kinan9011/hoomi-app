@@ -9880,4 +9880,28 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsModulesRetry => 'إعادة المحاولة';
+
+  @override
+  String get name => 'الاسم';
+
+  @override
+  String get category => 'الفئة';
+
+  @override
+  String get quantity => 'الكمية';
+
+  @override
+  String get price => 'السعر';
+
+  @override
+  String get expiry => 'تاريخ الانتهاء';
+
+  @override
+  String get location => 'الموقع';
+
+  @override
+  String get actions => 'الإجراءات';
+
+  @override
+  String get markConsumed => 'تحديد كمستهلك';
 }

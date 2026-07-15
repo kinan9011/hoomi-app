@@ -33,7 +33,6 @@
   "quickCreatePantrySupplies": "Neue Vorräte",
   "quickCreateShoppingList": "Neue Einkaufsliste",
   "quickCreateRecipe": "Neues Rezept",
-
   "commonCopy": "Kopieren",
   "commonCopied": "Kopiert",
   "expensesFormatTitle": "Formateinstellungen",
@@ -133,5 +132,14 @@
   "commonLoading": "Wird geladen...",
   "currenciesBootstrapLoading": "Währungen werden geladen...",
   "currenciesBootstrapErrorTitle": "Währungen konnten nicht geladen werden",
-  "currenciesBootstrapErrorBody": "Wir müssen die Währungsliste laden, bevor du fortfahren kannst. Prüfe deine Verbindung und versuche es erneut."
+  "currenciesBootstrapErrorBody": "Wir müssen die Währungsliste laden, bevor du fortfahren kannst. Prüfe deine Verbindung und versuche es erneut.",
+  "name": "Name",
+  "category": "Kategorie",
+  "quantity": "Menge",
+  "price": "Preis",
+  "expiry": "Ablaufdatum",
+  "location": "Ort",
+  "actions": "Aktionen",
+  "markConsumed": "Als verbraucht markieren",
+  "delete": "Löschen"
 }

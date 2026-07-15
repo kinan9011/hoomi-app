@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hoomi_app/features/food/ui/widgets/food_filter_sheet.dart';
 
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
@@ -14,12 +15,13 @@ import '../../locations/data/locations_repository.dart';
 import '../../locations/models/location_models.dart';
 import '../data/food_controller.dart';
 import '../models/food_models.dart';
-import 'widgets/food_filter_sheet.dart';
+import 'widgets/food_columns_sheet.dart';
 import 'widgets/food_item_card.dart';
 import 'widgets/food_item_grid_card.dart';
 import 'widgets/food_list_enums.dart';
 import 'widgets/food_quick_filter_chips.dart';
 import 'widgets/food_sort_sheet.dart';
+import 'widgets/food_table_view.dart';
 
 class FoodItemsListScreen extends ConsumerStatefulWidget {
   const FoodItemsListScreen({super.key});
@@ -36,6 +38,12 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
   bool _sortAsc = true;
   FoodQuickFilter _quickFilter = FoodQuickFilter.all;
   String? _locationId;
+  Set<FoodTableColumn> _visibleColumns = {
+    FoodTableColumn.name,
+    FoodTableColumn.category,
+    FoodTableColumn.quantity,
+    FoodTableColumn.expiry,
+  };
 
   @override
   void initState() {
@@ -252,6 +260,14 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
             viewMode: _viewMode,
             onChanged: (v) => setState(() => _viewMode = v),
           ),
+          if (_viewMode == FoodViewMode.table) ...[
+            const SizedBox(width: HoomiSpacing.sm),
+            ActionChip(
+              label: const Text('Columns'),
+              avatar: const Icon(Icons.view_column_outlined, size: 18),
+              onPressed: _showColumnsSheet,
+            ),
+          ],
           const Spacer(),
         ],
       ),
@@ -378,6 +394,20 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
               ),
               childCount: sorted.length,
             ),
+          ),
+        ),
+      ];
+    }
+
+    if (_viewMode == FoodViewMode.table) {
+      return [
+        SliverToBoxAdapter(
+          child: FoodTableView(
+            items: sorted,
+            visibleColumns: _visibleColumns,
+            onTap: (id) => context.push(Routes.pantryFoodDetail_(id: id)),
+            onMarkConsumed: (id) => _markConsumed(context, id),
+            onDelete: (id) => _deleteItem(context, id),
           ),
         ),
       ];
@@ -519,6 +549,26 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
       });
     }
   }
+
+  Future<void> _showColumnsSheet() async {
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(HoomiSpacing.radiusXl),
+        ),
+      ),
+      builder: (_) => FoodColumnsSheet(
+        initialColumns: _visibleColumns,
+        onApply: (columns) {
+          setState(() {
+            _visibleColumns = columns;
+          });
+        },
+      ),
+    );
+  }
 }
 
 class _ViewToggle extends StatelessWidget {
@@ -538,6 +588,10 @@ class _ViewToggle extends StatelessWidget {
         ButtonSegment(
           value: FoodViewMode.grid,
           icon: Icon(Icons.grid_view_outlined),
+        ),
+        ButtonSegment(
+          value: FoodViewMode.table,
+          icon: Icon(Icons.table_chart_outlined),
         ),
       ],
       selected: {viewMode},

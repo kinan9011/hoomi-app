@@ -1949,8 +1949,12 @@
   "foodItemsShowingCount": "Showing {shown} of {total}",
   "@foodItemsShowingCount": {
     "placeholders": {
-      "shown": {"type": "int"},
-      "total": {"type": "int"}
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   },
   "foodCreateTitle": "Add Food Item",
@@ -6862,8 +6866,12 @@
   "onboardingStepModulesClear": "Clear optional",
   "@onboardingStepModulesCount": {
     "placeholders": {
-      "n": { "type": "int" },
-      "total": { "type": "int" }
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   },
   "onboardingStepModulesCount": "{n} of {total} picked",
@@ -6880,5 +6888,13 @@
   "settingsModulesSubtitle": "Turn modules on or off. Core modules are always on.",
   "settingsModulesSaveSuccess": "Saved",
   "settingsModulesSaveFailed": "Couldn't save. Pull to retry.",
-  "settingsModulesRetry": "Retry"
+  "settingsModulesRetry": "Retry",
+  "name": "Name",
+  "category": "Category",
+  "quantity": "Quantity",
+  "price": "Price",
+  "expiry": "Expiry",
+  "location": "Location",
+  "actions": "Actions",
+  "markConsumed": "Mark Consumed"
 }

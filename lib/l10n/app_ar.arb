@@ -3226,5 +3226,13 @@
   "settingsModulesSubtitle": "فعّل الوحدات أو عطّلها. الوحدات الأساسية مفعّلة دائمًا.",
   "settingsModulesSaveSuccess": "تم الحفظ",
   "settingsModulesSaveFailed": "تعذّر الحفظ. اسحب لإعادة المحاولة.",
-  "settingsModulesRetry": "إعادة المحاولة"
+  "settingsModulesRetry": "إعادة المحاولة",
+  "name": "الاسم",
+  "category": "الفئة",
+  "quantity": "الكمية",
+  "price": "السعر",
+  "expiry": "تاريخ الانتهاء",
+  "location": "الموقع",
+  "actions": "الإجراءات",
+  "markConsumed": "تحديد كمستهلك"
 }

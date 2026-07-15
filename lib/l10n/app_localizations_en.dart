@@ -9911,4 +9911,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsModulesRetry => 'Retry';
+
+  @override
+  String get name => 'Name';
+
+  @override
+  String get category => 'Category';
+
+  @override
+  String get quantity => 'Quantity';
+
+  @override
+  String get price => 'Price';
+
+  @override
+  String get expiry => 'Expiry';
+
+  @override
+  String get location => 'Location';
+
+  @override
+  String get actions => 'Actions';
+
+  @override
+  String get markConsumed => 'Mark Consumed';
 }

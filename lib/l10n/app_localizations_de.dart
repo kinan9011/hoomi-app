@@ -1164,7 +1164,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get save => 'Save';
 
   @override
-  String get delete => 'Delete';
+  String get delete => 'Löschen';
 
   @override
   String get retry => 'Retry';
@@ -9917,4 +9917,28 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingsModulesRetry => 'Wiederholen';
+
+  @override
+  String get name => 'Name';
+
+  @override
+  String get category => 'Kategorie';
+
+  @override
+  String get quantity => 'Menge';
+
+  @override
+  String get price => 'Preis';
+
+  @override
+  String get expiry => 'Ablaufdatum';
+
+  @override
+  String get location => 'Ort';
+
+  @override
+  String get actions => 'Aktionen';
+
+  @override
+  String get markConsumed => 'Als verbraucht markieren';
 }
