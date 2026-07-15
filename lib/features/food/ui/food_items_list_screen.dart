@@ -33,6 +33,7 @@ class FoodItemsListScreen extends ConsumerStatefulWidget {
 
 class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
   late final TextEditingController _searchController;
+  late final FocusNode _searchFocusNode;
   FoodViewMode _viewMode = FoodViewMode.list;
   FoodSortKey _sortKey = FoodSortKey.name;
   bool _sortAsc = true;
@@ -48,7 +49,13 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
   void initState() {
     super.initState();
     _searchController = TextEditingController();
+    _searchFocusNode = FocusNode();
+    _searchFocusNode.addListener(_onSearchFocusChanged);
     _loadUiPrefs();
+  }
+
+  void _onSearchFocusChanged() {
+    if (mounted) setState(() {});
   }
 
   Future<void> _loadUiPrefs() async {
@@ -92,7 +99,9 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
 
   @override
   void dispose() {
+    _searchFocusNode.removeListener(_onSearchFocusChanged);
     _searchController.dispose();
+    _searchFocusNode.dispose();
     super.dispose();
   }
 
@@ -155,6 +164,7 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
                     Expanded(
                       child: TextField(
                         controller: _searchController,
+                        focusNode: _searchFocusNode,
                         decoration: InputDecoration(
                           hintText: l10n.foodItemsSearchHint,
                           prefixIcon: const Icon(Icons.search_outlined),
@@ -182,49 +192,65 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
                         },
                       ),
                     ),
-                    const SizedBox(width: HoomiSpacing.xs),
-                    Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        IconButton(
-                          icon: const Icon(Icons.tune_outlined),
-                          tooltip: l10n.foodFilterItemsTooltip,
-                          onPressed: () => _showFilterSheet(context),
-                        ),
-                        if (activeFilterCount > 0)
-                          Positioned(
-                            top: 8,
-                            right: 8,
-                            child: Container(
-                              width: 16,
-                              height: 16,
-                              decoration: BoxDecoration(
-                                color: colors.accent,
-                                shape: BoxShape.circle,
-                              ),
-                              child: Center(
-                                child: Text(
-                                  '$activeFilterCount',
-                                  style: TextStyle(
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.w700,
-                                    color: colors.accentInk,
+                    AnimatedSize(
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeOutCubic,
+                      child: _searchFocusNode.hasFocus
+                          ? const SizedBox(width: 0)
+                          : SingleChildScrollView(
+                              scrollDirection: Axis.horizontal,
+                              physics: const NeverScrollableScrollPhysics(),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Stack(
+                                    alignment: Alignment.center,
+                                    children: [
+                                      IconButton(
+                                        icon: const Icon(Icons.tune_outlined),
+                                        tooltip: l10n.foodFilterItemsTooltip,
+                                        onPressed: () =>
+                                            _showFilterSheet(context),
+                                      ),
+                                      if (activeFilterCount > 0)
+                                        Positioned(
+                                          top: 8,
+                                          right: 8,
+                                          child: Container(
+                                            width: 16,
+                                            height: 16,
+                                            decoration: BoxDecoration(
+                                              color: colors.accent,
+                                              shape: BoxShape.circle,
+                                            ),
+                                            child: Center(
+                                              child: Text(
+                                                '$activeFilterCount',
+                                                style: TextStyle(
+                                                  fontSize: 10,
+                                                  fontWeight: FontWeight.w700,
+                                                  color: colors.accentInk,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                    ],
                                   ),
-                                ),
+                                  IconButton(
+                                    icon: const Icon(Icons.swap_vert),
+                                    tooltip: l10n.foodSortBy,
+                                    onPressed: _showSortSheet,
+                                  ),
+                                  IconButton(
+                                    tooltip: l10n.foodCategoriesManage,
+                                    icon: const Icon(Icons.label_outline),
+                                    onPressed: () =>
+                                        context.push(Routes.pantryFoodCategories_),
+                                  ),
+                                ],
                               ),
                             ),
-                          ),
-                      ],
-                    ),
-                    IconButton(
-                      icon: const Icon(Icons.swap_vert),
-                      tooltip: l10n.foodSortBy,
-                      onPressed: _showSortSheet,
-                    ),
-                    IconButton(
-                      tooltip: l10n.foodCategoriesManage,
-                      icon: const Icon(Icons.label_outline),
-                      onPressed: () => context.push(Routes.pantryFoodCategories_),
                     ),
                   ],
                 ),
