@@ -303,14 +303,6 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
     return SliverAppBar(
       pinned: true,
       backgroundColor: colors.bgRaised,
-      title: Text(
-        l10n.itemsInventoryTitle,
-        style: TextStyle(
-          fontSize: 28,
-          fontWeight: FontWeight.w800,
-          color: colors.ink,
-        ),
-      ),
       actions: [
         PopupMenuButton<_AppBarAction>(
           icon: const Icon(Icons.more_vert),
