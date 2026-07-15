@@ -47,17 +47,6 @@ class ItemsPaginationFooter extends StatelessWidget {
         ),
       );
     }
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
-      child: Center(
-        child: Text(
-          l10n.itemsAllShown,
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-            color: Theme.of(context).colorScheme.onSurfaceVariant,
-          ),
-        ),
-      ),
-    );
+    return const SizedBox();
   }
 }
