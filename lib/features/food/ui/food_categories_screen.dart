@@ -26,9 +26,11 @@ class FoodCategoriesScreen extends ConsumerWidget {
     if (state.status == FoodCategoriesStatus.loading &&
         state.categories.isEmpty) {
       return Scaffold(
-        body: LoadingView(
-          message: l10n.foodCategoriesLoading,
-          semanticsLabel: l10n.foodCategoriesLoading,
+        body: SafeArea(
+          child: LoadingView(
+            message: l10n.foodCategoriesLoading,
+            semanticsLabel: l10n.foodCategoriesLoading,
+          ),
         ),
       );
     }
@@ -36,10 +38,12 @@ class FoodCategoriesScreen extends ConsumerWidget {
     if (state.status == FoodCategoriesStatus.failure &&
         state.categories.isEmpty) {
       return Scaffold(
-        body: ErrorView(
-          message: l10n.foodCategoriesError,
-          retryLabel: l10n.retry,
-          onRetry: controller.load,
+        body: SafeArea(
+          child: ErrorView(
+            message: l10n.foodCategoriesError,
+            retryLabel: l10n.retry,
+            onRetry: controller.load,
+          ),
         ),
       );
     }
@@ -48,50 +52,49 @@ class FoodCategoriesScreen extends ConsumerWidget {
     final hasCategories = state.categories.isNotEmpty;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.foodCategoriesTitle),
-      ),
+      appBar: AppBar(title: Text(l10n.foodCategoriesTitle)),
       floatingActionButton: FloatingActionButton(
         tooltip: l10n.addFoodItemTooltip,
         onPressed: () => _showCreateSheet(context, ref, l10n),
         child: const Icon(Icons.add),
       ),
-      body: Column(
-        children: [
-          if (hasCategories) _CategoriesToolbar(state: state),
-          Expanded(
-            child: state.status == FoodCategoriesStatus.empty
-                ? EmptyStateView(
-                    icon: Icons.category_outlined,
-                    title: l10n.foodCategoriesEmpty,
-                    subtitle: l10n.foodCategoriesEmptyBody,
-                    action: FilledButton(
-                      onPressed: () => _showCreateSheet(context, ref, l10n),
-                      child: Text(l10n.addCategory),
-                    ),
-                  )
-                : visible.isEmpty
-                    ? EmptyStateView(
-                        icon: Icons.search_off_outlined,
-                        title: l10n.foodCategoriesNoResults(state.searchQuery),
-                      )
-                    : ListView.separated(
-                        itemCount: visible.length,
-                        separatorBuilder: (_, _) =>
-                            Divider(height: 1, color: colors.hairlineSoft),
-                        itemBuilder: (_, i) {
-                          final cat = visible[i];
-                          return FoodCategoryRow(
-                            category: cat,
-                            onEdit: () =>
-                                _showEditSheet(context, ref, l10n, cat),
-                            onDelete: () =>
-                                _showDeleteSheet(context, ref, l10n, colors, cat),
-                          );
-                        },
+      body: SafeArea(
+        child: Column(
+          children: [
+            if (hasCategories) _CategoriesToolbar(state: state),
+            Expanded(
+              child: state.status == FoodCategoriesStatus.empty
+                  ? EmptyStateView(
+                      icon: Icons.category_outlined,
+                      title: l10n.foodCategoriesEmpty,
+                      subtitle: l10n.foodCategoriesEmptyBody,
+                      action: FilledButton(
+                        onPressed: () => _showCreateSheet(context, ref, l10n),
+                        child: Text(l10n.addCategory),
                       ),
-          ),
-        ],
+                    )
+                  : visible.isEmpty
+                  ? EmptyStateView(
+                      icon: Icons.search_off_outlined,
+                      title: l10n.foodCategoriesNoResults(state.searchQuery),
+                    )
+                  : ListView.separated(
+                      itemCount: visible.length,
+                      separatorBuilder: (_, _) =>
+                          Divider(height: 1, color: colors.hairlineSoft),
+                      itemBuilder: (_, i) {
+                        final cat = visible[i];
+                        return FoodCategoryRow(
+                          category: cat,
+                          onEdit: () => _showEditSheet(context, ref, l10n, cat),
+                          onDelete: () =>
+                              _showDeleteSheet(context, ref, l10n, colors, cat),
+                        );
+                      },
+                    ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -212,12 +215,12 @@ class _CategoryFormSheet extends ConsumerStatefulWidget {
   final String title;
   final String initialName;
   final String initialDescription;
+
   // Returns true on success, false on failure
   final Future<bool> Function(String name, String description) onSubmit;
 
   @override
-  ConsumerState<_CategoryFormSheet> createState() =>
-      _CategoryFormSheetState();
+  ConsumerState<_CategoryFormSheet> createState() => _CategoryFormSheetState();
 }
 
 class _CategoryFormSheetState extends ConsumerState<_CategoryFormSheet> {
@@ -386,8 +389,9 @@ class _CategoriesToolbarState extends ConsumerState<_CategoriesToolbar> {
             child: TextField(
               controller: _searchCtrl,
               focusNode: _focusNode,
-              onChanged: (v) =>
-                  ref.read(foodCategoriesControllerProvider.notifier).setSearch(v),
+              onChanged: (v) => ref
+                  .read(foodCategoriesControllerProvider.notifier)
+                  .setSearch(v),
               decoration: InputDecoration(
                 hintText: l10n.foodCategoriesSearchHint,
                 hintStyle: TextStyle(color: colors.inkMuted),
@@ -397,22 +401,16 @@ class _CategoriesToolbarState extends ConsumerState<_CategoriesToolbar> {
                 isDense: true,
                 contentPadding: const EdgeInsets.symmetric(vertical: 12),
                 border: OutlineInputBorder(
-                  borderRadius:
-                      BorderRadius.circular(HoomiSpacing.radiusMd),
-                  borderSide:
-                      BorderSide(color: colors.hairlineSoft, width: 1),
+                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                  borderSide: BorderSide(color: colors.hairlineSoft, width: 1),
                 ),
                 enabledBorder: OutlineInputBorder(
-                  borderRadius:
-                      BorderRadius.circular(HoomiSpacing.radiusMd),
-                  borderSide:
-                      BorderSide(color: colors.hairlineSoft, width: 1),
+                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                  borderSide: BorderSide(color: colors.hairlineSoft, width: 1),
                 ),
                 focusedBorder: OutlineInputBorder(
-                  borderRadius:
-                      BorderRadius.circular(HoomiSpacing.radiusMd),
-                  borderSide:
-                      BorderSide(color: colors.accent, width: 1.5),
+                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                  borderSide: BorderSide(color: colors.accent, width: 1.5),
                 ),
                 suffixIcon: _searchCtrl.text.isNotEmpty
                     ? IconButton(
