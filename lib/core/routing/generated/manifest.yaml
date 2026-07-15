@@ -223,7 +223,11 @@ routes:
     show_drawer: false
     show_back_button: true
   - id: foodBarcodeScan
-    path: /pantry/food/barcode-scan
+    # ponytail: lives at root navigator (fullscreen camera) so its path
+    # MUST NOT start with /pantry/food/ — that prefix collides with
+    # pantryFoodDetail's :id dynamic and go_router resolves /pantry/food/<x>
+    # to FoodItemDetailScreen(itemId=<x>). See pantry_subroute_collision_test.
+    path: /scan/food
     module: pantry
     screen: FoodBarcodeScanScreen
     show_in_drawer: false
