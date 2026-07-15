@@ -216,7 +216,7 @@ class FoodDashboardScreen extends ConsumerWidget {
           icon: Icons.place_outlined,
           label: 'Locations',
           color: colors.warning,
-          onTap: () => context.push(Routes.pantryFoodByLocation_),
+          onTap: () => context.push(Routes.locations_),
         ),
         _QuickActionCard(
           icon: Icons.history,

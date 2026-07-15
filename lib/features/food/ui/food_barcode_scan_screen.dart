@@ -79,6 +79,10 @@ class _FoodBarcodeScanScreenState extends ConsumerState<FoodBarcodeScanScreen>
         backgroundColor: Colors.black,
         foregroundColor: Colors.white,
         title: Text(l10n.scanTitle),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () => context.pop(),
+        ),
       ),
       body: Stack(
         children: [

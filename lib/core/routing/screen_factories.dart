@@ -160,7 +160,7 @@ final Map<String, ScreenFactory> screenFactories = {
   'pantryFood': (c, s) => const FoodItemsListScreen(),
   'pantryFoodNew': (c, s) => const FoodItemCreateScreen(),
   'pantryFoodCategories': (c, s) => const FoodCategoriesScreen(),
-  'pantryFoodByLocation': (c, s) => const FoodByLocationScreen(),
+  // 'pantryFoodByLocation': (c, s) => const FoodByLocationScreen(),
   'pantryFoodAuditGlobal': (c, s) => const FoodAuditScreen(),
   'pantryFoodDetail': (c, s) =>
       FoodItemDetailScreen(itemId: s.pathParameters['id']!),
