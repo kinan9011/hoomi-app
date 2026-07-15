@@ -10011,4 +10011,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pantrySuppliesTotalStock => 'Total Stock';
+
+  @override
+  String get commonClose => 'Close';
+
+  @override
+  String get commonOptional => 'optional';
+
+  @override
+  String get pantrySuppliesCreateStockHint =>
+      'Stock is added from the item detail screen after you create it.';
+
+  @override
+  String get pantrySuppliesEditSuccess => 'Supply item updated';
+
+  @override
+  String get pantrySuppliesLowStockThresholdInvalid =>
+      'Threshold must be zero or higher';
+
+  @override
+  String get pantrySuppliesLocationsLoading => 'Loading locations…';
 }

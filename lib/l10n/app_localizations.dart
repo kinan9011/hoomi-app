@@ -18601,6 +18601,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Total Stock'**
   String get pantrySuppliesTotalStock;
+
+  /// No description provided for @commonClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get commonClose;
+
+  /// No description provided for @commonOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'optional'**
+  String get commonOptional;
+
+  /// No description provided for @pantrySuppliesCreateStockHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock is added from the item detail screen after you create it.'**
+  String get pantrySuppliesCreateStockHint;
+
+  /// No description provided for @pantrySuppliesEditSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Supply item updated'**
+  String get pantrySuppliesEditSuccess;
+
+  /// No description provided for @pantrySuppliesLowStockThresholdInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Threshold must be zero or higher'**
+  String get pantrySuppliesLowStockThresholdInvalid;
+
+  /// No description provided for @pantrySuppliesLocationsLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading locations…'**
+  String get pantrySuppliesLocationsLoading;
 }
 
 class _AppLocalizationsDelegate

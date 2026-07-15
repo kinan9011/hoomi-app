@@ -3239,5 +3239,11 @@
   "location": "الموقع",
   "actions": "الإجراءات",
   "markConsumed": "تحديد كمستهلك",
-  "pantrySuppliesTotalStock": "إجمالي المخزون"
+  "pantrySuppliesTotalStock": "إجمالي المخزون",
+  "commonClose": "إغلاق",
+  "commonOptional": "اختياري",
+  "pantrySuppliesCreateStockHint": "تُضاف الكميات من شاشة تفاصيل العنصر بعد إنشائه.",
+  "pantrySuppliesEditSuccess": "تم تحديث العنصر",
+  "pantrySuppliesLowStockThresholdInvalid": "يجب أن تكون العتبة صفرًا أو أكبر",
+  "pantrySuppliesLocationsLoading": "جارٍ تحميل المواقع…"
 }

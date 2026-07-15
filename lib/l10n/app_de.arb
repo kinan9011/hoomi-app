@@ -142,5 +142,11 @@
   "actions": "Aktionen",
   "markConsumed": "Als verbraucht markieren",
   "delete": "Löschen",
-  "pantrySuppliesTotalStock": "Gesamtbestand"
+  "pantrySuppliesTotalStock": "Gesamtbestand",
+  "commonClose": "Schließen",
+  "commonOptional": "optional",
+  "pantrySuppliesCreateStockHint": "Bestand wird nach dem Anlegen über die Detailansicht hinzugefügt.",
+  "pantrySuppliesEditSuccess": "Vorrat aktualisiert",
+  "pantrySuppliesLowStockThresholdInvalid": "Schwelle muss null oder höher sein",
+  "pantrySuppliesLocationsLoading": "Standorte werden geladen…"
 }

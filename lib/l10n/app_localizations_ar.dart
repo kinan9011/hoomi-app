@@ -9980,4 +9980,24 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get pantrySuppliesTotalStock => 'إجمالي المخزون';
+
+  @override
+  String get commonClose => 'إغلاق';
+
+  @override
+  String get commonOptional => 'اختياري';
+
+  @override
+  String get pantrySuppliesCreateStockHint =>
+      'تُضاف الكميات من شاشة تفاصيل العنصر بعد إنشائه.';
+
+  @override
+  String get pantrySuppliesEditSuccess => 'تم تحديث العنصر';
+
+  @override
+  String get pantrySuppliesLowStockThresholdInvalid =>
+      'يجب أن تكون العتبة صفرًا أو أكبر';
+
+  @override
+  String get pantrySuppliesLocationsLoading => 'جارٍ تحميل المواقع…';
 }

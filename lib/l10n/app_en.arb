@@ -6934,5 +6934,11 @@
   "actions": "Actions",
   "markConsumed": "Mark Consumed",
   "columns": "Columns",
-  "pantrySuppliesTotalStock": "Total Stock"
+  "pantrySuppliesTotalStock": "Total Stock",
+  "commonClose": "Close",
+  "commonOptional": "optional",
+  "pantrySuppliesCreateStockHint": "Stock is added from the item detail screen after you create it.",
+  "pantrySuppliesEditSuccess": "Supply item updated",
+  "pantrySuppliesLowStockThresholdInvalid": "Threshold must be zero or higher",
+  "pantrySuppliesLocationsLoading": "Loading locations…"
 }

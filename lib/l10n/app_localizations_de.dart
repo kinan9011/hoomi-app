@@ -10017,4 +10017,24 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get pantrySuppliesTotalStock => 'Gesamtbestand';
+
+  @override
+  String get commonClose => 'Schließen';
+
+  @override
+  String get commonOptional => 'optional';
+
+  @override
+  String get pantrySuppliesCreateStockHint =>
+      'Bestand wird nach dem Anlegen über die Detailansicht hinzugefügt.';
+
+  @override
+  String get pantrySuppliesEditSuccess => 'Vorrat aktualisiert';
+
+  @override
+  String get pantrySuppliesLowStockThresholdInvalid =>
+      'Schwelle muss null oder höher sein';
+
+  @override
+  String get pantrySuppliesLocationsLoading => 'Standorte werden geladen…';
 }
