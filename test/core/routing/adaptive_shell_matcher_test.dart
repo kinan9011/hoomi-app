@@ -37,7 +37,7 @@ void main() {
     });
 
     test('barcode-scan resolves its own spec, not absorbed by pantry food :id', () {
-      final chrome = routeChrome('/pantry/food/barcode-scan');
+      final chrome = routeChrome('/scan/food');
       expect(chrome.showDrawer, isFalse);
       expect(chrome.showBackButton, isFalse);
     });
@@ -68,8 +68,8 @@ void main() {
       expect(chromeVariantFor('/items'), ChromeVariant.moduleBar);
     });
 
-    test('chromeVariantFor /pantry/food/barcode-scan returns none', () {
-      expect(chromeVariantFor('/pantry/food/barcode-scan'),
+    test('chromeVariantFor /scan/food returns none', () {
+      expect(chromeVariantFor('/scan/food'),
           ChromeVariant.none);
     });
 
@@ -83,7 +83,7 @@ void main() {
       expect(chromeVariantFor('/utilities/meters/abc-123'),
           ChromeVariant.backButton);
       expect(chromeVariantFor('/tags'), ChromeVariant.moduleBar);
-      expect(chromeVariantFor('/pantry/food/barcode-scan'),
+      expect(chromeVariantFor('/scan/food'),
           ChromeVariant.none);
       expect(chromeVariantFor('/no-such-route-xyz'),
           ChromeVariant.moduleBar);
