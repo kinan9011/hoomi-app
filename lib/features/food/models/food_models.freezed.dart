@@ -3387,6 +3387,7 @@ FoodItemQuery _$FoodItemQueryFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$FoodItemQuery {
   String? get q => throw _privateConstructorUsedError;
+  String? get name => throw _privateConstructorUsedError;
   String? get categoryId => throw _privateConstructorUsedError;
   bool? get expired => throw _privateConstructorUsedError;
   bool? get expiringSoon => throw _privateConstructorUsedError;
@@ -3414,6 +3415,7 @@ abstract class $FoodItemQueryCopyWith<$Res> {
   @useResult
   $Res call({
     String? q,
+    String? name,
     String? categoryId,
     bool? expired,
     bool? expiringSoon,
@@ -3440,6 +3442,7 @@ class _$FoodItemQueryCopyWithImpl<$Res, $Val extends FoodItemQuery>
   @override
   $Res call({
     Object? q = freezed,
+    Object? name = freezed,
     Object? categoryId = freezed,
     Object? expired = freezed,
     Object? expiringSoon = freezed,
@@ -3453,6 +3456,10 @@ class _$FoodItemQueryCopyWithImpl<$Res, $Val extends FoodItemQuery>
             q: freezed == q
                 ? _value.q
                 : q // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            name: freezed == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
                       as String?,
             categoryId: freezed == categoryId
                 ? _value.categoryId
@@ -3499,6 +3506,7 @@ abstract class _$$FoodItemQueryImplCopyWith<$Res>
   @useResult
   $Res call({
     String? q,
+    String? name,
     String? categoryId,
     bool? expired,
     bool? expiringSoon,
@@ -3524,6 +3532,7 @@ class __$$FoodItemQueryImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? q = freezed,
+    Object? name = freezed,
     Object? categoryId = freezed,
     Object? expired = freezed,
     Object? expiringSoon = freezed,
@@ -3537,6 +3546,10 @@ class __$$FoodItemQueryImplCopyWithImpl<$Res>
         q: freezed == q
             ? _value.q
             : q // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        name: freezed == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
                   as String?,
         categoryId: freezed == categoryId
             ? _value.categoryId
@@ -3576,6 +3589,7 @@ class __$$FoodItemQueryImplCopyWithImpl<$Res>
 class _$FoodItemQueryImpl extends _FoodItemQuery {
   const _$FoodItemQueryImpl({
     this.q,
+    this.name,
     this.categoryId,
     this.expired,
     this.expiringSoon,
@@ -3590,6 +3604,8 @@ class _$FoodItemQueryImpl extends _FoodItemQuery {
 
   @override
   final String? q;
+  @override
+  final String? name;
   @override
   final String? categoryId;
   @override
@@ -3607,7 +3623,7 @@ class _$FoodItemQueryImpl extends _FoodItemQuery {
 
   @override
   String toString() {
-    return 'FoodItemQuery(q: $q, categoryId: $categoryId, expired: $expired, expiringSoon: $expiringSoon, lowStock: $lowStock, locationId: $locationId, limit: $limit, offset: $offset)';
+    return 'FoodItemQuery(q: $q, name: $name, categoryId: $categoryId, expired: $expired, expiringSoon: $expiringSoon, lowStock: $lowStock, locationId: $locationId, limit: $limit, offset: $offset)';
   }
 
   @override
@@ -3616,6 +3632,7 @@ class _$FoodItemQueryImpl extends _FoodItemQuery {
         (other.runtimeType == runtimeType &&
             other is _$FoodItemQueryImpl &&
             (identical(other.q, q) || other.q == q) &&
+            (identical(other.name, name) || other.name == name) &&
             (identical(other.categoryId, categoryId) ||
                 other.categoryId == categoryId) &&
             (identical(other.expired, expired) || other.expired == expired) &&
@@ -3634,6 +3651,7 @@ class _$FoodItemQueryImpl extends _FoodItemQuery {
   int get hashCode => Object.hash(
     runtimeType,
     q,
+    name,
     categoryId,
     expired,
     expiringSoon,
@@ -3660,6 +3678,7 @@ class _$FoodItemQueryImpl extends _FoodItemQuery {
 abstract class _FoodItemQuery extends FoodItemQuery {
   const factory _FoodItemQuery({
     final String? q,
+    final String? name,
     final String? categoryId,
     final bool? expired,
     final bool? expiringSoon,
@@ -3675,6 +3694,8 @@ abstract class _FoodItemQuery extends FoodItemQuery {
 
   @override
   String? get q;
+  @override
+  String? get name;
   @override
   String? get categoryId;
   @override

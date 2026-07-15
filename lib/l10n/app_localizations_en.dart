@@ -4259,6 +4259,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get foodAddItem => 'Add Food Item';
 
   @override
+  String get foodCategoriesManage => 'Manage categories';
+
+  @override
   String get foodAddBatch => 'Add Batch';
 
   @override
@@ -4754,6 +4757,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get foodFilterItemsTooltip => 'Filter food items';
 
   @override
+  String get foodSortBy => 'Sort food items';
+
+  @override
+  String foodItemsShowingCount(int shown, int total) {
+    return 'Showing $shown of $total';
+  }
+
+  @override
   String get foodCreateTitle => 'Add Food Item';
 
   @override
@@ -4773,6 +4784,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get foodCreateError => 'Could not add item. Please try again.';
+
+  @override
+  String foodCreateSuccessWithWarnings(int count) {
+    return 'Item added — $count safety warning(s)';
+  }
 
   @override
   String get scanBarcode => 'Scan barcode';

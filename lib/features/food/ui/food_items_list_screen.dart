@@ -10,10 +10,16 @@ import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../items/ui/widgets/items_pagination_footer.dart';
+import '../../locations/data/locations_repository.dart';
+import '../../locations/models/location_models.dart';
 import '../data/food_controller.dart';
 import '../models/food_models.dart';
 import 'widgets/food_filter_sheet.dart';
 import 'widgets/food_item_card.dart';
+import 'widgets/food_item_grid_card.dart';
+import 'widgets/food_list_enums.dart';
+import 'widgets/food_quick_filter_chips.dart';
+import 'widgets/food_sort_sheet.dart';
 
 class FoodItemsListScreen extends ConsumerStatefulWidget {
   const FoodItemsListScreen({super.key});
@@ -25,6 +31,11 @@ class FoodItemsListScreen extends ConsumerStatefulWidget {
 
 class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
   late final TextEditingController _searchController;
+  FoodViewMode _viewMode = FoodViewMode.list;
+  FoodSortKey _sortKey = FoodSortKey.name;
+  bool _sortAsc = true;
+  FoodQuickFilter _quickFilter = FoodQuickFilter.all;
+  String? _locationId;
 
   @override
   void initState() {
@@ -45,213 +56,417 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
     final state = ref.watch(foodControllerProvider);
     final controller = ref.read(foodControllerProvider.notifier);
 
-    // State guard 1: initial loading with no cached items
     if (state.status == FoodStatus.loading && state.items.isEmpty) {
       return Scaffold(
+        appBar: _buildAppBar(context, l10n),
         body: LoadingView(
           message: l10n.foodItemsLoading,
           semanticsLabel: l10n.foodItemsLoading,
         ),
-        floatingActionButton: FloatingActionButton(
-          tooltip: l10n.addFoodItemTooltip,
-          onPressed: () => context.push(Routes.pantryFoodNew_),
-          child: const Icon(Icons.add),
-        ),
+        floatingActionButton: _buildFab(context),
       );
     }
 
-    // State guard 2: total failure with no cached items
     if (state.status == FoodStatus.failure && state.items.isEmpty) {
       return Scaffold(
+        appBar: _buildAppBar(context, l10n),
         body: ErrorView(
           message: l10n.foodItemsError,
           retryLabel: l10n.retry,
           onRetry: controller.retry,
         ),
-        floatingActionButton: FloatingActionButton(
-          tooltip: l10n.addFoodItemTooltip,
-          onPressed: () => context.push(Routes.pantryFoodNew_),
-          child: const Icon(Icons.add),
-        ),
+        floatingActionButton: _buildFab(context),
       );
     }
 
-    // Local search filter (FoodItemQuery has no search field — local only)
-    final displayItems = _searchController.text.isEmpty
-        ? state.items
-        : state.items
-            .where(
-              (i) => i.name.toLowerCase().contains(
-                    _searchController.text.toLowerCase(),
-                  ),
-            )
-            .toList();
-
-    // Count active filters for badge
     final activeFilterCount = [
       state.query.categoryId != null,
+      _locationId != null,
       state.query.expired == true,
       state.query.expiringSoon == true,
       state.query.lowStock == true,
     ].where((v) => v).length;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.foodItemsTitle),
-        actions: [
-          Stack(
-            alignment: Alignment.center,
-            children: [
-              IconButton(
-                icon: const Icon(Icons.tune_outlined),
-                tooltip: l10n.foodFilterItemsTooltip,
-                onPressed: () => _showFilterSheet(context),
-              ),
-              if (activeFilterCount > 0)
-                Positioned(
-                  top: 8,
-                  right: 8,
-                  child: Container(
-                    width: 16,
-                    height: 16,
-                    decoration: BoxDecoration(
-                      color: colors.accent,
-                      shape: BoxShape.circle,
-                    ),
-                    child: Center(
-                      child: Text(
-                        '$activeFilterCount',
-                        style: TextStyle(
-                          fontSize: 10,
-                          fontWeight: FontWeight.w700,
-                          color: colors.accentInk,
-                        ),
-                      ),
-                    ),
-                  ),
+      appBar: _buildAppBar(context, l10n),
+      floatingActionButton: _buildFab(context),
+      body: RefreshIndicator(
+        onRefresh: controller.refresh,
+        child: CustomScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          slivers: [
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  HoomiSpacing.md,
+                  HoomiSpacing.sm,
+                  HoomiSpacing.md,
+                  0,
                 ),
-            ],
-          ),
-        ],
-      ),
-      floatingActionButton: FloatingActionButton(
-        tooltip: l10n.addFoodItemTooltip,
-        onPressed: () => context.push(Routes.pantryFoodNew_),
-        child: const Icon(Icons.add),
-      ),
-      body: Column(
-        children: [
-          // Search field
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              HoomiSpacing.md,
-              HoomiSpacing.sm,
-              HoomiSpacing.md,
-              0,
-            ),
-            child: TextField(
-              controller: _searchController,
-              decoration: InputDecoration(
-                hintText: l10n.foodItemsSearchHint,
-                prefixIcon: const Icon(Icons.search_outlined),
-                suffixIcon: _searchController.text.isNotEmpty
-                    ? IconButton(
-                        icon: const Icon(Icons.clear),
-                        onPressed: () {
-                          _searchController.clear();
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        controller: _searchController,
+                        decoration: InputDecoration(
+                          hintText: l10n.foodItemsSearchHint,
+                          prefixIcon: const Icon(Icons.search_outlined),
+                          suffixIcon: _searchController.text.isNotEmpty
+                              ? IconButton(
+                                  icon: const Icon(Icons.clear),
+                                  onPressed: () {
+                                    _searchController.clear();
+                                    controller.setSearch('');
+                                    setState(() {});
+                                  },
+                                )
+                              : null,
+                          filled: true,
+                          fillColor: colors.surfaceAlt,
+                          border: OutlineInputBorder(
+                            borderRadius:
+                                BorderRadius.circular(HoomiSpacing.radiusMd),
+                            borderSide: BorderSide.none,
+                          ),
+                        ),
+                        onChanged: (v) {
+                          controller.setSearch(v);
                           setState(() {});
                         },
-                      )
-                    : null,
-                filled: true,
-                fillColor: colors.surfaceAlt,
-                border: OutlineInputBorder(
-                  borderRadius:
-                      BorderRadius.circular(HoomiSpacing.radiusMd),
-                  borderSide: BorderSide.none,
+                      ),
+                    ),
+                    const SizedBox(width: HoomiSpacing.xs),
+                    Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        IconButton(
+                          icon: const Icon(Icons.tune_outlined),
+                          tooltip: l10n.foodFilterItemsTooltip,
+                          onPressed: () => _showFilterSheet(context),
+                        ),
+                        if (activeFilterCount > 0)
+                          Positioned(
+                            top: 8,
+                            right: 8,
+                            child: Container(
+                              width: 16,
+                              height: 16,
+                              decoration: BoxDecoration(
+                                color: colors.accent,
+                                shape: BoxShape.circle,
+                              ),
+                              child: Center(
+                                child: Text(
+                                  '$activeFilterCount',
+                                  style: TextStyle(
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w700,
+                                    color: colors.accentInk,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                    IconButton(
+                      icon: const Icon(Icons.swap_vert),
+                      tooltip: l10n.foodSortBy,
+                      onPressed: _showSortSheet,
+                    ),
+                  ],
                 ),
               ),
-              onChanged: (_) => setState(() {}),
             ),
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
+            SliverToBoxAdapter(
+              child: _buildControlsRow(context, l10n, state),
+            ),
+            SliverToBoxAdapter(
+              child: FoodQuickFilterChips(
+                selected: _quickFilter,
+                onSelected: (f) {
+                  setState(() => _quickFilter = f);
+                  controller.applyFilters(
+                    expired: f == FoodQuickFilter.expiring ? true : null,
+                    expiringSoon: f == FoodQuickFilter.fresh ? false : null,
+                    lowStock: f == FoodQuickFilter.lowStock ? true : null,
+                  );
+                },
+              ),
+            ),
+            SliverToBoxAdapter(
+              child: _buildLocationRow(context, colors),
+            ),
+            SliverToBoxAdapter(
+              child: _buildStatsRow(context, l10n, state),
+            ),
+            const SliverToBoxAdapter(child: SizedBox(height: HoomiSpacing.sm)),
+            ..._buildItemsSlivers(context, l10n, colors, state),
+            SliverToBoxAdapter(
+              child: ItemsPaginationFooter(
+                hasMore: state.hasMore,
+                isLoadingMore: state.isLoadingMore,
+                appendError: state.appendError,
+                onLoadMore: controller.loadMore,
+                onRetryLoadMore: controller.loadMore,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 
-          // Items list body
-          Expanded(
-            child: _buildBody(
-              context: context,
-              l10n: l10n,
-              colors: colors,
-              state: state,
-              controller: controller,
-              displayItems: displayItems,
-            ),
+  Widget _buildFab(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return FloatingActionButton(
+      tooltip: l10n.addFoodItemTooltip,
+      onPressed: () => context.push(Routes.pantryFoodNew_),
+      child: const Icon(Icons.add),
+    );
+  }
+
+  PreferredSizeWidget? _buildAppBar(BuildContext context, AppLocalizations l10n) {
+    return AppBar(
+      title: Text(l10n.foodItemsTitle),
+      actions: [
+        IconButton(
+          tooltip: l10n.foodCategoriesManage,
+          icon: const Icon(Icons.label_outline),
+          onPressed: () => context.push(Routes.pantryFoodCategories_),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildControlsRow(
+    BuildContext context,
+    AppLocalizations l10n,
+    FoodState state,
+  ) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
+      child: Row(
+        children: [
+          _ViewToggle(
+            viewMode: _viewMode,
+            onChanged: (v) => setState(() => _viewMode = v),
           ),
+          const Spacer(),
         ],
       ),
     );
   }
 
-  Widget _buildBody({
-    required BuildContext context,
-    required AppLocalizations l10n,
-    required HoomiColors colors,
-    required FoodState state,
-    required FoodController controller,
-    required List<FoodItemOut> displayItems,
-  }) {
-    // Empty pantry (no items at all)
-    if (state.status == FoodStatus.empty) {
-      return EmptyStateView(
-        icon: Icons.set_meal_outlined,
-        title: l10n.foodItemsEmpty,
-        subtitle: l10n.foodItemsEmptyBody,
-        action: FilledButton(
-          onPressed: () => context.push(Routes.pantryFoodNew_),
-          child: Text(l10n.foodAddItem),
-        ),
-      );
-    }
+  Widget _buildLocationRow(BuildContext context, HoomiColors colors) {
+    return FutureBuilder<List<LocationSummary>>(
+      future: ref.read(locationsRepositoryProvider).fetchLocations(),
+      builder: (context, snapshot) {
+        final locations = snapshot.data ?? const <LocationSummary>[];
+        return SizedBox(
+          height: 44,
+          child: ListView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
+            children: [
+              FilterChip(
+                label: const Text('All locations'),
+                selected: _locationId == null,
+                onSelected: (_) {
+                  setState(() => _locationId = null);
+                  ref.read(foodControllerProvider.notifier).setLocationFilter(null);
+                },
+              ),
+              const SizedBox(width: HoomiSpacing.sm),
+              ...locations.map(
+                (l) => Padding(
+                  padding: const EdgeInsets.only(right: HoomiSpacing.sm),
+                  child: FilterChip(
+                    label: Text(l.name),
+                    selected: _locationId == l.id,
+                    onSelected: (_) {
+                      setState(() => _locationId = l.id);
+                      ref
+                          .read(foodControllerProvider.notifier)
+                          .setLocationFilter(l.id);
+                    },
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
 
-    // Filter produced no results (items exist but search/filter matches nothing)
-    if (displayItems.isEmpty && state.status == FoodStatus.loaded) {
-      return EmptyStateView(
-        icon: Icons.search_off_outlined,
-        title: l10n.foodItemsFilteredEmpty,
-        subtitle: l10n.foodItemsFilteredEmptyBody,
-      );
-    }
-
-    // Main paginated list with pull-to-refresh
-    return RefreshIndicator(
-      onRefresh: controller.refresh,
-      child: ListView.separated(
-        physics: const AlwaysScrollableScrollPhysics(),
-        itemCount: displayItems.length + 1,
-        itemBuilder: (_, i) {
-          if (i == displayItems.length) {
-            return ItemsPaginationFooter(
-              hasMore: state.hasMore,
-              isLoadingMore: state.isLoadingMore,
-              appendError: state.appendError,
-              onLoadMore: controller.loadMore,
-              onRetryLoadMore: controller.loadMore,
-            );
-          }
-          return FoodItemCard(
-            item: displayItems[i],
-            onTap: () =>
-                context.push(Routes.pantryFoodDetail_(id: displayItems[i].id)),
-          );
-        },
-        separatorBuilder: (_, i) {
-          if (i < displayItems.length - 1) {
-            return Divider(height: 1, color: colors.hairlineSoft);
-          }
-          return const SizedBox.shrink();
-        },
+  Widget _buildStatsRow(
+    BuildContext context,
+    AppLocalizations l10n,
+    FoodState state,
+  ) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        HoomiSpacing.md,
+        HoomiSpacing.xs,
+        HoomiSpacing.md,
+        HoomiSpacing.xs,
+      ),
+      child: Text(
+        l10n.foodItemsShowingCount(state.items.length, state.total),
+        style: Theme.of(context).textTheme.bodySmall,
       ),
     );
+  }
+
+  List<Widget> _buildItemsSlivers(
+    BuildContext context,
+    AppLocalizations l10n,
+    HoomiColors colors,
+    FoodState state,
+  ) {
+    if (state.status == FoodStatus.empty) {
+      return [
+        SliverFillRemaining(
+          hasScrollBody: false,
+          child: EmptyStateView(
+            icon: Icons.set_meal_outlined,
+            title: l10n.foodItemsEmpty,
+            subtitle: l10n.foodItemsEmptyBody,
+            action: FilledButton(
+              onPressed: () => context.push(Routes.pantryFoodNew_),
+              child: Text(l10n.foodAddItem),
+            ),
+          ),
+        ),
+      ];
+    }
+
+    final sorted = _sortItems(state.items);
+
+    if (sorted.isEmpty && state.status == FoodStatus.loaded) {
+      return [
+        SliverFillRemaining(
+          hasScrollBody: false,
+          child: EmptyStateView(
+            icon: Icons.search_off_outlined,
+            title: l10n.foodItemsFilteredEmpty,
+            subtitle: l10n.foodItemsFilteredEmptyBody,
+          ),
+        ),
+      ];
+    }
+
+    if (_viewMode == FoodViewMode.grid) {
+      return [
+        SliverPadding(
+          padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
+          sliver: SliverGrid(
+            gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+              maxCrossAxisExtent: 220,
+              mainAxisExtent: 180,
+              crossAxisSpacing: HoomiSpacing.sm,
+              mainAxisSpacing: HoomiSpacing.sm,
+            ),
+            delegate: SliverChildBuilderDelegate(
+              (_, i) => FoodItemGridCard(
+                item: sorted[i],
+                onTap: () => context
+                    .push(Routes.pantryFoodDetail_(id: sorted[i].id)),
+                onMarkConsumed: () => _markConsumed(context, sorted[i].id),
+                onDelete: () => _deleteItem(context, sorted[i].id),
+              ),
+              childCount: sorted.length,
+            ),
+          ),
+        ),
+      ];
+    }
+
+    return [
+      SliverPadding(
+        padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
+        sliver: SliverList.separated(
+          itemCount: sorted.length,
+          separatorBuilder: (_, i) =>
+              i < sorted.length - 1 ? const Divider(height: 1) : const SizedBox.shrink(),
+          itemBuilder: (_, i) => FoodItemCard(
+            item: sorted[i],
+            onTap: () =>
+                context.push(Routes.pantryFoodDetail_(id: sorted[i].id)),
+            onMarkConsumed: () => _markConsumed(context, sorted[i].id),
+            onDelete: () => _deleteItem(context, sorted[i].id),
+          ),
+        ),
+      ),
+    ];
+  }
+
+  List<FoodItemOut> _sortItems(List<FoodItemOut> items) {
+    final list = [...items];
+    int cmp(FoodItemOut a, FoodItemOut b) {
+      final dir = _sortAsc ? 1 : -1;
+      switch (_sortKey) {
+        case FoodSortKey.name:
+          return a.name.compareTo(b.name) * dir;
+        case FoodSortKey.category:
+          return (a.category?.name ?? '').compareTo(b.category?.name ?? '') *
+              dir;
+        case FoodSortKey.quantity:
+          return (a.quantity - b.quantity).toInt() * dir;
+        case FoodSortKey.price:
+          return ((a.price ?? 0) - (b.price ?? 0)).toInt() * dir;
+        case FoodSortKey.expiry:
+          final aExp = a.expiryDate ?? DateTime(9999);
+          final bExp = b.expiryDate ?? DateTime(9999);
+          return aExp.compareTo(bExp) * dir;
+        case FoodSortKey.location:
+          return (a.location?.name ?? '').compareTo(b.location?.name ?? '') *
+              dir;
+      }
+    }
+
+    list.sort(cmp);
+    return list;
+  }
+
+  Future<void> _markConsumed(BuildContext context, String id) async {
+    final messenger = ScaffoldMessenger.of(context);
+    await ref.read(foodControllerProvider.notifier).markConsumed(id);
+    messenger
+      ..clearSnackBars()
+      ..showSnackBar(
+        const SnackBar(content: Text('Item marked consumed')),
+      );
+  }
+
+  Future<void> _deleteItem(BuildContext context, String id) async {
+    final l10n = AppLocalizations.of(context)!;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (_) => AlertDialog(
+        title: Text(l10n.foodDeleteItemTitle),
+        content: Text(l10n.foodDeleteItemDescription),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(l10n.foodConsumeCancel),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: Colors.red),
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(l10n.delete),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    if (!mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    await ref.read(foodControllerProvider.notifier).deleteItem(id);
+    messenger
+      ..clearSnackBars()
+      ..showSnackBar(SnackBar(content: Text(l10n.foodDeleteSuccess)));
   }
 
   Future<void> _showFilterSheet(BuildContext context) async {
@@ -280,6 +495,56 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
             lowStock: lowStock,
           );
         },
+      ),
+    );
+  }
+
+  Future<void> _showSortSheet() async {
+    final picked = await showModalBottomSheet<({FoodSortKey key, bool asc})>(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(HoomiSpacing.radiusXl),
+        ),
+      ),
+      builder: (_) => FoodSortSheet(
+        currentKey: _sortKey,
+        currentAsc: _sortAsc,
+      ),
+    );
+    if (picked != null) {
+      setState(() {
+        _sortKey = picked.key;
+        _sortAsc = picked.asc;
+      });
+    }
+  }
+}
+
+class _ViewToggle extends StatelessWidget {
+  const _ViewToggle({required this.viewMode, required this.onChanged});
+
+  final FoodViewMode viewMode;
+  final ValueChanged<FoodViewMode> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return SegmentedButton<FoodViewMode>(
+      segments: const [
+        ButtonSegment(
+          value: FoodViewMode.list,
+          icon: Icon(Icons.format_list_bulleted),
+        ),
+        ButtonSegment(
+          value: FoodViewMode.grid,
+          icon: Icon(Icons.grid_view_outlined),
+        ),
+      ],
+      selected: {viewMode},
+      onSelectionChanged: (s) => onChanged(s.first),
+      showSelectedIcon: false,
+      style: const ButtonStyle(
+        visualDensity: VisualDensity.compact,
       ),
     );
   }

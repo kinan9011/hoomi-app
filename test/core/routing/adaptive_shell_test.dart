@@ -299,6 +299,20 @@ void main() {
     expect(find.byTooltip('Open Module Drawer'), findsOneWidget);
   });
 
+  testWidgets(
+    '700 width on a primary route outside the 4-tab set does not throw',
+    (tester) async {
+      await pumpShellApp(
+        tester,
+        width: 700,
+        initialLocation: Routes.settings_,
+      );
+
+      expect(find.byType(NavigationRail), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   testWidgets('1200 width renders desktop sidebar without drawer button', (
     tester,
   ) async {

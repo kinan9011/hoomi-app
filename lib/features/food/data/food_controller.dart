@@ -28,6 +28,7 @@ class FoodState {
     this.appendError,
     this.createStatus = FoodMutationStatus.idle,
     this.createError,
+    this.lastCreatedItem,
   });
 
   const FoodState.initial()
@@ -40,7 +41,8 @@ class FoodState {
       error = null,
       appendError = null,
       createStatus = FoodMutationStatus.idle,
-      createError = null;
+      createError = null,
+      lastCreatedItem = null;
 
   final FoodItemQuery query;
   final List<FoodItemOut> items;
@@ -52,6 +54,7 @@ class FoodState {
   final Object? appendError;
   final FoodMutationStatus createStatus;
   final Object? createError;
+  final FoodItemOut? lastCreatedItem;
 
   bool get hasMore => items.length < total;
 
@@ -69,6 +72,8 @@ class FoodState {
     FoodMutationStatus? createStatus,
     Object? createError,
     bool clearCreateError = false,
+    FoodItemOut? lastCreatedItem,
+    bool clearLastCreatedItem = false,
   }) {
     return FoodState(
       query: query ?? this.query,
@@ -81,6 +86,9 @@ class FoodState {
       appendError: clearAppendError ? null : (appendError ?? this.appendError),
       createStatus: createStatus ?? this.createStatus,
       createError: clearCreateError ? null : (createError ?? this.createError),
+      lastCreatedItem: clearLastCreatedItem
+          ? null
+          : (lastCreatedItem ?? this.lastCreatedItem),
     );
   }
 }
@@ -216,16 +224,35 @@ class FoodController extends StateNotifier<FoodState> {
     );
   }
 
+  Future<void> setLocationFilter(String? locationId) {
+    return _applyQuery(
+      state.query.copyWith(locationId: locationId, offset: 0),
+    );
+  }
+
+  Future<void> setSearch(String term) {
+    final trimmed = term.trim();
+    if (trimmed.isEmpty) {
+      return _applyQuery(state.query.copyWith(name: '', q: '', offset: 0));
+    }
+    return _applyQuery(
+      state.query.copyWith(name: trimmed, q: trimmed, offset: 0),
+    );
+  }
+
   Future<void> clearFilters() {
     return _applyQuery(const FoodItemQuery());
   }
 
   Future<void> createItem(FoodItemCreate request) async {
     if (state.createStatus == FoodMutationStatus.submitting) return;
-    state = state.copyWith(createStatus: FoodMutationStatus.submitting, clearCreateError: true);
+    state = state.copyWith(createStatus: FoodMutationStatus.submitting, clearCreateError: true, clearLastCreatedItem: true);
     try {
-      await _repository.createFoodItem(request, cancelToken: _cancelToken);
-      state = state.copyWith(createStatus: FoodMutationStatus.success);
+      final created = await _repository.createFoodItem(request, cancelToken: _cancelToken);
+      state = state.copyWith(
+        createStatus: FoodMutationStatus.success,
+        lastCreatedItem: created,
+      );
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[FoodController] createItem failed');
@@ -237,7 +264,46 @@ class FoodController extends StateNotifier<FoodState> {
   }
 
   void clearCreateFeedback() {
-    state = state.copyWith(createStatus: FoodMutationStatus.idle, clearCreateError: true);
+    state = state.copyWith(
+      createStatus: FoodMutationStatus.idle,
+      clearCreateError: true,
+      clearLastCreatedItem: true,
+    );
+  }
+
+  // ─── Mark Consumed (quick action from list card) ─────────────────────────────
+
+  Future<void> markConsumed(String id) async {
+    try {
+      await _repository.markConsumed(id, cancelToken: _cancelToken);
+      // Optimistic: drop from local list. WS event will reconcile if it differs.
+      state = state.copyWith(
+        items: state.items.where((i) => i.id != id).toList(growable: false),
+        total: state.total > 0 ? state.total - 1 : 0,
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[FoodController] markConsumed failed');
+    } catch (error) {
+      printError(error, null, '[FoodController] markConsumed failed');
+    }
+  }
+
+  // ─── Delete (quick action from list card) ────────────────────────────────────
+
+  Future<void> deleteItem(String id) async {
+    try {
+      await _repository.deleteFoodItem(id, cancelToken: _cancelToken);
+      state = state.copyWith(
+        items: state.items.where((i) => i.id != id).toList(growable: false),
+        total: state.total > 0 ? state.total - 1 : 0,
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[FoodController] deleteItem failed');
+    } catch (error) {
+      printError(error, null, '[FoodController] deleteItem failed');
+    }
   }
 
   Future<void> _applyQuery(FoodItemQuery query) async {

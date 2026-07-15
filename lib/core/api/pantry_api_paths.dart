@@ -38,6 +38,10 @@ abstract final class PantryApiPaths {
   /// Record a consumption event for a food item.
   static String foodItemConsume(String id) => '/api/v1/food/items/$id/consume';
 
+  /// Mark a food item as fully consumed (consumes all unconsumed batches).
+  static String foodItemMarkConsumed(String id) =>
+      '/api/v1/food/items/$id/mark-consumed';
+
   /// List / create batches for a food item.
   static String foodItemBatches(String id) => '/api/v1/food/items/$id/batches';
 

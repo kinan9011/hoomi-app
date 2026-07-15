@@ -190,7 +190,9 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
           body: Row(
             children: [
               NavigationRail(
-                selectedIndex: widget.navigationShell.currentIndex,
+                selectedIndex: isOnPrimaryDestination
+                    ? widget.navigationShell.currentIndex
+                    : null,
                 labelType: NavigationRailLabelType.all,
                 destinations: _primaryRailDestinations(l10n),
                 onDestinationSelected: (index) => _goToBranch(index),

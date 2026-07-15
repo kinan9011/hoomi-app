@@ -1766,6 +1766,7 @@
   "foodCategoriesTitle": "Food Categories",
   "foodBatchesTitle": "Batches",
   "foodAddItem": "Add Food Item",
+  "foodCategoriesManage": "Manage categories",
   "foodAddBatch": "Add Batch",
   "foodConsumeAction": "Consume",
   "foodExpiryLabel": "Expiry date",
@@ -1944,6 +1945,14 @@
   "foodItemsFilteredEmpty": "No items match your filters",
   "foodItemsFilteredEmptyBody": "Try adjusting or clearing your filters.",
   "foodFilterItemsTooltip": "Filter food items",
+  "foodSortBy": "Sort food items",
+  "foodItemsShowingCount": "Showing {shown} of {total}",
+  "@foodItemsShowingCount": {
+    "placeholders": {
+      "shown": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
   "foodCreateTitle": "Add Food Item",
   "foodCreateCta": "Add Food Item",
   "foodCreateBatchSection": "First Batch (optional)",
@@ -1951,6 +1960,14 @@
   "foodBarcodeFilled": "Item details filled from barcode",
   "foodCreateSuccess": "Food item added",
   "foodCreateError": "Could not add item. Please try again.",
+  "foodCreateSuccessWithWarnings": "Item added — {count} safety warning(s)",
+  "@foodCreateSuccessWithWarnings": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "scanBarcode": "Scan barcode",
   "foodNameLabel": "Name",
   "foodDescriptionLabel": "Description",

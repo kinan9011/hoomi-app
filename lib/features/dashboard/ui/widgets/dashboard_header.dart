@@ -43,30 +43,12 @@ class DashboardHeader extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  l10n.dashboardWelcomeBack,
-                  style: theme.textTheme.labelLarge?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                const SizedBox(height: HoomiSpacing.xs),
-                Text(
                   greeting,
                   style: theme.textTheme.headlineMedium?.copyWith(
                     // Optional UI tweak: Greetings often look better slightly bolder
                     fontWeight: FontWeight.w600,
                   ),
                   maxLines: 2, // Allow wrapping for long names, but cap at 2 lines
-                  overflow: TextOverflow.ellipsis,
-                ),
-                const SizedBox(height: HoomiSpacing.xs),
-                Text(
-                  l10n.dashboardHomeInventory,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
               ],

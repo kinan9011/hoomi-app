@@ -49,7 +49,7 @@ class FoodRepository {
 
   Future<FoodItemOut> updateFoodItem(String id, FoodItemUpdate request, {CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.patch<Map<String, dynamic>>(
+      () => _dio.put<Map<String, dynamic>>(
         PantryApiPaths.foodItem(id),
         data: request.toJson(),
         cancelToken: cancelToken,
@@ -66,9 +66,19 @@ class FoodRepository {
 
   Future<FoodItemOut> consumeFoodItem(String id, ConsumeRequest request, {CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.post<Map<String, dynamic>>(
+      () => _dio.patch<Map<String, dynamic>>(
         PantryApiPaths.foodItemConsume(id),
         data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return FoodItemOut.fromJson(response.data ?? const {});
+  }
+
+  Future<FoodItemOut> markConsumed(String id, {CancelToken? cancelToken}) async {
+    final response = await _guard(
+      () => _dio.put<Map<String, dynamic>>(
+        PantryApiPaths.foodItemMarkConsumed(id),
         cancelToken: cancelToken,
       ),
     );
@@ -110,7 +120,7 @@ class FoodRepository {
     CancelToken? cancelToken,
   }) async {
     final response = await _guard(
-      () => _dio.patch<Map<String, dynamic>>(
+      () => _dio.put<Map<String, dynamic>>(
         PantryApiPaths.foodItemBatch(itemId, batchId),
         data: request.toJson(),
         cancelToken: cancelToken,
@@ -138,6 +148,16 @@ class FoodRepository {
         .toList(growable: false);
   }
 
+  Future<FoodCategoryOut> fetchCategory(String id, {CancelToken? cancelToken}) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        PantryApiPaths.foodCategory(id),
+        cancelToken: cancelToken,
+      ),
+    );
+    return FoodCategoryOut.fromJson(response.data ?? const {});
+  }
+
   Future<FoodCategoryOut> createCategory(FoodCategoryCreate request, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
@@ -155,7 +175,7 @@ class FoodRepository {
     CancelToken? cancelToken,
   }) async {
     final response = await _guard(
-      () => _dio.patch<Map<String, dynamic>>(
+      () => _dio.put<Map<String, dynamic>>(
         PantryApiPaths.foodCategory(id),
         data: request.toJson(),
         cancelToken: cancelToken,
@@ -243,7 +263,7 @@ class FoodRepository {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
         PantryApiPaths.foodBarcodeSearch,
-        queryParameters: {'barcode': barcode},
+        queryParameters: {'ean': barcode},
         cancelToken: cancelToken,
       ),
     );

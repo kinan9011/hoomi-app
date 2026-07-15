@@ -3,9 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/pantry/pantry_enums.dart';
 import 'package:hoomi_app/core/theme/hoomi_spacing.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
+import '../../locations/data/locations_repository.dart';
+import '../../locations/models/location_models.dart';
 import '../data/food_categories_controller.dart';
 import '../data/food_controller.dart';
 import '../data/food_detail_controller.dart';
@@ -13,6 +16,8 @@ import '../data/food_repository.dart';
 import '../models/food_models.dart';
 import 'widgets/food_barcode_field.dart';
 import 'widgets/food_category_picker_sheet.dart';
+import 'widgets/food_icon_picker.dart';
+import 'widgets/food_location_picker.dart';
 
 class FoodItemCreateScreen extends ConsumerStatefulWidget {
   const FoodItemCreateScreen({super.key, this.itemId});
@@ -45,6 +50,9 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
   PantryUnit _selectedUnit = PantryUnit.piece;
   int _lowStockThreshold = 0;
   String? _selectedCategoryId;
+  String? _selectedLocationId;
+  String _icon = '';
+  String _imageURL = '';
   DateTime? _batchExpiryDate;
   DateTime? _batchPurchaseDate;
   bool _batchExpanded = false;
@@ -76,9 +84,55 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
             _selectedUnit = detail.unit;
             _selectedCategoryId = detail.category?.id;
             _lowStockThreshold = detail.lowStockThreshold;
+            _icon = detail.icon;
+            _imageURL = detail.imageURL;
           });
         }
       });
+    } else {
+      // Prefill from scanner query params (matches Vue create.vue onMounted).
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final params = GoRouterState.of(context).uri.queryParameters;
+        if (params.isEmpty) return;
+        final updates = <String, String>{
+          if (params['name'] != null) 'name': params['name']!,
+          if (params['barcode'] != null) 'barcode': params['barcode']!,
+          if (params['description'] != null) 'description': params['description']!,
+        };
+        if (updates.containsKey('name')) _nameCtrl.text = updates['name']!;
+        if (updates.containsKey('barcode')) _barcodeCtrl.text = updates['barcode']!;
+        if (updates.containsKey('description')) _descCtrl.text = updates['description']!;
+
+        final imageURLParam = params['imageUrl'];
+        if (imageURLParam != null && _isAllowedScannerImageHost(imageURLParam)) {
+          setState(() => _imageURL = imageURLParam);
+        }
+
+        // Vue parity: if a scanner prefilled name/barcode, seed first batch qty=1.
+        if (params['barcode'] != null || params['name'] != null) {
+          if (_batchQtyCtrl.text.isEmpty) {
+            _batchQtyCtrl.text = '1';
+          }
+        }
+      });
+    }
+  }
+
+  bool _isAllowedScannerImageHost(String url) {
+    const allowed = [
+      'world.openfoodfacts.org',
+      'images.openfoodfacts.org',
+      'static.openfoodfacts.org',
+      'fr.openfoodfacts.org',
+    ];
+    try {
+      final parsed = Uri.parse(url);
+      if (parsed.scheme != 'https') return false;
+      return allowed.any(
+        (h) => parsed.host == h || parsed.host.endsWith('.$h'),
+      );
+    } catch (_) {
+      return false;
     }
   }
 
@@ -127,16 +181,38 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              if (_imageURL.isNotEmpty) ...[
+                _ImagePreviewCard(
+                  imageURL: _imageURL,
+                  name: _nameCtrl.text,
+                  onClear: () => setState(() => _imageURL = ''),
+                ),
+                const SizedBox(height: HoomiSpacing.md),
+              ],
               FoodBarcodeField(
                 controller: _barcodeCtrl,
                 onScanned: _onBarcodeScanned,
               ),
               const SizedBox(height: HoomiSpacing.md),
-              TextFormField(
-                controller: _nameCtrl,
-                decoration: InputDecoration(labelText: l10n.foodNameLabel),
-                validator: (v) =>
-                    (v == null || v.trim().isEmpty) ? 'Name is required' : null,
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  FoodIconPicker(
+                    value: _icon,
+                    onChanged: (v) => setState(() => _icon = v),
+                  ),
+                  const SizedBox(width: HoomiSpacing.md),
+                  Expanded(
+                    child: TextFormField(
+                      controller: _nameCtrl,
+                      decoration:
+                          InputDecoration(labelText: l10n.foodNameLabel),
+                      validator: (v) => (v == null || v.trim().isEmpty)
+                          ? 'Name is required'
+                          : null,
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(height: HoomiSpacing.md),
               TextFormField(
@@ -159,6 +235,11 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
                     ),
                   ),
                 ),
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+              _LocationSelector(
+                selectedLocationId: _selectedLocationId,
+                onChanged: (id) => setState(() => _selectedLocationId = id),
               ),
               const SizedBox(height: HoomiSpacing.md),
               DropdownButtonFormField<PantryUnit>(
@@ -395,13 +476,13 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
           name: _nameCtrl.text.trim(),
           description: _descCtrl.text.trim(),
           categoryId: _selectedCategoryId,
-          locationId: null,
+          locationId: _selectedLocationId,
           unit: _selectedUnit,
           lowStockThreshold: _lowStockThreshold,
           barcode: _barcodeCtrl.text.trim(),
           notes: _notesCtrl.text.trim(),
-          icon: '',
-          imageURL: '',
+          icon: _icon,
+          imageURL: _imageURL,
         );
         await ref
             .read(foodRepositoryProvider)
@@ -412,12 +493,18 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
         ScaffoldMessenger.of(context)
           ..clearSnackBars()
           ..showSnackBar(const SnackBar(content: Text('Item updated')));
-      } catch (_) {
+      } catch (error) {
         if (!mounted) return;
         setState(() => _isEditSubmitting = false);
+        final msg = error is AppException ? error.message : l10n.foodCreateError;
         ScaffoldMessenger.of(context)
           ..clearSnackBars()
-          ..showSnackBar(SnackBar(content: Text(l10n.foodCreateError)));
+          ..showSnackBar(
+            SnackBar(
+              content: Text(msg),
+              behavior: SnackBarBehavior.floating,
+            ),
+          );
       }
       return;
     }
@@ -447,13 +534,13 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
       name: _nameCtrl.text.trim(),
       description: _descCtrl.text.trim(),
       categoryId: _selectedCategoryId,
-      locationId: null,
+      locationId: _selectedLocationId,
       unit: _selectedUnit,
       lowStockThreshold: _lowStockThreshold,
       barcode: _barcodeCtrl.text.trim(),
       notes: _notesCtrl.text.trim(),
-      icon: '',
-      imageURL: '',
+      icon: _icon,
+      imageURL: _imageURL,
       firstBatch: firstBatch,
     );
 
@@ -462,20 +549,134 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
 
     final state = ref.read(foodControllerProvider);
     if (state.createStatus == FoodMutationStatus.failure) {
+      final err = state.createError;
+      final msg = err is AppException ? err.message : l10n.foodCreateError;
       ScaffoldMessenger.of(context)
         ..clearSnackBars()
-        ..showSnackBar(SnackBar(content: Text(l10n.foodCreateError)));
+        ..showSnackBar(
+          SnackBar(
+            content: Text(msg),
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
       return;
     }
 
     // PITFALL-04: refresh list so new item appears
-    ref.read(foodControllerProvider.notifier).refresh();
+    await ref.read(foodControllerProvider.notifier).refresh();
+    if (!mounted) return;
+    final warnings = state.lastCreatedItem?.warnings ?? const [];
     ref.read(foodControllerProvider.notifier).clearCreateFeedback();
-    if (mounted) {
-      context.pop();
-      ScaffoldMessenger.of(context)
-        ..clearSnackBars()
-        ..showSnackBar(SnackBar(content: Text(l10n.foodCreateSuccess)));
-    }
+    if (!mounted) return;
+    context.pop();
+    ScaffoldMessenger.of(context)
+      ..clearSnackBars()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            warnings.isEmpty
+                ? l10n.foodCreateSuccess
+                : l10n.foodCreateSuccessWithWarnings(warnings.length),
+          ),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+  }
+}
+
+class _ImagePreviewCard extends StatelessWidget {
+  const _ImagePreviewCard({
+    required this.imageURL,
+    required this.name,
+    required this.onClear,
+  });
+
+  final String imageURL;
+  final String name;
+  final VoidCallback onClear;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+        border: Border.all(color: Theme.of(context).dividerColor),
+      ),
+      padding: const EdgeInsets.all(HoomiSpacing.sm),
+      child: Row(
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
+            child: Container(
+              color: Colors.white,
+              child: Image.network(
+                imageURL,
+                width: 64,
+                height: 64,
+                fit: BoxFit.contain,
+                errorBuilder: (_, _, _) => const SizedBox(
+                  width: 64,
+                  height: 64,
+                  child: Icon(Icons.image_not_supported_outlined),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: HoomiSpacing.md),
+          Expanded(
+            child: Text(
+              name.isEmpty ? 'Scanned product' : name,
+              style: Theme.of(context).textTheme.bodyMedium,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          IconButton(
+            tooltip: 'Remove image',
+            icon: const Icon(Icons.close),
+            onPressed: onClear,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _LocationSelector extends ConsumerStatefulWidget {
+  const _LocationSelector({
+    required this.selectedLocationId,
+    required this.onChanged,
+  });
+
+  final String? selectedLocationId;
+  final ValueChanged<String?> onChanged;
+
+  @override
+  ConsumerState<_LocationSelector> createState() => _LocationSelectorState();
+}
+
+class _LocationSelectorState extends ConsumerState<_LocationSelector> {
+  late Future<List<LocationSummary>> _future;
+
+  @override
+  void initState() {
+    super.initState();
+    _future = ref.read(locationsRepositoryProvider).fetchLocations();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<List<LocationSummary>>(
+      future: _future,
+      builder: (context, snapshot) {
+        final locations = snapshot.data ?? const <LocationSummary>[];
+        return FoodLocationPicker(
+          locations: locations,
+          selectedLocationId: widget.selectedLocationId,
+          onSelected: widget.onChanged,
+        );
+      },
+    );
   }
 }

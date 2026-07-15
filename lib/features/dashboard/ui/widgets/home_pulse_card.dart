@@ -48,7 +48,7 @@ class HomePulseCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            l10n.dashboardHomePulse,
+            helper,
             style: theme.textTheme.labelLarge?.copyWith(
               color: colors.onPrimary,
             ),
@@ -57,13 +57,6 @@ class HomePulseCard extends StatelessWidget {
           Text(
             value,
             style: theme.textTheme.displaySmall?.copyWith(
-              color: colors.onPrimary,
-            ),
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          Text(
-            helper,
-            style: theme.textTheme.bodyMedium?.copyWith(
               color: colors.onPrimary,
             ),
           ),

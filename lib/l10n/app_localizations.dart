@@ -7996,6 +7996,12 @@ abstract class AppLocalizations {
   /// **'Add Food Item'**
   String get foodAddItem;
 
+  /// No description provided for @foodCategoriesManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage categories'**
+  String get foodCategoriesManage;
+
   /// No description provided for @foodAddBatch.
   ///
   /// In en, this message translates to:
@@ -8938,6 +8944,18 @@ abstract class AppLocalizations {
   /// **'Filter food items'**
   String get foodFilterItemsTooltip;
 
+  /// No description provided for @foodSortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort food items'**
+  String get foodSortBy;
+
+  /// No description provided for @foodItemsShowingCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing {shown} of {total}'**
+  String foodItemsShowingCount(int shown, int total);
+
   /// No description provided for @foodCreateTitle.
   ///
   /// In en, this message translates to:
@@ -8979,6 +8997,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not add item. Please try again.'**
   String get foodCreateError;
+
+  /// No description provided for @foodCreateSuccessWithWarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Item added — {count} safety warning(s)'**
+  String foodCreateSuccessWithWarnings(int count);
 
   /// No description provided for @scanBarcode.
   ///

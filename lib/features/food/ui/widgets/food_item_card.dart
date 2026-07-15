@@ -12,14 +12,19 @@ class FoodItemCard extends ConsumerWidget {
     super.key,
     required this.item,
     required this.onTap,
+    this.onMarkConsumed,
+    this.onDelete,
   });
 
   final FoodItemOut item;
   final VoidCallback onTap;
+  final VoidCallback? onMarkConsumed;
+  final VoidCallback? onDelete;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
+    final hasIcon = item.icon.isNotEmpty;
 
     return Semantics(
       label: '${item.name}, ${item.quantity} ${item.unit.name}',
@@ -31,20 +36,21 @@ class FoodItemCard extends ConsumerWidget {
             Container(
               width: 48,
               height: 48,
+              alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: colors.surfaceAlt,
                 borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
               ),
-              child: Center(
-                child: Text(
-                  item.name.isNotEmpty ? item.name[0].toUpperCase() : '?',
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w700,
-                    color: colors.inkSoft,
-                  ),
-                ),
-              ),
+              child: hasIcon
+                  ? Text(item.icon, style: const TextStyle(fontSize: 26))
+                  : Text(
+                      item.name.isNotEmpty ? item.name[0].toUpperCase() : '?',
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w700,
+                        color: colors.inkSoft,
+                      ),
+                    ),
             ),
             const SizedBox(width: HoomiSpacing.md),
             Expanded(
@@ -76,6 +82,34 @@ class FoodItemCard extends ConsumerWidget {
                 ],
               ),
             ),
+            if (onMarkConsumed != null || onDelete != null)
+              PopupMenuButton<String>(
+                icon: const Icon(Icons.more_vert),
+                onSelected: (v) {
+                  if (v == 'consume') onMarkConsumed?.call();
+                  if (v == 'delete') onDelete?.call();
+                },
+                itemBuilder: (_) => [
+                  if (onMarkConsumed != null)
+                    const PopupMenuItem(
+                      value: 'consume',
+                      child: ListTile(
+                        leading: Icon(Icons.check),
+                        title: Text('Mark consumed'),
+                        dense: true,
+                      ),
+                    ),
+                  if (onDelete != null)
+                    const PopupMenuItem(
+                      value: 'delete',
+                      child: ListTile(
+                        leading: Icon(Icons.delete_outline),
+                        title: Text('Delete'),
+                        dense: true,
+                      ),
+                    ),
+                ],
+              ),
           ],
         ),
       ),

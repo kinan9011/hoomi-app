@@ -67,12 +67,6 @@ class ActivityEventTile extends StatelessWidget {
         children: [
           if (entry.createdAt != null)
             Text(dateFormat.format(entry.createdAt!)),
-          if (entry.userId != null)
-            Text(
-              entry.userId!,
-              overflow: TextOverflow.ellipsis,
-              style: theme.textTheme.bodySmall,
-            ),
         ],
       ),
     );
