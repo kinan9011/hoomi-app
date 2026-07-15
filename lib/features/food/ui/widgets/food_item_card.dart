@@ -57,6 +57,10 @@ class FoodItemCard extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
                   Text(
                     item.name,
                     style: Theme.of(context).textTheme.titleLarge,
@@ -64,6 +68,16 @@ class FoodItemCard extends ConsumerWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                   const SizedBox(height: HoomiSpacing.xs),
+                  Text(
+                    item.location!.name,
+                    textAlign: TextAlign.end,
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodySmall
+                        ?.copyWith(color: colors.inkSoft),
+                  ),
+              ],
+              ),
                   Row(
                     children: [
                       _categoryBadge(item.category?.name, colors),
