@@ -36,22 +36,6 @@ class FoodCategoryRow extends StatelessWidget {
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 6,
-              vertical: 2,
-            ),
-            decoration: BoxDecoration(
-              color: colors.surfaceAlt,
-              borderRadius:
-                  BorderRadius.circular(HoomiSpacing.radiusFull),
-            ),
-            child: Text(
-              '${category.itemCount}',
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-          ),
-          const SizedBox(width: HoomiSpacing.sm),
           PopupMenuButton<_CategoryAction>(
             onSelected: (action) {
               switch (action) {

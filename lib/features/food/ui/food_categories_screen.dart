@@ -50,13 +50,11 @@ class FoodCategoriesScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.foodCategoriesTitle),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.add),
-            tooltip: l10n.addCategory,
-            onPressed: () => _showCreateSheet(context, ref, l10n),
-          ),
-        ],
+      ),
+      floatingActionButton: FloatingActionButton(
+        tooltip: l10n.addFoodItemTooltip,
+        onPressed: () => _showCreateSheet(context, ref, l10n),
+        child: const Icon(Icons.add),
       ),
       body: Column(
         children: [
