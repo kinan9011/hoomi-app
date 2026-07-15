@@ -4942,6 +4942,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get foodFilterCategory => 'Category';
 
   @override
+  String get foodFilterLocation => 'Location';
+
+  @override
+  String get foodFilterAllLocations => 'All locations';
+
+  @override
   String get foodFilterStatus => 'Status';
 
   @override
@@ -9935,4 +9941,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get markConsumed => 'Mark Consumed';
+
+  @override
+  String get columns => 'Columns';
 }

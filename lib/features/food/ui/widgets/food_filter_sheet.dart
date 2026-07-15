@@ -4,7 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../locations/data/locations_repository.dart';
+import '../../../locations/models/location_models.dart';
 import '../../data/food_categories_controller.dart';
+import '../../data/food_controller.dart';
 import '../../models/food_models.dart';
 
 class FoodFilterSheet extends ConsumerStatefulWidget {
@@ -20,6 +23,7 @@ class FoodFilterSheet extends ConsumerStatefulWidget {
     bool? expired,
     bool? expiringSoon,
     bool? lowStock,
+    String? locationId,
   }) onApply;
 
   @override
@@ -31,6 +35,7 @@ class _FoodFilterSheetState extends ConsumerState<FoodFilterSheet> {
   bool? _expired;
   bool? _expiringSoon;
   bool? _lowStock;
+  String? _locationId;
 
   @override
   void initState() {
@@ -39,6 +44,7 @@ class _FoodFilterSheetState extends ConsumerState<FoodFilterSheet> {
     _expired = widget.initialQuery.expired;
     _expiringSoon = widget.initialQuery.expiringSoon;
     _lowStock = widget.initialQuery.lowStock;
+    _locationId = widget.initialQuery.locationId;
   }
 
   @override
@@ -49,6 +55,7 @@ class _FoodFilterSheetState extends ConsumerState<FoodFilterSheet> {
     final viewInsets = MediaQuery.viewInsetsOf(context);
     final categories =
         ref.watch(foodCategoriesControllerProvider).categories;
+    final foodState = ref.watch(foodControllerProvider);
 
     return Padding(
       padding: EdgeInsets.fromLTRB(
@@ -75,7 +82,16 @@ class _FoodFilterSheetState extends ConsumerState<FoodFilterSheet> {
               ),
             ),
             const SizedBox(height: HoomiSpacing.md),
-            Text(l10n.foodFilterTitle, style: textTheme.titleLarge),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(l10n.foodFilterTitle, style: textTheme.titleLarge),
+                Text(
+                  l10n.foodItemsShowingCount(foodState.items.length, foodState.total),
+                  style: textTheme.bodySmall?.copyWith(color: colors.inkSoft),
+                ),
+              ],
+            ),
             const SizedBox(height: HoomiSpacing.md),
             Text(
               l10n.foodFilterCategory,
@@ -138,6 +154,43 @@ class _FoodFilterSheetState extends ConsumerState<FoodFilterSheet> {
                 ),
               ],
             ),
+            const SizedBox(height: HoomiSpacing.md),
+            Text(
+              l10n.foodFilterLocation,
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: colors.inkSoft,
+              ),
+            ),
+            const SizedBox(height: HoomiSpacing.sm),
+            FutureBuilder<List<LocationSummary>>(
+              future: ref.read(locationsRepositoryProvider).fetchLocations(),
+              builder: (context, snapshot) {
+                final locations = snapshot.data ?? const <LocationSummary>[];
+                return Wrap(
+                  spacing: HoomiSpacing.sm,
+                  children: [
+                    FilterChip(
+                      label: Text(l10n.foodFilterAllLocations),
+                      selected: _locationId == null,
+                      onSelected: (_) {
+                        setState(() => _locationId = null);
+                      },
+                    ),
+                    ...locations.map(
+                      (l) => FilterChip(
+                        label: Text(l.name),
+                        selected: _locationId == l.id,
+                        onSelected: (_) {
+                          setState(() => _locationId = l.id);
+                        },
+                      ),
+                    ),
+                  ],
+                );
+              },
+            ),
             const SizedBox(height: HoomiSpacing.lg),
             Row(
               children: [
@@ -168,6 +221,7 @@ class _FoodFilterSheetState extends ConsumerState<FoodFilterSheet> {
       expired: _expired,
       expiringSoon: _expiringSoon,
       lowStock: _lowStock,
+      locationId: _locationId,
     );
     if (!mounted) return;
     Navigator.of(context).pop();
@@ -179,12 +233,14 @@ class _FoodFilterSheetState extends ConsumerState<FoodFilterSheet> {
       _expired = null;
       _expiringSoon = null;
       _lowStock = null;
+      _locationId = null;
     });
     await widget.onApply(
       categoryId: null,
       expired: null,
       expiringSoon: null,
       lowStock: null,
+      locationId: null,
     );
     if (mounted) Navigator.of(context).pop();
   }

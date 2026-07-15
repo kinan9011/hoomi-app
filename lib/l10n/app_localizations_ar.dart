@@ -4940,6 +4940,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get foodFilterCategory => 'Category';
 
   @override
+  String get foodFilterLocation => 'Location';
+
+  @override
+  String get foodFilterAllLocations => 'All locations';
+
+  @override
   String get foodFilterStatus => 'Status';
 
   @override
@@ -9904,4 +9910,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get markConsumed => 'تحديد كمستهلك';
+
+  @override
+  String get columns => 'Columns';
 }

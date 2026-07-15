@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/env.dart';
 import '../../../core/logging/logs.dart';
 import '../../../core/websocket/websocket_event.dart';
 import '../../../core/websocket/websocket_provider.dart';
@@ -201,8 +202,8 @@ class FoodController extends StateNotifier<FoodState> {
     }
   }
 
-  // Passing null for any parameter preserves the existing value for that filter.
-  // To remove all active filters entirely, call clearFilters() instead.
+  // Replaces each provided filter; pass null to clear. Call clearFilters() to
+  // reset every filter plus search in one shot.
   Future<void> applyFilters({
     String? categoryId,
     String? locationId,
@@ -213,11 +214,11 @@ class FoodController extends StateNotifier<FoodState> {
   }) {
     return _applyQuery(
       state.query.copyWith(
-        categoryId: categoryId ?? state.query.categoryId,
-        locationId: locationId ?? state.query.locationId,
-        expired: expired ?? state.query.expired,
-        expiringSoon: expiringSoon ?? state.query.expiringSoon,
-        lowStock: lowStock ?? state.query.lowStock,
+        categoryId: categoryId,
+        locationId: locationId,
+        expired: expired,
+        expiringSoon: expiringSoon,
+        lowStock: lowStock,
         limit: limit ?? state.query.limit,
         offset: 0,
       ),
@@ -230,13 +231,24 @@ class FoodController extends StateNotifier<FoodState> {
     );
   }
 
-  Future<void> setSearch(String term) {
-    final trimmed = term.trim();
-    if (trimmed.isEmpty) {
-      return _applyQuery(state.query.copyWith(name: '', q: '', offset: 0));
-    }
-    return _applyQuery(
-      state.query.copyWith(name: trimmed, q: trimmed, offset: 0),
+  void setSearch(String term) {
+    _searchDebounce?.cancel();
+    _searchDebounce = Timer(
+      const Duration(milliseconds: Env.searchDebounceMsec),
+      () {
+        final trimmed = term.trim();
+        if (trimmed.isEmpty) {
+          unawaited(
+            _applyQuery(state.query.copyWith(name: '', q: '', offset: 0)),
+          );
+        } else {
+          unawaited(
+            _applyQuery(
+              state.query.copyWith(name: trimmed, q: trimmed, offset: 0),
+            ),
+          );
+        }
+      },
     );
   }
 

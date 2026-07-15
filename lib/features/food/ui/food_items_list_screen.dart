@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hoomi_app/features/food/ui/widgets/food_filter_sheet.dart';
 
+import '../../../core/api/server_config_provider.dart';
+import '../../../core/env.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
@@ -11,8 +13,6 @@ import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../items/ui/widgets/items_pagination_footer.dart';
-import '../../locations/data/locations_repository.dart';
-import '../../locations/models/location_models.dart';
 import '../data/food_controller.dart';
 import '../models/food_models.dart';
 import 'widgets/food_columns_sheet.dart';
@@ -37,7 +37,6 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
   FoodSortKey _sortKey = FoodSortKey.name;
   bool _sortAsc = true;
   FoodQuickFilter _quickFilter = FoodQuickFilter.all;
-  String? _locationId;
   Set<FoodTableColumn> _visibleColumns = {
     FoodTableColumn.name,
     FoodTableColumn.category,
@@ -49,6 +48,46 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
   void initState() {
     super.initState();
     _searchController = TextEditingController();
+    _loadUiPrefs();
+  }
+
+  Future<void> _loadUiPrefs() async {
+    final prefs = ref.read(serverPreferencesStoreProvider);
+    final mode = await prefs.getString(Env.keyFoodViewMode);
+    final cols = await prefs.getString(Env.keyFoodVisibleColumns);
+    if (!mounted) return;
+    setState(() {
+      if (mode != null) {
+        _viewMode = FoodViewMode.values.firstWhere(
+          (e) => e.name == mode,
+          orElse: () => FoodViewMode.list,
+        );
+      }
+      if (cols != null) {
+        _visibleColumns = _decodeColumns(cols);
+      }
+    });
+  }
+
+  Set<FoodTableColumn> _decodeColumns(String raw) {
+    final parsed = raw
+        .split(',')
+        .map(
+          (n) => FoodTableColumn.values.firstWhere(
+            (e) => e.name == n,
+            orElse: () => FoodTableColumn.name,
+          ),
+        )
+        .toSet();
+    // Mirror FoodColumnsSheet's "can't unselect all" rule.
+    return parsed.isEmpty
+        ? {
+            FoodTableColumn.name,
+            FoodTableColumn.category,
+            FoodTableColumn.quantity,
+            FoodTableColumn.expiry,
+          }
+        : parsed;
   }
 
   @override
@@ -89,7 +128,7 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
 
     final activeFilterCount = [
       state.query.categoryId != null,
-      _locationId != null,
+      state.query.locationId != null,
       state.query.expired == true,
       state.query.expiringSoon == true,
       state.query.lowStock == true,
@@ -189,25 +228,6 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
             SliverToBoxAdapter(
               child: _buildControlsRow(context, l10n, state),
             ),
-            SliverToBoxAdapter(
-              child: FoodQuickFilterChips(
-                selected: _quickFilter,
-                onSelected: (f) {
-                  setState(() => _quickFilter = f);
-                  controller.applyFilters(
-                    expired: f == FoodQuickFilter.expiring ? true : null,
-                    expiringSoon: f == FoodQuickFilter.fresh ? false : null,
-                    lowStock: f == FoodQuickFilter.lowStock ? true : null,
-                  );
-                },
-              ),
-            ),
-            SliverToBoxAdapter(
-              child: _buildLocationRow(context, colors),
-            ),
-            SliverToBoxAdapter(
-              child: _buildStatsRow(context, l10n, state),
-            ),
             const SliverToBoxAdapter(child: SizedBox(height: HoomiSpacing.sm)),
             ..._buildItemsSlivers(context, l10n, colors, state),
             SliverToBoxAdapter(
@@ -258,79 +278,23 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
         children: [
           _ViewToggle(
             viewMode: _viewMode,
-            onChanged: (v) => setState(() => _viewMode = v),
+            onChanged: (v) {
+              setState(() => _viewMode = v);
+              ref
+                  .read(serverPreferencesStoreProvider)
+                  .setString(Env.keyFoodViewMode, v.name);
+            },
           ),
           if (_viewMode == FoodViewMode.table) ...[
             const SizedBox(width: HoomiSpacing.sm),
             ActionChip(
-              label: const Text('Columns'),
+              label: Text(l10n.columns),
               avatar: const Icon(Icons.view_column_outlined, size: 18),
               onPressed: _showColumnsSheet,
             ),
           ],
           const Spacer(),
         ],
-      ),
-    );
-  }
-
-  Widget _buildLocationRow(BuildContext context, HoomiColors colors) {
-    return FutureBuilder<List<LocationSummary>>(
-      future: ref.read(locationsRepositoryProvider).fetchLocations(),
-      builder: (context, snapshot) {
-        final locations = snapshot.data ?? const <LocationSummary>[];
-        return SizedBox(
-          height: 44,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
-            children: [
-              FilterChip(
-                label: const Text('All locations'),
-                selected: _locationId == null,
-                onSelected: (_) {
-                  setState(() => _locationId = null);
-                  ref.read(foodControllerProvider.notifier).setLocationFilter(null);
-                },
-              ),
-              const SizedBox(width: HoomiSpacing.sm),
-              ...locations.map(
-                (l) => Padding(
-                  padding: const EdgeInsets.only(right: HoomiSpacing.sm),
-                  child: FilterChip(
-                    label: Text(l.name),
-                    selected: _locationId == l.id,
-                    onSelected: (_) {
-                      setState(() => _locationId = l.id);
-                      ref
-                          .read(foodControllerProvider.notifier)
-                          .setLocationFilter(l.id);
-                    },
-                  ),
-                ),
-              ),
-            ],
-          ),
-        );
-      },
-    );
-  }
-
-  Widget _buildStatsRow(
-    BuildContext context,
-    AppLocalizations l10n,
-    FoodState state,
-  ) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        HoomiSpacing.md,
-        HoomiSpacing.xs,
-        HoomiSpacing.md,
-        HoomiSpacing.xs,
-      ),
-      child: Text(
-        l10n.foodItemsShowingCount(state.items.length, state.total),
-        style: Theme.of(context).textTheme.bodySmall,
       ),
     );
   }
@@ -517,12 +481,14 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
           bool? expired,
           bool? expiringSoon,
           bool? lowStock,
+          String? locationId,
         }) async {
           await ctrl.applyFilters(
             categoryId: categoryId,
             expired: expired,
             expiringSoon: expiringSoon,
             lowStock: lowStock,
+            locationId: locationId,
           );
         },
       ),
@@ -565,6 +531,10 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
           setState(() {
             _visibleColumns = columns;
           });
+          ref.read(serverPreferencesStoreProvider).setString(
+                Env.keyFoodVisibleColumns,
+                columns.map((c) => c.name).join(','),
+              );
         },
       ),
     );

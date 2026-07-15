@@ -9292,6 +9292,18 @@ abstract class AppLocalizations {
   /// **'Category'**
   String get foodFilterCategory;
 
+  /// No description provided for @foodFilterLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get foodFilterLocation;
+
+  /// No description provided for @foodFilterAllLocations.
+  ///
+  /// In en, this message translates to:
+  /// **'All locations'**
+  String get foodFilterAllLocations;
+
   /// No description provided for @foodFilterStatus.
   ///
   /// In en, this message translates to:
@@ -18457,6 +18469,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mark Consumed'**
   String get markConsumed;
+
+  /// No description provided for @columns.
+  ///
+  /// In en, this message translates to:
+  /// **'Columns'**
+  String get columns;
 }
 
 class _AppLocalizationsDelegate

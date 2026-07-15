@@ -2034,6 +2034,8 @@
   "foodCategoryDeleteSuccess": "Category deleted",
   "foodFilterTitle": "Filter Items",
   "foodFilterCategory": "Category",
+  "foodFilterLocation": "Location",
+  "foodFilterAllLocations": "All locations",
   "foodFilterStatus": "Status",
   "foodFilterExpiringSoon": "Expiring Soon",
   "foodFilterExpired": "Expired",
@@ -6896,5 +6898,6 @@
   "expiry": "Expiry",
   "location": "Location",
   "actions": "Actions",
-  "markConsumed": "Mark Consumed"
+  "markConsumed": "Mark Consumed",
+  "columns": "Columns"
 }
