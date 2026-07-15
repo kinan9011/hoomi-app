@@ -51,10 +51,16 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
     super.initState();
     _searchController = TextEditingController();
     _searchFocusNode = FocusNode();
+    _searchFocusNode.addListener(_onSearchFocusChanged);
+  }
+
+  void _onSearchFocusChanged() {
+    if (mounted) setState(() {});
   }
 
   @override
   void dispose() {
+    _searchFocusNode.removeListener(_onSearchFocusChanged);
     _searchController.dispose();
     _searchFocusNode.dispose();
     super.dispose();
@@ -159,187 +165,200 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
       },
       child: Focus(
         autofocus: true,
-        child: Scaffold(
-          // Smoothly hide FAB when in Selection Mode to avoid UI clutter
-          floatingActionButton: AnimatedScale(
-            scale: state.isSelectionMode ? 0.0 : 1.0,
-            duration: const Duration(milliseconds: 200),
-            curve: Curves.easeOutCubic,
-            child: const QuickCreateFab(),
-          ),
-          body: SafeArea(
-            child: RefreshIndicator(
-              onRefresh: controller.refresh,
-              semanticsLabel: l10n.itemsRefreshing,
-              child: LayoutBuilder(
-                builder: (context, constraints) {
-                  final breakpoint = constraints.breakpoint;
-                  final hPad = switch (breakpoint) {
-                    LayoutBreakpoint.compact => HoomiSpacing.md,
-                    LayoutBreakpoint.medium => HoomiSpacing.lg,
-                    LayoutBreakpoint.expanded => HoomiSpacing.xl,
-                  };
+        child: GestureDetector(
+          onTap: () {
+            if (_searchFocusNode.hasFocus) {
+              _searchFocusNode.unfocus();
+            }
+          },
+          child: Scaffold(
+            // Smoothly hide FAB when in Selection Mode to avoid UI clutter
+            floatingActionButton: AnimatedScale(
+              scale: state.isSelectionMode ? 0.0 : 1.0,
+              duration: const Duration(milliseconds: 200),
+              curve: Curves.easeOutCubic,
+              child: const QuickCreateFab(),
+            ),
+            body: SafeArea(
+              child: RefreshIndicator(
+                onRefresh: controller.refresh,
+                semanticsLabel: l10n.itemsRefreshing,
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final breakpoint = constraints.breakpoint;
+                    final hPad = switch (breakpoint) {
+                      LayoutBreakpoint.compact => HoomiSpacing.md,
+                      LayoutBreakpoint.medium => HoomiSpacing.lg,
+                      LayoutBreakpoint.expanded => HoomiSpacing.xl,
+                    };
 
-                  return CustomScrollView(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    slivers: [
-                      SliverPadding(
-                        padding: EdgeInsets.fromLTRB(
-                          hPad,
-                          HoomiSpacing.sm,
-                          hPad,
-                          HoomiSpacing.xl,
-                        ),
-                        sliver: SliverToBoxAdapter(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Expanded(
-                                    child: ItemsSearchField(
-                                      controller: _searchController,
-                                      focusNode: _searchFocusNode,
-                                      hintText: l10n.itemsSearchHint,
-                                      filterTooltip: l10n.itemsFilterTooltip,
-                                      sortTooltip: l10n.itemsSortTooltip,
-                                      onChanged: controller.updateSearch,
-                                      onFilterTap: () =>
-                                          _showFilterSheet(context),
-                                      onSortSelected: controller.applySort,
-                                      selectedSort: state.query.sort,
-                                      onInfoTap: () =>
-                                          _showSearchTipsSheet(context),
-                                      onSubmitted: _onSearchSubmitted,
-                                    ),
-                                  ),
-                                  const SizedBox(width: HoomiSpacing.xs),
-                                  PopupMenuButton<_AppBarAction>(
-                                    icon: const Icon(Icons.more_vert),
-                                    onSelected: (action) {
-                                      switch (action) {
-                                        case _AppBarAction.importCsv:
-                                          _onImportCsv(context);
-                                        case _AppBarAction.exportCsv:
-                                          _onExportCsv(context);
-                                      }
-                                    },
-                                    itemBuilder: (_) => [
-                                      PopupMenuItem(
-                                        value: _AppBarAction.importCsv,
-                                        child: Text(l10n.itemsImportCsv),
+                    return CustomScrollView(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      slivers: [
+                        SliverPadding(
+                          padding: EdgeInsets.fromLTRB(
+                            hPad,
+                            HoomiSpacing.sm,
+                            hPad,
+                            HoomiSpacing.xl,
+                          ),
+                          sliver: SliverToBoxAdapter(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Expanded(
+                                      child: ItemsSearchField(
+                                        controller: _searchController,
+                                        focusNode: _searchFocusNode,
+                                        isExpanded: _searchFocusNode.hasFocus,
+                                        hintText: l10n.itemsSearchHint,
+                                        filterTooltip: l10n.itemsFilterTooltip,
+                                        sortTooltip: l10n.itemsSortTooltip,
+                                        onChanged: controller.updateSearch,
+                                        onFilterTap: () =>
+                                            _showFilterSheet(context),
+                                        onSortSelected: controller.applySort,
+                                        selectedSort: state.query.sort,
+                                        onInfoTap: () =>
+                                            _showSearchTipsSheet(context),
+                                        onSubmitted: _onSearchSubmitted,
                                       ),
-                                      PopupMenuItem(
-                                        value: _AppBarAction.exportCsv,
-                                        child: Text(l10n.itemsExportCsv),
+                                    ),
+                                    if (!_searchFocusNode.hasFocus) ...[
+                                      const SizedBox(width: HoomiSpacing.xs),
+                                      PopupMenuButton<_AppBarAction>(
+                                        icon: const Icon(Icons.more_vert),
+                                        onSelected: (action) {
+                                          switch (action) {
+                                            case _AppBarAction.importCsv:
+                                              _onImportCsv(context);
+                                            case _AppBarAction.exportCsv:
+                                              _onExportCsv(context);
+                                          }
+                                        },
+                                        itemBuilder: (_) => [
+                                          PopupMenuItem(
+                                            value: _AppBarAction.importCsv,
+                                            child: Text(l10n.itemsImportCsv),
+                                          ),
+                                          PopupMenuItem(
+                                            value: _AppBarAction.exportCsv,
+                                            child: Text(l10n.itemsExportCsv),
+                                          ),
+                                        ],
                                       ),
                                     ],
+                                  ],
+                                ),
+                                const SizedBox(height: HoomiSpacing.md),
+                                if (state.isRefreshing)
+                                  const LinearProgressIndicator(),
+
+                                // Header or Bulk Selection Bar with smooth transition
+                                AnimatedSwitcher(
+                                  duration: const Duration(milliseconds: 300),
+                                  child: state.isSelectionMode
+                                      ? BulkSelectionBar(
+                                          key: const ValueKey('bulk_bar'),
+                                          selectedCount:
+                                              state.selectedItemIds.length,
+                                          onClearSelection:
+                                              controller.clearSelection,
+                                          onChooseAction: () =>
+                                              _showBulkActionSheet(context),
+                                        )
+                                      : _ItemsHeader(
+                                          key: const ValueKey('header_bar'),
+                                          resultCountLabel: l10n
+                                              .itemsShownCount(
+                                                state.shownCount,
+                                                state.total,
+                                              ),
+                                          viewMode: state.viewMode,
+                                          onViewModeChanged:
+                                              controller.setViewMode,
+                                        ),
+                                ),
+                                const SizedBox(height: HoomiSpacing.sm),
+
+                                ActiveFilterChips(
+                                  query: state.query,
+                                  onRemoveLocation: (value) =>
+                                      controller.applyFilters(
+                                        locationIds: state.query.locationIds
+                                            .where((item) => item != value)
+                                            .toList(),
+                                      ),
+                                  onRemoveTag: (value) =>
+                                      controller.applyFilters(
+                                        tagIds: state.query.tagIds
+                                            .where((item) => item != value)
+                                            .toList(),
+                                      ),
+                                  onClearAll: controller.clearFilters,
+                                  onRemoveCustomFieldFilter: (filter) =>
+                                      controller.applyFilters(
+                                        customFieldFilters: state
+                                            .query
+                                            .customFieldFilters
+                                            .where((f) => f != filter)
+                                            .toList(),
+                                      ),
+                                  onToggleNegateTags: () =>
+                                      controller.applyFilters(
+                                        negateTags: !state.query.negateTags,
+                                      ),
+                                ),
+
+                                if (state.error != null &&
+                                    state.items.isNotEmpty) ...[
+                                  const SizedBox(height: HoomiSpacing.md),
+                                  ItemsInlineError(
+                                    message: l10n.itemsQueryError,
+                                    retryLabel: l10n.itemsRetry,
+                                    onRetry: controller.retry,
                                   ),
                                 ],
-                              ),
-                              const SizedBox(height: HoomiSpacing.md),
-                              if (state.isRefreshing)
-                                const LinearProgressIndicator(),
-
-                              // Header or Bulk Selection Bar with smooth transition
-                              AnimatedSwitcher(
-                                duration: const Duration(milliseconds: 300),
-                                child: state.isSelectionMode
-                                    ? BulkSelectionBar(
-                                        key: const ValueKey('bulk_bar'),
-                                        selectedCount:
-                                            state.selectedItemIds.length,
-                                        onClearSelection:
-                                            controller.clearSelection,
-                                        onChooseAction: () =>
-                                            _showBulkActionSheet(context),
-                                      )
-                                    : _ItemsHeader(
-                                        key: const ValueKey('header_bar'),
-                                        resultCountLabel: l10n.itemsShownCount(
-                                          state.shownCount,
-                                          state.total,
-                                        ),
-                                        viewMode: state.viewMode,
-                                        onViewModeChanged:
-                                            controller.setViewMode,
-                                      ),
-                              ),
-                              const SizedBox(height: HoomiSpacing.sm),
-
-                              ActiveFilterChips(
-                                query: state.query,
-                                onRemoveLocation: (value) =>
-                                    controller.applyFilters(
-                                      locationIds: state.query.locationIds
-                                          .where((item) => item != value)
-                                          .toList(),
-                                    ),
-                                onRemoveTag: (value) => controller.applyFilters(
-                                  tagIds: state.query.tagIds
-                                      .where((item) => item != value)
-                                      .toList(),
-                                ),
-                                onClearAll: controller.clearFilters,
-                                onRemoveCustomFieldFilter: (filter) =>
-                                    controller.applyFilters(
-                                      customFieldFilters: state
-                                          .query
-                                          .customFieldFilters
-                                          .where((f) => f != filter)
-                                          .toList(),
-                                    ),
-                                onToggleNegateTags: () =>
-                                    controller.applyFilters(
-                                      negateTags: !state.query.negateTags,
-                                    ),
-                              ),
-
-                              if (state.error != null &&
-                                  state.items.isNotEmpty) ...[
                                 const SizedBox(height: HoomiSpacing.md),
-                                ItemsInlineError(
-                                  message: l10n.itemsQueryError,
-                                  retryLabel: l10n.itemsRetry,
-                                  onRetry: controller.retry,
+
+                                // Main Content Area with AnimatedSwitcher for UX polish
+                                AnimatedSwitcher(
+                                  duration: const Duration(milliseconds: 300),
+                                  layoutBuilder:
+                                      (currentChild, previousChildren) => Stack(
+                                        alignment: Alignment.topCenter,
+                                        children: <Widget>[
+                                          ...previousChildren,
+                                          if (currentChild != null)
+                                            currentChild,
+                                        ],
+                                      ),
+                                  child: _buildMainContent(
+                                    state,
+                                    l10n,
+                                    controller,
+                                  ),
+                                ),
+
+                                const SizedBox(height: HoomiSpacing.md),
+                                ItemsPaginationFooter(
+                                  hasMore: state.hasMore,
+                                  isLoadingMore: state.isLoadingMore,
+                                  appendError: state.appendError,
+                                  onLoadMore: controller.loadMore,
+                                  onRetryLoadMore: controller.retryLoadMore,
                                 ),
                               ],
-                              const SizedBox(height: HoomiSpacing.md),
-
-                              // Main Content Area with AnimatedSwitcher for UX polish
-                              AnimatedSwitcher(
-                                duration: const Duration(milliseconds: 300),
-                                layoutBuilder:
-                                    (currentChild, previousChildren) => Stack(
-                                      alignment: Alignment.topCenter,
-                                      children: <Widget>[
-                                        ...previousChildren,
-                                        if (currentChild != null) currentChild,
-                                      ],
-                                    ),
-                                child: _buildMainContent(
-                                  state,
-                                  l10n,
-                                  controller,
-                                ),
-                              ),
-
-                              const SizedBox(height: HoomiSpacing.md),
-                              ItemsPaginationFooter(
-                                hasMore: state.hasMore,
-                                isLoadingMore: state.isLoadingMore,
-                                appendError: state.appendError,
-                                onLoadMore: controller.loadMore,
-                                onRetryLoadMore: controller.retryLoadMore,
-                              ),
-                            ],
+                            ),
                           ),
                         ),
-                      ),
-                    ],
-                  );
-                },
+                      ],
+                    );
+                  },
+                ),
               ),
             ),
           ),

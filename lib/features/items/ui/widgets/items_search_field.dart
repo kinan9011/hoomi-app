@@ -20,6 +20,7 @@ class ItemsSearchField extends ConsumerWidget {
     required this.selectedSort,
     this.onInfoTap,
     this.onSubmitted,
+    this.isExpanded = false,
   });
 
   final TextEditingController controller;
@@ -33,6 +34,7 @@ class ItemsSearchField extends ConsumerWidget {
   final ItemsSort selectedSort;
   final VoidCallback? onInfoTap;
   final ValueChanged<String>? onSubmitted;
+  final bool isExpanded;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -56,24 +58,15 @@ class ItemsSearchField extends ConsumerWidget {
               fillColor: colors.surfaceAlt,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                borderSide: BorderSide(
-                  color: colors.hairlineSoft,
-                  width: 1,
-                ),
+                borderSide: BorderSide(color: colors.hairlineSoft, width: 1),
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                borderSide: BorderSide(
-                  color: colors.hairlineSoft,
-                  width: 1,
-                ),
+                borderSide: BorderSide(color: colors.hairlineSoft, width: 1),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                borderSide: BorderSide(
-                  color: colors.accent,
-                  width: 1.5,
-                ),
+                borderSide: BorderSide(color: colors.accent, width: 1.5),
               ),
               suffixIcon: controller.text.isNotEmpty
                   ? IconButton(
@@ -85,51 +78,53 @@ class ItemsSearchField extends ConsumerWidget {
                       icon: const Icon(Icons.close),
                     )
                   : onInfoTap != null
-                      ? IconButton(
-                          icon: const Icon(Icons.info_outline),
-                          onPressed: onInfoTap,
-                        )
-                      : null,
+                  ? IconButton(
+                      icon: const Icon(Icons.info_outline),
+                      onPressed: onInfoTap,
+                    )
+                  : null,
             ),
           ),
         ),
-        const SizedBox(width: HoomiSpacing.sm),
-        Tooltip(
-          message: filterTooltip,
-          child: IconButton(
-            onPressed: onFilterTap,
-            icon: const Icon(Icons.tune),
+        if (!isExpanded) ...[
+          const SizedBox(width: HoomiSpacing.sm),
+          Tooltip(
+            message: filterTooltip,
+            child: IconButton(
+              onPressed: onFilterTap,
+              icon: const Icon(Icons.tune),
+            ),
           ),
-        ),
-        const SizedBox(width: HoomiSpacing.xs),
-        PopupMenuButton<ItemsSort>(
-          tooltip: sortTooltip,
-          initialValue: selectedSort,
-          icon: const Icon(Icons.sort),
-          onSelected: onSortSelected,
-          itemBuilder: (context) => [
-            PopupMenuItem(
-              value: ItemsSort.newest,
-              child: Text(l10n.itemsSortNewest),
-            ),
-            PopupMenuItem(
-              value: ItemsSort.updated,
-              child: Text(l10n.itemsSortUpdated),
-            ),
-            PopupMenuItem(
-              value: ItemsSort.name,
-              child: Text(l10n.itemsSortName),
-            ),
-            PopupMenuItem(
-              value: ItemsSort.valueHigh,
-              child: Text(l10n.itemsSortValueHigh),
-            ),
-            PopupMenuItem(
-              value: ItemsSort.valueLow,
-              child: Text(l10n.itemsSortValueLow),
-            ),
-          ],
-        ),
+          const SizedBox(width: HoomiSpacing.xs),
+          PopupMenuButton<ItemsSort>(
+            tooltip: sortTooltip,
+            initialValue: selectedSort,
+            icon: const Icon(Icons.sort),
+            onSelected: onSortSelected,
+            itemBuilder: (context) => [
+              PopupMenuItem(
+                value: ItemsSort.newest,
+                child: Text(l10n.itemsSortNewest),
+              ),
+              PopupMenuItem(
+                value: ItemsSort.updated,
+                child: Text(l10n.itemsSortUpdated),
+              ),
+              PopupMenuItem(
+                value: ItemsSort.name,
+                child: Text(l10n.itemsSortName),
+              ),
+              PopupMenuItem(
+                value: ItemsSort.valueHigh,
+                child: Text(l10n.itemsSortValueHigh),
+              ),
+              PopupMenuItem(
+                value: ItemsSort.valueLow,
+                child: Text(l10n.itemsSortValueLow),
+              ),
+            ],
+          ),
+        ],
       ],
     );
   }
