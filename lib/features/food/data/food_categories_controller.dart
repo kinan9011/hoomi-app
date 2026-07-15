@@ -9,6 +9,8 @@ enum FoodCategoriesStatus { initial, loading, loaded, empty, failure }
 
 enum FoodCategoryMutationStatus { idle, submitting, success, failure }
 
+enum FoodCategoryNameSort { asc, desc }
+
 class FoodCategoriesState {
   const FoodCategoriesState({
     required this.categories,
@@ -16,6 +18,8 @@ class FoodCategoriesState {
     this.error,
     required this.mutationStatus,
     this.mutationError,
+    this.searchQuery = '',
+    this.nameSort = FoodCategoryNameSort.asc,
   });
 
   const FoodCategoriesState.initial()
@@ -23,13 +27,34 @@ class FoodCategoriesState {
         status = FoodCategoriesStatus.initial,
         error = null,
         mutationStatus = FoodCategoryMutationStatus.idle,
-        mutationError = null;
+        mutationError = null,
+        searchQuery = '',
+        nameSort = FoodCategoryNameSort.asc;
 
   final List<FoodCategoryOut> categories;
   final FoodCategoriesStatus status;
   final Object? error;
   final FoodCategoryMutationStatus mutationStatus;
   final Object? mutationError;
+  final String searchQuery;
+  final FoodCategoryNameSort nameSort;
+
+  List<FoodCategoryOut> get visibleCategories {
+    final query = searchQuery.trim().toLowerCase();
+    final filtered = query.isEmpty
+        ? categories
+        : categories
+            .where((c) =>
+                c.name.toLowerCase().contains(query) ||
+                c.description.toLowerCase().contains(query))
+            .toList(growable: false);
+    final sorted = [...filtered];
+    sorted.sort((a, b) {
+      final cmp = a.name.toLowerCase().compareTo(b.name.toLowerCase());
+      return nameSort == FoodCategoryNameSort.asc ? cmp : -cmp;
+    });
+    return sorted;
+  }
 
   FoodCategoriesState copyWith({
     List<FoodCategoryOut>? categories,
@@ -39,6 +64,8 @@ class FoodCategoriesState {
     FoodCategoryMutationStatus? mutationStatus,
     Object? mutationError,
     bool clearMutationError = false,
+    String? searchQuery,
+    FoodCategoryNameSort? nameSort,
   }) {
     return FoodCategoriesState(
       categories: categories ?? this.categories,
@@ -47,6 +74,8 @@ class FoodCategoriesState {
       mutationStatus: mutationStatus ?? this.mutationStatus,
       mutationError:
           clearMutationError ? null : (mutationError ?? this.mutationError),
+      searchQuery: searchQuery ?? this.searchQuery,
+      nameSort: nameSort ?? this.nameSort,
     );
   }
 }
@@ -182,6 +211,18 @@ class FoodCategoriesController
     state = state.copyWith(
       mutationStatus: FoodCategoryMutationStatus.idle,
       clearMutationError: true,
+    );
+  }
+
+  void setSearch(String query) {
+    state = state.copyWith(searchQuery: query);
+  }
+
+  void toggleNameSort() {
+    state = state.copyWith(
+      nameSort: state.nameSort == FoodCategoryNameSort.asc
+          ? FoodCategoryNameSort.desc
+          : FoodCategoryNameSort.asc,
     );
   }
 

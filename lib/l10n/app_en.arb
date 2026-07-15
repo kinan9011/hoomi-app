@@ -2032,6 +2032,17 @@
     }
   },
   "foodCategoryDeleteSuccess": "Category deleted",
+  "foodCategoriesSearchHint": "Search categories",
+  "foodCategoriesSortByName": "Sort by name",
+  "foodCategoriesClearSearch": "Clear search",
+  "foodCategoriesNoResults": "No categories match \"{query}\"",
+  "@foodCategoriesNoResults": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
   "foodFilterTitle": "Filter Items",
   "foodFilterCategory": "Category",
   "foodFilterLocation": "Location",

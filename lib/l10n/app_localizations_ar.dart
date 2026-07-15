@@ -4934,6 +4934,20 @@ class AppLocalizationsAr extends AppLocalizations {
   String get foodCategoryDeleteSuccess => 'Category deleted';
 
   @override
+  String get foodCategoriesSearchHint => 'ابحث عن فئة';
+
+  @override
+  String get foodCategoriesSortByName => 'ترتيب حسب الاسم';
+
+  @override
+  String get foodCategoriesClearSearch => 'مسح البحث';
+
+  @override
+  String foodCategoriesNoResults(String query) {
+    return 'لا توجد فئات تطابق \"$query\"';
+  }
+
+  @override
   String get foodFilterTitle => 'Filter Items';
 
   @override

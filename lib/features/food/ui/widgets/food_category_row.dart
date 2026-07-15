@@ -29,6 +29,8 @@ class FoodCategoryRow extends StatelessWidget {
           ? Text(
               category.description,
               style: textTheme.bodySmall?.copyWith(color: colors.inkSoft),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             )
           : null,
       trailing: Row(

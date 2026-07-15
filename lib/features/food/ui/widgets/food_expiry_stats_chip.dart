@@ -13,6 +13,8 @@ class FoodExpiryStatsChip extends ConsumerWidget {
     final stats = async.valueOrNull;
     return Row(
       mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Container(
           padding: const EdgeInsets.symmetric(

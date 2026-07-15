@@ -57,11 +57,13 @@ class FoodDashboardScreen extends ConsumerWidget {
     // State guard 3: empty pantry
     if (state.status == FoodStatus.empty) {
       return Scaffold(
-        appBar: AppBar(title: Text(l10n.foodDashboardTitle),
-            leading: IconButton(
+        appBar: AppBar(
+          title: Text(l10n.foodDashboardTitle),
+          leading: IconButton(
             icon: const Icon(Icons.arrow_back),
-        onPressed: () => context.go(Routes.dashboard_),
-      ),),
+            onPressed: () => context.go(Routes.dashboard_),
+          ),
+        ),
         body: EmptyStateView(
           icon: Icons.set_meal_outlined,
           title: l10n.foodDashboardEmpty,
@@ -71,10 +73,11 @@ class FoodDashboardScreen extends ConsumerWidget {
             child: Text(l10n.foodDashboardEmptyCta),
           ),
         ),
-        floatingActionButton: FloatingActionButton(
+        floatingActionButton: FloatingActionButton.extended(
           tooltip: l10n.addFoodItemTooltip,
           onPressed: () => context.push(Routes.pantryFoodNew_),
-          child: const Icon(Icons.add),
+          icon: const Icon(Icons.add),
+          label: Text(l10n.addFoodItemTooltip),
         ),
       );
     }
@@ -109,147 +112,218 @@ class FoodDashboardScreen extends ConsumerWidget {
                 LayoutBreakpoint.expanded => HoomiSpacing.xl,
               };
 
-              return CustomScrollView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                slivers: [
-                  SliverAppBar(
-                    pinned: true,
-                    backgroundColor: colors.bgRaised,
-                    title: Text(
-                      l10n.foodDashboardTitle,
-                      style: TextStyle(
-                        fontSize: 28,
-                        fontWeight: FontWeight.w800,
-                        color: colors.ink,
-                      ),
-                    ),
-                    actions: [
-                      IconButton(
-                        icon: const Icon(Icons.list),
-                        tooltip: l10n.viewAllFoodItems,
-                        onPressed: () => context.push(Routes.pantryFood_),
-                      ),
-                      PopupMenuButton<String>(
-                        itemBuilder: (_) => const [
-                          PopupMenuItem(
-                            value: 'audit',
-                            child: ListTile(
-                              leading: Icon(Icons.history),
-                              title: Text('Audit log'),
-                              dense: true,
+              return Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 800),
+                  child: CustomScrollView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    slivers: [
+                      SliverPadding(
+                        padding: EdgeInsets.fromLTRB(
+                          horizontalPadding,
+                          HoomiSpacing.md,
+                          horizontalPadding,
+                          HoomiSpacing.xl,
+                        ),
+                        sliver: SliverList(
+                          delegate: SliverChildListDelegate([
+                            // Quick Actions Grid
+                            _buildQuickActions(context, colors),
+                            const SizedBox(height: HoomiSpacing.xl),
+
+                            // Stats grid
+                            FoodStatsGrid(statsAsync: statsAsync),
+                            SizedBox(height: density.gap),
+                            const FoodExpiryStatsChip(),
+                            SizedBox(height: density.gap),
+
+                            // Expiring soon section
+                            SectionHeader(
+                              label: l10n.foodExpiringSoon,
+                              actionLabel: l10n.foodSeeAll,
+                              onAction: () => context.push(Routes.pantryFood_),
                             ),
-                          ),
-                          PopupMenuItem(
-                            value: 'byLocation',
-                            child: ListTile(
-                              leading: Icon(Icons.place_outlined),
-                              title: Text('By location'),
-                              dense: true,
+                            if (topExpiryItems.isNotEmpty) ...[
+                              const SizedBox(height: HoomiSpacing.sm),
+                              _buildExpiryItems(topExpiryItems, breakpoint, context),
+                            ],
+                            SizedBox(height: density.gap),
+
+                            // Safety warnings (conditional)
+                            if (allWarnings.isNotEmpty) ...[
+                              FoodWarningBanner(
+                                warnings: allWarnings,
+                                onRefresh: () async {
+                                  ref.invalidate(foodWarningsRefreshProvider);
+                                  try {
+                                    await ref.read(foodWarningsRefreshProvider.future);
+                                    ref.invalidate(foodControllerProvider);
+                                  } catch (_) {
+                                    if (context.mounted) {
+                                      ScaffoldMessenger.of(context).showSnackBar(
+                                        const SnackBar(
+                                          content: Text('Could not refresh warnings.'),
+                                        ),
+                                      );
+                                    }
+                                  }
+                                },
+                              ),
+                              SizedBox(height: density.gap),
+                            ],
+                            FoodRecentItemsSection(
+                              items: state.items,
+                              onSeeAll: () => context.push(Routes.pantryFood_),
+                              onOpenItem:
+                                  (id) => context.push(
+                                    Routes.pantryFoodDetail_(id: id),
+                                  ),
                             ),
-                          ),
-                        ],
-                        onSelected: (v) {
-                          if (v == 'audit') {
-                            context.push(Routes.pantryFoodAuditGlobal_);
-                          }
-                          if (v == 'byLocation') {
-                            context.push(Routes.pantryFoodByLocation_);
-                          }
-                        },
+                            const SizedBox(height: HoomiSpacing.xl2 * 3), // Bottom padding for FAB
+                          ]),
+                        ),
                       ),
                     ],
                   ),
-                  SliverPadding(
-                    padding: EdgeInsets.fromLTRB(
-                      horizontalPadding,
-                      HoomiSpacing.lg,
-                      horizontalPadding,
-                      HoomiSpacing.xl,
-                    ),
-                    sliver: SliverList(
-                      delegate: SliverChildListDelegate([
-                        // Stats grid
-                        FoodStatsGrid(statsAsync: statsAsync),
-                        SizedBox(height: density.gap),
-                        const FoodExpiryStatsChip(),
-                        SizedBox(height: density.gap),
-
-                        // Expiring soon section
-                        SectionHeader(
-                          label: l10n.foodExpiringSoon,
-                          actionLabel: l10n.foodSeeAll,
-                          onAction: () => context.push(Routes.pantryFood_),
-                        ),
-                        if (topExpiryItems.isNotEmpty) ...[
-                          const SizedBox(height: HoomiSpacing.sm),
-                          SingleChildScrollView(
-                            scrollDirection: Axis.horizontal,
-                            child: Row(
-                              children: topExpiryItems
-                                  .map(
-                                    (item) => Padding(
-                                      padding: const EdgeInsets.only(
-                                        right: HoomiSpacing.sm,
-                                      ),
-                                      child: FoodExpiryAlertRow(
-                                        item: item,
-                                        onTap: () => context.push(
-                                          Routes.pantryFoodDetail_(id: item.id),
-                                        ),
-                                      ),
-                                    ),
-                                  )
-                                  .toList(),
-                            ),
-                          ),
-                        ],
-                        SizedBox(height: density.gap),
-
-                        // Safety warnings (conditional)
-                        if (allWarnings.isNotEmpty) ...[
-                          FoodWarningBanner(
-                            warnings: allWarnings,
-                            onRefresh: () async {
-                              ref.invalidate(foodWarningsRefreshProvider);
-                              try {
-                                await ref.read(foodWarningsRefreshProvider.future);
-                                ref.invalidate(foodControllerProvider);
-                              } catch (_) {
-                                if (context.mounted) {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(
-                                      content: Text('Could not refresh warnings.'),
-                                    ),
-                                  );
-                                }
-                              }
-                            },
-                          ),
-                          SizedBox(height: density.gap),
-                        ],
-
-                        // Recent items section
-                        SectionHeader(
-                          label: l10n.foodRecentItems,
-                          actionLabel: l10n.foodSeeAll,
-                          onAction: () => context.push(Routes.pantryFood_),
-                        ),
-                        FoodRecentItemsSection(
-                          items: state.items,
-                          onSeeAll: () => context.push(Routes.pantryFood_),
-                          onOpenItem:
-                              (id) => context.push(
-                                Routes.pantryFoodDetail_(id: id),
-                              ),
-                        ),
-                        const SizedBox(height: HoomiSpacing.xl2),
-                      ]),
-                    ),
-                  ),
-                ],
+                ),
               );
             },
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildQuickActions(BuildContext context, HoomiColors colors) {
+    return Wrap(
+      spacing: HoomiSpacing.md,
+      runSpacing: HoomiSpacing.md,
+      alignment: WrapAlignment.center,
+      children: [
+        _QuickActionCard(
+          icon: Icons.qr_code_scanner,
+          label: 'Scan',
+          color: colors.primary,
+          onTap: () => context.push(Routes.foodBarcodeScan_),
+        ),
+        _QuickActionCard(
+          icon: Icons.category_outlined,
+          label: 'Categories',
+          color: colors.success,
+          onTap: () => context.push(Routes.pantryFoodCategories_),
+        ),
+        _QuickActionCard(
+          icon: Icons.place_outlined,
+          label: 'Locations',
+          color: colors.warning,
+          onTap: () => context.push(Routes.pantryFoodByLocation_),
+        ),
+        _QuickActionCard(
+          icon: Icons.history,
+          label: 'Audit Log',
+          color: colors.info,
+          onTap: () => context.push(Routes.pantryFoodAuditGlobal_),
+        ),
+        _QuickActionCard(
+          icon: Icons.food_bank_outlined,
+          label: 'Food',
+          color: colors.info,
+          onTap: () => context.push(Routes.pantryFood_),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildExpiryItems(List<dynamic> items, LayoutBreakpoint breakpoint, BuildContext context) {
+    if (breakpoint == LayoutBreakpoint.compact) {
+      // Mobile: Horizontal Scroll
+      return SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          children: items
+              .map(
+                (item) => Padding(
+                  padding: const EdgeInsets.only(
+                    right: HoomiSpacing.sm,
+                  ),
+                  child: FoodExpiryAlertRow(
+                    item: item,
+                    onTap: () => context.push(
+                      Routes.pantryFoodDetail_(id: item.id),
+                    ),
+                  ),
+                ),
+              )
+              .toList(),
+        ),
+      );
+    } else {
+      // Desktop/Tablet: Grid or Wrap
+      return Wrap(
+        spacing: HoomiSpacing.md,
+        runSpacing: HoomiSpacing.sm,
+        children: items
+            .map(
+              (item) => SizedBox(
+                width: 300,
+                child: FoodExpiryAlertRow(
+                  item: item,
+                  onTap: () => context.push(
+                    Routes.pantryFoodDetail_(id: item.id),
+                  ),
+                ),
+              ),
+            )
+            .toList(),
+      );
+    }
+  }
+}
+
+class _QuickActionCard extends StatelessWidget {
+  const _QuickActionCard({
+    required this.icon,
+    required this.label,
+    required this.color,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final Color color;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        width: 85,
+        padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
+        decoration: BoxDecoration(
+          color: color.withValues(alpha: 0.1),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: color.withValues(alpha: 0.2)),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, color: color, size: 28),
+            const SizedBox(height: HoomiSpacing.sm),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: colors.ink,
+              ),
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ],
         ),
       ),
     );

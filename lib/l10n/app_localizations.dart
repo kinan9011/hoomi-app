@@ -9280,6 +9280,30 @@ abstract class AppLocalizations {
   /// **'Category deleted'**
   String get foodCategoryDeleteSuccess;
 
+  /// No description provided for @foodCategoriesSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search categories'**
+  String get foodCategoriesSearchHint;
+
+  /// No description provided for @foodCategoriesSortByName.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by name'**
+  String get foodCategoriesSortByName;
+
+  /// No description provided for @foodCategoriesClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get foodCategoriesClearSearch;
+
+  /// No description provided for @foodCategoriesNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No categories match \"{query}\"'**
+  String foodCategoriesNoResults(String query);
+
   /// No description provided for @foodFilterTitle.
   ///
   /// In en, this message translates to:

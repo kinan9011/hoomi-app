@@ -4936,6 +4936,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get foodCategoryDeleteSuccess => 'Category deleted';
 
   @override
+  String get foodCategoriesSearchHint => 'Search categories';
+
+  @override
+  String get foodCategoriesSortByName => 'Sort by name';
+
+  @override
+  String get foodCategoriesClearSearch => 'Clear search';
+
+  @override
+  String foodCategoriesNoResults(String query) {
+    return 'No categories match \"$query\"';
+  }
+
+  @override
   String get foodFilterTitle => 'Filter Items';
 
   @override
