@@ -6,6 +6,7 @@ import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../features/locations/data/locations_repository.dart';
 import '../../../../features/locations/models/location_models.dart';
 import '../../data/supplies_categories_controller.dart';
+import '../../data/supplies_controller.dart';
 import '../../models/supplies_models.dart';
 import '../../../../l10n/app_localizations.dart';
 
@@ -18,13 +19,20 @@ class SuppliesFilterSheet extends ConsumerStatefulWidget {
   const SuppliesFilterSheet({
     super.key,
     required this.initialQuery,
+    required this.initialSortKey,
+    required this.initialSortAsc,
     required this.onApply,
   });
 
   final SupplyItemQuery initialQuery;
+  final SuppliesSortKey initialSortKey;
+  final bool initialSortAsc;
   final Future<void> Function({
     required String? categoryId,
     required String? locationId,
+    required bool lowStock,
+    required SuppliesSortKey sortKey,
+    required bool sortAsc,
   }) onApply;
 
   @override
@@ -35,7 +43,8 @@ class SuppliesFilterSheet extends ConsumerStatefulWidget {
 class _SuppliesFilterSheetState extends ConsumerState<SuppliesFilterSheet> {
   String? _categoryId;
   String? _locationId;
-  String? _sortBy;
+  late SuppliesSortKey _sortKey;
+  late bool _sortAsc;
   bool _lowStockOnly = false;
 
   @override
@@ -43,6 +52,9 @@ class _SuppliesFilterSheetState extends ConsumerState<SuppliesFilterSheet> {
     super.initState();
     _categoryId = widget.initialQuery.categoryId;
     _locationId = widget.initialQuery.locationId;
+    _sortKey = widget.initialSortKey;
+    _sortAsc = widget.initialSortAsc;
+    _lowStockOnly = widget.initialQuery.lowStock ?? false;
   }
 
   @override
@@ -139,52 +151,46 @@ class _SuppliesFilterSheetState extends ConsumerState<SuppliesFilterSheet> {
               ),
             const SizedBox(height: HoomiSpacing.md),
 
-            // Sort by section (UI-only — no sort param in SupplyItemQuery)
-            Text(
-              l10n.pantrySuppliesFilterSortBy,
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                color: colors.inkSoft,
-              ),
+            // Sort by section — client-side, matches Vue's sort controls
+            Row(
+              children: [
+                Text(
+                  l10n.pantrySuppliesFilterSortBy,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: colors.inkSoft,
+                  ),
+                ),
+                const Spacer(),
+                TextButton.icon(
+                  icon: Icon(
+                    _sortAsc
+                        ? Icons.arrow_upward_rounded
+                        : Icons.arrow_downward_rounded,
+                    size: 18,
+                  ),
+                  label: Text(_sortAsc ? 'Asc' : 'Desc'),
+                  onPressed: () => setState(() => _sortAsc = !_sortAsc),
+                ),
+              ],
             ),
             const SizedBox(height: HoomiSpacing.sm),
             Wrap(
               spacing: HoomiSpacing.sm,
-              children: [
-                FilterChip(
-                  label: Text(l10n.pantrySuppliesFilterSortName),
-                  selected: _sortBy == 'name',
-                  onSelected: (_) {
-                    setState(() {
-                      _sortBy = _sortBy == 'name' ? null : 'name';
-                    });
-                  },
-                ),
-                FilterChip(
-                  label: Text(l10n.pantrySuppliesFilterSortQuantity),
-                  selected: _sortBy == 'quantity',
-                  onSelected: (_) {
-                    setState(() {
-                      _sortBy = _sortBy == 'quantity' ? null : 'quantity';
-                    });
-                  },
-                ),
-                FilterChip(
-                  label: Text(l10n.pantrySuppliesFilterSortLastRestocked),
-                  selected: _sortBy == 'lastRestocked',
-                  onSelected: (_) {
-                    setState(() {
-                      _sortBy =
-                          _sortBy == 'lastRestocked' ? null : 'lastRestocked';
-                    });
-                  },
-                ),
-              ],
+              runSpacing: HoomiSpacing.sm,
+              children: SuppliesSortKey.values.map((key) {
+                final selected = _sortKey == key;
+                return ChoiceChip(
+                  label: Text(_sortLabel(key, l10n)),
+                  selected: selected,
+                  onSelected: (_) => setState(() => _sortKey = key),
+                );
+              }).toList(),
             ),
             const SizedBox(height: HoomiSpacing.md),
 
-            // Low stock only toggle (UI-only — no lowStock field in SupplyItemQuery)
+            // Low stock only toggle — backend `?lowStock=true`
             FilterChip(
               label: Text(l10n.pantrySuppliesFilterLowStockOnly),
               selected: _lowStockOnly,
@@ -218,8 +224,25 @@ class _SuppliesFilterSheetState extends ConsumerState<SuppliesFilterSheet> {
     );
   }
 
+  String _sortLabel(SuppliesSortKey key, AppLocalizations l10n) {
+    return switch (key) {
+      SuppliesSortKey.name => l10n.pantrySuppliesFilterSortName,
+      SuppliesSortKey.quantity => l10n.pantrySuppliesFilterSortQuantity,
+      SuppliesSortKey.category => l10n.pantrySuppliesFilterSortCategory,
+      SuppliesSortKey.location => l10n.pantrySuppliesFilterLocation,
+      SuppliesSortKey.expiry => l10n.pantrySuppliesFilterSortExpiry,
+      SuppliesSortKey.price => l10n.pantrySuppliesFilterSortPrice,
+    };
+  }
+
   Future<void> _apply() async {
-    await widget.onApply(categoryId: _categoryId, locationId: _locationId);
+    await widget.onApply(
+      categoryId: _categoryId,
+      locationId: _locationId,
+      lowStock: _lowStockOnly,
+      sortKey: _sortKey,
+      sortAsc: _sortAsc,
+    );
     if (!mounted) return;
     Navigator.of(context).pop();
   }
@@ -228,10 +251,17 @@ class _SuppliesFilterSheetState extends ConsumerState<SuppliesFilterSheet> {
     setState(() {
       _categoryId = null;
       _locationId = null;
-      _sortBy = null;
+      _sortKey = SuppliesSortKey.name;
+      _sortAsc = true;
       _lowStockOnly = false;
     });
-    await widget.onApply(categoryId: null, locationId: null);
+    await widget.onApply(
+      categoryId: null,
+      locationId: null,
+      lowStock: false,
+      sortKey: SuppliesSortKey.name,
+      sortAsc: true,
+    );
     if (!mounted) return;
     Navigator.of(context).pop();
   }

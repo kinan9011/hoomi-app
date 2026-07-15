@@ -63,10 +63,7 @@ abstract final class PantryApiPaths {
   /// Supply stats for the group.
   static const String suppliesStats = '/api/v1/supplies/stats';
 
-  /// Low-stock alert feed for supplies.
-  static const String suppliesLowStock = '/api/v1/supplies/low-stock';
-
-  /// GET / PATCH / DELETE a single supply item.
+  /// GET / PUT / DELETE a single supply item.
   static String suppliesItem(String id) => '/api/v1/supplies/items/$id';
 
   /// Record a restock event for a supply item.

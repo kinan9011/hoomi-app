@@ -72,8 +72,6 @@ void main() {
         (_) async => const SupplyItemPaginatedResult(
           items: [],
           total: 0,
-          page: 1,
-          pageSize: 25,
         ),
       );
       await controller.load();
@@ -94,8 +92,6 @@ void main() {
         (_) async => const SupplyItemPaginatedResult(
           items: [],
           total: 0,
-          page: 1,
-          pageSize: 25,
         ),
       );
       await controller.load();

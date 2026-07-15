@@ -1785,7 +1785,6 @@ mixin _$SupplyItemCreate {
   int get lowStockThreshold => throw _privateConstructorUsedError;
   String get notes => throw _privateConstructorUsedError;
   String get icon => throw _privateConstructorUsedError;
-  String get imageURL => throw _privateConstructorUsedError;
 
   /// Serializes this SupplyItemCreate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -1814,7 +1813,6 @@ abstract class $SupplyItemCreateCopyWith<$Res> {
     int lowStockThreshold,
     String notes,
     String icon,
-    String imageURL,
   });
 }
 
@@ -1841,7 +1839,6 @@ class _$SupplyItemCreateCopyWithImpl<$Res, $Val extends SupplyItemCreate>
     Object? lowStockThreshold = null,
     Object? notes = null,
     Object? icon = null,
-    Object? imageURL = null,
   }) {
     return _then(
       _value.copyWith(
@@ -1877,10 +1874,6 @@ class _$SupplyItemCreateCopyWithImpl<$Res, $Val extends SupplyItemCreate>
                 ? _value.icon
                 : icon // ignore: cast_nullable_to_non_nullable
                       as String,
-            imageURL: null == imageURL
-                ? _value.imageURL
-                : imageURL // ignore: cast_nullable_to_non_nullable
-                      as String,
           )
           as $Val,
     );
@@ -1906,7 +1899,6 @@ abstract class _$$SupplyItemCreateImplCopyWith<$Res>
     int lowStockThreshold,
     String notes,
     String icon,
-    String imageURL,
   });
 }
 
@@ -1932,7 +1924,6 @@ class __$$SupplyItemCreateImplCopyWithImpl<$Res>
     Object? lowStockThreshold = null,
     Object? notes = null,
     Object? icon = null,
-    Object? imageURL = null,
   }) {
     return _then(
       _$SupplyItemCreateImpl(
@@ -1968,10 +1959,6 @@ class __$$SupplyItemCreateImplCopyWithImpl<$Res>
             ? _value.icon
             : icon // ignore: cast_nullable_to_non_nullable
                   as String,
-        imageURL: null == imageURL
-            ? _value.imageURL
-            : imageURL // ignore: cast_nullable_to_non_nullable
-                  as String,
       ),
     );
   }
@@ -1991,7 +1978,6 @@ class _$SupplyItemCreateImpl implements _SupplyItemCreate {
     required this.lowStockThreshold,
     required this.notes,
     required this.icon,
-    required this.imageURL,
   });
 
   factory _$SupplyItemCreateImpl.fromJson(Map<String, dynamic> json) =>
@@ -2014,12 +2000,10 @@ class _$SupplyItemCreateImpl implements _SupplyItemCreate {
   final String notes;
   @override
   final String icon;
-  @override
-  final String imageURL;
 
   @override
   String toString() {
-    return 'SupplyItemCreate(name: $name, description: $description, categoryId: $categoryId, locationId: $locationId, unit: $unit, lowStockThreshold: $lowStockThreshold, notes: $notes, icon: $icon, imageURL: $imageURL)';
+    return 'SupplyItemCreate(name: $name, description: $description, categoryId: $categoryId, locationId: $locationId, unit: $unit, lowStockThreshold: $lowStockThreshold, notes: $notes, icon: $icon)';
   }
 
   @override
@@ -2038,9 +2022,7 @@ class _$SupplyItemCreateImpl implements _SupplyItemCreate {
             (identical(other.lowStockThreshold, lowStockThreshold) ||
                 other.lowStockThreshold == lowStockThreshold) &&
             (identical(other.notes, notes) || other.notes == notes) &&
-            (identical(other.icon, icon) || other.icon == icon) &&
-            (identical(other.imageURL, imageURL) ||
-                other.imageURL == imageURL));
+            (identical(other.icon, icon) || other.icon == icon));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -2055,7 +2037,6 @@ class _$SupplyItemCreateImpl implements _SupplyItemCreate {
     lowStockThreshold,
     notes,
     icon,
-    imageURL,
   );
 
   /// Create a copy of SupplyItemCreate
@@ -2086,7 +2067,6 @@ abstract class _SupplyItemCreate implements SupplyItemCreate {
     required final int lowStockThreshold,
     required final String notes,
     required final String icon,
-    required final String imageURL,
   }) = _$SupplyItemCreateImpl;
 
   factory _SupplyItemCreate.fromJson(Map<String, dynamic> json) =
@@ -2109,8 +2089,6 @@ abstract class _SupplyItemCreate implements SupplyItemCreate {
   String get notes;
   @override
   String get icon;
-  @override
-  String get imageURL;
 
   /// Create a copy of SupplyItemCreate
   /// with the given fields replaced by the non-null parameter values.
@@ -2135,7 +2113,6 @@ mixin _$SupplyItemUpdate {
   int get lowStockThreshold => throw _privateConstructorUsedError;
   String get notes => throw _privateConstructorUsedError;
   String get icon => throw _privateConstructorUsedError;
-  String get imageURL => throw _privateConstructorUsedError;
 
   /// Serializes this SupplyItemUpdate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -2164,7 +2141,6 @@ abstract class $SupplyItemUpdateCopyWith<$Res> {
     int lowStockThreshold,
     String notes,
     String icon,
-    String imageURL,
   });
 }
 
@@ -2191,7 +2167,6 @@ class _$SupplyItemUpdateCopyWithImpl<$Res, $Val extends SupplyItemUpdate>
     Object? lowStockThreshold = null,
     Object? notes = null,
     Object? icon = null,
-    Object? imageURL = null,
   }) {
     return _then(
       _value.copyWith(
@@ -2227,10 +2202,6 @@ class _$SupplyItemUpdateCopyWithImpl<$Res, $Val extends SupplyItemUpdate>
                 ? _value.icon
                 : icon // ignore: cast_nullable_to_non_nullable
                       as String,
-            imageURL: null == imageURL
-                ? _value.imageURL
-                : imageURL // ignore: cast_nullable_to_non_nullable
-                      as String,
           )
           as $Val,
     );
@@ -2256,7 +2227,6 @@ abstract class _$$SupplyItemUpdateImplCopyWith<$Res>
     int lowStockThreshold,
     String notes,
     String icon,
-    String imageURL,
   });
 }
 
@@ -2282,7 +2252,6 @@ class __$$SupplyItemUpdateImplCopyWithImpl<$Res>
     Object? lowStockThreshold = null,
     Object? notes = null,
     Object? icon = null,
-    Object? imageURL = null,
   }) {
     return _then(
       _$SupplyItemUpdateImpl(
@@ -2318,10 +2287,6 @@ class __$$SupplyItemUpdateImplCopyWithImpl<$Res>
             ? _value.icon
             : icon // ignore: cast_nullable_to_non_nullable
                   as String,
-        imageURL: null == imageURL
-            ? _value.imageURL
-            : imageURL // ignore: cast_nullable_to_non_nullable
-                  as String,
       ),
     );
   }
@@ -2341,7 +2306,6 @@ class _$SupplyItemUpdateImpl implements _SupplyItemUpdate {
     required this.lowStockThreshold,
     required this.notes,
     required this.icon,
-    required this.imageURL,
   });
 
   factory _$SupplyItemUpdateImpl.fromJson(Map<String, dynamic> json) =>
@@ -2364,12 +2328,10 @@ class _$SupplyItemUpdateImpl implements _SupplyItemUpdate {
   final String notes;
   @override
   final String icon;
-  @override
-  final String imageURL;
 
   @override
   String toString() {
-    return 'SupplyItemUpdate(name: $name, description: $description, categoryId: $categoryId, locationId: $locationId, unit: $unit, lowStockThreshold: $lowStockThreshold, notes: $notes, icon: $icon, imageURL: $imageURL)';
+    return 'SupplyItemUpdate(name: $name, description: $description, categoryId: $categoryId, locationId: $locationId, unit: $unit, lowStockThreshold: $lowStockThreshold, notes: $notes, icon: $icon)';
   }
 
   @override
@@ -2388,9 +2350,7 @@ class _$SupplyItemUpdateImpl implements _SupplyItemUpdate {
             (identical(other.lowStockThreshold, lowStockThreshold) ||
                 other.lowStockThreshold == lowStockThreshold) &&
             (identical(other.notes, notes) || other.notes == notes) &&
-            (identical(other.icon, icon) || other.icon == icon) &&
-            (identical(other.imageURL, imageURL) ||
-                other.imageURL == imageURL));
+            (identical(other.icon, icon) || other.icon == icon));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -2405,7 +2365,6 @@ class _$SupplyItemUpdateImpl implements _SupplyItemUpdate {
     lowStockThreshold,
     notes,
     icon,
-    imageURL,
   );
 
   /// Create a copy of SupplyItemUpdate
@@ -2436,7 +2395,6 @@ abstract class _SupplyItemUpdate implements SupplyItemUpdate {
     required final int lowStockThreshold,
     required final String notes,
     required final String icon,
-    required final String imageURL,
   }) = _$SupplyItemUpdateImpl;
 
   factory _SupplyItemUpdate.fromJson(Map<String, dynamic> json) =
@@ -2459,8 +2417,6 @@ abstract class _SupplyItemUpdate implements SupplyItemUpdate {
   String get notes;
   @override
   String get icon;
-  @override
-  String get imageURL;
 
   /// Create a copy of SupplyItemUpdate
   /// with the given fields replaced by the non-null parameter values.
@@ -2483,12 +2439,16 @@ mixin _$SupplyItemOut {
   num get quantity => throw _privateConstructorUsedError;
   @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
   PantryUnit get unit => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableExpiryFromJson)
+  String? get expiryDate => throw _privateConstructorUsedError;
   int get lowStockThreshold => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
   num? get price => throw _privateConstructorUsedError;
+  String get barcode => throw _privateConstructorUsedError;
   String get notes => throw _privateConstructorUsedError;
   String get icon => throw _privateConstructorUsedError;
-  String get imageURL => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  DateTime? get consumedAt => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -2522,12 +2482,15 @@ abstract class $SupplyItemOutCopyWith<$Res> {
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
     @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
     PantryUnit unit,
+    @JsonKey(fromJson: _nullableExpiryFromJson) String? expiryDate,
     int lowStockThreshold,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
     num? price,
+    String barcode,
     String notes,
     String icon,
-    String imageURL,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    DateTime? consumedAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -2562,11 +2525,13 @@ class _$SupplyItemOutCopyWithImpl<$Res, $Val extends SupplyItemOut>
     Object? description = null,
     Object? quantity = null,
     Object? unit = null,
+    Object? expiryDate = freezed,
     Object? lowStockThreshold = null,
     Object? price = freezed,
+    Object? barcode = null,
     Object? notes = null,
     Object? icon = null,
-    Object? imageURL = null,
+    Object? consumedAt = freezed,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
     Object? categoryId = freezed,
@@ -2596,6 +2561,10 @@ class _$SupplyItemOutCopyWithImpl<$Res, $Val extends SupplyItemOut>
                 ? _value.unit
                 : unit // ignore: cast_nullable_to_non_nullable
                       as PantryUnit,
+            expiryDate: freezed == expiryDate
+                ? _value.expiryDate
+                : expiryDate // ignore: cast_nullable_to_non_nullable
+                      as String?,
             lowStockThreshold: null == lowStockThreshold
                 ? _value.lowStockThreshold
                 : lowStockThreshold // ignore: cast_nullable_to_non_nullable
@@ -2604,6 +2573,10 @@ class _$SupplyItemOutCopyWithImpl<$Res, $Val extends SupplyItemOut>
                 ? _value.price
                 : price // ignore: cast_nullable_to_non_nullable
                       as num?,
+            barcode: null == barcode
+                ? _value.barcode
+                : barcode // ignore: cast_nullable_to_non_nullable
+                      as String,
             notes: null == notes
                 ? _value.notes
                 : notes // ignore: cast_nullable_to_non_nullable
@@ -2612,10 +2585,10 @@ class _$SupplyItemOutCopyWithImpl<$Res, $Val extends SupplyItemOut>
                 ? _value.icon
                 : icon // ignore: cast_nullable_to_non_nullable
                       as String,
-            imageURL: null == imageURL
-                ? _value.imageURL
-                : imageURL // ignore: cast_nullable_to_non_nullable
-                      as String,
+            consumedAt: freezed == consumedAt
+                ? _value.consumedAt
+                : consumedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
             createdAt: freezed == createdAt
                 ? _value.createdAt
                 : createdAt // ignore: cast_nullable_to_non_nullable
@@ -2690,12 +2663,15 @@ abstract class _$$SupplyItemOutImplCopyWith<$Res>
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
     @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
     PantryUnit unit,
+    @JsonKey(fromJson: _nullableExpiryFromJson) String? expiryDate,
     int lowStockThreshold,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
     num? price,
+    String barcode,
     String notes,
     String icon,
-    String imageURL,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    DateTime? consumedAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -2731,11 +2707,13 @@ class __$$SupplyItemOutImplCopyWithImpl<$Res>
     Object? description = null,
     Object? quantity = null,
     Object? unit = null,
+    Object? expiryDate = freezed,
     Object? lowStockThreshold = null,
     Object? price = freezed,
+    Object? barcode = null,
     Object? notes = null,
     Object? icon = null,
-    Object? imageURL = null,
+    Object? consumedAt = freezed,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
     Object? categoryId = freezed,
@@ -2765,6 +2743,10 @@ class __$$SupplyItemOutImplCopyWithImpl<$Res>
             ? _value.unit
             : unit // ignore: cast_nullable_to_non_nullable
                   as PantryUnit,
+        expiryDate: freezed == expiryDate
+            ? _value.expiryDate
+            : expiryDate // ignore: cast_nullable_to_non_nullable
+                  as String?,
         lowStockThreshold: null == lowStockThreshold
             ? _value.lowStockThreshold
             : lowStockThreshold // ignore: cast_nullable_to_non_nullable
@@ -2773,6 +2755,10 @@ class __$$SupplyItemOutImplCopyWithImpl<$Res>
             ? _value.price
             : price // ignore: cast_nullable_to_non_nullable
                   as num?,
+        barcode: null == barcode
+            ? _value.barcode
+            : barcode // ignore: cast_nullable_to_non_nullable
+                  as String,
         notes: null == notes
             ? _value.notes
             : notes // ignore: cast_nullable_to_non_nullable
@@ -2781,10 +2767,10 @@ class __$$SupplyItemOutImplCopyWithImpl<$Res>
             ? _value.icon
             : icon // ignore: cast_nullable_to_non_nullable
                   as String,
-        imageURL: null == imageURL
-            ? _value.imageURL
-            : imageURL // ignore: cast_nullable_to_non_nullable
-                  as String,
+        consumedAt: freezed == consumedAt
+            ? _value.consumedAt
+            : consumedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
         createdAt: freezed == createdAt
             ? _value.createdAt
             : createdAt // ignore: cast_nullable_to_non_nullable
@@ -2824,12 +2810,15 @@ class _$SupplyItemOutImpl implements _SupplyItemOut {
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) this.quantity = 0,
     @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
     required this.unit,
+    @JsonKey(fromJson: _nullableExpiryFromJson) this.expiryDate,
     required this.lowStockThreshold,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
     this.price,
+    required this.barcode,
     required this.notes,
     required this.icon,
-    required this.imageURL,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    this.consumedAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.createdAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -2856,16 +2845,22 @@ class _$SupplyItemOutImpl implements _SupplyItemOut {
   @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
   final PantryUnit unit;
   @override
+  @JsonKey(fromJson: _nullableExpiryFromJson)
+  final String? expiryDate;
+  @override
   final int lowStockThreshold;
   @override
   @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
   final num? price;
   @override
+  final String barcode;
+  @override
   final String notes;
   @override
   final String icon;
   @override
-  final String imageURL;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  final DateTime? consumedAt;
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? createdAt;
@@ -2889,7 +2884,7 @@ class _$SupplyItemOutImpl implements _SupplyItemOut {
 
   @override
   String toString() {
-    return 'SupplyItemOut(id: $id, name: $name, description: $description, quantity: $quantity, unit: $unit, lowStockThreshold: $lowStockThreshold, price: $price, notes: $notes, icon: $icon, imageURL: $imageURL, createdAt: $createdAt, updatedAt: $updatedAt, categoryId: $categoryId, category: $category, location: $location, batches: $batches)';
+    return 'SupplyItemOut(id: $id, name: $name, description: $description, quantity: $quantity, unit: $unit, expiryDate: $expiryDate, lowStockThreshold: $lowStockThreshold, price: $price, barcode: $barcode, notes: $notes, icon: $icon, consumedAt: $consumedAt, createdAt: $createdAt, updatedAt: $updatedAt, categoryId: $categoryId, category: $category, location: $location, batches: $batches)';
   }
 
   @override
@@ -2904,13 +2899,16 @@ class _$SupplyItemOutImpl implements _SupplyItemOut {
             (identical(other.quantity, quantity) ||
                 other.quantity == quantity) &&
             (identical(other.unit, unit) || other.unit == unit) &&
+            (identical(other.expiryDate, expiryDate) ||
+                other.expiryDate == expiryDate) &&
             (identical(other.lowStockThreshold, lowStockThreshold) ||
                 other.lowStockThreshold == lowStockThreshold) &&
             (identical(other.price, price) || other.price == price) &&
+            (identical(other.barcode, barcode) || other.barcode == barcode) &&
             (identical(other.notes, notes) || other.notes == notes) &&
             (identical(other.icon, icon) || other.icon == icon) &&
-            (identical(other.imageURL, imageURL) ||
-                other.imageURL == imageURL) &&
+            (identical(other.consumedAt, consumedAt) ||
+                other.consumedAt == consumedAt) &&
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt) &&
             (identical(other.updatedAt, updatedAt) ||
@@ -2933,11 +2931,13 @@ class _$SupplyItemOutImpl implements _SupplyItemOut {
     description,
     quantity,
     unit,
+    expiryDate,
     lowStockThreshold,
     price,
+    barcode,
     notes,
     icon,
-    imageURL,
+    consumedAt,
     createdAt,
     updatedAt,
     categoryId,
@@ -2968,12 +2968,15 @@ abstract class _SupplyItemOut implements SupplyItemOut {
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) final num quantity,
     @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
     required final PantryUnit unit,
+    @JsonKey(fromJson: _nullableExpiryFromJson) final String? expiryDate,
     required final int lowStockThreshold,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
     final num? price,
+    required final String barcode,
     required final String notes,
     required final String icon,
-    required final String imageURL,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    final DateTime? consumedAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? createdAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -3000,16 +3003,22 @@ abstract class _SupplyItemOut implements SupplyItemOut {
   @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
   PantryUnit get unit;
   @override
+  @JsonKey(fromJson: _nullableExpiryFromJson)
+  String? get expiryDate;
+  @override
   int get lowStockThreshold;
   @override
   @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
   num? get price;
   @override
+  String get barcode;
+  @override
   String get notes;
   @override
   String get icon;
   @override
-  String get imageURL;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  DateTime? get consumedAt;
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt;
@@ -3313,6 +3322,7 @@ mixin _$SupplyItemQuery {
   String? get categoryId => throw _privateConstructorUsedError;
   String? get locationId => throw _privateConstructorUsedError;
   String? get search => throw _privateConstructorUsedError;
+  bool? get lowStock => throw _privateConstructorUsedError;
   int? get page => throw _privateConstructorUsedError;
   int? get pageSize => throw _privateConstructorUsedError;
 
@@ -3337,6 +3347,7 @@ abstract class $SupplyItemQueryCopyWith<$Res> {
     String? categoryId,
     String? locationId,
     String? search,
+    bool? lowStock,
     int? page,
     int? pageSize,
   });
@@ -3360,6 +3371,7 @@ class _$SupplyItemQueryCopyWithImpl<$Res, $Val extends SupplyItemQuery>
     Object? categoryId = freezed,
     Object? locationId = freezed,
     Object? search = freezed,
+    Object? lowStock = freezed,
     Object? page = freezed,
     Object? pageSize = freezed,
   }) {
@@ -3377,6 +3389,10 @@ class _$SupplyItemQueryCopyWithImpl<$Res, $Val extends SupplyItemQuery>
                 ? _value.search
                 : search // ignore: cast_nullable_to_non_nullable
                       as String?,
+            lowStock: freezed == lowStock
+                ? _value.lowStock
+                : lowStock // ignore: cast_nullable_to_non_nullable
+                      as bool?,
             page: freezed == page
                 ? _value.page
                 : page // ignore: cast_nullable_to_non_nullable
@@ -3404,6 +3420,7 @@ abstract class _$$SupplyItemQueryImplCopyWith<$Res>
     String? categoryId,
     String? locationId,
     String? search,
+    bool? lowStock,
     int? page,
     int? pageSize,
   });
@@ -3426,6 +3443,7 @@ class __$$SupplyItemQueryImplCopyWithImpl<$Res>
     Object? categoryId = freezed,
     Object? locationId = freezed,
     Object? search = freezed,
+    Object? lowStock = freezed,
     Object? page = freezed,
     Object? pageSize = freezed,
   }) {
@@ -3443,6 +3461,10 @@ class __$$SupplyItemQueryImplCopyWithImpl<$Res>
             ? _value.search
             : search // ignore: cast_nullable_to_non_nullable
                   as String?,
+        lowStock: freezed == lowStock
+            ? _value.lowStock
+            : lowStock // ignore: cast_nullable_to_non_nullable
+                  as bool?,
         page: freezed == page
             ? _value.page
             : page // ignore: cast_nullable_to_non_nullable
@@ -3463,6 +3485,7 @@ class _$SupplyItemQueryImpl extends _SupplyItemQuery {
     this.categoryId,
     this.locationId,
     this.search,
+    this.lowStock,
     this.page,
     this.pageSize,
   }) : super._();
@@ -3477,13 +3500,15 @@ class _$SupplyItemQueryImpl extends _SupplyItemQuery {
   @override
   final String? search;
   @override
+  final bool? lowStock;
+  @override
   final int? page;
   @override
   final int? pageSize;
 
   @override
   String toString() {
-    return 'SupplyItemQuery(categoryId: $categoryId, locationId: $locationId, search: $search, page: $page, pageSize: $pageSize)';
+    return 'SupplyItemQuery(categoryId: $categoryId, locationId: $locationId, search: $search, lowStock: $lowStock, page: $page, pageSize: $pageSize)';
   }
 
   @override
@@ -3496,6 +3521,8 @@ class _$SupplyItemQueryImpl extends _SupplyItemQuery {
             (identical(other.locationId, locationId) ||
                 other.locationId == locationId) &&
             (identical(other.search, search) || other.search == search) &&
+            (identical(other.lowStock, lowStock) ||
+                other.lowStock == lowStock) &&
             (identical(other.page, page) || other.page == page) &&
             (identical(other.pageSize, pageSize) ||
                 other.pageSize == pageSize));
@@ -3503,8 +3530,15 @@ class _$SupplyItemQueryImpl extends _SupplyItemQuery {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, categoryId, locationId, search, page, pageSize);
+  int get hashCode => Object.hash(
+    runtimeType,
+    categoryId,
+    locationId,
+    search,
+    lowStock,
+    page,
+    pageSize,
+  );
 
   /// Create a copy of SupplyItemQuery
   /// with the given fields replaced by the non-null parameter values.
@@ -3528,6 +3562,7 @@ abstract class _SupplyItemQuery extends SupplyItemQuery {
     final String? categoryId,
     final String? locationId,
     final String? search,
+    final bool? lowStock,
     final int? page,
     final int? pageSize,
   }) = _$SupplyItemQueryImpl;
@@ -3542,6 +3577,8 @@ abstract class _SupplyItemQuery extends SupplyItemQuery {
   String? get locationId;
   @override
   String? get search;
+  @override
+  bool? get lowStock;
   @override
   int? get page;
   @override
@@ -3565,8 +3602,6 @@ SupplyItemPaginatedResult _$SupplyItemPaginatedResultFromJson(
 mixin _$SupplyItemPaginatedResult {
   List<SupplyItemOut> get items => throw _privateConstructorUsedError;
   int get total => throw _privateConstructorUsedError;
-  int get page => throw _privateConstructorUsedError;
-  int get pageSize => throw _privateConstructorUsedError;
 
   /// Serializes this SupplyItemPaginatedResult to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -3585,7 +3620,7 @@ abstract class $SupplyItemPaginatedResultCopyWith<$Res> {
     $Res Function(SupplyItemPaginatedResult) then,
   ) = _$SupplyItemPaginatedResultCopyWithImpl<$Res, SupplyItemPaginatedResult>;
   @useResult
-  $Res call({List<SupplyItemOut> items, int total, int page, int pageSize});
+  $Res call({List<SupplyItemOut> items, int total});
 }
 
 /// @nodoc
@@ -3605,12 +3640,7 @@ class _$SupplyItemPaginatedResultCopyWithImpl<
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? items = null,
-    Object? total = null,
-    Object? page = null,
-    Object? pageSize = null,
-  }) {
+  $Res call({Object? items = null, Object? total = null}) {
     return _then(
       _value.copyWith(
             items: null == items
@@ -3620,14 +3650,6 @@ class _$SupplyItemPaginatedResultCopyWithImpl<
             total: null == total
                 ? _value.total
                 : total // ignore: cast_nullable_to_non_nullable
-                      as int,
-            page: null == page
-                ? _value.page
-                : page // ignore: cast_nullable_to_non_nullable
-                      as int,
-            pageSize: null == pageSize
-                ? _value.pageSize
-                : pageSize // ignore: cast_nullable_to_non_nullable
                       as int,
           )
           as $Val,
@@ -3644,7 +3666,7 @@ abstract class _$$SupplyItemPaginatedResultImplCopyWith<$Res>
   ) = __$$SupplyItemPaginatedResultImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({List<SupplyItemOut> items, int total, int page, int pageSize});
+  $Res call({List<SupplyItemOut> items, int total});
 }
 
 /// @nodoc
@@ -3664,12 +3686,7 @@ class __$$SupplyItemPaginatedResultImplCopyWithImpl<$Res>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? items = null,
-    Object? total = null,
-    Object? page = null,
-    Object? pageSize = null,
-  }) {
+  $Res call({Object? items = null, Object? total = null}) {
     return _then(
       _$SupplyItemPaginatedResultImpl(
         items: null == items
@@ -3679,14 +3696,6 @@ class __$$SupplyItemPaginatedResultImplCopyWithImpl<$Res>
         total: null == total
             ? _value.total
             : total // ignore: cast_nullable_to_non_nullable
-                  as int,
-        page: null == page
-            ? _value.page
-            : page // ignore: cast_nullable_to_non_nullable
-                  as int,
-        pageSize: null == pageSize
-            ? _value.pageSize
-            : pageSize // ignore: cast_nullable_to_non_nullable
                   as int,
       ),
     );
@@ -3699,8 +3708,6 @@ class _$SupplyItemPaginatedResultImpl implements _SupplyItemPaginatedResult {
   const _$SupplyItemPaginatedResultImpl({
     required final List<SupplyItemOut> items,
     required this.total,
-    required this.page,
-    required this.pageSize,
   }) : _items = items;
 
   factory _$SupplyItemPaginatedResultImpl.fromJson(Map<String, dynamic> json) =>
@@ -3716,14 +3723,10 @@ class _$SupplyItemPaginatedResultImpl implements _SupplyItemPaginatedResult {
 
   @override
   final int total;
-  @override
-  final int page;
-  @override
-  final int pageSize;
 
   @override
   String toString() {
-    return 'SupplyItemPaginatedResult(items: $items, total: $total, page: $page, pageSize: $pageSize)';
+    return 'SupplyItemPaginatedResult(items: $items, total: $total)';
   }
 
   @override
@@ -3732,10 +3735,7 @@ class _$SupplyItemPaginatedResultImpl implements _SupplyItemPaginatedResult {
         (other.runtimeType == runtimeType &&
             other is _$SupplyItemPaginatedResultImpl &&
             const DeepCollectionEquality().equals(other._items, _items) &&
-            (identical(other.total, total) || other.total == total) &&
-            (identical(other.page, page) || other.page == page) &&
-            (identical(other.pageSize, pageSize) ||
-                other.pageSize == pageSize));
+            (identical(other.total, total) || other.total == total));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -3744,8 +3744,6 @@ class _$SupplyItemPaginatedResultImpl implements _SupplyItemPaginatedResult {
     runtimeType,
     const DeepCollectionEquality().hash(_items),
     total,
-    page,
-    pageSize,
   );
 
   /// Create a copy of SupplyItemPaginatedResult
@@ -3769,8 +3767,6 @@ abstract class _SupplyItemPaginatedResult implements SupplyItemPaginatedResult {
   const factory _SupplyItemPaginatedResult({
     required final List<SupplyItemOut> items,
     required final int total,
-    required final int page,
-    required final int pageSize,
   }) = _$SupplyItemPaginatedResultImpl;
 
   factory _SupplyItemPaginatedResult.fromJson(Map<String, dynamic> json) =
@@ -3780,10 +3776,6 @@ abstract class _SupplyItemPaginatedResult implements SupplyItemPaginatedResult {
   List<SupplyItemOut> get items;
   @override
   int get total;
-  @override
-  int get page;
-  @override
-  int get pageSize;
 
   /// Create a copy of SupplyItemPaginatedResult
   /// with the given fields replaced by the non-null parameter values.
@@ -4044,205 +4036,6 @@ abstract class _SupplyRestockRequest implements SupplyRestockRequest {
   get copyWith => throw _privateConstructorUsedError;
 }
 
-SupplyCategoryCount _$SupplyCategoryCountFromJson(Map<String, dynamic> json) {
-  return _SupplyCategoryCount.fromJson(json);
-}
-
-/// @nodoc
-mixin _$SupplyCategoryCount {
-  String get categoryId => throw _privateConstructorUsedError;
-  String get name => throw _privateConstructorUsedError;
-  int get count => throw _privateConstructorUsedError;
-
-  /// Serializes this SupplyCategoryCount to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-
-  /// Create a copy of SupplyCategoryCount
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $SupplyCategoryCountCopyWith<SupplyCategoryCount> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $SupplyCategoryCountCopyWith<$Res> {
-  factory $SupplyCategoryCountCopyWith(
-    SupplyCategoryCount value,
-    $Res Function(SupplyCategoryCount) then,
-  ) = _$SupplyCategoryCountCopyWithImpl<$Res, SupplyCategoryCount>;
-  @useResult
-  $Res call({String categoryId, String name, int count});
-}
-
-/// @nodoc
-class _$SupplyCategoryCountCopyWithImpl<$Res, $Val extends SupplyCategoryCount>
-    implements $SupplyCategoryCountCopyWith<$Res> {
-  _$SupplyCategoryCountCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  /// Create a copy of SupplyCategoryCount
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? categoryId = null,
-    Object? name = null,
-    Object? count = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            categoryId: null == categoryId
-                ? _value.categoryId
-                : categoryId // ignore: cast_nullable_to_non_nullable
-                      as String,
-            name: null == name
-                ? _value.name
-                : name // ignore: cast_nullable_to_non_nullable
-                      as String,
-            count: null == count
-                ? _value.count
-                : count // ignore: cast_nullable_to_non_nullable
-                      as int,
-          )
-          as $Val,
-    );
-  }
-}
-
-/// @nodoc
-abstract class _$$SupplyCategoryCountImplCopyWith<$Res>
-    implements $SupplyCategoryCountCopyWith<$Res> {
-  factory _$$SupplyCategoryCountImplCopyWith(
-    _$SupplyCategoryCountImpl value,
-    $Res Function(_$SupplyCategoryCountImpl) then,
-  ) = __$$SupplyCategoryCountImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({String categoryId, String name, int count});
-}
-
-/// @nodoc
-class __$$SupplyCategoryCountImplCopyWithImpl<$Res>
-    extends _$SupplyCategoryCountCopyWithImpl<$Res, _$SupplyCategoryCountImpl>
-    implements _$$SupplyCategoryCountImplCopyWith<$Res> {
-  __$$SupplyCategoryCountImplCopyWithImpl(
-    _$SupplyCategoryCountImpl _value,
-    $Res Function(_$SupplyCategoryCountImpl) _then,
-  ) : super(_value, _then);
-
-  /// Create a copy of SupplyCategoryCount
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? categoryId = null,
-    Object? name = null,
-    Object? count = null,
-  }) {
-    return _then(
-      _$SupplyCategoryCountImpl(
-        categoryId: null == categoryId
-            ? _value.categoryId
-            : categoryId // ignore: cast_nullable_to_non_nullable
-                  as String,
-        name: null == name
-            ? _value.name
-            : name // ignore: cast_nullable_to_non_nullable
-                  as String,
-        count: null == count
-            ? _value.count
-            : count // ignore: cast_nullable_to_non_nullable
-                  as int,
-      ),
-    );
-  }
-}
-
-/// @nodoc
-@JsonSerializable()
-class _$SupplyCategoryCountImpl implements _SupplyCategoryCount {
-  const _$SupplyCategoryCountImpl({
-    required this.categoryId,
-    required this.name,
-    required this.count,
-  });
-
-  factory _$SupplyCategoryCountImpl.fromJson(Map<String, dynamic> json) =>
-      _$$SupplyCategoryCountImplFromJson(json);
-
-  @override
-  final String categoryId;
-  @override
-  final String name;
-  @override
-  final int count;
-
-  @override
-  String toString() {
-    return 'SupplyCategoryCount(categoryId: $categoryId, name: $name, count: $count)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$SupplyCategoryCountImpl &&
-            (identical(other.categoryId, categoryId) ||
-                other.categoryId == categoryId) &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.count, count) || other.count == count));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, categoryId, name, count);
-
-  /// Create a copy of SupplyCategoryCount
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$SupplyCategoryCountImplCopyWith<_$SupplyCategoryCountImpl> get copyWith =>
-      __$$SupplyCategoryCountImplCopyWithImpl<_$SupplyCategoryCountImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$SupplyCategoryCountImplToJson(this);
-  }
-}
-
-abstract class _SupplyCategoryCount implements SupplyCategoryCount {
-  const factory _SupplyCategoryCount({
-    required final String categoryId,
-    required final String name,
-    required final int count,
-  }) = _$SupplyCategoryCountImpl;
-
-  factory _SupplyCategoryCount.fromJson(Map<String, dynamic> json) =
-      _$SupplyCategoryCountImpl.fromJson;
-
-  @override
-  String get categoryId;
-  @override
-  String get name;
-  @override
-  int get count;
-
-  /// Create a copy of SupplyCategoryCount
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$SupplyCategoryCountImplCopyWith<_$SupplyCategoryCountImpl> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
 SupplyStats _$SupplyStatsFromJson(Map<String, dynamic> json) {
   return _SupplyStats.fromJson(json);
 }
@@ -4250,11 +4043,8 @@ SupplyStats _$SupplyStatsFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$SupplyStats {
   int get totalItems => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
-  num get totalValue => throw _privateConstructorUsedError;
   int get lowStockCount => throw _privateConstructorUsedError;
-  List<SupplyCategoryCount> get categories =>
-      throw _privateConstructorUsedError;
+  int get categoriesCount => throw _privateConstructorUsedError;
 
   /// Serializes this SupplyStats to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -4273,12 +4063,7 @@ abstract class $SupplyStatsCopyWith<$Res> {
     $Res Function(SupplyStats) then,
   ) = _$SupplyStatsCopyWithImpl<$Res, SupplyStats>;
   @useResult
-  $Res call({
-    int totalItems,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num totalValue,
-    int lowStockCount,
-    List<SupplyCategoryCount> categories,
-  });
+  $Res call({int totalItems, int lowStockCount, int categoriesCount});
 }
 
 /// @nodoc
@@ -4297,9 +4082,8 @@ class _$SupplyStatsCopyWithImpl<$Res, $Val extends SupplyStats>
   @override
   $Res call({
     Object? totalItems = null,
-    Object? totalValue = null,
     Object? lowStockCount = null,
-    Object? categories = null,
+    Object? categoriesCount = null,
   }) {
     return _then(
       _value.copyWith(
@@ -4307,18 +4091,14 @@ class _$SupplyStatsCopyWithImpl<$Res, $Val extends SupplyStats>
                 ? _value.totalItems
                 : totalItems // ignore: cast_nullable_to_non_nullable
                       as int,
-            totalValue: null == totalValue
-                ? _value.totalValue
-                : totalValue // ignore: cast_nullable_to_non_nullable
-                      as num,
             lowStockCount: null == lowStockCount
                 ? _value.lowStockCount
                 : lowStockCount // ignore: cast_nullable_to_non_nullable
                       as int,
-            categories: null == categories
-                ? _value.categories
-                : categories // ignore: cast_nullable_to_non_nullable
-                      as List<SupplyCategoryCount>,
+            categoriesCount: null == categoriesCount
+                ? _value.categoriesCount
+                : categoriesCount // ignore: cast_nullable_to_non_nullable
+                      as int,
           )
           as $Val,
     );
@@ -4334,12 +4114,7 @@ abstract class _$$SupplyStatsImplCopyWith<$Res>
   ) = __$$SupplyStatsImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({
-    int totalItems,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num totalValue,
-    int lowStockCount,
-    List<SupplyCategoryCount> categories,
-  });
+  $Res call({int totalItems, int lowStockCount, int categoriesCount});
 }
 
 /// @nodoc
@@ -4357,9 +4132,8 @@ class __$$SupplyStatsImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? totalItems = null,
-    Object? totalValue = null,
     Object? lowStockCount = null,
-    Object? categories = null,
+    Object? categoriesCount = null,
   }) {
     return _then(
       _$SupplyStatsImpl(
@@ -4367,18 +4141,14 @@ class __$$SupplyStatsImplCopyWithImpl<$Res>
             ? _value.totalItems
             : totalItems // ignore: cast_nullable_to_non_nullable
                   as int,
-        totalValue: null == totalValue
-            ? _value.totalValue
-            : totalValue // ignore: cast_nullable_to_non_nullable
-                  as num,
         lowStockCount: null == lowStockCount
             ? _value.lowStockCount
             : lowStockCount // ignore: cast_nullable_to_non_nullable
                   as int,
-        categories: null == categories
-            ? _value._categories
-            : categories // ignore: cast_nullable_to_non_nullable
-                  as List<SupplyCategoryCount>,
+        categoriesCount: null == categoriesCount
+            ? _value.categoriesCount
+            : categoriesCount // ignore: cast_nullable_to_non_nullable
+                  as int,
       ),
     );
   }
@@ -4389,10 +4159,9 @@ class __$$SupplyStatsImplCopyWithImpl<$Res>
 class _$SupplyStatsImpl implements _SupplyStats {
   const _$SupplyStatsImpl({
     required this.totalItems,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) this.totalValue = 0,
     required this.lowStockCount,
-    final List<SupplyCategoryCount> categories = const <SupplyCategoryCount>[],
-  }) : _categories = categories;
+    required this.categoriesCount,
+  });
 
   factory _$SupplyStatsImpl.fromJson(Map<String, dynamic> json) =>
       _$$SupplyStatsImplFromJson(json);
@@ -4400,22 +4169,13 @@ class _$SupplyStatsImpl implements _SupplyStats {
   @override
   final int totalItems;
   @override
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
-  final num totalValue;
-  @override
   final int lowStockCount;
-  final List<SupplyCategoryCount> _categories;
   @override
-  @JsonKey()
-  List<SupplyCategoryCount> get categories {
-    if (_categories is EqualUnmodifiableListView) return _categories;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_categories);
-  }
+  final int categoriesCount;
 
   @override
   String toString() {
-    return 'SupplyStats(totalItems: $totalItems, totalValue: $totalValue, lowStockCount: $lowStockCount, categories: $categories)';
+    return 'SupplyStats(totalItems: $totalItems, lowStockCount: $lowStockCount, categoriesCount: $categoriesCount)';
   }
 
   @override
@@ -4425,25 +4185,16 @@ class _$SupplyStatsImpl implements _SupplyStats {
             other is _$SupplyStatsImpl &&
             (identical(other.totalItems, totalItems) ||
                 other.totalItems == totalItems) &&
-            (identical(other.totalValue, totalValue) ||
-                other.totalValue == totalValue) &&
             (identical(other.lowStockCount, lowStockCount) ||
                 other.lowStockCount == lowStockCount) &&
-            const DeepCollectionEquality().equals(
-              other._categories,
-              _categories,
-            ));
+            (identical(other.categoriesCount, categoriesCount) ||
+                other.categoriesCount == categoriesCount));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    totalItems,
-    totalValue,
-    lowStockCount,
-    const DeepCollectionEquality().hash(_categories),
-  );
+  int get hashCode =>
+      Object.hash(runtimeType, totalItems, lowStockCount, categoriesCount);
 
   /// Create a copy of SupplyStats
   /// with the given fields replaced by the non-null parameter values.
@@ -4462,9 +4213,8 @@ class _$SupplyStatsImpl implements _SupplyStats {
 abstract class _SupplyStats implements SupplyStats {
   const factory _SupplyStats({
     required final int totalItems,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) final num totalValue,
     required final int lowStockCount,
-    final List<SupplyCategoryCount> categories,
+    required final int categoriesCount,
   }) = _$SupplyStatsImpl;
 
   factory _SupplyStats.fromJson(Map<String, dynamic> json) =
@@ -4473,12 +4223,9 @@ abstract class _SupplyStats implements SupplyStats {
   @override
   int get totalItems;
   @override
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
-  num get totalValue;
-  @override
   int get lowStockCount;
   @override
-  List<SupplyCategoryCount> get categories;
+  int get categoriesCount;
 
   /// Create a copy of SupplyStats
   /// with the given fields replaced by the non-null parameter values.

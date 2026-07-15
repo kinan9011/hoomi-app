@@ -149,7 +149,6 @@ class SupplyItemCreate with _$SupplyItemCreate {
     required int lowStockThreshold,
     required String notes,
     required String icon,
-    required String imageURL,
   }) = _SupplyItemCreate;
 
   factory SupplyItemCreate.fromJson(Map<String, dynamic> json) =>
@@ -169,7 +168,6 @@ class SupplyItemUpdate with _$SupplyItemUpdate {
     required int lowStockThreshold,
     required String notes,
     required String icon,
-    required String imageURL,
   }) = _SupplyItemUpdate;
 
   factory SupplyItemUpdate.fromJson(Map<String, dynamic> json) =>
@@ -185,12 +183,19 @@ class SupplyItemOut with _$SupplyItemOut {
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) @Default(0) num quantity,
     @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
     required PantryUnit unit,
+    @JsonKey(fromJson: _nullableExpiryFromJson)
+    String? expiryDate,
     required int lowStockThreshold,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
     num? price,
+    required String barcode,
     required String notes,
     required String icon,
-    required String imageURL,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateTimeOrNull,
+    )
+    DateTime? consumedAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: apiDateTimeOrNull,
@@ -245,6 +250,7 @@ class SupplyItemQuery with _$SupplyItemQuery {
     String? categoryId,
     String? locationId,
     String? search,
+    bool? lowStock,
     int? page,
     int? pageSize,
   }) = _SupplyItemQuery;
@@ -256,9 +262,11 @@ class SupplyItemQuery with _$SupplyItemQuery {
     final params = <String, dynamic>{};
     if (categoryId != null) params['categoryId'] = categoryId!;
     if (locationId != null) params['locationId'] = locationId!;
-    if (search != null) params['search'] = search!;
-    if (page != null) params['page'] = page!;
-    if (pageSize != null) params['pageSize'] = pageSize!;
+    if (lowStock != null) params['lowStock'] = lowStock!;
+    final p = page ?? 1;
+    final ps = pageSize ?? 25;
+    params['limit'] = ps;
+    params['offset'] = (p - 1) * ps;
     return params;
   }
 }
@@ -268,8 +276,6 @@ class SupplyItemPaginatedResult with _$SupplyItemPaginatedResult {
   const factory SupplyItemPaginatedResult({
     required List<SupplyItemOut> items,
     required int total,
-    required int page,
-    required int pageSize,
   }) = _SupplyItemPaginatedResult;
 
   factory SupplyItemPaginatedResult.fromJson(Map<String, dynamic> json) =>
@@ -298,24 +304,11 @@ class SupplyRestockRequest with _$SupplyRestockRequest {
 // ─── Stats Models ─────────────────────────────────────────────────────────────
 
 @freezed
-class SupplyCategoryCount with _$SupplyCategoryCount {
-  const factory SupplyCategoryCount({
-    required String categoryId,
-    required String name,
-    required int count,
-  }) = _SupplyCategoryCount;
-
-  factory SupplyCategoryCount.fromJson(Map<String, dynamic> json) =>
-      _$SupplyCategoryCountFromJson(json);
-}
-
-@freezed
 class SupplyStats with _$SupplyStats {
   const factory SupplyStats({
     required int totalItems,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) @Default(0) num totalValue,
     required int lowStockCount,
-    @Default(<SupplyCategoryCount>[]) List<SupplyCategoryCount> categories,
+    required int categoriesCount,
   }) = _SupplyStats;
 
   factory SupplyStats.fromJson(Map<String, dynamic> json) =>
@@ -343,6 +336,11 @@ DateTime? _nullableDateTimeFromJson(Object? value) {
     return DateTime.parse(trimmed);
   }
 
+  return null;
+}
+
+String? _nullableExpiryFromJson(Object? value) {
+  if (value is String && value.trim().isNotEmpty) return value.trim();
   return null;
 }
 

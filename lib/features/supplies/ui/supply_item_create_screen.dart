@@ -28,7 +28,11 @@ import '../models/supplies_models.dart';
 import 'widgets/supplies_category_picker_sheet.dart';
 
 class SupplyItemCreateScreen extends ConsumerStatefulWidget {
-  const SupplyItemCreateScreen({super.key});
+  const SupplyItemCreateScreen({super.key, this.initial});
+
+  /// When provided, the screen renders in edit mode and submits via
+  /// `SuppliesController.updateItem` instead of `createItem`.
+  final SupplyItemOut? initial;
 
   @override
   ConsumerState<SupplyItemCreateScreen> createState() =>
@@ -54,11 +58,17 @@ class _SupplyItemCreateScreenState
   @override
   void initState() {
     super.initState();
-    _nameCtrl = TextEditingController();
-    _descCtrl = TextEditingController();
-    _notesCtrl = TextEditingController();
-    _lowStockCtrl = TextEditingController(text: '0');
+    final initial = widget.initial;
+    _nameCtrl = TextEditingController(text: initial?.name ?? '');
+    _descCtrl = TextEditingController(text: initial?.description ?? '');
+    _notesCtrl = TextEditingController(text: initial?.notes ?? '');
+    _lowStockCtrl = TextEditingController(
+      text: (initial?.lowStockThreshold ?? 0).toString(),
+    );
     _batchQtyCtrl = TextEditingController();
+    _selectedUnit = initial?.unit ?? PantryUnit.piece;
+    _selectedCategoryId = initial?.categoryId;
+    _selectedLocationId = initial?.location?.id;
   }
 
   @override
@@ -88,7 +98,11 @@ class _SupplyItemCreateScreenState
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.pantrySuppliesCreateTitle),
+        title: Text(
+          widget.initial == null
+              ? l10n.pantrySuppliesCreateTitle
+              : l10n.pantrySuppliesEditItemTitle,
+        ),
         leading: IconButton(
           icon: const Icon(Icons.close),
           onPressed: () => context.pop(),
@@ -207,7 +221,11 @@ class _SupplyItemCreateScreenState
                         height: 20,
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
-                    : Text(l10n.pantrySuppliesCreateCta),
+                    : Text(
+                        widget.initial == null
+                            ? l10n.pantrySuppliesCreateCta
+                            : l10n.commonSave,
+                      ),
               );
             },
           ),
@@ -288,23 +306,39 @@ class _SupplyItemCreateScreenState
 // The ExpansionTile fields are shown in the UI per UI-SPEC but data is ignored here.
 // ponytail: divergence #4 — supplies update ignores stock fields. We only
 // send metadata here. Stock changes go through restock / batch endpoints.
-    final request = SupplyItemCreate(
-      name: _nameCtrl.text.trim(),
-      description: _descCtrl.text.trim(),
-      categoryId: _selectedCategoryId,
-      locationId: _selectedLocationId,
-      unit: _selectedUnit,
-      lowStockThreshold: int.tryParse(_lowStockCtrl.text) ?? 0,
-      notes: _notesCtrl.text.trim(),
-      icon: '',
-      imageURL: '',
-    );
+    final isEdit = widget.initial != null;
+    final ctrl = ref.read(suppliesControllerProvider.notifier);
 
-    await ref.read(suppliesControllerProvider.notifier).createItem(request);
+    final bool ok;
+    if (isEdit) {
+      final request = SupplyItemUpdate(
+        name: _nameCtrl.text.trim(),
+        description: _descCtrl.text.trim(),
+        categoryId: _selectedCategoryId,
+        locationId: _selectedLocationId,
+        unit: _selectedUnit,
+        lowStockThreshold: int.tryParse(_lowStockCtrl.text) ?? 0,
+        notes: _notesCtrl.text.trim(),
+        icon: widget.initial!.icon,
+      );
+      ok = await ctrl.updateItem(widget.initial!.id, request);
+    } else {
+      final request = SupplyItemCreate(
+        name: _nameCtrl.text.trim(),
+        description: _descCtrl.text.trim(),
+        categoryId: _selectedCategoryId,
+        locationId: _selectedLocationId,
+        unit: _selectedUnit,
+        lowStockThreshold: int.tryParse(_lowStockCtrl.text) ?? 0,
+        notes: _notesCtrl.text.trim(),
+        icon: '',
+      );
+      ok = await ctrl.createItem(request);
+    }
+
     if (!mounted) return;
 
-    final state = ref.read(suppliesControllerProvider);
-    if (state.createStatus == SuppliesMutationStatus.failure) {
+    if (!ok) {
       ScaffoldMessenger.of(context)
         ..clearSnackBars()
         ..showSnackBar(
@@ -313,15 +347,23 @@ class _SupplyItemCreateScreenState
       return;
     }
 
-    // PITFALL-04: refresh list so new item appears
-    ref.read(suppliesControllerProvider.notifier).refresh();
-    ref.read(suppliesControllerProvider.notifier).clearCreateFeedback();
+    if (!isEdit) {
+      // PITFALL-04: refresh list so new item appears
+      ctrl.refresh();
+    }
+    ctrl.clearCreateFeedback();
     if (mounted) {
       context.pop();
       ScaffoldMessenger.of(context)
         ..clearSnackBars()
         ..showSnackBar(
-          SnackBar(content: Text(l10n.pantrySuppliesCreateSuccess)),
+          SnackBar(
+            content: Text(
+              isEdit
+                  ? l10n.pantrySuppliesCreateSuccess
+                  : l10n.pantrySuppliesCreateSuccess,
+            ),
+          ),
         );
     }
   }

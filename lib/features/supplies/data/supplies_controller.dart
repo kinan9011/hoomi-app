@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -13,6 +11,11 @@ import 'supplies_repository.dart';
 // ─── Status Enum ─────────────────────────────────────────────────────────────
 
 enum SuppliesStatus { initial, loading, loaded, empty, failure }
+
+// Sort keys — mirror Vue's `supplies_page` sort controls (client-side only).
+// ponytail: server-side sorting not exposed by /supplies/items GET,
+// so we sort the loaded page in-memory like Vue does.
+enum SuppliesSortKey { name, quantity, category, location, expiry, price }
 
 // ─── State ────────────────────────────────────────────────────────────────────
 
@@ -28,6 +31,8 @@ class SuppliesState {
     this.appendError,
     this.createStatus = SuppliesMutationStatus.idle,
     this.createError,
+    this.sortKey = SuppliesSortKey.name,
+    this.sortAsc = true,
   });
 
   const SuppliesState.initial()
@@ -40,7 +45,9 @@ class SuppliesState {
       error = null,
       appendError = null,
       createStatus = SuppliesMutationStatus.idle,
-      createError = null;
+      createError = null,
+      sortKey = SuppliesSortKey.name,
+      sortAsc = true;
 
   final SupplyItemQuery query;
   final List<SupplyItemOut> items;
@@ -52,8 +59,34 @@ class SuppliesState {
   final Object? appendError;
   final SuppliesMutationStatus createStatus;
   final Object? createError;
+  final SuppliesSortKey sortKey;
+  final bool sortAsc;
 
   bool get hasMore => items.length < total;
+
+  /// Items sorted by [sortKey]/[sortAsc]. Cheap — Vue does the same client-side.
+  List<SupplyItemOut> get sortedItems {
+    final dir = sortAsc ? 1 : -1;
+    final list = [...items];
+    list.sort((a, b) {
+      final cmp = switch (sortKey) {
+        SuppliesSortKey.name => a.name.compareTo(b.name),
+        SuppliesSortKey.quantity =>
+          (a.quantity as Comparable).compareTo(b.quantity as Comparable),
+        SuppliesSortKey.category =>
+          (a.category?.name ?? '').compareTo(b.category?.name ?? ''),
+        SuppliesSortKey.location =>
+          (a.location?.name ?? '').compareTo(b.location?.name ?? ''),
+        SuppliesSortKey.expiry =>
+          (a.expiryDate ?? '9999').compareTo(b.expiryDate ?? '9999'),
+        SuppliesSortKey.price => (a.price ?? 0)
+            .toDouble()
+            .compareTo((b.price ?? 0).toDouble()),
+      };
+      return cmp * dir;
+    });
+    return list;
+  }
 
   SuppliesState copyWith({
     SupplyItemQuery? query,
@@ -69,6 +102,8 @@ class SuppliesState {
     SuppliesMutationStatus? createStatus,
     Object? createError,
     bool clearCreateError = false,
+    SuppliesSortKey? sortKey,
+    bool? sortAsc,
   }) {
     return SuppliesState(
       query: query ?? this.query,
@@ -81,6 +116,8 @@ class SuppliesState {
       appendError: clearAppendError ? null : (appendError ?? this.appendError),
       createStatus: createStatus ?? this.createStatus,
       createError: clearCreateError ? null : (createError ?? this.createError),
+      sortKey: sortKey ?? this.sortKey,
+      sortAsc: sortAsc ?? this.sortAsc,
     );
   }
 }
@@ -119,14 +156,7 @@ class SuppliesController extends StateNotifier<SuppliesState> {
 
   final SuppliesRepository _repository;
   final CancelToken _cancelToken;
-  Timer? _searchDebounce;
   int _requestId = 0;
-
-  @override
-  void dispose() {
-    _searchDebounce?.cancel();
-    super.dispose();
-  }
 
   Future<void> load() async {
     await _loadPage(
@@ -202,14 +232,14 @@ class SuppliesController extends StateNotifier<SuppliesState> {
   Future<void> applyFilters({
     String? categoryId,
     String? locationId,
-    String? search,
+    bool? lowStock,
     int? pageSize,
   }) {
     return _applyQuery(
       state.query.copyWith(
         categoryId: categoryId ?? state.query.categoryId,
         locationId: locationId ?? state.query.locationId,
-        search: search ?? state.query.search,
+        lowStock: lowStock ?? state.query.lowStock,
         pageSize: pageSize ?? state.query.pageSize,
         page: 1,
       ),
@@ -217,31 +247,61 @@ class SuppliesController extends StateNotifier<SuppliesState> {
   }
 
   Future<void> clearFilters() {
+    state = state.copyWith(sortKey: SuppliesSortKey.name, sortAsc: true);
     return _applyQuery(const SupplyItemQuery());
   }
 
-  Future<void> createItem(SupplyItemCreate request) async {
-    if (state.createStatus == SuppliesMutationStatus.submitting) return;
+  // Client-side only — backend doesn't accept `?name=`.
+  // Reset to page 1 so pagination doesn't drift on visible result set.
+  void setClientSearch(String? value) {
+    state = state.copyWith(query: state.query.copyWith(search: value, page: 1));
+  }
+
+  void setSort(SuppliesSortKey key) {
+    if (state.sortKey == key) {
+      state = state.copyWith(sortAsc: !state.sortAsc);
+    } else {
+      state = state.copyWith(sortKey: key, sortAsc: true);
+    }
+  }
+
+  void applySort(SuppliesSortKey key, bool asc) {
+    state = state.copyWith(sortKey: key, sortAsc: asc);
+  }
+
+  Future<bool> createItem(SupplyItemCreate request) async {
+    if (state.createStatus == SuppliesMutationStatus.submitting) return false;
     state = state.copyWith(
       createStatus: SuppliesMutationStatus.submitting,
       clearCreateError: true,
     );
     try {
-      await _repository.createSupplyItem(request, cancelToken: _cancelToken);
-      state = state.copyWith(createStatus: SuppliesMutationStatus.success);
+      final created = await _repository.createSupplyItem(
+        request,
+        cancelToken: _cancelToken,
+      );
+      state = state.copyWith(
+        items: [created, ...state.items],
+        total: state.total + 1,
+        status: SuppliesStatus.loaded,
+        createStatus: SuppliesMutationStatus.success,
+      );
+      return true;
     } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return;
+      if (e.type == DioExceptionType.cancel) return false;
       printError(e, null, '[SuppliesController] createItem failed');
       state = state.copyWith(
         createStatus: SuppliesMutationStatus.failure,
         createError: e,
       );
+      return false;
     } catch (error) {
       printError(error, null, '[SuppliesController] createItem failed');
       state = state.copyWith(
         createStatus: SuppliesMutationStatus.failure,
         createError: error,
       );
+      return false;
     }
   }
 
@@ -252,8 +312,120 @@ class SuppliesController extends StateNotifier<SuppliesState> {
     );
   }
 
+  // ─── Update Item ──────────────────────────────────────────────────────────────
+
+  Future<bool> updateItem(String id, SupplyItemUpdate request) async {
+    state = state.copyWith(
+      createStatus: SuppliesMutationStatus.submitting,
+      clearCreateError: true,
+    );
+    try {
+      final updated =
+          await _repository.updateSupplyItem(id, request, cancelToken: _cancelToken);
+      final next = [
+        for (final it in state.items)
+          if (it.id == id) updated else it,
+      ];
+      state = state.copyWith(
+        items: next,
+        createStatus: SuppliesMutationStatus.success,
+      );
+      return true;
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return false;
+      printError(e, null, '[SuppliesController] updateItem failed');
+      state = state.copyWith(
+        createStatus: SuppliesMutationStatus.failure,
+        createError: e,
+      );
+      return false;
+    } catch (error) {
+      printError(error, null, '[SuppliesController] updateItem failed');
+      state = state.copyWith(
+        createStatus: SuppliesMutationStatus.failure,
+        createError: error,
+      );
+      return false;
+    }
+  }
+
+  // ─── Delete Item ──────────────────────────────────────────────────────────────
+
+  Future<bool> deleteItem(String id) async {
+    state = state.copyWith(
+      createStatus: SuppliesMutationStatus.submitting,
+      clearCreateError: true,
+    );
+    try {
+      await _repository.deleteSupplyItem(id, cancelToken: _cancelToken);
+      final next = [for (final it in state.items) if (it.id != id) it];
+      state = state.copyWith(
+        items: next,
+        total: (state.total - 1).clamp(0, 1 << 30),
+        status:
+            next.isEmpty ? SuppliesStatus.empty : SuppliesStatus.loaded,
+        createStatus: SuppliesMutationStatus.success,
+      );
+      return true;
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return false;
+      printError(e, null, '[SuppliesController] deleteItem failed');
+      state = state.copyWith(
+        createStatus: SuppliesMutationStatus.failure,
+        createError: e,
+      );
+      return false;
+    } catch (error) {
+      printError(error, null, '[SuppliesController] deleteItem failed');
+      state = state.copyWith(
+        createStatus: SuppliesMutationStatus.failure,
+        createError: error,
+      );
+      return false;
+    }
+  }
+
+  // ─── Restock Item ─────────────────────────────────────────────────────────────
+
+  Future<bool> restockItem(String id, num quantity) async {
+    state = state.copyWith(
+      createStatus: SuppliesMutationStatus.submitting,
+      clearCreateError: true,
+    );
+    try {
+      final updated = await _repository.restockSupplyItem(
+        id,
+        SupplyRestockRequest(quantity: quantity, notes: '', purchaseDate: null),
+        cancelToken: _cancelToken,
+      );
+      final next = [
+        for (final it in state.items)
+          if (it.id == id) updated else it,
+      ];
+      state = state.copyWith(
+        items: next,
+        createStatus: SuppliesMutationStatus.success,
+      );
+      return true;
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return false;
+      printError(e, null, '[SuppliesController] restockItem failed');
+      state = state.copyWith(
+        createStatus: SuppliesMutationStatus.failure,
+        createError: e,
+      );
+      return false;
+    } catch (error) {
+      printError(error, null, '[SuppliesController] restockItem failed');
+      state = state.copyWith(
+        createStatus: SuppliesMutationStatus.failure,
+        createError: error,
+      );
+      return false;
+    }
+  }
+
   Future<void> _applyQuery(SupplyItemQuery query) async {
-    _searchDebounce?.cancel();
     await _loadPage(query: query, showLoadingState: true, refreshing: false);
   }
 
@@ -301,7 +473,6 @@ class SuppliesController extends StateNotifier<SuppliesState> {
       if (requestId != _requestId) {
         return;
       }
-
       printError(e, null, '[SuppliesController] _loadPage failed');
       state = state.copyWith(
         query: query,

@@ -147,7 +147,6 @@ _$SupplyItemCreateImpl _$$SupplyItemCreateImplFromJson(
   lowStockThreshold: (json['lowStockThreshold'] as num).toInt(),
   notes: json['notes'] as String,
   icon: json['icon'] as String,
-  imageURL: json['imageURL'] as String,
 );
 
 Map<String, dynamic> _$$SupplyItemCreateImplToJson(
@@ -161,7 +160,6 @@ Map<String, dynamic> _$$SupplyItemCreateImplToJson(
   'lowStockThreshold': instance.lowStockThreshold,
   'notes': instance.notes,
   'icon': instance.icon,
-  'imageURL': instance.imageURL,
 };
 
 _$SupplyItemUpdateImpl _$$SupplyItemUpdateImplFromJson(
@@ -175,7 +173,6 @@ _$SupplyItemUpdateImpl _$$SupplyItemUpdateImplFromJson(
   lowStockThreshold: (json['lowStockThreshold'] as num).toInt(),
   notes: json['notes'] as String,
   icon: json['icon'] as String,
-  imageURL: json['imageURL'] as String,
 );
 
 Map<String, dynamic> _$$SupplyItemUpdateImplToJson(
@@ -189,7 +186,6 @@ Map<String, dynamic> _$$SupplyItemUpdateImplToJson(
   'lowStockThreshold': instance.lowStockThreshold,
   'notes': instance.notes,
   'icon': instance.icon,
-  'imageURL': instance.imageURL,
 };
 
 _$SupplyItemOutImpl _$$SupplyItemOutImplFromJson(
@@ -200,11 +196,13 @@ _$SupplyItemOutImpl _$$SupplyItemOutImplFromJson(
   description: json['description'] as String,
   quantity: json['quantity'] == null ? 0 : _numFromJson(json['quantity']),
   unit: PantryUnit.fromJson(json['unit'] as String),
+  expiryDate: _nullableExpiryFromJson(json['expiryDate']),
   lowStockThreshold: (json['lowStockThreshold'] as num).toInt(),
   price: _nullableNumFromJson(json['price']),
+  barcode: json['barcode'] as String,
   notes: json['notes'] as String,
   icon: json['icon'] as String,
-  imageURL: json['imageURL'] as String,
+  consumedAt: _nullableDateTimeFromJson(json['consumedAt']),
   createdAt: _nullableDateTimeFromJson(json['createdAt']),
   updatedAt: _nullableDateTimeFromJson(json['updatedAt']),
   categoryId: json['categoryId'] as String?,
@@ -230,11 +228,13 @@ Map<String, dynamic> _$$SupplyItemOutImplToJson(_$SupplyItemOutImpl instance) =>
       'description': instance.description,
       'quantity': _numToJson(instance.quantity),
       'unit': _pantryUnitToJson(instance.unit),
+      'expiryDate': instance.expiryDate,
       'lowStockThreshold': instance.lowStockThreshold,
       'price': _nullableNumToJson(instance.price),
+      'barcode': instance.barcode,
       'notes': instance.notes,
       'icon': instance.icon,
-      'imageURL': instance.imageURL,
+      'consumedAt': apiDateTimeOrNull(instance.consumedAt),
       'createdAt': apiDateTimeOrNull(instance.createdAt),
       'updatedAt': apiDateTimeOrNull(instance.updatedAt),
       'categoryId': instance.categoryId,
@@ -269,6 +269,7 @@ _$SupplyItemQueryImpl _$$SupplyItemQueryImplFromJson(
   categoryId: json['categoryId'] as String?,
   locationId: json['locationId'] as String?,
   search: json['search'] as String?,
+  lowStock: json['lowStock'] as bool?,
   page: (json['page'] as num?)?.toInt(),
   pageSize: (json['pageSize'] as num?)?.toInt(),
 );
@@ -279,6 +280,7 @@ Map<String, dynamic> _$$SupplyItemQueryImplToJson(
   'categoryId': instance.categoryId,
   'locationId': instance.locationId,
   'search': instance.search,
+  'lowStock': instance.lowStock,
   'page': instance.page,
   'pageSize': instance.pageSize,
 };
@@ -290,18 +292,11 @@ _$SupplyItemPaginatedResultImpl _$$SupplyItemPaginatedResultImplFromJson(
       .map((e) => SupplyItemOut.fromJson(e as Map<String, dynamic>))
       .toList(),
   total: (json['total'] as num).toInt(),
-  page: (json['page'] as num).toInt(),
-  pageSize: (json['pageSize'] as num).toInt(),
 );
 
 Map<String, dynamic> _$$SupplyItemPaginatedResultImplToJson(
   _$SupplyItemPaginatedResultImpl instance,
-) => <String, dynamic>{
-  'items': instance.items,
-  'total': instance.total,
-  'page': instance.page,
-  'pageSize': instance.pageSize,
-};
+) => <String, dynamic>{'items': instance.items, 'total': instance.total};
 
 _$SupplyRestockRequestImpl _$$SupplyRestockRequestImplFromJson(
   Map<String, dynamic> json,
@@ -320,39 +315,16 @@ Map<String, dynamic> _$$SupplyRestockRequestImplToJson(
     'purchaseDate': value,
 };
 
-_$SupplyCategoryCountImpl _$$SupplyCategoryCountImplFromJson(
-  Map<String, dynamic> json,
-) => _$SupplyCategoryCountImpl(
-  categoryId: json['categoryId'] as String,
-  name: json['name'] as String,
-  count: (json['count'] as num).toInt(),
-);
-
-Map<String, dynamic> _$$SupplyCategoryCountImplToJson(
-  _$SupplyCategoryCountImpl instance,
-) => <String, dynamic>{
-  'categoryId': instance.categoryId,
-  'name': instance.name,
-  'count': instance.count,
-};
-
-_$SupplyStatsImpl _$$SupplyStatsImplFromJson(
-  Map<String, dynamic> json,
-) => _$SupplyStatsImpl(
-  totalItems: (json['totalItems'] as num).toInt(),
-  totalValue: json['totalValue'] == null ? 0 : _numFromJson(json['totalValue']),
-  lowStockCount: (json['lowStockCount'] as num).toInt(),
-  categories:
-      (json['categories'] as List<dynamic>?)
-          ?.map((e) => SupplyCategoryCount.fromJson(e as Map<String, dynamic>))
-          .toList() ??
-      const <SupplyCategoryCount>[],
-);
+_$SupplyStatsImpl _$$SupplyStatsImplFromJson(Map<String, dynamic> json) =>
+    _$SupplyStatsImpl(
+      totalItems: (json['totalItems'] as num).toInt(),
+      lowStockCount: (json['lowStockCount'] as num).toInt(),
+      categoriesCount: (json['categoriesCount'] as num).toInt(),
+    );
 
 Map<String, dynamic> _$$SupplyStatsImplToJson(_$SupplyStatsImpl instance) =>
     <String, dynamic>{
       'totalItems': instance.totalItems,
-      'totalValue': _numToJson(instance.totalValue),
       'lowStockCount': instance.lowStockCount,
-      'categories': instance.categories,
+      'categoriesCount': instance.categoriesCount,
     };

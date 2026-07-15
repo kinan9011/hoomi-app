@@ -54,7 +54,7 @@ class SuppliesRepository {
     SupplyItemUpdate request,
   {CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.patch<Map<String, dynamic>>(
+      () => _dio.put<Map<String, dynamic>>(
         PantryApiPaths.suppliesItem(id),
         data: request.toJson(),
         cancelToken: cancelToken,
@@ -74,7 +74,7 @@ class SuppliesRepository {
     SupplyRestockRequest request,
   {CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.post<Map<String, dynamic>>(
+      () => _dio.patch<Map<String, dynamic>>(
         PantryApiPaths.suppliesItemRestock(id),
         data: request.toJson(),
         cancelToken: cancelToken,
@@ -119,7 +119,7 @@ class SuppliesRepository {
     SupplyItemBatchUpdate request,
   {CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.patch<Map<String, dynamic>>(
+      () => _dio.put<Map<String, dynamic>>(
         PantryApiPaths.suppliesItemBatch(itemId, batchId),
         data: request.toJson(),
         cancelToken: cancelToken,
@@ -168,7 +168,7 @@ class SuppliesRepository {
     SupplyCategoryUpdate request,
   {CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.patch<Map<String, dynamic>>(
+      () => _dio.put<Map<String, dynamic>>(
         PantryApiPaths.suppliesCategory(id),
         data: request.toJson(),
         cancelToken: cancelToken,
@@ -183,24 +183,13 @@ class SuppliesRepository {
     );
   }
 
-  // ─── Stats + Low Stock ────────────────────────────────────────────────────────
+  // ─── Stats ─────────────────────────────────────────────────────────────────────
 
   Future<SupplyStats> fetchStats({CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(PantryApiPaths.suppliesStats, cancelToken: cancelToken)
     );
     return SupplyStats.fromJson(response.data ?? const {});
-  }
-
-  Future<List<SupplyItemOut>> fetchLowStock({CancelToken? cancelToken}) async {
-    final response = await _guard(
-      () => _dio.get<List<dynamic>>(PantryApiPaths.suppliesLowStock, cancelToken: cancelToken)
-    );
-    final data = response.data ?? const <dynamic>[];
-    return data
-        .whereType<Map<String, dynamic>>()
-        .map(SupplyItemOut.fromJson)
-        .toList(growable: false);
   }
 
   // ─── Guard ────────────────────────────────────────────────────────────────────

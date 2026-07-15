@@ -8236,6 +8236,24 @@ abstract class AppLocalizations {
   /// **'Could not add stock. Please try again.'**
   String get pantrySuppliesRestockError;
 
+  /// No description provided for @pantrySuppliesRestockDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add stock'**
+  String get pantrySuppliesRestockDialogTitle;
+
+  /// No description provided for @pantrySuppliesEditItemTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit supply'**
+  String get pantrySuppliesEditItemTitle;
+
+  /// No description provided for @pantrySuppliesEditItemMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit item'**
+  String get pantrySuppliesEditItemMenu;
+
   /// No description provided for @pantrySuppliesLowStockChip.
   ///
   /// In en, this message translates to:
@@ -8325,6 +8343,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'None'**
   String get pantrySuppliesTotalCategoryNone;
+
+  /// No description provided for @pantrySuppliesQuantityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get pantrySuppliesQuantityLabel;
+
+  /// No description provided for @pantrySuppliesPriceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get pantrySuppliesPriceLabel;
+
+  /// No description provided for @pantrySuppliesExpiryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry'**
+  String get pantrySuppliesExpiryLabel;
 
   /// No description provided for @pantryCategoriesTitle.
   ///
@@ -8421,6 +8457,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Quantity'**
   String get pantrySuppliesFilterSortQuantity;
+
+  /// No description provided for @pantrySuppliesFilterSortCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get pantrySuppliesFilterSortCategory;
+
+  /// No description provided for @pantrySuppliesFilterSortExpiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry'**
+  String get pantrySuppliesFilterSortExpiry;
+
+  /// No description provided for @pantrySuppliesFilterSortPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get pantrySuppliesFilterSortPrice;
 
   /// No description provided for @pantrySuppliesFilterSortLastRestocked.
   ///
@@ -13047,6 +13101,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel'**
   String get commonCancel;
+
+  /// No description provided for @commonSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get commonSave;
+
+  /// No description provided for @commonMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get commonMore;
 
   /// No description provided for @expensesRecurringTitle.
   ///

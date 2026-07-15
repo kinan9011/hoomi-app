@@ -4389,6 +4389,15 @@ class AppLocalizationsAr extends AppLocalizations {
       'Could not add stock. Please try again.';
 
   @override
+  String get pantrySuppliesRestockDialogTitle => 'Add stock';
+
+  @override
+  String get pantrySuppliesEditItemTitle => 'Edit supply';
+
+  @override
+  String get pantrySuppliesEditItemMenu => 'Edit item';
+
+  @override
   String get pantrySuppliesLowStockChip => 'Low stock';
 
   @override
@@ -4433,6 +4442,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get pantrySuppliesTotalCategoryNone => 'None';
+
+  @override
+  String get pantrySuppliesQuantityLabel => 'Quantity';
+
+  @override
+  String get pantrySuppliesPriceLabel => 'Price';
+
+  @override
+  String get pantrySuppliesExpiryLabel => 'Expiry';
 
   @override
   String get pantryCategoriesTitle => 'Supply categories';
@@ -4485,6 +4503,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get pantrySuppliesFilterSortQuantity => 'Quantity';
+
+  @override
+  String get pantrySuppliesFilterSortCategory => 'Category';
+
+  @override
+  String get pantrySuppliesFilterSortExpiry => 'Expiry';
+
+  @override
+  String get pantrySuppliesFilterSortPrice => 'Price';
 
   @override
   String get pantrySuppliesFilterSortLastRestocked => 'Last restocked';
@@ -6921,6 +6948,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get commonCancel => 'إلغاء';
+
+  @override
+  String get commonSave => 'Save';
+
+  @override
+  String get commonMore => 'More';
 
   @override
   String get expensesRecurringTitle => 'القواعد المتكررة';

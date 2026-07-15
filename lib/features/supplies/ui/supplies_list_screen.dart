@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -12,9 +14,11 @@ import '../../../features/items/ui/widgets/items_pagination_footer.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/supplies_controller.dart';
 import '../models/supplies_models.dart';
+import 'supply_item_create_screen.dart';
 import 'widgets/supplies_filter_sheet.dart';
 import 'widgets/supplies_stats_strip.dart';
 import 'widgets/supply_item_card.dart';
+import 'widgets/supply_restock_dialog.dart';
 
 class SuppliesListScreen extends ConsumerStatefulWidget {
   const SuppliesListScreen({super.key});
@@ -25,6 +29,7 @@ class SuppliesListScreen extends ConsumerStatefulWidget {
 
 class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
   late final TextEditingController _searchController;
+  Timer? _searchDebounce;
 
   @override
   void initState() {
@@ -35,7 +40,18 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
   @override
   void dispose() {
     _searchController.dispose();
+    _searchDebounce?.cancel();
     super.dispose();
+  }
+
+  void _onSearchChanged(String value) {
+    _searchDebounce?.cancel();
+    _searchDebounce = Timer(const Duration(milliseconds: 300), () {
+      if (!mounted) return;
+      ref.read(suppliesControllerProvider.notifier).setClientSearch(
+            value.trim().isEmpty ? null : value.trim(),
+          );
+    });
   }
 
   @override
@@ -45,7 +61,6 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
     final state = ref.watch(suppliesControllerProvider);
     final controller = ref.read(suppliesControllerProvider.notifier);
 
-    // State guard 1: initial loading with no cached items
     if (state.status == SuppliesStatus.loading && state.items.isEmpty) {
       return Scaffold(
         body: LoadingView(
@@ -56,33 +71,34 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
       );
     }
 
-    // State guard 2: total failure with no cached items
     if (state.status == SuppliesStatus.failure && state.items.isEmpty) {
       return Scaffold(
         body: ErrorView(
           message: l10n.pantrySuppliesError,
-          retryLabel: l10n.retry,
+          retryLabel: l10n.commonRetry,
           onRetry: controller.retry,
         ),
         floatingActionButton: _fab(context, l10n),
       );
     }
 
-    // Local search filter
-    final displayItems = _searchController.text.isEmpty
-        ? state.items
-        : state.items
-            .where(
-              (i) => i.name.toLowerCase().contains(
-                    _searchController.text.toLowerCase(),
-                  ),
-            )
-            .toList();
+    // Client-side search filter (backend doesn't accept ?name=).
+    final search = state.query.search;
+    final sorted = state.sortedItems;
+    final displayItems = search == null || search.isEmpty
+        ? sorted
+        : sorted.where((i) {
+            final q = search.toLowerCase();
+            return i.name.toLowerCase().contains(q) ||
+                i.description.toLowerCase().contains(q) ||
+                (i.category?.name.toLowerCase().contains(q) ?? false) ||
+                (i.location?.name.toLowerCase().contains(q) ?? false);
+          }).toList();
 
-    // Count active filters for badge
     final activeFilterCount = [
       state.query.categoryId != null,
       state.query.locationId != null,
+      state.query.lowStock == true,
     ].where((v) => v).length;
 
     return Scaffold(
@@ -92,8 +108,7 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
           IconButton(
             icon: const Icon(Icons.category_outlined),
             tooltip: l10n.pantrySuppliesCategoriesAction,
-            onPressed: () =>
-                context.push(Routes.pantrySuppliesCategories_),
+            onPressed: () => context.push(Routes.pantrySuppliesCategories_),
           ),
           Stack(
             alignment: Alignment.center,
@@ -133,7 +148,6 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
       floatingActionButton: _fab(context, l10n),
       body: Column(
         children: [
-          // Search field
           Padding(
             padding: const EdgeInsets.fromLTRB(
               HoomiSpacing.md,
@@ -151,6 +165,7 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
                         icon: const Icon(Icons.clear),
                         onPressed: () {
                           _searchController.clear();
+                          controller.setClientSearch(null);
                           setState(() {});
                         },
                       )
@@ -163,14 +178,15 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
                   borderSide: BorderSide.none,
                 ),
               ),
-              onChanged: (_) => setState(() {}),
+              onChanged: (v) {
+                _onSearchChanged(v);
+                setState(() {});
+              },
             ),
           ),
           const SizedBox(height: HoomiSpacing.sm),
           const SuppliesStatsStrip(),
           const SizedBox(height: HoomiSpacing.sm),
-
-          // Items list body
           Expanded(
             child: _buildBody(
               context: context,
@@ -194,7 +210,6 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
     required SuppliesController controller,
     required List<SupplyItemOut> displayItems,
   }) {
-    // Truly empty (no items at all)
     if (state.status == SuppliesStatus.empty) {
       return EmptyStateView(
         icon: Icons.inventory_2_outlined,
@@ -207,7 +222,6 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
       );
     }
 
-    // Filter produced no results
     if (displayItems.isEmpty && state.status == SuppliesStatus.loaded) {
       return EmptyStateView(
         icon: Icons.search_off_outlined,
@@ -216,7 +230,6 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
       );
     }
 
-    // Main paginated list with pull-to-refresh
     return RefreshIndicator(
       onRefresh: controller.refresh,
       child: ListView.separated(
@@ -232,13 +245,13 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
               onRetryLoadMore: controller.loadMore,
             );
           }
+          final item = displayItems[i];
           return SupplyItemCard(
-            item: displayItems[i],
-            onTap: () => context.push(
-              Routes.pantrySuppliesDetail_(id: displayItems[i].id),
-            ),
-            onRestock: () =>
-                _showRestockSheet(context, displayItems[i].id),
+            item: item,
+            onTap: () => context.push(Routes.pantrySuppliesDetail_(id: item.id)),
+            onRestock: () => _showRestockDialog(context, item),
+            onEdit: () => _openEditScreen(context, item),
+            onDelete: () => _confirmDelete(context, item),
           );
         },
         separatorBuilder: (_, i) {
@@ -272,20 +285,99 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
       ),
       builder: (_) => SuppliesFilterSheet(
         initialQuery: currentState.query,
+        initialSortKey: currentState.sortKey,
+        initialSortAsc: currentState.sortAsc,
         onApply: ({
           required String? categoryId,
           required String? locationId,
+          required bool lowStock,
+          required SuppliesSortKey sortKey,
+          required bool sortAsc,
         }) async {
+          ctrl.applySort(sortKey, sortAsc);
           await ctrl.applyFilters(
             categoryId: categoryId,
             locationId: locationId,
+            lowStock: lowStock,
           );
         },
       ),
     );
   }
 
-  void _showRestockSheet(BuildContext context, String itemId) {
-    context.push(Routes.pantrySuppliesDetail_(id: itemId));
+  Future<void> _showRestockDialog(
+      BuildContext context, SupplyItemOut item) async {
+    final qty = await SupplyRestockDialog.show(context, itemName: item.name);
+    if (qty == null || !context.mounted) return;
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    final ctrl = ref.read(suppliesControllerProvider.notifier);
+    final ok = await ctrl.restockItem(item.id, qty);
+    if (!context.mounted) return;
+    messenger
+      ..clearSnackBars()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            ok
+                ? l10n.pantrySuppliesRestockSuccess
+                : l10n.pantrySuppliesRestockError,
+          ),
+        ),
+      );
+    if (ok) ctrl.clearCreateFeedback();
+  }
+
+  void _openEditScreen(BuildContext context, SupplyItemOut item) {
+    // Reuses the create form in edit mode. Bypasses router to carry the
+    // SupplyItemOut initial state without adding a manifest route.
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => SupplyItemCreateScreen(initial: item),
+      ),
+    );
+  }
+
+  Future<void> _confirmDelete(
+      BuildContext context, SupplyItemOut item) async {
+    final l10n = AppLocalizations.of(context)!;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.pantrySuppliesDeleteItemTitle),
+        content: Text(l10n.pantrySuppliesDeleteItemDescription),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: Text(l10n.commonCancel),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor:
+                  Theme.of(ctx).extension<HoomiColors>()!.danger,
+            ),
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text(l10n.pantrySuppliesDeleteItemMenu),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    final ctrl = ref.read(suppliesControllerProvider.notifier);
+    final ok = await ctrl.deleteItem(item.id);
+    if (!context.mounted) return;
+    messenger
+      ..clearSnackBars()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            ok
+                ? l10n.pantrySuppliesDeleteSuccess
+                : l10n.pantrySuppliesCreateError,
+          ),
+        ),
+      );
+    if (ok) ctrl.clearCreateFeedback();
   }
 }

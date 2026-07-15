@@ -47,8 +47,6 @@ class _StubSuppliesRepository extends SuppliesRepository {
     return SupplyItemPaginatedResult(
       items: items,
       total: items.length,
-      page: 1,
-      pageSize: items.length,
     );
   }
 }
