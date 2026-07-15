@@ -86,45 +86,58 @@ class ItemsSearchField extends ConsumerWidget {
             ),
           ),
         ),
-        if (!isExpanded) ...[
-          const SizedBox(width: HoomiSpacing.sm),
-          Tooltip(
-            message: filterTooltip,
-            child: IconButton(
-              onPressed: onFilterTap,
-              icon: const Icon(Icons.tune),
-            ),
-          ),
-          const SizedBox(width: HoomiSpacing.xs),
-          PopupMenuButton<ItemsSort>(
-            tooltip: sortTooltip,
-            initialValue: selectedSort,
-            icon: const Icon(Icons.sort),
-            onSelected: onSortSelected,
-            itemBuilder: (context) => [
-              PopupMenuItem(
-                value: ItemsSort.newest,
-                child: Text(l10n.itemsSortNewest),
-              ),
-              PopupMenuItem(
-                value: ItemsSort.updated,
-                child: Text(l10n.itemsSortUpdated),
-              ),
-              PopupMenuItem(
-                value: ItemsSort.name,
-                child: Text(l10n.itemsSortName),
-              ),
-              PopupMenuItem(
-                value: ItemsSort.valueHigh,
-                child: Text(l10n.itemsSortValueHigh),
-              ),
-              PopupMenuItem(
-                value: ItemsSort.valueLow,
-                child: Text(l10n.itemsSortValueLow),
-              ),
-            ],
-          ),
-        ],
+        AnimatedSize(
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeOutCubic,
+          child: isExpanded
+              ? const SizedBox(width: 0)
+              : SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  physics: const NeverScrollableScrollPhysics(),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const SizedBox(width: HoomiSpacing.sm),
+                      Tooltip(
+                        message: filterTooltip,
+                        child: IconButton(
+                          onPressed: onFilterTap,
+                          icon: const Icon(Icons.tune),
+                        ),
+                      ),
+                      const SizedBox(width: HoomiSpacing.xs),
+                      PopupMenuButton<ItemsSort>(
+                        tooltip: sortTooltip,
+                        initialValue: selectedSort,
+                        icon: const Icon(Icons.sort),
+                        onSelected: onSortSelected,
+                        itemBuilder: (context) => [
+                          PopupMenuItem(
+                            value: ItemsSort.newest,
+                            child: Text(l10n.itemsSortNewest),
+                          ),
+                          PopupMenuItem(
+                            value: ItemsSort.updated,
+                            child: Text(l10n.itemsSortUpdated),
+                          ),
+                          PopupMenuItem(
+                            value: ItemsSort.name,
+                            child: Text(l10n.itemsSortName),
+                          ),
+                          PopupMenuItem(
+                            value: ItemsSort.valueHigh,
+                            child: Text(l10n.itemsSortValueHigh),
+                          ),
+                          PopupMenuItem(
+                            value: ItemsSort.valueLow,
+                            child: Text(l10n.itemsSortValueLow),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+        ),
       ],
     );
   }

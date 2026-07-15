@@ -227,30 +227,60 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
                                         onSubmitted: _onSearchSubmitted,
                                       ),
                                     ),
-                                    if (!_searchFocusNode.hasFocus) ...[
-                                      const SizedBox(width: HoomiSpacing.xs),
-                                      PopupMenuButton<_AppBarAction>(
-                                        icon: const Icon(Icons.more_vert),
-                                        onSelected: (action) {
-                                          switch (action) {
-                                            case _AppBarAction.importCsv:
-                                              _onImportCsv(context);
-                                            case _AppBarAction.exportCsv:
-                                              _onExportCsv(context);
-                                          }
-                                        },
-                                        itemBuilder: (_) => [
-                                          PopupMenuItem(
-                                            value: _AppBarAction.importCsv,
-                                            child: Text(l10n.itemsImportCsv),
-                                          ),
-                                          PopupMenuItem(
-                                            value: _AppBarAction.exportCsv,
-                                            child: Text(l10n.itemsExportCsv),
-                                          ),
-                                        ],
+                                    AnimatedSize(
+                                      duration: const Duration(
+                                        milliseconds: 300,
                                       ),
-                                    ],
+                                      curve: Curves.easeOutCubic,
+                                      child: _searchFocusNode.hasFocus
+                                          ? const SizedBox(width: 0)
+                                          : SingleChildScrollView(
+                                              scrollDirection: Axis.horizontal,
+                                              physics:
+                                                  const NeverScrollableScrollPhysics(),
+                                              child: Row(
+                                                mainAxisSize: MainAxisSize.min,
+                                                children: [
+                                                  const SizedBox(
+                                                    width: HoomiSpacing.xs,
+                                                  ),
+                                                  PopupMenuButton<
+                                                    _AppBarAction
+                                                  >(
+                                                    icon: const Icon(
+                                                      Icons.more_vert,
+                                                    ),
+                                                    onSelected: (action) {
+                                                      switch (action) {
+                                                        case _AppBarAction
+                                                            .importCsv:
+                                                          _onImportCsv(context);
+                                                        case _AppBarAction
+                                                            .exportCsv:
+                                                          _onExportCsv(context);
+                                                      }
+                                                    },
+                                                    itemBuilder: (_) => [
+                                                      PopupMenuItem(
+                                                        value: _AppBarAction
+                                                            .importCsv,
+                                                        child: Text(
+                                                          l10n.itemsImportCsv,
+                                                        ),
+                                                      ),
+                                                      PopupMenuItem(
+                                                        value: _AppBarAction
+                                                            .exportCsv,
+                                                        child: Text(
+                                                          l10n.itemsExportCsv,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                    ),
                                   ],
                                 ),
                                 const SizedBox(height: HoomiSpacing.md),
