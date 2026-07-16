@@ -66,3 +66,15 @@
   - Deleted 3 orphan widgets (shopping_spending_chart / shopping_frequency_table / shopping_seasonal_grid).
   - 2 widget tests: full data render + loading-on-fetch.
   - analyzer: 399 issues (baseline 414-418, no deltas from this slice).
+
+- [x] Slice 6 complete (tag slice-6-analytics-aligned, 55/55 tests)
+
+- [x] Slice 7 complete (tag slice-7-integrations-aligned, 89/89 tests across recipes+shopping+dashboard+search)
+  - Note: orphan shopping widgets had to be stubbed because slice 1 removed fields they referenced. Future slice should restore or remove them.
+
+- [x] Slice 8 complete (tag slice-8-sse-quality, 94/94 tests across shopping+recipes+search; 7 pre-existing dashboard failures carry)
+  - 5 commits: 8.1 SSE fields + state + UI, 8.2 decoder test, 8.4 l10n + replace hardcoded, 8.5 integration skeletons, 8.6 analyzer fixup (`l10n` scope + `colors.accent`).
+  - 8.3 notFound widget was already wired in 1.8/1.11 — no-op.
+  - `ShoppingSSEEvent` gains `userId` + `count`; `ShoppingDetailState.connectedUsers` updated by `connectionCount` events; detail screen renders `{n} online` badge when `connectedUsers > 1`.
+  - 9 new arb keys for SSE + detail screen copy; `flutter gen-l10n` regenerated.
+  - analyzer: 348 (0 errors / 69 warnings / 279 info); 1 info note in slice-8-touched files (pre-existing lint).
