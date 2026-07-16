@@ -15,7 +15,6 @@ import '../data/shopping_lists_controller.dart';
 import 'widgets/shopping_create_list_sheet.dart';
 import 'widgets/shopping_list_card.dart';
 import 'widgets/shopping_sse_indicator.dart';
-import 'widgets/shopping_template_card.dart';
 
 class ShoppingListsScreen extends ConsumerStatefulWidget {
   const ShoppingListsScreen({super.key, this.showCreateSheet = false});
@@ -212,9 +211,9 @@ class _ActiveTab extends ConsumerWidget {
                 delegate: SliverChildBuilderDelegate(
                   (context, i) => Padding(
                     padding: EdgeInsets.only(bottom: density.gap),
-                    child: ShoppingTemplateCard(
-                      template: templates[i],
-                      onUse: () => ref
+                    child: ShoppingListCard(
+                      list: templates[i],
+                      onTap: () => ref
                           .read(shoppingListsControllerProvider.notifier)
                           .createFromTemplate(templates[i].id),
                     ),

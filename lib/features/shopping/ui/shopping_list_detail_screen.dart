@@ -16,7 +16,6 @@ import 'widgets/shopping_add_item_sheet.dart';
 import 'widgets/shopping_budget_bar.dart';
 import 'widgets/shopping_completion_summary.dart';
 import 'widgets/shopping_item_photo_sheet.dart';
-import 'widgets/shopping_item_row.dart';
 import 'widgets/shopping_move_item_sheet.dart';
 import 'widgets/shopping_new_items_sheet.dart';
 import 'widgets/shopping_sse_indicator.dart';
