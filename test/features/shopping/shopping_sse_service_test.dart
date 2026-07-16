@@ -3,7 +3,9 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/pantry/pantry_enums.dart';
 import 'package:hoomi_app/features/shopping/data/shopping_sse_service.dart';
+import 'package:hoomi_app/features/shopping/models/shopping_models.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockDio extends Mock implements Dio {}
@@ -204,5 +206,34 @@ void main() {
         tearDownHelper(service);
       },
     );
+  });
+
+  group('ShoppingSSEEvent JSON decoder', () {
+    test('connection_count event exposes user count', () {
+      final event = ShoppingSSEEvent.fromJson({
+        'type': 'connection_count',
+        'count': 3,
+      });
+      expect(event.type, ShoppingSSEEventType.connectionCount);
+      expect(event.count, 3);
+    });
+
+    test('item_added event exposes userId and item', () {
+      final event = ShoppingSSEEvent.fromJson({
+        'type': 'item_added',
+        'userId': 'user-abc',
+        'item': {
+          'id': 'item-1',
+          'name': 'Milk',
+          'quantity': 1,
+          'unit': 'liter',
+          'checked': false,
+        },
+      });
+      expect(event.type, ShoppingSSEEventType.itemAdded);
+      expect(event.userId, 'user-abc');
+      expect(event.item, isNotNull);
+      expect(event.item!.name, 'Milk');
+    });
   });
 }
