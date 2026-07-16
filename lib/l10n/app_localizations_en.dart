@@ -4605,6 +4605,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Quantity must be greater than zero';
 
   @override
+  String get pantryBatchPriceInvalid => 'Enter a valid price';
+
+  @override
   String get pantryBatchUpdated => 'Batch updated';
 
   @override
@@ -4912,6 +4915,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get foodUnitLabel => 'Unit';
 
   @override
+  String foodUnitName(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'piece': 'pc',
+      'gram': 'g',
+      'kilogram': 'kg',
+      'milligram': 'mg',
+      'ounce': 'oz',
+      'pound': 'lb',
+      'liter': 'L',
+      'milliliter': 'ml',
+      'cup': 'cup',
+      'tablespoon': 'tbsp',
+      'teaspoon': 'tsp',
+      'fluidOunce': 'fl oz',
+      'can': 'can',
+      'package': 'pkg',
+      'bunch': 'bunch',
+      'pinch': 'pinch',
+      'dash': 'dash',
+      'slice': 'slice',
+      'clove': 'clove',
+      'stick': 'stick',
+      'handful': 'handful',
+      'other': '$unit',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get foodLowStockThresholdLabel => 'Low stock threshold';
 
   @override
@@ -4987,6 +5019,126 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get foodDetailRefreshError =>
       'Could not refresh item. Pull to try again.';
+
+  @override
+  String get foodDetailViewHistory => 'View history';
+
+  @override
+  String get foodDetailEditItem => 'Edit item';
+
+  @override
+  String get foodDetailDeleteItem => 'Delete item';
+
+  @override
+  String get foodDetailTotalStock => 'Total stock';
+
+  @override
+  String get foodDetailLowStock => 'Low stock';
+
+  @override
+  String foodDetailStockThreshold(int threshold, String unit) {
+    return 'Alert below $threshold $unit';
+  }
+
+  @override
+  String get foodDetailStockActionsSection => 'Stock actions';
+
+  @override
+  String get foodDetailAddStock => 'Add stock';
+
+  @override
+  String get foodDetailConsumeStock => 'Consume';
+
+  @override
+  String get foodDetailQuantityLabel => 'Quantity';
+
+  @override
+  String get foodDetailAddQuantityLabel => 'Batch quantity';
+
+  @override
+  String get foodDetailConsumeQuantityLabel => 'Quantity to consume';
+
+  @override
+  String get foodDetailQuantityRequired => 'Enter a valid quantity';
+
+  @override
+  String get foodDetailQuantityTooLarge => 'Quantity exceeds available stock';
+
+  @override
+  String get foodDetailNoStockToConsume =>
+      'Add a batch before consuming stock.';
+
+  @override
+  String foodDetailTotalBatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count batches',
+      one: '1 batch',
+      zero: 'No batches',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foodDetailNoLocation => 'No location';
+
+  @override
+  String get foodDetailAddBatchSuccess => 'Batch added';
+
+  @override
+  String get foodDetailUpdateBatchSuccess => 'Batch updated';
+
+  @override
+  String get foodDetailDeleteBatchSuccess => 'Batch deleted';
+
+  @override
+  String get foodDetailBatchSaveError => 'Could not save batch. Try again.';
+
+  @override
+  String get foodDetailBatchDeleteError => 'Could not delete batch. Try again.';
+
+  @override
+  String get foodDetailDeleteError => 'Could not delete item. Try again.';
+
+  @override
+  String get foodBatchFormAddTitle => 'Add food batch';
+
+  @override
+  String get foodBatchFormEditTitle => 'Edit food batch';
+
+  @override
+  String get foodBatchUnnamed => 'Unnamed batch';
+
+  @override
+  String get foodBatchConsumed => 'Consumed';
+
+  @override
+  String get foodBatchExpired => 'Expired';
+
+  @override
+  String get foodBatchExpiresToday => 'Expires today';
+
+  @override
+  String get foodBatchExpiresTomorrow => 'Expires tomorrow';
+
+  @override
+  String foodBatchExpiresInDays(int count) {
+    return 'Expires in $count days';
+  }
+
+  @override
+  String foodBatchExpiresOn(String date) {
+    return 'Expires $date';
+  }
+
+  @override
+  String foodBatchPurchasedOn(String date) {
+    return 'Purchased $date';
+  }
+
+  @override
+  String get foodWarningRecheck => 'Re-check warnings';
 
   @override
   String get foodConsumeTitle => 'Consume Batch';

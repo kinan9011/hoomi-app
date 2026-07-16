@@ -4169,10 +4169,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get printQrTooltip => 'Print QR label';
 
   @override
-  String get decreaseQuantityTooltip => 'Decrease quantity';
+  String get decreaseQuantityTooltip => 'Menge verringern';
 
   @override
-  String get increaseQuantityTooltip => 'Increase quantity';
+  String get increaseQuantityTooltip => 'Menge erhöhen';
 
   @override
   String get copyItemLinkTooltip => 'Copy item link';
@@ -4566,45 +4566,47 @@ class AppLocalizationsDe extends AppLocalizations {
   String get pantrySuppliesFilterApply => 'Apply filters';
 
   @override
-  String get pantryBatchFormAddTitle => 'Add restock';
+  String get pantryBatchFormAddTitle => 'Bestand hinzufügen';
 
   @override
-  String get pantryBatchFormEditTitle => 'Edit stock batch';
+  String get pantryBatchFormEditTitle => 'Charge bearbeiten';
 
   @override
-  String get pantryBatchQtyLabel => 'Quantity';
+  String get pantryBatchQtyLabel => 'Menge';
 
   @override
-  String get pantryBatchNotesLabel => 'Notes';
+  String get pantryBatchNotesLabel => 'Notizen';
 
   @override
-  String get pantryBatchPurchaseDateLabel => 'Purchase date (optional)';
+  String get pantryBatchPurchaseDateLabel => 'Kaufdatum (optional)';
 
   @override
-  String get pantryBatchPurchaseDateNotSet => 'Not set';
+  String get pantryBatchPurchaseDateNotSet => 'Nicht gesetzt';
 
   @override
-  String get pantryBatchEditAction => 'Edit';
+  String get pantryBatchEditAction => 'Bearbeiten';
 
   @override
-  String get pantryBatchDeleteAction => 'Delete';
+  String get pantryBatchDeleteAction => 'Löschen';
 
   @override
-  String get pantryBatchDeleteTitle => 'Delete batch?';
+  String get pantryBatchDeleteTitle => 'Charge löschen?';
 
   @override
   String get pantryBatchDeleteDescription =>
-      'This stock batch will be removed permanently.';
+      'Diese Charge wird dauerhaft entfernt.';
 
   @override
-  String get pantryBatchDeleteSuccess => 'Batch deleted';
+  String get pantryBatchDeleteSuccess => 'Charge gelöscht';
 
   @override
-  String get pantryBatchQtyRequired => 'Quantity is required';
+  String get pantryBatchQtyRequired => 'Menge ist erforderlich';
 
   @override
-  String get pantryBatchQtyMustBePositive =>
-      'Quantity must be greater than zero';
+  String get pantryBatchQtyMustBePositive => 'Menge muss größer als null sein';
+
+  @override
+  String get pantryBatchPriceInvalid => 'Gültigen Preis eingeben';
 
   @override
   String get pantryBatchUpdated => 'Charge aktualisiert';
@@ -4915,6 +4917,35 @@ class AppLocalizationsDe extends AppLocalizations {
   String get foodUnitLabel => 'Unit';
 
   @override
+  String foodUnitName(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'piece': 'Stück',
+      'gram': 'g',
+      'kilogram': 'kg',
+      'milligram': 'mg',
+      'ounce': 'oz',
+      'pound': 'lb',
+      'liter': 'L',
+      'milliliter': 'ml',
+      'cup': 'Tasse',
+      'tablespoon': 'EL',
+      'teaspoon': 'TL',
+      'fluidOunce': 'fl oz',
+      'can': 'Dose',
+      'package': 'Packung',
+      'bunch': 'Bund',
+      'pinch': 'Prise',
+      'dash': 'Spritzer',
+      'slice': 'Scheibe',
+      'clove': 'Zehe',
+      'stick': 'Stück',
+      'handful': 'Handvoll',
+      'other': '$unit',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get foodLowStockThresholdLabel => 'Low stock threshold';
 
   @override
@@ -4945,51 +4976,175 @@ class AppLocalizationsDe extends AppLocalizations {
   String get foodBatchNotesLabel => 'Batch notes';
 
   @override
-  String get foodDetailLoading => 'Loading item...';
+  String get foodDetailLoading => 'Artikel wird geladen…';
 
   @override
-  String get foodDetailError => 'Could not load item.';
+  String get foodDetailError => 'Artikel konnte nicht geladen werden.';
 
   @override
-  String get foodDetailNotFound => 'Item not found';
+  String get foodDetailNotFound => 'Artikel nicht gefunden';
 
   @override
-  String get foodDetailNotFoundBody => 'This food item may have been deleted.';
+  String get foodDetailNotFoundBody =>
+      'Dieses Lebensmittel wurde möglicherweise gelöscht.';
 
   @override
-  String get foodDetailGoBack => 'Go back';
+  String get foodDetailGoBack => 'Zurück';
 
   @override
-  String get foodDetailBatchesSection => 'Batches';
+  String get foodDetailBatchesSection => 'Chargen';
 
   @override
-  String get foodDetailAddBatch => 'Add batch';
+  String get foodDetailAddBatch => 'Charge hinzufügen';
 
   @override
-  String get foodDetailNoBatches => 'No batches recorded yet.';
+  String get foodDetailNoBatches => 'Noch keine Chargen erfasst.';
 
   @override
-  String get foodDetailPriceHistory => 'Price History';
+  String get foodDetailPriceHistory => 'Preisentwicklung';
 
   @override
-  String get foodDetailNoPriceHistory => 'No price history yet.';
+  String get foodDetailNoPriceHistory => 'Noch keine Preisdaten.';
 
   @override
-  String get foodDeleteItemTitle => 'Delete food item';
+  String get foodDeleteItemTitle => 'Lebensmittel löschen';
 
   @override
   String get foodDeleteItemDescription =>
-      'Delete this food item and all its batches? This cannot be undone.';
+      'Dieses Lebensmittel und alle Chargen löschen? Dies kann nicht rückgängig gemacht werden.';
 
   @override
   String get foodDeleteItemMenu => 'Delete item';
 
   @override
-  String get foodDeleteSuccess => 'Food item deleted';
+  String get foodDeleteSuccess => 'Lebensmittel gelöscht';
 
   @override
   String get foodDetailRefreshError =>
-      'Could not refresh item. Pull to try again.';
+      'Artikel konnte nicht aktualisiert werden. Zum Wiederholen ziehen.';
+
+  @override
+  String get foodDetailViewHistory => 'Verlauf anzeigen';
+
+  @override
+  String get foodDetailEditItem => 'Artikel bearbeiten';
+
+  @override
+  String get foodDetailDeleteItem => 'Artikel löschen';
+
+  @override
+  String get foodDetailTotalStock => 'Gesamtbestand';
+
+  @override
+  String get foodDetailLowStock => 'Niedriger Bestand';
+
+  @override
+  String foodDetailStockThreshold(int threshold, String unit) {
+    return 'Warnung unter $threshold $unit';
+  }
+
+  @override
+  String get foodDetailStockActionsSection => 'Bestandsaktionen';
+
+  @override
+  String get foodDetailAddStock => 'Bestand hinzufügen';
+
+  @override
+  String get foodDetailConsumeStock => 'Verbrauchen';
+
+  @override
+  String get foodDetailQuantityLabel => 'Menge';
+
+  @override
+  String get foodDetailAddQuantityLabel => 'Chargenmenge';
+
+  @override
+  String get foodDetailConsumeQuantityLabel => 'Zu verbrauchende Menge';
+
+  @override
+  String get foodDetailQuantityRequired => 'Gültige Menge eingeben';
+
+  @override
+  String get foodDetailQuantityTooLarge =>
+      'Menge überschreitet den verfügbaren Bestand';
+
+  @override
+  String get foodDetailNoStockToConsume => 'Füge zuerst eine Charge hinzu.';
+
+  @override
+  String foodDetailTotalBatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Chargen',
+      one: '1 Charge',
+      zero: 'Keine Chargen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foodDetailNoLocation => 'Kein Standort';
+
+  @override
+  String get foodDetailAddBatchSuccess => 'Charge hinzugefügt';
+
+  @override
+  String get foodDetailUpdateBatchSuccess => 'Charge aktualisiert';
+
+  @override
+  String get foodDetailDeleteBatchSuccess => 'Charge gelöscht';
+
+  @override
+  String get foodDetailBatchSaveError =>
+      'Charge konnte nicht gespeichert werden. Versuche es erneut.';
+
+  @override
+  String get foodDetailBatchDeleteError =>
+      'Charge konnte nicht gelöscht werden. Versuche es erneut.';
+
+  @override
+  String get foodDetailDeleteError =>
+      'Artikel konnte nicht gelöscht werden. Versuche es erneut.';
+
+  @override
+  String get foodBatchFormAddTitle => 'Lebensmittelcharge hinzufügen';
+
+  @override
+  String get foodBatchFormEditTitle => 'Lebensmittelcharge bearbeiten';
+
+  @override
+  String get foodBatchUnnamed => 'Unbenannte Charge';
+
+  @override
+  String get foodBatchConsumed => 'Verbraucht';
+
+  @override
+  String get foodBatchExpired => 'Abgelaufen';
+
+  @override
+  String get foodBatchExpiresToday => 'Läuft heute ab';
+
+  @override
+  String get foodBatchExpiresTomorrow => 'Läuft morgen ab';
+
+  @override
+  String foodBatchExpiresInDays(int count) {
+    return 'Läuft in $count Tagen ab';
+  }
+
+  @override
+  String foodBatchExpiresOn(String date) {
+    return 'Läuft am $date ab';
+  }
+
+  @override
+  String foodBatchPurchasedOn(String date) {
+    return 'Gekauft am $date';
+  }
+
+  @override
+  String get foodWarningRecheck => 'Warnungen erneut prüfen';
 
   @override
   String get foodConsumeTitle => 'Consume Batch';
@@ -5004,10 +5159,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get foodConsumeCta => 'Confirm Consumption';
 
   @override
-  String get foodConsumeSuccess => 'Batch consumed';
+  String get foodConsumeSuccess => 'Bestand verbraucht';
 
   @override
-  String get foodConsumeError => 'Could not record consumption. Try again.';
+  String get foodConsumeError =>
+      'Verbrauch konnte nicht gespeichert werden. Versuche es erneut.';
 
   @override
   String foodConsumeValidationError(num available) {
@@ -5104,7 +5260,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get foodStatsHealthScore => 'Health Score';
 
   @override
-  String get foodWarningSafetyTitle => 'Safety Warning';
+  String get foodWarningSafetyTitle => 'Sicherheitswarnung';
 
   @override
   String foodWarningViewAll(int count) {
@@ -7053,10 +7209,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'This will replace all categories with the default set. Continue?';
 
   @override
-  String get commonCancel => 'Cancel';
+  String get commonCancel => 'Abbrechen';
 
   @override
-  String get commonSave => 'Save';
+  String get commonSave => 'Speichern';
 
   @override
   String get commonMore => 'More';
@@ -9006,22 +9162,22 @@ class AppLocalizationsDe extends AppLocalizations {
   String get pantryBatchesEmptyCta => 'Add first batch';
 
   @override
-  String get pantryBatchLotLabel => 'Lot';
+  String get pantryBatchLotLabel => 'Los';
 
   @override
-  String get pantryBatchManufacturerLabel => 'Manufacturer';
+  String get pantryBatchManufacturerLabel => 'Hersteller';
 
   @override
-  String get pantryBatchPriceLabel => 'Price';
+  String get pantryBatchPriceLabel => 'Preis';
 
   @override
-  String get pantryBatchNumberLabel => 'Batch number';
+  String get pantryBatchNumberLabel => 'Chargennummer';
 
   @override
-  String get pantryBatchExpiryDateLabel => 'Expiry date (optional)';
+  String get pantryBatchExpiryDateLabel => 'Ablaufdatum (optional)';
 
   @override
-  String get pantryBatchExpiryDateNotSet => 'Not set';
+  String get pantryBatchExpiryDateNotSet => 'Nicht gesetzt';
 
   @override
   String get mealPlanNotesLabel => 'Notizen (optional)';

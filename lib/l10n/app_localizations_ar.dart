@@ -4166,10 +4166,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printQrTooltip => 'Print QR label';
 
   @override
-  String get decreaseQuantityTooltip => 'Decrease quantity';
+  String get decreaseQuantityTooltip => 'تقليل الكمية';
 
   @override
-  String get increaseQuantityTooltip => 'Increase quantity';
+  String get increaseQuantityTooltip => 'زيادة الكمية';
 
   @override
   String get copyItemLinkTooltip => 'Copy item link';
@@ -4561,45 +4561,46 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pantrySuppliesFilterApply => 'Apply filters';
 
   @override
-  String get pantryBatchFormAddTitle => 'Add restock';
+  String get pantryBatchFormAddTitle => 'إضافة مخزون';
 
   @override
-  String get pantryBatchFormEditTitle => 'Edit stock batch';
+  String get pantryBatchFormEditTitle => 'تعديل الدفعة';
 
   @override
-  String get pantryBatchQtyLabel => 'Quantity';
+  String get pantryBatchQtyLabel => 'الكمية';
 
   @override
-  String get pantryBatchNotesLabel => 'Notes';
+  String get pantryBatchNotesLabel => 'ملاحظات';
 
   @override
-  String get pantryBatchPurchaseDateLabel => 'Purchase date (optional)';
+  String get pantryBatchPurchaseDateLabel => 'تاريخ الشراء (اختياري)';
 
   @override
-  String get pantryBatchPurchaseDateNotSet => 'Not set';
+  String get pantryBatchPurchaseDateNotSet => 'غير محدد';
 
   @override
-  String get pantryBatchEditAction => 'Edit';
+  String get pantryBatchEditAction => 'تعديل';
 
   @override
-  String get pantryBatchDeleteAction => 'Delete';
+  String get pantryBatchDeleteAction => 'حذف';
 
   @override
-  String get pantryBatchDeleteTitle => 'Delete batch?';
+  String get pantryBatchDeleteTitle => 'حذف الدفعة؟';
 
   @override
-  String get pantryBatchDeleteDescription =>
-      'This stock batch will be removed permanently.';
+  String get pantryBatchDeleteDescription => 'ستُحذف هذه الدفعة نهائيًا.';
 
   @override
-  String get pantryBatchDeleteSuccess => 'Batch deleted';
+  String get pantryBatchDeleteSuccess => 'تم حذف الدفعة';
 
   @override
-  String get pantryBatchQtyRequired => 'Quantity is required';
+  String get pantryBatchQtyRequired => 'الكمية مطلوبة';
 
   @override
-  String get pantryBatchQtyMustBePositive =>
-      'Quantity must be greater than zero';
+  String get pantryBatchQtyMustBePositive => 'يجب أن تكون الكمية أكبر من صفر';
+
+  @override
+  String get pantryBatchPriceInvalid => 'أدخل سعرًا صحيحًا';
 
   @override
   String get pantryBatchUpdated => 'تم تحديث الدفعة';
@@ -4909,6 +4910,35 @@ class AppLocalizationsAr extends AppLocalizations {
   String get foodUnitLabel => 'Unit';
 
   @override
+  String foodUnitName(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'piece': 'قطعة',
+      'gram': 'غ',
+      'kilogram': 'كغ',
+      'milligram': 'ملغ',
+      'ounce': 'أونصة',
+      'pound': 'رطل',
+      'liter': 'لتر',
+      'milliliter': 'مل',
+      'cup': 'كوب',
+      'tablespoon': 'ملعقة كبيرة',
+      'teaspoon': 'ملعقة صغيرة',
+      'fluidOunce': 'أونصة سائلة',
+      'can': 'علبة',
+      'package': 'عبوة',
+      'bunch': 'حزمة',
+      'pinch': 'رشة',
+      'dash': 'رشة',
+      'slice': 'شريحة',
+      'clove': 'فص',
+      'stick': 'قطعة',
+      'handful': 'حفنة',
+      'other': '$unit',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get foodLowStockThresholdLabel => 'Low stock threshold';
 
   @override
@@ -4939,51 +4969,171 @@ class AppLocalizationsAr extends AppLocalizations {
   String get foodBatchNotesLabel => 'Batch notes';
 
   @override
-  String get foodDetailLoading => 'Loading item...';
+  String get foodDetailLoading => 'جارٍ تحميل العنصر…';
 
   @override
-  String get foodDetailError => 'Could not load item.';
+  String get foodDetailError => 'تعذر تحميل العنصر.';
 
   @override
-  String get foodDetailNotFound => 'Item not found';
+  String get foodDetailNotFound => 'العنصر غير موجود';
 
   @override
-  String get foodDetailNotFoundBody => 'This food item may have been deleted.';
+  String get foodDetailNotFoundBody => 'ربما تم حذف هذا العنصر الغذائي.';
 
   @override
-  String get foodDetailGoBack => 'Go back';
+  String get foodDetailGoBack => 'رجوع';
 
   @override
-  String get foodDetailBatchesSection => 'Batches';
+  String get foodDetailBatchesSection => 'الدفعات';
 
   @override
-  String get foodDetailAddBatch => 'Add batch';
+  String get foodDetailAddBatch => 'إضافة دفعة';
 
   @override
-  String get foodDetailNoBatches => 'No batches recorded yet.';
+  String get foodDetailNoBatches => 'لم تُسجل دفعات بعد.';
 
   @override
-  String get foodDetailPriceHistory => 'Price History';
+  String get foodDetailPriceHistory => 'سجل الأسعار';
 
   @override
-  String get foodDetailNoPriceHistory => 'No price history yet.';
+  String get foodDetailNoPriceHistory => 'لا يوجد سجل أسعار بعد.';
 
   @override
-  String get foodDeleteItemTitle => 'Delete food item';
+  String get foodDeleteItemTitle => 'حذف العنصر الغذائي';
 
   @override
   String get foodDeleteItemDescription =>
-      'Delete this food item and all its batches? This cannot be undone.';
+      'هل تريد حذف هذا العنصر وكل دفعاته؟ لا يمكن التراجع عن ذلك.';
 
   @override
   String get foodDeleteItemMenu => 'Delete item';
 
   @override
-  String get foodDeleteSuccess => 'Food item deleted';
+  String get foodDeleteSuccess => 'تم حذف العنصر الغذائي';
 
   @override
   String get foodDetailRefreshError =>
-      'Could not refresh item. Pull to try again.';
+      'تعذر تحديث العنصر. اسحب لإعادة المحاولة.';
+
+  @override
+  String get foodDetailViewHistory => 'عرض السجل';
+
+  @override
+  String get foodDetailEditItem => 'تعديل العنصر';
+
+  @override
+  String get foodDetailDeleteItem => 'حذف العنصر';
+
+  @override
+  String get foodDetailTotalStock => 'إجمالي المخزون';
+
+  @override
+  String get foodDetailLowStock => 'المخزون منخفض';
+
+  @override
+  String foodDetailStockThreshold(int threshold, String unit) {
+    return 'تنبيه عند الانخفاض عن $threshold $unit';
+  }
+
+  @override
+  String get foodDetailStockActionsSection => 'إجراءات المخزون';
+
+  @override
+  String get foodDetailAddStock => 'إضافة مخزون';
+
+  @override
+  String get foodDetailConsumeStock => 'استهلاك';
+
+  @override
+  String get foodDetailQuantityLabel => 'الكمية';
+
+  @override
+  String get foodDetailAddQuantityLabel => 'كمية الدفعة';
+
+  @override
+  String get foodDetailConsumeQuantityLabel => 'الكمية المراد استهلاكها';
+
+  @override
+  String get foodDetailQuantityRequired => 'أدخل كمية صحيحة';
+
+  @override
+  String get foodDetailQuantityTooLarge => 'الكمية تتجاوز المخزون المتاح';
+
+  @override
+  String get foodDetailNoStockToConsume => 'أضف دفعة قبل استهلاك المخزون.';
+
+  @override
+  String foodDetailTotalBatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دفعات',
+      two: 'دفعتان',
+      one: 'دفعة واحدة',
+      zero: 'لا توجد دفعات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foodDetailNoLocation => 'بدون موقع';
+
+  @override
+  String get foodDetailAddBatchSuccess => 'تمت إضافة الدفعة';
+
+  @override
+  String get foodDetailUpdateBatchSuccess => 'تم تحديث الدفعة';
+
+  @override
+  String get foodDetailDeleteBatchSuccess => 'تم حذف الدفعة';
+
+  @override
+  String get foodDetailBatchSaveError => 'تعذر حفظ الدفعة. حاول مرة أخرى.';
+
+  @override
+  String get foodDetailBatchDeleteError => 'تعذر حذف الدفعة. حاول مرة أخرى.';
+
+  @override
+  String get foodDetailDeleteError => 'تعذر حذف العنصر. حاول مرة أخرى.';
+
+  @override
+  String get foodBatchFormAddTitle => 'إضافة دفعة غذائية';
+
+  @override
+  String get foodBatchFormEditTitle => 'تعديل دفعة غذائية';
+
+  @override
+  String get foodBatchUnnamed => 'دفعة بلا اسم';
+
+  @override
+  String get foodBatchConsumed => 'مستهلكة';
+
+  @override
+  String get foodBatchExpired => 'منتهية الصلاحية';
+
+  @override
+  String get foodBatchExpiresToday => 'تنتهي اليوم';
+
+  @override
+  String get foodBatchExpiresTomorrow => 'تنتهي غدًا';
+
+  @override
+  String foodBatchExpiresInDays(int count) {
+    return 'تنتهي خلال $count أيام';
+  }
+
+  @override
+  String foodBatchExpiresOn(String date) {
+    return 'تنتهي في $date';
+  }
+
+  @override
+  String foodBatchPurchasedOn(String date) {
+    return 'تم الشراء في $date';
+  }
+
+  @override
+  String get foodWarningRecheck => 'إعادة فحص التحذيرات';
 
   @override
   String get foodConsumeTitle => 'Consume Batch';
@@ -4998,10 +5148,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get foodConsumeCta => 'Confirm Consumption';
 
   @override
-  String get foodConsumeSuccess => 'Batch consumed';
+  String get foodConsumeSuccess => 'تم استهلاك المخزون';
 
   @override
-  String get foodConsumeError => 'Could not record consumption. Try again.';
+  String get foodConsumeError => 'تعذر تسجيل الاستهلاك. حاول مرة أخرى.';
 
   @override
   String foodConsumeValidationError(num available) {
@@ -5098,7 +5248,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get foodStatsHealthScore => 'Health Score';
 
   @override
-  String get foodWarningSafetyTitle => 'Safety Warning';
+  String get foodWarningSafetyTitle => 'تحذير سلامة';
 
   @override
   String foodWarningViewAll(int count) {
@@ -7031,7 +7181,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get commonCancel => 'إلغاء';
 
   @override
-  String get commonSave => 'Save';
+  String get commonSave => 'حفظ';
 
   @override
   String get commonMore => 'More';

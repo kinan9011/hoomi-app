@@ -1902,6 +1902,7 @@
   "pantryBatchDeleteSuccess": "Batch deleted",
   "pantryBatchQtyRequired": "Quantity is required",
   "pantryBatchQtyMustBePositive": "Quantity must be greater than zero",
+  "pantryBatchPriceInvalid": "Enter a valid price",
   "pantryBatchUpdated": "Batch updated",
   "pantryBatchPurchasedOn": "Purchased on {date}",
   "@pantryBatchPurchasedOn": {
@@ -2038,6 +2039,14 @@
   "foodNameLabel": "Name",
   "foodDescriptionLabel": "Description",
   "foodUnitLabel": "Unit",
+  "foodUnitName": "{unit, select, piece{pc} gram{g} kilogram{kg} milligram{mg} ounce{oz} pound{lb} liter{L} milliliter{ml} cup{cup} tablespoon{tbsp} teaspoon{tsp} fluidOunce{fl oz} can{can} package{pkg} bunch{bunch} pinch{pinch} dash{dash} slice{slice} clove{clove} stick{stick} handful{handful} other{{unit}}}",
+  "@foodUnitName": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "foodLowStockThresholdLabel": "Low stock threshold",
   "foodNotesLabel": "Notes",
   "foodBatchQuantityLabel": "Quantity",
@@ -2063,6 +2072,78 @@
   "foodDeleteItemMenu": "Delete item",
   "foodDeleteSuccess": "Food item deleted",
   "foodDetailRefreshError": "Could not refresh item. Pull to try again.",
+  "foodDetailViewHistory": "View history",
+  "foodDetailEditItem": "Edit item",
+  "foodDetailDeleteItem": "Delete item",
+  "foodDetailTotalStock": "Total stock",
+  "foodDetailLowStock": "Low stock",
+  "foodDetailStockThreshold": "Alert below {threshold} {unit}",
+  "@foodDetailStockThreshold": {
+    "placeholders": {
+      "threshold": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "foodDetailStockActionsSection": "Stock actions",
+  "foodDetailAddStock": "Add stock",
+  "foodDetailConsumeStock": "Consume",
+  "foodDetailQuantityLabel": "Quantity",
+  "foodDetailAddQuantityLabel": "Batch quantity",
+  "foodDetailConsumeQuantityLabel": "Quantity to consume",
+  "foodDetailQuantityRequired": "Enter a valid quantity",
+  "foodDetailQuantityTooLarge": "Quantity exceeds available stock",
+  "foodDetailNoStockToConsume": "Add a batch before consuming stock.",
+  "foodDetailTotalBatches": "{count, plural, =0{No batches} =1{1 batch} other{{count} batches}}",
+  "@foodDetailTotalBatches": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foodDetailNoLocation": "No location",
+  "foodDetailAddBatchSuccess": "Batch added",
+  "foodDetailUpdateBatchSuccess": "Batch updated",
+  "foodDetailDeleteBatchSuccess": "Batch deleted",
+  "foodDetailBatchSaveError": "Could not save batch. Try again.",
+  "foodDetailBatchDeleteError": "Could not delete batch. Try again.",
+  "foodDetailDeleteError": "Could not delete item. Try again.",
+  "foodBatchFormAddTitle": "Add food batch",
+  "foodBatchFormEditTitle": "Edit food batch",
+  "foodBatchUnnamed": "Unnamed batch",
+  "foodBatchConsumed": "Consumed",
+  "foodBatchExpired": "Expired",
+  "foodBatchExpiresToday": "Expires today",
+  "foodBatchExpiresTomorrow": "Expires tomorrow",
+  "foodBatchExpiresInDays": "Expires in {count} days",
+  "@foodBatchExpiresInDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foodBatchExpiresOn": "Expires {date}",
+  "@foodBatchExpiresOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "foodBatchPurchasedOn": "Purchased {date}",
+  "@foodBatchPurchasedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "foodWarningRecheck": "Re-check warnings",
   "foodConsumeTitle": "Consume Batch",
   "foodConsumeQuantityLabel": "Quantity to consume",
   "foodConsumeCancel": "Keep batch",

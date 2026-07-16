@@ -29,7 +29,6 @@ class FoodDetailState {
     this.consumeError,
   });
 
-
   const FoodDetailState.initial(this.itemId)
     : status = FoodDetailStatus.initial,
       detail = null,
@@ -84,26 +83,25 @@ class FoodDetailState {
       batchStatus: batchStatus ?? this.batchStatus,
       batchError: clearBatchError ? null : (batchError ?? this.batchError),
       consumeStatus: consumeStatus ?? this.consumeStatus,
-      consumeError:
-          clearConsumeError ? null : (consumeError ?? this.consumeError),
+      consumeError: clearConsumeError
+          ? null
+          : (consumeError ?? this.consumeError),
     );
   }
 }
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
-final foodDetailControllerProvider = StateNotifierProvider.autoDispose.family<
-    FoodDetailController,
-    FoodDetailState,
-    String>((ref, itemId) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return FoodDetailController(
-    itemId: itemId,
-    repository: ref.read(foodRepositoryProvider),
-    cancelToken: cancelToken,
-  )..load();
-});
+final foodDetailControllerProvider = StateNotifierProvider.autoDispose
+    .family<FoodDetailController, FoodDetailState, String>((ref, itemId) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return FoodDetailController(
+        itemId: itemId,
+        repository: ref.read(foodRepositoryProvider),
+        cancelToken: cancelToken,
+      )..load();
+    });
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 
@@ -123,8 +121,7 @@ class FoodDetailController extends StateNotifier<FoodDetailState> {
 
   Future<void> load() async {
     state = state.copyWith(
-      status:
-          state.detail == null ? FoodDetailStatus.loading : state.status,
+      status: state.detail == null ? FoodDetailStatus.loading : state.status,
       clearError: true,
     );
     await _loadDetail(refreshing: false);
@@ -182,26 +179,46 @@ class FoodDetailController extends StateNotifier<FoodDetailState> {
 
   // ─── Consume ─────────────────────────────────────────────────────────────────
 
-  Future<void> consumeItem(ConsumeRequest request) async {
+  Future<bool> consumeItem(ConsumeRequest request) async {
     state = state.copyWith(
       consumeStatus: FoodMutationStatus.submitting,
       clearConsumeError: true,
     );
 
     try {
-      await _repository.consumeFoodItem(state.itemId, request, cancelToken: _cancelToken);
-      await _loadDetail(refreshing: true);
-      if (!mounted) return;
-      if (state.status != FoodDetailStatus.failure) {
-        state = state.copyWith(consumeStatus: FoodMutationStatus.success);
+      await _repository.consumeFoodItem(
+        state.itemId,
+        request,
+        cancelToken: _cancelToken,
+      );
+      final refreshed = await _loadDetail(refreshing: true);
+      if (!mounted) return false;
+      if (!refreshed) {
+        state = state.copyWith(
+          consumeStatus: FoodMutationStatus.failure,
+          consumeError: state.error,
+        );
+        return false;
       }
-    } catch (error) {
-      if (!mounted) return;
+      state = state.copyWith(consumeStatus: FoodMutationStatus.success);
+      return true;
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) return false;
+      if (!mounted) return false;
       printError(error, null, '[FoodDetailController] consumeItem failed');
       state = state.copyWith(
         consumeStatus: FoodMutationStatus.failure,
         consumeError: error,
       );
+      return false;
+    } catch (error) {
+      if (!mounted) return false;
+      printError(error, null, '[FoodDetailController] consumeItem failed');
+      state = state.copyWith(
+        consumeStatus: FoodMutationStatus.failure,
+        consumeError: error,
+      );
+      return false;
     }
   }
 
@@ -214,18 +231,31 @@ class FoodDetailController extends StateNotifier<FoodDetailState> {
 
   // ─── Batch CRUD ───────────────────────────────────────────────────────────────
 
-  Future<void> addBatch(FoodItemBatchCreate request) =>
-      _runBatchMutation(() => _repository.createBatch(state.itemId, request, cancelToken: _cancelToken));
+  Future<void> addBatch(FoodItemBatchCreate request) => _runBatchMutation(
+    () => _repository.createBatch(
+      state.itemId,
+      request,
+      cancelToken: _cancelToken,
+    ),
+  );
 
   Future<void> updateBatch(String batchId, FoodItemBatchUpdate request) =>
       _runBatchMutation(
-        () => _repository.updateBatch(state.itemId, batchId, request, cancelToken: _cancelToken),
+        () => _repository.updateBatch(
+          state.itemId,
+          batchId,
+          request,
+          cancelToken: _cancelToken,
+        ),
       );
 
-  Future<void> deleteBatch(String batchId) =>
-      _runBatchMutation(
-        () => _repository.deleteBatch(state.itemId, batchId, cancelToken: _cancelToken),
-      );
+  Future<void> deleteBatch(String batchId) => _runBatchMutation(
+    () => _repository.deleteBatch(
+      state.itemId,
+      batchId,
+      cancelToken: _cancelToken,
+    ),
+  );
 
   void clearBatchFeedback() {
     state = state.copyWith(
@@ -236,19 +266,23 @@ class FoodDetailController extends StateNotifier<FoodDetailState> {
 
   // ─── Private helpers ─────────────────────────────────────────────────────────
 
-  Future<void> _loadDetail({required bool refreshing}) async {
+  Future<bool> _loadDetail({required bool refreshing}) async {
     try {
-      final detail = await _repository.fetchFoodItem(state.itemId, cancelToken: _cancelToken);
-      if (!mounted) return;
+      final detail = await _repository.fetchFoodItem(
+        state.itemId,
+        cancelToken: _cancelToken,
+      );
+      if (!mounted) return false;
       state = state.copyWith(
         status: FoodDetailStatus.loaded,
         detail: detail,
         isRefreshing: false,
         clearError: true,
       );
+      return true;
     } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return;
-      if (!mounted) return;
+      if (e.type == DioExceptionType.cancel) return false;
+      if (!mounted) return false;
       printError(e, null, '[FoodDetailController] _loadDetail failed');
       if (e is NotFoundException) {
         state = state.copyWith(
@@ -256,15 +290,16 @@ class FoodDetailController extends StateNotifier<FoodDetailState> {
           isRefreshing: false,
           error: e,
         );
-        return;
+        return false;
       }
       state = state.copyWith(
         status: state.detail == null ? FoodDetailStatus.failure : state.status,
         error: e,
         isRefreshing: false,
       );
+      return false;
     } catch (error) {
-      if (!mounted) return;
+      if (!mounted) return false;
       printError(error, null, '[FoodDetailController] _loadDetail failed');
       if (error is NotFoundException) {
         state = state.copyWith(
@@ -272,14 +307,14 @@ class FoodDetailController extends StateNotifier<FoodDetailState> {
           isRefreshing: false,
           error: error,
         );
-        return;
+        return false;
       }
       state = state.copyWith(
-        status:
-            state.detail == null ? FoodDetailStatus.failure : state.status,
+        status: state.detail == null ? FoodDetailStatus.failure : state.status,
         error: error,
         isRefreshing: false,
       );
+      return false;
     }
   }
 
@@ -291,14 +326,22 @@ class FoodDetailController extends StateNotifier<FoodDetailState> {
 
     try {
       await action();
-      await _loadDetail(refreshing: true);
+      final refreshed = await _loadDetail(refreshing: true);
       if (!mounted) return;
-      if (state.status != FoodDetailStatus.failure) {
-        state = state.copyWith(batchStatus: FoodMutationStatus.success);
-      }
+      state = state.copyWith(
+        batchStatus: refreshed
+            ? FoodMutationStatus.success
+            : FoodMutationStatus.failure,
+        batchError: refreshed ? null : state.error,
+        clearBatchError: refreshed,
+      );
     } catch (error) {
       if (!mounted) return;
-      printError(error, null, '[FoodDetailController] _runBatchMutation failed');
+      printError(
+        error,
+        null,
+        '[FoodDetailController] _runBatchMutation failed',
+      );
       state = state.copyWith(
         batchStatus: FoodMutationStatus.failure,
         batchError: error,

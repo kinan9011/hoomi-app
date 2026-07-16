@@ -1,18 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-import '../../../../l10n/app_localizations.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_card.dart';
 import '../../../../core/widgets/section_header.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../models/food_models.dart';
 
 class FoodPriceHistorySection extends StatelessWidget {
-  const FoodPriceHistorySection({
-    super.key,
-    required this.batches,
-  });
+  const FoodPriceHistorySection({super.key, required this.batches});
 
   final List<FoodItemBatchOut> batches;
 
@@ -21,11 +18,21 @@ class FoodPriceHistorySection extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
-
-    final pricedBatches = batches
-        .where((b) => b.price != null)
-        .take(5)
-        .toList();
+    final locale = Localizations.localeOf(context).toString();
+    final pricedBatches =
+        batches
+            .where(
+              (batch) =>
+                  batch.price != null &&
+                  (batch.purchaseDate != null || batch.createdAt != null),
+            )
+            .toList()
+          ..sort(
+            (a, b) => (b.purchaseDate ?? b.createdAt!).compareTo(
+              a.purchaseDate ?? a.createdAt!,
+            ),
+          );
+    final visibleBatches = pricedBatches.take(5).toList(growable: false);
 
     return HoomiCard(
       child: Column(
@@ -33,49 +40,50 @@ class FoodPriceHistorySection extends StatelessWidget {
         children: [
           SectionHeader(label: l10n.foodDetailPriceHistory),
           const SizedBox(height: HoomiSpacing.sm),
-          if (pricedBatches.isEmpty)
+          if (visibleBatches.isEmpty)
             Text(
               l10n.foodDetailNoPriceHistory,
-              style: textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+              style: textTheme.bodySmall?.copyWith(color: colors.inkSoft),
             )
           else
-            Column(
-              children: [
-                for (var i = 0; i < pricedBatches.length; i++) ...[
-                  if (i > 0)
-                    Divider(
-                      height: 1,
-                      color: colors.hairlineSoft,
-                    ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: HoomiSpacing.xs,
-                    ),
-                    child: Row(
-                      children: [
-                        Text(
-                          DateFormat('MMM d, y').format(
-                            pricedBatches[i].createdAt ?? DateTime.now(),
-                          ),
-                          style: textTheme.bodySmall
-                              ?.copyWith(color: colors.inkSoft),
+            for (var index = 0; index < visibleBatches.length; index++) ...[
+              if (index > 0) Divider(height: 1, color: colors.hairlineSoft),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        DateFormat.yMMMd(locale).format(
+                          visibleBatches[index].purchaseDate ??
+                              visibleBatches[index].createdAt!,
                         ),
-                        const Spacer(),
-                        Text(
-                          NumberFormat.simpleCurrency()
-                              .format(pricedBatches[i].price),
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                            color: colors.ink,
-                          ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: textTheme.bodySmall?.copyWith(
+                          color: colors.inkSoft,
                         ),
-                      ],
+                      ),
                     ),
-                  ),
-                ],
-              ],
-            ),
+                    const SizedBox(width: HoomiSpacing.md),
+                    Flexible(
+                      child: Text(
+                        NumberFormat.simpleCurrency(
+                          locale: locale,
+                        ).format(visibleBatches[index].price),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.end,
+                        style: textTheme.labelMedium?.copyWith(
+                          color: colors.ink,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
         ],
       ),
     );
