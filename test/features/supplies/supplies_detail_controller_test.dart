@@ -62,6 +62,30 @@ void main() {
       expect(controller.state.detail?.quantity, 7);
     });
 
+    test('returns false when detail reload fails after consume', () async {
+      var fetchCount = 0;
+      when(() => repository.consumeSupplyItem(
+            itemId,
+            any(),
+            cancelToken: any(named: 'cancelToken'),
+          )).thenAnswer((_) async => _stubItem(quantity: 9));
+      when(() => repository.fetchSupplyItem(itemId,
+              cancelToken: any(named: 'cancelToken')))
+          .thenAnswer((_) async {
+        fetchCount++;
+        if (fetchCount == 1) return _stubItem();
+        throw Exception('reload failed');
+      });
+      await controller.load();
+
+      await expectLater(
+        controller.consumeItem(SupplyConsumeRequest(quantity: 1)),
+        completion(isFalse),
+      );
+
+      expect(controller.state.consumeStatus, SuppliesMutationStatus.failure);
+    });
+
     test('failed consume sets failure without crashing', () async {
       when(() => repository.consumeSupplyItem(
             itemId,

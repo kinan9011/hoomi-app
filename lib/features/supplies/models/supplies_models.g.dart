@@ -326,7 +326,7 @@ Map<String, dynamic> _$$SupplyConsumeRequestImplToJson(
   _$SupplyConsumeRequestImpl instance,
 ) => <String, dynamic>{
   'quantity': _numToJson(instance.quantity),
-  'notes': instance.notes,
+  if (instance.notes case final value?) 'notes': value,
 };
 
 _$SupplyStatsImpl _$$SupplyStatsImplFromJson(Map<String, dynamic> json) =>

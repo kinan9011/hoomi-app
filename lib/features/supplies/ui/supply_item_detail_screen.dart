@@ -52,7 +52,6 @@ class SupplyItemDetailScreen extends ConsumerWidget {
       suppliesDetailControllerProvider(itemId).select((s) => s.consumeStatus),
       (prev, next) {
         if (next == SuppliesMutationStatus.success) {
-          controller.clearConsumeFeedback();
           if (context.mounted) {
             ScaffoldMessenger.of(context)
               ..clearSnackBars()
@@ -171,14 +170,11 @@ class SupplyItemDetailScreen extends ConsumerWidget {
                         l10n,
                         state,
                         (qty) async {
-                          await ref
-                              .read(suppliesDetailControllerProvider(itemId)
-                                  .notifier)
-                              .consumeItem(SupplyConsumeRequest(quantity: qty));
-                          return ref
-                              .read(suppliesDetailControllerProvider(itemId))
-                              .consumeStatus ==
-                              SuppliesMutationStatus.success;
+                          final consumeController = controller;
+                          final ok = await consumeController.consumeItem(
+                            SupplyConsumeRequest(quantity: qty),
+                          );
+                          return ok;
                         },
                       ),
                       const SizedBox(height: HoomiSpacing.md),
@@ -312,13 +308,6 @@ class SupplyItemDetailScreen extends ConsumerWidget {
               const SizedBox(height: HoomiSpacing.sm),
               _lowStockChip(context, colors, l10n),
             ],
-            if (item.description.isNotEmpty) ...[
-              const SizedBox(height: HoomiSpacing.md),
-              Text(
-                item.description,
-                style: textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
-              ),
-            ],
             if (item.quantity > 0) ...[
               const SizedBox(height: HoomiSpacing.md),
               _ConsumeStepper(
@@ -326,6 +315,13 @@ class SupplyItemDetailScreen extends ConsumerWidget {
                 isSubmitting: state.consumeStatus ==
                     SuppliesMutationStatus.submitting,
                 onSubmit: onConsume,
+              ),
+            ],
+            if (item.description.isNotEmpty) ...[
+              const SizedBox(height: HoomiSpacing.md),
+              Text(
+                item.description,
+                style: textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
               ),
             ],
           ],
@@ -632,7 +628,7 @@ class _ConsumeStepperState extends State<_ConsumeStepper> {
 
   num? _parseQty() {
     final n = num.tryParse(_qtyCtrl.text.trim());
-    if (n == null || n <= 0) return null;
+    if (n == null || n <= 0 || !n.isFinite) return null;
     return n;
   }
 
@@ -674,6 +670,7 @@ class _ConsumeStepperState extends State<_ConsumeStepper> {
     return Row(
       children: [
         IconButton(
+          tooltip: l10n.decreaseQuantityTooltip,
           icon: const Icon(Icons.remove_circle_outline),
           onPressed: (disabled || minBound) ? null : () => _bump(-1),
         ),
@@ -695,6 +692,7 @@ class _ConsumeStepperState extends State<_ConsumeStepper> {
           ),
         ),
         IconButton(
+          tooltip: l10n.increaseQuantityTooltip,
           icon: const Icon(Icons.add_circle_outline),
           onPressed: (disabled || maxBound) ? null : () => _bump(1),
         ),

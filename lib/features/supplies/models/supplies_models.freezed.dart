@@ -4044,6 +4044,7 @@ SupplyConsumeRequest _$SupplyConsumeRequestFromJson(Map<String, dynamic> json) {
 mixin _$SupplyConsumeRequest {
   @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
   num get quantity => throw _privateConstructorUsedError;
+  @JsonKey(includeIfNull: false)
   String? get notes => throw _privateConstructorUsedError;
 
   /// Serializes this SupplyConsumeRequest to a JSON map.
@@ -4065,7 +4066,7 @@ abstract class $SupplyConsumeRequestCopyWith<$Res> {
   @useResult
   $Res call({
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
-    String? notes,
+    @JsonKey(includeIfNull: false) String? notes,
   });
 }
 
@@ -4114,7 +4115,7 @@ abstract class _$$SupplyConsumeRequestImplCopyWith<$Res>
   @useResult
   $Res call({
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
-    String? notes,
+    @JsonKey(includeIfNull: false) String? notes,
   });
 }
 
@@ -4152,7 +4153,7 @@ class __$$SupplyConsumeRequestImplCopyWithImpl<$Res>
 class _$SupplyConsumeRequestImpl implements _SupplyConsumeRequest {
   const _$SupplyConsumeRequestImpl({
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required this.quantity,
-    this.notes,
+    @JsonKey(includeIfNull: false) this.notes,
   });
 
   factory _$SupplyConsumeRequestImpl.fromJson(Map<String, dynamic> json) =>
@@ -4162,6 +4163,7 @@ class _$SupplyConsumeRequestImpl implements _SupplyConsumeRequest {
   @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
   final num quantity;
   @override
+  @JsonKey(includeIfNull: false)
   final String? notes;
 
   @override
@@ -4205,7 +4207,7 @@ abstract class _SupplyConsumeRequest implements SupplyConsumeRequest {
   const factory _SupplyConsumeRequest({
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
     required final num quantity,
-    final String? notes,
+    @JsonKey(includeIfNull: false) final String? notes,
   }) = _$SupplyConsumeRequestImpl;
 
   factory _SupplyConsumeRequest.fromJson(Map<String, dynamic> json) =
@@ -4215,6 +4217,7 @@ abstract class _SupplyConsumeRequest implements SupplyConsumeRequest {
   @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
   num get quantity;
   @override
+  @JsonKey(includeIfNull: false)
   String? get notes;
 
   /// Create a copy of SupplyConsumeRequest

@@ -204,7 +204,9 @@ class SuppliesDetailController extends StateNotifier<SuppliesDetailState> {
       await _repository.restockSupplyItem(state.itemId, request, cancelToken: _cancelToken);
       await _loadDetail(refreshing: true);
       if (!mounted) return;
-      if (state.status != SuppliesDetailStatus.failure) {
+      if (state.status == SuppliesDetailStatus.failure) {
+        state = state.copyWith(restockStatus: SuppliesMutationStatus.failure);
+      } else {
         state = state.copyWith(restockStatus: SuppliesMutationStatus.success);
       }
     } on DioException catch (e) {
@@ -234,7 +236,7 @@ class SuppliesDetailController extends StateNotifier<SuppliesDetailState> {
 
   // ─── Consume ─────────────────────────────────────────────────────────────────
 
-  Future<void> consumeItem(SupplyConsumeRequest request) async {
+  Future<bool> consumeItem(SupplyConsumeRequest request) async {
     state = state.copyWith(
       consumeStatus: SuppliesMutationStatus.submitting,
       clearConsumeError: true,
@@ -247,25 +249,30 @@ class SuppliesDetailController extends StateNotifier<SuppliesDetailState> {
         cancelToken: _cancelToken,
       );
       await _loadDetail(refreshing: true);
-      if (!mounted) return;
-      if (state.status != SuppliesDetailStatus.failure) {
-        state = state.copyWith(consumeStatus: SuppliesMutationStatus.success);
+      if (!mounted) return false;
+      if (state.status == SuppliesDetailStatus.failure) {
+        state = state.copyWith(consumeStatus: SuppliesMutationStatus.failure);
+        return false;
       }
+      state = state.copyWith(consumeStatus: SuppliesMutationStatus.success);
+      return true;
     } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return;
-      if (!mounted) return;
+      if (e.type == DioExceptionType.cancel) return false;
+      if (!mounted) return false;
       printError(e, null, '[SuppliesDetailController] consumeItem failed');
       state = state.copyWith(
         consumeStatus: SuppliesMutationStatus.failure,
         consumeError: e,
       );
+      return false;
     } catch (error) {
-      if (!mounted) return;
+      if (!mounted) return false;
       printError(error, null, '[SuppliesDetailController] consumeItem failed');
       state = state.copyWith(
         consumeStatus: SuppliesMutationStatus.failure,
         consumeError: error,
       );
+      return false;
     }
   }
 
@@ -322,9 +329,7 @@ class SuppliesDetailController extends StateNotifier<SuppliesDetailState> {
       if (!mounted) return;
       printError(e, null, '[SuppliesDetailController] _loadDetail failed');
       state = state.copyWith(
-        status: state.detail == null
-            ? SuppliesDetailStatus.failure
-            : state.status,
+        status: SuppliesDetailStatus.failure,
         error: e,
         isRefreshing: false,
       );
@@ -340,9 +345,7 @@ class SuppliesDetailController extends StateNotifier<SuppliesDetailState> {
         return;
       }
       state = state.copyWith(
-        status: state.detail == null
-            ? SuppliesDetailStatus.failure
-            : state.status,
+        status: SuppliesDetailStatus.failure,
         error: error,
         isRefreshing: false,
       );
@@ -359,7 +362,9 @@ class SuppliesDetailController extends StateNotifier<SuppliesDetailState> {
       await action();
       await _loadDetail(refreshing: true);
       if (!mounted) return;
-      if (state.status != SuppliesDetailStatus.failure) {
+      if (state.status == SuppliesDetailStatus.failure) {
+        state = state.copyWith(batchStatus: SuppliesMutationStatus.failure);
+      } else {
         state = state.copyWith(batchStatus: SuppliesMutationStatus.success);
       }
     } on DioException catch (e) {

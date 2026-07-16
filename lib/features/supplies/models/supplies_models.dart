@@ -307,7 +307,7 @@ class SupplyRestockRequest with _$SupplyRestockRequest {
 class SupplyConsumeRequest with _$SupplyConsumeRequest {
   const factory SupplyConsumeRequest({
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required num quantity,
-    String? notes,
+    @JsonKey(includeIfNull: false) String? notes,
   }) = _SupplyConsumeRequest;
 
   factory SupplyConsumeRequest.fromJson(Map<String, dynamic> json) =>
