@@ -6477,9 +6477,8 @@ AddToListRequest _$AddToListRequestFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$AddToListRequest {
   String get shoppingListId => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
-  num get servings => throw _privateConstructorUsedError;
-  String? get mode => throw _privateConstructorUsedError;
+  int get servings => throw _privateConstructorUsedError;
+  String get mode => throw _privateConstructorUsedError;
   List<IngredientSelection> get ingredientSelections =>
       throw _privateConstructorUsedError;
 
@@ -6502,8 +6501,8 @@ abstract class $AddToListRequestCopyWith<$Res> {
   @useResult
   $Res call({
     String shoppingListId,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num servings,
-    String? mode,
+    int servings,
+    String mode,
     List<IngredientSelection> ingredientSelections,
   });
 }
@@ -6525,7 +6524,7 @@ class _$AddToListRequestCopyWithImpl<$Res, $Val extends AddToListRequest>
   $Res call({
     Object? shoppingListId = null,
     Object? servings = null,
-    Object? mode = freezed,
+    Object? mode = null,
     Object? ingredientSelections = null,
   }) {
     return _then(
@@ -6537,11 +6536,11 @@ class _$AddToListRequestCopyWithImpl<$Res, $Val extends AddToListRequest>
             servings: null == servings
                 ? _value.servings
                 : servings // ignore: cast_nullable_to_non_nullable
-                      as num,
-            mode: freezed == mode
+                      as int,
+            mode: null == mode
                 ? _value.mode
                 : mode // ignore: cast_nullable_to_non_nullable
-                      as String?,
+                      as String,
             ingredientSelections: null == ingredientSelections
                 ? _value.ingredientSelections
                 : ingredientSelections // ignore: cast_nullable_to_non_nullable
@@ -6563,8 +6562,8 @@ abstract class _$$AddToListRequestImplCopyWith<$Res>
   @useResult
   $Res call({
     String shoppingListId,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num servings,
-    String? mode,
+    int servings,
+    String mode,
     List<IngredientSelection> ingredientSelections,
   });
 }
@@ -6585,7 +6584,7 @@ class __$$AddToListRequestImplCopyWithImpl<$Res>
   $Res call({
     Object? shoppingListId = null,
     Object? servings = null,
-    Object? mode = freezed,
+    Object? mode = null,
     Object? ingredientSelections = null,
   }) {
     return _then(
@@ -6597,11 +6596,11 @@ class __$$AddToListRequestImplCopyWithImpl<$Res>
         servings: null == servings
             ? _value.servings
             : servings // ignore: cast_nullable_to_non_nullable
-                  as num,
-        mode: freezed == mode
+                  as int,
+        mode: null == mode
             ? _value.mode
             : mode // ignore: cast_nullable_to_non_nullable
-                  as String?,
+                  as String,
         ingredientSelections: null == ingredientSelections
             ? _value._ingredientSelections
             : ingredientSelections // ignore: cast_nullable_to_non_nullable
@@ -6617,8 +6616,8 @@ class __$$AddToListRequestImplCopyWithImpl<$Res>
 class _$AddToListRequestImpl implements _AddToListRequest {
   const _$AddToListRequestImpl({
     required this.shoppingListId,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required this.servings,
-    this.mode,
+    required this.servings,
+    required this.mode,
     required final List<IngredientSelection> ingredientSelections,
   }) : _ingredientSelections = ingredientSelections;
 
@@ -6628,10 +6627,9 @@ class _$AddToListRequestImpl implements _AddToListRequest {
   @override
   final String shoppingListId;
   @override
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
-  final num servings;
+  final int servings;
   @override
-  final String? mode;
+  final String mode;
   final List<IngredientSelection> _ingredientSelections;
   @override
   List<IngredientSelection> get ingredientSelections {
@@ -6692,9 +6690,8 @@ class _$AddToListRequestImpl implements _AddToListRequest {
 abstract class _AddToListRequest implements AddToListRequest {
   const factory _AddToListRequest({
     required final String shoppingListId,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
-    required final num servings,
-    final String? mode,
+    required final int servings,
+    required final String mode,
     required final List<IngredientSelection> ingredientSelections,
   }) = _$AddToListRequestImpl;
 
@@ -6704,10 +6701,9 @@ abstract class _AddToListRequest implements AddToListRequest {
   @override
   String get shoppingListId;
   @override
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
-  num get servings;
+  int get servings;
   @override
-  String? get mode;
+  String get mode;
   @override
   List<IngredientSelection> get ingredientSelections;
 
