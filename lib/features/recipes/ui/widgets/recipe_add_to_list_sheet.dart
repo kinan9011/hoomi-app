@@ -58,7 +58,11 @@ class _RecipeAddToListSheetState extends ConsumerState<RecipeAddToListSheet> {
     final selections = <IngredientSelection>[];
     for (final ing in ingredients) {
       final include = !_excluded.contains(ing.id);
-      final qty = num.tryParse(_qtyCtrls[ing.id]?.text ?? '') ?? ing.quantity;
+      // ponytail: backend rejects include=false with qty>0;
+      // excluded ingredients serialize quantity: 0.
+      final qty = include
+          ? num.tryParse(_qtyCtrls[ing.id]?.text ?? '') ?? ing.quantity
+          : num.parse('0');
       selections.add(
         IngredientSelection(
           ingredientId: ing.id,

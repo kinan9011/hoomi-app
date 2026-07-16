@@ -1,5 +1,7 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import 'recipes_repository.dart';
 import '../models/recipe_models.dart';
 
@@ -34,16 +36,29 @@ class RecipeAddToListState {
 final recipeAddToListControllerProvider =
     StateNotifierProvider.autoDispose
         .family<RecipeAddToListController, RecipeAddToListState, String>(
-  (ref, recipeId) =>
-      RecipeAddToListController(ref.read(recipesRepositoryProvider), recipeId),
+  (ref, recipeId) {
+    final cancelToken = CancelToken();
+    ref.onDispose(cancelToken.cancel);
+    return RecipeAddToListController(
+      ref.read(recipesRepositoryProvider),
+      recipeId,
+      cancelToken,
+    );
+  },
 );
 
 class RecipeAddToListController extends StateNotifier<RecipeAddToListState> {
-  RecipeAddToListController(this._repository, this._recipeId)
-      : super(const RecipeAddToListState());
+  RecipeAddToListController(
+    this._repository,
+    this._recipeId,
+    this._cancelToken,
+  ) : super(const RecipeAddToListState());
 
   final RecipesRepository _repository;
   final String _recipeId;
+  // ponytail: per-controller token; cancelled on dispose, defends against
+  // double-submit when sheet rebuilds quickly.
+  final CancelToken _cancelToken;
 
   Future<void> submit({
     required String shoppingListId,
@@ -51,7 +66,10 @@ class RecipeAddToListController extends StateNotifier<RecipeAddToListState> {
     required String mode,
     required List<IngredientSelection> selections,
   }) async {
-    state = const RecipeAddToListState(status: RecipeAddToListStatus.submitting);
+    if (state.status == RecipeAddToListStatus.submitting) return;
+    state = const RecipeAddToListState(
+      status: RecipeAddToListStatus.submitting,
+    );
     try {
       final response = await _repository.addToShoppingList(
         _recipeId,
@@ -61,12 +79,14 @@ class RecipeAddToListController extends StateNotifier<RecipeAddToListState> {
           mode: mode,
           ingredientSelections: selections,
         ),
+        cancelToken: _cancelToken,
       );
       state = RecipeAddToListState(
         status: RecipeAddToListStatus.success,
         response: response,
       );
     } catch (e) {
+      printError(e, null, '[RecipeAddToListController] submit failed');
       state = RecipeAddToListState(
         status: RecipeAddToListStatus.failure,
         error: e,
