@@ -47,6 +47,31 @@ class SupplyItemDetailScreen extends ConsumerWidget {
       },
     );
 
+    // ref.listen for consume feedback
+    ref.listen(
+      suppliesDetailControllerProvider(itemId).select((s) => s.consumeStatus),
+      (prev, next) {
+        if (next == SuppliesMutationStatus.success) {
+          controller.clearConsumeFeedback();
+          if (context.mounted) {
+            ScaffoldMessenger.of(context)
+              ..clearSnackBars()
+              ..showSnackBar(
+                SnackBar(content: Text(l10n.pantrySuppliesConsumeSuccess)),
+              );
+          }
+        } else if (next == SuppliesMutationStatus.failure) {
+          if (context.mounted) {
+            ScaffoldMessenger.of(context)
+              ..clearSnackBars()
+              ..showSnackBar(
+                SnackBar(content: Text(l10n.pantrySuppliesConsumeError)),
+              );
+          }
+        }
+      },
+    );
+
     // State guard cascade
     if (state.status == SuppliesDetailStatus.loading && state.detail == null) {
       return Scaffold(
@@ -139,7 +164,17 @@ class SupplyItemDetailScreen extends ConsumerWidget {
                   padding: const EdgeInsets.all(HoomiSpacing.md),
                   sliver: SliverList(
                     delegate: SliverChildListDelegate([
-                      _buildHeaderCard(context, item, colors, l10n),
+                      _buildHeaderCard(
+                        context,
+                        item,
+                        colors,
+                        l10n,
+                        state,
+                        (qty) => ref
+                            .read(suppliesDetailControllerProvider(itemId)
+                                .notifier)
+                            .consumeItem(SupplyConsumeRequest(quantity: qty)),
+                      ),
                       const SizedBox(height: HoomiSpacing.md),
                       SectionHeader(
                         label: l10n.pantrySuppliesDetailBatchesSection,
@@ -202,6 +237,8 @@ class SupplyItemDetailScreen extends ConsumerWidget {
     SupplyItemOut item,
     HoomiColors colors,
     AppLocalizations l10n,
+    SuppliesDetailState state,
+    Future<void> Function(num qty) onConsume,
   ) {
     final textTheme = Theme.of(context).textTheme;
     final isLowStock = item.quantity < item.lowStockThreshold;
@@ -272,8 +309,18 @@ class SupplyItemDetailScreen extends ConsumerWidget {
             if (item.description.isNotEmpty) ...[
               const SizedBox(height: HoomiSpacing.md),
               Text(
-                item.description, 
+                item.description,
                 style: textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
+              ),
+            ],
+            if (item.quantity > 0) ...[
+              const SizedBox(height: HoomiSpacing.md),
+              _ConsumeStepper(
+                available: item.quantity,
+                unitName: item.unit.name,
+                isSubmitting: state.consumeStatus ==
+                    SuppliesMutationStatus.submitting,
+                onSubmit: onConsume,
               ),
             ],
           ],
@@ -547,6 +594,123 @@ class _EditBatchSheetWrapper extends ConsumerWidget {
           ),
         );
       },
+    );
+  }
+}
+
+// ─── Consume Stepper ──────────────────────────────────────────────────────────
+
+class _ConsumeStepper extends StatefulWidget {
+  const _ConsumeStepper({
+    required this.available,
+    required this.unitName,
+    required this.isSubmitting,
+    required this.onSubmit,
+  });
+
+  final num available;
+  final String unitName;
+  final bool isSubmitting;
+  final Future<void> Function(num qty) onSubmit;
+
+  @override
+  State<_ConsumeStepper> createState() => _ConsumeStepperState();
+}
+
+class _ConsumeStepperState extends State<_ConsumeStepper> {
+  final _qtyCtrl = TextEditingController(text: '1');
+  String? _error;
+
+  @override
+  void dispose() {
+    _qtyCtrl.dispose();
+    super.dispose();
+  }
+
+  num? _parseQty() {
+    final n = num.tryParse(_qtyCtrl.text.trim());
+    if (n == null || n <= 0) return null;
+    return n;
+  }
+
+  void _bump(num delta) {
+    final cur = _parseQty() ?? 0;
+    final next = (cur + delta).clamp(1, widget.available);
+    _qtyCtrl.text = next.toString();
+    _qtyCtrl.selection = TextSelection.fromPosition(
+      TextPosition(offset: _qtyCtrl.text.length),
+    );
+    if (_error != null) setState(() => _error = null);
+  }
+
+  Future<void> _submit() async {
+    final l10n = AppLocalizations.of(context)!;
+    final qty = _parseQty();
+    if (qty == null) {
+      setState(() => _error = l10n.pantrySuppliesConsumeQtyRequired);
+      return;
+    }
+    if (qty > widget.available) {
+      setState(() => _error = l10n.pantrySuppliesConsumeQtyTooLarge);
+      return;
+    }
+    setState(() => _error = null);
+    await widget.onSubmit(qty);
+    if (!mounted) return;
+    _qtyCtrl.text = '1';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final disabled = widget.isSubmitting || widget.available <= 0;
+    final minBound = (_parseQty() ?? 1) <= 1;
+    final maxBound = (_parseQty() ?? widget.available) >= widget.available;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            IconButton(
+              icon: const Icon(Icons.remove_circle_outline),
+              onPressed: (disabled || minBound) ? null : () => _bump(-1),
+            ),
+            Expanded(
+              child: TextField(
+                controller: _qtyCtrl,
+                textAlign: TextAlign.center,
+                keyboardType:
+                    const TextInputType.numberWithOptions(decimal: true),
+                enabled: !disabled,
+                decoration: InputDecoration(
+                  labelText: l10n.pantrySuppliesConsumeQtyLabel,
+                  errorText: _error,
+                  isDense: true,
+                ),
+                onChanged: (_) {
+                  if (_error != null) setState(() => _error = null);
+                },
+              ),
+            ),
+            IconButton(
+              icon: const Icon(Icons.add_circle_outline),
+              onPressed: (disabled || maxBound) ? null : () => _bump(1),
+            ),
+            const SizedBox(width: HoomiSpacing.sm),
+            FilledButton.icon(
+              icon: const Icon(Icons.remove_done),
+              label: Text(l10n.pantrySuppliesConsumeCta),
+              style: FilledButton.styleFrom(
+                backgroundColor: colors.danger,
+                foregroundColor: colors.accentInk,
+              ),
+              onPressed: disabled ? null : _submit,
+            ),
+          ],
+        ),
+      ],
     );
   }
 }

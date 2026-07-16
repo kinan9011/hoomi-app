@@ -4392,6 +4392,24 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pantrySuppliesRestockDialogTitle => 'Add stock';
 
   @override
+  String get pantrySuppliesConsumeCta => 'استهلاك';
+
+  @override
+  String get pantrySuppliesConsumeQtyLabel => 'الكمية';
+
+  @override
+  String get pantrySuppliesConsumeQtyRequired => 'أدخل كمية صحيحة';
+
+  @override
+  String get pantrySuppliesConsumeQtyTooLarge => 'الكمية تتجاوز المخزون المتاح';
+
+  @override
+  String get pantrySuppliesConsumeSuccess => 'تم استهلاك المخزون';
+
+  @override
+  String get pantrySuppliesConsumeError => 'تعذر استهلاك المخزون';
+
+  @override
   String get pantrySuppliesEditItemTitle => 'Edit supply';
 
   @override

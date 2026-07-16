@@ -4394,6 +4394,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pantrySuppliesRestockDialogTitle => 'Add stock';
 
   @override
+  String get pantrySuppliesConsumeCta => 'Consume';
+
+  @override
+  String get pantrySuppliesConsumeQtyLabel => 'Quantity';
+
+  @override
+  String get pantrySuppliesConsumeQtyRequired => 'Enter a valid quantity';
+
+  @override
+  String get pantrySuppliesConsumeQtyTooLarge =>
+      'Quantity exceeds available stock';
+
+  @override
+  String get pantrySuppliesConsumeSuccess => 'Stock consumed';
+
+  @override
+  String get pantrySuppliesConsumeError => 'Could not consume stock';
+
+  @override
   String get pantrySuppliesEditItemTitle => 'Edit supply';
 
   @override

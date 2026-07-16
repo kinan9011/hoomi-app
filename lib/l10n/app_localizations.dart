@@ -8242,6 +8242,42 @@ abstract class AppLocalizations {
   /// **'Add stock'**
   String get pantrySuppliesRestockDialogTitle;
 
+  /// No description provided for @pantrySuppliesConsumeCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Consume'**
+  String get pantrySuppliesConsumeCta;
+
+  /// No description provided for @pantrySuppliesConsumeQtyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get pantrySuppliesConsumeQtyLabel;
+
+  /// No description provided for @pantrySuppliesConsumeQtyRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid quantity'**
+  String get pantrySuppliesConsumeQtyRequired;
+
+  /// No description provided for @pantrySuppliesConsumeQtyTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity exceeds available stock'**
+  String get pantrySuppliesConsumeQtyTooLarge;
+
+  /// No description provided for @pantrySuppliesConsumeSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock consumed'**
+  String get pantrySuppliesConsumeSuccess;
+
+  /// No description provided for @pantrySuppliesConsumeError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not consume stock'**
+  String get pantrySuppliesConsumeError;
+
   /// No description provided for @pantrySuppliesEditItemTitle.
   ///
   /// In en, this message translates to:
