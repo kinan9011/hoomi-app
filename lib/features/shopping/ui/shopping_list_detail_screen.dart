@@ -260,6 +260,7 @@ class ShoppingListDetailScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
+    final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(shoppingDetailControllerProvider(listId));
     final controller =
         ref.read(shoppingDetailControllerProvider(listId).notifier);
@@ -271,7 +272,6 @@ class ShoppingListDetailScreen extends ConsumerWidget {
 
     // Not found guard
     if (state.status == ShoppingDetailStatus.notFound) {
-      final l10n = AppLocalizations.of(context)!;
       return Scaffold(
         appBar: AppBar(leading: const BackButton()),
         body: ErrorView(message: l10n.shoppingListNotFound),
@@ -290,7 +290,6 @@ class ShoppingListDetailScreen extends ConsumerWidget {
     }
 
     final isTemplateDerived = state.list?.sourceTemplateId != null;
-    final l10n = AppLocalizations.of(context)!;
     final menuItems = <PopupMenuEntry<_DetailAction>>[
       PopupMenuItem(
         value: _DetailAction.complete,
@@ -366,6 +365,7 @@ class ShoppingListDetailScreen extends ConsumerWidget {
     HoomiColors colors,
     ShoppingDetailController controller,
   ) {
+    final l10n = AppLocalizations.of(context)!;
     if (state.items.isEmpty &&
         state.status == ShoppingDetailStatus.loaded) {
       return Center(

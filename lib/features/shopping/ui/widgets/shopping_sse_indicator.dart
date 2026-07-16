@@ -33,12 +33,12 @@ class ShoppingSSEIndicator extends StatelessWidget {
                 avatar: Icon(
                   Icons.group_outlined,
                   size: 14,
-                  color: colors.brand,
+                  color: colors.accent,
                 ),
                 label: Text(
                   l10n.shoppingSseOnline(connectedUsers),
                   style: theme.textTheme.bodySmall?.copyWith(
-                    color: colors.brand,
+                    color: colors.accent,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
