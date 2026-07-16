@@ -5,6 +5,7 @@ import '../../../core/api/app_exception.dart';
 import '../../../core/logging/logs.dart';
 import '../../../core/pantry/pantry_enums.dart';
 import '../models/shopping_models.dart';
+import '../ui/shopping_trip_screen.dart' show TripGroup, TripItem;
 import 'shopping_lists_controller.dart' show ShoppingMutationStatus;
 import 'shopping_repository.dart';
 import 'shopping_sse_service.dart';
@@ -127,7 +128,76 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
 
   final ShoppingRepository _repository;
   final CancelToken _cancelToken;
+  StoreOut? _tripStore;
   int _requestId = 0;
+
+  List<TripGroup> get groups {
+    if (state.items.isEmpty) return const <TripGroup>[];
+    return _groupItems(state.items, _tripStore);
+  }
+
+  void setTripStore(StoreOut? store) {
+    _tripStore = store;
+  }
+
+  List<TripGroup> _groupItems(List<ShoppingItemOut> items, StoreOut? store) {
+    final aisleForCategory = <String, StoreAisle>{};
+    final aisleNames = <int, String>{};
+    if (store != null) {
+      final aislesById = <String, StoreAisle>{
+        for (final aisle in store.aisles)
+          if (aisle.id != null) aisle.id!: aisle,
+      };
+      for (final entry in store.aisleCategoryMap.entries) {
+        final aisle = aislesById[entry.key];
+        if (aisle == null) continue;
+        for (final categoryId in entry.value) {
+          aisleForCategory[categoryId] = aisle;
+        }
+      }
+      for (final aisle in store.aisles) {
+        aisleNames[aisle.position] = aisle.name;
+      }
+    }
+
+    final groups = <int, List<TripItem>>{};
+    final others = <TripItem>[];
+    for (final item in items) {
+      final categoryId = item.foodItem?.categoryId ??
+          item.suppliesItem?.categoryId;
+      final aisle = categoryId == null ? null : aisleForCategory[categoryId];
+      final tripItem = TripItem(
+        id: item.id,
+        name: item.name,
+        quantity: item.quantity,
+        unit: item.unit,
+        checked: item.checked,
+        aisleOrder: aisle?.position ?? 999,
+      );
+      if (aisle == null) {
+        others.add(tripItem);
+      } else {
+        groups.putIfAbsent(aisle.position, () => []).add(tripItem);
+      }
+    }
+
+    final result = groups.entries
+        .map(
+          (entry) => TripGroup(
+            aisleName: aisleNames[entry.key] ?? 'Aisle ${entry.key}',
+            aisleOrder: entry.key,
+            items: entry.value,
+          ),
+        )
+        .toList(growable: true)
+      ..sort((a, b) => a.aisleOrder.compareTo(b.aisleOrder));
+    if (others.isNotEmpty) {
+      result.add(
+        TripGroup(aisleName: 'Other items', aisleOrder: 999, items: others),
+      );
+    }
+    return result;
+  }
 
   // ─── Load / Refresh / Retry ──────────────────────────────────────────────────
 
