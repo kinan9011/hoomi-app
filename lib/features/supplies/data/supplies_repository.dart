@@ -83,6 +83,22 @@ class SuppliesRepository {
     return SupplyItemOut.fromJson(response.data ?? const {});
   }
 
+  // ─── Consume ──────────────────────────────────────────────────────────────────
+
+  Future<SupplyItemOut> consumeSupplyItem(
+    String id,
+    SupplyConsumeRequest request,
+  {CancelToken? cancelToken}) async {
+    final response = await _guard(
+      () => _dio.patch<Map<String, dynamic>>(
+        PantryApiPaths.suppliesItemConsume(id),
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return SupplyItemOut.fromJson(response.data ?? const {});
+  }
+
   // ─── Batches ──────────────────────────────────────────────────────────────────
 
   Future<List<SupplyItemBatchOut>> fetchSupplyItemBatches(
