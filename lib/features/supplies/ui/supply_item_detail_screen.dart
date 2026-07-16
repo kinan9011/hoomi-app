@@ -178,12 +178,6 @@ class SupplyItemDetailScreen extends ConsumerWidget {
                         },
                       ),
                       const SizedBox(height: HoomiSpacing.md),
-                      SectionHeader(
-                        label: l10n.pantrySuppliesDetailBatchesSection,
-                        actionLabel: l10n.pantrySuppliesDetailAddBatch,
-                        onAction: () => _showRestockSheet(context, ref, l10n, item),
-                      ),
-                      const SizedBox(height: HoomiSpacing.sm),
                     ]),
                   ),
                 ),
@@ -308,9 +302,26 @@ class SupplyItemDetailScreen extends ConsumerWidget {
               const SizedBox(height: HoomiSpacing.sm),
               _lowStockChip(context, colors, l10n),
             ],
+            const SizedBox(height: HoomiSpacing.md),
+            _Stepper(
+              mode: _StepperMode.restock,
+              available: item.quantity,
+              isSubmitting: state.restockStatus ==
+                  SuppliesMutationStatus.submitting,
+              onSubmit: (qty) async {
+                _showRestockSheet(
+                  context,
+                  l10n,
+                  item,
+                  initialQuantity: qty,
+                );
+                return true;
+              },
+            ),
             if (item.quantity > 0) ...[
               const SizedBox(height: HoomiSpacing.md),
-              _ConsumeStepper(
+              _Stepper(
+                mode: _StepperMode.consume,
                 available: item.quantity,
                 isSubmitting: state.consumeStatus ==
                     SuppliesMutationStatus.submitting,
@@ -398,10 +409,10 @@ class SupplyItemDetailScreen extends ConsumerWidget {
 
   void _showRestockSheet(
     BuildContext context,
-    WidgetRef ref,
     AppLocalizations l10n,
-    SupplyItemOut item,
-  ) {
+    SupplyItemOut item, {
+    num? initialQuantity,
+  }) {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -412,7 +423,11 @@ class SupplyItemDetailScreen extends ConsumerWidget {
           top: Radius.circular(HoomiSpacing.radiusXl),
         ),
       ),
-      builder: (_) => _RestockSheetWrapper(itemId: item.id, unitName: item.unit.name),
+      builder: (_) => _RestockSheetWrapper(
+        itemId: item.id,
+        unitName: item.unit.name,
+        initialQuantity: initialQuantity,
+      ),
     );
   }
 
@@ -487,10 +502,12 @@ class _RestockSheetWrapper extends ConsumerWidget {
   const _RestockSheetWrapper({
     required this.itemId,
     required this.unitName,
+    this.initialQuantity,
   });
 
   final String itemId;
   final String unitName;
+  final num? initialQuantity;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -525,6 +542,7 @@ class _RestockSheetWrapper extends ConsumerWidget {
 
     return PantryBatchFormSheet(
       mode: PantryBatchFormMode.restock,
+      initialQuantity: initialQuantity,
       onRestockSubmit: (request) async {
         await controller.restockItem(request);
       },
@@ -599,24 +617,26 @@ class _EditBatchSheetWrapper extends ConsumerWidget {
   }
 }
 
-// ─── Consume Stepper ──────────────────────────────────────────────────────────
+enum _StepperMode { restock, consume }
 
-class _ConsumeStepper extends StatefulWidget {
-  const _ConsumeStepper({
+class _Stepper extends StatefulWidget {
+  const _Stepper({
+    required this.mode,
     required this.available,
     required this.isSubmitting,
     required this.onSubmit,
   });
 
+  final _StepperMode mode;
   final num available;
   final bool isSubmitting;
   final Future<bool> Function(num qty) onSubmit;
 
   @override
-  State<_ConsumeStepper> createState() => _ConsumeStepperState();
+  State<_Stepper> createState() => _StepperState();
 }
 
-class _ConsumeStepperState extends State<_ConsumeStepper> {
+class _StepperState extends State<_Stepper> {
   final _qtyCtrl = TextEditingController(text: '1');
   String? _error;
 
@@ -634,7 +654,9 @@ class _ConsumeStepperState extends State<_ConsumeStepper> {
 
   void _bump(num delta) {
     final cur = _parseQty() ?? 0;
-    final next = (cur + delta).clamp(1, widget.available);
+    final next = widget.mode == _StepperMode.consume
+        ? (cur + delta).clamp(1, widget.available)
+        : (cur + delta).clamp(1, double.infinity);
     _qtyCtrl.text = next.toString();
     _qtyCtrl.selection = TextSelection.fromPosition(
       TextPosition(offset: _qtyCtrl.text.length),
@@ -644,12 +666,13 @@ class _ConsumeStepperState extends State<_ConsumeStepper> {
 
   Future<void> _submit() async {
     final l10n = AppLocalizations.of(context)!;
+    final isConsume = widget.mode == _StepperMode.consume;
     final qty = _parseQty();
     if (qty == null) {
       setState(() => _error = l10n.pantrySuppliesConsumeQtyRequired);
       return;
     }
-    if (qty > widget.available) {
+    if (isConsume && qty > widget.available) {
       setState(() => _error = l10n.pantrySuppliesConsumeQtyTooLarge);
       return;
     }
@@ -663,16 +686,19 @@ class _ConsumeStepperState extends State<_ConsumeStepper> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final disabled = widget.isSubmitting || widget.available <= 0;
+    final isConsume = widget.mode == _StepperMode.consume;
+    final disabled = widget.isSubmitting;
     final minBound = (_parseQty() ?? 1) <= 1;
-    final maxBound = (_parseQty() ?? widget.available) >= widget.available;
+    final maxBound =
+        isConsume && (_parseQty() ?? widget.available) >= widget.available;
+    final empty = isConsume && widget.available <= 0;
 
     return Row(
       children: [
         IconButton(
           tooltip: l10n.decreaseQuantityTooltip,
           icon: const Icon(Icons.remove_circle_outline),
-          onPressed: (disabled || minBound) ? null : () => _bump(-1),
+          onPressed: (disabled || empty || minBound) ? null : () => _bump(-1),
         ),
         Expanded(
           child: TextField(
@@ -680,9 +706,11 @@ class _ConsumeStepperState extends State<_ConsumeStepper> {
             textAlign: TextAlign.center,
             keyboardType:
                 const TextInputType.numberWithOptions(decimal: true),
-            enabled: !disabled,
+            enabled: !disabled && !empty,
             decoration: InputDecoration(
-              labelText: l10n.pantrySuppliesConsumeQtyLabel,
+              labelText: isConsume
+                  ? l10n.pantrySuppliesConsumeQtyLabel
+                  : l10n.pantrySuppliesQuantityLabel,
               errorText: _error,
               isDense: true,
             ),
@@ -694,17 +722,21 @@ class _ConsumeStepperState extends State<_ConsumeStepper> {
         IconButton(
           tooltip: l10n.increaseQuantityTooltip,
           icon: const Icon(Icons.add_circle_outline),
-          onPressed: (disabled || maxBound) ? null : () => _bump(1),
+          onPressed: (disabled || empty || maxBound) ? null : () => _bump(1),
         ),
         const SizedBox(width: HoomiSpacing.sm),
         FilledButton.icon(
-          icon: const Icon(Icons.remove_done),
-          label: Text(l10n.pantrySuppliesConsumeCta),
+          icon: Icon(isConsume ? Icons.remove_done : Icons.add_box_outlined),
+          label: Text(
+            isConsume
+                ? l10n.pantrySuppliesConsumeCta
+                : l10n.pantrySuppliesRestockDialogTitle,
+          ),
           style: FilledButton.styleFrom(
-            backgroundColor: colors.danger,
+            backgroundColor: isConsume ? colors.danger : colors.success,
             foregroundColor: colors.accentInk,
           ),
-          onPressed: disabled ? null : _submit,
+          onPressed: (disabled || empty) ? null : _submit,
         ),
       ],
     );

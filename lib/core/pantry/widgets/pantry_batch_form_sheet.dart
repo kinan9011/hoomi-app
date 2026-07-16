@@ -25,6 +25,7 @@ class PantryBatchFormSheet extends ConsumerStatefulWidget {
     required this.mode,
     this.kind = PantryBatchKind.supplies,
     this.initialBatch,
+    this.initialQuantity,
     required this.onBatchSubmit,
     this.onRestockSubmit,
   }) : assert(
@@ -40,6 +41,8 @@ class PantryBatchFormSheet extends ConsumerStatefulWidget {
   /// Must be a [FoodItemBatchOut] when [kind] is food, a [SupplyItemBatchOut]
   /// when [kind] is supplies.
   final Object? initialBatch;
+
+  final num? initialQuantity;
 
   /// Called for [PantryBatchFormMode.addBatch] and [PantryBatchFormMode.editBatch].
   /// Exactly one of the two arguments is non-null, matching [kind].
@@ -99,7 +102,9 @@ class _PantryBatchFormSheetState extends ConsumerState<PantryBatchFormSheet> {
       _purchaseDate = initial.purchaseDate;
     }
 
-    _qtyCtrl = TextEditingController(text: quantity?.toString() ?? '');
+    _qtyCtrl = TextEditingController(
+      text: quantity?.toString() ?? widget.initialQuantity?.toString() ?? '',
+    );
     _notesCtrl = TextEditingController(text: notes ?? '');
     _batchNumberCtrl = TextEditingController(text: batchNumber ?? '');
     _lotCtrl = TextEditingController(text: lotNumber ?? '');
