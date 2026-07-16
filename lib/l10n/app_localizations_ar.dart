@@ -4602,6 +4602,52 @@ class AppLocalizationsAr extends AppLocalizations {
       'Quantity must be greater than zero';
 
   @override
+  String get pantryBatchUpdated => 'تم تحديث الدفعة';
+
+  @override
+  String pantryBatchPurchasedOn(String date) {
+    return 'تم الشراء في $date';
+  }
+
+  @override
+  String pantrySuppliesDetailStockThreshold(int threshold, String unit) {
+    return 'تنبيه عند انخفاض المخزون عن $threshold $unit';
+  }
+
+  @override
+  String get pantrySuppliesDetailLastRestocked => 'آخر إعادة تخزين';
+
+  @override
+  String get pantrySuppliesDetailLastConsumed => 'آخر استهلاك';
+
+  @override
+  String get pantrySuppliesDetailNever => 'أبدًا';
+
+  @override
+  String get pantrySuppliesDetailNoLocation => 'بدون موقع';
+
+  @override
+  String get pantrySuppliesDetailNoNotes => 'بدون ملاحظات';
+
+  @override
+  String get pantrySuppliesDetailRefresh => 'تحديث تفاصيل العنصر';
+
+  @override
+  String get pantrySuppliesDetailStockActionsSection => 'إجراءات المخزون';
+
+  @override
+  String pantrySuppliesDetailTotalBatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دفعات',
+      one: 'دفعة واحدة',
+      zero: 'لا توجد دفعات',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get shoppingListsTitle => 'قوائم التسوق';
 
   @override

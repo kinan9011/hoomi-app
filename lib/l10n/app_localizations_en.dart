@@ -4605,6 +4605,52 @@ class AppLocalizationsEn extends AppLocalizations {
       'Quantity must be greater than zero';
 
   @override
+  String get pantryBatchUpdated => 'Batch updated';
+
+  @override
+  String pantryBatchPurchasedOn(String date) {
+    return 'Purchased on $date';
+  }
+
+  @override
+  String pantrySuppliesDetailStockThreshold(int threshold, String unit) {
+    return 'Alert below $threshold $unit';
+  }
+
+  @override
+  String get pantrySuppliesDetailLastRestocked => 'Last restocked';
+
+  @override
+  String get pantrySuppliesDetailLastConsumed => 'Last consumed';
+
+  @override
+  String get pantrySuppliesDetailNever => 'Never';
+
+  @override
+  String get pantrySuppliesDetailNoLocation => 'No location';
+
+  @override
+  String get pantrySuppliesDetailNoNotes => 'No notes';
+
+  @override
+  String get pantrySuppliesDetailRefresh => 'Refreshing supply details';
+
+  @override
+  String get pantrySuppliesDetailStockActionsSection => 'Stock actions';
+
+  @override
+  String pantrySuppliesDetailTotalBatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count batches',
+      one: '1 batch',
+      zero: 'No batches',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get shoppingListsTitle => 'Shopping Lists';
 
   @override

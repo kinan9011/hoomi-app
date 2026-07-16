@@ -8644,6 +8644,72 @@ abstract class AppLocalizations {
   /// **'Quantity must be greater than zero'**
   String get pantryBatchQtyMustBePositive;
 
+  /// No description provided for @pantryBatchUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch updated'**
+  String get pantryBatchUpdated;
+
+  /// No description provided for @pantryBatchPurchasedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchased on {date}'**
+  String pantryBatchPurchasedOn(String date);
+
+  /// No description provided for @pantrySuppliesDetailStockThreshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert below {threshold} {unit}'**
+  String pantrySuppliesDetailStockThreshold(int threshold, String unit);
+
+  /// No description provided for @pantrySuppliesDetailLastRestocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Last restocked'**
+  String get pantrySuppliesDetailLastRestocked;
+
+  /// No description provided for @pantrySuppliesDetailLastConsumed.
+  ///
+  /// In en, this message translates to:
+  /// **'Last consumed'**
+  String get pantrySuppliesDetailLastConsumed;
+
+  /// No description provided for @pantrySuppliesDetailNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get pantrySuppliesDetailNever;
+
+  /// No description provided for @pantrySuppliesDetailNoLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'No location'**
+  String get pantrySuppliesDetailNoLocation;
+
+  /// No description provided for @pantrySuppliesDetailNoNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'No notes'**
+  String get pantrySuppliesDetailNoNotes;
+
+  /// No description provided for @pantrySuppliesDetailRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refreshing supply details'**
+  String get pantrySuppliesDetailRefresh;
+
+  /// No description provided for @pantrySuppliesDetailStockActionsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock actions'**
+  String get pantrySuppliesDetailStockActionsSection;
+
+  /// No description provided for @pantrySuppliesDetailTotalBatches.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No batches} =1{1 batch} other{{count} batches}}'**
+  String pantrySuppliesDetailTotalBatches(int count);
+
   /// No description provided for @shoppingListsTitle.
   ///
   /// In en, this message translates to:

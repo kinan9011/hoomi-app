@@ -1902,6 +1902,41 @@
   "pantryBatchDeleteSuccess": "Batch deleted",
   "pantryBatchQtyRequired": "Quantity is required",
   "pantryBatchQtyMustBePositive": "Quantity must be greater than zero",
+  "pantryBatchUpdated": "Batch updated",
+  "pantryBatchPurchasedOn": "Purchased on {date}",
+  "@pantryBatchPurchasedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pantrySuppliesDetailStockThreshold": "Alert below {threshold} {unit}",
+  "@pantrySuppliesDetailStockThreshold": {
+    "placeholders": {
+      "threshold": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "pantrySuppliesDetailLastRestocked": "Last restocked",
+  "pantrySuppliesDetailLastConsumed": "Last consumed",
+  "pantrySuppliesDetailNever": "Never",
+  "pantrySuppliesDetailNoLocation": "No location",
+  "pantrySuppliesDetailNoNotes": "No notes",
+  "pantrySuppliesDetailRefresh": "Refreshing supply details",
+  "pantrySuppliesDetailStockActionsSection": "Stock actions",
+  "pantrySuppliesDetailTotalBatches": "{count, plural, =0{No batches} =1{1 batch} other{{count} batches}}",
+  "@pantrySuppliesDetailTotalBatches": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "shoppingListsTitle": "Shopping Lists",
   "shoppingListNew": "New List",
   "shoppingListComplete": "Complete Shopping",

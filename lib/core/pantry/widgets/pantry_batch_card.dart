@@ -35,14 +35,19 @@ class PantryBatchCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Text(
-                '${batch.quantity} $unitName',
-                style: textTheme.titleMedium,
+              Expanded(
+                child: Text(
+                  '${batch.quantity} $unitName',
+                  style: textTheme.titleMedium,
+                ),
               ),
-              const Spacer(),
               if (batch.purchaseDate != null)
                 Text(
-                  'Purchased ${DateFormat('MMM d, y').format(batch.purchaseDate!)}',
+                  l10n.pantryBatchPurchasedOn(
+                    DateFormat.yMMMd(
+                      Localizations.localeOf(context).toString(),
+                    ).format(batch.purchaseDate!),
+                  ),
                   style: textTheme.bodySmall?.copyWith(color: colors.inkMuted),
                 ),
             ],

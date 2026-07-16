@@ -3251,5 +3251,16 @@
   "pantrySuppliesConsumeQtyRequired": "أدخل كمية صحيحة",
   "pantrySuppliesConsumeQtyTooLarge": "الكمية تتجاوز المخزون المتاح",
   "pantrySuppliesConsumeSuccess": "تم استهلاك المخزون",
-  "pantrySuppliesConsumeError": "تعذر استهلاك المخزون"
+  "pantrySuppliesConsumeError": "تعذر استهلاك المخزون",
+  "pantryBatchUpdated": "تم تحديث الدفعة",
+  "pantryBatchPurchasedOn": "تم الشراء في {date}",
+  "pantrySuppliesDetailStockThreshold": "تنبيه عند انخفاض المخزون عن {threshold} {unit}",
+  "pantrySuppliesDetailLastRestocked": "آخر إعادة تخزين",
+  "pantrySuppliesDetailLastConsumed": "آخر استهلاك",
+  "pantrySuppliesDetailNever": "أبدًا",
+  "pantrySuppliesDetailNoLocation": "بدون موقع",
+  "pantrySuppliesDetailNoNotes": "بدون ملاحظات",
+  "pantrySuppliesDetailRefresh": "تحديث تفاصيل العنصر",
+  "pantrySuppliesDetailStockActionsSection": "إجراءات المخزون",
+  "pantrySuppliesDetailTotalBatches": "{count, plural, =0{لا توجد دفعات} =1{دفعة واحدة} other{{count} دفعات}}"
 }

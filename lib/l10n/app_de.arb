@@ -154,5 +154,16 @@
   "pantrySuppliesConsumeQtyRequired": "Gültige Menge eingeben",
   "pantrySuppliesConsumeQtyTooLarge": "Menge überschreitet verfügbaren Bestand",
   "pantrySuppliesConsumeSuccess": "Bestand verbraucht",
-  "pantrySuppliesConsumeError": "Bestand konnte nicht verbraucht werden"
+  "pantrySuppliesConsumeError": "Bestand konnte nicht verbraucht werden",
+  "pantryBatchUpdated": "Charge aktualisiert",
+  "pantryBatchPurchasedOn": "Gekauft am {date}",
+  "pantrySuppliesDetailStockThreshold": "Warnung unter {threshold} {unit}",
+  "pantrySuppliesDetailLastRestocked": "Zuletzt aufgefüllt",
+  "pantrySuppliesDetailLastConsumed": "Zuletzt verbraucht",
+  "pantrySuppliesDetailNever": "Nie",
+  "pantrySuppliesDetailNoLocation": "Kein Standort",
+  "pantrySuppliesDetailNoNotes": "Keine Notizen",
+  "pantrySuppliesDetailRefresh": "Vorratsdetails werden aktualisiert",
+  "pantrySuppliesDetailStockActionsSection": "Bestandsaktionen",
+  "pantrySuppliesDetailTotalBatches": "{count, plural, =0{Keine Chargen} =1{1 Charge} other{{count} Chargen}}"
 }

@@ -318,7 +318,7 @@ class _PantryBatchFormSheetState extends ConsumerState<PantryBatchFormSheet> {
                     onPressed: _isSubmitting
                         ? null
                         : () => Navigator.of(context).pop(),
-                    child: const Text('Cancel'),
+                    child: Text(l10n.commonCancel),
                   ),
                 ),
                 SizedBox(width: HoomiSpacing.md),
@@ -334,7 +334,7 @@ class _PantryBatchFormSheetState extends ConsumerState<PantryBatchFormSheet> {
                               color: colors.accentInk,
                             ),
                           )
-                        : const Text('Save'),
+                        : Text(l10n.commonSave),
                   ),
                 ),
               ],
