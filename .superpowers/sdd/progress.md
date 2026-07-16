@@ -49,3 +49,20 @@
   - Fixed: updateStore race, CancelToken on analytics, trailing newlines, notFound l10n + BackButton.
 
 - [x] Slice 2 complete (tag slice-2-completion-aligned, 49/49 tests)
+- [x] Slice 3 complete (tag slice-3-templates-folded, 49/49 tests)
+  - Removed `shoppingTemplates` route + factory + drawer entry + screen file (78 lines deleted).
+  - Lists screen "View all" → `applySearch(isTemplate: true)` + `context.go(Routes.shoppingRoot_)`.
+  - Template preview now sources from `state.items.where(isTemplate)` instead of broken `shoppingTemplatesProvider` (provider called `fetchTemplates` removed in slice 1).
+  - archive/saveAsTemplate/createFromTemplate tests already present in `shopping_lists_controller_test.dart` from slice 1.7/1.8 — no 3.2 commit needed.
+  - analyzer: 415 (was 424 at slice 2; −9 from deleted template screen + unused import cleanup).
+
+- [x] Slice 3 complete (tag slice-3-templates-folded, 49/49 tests)
+
+- [x] Slice 4 complete (tag slice-4-stores-aligned, 51/51 tests, removed orphan aisle code)
+
+- [x] Slice 5 complete (tag slice-5-trip-aligned, 53/53 tests)
+- [x] Slice 6 complete (tag slice-6-analytics-aligned, 55/55 tests)
+  - Rewrote analytics screen on three new providers (spendingProvider / frequencyProvider / seasonalProvider); SegmentedButton period (week|month|year); LineChart totals / PieChart byStore / BarChart topItems; DataTable for FrequencyResult.items with overdue/today/future prediction column (heuristic on avgIntervalDays, no lastBought); seasonal pill banner.
+  - Deleted 3 orphan widgets (shopping_spending_chart / shopping_frequency_table / shopping_seasonal_grid).
+  - 2 widget tests: full data render + loading-on-fetch.
+  - analyzer: 399 issues (baseline 414-418, no deltas from this slice).
