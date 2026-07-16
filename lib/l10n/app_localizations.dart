@@ -8644,6 +8644,12 @@ abstract class AppLocalizations {
   /// **'Quantity must be greater than zero'**
   String get pantryBatchQtyMustBePositive;
 
+  /// No description provided for @pantryBatchPriceInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid price'**
+  String get pantryBatchPriceInvalid;
+
   /// No description provided for @pantryBatchUpdated.
   ///
   /// In en, this message translates to:
@@ -9214,6 +9220,12 @@ abstract class AppLocalizations {
   /// **'Unit'**
   String get foodUnitLabel;
 
+  /// No description provided for @foodUnitName.
+  ///
+  /// In en, this message translates to:
+  /// **'{unit, select, piece{pc} gram{g} kilogram{kg} milligram{mg} ounce{oz} pound{lb} liter{L} milliliter{ml} cup{cup} tablespoon{tbsp} teaspoon{tsp} fluidOunce{fl oz} can{can} package{pkg} bunch{bunch} pinch{pinch} dash{dash} slice{slice} clove{clove} stick{stick} handful{handful} other{{unit}}}'**
+  String foodUnitName(String unit);
+
   /// No description provided for @foodLowStockThresholdLabel.
   ///
   /// In en, this message translates to:
@@ -9363,6 +9375,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not refresh item. Pull to try again.'**
   String get foodDetailRefreshError;
+
+  /// No description provided for @foodDetailViewHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'View history'**
+  String get foodDetailViewHistory;
+
+  /// No description provided for @foodDetailEditItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit item'**
+  String get foodDetailEditItem;
+
+  /// No description provided for @foodDetailDeleteItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete item'**
+  String get foodDetailDeleteItem;
+
+  /// No description provided for @foodDetailTotalStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Total stock'**
+  String get foodDetailTotalStock;
+
+  /// No description provided for @foodDetailLowStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Low stock'**
+  String get foodDetailLowStock;
+
+  /// No description provided for @foodDetailStockThreshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert below {threshold} {unit}'**
+  String foodDetailStockThreshold(int threshold, String unit);
+
+  /// No description provided for @foodDetailStockActionsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock actions'**
+  String get foodDetailStockActionsSection;
+
+  /// No description provided for @foodDetailAddStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Add stock'**
+  String get foodDetailAddStock;
+
+  /// No description provided for @foodDetailConsumeStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Consume'**
+  String get foodDetailConsumeStock;
+
+  /// No description provided for @foodDetailQuantityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get foodDetailQuantityLabel;
+
+  /// No description provided for @foodDetailAddQuantityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch quantity'**
+  String get foodDetailAddQuantityLabel;
+
+  /// No description provided for @foodDetailConsumeQuantityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity to consume'**
+  String get foodDetailConsumeQuantityLabel;
+
+  /// No description provided for @foodDetailQuantityRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid quantity'**
+  String get foodDetailQuantityRequired;
+
+  /// No description provided for @foodDetailQuantityTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity exceeds available stock'**
+  String get foodDetailQuantityTooLarge;
+
+  /// No description provided for @foodDetailNoStockToConsume.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a batch before consuming stock.'**
+  String get foodDetailNoStockToConsume;
+
+  /// No description provided for @foodDetailTotalBatches.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No batches} =1{1 batch} other{{count} batches}}'**
+  String foodDetailTotalBatches(int count);
+
+  /// No description provided for @foodDetailNoLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'No location'**
+  String get foodDetailNoLocation;
+
+  /// No description provided for @foodDetailAddBatchSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch added'**
+  String get foodDetailAddBatchSuccess;
+
+  /// No description provided for @foodDetailUpdateBatchSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch updated'**
+  String get foodDetailUpdateBatchSuccess;
+
+  /// No description provided for @foodDetailDeleteBatchSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch deleted'**
+  String get foodDetailDeleteBatchSuccess;
+
+  /// No description provided for @foodDetailBatchSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save batch. Try again.'**
+  String get foodDetailBatchSaveError;
+
+  /// No description provided for @foodDetailBatchDeleteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete batch. Try again.'**
+  String get foodDetailBatchDeleteError;
+
+  /// No description provided for @foodDetailDeleteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete item. Try again.'**
+  String get foodDetailDeleteError;
+
+  /// No description provided for @foodBatchFormAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add food batch'**
+  String get foodBatchFormAddTitle;
+
+  /// No description provided for @foodBatchFormEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit food batch'**
+  String get foodBatchFormEditTitle;
+
+  /// No description provided for @foodBatchUnnamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unnamed batch'**
+  String get foodBatchUnnamed;
+
+  /// No description provided for @foodBatchConsumed.
+  ///
+  /// In en, this message translates to:
+  /// **'Consumed'**
+  String get foodBatchConsumed;
+
+  /// No description provided for @foodBatchExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get foodBatchExpired;
+
+  /// No description provided for @foodBatchExpiresToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires today'**
+  String get foodBatchExpiresToday;
+
+  /// No description provided for @foodBatchExpiresTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires tomorrow'**
+  String get foodBatchExpiresTomorrow;
+
+  /// No description provided for @foodBatchExpiresInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires in {count} days'**
+  String foodBatchExpiresInDays(int count);
+
+  /// No description provided for @foodBatchExpiresOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires {date}'**
+  String foodBatchExpiresOn(String date);
+
+  /// No description provided for @foodBatchPurchasedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchased {date}'**
+  String foodBatchPurchasedOn(String date);
+
+  /// No description provided for @foodWarningRecheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-check warnings'**
+  String get foodWarningRecheck;
 
   /// No description provided for @foodConsumeTitle.
   ///
