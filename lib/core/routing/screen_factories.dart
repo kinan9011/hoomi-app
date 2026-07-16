@@ -97,7 +97,6 @@ import '../../features/shopping/ui/shopping_list_detail_screen.dart';
 import '../../features/shopping/ui/shopping_lists_screen.dart';
 import '../../features/shopping/ui/shopping_store_detail_screen.dart';
 import '../../features/shopping/ui/shopping_stores_screen.dart';
-import '../../features/shopping/ui/shopping_templates_screen.dart';
 import '../../features/shopping/ui/shopping_trip_screen.dart';
 import '../../features/supplies/ui/supplies_batches_screen.dart';
 import '../../features/supplies/ui/supplies_categories_screen.dart';
@@ -187,7 +186,6 @@ final Map<String, ScreenFactory> screenFactories = {
   'shoppingStores': (c, s) => const ShoppingStoresScreen(),
   'shoppingStoreDetail': (c, s) =>
       ShoppingStoreDetailScreen(storeId: s.pathParameters['id']!),
-  'shoppingTemplates': (c, s) => const ShoppingTemplatesScreen(),
   'shoppingAnalytics': (c, s) => const ShoppingAnalyticsScreen(),
   'shoppingListDetail': (c, s) =>
       ShoppingListDetailScreen(listId: s.pathParameters['id']!),

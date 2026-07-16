@@ -12,8 +12,6 @@ import '../../../core/widgets/section_header.dart';
 import '../../../core/theme/appearance_notifier.dart';
 import '../../../core/pantry/pantry_enums.dart';
 import '../data/shopping_lists_controller.dart';
-import '../models/shopping_models.dart';
-import 'shopping_templates_screen.dart';
 import 'widgets/shopping_create_list_sheet.dart';
 import 'widgets/shopping_list_card.dart';
 import 'widgets/shopping_sse_indicator.dart';
@@ -125,9 +123,9 @@ class _ActiveTab extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(shoppingListsControllerProvider);
     final controller = ref.read(shoppingListsControllerProvider.notifier);
-    final templatesAsync = ref.watch(shoppingTemplatesProvider);
     final density = ref.watch(appearanceNotifierProvider).density;
     final colors = Theme.of(context).extension<HoomiColors>()!;
+    final templates = state.items.where((l) => l.isTemplate).toList();
 
     // Filter items locally so we don't mutate shared state
     final activeItems = state.items
@@ -185,51 +183,46 @@ class _ActiveTab extends ConsumerWidget {
             sliver: SliverToBoxAdapter(
               child: SectionHeader(
                 label: 'Templates',
-                actionLabel: 'See all',
-                onAction: () => context.push(Routes.shoppingTemplates_),
+                actionLabel: 'View all',
+                onAction: () {
+                  ref
+                      .read(shoppingListsControllerProvider.notifier)
+                      .applySearch(isTemplate: true);
+                  context.go(Routes.shoppingRoot_);
+                },
               ),
             ),
           ),
-          templatesAsync.when(
-            loading: () => const SliverToBoxAdapter(
-              child: LinearProgressIndicator(),
-            ),
-            error: (_, __) => const SliverToBoxAdapter(child: SizedBox.shrink()),
-            data: (templates) {
-              if (templates.isEmpty) {
-                return SliverToBoxAdapter(
-                  child: Padding(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: density.cardPad),
-                    child: Text(
-                      'No templates yet.',
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: colors.inkMuted,
-                          ),
-                    ),
-                  ),
-                );
-              }
-              final preview = templates.take(3).toList();
-              return SliverPadding(
-                padding: EdgeInsets.all(density.cardPad),
-                sliver: SliverList(
-                  delegate: SliverChildBuilderDelegate(
-                    (context, i) => Padding(
-                      padding: EdgeInsets.only(bottom: density.gap),
-                      child: ShoppingTemplateCard(
-                        template: preview[i],
-                        onUse: () => ref
-                            .read(shoppingListsControllerProvider.notifier)
-                            .createListFromTemplate(preview[i].id),
+          if (templates.isEmpty)
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: density.cardPad),
+                child: Text(
+                  'No templates yet.',
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: colors.inkMuted,
                       ),
-                    ),
-                    childCount: preview.length,
-                  ),
                 ),
-              );
-            },
-          ),
+              ),
+            )
+          else
+            SliverPadding(
+              padding: EdgeInsets.all(density.cardPad),
+              sliver: SliverList(
+                delegate: SliverChildBuilderDelegate(
+                  (context, i) => Padding(
+                    padding: EdgeInsets.only(bottom: density.gap),
+                    child: ShoppingTemplateCard(
+                      template: templates[i],
+                      onUse: () => ref
+                          .read(shoppingListsControllerProvider.notifier)
+                          .createFromTemplate(templates[i].id),
+                    ),
+                  ),
+                  childCount: templates.take(3).length,
+                ),
+              ),
+            ),
         ],
       ),
     );

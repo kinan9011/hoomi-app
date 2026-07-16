@@ -83,8 +83,6 @@ class Routes {
   static const String shoppingStoreNew_ = '/shopping/stores/new';
   static const shoppingStoreDetail = RouteRef('/shopping/stores/:id', <String>['id']);
   static String shoppingStoreDetail_({required String id}) => '/shopping/stores/$id';
-  static const shoppingTemplates = RouteRef('/shopping/templates', []);
-  static const String shoppingTemplates_ = '/shopping/templates';
   static const shoppingAnalytics = RouteRef('/shopping/analytics', []);
   static const String shoppingAnalytics_ = '/shopping/analytics';
   static const shoppingListDetail = RouteRef('/shopping/:id', <String>['id']);
@@ -407,7 +405,6 @@ final routeManifest = <RouteSpec>[
   RouteSpec(id: 'shoppingStoreNew', path: '/shopping/stores/new', module: 'shopping', screenFactory: // ignore: dead_code
           (c, s) { throw UnimplementedError('Route shoppingStoreNew'); }, showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'shoppingStores', params: [], redirectTo: '/shopping/stores'),
   RouteSpec(id: 'shoppingStoreDetail', path: '/shopping/stores/:id', module: 'shopping', screenFactory: (c, s) => screenFactories['shoppingStoreDetail']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'shoppingStores', params: <String>['id'], redirectTo: null),
-  RouteSpec(id: 'shoppingTemplates', path: '/shopping/templates', module: 'shopping', screenFactory: (c, s) => screenFactories['shoppingTemplates']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'shoppingRoot', params: [], redirectTo: null),
   RouteSpec(id: 'shoppingAnalytics', path: '/shopping/analytics', module: 'shopping', screenFactory: (c, s) => screenFactories['shoppingAnalytics']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'shoppingRoot', params: [], redirectTo: null),
   RouteSpec(id: 'shoppingListDetail', path: '/shopping/:id', module: 'shopping', screenFactory: (c, s) => screenFactories['shoppingListDetail']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'shoppingRoot', params: <String>['id'], redirectTo: null),
   RouteSpec(id: 'shoppingListTrip', path: '/shopping/:id/trip', module: 'shopping', screenFactory: (c, s) => screenFactories['shoppingListTrip']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'shoppingListDetail', params: <String>['id'], redirectTo: null),
