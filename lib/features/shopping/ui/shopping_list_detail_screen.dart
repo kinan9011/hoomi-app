@@ -14,12 +14,14 @@ import '../data/shopping_repository.dart';
 import '../models/shopping_models.dart';
 import 'widgets/shopping_add_item_sheet.dart';
 import 'widgets/shopping_budget_bar.dart';
+import 'widgets/shopping_completion_summary.dart';
 import 'widgets/shopping_item_photo_sheet.dart';
 import 'widgets/shopping_item_row.dart';
 import 'widgets/shopping_move_item_sheet.dart';
 import 'widgets/shopping_new_items_sheet.dart';
 import 'widgets/shopping_sse_indicator.dart';
 import 'widgets/shopping_toggle_capture_dialog.dart';
+import 'widgets/shopping_unchecked_items_sheet.dart';
 import 'widgets/shopping_unlinked_items_sheet.dart';
 
 enum _DetailAction { complete, saveAsTemplate, syncNewItems, delete }
@@ -34,28 +36,93 @@ class ShoppingListDetailScreen extends ConsumerWidget {
     WidgetRef ref,
   ) async {
     try {
+      final detailState = ref.read(shoppingDetailControllerProvider(listId));
+      final unchecked = detailState.items.where((i) => !i.checked).toList();
+      if (unchecked.isNotEmpty) {
+        if (!context.mounted) return;
+        final choice = await showModalBottomSheet<UncheckedChoice>(
+          context: context,
+          isScrollControlled: true,
+          builder: (_) =>
+              ShoppingUncheckedItemsSheet(uncheckedCount: unchecked.length),
+        );
+        if (!context.mounted) return;
+        switch (choice) {
+          case UncheckedChoice.checkAll:
+            for (final item in unchecked) {
+              await ref
+                  .read(shoppingDetailControllerProvider(listId).notifier)
+                  .toggleItemChecked(item.id, ShoppingItemStatus.checked);
+            }
+          case UncheckedChoice.moveToNew:
+            final newList = await ref
+                .read(shoppingRepositoryProvider)
+                .createList(ShoppingListCreate(
+                  name: '${detailState.list?.name ?? 'Shopping'} (continued)',
+                ));
+            for (final item in unchecked) {
+              await ref
+                  .read(shoppingDetailControllerProvider(listId).notifier)
+                  .moveItemTo(item.id, newList.id);
+            }
+          case UncheckedChoice.ignore:
+          case null:
+            break;
+        }
+        if (!context.mounted) return;
+      }
+
       await ref
           .read(shoppingDetailControllerProvider(listId).notifier)
           .completeList();
       if (!context.mounted) return;
+
       final unlinked = await ref
           .read(shoppingDetailControllerProvider(listId).notifier)
           .loadUnlinkedItems();
       if (!context.mounted) return;
-      if (unlinked.isEmpty) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('List marked complete')),
+      if (unlinked.isNotEmpty) {
+        final actions = await showModalBottomSheet<List<CompleteItemAction>>(
+          context: context,
+          isScrollControlled: true,
+          builder: (_) => ShoppingUnlinkedItemsSheet(unlinkedItems: unlinked),
         );
-        return;
+        if (!context.mounted) return;
+        await ref
+            .read(shoppingDetailControllerProvider(listId).notifier)
+            .completeList(
+              request: (actions == null || actions.isEmpty)
+                  ? null
+                  : CompleteListRequest(itemActions: actions),
+            );
       }
-      showModalBottomSheet<void>(
+
+      if (!context.mounted) return;
+      final completed = ref.read(shoppingDetailControllerProvider(listId)).list;
+      if (completed == null) return;
+      await showModalBottomSheet<void>(
         context: context,
         isScrollControlled: true,
-        builder: (_) => ShoppingUnlinkedItemsSheet(
-          listId: listId,
-          unlinkedItems: unlinked,
-        ),
+        builder: (_) => ShoppingCompletionSummary(list: completed),
       );
+      if (!context.mounted) return;
+
+      if (completed.sourceTemplateId != null) {
+        final newItems = await ref
+            .read(shoppingDetailControllerProvider(listId).notifier)
+            .loadNewItems();
+        if (!context.mounted) return;
+        if (newItems.isNotEmpty) {
+          showModalBottomSheet<void>(
+            context: context,
+            isScrollControlled: true,
+            builder: (_) => ShoppingNewItemsSheet(
+              listId: listId,
+              newItems: newItems,
+            ),
+          );
+        }
+      }
     } catch (_) {
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(

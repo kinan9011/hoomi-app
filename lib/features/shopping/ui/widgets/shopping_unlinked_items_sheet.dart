@@ -6,14 +6,19 @@ import '../../../../core/theme/hoomi_spacing.dart';
 import '../../models/shopping_models.dart';
 import 'shopping_complete_item_row.dart';
 
+String _actionToApi(CompleteAction a) => switch (a) {
+      CompleteAction.addToFood => 'add_new',
+      CompleteAction.addToSupplies => 'add_new',
+      CompleteAction.linkExisting => 'link_existing',
+      CompleteAction.skip => 'skip',
+    };
+
 class ShoppingUnlinkedItemsSheet extends ConsumerStatefulWidget {
   const ShoppingUnlinkedItemsSheet({
     super.key,
-    required this.listId,
     required this.unlinkedItems,
   });
 
-  final String listId;
   final List<ShoppingItemOut> unlinkedItems;
 
   @override
@@ -24,18 +29,17 @@ class ShoppingUnlinkedItemsSheet extends ConsumerStatefulWidget {
 class _ShoppingUnlinkedItemsSheetState
     extends ConsumerState<ShoppingUnlinkedItemsSheet> {
   final Map<String, CompleteAction> _resolutions = {};
-  bool _submitting = false;
 
-  Future<void> _save() async {
-    setState(() => _submitting = true);
-    await Future<void>.delayed(const Duration(milliseconds: 300));
-    if (!mounted) return;
-    Navigator.of(context).pop();
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('Saved ${_resolutions.length} resolutions.'),
-      ),
-    );
+  void _save() {
+    final actions = <CompleteItemAction>[];
+    for (final entry in _resolutions.entries) {
+      actions.add(CompleteItemAction(
+        shoppingItemId: entry.key,
+        action: _actionToApi(entry.value),
+        linkToId: null,
+      ));
+    }
+    Navigator.of(context).pop(actions);
   }
 
   @override
@@ -98,21 +102,13 @@ class _ShoppingUnlinkedItemsSheetState
             child: Row(
               children: [
                 OutlinedButton(
-                  onPressed: _submitting
-                      ? null
-                      : () => Navigator.of(context).pop(),
+                  onPressed: () => Navigator.of(context).pop(),
                   child: const Text('Skip all'),
                 ),
                 const SizedBox(width: HoomiSpacing.sm),
                 FilledButton(
-                  onPressed: _submitting ? null : _save,
-                  child: _submitting
-                      ? const SizedBox(
-                          width: 16,
-                          height: 16,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : const Text('Save selections'),
+                  onPressed: _save,
+                  child: const Text('Save selections'),
                 ),
               ],
             ),
