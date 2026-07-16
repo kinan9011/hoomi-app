@@ -301,6 +301,19 @@ class SupplyRestockRequest with _$SupplyRestockRequest {
       _$SupplyRestockRequestFromJson(json);
 }
 
+// ─── Consume Request ──────────────────────────────────────────────────────────
+
+@freezed
+class SupplyConsumeRequest with _$SupplyConsumeRequest {
+  const factory SupplyConsumeRequest({
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required num quantity,
+    String? notes,
+  }) = _SupplyConsumeRequest;
+
+  factory SupplyConsumeRequest.fromJson(Map<String, dynamic> json) =>
+      _$SupplyConsumeRequestFromJson(json);
+}
+
 // ─── Stats Models ─────────────────────────────────────────────────────────────
 
 @freezed

@@ -4036,6 +4036,195 @@ abstract class _SupplyRestockRequest implements SupplyRestockRequest {
   get copyWith => throw _privateConstructorUsedError;
 }
 
+SupplyConsumeRequest _$SupplyConsumeRequestFromJson(Map<String, dynamic> json) {
+  return _SupplyConsumeRequest.fromJson(json);
+}
+
+/// @nodoc
+mixin _$SupplyConsumeRequest {
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  num get quantity => throw _privateConstructorUsedError;
+  String? get notes => throw _privateConstructorUsedError;
+
+  /// Serializes this SupplyConsumeRequest to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of SupplyConsumeRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $SupplyConsumeRequestCopyWith<SupplyConsumeRequest> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $SupplyConsumeRequestCopyWith<$Res> {
+  factory $SupplyConsumeRequestCopyWith(
+    SupplyConsumeRequest value,
+    $Res Function(SupplyConsumeRequest) then,
+  ) = _$SupplyConsumeRequestCopyWithImpl<$Res, SupplyConsumeRequest>;
+  @useResult
+  $Res call({
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
+    String? notes,
+  });
+}
+
+/// @nodoc
+class _$SupplyConsumeRequestCopyWithImpl<
+  $Res,
+  $Val extends SupplyConsumeRequest
+>
+    implements $SupplyConsumeRequestCopyWith<$Res> {
+  _$SupplyConsumeRequestCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of SupplyConsumeRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? quantity = null, Object? notes = freezed}) {
+    return _then(
+      _value.copyWith(
+            quantity: null == quantity
+                ? _value.quantity
+                : quantity // ignore: cast_nullable_to_non_nullable
+                      as num,
+            notes: freezed == notes
+                ? _value.notes
+                : notes // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$SupplyConsumeRequestImplCopyWith<$Res>
+    implements $SupplyConsumeRequestCopyWith<$Res> {
+  factory _$$SupplyConsumeRequestImplCopyWith(
+    _$SupplyConsumeRequestImpl value,
+    $Res Function(_$SupplyConsumeRequestImpl) then,
+  ) = __$$SupplyConsumeRequestImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
+    String? notes,
+  });
+}
+
+/// @nodoc
+class __$$SupplyConsumeRequestImplCopyWithImpl<$Res>
+    extends _$SupplyConsumeRequestCopyWithImpl<$Res, _$SupplyConsumeRequestImpl>
+    implements _$$SupplyConsumeRequestImplCopyWith<$Res> {
+  __$$SupplyConsumeRequestImplCopyWithImpl(
+    _$SupplyConsumeRequestImpl _value,
+    $Res Function(_$SupplyConsumeRequestImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of SupplyConsumeRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? quantity = null, Object? notes = freezed}) {
+    return _then(
+      _$SupplyConsumeRequestImpl(
+        quantity: null == quantity
+            ? _value.quantity
+            : quantity // ignore: cast_nullable_to_non_nullable
+                  as num,
+        notes: freezed == notes
+            ? _value.notes
+            : notes // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$SupplyConsumeRequestImpl implements _SupplyConsumeRequest {
+  const _$SupplyConsumeRequestImpl({
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required this.quantity,
+    this.notes,
+  });
+
+  factory _$SupplyConsumeRequestImpl.fromJson(Map<String, dynamic> json) =>
+      _$$SupplyConsumeRequestImplFromJson(json);
+
+  @override
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  final num quantity;
+  @override
+  final String? notes;
+
+  @override
+  String toString() {
+    return 'SupplyConsumeRequest(quantity: $quantity, notes: $notes)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$SupplyConsumeRequestImpl &&
+            (identical(other.quantity, quantity) ||
+                other.quantity == quantity) &&
+            (identical(other.notes, notes) || other.notes == notes));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, quantity, notes);
+
+  /// Create a copy of SupplyConsumeRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$SupplyConsumeRequestImplCopyWith<_$SupplyConsumeRequestImpl>
+  get copyWith =>
+      __$$SupplyConsumeRequestImplCopyWithImpl<_$SupplyConsumeRequestImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$SupplyConsumeRequestImplToJson(this);
+  }
+}
+
+abstract class _SupplyConsumeRequest implements SupplyConsumeRequest {
+  const factory _SupplyConsumeRequest({
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+    required final num quantity,
+    final String? notes,
+  }) = _$SupplyConsumeRequestImpl;
+
+  factory _SupplyConsumeRequest.fromJson(Map<String, dynamic> json) =
+      _$SupplyConsumeRequestImpl.fromJson;
+
+  @override
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  num get quantity;
+  @override
+  String? get notes;
+
+  /// Create a copy of SupplyConsumeRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$SupplyConsumeRequestImplCopyWith<_$SupplyConsumeRequestImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
 SupplyStats _$SupplyStatsFromJson(Map<String, dynamic> json) {
   return _SupplyStats.fromJson(json);
 }

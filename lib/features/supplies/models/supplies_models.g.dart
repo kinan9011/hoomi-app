@@ -315,6 +315,20 @@ Map<String, dynamic> _$$SupplyRestockRequestImplToJson(
     'purchaseDate': value,
 };
 
+_$SupplyConsumeRequestImpl _$$SupplyConsumeRequestImplFromJson(
+  Map<String, dynamic> json,
+) => _$SupplyConsumeRequestImpl(
+  quantity: _numFromJson(json['quantity']),
+  notes: json['notes'] as String?,
+);
+
+Map<String, dynamic> _$$SupplyConsumeRequestImplToJson(
+  _$SupplyConsumeRequestImpl instance,
+) => <String, dynamic>{
+  'quantity': _numToJson(instance.quantity),
+  'notes': instance.notes,
+};
+
 _$SupplyStatsImpl _$$SupplyStatsImplFromJson(Map<String, dynamic> json) =>
     _$SupplyStatsImpl(
       totalItems: (json['totalItems'] as num).toInt(),
