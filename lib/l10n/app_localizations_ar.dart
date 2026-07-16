@@ -10250,4 +10250,41 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get pantrySuppliesLocationsLoading => 'جارٍ تحميل المواقع…';
+
+  @override
+  String get shoppingArchiveAction => 'Archive';
+
+  @override
+  String get shoppingShareHeading => 'Share…';
+
+  @override
+  String get shoppingShareText => 'Copy as text';
+
+  @override
+  String get shoppingShareCsv => 'Copy as CSV';
+
+  @override
+  String get shoppingLoadingStores => 'Loading stores…';
+
+  @override
+  String get shoppingAddStore => 'Add store';
+
+  @override
+  String get shoppingNoStoresTitle => 'No stores saved';
+
+  @override
+  String get shoppingNoStoresSubtitle =>
+      'Add a store to enable trip mode and aisle grouping.';
+
+  @override
+  String get shoppingLoadingList => 'Loading list…';
+
+  @override
+  String get shoppingLoadingTrip => 'Loading trip…';
+
+  @override
+  String get shoppingLoadingStore => 'Loading store…';
+
+  @override
+  String get shoppingLoadingRecipes => 'Loading recipes…';
 }
