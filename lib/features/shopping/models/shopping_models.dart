@@ -14,7 +14,7 @@ class ShoppingFoodItemSummary with _$ShoppingFoodItemSummary {
   const factory ShoppingFoodItemSummary({
     required String id,
     required String name,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required num quantity,
+    @JsonKey(fromJson: _intFromJson, toJson: _intToJson) required int quantity,
     required String unit,
     String? categoryId,
   }) = _ShoppingFoodItemSummary;
@@ -28,7 +28,7 @@ class ShoppingSuppliesItemSummary with _$ShoppingSuppliesItemSummary {
   const factory ShoppingSuppliesItemSummary({
     required String id,
     required String name,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required num quantity,
+    @JsonKey(fromJson: _intFromJson, toJson: _intToJson) required int quantity,
     required String unit,
     String? categoryId,
   }) = _ShoppingSuppliesItemSummary;
@@ -40,11 +40,26 @@ class ShoppingSuppliesItemSummary with _$ShoppingSuppliesItemSummary {
 // ─── Store + Aisle Models ─────────────────────────────────────────────────────
 
 @freezed
+class StoreAisle with _$StoreAisle {
+  const factory StoreAisle({
+    String? id,
+    required String name,
+    required int position,
+  }) = _StoreAisle;
+
+  factory StoreAisle.fromJson(Map<String, dynamic> json) =>
+      _$StoreAisleFromJson(json);
+}
+
+@freezed
 class StoreCreate with _$StoreCreate {
   const factory StoreCreate({
     required String name,
-    required String address,
-    String? description,
+    @Default('') String description,
+    @Default('') String address,
+    @Default('#000000') String color,
+    @Default(<StoreAisle>[]) List<StoreAisle> aisles,
+    @Default(<String, List<String>>{}) Map<String, List<String>> aisleCategoryMap,
   }) = _StoreCreate;
 
   factory StoreCreate.fromJson(Map<String, dynamic> json) =>
@@ -55,8 +70,11 @@ class StoreCreate with _$StoreCreate {
 class StoreUpdate with _$StoreUpdate {
   const factory StoreUpdate({
     required String name,
-    required String address,
-    String? description,
+    @Default('') String description,
+    @Default('') String address,
+    @Default('#000000') String color,
+    @Default(<StoreAisle>[]) List<StoreAisle> aisles,
+    @Default(<String, List<String>>{}) Map<String, List<String>> aisleCategoryMap,
   }) = _StoreUpdate;
 
   factory StoreUpdate.fromJson(Map<String, dynamic> json) =>
@@ -65,12 +83,16 @@ class StoreUpdate with _$StoreUpdate {
 
 @freezed
 class StoreOut with _$StoreOut {
+  @JsonSerializable(explicitToJson: true)
   const factory StoreOut({
     required String id,
     required String name,
-    required String address,
-    String? description,
-    int? aisleCount,
+    @Default('') String description,
+    @Default('') String address,
+    @Default('#000000') String color,
+    @Default('') String logoPath,
+    @Default(<StoreAisle>[]) List<StoreAisle> aisles,
+    @Default(<String, List<String>>{}) Map<String, List<String>> aisleCategoryMap,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: apiDateTimeOrNull,
@@ -91,7 +113,7 @@ class StoreOut with _$StoreOut {
 class AisleCreate with _$AisleCreate {
   const factory AisleCreate({
     required String name,
-    required int order,
+    required int position,
   }) = _AisleCreate;
 
   factory AisleCreate.fromJson(Map<String, dynamic> json) =>
@@ -102,7 +124,7 @@ class AisleCreate with _$AisleCreate {
 class AisleUpdate with _$AisleUpdate {
   const factory AisleUpdate({
     required String name,
-    required int order,
+    required int position,
   }) = _AisleUpdate;
 
   factory AisleUpdate.fromJson(Map<String, dynamic> json) =>
@@ -111,11 +133,12 @@ class AisleUpdate with _$AisleUpdate {
 
 @freezed
 class AisleOut with _$AisleOut {
+  @JsonSerializable(explicitToJson: true)
   const factory AisleOut({
     required String id,
     required String storeId,
     required String name,
-    required int order,
+    required int position,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: apiDateTimeOrNull,
@@ -162,12 +185,13 @@ class StoreCategoryMapping with _$StoreCategoryMapping {
 class ShoppingListCreate with _$ShoppingListCreate {
   const factory ShoppingListCreate({
     required String name,
-    String? description,
-    String? storeId,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? budget,
-    String? templateId,
-    String? defaultCategory,
+    @Default('') String description,
+    @Default('') String defaultCategory,
+    @Default(false) bool isTemplate,
+    String? sourceTemplateId,
+    @JsonKey(fromJson: _intFromJson, toJson: _intToJson)
+    @Default(0)
+    int budget,
   }) = _ShoppingListCreate;
 
   factory ShoppingListCreate.fromJson(Map<String, dynamic> json) =>
@@ -179,14 +203,9 @@ class ShoppingListUpdate with _$ShoppingListUpdate {
   const factory ShoppingListUpdate({
     String? name,
     String? description,
-    String? storeId,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? budget,
-    @JsonKey(
-      fromJson: _nullableShoppingListStatusFromJson,
-      toJson: _nullableShoppingListStatusToJson,
-    )
-    ShoppingListStatus? status,
+    String? defaultCategory,
+    @JsonKey(fromJson: _nullableIntFromJson, toJson: _nullableIntToJson)
+    int? budget,
   }) = _ShoppingListUpdate;
 
   factory ShoppingListUpdate.fromJson(Map<String, dynamic> json) =>
@@ -199,28 +218,12 @@ class ShoppingListOut with _$ShoppingListOut {
   const factory ShoppingListOut({
     required String id,
     required String name,
-    String? description,
+    @Default('') String description,
     @JsonKey(
       fromJson: ShoppingListStatus.fromJson,
       toJson: _shoppingListStatusToJson,
     )
     required ShoppingListStatus status,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? budget,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? spent,
-    String? storeId,
-    StoreOut? store,
-    @Default(<ShoppingItemOut>[]) List<ShoppingItemOut> items,
-    @Default(0) int itemCount,
-    @Default(0) int checkedCount,
-    String? defaultCategory,
-    @Default(false) bool isTemplate,
-    String? sourceTemplateId,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? estimatedTotal,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? actualTotal,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: apiDateTimeOrNull,
@@ -236,24 +239,24 @@ class ShoppingListOut with _$ShoppingListOut {
       toJson: apiDateTimeOrNull,
     )
     DateTime? updatedAt,
+    @Default(0) int itemCount,
+    @Default(0) int checkedCount,
+    @Default('') String defaultCategory,
+    @Default(false) bool isTemplate,
+    String? sourceTemplateId,
+    @JsonKey(fromJson: _intFromJson, toJson: _intToJson)
+    @Default(0)
+    int budget,
+    @JsonKey(fromJson: _intFromJson, toJson: _intToJson)
+    @Default(0)
+    int estimatedTotal,
+    @JsonKey(fromJson: _intFromJson, toJson: _intToJson)
+    @Default(0)
+    int actualTotal,
   }) = _ShoppingListOut;
 
   factory ShoppingListOut.fromJson(Map<String, dynamic> json) =>
       _$ShoppingListOutFromJson(json);
-}
-
-@freezed
-class ShoppingListPaginatedResult with _$ShoppingListPaginatedResult {
-  @JsonSerializable(explicitToJson: true)
-  const factory ShoppingListPaginatedResult({
-    @Default(<ShoppingListOut>[]) List<ShoppingListOut> items,
-    required int total,
-    required int page,
-    required int pageSize,
-  }) = _ShoppingListPaginatedResult;
-
-  factory ShoppingListPaginatedResult.fromJson(Map<String, dynamic> json) =>
-      _$ShoppingListPaginatedResultFromJson(json);
 }
 
 @freezed
@@ -266,9 +269,7 @@ class ShoppingListQuery with _$ShoppingListQuery {
       toJson: _nullableShoppingListStatusToJson,
     )
     ShoppingListStatus? status,
-    String? search,
-    int? page,
-    int? pageSize,
+    @JsonKey(name: 'isTemplate') bool? isTemplate,
   }) = _ShoppingListQuery;
 
   factory ShoppingListQuery.fromJson(Map<String, dynamic> json) =>
@@ -277,9 +278,7 @@ class ShoppingListQuery with _$ShoppingListQuery {
   Map<String, dynamic> toQueryParameters() {
     final params = <String, dynamic>{};
     if (status != null) params['status'] = status!.toJson();
-    if (search != null) params['search'] = search!;
-    if (page != null) params['page'] = page!;
-    if (pageSize != null) params['pageSize'] = pageSize!;
+    if (isTemplate != null) params['isTemplate'] = '$isTemplate';
     return params;
   }
 }
@@ -290,17 +289,16 @@ class ShoppingListQuery with _$ShoppingListQuery {
 class ShoppingItemCreate with _$ShoppingItemCreate {
   const factory ShoppingItemCreate({
     required String name,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required num quantity,
-    @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
-    required PantryUnit unit,
-    String? categoryId,
-    String? notes,
-    String? linkedFoodItemId,
-    String? linkedSupplyItemId,
+    @JsonKey(fromJson: _intFromJson, toJson: _intToJson)
+    required int quantity,
+    required String unit,
+    @Default('') String notes,
+    @Default('food') String category,
+    String? foodItemId,
+    String? suppliesItemId,
     @Default(<String>[]) List<String> storeIds,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? estimatedPrice,
-    String? category,
+    @JsonKey(fromJson: _nullableIntFromJson, toJson: _nullableIntToJson)
+    int? estimatedPrice,
   }) = _ShoppingItemCreate;
 
   factory ShoppingItemCreate.fromJson(Map<String, dynamic> json) =>
@@ -311,26 +309,20 @@ class ShoppingItemCreate with _$ShoppingItemCreate {
 class ShoppingItemUpdate with _$ShoppingItemUpdate {
   const factory ShoppingItemUpdate({
     String? name,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? quantity,
-    @JsonKey(fromJson: _nullablePantryUnitFromJson, toJson: _nullablePantryUnitToJson)
-    PantryUnit? unit,
-    @JsonKey(
-      fromJson: _nullableShoppingItemStatusFromJson,
-      toJson: _nullableShoppingItemStatusToJson,
-    )
-    ShoppingItemStatus? status,
+    @JsonKey(fromJson: _nullableIntFromJson, toJson: _nullableIntToJson)
+    int? quantity,
+    String? unit,
     String? notes,
-    String? linkedFoodItemId,
-    String? linkedSupplyItemId,
-    List<String>? storeIds,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? estimatedPrice,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? actualPrice,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? actualQuantity,
     String? category,
+    String? foodItemId,
+    String? suppliesItemId,
+    List<String>? storeIds,
+    @JsonKey(fromJson: _nullableIntFromJson, toJson: _nullableIntToJson)
+    int? estimatedPrice,
+    @JsonKey(fromJson: _nullableIntFromJson, toJson: _nullableIntToJson)
+    int? actualPrice,
+    @JsonKey(fromJson: _nullableIntFromJson, toJson: _nullableIntToJson)
+    int? actualQuantity,
   }) = _ShoppingItemUpdate;
 
   factory ShoppingItemUpdate.fromJson(Map<String, dynamic> json) =>
@@ -339,37 +331,20 @@ class ShoppingItemUpdate with _$ShoppingItemUpdate {
 
 @freezed
 class ShoppingItemOut with _$ShoppingItemOut {
+  const ShoppingItemOut._();
+
   @JsonSerializable(explicitToJson: true)
   const factory ShoppingItemOut({
     required String id,
-    String? listId,
     required String name,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required num quantity,
-    @JsonKey(fromJson: _pantryUnitFromJsonOrPiece, toJson: _pantryUnitToJson)
-    required PantryUnit unit,
-    @JsonKey(
-      name: 'checked',
-      fromJson: _shoppingItemStatusFromChecked,
-      toJson: _shoppingItemStatusCheckedToJson,
-    )
-    required ShoppingItemStatus status,
-    String? notes,
-    String? linkedFoodItemId,
-    String? linkedSupplyItemId,
-    String? categoryId,
-    String? aisleId,
-    @Default(<StoreOut>[]) List<StoreOut> stores,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? estimatedPrice,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? actualPrice,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? actualQuantity,
-    String? photoPath,
-    String? category,
-    String? origin,
-    ShoppingFoodItemSummary? foodItem,
-    ShoppingSuppliesItemSummary? suppliesItem,
+    @JsonKey(fromJson: _intFromJson, toJson: _intToJson)
+    required int quantity,
+    required String unit,
+    @JsonKey(name: 'checked')
+    required bool checked,
+    @Default('') String origin,
+    @Default('') String notes,
+    @Default('food') String category,
     String? sourceItemId,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
@@ -381,112 +356,181 @@ class ShoppingItemOut with _$ShoppingItemOut {
       toJson: apiDateTimeOrNull,
     )
     DateTime? updatedAt,
+    ShoppingFoodItemSummary? foodItem,
+    ShoppingSuppliesItemSummary? suppliesItem,
+    @Default(<StoreOut>[]) List<StoreOut> stores,
+    @JsonKey(fromJson: _intFromJson, toJson: _intToJson)
+    @Default(0)
+    int estimatedPrice,
+    @JsonKey(fromJson: _intFromJson, toJson: _intToJson)
+    @Default(0)
+    int actualPrice,
+    @JsonKey(fromJson: _nullableIntFromJson, toJson: _nullableIntToJson)
+    int? actualQuantity,
+    @Default('') String photoPath,
   }) = _ShoppingItemOut;
 
   factory ShoppingItemOut.fromJson(Map<String, dynamic> json) =>
       _$ShoppingItemOutFromJson(json);
 }
 
-// ─── Template Models ──────────────────────────────────────────────────────────
+// ─── Action / Picker DTOs ─────────────────────────────────────────────────────
 
 @freezed
-class ShoppingTemplateCreate with _$ShoppingTemplateCreate {
-  const factory ShoppingTemplateCreate({
-    required String name,
-    String? description,
-    String? storeId,
-  }) = _ShoppingTemplateCreate;
+class CompleteItemAction with _$CompleteItemAction {
+  const factory CompleteItemAction({
+    required String shoppingItemId,
+    required String action,
+    String? linkToId,
+  }) = _CompleteItemAction;
 
-  factory ShoppingTemplateCreate.fromJson(Map<String, dynamic> json) =>
-      _$ShoppingTemplateCreateFromJson(json);
+  factory CompleteItemAction.fromJson(Map<String, dynamic> json) =>
+      _$CompleteItemActionFromJson(json);
 }
 
 @freezed
-class ShoppingTemplateUpdate with _$ShoppingTemplateUpdate {
-  const factory ShoppingTemplateUpdate({
-    String? name,
-    String? description,
-    String? storeId,
-  }) = _ShoppingTemplateUpdate;
+class CompleteListRequest with _$CompleteListRequest {
+  const factory CompleteListRequest({
+    @Default(<CompleteItemAction>[]) List<CompleteItemAction> itemActions,
+  }) = _CompleteListRequest;
 
-  factory ShoppingTemplateUpdate.fromJson(Map<String, dynamic> json) =>
-      _$ShoppingTemplateUpdateFromJson(json);
+  factory CompleteListRequest.fromJson(Map<String, dynamic> json) =>
+      _$CompleteListRequestFromJson(json);
 }
 
 @freezed
-class ShoppingTemplateOut with _$ShoppingTemplateOut {
-  const factory ShoppingTemplateOut({
-    required String id,
-    required String name,
-    String? description,
+class ToggleItemRequest with _$ToggleItemRequest {
+  const factory ToggleItemRequest({
+    @JsonKey(fromJson: _nullableIntFromJson, toJson: _nullableIntToJson)
+    int? actualQuantity,
+    @JsonKey(fromJson: _nullableIntFromJson, toJson: _nullableIntToJson)
+    int? actualPrice,
+  }) = _ToggleItemRequest;
+
+  factory ToggleItemRequest.fromJson(Map<String, dynamic> json) =>
+      _$ToggleItemRequestFromJson(json);
+}
+
+@freezed
+class SyncItemsRequest with _$SyncItemsRequest {
+  const factory SyncItemsRequest({
+    required List<String> itemIds,
+  }) = _SyncItemsRequest;
+
+  factory SyncItemsRequest.fromJson(Map<String, dynamic> json) =>
+      _$SyncItemsRequestFromJson(json);
+}
+
+// ─── Analytics Models (new backend shapes) ────────────────────────────────────
+
+@freezed
+class SpendingPeriod with _$SpendingPeriod {
+  const factory SpendingPeriod({
+    required String period,
+    @JsonKey(fromJson: _intFromJson, toJson: _intToJson) required int total,
+    @Default(0) int itemCount,
+  }) = _SpendingPeriod;
+
+  factory SpendingPeriod.fromJson(Map<String, dynamic> json) =>
+      _$SpendingPeriodFromJson(json);
+}
+
+@freezed
+class StoreSpending with _$StoreSpending {
+  const factory StoreSpending({
     String? storeId,
-    required int itemCount,
+    required String storeName,
+    @JsonKey(fromJson: _intFromJson, toJson: _intToJson) required int total,
+  }) = _StoreSpending;
+
+  factory StoreSpending.fromJson(Map<String, dynamic> json) =>
+      _$StoreSpendingFromJson(json);
+}
+
+@freezed
+class TopItem with _$TopItem {
+  const factory TopItem({
+    required String name,
+    @JsonKey(fromJson: _intFromJson, toJson: _intToJson) required int total,
+    @Default(0) int count,
+  }) = _TopItem;
+
+  factory TopItem.fromJson(Map<String, dynamic> json) =>
+      _$TopItemFromJson(json);
+}
+
+@freezed
+class SpendingOverview with _$SpendingOverview {
+  @JsonSerializable(explicitToJson: true)
+  const factory SpendingOverview({
+    @Default(<SpendingPeriod>[]) List<SpendingPeriod> totals,
+    @Default(<StoreSpending>[]) List<StoreSpending> byStore,
+    @Default(<TopItem>[]) List<TopItem> topItems,
+  }) = _SpendingOverview;
+
+  factory SpendingOverview.fromJson(Map<String, dynamic> json) =>
+      _$SpendingOverviewFromJson(json);
+}
+
+@freezed
+class FrequencyItem with _$FrequencyItem {
+  const factory FrequencyItem({
+    required String name,
+    @Default(0) int purchaseCount,
+    @JsonKey(fromJson: _nullableIntFromJson, toJson: _nullableIntToJson)
+    int? avgIntervalDays,
+  }) = _FrequencyItem;
+
+  factory FrequencyItem.fromJson(Map<String, dynamic> json) =>
+      _$FrequencyItemFromJson(json);
+}
+
+@freezed
+class FrequencyResult with _$FrequencyResult {
+  @JsonSerializable(explicitToJson: true)
+  const factory FrequencyResult({
+    @Default(<FrequencyItem>[]) List<FrequencyItem> items,
+  }) = _FrequencyResult;
+
+  factory FrequencyResult.fromJson(Map<String, dynamic> json) =>
+      _$FrequencyResultFromJson(json);
+}
+
+@freezed
+class SeasonalItem with _$SeasonalItem {
+  const factory SeasonalItem({
+    required String name,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: apiDateTimeOrNull,
     )
-    DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
-    DateTime? updatedAt,
-  }) = _ShoppingTemplateOut;
+    DateTime? lastBought,
+    @Default(0) int yearsBought,
+  }) = _SeasonalItem;
 
-  factory ShoppingTemplateOut.fromJson(Map<String, dynamic> json) =>
-      _$ShoppingTemplateOutFromJson(json);
-}
-
-// ─── Trip Mode Models ─────────────────────────────────────────────────────────
-
-@freezed
-class ShoppingTripItem with _$ShoppingTripItem {
-  const factory ShoppingTripItem({
-    required String id,
-    required String name,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required num quantity,
-    @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
-    required PantryUnit unit,
-    required bool checked,
-    required int aisleOrder,
-  }) = _ShoppingTripItem;
-
-  factory ShoppingTripItem.fromJson(Map<String, dynamic> json) =>
-      _$ShoppingTripItemFromJson(json);
+  factory SeasonalItem.fromJson(Map<String, dynamic> json) =>
+      _$SeasonalItemFromJson(json);
 }
 
 @freezed
-class ShoppingTripGroup with _$ShoppingTripGroup {
+class SeasonalResult with _$SeasonalResult {
   @JsonSerializable(explicitToJson: true)
-  const factory ShoppingTripGroup({
-    required String aisleName,
-    required int aisleOrder,
-    @Default(<ShoppingTripItem>[]) List<ShoppingTripItem> items,
-  }) = _ShoppingTripGroup;
+  const factory SeasonalResult({
+    @Default(<SeasonalItem>[]) List<SeasonalItem> suggestions,
+  }) = _SeasonalResult;
 
-  factory ShoppingTripGroup.fromJson(Map<String, dynamic> json) =>
-      _$ShoppingTripGroupFromJson(json);
+  factory SeasonalResult.fromJson(Map<String, dynamic> json) =>
+      _$SeasonalResultFromJson(json);
 }
 
-@freezed
-class ShoppingTripOut with _$ShoppingTripOut {
-  @JsonSerializable(explicitToJson: true)
-  const factory ShoppingTripOut({
-    @Default(<ShoppingTripGroup>[]) List<ShoppingTripGroup> groups,
-  }) = _ShoppingTripOut;
-
-  factory ShoppingTripOut.fromJson(Map<String, dynamic> json) =>
-      _$ShoppingTripOutFromJson(json);
-}
-
-// ─── Analytics Models ─────────────────────────────────────────────────────────
+// ─── Analytics Models (legacy client shapes) ─────────────────────────────────
 
 @freezed
 class SpendingByCategory with _$SpendingByCategory {
   const factory SpendingByCategory({
     required String categoryId,
     required String categoryName,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required num amount,
+    @JsonKey(fromJson: _intFromJson, toJson: _intToJson) required int amount,
   }) = _SpendingByCategory;
 
   factory SpendingByCategory.fromJson(Map<String, dynamic> json) =>
@@ -497,7 +541,7 @@ class SpendingByCategory with _$SpendingByCategory {
 class SpendingByMonth with _$SpendingByMonth {
   const factory SpendingByMonth({
     required String month,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required num amount,
+    @JsonKey(fromJson: _intFromJson, toJson: _intToJson) required int amount,
   }) = _SpendingByMonth;
 
   factory SpendingByMonth.fromJson(Map<String, dynamic> json) =>
@@ -508,7 +552,7 @@ class SpendingByMonth with _$SpendingByMonth {
 class ShoppingSpendingAnalytics with _$ShoppingSpendingAnalytics {
   @JsonSerializable(explicitToJson: true)
   const factory ShoppingSpendingAnalytics({
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required num totalSpent,
+    @JsonKey(fromJson: _intFromJson, toJson: _intToJson) required int totalSpent,
     @Default(<SpendingByCategory>[]) List<SpendingByCategory> byCategory,
     @Default(<SpendingByMonth>[]) List<SpendingByMonth> byMonth,
   }) = _ShoppingSpendingAnalytics;
@@ -522,8 +566,8 @@ class FrequentItem with _$FrequentItem {
   const factory FrequentItem({
     required String itemName,
     required int purchaseCount,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? avgIntervalDays,
+    @JsonKey(fromJson: _nullableIntFromJson, toJson: _nullableIntToJson)
+    int? avgIntervalDays,
   }) = _FrequentItem;
 
   factory FrequentItem.fromJson(Map<String, dynamic> json) =>
@@ -535,8 +579,8 @@ class ShoppingFrequencyAnalytics with _$ShoppingFrequencyAnalytics {
   @JsonSerializable(explicitToJson: true)
   const factory ShoppingFrequencyAnalytics({
     @Default(<FrequentItem>[]) List<FrequentItem> mostPurchased,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
-    num? avgReorderIntervalDays,
+    @JsonKey(fromJson: _nullableIntFromJson, toJson: _nullableIntToJson)
+    int? avgReorderIntervalDays,
   }) = _ShoppingFrequencyAnalytics;
 
   factory ShoppingFrequencyAnalytics.fromJson(Map<String, dynamic> json) =>
@@ -580,25 +624,6 @@ class ShoppingAnalyticsOut with _$ShoppingAnalyticsOut {
       _$ShoppingAnalyticsOutFromJson(json);
 }
 
-// ─── SSE Event Model ──────────────────────────────────────────────────────────
-
-@freezed
-class ShoppingSSEEvent with _$ShoppingSSEEvent {
-  @JsonSerializable(explicitToJson: true)
-  const factory ShoppingSSEEvent({
-    @JsonKey(
-      fromJson: ShoppingSSEEventType.fromJson,
-      toJson: _shoppingSSEEventTypeToJson,
-    )
-    required ShoppingSSEEventType type,
-    ShoppingItemOut? item,
-    ShoppingListOut? list,
-  }) = _ShoppingSSEEvent;
-
-  factory ShoppingSSEEvent.fromJson(Map<String, dynamic> json) =>
-      _$ShoppingSSEEventFromJson(json);
-}
-
 // ─── Private Serialization Helpers ────────────────────────────────────────────
 
 DateTime? _nullableDateTimeFromJson(Object? value) {
@@ -623,60 +648,26 @@ DateTime? _nullableDateTimeFromJson(Object? value) {
   return null;
 }
 
-num? _nullableNumFromJson(Object? value) {
-  if (value == null) {
-    return null;
-  }
+int _intFromJson(Object? value) {
+  if (value is int) return value;
+  if (value is num) return value.toInt();
+  if (value is String) return int.tryParse(value) ?? 0;
+  return 0;
+}
 
-  if (value is num) {
-    return value;
-  }
+Object _intToJson(int value) => value;
 
-  if (value is String) {
-    final trimmed = value.trim();
-    if (trimmed.isEmpty) {
-      return null;
-    }
-    return num.tryParse(trimmed);
-  }
-
+int? _nullableIntFromJson(Object? value) {
+  if (value == null) return null;
+  if (value is int) return value;
+  if (value is num) return value.toInt();
+  if (value is String) return int.tryParse(value);
   return null;
 }
 
-Object? _nullableNumToJson(num? value) => value;
-
-num _numFromJson(Object? value) => _nullableNumFromJson(value) ?? 0;
-
-Object _numToJson(num value) => value;
-
-String _pantryUnitToJson(PantryUnit u) => u.toJson();
+Object? _nullableIntToJson(int? value) => value;
 
 String _shoppingListStatusToJson(ShoppingListStatus s) => s.toJson();
 ShoppingListStatus? _nullableShoppingListStatusFromJson(Object? value) =>
     value == null ? null : ShoppingListStatus.fromJson(value as String);
 String? _nullableShoppingListStatusToJson(ShoppingListStatus? s) => s?.toJson();
-
-String _shoppingItemStatusToJson(ShoppingItemStatus s) => s.toJson();
-ShoppingItemStatus? _nullableShoppingItemStatusFromJson(Object? value) =>
-    value == null ? null : ShoppingItemStatus.fromJson(value as String);
-String? _nullableShoppingItemStatusToJson(ShoppingItemStatus? s) => s?.toJson();
-
-ShoppingItemStatus _shoppingItemStatusFromChecked(Object? value) {
-  if (value is bool) {
-    return value ? ShoppingItemStatus.checked : ShoppingItemStatus.pending;
-  }
-  if (value is String) return ShoppingItemStatus.fromJson(value);
-  return ShoppingItemStatus.pending;
-}
-
-bool _shoppingItemStatusCheckedToJson(ShoppingItemStatus s) =>
-    s == ShoppingItemStatus.checked;
-
-PantryUnit? _nullablePantryUnitFromJson(Object? value) =>
-    value == null ? null : PantryUnit.fromJson(value as String);
-String? _nullablePantryUnitToJson(PantryUnit? u) => u?.toJson();
-
-PantryUnit _pantryUnitFromJsonOrPiece(Object? value) =>
-    value == null ? PantryUnit.piece : PantryUnit.fromJson(value as String);
-
-String _shoppingSSEEventTypeToJson(ShoppingSSEEventType t) => t.toJson();
