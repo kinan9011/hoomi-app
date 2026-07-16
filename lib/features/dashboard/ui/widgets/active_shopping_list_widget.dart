@@ -6,6 +6,7 @@ import '../../../../core/pantry/pantry_enums.dart';
 import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../shopping/data/shopping_detail_controller.dart';
 import '../../../shopping/data/shopping_list_preview_provider.dart';
 import '../../../shopping/data/shopping_lists_controller.dart';
 import '../../../shopping/models/shopping_models.dart';
@@ -19,7 +20,16 @@ class ActiveShoppingListWidget extends ConsumerWidget {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
 
-    if (state.items.isEmpty) {
+    // ponytail: pick the first non-completed/non-archived/non-template list;
+    // never silently fall back to a completed one.
+    final active = state.items
+        .where(
+          (l) =>
+              l.status == ShoppingListStatus.active && !l.isTemplate,
+        )
+        .toList();
+
+    if (active.isEmpty) {
       return Card(
         elevation: 0,
         shape: RoundedRectangleBorder(
@@ -52,11 +62,7 @@ class ActiveShoppingListWidget extends ConsumerWidget {
       );
     }
 
-    final list = state.items.firstWhere(
-      (l) => l.status == ShoppingListStatus.active && !l.isTemplate,
-      orElse: () => state.items.first,
-    );
-
+    final list = active.first;
     final totalCount = list.itemCount;
     final checkedCount = list.checkedCount;
     final progress = totalCount == 0 ? 0.0 : checkedCount / totalCount;
@@ -132,6 +138,8 @@ class ActiveShoppingListWidget extends ConsumerWidget {
                 ),
                 const SizedBox(height: HoomiSpacing.sm),
                 _PreviewSection(listId: list.id),
+                const SizedBox(height: HoomiSpacing.xs),
+                _QuickAddRow(listId: list.id),
               ],
             ),
           ),
@@ -156,58 +164,116 @@ class _PreviewSection extends ConsumerWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            for (final item in items) _PreviewRow(item: item, theme: theme),
+            for (final item in items.take(5))
+              _PreviewRow(item: item, listId: listId, theme: theme),
           ],
         );
       },
       loading: () => const LinearProgressIndicator(minHeight: 2),
-      error: (_, __) => const SizedBox.shrink(),
+      error: (_, _) => const SizedBox.shrink(),
     );
   }
 }
 
-class _PreviewRow extends StatelessWidget {
-  const _PreviewRow({required this.item, required this.theme});
+class _PreviewRow extends ConsumerWidget {
+  const _PreviewRow({
+    required this.item,
+    required this.listId,
+    required this.theme,
+  });
 
   final ShoppingItemOut item;
+  final String listId;
   final ThemeData theme;
 
   @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xs),
-      child: Row(
-        children: [
-          Icon(
+  Widget build(BuildContext context, WidgetRef ref) {
+    return CheckboxListTile(
+      dense: true,
+      contentPadding: EdgeInsets.zero,
+      value: item.checked,
+      onChanged: (_) => ref
+          .read(shoppingDetailControllerProvider(listId).notifier)
+          .toggleItemChecked(
+            item.id,
             item.checked
-                ? Icons.check_box_outlined
-                : Icons.check_box_outline_blank,
-            size: 18,
-            color: item.checked
-                ? theme.colorScheme.primary
-                : theme.colorScheme.onSurfaceVariant,
+                ? ShoppingItemStatus.pending
+                : ShoppingItemStatus.checked,
           ),
-          const SizedBox(width: HoomiSpacing.sm),
-          Expanded(
-            child: Text(
-              item.name,
-              style: theme.textTheme.bodySmall?.copyWith(
-                decoration:
-                    item.checked ? TextDecoration.lineThrough : null,
-              ),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-          if (item.quantity > 0)
-            Text(
+      title: Text(
+        item.name,
+        style: theme.textTheme.bodySmall?.copyWith(
+          decoration:
+              item.checked ? TextDecoration.lineThrough : null,
+        ),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      ),
+      subtitle: item.quantity > 0
+          ? Text(
               '${item.quantity} ${item.unit}'.trim(),
               style: theme.textTheme.labelSmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
+            )
+          : null,
+    );
+  }
+}
+
+class _QuickAddRow extends ConsumerStatefulWidget {
+  const _QuickAddRow({required this.listId});
+
+  final String listId;
+
+  @override
+  ConsumerState<_QuickAddRow> createState() => _QuickAddRowState();
+}
+
+class _QuickAddRowState extends ConsumerState<_QuickAddRow> {
+  final _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _add() async {
+    final name = _controller.text.trim();
+    if (name.isEmpty) return;
+    _controller.clear();
+    await ref
+        .read(shoppingDetailControllerProvider(widget.listId).notifier)
+        .addItem(
+          ShoppingItemCreate(
+            name: name,
+            quantity: 1,
+            unit: 'pieces',
+          ),
+        );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: TextField(
+            controller: _controller,
+            decoration: const InputDecoration(
+              isDense: true,
+              hintText: 'Quick add…',
             ),
-        ],
-      ),
+            onSubmitted: (_) => _add(),
+          ),
+        ),
+        IconButton(
+          icon: const Icon(Icons.add),
+          onPressed: _add,
+          tooltip: 'Add',
+        ),
+      ],
     );
   }
 }
