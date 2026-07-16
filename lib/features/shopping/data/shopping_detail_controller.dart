@@ -127,6 +127,7 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
 
   final ShoppingRepository _repository;
   final CancelToken _cancelToken;
+  int _requestId = 0;
 
   // ─── Load / Refresh / Retry ──────────────────────────────────────────────────
 
@@ -484,8 +485,28 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
 
   // ─── Complete List (returns the updated list) ─────────────────────────────────
 
-  Future<ShoppingListOut> completeList() async {
-    final result = await _repository.completeList(state.listId, cancelToken: _cancelToken);
+  Future<ShoppingListOut> completeList({CompleteListRequest? request}) async {
+    final result = await _repository.completeList(
+      state.listId,
+      request: request,
+      cancelToken: _cancelToken,
+    );
+    await _loadDetail(refreshing: true);
+    return result;
+  }
+
+  // ─── Archive / Save as Template ──────────────────────────────────────────────
+
+  Future<void> archive() async {
+    await _repository.archiveList(state.listId, cancelToken: _cancelToken);
+    await _loadDetail(refreshing: true);
+  }
+
+  Future<ShoppingListOut> saveAsTemplate() async {
+    final result = await _repository.saveAsTemplate(
+      state.listId,
+      cancelToken: _cancelToken,
+    );
     await _loadDetail(refreshing: true);
     return result;
   }
@@ -561,24 +582,36 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
   // ─── Private helpers ─────────────────────────────────────────────────────────
 
   Future<void> _loadDetail({required bool refreshing}) async {
+    final requestId = ++_requestId;
     try {
-      final results = await Future.wait([
-        _repository.fetchList(state.listId, cancelToken: _cancelToken),
-        _repository.fetchItems(state.listId, cancelToken: _cancelToken),
-      ]);
-      if (!mounted) return;
-      final detail = results[0] as ShoppingListOut;
-      final items = results[1] as List<ShoppingItemOut>;
+      final list = await _repository.fetchList(
+        state.listId,
+        cancelToken: _cancelToken,
+      );
+      if (requestId != _requestId || !mounted) return;
+      final items = await _repository.fetchItems(
+        state.listId,
+        cancelToken: _cancelToken,
+      );
+      if (requestId != _requestId || !mounted) return;
       state = state.copyWith(
         status: ShoppingDetailStatus.loaded,
-        list: detail,
+        list: list,
         items: items,
         isRefreshing: false,
         clearError: true,
       );
+    } on NotFoundException catch (e) {
+      if (requestId != _requestId || !mounted) return;
+      printError(e, null, '[ShoppingDetailController] _loadDetail not found');
+      state = state.copyWith(
+        status: ShoppingDetailStatus.notFound,
+        isRefreshing: false,
+        error: e,
+      );
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
-      if (!mounted) return;
+      if (requestId != _requestId || !mounted) return;
       printError(e, null, '[ShoppingDetailController] _loadDetail failed');
       state = state.copyWith(
         status: state.list == null
@@ -588,20 +621,12 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
         isRefreshing: false,
       );
     } catch (error) {
-      if (!mounted) return;
+      if (requestId != _requestId || !mounted) return;
       printError(
         error,
         null,
         '[ShoppingDetailController] _loadDetail failed',
       );
-      if (error is NotFoundException) {
-        state = state.copyWith(
-          status: ShoppingDetailStatus.notFound,
-          isRefreshing: false,
-          error: error,
-        );
-        return;
-      }
       state = state.copyWith(
         status: state.list == null
             ? ShoppingDetailStatus.failure

@@ -202,6 +202,16 @@ class ShoppingListDetailScreen extends ConsumerWidget {
       return const Scaffold(body: LoadingView(message: 'Loading list...'));
     }
 
+    // Not found guard
+    if (state.status == ShoppingDetailStatus.notFound) {
+      return Scaffold(
+        appBar: AppBar(),
+        body: ErrorView(
+          message: 'List not found. It may have been deleted.',
+        ),
+      );
+    }
+
     // Failure guard
     if (state.status == ShoppingDetailStatus.failure && state.items.isEmpty) {
       return Scaffold(
