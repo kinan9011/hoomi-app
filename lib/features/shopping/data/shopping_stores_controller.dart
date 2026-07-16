@@ -121,21 +121,43 @@ class ShoppingStoresController extends StateNotifier<ShoppingStoresState> {
   }
 
   Future<void> updateStore(String id, StoreUpdate request) async {
-    await _runMutation(() async {
+    if (state.mutationStatus == ShoppingMutationStatus.submitting) return;
+    state = state.copyWith(
+      mutationStatus: ShoppingMutationStatus.submitting,
+      clearMutationError: true,
+    );
+    try {
       final updated = await _repository.updateStore(
         id,
         request,
         cancelToken: _cancelToken,
       );
+      if (!mounted) return;
       final nextStores = state.stores
           .map((s) => s.id == id ? updated : s)
           .toList(growable: false);
       state = state.copyWith(
         stores: nextStores,
-        aislesCache: {...state.aislesCache}..remove(id),
-        aisleMappingCache: {...state.aisleMappingCache}..remove(id),
+        aislesCache: Map.of(state.aislesCache)..remove(id),
+        aisleMappingCache: Map.of(state.aisleMappingCache)..remove(id),
+        mutationStatus: ShoppingMutationStatus.success,
       );
-    });
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(e, null, '[ShoppingStoresController] updateStore failed');
+      state = state.copyWith(
+        mutationStatus: ShoppingMutationStatus.failure,
+        mutationError: e,
+      );
+    } catch (error) {
+      if (!mounted) return;
+      printError(error, null, '[ShoppingStoresController] updateStore failed');
+      state = state.copyWith(
+        mutationStatus: ShoppingMutationStatus.failure,
+        mutationError: error,
+      );
+    }
   }
 
   Future<void> deleteStore(String id) async {
