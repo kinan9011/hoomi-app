@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../data/shopping_detail_controller.dart';
 import '../../data/shopping_lists_controller.dart' show ShoppingMutationStatus;
@@ -44,7 +43,9 @@ class _ShoppingAddItemSheetState extends ConsumerState<ShoppingAddItemSheet> {
     );
     _notesController = TextEditingController(text: item?.notes ?? '');
     _priceController = TextEditingController(
-      text: item?.estimatedPrice?.toString() ?? '',
+      text: item == null || item.estimatedPrice == 0
+          ? ''
+          : item.estimatedPrice.toString(),
     );
     if (item != null) {
       _selectedUnit = item.unit;
@@ -74,14 +75,20 @@ class _ShoppingAddItemSheetState extends ConsumerState<ShoppingAddItemSheet> {
         ref.read(shoppingDetailControllerProvider(widget.listId).notifier);
 
     if (_isEditing) {
+      final existing = widget.existingItem!;
+      // ponytail: edit sends full state — never emit nulls the backend
+      // interprets as zeros for storeIds/foodItemId/suppliesItemId.
       await notifier.updateItem(
-        widget.existingItem!.id,
+        existing.id,
         ShoppingItemUpdate(
           name: name,
           quantity: quantity,
           unit: _selectedUnit,
-          notes: notes.isEmpty ? notes : null,
+          notes: notes,
           category: _selectedCategory,
+          storeIds: _selectedStoreIds,
+          foodItemId: existing.foodItem?.id,
+          suppliesItemId: existing.suppliesItem?.id,
           estimatedPrice: estimatedPrice,
         ),
       );
@@ -119,7 +126,6 @@ class _ShoppingAddItemSheetState extends ConsumerState<ShoppingAddItemSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final stores = ref.watch(_addItemStoresProvider);
 
     return SafeArea(
@@ -176,7 +182,7 @@ class _ShoppingAddItemSheetState extends ConsumerState<ShoppingAddItemSheet> {
                   );
                 },
                 loading: () => const SizedBox.shrink(),
-                error: (_, __) => const SizedBox.shrink(),
+                error: (_, _) => const SizedBox.shrink(),
               ),
               const SizedBox(height: HoomiSpacing.lg),
               Row(
