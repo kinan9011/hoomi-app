@@ -170,10 +170,16 @@ class SupplyItemDetailScreen extends ConsumerWidget {
                         colors,
                         l10n,
                         state,
-                        (qty) => ref
-                            .read(suppliesDetailControllerProvider(itemId)
-                                .notifier)
-                            .consumeItem(SupplyConsumeRequest(quantity: qty)),
+                        (qty) async {
+                          await ref
+                              .read(suppliesDetailControllerProvider(itemId)
+                                  .notifier)
+                              .consumeItem(SupplyConsumeRequest(quantity: qty));
+                          return ref
+                              .read(suppliesDetailControllerProvider(itemId))
+                              .consumeStatus ==
+                              SuppliesMutationStatus.success;
+                        },
                       ),
                       const SizedBox(height: HoomiSpacing.md),
                       SectionHeader(
@@ -238,7 +244,7 @@ class SupplyItemDetailScreen extends ConsumerWidget {
     HoomiColors colors,
     AppLocalizations l10n,
     SuppliesDetailState state,
-    Future<void> Function(num qty) onConsume,
+    Future<bool> Function(num qty) onConsume,
   ) {
     final textTheme = Theme.of(context).textTheme;
     final isLowStock = item.quantity < item.lowStockThreshold;
@@ -317,7 +323,6 @@ class SupplyItemDetailScreen extends ConsumerWidget {
               const SizedBox(height: HoomiSpacing.md),
               _ConsumeStepper(
                 available: item.quantity,
-                unitName: item.unit.name,
                 isSubmitting: state.consumeStatus ==
                     SuppliesMutationStatus.submitting,
                 onSubmit: onConsume,
@@ -603,15 +608,13 @@ class _EditBatchSheetWrapper extends ConsumerWidget {
 class _ConsumeStepper extends StatefulWidget {
   const _ConsumeStepper({
     required this.available,
-    required this.unitName,
     required this.isSubmitting,
     required this.onSubmit,
   });
 
   final num available;
-  final String unitName;
   final bool isSubmitting;
-  final Future<void> Function(num qty) onSubmit;
+  final Future<bool> Function(num qty) onSubmit;
 
   @override
   State<_ConsumeStepper> createState() => _ConsumeStepperState();
@@ -655,9 +658,9 @@ class _ConsumeStepperState extends State<_ConsumeStepper> {
       return;
     }
     setState(() => _error = null);
-    await widget.onSubmit(qty);
+    final ok = await widget.onSubmit(qty);
     if (!mounted) return;
-    _qtyCtrl.text = '1';
+    if (ok) _qtyCtrl.text = '1';
   }
 
   @override
@@ -668,47 +671,42 @@ class _ConsumeStepperState extends State<_ConsumeStepper> {
     final minBound = (_parseQty() ?? 1) <= 1;
     final maxBound = (_parseQty() ?? widget.available) >= widget.available;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    return Row(
       children: [
-        Row(
-          children: [
-            IconButton(
-              icon: const Icon(Icons.remove_circle_outline),
-              onPressed: (disabled || minBound) ? null : () => _bump(-1),
+        IconButton(
+          icon: const Icon(Icons.remove_circle_outline),
+          onPressed: (disabled || minBound) ? null : () => _bump(-1),
+        ),
+        Expanded(
+          child: TextField(
+            controller: _qtyCtrl,
+            textAlign: TextAlign.center,
+            keyboardType:
+                const TextInputType.numberWithOptions(decimal: true),
+            enabled: !disabled,
+            decoration: InputDecoration(
+              labelText: l10n.pantrySuppliesConsumeQtyLabel,
+              errorText: _error,
+              isDense: true,
             ),
-            Expanded(
-              child: TextField(
-                controller: _qtyCtrl,
-                textAlign: TextAlign.center,
-                keyboardType:
-                    const TextInputType.numberWithOptions(decimal: true),
-                enabled: !disabled,
-                decoration: InputDecoration(
-                  labelText: l10n.pantrySuppliesConsumeQtyLabel,
-                  errorText: _error,
-                  isDense: true,
-                ),
-                onChanged: (_) {
-                  if (_error != null) setState(() => _error = null);
-                },
-              ),
-            ),
-            IconButton(
-              icon: const Icon(Icons.add_circle_outline),
-              onPressed: (disabled || maxBound) ? null : () => _bump(1),
-            ),
-            const SizedBox(width: HoomiSpacing.sm),
-            FilledButton.icon(
-              icon: const Icon(Icons.remove_done),
-              label: Text(l10n.pantrySuppliesConsumeCta),
-              style: FilledButton.styleFrom(
-                backgroundColor: colors.danger,
-                foregroundColor: colors.accentInk,
-              ),
-              onPressed: disabled ? null : _submit,
-            ),
-          ],
+            onChanged: (_) {
+              if (_error != null) setState(() => _error = null);
+            },
+          ),
+        ),
+        IconButton(
+          icon: const Icon(Icons.add_circle_outline),
+          onPressed: (disabled || maxBound) ? null : () => _bump(1),
+        ),
+        const SizedBox(width: HoomiSpacing.sm),
+        FilledButton.icon(
+          icon: const Icon(Icons.remove_done),
+          label: Text(l10n.pantrySuppliesConsumeCta),
+          style: FilledButton.styleFrom(
+            backgroundColor: colors.danger,
+            foregroundColor: colors.accentInk,
+          ),
+          onPressed: disabled ? null : _submit,
         ),
       ],
     );
