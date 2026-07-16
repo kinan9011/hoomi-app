@@ -19,6 +19,9 @@ void main() {
               id: listId,
               name: 'Test',
               status: ShoppingListStatus.completed,
+              budget: 0,
+              estimatedTotal: 0,
+              actualTotal: 0,
               itemCount: 0,
               checkedCount: 0,
             ));
