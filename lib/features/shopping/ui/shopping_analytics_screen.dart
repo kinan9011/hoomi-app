@@ -40,11 +40,19 @@ class _ShoppingAnalyticsScreenState
     ref.invalidate(seasonalProvider);
   }
 
+  int? _monthsForPeriod(String p) => switch (p) {
+        'week' => 1,
+        'month' => 3,
+        'year' => 12,
+        _ => null,
+      };
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final spendingAsync =
-        ref.watch(spendingProvider((period: _period, months: null)));
+    final spendingAsync = ref.watch(
+      spendingProvider((period: _period, months: _monthsForPeriod(_period))),
+    );
     final frequencyAsync = ref.watch(frequencyProvider(20));
     final seasonalAsync =
         ref.watch(seasonalProvider(DateTime.now().month));
@@ -455,11 +463,9 @@ class _FrequencySection extends StatelessWidget {
                           .map((it) => DataRow(cells: [
                                 DataCell(Text(it.name)),
                                 DataCell(Text('${it.purchaseCount}')),
-                                DataCell(Text(it.avgIntervalDays == null
-                                    ? '—'
-                                    : '${it.avgIntervalDays!.round()}')),
-                                DataCell(_PredictionLabel(
-                                    interval: it.avgIntervalDays)),
+                                DataCell(Text('${it.avgDaysBetween}')),
+                                DataCell(
+                                    _PredictionLabel(predicted: it.predictedNext)),
                               ]))
                           .toList(),
                     ),
@@ -471,17 +477,42 @@ class _FrequencySection extends StatelessWidget {
   }
 }
 
-// ponytail: heuristic — no lastBought on FrequencyItem, so bucket on avg interval alone.
 class _PredictionLabel extends StatelessWidget {
-  const _PredictionLabel({required this.interval});
+  const _PredictionLabel({required this.predicted});
 
-  final int? interval;
+  final DateTime? predicted;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final label = _label();
-    final color = _color(colors);
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    DateTime? dateOnly;
+    if (predicted != null) {
+      dateOnly = DateTime(
+        predicted!.year,
+        predicted!.month,
+        predicted!.day,
+      );
+    }
+    final daysUntil = dateOnly?.difference(today).inDays;
+    final label = daysUntil == null
+        ? 'unknown'
+        : daysUntil < 0
+            ? 'overdue'
+            : daysUntil == 0
+                ? 'today'
+                : '${daysUntil}d';
+    final color = daysUntil == null
+        ? colors.info
+        : daysUntil < 0
+            ? colors.danger
+            : daysUntil == 0
+                ? colors.warning
+                : colors.info;
+    final dateText = dateOnly == null
+        ? ''
+        : DateFormat.yMMMd().format(dateOnly);
     return Container(
       padding: const EdgeInsets.symmetric(
         horizontal: HoomiSpacing.sm,
@@ -492,7 +523,7 @@ class _PredictionLabel extends StatelessWidget {
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
       ),
       child: Text(
-        label,
+        dateText.isEmpty ? label : '$label · $dateText',
         style: TextStyle(
           fontSize: 12,
           fontWeight: FontWeight.w600,
@@ -500,21 +531,6 @@ class _PredictionLabel extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  String _label() {
-    final d = interval;
-    if (d == null) return 'future';
-    if (d <= 3) return 'today';
-    if (d <= 14) return 'soon';
-    return 'future';
-  }
-
-  Color _color(HoomiColors colors) {
-    final d = interval;
-    if (d == null || d > 14) return colors.info;
-    if (d <= 3) return colors.danger;
-    return colors.warning;
   }
 }
 

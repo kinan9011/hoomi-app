@@ -542,14 +542,18 @@ _$FrequencyItemImpl _$$FrequencyItemImplFromJson(Map<String, dynamic> json) =>
     _$FrequencyItemImpl(
       name: json['name'] as String,
       purchaseCount: (json['purchaseCount'] as num?)?.toInt() ?? 0,
-      avgIntervalDays: _nullableIntFromJson(json['avgIntervalDays']),
+      avgDaysBetween: (json['avgDaysBetween'] as num?)?.toInt() ?? 0,
+      lastPurchased: _nullableDateTimeFromJson(json['lastPurchased']),
+      predictedNext: _nullableDateTimeFromJson(json['predictedNext']),
     );
 
 Map<String, dynamic> _$$FrequencyItemImplToJson(_$FrequencyItemImpl instance) =>
     <String, dynamic>{
       'name': instance.name,
       'purchaseCount': instance.purchaseCount,
-      'avgIntervalDays': _nullableIntToJson(instance.avgIntervalDays),
+      'avgDaysBetween': instance.avgDaysBetween,
+      'lastPurchased': apiDateTimeOrNull(instance.lastPurchased),
+      'predictedNext': apiDateTimeOrNull(instance.predictedNext),
     };
 
 _$FrequencyResultImpl _$$FrequencyResultImplFromJson(

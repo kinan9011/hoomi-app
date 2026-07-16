@@ -6355,8 +6355,12 @@ FrequencyItem _$FrequencyItemFromJson(Map<String, dynamic> json) {
 mixin _$FrequencyItem {
   String get name => throw _privateConstructorUsedError;
   int get purchaseCount => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableIntFromJson, toJson: _nullableIntToJson)
-  int? get avgIntervalDays => throw _privateConstructorUsedError;
+  @JsonKey(name: 'avgDaysBetween')
+  int get avgDaysBetween => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  DateTime? get lastPurchased => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  DateTime? get predictedNext => throw _privateConstructorUsedError;
 
   /// Serializes this FrequencyItem to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -6378,8 +6382,11 @@ abstract class $FrequencyItemCopyWith<$Res> {
   $Res call({
     String name,
     int purchaseCount,
-    @JsonKey(fromJson: _nullableIntFromJson, toJson: _nullableIntToJson)
-    int? avgIntervalDays,
+    @JsonKey(name: 'avgDaysBetween') int avgDaysBetween,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    DateTime? lastPurchased,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    DateTime? predictedNext,
   });
 }
 
@@ -6400,7 +6407,9 @@ class _$FrequencyItemCopyWithImpl<$Res, $Val extends FrequencyItem>
   $Res call({
     Object? name = null,
     Object? purchaseCount = null,
-    Object? avgIntervalDays = freezed,
+    Object? avgDaysBetween = null,
+    Object? lastPurchased = freezed,
+    Object? predictedNext = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -6412,10 +6421,18 @@ class _$FrequencyItemCopyWithImpl<$Res, $Val extends FrequencyItem>
                 ? _value.purchaseCount
                 : purchaseCount // ignore: cast_nullable_to_non_nullable
                       as int,
-            avgIntervalDays: freezed == avgIntervalDays
-                ? _value.avgIntervalDays
-                : avgIntervalDays // ignore: cast_nullable_to_non_nullable
-                      as int?,
+            avgDaysBetween: null == avgDaysBetween
+                ? _value.avgDaysBetween
+                : avgDaysBetween // ignore: cast_nullable_to_non_nullable
+                      as int,
+            lastPurchased: freezed == lastPurchased
+                ? _value.lastPurchased
+                : lastPurchased // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            predictedNext: freezed == predictedNext
+                ? _value.predictedNext
+                : predictedNext // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
           )
           as $Val,
     );
@@ -6434,8 +6451,11 @@ abstract class _$$FrequencyItemImplCopyWith<$Res>
   $Res call({
     String name,
     int purchaseCount,
-    @JsonKey(fromJson: _nullableIntFromJson, toJson: _nullableIntToJson)
-    int? avgIntervalDays,
+    @JsonKey(name: 'avgDaysBetween') int avgDaysBetween,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    DateTime? lastPurchased,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    DateTime? predictedNext,
   });
 }
 
@@ -6455,7 +6475,9 @@ class __$$FrequencyItemImplCopyWithImpl<$Res>
   $Res call({
     Object? name = null,
     Object? purchaseCount = null,
-    Object? avgIntervalDays = freezed,
+    Object? avgDaysBetween = null,
+    Object? lastPurchased = freezed,
+    Object? predictedNext = freezed,
   }) {
     return _then(
       _$FrequencyItemImpl(
@@ -6467,10 +6489,18 @@ class __$$FrequencyItemImplCopyWithImpl<$Res>
             ? _value.purchaseCount
             : purchaseCount // ignore: cast_nullable_to_non_nullable
                   as int,
-        avgIntervalDays: freezed == avgIntervalDays
-            ? _value.avgIntervalDays
-            : avgIntervalDays // ignore: cast_nullable_to_non_nullable
-                  as int?,
+        avgDaysBetween: null == avgDaysBetween
+            ? _value.avgDaysBetween
+            : avgDaysBetween // ignore: cast_nullable_to_non_nullable
+                  as int,
+        lastPurchased: freezed == lastPurchased
+            ? _value.lastPurchased
+            : lastPurchased // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        predictedNext: freezed == predictedNext
+            ? _value.predictedNext
+            : predictedNext // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
       ),
     );
   }
@@ -6482,8 +6512,11 @@ class _$FrequencyItemImpl implements _FrequencyItem {
   const _$FrequencyItemImpl({
     required this.name,
     this.purchaseCount = 0,
-    @JsonKey(fromJson: _nullableIntFromJson, toJson: _nullableIntToJson)
-    this.avgIntervalDays,
+    @JsonKey(name: 'avgDaysBetween') this.avgDaysBetween = 0,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    this.lastPurchased,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    this.predictedNext,
   });
 
   factory _$FrequencyItemImpl.fromJson(Map<String, dynamic> json) =>
@@ -6495,12 +6528,18 @@ class _$FrequencyItemImpl implements _FrequencyItem {
   @JsonKey()
   final int purchaseCount;
   @override
-  @JsonKey(fromJson: _nullableIntFromJson, toJson: _nullableIntToJson)
-  final int? avgIntervalDays;
+  @JsonKey(name: 'avgDaysBetween')
+  final int avgDaysBetween;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  final DateTime? lastPurchased;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  final DateTime? predictedNext;
 
   @override
   String toString() {
-    return 'FrequencyItem(name: $name, purchaseCount: $purchaseCount, avgIntervalDays: $avgIntervalDays)';
+    return 'FrequencyItem(name: $name, purchaseCount: $purchaseCount, avgDaysBetween: $avgDaysBetween, lastPurchased: $lastPurchased, predictedNext: $predictedNext)';
   }
 
   @override
@@ -6511,14 +6550,24 @@ class _$FrequencyItemImpl implements _FrequencyItem {
             (identical(other.name, name) || other.name == name) &&
             (identical(other.purchaseCount, purchaseCount) ||
                 other.purchaseCount == purchaseCount) &&
-            (identical(other.avgIntervalDays, avgIntervalDays) ||
-                other.avgIntervalDays == avgIntervalDays));
+            (identical(other.avgDaysBetween, avgDaysBetween) ||
+                other.avgDaysBetween == avgDaysBetween) &&
+            (identical(other.lastPurchased, lastPurchased) ||
+                other.lastPurchased == lastPurchased) &&
+            (identical(other.predictedNext, predictedNext) ||
+                other.predictedNext == predictedNext));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, name, purchaseCount, avgIntervalDays);
+  int get hashCode => Object.hash(
+    runtimeType,
+    name,
+    purchaseCount,
+    avgDaysBetween,
+    lastPurchased,
+    predictedNext,
+  );
 
   /// Create a copy of FrequencyItem
   /// with the given fields replaced by the non-null parameter values.
@@ -6538,8 +6587,11 @@ abstract class _FrequencyItem implements FrequencyItem {
   const factory _FrequencyItem({
     required final String name,
     final int purchaseCount,
-    @JsonKey(fromJson: _nullableIntFromJson, toJson: _nullableIntToJson)
-    final int? avgIntervalDays,
+    @JsonKey(name: 'avgDaysBetween') final int avgDaysBetween,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    final DateTime? lastPurchased,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    final DateTime? predictedNext,
   }) = _$FrequencyItemImpl;
 
   factory _FrequencyItem.fromJson(Map<String, dynamic> json) =
@@ -6550,8 +6602,14 @@ abstract class _FrequencyItem implements FrequencyItem {
   @override
   int get purchaseCount;
   @override
-  @JsonKey(fromJson: _nullableIntFromJson, toJson: _nullableIntToJson)
-  int? get avgIntervalDays;
+  @JsonKey(name: 'avgDaysBetween')
+  int get avgDaysBetween;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  DateTime? get lastPurchased;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  DateTime? get predictedNext;
 
   /// Create a copy of FrequencyItem
   /// with the given fields replaced by the non-null parameter values.

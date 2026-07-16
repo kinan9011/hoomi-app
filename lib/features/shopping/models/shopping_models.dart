@@ -432,8 +432,17 @@ class FrequencyItem with _$FrequencyItem {
   const factory FrequencyItem({
     required String name,
     @Default(0) int purchaseCount,
-    @JsonKey(fromJson: _nullableIntFromJson, toJson: _nullableIntToJson)
-    int? avgIntervalDays,
+    @JsonKey(name: 'avgDaysBetween') @Default(0) int avgDaysBetween,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateTimeOrNull,
+    )
+    DateTime? lastPurchased,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateTimeOrNull,
+    )
+    DateTime? predictedNext,
   }) = _FrequencyItem;
 
   factory FrequencyItem.fromJson(Map<String, dynamic> json) =>
