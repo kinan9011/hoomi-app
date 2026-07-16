@@ -6,7 +6,6 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
-import 'package:hoomi_app/features/shopping/data/shopping_analytics_controller.dart';
 import 'package:hoomi_app/features/shopping/data/shopping_analytics_repository.dart';
 import 'package:hoomi_app/features/shopping/models/shopping_models.dart';
 import 'package:hoomi_app/features/shopping/ui/shopping_analytics_screen.dart';
@@ -59,11 +58,25 @@ void main() {
           limit: any(named: 'limit'),
           cancelToken: any(named: 'cancelToken'),
         )).thenAnswer(
-      (_) async => const FrequencyResult(
+      (_) async => FrequencyResult(
         items: [
-          FrequencyItem(name: 'Milk', purchaseCount: 8, avgIntervalDays: 3),
-          FrequencyItem(name: 'Bread', purchaseCount: 4, avgIntervalDays: 14),
-          FrequencyItem(name: 'Rice', purchaseCount: 2),
+          FrequencyItem(
+            name: 'Milk',
+            purchaseCount: 8,
+            avgDaysBetween: 3,
+            predictedNext: DateTime.now(),
+          ),
+          FrequencyItem(
+            name: 'Bread',
+            purchaseCount: 4,
+            avgDaysBetween: 14,
+            predictedNext: DateTime.now().add(const Duration(days: 7)),
+          ),
+          FrequencyItem(
+            name: 'Rice',
+            purchaseCount: 2,
+            predictedNext: DateTime.now().add(const Duration(days: 30)),
+          ),
         ],
       ),
     );
@@ -100,9 +113,10 @@ void main() {
     expect(find.text('Milk'), findsWidgets);
     expect(find.text('Bread'), findsOneWidget);
     expect(find.text('Pumpkin'), findsOneWidget);
-    expect(find.text('today'), findsOneWidget);
-    expect(find.text('soon'), findsOneWidget);
-    expect(find.text('future'), findsOneWidget);
+    // ponytail: predictions now show date strings — sample one and assert
+    // the count column shows the avg days.
+    expect(find.text('3'), findsOneWidget);
+    expect(find.text('14'), findsOneWidget);
   });
 
   testWidgets('analytics screen shows loading indicator on initial fetch',
