@@ -69,6 +69,10 @@ abstract final class PantryApiPaths {
   /// Record a restock event for a supply item.
   static String suppliesItemRestock(String id) => '/api/v1/supplies/items/$id/restock';
 
+  /// Record a consumption event for a supply item (decrements quantity).
+  static String suppliesItemConsume(String id) =>
+      '/api/v1/supplies/items/$id/consume';
+
   /// List / create batches for a supply item.
   static String suppliesItemBatches(String id) => '/api/v1/supplies/items/$id/batches';
 
