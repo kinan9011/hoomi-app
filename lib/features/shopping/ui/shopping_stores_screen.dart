@@ -6,6 +6,7 @@ import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
+import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/section_header.dart';
 import '../data/shopping_lists_controller.dart' show ShoppingMutationStatus;
@@ -26,6 +27,18 @@ class ShoppingStoresScreen extends ConsumerWidget {
       return Scaffold(
         appBar: AppBar(title: const Text('Stores')),
         body: const LoadingView(message: 'Loading stores...'),
+      );
+    }
+
+    if (state.status == ShoppingStoresStatus.failure && state.stores.isEmpty) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Stores')),
+        body: ErrorView(
+          message: 'Could not load stores. Check your connection and try again.',
+          onRetry: () =>
+              ref.read(shoppingStoresControllerProvider.notifier).retry(),
+          retryLabel: 'Retry',
+        ),
       );
     }
 

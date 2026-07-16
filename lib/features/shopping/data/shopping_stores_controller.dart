@@ -19,6 +19,8 @@ class ShoppingStoresState {
     this.error,
     required this.mutationStatus,
     this.mutationError,
+    this.aislesCache = const <String, List<StoreAisle>>{},
+    this.aisleMappingCache = const <String, Map<String, List<String>>>{},
   });
 
   const ShoppingStoresState.initial()
@@ -26,13 +28,19 @@ class ShoppingStoresState {
       status = ShoppingStoresStatus.initial,
       error = null,
       mutationStatus = ShoppingMutationStatus.idle,
-      mutationError = null;
+      mutationError = null,
+      aislesCache = const <String, List<StoreAisle>>{},
+      aisleMappingCache = const <String, Map<String, List<String>>>{};
 
   final List<StoreOut> stores;
   final ShoppingStoresStatus status;
   final Object? error;
   final ShoppingMutationStatus mutationStatus;
   final Object? mutationError;
+  // ponytail: client-side cache — useful for trip grouping when the detail
+  // screen needs aisle layout before the controller's full state lands.
+  final Map<String, List<StoreAisle>> aislesCache;
+  final Map<String, Map<String, List<String>>> aisleMappingCache;
 
   ShoppingStoresState copyWith({
     List<StoreOut>? stores,
@@ -42,6 +50,8 @@ class ShoppingStoresState {
     ShoppingMutationStatus? mutationStatus,
     Object? mutationError,
     bool clearMutationError = false,
+    Map<String, List<StoreAisle>>? aislesCache,
+    Map<String, Map<String, List<String>>>? aisleMappingCache,
   }) {
     return ShoppingStoresState(
       stores: stores ?? this.stores,
@@ -50,6 +60,8 @@ class ShoppingStoresState {
       mutationStatus: mutationStatus ?? this.mutationStatus,
       mutationError:
           clearMutationError ? null : (mutationError ?? this.mutationError),
+      aislesCache: aislesCache ?? this.aislesCache,
+      aisleMappingCache: aisleMappingCache ?? this.aisleMappingCache,
     );
   }
 }
@@ -117,7 +129,18 @@ class ShoppingStoresController extends StateNotifier<ShoppingStoresState> {
         ...state.stores.where((s) => s.id != storeId),
         store,
       ];
-      state = state.copyWith(stores: nextStores);
+      final nextAisles = Map<String, List<StoreAisle>>.from(
+        state.aislesCache,
+      )..[storeId] = store.aisles;
+      final nextMapping = Map<String, Map<String, List<String>>>.from(
+        state.aisleMappingCache,
+      )..[storeId] = store.aisleCategoryMap;
+      state = state.copyWith(
+        stores: nextStores,
+        aislesCache: nextAisles,
+        aisleMappingCache: nextMapping,
+        clearError: true,
+      );
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       if (!mounted) return;
@@ -126,6 +149,7 @@ class ShoppingStoresController extends StateNotifier<ShoppingStoresState> {
         null,
         '[ShoppingStoresController] loadStoreDetail failed for $storeId',
       );
+      state = state.copyWith(mutationError: e);
     } catch (error) {
       if (!mounted) return;
       printError(
@@ -133,6 +157,7 @@ class ShoppingStoresController extends StateNotifier<ShoppingStoresState> {
         null,
         '[ShoppingStoresController] loadStoreDetail failed for $storeId',
       );
+      state = state.copyWith(mutationError: error);
     }
   }
 
@@ -193,11 +218,20 @@ class ShoppingStoresController extends StateNotifier<ShoppingStoresState> {
     try {
       final result = await _repository.fetchStores(cancelToken: _cancelToken);
       if (!mounted) return;
+      final nextAisles = <String, List<StoreAisle>>{
+        for (final s in result) s.id: s.aisles,
+      };
+      final nextMapping = <String, Map<String, List<String>>>{
+        for (final s in result) s.id: s.aisleCategoryMap,
+      };
       state = state.copyWith(
         stores: result,
+        aislesCache: nextAisles,
+        aisleMappingCache: nextMapping,
         status: result.isEmpty
             ? ShoppingStoresStatus.empty
             : ShoppingStoresStatus.loaded,
+        clearError: true,
       );
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
@@ -208,6 +242,8 @@ class ShoppingStoresController extends StateNotifier<ShoppingStoresState> {
           status: ShoppingStoresStatus.failure,
           error: e,
         );
+      } else {
+        state = state.copyWith(error: e);
       }
     } catch (error) {
       if (!mounted) return;
@@ -217,6 +253,8 @@ class ShoppingStoresController extends StateNotifier<ShoppingStoresState> {
           status: ShoppingStoresStatus.failure,
           error: error,
         );
+      } else {
+        state = state.copyWith(error: error);
       }
     }
   }
