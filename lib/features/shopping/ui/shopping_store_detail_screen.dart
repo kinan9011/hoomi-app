@@ -234,10 +234,21 @@ class _ShoppingStoreDetailScreenState
             style: TextButton.styleFrom(foregroundColor: colors.danger),
             onPressed: () async {
               Navigator.of(ctx).pop();
+              final navigator = Navigator.of(context);
+              final stateBefore =
+                  ref.read(shoppingStoresControllerProvider);
               await ref
                   .read(shoppingStoresControllerProvider.notifier)
                   .deleteStore(store.id);
-              if (mounted) Navigator.of(context).pop();
+              if (!mounted) return;
+              // ponytail: only pop on success.
+              final stateAfter =
+                  ref.read(shoppingStoresControllerProvider);
+              if (stateAfter.mutationStatus == ShoppingMutationStatus.success ||
+                  (stateBefore.stores.any((s) => s.id == store.id) &&
+                      !stateAfter.stores.any((s) => s.id == store.id))) {
+                navigator.pop();
+              }
             },
             child: const Text('Delete'),
           ),
@@ -287,10 +298,11 @@ class _ShoppingStoreEditSheetState
   }
 
   void _addAisle() {
+    final id = DateTime.now().microsecondsSinceEpoch.toString();
     setState(() {
       _aisles = [
         ..._aisles,
-        StoreAisle(name: 'New aisle', position: _aisles.length),
+        StoreAisle(id: id, name: 'New aisle', position: _aisles.length),
       ];
     });
   }

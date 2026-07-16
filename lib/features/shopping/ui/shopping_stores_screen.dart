@@ -61,7 +61,7 @@ class ShoppingStoresScreen extends ConsumerWidget {
                 onTap: () => context
                     .push(Routes.shoppingStoreDetail_(id: state.stores[i].id)),
               ),
-              separatorBuilder: (_, __) => Divider(
+              separatorBuilder: (_, _) => Divider(
                 height: 1,
                 color: colors.hairlineSoft,
               ),
@@ -104,8 +104,13 @@ class _ShoppingStoreCreateSheetState
   }
 
   void _addAisle() {
+    // ponytail: stable unique IDs so PUT persistence maps name <-> id correctly.
+    final id =
+        DateTime.now().microsecondsSinceEpoch.toString();
     setState(() {
-      _aisles.add(StoreAisle(name: 'New aisle', position: _aisles.length));
+      _aisles.add(
+        StoreAisle(id: id, name: 'New aisle', position: _aisles.length),
+      );
     });
   }
 
