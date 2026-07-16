@@ -314,7 +314,10 @@ class ShoppingListDetailScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(state.list?.name ?? 'Shopping List'),
         actions: [
-          ShoppingSSEIndicator(isSseConnected: state.isSseConnected),
+          ShoppingSSEIndicator(
+            isSseConnected: state.isSseConnected,
+            connectedUsers: state.connectedUsers,
+          ),
           IconButton(
             icon: const Icon(Icons.directions_walk_outlined),
             tooltip: 'Start trip',
@@ -377,20 +380,37 @@ class ShoppingListDetailScreen extends ConsumerWidget {
       itemCount: state.items.length,
       itemBuilder: (_, i) {
         final item = state.items[i];
-        return ShoppingItemRow(
-          item: item,
-          onToggle: () => _onToggleItem(context, ref, item),
-          onDelete: () => controller.removeItem(item.id),
-          onEdit: () => showModalBottomSheet<void>(
-            context: context,
-            isScrollControlled: true,
-            builder: (_) => ShoppingAddItemSheet(
-              listId: listId,
-              existingItem: item,
-            ),
+        return CheckboxListTile(
+          value: item.checked,
+          title: Text(item.name),
+          subtitle: Text('${item.quantity} ${item.unit}'.trim()),
+          onChanged: (_) => _onToggleItem(context, ref, item),
+          secondary: PopupMenuButton<String>(
+            onSelected: (v) {
+              if (v == 'delete') {
+                controller.removeItem(item.id);
+              } else if (v == 'edit') {
+                showModalBottomSheet<void>(
+                  context: context,
+                  isScrollControlled: true,
+                  builder: (_) => ShoppingAddItemSheet(
+                    listId: listId,
+                    existingItem: item,
+                  ),
+                );
+              } else if (v == 'move') {
+                _showMoveSheet(context, item.id);
+              } else if (v == 'photo') {
+                _showPhotoSheet(context, item);
+              }
+            },
+            itemBuilder: (_) => const [
+              PopupMenuItem(value: 'edit', child: Text('Edit')),
+              PopupMenuItem(value: 'move', child: Text('Move')),
+              PopupMenuItem(value: 'photo', child: Text('Photo')),
+              PopupMenuItem(value: 'delete', child: Text('Delete')),
+            ],
           ),
-          onMove: () => _showMoveSheet(context, item.id),
-          onPhoto: () => _showPhotoSheet(context, item),
         );
       },
       separatorBuilder: (_, __) =>

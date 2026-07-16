@@ -25,6 +25,7 @@ class ShoppingDetailState {
     required this.isRefreshing,
     this.error,
     required this.isSseConnected,
+    required this.connectedUsers,
     required this.itemMutationStatus,
     this.itemMutationError,
     required this.deleteStatus,
@@ -38,6 +39,7 @@ class ShoppingDetailState {
       isRefreshing = false,
       error = null,
       isSseConnected = false,
+      connectedUsers = 1,
       itemMutationStatus = ShoppingMutationStatus.idle,
       itemMutationError = null,
       deleteStatus = ShoppingMutationStatus.idle,
@@ -50,6 +52,7 @@ class ShoppingDetailState {
   final bool isRefreshing;
   final Object? error;
   final bool isSseConnected;
+  final int connectedUsers;
   final ShoppingMutationStatus itemMutationStatus;
   final Object? itemMutationError;
   final ShoppingMutationStatus deleteStatus;
@@ -64,6 +67,7 @@ class ShoppingDetailState {
     Object? error,
     bool clearError = false,
     bool? isSseConnected,
+    int? connectedUsers,
     ShoppingMutationStatus? itemMutationStatus,
     Object? itemMutationError,
     bool clearItemMutationError = false,
@@ -79,6 +83,7 @@ class ShoppingDetailState {
       isRefreshing: isRefreshing ?? this.isRefreshing,
       error: clearError ? null : (error ?? this.error),
       isSseConnected: isSseConnected ?? this.isSseConnected,
+      connectedUsers: connectedUsers ?? this.connectedUsers,
       itemMutationStatus: itemMutationStatus ?? this.itemMutationStatus,
       itemMutationError: clearItemMutationError
           ? null
@@ -643,8 +648,12 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
       case ShoppingSSEEventType.listCompleted:
       case ShoppingSSEEventType.listUpdated:
         _loadDetail(refreshing: true);
-      case ShoppingSSEEventType.memberJoined:
       case ShoppingSSEEventType.connectionCount:
+        final count = event.count;
+        if (count != null && count > 0) {
+          state = state.copyWith(connectedUsers: count);
+        }
+      case ShoppingSSEEventType.memberJoined:
         break;
     }
   }

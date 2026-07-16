@@ -747,6 +747,8 @@ _$ShoppingSSEEventImpl _$$ShoppingSSEEventImplFromJson(
   Map<String, dynamic> json,
 ) => _$ShoppingSSEEventImpl(
   type: ShoppingSSEEventType.fromJson(json['type'] as String),
+  userId: json['userId'] as String?,
+  count: _nullableIntFromJson(json['count']),
   item: json['item'] == null
       ? null
       : ShoppingItemOut.fromJson(json['item'] as Map<String, dynamic>),
@@ -759,6 +761,8 @@ Map<String, dynamic> _$$ShoppingSSEEventImplToJson(
   _$ShoppingSSEEventImpl instance,
 ) => <String, dynamic>{
   'type': _shoppingSSEEventTypeToJson(instance.type),
+  'userId': instance.userId,
+  'count': _nullableIntToJson(instance.count),
   'item': instance.item?.toJson(),
   'list': instance.list?.toJson(),
 };

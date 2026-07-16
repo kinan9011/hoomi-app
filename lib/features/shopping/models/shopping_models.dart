@@ -636,6 +636,9 @@ class ShoppingSSEEvent with _$ShoppingSSEEvent {
       toJson: _shoppingSSEEventTypeToJson,
     )
     required ShoppingSSEEventType type,
+    String? userId,
+    @JsonKey(fromJson: _nullableIntFromJson, toJson: _nullableIntToJson)
+    int? count,
     ShoppingItemOut? item,
     ShoppingListOut? list,
   }) = _ShoppingSSEEvent;

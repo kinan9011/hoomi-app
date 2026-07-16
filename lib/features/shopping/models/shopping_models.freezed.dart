@@ -8879,6 +8879,9 @@ mixin _$ShoppingSSEEvent {
     toJson: _shoppingSSEEventTypeToJson,
   )
   ShoppingSSEEventType get type => throw _privateConstructorUsedError;
+  String? get userId => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableIntFromJson, toJson: _nullableIntToJson)
+  int? get count => throw _privateConstructorUsedError;
   ShoppingItemOut? get item => throw _privateConstructorUsedError;
   ShoppingListOut? get list => throw _privateConstructorUsedError;
 
@@ -8905,6 +8908,9 @@ abstract class $ShoppingSSEEventCopyWith<$Res> {
       toJson: _shoppingSSEEventTypeToJson,
     )
     ShoppingSSEEventType type,
+    String? userId,
+    @JsonKey(fromJson: _nullableIntFromJson, toJson: _nullableIntToJson)
+    int? count,
     ShoppingItemOut? item,
     ShoppingListOut? list,
   });
@@ -8929,6 +8935,8 @@ class _$ShoppingSSEEventCopyWithImpl<$Res, $Val extends ShoppingSSEEvent>
   @override
   $Res call({
     Object? type = null,
+    Object? userId = freezed,
+    Object? count = freezed,
     Object? item = freezed,
     Object? list = freezed,
   }) {
@@ -8938,6 +8946,14 @@ class _$ShoppingSSEEventCopyWithImpl<$Res, $Val extends ShoppingSSEEvent>
                 ? _value.type
                 : type // ignore: cast_nullable_to_non_nullable
                       as ShoppingSSEEventType,
+            userId: freezed == userId
+                ? _value.userId
+                : userId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            count: freezed == count
+                ? _value.count
+                : count // ignore: cast_nullable_to_non_nullable
+                      as int?,
             item: freezed == item
                 ? _value.item
                 : item // ignore: cast_nullable_to_non_nullable
@@ -8995,6 +9011,9 @@ abstract class _$$ShoppingSSEEventImplCopyWith<$Res>
       toJson: _shoppingSSEEventTypeToJson,
     )
     ShoppingSSEEventType type,
+    String? userId,
+    @JsonKey(fromJson: _nullableIntFromJson, toJson: _nullableIntToJson)
+    int? count,
     ShoppingItemOut? item,
     ShoppingListOut? list,
   });
@@ -9020,6 +9039,8 @@ class __$$ShoppingSSEEventImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? type = null,
+    Object? userId = freezed,
+    Object? count = freezed,
     Object? item = freezed,
     Object? list = freezed,
   }) {
@@ -9029,6 +9050,14 @@ class __$$ShoppingSSEEventImplCopyWithImpl<$Res>
             ? _value.type
             : type // ignore: cast_nullable_to_non_nullable
                   as ShoppingSSEEventType,
+        userId: freezed == userId
+            ? _value.userId
+            : userId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        count: freezed == count
+            ? _value.count
+            : count // ignore: cast_nullable_to_non_nullable
+                  as int?,
         item: freezed == item
             ? _value.item
             : item // ignore: cast_nullable_to_non_nullable
@@ -9052,6 +9081,9 @@ class _$ShoppingSSEEventImpl implements _ShoppingSSEEvent {
       toJson: _shoppingSSEEventTypeToJson,
     )
     required this.type,
+    this.userId,
+    @JsonKey(fromJson: _nullableIntFromJson, toJson: _nullableIntToJson)
+    this.count,
     this.item,
     this.list,
   });
@@ -9066,13 +9098,18 @@ class _$ShoppingSSEEventImpl implements _ShoppingSSEEvent {
   )
   final ShoppingSSEEventType type;
   @override
+  final String? userId;
+  @override
+  @JsonKey(fromJson: _nullableIntFromJson, toJson: _nullableIntToJson)
+  final int? count;
+  @override
   final ShoppingItemOut? item;
   @override
   final ShoppingListOut? list;
 
   @override
   String toString() {
-    return 'ShoppingSSEEvent(type: $type, item: $item, list: $list)';
+    return 'ShoppingSSEEvent(type: $type, userId: $userId, count: $count, item: $item, list: $list)';
   }
 
   @override
@@ -9081,13 +9118,15 @@ class _$ShoppingSSEEventImpl implements _ShoppingSSEEvent {
         (other.runtimeType == runtimeType &&
             other is _$ShoppingSSEEventImpl &&
             (identical(other.type, type) || other.type == type) &&
+            (identical(other.userId, userId) || other.userId == userId) &&
+            (identical(other.count, count) || other.count == count) &&
             (identical(other.item, item) || other.item == item) &&
             (identical(other.list, list) || other.list == list));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, type, item, list);
+  int get hashCode => Object.hash(runtimeType, type, userId, count, item, list);
 
   /// Create a copy of ShoppingSSEEvent
   /// with the given fields replaced by the non-null parameter values.
@@ -9113,6 +9152,9 @@ abstract class _ShoppingSSEEvent implements ShoppingSSEEvent {
       toJson: _shoppingSSEEventTypeToJson,
     )
     required final ShoppingSSEEventType type,
+    final String? userId,
+    @JsonKey(fromJson: _nullableIntFromJson, toJson: _nullableIntToJson)
+    final int? count,
     final ShoppingItemOut? item,
     final ShoppingListOut? list,
   }) = _$ShoppingSSEEventImpl;
@@ -9126,6 +9168,11 @@ abstract class _ShoppingSSEEvent implements ShoppingSSEEvent {
     toJson: _shoppingSSEEventTypeToJson,
   )
   ShoppingSSEEventType get type;
+  @override
+  String? get userId;
+  @override
+  @JsonKey(fromJson: _nullableIntFromJson, toJson: _nullableIntToJson)
+  int? get count;
   @override
   ShoppingItemOut? get item;
   @override
