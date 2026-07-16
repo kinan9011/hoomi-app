@@ -17122,6 +17122,66 @@ abstract class AppLocalizations {
   /// **'No categories to map. Add some first.'**
   String get shoppingAisleCategoryMapEmpty;
 
+  /// SSE indicator status when stream is connected
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get shoppingSseLive;
+
+  /// SSE indicator status while stream is opening
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting'**
+  String get shoppingSseConnecting;
+
+  /// SSE indicator showing how many users are viewing this list
+  ///
+  /// In en, this message translates to:
+  /// **'{count} online'**
+  String shoppingSseOnline(int count);
+
+  /// Empty state title for shopping list detail
+  ///
+  /// In en, this message translates to:
+  /// **'List is empty'**
+  String get shoppingListEmpty;
+
+  /// Empty state subtitle for shopping list detail
+  ///
+  /// In en, this message translates to:
+  /// **'Tap + to add your first item.'**
+  String get shoppingListEmptySubtitle;
+
+  /// Tooltip for the trip action in shopping list detail
+  ///
+  /// In en, this message translates to:
+  /// **'Start trip'**
+  String get shoppingStartTripTooltip;
+
+  /// Tooltip for the FAB that opens the add-item sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get shoppingAddItemTooltip;
+
+  /// Popup menu action that completes the current shopping list
+  ///
+  /// In en, this message translates to:
+  /// **'Complete list'**
+  String get shoppingCompleteListAction;
+
+  /// Popup menu action that deletes the current shopping list
+  ///
+  /// In en, this message translates to:
+  /// **'Delete list'**
+  String get shoppingDeleteListAction;
+
+  /// Failure message when initial shopping list fetch errors
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load list. Pull to refresh.'**
+  String get shoppingLoadFailure;
+
   /// Title for food audit log screen
   ///
   /// In en, this message translates to:

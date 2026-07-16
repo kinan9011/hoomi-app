@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class ShoppingSSEIndicator extends StatelessWidget {
   const ShoppingSSEIndicator({
@@ -17,6 +18,7 @@ class ShoppingSSEIndicator extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.extension<HoomiColors>()!;
+    final l10n = AppLocalizations.of(context)!;
     final showOnlineCount = isSseConnected && connectedUsers > 1;
 
     return Row(
@@ -26,7 +28,7 @@ class ShoppingSSEIndicator extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(right: HoomiSpacing.xs),
             child: Semantics(
-              label: '$connectedUsers online',
+              label: l10n.shoppingSseOnline(connectedUsers),
               child: Chip(
                 avatar: Icon(
                   Icons.group_outlined,
@@ -34,7 +36,7 @@ class ShoppingSSEIndicator extends StatelessWidget {
                   color: colors.brand,
                 ),
                 label: Text(
-                  '$connectedUsers online',
+                  l10n.shoppingSseOnline(connectedUsers),
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: colors.brand,
                     fontWeight: FontWeight.w600,
@@ -49,7 +51,9 @@ class ShoppingSSEIndicator extends StatelessWidget {
             ),
           ),
         Semantics(
-          label: isSseConnected ? 'SSE status: live' : 'SSE status: connecting',
+          label: isSseConnected
+              ? 'SSE status: live'
+              : 'SSE status: connecting',
           child: Chip(
             avatar: Container(
               width: 8,
@@ -60,7 +64,7 @@ class ShoppingSSEIndicator extends StatelessWidget {
               ),
             ),
             label: Text(
-              isSseConnected ? 'Live' : 'Connecting',
+              isSseConnected ? l10n.shoppingSseLive : l10n.shoppingSseConnecting,
               style: theme.textTheme.bodySmall?.copyWith(color: colors.inkMuted),
             ),
             backgroundColor: colors.surfaceAlt,

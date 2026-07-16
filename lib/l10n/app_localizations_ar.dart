@@ -9245,6 +9245,38 @@ class AppLocalizationsAr extends AppLocalizations {
       'لا توجد فئات للربط. أضف بعض الفئات أولاً.';
 
   @override
+  String get shoppingSseLive => 'Live';
+
+  @override
+  String get shoppingSseConnecting => 'Connecting';
+
+  @override
+  String shoppingSseOnline(int count) {
+    return '$count online';
+  }
+
+  @override
+  String get shoppingListEmpty => 'List is empty';
+
+  @override
+  String get shoppingListEmptySubtitle => 'Tap + to add your first item.';
+
+  @override
+  String get shoppingStartTripTooltip => 'Start trip';
+
+  @override
+  String get shoppingAddItemTooltip => 'Add item';
+
+  @override
+  String get shoppingCompleteListAction => 'Complete list';
+
+  @override
+  String get shoppingDeleteListAction => 'Delete list';
+
+  @override
+  String get shoppingLoadFailure => 'Could not load list. Pull to refresh.';
+
+  @override
   String get foodAuditTitle => 'سجل تدقيق الطعام';
 
   @override

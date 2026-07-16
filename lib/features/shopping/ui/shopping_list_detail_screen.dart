@@ -282,7 +282,7 @@ class ShoppingListDetailScreen extends ConsumerWidget {
     if (state.status == ShoppingDetailStatus.failure && state.items.isEmpty) {
       return Scaffold(
         body: ErrorView(
-          message: 'Could not load list. Pull to refresh.',
+          message: l10n.shoppingLoadFailure,
           onRetry: controller.retry,
           retryLabel: 'Retry',
         ),
@@ -290,29 +290,30 @@ class ShoppingListDetailScreen extends ConsumerWidget {
     }
 
     final isTemplateDerived = state.list?.sourceTemplateId != null;
+    final l10n = AppLocalizations.of(context)!;
     final menuItems = <PopupMenuEntry<_DetailAction>>[
-      const PopupMenuItem(
+      PopupMenuItem(
         value: _DetailAction.complete,
-        child: Text('Complete list'),
+        child: Text(l10n.shoppingCompleteListAction),
       ),
-      const PopupMenuItem(
+      PopupMenuItem(
         value: _DetailAction.saveAsTemplate,
-        child: Text('Save as template'),
+        child: Text(l10n.shoppingSaveAsTemplate),
       ),
       if (isTemplateDerived)
-        const PopupMenuItem(
+        PopupMenuItem(
           value: _DetailAction.syncNewItems,
-          child: Text('Sync new items to template'),
+          child: Text(l10n.shoppingSyncToTemplate),
         ),
-      const PopupMenuItem(
+      PopupMenuItem(
         value: _DetailAction.delete,
-        child: Text('Delete list'),
+        child: Text(l10n.shoppingDeleteListAction),
       ),
     ];
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(state.list?.name ?? 'Shopping List'),
+        title: Text(state.list?.name ?? l10n.shoppingListsTitle),
         actions: [
           ShoppingSSEIndicator(
             isSseConnected: state.isSseConnected,
@@ -320,7 +321,7 @@ class ShoppingListDetailScreen extends ConsumerWidget {
           ),
           IconButton(
             icon: const Icon(Icons.directions_walk_outlined),
-            tooltip: 'Start trip',
+            tooltip: l10n.shoppingStartTripTooltip,
             onPressed: () =>
                 context.push(Routes.shoppingListTrip_(id: listId)),
           ),
@@ -341,7 +342,7 @@ class ShoppingListDetailScreen extends ConsumerWidget {
         ],
       ),
       floatingActionButton: FloatingActionButton(
-        tooltip: 'Add item',
+        tooltip: l10n.shoppingAddItemTooltip,
         onPressed: () => showModalBottomSheet<void>(
           context: context,
           isScrollControlled: true,
@@ -370,8 +371,8 @@ class ShoppingListDetailScreen extends ConsumerWidget {
       return Center(
         child: EmptyStateView(
           icon: Icons.shopping_cart_outlined,
-          title: 'List is empty',
-          subtitle: 'Tap + to add your first item.',
+          title: l10n.shoppingListEmpty,
+          subtitle: l10n.shoppingListEmptySubtitle,
         ),
       );
     }
