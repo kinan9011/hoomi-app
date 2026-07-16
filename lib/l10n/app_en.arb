@@ -1942,6 +1942,7 @@
   "shoppingListNew": "New List",
   "shoppingListComplete": "Complete Shopping",
   "shoppingListItemsTitle": "List Items",
+  "shoppingListNotFound": "List not found. It may have been deleted.",
   "shoppingAddItem": "Add Item",
   "shoppingStoresTitle": "Stores",
   "shoppingStoreNew": "New Store",

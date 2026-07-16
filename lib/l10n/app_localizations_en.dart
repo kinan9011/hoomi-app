@@ -4666,6 +4666,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shoppingListItemsTitle => 'List Items';
 
   @override
+  String get shoppingListNotFound =>
+      'List not found. It may have been deleted.';
+
+  @override
   String get shoppingAddItem => 'Add Item';
 
   @override

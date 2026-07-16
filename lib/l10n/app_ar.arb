@@ -1637,6 +1637,7 @@
   "shoppingListNew": "قائمة جديدة",
   "shoppingListComplete": "إتمام التسوق",
   "shoppingListItemsTitle": "عناصر القائمة",
+  "shoppingListNotFound": "لم يتم العثور على القائمة. ربما تم حذفها.",
   "shoppingAddItem": "إضافة عنصر",
   "shoppingStoresTitle": "المتاجر",
   "shoppingStoreNew": "متجر جديد",

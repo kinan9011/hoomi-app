@@ -8,6 +8,7 @@ import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../l10n/app_localizations.dart';
 import '../data/shopping_detail_controller.dart';
 import '../data/shopping_repository.dart';
 import '../models/shopping_models.dart';
@@ -204,11 +205,10 @@ class ShoppingListDetailScreen extends ConsumerWidget {
 
     // Not found guard
     if (state.status == ShoppingDetailStatus.notFound) {
+      final l10n = AppLocalizations.of(context)!;
       return Scaffold(
-        appBar: AppBar(),
-        body: ErrorView(
-          message: 'List not found. It may have been deleted.',
-        ),
+        appBar: AppBar(leading: const BackButton()),
+        body: ErrorView(message: l10n.shoppingListNotFound),
       );
     }
 

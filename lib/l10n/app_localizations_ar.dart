@@ -4661,6 +4661,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shoppingListItemsTitle => 'عناصر القائمة';
 
   @override
+  String get shoppingListNotFound =>
+      'لم يتم العثور على القائمة. ربما تم حذفها.';
+
+  @override
   String get shoppingAddItem => 'إضافة عنصر';
 
   @override

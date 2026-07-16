@@ -8740,6 +8740,12 @@ abstract class AppLocalizations {
   /// **'List Items'**
   String get shoppingListItemsTitle;
 
+  /// No description provided for @shoppingListNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'List not found. It may have been deleted.'**
+  String get shoppingListNotFound;
+
   /// No description provided for @shoppingAddItem.
   ///
   /// In en, this message translates to:
