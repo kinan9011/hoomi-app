@@ -6,11 +6,14 @@ import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
+import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/section_header.dart';
+import '../../../l10n/app_localizations.dart';
 import '../data/shopping_lists_controller.dart' show ShoppingMutationStatus;
 import '../data/shopping_stores_controller.dart';
 import '../models/shopping_models.dart';
+import 'widgets/shopping_color_picker.dart';
 import 'widgets/shopping_store_card.dart';
 
 class ShoppingStoresScreen extends ConsumerWidget {
@@ -22,19 +25,34 @@ class ShoppingStoresScreen extends ConsumerWidget {
     final colors = Theme.of(context).extension<HoomiColors>()!;
 
     if (state.status == ShoppingStoresStatus.loading && state.stores.isEmpty) {
+      final l10n = AppLocalizations.of(context)!;
       return Scaffold(
-        appBar: AppBar(title: const Text('Stores')),
-        body: const LoadingView(message: 'Loading stores...'),
+        appBar: AppBar(title: Text(l10n.shoppingStoresTitle)),
+        body: LoadingView(message: l10n.shoppingLoadingStores),
       );
     }
 
+    if (state.status == ShoppingStoresStatus.failure && state.stores.isEmpty) {
+      final l10n = AppLocalizations.of(context)!;
+      return Scaffold(
+        appBar: AppBar(title: Text(l10n.shoppingStoresTitle)),
+        body: ErrorView(
+          message: 'Could not load stores. Check your connection and try again.',
+          onRetry: () =>
+              ref.read(shoppingStoresControllerProvider.notifier).retry(),
+          retryLabel: 'Retry',
+        ),
+      );
+    }
+
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Stores'),
+        title: Text(l10n.shoppingStoresTitle),
         actions: [
           IconButton(
             icon: const Icon(Icons.add),
-            tooltip: 'Add store',
+            tooltip: l10n.shoppingAddStore,
             onPressed: () => _showCreateStoreSheet(context, ref),
           ),
         ],
@@ -43,13 +61,12 @@ class ShoppingStoresScreen extends ConsumerWidget {
           ? Center(
               child: EmptyStateView(
                 icon: Icons.store_outlined,
-                title: 'No stores saved',
-                subtitle:
-                    'Add a store to enable trip mode and aisle grouping.',
+                title: l10n.shoppingNoStoresTitle,
+                subtitle: l10n.shoppingNoStoresSubtitle,
                 action: FilledButton.icon(
                   onPressed: () => _showCreateStoreSheet(context, ref),
                   icon: const Icon(Icons.add),
-                  label: const Text('Add store'),
+                  label: Text(l10n.shoppingAddStore),
                 ),
               ),
             )
@@ -60,7 +77,7 @@ class ShoppingStoresScreen extends ConsumerWidget {
                 onTap: () => context
                     .push(Routes.shoppingStoreDetail_(id: state.stores[i].id)),
               ),
-              separatorBuilder: (_, __) => Divider(
+              separatorBuilder: (_, _) => Divider(
                 height: 1,
                 color: colors.hairlineSoft,
               ),
@@ -91,6 +108,8 @@ class _ShoppingStoreCreateSheetState
   final _nameController = TextEditingController();
   final _addressController = TextEditingController();
   final _notesController = TextEditingController();
+  String _color = '#FF7043';
+  final List<StoreAisle> _aisles = <StoreAisle>[];
 
   @override
   void dispose() {
@@ -98,6 +117,32 @@ class _ShoppingStoreCreateSheetState
     _addressController.dispose();
     _notesController.dispose();
     super.dispose();
+  }
+
+  void _addAisle() {
+    // ponytail: stable unique IDs so PUT persistence maps name <-> id correctly.
+    final id =
+        DateTime.now().microsecondsSinceEpoch.toString();
+    setState(() {
+      _aisles.add(
+        StoreAisle(id: id, name: 'New aisle', position: _aisles.length),
+      );
+    });
+  }
+
+  void _renameAisle(int index, String name) {
+    setState(() {
+      _aisles[index] = _aisles[index].copyWith(name: name);
+    });
+  }
+
+  void _removeAisle(int index) {
+    setState(() {
+      _aisles.removeAt(index);
+      for (var i = 0; i < _aisles.length; i++) {
+        _aisles[i] = _aisles[i].copyWith(position: i);
+      }
+    });
   }
 
   Future<void> _submit() async {
@@ -109,6 +154,8 @@ class _ShoppingStoreCreateSheetState
         name: _nameController.text.trim(),
         address: _addressController.text.trim(),
         description: _notesController.text.trim(),
+        color: _color,
+        aisles: _aisles,
       ),
     );
     if (!mounted) return;
@@ -192,6 +239,59 @@ class _ShoppingStoreCreateSheetState
                   maxLines: 2,
                   validator: (v) => null,
                 ),
+                const SizedBox(height: HoomiSpacing.md),
+                const SectionHeader(label: 'Color'),
+                const SizedBox(height: HoomiSpacing.sm),
+                ShoppingColorPicker(
+                  value: _color,
+                  onChanged: (c) => setState(() => _color = c),
+                ),
+                const SizedBox(height: HoomiSpacing.md),
+                Row(
+                  children: [
+                    const Expanded(child: SectionHeader(label: 'Aisles')),
+                    TextButton.icon(
+                      icon: const Icon(Icons.add),
+                      label: const Text('Add'),
+                      onPressed: _addAisle,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: HoomiSpacing.sm),
+                if (_aisles.isEmpty)
+                  const Padding(
+                    padding: EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
+                    child: Text(
+                      'No aisles. Tap "Add" to create one.',
+                    ),
+                  )
+                else
+                  ..._aisles.asMap().entries.map(
+                        (entry) => Padding(
+                          padding: const EdgeInsets.symmetric(
+                              vertical: HoomiSpacing.xs),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: TextFormField(
+                                  initialValue: entry.value.name,
+                                  decoration: InputDecoration(
+                                    labelText:
+                                        'Aisle ${entry.value.position + 1}',
+                                  ),
+                                  onChanged: (v) =>
+                                      _renameAisle(entry.key, v),
+                                ),
+                              ),
+                              IconButton(
+                                icon: const Icon(Icons.delete_outline),
+                                tooltip: 'Delete',
+                                onPressed: () => _removeAisle(entry.key),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
                 const SizedBox(height: HoomiSpacing.md),
                 Row(
                   children: [

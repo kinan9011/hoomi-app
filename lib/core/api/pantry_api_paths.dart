@@ -91,12 +91,6 @@ abstract final class PantryApiPaths {
   /// List / create stores.
   static const String shoppingStores = '/api/v1/shopping/stores';
 
-  /// List / create shopping list templates.
-  static const String shoppingTemplates = '/api/v1/shopping/templates';
-
-  /// Shopping analytics dashboard data.
-  static const String shoppingAnalytics = '/api/v1/shopping/analytics';
-
   /// GET / PATCH / DELETE a shopping list.
   static String shoppingList(String id) => '/api/v1/shopping/lists/$id';
 
@@ -114,34 +108,20 @@ abstract final class PantryApiPaths {
   /// Mark a shopping list as complete.
   static String shoppingListComplete(String id) => '/api/v1/shopping/lists/$id/complete';
 
-  /// Create a shopping list from a template.
-  static String shoppingListFromTemplate(String templateId) =>
-      '/api/v1/shopping/templates/$templateId/create-list';
+  /// GET / PATCH (archive) a shopping list.
+  static String shoppingListArchive(String id) =>
+      '/api/v1/shopping/lists/$id/archive';
 
   /// Save a shopping list as a reusable template.
   static String shoppingListSaveAsTemplate(String id) =>
-      '/api/v1/shopping/lists/$id/save-template';
+      '/api/v1/shopping/lists/$id/save-as-template';
+
+  /// Create a shopping list from an existing template id.
+  static String shoppingListFromTemplate(String templateId) =>
+      '/api/v1/shopping/lists/from-template/$templateId';
 
   /// GET / PATCH / DELETE a store.
   static String shoppingStore(String id) => '/api/v1/shopping/stores/$id';
-
-  /// List / create aisles for a store.
-  static String shoppingStoreAisles(String id) => '/api/v1/shopping/stores/$id/aisles';
-
-  /// GET / PATCH / DELETE a specific aisle.
-  static String shoppingStoreAisle(String storeId, String aisleId) =>
-      '/api/v1/shopping/stores/$storeId/aisles/$aisleId';
-
-  /// Category-to-aisle mapping configuration for a store.
-  static String shoppingStoreAisleMapping(String storeId) =>
-      '/api/v1/shopping/stores/$storeId/category-mapping';
-
-  /// Optimised trip route for a list at a given store.
-  static String shoppingListTrip(String id, String storeId) =>
-      '/api/v1/shopping/lists/$id/trip/$storeId';
-
-  /// GET / PATCH / DELETE a shopping list template.
-  static String shoppingTemplate(String id) => '/api/v1/shopping/templates/$id';
 
   /// SSE stream for real-time collaboration on a shopping list.
   static String shoppingListSse(String id) => '/api/v1/shopping/lists/$id/sse';
@@ -161,9 +141,42 @@ abstract final class PantryApiPaths {
   /// Move item to another list (single id, no list_id).
   static String shoppingItemMove(String id) => '/api/v1/shopping/items/$id/move';
 
-  /// Item photo upload / serve / delete (single id, no list_id).
-  static String shoppingItemPhoto(String id) =>
+  /// Upload an item photo (multipart, `file` field).
+  static String shoppingItemPhotoUpload(String id) =>
       '/api/v1/shopping/items/$id/photo';
+
+  /// Download an item photo as bytes.
+  static String shoppingItemPhotoServe(String id) =>
+      '/api/v1/shopping/items/$id/photo';
+
+  /// Delete an item photo.
+  static String shoppingItemPhotoDelete(String id) =>
+      '/api/v1/shopping/items/$id/photo';
+
+  /// Shopping analytics: per-period spending totals.
+  static String shoppingAnalyticsSpending(String? period, int? months) {
+    final q = <String, String>{};
+    if (period != null) q['period'] = period;
+    if (months != null) q['months'] = '$months';
+    final qs = q.isEmpty ? '' : '?${Uri(queryParameters: q).query}';
+    return '/api/v1/shopping/analytics/spending$qs';
+  }
+
+  /// Shopping analytics: most-frequently purchased items.
+  static String shoppingAnalyticsFrequency(int? limit) {
+    final q = <String, String>{};
+    if (limit != null) q['limit'] = '$limit';
+    final qs = q.isEmpty ? '' : '?${Uri(queryParameters: q).query}';
+    return '/api/v1/shopping/analytics/frequency$qs';
+  }
+
+  /// Shopping analytics: seasonal suggestions for current/picked month.
+  static String shoppingAnalyticsSeasonal(int? month) {
+    final q = <String, String>{};
+    if (month != null) q['month'] = '$month';
+    final qs = q.isEmpty ? '' : '?${Uri(queryParameters: q).query}';
+    return '/api/v1/shopping/analytics/seasonal$qs';
+  }
 
   // --- Recipes ---
 
@@ -181,6 +194,9 @@ abstract final class PantryApiPaths {
 
   /// Recipe search / filter endpoint.
   static const String recipeSearch = '/api/v1/recipes/search';
+
+  /// Shopping price history feed.
+  static const String shoppingPriceHistory = '/api/v1/shopping/price-history';
 
   /// GET / PATCH / DELETE a recipe.
   static String recipe(String id) => '/api/v1/recipes/$id';
@@ -243,7 +259,7 @@ abstract final class PantryApiPaths {
 
   /// Add recipe ingredients to a shopping list.
   static String recipeAddToShoppingList(String id) =>
-      '/api/v1/recipes/$id/add-to-shopping';
+      '/api/v1/recipes/$id/add-to-list';
 
   /// GET / PATCH / DELETE a recipe category.
   static String recipeCategory(String id) => '/api/v1/recipes/categories/$id';

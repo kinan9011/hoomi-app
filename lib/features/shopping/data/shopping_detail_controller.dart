@@ -5,6 +5,7 @@ import '../../../core/api/app_exception.dart';
 import '../../../core/logging/logs.dart';
 import '../../../core/pantry/pantry_enums.dart';
 import '../models/shopping_models.dart';
+import '../ui/shopping_trip_screen.dart' show TripGroup, TripItem;
 import 'shopping_lists_controller.dart' show ShoppingMutationStatus;
 import 'shopping_repository.dart';
 import 'shopping_sse_service.dart';
@@ -24,6 +25,7 @@ class ShoppingDetailState {
     required this.isRefreshing,
     this.error,
     required this.isSseConnected,
+    required this.connectedUsers,
     required this.itemMutationStatus,
     this.itemMutationError,
     required this.deleteStatus,
@@ -37,6 +39,7 @@ class ShoppingDetailState {
       isRefreshing = false,
       error = null,
       isSseConnected = false,
+      connectedUsers = 1,
       itemMutationStatus = ShoppingMutationStatus.idle,
       itemMutationError = null,
       deleteStatus = ShoppingMutationStatus.idle,
@@ -49,6 +52,7 @@ class ShoppingDetailState {
   final bool isRefreshing;
   final Object? error;
   final bool isSseConnected;
+  final int connectedUsers;
   final ShoppingMutationStatus itemMutationStatus;
   final Object? itemMutationError;
   final ShoppingMutationStatus deleteStatus;
@@ -63,6 +67,7 @@ class ShoppingDetailState {
     Object? error,
     bool clearError = false,
     bool? isSseConnected,
+    int? connectedUsers,
     ShoppingMutationStatus? itemMutationStatus,
     Object? itemMutationError,
     bool clearItemMutationError = false,
@@ -78,6 +83,7 @@ class ShoppingDetailState {
       isRefreshing: isRefreshing ?? this.isRefreshing,
       error: clearError ? null : (error ?? this.error),
       isSseConnected: isSseConnected ?? this.isSseConnected,
+      connectedUsers: connectedUsers ?? this.connectedUsers,
       itemMutationStatus: itemMutationStatus ?? this.itemMutationStatus,
       itemMutationError: clearItemMutationError
           ? null
@@ -127,6 +133,99 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
 
   final ShoppingRepository _repository;
   final CancelToken _cancelToken;
+  StoreOut? _tripStore;
+  int _requestId = 0;
+
+  List<TripGroup> get groups {
+    if (state.items.isEmpty) return const <TripGroup>[];
+    return _groupItems(state.items, _tripStore);
+  }
+
+  void setTripStore(StoreOut? store) {
+    _tripStore = store;
+  }
+
+  List<TripGroup> _groupItems(List<ShoppingItemOut> items, StoreOut? store) {
+    final aisleForCategory = <String, StoreAisle>{};
+    final aisleNames = <int, String>{};
+    if (store != null) {
+      final aislesById = <String, StoreAisle>{
+        for (final aisle in store.aisles)
+          if (aisle.id != null) aisle.id!: aisle,
+      };
+      for (final entry in store.aisleCategoryMap.entries) {
+        final aisle = aislesById[entry.key];
+        if (aisle == null) continue;
+        for (final categoryId in entry.value) {
+          aisleForCategory[categoryId] = aisle;
+        }
+      }
+      for (final aisle in store.aisles) {
+        aisleNames[aisle.position] = aisle.name;
+      }
+    }
+
+    final here = <TripItem>[];
+    final groups = <int, List<TripItem>>{};
+    final elsewhere = <TripItem>[];
+    final otherItems = <TripItem>[];
+
+    for (final item in items) {
+      final inStore = store == null
+          ? false
+          : item.stores.any((s) => s.id == store.id);
+      // ponytail: trip partitions = (here grouped, elsewhere, other).
+      final categoryId = item.foodItem?.categoryId ??
+          item.suppliesItem?.categoryId;
+      final aisle = categoryId == null ? null : aisleForCategory[categoryId];
+
+      final tripItem = TripItem(
+        id: item.id,
+        name: item.name,
+        quantity: item.quantity,
+        unit: item.unit,
+        checked: item.checked,
+        aisleOrder: aisle?.position ?? 999,
+      );
+
+      if (store != null && !inStore) {
+        elsewhere.add(tripItem);
+        continue;
+      }
+      if (aisle == null) {
+        otherItems.add(tripItem);
+        continue;
+      }
+      here.add(tripItem);
+      groups.putIfAbsent(aisle.position, () => []).add(tripItem);
+    }
+
+    final result = groups.entries
+        .map(
+          (entry) => TripGroup(
+            aisleName: aisleNames[entry.key] ?? 'Aisle ${entry.key}',
+            aisleOrder: entry.key,
+            items: entry.value,
+          ),
+        )
+        .toList(growable: true)
+      ..sort((a, b) => a.aisleOrder.compareTo(b.aisleOrder));
+    if (otherItems.isNotEmpty) {
+      result.add(
+        TripGroup(aisleName: 'Other items', aisleOrder: 999, items: otherItems),
+      );
+    }
+    if (elsewhere.isNotEmpty) {
+      result.add(
+        TripGroup(
+          aisleName: 'Not at this store',
+          aisleOrder: 1000,
+          items: elsewhere,
+        ),
+      );
+    }
+    return result;
+  }
 
   // ─── Load / Refresh / Retry ──────────────────────────────────────────────────
 
@@ -232,7 +331,9 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
   }) async {
     // Optimistic update — replace item in list immediately.
     final optimisticItems = state.items.map((item) {
-      return item.id == itemId ? item.copyWith(status: newStatus) : item;
+      return item.id == itemId
+          ? item.copyWith(checked: newStatus == ShoppingItemStatus.checked)
+          : item;
     }).toList(growable: false);
 
     state = state.copyWith(
@@ -383,7 +484,9 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
     int? actualPrice,
   }) async {
     final optimisticItems = state.items.map((item) {
-      return item.id == itemId ? item.copyWith(status: newStatus) : item;
+      return item.id == itemId
+          ? item.copyWith(checked: newStatus == ShoppingItemStatus.checked)
+          : item;
     }).toList(growable: false);
 
     state = state.copyWith(
@@ -480,8 +583,28 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
 
   // ─── Complete List (returns the updated list) ─────────────────────────────────
 
-  Future<ShoppingListOut> completeList() async {
-    final result = await _repository.completeList(state.listId, cancelToken: _cancelToken);
+  Future<ShoppingListOut> completeList({CompleteListRequest? request}) async {
+    final result = await _repository.completeList(
+      state.listId,
+      request: request,
+      cancelToken: _cancelToken,
+    );
+    await _loadDetail(refreshing: true);
+    return result;
+  }
+
+  // ─── Archive / Save as Template ──────────────────────────────────────────────
+
+  Future<void> archive() async {
+    await _repository.archiveList(state.listId, cancelToken: _cancelToken);
+    await _loadDetail(refreshing: true);
+  }
+
+  Future<ShoppingListOut> saveAsTemplate() async {
+    final result = await _repository.saveAsTemplate(
+      state.listId,
+      cancelToken: _cancelToken,
+    );
     await _loadDetail(refreshing: true);
     return result;
   }
@@ -548,8 +671,12 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
       case ShoppingSSEEventType.listCompleted:
       case ShoppingSSEEventType.listUpdated:
         _loadDetail(refreshing: true);
-      case ShoppingSSEEventType.memberJoined:
       case ShoppingSSEEventType.connectionCount:
+        final count = event.count;
+        if (count != null && count > 0) {
+          state = state.copyWith(connectedUsers: count);
+        }
+      case ShoppingSSEEventType.memberJoined:
         break;
     }
   }
@@ -557,24 +684,36 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
   // ─── Private helpers ─────────────────────────────────────────────────────────
 
   Future<void> _loadDetail({required bool refreshing}) async {
+    final requestId = ++_requestId;
     try {
-      final results = await Future.wait([
-        _repository.fetchList(state.listId, cancelToken: _cancelToken),
-        _repository.fetchItems(state.listId, cancelToken: _cancelToken),
-      ]);
-      if (!mounted) return;
-      final detail = results[0] as ShoppingListOut;
-      final items = results[1] as List<ShoppingItemOut>;
+      final list = await _repository.fetchList(
+        state.listId,
+        cancelToken: _cancelToken,
+      );
+      if (requestId != _requestId || !mounted) return;
+      final items = await _repository.fetchItems(
+        state.listId,
+        cancelToken: _cancelToken,
+      );
+      if (requestId != _requestId || !mounted) return;
       state = state.copyWith(
         status: ShoppingDetailStatus.loaded,
-        list: detail,
+        list: list,
         items: items,
         isRefreshing: false,
         clearError: true,
       );
+    } on NotFoundException catch (e) {
+      if (requestId != _requestId || !mounted) return;
+      printError(e, null, '[ShoppingDetailController] _loadDetail not found');
+      state = state.copyWith(
+        status: ShoppingDetailStatus.notFound,
+        isRefreshing: false,
+        error: e,
+      );
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
-      if (!mounted) return;
+      if (requestId != _requestId || !mounted) return;
       printError(e, null, '[ShoppingDetailController] _loadDetail failed');
       state = state.copyWith(
         status: state.list == null
@@ -584,20 +723,12 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
         isRefreshing: false,
       );
     } catch (error) {
-      if (!mounted) return;
+      if (requestId != _requestId || !mounted) return;
       printError(
         error,
         null,
         '[ShoppingDetailController] _loadDetail failed',
       );
-      if (error is NotFoundException) {
-        state = state.copyWith(
-          status: ShoppingDetailStatus.notFound,
-          isRefreshing: false,
-          error: error,
-        );
-        return;
-      }
       state = state.copyWith(
         status: state.list == null
             ? ShoppingDetailStatus.failure

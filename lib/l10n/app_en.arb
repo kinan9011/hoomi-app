@@ -1942,6 +1942,7 @@
   "shoppingListNew": "New List",
   "shoppingListComplete": "Complete Shopping",
   "shoppingListItemsTitle": "List Items",
+  "shoppingListNotFound": "List not found. It may have been deleted.",
   "shoppingAddItem": "Add Item",
   "shoppingStoresTitle": "Stores",
   "shoppingStoreNew": "New Store",
@@ -5992,6 +5993,51 @@
   "@shoppingAisleCategoryMapEmpty": {
     "description": "Empty state for aisle category map editor"
   },
+  "shoppingSseLive": "Live",
+  "@shoppingSseLive": {
+    "description": "SSE indicator status when stream is connected"
+  },
+  "shoppingSseConnecting": "Connecting",
+  "@shoppingSseConnecting": {
+    "description": "SSE indicator status while stream is opening"
+  },
+  "shoppingSseOnline": "{count} online",
+  "@shoppingSseOnline": {
+    "description": "SSE indicator showing how many users are viewing this list",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingListEmpty": "List is empty",
+  "@shoppingListEmpty": {
+    "description": "Empty state title for shopping list detail"
+  },
+  "shoppingListEmptySubtitle": "Tap + to add your first item.",
+  "@shoppingListEmptySubtitle": {
+    "description": "Empty state subtitle for shopping list detail"
+  },
+  "shoppingStartTripTooltip": "Start trip",
+  "@shoppingStartTripTooltip": {
+    "description": "Tooltip for the trip action in shopping list detail"
+  },
+  "shoppingAddItemTooltip": "Add item",
+  "@shoppingAddItemTooltip": {
+    "description": "Tooltip for the FAB that opens the add-item sheet"
+  },
+  "shoppingCompleteListAction": "Complete list",
+  "@shoppingCompleteListAction": {
+    "description": "Popup menu action that completes the current shopping list"
+  },
+  "shoppingDeleteListAction": "Delete list",
+  "@shoppingDeleteListAction": {
+    "description": "Popup menu action that deletes the current shopping list"
+  },
+  "shoppingLoadFailure": "Could not load list. Pull to refresh.",
+  "@shoppingLoadFailure": {
+    "description": "Failure message when initial shopping list fetch errors"
+  },
   "foodAuditTitle": "Food audit log",
   "@foodAuditTitle": {
     "description": "Title for food audit log screen"
@@ -7062,5 +7108,18 @@
   "pantrySuppliesCreateStockHint": "Stock is added from the item detail screen after you create it.",
   "pantrySuppliesEditSuccess": "Supply item updated",
   "pantrySuppliesLowStockThresholdInvalid": "Threshold must be zero or higher",
-  "pantrySuppliesLocationsLoading": "Loading locations…"
+  "pantrySuppliesLocationsLoading": "Loading locations…",
+  "shoppingArchiveAction": "Archive",
+  "shoppingShareHeading": "Share…",
+  "shoppingShareText": "Copy as text",
+  "shoppingShareCsv": "Copy as CSV",
+  "shoppingLoadingStores": "Loading stores…",
+  "shoppingStoresTitle": "Stores",
+  "shoppingAddStore": "Add store",
+  "shoppingNoStoresTitle": "No stores saved",
+  "shoppingNoStoresSubtitle": "Add a store to enable trip mode and aisle grouping.",
+  "shoppingLoadingList": "Loading list…",
+  "shoppingLoadingTrip": "Loading trip…",
+  "shoppingLoadingStore": "Loading store…",
+  "shoppingLoadingRecipes": "Loading recipes…"
 }

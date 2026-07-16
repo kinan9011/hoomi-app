@@ -137,7 +137,6 @@ const _protectedPaths = <String>{
   Routes.shoppingNew_,
   Routes.shoppingStores_,
   Routes.shoppingStoreNew_,
-  Routes.shoppingTemplates_,
   Routes.shoppingAnalytics_,
   Routes.recipesRoot_,
   Routes.recipesNew_,

@@ -3,20 +3,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../food/data/food_repository.dart';
+import '../../../food/models/food_models.dart';
 import '../../data/shopping_stores_controller.dart';
 import '../../models/shopping_models.dart';
 
 class StoreAisleCategoryMapSheet extends ConsumerStatefulWidget {
   const StoreAisleCategoryMapSheet({
     super.key,
-    required this.storeId,
-    required this.aisles,
-    required this.mapping,
+    required this.store,
   });
 
-  final String storeId;
-  final List<AisleOut> aisles;
-  final StoreCategoryMapping mapping;
+  final StoreOut store;
 
   @override
   ConsumerState<StoreAisleCategoryMapSheet> createState() =>
@@ -25,42 +23,77 @@ class StoreAisleCategoryMapSheet extends ConsumerStatefulWidget {
 
 class _StoreAisleCategoryMapSheetState
     extends ConsumerState<StoreAisleCategoryMapSheet> {
-  late Map<String, String?> _categoryToAisle;
+  late Map<String, Set<String>> _selected;
+  List<FoodCategoryOut> _categories = [];
   bool _submitting = false;
+  bool _loading = true;
 
   @override
   void initState() {
     super.initState();
-    _categoryToAisle = {};
-    for (final entry in widget.mapping.mappings) {
-      for (final catId in entry.categoryIds) {
-        _categoryToAisle[catId] = entry.aisleId;
-      }
+    _selected = <String, Set<String>>{};
+    for (final aisle in widget.store.aisles) {
+      final aisleId = aisle.id;
+      if (aisleId == null) continue;
+      final ids = widget.store.aisleCategoryMap[aisleId] ?? <String>[];
+      final initial = ids.toSet();
+      _selected[aisleId] = initial;
     }
+    _load();
+  }
+
+  Future<void> _load() async {
+    try {
+      final cats = await ref.read(foodRepositoryProvider).fetchCategories();
+      if (!mounted) return;
+      setState(() {
+        _categories = cats;
+        _loading = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _loading = false);
+    }
+  }
+
+  void _toggle(String aisleId, String categoryId) {
+    setState(() {
+      // ponytail: one-aisle-per-category mutex — clear this category from
+      // every other aisle before assigning it to this one.
+      for (final entry in _selected.entries.toList()) {
+        if (entry.key == aisleId) continue;
+        entry.value.remove(categoryId);
+      }
+      final current = _selected[aisleId] ?? <String>{};
+      if (current.contains(categoryId)) {
+        current.remove(categoryId);
+      } else {
+        current.add(categoryId);
+      }
+      _selected[aisleId] = current;
+    });
   }
 
   Future<void> _save() async {
     setState(() => _submitting = true);
-    final entries = <AisleCategoryEntry>[];
-    for (final aisle in widget.aisles) {
-      final cats = _categoryToAisle.entries
-          .where((e) => e.value == aisle.id)
-          .map((e) => e.key)
-          .toList();
-      entries.add(AisleCategoryEntry(
-        aisleId: aisle.id,
-        aisleName: aisle.name,
-        categoryIds: cats,
-      ));
-    }
-    final mapping = StoreCategoryMapping(
-      storeId: widget.storeId,
-      mappings: entries,
-    );
+    final mapping = <String, List<String>>{
+      for (final entry in _selected.entries)
+        if (entry.value.isNotEmpty) entry.key: entry.value.toList(),
+    };
     try {
       await ref
           .read(shoppingStoresControllerProvider.notifier)
-          .updateAisleMappingStore(widget.storeId, mapping);
+          .updateStore(
+            widget.store.id,
+            StoreUpdate(
+              name: widget.store.name,
+              description: widget.store.description,
+              address: widget.store.address,
+              color: widget.store.color,
+              aisles: widget.store.aisles,
+              aisleCategoryMap: mapping,
+            ),
+          );
       if (!mounted) return;
       Navigator.of(context).pop();
       ScaffoldMessenger.of(context).showSnackBar(
@@ -80,9 +113,6 @@ class _StoreAisleCategoryMapSheetState
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
-    final categories = <String>{
-      for (final entry in widget.mapping.mappings) ...entry.categoryIds,
-    }.toList();
 
     return SafeArea(
       child: Padding(
@@ -98,52 +128,58 @@ class _StoreAisleCategoryMapSheetState
                 fontWeight: FontWeight.w600,
               ),
             ),
+            const SizedBox(height: HoomiSpacing.sm),
+            Text(
+              'Tap a category to assign it to one aisle.',
+              style: textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+            ),
             const SizedBox(height: HoomiSpacing.md),
-            if (categories.isEmpty)
+            if (_loading)
+              const Padding(
+                padding: EdgeInsets.all(HoomiSpacing.md),
+                child: Center(child: CircularProgressIndicator()),
+              )
+            else if (widget.store.aisles.isEmpty)
               Padding(
                 padding: const EdgeInsets.all(HoomiSpacing.md),
                 child: Text(
-                  'No categories to map. Add some first.',
-                  style: textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+                  'No aisles to map. Add some first.',
+                  style:
+                      textTheme.bodySmall?.copyWith(color: colors.inkMuted),
                 ),
               )
             else
               Flexible(
-                child: ListView.builder(
+                child: ListView(
                   shrinkWrap: true,
-                  itemCount: categories.length,
-                  itemBuilder: (_, i) {
-                    final catId = categories[i];
-                    return Padding(
-                      padding: const EdgeInsets.symmetric(
-                        vertical: HoomiSpacing.xs,
+                  children: [
+                    for (final aisle in widget.store.aisles) ...[
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                          vertical: HoomiSpacing.sm,
+                        ),
+                        child: Text(
+                          aisle.name,
+                          style: textTheme.titleSmall,
+                        ),
                       ),
-                      child: Row(
+                      Wrap(
+                        spacing: HoomiSpacing.xs,
+                        runSpacing: HoomiSpacing.xs,
                         children: [
-                          Expanded(child: Text(catId)),
-                          DropdownButton<String?>(
-                            value: _categoryToAisle[catId],
-                            hint: const Text('(none)'),
-                            items: [
-                              const DropdownMenuItem<String?>(
-                                value: null,
-                                child: Text('(none)'),
-                              ),
-                              ...widget.aisles.map(
-                                (a) => DropdownMenuItem<String?>(
-                                  value: a.id,
-                                  child: Text(a.name),
-                                ),
-                              ),
-                            ],
-                            onChanged: (v) {
-                              setState(() => _categoryToAisle[catId] = v);
-                            },
-                          ),
+                          for (final cat in _categories)
+                            FilterChip(
+                              label: Text(cat.name),
+                              selected: (_selected[aisle.id] ?? const <String>{})
+                                  .contains(cat.id),
+                              onSelected: aisle.id == null
+                                  ? null
+                                  : (_) => _toggle(aisle.id!, cat.id),
+                            ),
                         ],
                       ),
-                    );
-                  },
+                    ],
+                  ],
                 ),
               ),
             const SizedBox(height: HoomiSpacing.lg),
@@ -151,8 +187,9 @@ class _StoreAisleCategoryMapSheetState
               children: [
                 Expanded(
                   child: OutlinedButton(
-                    onPressed:
-                        _submitting ? null : () => Navigator.of(context).pop(),
+                    onPressed: _submitting
+                        ? null
+                        : () => Navigator.of(context).pop(),
                     child: const Text('Cancel'),
                   ),
                 ),

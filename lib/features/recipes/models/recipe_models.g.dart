@@ -514,8 +514,8 @@ _$AddToListRequestImpl _$$AddToListRequestImplFromJson(
   Map<String, dynamic> json,
 ) => _$AddToListRequestImpl(
   shoppingListId: json['shoppingListId'] as String,
-  servings: _numFromJson(json['servings']),
-  mode: json['mode'] as String?,
+  servings: (json['servings'] as num).toInt(),
+  mode: json['mode'] as String,
   ingredientSelections: (json['ingredientSelections'] as List<dynamic>)
       .map((e) => IngredientSelection.fromJson(e as Map<String, dynamic>))
       .toList(),
@@ -525,7 +525,7 @@ Map<String, dynamic> _$$AddToListRequestImplToJson(
   _$AddToListRequestImpl instance,
 ) => <String, dynamic>{
   'shoppingListId': instance.shoppingListId,
-  'servings': _numToJson(instance.servings),
+  'servings': instance.servings,
   'mode': instance.mode,
   'ingredientSelections': instance.ingredientSelections
       .map((e) => e.toJson())

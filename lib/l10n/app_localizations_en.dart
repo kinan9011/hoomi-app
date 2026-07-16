@@ -4666,6 +4666,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shoppingListItemsTitle => 'List Items';
 
   @override
+  String get shoppingListNotFound =>
+      'List not found. It may have been deleted.';
+
+  @override
   String get shoppingAddItem => 'Add Item';
 
   @override
@@ -9273,6 +9277,38 @@ class AppLocalizationsEn extends AppLocalizations {
       'No categories to map. Add some first.';
 
   @override
+  String get shoppingSseLive => 'Live';
+
+  @override
+  String get shoppingSseConnecting => 'Connecting';
+
+  @override
+  String shoppingSseOnline(int count) {
+    return '$count online';
+  }
+
+  @override
+  String get shoppingListEmpty => 'List is empty';
+
+  @override
+  String get shoppingListEmptySubtitle => 'Tap + to add your first item.';
+
+  @override
+  String get shoppingStartTripTooltip => 'Start trip';
+
+  @override
+  String get shoppingAddItemTooltip => 'Add item';
+
+  @override
+  String get shoppingCompleteListAction => 'Complete list';
+
+  @override
+  String get shoppingDeleteListAction => 'Delete list';
+
+  @override
+  String get shoppingLoadFailure => 'Could not load list. Pull to refresh.';
+
+  @override
   String get foodAuditTitle => 'Food audit log';
 
   @override
@@ -10248,4 +10284,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pantrySuppliesLocationsLoading => 'Loading locations…';
+
+  @override
+  String get shoppingArchiveAction => 'Archive';
+
+  @override
+  String get shoppingShareHeading => 'Share…';
+
+  @override
+  String get shoppingShareText => 'Copy as text';
+
+  @override
+  String get shoppingShareCsv => 'Copy as CSV';
+
+  @override
+  String get shoppingLoadingStores => 'Loading stores…';
+
+  @override
+  String get shoppingAddStore => 'Add store';
+
+  @override
+  String get shoppingNoStoresTitle => 'No stores saved';
+
+  @override
+  String get shoppingNoStoresSubtitle =>
+      'Add a store to enable trip mode and aisle grouping.';
+
+  @override
+  String get shoppingLoadingList => 'Loading list…';
+
+  @override
+  String get shoppingLoadingTrip => 'Loading trip…';
+
+  @override
+  String get shoppingLoadingStore => 'Loading store…';
+
+  @override
+  String get shoppingLoadingRecipes => 'Loading recipes…';
 }

@@ -2,16 +2,21 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
-import '../../models/shopping_models.dart';
 
 class ShoppingTripItemRow extends StatelessWidget {
   const ShoppingTripItemRow({
     super.key,
-    required this.item,
+    required this.name,
+    required this.quantity,
+    required this.unit,
+    required this.checked,
     required this.onToggle,
   });
 
-  final ShoppingTripItem item;
+  final String name;
+  final int quantity;
+  final String unit;
+  final bool checked;
   final VoidCallback onToggle;
 
   @override
@@ -20,7 +25,7 @@ class ShoppingTripItemRow extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
 
     return Semantics(
-      label: '${item.name}, ${item.checked ? 'checked' : 'unchecked'}',
+      label: '$name, ${checked ? 'checked' : 'unchecked'}',
       button: true,
       child: InkWell(
         onTap: onToggle,
@@ -32,7 +37,7 @@ class ShoppingTripItemRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Checkbox(
-                  value: item.checked,
+                  value: checked,
                   activeColor: colors.success,
                   onChanged: (_) => onToggle(),
                 ),
@@ -43,20 +48,19 @@ class ShoppingTripItemRow extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        item.name,
+                        name,
                         style: textTheme.titleLarge?.copyWith(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
-                          decoration: item.checked
+                          decoration: checked
                               ? TextDecoration.lineThrough
                               : null,
-                          color:
-                              item.checked ? colors.inkMuted : colors.ink,
+                          color: checked ? colors.inkMuted : colors.ink,
                         ),
                       ),
-                      if (item.quantity > 0)
+                      if (quantity > 0)
                         Text(
-                          '${item.quantity} ${item.unit.name}',
+                          '$quantity $unit',
                           style: textTheme.bodySmall?.copyWith(
                             fontSize: 13,
                             fontWeight: FontWeight.w400,

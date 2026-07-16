@@ -6,7 +6,10 @@ import '../../../../core/pantry/pantry_enums.dart';
 import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../shopping/data/shopping_detail_controller.dart';
+import '../../../shopping/data/shopping_list_preview_provider.dart';
 import '../../../shopping/data/shopping_lists_controller.dart';
+import '../../../shopping/models/shopping_models.dart';
 
 class ActiveShoppingListWidget extends ConsumerWidget {
   const ActiveShoppingListWidget({super.key});
@@ -17,10 +20,16 @@ class ActiveShoppingListWidget extends ConsumerWidget {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
 
-    // 1. IMPROVED EMPTY STATE
-    // Added a subtle icon, better text styling, and a Card container to match
-    // the layout of the active state.
-    if (state.items.isEmpty) {
+    // ponytail: pick the first non-completed/non-archived/non-template list;
+    // never silently fall back to a completed one.
+    final active = state.items
+        .where(
+          (l) =>
+              l.status == ShoppingListStatus.active && !l.isTemplate,
+        )
+        .toList();
+
+    if (active.isEmpty) {
       return Card(
         elevation: 0,
         shape: RoundedRectangleBorder(
@@ -41,7 +50,6 @@ class ActiveShoppingListWidget extends ConsumerWidget {
                 ),
                 const SizedBox(height: HoomiSpacing.sm),
                 Text(
-                  // TODO(l10n): Replace with l10n.noActiveShoppingList
                   'No active shopping list',
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
@@ -54,22 +62,18 @@ class ActiveShoppingListWidget extends ConsumerWidget {
       );
     }
 
-    final list = state.items.first;
-    final totalCount = list.items.length;
-    final checkedCount =
-        list.items.where((i) => i.status == ShoppingItemStatus.checked).length;
+    final list = active.first;
+    final totalCount = list.itemCount;
+    final checkedCount = list.checkedCount;
     final progress = totalCount == 0 ? 0.0 : checkedCount / totalCount;
 
     return Semantics(
       label: l10n.semanticsOpenActiveShoppingList,
       button: true,
-      // 2. ADDED VISUAL TOUCH FEEDBACK
-      // Replaced standard Container/GestureDetector with a Card + InkWell
-      // for proper Material ripple effects.
       child: Card(
         elevation: 0,
         margin: EdgeInsets.zero,
-        clipBehavior: Clip.antiAlias, // Ensures the InkWell ripple respects rounded corners
+        clipBehavior: Clip.antiAlias,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(HoomiSpacing.md),
           side: BorderSide(color: theme.colorScheme.outlineVariant),
@@ -81,8 +85,6 @@ class ActiveShoppingListWidget extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // 3. IMPROVED HEADER LAYOUT
-                // Added a row with an arrow to intuitively show it's clickable
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -103,34 +105,28 @@ class ActiveShoppingListWidget extends ConsumerWidget {
                   ],
                 ),
                 const SizedBox(height: HoomiSpacing.md),
-
-                // 4. IMPROVED PROGRESS BAR
-                // Rounded corners and slightly thicker for a modern look
                 ClipRRect(
                   borderRadius: BorderRadius.circular(HoomiSpacing.sm),
                   child: LinearProgressIndicator(
                     value: progress,
                     minHeight: 8.0,
-                    backgroundColor: theme.colorScheme.surfaceContainerHighest,
+                    backgroundColor:
+                        theme.colorScheme.surfaceContainerHighest,
                     valueColor: AlwaysStoppedAnimation<Color>(
                       theme.colorScheme.primary,
                     ),
                   ),
                 ),
                 const SizedBox(height: HoomiSpacing.sm),
-
-                // 5. TEXT STYLING
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      // TODO(l10n): Replace with l10n.shoppingListItemsCount(checkedCount, totalCount)
                       '$checkedCount / $totalCount items',
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ),
-                    // Optional: Show percentage text
                     Text(
                       '${(progress * 100).toInt()}%',
                       style: theme.textTheme.labelSmall?.copyWith(
@@ -140,11 +136,144 @@ class ActiveShoppingListWidget extends ConsumerWidget {
                     ),
                   ],
                 ),
+                const SizedBox(height: HoomiSpacing.sm),
+                _PreviewSection(listId: list.id),
+                const SizedBox(height: HoomiSpacing.xs),
+                _QuickAddRow(listId: list.id),
               ],
             ),
           ),
         ),
       ),
+    );
+  }
+}
+
+class _PreviewSection extends ConsumerWidget {
+  const _PreviewSection({required this.listId});
+
+  final String listId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final async = ref.watch(shoppingListPreviewProvider(listId));
+    final theme = Theme.of(context);
+    return async.when(
+      data: (items) {
+        if (items.isEmpty) return const SizedBox.shrink();
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (final item in items.take(5))
+              _PreviewRow(item: item, listId: listId, theme: theme),
+          ],
+        );
+      },
+      loading: () => const LinearProgressIndicator(minHeight: 2),
+      error: (_, _) => const SizedBox.shrink(),
+    );
+  }
+}
+
+class _PreviewRow extends ConsumerWidget {
+  const _PreviewRow({
+    required this.item,
+    required this.listId,
+    required this.theme,
+  });
+
+  final ShoppingItemOut item;
+  final String listId;
+  final ThemeData theme;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return CheckboxListTile(
+      dense: true,
+      contentPadding: EdgeInsets.zero,
+      value: item.checked,
+      onChanged: (_) => ref
+          .read(shoppingDetailControllerProvider(listId).notifier)
+          .toggleItemChecked(
+            item.id,
+            item.checked
+                ? ShoppingItemStatus.pending
+                : ShoppingItemStatus.checked,
+          ),
+      title: Text(
+        item.name,
+        style: theme.textTheme.bodySmall?.copyWith(
+          decoration:
+              item.checked ? TextDecoration.lineThrough : null,
+        ),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      ),
+      subtitle: item.quantity > 0
+          ? Text(
+              '${item.quantity} ${item.unit}'.trim(),
+              style: theme.textTheme.labelSmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            )
+          : null,
+    );
+  }
+}
+
+class _QuickAddRow extends ConsumerStatefulWidget {
+  const _QuickAddRow({required this.listId});
+
+  final String listId;
+
+  @override
+  ConsumerState<_QuickAddRow> createState() => _QuickAddRowState();
+}
+
+class _QuickAddRowState extends ConsumerState<_QuickAddRow> {
+  final _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _add() async {
+    final name = _controller.text.trim();
+    if (name.isEmpty) return;
+    _controller.clear();
+    await ref
+        .read(shoppingDetailControllerProvider(widget.listId).notifier)
+        .addItem(
+          ShoppingItemCreate(
+            name: name,
+            quantity: 1,
+            unit: 'pieces',
+          ),
+        );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: TextField(
+            controller: _controller,
+            decoration: const InputDecoration(
+              isDense: true,
+              hintText: 'Quick add…',
+            ),
+            onSubmitted: (_) => _add(),
+          ),
+        ),
+        IconButton(
+          icon: const Icon(Icons.add),
+          onPressed: _add,
+          tooltip: 'Add',
+        ),
+      ],
     );
   }
 }

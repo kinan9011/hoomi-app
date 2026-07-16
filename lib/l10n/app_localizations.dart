@@ -8740,6 +8740,12 @@ abstract class AppLocalizations {
   /// **'List Items'**
   String get shoppingListItemsTitle;
 
+  /// No description provided for @shoppingListNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'List not found. It may have been deleted.'**
+  String get shoppingListNotFound;
+
   /// No description provided for @shoppingAddItem.
   ///
   /// In en, this message translates to:
@@ -17116,6 +17122,66 @@ abstract class AppLocalizations {
   /// **'No categories to map. Add some first.'**
   String get shoppingAisleCategoryMapEmpty;
 
+  /// SSE indicator status when stream is connected
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get shoppingSseLive;
+
+  /// SSE indicator status while stream is opening
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting'**
+  String get shoppingSseConnecting;
+
+  /// SSE indicator showing how many users are viewing this list
+  ///
+  /// In en, this message translates to:
+  /// **'{count} online'**
+  String shoppingSseOnline(int count);
+
+  /// Empty state title for shopping list detail
+  ///
+  /// In en, this message translates to:
+  /// **'List is empty'**
+  String get shoppingListEmpty;
+
+  /// Empty state subtitle for shopping list detail
+  ///
+  /// In en, this message translates to:
+  /// **'Tap + to add your first item.'**
+  String get shoppingListEmptySubtitle;
+
+  /// Tooltip for the trip action in shopping list detail
+  ///
+  /// In en, this message translates to:
+  /// **'Start trip'**
+  String get shoppingStartTripTooltip;
+
+  /// Tooltip for the FAB that opens the add-item sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get shoppingAddItemTooltip;
+
+  /// Popup menu action that completes the current shopping list
+  ///
+  /// In en, this message translates to:
+  /// **'Complete list'**
+  String get shoppingCompleteListAction;
+
+  /// Popup menu action that deletes the current shopping list
+  ///
+  /// In en, this message translates to:
+  /// **'Delete list'**
+  String get shoppingDeleteListAction;
+
+  /// Failure message when initial shopping list fetch errors
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load list. Pull to refresh.'**
+  String get shoppingLoadFailure;
+
   /// Title for food audit log screen
   ///
   /// In en, this message translates to:
@@ -18955,6 +19021,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Loading locations…'**
   String get pantrySuppliesLocationsLoading;
+
+  /// No description provided for @shoppingArchiveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get shoppingArchiveAction;
+
+  /// No description provided for @shoppingShareHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Share…'**
+  String get shoppingShareHeading;
+
+  /// No description provided for @shoppingShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy as text'**
+  String get shoppingShareText;
+
+  /// No description provided for @shoppingShareCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy as CSV'**
+  String get shoppingShareCsv;
+
+  /// No description provided for @shoppingLoadingStores.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading stores…'**
+  String get shoppingLoadingStores;
+
+  /// No description provided for @shoppingAddStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Add store'**
+  String get shoppingAddStore;
+
+  /// No description provided for @shoppingNoStoresTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No stores saved'**
+  String get shoppingNoStoresTitle;
+
+  /// No description provided for @shoppingNoStoresSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a store to enable trip mode and aisle grouping.'**
+  String get shoppingNoStoresSubtitle;
+
+  /// No description provided for @shoppingLoadingList.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading list…'**
+  String get shoppingLoadingList;
+
+  /// No description provided for @shoppingLoadingTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading trip…'**
+  String get shoppingLoadingTrip;
+
+  /// No description provided for @shoppingLoadingStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading store…'**
+  String get shoppingLoadingStore;
+
+  /// No description provided for @shoppingLoadingRecipes.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading recipes…'**
+  String get shoppingLoadingRecipes;
 }
 
 class _AppLocalizationsDelegate

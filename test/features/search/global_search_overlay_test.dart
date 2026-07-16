@@ -2,12 +2,19 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/pantry/pantry_enums.dart';
 import 'package:hoomi_app/features/items/data/items_repository.dart';
 import 'package:hoomi_app/features/items/models/item_models.dart';
 import 'package:hoomi_app/features/locations/data/locations_repository.dart';
 import 'package:hoomi_app/features/locations/models/location_models.dart';
+import 'package:hoomi_app/features/recipes/data/recipes_repository.dart';
+import 'package:hoomi_app/features/recipes/models/recipe_models.dart';
 import 'package:hoomi_app/features/search/data/recent_searches_store.dart';
+import 'package:hoomi_app/features/food/data/food_repository.dart';
+import 'package:hoomi_app/features/food/models/food_models.dart';
 import 'package:hoomi_app/features/search/ui/global_search_overlay.dart';
+import 'package:hoomi_app/features/shopping/data/shopping_repository.dart';
+import 'package:hoomi_app/features/shopping/models/shopping_models.dart';
 import 'package:hoomi_app/features/supplies/data/supplies_repository.dart';
 import 'package:hoomi_app/features/supplies/models/supplies_models.dart';
 import 'package:hoomi_app/features/tags/data/tags_repository.dart';
@@ -80,11 +87,59 @@ class _StubLocationsRepository extends LocationsRepository {
   }
 }
 
+class _StubShoppingRepository extends ShoppingRepository {
+  _StubShoppingRepository({this.lists = const []}) : super(Dio());
+  final List<ShoppingListOut> lists;
+  int fetchCallCount = 0;
+
+  @override
+  Future<List<ShoppingListOut>> fetchLists(
+    ShoppingListQuery query, {
+    CancelToken? cancelToken,
+  }) async {
+    fetchCallCount++;
+    return lists;
+  }
+}
+
+class _StubRecipesRepository extends RecipesRepository {
+  _StubRecipesRepository({this.recipes = const []}) : super(Dio());
+  final List<RecipeOutSummary> recipes;
+  int fetchCallCount = 0;
+
+  @override
+  Future<List<RecipeOutSummary>> fetchRecipes(
+    RecipeQuery query, {
+    CancelToken? cancelToken,
+  }) async {
+    fetchCallCount++;
+    return recipes;
+  }
+}
+
+class _StubFoodRepository extends FoodRepository {
+  _StubFoodRepository({this.items = const []}) : super(Dio());
+  final List<FoodItemOut> items;
+  int fetchCallCount = 0;
+
+  @override
+  Future<FoodItemPaginatedResult> fetchFoodItems(
+    FoodItemQuery query, {
+    CancelToken? cancelToken,
+  }) async {
+    fetchCallCount++;
+    return FoodItemPaginatedResult(items: items, total: items.length);
+  }
+}
+
 void main() {
   late _StubItemsRepository itemsStub;
   late _StubSuppliesRepository suppliesStub;
   late _StubTagsRepository tagsStub;
   late _StubLocationsRepository locationsStub;
+  late _StubShoppingRepository shoppingStub;
+  late _StubRecipesRepository recipesStub;
+  late _StubFoodRepository foodStub;
 
   setUp(() {
     SharedPreferencesAsyncPlatform.instance =
@@ -93,6 +148,9 @@ void main() {
     suppliesStub = _StubSuppliesRepository();
     tagsStub = _StubTagsRepository();
     locationsStub = _StubLocationsRepository();
+    shoppingStub = _StubShoppingRepository();
+    recipesStub = _StubRecipesRepository();
+    foodStub = _StubFoodRepository();
   });
 
   Future<void> pumpOverlay(WidgetTester tester) async {
@@ -103,6 +161,9 @@ void main() {
           suppliesRepositoryProvider.overrideWithValue(suppliesStub),
           tagsRepositoryProvider.overrideWithValue(tagsStub),
           locationsRepositoryProvider.overrideWithValue(locationsStub),
+          shoppingRepositoryProvider.overrideWithValue(shoppingStub),
+          recipesRepositoryProvider.overrideWithValue(recipesStub),
+          foodRepositoryProvider.overrideWithValue(foodStub),
           recentSearchesStoreProvider.overrideWithValue(RecentSearchesStore()),
         ],
         child: const MaterialApp(
@@ -207,6 +268,47 @@ void main() {
       // Both stubs are still called once; UI filters to matching subset.
       expect(tagsStub.fetchCallCount, 1);
       expect(locationsStub.fetchCallCount, 1);
+    },
+  );
+
+  testWidgets(
+    'SRCH-05: shopping section filters by query client-side',
+    (tester) async {
+      shoppingStub = _StubShoppingRepository(lists: const [
+        ShoppingListOut(
+          id: 'l1',
+          name: 'Costco run',
+          isTemplate: false,
+          defaultCategory: 'food',
+          status: ShoppingListStatus.active,
+          budget: 0,
+          estimatedTotal: 0,
+          actualTotal: 0,
+          createdAt: null,
+          updatedAt: null,
+        ),
+        ShoppingListOut(
+          id: 'l2',
+          name: 'Weekly',
+          isTemplate: false,
+          defaultCategory: 'food',
+          status: ShoppingListStatus.active,
+          budget: 0,
+          estimatedTotal: 0,
+          actualTotal: 0,
+          createdAt: null,
+          updatedAt: null,
+        ),
+      ]);
+
+      await pumpOverlay(tester);
+      await tester.enterText(find.byType(TextField), 'cost');
+      await tester.pump(const Duration(milliseconds: 400));
+
+      expect(shoppingStub.fetchCallCount, 1,
+          reason: 'shopping fetched once without server search');
+      expect(find.text('Costco run'), findsOneWidget);
+      expect(find.text('Weekly'), findsNothing);
     },
   );
 }

@@ -327,13 +327,6 @@ routes:
       id: uuid
     show_drawer: false
     show_back_button: true
-  - id: shoppingTemplates
-    path: /shopping/templates
-    module: shopping
-    parent: shoppingRoot
-    screen: ShoppingTemplatesScreen
-    show_drawer: false
-    show_back_button: true
   - id: shoppingAnalytics
     path: /shopping/analytics
     module: shopping

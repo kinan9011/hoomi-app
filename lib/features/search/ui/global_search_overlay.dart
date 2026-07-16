@@ -80,6 +80,7 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
   List<ShoppingListOut> _shoppingResults = [];
   List<String> _recentSearches = [];
   bool _isLoading = false;
+  bool _showShopping = true;
   String? _error;
 
   @override
@@ -146,7 +147,7 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
             RecipeQuery(q: query),
           );
       final shoppingFuture = ref.read(shoppingRepositoryProvider).fetchLists(
-            ShoppingListQuery(search: query, pageSize: 5),
+            const ShoppingListQuery(),
           );
 
       final results = await Future.wait([
@@ -167,7 +168,7 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
       final tagsList = results[3] as List<InventoryTag>;
       final locationsList = results[4] as List<LocationSummary>;
       final recipeList = results[5] as List<RecipeOutSummary>;
-      final shoppingPage = results[6] as ShoppingListPaginatedResult;
+      final shoppingList = results[6] as List<ShoppingListOut>;
 
       final lower = query.toLowerCase();
       final filteredTags = tagsList
@@ -175,6 +176,10 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
           .take(5)
           .toList(growable: false);
       final filteredLocations = locationsList
+          .where((l) => l.name.toLowerCase().contains(lower))
+          .take(5)
+          .toList(growable: false);
+      final filteredShopping = shoppingList
           .where((l) => l.name.toLowerCase().contains(lower))
           .take(5)
           .toList(growable: false);
@@ -186,7 +191,7 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
         _tagResults = filteredTags;
         _locationResults = filteredLocations;
         _recipeResults = recipeList;
-        _shoppingResults = shoppingPage.items;
+        _shoppingResults = filteredShopping;
         _isLoading = false;
       });
 
@@ -295,7 +300,7 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
         _tagResults.isNotEmpty ||
         _locationResults.isNotEmpty ||
         _recipeResults.isNotEmpty ||
-        _shoppingResults.isNotEmpty;
+        (_showShopping && _shoppingResults.isNotEmpty);
 
     // No results.
     if (!hasAnyResults && queryText.length >= Env.searchMinChars) {
@@ -312,11 +317,28 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
           _supplyResults.isNotEmpty ||
           _tagResults.isNotEmpty ||
           _locationResults.isNotEmpty ||
-          _recipeResults.isNotEmpty ||
-          _shoppingResults.isNotEmpty;
+          _recipeResults.isNotEmpty;
+
+      final otherPantryResults = hasPantryResults;
 
       return ListView(
         children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: HoomiSpacing.md,
+              vertical: HoomiSpacing.sm,
+            ),
+            child: Wrap(
+              spacing: HoomiSpacing.sm,
+              children: [
+                FilterChip(
+                  label: const Text('Shopping'),
+                  selected: _showShopping,
+                  onSelected: (v) => setState(() => _showShopping = v),
+                ),
+              ],
+            ),
+          ),
           if (_results.isNotEmpty)
             ...List.generate(_results.length * 2 - 1, (index) {
               if (index.isOdd) return const Divider(height: 1);
@@ -327,14 +349,17 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
                 onTap: () => _onResultTap(item),
               );
             }),
-          if (hasPantryResults)
+          if (otherPantryResults ||
+              (_showShopping && _shoppingResults.isNotEmpty))
             _PantrySearchSection(
               foodResults: _foodResults,
               supplyResults: _supplyResults,
               tagResults: _tagResults,
               locationResults: _locationResults,
               recipeResults: _recipeResults,
-              shoppingResults: _shoppingResults,
+              shoppingResults: _showShopping
+                  ? _shoppingResults
+                  : const <ShoppingListOut>[],
               onClose: () => Navigator.of(context).pop(),
               onNavigate: (route) => context.go(route),
             ),

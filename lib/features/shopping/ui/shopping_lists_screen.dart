@@ -13,11 +13,8 @@ import '../../../core/theme/appearance_notifier.dart';
 import '../../../core/pantry/pantry_enums.dart';
 import '../data/shopping_lists_controller.dart';
 import '../models/shopping_models.dart';
-import 'shopping_templates_screen.dart';
 import 'widgets/shopping_create_list_sheet.dart';
 import 'widgets/shopping_list_card.dart';
-import 'widgets/shopping_sse_indicator.dart';
-import 'widgets/shopping_template_card.dart';
 
 class ShoppingListsScreen extends ConsumerStatefulWidget {
   const ShoppingListsScreen({super.key, this.showCreateSheet = false});
@@ -76,7 +73,8 @@ class _ShoppingListsScreenState extends ConsumerState<ShoppingListsScreen>
           ],
         ),
         actions: [
-          const ShoppingSSEIndicator(isSseConnected: false),
+          // ponytail: SSE indicator disabled in hub — wire it to a stateful
+          // controller (not constant false) to avoid dead UI.
           IconButton(
             icon: const Icon(Icons.store_outlined),
             tooltip: 'Stores',
@@ -121,13 +119,42 @@ class _ActiveTab extends ConsumerWidget {
 
   final VoidCallback onCreateList;
 
+  void _showAllTemplates(
+    BuildContext context,
+    WidgetRef ref,
+    List<ShoppingListOut> templates,
+  ) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          children: [
+            for (final t in templates)
+              ListTile(
+                leading: const Icon(Icons.dashboard_customize_outlined),
+                title: Text(t.name),
+                onTap: () {
+                  Navigator.of(context).pop();
+                  ref
+                      .read(shoppingListsControllerProvider.notifier)
+                      .createFromTemplate(t.id);
+                },
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(shoppingListsControllerProvider);
     final controller = ref.read(shoppingListsControllerProvider.notifier);
-    final templatesAsync = ref.watch(shoppingTemplatesProvider);
     final density = ref.watch(appearanceNotifierProvider).density;
     final colors = Theme.of(context).extension<HoomiColors>()!;
+    final templates = state.items.where((l) => l.isTemplate).toList();
 
     // Filter items locally so we don't mutate shared state
     final activeItems = state.items
@@ -147,6 +174,7 @@ class _ActiveTab extends ConsumerWidget {
     }
 
     if (state.status == ShoppingListsStatus.empty || activeItems.isEmpty) {
+
       return Center(
         child: EmptyStateView(
           icon: Icons.shopping_cart_outlined,
@@ -185,51 +213,46 @@ class _ActiveTab extends ConsumerWidget {
             sliver: SliverToBoxAdapter(
               child: SectionHeader(
                 label: 'Templates',
-                actionLabel: 'See all',
-                onAction: () => context.push(Routes.shoppingTemplates_),
+                // ponytail: render templates inline; backend folds them into
+                // lists via isTemplate=true. "Use this template" creates a
+                // new active list from it.
+                actionLabel: templates.length > 3 ? 'View all' : null,
+                onAction: templates.length > 3
+                    ? () => _showAllTemplates(context, ref, templates)
+                    : null,
               ),
             ),
           ),
-          templatesAsync.when(
-            loading: () => const SliverToBoxAdapter(
-              child: LinearProgressIndicator(),
-            ),
-            error: (_, __) => const SliverToBoxAdapter(child: SizedBox.shrink()),
-            data: (templates) {
-              if (templates.isEmpty) {
-                return SliverToBoxAdapter(
-                  child: Padding(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: density.cardPad),
-                    child: Text(
-                      'No templates yet.',
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: colors.inkMuted,
-                          ),
-                    ),
-                  ),
-                );
-              }
-              final preview = templates.take(3).toList();
-              return SliverPadding(
-                padding: EdgeInsets.all(density.cardPad),
-                sliver: SliverList(
-                  delegate: SliverChildBuilderDelegate(
-                    (context, i) => Padding(
-                      padding: EdgeInsets.only(bottom: density.gap),
-                      child: ShoppingTemplateCard(
-                        template: preview[i],
-                        onUse: () => ref
-                            .read(shoppingListsControllerProvider.notifier)
-                            .createListFromTemplate(preview[i].id),
+          if (templates.isEmpty)
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: density.cardPad),
+                child: Text(
+                  'No templates yet.',
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: colors.inkMuted,
                       ),
-                    ),
-                    childCount: preview.length,
-                  ),
                 ),
-              );
-            },
-          ),
+              ),
+            )
+          else
+            SliverPadding(
+              padding: EdgeInsets.all(density.cardPad),
+              sliver: SliverList(
+                delegate: SliverChildBuilderDelegate(
+                  (context, i) => Padding(
+                    padding: EdgeInsets.only(bottom: density.gap),
+                    child: ShoppingListCard(
+                      list: templates[i],
+                      onTap: () => ref
+                          .read(shoppingListsControllerProvider.notifier)
+                          .createFromTemplate(templates[i].id),
+                    ),
+                  ),
+                  childCount: templates.take(3).length,
+                ),
+              ),
+            ),
         ],
       ),
     );
@@ -285,7 +308,7 @@ class _FilteredTab extends ConsumerWidget {
       child: ListView.separated(
         padding: EdgeInsets.all(density.cardPad),
         itemCount: filtered.length,
-        separatorBuilder: (_, __) => SizedBox(height: density.gap),
+        separatorBuilder: (_, _) => SizedBox(height: density.gap),
         itemBuilder: (context, i) => ShoppingListCard(
           list: filtered[i],
           onTap: () =>

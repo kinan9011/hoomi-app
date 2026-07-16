@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/pantry/pantry_enums.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../data/shopping_detail_controller.dart';
@@ -28,8 +29,11 @@ class _ShoppingMoveItemSheetState extends ConsumerState<ShoppingMoveItemSheet> {
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(shoppingListsControllerProvider);
+    // ponytail: target must be active non-template.
     final filtered = state.items
         .where((l) => l.id != widget.currentListId)
+        .where((l) =>
+            l.status == ShoppingListStatus.active && !l.isTemplate)
         .where(
           (l) =>
               _query.isEmpty ||

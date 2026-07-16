@@ -63,9 +63,7 @@ class ShoppingSSEService {
   /// The shopping list ID to subscribe to.
   final String listId;
 
-  /// Resolves the current user JWT (used only to authenticate the
-  /// POST /sse/token exchange; the SSE stream itself uses the hex token).
-  /// Provided as a callback for testability.
+  /// Resolves the current user JWT (unused, kept for test stability).
   final Future<String?> Function() readActiveToken;
 
   static const int _maxBackoffSeconds = 60;

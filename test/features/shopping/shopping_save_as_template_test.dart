@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/pantry/pantry_enums.dart';
 import 'package:hoomi_app/features/shopping/data/shopping_repository.dart';
 import 'package:hoomi_app/features/shopping/models/shopping_models.dart';
 import 'package:mocktail/mocktail.dart';
@@ -12,18 +13,20 @@ void main() {
     repo = _MockShoppingRepository();
   });
 
-  test('saveListAsTemplate calls correct endpoint with no body', () async {
-    when(() => repo.saveListAsTemplate('list-123',
+  test('saveAsTemplate calls correct endpoint with no body', () async {
+    when(() => repo.saveAsTemplate('list-123',
             cancelToken: any(named: 'cancelToken')))
-        .thenAnswer((_) async => const ShoppingTemplateOut(
+        .thenAnswer((_) async => const ShoppingListOut(
               id: 'tpl-1',
               name: 'My List',
+              isTemplate: true,
               itemCount: 5,
+              status: ShoppingListStatus.active,
             ));
 
-    final result = await repo.saveListAsTemplate('list-123');
+    final result = await repo.saveAsTemplate('list-123');
     expect(result.name, 'My List');
-    verify(() => repo.saveListAsTemplate('list-123',
+    verify(() => repo.saveAsTemplate('list-123',
         cancelToken: any(named: 'cancelToken'))).called(1);
   });
 }

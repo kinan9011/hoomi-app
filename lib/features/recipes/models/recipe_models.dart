@@ -432,8 +432,8 @@ class AddToListRequest with _$AddToListRequest {
   @JsonSerializable(explicitToJson: true)
   const factory AddToListRequest({
     required String shoppingListId,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required num servings,
-    String? mode,
+    required int servings,
+    required String mode,
     required List<IngredientSelection> ingredientSelections,
   }) = _AddToListRequest;
 

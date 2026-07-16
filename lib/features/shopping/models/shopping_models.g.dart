@@ -11,7 +11,7 @@ _$ShoppingFoodItemSummaryImpl _$$ShoppingFoodItemSummaryImplFromJson(
 ) => _$ShoppingFoodItemSummaryImpl(
   id: json['id'] as String,
   name: json['name'] as String,
-  quantity: _numFromJson(json['quantity']),
+  quantity: _intFromJson(json['quantity']),
   unit: json['unit'] as String,
   categoryId: json['categoryId'] as String?,
 );
@@ -21,7 +21,7 @@ Map<String, dynamic> _$$ShoppingFoodItemSummaryImplToJson(
 ) => <String, dynamic>{
   'id': instance.id,
   'name': instance.name,
-  'quantity': _numToJson(instance.quantity),
+  'quantity': _intToJson(instance.quantity),
   'unit': instance.unit,
   'categoryId': instance.categoryId,
 };
@@ -31,7 +31,7 @@ _$ShoppingSuppliesItemSummaryImpl _$$ShoppingSuppliesItemSummaryImplFromJson(
 ) => _$ShoppingSuppliesItemSummaryImpl(
   id: json['id'] as String,
   name: json['name'] as String,
-  quantity: _numFromJson(json['quantity']),
+  quantity: _intFromJson(json['quantity']),
   unit: json['unit'] as String,
   categoryId: json['categoryId'] as String?,
 );
@@ -41,46 +41,108 @@ Map<String, dynamic> _$$ShoppingSuppliesItemSummaryImplToJson(
 ) => <String, dynamic>{
   'id': instance.id,
   'name': instance.name,
-  'quantity': _numToJson(instance.quantity),
+  'quantity': _intToJson(instance.quantity),
   'unit': instance.unit,
   'categoryId': instance.categoryId,
 };
 
+_$StoreAisleImpl _$$StoreAisleImplFromJson(Map<String, dynamic> json) =>
+    _$StoreAisleImpl(
+      id: json['id'] as String?,
+      name: json['name'] as String,
+      position: (json['position'] as num).toInt(),
+    );
+
+Map<String, dynamic> _$$StoreAisleImplToJson(_$StoreAisleImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'name': instance.name,
+      'position': instance.position,
+    };
+
 _$StoreCreateImpl _$$StoreCreateImplFromJson(Map<String, dynamic> json) =>
     _$StoreCreateImpl(
       name: json['name'] as String,
-      address: json['address'] as String,
-      description: json['description'] as String?,
+      description: json['description'] as String? ?? '',
+      address: json['address'] as String? ?? '',
+      color: json['color'] as String? ?? '#000000',
+      aisles:
+          (json['aisles'] as List<dynamic>?)
+              ?.map((e) => StoreAisle.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const <StoreAisle>[],
+      aisleCategoryMap:
+          (json['aisleCategoryMap'] as Map<String, dynamic>?)?.map(
+            (k, e) => MapEntry(
+              k,
+              (e as List<dynamic>).map((e) => e as String).toList(),
+            ),
+          ) ??
+          const <String, List<String>>{},
     );
 
 Map<String, dynamic> _$$StoreCreateImplToJson(_$StoreCreateImpl instance) =>
     <String, dynamic>{
       'name': instance.name,
-      'address': instance.address,
       'description': instance.description,
+      'address': instance.address,
+      'color': instance.color,
+      'aisles': instance.aisles,
+      'aisleCategoryMap': instance.aisleCategoryMap,
     };
 
 _$StoreUpdateImpl _$$StoreUpdateImplFromJson(Map<String, dynamic> json) =>
     _$StoreUpdateImpl(
       name: json['name'] as String,
-      address: json['address'] as String,
-      description: json['description'] as String?,
+      description: json['description'] as String? ?? '',
+      address: json['address'] as String? ?? '',
+      color: json['color'] as String? ?? '#000000',
+      aisles:
+          (json['aisles'] as List<dynamic>?)
+              ?.map((e) => StoreAisle.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const <StoreAisle>[],
+      aisleCategoryMap:
+          (json['aisleCategoryMap'] as Map<String, dynamic>?)?.map(
+            (k, e) => MapEntry(
+              k,
+              (e as List<dynamic>).map((e) => e as String).toList(),
+            ),
+          ) ??
+          const <String, List<String>>{},
     );
 
 Map<String, dynamic> _$$StoreUpdateImplToJson(_$StoreUpdateImpl instance) =>
     <String, dynamic>{
       'name': instance.name,
-      'address': instance.address,
       'description': instance.description,
+      'address': instance.address,
+      'color': instance.color,
+      'aisles': instance.aisles,
+      'aisleCategoryMap': instance.aisleCategoryMap,
     };
 
 _$StoreOutImpl _$$StoreOutImplFromJson(Map<String, dynamic> json) =>
     _$StoreOutImpl(
       id: json['id'] as String,
       name: json['name'] as String,
-      address: json['address'] as String,
-      description: json['description'] as String?,
-      aisleCount: (json['aisleCount'] as num?)?.toInt(),
+      description: json['description'] as String? ?? '',
+      address: json['address'] as String? ?? '',
+      color: json['color'] as String? ?? '#000000',
+      logoPath: json['logoPath'] as String? ?? '',
+      aisles:
+          (json['aisles'] as List<dynamic>?)
+              ?.map((e) => StoreAisle.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const <StoreAisle>[],
+      aisleCategoryMap:
+          (json['aisleCategoryMap'] as Map<String, dynamic>?)?.map(
+            (k, e) => MapEntry(
+              k,
+              (e as List<dynamic>).map((e) => e as String).toList(),
+            ),
+          ) ??
+          const <String, List<String>>{},
       createdAt: _nullableDateTimeFromJson(json['createdAt']),
       updatedAt: _nullableDateTimeFromJson(json['updatedAt']),
     );
@@ -89,98 +151,25 @@ Map<String, dynamic> _$$StoreOutImplToJson(_$StoreOutImpl instance) =>
     <String, dynamic>{
       'id': instance.id,
       'name': instance.name,
-      'address': instance.address,
       'description': instance.description,
-      'aisleCount': instance.aisleCount,
+      'address': instance.address,
+      'color': instance.color,
+      'logoPath': instance.logoPath,
+      'aisles': instance.aisles.map((e) => e.toJson()).toList(),
+      'aisleCategoryMap': instance.aisleCategoryMap,
       'createdAt': apiDateTimeOrNull(instance.createdAt),
       'updatedAt': apiDateTimeOrNull(instance.updatedAt),
     };
-
-_$AisleCreateImpl _$$AisleCreateImplFromJson(Map<String, dynamic> json) =>
-    _$AisleCreateImpl(
-      name: json['name'] as String,
-      order: (json['order'] as num).toInt(),
-    );
-
-Map<String, dynamic> _$$AisleCreateImplToJson(_$AisleCreateImpl instance) =>
-    <String, dynamic>{'name': instance.name, 'order': instance.order};
-
-_$AisleUpdateImpl _$$AisleUpdateImplFromJson(Map<String, dynamic> json) =>
-    _$AisleUpdateImpl(
-      name: json['name'] as String,
-      order: (json['order'] as num).toInt(),
-    );
-
-Map<String, dynamic> _$$AisleUpdateImplToJson(_$AisleUpdateImpl instance) =>
-    <String, dynamic>{'name': instance.name, 'order': instance.order};
-
-_$AisleOutImpl _$$AisleOutImplFromJson(Map<String, dynamic> json) =>
-    _$AisleOutImpl(
-      id: json['id'] as String,
-      storeId: json['storeId'] as String,
-      name: json['name'] as String,
-      order: (json['order'] as num).toInt(),
-      createdAt: _nullableDateTimeFromJson(json['createdAt']),
-      updatedAt: _nullableDateTimeFromJson(json['updatedAt']),
-    );
-
-Map<String, dynamic> _$$AisleOutImplToJson(_$AisleOutImpl instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'storeId': instance.storeId,
-      'name': instance.name,
-      'order': instance.order,
-      'createdAt': apiDateTimeOrNull(instance.createdAt),
-      'updatedAt': apiDateTimeOrNull(instance.updatedAt),
-    };
-
-_$AisleCategoryEntryImpl _$$AisleCategoryEntryImplFromJson(
-  Map<String, dynamic> json,
-) => _$AisleCategoryEntryImpl(
-  aisleId: json['aisleId'] as String,
-  aisleName: json['aisleName'] as String,
-  categoryIds:
-      (json['categoryIds'] as List<dynamic>?)
-          ?.map((e) => e as String)
-          .toList() ??
-      const <String>[],
-);
-
-Map<String, dynamic> _$$AisleCategoryEntryImplToJson(
-  _$AisleCategoryEntryImpl instance,
-) => <String, dynamic>{
-  'aisleId': instance.aisleId,
-  'aisleName': instance.aisleName,
-  'categoryIds': instance.categoryIds,
-};
-
-_$StoreCategoryMappingImpl _$$StoreCategoryMappingImplFromJson(
-  Map<String, dynamic> json,
-) => _$StoreCategoryMappingImpl(
-  storeId: json['storeId'] as String,
-  mappings:
-      (json['mappings'] as List<dynamic>?)
-          ?.map((e) => AisleCategoryEntry.fromJson(e as Map<String, dynamic>))
-          .toList() ??
-      const <AisleCategoryEntry>[],
-);
-
-Map<String, dynamic> _$$StoreCategoryMappingImplToJson(
-  _$StoreCategoryMappingImpl instance,
-) => <String, dynamic>{
-  'storeId': instance.storeId,
-  'mappings': instance.mappings.map((e) => e.toJson()).toList(),
-};
 
 _$ShoppingListCreateImpl _$$ShoppingListCreateImplFromJson(
   Map<String, dynamic> json,
 ) => _$ShoppingListCreateImpl(
   name: json['name'] as String,
-  description: json['description'] as String?,
-  storeId: json['storeId'] as String?,
-  budget: _nullableNumFromJson(json['budget']),
-  templateId: json['templateId'] as String?,
-  defaultCategory: json['defaultCategory'] as String?,
+  description: json['description'] as String? ?? '',
+  defaultCategory: json['defaultCategory'] as String? ?? '',
+  isTemplate: json['isTemplate'] as bool? ?? false,
+  sourceTemplateId: json['sourceTemplateId'] as String?,
+  budget: json['budget'] == null ? 0 : _intFromJson(json['budget']),
 );
 
 Map<String, dynamic> _$$ShoppingListCreateImplToJson(
@@ -188,10 +177,10 @@ Map<String, dynamic> _$$ShoppingListCreateImplToJson(
 ) => <String, dynamic>{
   'name': instance.name,
   'description': instance.description,
-  'storeId': instance.storeId,
-  'budget': _nullableNumToJson(instance.budget),
-  'templateId': instance.templateId,
   'defaultCategory': instance.defaultCategory,
+  'isTemplate': instance.isTemplate,
+  'sourceTemplateId': instance.sourceTemplateId,
+  'budget': _intToJson(instance.budget),
 };
 
 _$ShoppingListUpdateImpl _$$ShoppingListUpdateImplFromJson(
@@ -199,9 +188,8 @@ _$ShoppingListUpdateImpl _$$ShoppingListUpdateImplFromJson(
 ) => _$ShoppingListUpdateImpl(
   name: json['name'] as String?,
   description: json['description'] as String?,
-  storeId: json['storeId'] as String?,
-  budget: _nullableNumFromJson(json['budget']),
-  status: _nullableShoppingListStatusFromJson(json['status']),
+  defaultCategory: json['defaultCategory'] as String?,
+  budget: _nullableIntFromJson(json['budget']),
 );
 
 Map<String, dynamic> _$$ShoppingListUpdateImplToJson(
@@ -209,9 +197,8 @@ Map<String, dynamic> _$$ShoppingListUpdateImplToJson(
 ) => <String, dynamic>{
   'name': instance.name,
   'description': instance.description,
-  'storeId': instance.storeId,
-  'budget': _nullableNumToJson(instance.budget),
-  'status': _nullableShoppingListStatusToJson(instance.status),
+  'defaultCategory': instance.defaultCategory,
+  'budget': _nullableIntToJson(instance.budget),
 };
 
 _$ShoppingListOutImpl _$$ShoppingListOutImplFromJson(
@@ -219,29 +206,23 @@ _$ShoppingListOutImpl _$$ShoppingListOutImplFromJson(
 ) => _$ShoppingListOutImpl(
   id: json['id'] as String,
   name: json['name'] as String,
-  description: json['description'] as String?,
+  description: json['description'] as String? ?? '',
   status: ShoppingListStatus.fromJson(json['status'] as String),
-  budget: _nullableNumFromJson(json['budget']),
-  spent: _nullableNumFromJson(json['spent']),
-  storeId: json['storeId'] as String?,
-  store: json['store'] == null
-      ? null
-      : StoreOut.fromJson(json['store'] as Map<String, dynamic>),
-  items:
-      (json['items'] as List<dynamic>?)
-          ?.map((e) => ShoppingItemOut.fromJson(e as Map<String, dynamic>))
-          .toList() ??
-      const <ShoppingItemOut>[],
-  itemCount: (json['itemCount'] as num?)?.toInt() ?? 0,
-  checkedCount: (json['checkedCount'] as num?)?.toInt() ?? 0,
-  defaultCategory: json['defaultCategory'] as String?,
-  isTemplate: json['isTemplate'] as bool? ?? false,
-  sourceTemplateId: json['sourceTemplateId'] as String?,
-  estimatedTotal: _nullableNumFromJson(json['estimatedTotal']),
-  actualTotal: _nullableNumFromJson(json['actualTotal']),
   completedAt: _nullableDateTimeFromJson(json['completedAt']),
   createdAt: _nullableDateTimeFromJson(json['createdAt']),
   updatedAt: _nullableDateTimeFromJson(json['updatedAt']),
+  itemCount: (json['itemCount'] as num?)?.toInt() ?? 0,
+  checkedCount: (json['checkedCount'] as num?)?.toInt() ?? 0,
+  defaultCategory: json['defaultCategory'] as String? ?? '',
+  isTemplate: json['isTemplate'] as bool? ?? false,
+  sourceTemplateId: json['sourceTemplateId'] as String?,
+  budget: json['budget'] == null ? 0 : _intFromJson(json['budget']),
+  estimatedTotal: json['estimatedTotal'] == null
+      ? 0
+      : _intFromJson(json['estimatedTotal']),
+  actualTotal: json['actualTotal'] == null
+      ? 0
+      : _intFromJson(json['actualTotal']),
 );
 
 Map<String, dynamic> _$$ShoppingListOutImplToJson(
@@ -251,156 +232,111 @@ Map<String, dynamic> _$$ShoppingListOutImplToJson(
   'name': instance.name,
   'description': instance.description,
   'status': _shoppingListStatusToJson(instance.status),
-  'budget': _nullableNumToJson(instance.budget),
-  'spent': _nullableNumToJson(instance.spent),
-  'storeId': instance.storeId,
-  'store': instance.store?.toJson(),
-  'items': instance.items.map((e) => e.toJson()).toList(),
+  'completedAt': apiDateTimeOrNull(instance.completedAt),
+  'createdAt': apiDateTimeOrNull(instance.createdAt),
+  'updatedAt': apiDateTimeOrNull(instance.updatedAt),
   'itemCount': instance.itemCount,
   'checkedCount': instance.checkedCount,
   'defaultCategory': instance.defaultCategory,
   'isTemplate': instance.isTemplate,
   'sourceTemplateId': instance.sourceTemplateId,
-  'estimatedTotal': _nullableNumToJson(instance.estimatedTotal),
-  'actualTotal': _nullableNumToJson(instance.actualTotal),
-  'completedAt': apiDateTimeOrNull(instance.completedAt),
-  'createdAt': apiDateTimeOrNull(instance.createdAt),
-  'updatedAt': apiDateTimeOrNull(instance.updatedAt),
-};
-
-_$ShoppingListPaginatedResultImpl _$$ShoppingListPaginatedResultImplFromJson(
-  Map<String, dynamic> json,
-) => _$ShoppingListPaginatedResultImpl(
-  items:
-      (json['items'] as List<dynamic>?)
-          ?.map((e) => ShoppingListOut.fromJson(e as Map<String, dynamic>))
-          .toList() ??
-      const <ShoppingListOut>[],
-  total: (json['total'] as num).toInt(),
-  page: (json['page'] as num).toInt(),
-  pageSize: (json['pageSize'] as num).toInt(),
-);
-
-Map<String, dynamic> _$$ShoppingListPaginatedResultImplToJson(
-  _$ShoppingListPaginatedResultImpl instance,
-) => <String, dynamic>{
-  'items': instance.items.map((e) => e.toJson()).toList(),
-  'total': instance.total,
-  'page': instance.page,
-  'pageSize': instance.pageSize,
+  'budget': _intToJson(instance.budget),
+  'estimatedTotal': _intToJson(instance.estimatedTotal),
+  'actualTotal': _intToJson(instance.actualTotal),
 };
 
 _$ShoppingListQueryImpl _$$ShoppingListQueryImplFromJson(
   Map<String, dynamic> json,
 ) => _$ShoppingListQueryImpl(
   status: _nullableShoppingListStatusFromJson(json['status']),
-  search: json['search'] as String?,
-  page: (json['page'] as num?)?.toInt(),
-  pageSize: (json['pageSize'] as num?)?.toInt(),
+  isTemplate: json['isTemplate'] as bool?,
 );
 
 Map<String, dynamic> _$$ShoppingListQueryImplToJson(
   _$ShoppingListQueryImpl instance,
 ) => <String, dynamic>{
   'status': _nullableShoppingListStatusToJson(instance.status),
-  'search': instance.search,
-  'page': instance.page,
-  'pageSize': instance.pageSize,
+  'isTemplate': instance.isTemplate,
 };
 
 _$ShoppingItemCreateImpl _$$ShoppingItemCreateImplFromJson(
   Map<String, dynamic> json,
 ) => _$ShoppingItemCreateImpl(
   name: json['name'] as String,
-  quantity: _numFromJson(json['quantity']),
-  unit: PantryUnit.fromJson(json['unit'] as String),
-  categoryId: json['categoryId'] as String?,
-  notes: json['notes'] as String?,
-  linkedFoodItemId: json['linkedFoodItemId'] as String?,
-  linkedSupplyItemId: json['linkedSupplyItemId'] as String?,
+  quantity: _intFromJson(json['quantity']),
+  unit: json['unit'] as String,
+  notes: json['notes'] as String? ?? '',
+  category: json['category'] as String? ?? 'food',
+  foodItemId: json['foodItemId'] as String?,
+  suppliesItemId: json['suppliesItemId'] as String?,
   storeIds:
       (json['storeIds'] as List<dynamic>?)?.map((e) => e as String).toList() ??
       const <String>[],
-  estimatedPrice: _nullableNumFromJson(json['estimatedPrice']),
-  category: json['category'] as String?,
+  estimatedPrice: _nullableIntFromJson(json['estimatedPrice']),
 );
 
 Map<String, dynamic> _$$ShoppingItemCreateImplToJson(
   _$ShoppingItemCreateImpl instance,
 ) => <String, dynamic>{
   'name': instance.name,
-  'quantity': _numToJson(instance.quantity),
-  'unit': _pantryUnitToJson(instance.unit),
-  'categoryId': instance.categoryId,
+  'quantity': _intToJson(instance.quantity),
+  'unit': instance.unit,
   'notes': instance.notes,
-  'linkedFoodItemId': instance.linkedFoodItemId,
-  'linkedSupplyItemId': instance.linkedSupplyItemId,
-  'storeIds': instance.storeIds,
-  'estimatedPrice': _nullableNumToJson(instance.estimatedPrice),
   'category': instance.category,
+  'foodItemId': instance.foodItemId,
+  'suppliesItemId': instance.suppliesItemId,
+  'storeIds': instance.storeIds,
+  'estimatedPrice': _nullableIntToJson(instance.estimatedPrice),
 };
 
 _$ShoppingItemUpdateImpl _$$ShoppingItemUpdateImplFromJson(
   Map<String, dynamic> json,
 ) => _$ShoppingItemUpdateImpl(
   name: json['name'] as String?,
-  quantity: _nullableNumFromJson(json['quantity']),
-  unit: _nullablePantryUnitFromJson(json['unit']),
-  status: _nullableShoppingItemStatusFromJson(json['status']),
+  quantity: _nullableIntFromJson(json['quantity']),
+  unit: json['unit'] as String?,
   notes: json['notes'] as String?,
-  linkedFoodItemId: json['linkedFoodItemId'] as String?,
-  linkedSupplyItemId: json['linkedSupplyItemId'] as String?,
+  category: json['category'] as String?,
+  foodItemId: json['foodItemId'] as String?,
+  suppliesItemId: json['suppliesItemId'] as String?,
   storeIds: (json['storeIds'] as List<dynamic>?)
       ?.map((e) => e as String)
       .toList(),
-  estimatedPrice: _nullableNumFromJson(json['estimatedPrice']),
-  actualPrice: _nullableNumFromJson(json['actualPrice']),
-  actualQuantity: _nullableNumFromJson(json['actualQuantity']),
-  category: json['category'] as String?,
+  estimatedPrice: _nullableIntFromJson(json['estimatedPrice']),
+  actualPrice: _nullableIntFromJson(json['actualPrice']),
+  actualQuantity: _nullableIntFromJson(json['actualQuantity']),
 );
 
 Map<String, dynamic> _$$ShoppingItemUpdateImplToJson(
   _$ShoppingItemUpdateImpl instance,
 ) => <String, dynamic>{
   'name': instance.name,
-  'quantity': _nullableNumToJson(instance.quantity),
-  'unit': _nullablePantryUnitToJson(instance.unit),
-  'status': _nullableShoppingItemStatusToJson(instance.status),
+  'quantity': _nullableIntToJson(instance.quantity),
+  'unit': instance.unit,
   'notes': instance.notes,
-  'linkedFoodItemId': instance.linkedFoodItemId,
-  'linkedSupplyItemId': instance.linkedSupplyItemId,
-  'storeIds': instance.storeIds,
-  'estimatedPrice': _nullableNumToJson(instance.estimatedPrice),
-  'actualPrice': _nullableNumToJson(instance.actualPrice),
-  'actualQuantity': _nullableNumToJson(instance.actualQuantity),
   'category': instance.category,
+  'foodItemId': instance.foodItemId,
+  'suppliesItemId': instance.suppliesItemId,
+  'storeIds': instance.storeIds,
+  'estimatedPrice': _nullableIntToJson(instance.estimatedPrice),
+  'actualPrice': _nullableIntToJson(instance.actualPrice),
+  'actualQuantity': _nullableIntToJson(instance.actualQuantity),
 };
 
 _$ShoppingItemOutImpl _$$ShoppingItemOutImplFromJson(
   Map<String, dynamic> json,
 ) => _$ShoppingItemOutImpl(
   id: json['id'] as String,
-  listId: json['listId'] as String?,
   name: json['name'] as String,
-  quantity: _numFromJson(json['quantity']),
-  unit: _pantryUnitFromJsonOrPiece(json['unit']),
-  status: _shoppingItemStatusFromChecked(json['checked']),
-  notes: json['notes'] as String?,
-  linkedFoodItemId: json['linkedFoodItemId'] as String?,
-  linkedSupplyItemId: json['linkedSupplyItemId'] as String?,
-  categoryId: json['categoryId'] as String?,
-  aisleId: json['aisleId'] as String?,
-  stores:
-      (json['stores'] as List<dynamic>?)
-          ?.map((e) => StoreOut.fromJson(e as Map<String, dynamic>))
-          .toList() ??
-      const <StoreOut>[],
-  estimatedPrice: _nullableNumFromJson(json['estimatedPrice']),
-  actualPrice: _nullableNumFromJson(json['actualPrice']),
-  actualQuantity: _nullableNumFromJson(json['actualQuantity']),
-  photoPath: json['photoPath'] as String?,
-  category: json['category'] as String?,
-  origin: json['origin'] as String?,
+  quantity: _intFromJson(json['quantity']),
+  unit: json['unit'] as String,
+  checked: json['checked'] as bool,
+  origin: json['origin'] as String? ?? '',
+  notes: json['notes'] as String? ?? '',
+  category: json['category'] as String? ?? 'food',
+  sourceItemId: json['sourceItemId'] as String?,
+  createdAt: _nullableDateTimeFromJson(json['createdAt']),
+  updatedAt: _nullableDateTimeFromJson(json['updatedAt']),
   foodItem: json['foodItem'] == null
       ? null
       : ShoppingFoodItemSummary.fromJson(
@@ -411,305 +347,264 @@ _$ShoppingItemOutImpl _$$ShoppingItemOutImplFromJson(
       : ShoppingSuppliesItemSummary.fromJson(
           json['suppliesItem'] as Map<String, dynamic>,
         ),
-  sourceItemId: json['sourceItemId'] as String?,
-  createdAt: _nullableDateTimeFromJson(json['createdAt']),
-  updatedAt: _nullableDateTimeFromJson(json['updatedAt']),
+  stores:
+      (json['stores'] as List<dynamic>?)
+          ?.map((e) => StoreOut.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <StoreOut>[],
+  estimatedPrice: json['estimatedPrice'] == null
+      ? 0
+      : _intFromJson(json['estimatedPrice']),
+  actualPrice: json['actualPrice'] == null
+      ? 0
+      : _intFromJson(json['actualPrice']),
+  actualQuantity: _nullableIntFromJson(json['actualQuantity']),
+  photoPath: json['photoPath'] as String? ?? '',
 );
 
 Map<String, dynamic> _$$ShoppingItemOutImplToJson(
   _$ShoppingItemOutImpl instance,
 ) => <String, dynamic>{
   'id': instance.id,
-  'listId': instance.listId,
   'name': instance.name,
-  'quantity': _numToJson(instance.quantity),
-  'unit': _pantryUnitToJson(instance.unit),
-  'checked': _shoppingItemStatusCheckedToJson(instance.status),
-  'notes': instance.notes,
-  'linkedFoodItemId': instance.linkedFoodItemId,
-  'linkedSupplyItemId': instance.linkedSupplyItemId,
-  'categoryId': instance.categoryId,
-  'aisleId': instance.aisleId,
-  'stores': instance.stores.map((e) => e.toJson()).toList(),
-  'estimatedPrice': _nullableNumToJson(instance.estimatedPrice),
-  'actualPrice': _nullableNumToJson(instance.actualPrice),
-  'actualQuantity': _nullableNumToJson(instance.actualQuantity),
-  'photoPath': instance.photoPath,
-  'category': instance.category,
+  'quantity': _intToJson(instance.quantity),
+  'unit': instance.unit,
+  'checked': instance.checked,
   'origin': instance.origin,
-  'foodItem': instance.foodItem?.toJson(),
-  'suppliesItem': instance.suppliesItem?.toJson(),
+  'notes': instance.notes,
+  'category': instance.category,
   'sourceItemId': instance.sourceItemId,
   'createdAt': apiDateTimeOrNull(instance.createdAt),
   'updatedAt': apiDateTimeOrNull(instance.updatedAt),
+  'foodItem': instance.foodItem?.toJson(),
+  'suppliesItem': instance.suppliesItem?.toJson(),
+  'stores': instance.stores.map((e) => e.toJson()).toList(),
+  'estimatedPrice': _intToJson(instance.estimatedPrice),
+  'actualPrice': _intToJson(instance.actualPrice),
+  'actualQuantity': _nullableIntToJson(instance.actualQuantity),
+  'photoPath': instance.photoPath,
 };
 
-_$ShoppingTemplateCreateImpl _$$ShoppingTemplateCreateImplFromJson(
+_$CompleteItemActionImpl _$$CompleteItemActionImplFromJson(
   Map<String, dynamic> json,
-) => _$ShoppingTemplateCreateImpl(
-  name: json['name'] as String,
-  description: json['description'] as String?,
-  storeId: json['storeId'] as String?,
+) => _$CompleteItemActionImpl(
+  shoppingItemId: json['shoppingItemId'] as String,
+  action: json['action'] as String,
+  linkToId: json['linkToId'] as String?,
 );
 
-Map<String, dynamic> _$$ShoppingTemplateCreateImplToJson(
-  _$ShoppingTemplateCreateImpl instance,
+Map<String, dynamic> _$$CompleteItemActionImplToJson(
+  _$CompleteItemActionImpl instance,
 ) => <String, dynamic>{
-  'name': instance.name,
-  'description': instance.description,
-  'storeId': instance.storeId,
+  'shoppingItemId': instance.shoppingItemId,
+  'action': instance.action,
+  'linkToId': instance.linkToId,
 };
 
-_$ShoppingTemplateUpdateImpl _$$ShoppingTemplateUpdateImplFromJson(
+_$CompleteListRequestImpl _$$CompleteListRequestImplFromJson(
   Map<String, dynamic> json,
-) => _$ShoppingTemplateUpdateImpl(
-  name: json['name'] as String?,
-  description: json['description'] as String?,
-  storeId: json['storeId'] as String?,
+) => _$CompleteListRequestImpl(
+  itemActions:
+      (json['itemActions'] as List<dynamic>?)
+          ?.map((e) => CompleteItemAction.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <CompleteItemAction>[],
 );
 
-Map<String, dynamic> _$$ShoppingTemplateUpdateImplToJson(
-  _$ShoppingTemplateUpdateImpl instance,
+Map<String, dynamic> _$$CompleteListRequestImplToJson(
+  _$CompleteListRequestImpl instance,
+) => <String, dynamic>{'itemActions': instance.itemActions};
+
+_$ToggleItemRequestImpl _$$ToggleItemRequestImplFromJson(
+  Map<String, dynamic> json,
+) => _$ToggleItemRequestImpl(
+  actualQuantity: _nullableIntFromJson(json['actualQuantity']),
+  actualPrice: _nullableIntFromJson(json['actualPrice']),
+);
+
+Map<String, dynamic> _$$ToggleItemRequestImplToJson(
+  _$ToggleItemRequestImpl instance,
 ) => <String, dynamic>{
-  'name': instance.name,
-  'description': instance.description,
-  'storeId': instance.storeId,
+  'actualQuantity': _nullableIntToJson(instance.actualQuantity),
+  'actualPrice': _nullableIntToJson(instance.actualPrice),
 };
 
-_$ShoppingTemplateOutImpl _$$ShoppingTemplateOutImplFromJson(
+_$SyncItemsRequestImpl _$$SyncItemsRequestImplFromJson(
   Map<String, dynamic> json,
-) => _$ShoppingTemplateOutImpl(
+) => _$SyncItemsRequestImpl(
+  itemIds: (json['itemIds'] as List<dynamic>).map((e) => e as String).toList(),
+);
+
+Map<String, dynamic> _$$SyncItemsRequestImplToJson(
+  _$SyncItemsRequestImpl instance,
+) => <String, dynamic>{'itemIds': instance.itemIds};
+
+_$ShoppingPriceHistoryOutImpl _$$ShoppingPriceHistoryOutImplFromJson(
+  Map<String, dynamic> json,
+) => _$ShoppingPriceHistoryOutImpl(
   id: json['id'] as String,
   name: json['name'] as String,
-  description: json['description'] as String?,
+  price: _intFromJson(json['price']),
+  quantity: (json['quantity'] as num).toInt(),
+  unit: json['unit'] as String,
+  purchasedAt: _nullableDateTimeFromJson(json['purchasedAt']),
   storeId: json['storeId'] as String?,
-  itemCount: (json['itemCount'] as num).toInt(),
+  storeName: json['storeName'] as String?,
   createdAt: _nullableDateTimeFromJson(json['createdAt']),
-  updatedAt: _nullableDateTimeFromJson(json['updatedAt']),
 );
 
-Map<String, dynamic> _$$ShoppingTemplateOutImplToJson(
-  _$ShoppingTemplateOutImpl instance,
+Map<String, dynamic> _$$ShoppingPriceHistoryOutImplToJson(
+  _$ShoppingPriceHistoryOutImpl instance,
 ) => <String, dynamic>{
   'id': instance.id,
   'name': instance.name,
-  'description': instance.description,
+  'price': _intToJson(instance.price),
+  'quantity': instance.quantity,
+  'unit': instance.unit,
+  'purchasedAt': apiDateTimeOrNull(instance.purchasedAt),
   'storeId': instance.storeId,
-  'itemCount': instance.itemCount,
+  'storeName': instance.storeName,
   'createdAt': apiDateTimeOrNull(instance.createdAt),
-  'updatedAt': apiDateTimeOrNull(instance.updatedAt),
 };
 
-_$ShoppingTripItemImpl _$$ShoppingTripItemImplFromJson(
-  Map<String, dynamic> json,
-) => _$ShoppingTripItemImpl(
-  id: json['id'] as String,
-  name: json['name'] as String,
-  quantity: _numFromJson(json['quantity']),
-  unit: PantryUnit.fromJson(json['unit'] as String),
-  checked: json['checked'] as bool,
-  aisleOrder: (json['aisleOrder'] as num).toInt(),
-);
-
-Map<String, dynamic> _$$ShoppingTripItemImplToJson(
-  _$ShoppingTripItemImpl instance,
-) => <String, dynamic>{
-  'id': instance.id,
-  'name': instance.name,
-  'quantity': _numToJson(instance.quantity),
-  'unit': _pantryUnitToJson(instance.unit),
-  'checked': instance.checked,
-  'aisleOrder': instance.aisleOrder,
-};
-
-_$ShoppingTripGroupImpl _$$ShoppingTripGroupImplFromJson(
-  Map<String, dynamic> json,
-) => _$ShoppingTripGroupImpl(
-  aisleName: json['aisleName'] as String,
-  aisleOrder: (json['aisleOrder'] as num).toInt(),
-  items:
-      (json['items'] as List<dynamic>?)
-          ?.map((e) => ShoppingTripItem.fromJson(e as Map<String, dynamic>))
-          .toList() ??
-      const <ShoppingTripItem>[],
-);
-
-Map<String, dynamic> _$$ShoppingTripGroupImplToJson(
-  _$ShoppingTripGroupImpl instance,
-) => <String, dynamic>{
-  'aisleName': instance.aisleName,
-  'aisleOrder': instance.aisleOrder,
-  'items': instance.items.map((e) => e.toJson()).toList(),
-};
-
-_$ShoppingTripOutImpl _$$ShoppingTripOutImplFromJson(
-  Map<String, dynamic> json,
-) => _$ShoppingTripOutImpl(
-  groups:
-      (json['groups'] as List<dynamic>?)
-          ?.map((e) => ShoppingTripGroup.fromJson(e as Map<String, dynamic>))
-          .toList() ??
-      const <ShoppingTripGroup>[],
-);
-
-Map<String, dynamic> _$$ShoppingTripOutImplToJson(
-  _$ShoppingTripOutImpl instance,
-) => <String, dynamic>{
-  'groups': instance.groups.map((e) => e.toJson()).toList(),
-};
-
-_$SpendingByCategoryImpl _$$SpendingByCategoryImplFromJson(
-  Map<String, dynamic> json,
-) => _$SpendingByCategoryImpl(
-  categoryId: json['categoryId'] as String,
-  categoryName: json['categoryName'] as String,
-  amount: _numFromJson(json['amount']),
-);
-
-Map<String, dynamic> _$$SpendingByCategoryImplToJson(
-  _$SpendingByCategoryImpl instance,
-) => <String, dynamic>{
-  'categoryId': instance.categoryId,
-  'categoryName': instance.categoryName,
-  'amount': _numToJson(instance.amount),
-};
-
-_$SpendingByMonthImpl _$$SpendingByMonthImplFromJson(
-  Map<String, dynamic> json,
-) => _$SpendingByMonthImpl(
-  month: json['month'] as String,
-  amount: _numFromJson(json['amount']),
-);
-
-Map<String, dynamic> _$$SpendingByMonthImplToJson(
-  _$SpendingByMonthImpl instance,
-) => <String, dynamic>{
-  'month': instance.month,
-  'amount': _numToJson(instance.amount),
-};
-
-_$ShoppingSpendingAnalyticsImpl _$$ShoppingSpendingAnalyticsImplFromJson(
-  Map<String, dynamic> json,
-) => _$ShoppingSpendingAnalyticsImpl(
-  totalSpent: _numFromJson(json['totalSpent']),
-  byCategory:
-      (json['byCategory'] as List<dynamic>?)
-          ?.map((e) => SpendingByCategory.fromJson(e as Map<String, dynamic>))
-          .toList() ??
-      const <SpendingByCategory>[],
-  byMonth:
-      (json['byMonth'] as List<dynamic>?)
-          ?.map((e) => SpendingByMonth.fromJson(e as Map<String, dynamic>))
-          .toList() ??
-      const <SpendingByMonth>[],
-);
-
-Map<String, dynamic> _$$ShoppingSpendingAnalyticsImplToJson(
-  _$ShoppingSpendingAnalyticsImpl instance,
-) => <String, dynamic>{
-  'totalSpent': _numToJson(instance.totalSpent),
-  'byCategory': instance.byCategory.map((e) => e.toJson()).toList(),
-  'byMonth': instance.byMonth.map((e) => e.toJson()).toList(),
-};
-
-_$FrequentItemImpl _$$FrequentItemImplFromJson(Map<String, dynamic> json) =>
-    _$FrequentItemImpl(
-      itemName: json['itemName'] as String,
-      purchaseCount: (json['purchaseCount'] as num).toInt(),
-      avgIntervalDays: _nullableNumFromJson(json['avgIntervalDays']),
+_$SpendingPeriodImpl _$$SpendingPeriodImplFromJson(Map<String, dynamic> json) =>
+    _$SpendingPeriodImpl(
+      period: json['period'] as String,
+      total: _intFromJson(json['total']),
+      itemCount: (json['itemCount'] as num?)?.toInt() ?? 0,
     );
 
-Map<String, dynamic> _$$FrequentItemImplToJson(_$FrequentItemImpl instance) =>
+Map<String, dynamic> _$$SpendingPeriodImplToJson(
+  _$SpendingPeriodImpl instance,
+) => <String, dynamic>{
+  'period': instance.period,
+  'total': _intToJson(instance.total),
+  'itemCount': instance.itemCount,
+};
+
+_$StoreSpendingImpl _$$StoreSpendingImplFromJson(Map<String, dynamic> json) =>
+    _$StoreSpendingImpl(
+      storeId: json['storeId'] as String?,
+      storeName: json['storeName'] as String,
+      total: _intFromJson(json['total']),
+    );
+
+Map<String, dynamic> _$$StoreSpendingImplToJson(_$StoreSpendingImpl instance) =>
     <String, dynamic>{
-      'itemName': instance.itemName,
-      'purchaseCount': instance.purchaseCount,
-      'avgIntervalDays': _nullableNumToJson(instance.avgIntervalDays),
+      'storeId': instance.storeId,
+      'storeName': instance.storeName,
+      'total': _intToJson(instance.total),
     };
 
-_$ShoppingFrequencyAnalyticsImpl _$$ShoppingFrequencyAnalyticsImplFromJson(
+_$TopItemImpl _$$TopItemImplFromJson(Map<String, dynamic> json) =>
+    _$TopItemImpl(
+      name: json['name'] as String,
+      total: _intFromJson(json['total']),
+      count: (json['count'] as num?)?.toInt() ?? 0,
+    );
+
+Map<String, dynamic> _$$TopItemImplToJson(_$TopItemImpl instance) =>
+    <String, dynamic>{
+      'name': instance.name,
+      'total': _intToJson(instance.total),
+      'count': instance.count,
+    };
+
+_$SpendingOverviewImpl _$$SpendingOverviewImplFromJson(
   Map<String, dynamic> json,
-) => _$ShoppingFrequencyAnalyticsImpl(
-  mostPurchased:
-      (json['mostPurchased'] as List<dynamic>?)
-          ?.map((e) => FrequentItem.fromJson(e as Map<String, dynamic>))
+) => _$SpendingOverviewImpl(
+  totals:
+      (json['totals'] as List<dynamic>?)
+          ?.map((e) => SpendingPeriod.fromJson(e as Map<String, dynamic>))
           .toList() ??
-      const <FrequentItem>[],
-  avgReorderIntervalDays: _nullableNumFromJson(json['avgReorderIntervalDays']),
+      const <SpendingPeriod>[],
+  byStore:
+      (json['byStore'] as List<dynamic>?)
+          ?.map((e) => StoreSpending.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <StoreSpending>[],
+  topItems:
+      (json['topItems'] as List<dynamic>?)
+          ?.map((e) => TopItem.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <TopItem>[],
 );
 
-Map<String, dynamic> _$$ShoppingFrequencyAnalyticsImplToJson(
-  _$ShoppingFrequencyAnalyticsImpl instance,
+Map<String, dynamic> _$$SpendingOverviewImplToJson(
+  _$SpendingOverviewImpl instance,
 ) => <String, dynamic>{
-  'mostPurchased': instance.mostPurchased.map((e) => e.toJson()).toList(),
-  'avgReorderIntervalDays': _nullableNumToJson(instance.avgReorderIntervalDays),
+  'totals': instance.totals.map((e) => e.toJson()).toList(),
+  'byStore': instance.byStore.map((e) => e.toJson()).toList(),
+  'topItems': instance.topItems.map((e) => e.toJson()).toList(),
 };
 
-_$SeasonalSuggestionImpl _$$SeasonalSuggestionImplFromJson(
-  Map<String, dynamic> json,
-) => _$SeasonalSuggestionImpl(
-  itemName: json['itemName'] as String,
-  categoryId: json['categoryId'] as String?,
-  season: json['season'] as String,
-);
+_$FrequencyItemImpl _$$FrequencyItemImplFromJson(Map<String, dynamic> json) =>
+    _$FrequencyItemImpl(
+      name: json['name'] as String,
+      purchaseCount: (json['purchaseCount'] as num?)?.toInt() ?? 0,
+      avgDaysBetween: (json['avgDaysBetween'] as num?)?.toInt() ?? 0,
+      lastPurchased: _nullableDateTimeFromJson(json['lastPurchased']),
+      predictedNext: _nullableDateTimeFromJson(json['predictedNext']),
+    );
 
-Map<String, dynamic> _$$SeasonalSuggestionImplToJson(
-  _$SeasonalSuggestionImpl instance,
-) => <String, dynamic>{
-  'itemName': instance.itemName,
-  'categoryId': instance.categoryId,
-  'season': instance.season,
-};
+Map<String, dynamic> _$$FrequencyItemImplToJson(_$FrequencyItemImpl instance) =>
+    <String, dynamic>{
+      'name': instance.name,
+      'purchaseCount': instance.purchaseCount,
+      'avgDaysBetween': instance.avgDaysBetween,
+      'lastPurchased': apiDateTimeOrNull(instance.lastPurchased),
+      'predictedNext': apiDateTimeOrNull(instance.predictedNext),
+    };
 
-_$ShoppingSeasonalSuggestionsImpl _$$ShoppingSeasonalSuggestionsImplFromJson(
+_$FrequencyResultImpl _$$FrequencyResultImplFromJson(
   Map<String, dynamic> json,
-) => _$ShoppingSeasonalSuggestionsImpl(
-  suggestions:
-      (json['suggestions'] as List<dynamic>?)
-          ?.map((e) => SeasonalSuggestion.fromJson(e as Map<String, dynamic>))
+) => _$FrequencyResultImpl(
+  items:
+      (json['items'] as List<dynamic>?)
+          ?.map((e) => FrequencyItem.fromJson(e as Map<String, dynamic>))
           .toList() ??
-      const <SeasonalSuggestion>[],
-  currentSeason: json['currentSeason'] as String,
+      const <FrequencyItem>[],
 );
 
-Map<String, dynamic> _$$ShoppingSeasonalSuggestionsImplToJson(
-  _$ShoppingSeasonalSuggestionsImpl instance,
+Map<String, dynamic> _$$FrequencyResultImplToJson(
+  _$FrequencyResultImpl instance,
+) => <String, dynamic>{'items': instance.items.map((e) => e.toJson()).toList()};
+
+_$SeasonalItemImpl _$$SeasonalItemImplFromJson(Map<String, dynamic> json) =>
+    _$SeasonalItemImpl(
+      name: json['name'] as String,
+      lastBought: _nullableDateTimeFromJson(json['lastBought']),
+      yearsBought: (json['yearsBought'] as num?)?.toInt() ?? 0,
+    );
+
+Map<String, dynamic> _$$SeasonalItemImplToJson(_$SeasonalItemImpl instance) =>
+    <String, dynamic>{
+      'name': instance.name,
+      'lastBought': apiDateTimeOrNull(instance.lastBought),
+      'yearsBought': instance.yearsBought,
+    };
+
+_$SeasonalResultImpl _$$SeasonalResultImplFromJson(Map<String, dynamic> json) =>
+    _$SeasonalResultImpl(
+      suggestions:
+          (json['suggestions'] as List<dynamic>?)
+              ?.map((e) => SeasonalItem.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const <SeasonalItem>[],
+    );
+
+Map<String, dynamic> _$$SeasonalResultImplToJson(
+  _$SeasonalResultImpl instance,
 ) => <String, dynamic>{
   'suggestions': instance.suggestions.map((e) => e.toJson()).toList(),
-  'currentSeason': instance.currentSeason,
-};
-
-_$ShoppingAnalyticsOutImpl _$$ShoppingAnalyticsOutImplFromJson(
-  Map<String, dynamic> json,
-) => _$ShoppingAnalyticsOutImpl(
-  spending: json['spending'] == null
-      ? null
-      : ShoppingSpendingAnalytics.fromJson(
-          json['spending'] as Map<String, dynamic>,
-        ),
-  frequency: json['frequency'] == null
-      ? null
-      : ShoppingFrequencyAnalytics.fromJson(
-          json['frequency'] as Map<String, dynamic>,
-        ),
-  seasonal: json['seasonal'] == null
-      ? null
-      : ShoppingSeasonalSuggestions.fromJson(
-          json['seasonal'] as Map<String, dynamic>,
-        ),
-);
-
-Map<String, dynamic> _$$ShoppingAnalyticsOutImplToJson(
-  _$ShoppingAnalyticsOutImpl instance,
-) => <String, dynamic>{
-  'spending': instance.spending?.toJson(),
-  'frequency': instance.frequency?.toJson(),
-  'seasonal': instance.seasonal?.toJson(),
 };
 
 _$ShoppingSSEEventImpl _$$ShoppingSSEEventImplFromJson(
   Map<String, dynamic> json,
 ) => _$ShoppingSSEEventImpl(
   type: ShoppingSSEEventType.fromJson(json['type'] as String),
+  userId: json['userId'] as String?,
+  count: _nullableIntFromJson(json['count']),
   item: json['item'] == null
       ? null
       : ShoppingItemOut.fromJson(json['item'] as Map<String, dynamic>),
@@ -722,6 +617,8 @@ Map<String, dynamic> _$$ShoppingSSEEventImplToJson(
   _$ShoppingSSEEventImpl instance,
 ) => <String, dynamic>{
   'type': _shoppingSSEEventTypeToJson(instance.type),
+  'userId': instance.userId,
+  'count': _nullableIntToJson(instance.count),
   'item': instance.item?.toJson(),
   'list': instance.list?.toJson(),
 };

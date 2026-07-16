@@ -19,6 +19,9 @@ void main() {
               id: listId,
               name: 'Test',
               status: ShoppingListStatus.completed,
+              budget: 0,
+              estimatedTotal: 0,
+              actualTotal: 0,
               itemCount: 0,
               checkedCount: 0,
             ));
@@ -30,8 +33,8 @@ void main() {
                 id: itemId,
                 name: 'Loose item',
                 quantity: 1,
-                unit: PantryUnit.piece,
-                status: ShoppingItemStatus.pending,
+                unit: 'piece',
+                checked: false,
               ),
             ]);
 
@@ -41,9 +44,8 @@ void main() {
               id: itemId,
               name: 'Loose item',
               quantity: 1,
-              unit: PantryUnit.piece,
-              status: ShoppingItemStatus.pending,
-              listId: targetListId,
+              unit: 'piece',
+              checked: false,
             ));
 
     await repo.completeList(listId);
@@ -74,13 +76,44 @@ void main() {
                 id: 'a',
                 name: 'New item',
                 quantity: 1,
-                unit: PantryUnit.piece,
-                status: ShoppingItemStatus.pending,
+                unit: 'piece',
+                checked: false,
               ),
             ]);
 
     final result = await repo.fetchNewItems('list-1');
     expect(result.length, 1);
     expect(result.first.name, 'New item');
+  });
+
+  test('completeList forwards itemActions request payload', () async {
+    final repo = _MockRepo();
+    when(() => repo.completeList(
+          'list-1',
+          request: any(named: 'request'),
+          cancelToken: any(named: 'cancelToken'),
+        )).thenAnswer((inv) async {
+      final req =
+          inv.namedArguments[#request] as CompleteListRequest?;
+      expect(req, isNotNull);
+      expect(req!.itemActions.length, 1);
+      expect(req.itemActions.first.shoppingItemId, 'a');
+      expect(req.itemActions.first.action, 'add_new');
+      return const ShoppingListOut(
+        id: 'list-1',
+        name: 'L',
+        status: ShoppingListStatus.completed,
+      );
+    });
+
+    final result = await repo.completeList(
+      'list-1',
+      request: CompleteListRequest(
+        itemActions: [
+          CompleteItemAction(shoppingItemId: 'a', action: 'add_new'),
+        ],
+      ),
+    );
+    expect(result.status, ShoppingListStatus.completed);
   });
 }

@@ -18,7 +18,7 @@ class ShoppingStoreHeaderCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final theme = Theme.of(context);
-    final count = aisleCount ?? store.aisleCount ?? 0;
+    final count = aisleCount ?? store.aisles.length;
 
     return Card(
       color: colors.surface,

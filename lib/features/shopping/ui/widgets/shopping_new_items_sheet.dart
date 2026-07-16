@@ -10,139 +10,136 @@ class ShoppingNewItemsSheet extends ConsumerStatefulWidget {
   const ShoppingNewItemsSheet({
     super.key,
     required this.listId,
-    required this.newItems,
+    this.newItems,
   });
-
   final String listId;
-  final List<ShoppingItemOut> newItems;
+  final List<ShoppingItemOut>? newItems;
 
   @override
   ConsumerState<ShoppingNewItemsSheet> createState() =>
       _ShoppingNewItemsSheetState();
 }
 
-class _ShoppingNewItemsSheetState extends ConsumerState<ShoppingNewItemsSheet> {
+class _ShoppingNewItemsSheetState
+    extends ConsumerState<ShoppingNewItemsSheet> {
   final Set<String> _selected = {};
   bool _submitting = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _selected.addAll(widget.newItems.map((i) => i.id));
-  }
-
-  Future<void> _sync() async {
-    setState(() => _submitting = true);
-    try {
-      await ref
-          .read(shoppingDetailControllerProvider(widget.listId).notifier)
-          .syncNewItems(_selected.toList());
-      if (!mounted) return;
-      Navigator.of(context).pop();
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Synced ${_selected.length} items to template.'),
-        ),
-      );
-    } catch (_) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not sync items. Try again.')),
-      );
-    } finally {
-      if (mounted) setState(() => _submitting = false);
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
+    final items = widget.newItems ?? const <ShoppingItemOut>[];
 
     return SafeArea(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Center(
-            child: Container(
-              margin: const EdgeInsets.only(top: HoomiSpacing.sm),
-              width: 32,
-              height: 4,
-              decoration: BoxDecoration(
-                color: colors.surfaceAlt,
-                borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
+      child: Padding(
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.viewInsetsOf(context).bottom,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(HoomiSpacing.md),
+              child: Text(
+                'New items since template',
+                style: textTheme.headlineLarge?.copyWith(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(HoomiSpacing.lg),
-            child: Text(
-              'New items since template',
-              style: textTheme.headlineLarge?.copyWith(
-                fontSize: 20,
-                fontWeight: FontWeight.w600,
+            Padding(
+              padding:
+                  const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
+              child: Text(
+                'Select items to sync back to the source template.',
+                style: textTheme.bodySmall?.copyWith(color: colors.inkMuted),
               ),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
-            child: Text(
-              "These items weren't on the original template. Sync them back?",
-              style: textTheme.bodySmall,
-            ),
-          ),
-          const SizedBox(height: HoomiSpacing.md),
-          Flexible(
-            child: ListView.builder(
-              shrinkWrap: true,
-              itemCount: widget.newItems.length,
-              itemBuilder: (_, i) {
-                final item = widget.newItems[i];
-                return CheckboxListTile(
-                  value: _selected.contains(item.id),
-                  onChanged: (v) {
-                    setState(() {
-                      if (v == true) {
-                        _selected.add(item.id);
-                      } else {
-                        _selected.remove(item.id);
-                      }
-                    });
+            const SizedBox(height: HoomiSpacing.sm),
+            if (items.isEmpty)
+              Padding(
+                padding: const EdgeInsets.all(HoomiSpacing.md),
+                child: Text(
+                  'No new items to sync.',
+                  style: textTheme.bodySmall,
+                ),
+              )
+            else
+              Flexible(
+                child: ListView.builder(
+                  shrinkWrap: true,
+                  itemCount: items.length,
+                  itemBuilder: (_, i) {
+                    final it = items[i];
+                    return CheckboxListTile(
+                      value: _selected.contains(it.id),
+                      title: Text(it.name),
+                      subtitle: Text('${it.quantity} ${it.unit}'),
+                      onChanged: (v) => setState(() {
+                        if (v ?? false) {
+                          _selected.add(it.id);
+                        } else {
+                          _selected.remove(it.id);
+                        }
+                      }),
+                    );
                   },
-                  title: Text(item.name),
-                  subtitle: Text('${item.quantity} ${item.unit.name}'),
-                );
-              },
-            ),
-          ),
-          const SizedBox(height: HoomiSpacing.lg),
-          Padding(
-            padding: const EdgeInsets.all(HoomiSpacing.md),
-            child: Row(
-              children: [
-                OutlinedButton(
-                  onPressed: _submitting
-                      ? null
-                      : () => Navigator.of(context).pop(),
-                  child: const Text('Close'),
                 ),
-                const SizedBox(width: HoomiSpacing.sm),
-                FilledButton(
-                  onPressed: (_selected.isEmpty || _submitting)
-                      ? null
-                      : _sync,
-                  child: _submitting
-                      ? const SizedBox(
-                          width: 16,
-                          height: 16,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : Text('Sync to template (${_selected.length})'),
-                ),
-              ],
+              ),
+            const SizedBox(height: HoomiSpacing.sm),
+            Padding(
+              padding: const EdgeInsets.all(HoomiSpacing.md),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: _submitting
+                          ? null
+                          : () => Navigator.of(context).pop(),
+                      child: const Text('Skip'),
+                    ),
+                  ),
+                  const SizedBox(width: HoomiSpacing.sm),
+                  Expanded(
+                    child: FilledButton(
+                              onPressed: _submitting || _selected.isEmpty
+                          ? null
+                          : () async {
+                              setState(() => _submitting = true);
+                              final navigator = Navigator.of(context);
+                              try {
+                                await ref
+                                    .read(
+                                      shoppingDetailControllerProvider(
+                                        widget.listId,
+                                      ).notifier,
+                                    )
+                                    .syncNewItems(_selected.toList());
+                                if (!mounted) return;
+                                navigator.pop();
+                              } catch (_) {
+                                if (!mounted) return;
+                                setState(() => _submitting = false);
+                              }
+                            },
+                      child: _submitting
+                          ? const SizedBox(
+                              width: 16,
+                              height: 16,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                              ),
+                            )
+                          : const Text('Sync'),
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
