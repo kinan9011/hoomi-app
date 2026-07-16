@@ -121,7 +121,21 @@ class ShoppingStoresController extends StateNotifier<ShoppingStoresState> {
   }
 
   Future<void> updateStore(String id, StoreUpdate request) async {
-    await _runMutation(() => _repository.updateStore(id, request, cancelToken: _cancelToken));
+    await _runMutation(() async {
+      final updated = await _repository.updateStore(
+        id,
+        request,
+        cancelToken: _cancelToken,
+      );
+      final nextStores = state.stores
+          .map((s) => s.id == id ? updated : s)
+          .toList(growable: false);
+      state = state.copyWith(
+        stores: nextStores,
+        aislesCache: {...state.aislesCache}..remove(id),
+        aisleMappingCache: {...state.aisleMappingCache}..remove(id),
+      );
+    });
   }
 
   Future<void> deleteStore(String id) async {
