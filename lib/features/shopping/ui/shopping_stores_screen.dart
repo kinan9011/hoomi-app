@@ -9,6 +9,7 @@ import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/section_header.dart';
+import '../../../l10n/app_localizations.dart';
 import '../data/shopping_lists_controller.dart' show ShoppingMutationStatus;
 import '../data/shopping_stores_controller.dart';
 import '../models/shopping_models.dart';
@@ -24,15 +25,17 @@ class ShoppingStoresScreen extends ConsumerWidget {
     final colors = Theme.of(context).extension<HoomiColors>()!;
 
     if (state.status == ShoppingStoresStatus.loading && state.stores.isEmpty) {
+      final l10n = AppLocalizations.of(context)!;
       return Scaffold(
-        appBar: AppBar(title: const Text('Stores')),
-        body: const LoadingView(message: 'Loading stores...'),
+        appBar: AppBar(title: Text(l10n.shoppingStoresTitle)),
+        body: LoadingView(message: l10n.shoppingLoadingStores),
       );
     }
 
     if (state.status == ShoppingStoresStatus.failure && state.stores.isEmpty) {
+      final l10n = AppLocalizations.of(context)!;
       return Scaffold(
-        appBar: AppBar(title: const Text('Stores')),
+        appBar: AppBar(title: Text(l10n.shoppingStoresTitle)),
         body: ErrorView(
           message: 'Could not load stores. Check your connection and try again.',
           onRetry: () =>
@@ -42,13 +45,14 @@ class ShoppingStoresScreen extends ConsumerWidget {
       );
     }
 
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Stores'),
+        title: Text(l10n.shoppingStoresTitle),
         actions: [
           IconButton(
             icon: const Icon(Icons.add),
-            tooltip: 'Add store',
+            tooltip: l10n.shoppingAddStore,
             onPressed: () => _showCreateStoreSheet(context, ref),
           ),
         ],
@@ -57,13 +61,12 @@ class ShoppingStoresScreen extends ConsumerWidget {
           ? Center(
               child: EmptyStateView(
                 icon: Icons.store_outlined,
-                title: 'No stores saved',
-                subtitle:
-                    'Add a store to enable trip mode and aisle grouping.',
+                title: l10n.shoppingNoStoresTitle,
+                subtitle: l10n.shoppingNoStoresSubtitle,
                 action: FilledButton.icon(
                   onPressed: () => _showCreateStoreSheet(context, ref),
                   icon: const Icon(Icons.add),
-                  label: const Text('Add store'),
+                  label: Text(l10n.shoppingAddStore),
                 ),
               ),
             )

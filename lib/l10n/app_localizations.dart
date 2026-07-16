@@ -19021,6 +19021,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Loading locations…'**
   String get pantrySuppliesLocationsLoading;
+
+  /// No description provided for @shoppingArchiveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get shoppingArchiveAction;
+
+  /// No description provided for @shoppingShareHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Share…'**
+  String get shoppingShareHeading;
+
+  /// No description provided for @shoppingShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy as text'**
+  String get shoppingShareText;
+
+  /// No description provided for @shoppingShareCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy as CSV'**
+  String get shoppingShareCsv;
+
+  /// No description provided for @shoppingLoadingStores.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading stores…'**
+  String get shoppingLoadingStores;
+
+  /// No description provided for @shoppingAddStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Add store'**
+  String get shoppingAddStore;
+
+  /// No description provided for @shoppingNoStoresTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No stores saved'**
+  String get shoppingNoStoresTitle;
+
+  /// No description provided for @shoppingNoStoresSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a store to enable trip mode and aisle grouping.'**
+  String get shoppingNoStoresSubtitle;
+
+  /// No description provided for @shoppingLoadingList.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading list…'**
+  String get shoppingLoadingList;
+
+  /// No description provided for @shoppingLoadingTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading trip…'**
+  String get shoppingLoadingTrip;
+
+  /// No description provided for @shoppingLoadingStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading store…'**
+  String get shoppingLoadingStore;
+
+  /// No description provided for @shoppingLoadingRecipes.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading recipes…'**
+  String get shoppingLoadingRecipes;
 }
 
 class _AppLocalizationsDelegate

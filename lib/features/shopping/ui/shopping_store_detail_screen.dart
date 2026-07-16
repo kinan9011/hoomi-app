@@ -6,6 +6,7 @@ import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/section_header.dart';
+import '../../../l10n/app_localizations.dart';
 import '../data/shopping_lists_controller.dart' show ShoppingMutationStatus;
 import '../data/shopping_stores_controller.dart';
 import '../models/shopping_models.dart';
@@ -44,9 +45,10 @@ class _ShoppingStoreDetailScreenState
         state.stores.where((s) => s.id == widget.storeId).firstOrNull;
 
     if (state.status == ShoppingStoresStatus.loading && store == null) {
+      final l10n = AppLocalizations.of(context)!;
       return Scaffold(
         appBar: AppBar(title: const Text('Store')),
-        body: const LoadingView(message: 'Loading store...'),
+        body: LoadingView(message: l10n.shoppingLoadingStore),
       );
     }
 

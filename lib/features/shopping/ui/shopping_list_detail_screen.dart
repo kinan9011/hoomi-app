@@ -342,7 +342,7 @@ class _ShoppingListDetailScreenState
     final storesState = ref.watch(shoppingStoresControllerProvider);
 
     if (state.status == ShoppingDetailStatus.loading && state.items.isEmpty) {
-      return const Scaffold(body: LoadingView(message: 'Loading list...'));
+      return Scaffold(body: LoadingView(message: l10n.shoppingLoadingList));
     }
     if (state.status == ShoppingDetailStatus.notFound) {
       return Scaffold(
@@ -373,7 +373,7 @@ class _ShoppingListDetailScreenState
       if (isActive || isCompleted)
         PopupMenuItem(
           value: _DetailAction.archive,
-          child: const Text('Archive'),
+          child: Text(l10n.shoppingArchiveAction),
         ),
       if (isActive)
         PopupMenuItem(
@@ -387,7 +387,7 @@ class _ShoppingListDetailScreenState
         ),
       PopupMenuItem(
         value: _DetailAction.share,
-        child: const Text('Share…'),
+        child: Text(l10n.shoppingShareHeading),
       ),
       PopupMenuItem(
         value: _DetailAction.delete,
@@ -432,14 +432,14 @@ class _ShoppingListDetailScreenState
                         children: [
                           ListTile(
                             leading: const Icon(Icons.text_snippet_outlined),
-                            title: const Text('Copy as text'),
+                            title: Text(l10n.shoppingShareText),
                             onTap: () {
                               Navigator.of(context).pop(_ShareFormat.text);
                             },
                           ),
                           ListTile(
                             leading: const Icon(Icons.table_chart_outlined),
-                            title: const Text('Copy as CSV'),
+                            title: Text(l10n.shoppingShareCsv),
                             onTap: () {
                               Navigator.of(context).pop(_ShareFormat.csv);
                             },

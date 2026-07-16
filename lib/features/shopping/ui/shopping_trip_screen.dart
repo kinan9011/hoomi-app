@@ -8,6 +8,7 @@ import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/section_header.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../food/data/food_repository.dart';
 import '../../food/ui/food_barcode_scan_screen.dart';
 import '../data/shopping_detail_controller.dart';
@@ -133,7 +134,8 @@ class _ShoppingTripScreenState extends ConsumerState<ShoppingTripScreen> {
 
     if (detailState.status == ShoppingDetailStatus.initial ||
         detailState.status == ShoppingDetailStatus.loading) {
-      return const LoadingView(message: 'Loading trip...');
+      final l10n = AppLocalizations.of(context)!;
+      return LoadingView(message: l10n.shoppingLoadingTrip);
     }
 
     if (detailState.status == ShoppingDetailStatus.failure ||
@@ -149,9 +151,10 @@ class _ShoppingTripScreenState extends ConsumerState<ShoppingTripScreen> {
 
     final store = _activeStore(storesState.stores);
     if (store == null) {
+      final l10n = AppLocalizations.of(context)!;
       if (storesState.status == ShoppingStoresStatus.initial ||
           storesState.status == ShoppingStoresStatus.loading) {
-        return const LoadingView(message: 'Loading store...');
+        return LoadingView(message: l10n.shoppingLoadingStore);
       }
       return ErrorView(
         message: 'Could not load store.',
