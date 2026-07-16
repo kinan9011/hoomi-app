@@ -17,15 +17,39 @@ class ShoppingAnalyticsRepository {
 
   final Dio _dio;
 
-  /// Fetch shopping analytics dashboard data.
-  Future<ShoppingAnalyticsOut> fetchAnalytics({CancelToken? cancelToken}) async {
-    final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(PantryApiPaths.shoppingAnalytics, cancelToken: cancelToken)
-    );
-    return ShoppingAnalyticsOut.fromJson(response.data ?? const {});
+  Future<SpendingOverview> fetchSpending({
+    String? period,
+    int? months,
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(() => _dio.get<Map<String, dynamic>>(
+          PantryApiPaths.shoppingAnalyticsSpending(period, months),
+          cancelToken: cancelToken,
+        ));
+    return SpendingOverview.fromJson(response.data ?? const {});
   }
 
-  // ─── Guard ────────────────────────────────────────────────────────────────────
+  Future<FrequencyResult> fetchFrequency({
+    int? limit,
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(() => _dio.get<Map<String, dynamic>>(
+          PantryApiPaths.shoppingAnalyticsFrequency(limit),
+          cancelToken: cancelToken,
+        ));
+    return FrequencyResult.fromJson(response.data ?? const {});
+  }
+
+  Future<SeasonalResult> fetchSeasonal({
+    int? month,
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(() => _dio.get<Map<String, dynamic>>(
+          PantryApiPaths.shoppingAnalyticsSeasonal(month),
+          cancelToken: cancelToken,
+        ));
+    return SeasonalResult.fromJson(response.data ?? const {});
+  }
 
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {
     try {
