@@ -27,6 +27,8 @@ class SuppliesDetailState {
     this.batchError,
     required this.restockStatus,
     this.restockError,
+    required this.consumeStatus,
+    this.consumeError,
   });
 
   const SuppliesDetailState.initial(this.itemId)
@@ -39,7 +41,9 @@ class SuppliesDetailState {
       batchStatus = SuppliesMutationStatus.idle,
       batchError = null,
       restockStatus = SuppliesMutationStatus.idle,
-      restockError = null;
+      restockError = null,
+      consumeStatus = SuppliesMutationStatus.idle,
+      consumeError = null;
 
   final String itemId;
   final SuppliesDetailStatus status;
@@ -52,6 +56,8 @@ class SuppliesDetailState {
   final Object? batchError;
   final SuppliesMutationStatus restockStatus;
   final Object? restockError;
+  final SuppliesMutationStatus consumeStatus;
+  final Object? consumeError;
 
   bool get hasLoadedDetail => detail != null;
 
@@ -71,6 +77,9 @@ class SuppliesDetailState {
     SuppliesMutationStatus? restockStatus,
     Object? restockError,
     bool clearRestockError = false,
+    SuppliesMutationStatus? consumeStatus,
+    Object? consumeError,
+    bool clearConsumeError = false,
   }) {
     return SuppliesDetailState(
       itemId: itemId,
@@ -85,6 +94,9 @@ class SuppliesDetailState {
       restockStatus: restockStatus ?? this.restockStatus,
       restockError:
           clearRestockError ? null : (restockError ?? this.restockError),
+      consumeStatus: consumeStatus ?? this.consumeStatus,
+      consumeError:
+          clearConsumeError ? null : (consumeError ?? this.consumeError),
     );
   }
 }
@@ -217,6 +229,50 @@ class SuppliesDetailController extends StateNotifier<SuppliesDetailState> {
     state = state.copyWith(
       restockStatus: SuppliesMutationStatus.idle,
       clearRestockError: true,
+    );
+  }
+
+  // ─── Consume ─────────────────────────────────────────────────────────────────
+
+  Future<void> consumeItem(SupplyConsumeRequest request) async {
+    state = state.copyWith(
+      consumeStatus: SuppliesMutationStatus.submitting,
+      clearConsumeError: true,
+    );
+
+    try {
+      await _repository.consumeSupplyItem(
+        state.itemId,
+        request,
+        cancelToken: _cancelToken,
+      );
+      await _loadDetail(refreshing: true);
+      if (!mounted) return;
+      if (state.status != SuppliesDetailStatus.failure) {
+        state = state.copyWith(consumeStatus: SuppliesMutationStatus.success);
+      }
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(e, null, '[SuppliesDetailController] consumeItem failed');
+      state = state.copyWith(
+        consumeStatus: SuppliesMutationStatus.failure,
+        consumeError: e,
+      );
+    } catch (error) {
+      if (!mounted) return;
+      printError(error, null, '[SuppliesDetailController] consumeItem failed');
+      state = state.copyWith(
+        consumeStatus: SuppliesMutationStatus.failure,
+        consumeError: error,
+      );
+    }
+  }
+
+  void clearConsumeFeedback() {
+    state = state.copyWith(
+      consumeStatus: SuppliesMutationStatus.idle,
+      clearConsumeError: true,
     );
   }
 
