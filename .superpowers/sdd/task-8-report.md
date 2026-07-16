@@ -2,7 +2,7 @@
 
 **Date:** 2026-07-16
 **Branch:** feat/shopping-parity
-**Tag:** `slice-8-sse-quality` at `865e9b46e0f3fac1d30ff47654d65139751acc29`
+**Tag:** `slice-8-sse-quality` at `865e9b46e0f3fac1d30ff47654d65139751acc29` (this report is in the next commit `e8e465e` which only updates SHA references — no code changes)
 **Plan:** `docs/superpowers/plans/2026-07-16-shopping-parity.md`
 
 ---
