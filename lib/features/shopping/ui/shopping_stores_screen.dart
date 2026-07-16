@@ -11,6 +11,7 @@ import '../../../core/widgets/section_header.dart';
 import '../data/shopping_lists_controller.dart' show ShoppingMutationStatus;
 import '../data/shopping_stores_controller.dart';
 import '../models/shopping_models.dart';
+import 'widgets/shopping_color_picker.dart';
 import 'widgets/shopping_store_card.dart';
 
 class ShoppingStoresScreen extends ConsumerWidget {
@@ -91,6 +92,8 @@ class _ShoppingStoreCreateSheetState
   final _nameController = TextEditingController();
   final _addressController = TextEditingController();
   final _notesController = TextEditingController();
+  String _color = '#FF7043';
+  final List<StoreAisle> _aisles = <StoreAisle>[];
 
   @override
   void dispose() {
@@ -98,6 +101,27 @@ class _ShoppingStoreCreateSheetState
     _addressController.dispose();
     _notesController.dispose();
     super.dispose();
+  }
+
+  void _addAisle() {
+    setState(() {
+      _aisles.add(StoreAisle(name: 'New aisle', position: _aisles.length));
+    });
+  }
+
+  void _renameAisle(int index, String name) {
+    setState(() {
+      _aisles[index] = _aisles[index].copyWith(name: name);
+    });
+  }
+
+  void _removeAisle(int index) {
+    setState(() {
+      _aisles.removeAt(index);
+      for (var i = 0; i < _aisles.length; i++) {
+        _aisles[i] = _aisles[i].copyWith(position: i);
+      }
+    });
   }
 
   Future<void> _submit() async {
@@ -109,6 +133,8 @@ class _ShoppingStoreCreateSheetState
         name: _nameController.text.trim(),
         address: _addressController.text.trim(),
         description: _notesController.text.trim(),
+        color: _color,
+        aisles: _aisles,
       ),
     );
     if (!mounted) return;
@@ -192,6 +218,59 @@ class _ShoppingStoreCreateSheetState
                   maxLines: 2,
                   validator: (v) => null,
                 ),
+                const SizedBox(height: HoomiSpacing.md),
+                const SectionHeader(label: 'Color'),
+                const SizedBox(height: HoomiSpacing.sm),
+                ShoppingColorPicker(
+                  value: _color,
+                  onChanged: (c) => setState(() => _color = c),
+                ),
+                const SizedBox(height: HoomiSpacing.md),
+                Row(
+                  children: [
+                    const Expanded(child: SectionHeader(label: 'Aisles')),
+                    TextButton.icon(
+                      icon: const Icon(Icons.add),
+                      label: const Text('Add'),
+                      onPressed: _addAisle,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: HoomiSpacing.sm),
+                if (_aisles.isEmpty)
+                  const Padding(
+                    padding: EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
+                    child: Text(
+                      'No aisles. Tap "Add" to create one.',
+                    ),
+                  )
+                else
+                  ..._aisles.asMap().entries.map(
+                        (entry) => Padding(
+                          padding: const EdgeInsets.symmetric(
+                              vertical: HoomiSpacing.xs),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: TextFormField(
+                                  initialValue: entry.value.name,
+                                  decoration: InputDecoration(
+                                    labelText:
+                                        'Aisle ${entry.value.position + 1}',
+                                  ),
+                                  onChanged: (v) =>
+                                      _renameAisle(entry.key, v),
+                                ),
+                              ),
+                              IconButton(
+                                icon: const Icon(Icons.delete_outline),
+                                tooltip: 'Delete',
+                                onPressed: () => _removeAisle(entry.key),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
                 const SizedBox(height: HoomiSpacing.md),
                 Row(
                   children: [

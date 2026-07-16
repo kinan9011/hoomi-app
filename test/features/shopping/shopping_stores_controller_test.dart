@@ -12,7 +12,7 @@ void main() {
     registerFallbackValue(const StoreUpdate(name: 'x'));
   });
 
-  test('updateStore resets aisle caches for that store', () async {
+  test('updateStore replaces the store in state', () async {
     final repo = _MockRepo();
     final controller = ShoppingStoresController(
       repository: repo,
@@ -40,6 +40,5 @@ void main() {
     );
 
     expect(controller.state.stores.single.name, 'Costco-new');
-    expect(controller.state.aislesCache.containsKey('s1'), isFalse);
   });
 }

@@ -123,17 +123,6 @@ abstract final class PantryApiPaths {
   /// GET / PATCH / DELETE a store.
   static String shoppingStore(String id) => '/api/v1/shopping/stores/$id';
 
-  /// List / create aisles for a store.
-  static String shoppingStoreAisles(String id) => '/api/v1/shopping/stores/$id/aisles';
-
-  /// GET / PATCH / DELETE a specific aisle.
-  static String shoppingStoreAisle(String storeId, String aisleId) =>
-      '/api/v1/shopping/stores/$storeId/aisles/$aisleId';
-
-  /// Category-to-aisle mapping configuration for a store.
-  static String shoppingStoreAisleMapping(String storeId) =>
-      '/api/v1/shopping/stores/$storeId/category-mapping';
-
   /// SSE stream for real-time collaboration on a shopping list.
   static String shoppingListSse(String id) => '/api/v1/shopping/lists/$id/sse';
 

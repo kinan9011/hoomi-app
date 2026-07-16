@@ -10,6 +10,7 @@ import '../data/shopping_lists_controller.dart' show ShoppingMutationStatus;
 import '../data/shopping_stores_controller.dart';
 import '../models/shopping_models.dart';
 import 'widgets/shopping_aisle_row.dart';
+import 'widgets/shopping_color_picker.dart';
 import 'widgets/shopping_store_header_card.dart';
 import 'widgets/store_aisle_category_map_sheet.dart';
 
@@ -28,11 +29,10 @@ class _ShoppingStoreDetailScreenState
   @override
   void initState() {
     super.initState();
-    // Load aisles for this store on entry
     WidgetsBinding.instance.addPostFrameCallback((_) {
       ref
           .read(shoppingStoresControllerProvider.notifier)
-          .loadAisles(widget.storeId);
+          .loadStoreDetail(widget.storeId);
     });
   }
 
@@ -42,7 +42,6 @@ class _ShoppingStoreDetailScreenState
 
     final store =
         state.stores.where((s) => s.id == widget.storeId).firstOrNull;
-    final aisles = state.aislesCache[widget.storeId] ?? const <AisleOut>[];
 
     if (state.status == ShoppingStoresStatus.loading && store == null) {
       return Scaffold(
@@ -79,41 +78,27 @@ class _ShoppingStoreDetailScreenState
         ],
       ),
       body: RefreshIndicator(
-        onRefresh: () =>
-            ref.read(shoppingStoresControllerProvider.notifier).load(),
+        onRefresh: () async {
+          await ref
+              .read(shoppingStoresControllerProvider.notifier)
+              .loadStoreDetail(widget.storeId);
+        },
         child: CustomScrollView(
           slivers: [
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.all(HoomiSpacing.md),
-                child: ShoppingStoreHeaderCard(
-                  store: store,
-                  aisleCount: aisles.length,
-                ),
+                child: ShoppingStoreHeaderCard(store: store),
               ),
             ),
-            SliverToBoxAdapter(
+            const SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsets.symmetric(
+                padding: EdgeInsets.symmetric(
                     horizontal: HoomiSpacing.md, vertical: HoomiSpacing.sm),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: SectionHeader(
-                        label: 'Aisles',
-                      ),
-                    ),
-                    IconButton(
-                      icon: const Icon(Icons.add),
-                      tooltip: 'Add aisle',
-                      onPressed: () =>
-                          _showCreateAisleSheet(context, store.id, aisles),
-                    ),
-                  ],
-                ),
+                child: SectionHeader(label: 'Aisles'),
               ),
             ),
-            if (aisles.isEmpty)
+            if (store.aisles.isEmpty)
               const SliverToBoxAdapter(
                 child: Padding(
                   padding: EdgeInsets.all(HoomiSpacing.md),
@@ -126,13 +111,12 @@ class _ShoppingStoreDetailScreenState
               SliverList(
                 delegate: SliverChildBuilderDelegate(
                   (_, i) => ShoppingAisleRow(
-                    aisle: aisles[i],
-                    onEdit: () =>
-                        _showEditAisleSheet(context, store.id, aisles[i]),
-                    onDelete: () =>
-                        _showDeleteAisleConfirm(context, store.id, aisles[i]),
+                    aisle: store.aisles[i],
+                    onMoveUp: () => _moveAisle(store, i, -1),
+                    onMoveDown: () => _moveAisle(store, i, 1),
+                    onDelete: () => _deleteAisle(store, i),
                   ),
-                  childCount: aisles.length,
+                  childCount: store.aisles.length,
                 ),
               ),
             const SliverToBoxAdapter(
@@ -150,7 +134,7 @@ class _ShoppingStoreDetailScreenState
                       ),
                     ),
                     TextButton(
-                      onPressed: () => _openMappingEditor(context, aisles),
+                      onPressed: () => _openMappingEditor(context, store),
                       child: const Text('Edit'),
                     ),
                   ],
@@ -163,33 +147,66 @@ class _ShoppingStoreDetailScreenState
     );
   }
 
-  Future<void> _openMappingEditor(
-    BuildContext context,
-    List<AisleOut> aisles,
-  ) async {
+  Future<void> _moveAisle(StoreOut store, int index, int delta) async {
+    final next = index + delta;
+    if (next < 0 || next >= store.aisles.length) return;
+    final list = List<StoreAisle>.of(store.aisles);
+    final tmp = list[index];
+    list[index] = list[next];
+    list[next] = tmp;
+    final renumbered = [
+      for (var i = 0; i < list.length; i++) list[i].copyWith(position: i),
+    ];
+    await _persistAisles(store, renumbered);
+  }
+
+  Future<void> _deleteAisle(StoreOut store, int index) async {
+    final removed = store.aisles[index];
+    final remaining = [
+      for (var i = 0; i < store.aisles.length; i++)
+        if (i != index) store.aisles[i],
+    ];
+    final renumbered = [
+      for (var i = 0; i < remaining.length; i++) remaining[i].copyWith(position: i),
+    ];
+    final nextMap = Map<String, List<String>>.of(store.aisleCategoryMap)
+      ..remove(removed.id ?? removed.name);
     await ref
         .read(shoppingStoresControllerProvider.notifier)
-        .loadAisleMapping(widget.storeId);
-    if (!mounted) return;
-    final mapping = ref
-        .read(shoppingStoresControllerProvider)
-        .aisleMappingCache[widget.storeId];
-    if (mapping == null) {
-      if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not load mapping.')),
-      );
-      return;
-    }
-    if (!context.mounted) return;
+        .updateStore(
+          store.id,
+          StoreUpdate(
+            name: store.name,
+            description: store.description,
+            address: store.address,
+            color: store.color,
+            aisles: renumbered,
+            aisleCategoryMap: nextMap,
+          ),
+        );
+  }
+
+  Future<void> _persistAisles(StoreOut store, List<StoreAisle> aisles) async {
+    await ref
+        .read(shoppingStoresControllerProvider.notifier)
+        .updateStore(
+          store.id,
+          StoreUpdate(
+            name: store.name,
+            description: store.description,
+            address: store.address,
+            color: store.color,
+            aisles: aisles,
+            aisleCategoryMap: store.aisleCategoryMap,
+          ),
+        );
+  }
+
+  void _openMappingEditor(BuildContext context, StoreOut store) {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      builder: (_) => StoreAisleCategoryMapSheet(
-        storeId: widget.storeId,
-        aisles: aisles,
-        mapping: mapping,
-      ),
+      builder: (_) => StoreAisleCategoryMapSheet(store: store),
     );
   }
 
@@ -228,317 +245,9 @@ class _ShoppingStoreDetailScreenState
       ),
     );
   }
-
-  void _showCreateAisleSheet(
-      BuildContext context, String storeId, List<AisleOut> aisles) {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      builder: (_) =>
-          _ShoppingAisleCreateSheet(storeId: storeId, currentCount: aisles.length),
-    );
-  }
-
-  void _showEditAisleSheet(
-      BuildContext context, String storeId, AisleOut aisle) {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      builder: (_) => _ShoppingAisleEditSheet(storeId: storeId, aisle: aisle),
-    );
-  }
-
-  void _showDeleteAisleConfirm(
-      BuildContext context, String storeId, AisleOut aisle) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    showDialog<void>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text('Delete aisle "${aisle.name}"?'),
-        content: const Text('This cannot be undone.'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            style: TextButton.styleFrom(foregroundColor: colors.danger),
-            onPressed: () {
-              Navigator.of(ctx).pop();
-              ref
-                  .read(shoppingStoresControllerProvider.notifier)
-                  .deleteAisle(storeId, aisle.id);
-            },
-            child: const Text('Delete'),
-          ),
-        ],
-      ),
-    );
-  }
 }
 
-// ─── Create Aisle Sheet ───────────────────────────────────────────────────────
-
-class _ShoppingAisleCreateSheet extends ConsumerStatefulWidget {
-  const _ShoppingAisleCreateSheet({
-    required this.storeId,
-    required this.currentCount,
-  });
-
-  final String storeId;
-  final int currentCount;
-
-  @override
-  ConsumerState<_ShoppingAisleCreateSheet> createState() =>
-      _ShoppingAisleCreateSheetState();
-}
-
-class _ShoppingAisleCreateSheetState
-    extends ConsumerState<_ShoppingAisleCreateSheet> {
-  final _formKey = GlobalKey<FormState>();
-  final _nameController = TextEditingController();
-
-  @override
-  void dispose() {
-    _nameController.dispose();
-    super.dispose();
-  }
-
-  Future<void> _submit() async {
-    if (!(_formKey.currentState?.validate() ?? false)) return;
-    await ref.read(shoppingStoresControllerProvider.notifier).createAisle(
-          widget.storeId,
-          AisleCreate(
-            name: _nameController.text.trim(),
-            order: widget.currentCount,
-          ),
-        );
-    if (!mounted) return;
-    final state = ref.read(shoppingStoresControllerProvider);
-    if (state.mutationStatus == ShoppingMutationStatus.success) {
-      Navigator.of(context).pop();
-      ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Aisle added')));
-    } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Could not add aisle. Try again.')));
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final state = ref.watch(shoppingStoresControllerProvider);
-    final isSubmitting =
-        state.mutationStatus == ShoppingMutationStatus.submitting;
-
-    return Padding(
-      padding:
-          EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
-      child: SafeArea(
-        child: Form(
-          key: _formKey,
-          child: Padding(
-            padding: const EdgeInsets.all(HoomiSpacing.md),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Center(
-                  child: Container(
-                    width: 40,
-                    height: 4,
-                    margin: const EdgeInsets.only(bottom: HoomiSpacing.md),
-                    decoration: BoxDecoration(
-                      color: Theme.of(context)
-                          .extension<HoomiColors>()!
-                          .hairline,
-                      borderRadius: BorderRadius.circular(
-                          HoomiSpacing.radiusFull),
-                    ),
-                  ),
-                ),
-                const SectionHeader(label: 'New Aisle'),
-                const SizedBox(height: HoomiSpacing.md),
-                TextFormField(
-                  controller: _nameController,
-                  decoration: const InputDecoration(
-                    labelText: 'Aisle name',
-                    hintText: 'e.g. Produce',
-                  ),
-                  textCapitalization: TextCapitalization.words,
-                  validator: (v) =>
-                      (v == null || v.trim().isEmpty) ? 'Required' : null,
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                Row(
-                  children: [
-                    Expanded(
-                      child: OutlinedButton(
-                        onPressed: isSubmitting
-                            ? null
-                            : () => Navigator.of(context).pop(),
-                        child: const Text('Dismiss'),
-                      ),
-                    ),
-                    const SizedBox(width: HoomiSpacing.sm),
-                    Expanded(
-                      child: FilledButton(
-                        onPressed: isSubmitting ? null : _submit,
-                        child: isSubmitting
-                            ? const SizedBox(
-                                width: 18,
-                                height: 18,
-                                child: CircularProgressIndicator(
-                                    strokeWidth: 2),
-                              )
-                            : const Text('Save'),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-// ─── Edit Aisle Sheet ─────────────────────────────────────────────────────────
-
-class _ShoppingAisleEditSheet extends ConsumerStatefulWidget {
-  const _ShoppingAisleEditSheet({
-    required this.storeId,
-    required this.aisle,
-  });
-
-  final String storeId;
-  final AisleOut aisle;
-
-  @override
-  ConsumerState<_ShoppingAisleEditSheet> createState() =>
-      _ShoppingAisleEditSheetState();
-}
-
-class _ShoppingAisleEditSheetState
-    extends ConsumerState<_ShoppingAisleEditSheet> {
-  final _formKey = GlobalKey<FormState>();
-  late final TextEditingController _nameController;
-
-  @override
-  void initState() {
-    super.initState();
-    _nameController = TextEditingController(text: widget.aisle.name);
-  }
-
-  @override
-  void dispose() {
-    _nameController.dispose();
-    super.dispose();
-  }
-
-  Future<void> _submit() async {
-    if (!(_formKey.currentState?.validate() ?? false)) return;
-    await ref.read(shoppingStoresControllerProvider.notifier).updateAisle(
-          widget.storeId,
-          widget.aisle.id,
-          AisleUpdate(
-            name: _nameController.text.trim(),
-            order: widget.aisle.order,
-          ),
-        );
-    if (!mounted) return;
-    final state = ref.read(shoppingStoresControllerProvider);
-    if (state.mutationStatus == ShoppingMutationStatus.success) {
-      Navigator.of(context).pop();
-      ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Aisle updated')));
-    } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-              content: Text('Could not update aisle. Try again.')));
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final state = ref.watch(shoppingStoresControllerProvider);
-    final isSubmitting =
-        state.mutationStatus == ShoppingMutationStatus.submitting;
-
-    return Padding(
-      padding:
-          EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
-      child: SafeArea(
-        child: Form(
-          key: _formKey,
-          child: Padding(
-            padding: const EdgeInsets.all(HoomiSpacing.md),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Center(
-                  child: Container(
-                    width: 40,
-                    height: 4,
-                    margin: const EdgeInsets.only(bottom: HoomiSpacing.md),
-                    decoration: BoxDecoration(
-                      color: Theme.of(context)
-                          .extension<HoomiColors>()!
-                          .hairline,
-                      borderRadius: BorderRadius.circular(
-                          HoomiSpacing.radiusFull),
-                    ),
-                  ),
-                ),
-                const SectionHeader(label: 'Edit Aisle'),
-                const SizedBox(height: HoomiSpacing.md),
-                TextFormField(
-                  controller: _nameController,
-                  decoration: const InputDecoration(labelText: 'Aisle name'),
-                  textCapitalization: TextCapitalization.words,
-                  validator: (v) =>
-                      (v == null || v.trim().isEmpty) ? 'Required' : null,
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                Row(
-                  children: [
-                    Expanded(
-                      child: OutlinedButton(
-                        onPressed: isSubmitting
-                            ? null
-                            : () => Navigator.of(context).pop(),
-                        child: const Text('Dismiss'),
-                      ),
-                    ),
-                    const SizedBox(width: HoomiSpacing.sm),
-                    Expanded(
-                      child: FilledButton(
-                        onPressed: isSubmitting ? null : _submit,
-                        child: isSubmitting
-                            ? const SizedBox(
-                                width: 18,
-                                height: 18,
-                                child: CircularProgressIndicator(
-                                    strokeWidth: 2),
-                              )
-                            : const Text('Save'),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-// ─── Edit Store Sheet ─────────────────────────────────────────────────────────
+// ─── Edit Store Sheet (full payload) ─────────────────────────────────────────
 
 class _ShoppingStoreEditSheet extends ConsumerStatefulWidget {
   const _ShoppingStoreEditSheet({required this.store});
@@ -556,6 +265,8 @@ class _ShoppingStoreEditSheetState
   late final TextEditingController _nameController;
   late final TextEditingController _addressController;
   late final TextEditingController _notesController;
+  late String _color;
+  late List<StoreAisle> _aisles;
 
   @override
   void initState() {
@@ -563,6 +274,8 @@ class _ShoppingStoreEditSheetState
     _nameController = TextEditingController(text: widget.store.name);
     _addressController = TextEditingController(text: widget.store.address);
     _notesController = TextEditingController(text: widget.store.description);
+    _color = widget.store.color.isEmpty ? '#FF7043' : widget.store.color;
+    _aisles = List.of(widget.store.aisles);
   }
 
   @override
@@ -573,6 +286,48 @@ class _ShoppingStoreEditSheetState
     super.dispose();
   }
 
+  void _addAisle() {
+    setState(() {
+      _aisles = [
+        ..._aisles,
+        StoreAisle(name: 'New aisle', position: _aisles.length),
+      ];
+    });
+  }
+
+  void _renameAisle(int index, String name) {
+    setState(() {
+      _aisles = [
+        for (var i = 0; i < _aisles.length; i++)
+          if (i == index) _aisles[i].copyWith(name: name) else _aisles[i],
+      ];
+    });
+  }
+
+  void _removeAisle(int index) {
+    setState(() {
+      _aisles = [
+        for (var i = 0; i < _aisles.length; i++)
+          if (i != index) _aisles[i].copyWith(position: i),
+      ];
+    });
+  }
+
+  void _moveAisleLocal(int index, int delta) {
+    final next = index + delta;
+    if (next < 0 || next >= _aisles.length) return;
+    setState(() {
+      final list = List<StoreAisle>.of(_aisles);
+      final tmp = list[index];
+      list[index] = list[next];
+      list[next] = tmp;
+      _aisles = [
+        for (var i = 0; i < list.length; i++)
+          list[i].copyWith(position: i),
+      ];
+    });
+  }
+
   Future<void> _submit() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
     await ref.read(shoppingStoresControllerProvider.notifier).updateStore(
@@ -581,6 +336,9 @@ class _ShoppingStoreEditSheetState
             name: _nameController.text.trim(),
             address: _addressController.text.trim(),
             description: _notesController.text.trim(),
+            color: _color,
+            aisles: _aisles,
+            aisleCategoryMap: widget.store.aisleCategoryMap,
           ),
         );
     if (!mounted) return;
@@ -608,7 +366,7 @@ class _ShoppingStoreEditSheetState
       child: SafeArea(
         child: Form(
           key: _formKey,
-          child: Padding(
+          child: SingleChildScrollView(
             padding: const EdgeInsets.all(HoomiSpacing.md),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -650,6 +408,71 @@ class _ShoppingStoreEditSheetState
                   decoration: const InputDecoration(labelText: 'Notes'),
                   maxLines: 2,
                 ),
+                const SizedBox(height: HoomiSpacing.md),
+                const SectionHeader(label: 'Color'),
+                const SizedBox(height: HoomiSpacing.sm),
+                ShoppingColorPicker(
+                  value: _color,
+                  onChanged: (c) => setState(() => _color = c),
+                ),
+                const SizedBox(height: HoomiSpacing.md),
+                Row(
+                  children: [
+                    const Expanded(child: SectionHeader(label: 'Aisles')),
+                    TextButton.icon(
+                      icon: const Icon(Icons.add),
+                      label: const Text('Add'),
+                      onPressed: _addAisle,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: HoomiSpacing.sm),
+                if (_aisles.isEmpty)
+                  const Padding(
+                    padding: EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
+                    child: Text('No aisles. Tap "Add" to create one.'),
+                  )
+                else
+                  ..._aisles.asMap().entries.map(
+                        (entry) => Padding(
+                          padding:
+                              const EdgeInsets.symmetric(vertical: HoomiSpacing.xs),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: TextFormField(
+                                  initialValue: entry.value.name,
+                                  decoration: InputDecoration(
+                                    labelText:
+                                        'Aisle ${entry.value.position + 1}',
+                                  ),
+                                  onChanged: (v) => _renameAisle(entry.key, v),
+                                ),
+                              ),
+                              IconButton(
+                                icon: const Icon(Icons.arrow_upward),
+                                tooltip: 'Move up',
+                                onPressed: entry.key == 0
+                                    ? null
+                                    : () => _moveAisleLocal(entry.key, -1),
+                              ),
+                              IconButton(
+                                icon: const Icon(Icons.arrow_downward),
+                                tooltip: 'Move down',
+                                onPressed:
+                                    entry.key == _aisles.length - 1
+                                        ? null
+                                        : () => _moveAisleLocal(entry.key, 1),
+                              ),
+                              IconButton(
+                                icon: const Icon(Icons.delete_outline),
+                                tooltip: 'Delete',
+                                onPressed: () => _removeAisle(entry.key),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
                 const SizedBox(height: HoomiSpacing.md),
                 Row(
                   children: [
