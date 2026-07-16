@@ -30,8 +30,8 @@ void main() {
                 id: itemId,
                 name: 'Loose item',
                 quantity: 1,
-                unit: PantryUnit.piece,
-                status: ShoppingItemStatus.pending,
+                unit: 'piece',
+                checked: false,
               ),
             ]);
 
@@ -41,9 +41,8 @@ void main() {
               id: itemId,
               name: 'Loose item',
               quantity: 1,
-              unit: PantryUnit.piece,
-              status: ShoppingItemStatus.pending,
-              listId: targetListId,
+              unit: 'piece',
+              checked: false,
             ));
 
     await repo.completeList(listId);
@@ -74,8 +73,8 @@ void main() {
                 id: 'a',
                 name: 'New item',
                 quantity: 1,
-                unit: PantryUnit.piece,
-                status: ShoppingItemStatus.pending,
+                unit: 'piece',
+                checked: false,
               ),
             ]);
 

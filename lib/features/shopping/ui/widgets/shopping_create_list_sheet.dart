@@ -9,8 +9,11 @@ import '../../data/shopping_repository.dart';
 import '../../models/shopping_models.dart';
 
 final _shoppingTemplatesProvider =
-    FutureProvider.autoDispose<List<ShoppingTemplateOut>>((ref) {
-  return ref.read(shoppingRepositoryProvider).fetchTemplates();
+    FutureProvider.autoDispose<List<ShoppingListOut>>((ref) async {
+  final lists = await ref
+      .read(shoppingRepositoryProvider)
+      .fetchLists(const ShoppingListQuery(isTemplate: true));
+  return lists.where((l) => l.isTemplate).toList(growable: false);
 });
 
 final _shoppingStoresForPickerProvider =
@@ -65,16 +68,16 @@ class _ShoppingCreateListSheetState
       return;
     }
     final budgetText = _budgetController.text.trim();
-    final budget = budgetText.isEmpty ? null : num.tryParse(budgetText);
+    final budget = budgetText.isEmpty ? null : int.tryParse(budgetText);
     final description = _descriptionController.text.trim();
     ref.read(shoppingListsControllerProvider.notifier).createList(
           ShoppingListCreate(
             name: name,
-            description: description.isEmpty ? null : description,
-            budget: budget,
-            storeId: _selectedStoreId,
-            defaultCategory: _selectedDefaultCategory,
-            templateId: _fromTemplate ? _selectedTemplateId : null,
+            description: description.isEmpty ? '' : description,
+            budget: budget ?? 0,
+            isTemplate: false,
+            sourceTemplateId: _fromTemplate ? _selectedTemplateId : null,
+            defaultCategory: _selectedDefaultCategory ?? '',
           ),
         );
   }

@@ -23,19 +23,9 @@ void main() {
       expect(state.isRefreshing, isFalse);
     });
 
-    test('initial isLoadingMore is false', () {
-      const state = ShoppingListsState.initial();
-      expect(state.isLoadingMore, isFalse);
-    });
-
     test('initial items is empty', () {
       const state = ShoppingListsState.initial();
       expect(state.items, isEmpty);
-    });
-
-    test('initial total is 0', () {
-      const state = ShoppingListsState.initial();
-      expect(state.total, 0);
     });
 
     test('createStatus starts idle', () {
@@ -68,11 +58,7 @@ void main() {
     test('load sets empty state when no items', () async {
       when(() => repository.fetchLists(any(),
               cancelToken: any(named: 'cancelToken'))).thenAnswer(
-        (_) async => const ShoppingListPaginatedResult(
-          total: 0,
-          page: 1,
-          pageSize: 25,
-        ),
+        (_) async => const <ShoppingListOut>[],
       );
       await controller.load();
       expect(controller.state.status, ShoppingListsStatus.empty);

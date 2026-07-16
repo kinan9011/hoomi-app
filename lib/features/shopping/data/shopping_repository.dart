@@ -413,7 +413,7 @@ class ShoppingRepository {
     AisleUpdate request,
   {CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.patch<Map<String, dynamic>>(
+      () => _dio.put<Map<String, dynamic>>(
         PantryApiPaths.shoppingStoreAisle(storeId, aisleId),
         data: request.toJson(),
         cancelToken: cancelToken,

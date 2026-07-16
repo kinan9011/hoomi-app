@@ -696,3 +696,22 @@ String _shoppingListStatusToJson(ShoppingListStatus s) => s.toJson();
 ShoppingListStatus? _nullableShoppingListStatusFromJson(Object? value) =>
     value == null ? null : ShoppingListStatus.fromJson(value as String);
 String? _nullableShoppingListStatusToJson(ShoppingListStatus? s) => s?.toJson();
+
+@freezed
+class ShoppingSSEEvent with _$ShoppingSSEEvent {
+  @JsonSerializable(explicitToJson: true)
+  const factory ShoppingSSEEvent({
+    @JsonKey(
+      fromJson: ShoppingSSEEventType.fromJson,
+      toJson: _shoppingSSEEventTypeToJson,
+    )
+    required ShoppingSSEEventType type,
+    ShoppingItemOut? item,
+    ShoppingListOut? list,
+  }) = _ShoppingSSEEvent;
+
+  factory ShoppingSSEEvent.fromJson(Map<String, dynamic> json) =>
+      _$ShoppingSSEEventFromJson(json);
+}
+
+String _shoppingSSEEventTypeToJson(ShoppingSSEEventType t) => t.toJson();

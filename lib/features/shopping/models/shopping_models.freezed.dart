@@ -9894,3 +9894,274 @@ abstract class _ShoppingAnalyticsOut implements ShoppingAnalyticsOut {
   _$$ShoppingAnalyticsOutImplCopyWith<_$ShoppingAnalyticsOutImpl>
   get copyWith => throw _privateConstructorUsedError;
 }
+
+ShoppingSSEEvent _$ShoppingSSEEventFromJson(Map<String, dynamic> json) {
+  return _ShoppingSSEEvent.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ShoppingSSEEvent {
+  @JsonKey(
+    fromJson: ShoppingSSEEventType.fromJson,
+    toJson: _shoppingSSEEventTypeToJson,
+  )
+  ShoppingSSEEventType get type => throw _privateConstructorUsedError;
+  ShoppingItemOut? get item => throw _privateConstructorUsedError;
+  ShoppingListOut? get list => throw _privateConstructorUsedError;
+
+  /// Serializes this ShoppingSSEEvent to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ShoppingSSEEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ShoppingSSEEventCopyWith<ShoppingSSEEvent> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ShoppingSSEEventCopyWith<$Res> {
+  factory $ShoppingSSEEventCopyWith(
+    ShoppingSSEEvent value,
+    $Res Function(ShoppingSSEEvent) then,
+  ) = _$ShoppingSSEEventCopyWithImpl<$Res, ShoppingSSEEvent>;
+  @useResult
+  $Res call({
+    @JsonKey(
+      fromJson: ShoppingSSEEventType.fromJson,
+      toJson: _shoppingSSEEventTypeToJson,
+    )
+    ShoppingSSEEventType type,
+    ShoppingItemOut? item,
+    ShoppingListOut? list,
+  });
+
+  $ShoppingItemOutCopyWith<$Res>? get item;
+  $ShoppingListOutCopyWith<$Res>? get list;
+}
+
+/// @nodoc
+class _$ShoppingSSEEventCopyWithImpl<$Res, $Val extends ShoppingSSEEvent>
+    implements $ShoppingSSEEventCopyWith<$Res> {
+  _$ShoppingSSEEventCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ShoppingSSEEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? type = null,
+    Object? item = freezed,
+    Object? list = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            type: null == type
+                ? _value.type
+                : type // ignore: cast_nullable_to_non_nullable
+                      as ShoppingSSEEventType,
+            item: freezed == item
+                ? _value.item
+                : item // ignore: cast_nullable_to_non_nullable
+                      as ShoppingItemOut?,
+            list: freezed == list
+                ? _value.list
+                : list // ignore: cast_nullable_to_non_nullable
+                      as ShoppingListOut?,
+          )
+          as $Val,
+    );
+  }
+
+  /// Create a copy of ShoppingSSEEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $ShoppingItemOutCopyWith<$Res>? get item {
+    if (_value.item == null) {
+      return null;
+    }
+
+    return $ShoppingItemOutCopyWith<$Res>(_value.item!, (value) {
+      return _then(_value.copyWith(item: value) as $Val);
+    });
+  }
+
+  /// Create a copy of ShoppingSSEEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $ShoppingListOutCopyWith<$Res>? get list {
+    if (_value.list == null) {
+      return null;
+    }
+
+    return $ShoppingListOutCopyWith<$Res>(_value.list!, (value) {
+      return _then(_value.copyWith(list: value) as $Val);
+    });
+  }
+}
+
+/// @nodoc
+abstract class _$$ShoppingSSEEventImplCopyWith<$Res>
+    implements $ShoppingSSEEventCopyWith<$Res> {
+  factory _$$ShoppingSSEEventImplCopyWith(
+    _$ShoppingSSEEventImpl value,
+    $Res Function(_$ShoppingSSEEventImpl) then,
+  ) = __$$ShoppingSSEEventImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(
+      fromJson: ShoppingSSEEventType.fromJson,
+      toJson: _shoppingSSEEventTypeToJson,
+    )
+    ShoppingSSEEventType type,
+    ShoppingItemOut? item,
+    ShoppingListOut? list,
+  });
+
+  @override
+  $ShoppingItemOutCopyWith<$Res>? get item;
+  @override
+  $ShoppingListOutCopyWith<$Res>? get list;
+}
+
+/// @nodoc
+class __$$ShoppingSSEEventImplCopyWithImpl<$Res>
+    extends _$ShoppingSSEEventCopyWithImpl<$Res, _$ShoppingSSEEventImpl>
+    implements _$$ShoppingSSEEventImplCopyWith<$Res> {
+  __$$ShoppingSSEEventImplCopyWithImpl(
+    _$ShoppingSSEEventImpl _value,
+    $Res Function(_$ShoppingSSEEventImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ShoppingSSEEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? type = null,
+    Object? item = freezed,
+    Object? list = freezed,
+  }) {
+    return _then(
+      _$ShoppingSSEEventImpl(
+        type: null == type
+            ? _value.type
+            : type // ignore: cast_nullable_to_non_nullable
+                  as ShoppingSSEEventType,
+        item: freezed == item
+            ? _value.item
+            : item // ignore: cast_nullable_to_non_nullable
+                  as ShoppingItemOut?,
+        list: freezed == list
+            ? _value.list
+            : list // ignore: cast_nullable_to_non_nullable
+                  as ShoppingListOut?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+@JsonSerializable(explicitToJson: true)
+class _$ShoppingSSEEventImpl implements _ShoppingSSEEvent {
+  const _$ShoppingSSEEventImpl({
+    @JsonKey(
+      fromJson: ShoppingSSEEventType.fromJson,
+      toJson: _shoppingSSEEventTypeToJson,
+    )
+    required this.type,
+    this.item,
+    this.list,
+  });
+
+  factory _$ShoppingSSEEventImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ShoppingSSEEventImplFromJson(json);
+
+  @override
+  @JsonKey(
+    fromJson: ShoppingSSEEventType.fromJson,
+    toJson: _shoppingSSEEventTypeToJson,
+  )
+  final ShoppingSSEEventType type;
+  @override
+  final ShoppingItemOut? item;
+  @override
+  final ShoppingListOut? list;
+
+  @override
+  String toString() {
+    return 'ShoppingSSEEvent(type: $type, item: $item, list: $list)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ShoppingSSEEventImpl &&
+            (identical(other.type, type) || other.type == type) &&
+            (identical(other.item, item) || other.item == item) &&
+            (identical(other.list, list) || other.list == list));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, type, item, list);
+
+  /// Create a copy of ShoppingSSEEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ShoppingSSEEventImplCopyWith<_$ShoppingSSEEventImpl> get copyWith =>
+      __$$ShoppingSSEEventImplCopyWithImpl<_$ShoppingSSEEventImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ShoppingSSEEventImplToJson(this);
+  }
+}
+
+abstract class _ShoppingSSEEvent implements ShoppingSSEEvent {
+  const factory _ShoppingSSEEvent({
+    @JsonKey(
+      fromJson: ShoppingSSEEventType.fromJson,
+      toJson: _shoppingSSEEventTypeToJson,
+    )
+    required final ShoppingSSEEventType type,
+    final ShoppingItemOut? item,
+    final ShoppingListOut? list,
+  }) = _$ShoppingSSEEventImpl;
+
+  factory _ShoppingSSEEvent.fromJson(Map<String, dynamic> json) =
+      _$ShoppingSSEEventImpl.fromJson;
+
+  @override
+  @JsonKey(
+    fromJson: ShoppingSSEEventType.fromJson,
+    toJson: _shoppingSSEEventTypeToJson,
+  )
+  ShoppingSSEEventType get type;
+  @override
+  ShoppingItemOut? get item;
+  @override
+  ShoppingListOut? get list;
+
+  /// Create a copy of ShoppingSSEEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ShoppingSSEEventImplCopyWith<_$ShoppingSSEEventImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}

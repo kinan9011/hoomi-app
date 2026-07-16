@@ -232,7 +232,9 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
   }) async {
     // Optimistic update — replace item in list immediately.
     final optimisticItems = state.items.map((item) {
-      return item.id == itemId ? item.copyWith(status: newStatus) : item;
+      return item.id == itemId
+          ? item.copyWith(checked: newStatus == ShoppingItemStatus.checked)
+          : item;
     }).toList(growable: false);
 
     state = state.copyWith(
@@ -383,7 +385,9 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
     int? actualPrice,
   }) async {
     final optimisticItems = state.items.map((item) {
-      return item.id == itemId ? item.copyWith(status: newStatus) : item;
+      return item.id == itemId
+          ? item.copyWith(checked: newStatus == ShoppingItemStatus.checked)
+          : item;
     }).toList(growable: false);
 
     state = state.copyWith(

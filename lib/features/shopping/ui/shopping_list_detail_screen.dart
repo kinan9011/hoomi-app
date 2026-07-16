@@ -67,7 +67,7 @@ class ShoppingListDetailScreen extends ConsumerWidget {
     try {
       final template = await ref
           .read(shoppingRepositoryProvider)
-          .saveListAsTemplate(listId);
+          .saveAsTemplate(listId);
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -150,7 +150,7 @@ class ShoppingListDetailScreen extends ConsumerWidget {
     WidgetRef ref,
     ShoppingItemOut item,
   ) async {
-    final wasChecked = item.status == ShoppingItemStatus.checked;
+    final wasChecked = item.checked;
     if (wasChecked) {
       // Uncheck: server clears actuals automatically (divergence #8).
       await ref

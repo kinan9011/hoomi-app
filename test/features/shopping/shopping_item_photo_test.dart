@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hoomi_app/core/pantry/pantry_enums.dart';
 import 'package:hoomi_app/features/shopping/data/shopping_repository.dart';
 import 'package:hoomi_app/features/shopping/models/shopping_models.dart';
 import 'package:mocktail/mocktail.dart';
@@ -28,8 +27,8 @@ void main() {
               id: 'item-1',
               name: 'X',
               quantity: 1,
-              unit: PantryUnit.piece,
-              status: ShoppingItemStatus.pending,
+              unit: 'piece',
+              checked: false,
               photoPath: '/photo.jpg',
             ));
 
@@ -46,8 +45,8 @@ void main() {
               id: 'item-1',
               name: 'X',
               quantity: 1,
-              unit: PantryUnit.piece,
-              status: ShoppingItemStatus.pending,
+              unit: 'piece',
+              checked: false,
             ));
 
     await repo.deleteItemPhoto('item-1');

@@ -818,3 +818,23 @@ Map<String, dynamic> _$$ShoppingAnalyticsOutImplToJson(
   'frequency': instance.frequency?.toJson(),
   'seasonal': instance.seasonal?.toJson(),
 };
+
+_$ShoppingSSEEventImpl _$$ShoppingSSEEventImplFromJson(
+  Map<String, dynamic> json,
+) => _$ShoppingSSEEventImpl(
+  type: ShoppingSSEEventType.fromJson(json['type'] as String),
+  item: json['item'] == null
+      ? null
+      : ShoppingItemOut.fromJson(json['item'] as Map<String, dynamic>),
+  list: json['list'] == null
+      ? null
+      : ShoppingListOut.fromJson(json['list'] as Map<String, dynamic>),
+);
+
+Map<String, dynamic> _$$ShoppingSSEEventImplToJson(
+  _$ShoppingSSEEventImpl instance,
+) => <String, dynamic>{
+  'type': _shoppingSSEEventTypeToJson(instance.type),
+  'item': instance.item?.toJson(),
+  'list': instance.list?.toJson(),
+};
