@@ -148,5 +148,11 @@
   "pantrySuppliesCreateStockHint": "Bestand wird nach dem Anlegen über die Detailansicht hinzugefügt.",
   "pantrySuppliesEditSuccess": "Vorrat aktualisiert",
   "pantrySuppliesLowStockThresholdInvalid": "Schwelle muss null oder höher sein",
-  "pantrySuppliesLocationsLoading": "Standorte werden geladen…"
+  "pantrySuppliesLocationsLoading": "Standorte werden geladen…",
+  "pantrySuppliesConsumeCta": "Verbrauchen",
+  "pantrySuppliesConsumeQtyLabel": "Menge",
+  "pantrySuppliesConsumeQtyRequired": "Gültige Menge eingeben",
+  "pantrySuppliesConsumeQtyTooLarge": "Menge überschreitet verfügbaren Bestand",
+  "pantrySuppliesConsumeSuccess": "Bestand verbraucht",
+  "pantrySuppliesConsumeError": "Bestand konnte nicht verbraucht werden"
 }

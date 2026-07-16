@@ -3245,5 +3245,11 @@
   "pantrySuppliesCreateStockHint": "تُضاف الكميات من شاشة تفاصيل العنصر بعد إنشائه.",
   "pantrySuppliesEditSuccess": "تم تحديث العنصر",
   "pantrySuppliesLowStockThresholdInvalid": "يجب أن تكون العتبة صفرًا أو أكبر",
-  "pantrySuppliesLocationsLoading": "جارٍ تحميل المواقع…"
+  "pantrySuppliesLocationsLoading": "جارٍ تحميل المواقع…",
+  "pantrySuppliesConsumeCta": "استهلاك",
+  "pantrySuppliesConsumeQtyLabel": "الكمية",
+  "pantrySuppliesConsumeQtyRequired": "أدخل كمية صحيحة",
+  "pantrySuppliesConsumeQtyTooLarge": "الكمية تتجاوز المخزون المتاح",
+  "pantrySuppliesConsumeSuccess": "تم استهلاك المخزون",
+  "pantrySuppliesConsumeError": "تعذر استهلاك المخزون"
 }
