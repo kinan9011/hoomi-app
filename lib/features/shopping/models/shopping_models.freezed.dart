@@ -4817,7 +4817,6 @@ mixin _$ShoppingItemOut {
   @JsonKey(fromJson: _intFromJson, toJson: _intToJson)
   int get quantity => throw _privateConstructorUsedError;
   String get unit => throw _privateConstructorUsedError;
-  @JsonKey(name: 'checked')
   bool get checked => throw _privateConstructorUsedError;
   String get origin => throw _privateConstructorUsedError;
   String get notes => throw _privateConstructorUsedError;
@@ -4861,7 +4860,7 @@ abstract class $ShoppingItemOutCopyWith<$Res> {
     String name,
     @JsonKey(fromJson: _intFromJson, toJson: _intToJson) int quantity,
     String unit,
-    @JsonKey(name: 'checked') bool checked,
+    bool checked,
     String origin,
     String notes,
     String category,
@@ -5042,7 +5041,7 @@ abstract class _$$ShoppingItemOutImplCopyWith<$Res>
     String name,
     @JsonKey(fromJson: _intFromJson, toJson: _intToJson) int quantity,
     String unit,
-    @JsonKey(name: 'checked') bool checked,
+    bool checked,
     String origin,
     String notes,
     String category,
@@ -5182,13 +5181,13 @@ class __$$ShoppingItemOutImplCopyWithImpl<$Res>
 /// @nodoc
 
 @JsonSerializable(explicitToJson: true)
-class _$ShoppingItemOutImpl extends _ShoppingItemOut {
+class _$ShoppingItemOutImpl implements _ShoppingItemOut {
   const _$ShoppingItemOutImpl({
     required this.id,
     required this.name,
     @JsonKey(fromJson: _intFromJson, toJson: _intToJson) required this.quantity,
     required this.unit,
-    @JsonKey(name: 'checked') required this.checked,
+    required this.checked,
     this.origin = '',
     this.notes = '',
     this.category = 'food',
@@ -5206,8 +5205,7 @@ class _$ShoppingItemOutImpl extends _ShoppingItemOut {
     @JsonKey(fromJson: _nullableIntFromJson, toJson: _nullableIntToJson)
     this.actualQuantity,
     this.photoPath = '',
-  }) : _stores = stores,
-       super._();
+  }) : _stores = stores;
 
   factory _$ShoppingItemOutImpl.fromJson(Map<String, dynamic> json) =>
       _$$ShoppingItemOutImplFromJson(json);
@@ -5222,7 +5220,6 @@ class _$ShoppingItemOutImpl extends _ShoppingItemOut {
   @override
   final String unit;
   @override
-  @JsonKey(name: 'checked')
   final bool checked;
   @override
   @JsonKey()
@@ -5349,14 +5346,14 @@ class _$ShoppingItemOutImpl extends _ShoppingItemOut {
   }
 }
 
-abstract class _ShoppingItemOut extends ShoppingItemOut {
+abstract class _ShoppingItemOut implements ShoppingItemOut {
   const factory _ShoppingItemOut({
     required final String id,
     required final String name,
     @JsonKey(fromJson: _intFromJson, toJson: _intToJson)
     required final int quantity,
     required final String unit,
-    @JsonKey(name: 'checked') required final bool checked,
+    required final bool checked,
     final String origin,
     final String notes,
     final String category,
@@ -5375,7 +5372,6 @@ abstract class _ShoppingItemOut extends ShoppingItemOut {
     final int? actualQuantity,
     final String photoPath,
   }) = _$ShoppingItemOutImpl;
-  const _ShoppingItemOut._() : super._();
 
   factory _ShoppingItemOut.fromJson(Map<String, dynamic> json) =
       _$ShoppingItemOutImpl.fromJson;
@@ -5390,7 +5386,6 @@ abstract class _ShoppingItemOut extends ShoppingItemOut {
   @override
   String get unit;
   @override
-  @JsonKey(name: 'checked')
   bool get checked;
   @override
   String get origin;

@@ -331,8 +331,6 @@ class ShoppingItemUpdate with _$ShoppingItemUpdate {
 
 @freezed
 class ShoppingItemOut with _$ShoppingItemOut {
-  const ShoppingItemOut._();
-
   @JsonSerializable(explicitToJson: true)
   const factory ShoppingItemOut({
     required String id,
@@ -340,7 +338,6 @@ class ShoppingItemOut with _$ShoppingItemOut {
     @JsonKey(fromJson: _intFromJson, toJson: _intToJson)
     required int quantity,
     required String unit,
-    @JsonKey(name: 'checked')
     required bool checked,
     @Default('') String origin,
     @Default('') String notes,
