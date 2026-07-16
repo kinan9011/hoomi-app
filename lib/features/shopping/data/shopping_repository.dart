@@ -119,9 +119,17 @@ class ShoppingRepository {
 
   // ─── Items ────────────────────────────────────────────────────────────────────
 
-  Future<List<ShoppingItemOut>> fetchItems(String listId, {CancelToken? cancelToken}) async {
+  Future<List<ShoppingItemOut>> fetchItems(
+    String listId, {
+    String? storeId,
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
-      () => _dio.get<List<dynamic>>(PantryApiPaths.shoppingListItems(listId), cancelToken: cancelToken)
+      () => _dio.get<List<dynamic>>(
+        PantryApiPaths.shoppingListItems(listId),
+        queryParameters: storeId == null ? null : {'storeId': storeId},
+        cancelToken: cancelToken,
+      ),
     );
     final data = response.data ?? const <dynamic>[];
     return data

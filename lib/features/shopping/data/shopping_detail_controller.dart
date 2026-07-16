@@ -165,12 +165,20 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
       }
     }
 
+    final here = <TripItem>[];
     final groups = <int, List<TripItem>>{};
-    final others = <TripItem>[];
+    final elsewhere = <TripItem>[];
+    final otherItems = <TripItem>[];
+
     for (final item in items) {
+      final inStore = store == null
+          ? false
+          : item.stores.any((s) => s.id == store.id);
+      // ponytail: trip partitions = (here grouped, elsewhere, other).
       final categoryId = item.foodItem?.categoryId ??
           item.suppliesItem?.categoryId;
       final aisle = categoryId == null ? null : aisleForCategory[categoryId];
+
       final tripItem = TripItem(
         id: item.id,
         name: item.name,
@@ -179,11 +187,17 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
         checked: item.checked,
         aisleOrder: aisle?.position ?? 999,
       );
-      if (aisle == null) {
-        others.add(tripItem);
-      } else {
-        groups.putIfAbsent(aisle.position, () => []).add(tripItem);
+
+      if (store != null && !inStore) {
+        elsewhere.add(tripItem);
+        continue;
       }
+      if (aisle == null) {
+        otherItems.add(tripItem);
+        continue;
+      }
+      here.add(tripItem);
+      groups.putIfAbsent(aisle.position, () => []).add(tripItem);
     }
 
     final result = groups.entries
@@ -196,9 +210,18 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
         )
         .toList(growable: true)
       ..sort((a, b) => a.aisleOrder.compareTo(b.aisleOrder));
-    if (others.isNotEmpty) {
+    if (otherItems.isNotEmpty) {
       result.add(
-        TripGroup(aisleName: 'Other items', aisleOrder: 999, items: others),
+        TripGroup(aisleName: 'Other items', aisleOrder: 999, items: otherItems),
+      );
+    }
+    if (elsewhere.isNotEmpty) {
+      result.add(
+        TripGroup(
+          aisleName: 'Not at this store',
+          aisleOrder: 1000,
+          items: elsewhere,
+        ),
       );
     }
     return result;
