@@ -515,6 +515,34 @@ Map<String, dynamic> _$$SyncItemsRequestImplToJson(
   _$SyncItemsRequestImpl instance,
 ) => <String, dynamic>{'itemIds': instance.itemIds};
 
+_$ShoppingPriceHistoryOutImpl _$$ShoppingPriceHistoryOutImplFromJson(
+  Map<String, dynamic> json,
+) => _$ShoppingPriceHistoryOutImpl(
+  id: json['id'] as String,
+  name: json['name'] as String,
+  price: _intFromJson(json['price']),
+  quantity: (json['quantity'] as num).toInt(),
+  unit: json['unit'] as String,
+  purchasedAt: _nullableDateTimeFromJson(json['purchasedAt']),
+  storeId: json['storeId'] as String?,
+  storeName: json['storeName'] as String?,
+  createdAt: _nullableDateTimeFromJson(json['createdAt']),
+);
+
+Map<String, dynamic> _$$ShoppingPriceHistoryOutImplToJson(
+  _$ShoppingPriceHistoryOutImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'name': instance.name,
+  'price': _intToJson(instance.price),
+  'quantity': instance.quantity,
+  'unit': instance.unit,
+  'purchasedAt': apiDateTimeOrNull(instance.purchasedAt),
+  'storeId': instance.storeId,
+  'storeName': instance.storeName,
+  'createdAt': apiDateTimeOrNull(instance.createdAt),
+};
+
 _$SpendingPeriodImpl _$$SpendingPeriodImplFromJson(Map<String, dynamic> json) =>
     _$SpendingPeriodImpl(
       period: json['period'] as String,

@@ -418,6 +418,34 @@ class SyncItemsRequest with _$SyncItemsRequest {
       _$SyncItemsRequestFromJson(json);
 }
 
+// ─── Price History ────────────────────────────────────────────────────────────
+
+@freezed
+class ShoppingPriceHistoryOut with _$ShoppingPriceHistoryOut {
+  const factory ShoppingPriceHistoryOut({
+    required String id,
+    required String name,
+    @JsonKey(fromJson: _intFromJson, toJson: _intToJson) required int price,
+    required int quantity,
+    required String unit,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateTimeOrNull,
+    )
+    DateTime? purchasedAt,
+    String? storeId,
+    String? storeName,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateTimeOrNull,
+    )
+    DateTime? createdAt,
+  }) = _ShoppingPriceHistoryOut;
+
+  factory ShoppingPriceHistoryOut.fromJson(Map<String, dynamic> json) =>
+      _$ShoppingPriceHistoryOutFromJson(json);
+}
+
 // ─── Analytics Models (new backend shapes) ────────────────────────────────────
 
 @freezed

@@ -6157,6 +6157,374 @@ abstract class _SyncItemsRequest implements SyncItemsRequest {
       throw _privateConstructorUsedError;
 }
 
+ShoppingPriceHistoryOut _$ShoppingPriceHistoryOutFromJson(
+  Map<String, dynamic> json,
+) {
+  return _ShoppingPriceHistoryOut.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ShoppingPriceHistoryOut {
+  String get id => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _intFromJson, toJson: _intToJson)
+  int get price => throw _privateConstructorUsedError;
+  int get quantity => throw _privateConstructorUsedError;
+  String get unit => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  DateTime? get purchasedAt => throw _privateConstructorUsedError;
+  String? get storeId => throw _privateConstructorUsedError;
+  String? get storeName => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  DateTime? get createdAt => throw _privateConstructorUsedError;
+
+  /// Serializes this ShoppingPriceHistoryOut to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ShoppingPriceHistoryOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ShoppingPriceHistoryOutCopyWith<ShoppingPriceHistoryOut> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ShoppingPriceHistoryOutCopyWith<$Res> {
+  factory $ShoppingPriceHistoryOutCopyWith(
+    ShoppingPriceHistoryOut value,
+    $Res Function(ShoppingPriceHistoryOut) then,
+  ) = _$ShoppingPriceHistoryOutCopyWithImpl<$Res, ShoppingPriceHistoryOut>;
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    @JsonKey(fromJson: _intFromJson, toJson: _intToJson) int price,
+    int quantity,
+    String unit,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    DateTime? purchasedAt,
+    String? storeId,
+    String? storeName,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    DateTime? createdAt,
+  });
+}
+
+/// @nodoc
+class _$ShoppingPriceHistoryOutCopyWithImpl<
+  $Res,
+  $Val extends ShoppingPriceHistoryOut
+>
+    implements $ShoppingPriceHistoryOutCopyWith<$Res> {
+  _$ShoppingPriceHistoryOutCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ShoppingPriceHistoryOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? price = null,
+    Object? quantity = null,
+    Object? unit = null,
+    Object? purchasedAt = freezed,
+    Object? storeId = freezed,
+    Object? storeName = freezed,
+    Object? createdAt = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            price: null == price
+                ? _value.price
+                : price // ignore: cast_nullable_to_non_nullable
+                      as int,
+            quantity: null == quantity
+                ? _value.quantity
+                : quantity // ignore: cast_nullable_to_non_nullable
+                      as int,
+            unit: null == unit
+                ? _value.unit
+                : unit // ignore: cast_nullable_to_non_nullable
+                      as String,
+            purchasedAt: freezed == purchasedAt
+                ? _value.purchasedAt
+                : purchasedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            storeId: freezed == storeId
+                ? _value.storeId
+                : storeId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            storeName: freezed == storeName
+                ? _value.storeName
+                : storeName // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            createdAt: freezed == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ShoppingPriceHistoryOutImplCopyWith<$Res>
+    implements $ShoppingPriceHistoryOutCopyWith<$Res> {
+  factory _$$ShoppingPriceHistoryOutImplCopyWith(
+    _$ShoppingPriceHistoryOutImpl value,
+    $Res Function(_$ShoppingPriceHistoryOutImpl) then,
+  ) = __$$ShoppingPriceHistoryOutImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    @JsonKey(fromJson: _intFromJson, toJson: _intToJson) int price,
+    int quantity,
+    String unit,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    DateTime? purchasedAt,
+    String? storeId,
+    String? storeName,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    DateTime? createdAt,
+  });
+}
+
+/// @nodoc
+class __$$ShoppingPriceHistoryOutImplCopyWithImpl<$Res>
+    extends
+        _$ShoppingPriceHistoryOutCopyWithImpl<
+          $Res,
+          _$ShoppingPriceHistoryOutImpl
+        >
+    implements _$$ShoppingPriceHistoryOutImplCopyWith<$Res> {
+  __$$ShoppingPriceHistoryOutImplCopyWithImpl(
+    _$ShoppingPriceHistoryOutImpl _value,
+    $Res Function(_$ShoppingPriceHistoryOutImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ShoppingPriceHistoryOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? price = null,
+    Object? quantity = null,
+    Object? unit = null,
+    Object? purchasedAt = freezed,
+    Object? storeId = freezed,
+    Object? storeName = freezed,
+    Object? createdAt = freezed,
+  }) {
+    return _then(
+      _$ShoppingPriceHistoryOutImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        price: null == price
+            ? _value.price
+            : price // ignore: cast_nullable_to_non_nullable
+                  as int,
+        quantity: null == quantity
+            ? _value.quantity
+            : quantity // ignore: cast_nullable_to_non_nullable
+                  as int,
+        unit: null == unit
+            ? _value.unit
+            : unit // ignore: cast_nullable_to_non_nullable
+                  as String,
+        purchasedAt: freezed == purchasedAt
+            ? _value.purchasedAt
+            : purchasedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        storeId: freezed == storeId
+            ? _value.storeId
+            : storeId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        storeName: freezed == storeName
+            ? _value.storeName
+            : storeName // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        createdAt: freezed == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ShoppingPriceHistoryOutImpl implements _ShoppingPriceHistoryOut {
+  const _$ShoppingPriceHistoryOutImpl({
+    required this.id,
+    required this.name,
+    @JsonKey(fromJson: _intFromJson, toJson: _intToJson) required this.price,
+    required this.quantity,
+    required this.unit,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    this.purchasedAt,
+    this.storeId,
+    this.storeName,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    this.createdAt,
+  });
+
+  factory _$ShoppingPriceHistoryOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ShoppingPriceHistoryOutImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String name;
+  @override
+  @JsonKey(fromJson: _intFromJson, toJson: _intToJson)
+  final int price;
+  @override
+  final int quantity;
+  @override
+  final String unit;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  final DateTime? purchasedAt;
+  @override
+  final String? storeId;
+  @override
+  final String? storeName;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  final DateTime? createdAt;
+
+  @override
+  String toString() {
+    return 'ShoppingPriceHistoryOut(id: $id, name: $name, price: $price, quantity: $quantity, unit: $unit, purchasedAt: $purchasedAt, storeId: $storeId, storeName: $storeName, createdAt: $createdAt)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ShoppingPriceHistoryOutImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.price, price) || other.price == price) &&
+            (identical(other.quantity, quantity) ||
+                other.quantity == quantity) &&
+            (identical(other.unit, unit) || other.unit == unit) &&
+            (identical(other.purchasedAt, purchasedAt) ||
+                other.purchasedAt == purchasedAt) &&
+            (identical(other.storeId, storeId) || other.storeId == storeId) &&
+            (identical(other.storeName, storeName) ||
+                other.storeName == storeName) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    name,
+    price,
+    quantity,
+    unit,
+    purchasedAt,
+    storeId,
+    storeName,
+    createdAt,
+  );
+
+  /// Create a copy of ShoppingPriceHistoryOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ShoppingPriceHistoryOutImplCopyWith<_$ShoppingPriceHistoryOutImpl>
+  get copyWith =>
+      __$$ShoppingPriceHistoryOutImplCopyWithImpl<
+        _$ShoppingPriceHistoryOutImpl
+      >(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ShoppingPriceHistoryOutImplToJson(this);
+  }
+}
+
+abstract class _ShoppingPriceHistoryOut implements ShoppingPriceHistoryOut {
+  const factory _ShoppingPriceHistoryOut({
+    required final String id,
+    required final String name,
+    @JsonKey(fromJson: _intFromJson, toJson: _intToJson)
+    required final int price,
+    required final int quantity,
+    required final String unit,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    final DateTime? purchasedAt,
+    final String? storeId,
+    final String? storeName,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    final DateTime? createdAt,
+  }) = _$ShoppingPriceHistoryOutImpl;
+
+  factory _ShoppingPriceHistoryOut.fromJson(Map<String, dynamic> json) =
+      _$ShoppingPriceHistoryOutImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get name;
+  @override
+  @JsonKey(fromJson: _intFromJson, toJson: _intToJson)
+  int get price;
+  @override
+  int get quantity;
+  @override
+  String get unit;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  DateTime? get purchasedAt;
+  @override
+  String? get storeId;
+  @override
+  String? get storeName;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  DateTime? get createdAt;
+
+  /// Create a copy of ShoppingPriceHistoryOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ShoppingPriceHistoryOutImplCopyWith<_$ShoppingPriceHistoryOutImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
 SpendingPeriod _$SpendingPeriodFromJson(Map<String, dynamic> json) {
   return _SpendingPeriod.fromJson(json);
 }
