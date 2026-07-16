@@ -71,34 +71,32 @@ class ShoppingListDetailScreen extends ConsumerWidget {
         if (!context.mounted) return;
       }
 
-      await ref
-          .read(shoppingDetailControllerProvider(listId).notifier)
-          .completeList();
-      if (!context.mounted) return;
-
+      // ponytail: fetch unlinked FIRST, then ONE completion with itemActions;
+      // avoids double-PATCH race.
       final unlinked = await ref
           .read(shoppingDetailControllerProvider(listId).notifier)
           .loadUnlinkedItems();
       if (!context.mounted) return;
+
+      CompleteListRequest? request;
       if (unlinked.isNotEmpty) {
-        final actions = await showModalBottomSheet<List<CompleteItemAction>>(
+        final actions =
+            await showModalBottomSheet<List<CompleteItemAction>>(
           context: context,
           isScrollControlled: true,
           builder: (_) => ShoppingUnlinkedItemsSheet(unlinkedItems: unlinked),
         );
         if (!context.mounted) return;
-        await ref
-            .read(shoppingDetailControllerProvider(listId).notifier)
-            .completeList(
-              request: (actions == null || actions.isEmpty)
-                  ? null
-                  : CompleteListRequest(itemActions: actions),
-            );
+        if (actions != null && actions.isNotEmpty) {
+          request = CompleteListRequest(itemActions: actions);
+        }
       }
 
+      final completed = await ref
+          .read(shoppingDetailControllerProvider(listId).notifier)
+          .completeList(request: request);
       if (!context.mounted) return;
-      final completed = ref.read(shoppingDetailControllerProvider(listId)).list;
-      if (completed == null) return;
+
       await showModalBottomSheet<void>(
         context: context,
         isScrollControlled: true,
@@ -122,7 +120,7 @@ class ShoppingListDetailScreen extends ConsumerWidget {
           );
         }
       }
-    } catch (_) {
+    } catch (error) {
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Could not complete list. Try again.')),
@@ -414,7 +412,7 @@ class ShoppingListDetailScreen extends ConsumerWidget {
           ),
         );
       },
-      separatorBuilder: (_, __) =>
+      separatorBuilder: (_, _) =>
           Divider(height: 1, color: colors.hairlineSoft),
     );
   }

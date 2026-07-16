@@ -10,10 +10,12 @@ class ShoppingCompleteItemRow extends StatefulWidget {
     super.key,
     required this.item,
     required this.onResolved,
+    this.resolution,
   });
 
   final ShoppingItemOut item;
   final void Function(CompleteAction) onResolved;
+  final CompleteAction? resolution;
 
   @override
   State<ShoppingCompleteItemRow> createState() =>
@@ -22,6 +24,12 @@ class ShoppingCompleteItemRow extends StatefulWidget {
 
 class _ShoppingCompleteItemRowState extends State<ShoppingCompleteItemRow> {
   CompleteAction? _selected;
+
+  @override
+  void initState() {
+    super.initState();
+    _selected = widget.resolution;
+  }
 
   @override
   Widget build(BuildContext context) {
