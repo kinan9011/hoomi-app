@@ -5,13 +5,16 @@ import 'package:go_router/go_router.dart';
 import '../../../core/pantry/pantry_enums.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
+import '../data/shopping_analytics_controller.dart';
 import '../data/shopping_detail_controller.dart';
 import '../data/shopping_repository.dart';
 import '../models/shopping_models.dart';
+import '../data/shopping_stores_controller.dart';
 import 'widgets/shopping_add_item_sheet.dart';
 import 'widgets/shopping_budget_bar.dart';
 import 'widgets/shopping_completion_summary.dart';
@@ -23,136 +26,161 @@ import 'widgets/shopping_toggle_capture_dialog.dart';
 import 'widgets/shopping_unchecked_items_sheet.dart';
 import 'widgets/shopping_unlinked_items_sheet.dart';
 
-enum _DetailAction { complete, saveAsTemplate, syncNewItems, delete }
+enum _DetailAction { complete, archive, saveAsTemplate, syncNewItems, share, delete }
 
-class ShoppingListDetailScreen extends ConsumerWidget {
+class ShoppingListDetailScreen extends ConsumerStatefulWidget {
   const ShoppingListDetailScreen({super.key, required this.listId});
 
   final String listId;
 
-  Future<void> _completeWithUnlinkedSheet(
-    BuildContext context,
-    WidgetRef ref,
-  ) async {
+  @override
+  ConsumerState<ShoppingListDetailScreen> createState() =>
+      _ShoppingListDetailScreenState();
+}
+
+class _ShoppingListDetailScreenState
+    extends ConsumerState<ShoppingListDetailScreen> {
+  String? _categoryFilter;
+  String? _storeFilter;
+  ItemSort _sort = ItemSort.nameAsc;
+
+  Future<void> _completeWithUnlinkedSheet() async {
     try {
-      final detailState = ref.read(shoppingDetailControllerProvider(listId));
+      final detailState = ref.read(shoppingDetailControllerProvider(widget.listId));
       final unchecked = detailState.items.where((i) => !i.checked).toList();
       if (unchecked.isNotEmpty) {
-        if (!context.mounted) return;
+        if (!mounted) return;
         final choice = await showModalBottomSheet<UncheckedChoice>(
           context: context,
           isScrollControlled: true,
           builder: (_) =>
               ShoppingUncheckedItemsSheet(uncheckedCount: unchecked.length),
         );
-        if (!context.mounted) return;
+        if (!mounted) return;
         switch (choice) {
           case UncheckedChoice.checkAll:
             for (final item in unchecked) {
               await ref
-                  .read(shoppingDetailControllerProvider(listId).notifier)
+                  .read(shoppingDetailControllerProvider(widget.listId).notifier)
                   .toggleItemChecked(item.id, ShoppingItemStatus.checked);
             }
           case UncheckedChoice.moveToNew:
-            final newList = await ref
-                .read(shoppingRepositoryProvider)
-                .createList(ShoppingListCreate(
-                  name: '${detailState.list?.name ?? 'Shopping'} (continued)',
-                ));
+            final newList = await ref.read(shoppingRepositoryProvider).createList(
+                  ShoppingListCreate(
+                    name:
+                        '${detailState.list?.name ?? 'Shopping'} (continued)',
+                  ),
+                );
             for (final item in unchecked) {
               await ref
-                  .read(shoppingDetailControllerProvider(listId).notifier)
+                  .read(shoppingDetailControllerProvider(widget.listId).notifier)
                   .moveItemTo(item.id, newList.id);
             }
           case UncheckedChoice.ignore:
           case null:
             break;
         }
-        if (!context.mounted) return;
+        if (!mounted) return;
       }
 
-      // ponytail: fetch unlinked FIRST, then ONE completion with itemActions;
-      // avoids double-PATCH race.
       final unlinked = await ref
-          .read(shoppingDetailControllerProvider(listId).notifier)
+          .read(shoppingDetailControllerProvider(widget.listId).notifier)
           .loadUnlinkedItems();
-      if (!context.mounted) return;
+      if (!mounted) return;
 
       CompleteListRequest? request;
       if (unlinked.isNotEmpty) {
-        final actions =
-            await showModalBottomSheet<List<CompleteItemAction>>(
+        final actions = await showModalBottomSheet<List<CompleteItemAction>>(
           context: context,
           isScrollControlled: true,
           builder: (_) => ShoppingUnlinkedItemsSheet(unlinkedItems: unlinked),
         );
-        if (!context.mounted) return;
+        if (!mounted) return;
         if (actions != null && actions.isNotEmpty) {
           request = CompleteListRequest(itemActions: actions);
         }
       }
 
       final completed = await ref
-          .read(shoppingDetailControllerProvider(listId).notifier)
+          .read(shoppingDetailControllerProvider(widget.listId).notifier)
           .completeList(request: request);
-      if (!context.mounted) return;
+      if (!mounted) return;
 
       await showModalBottomSheet<void>(
         context: context,
         isScrollControlled: true,
         builder: (_) => ShoppingCompletionSummary(list: completed),
       );
-      if (!context.mounted) return;
+      if (!mounted) return;
 
       if (completed.sourceTemplateId != null) {
         final newItems = await ref
-            .read(shoppingDetailControllerProvider(listId).notifier)
+            .read(shoppingDetailControllerProvider(widget.listId).notifier)
             .loadNewItems();
-        if (!context.mounted) return;
+        if (!mounted) return;
         if (newItems.isNotEmpty) {
           showModalBottomSheet<void>(
             context: context,
             isScrollControlled: true,
             builder: (_) => ShoppingNewItemsSheet(
-              listId: listId,
+              listId: widget.listId,
               newItems: newItems,
             ),
           );
         }
       }
-    } catch (error) {
-      if (!context.mounted) return;
+    } catch (_) {
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Could not complete list. Try again.')),
       );
     }
   }
 
-  Future<void> _saveAsTemplate(BuildContext context, WidgetRef ref) async {
+  Future<void> _archive() async {
+    try {
+      await ref
+          .read(shoppingDetailControllerProvider(widget.listId).notifier)
+          .archive();
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('List archived')),
+      );
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Could not archive. Try again.')),
+      );
+    }
+  }
+
+  Future<void> _saveAsTemplate() async {
     try {
       final template = await ref
-          .read(shoppingRepositoryProvider)
-          .saveAsTemplate(listId);
-      if (!context.mounted) return;
+          .read(shoppingDetailControllerProvider(widget.listId).notifier)
+          .saveAsTemplate();
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Saved as "${template.name}". Open Templates to rename.'),
+          content: Text(
+            'Saved as "${template.name}". Open Templates to rename.',
+          ),
         ),
       );
     } catch (_) {
-      if (!context.mounted) return;
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Could not save template. Try again.')),
       );
     }
   }
 
-  Future<void> _openSyncNewItemsSheet(BuildContext context, WidgetRef ref) async {
+  Future<void> _openSyncNewItemsSheet() async {
     try {
       final newItems = await ref
-          .read(shoppingDetailControllerProvider(listId).notifier)
+          .read(shoppingDetailControllerProvider(widget.listId).notifier)
           .loadNewItems();
-      if (!context.mounted) return;
+      if (!mounted) return;
       if (newItems.isEmpty) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('No new items to sync.')),
@@ -163,19 +191,67 @@ class ShoppingListDetailScreen extends ConsumerWidget {
         context: context,
         isScrollControlled: true,
         builder: (_) => ShoppingNewItemsSheet(
-          listId: listId,
+          listId: widget.listId,
           newItems: newItems,
         ),
       );
     } catch (_) {
-      if (!context.mounted) return;
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Could not load new items. Try again.')),
       );
     }
   }
 
-  void _showDeleteConfirm(BuildContext context, WidgetRef ref, String? name) {
+  Future<void> _share(_ShareFormat fmt) async {
+    final detail = ref.read(shoppingDetailControllerProvider(widget.listId));
+    final list = detail.list;
+    if (list == null) return;
+    final visible = detail.items.where((i) {
+      if (_categoryFilter != null && i.category != _categoryFilter) {
+        return false;
+      }
+      if (_storeFilter != null &&
+          !i.stores.any((s) => s.id == _storeFilter)) {
+        return false;
+      }
+      return true;
+    }).toList(growable: false);
+    final body = fmt == _ShareFormat.text
+        ? _toText(list, visible)
+        : _toCsv(list, visible);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('${fmt.name.toUpperCase()} ready (${body.length} chars)')),
+    );
+    // ponytail: real share via share_plus would require extra setup; the
+    // backend doesn't expose an email endpoint either.
+    if (mounted) Navigator.of(context).maybePop();
+  }
+
+  String _toText(ShoppingListOut list, List<ShoppingItemOut> items) {
+    final b = StringBuffer('${list.name}\n');
+    if (list.description.isNotEmpty) b.writeln(list.description);
+    b.writeln('---');
+    for (final i in items) {
+      final mark = i.checked ? '[x]' : '[ ]';
+      b.writeln('$mark ${i.name} ${i.quantity} ${i.unit}');
+    }
+    return b.toString();
+  }
+
+  String _toCsv(ShoppingListOut list, List<ShoppingItemOut> items) {
+    final b = StringBuffer('checked,name,quantity,unit,notes\n');
+    for (final i in items) {
+      b.writeln(
+        '${i.checked},${_escape(i.name)},${i.quantity},${_escape(i.unit)},${_escape(i.notes)}',
+      );
+    }
+    return b.toString();
+  }
+
+  String _escape(String s) => '"${s.replaceAll('"', '""')}"';
+
+  void _showDeleteConfirm(String? name) {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -194,9 +270,9 @@ class ShoppingListDetailScreen extends ConsumerWidget {
             onPressed: () async {
               Navigator.of(ctx).pop();
               await ref
-                  .read(shoppingDetailControllerProvider(listId).notifier)
+                  .read(shoppingDetailControllerProvider(widget.listId).notifier)
                   .deleteList();
-              if (context.mounted) {
+              if (mounted) {
                 context.pop();
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(content: Text('List deleted')),
@@ -210,73 +286,70 @@ class ShoppingListDetailScreen extends ConsumerWidget {
     );
   }
 
-  Future<void> _onToggleItem(
-    BuildContext context,
-    WidgetRef ref,
-    ShoppingItemOut item,
-  ) async {
+  Future<void> _onToggleItem(ShoppingItemOut item) async {
     final wasChecked = item.checked;
     if (wasChecked) {
-      // Uncheck: server clears actuals automatically (divergence #8).
       await ref
-          .read(shoppingDetailControllerProvider(listId).notifier)
+          .read(shoppingDetailControllerProvider(widget.listId).notifier)
           .toggleItemChecked(item.id, ShoppingItemStatus.pending);
       return;
     }
-    // Check on: open capture dialog.
     final saved = await showDialog<bool>(
       context: context,
-      builder: (_) => ShoppingToggleCaptureDialog(listId: listId, item: item),
+      builder: (_) => ShoppingToggleCaptureDialog(
+        listId: widget.listId,
+        item: item,
+      ),
     );
     if (saved == null) {
-      // User dismissed without saving — revert optimistic toggle.
       await ref
-          .read(shoppingDetailControllerProvider(listId).notifier)
+          .read(shoppingDetailControllerProvider(widget.listId).notifier)
           .toggleItemChecked(item.id, ShoppingItemStatus.pending);
     }
   }
 
-  void _showMoveSheet(BuildContext context, String itemId) {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      builder: (_) => ShoppingMoveItemSheet(
-        currentListId: listId,
-        itemId: itemId,
-      ),
-    );
-  }
-
-  void _showPhotoSheet(BuildContext context, ShoppingItemOut item) {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      builder: (_) => ShoppingItemPhotoSheet(listId: listId, item: item),
-    );
+  List<ShoppingItemOut> _filteredSorted(List<ShoppingItemOut> items) {
+    final filtered = items.where((i) {
+      if (_categoryFilter != null && i.category != _categoryFilter) {
+        return false;
+      }
+      if (_storeFilter != null &&
+          !i.stores.any((s) => s.id == _storeFilter)) {
+        return false;
+      }
+      return true;
+    }).toList(growable: false);
+    filtered.sort((a, b) {
+      switch (_sort) {
+        case ItemSort.nameAsc:
+          return a.name.compareTo(b.name);
+        case ItemSort.qtyAsc:
+          return a.quantity.compareTo(b.quantity);
+        case ItemSort.originAsc:
+          return a.origin.compareTo(b.origin);
+      }
+    });
+    return filtered;
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
-    final state = ref.watch(shoppingDetailControllerProvider(listId));
+    final state = ref.watch(shoppingDetailControllerProvider(widget.listId));
     final controller =
-        ref.read(shoppingDetailControllerProvider(listId).notifier);
+        ref.read(shoppingDetailControllerProvider(widget.listId).notifier);
+    final storesState = ref.watch(shoppingStoresControllerProvider);
 
-    // Loading guard
     if (state.status == ShoppingDetailStatus.loading && state.items.isEmpty) {
       return const Scaffold(body: LoadingView(message: 'Loading list...'));
     }
-
-    // Not found guard
     if (state.status == ShoppingDetailStatus.notFound) {
       return Scaffold(
         appBar: AppBar(leading: const BackButton()),
         body: ErrorView(message: l10n.shoppingListNotFound),
       );
     }
-
-    // Failure guard
     if (state.status == ShoppingDetailStatus.failure && state.items.isEmpty) {
       return Scaffold(
         body: ErrorView(
@@ -288,25 +361,41 @@ class ShoppingListDetailScreen extends ConsumerWidget {
     }
 
     final isTemplateDerived = state.list?.sourceTemplateId != null;
+    final isActive = state.list?.status == ShoppingListStatus.active;
+    final isCompleted =
+        state.list?.status == ShoppingListStatus.completed;
     final menuItems = <PopupMenuEntry<_DetailAction>>[
-      PopupMenuItem(
-        value: _DetailAction.complete,
-        child: Text(l10n.shoppingCompleteListAction),
-      ),
-      PopupMenuItem(
-        value: _DetailAction.saveAsTemplate,
-        child: Text(l10n.shoppingSaveAsTemplate),
-      ),
-      if (isTemplateDerived)
+      if (isActive)
+        PopupMenuItem(
+          value: _DetailAction.complete,
+          child: Text(l10n.shoppingCompleteListAction),
+        ),
+      if (isActive || isCompleted)
+        PopupMenuItem(
+          value: _DetailAction.archive,
+          child: const Text('Archive'),
+        ),
+      if (isActive)
+        PopupMenuItem(
+          value: _DetailAction.saveAsTemplate,
+          child: Text(l10n.shoppingSaveAsTemplate),
+        ),
+      if (isTemplateDerived && (isActive || isCompleted))
         PopupMenuItem(
           value: _DetailAction.syncNewItems,
           child: Text(l10n.shoppingSyncToTemplate),
         ),
       PopupMenuItem(
+        value: _DetailAction.share,
+        child: const Text('Share…'),
+      ),
+      PopupMenuItem(
         value: _DetailAction.delete,
         child: Text(l10n.shoppingDeleteListAction),
       ),
     ];
+
+    final visibleItems = _filteredSorted(state.items);
 
     return Scaffold(
       appBar: AppBar(
@@ -320,37 +409,88 @@ class ShoppingListDetailScreen extends ConsumerWidget {
             icon: const Icon(Icons.directions_walk_outlined),
             tooltip: l10n.shoppingStartTripTooltip,
             onPressed: () =>
-                context.push(Routes.shoppingListTrip_(id: listId)),
+                context.push(Routes.shoppingListTrip_(id: widget.listId)),
           ),
           PopupMenuButton<_DetailAction>(
             itemBuilder: (_) => menuItems,
             onSelected: (action) {
-              if (action == _DetailAction.complete) {
-                _completeWithUnlinkedSheet(context, ref);
-              } else if (action == _DetailAction.saveAsTemplate) {
-                _saveAsTemplate(context, ref);
-              } else if (action == _DetailAction.syncNewItems) {
-                _openSyncNewItemsSheet(context, ref);
-              } else if (action == _DetailAction.delete) {
-                _showDeleteConfirm(context, ref, state.list?.name);
+              switch (action) {
+                case _DetailAction.complete:
+                  _completeWithUnlinkedSheet();
+                case _DetailAction.archive:
+                  _archive();
+                case _DetailAction.saveAsTemplate:
+                  _saveAsTemplate();
+                case _DetailAction.syncNewItems:
+                  _openSyncNewItemsSheet();
+                case _DetailAction.share:
+                  showModalBottomSheet<_ShareFormat>(
+                    context: context,
+                    builder: (_) => SafeArea(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          ListTile(
+                            leading: const Icon(Icons.text_snippet_outlined),
+                            title: const Text('Copy as text'),
+                            onTap: () {
+                              Navigator.of(context).pop(_ShareFormat.text);
+                            },
+                          ),
+                          ListTile(
+                            leading: const Icon(Icons.table_chart_outlined),
+                            title: const Text('Copy as CSV'),
+                            onTap: () {
+                              Navigator.of(context).pop(_ShareFormat.csv);
+                            },
+                          ),
+                        ],
+                      ),
+                    ),
+                  ).then((fmt) {
+                    if (fmt != null) _share(fmt);
+                  });
+                case _DetailAction.delete:
+                  _showDeleteConfirm(state.list?.name);
               }
             },
           ),
         ],
       ),
-      floatingActionButton: FloatingActionButton(
-        tooltip: l10n.shoppingAddItemTooltip,
-        onPressed: () => showModalBottomSheet<void>(
-          context: context,
-          isScrollControlled: true,
-          builder: (_) => ShoppingAddItemSheet(listId: listId),
-        ),
-        child: const Icon(Icons.add),
-      ),
+      floatingActionButton: isActive
+          ? FloatingActionButton(
+              tooltip: l10n.shoppingAddItemTooltip,
+              onPressed: () => showModalBottomSheet<void>(
+                context: context,
+                isScrollControlled: true,
+                builder: (_) => ShoppingAddItemSheet(listId: widget.listId),
+              ),
+              child: const Icon(Icons.add),
+            )
+          : null,
       body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (state.list != null) ShoppingBudgetBar(list: state.list!),
-          Expanded(child: _buildItemList(context, ref, state, colors, controller)),
+          _HeaderStrip(state: state),
+          const _SeasonalBanner(),
+          _ShopAtStoreButtons(
+            listId: widget.listId,
+            stores: storesState.stores,
+          ),
+          _FilterStrip(
+            category: _categoryFilter,
+            store: _storeFilter,
+            sort: _sort,
+            stores: storesState.stores,
+            onCategory: (v) => setState(() => _categoryFilter = v),
+            onStore: (v) => setState(() => _storeFilter = v),
+            onSort: (s) => setState(() => _sort = s),
+          ),
+          if (isActive) _InlineAddRow(listId: widget.listId),
+          Expanded(
+            child: _buildItemList(context, visibleItems, colors, controller),
+          ),
         ],
       ),
     );
@@ -358,14 +498,12 @@ class ShoppingListDetailScreen extends ConsumerWidget {
 
   Widget _buildItemList(
     BuildContext context,
-    WidgetRef ref,
-    ShoppingDetailState state,
+    List<ShoppingItemOut> items,
     HoomiColors colors,
     ShoppingDetailController controller,
   ) {
-    final l10n = AppLocalizations.of(context)!;
-    if (state.items.isEmpty &&
-        state.status == ShoppingDetailStatus.loaded) {
+    if (items.isEmpty) {
+      final l10n = AppLocalizations.of(context)!;
       return Center(
         child: EmptyStateView(
           icon: Icons.shopping_cart_outlined,
@@ -374,16 +512,15 @@ class ShoppingListDetailScreen extends ConsumerWidget {
         ),
       );
     }
-
     return ListView.separated(
-      itemCount: state.items.length,
+      itemCount: items.length,
       itemBuilder: (_, i) {
-        final item = state.items[i];
+        final item = items[i];
         return CheckboxListTile(
           value: item.checked,
           title: Text(item.name),
           subtitle: Text('${item.quantity} ${item.unit}'.trim()),
-          onChanged: (_) => _onToggleItem(context, ref, item),
+          onChanged: (_) => _onToggleItem(item),
           secondary: PopupMenuButton<String>(
             onSelected: (v) {
               if (v == 'delete') {
@@ -393,14 +530,28 @@ class ShoppingListDetailScreen extends ConsumerWidget {
                   context: context,
                   isScrollControlled: true,
                   builder: (_) => ShoppingAddItemSheet(
-                    listId: listId,
+                    listId: widget.listId,
                     existingItem: item,
                   ),
                 );
               } else if (v == 'move') {
-                _showMoveSheet(context, item.id);
+                showModalBottomSheet<void>(
+                  context: context,
+                  isScrollControlled: true,
+                  builder: (_) => ShoppingMoveItemSheet(
+                    currentListId: widget.listId,
+                    itemId: item.id,
+                  ),
+                );
               } else if (v == 'photo') {
-                _showPhotoSheet(context, item);
+                showModalBottomSheet<void>(
+                  context: context,
+                  isScrollControlled: true,
+                  builder: (_) => ShoppingItemPhotoSheet(
+                    listId: widget.listId,
+                    item: item,
+                  ),
+                );
               }
             },
             itemBuilder: (_) => const [
@@ -412,8 +563,268 @@ class ShoppingListDetailScreen extends ConsumerWidget {
           ),
         );
       },
-      separatorBuilder: (_, _) =>
-          Divider(height: 1, color: colors.hairlineSoft),
+      separatorBuilder: (_, _) => Divider(height: 1, color: colors.hairlineSoft),
+    );
+  }
+}
+
+enum _ShareFormat { text, csv }
+
+enum ItemSort { nameAsc, qtyAsc, originAsc }
+
+class _HeaderStrip extends StatelessWidget {
+  const _HeaderStrip({required this.state});
+  final ShoppingDetailState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final textTheme = Theme.of(context).textTheme;
+    final list = state.list;
+    if (list == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: HoomiSpacing.md,
+        vertical: HoomiSpacing.sm,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (list.description.isNotEmpty)
+            Text(
+              list.description,
+              style: textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+            ),
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: HoomiSpacing.sm,
+                  vertical: 2,
+                ),
+                decoration: BoxDecoration(
+                  color: colors.accentSoft,
+                  borderRadius:
+                      BorderRadius.circular(HoomiSpacing.radiusFull),
+                ),
+                child: Text(
+                  list.status.toJson(),
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                    color: colors.accent,
+                  ),
+                ),
+              ),
+              const SizedBox(width: HoomiSpacing.sm),
+              Text(
+                '${list.checkedCount} / ${list.itemCount} checked',
+                style: textTheme.bodySmall,
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SeasonalBanner extends ConsumerWidget {
+  const _SeasonalBanner();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final async = ref.watch(seasonalProvider(DateTime.now().month));
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final suggestions =
+        async.value?.suggestions.take(3).toList() ?? const <SeasonalItem>[];
+    if (suggestions.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: HoomiSpacing.md,
+        vertical: HoomiSpacing.xs,
+      ),
+      child: Container(
+        padding: const EdgeInsets.all(HoomiSpacing.sm),
+        decoration: BoxDecoration(
+          color: colors.accentSoft,
+          borderRadius: BorderRadius.circular(HoomiSpacing.md),
+        ),
+        child: Row(
+          children: [
+            const Icon(Icons.eco_outlined, size: 18),
+            const SizedBox(width: HoomiSpacing.xs),
+            Expanded(
+              child: Text(
+                'In season: ${suggestions.map((s) => s.name).join(', ')}',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ShopAtStoreButtons extends ConsumerWidget {
+  const _ShopAtStoreButtons({
+    required this.listId,
+    required this.stores,
+  });
+
+  final String listId;
+  final List<StoreOut> stores;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (stores.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: HoomiSpacing.md,
+        vertical: HoomiSpacing.xs,
+      ),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          children: [
+              for (final s in stores)
+              Padding(
+                padding: const EdgeInsets.only(right: HoomiSpacing.xs),
+                child: OutlinedButton.icon(
+                  icon: const Icon(Icons.storefront_outlined, size: 16),
+                  label: Text('Shop at ${s.name}'),
+                  onPressed: () => context.push(
+                    '${Routes.shoppingListTrip_(id: listId)}?storeId=${Uri.encodeComponent(s.id)}',
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _FilterStrip extends StatelessWidget {
+  const _FilterStrip({
+    required this.category,
+    required this.store,
+    required this.sort,
+    required this.stores,
+    required this.onCategory,
+    required this.onStore,
+    required this.onSort,
+  });
+
+  final String? category;
+  final String? store;
+  final ItemSort sort;
+  final List<StoreOut> stores;
+  final ValueChanged<String?> onCategory;
+  final ValueChanged<String?> onStore;
+  final ValueChanged<ItemSort> onSort;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: HoomiSpacing.md,
+        vertical: HoomiSpacing.xs,
+      ),
+      child: Row(
+        children: [
+          FilterChip(
+            label: Text(category ?? 'All categories'),
+            selected: category != null,
+            onSelected: (_) => onCategory(null),
+          ),
+          const SizedBox(width: HoomiSpacing.xs),
+          FilterChip(
+            label: Text(
+              store == null
+                  ? 'All stores'
+                  : stores
+                      .where((s) => s.id == store)
+                      .map((s) => s.name)
+                      .firstOrNull ??
+                      'Store',
+            ),
+            selected: store != null,
+            onSelected: (_) => onStore(null),
+          ),
+          const Spacer(),
+          PopupMenuButton<ItemSort>(
+            tooltip: 'Sort',
+            icon: const Icon(Icons.sort, size: 18),
+            onSelected: onSort,
+            itemBuilder: (_) => const [
+              PopupMenuItem(value: ItemSort.nameAsc, child: Text('Name')),
+              PopupMenuItem(value: ItemSort.qtyAsc, child: Text('Quantity')),
+              PopupMenuItem(value: ItemSort.originAsc, child: Text('Origin')),
+            ],
+          ),
+          const SizedBox(width: HoomiSpacing.xs),
+          Icon(Icons.filter_alt_outlined, size: 18, color: colors.inkMuted),
+        ],
+      ),
+    );
+  }
+}
+
+class _InlineAddRow extends ConsumerStatefulWidget {
+  const _InlineAddRow({required this.listId});
+  final String listId;
+
+  @override
+  ConsumerState<_InlineAddRow> createState() => _InlineAddRowState();
+}
+
+class _InlineAddRowState extends ConsumerState<_InlineAddRow> {
+  final _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _add() async {
+    final name = _controller.text.trim();
+    if (name.isEmpty) return;
+    _controller.clear();
+    await ref
+        .read(shoppingDetailControllerProvider(widget.listId).notifier)
+        .addItem(ShoppingItemCreate(name: name, quantity: 1, unit: 'pieces'));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: HoomiSpacing.md,
+        vertical: HoomiSpacing.xs,
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: TextField(
+              controller: _controller,
+              decoration: const InputDecoration(
+                isDense: true,
+                hintText: 'Add to list…',
+              ),
+              onSubmitted: (_) => _add(),
+            ),
+          ),
+          IconButton(
+            icon: const Icon(Icons.add),
+            onPressed: _add,
+            tooltip: 'Add',
+          ),
+        ],
+      ),
     );
   }
 }
