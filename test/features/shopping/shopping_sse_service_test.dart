@@ -199,7 +199,6 @@ void main() {
         );
         service.connect();
         await Future<void>.delayed(const Duration(milliseconds: 10));
-
         // No GET fired when POST fails.
         expect(capturedPaths, isEmpty);
 

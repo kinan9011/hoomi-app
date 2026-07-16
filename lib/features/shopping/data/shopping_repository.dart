@@ -331,7 +331,7 @@ class ShoppingRepository {
     if (offset != null) query['offset'] = '$offset';
     final response = await _guard(
       () => _dio.get<List<dynamic>>(
-        '/api/v1/shopping/price-history',
+        PantryApiPaths.shoppingPriceHistory,
         queryParameters: query,
         cancelToken: cancelToken,
       ),

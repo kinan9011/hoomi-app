@@ -195,6 +195,9 @@ abstract final class PantryApiPaths {
   /// Recipe search / filter endpoint.
   static const String recipeSearch = '/api/v1/recipes/search';
 
+  /// Shopping price history feed.
+  static const String shoppingPriceHistory = '/api/v1/shopping/price-history';
+
   /// GET / PATCH / DELETE a recipe.
   static String recipe(String id) => '/api/v1/recipes/$id';
 
