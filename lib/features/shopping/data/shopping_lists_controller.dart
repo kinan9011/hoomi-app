@@ -4,7 +4,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
-import '../../../core/pantry/pantry_enums.dart';
 import '../../../core/websocket/websocket_event.dart';
 import '../../../core/websocket/websocket_provider.dart';
 import '../models/shopping_models.dart';
@@ -25,8 +24,13 @@ class ShoppingListsState {
     required this.status,
     required this.isRefreshing,
     this.error,
+    this.search,
     this.createStatus = ShoppingMutationStatus.idle,
     this.createError,
+    this.completeStatus = ShoppingMutationStatus.idle,
+    this.completeError,
+    this.archiveStatus = ShoppingMutationStatus.idle,
+    this.archiveError,
     this.deleteStatus = ShoppingMutationStatus.idle,
     this.deleteError,
   });
@@ -37,8 +41,13 @@ class ShoppingListsState {
       status = ShoppingListsStatus.initial,
       isRefreshing = false,
       error = null,
+      search = null,
       createStatus = ShoppingMutationStatus.idle,
       createError = null,
+      completeStatus = ShoppingMutationStatus.idle,
+      completeError = null,
+      archiveStatus = ShoppingMutationStatus.idle,
+      archiveError = null,
       deleteStatus = ShoppingMutationStatus.idle,
       deleteError = null;
 
@@ -47,8 +56,13 @@ class ShoppingListsState {
   final ShoppingListsStatus status;
   final bool isRefreshing;
   final Object? error;
+  final String? search;
   final ShoppingMutationStatus createStatus;
   final Object? createError;
+  final ShoppingMutationStatus completeStatus;
+  final Object? completeError;
+  final ShoppingMutationStatus archiveStatus;
+  final Object? archiveError;
   final ShoppingMutationStatus deleteStatus;
   final Object? deleteError;
 
@@ -59,9 +73,17 @@ class ShoppingListsState {
     bool? isRefreshing,
     Object? error,
     bool clearError = false,
+    String? search,
+    bool clearSearch = false,
     ShoppingMutationStatus? createStatus,
     Object? createError,
     bool clearCreateError = false,
+    ShoppingMutationStatus? completeStatus,
+    Object? completeError,
+    bool clearCompleteError = false,
+    ShoppingMutationStatus? archiveStatus,
+    Object? archiveError,
+    bool clearArchiveError = false,
     ShoppingMutationStatus? deleteStatus,
     Object? deleteError,
     bool clearDeleteError = false,
@@ -72,8 +94,17 @@ class ShoppingListsState {
       status: status ?? this.status,
       isRefreshing: isRefreshing ?? this.isRefreshing,
       error: clearError ? null : (error ?? this.error),
+      search: clearSearch ? null : (search ?? this.search),
       createStatus: createStatus ?? this.createStatus,
       createError: clearCreateError ? null : (createError ?? this.createError),
+      completeStatus: completeStatus ?? this.completeStatus,
+      completeError: clearCompleteError
+          ? null
+          : (completeError ?? this.completeError),
+      archiveStatus: archiveStatus ?? this.archiveStatus,
+      archiveError: clearArchiveError
+          ? null
+          : (archiveError ?? this.archiveError),
       deleteStatus: deleteStatus ?? this.deleteStatus,
       deleteError: clearDeleteError ? null : (deleteError ?? this.deleteError),
     );
@@ -150,19 +181,14 @@ class ShoppingListsController extends StateNotifier<ShoppingListsState> {
 
   Future<void> retry() => load();
 
-  Future<void> applyFilters({
-    ShoppingListStatus? status,
-    bool? isTemplate,
-  }) {
-    return _applyQuery(
-      ShoppingListQuery(
-        status: status ?? state.query.status,
-        isTemplate: isTemplate ?? state.query.isTemplate,
-      ),
-    );
+  Future<void> applySearch({String? search, bool? isTemplate}) {
+    final next = state.query.copyWith(isTemplate: isTemplate);
+    state = state.copyWith(query: next, search: search);
+    return _loadPage(query: next, showLoadingState: true, refreshing: false);
   }
 
   Future<void> clearFilters() {
+    state = state.copyWith(clearSearch: true);
     return _applyQuery(const ShoppingListQuery());
   }
 
@@ -192,19 +218,26 @@ class ShoppingListsController extends StateNotifier<ShoppingListsState> {
     }
   }
 
-  Future<void> createListFromTemplate(String templateId) async {
+  Future<void> createFromTemplate(String templateId) async {
     if (state.createStatus == ShoppingMutationStatus.submitting) return;
     state = state.copyWith(
       createStatus: ShoppingMutationStatus.submitting,
       clearCreateError: true,
     );
     try {
-      await _repository.createFromTemplate(templateId, cancelToken: _cancelToken);
+      await _repository.createFromTemplate(
+        templateId,
+        cancelToken: _cancelToken,
+      );
       state = state.copyWith(createStatus: ShoppingMutationStatus.success);
       await _applyQuery(state.query);
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
-      printError(e, null, '[ShoppingListsController] createListFromTemplate failed');
+      printError(
+        e,
+        null,
+        '[ShoppingListsController] createFromTemplate failed',
+      );
       state = state.copyWith(
         createStatus: ShoppingMutationStatus.failure,
         createError: e,
@@ -213,7 +246,7 @@ class ShoppingListsController extends StateNotifier<ShoppingListsState> {
       printError(
         error,
         null,
-        '[ShoppingListsController] createListFromTemplate failed',
+        '[ShoppingListsController] createFromTemplate failed',
       );
       state = state.copyWith(
         createStatus: ShoppingMutationStatus.failure,
@@ -249,27 +282,79 @@ class ShoppingListsController extends StateNotifier<ShoppingListsState> {
   }
 
   Future<void> completeList(String id) async {
-    if (state.deleteStatus == ShoppingMutationStatus.submitting) return;
+    if (state.completeStatus == ShoppingMutationStatus.submitting) return;
     state = state.copyWith(
-      deleteStatus: ShoppingMutationStatus.submitting,
-      clearDeleteError: true,
+      completeStatus: ShoppingMutationStatus.submitting,
+      clearCompleteError: true,
     );
     try {
       await _repository.completeList(id, cancelToken: _cancelToken);
-      state = state.copyWith(deleteStatus: ShoppingMutationStatus.success);
+      state = state.copyWith(completeStatus: ShoppingMutationStatus.success);
       await _applyQuery(state.query);
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[ShoppingListsController] completeList failed');
       state = state.copyWith(
-        deleteStatus: ShoppingMutationStatus.failure,
-        deleteError: e,
+        completeStatus: ShoppingMutationStatus.failure,
+        completeError: e,
       );
     } catch (error) {
       printError(error, null, '[ShoppingListsController] completeList failed');
       state = state.copyWith(
-        deleteStatus: ShoppingMutationStatus.failure,
-        deleteError: error,
+        completeStatus: ShoppingMutationStatus.failure,
+        completeError: error,
+      );
+    }
+  }
+
+  Future<void> archive(String id) async {
+    if (state.archiveStatus == ShoppingMutationStatus.submitting) return;
+    state = state.copyWith(
+      archiveStatus: ShoppingMutationStatus.submitting,
+      clearArchiveError: true,
+    );
+    try {
+      await _repository.archiveList(id, cancelToken: _cancelToken);
+      state = state.copyWith(archiveStatus: ShoppingMutationStatus.success);
+      await _applyQuery(state.query);
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[ShoppingListsController] archive failed');
+      state = state.copyWith(
+        archiveStatus: ShoppingMutationStatus.failure,
+        archiveError: e,
+      );
+    } catch (error) {
+      printError(error, null, '[ShoppingListsController] archive failed');
+      state = state.copyWith(
+        archiveStatus: ShoppingMutationStatus.failure,
+        archiveError: error,
+      );
+    }
+  }
+
+  Future<void> saveAsTemplate(String id) async {
+    if (state.archiveStatus == ShoppingMutationStatus.submitting) return;
+    state = state.copyWith(
+      archiveStatus: ShoppingMutationStatus.submitting,
+      clearArchiveError: true,
+    );
+    try {
+      await _repository.saveAsTemplate(id, cancelToken: _cancelToken);
+      state = state.copyWith(archiveStatus: ShoppingMutationStatus.success);
+      await _applyQuery(state.query);
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[ShoppingListsController] saveAsTemplate failed');
+      state = state.copyWith(
+        archiveStatus: ShoppingMutationStatus.failure,
+        archiveError: e,
+      );
+    } catch (error) {
+      printError(error, null, '[ShoppingListsController] saveAsTemplate failed');
+      state = state.copyWith(
+        archiveStatus: ShoppingMutationStatus.failure,
+        archiveError: error,
       );
     }
   }
@@ -278,6 +363,20 @@ class ShoppingListsController extends StateNotifier<ShoppingListsState> {
     state = state.copyWith(
       createStatus: ShoppingMutationStatus.idle,
       clearCreateError: true,
+    );
+  }
+
+  void clearCompleteFeedback() {
+    state = state.copyWith(
+      completeStatus: ShoppingMutationStatus.idle,
+      clearCompleteError: true,
+    );
+  }
+
+  void clearArchiveFeedback() {
+    state = state.copyWith(
+      archiveStatus: ShoppingMutationStatus.idle,
+      clearArchiveError: true,
     );
   }
 
@@ -317,7 +416,10 @@ class ShoppingListsController extends StateNotifier<ShoppingListsState> {
     }
 
     try {
-      final lists = await _repository.fetchLists(query, cancelToken: _cancelToken);
+      final lists = await _repository.fetchLists(
+        query,
+        cancelToken: _cancelToken,
+      );
       if (requestId != _requestId) return;
 
       state = state.copyWith(
@@ -335,7 +437,9 @@ class ShoppingListsController extends StateNotifier<ShoppingListsState> {
       printError(e, null, '[ShoppingListsController] _loadPage failed');
       state = state.copyWith(
         query: query,
-        status: previousItems.isEmpty ? ShoppingListsStatus.failure : state.status,
+        status: previousItems.isEmpty
+            ? ShoppingListsStatus.failure
+            : state.status,
         error: e,
         isRefreshing: false,
       );
@@ -345,7 +449,9 @@ class ShoppingListsController extends StateNotifier<ShoppingListsState> {
       printError(error, null, '[ShoppingListsController] _loadPage failed');
       state = state.copyWith(
         query: query,
-        status: previousItems.isEmpty ? ShoppingListsStatus.failure : state.status,
+        status: previousItems.isEmpty
+            ? ShoppingListsStatus.failure
+            : state.status,
         error: error,
         isRefreshing: false,
       );
