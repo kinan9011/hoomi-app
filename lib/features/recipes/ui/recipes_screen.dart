@@ -108,6 +108,14 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
             actions: [
               _gridListToggle(colors, l10n),
               _filterBadge(state, colors),
+              IconButton(
+                onPressed: () => context.push(Routes.recipesTags_),
+                icon: Icon(Icons.tag),
+              ),
+              IconButton(
+                onPressed: () => context.push(Routes.recipesMealPlan_),
+                icon: Icon(Icons.calendar_month),
+              ),
             ],
           ),
           SliverToBoxAdapter(

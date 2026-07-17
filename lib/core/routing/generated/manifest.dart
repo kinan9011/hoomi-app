@@ -132,8 +132,6 @@ class Routes {
   static const String recipesRoot_ = '/recipes';
   static const recipesNew = RouteRef('/recipes/new', []);
   static const String recipesNew_ = '/recipes/new';
-  static const recipesCategories = RouteRef('/recipes/categories', []);
-  static const String recipesCategories_ = '/recipes/categories';
   static const recipesTags = RouteRef('/recipes/tags', []);
   static const String recipesTags_ = '/recipes/tags';
   static const recipesMealPlan = RouteRef('/recipes/meal-plan', []);
@@ -1183,20 +1181,6 @@ final routeManifest = <RouteSpec>[
     redirectTo: null,
   ),
   RouteSpec(
-    id: 'recipesRootScreen',
-    path: '/recipes',
-    module: 'recipes',
-    screenFactory: (c, s) => screenFactories['recipesRoot']!(c, s),
-    showInDrawer: true,
-    showDrawer: true,
-    showBackButton: false,
-    primary: false,
-    premium: true,
-    parent: 'recipesRoot',
-    params: [],
-    redirectTo: null,
-  ),
-  RouteSpec(
     id: 'recipesNew',
     path: '/recipes/new',
     module: 'recipes',
@@ -1211,26 +1195,12 @@ final routeManifest = <RouteSpec>[
     redirectTo: null,
   ),
   RouteSpec(
-    id: 'recipesCategories',
-    path: '/recipes/categories',
-    module: 'recipes',
-    screenFactory: (c, s) => screenFactories['recipesCategories']!(c, s),
-    showInDrawer: true,
-    showDrawer: true,
-    showBackButton: true,
-    primary: false,
-    premium: false,
-    parent: 'recipesRoot',
-    params: [],
-    redirectTo: null,
-  ),
-  RouteSpec(
     id: 'recipesTags',
     path: '/recipes/tags',
     module: 'recipes',
     screenFactory: (c, s) => screenFactories['recipesTags']!(c, s),
-    showInDrawer: true,
-    showDrawer: true,
+    showInDrawer: false,
+    showDrawer: false,
     showBackButton: true,
     primary: false,
     premium: false,
@@ -1243,8 +1213,8 @@ final routeManifest = <RouteSpec>[
     path: '/recipes/meal-plan',
     module: 'recipes',
     screenFactory: (c, s) => screenFactories['recipesMealPlan']!(c, s),
-    showInDrawer: true,
-    showDrawer: true,
+    showInDrawer: false,
+    showDrawer: false,
     showBackButton: true,
     primary: false,
     premium: false,
