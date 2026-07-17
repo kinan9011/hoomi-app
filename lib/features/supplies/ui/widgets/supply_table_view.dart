@@ -48,8 +48,8 @@ class SupplyTableView extends StatelessWidget {
               Text(
                 'No supply items available',
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      color: colors?.inkMuted ?? Theme.of(context).disabledColor,
-                    ),
+                  color: colors?.inkMuted ?? Theme.of(context).disabledColor,
+                ),
               ),
             ],
           ),
@@ -77,12 +77,7 @@ class SupplyTableView extends StatelessWidget {
             },
           );
         }
-        return _buildDesktopTable(
-          context,
-          colors,
-          sortedColumns,
-          l10n,
-        );
+        return _buildDesktopTable(context, colors, sortedColumns, l10n);
       },
     );
   }
@@ -124,9 +119,9 @@ class SupplyTableView extends StatelessWidget {
                     child: Text(
                       item.name,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.bold,
-                            color: colors?.ink,
-                          ),
+                        fontWeight: FontWeight.bold,
+                        color: colors?.ink,
+                      ),
                     ),
                   ),
                   _buildActionButtons(context, item, colors, l10n),
@@ -231,13 +226,14 @@ class SupplyTableView extends StatelessWidget {
                   colors?.surfaceAlt ??
                   Theme.of(context).colorScheme.surfaceContainerHighest,
             ),
-            headingTextStyle:
-                Theme.of(context).textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: colors?.ink ?? Theme.of(context).colorScheme.onSurface,
-                    ),
+            headingTextStyle: Theme.of(context).textTheme.titleSmall?.copyWith(
+              fontWeight: FontWeight.bold,
+              color: colors?.ink ?? Theme.of(context).colorScheme.onSurface,
+            ),
             columns: [
-              ...sortedColumns.map((col) => DataColumn(label: Text(_label(col, l10n)))),
+              ...sortedColumns.map(
+                (col) => DataColumn(label: Text(_label(col, l10n))),
+              ),
               DataColumn(label: Text(l10n.actions)),
             ],
             rows: items.map((item) {
@@ -281,8 +277,9 @@ class SupplyTableView extends StatelessWidget {
                               color: isLowStock
                                   ? (colors?.warning ?? Colors.orange)
                                   : colors?.inkSoft,
-                              fontWeight:
-                                  isLowStock ? FontWeight.w600 : FontWeight.normal,
+                              fontWeight: isLowStock
+                                  ? FontWeight.w600
+                                  : FontWeight.normal,
                             ),
                           ),
                         );

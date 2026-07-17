@@ -174,7 +174,6 @@ class _ActiveTab extends ConsumerWidget {
     }
 
     if (state.status == ShoppingListsStatus.empty || activeItems.isEmpty) {
-
       return Center(
         child: EmptyStateView(
           icon: Icons.shopping_cart_outlined,
@@ -200,8 +199,9 @@ class _ActiveTab extends ConsumerWidget {
                   padding: EdgeInsets.only(bottom: density.gap),
                   child: ShoppingListCard(
                     list: activeItems[i],
-                    onTap: () => context
-                        .push(Routes.shoppingListDetail_(id: activeItems[i].id)),
+                    onTap: () => context.push(
+                      Routes.shoppingListDetail_(id: activeItems[i].id),
+                    ),
                   ),
                 ),
                 childCount: activeItems.length,
@@ -229,9 +229,9 @@ class _ActiveTab extends ConsumerWidget {
                 padding: EdgeInsets.symmetric(horizontal: density.cardPad),
                 child: Text(
                   'No templates yet.',
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: colors.inkMuted,
-                      ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
                 ),
               ),
             )
@@ -278,8 +278,7 @@ class _FilteredTab extends ConsumerWidget {
     final controller = ref.read(shoppingListsControllerProvider.notifier);
     final density = ref.watch(appearanceNotifierProvider).density;
 
-    final filtered =
-        state.items.where((l) => l.status == status).toList();
+    final filtered = state.items.where((l) => l.status == status).toList();
 
     if (state.status == ShoppingListsStatus.loading && state.items.isEmpty) {
       return const LoadingView(message: 'Loading lists...');

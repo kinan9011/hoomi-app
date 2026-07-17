@@ -44,14 +44,12 @@ class MaintenanceAlertsSection extends StatelessWidget {
               onRetry: onRetry,
             )
           else if (section.data != null)
-              _MaintenanceAlertsList(alerts: section.data!)
-            else
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: HoomiSpacing.md),
-                child: Center(
-                  child: CircularProgressIndicator.adaptive(),
-                ),
-              ),
+            _MaintenanceAlertsList(alerts: section.data!)
+          else
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: HoomiSpacing.md),
+              child: Center(child: CircularProgressIndicator.adaptive()),
+            ),
           if (section.isFailure && section.hasData) ...[
             const SizedBox(height: HoomiSpacing.md),
             DashboardInlineError(
@@ -93,61 +91,66 @@ class _MaintenanceAlertsList extends StatelessWidget {
           if (index > 0) const Divider(height: HoomiSpacing.lg),
 
           Builder(
-              builder: (context) {
-                final alert = alerts[index];
-                final isOverdue = _checkIsOverdue(alert.scheduledDate);
+            builder: (context) {
+              final alert = alerts[index];
+              final isOverdue = _checkIsOverdue(alert.scheduledDate);
 
-                // Dynamic colors based on status
-                final chipForeground = isOverdue ? colors.warning : theme.colorScheme.onSurfaceVariant;
-                final chipBackground = isOverdue ? colors.warningContainer : theme.colorScheme.surfaceContainerHighest;
+              // Dynamic colors based on status
+              final chipForeground = isOverdue
+                  ? colors.warning
+                  : theme.colorScheme.onSurfaceVariant;
+              final chipBackground = isOverdue
+                  ? colors.warningContainer
+                  : theme.colorScheme.surfaceContainerHighest;
 
-                return Semantics(
-                  label: 'Maintenance alert for ${alert.itemName}. Status: ${isOverdue ? "Overdue" : "Upcoming"}.',
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  alert.name,
-                                  style: theme.textTheme.titleMedium,
+              return Semantics(
+                label:
+                    'Maintenance alert for ${alert.itemName}. Status: ${isOverdue ? "Overdue" : "Upcoming"}.',
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                alert.name,
+                                style: theme.textTheme.titleMedium,
+                              ),
+                              const SizedBox(height: HoomiSpacing.xs),
+                              Text(
+                                alert.itemName,
+                                style: theme.textTheme.bodyMedium?.copyWith(
+                                  color: theme.colorScheme.onSurfaceVariant,
                                 ),
-                                const SizedBox(height: HoomiSpacing.xs),
-                                Text(
-                                  alert.itemName,
-                                  style: theme.textTheme.bodyMedium?.copyWith(
-                                    color: theme.colorScheme.onSurfaceVariant,
-                                  ),
-                                ),
-                              ],
-                            ),
+                              ),
+                            ],
                           ),
-                          _DueChip(
-                            dateText: alert.scheduledDate == null
-                                ? '--'
-                                : dateFormat.format(alert.scheduledDate!),
-                            isOverdue: isOverdue,
-                            foregroundColor: chipForeground,
-                            backgroundColor: chipBackground,
-                          ),
-                        ],
-                      ),
-                      if ((alert.description ?? '').isNotEmpty) ...[
-                        const SizedBox(height: HoomiSpacing.sm),
-                        Text(
-                          alert.description!,
-                          style: theme.textTheme.bodyMedium,
+                        ),
+                        _DueChip(
+                          dateText: alert.scheduledDate == null
+                              ? '--'
+                              : dateFormat.format(alert.scheduledDate!),
+                          isOverdue: isOverdue,
+                          foregroundColor: chipForeground,
+                          backgroundColor: chipBackground,
                         ),
                       ],
+                    ),
+                    if ((alert.description ?? '').isNotEmpty) ...[
+                      const SizedBox(height: HoomiSpacing.sm),
+                      Text(
+                        alert.description!,
+                        style: theme.textTheme.bodyMedium,
+                      ),
                     ],
-                  ),
-                );
-              }
+                  ],
+                ),
+              );
+            },
           ),
         ],
       ],

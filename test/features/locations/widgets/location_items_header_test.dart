@@ -7,33 +7,48 @@ import 'package:hoomi_app/l10n/app_localizations.dart';
 
 void main() {
   Widget wrap(Widget child, {double width = 1200}) => MaterialApp(
-        theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: Scaffold(
-          body: MediaQuery(
-            data: MediaQueryData(size: Size(width, 800)),
-            child: child,
-          ),
-        ),
-      );
+    theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    home: Scaffold(
+      body: MediaQuery(
+        data: MediaQueryData(size: Size(width, 800)),
+        child: child,
+      ),
+    ),
+  );
 
-  testWidgets('shows counter and grid/table toggle on expanded width', (tester) async {
+  testWidgets('shows counter and grid/table toggle on expanded width', (
+    tester,
+  ) async {
     var mode = ItemsViewMode.grid;
-    await tester.pumpWidget(wrap(LocationItemsHeader(
-      shownCount: 7, total: 42, viewMode: mode,
-      onViewModeChanged: (m) => mode = m,
-    )));
+    await tester.pumpWidget(
+      wrap(
+        LocationItemsHeader(
+          shownCount: 7,
+          total: 42,
+          viewMode: mode,
+          onViewModeChanged: (m) => mode = m,
+        ),
+      ),
+    );
     await tester.pumpAndSettle();
     expect(find.byIcon(Icons.grid_view), findsOneWidget);
     expect(find.byIcon(Icons.table_rows), findsOneWidget);
   });
 
   testWidgets('hides grid/table toggle on compact width', (tester) async {
-    await tester.pumpWidget(wrap(LocationItemsHeader(
-      shownCount: 7, total: 42, viewMode: ItemsViewMode.grid,
-      onViewModeChanged: (_) {},
-    ), width: 400));
+    await tester.pumpWidget(
+      wrap(
+        LocationItemsHeader(
+          shownCount: 7,
+          total: 42,
+          viewMode: ItemsViewMode.grid,
+          onViewModeChanged: (_) {},
+        ),
+        width: 400,
+      ),
+    );
     await tester.pumpAndSettle();
     expect(find.byIcon(Icons.grid_view), findsNothing);
   });

@@ -36,21 +36,22 @@ class ApiKeysState {
       apiKeys: apiKeys ?? this.apiKeys,
       isSubmitting: isSubmitting ?? this.isSubmitting,
       deletingId: clearDeletingId ? null : (deletingId ?? this.deletingId),
-      sectionError:
-          clearSectionError ? null : (sectionError ?? this.sectionError),
+      sectionError: clearSectionError
+          ? null
+          : (sectionError ?? this.sectionError),
     );
   }
 }
 
 final apiKeysControllerProvider =
     StateNotifierProvider<ApiKeysController, ApiKeysState>((ref) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return ApiKeysController(
-    repository: ref.read(settingsRepositoryProvider),
-    cancelToken: cancelToken,
-  )..load();
-});
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return ApiKeysController(
+        repository: ref.read(settingsRepositoryProvider),
+        cancelToken: cancelToken,
+      )..load();
+    });
 
 class ApiKeysController extends StateNotifier<ApiKeysState> {
   ApiKeysController({
@@ -64,7 +65,10 @@ class ApiKeysController extends StateNotifier<ApiKeysState> {
   final CancelToken _cancelToken;
 
   Future<void> load() async {
-    state = state.copyWith(apiKeys: const AsyncLoading(), clearSectionError: true);
+    state = state.copyWith(
+      apiKeys: const AsyncLoading(),
+      clearSectionError: true,
+    );
     try {
       final keys = await _repository.fetchApiKeys(cancelToken: _cancelToken);
       state = state.copyWith(apiKeys: AsyncData(keys));
@@ -82,7 +86,10 @@ class ApiKeysController extends StateNotifier<ApiKeysState> {
     if (state.isSubmitting) return null;
     state = state.copyWith(isSubmitting: true, clearSectionError: true);
     try {
-      final newKey = await _repository.createApiKey(name.trim(), cancelToken: _cancelToken);
+      final newKey = await _repository.createApiKey(
+        name.trim(),
+        cancelToken: _cancelToken,
+      );
       // Add to list WITHOUT the value field (mirrors GET list response shape)
       final current = state.apiKeys is AsyncData<List<ApiKey>>
           ? (state.apiKeys as AsyncData<List<ApiKey>>).value

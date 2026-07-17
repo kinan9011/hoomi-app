@@ -57,37 +57,35 @@ class FoodItemCard extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                  Text(
-                    item.name,
-                    style: Theme.of(context).textTheme.titleLarge,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        item.name,
+                        style: Theme.of(context).textTheme.titleLarge,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      const SizedBox(height: HoomiSpacing.xs),
+                      Text(
+                        item.location!.name,
+                        textAlign: TextAlign.end,
+                        style: Theme.of(
+                          context,
+                        ).textTheme.bodySmall?.copyWith(color: colors.inkSoft),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: HoomiSpacing.xs),
-                  Text(
-                    item.location!.name,
-                    textAlign: TextAlign.end,
-                    style: Theme.of(context)
-                        .textTheme
-                        .bodySmall
-                        ?.copyWith(color: colors.inkSoft),
-                  ),
-              ],
-              ),
                   Row(
                     children: [
                       _categoryBadge(item.category?.name, colors),
                       const Spacer(),
                       Text(
                         '${item.quantity} ${item.unit.name}',
-                        style: Theme.of(context)
-                            .textTheme
-                            .bodySmall
-                            ?.copyWith(color: colors.inkSoft),
+                        style: Theme.of(
+                          context,
+                        ).textTheme.bodySmall?.copyWith(color: colors.inkSoft),
                       ),
                     ],
                   ),
@@ -144,10 +142,7 @@ Widget _categoryBadge(String? name, HoomiColors colors) {
     ),
     child: Text(
       name,
-      style: const TextStyle(
-        fontSize: 13,
-        fontWeight: FontWeight.w600,
-      ),
+      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
     ),
   );
 }
@@ -180,11 +175,7 @@ Widget _expiryChip(DateTime? expiryDate, HoomiColors colors) {
     ),
     child: Text(
       label,
-      style: TextStyle(
-        fontSize: 13,
-        fontWeight: FontWeight.w600,
-        color: bg,
-      ),
+      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: bg),
     ),
   );
 }

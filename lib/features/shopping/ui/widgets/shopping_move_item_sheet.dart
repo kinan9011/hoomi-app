@@ -32,8 +32,7 @@ class _ShoppingMoveItemSheetState extends ConsumerState<ShoppingMoveItemSheet> {
     // ponytail: target must be active non-template.
     final filtered = state.items
         .where((l) => l.id != widget.currentListId)
-        .where((l) =>
-            l.status == ShoppingListStatus.active && !l.isTemplate)
+        .where((l) => l.status == ShoppingListStatus.active && !l.isTemplate)
         .where(
           (l) =>
               _query.isEmpty ||
@@ -104,9 +103,9 @@ class _ShoppingMoveItemSheetState extends ConsumerState<ShoppingMoveItemSheet> {
           .moveItemTo(widget.itemId, target.id);
       if (!mounted) return;
       Navigator.of(context).pop();
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Moved to "${target.name}".')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Moved to "${target.name}".')));
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(

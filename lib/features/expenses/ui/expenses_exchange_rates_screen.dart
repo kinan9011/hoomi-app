@@ -31,18 +31,16 @@ class _ExpensesExchangeRatesScreenState
 
   Future<void> _onRefresh() async {
     try {
-      final results =
-          await ref.read(exchangeRatesListControllerProvider.notifier).refresh();
+      final results = await ref
+          .read(exchangeRatesListControllerProvider.notifier)
+          .refresh();
       if (!mounted) return;
       final l10n = AppLocalizations.of(context)!;
       final ok = results.where((r) => r.error == null).length;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            l10n.expensesExchangeRateRefreshSuccess(
-              ok,
-              ok == 1 ? '' : 's',
-            ),
+            l10n.expensesExchangeRateRefreshSuccess(ok, ok == 1 ? '' : 's'),
           ),
         ),
       );
@@ -67,11 +65,7 @@ class _ExpensesExchangeRatesScreenState
     try {
       await ref
           .read(exchangeRatesListControllerProvider.notifier)
-          .setCustom(
-            existing.fromCurrency,
-            existing.toCurrency,
-            result,
-          );
+          .setCustom(existing.fromCurrency, existing.toCurrency, result);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(l10n.expensesExchangeRateSetSaved)),
@@ -105,9 +99,8 @@ class _ExpensesExchangeRatesScreenState
       case ExchangeRatesListStatus.error:
         body = ErrorView(
           message: l10n.expensesExchangeRateLoadError,
-          onRetry: () => ref
-              .read(exchangeRatesListControllerProvider.notifier)
-              .load(),
+          onRetry: () =>
+              ref.read(exchangeRatesListControllerProvider.notifier).load(),
         );
       case ExchangeRatesListStatus.loaded:
         if (state.rates.isEmpty) {
@@ -115,7 +108,13 @@ class _ExpensesExchangeRatesScreenState
         } else {
           body = Column(
             children: [
-              Expanded(child: _RatesList(rates: state.rates, onSet: _onSetCustom, onHistory: _showHistory)),
+              Expanded(
+                child: _RatesList(
+                  rates: state.rates,
+                  onSet: _onSetCustom,
+                  onHistory: _showHistory,
+                ),
+              ),
               _HistoryCard(
                 from: _historyFrom,
                 to: _historyTo,
@@ -150,7 +149,9 @@ class _ExpensesExchangeRatesScreenState
             await ref
                 .read(exchangeRatesListControllerProvider.notifier)
                 .setCustom(_historyFrom, _historyTo, result);
-          } catch (_) {/* surfaced via error state */}
+          } catch (_) {
+            /* surfaced via error state */
+          }
         },
         child: const Icon(Icons.add),
       ),
@@ -223,7 +224,11 @@ class _RatesList extends ConsumerWidget {
       separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.xs),
       itemBuilder: (context, i) {
         final r = rates[i];
-        return _RateRow(rate: r, onSet: () => onSet(r), onHistory: () => onHistory(r));
+        return _RateRow(
+          rate: r,
+          onSet: () => onSet(r),
+          onHistory: () => onHistory(r),
+        );
       },
     );
   }
@@ -385,17 +390,15 @@ class _HistoryCard extends ConsumerWidget {
               height: 220,
               child: switch (state.status) {
                 ExchangeRateHistoryStatus.initial ||
-                ExchangeRateHistoryStatus.loading =>
-                  const LoadingView(),
+                ExchangeRateHistoryStatus.loading => const LoadingView(),
                 ExchangeRateHistoryStatus.error => ErrorView(
-                    message: l10n.expensesExchangeRateLoadError,
-                    onRetry: () => ref
-                        .read(
-                          exchangeRateHistoryControllerProvider(query)
-                              .notifier,
-                        )
-                        .load(),
-                  ),
+                  message: l10n.expensesExchangeRateLoadError,
+                  onRetry: () => ref
+                      .read(
+                        exchangeRateHistoryControllerProvider(query).notifier,
+                      )
+                      .load(),
+                ),
                 ExchangeRateHistoryStatus.loaded =>
                   ExpensesExchangeRateHistoryChart(history: state.history),
               },

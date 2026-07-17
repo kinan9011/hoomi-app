@@ -64,8 +64,9 @@ class NotificationService {
       );
 
       // Initialise flutter_local_notifications.
-      const androidSettings =
-          AndroidInitializationSettings('@mipmap/ic_launcher');
+      const androidSettings = AndroidInitializationSettings(
+        '@mipmap/ic_launcher',
+      );
       const darwinSettings = DarwinInitializationSettings(
         requestAlertPermission: false,
         requestBadgePermission: false,
@@ -80,7 +81,8 @@ class NotificationService {
       // Create Android notification channel.
       await _localNotifications
           .resolvePlatformSpecificImplementation<
-              AndroidFlutterLocalNotificationsPlugin>()
+            AndroidFlutterLocalNotificationsPlugin
+          >()
           ?.createNotificationChannel(_channel);
 
       // Listen to foreground FCM messages.
@@ -105,8 +107,8 @@ class NotificationService {
       });
 
       // Handle terminated state: app opened via notification tap.
-      final initialMessage =
-          await FirebaseMessaging.instance.getInitialMessage();
+      final initialMessage = await FirebaseMessaging.instance
+          .getInitialMessage();
       if (initialMessage != null) {
         // Deep-link routing is deferred to a future phase (RESEARCH.md).
         printLog(
@@ -119,7 +121,9 @@ class NotificationService {
     } catch (e) {
       // Firebase not configured (e.g. Env.enableAnalytics=false in dev).
       // Log and continue — notifications simply won't work in this build.
-      printLog('[NotificationService] init() skipped — Firebase unavailable: $e');
+      printLog(
+        '[NotificationService] init() skipped — Firebase unavailable: $e',
+      );
     }
   }
 
@@ -167,12 +171,16 @@ class NotificationService {
     try {
       final token = await FirebaseMessaging.instance.getToken();
       if (token == null) {
-        printLog('[NotificationService] registerFcmToken: token is null, skipping');
+        printLog(
+          '[NotificationService] registerFcmToken: token is null, skipping',
+        );
         return;
       }
 
       if (dio == null) {
-        printLog('[NotificationService] registerFcmToken: Dio is null, skipping');
+        printLog(
+          '[NotificationService] registerFcmToken: Dio is null, skipping',
+        );
         return;
       }
 

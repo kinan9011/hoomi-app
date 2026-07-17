@@ -37,7 +37,10 @@ void main() {
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
-            body: LocationBulkActionSheet(locationId: 'loc-1', selectedCount: 3),
+            body: LocationBulkActionSheet(
+              locationId: 'loc-1',
+              selectedCount: 3,
+            ),
           ),
         ),
       ),
@@ -55,8 +58,9 @@ void main() {
     expect(find.text('Export'), findsWidgets);
   });
 
-  testWidgets('Move: tapping the picker field opens LocationSingleSelectPicker',
-      (tester) async {
+  testWidgets('Move: tapping the picker field opens LocationSingleSelectPicker', (
+    tester,
+  ) async {
     final stub = _StubController();
     await tester.pumpWidget(
       ProviderScope(
@@ -95,12 +99,12 @@ void main() {
 
 class _StubController extends LocationDetailController {
   _StubController()
-      : super(
-          locationId: 'loc-1',
-          repository: _FakeLocationsRepository(),
-          itemsRepository: _FakeItemsRepository(),
-          cancelToken: CancelToken(),
-        );
+    : super(
+        locationId: 'loc-1',
+        repository: _FakeLocationsRepository(),
+        itemsRepository: _FakeItemsRepository(),
+        cancelToken: CancelToken(),
+      );
 
   String? lastBulkSetLocationId;
 
@@ -120,11 +124,11 @@ class _FakeItemsRepository extends ItemsRepository {
 
 class _StubTaxonomy extends TaxonomyController {
   _StubTaxonomy()
-      : super(
-          locationsRepository: _FakeLocationsRepository(),
-          tagsRepository: _FakeTagsRepository(),
-          cancelToken: CancelToken(),
-        ) {
+    : super(
+        locationsRepository: _FakeLocationsRepository(),
+        tagsRepository: _FakeTagsRepository(),
+        cancelToken: CancelToken(),
+      ) {
     state = TaxonomyState(
       locationTree: const [
         LocationTreeNode(

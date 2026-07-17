@@ -27,13 +27,21 @@ class AccountListState {
   final List<AccountOut> accounts;
   final Object? error;
 
-  List<AccountOut> get activeAccounts =>
-      accounts.where((a) => a.status != AccountStatus.archived && a.status != AccountStatus.closed)
-          .toList(growable: false);
+  List<AccountOut> get activeAccounts => accounts
+      .where(
+        (a) =>
+            a.status != AccountStatus.archived &&
+            a.status != AccountStatus.closed,
+      )
+      .toList(growable: false);
 
-  List<AccountOut> get archivedAccounts =>
-      accounts.where((a) => a.status == AccountStatus.archived || a.status == AccountStatus.closed)
-          .toList(growable: false);
+  List<AccountOut> get archivedAccounts => accounts
+      .where(
+        (a) =>
+            a.status == AccountStatus.archived ||
+            a.status == AccountStatus.closed,
+      )
+      .toList(growable: false);
 
   AccountListState copyWith({
     AccountListStatus? status,
@@ -77,7 +85,9 @@ class AccountListController extends StateNotifier<AccountListState> {
   Future<void> load() async {
     state = state.copyWith(status: AccountListStatus.loading, clearError: true);
     try {
-      final accounts = await _repository.fetchAccounts(cancelToken: _cancelToken);
+      final accounts = await _repository.fetchAccounts(
+        cancelToken: _cancelToken,
+      );
       if (!mounted) return;
       state = state.copyWith(
         status: AccountListStatus.loaded,
@@ -104,9 +114,11 @@ class AccountListController extends StateNotifier<AccountListState> {
         cancelToken: _cancelToken,
       );
       if (!mounted) return;
-      final updated = state.accounts.map((a) {
-        return a.id == id ? a.copyWith(status: AccountStatus.archived) : a;
-      }).toList(growable: false);
+      final updated = state.accounts
+          .map((a) {
+            return a.id == id ? a.copyWith(status: AccountStatus.archived) : a;
+          })
+          .toList(growable: false);
       state = state.copyWith(accounts: updated);
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
@@ -128,9 +140,11 @@ class AccountListController extends StateNotifier<AccountListState> {
         cancelToken: _cancelToken,
       );
       if (!mounted) return;
-      final updated = state.accounts.map((a) {
-        return a.id == id ? a.copyWith(status: AccountStatus.active) : a;
-      }).toList(growable: false);
+      final updated = state.accounts
+          .map((a) {
+            return a.id == id ? a.copyWith(status: AccountStatus.active) : a;
+          })
+          .toList(growable: false);
       state = state.copyWith(accounts: updated);
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
@@ -148,7 +162,9 @@ class AccountListController extends StateNotifier<AccountListState> {
     try {
       await _repository.deleteAccount(id, cancelToken: _cancelToken);
       if (!mounted) return;
-      final updated = state.accounts.where((a) => a.id != id).toList(growable: false);
+      final updated = state.accounts
+          .where((a) => a.id != id)
+          .toList(growable: false);
       state = state.copyWith(accounts: updated);
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;

@@ -71,10 +71,7 @@ void main() {
 
   group('JsonRpcRequest', () {
     test('serializes to JSON-RPC 2.0 envelope', () {
-      const req = JsonRpcRequest(
-        id: '1',
-        method: 'tools/list',
-      );
+      const req = JsonRpcRequest(id: '1', method: 'tools/list');
       final j = req.toJson();
       expect(j['jsonrpc'], '2.0');
       expect(j['method'], 'tools/list');

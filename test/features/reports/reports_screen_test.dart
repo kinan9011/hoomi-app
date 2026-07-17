@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/features/locations/data/locations_repository.dart';
 import 'package:hoomi_app/features/locations/models/location_models.dart';
 import 'package:hoomi_app/features/reports/data/reports_repository.dart';
@@ -29,68 +30,81 @@ void main() {
   late MockTagsRepository mockTagsRepo;
 
   setUp(() {
-      cancelToken = CancelToken();
+    cancelToken = CancelToken();
     mockReportsRepo = MockReportsRepository();
     mockLocationsRepo = MockLocationsRepository();
     mockTagsRepo = MockTagsRepository();
 
     // Stub repository calls so the FutureProviders inside InsuranceReportCard
     // return empty lists without network errors.
-    when(() => mockLocationsRepo.fetchLocations(filterChildren: any(named: 'filterChildren'), cancelToken: any(named: 'cancelToken')))
-        .thenAnswer((_) async => <LocationSummary>[]);
-    when(() => mockTagsRepo.fetchTags(cancelToken: any(named: 'cancelToken')))
-        .thenAnswer((_) async => <InventoryTag>[]);
+    when(
+      () => mockLocationsRepo.fetchLocations(
+        filterChildren: any(named: 'filterChildren'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async => <LocationSummary>[]);
+    when(
+      () => mockTagsRepo.fetchTags(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => <InventoryTag>[]);
 
     // Stub insurance/BOM methods (not called in this test but provider reads repo)
     when(
       () => mockReportsRepo.getInsurancePdf(
         locationIds: any(named: 'locationIds'),
         tagIds: any(named: 'tagIds'),
-        insuredOnly: any(named: 'insuredOnly'), cancelToken: any(named: 'cancelToken')),
+        insuredOnly: any(named: 'insuredOnly'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
     ).thenAnswer((_) async => Uint8List(0));
-    when(() => mockReportsRepo.getBomCsv(
-              cancelToken: any(named: 'cancelToken'),
-            ))
-        .thenAnswer((_) async => Uint8List(0));
+    when(
+      () => mockReportsRepo.getBomCsv(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => Uint8List(0));
   });
 
   testWidgets(
-      'RPT-01: ReportsScreen renders Insurance, Label Sheet, and BOM cards',
-      (tester) async {
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          // Repository providers
-          reportsRepositoryProvider.overrideWithValue(mockReportsRepo),
-          locationsRepositoryProvider.overrideWithValue(mockLocationsRepo),
-          tagsRepositoryProvider.overrideWithValue(mockTagsRepo),
+    'RPT-01: ReportsScreen renders Insurance, Label Sheet, and BOM cards',
+    (tester) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            // Repository providers
+            reportsRepositoryProvider.overrideWithValue(mockReportsRepo),
+            locationsRepositoryProvider.overrideWithValue(mockLocationsRepo),
+            tagsRepositoryProvider.overrideWithValue(mockTagsRepo),
 
-          // Controller providers — return default (idle) states.
-          insuranceReportControllerProvider.overrideWith(
-            (ref) =>
-                InsuranceReportController(repository: mockReportsRepo, cancelToken: cancelToken),
+            // Controller providers — return default (idle) states.
+            insuranceReportControllerProvider.overrideWith(
+              (ref) => InsuranceReportController(
+                repository: mockReportsRepo,
+                cancelToken: cancelToken,
+              ),
+            ),
+            bomReportControllerProvider.overrideWith(
+              (ref) => BomReportController(
+                repository: mockReportsRepo,
+                cancelToken: cancelToken,
+              ),
+            ),
+            labelSheetControllerProvider.overrideWith(
+              (ref) => LabelSheetController(),
+            ),
+          ],
+          child: MaterialApp(
+            theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const ReportsScreen(),
           ),
-          bomReportControllerProvider.overrideWith(
-            (ref) => BomReportController(repository: mockReportsRepo, cancelToken: cancelToken),
-          ),
-          labelSheetControllerProvider.overrideWith(
-            (ref) => LabelSheetController(),
-          ),
-        ],
-        child: MaterialApp(
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          home: const ReportsScreen(),
         ),
-      ),
-    );
+      );
 
-    // Let FutureProviders and build complete.
-    await tester.pumpAndSettle();
+      // Let FutureProviders and build complete.
+      await tester.pumpAndSettle();
 
-    // RPT-01: All 3 card title strings must be present in the widget tree.
-    expect(find.text('Insurance Report'), findsOneWidget);
-    expect(find.text('Label Sheet'), findsOneWidget);
-    expect(find.text('Bill of Materials'), findsOneWidget);
-  });
+      // RPT-01: All 3 card title strings must be present in the widget tree.
+      expect(find.text('Insurance Report'), findsOneWidget);
+      expect(find.text('Label Sheet'), findsOneWidget);
+      expect(find.text('Bill of Materials'), findsOneWidget);
+    },
+  );
 }

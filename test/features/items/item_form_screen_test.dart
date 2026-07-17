@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/features/items/data/item_form_controller.dart';
 import 'package:hoomi_app/features/items/data/items_repository.dart';
 import 'package:hoomi_app/features/items/ui/item_form_screen.dart';
@@ -86,6 +87,7 @@ void main() {
           taxonomyControllerProvider.overrideWith((ref) => taxonomyController),
         ],
         child: MaterialApp(
+          theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: ItemFormScreen(args: args),

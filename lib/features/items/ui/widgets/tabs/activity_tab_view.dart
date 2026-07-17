@@ -39,8 +39,9 @@ class _ActivityTabViewState extends ConsumerState<ActivityTabView>
     super.build(context); // REQUIRED — AutomaticKeepAliveClientMixin contract
 
     final state = ref.watch(activityTabControllerProvider(widget.itemId));
-    final controller =
-        ref.read(activityTabControllerProvider(widget.itemId).notifier);
+    final controller = ref.read(
+      activityTabControllerProvider(widget.itemId).notifier,
+    );
     final l10n = AppLocalizations.of(context)!;
 
     // Full-screen loading on first load.
@@ -91,46 +92,54 @@ class _ActivityTabViewState extends ConsumerState<ActivityTabView>
                   ),
                 )
               : ListView.separated(
-            padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
-            itemCount: state.entries.length + 1, // +1 for footer slot
-            separatorBuilder: (context, _) => const Divider(height: 1),
-            itemBuilder: (context, index) {
-              if (index < state.entries.length) {
-                return ActivityEventTile(entry: state.entries[index]);
-              }
-              // Footer: load-more or all-loaded indicator.
-              if (state.hasMore) {
-                return Column(
-                  children: [
-                    if (state.isLoadingMore)
-                      const Padding(
-                        padding: EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
-                        child: LinearProgressIndicator(),
-                      ),
-                    Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: HoomiSpacing.md,
+                  ),
+                  itemCount: state.entries.length + 1, // +1 for footer slot
+                  separatorBuilder: (context, _) => const Divider(height: 1),
+                  itemBuilder: (context, index) {
+                    if (index < state.entries.length) {
+                      return ActivityEventTile(entry: state.entries[index]);
+                    }
+                    // Footer: load-more or all-loaded indicator.
+                    if (state.hasMore) {
+                      return Column(
+                        children: [
+                          if (state.isLoadingMore)
+                            const Padding(
+                              padding: EdgeInsets.symmetric(
+                                vertical: HoomiSpacing.sm,
+                              ),
+                              child: LinearProgressIndicator(),
+                            ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                              vertical: HoomiSpacing.sm,
+                            ),
+                            // D-13: explicit load-more button, not infinite scroll.
+                            child: TextButton(
+                              onPressed: state.isLoadingMore
+                                  ? null
+                                  : controller.loadMore,
+                              child: Text(l10n.activityLoadMoreAction),
+                            ),
+                          ),
+                        ],
+                      );
+                    }
+                    // All pages loaded.
+                    return Padding(
                       padding: const EdgeInsets.symmetric(
-                        vertical: HoomiSpacing.sm,
+                        vertical: HoomiSpacing.md,
                       ),
-                      // D-13: explicit load-more button, not infinite scroll.
-                      child: TextButton(
-                        onPressed: state.isLoadingMore ? null : controller.loadMore,
-                        child: Text(l10n.activityLoadMoreAction),
+                      child: Text(
+                        l10n.activityAllLoaded,
+                        style: Theme.of(context).textTheme.bodySmall,
+                        textAlign: TextAlign.center,
                       ),
-                    ),
-                  ],
-                );
-              }
-              // All pages loaded.
-              return Padding(
-                padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
-                child: Text(
-                  l10n.activityAllLoaded,
-                  style: Theme.of(context).textTheme.bodySmall,
-                  textAlign: TextAlign.center,
+                    );
+                  },
                 ),
-              );
-            },
-          ),
         ),
       ],
     );

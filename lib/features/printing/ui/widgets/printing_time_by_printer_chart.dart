@@ -117,10 +117,7 @@ class PrintingTimeByPrinterChart extends StatelessWidget {
                       final label = hours > 0 ? '${hours}h${rem}m' : '${mins}m';
                       return SideTitleWidget(
                         meta: meta,
-                        child: Text(
-                          label,
-                          style: theme.textTheme.bodySmall,
-                        ),
+                        child: Text(label, style: theme.textTheme.bodySmall),
                       );
                     },
                   ),
@@ -165,9 +162,9 @@ class _EmptyChartBody extends StatelessWidget {
             const SizedBox(height: HoomiSpacing.sm),
             Text(
               title,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: color,
-              ),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(color: color),
               textAlign: TextAlign.center,
             ),
           ],

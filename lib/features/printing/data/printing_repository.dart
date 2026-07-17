@@ -36,12 +36,21 @@ class PrintingRepository {
 
   Future<List<FilamentOut>> fetchFilaments({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<dynamic>(PrintingApiPaths.materials, cancelToken: cancelToken),
+      () => _dio.get<dynamic>(
+        PrintingApiPaths.materials,
+        cancelToken: cancelToken,
+      ),
     );
-    return _parseListOrEnvelope<FilamentOut>(response.data, FilamentOut.fromJson);
+    return _parseListOrEnvelope<FilamentOut>(
+      response.data,
+      FilamentOut.fromJson,
+    );
   }
 
-  Future<FilamentOut> createFilament(FilamentCreate request, {CancelToken? cancelToken}) async {
+  Future<FilamentOut> createFilament(
+    FilamentCreate request, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         PrintingApiPaths.materials,
@@ -52,14 +61,24 @@ class PrintingRepository {
     return FilamentOut.fromJson(response.data ?? const {});
   }
 
-  Future<FilamentOut> fetchFilament(String id, {CancelToken? cancelToken}) async {
+  Future<FilamentOut> fetchFilament(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(PrintingApiPaths.material(id), cancelToken: cancelToken),
+      () => _dio.get<Map<String, dynamic>>(
+        PrintingApiPaths.material(id),
+        cancelToken: cancelToken,
+      ),
     );
     return FilamentOut.fromJson(response.data ?? const {});
   }
 
-  Future<FilamentOut> updateFilament(String id, FilamentUpdate request, {CancelToken? cancelToken}) async {
+  Future<FilamentOut> updateFilament(
+    String id,
+    FilamentUpdate request, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.put<Map<String, dynamic>>(
         PrintingApiPaths.material(id),
@@ -89,12 +108,17 @@ class PrintingRepository {
   }
 
   // ─── Manufacturers ─────────────────────────────────────────────────────────
-// Backend `repo_manufacturer.go`. List endpoint uses the standard
-// pagination envelope; single GET /manufacturers/{id} returns the full DTO.
+  // Backend `repo_manufacturer.go`. List endpoint uses the standard
+  // pagination envelope; single GET /manufacturers/{id} returns the full DTO.
 
-  Future<List<ManufacturerOut>> fetchManufacturers({CancelToken? cancelToken}) async {
+  Future<List<ManufacturerOut>> fetchManufacturers({
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
-      () => _dio.get<dynamic>(PrintingApiPaths.manufacturers, cancelToken: cancelToken),
+      () => _dio.get<dynamic>(
+        PrintingApiPaths.manufacturers,
+        cancelToken: cancelToken,
+      ),
     );
     return _parseListOrEnvelope<ManufacturerOut>(
       response.data,
@@ -102,7 +126,10 @@ class PrintingRepository {
     );
   }
 
-  Future<ManufacturerOut> fetchManufacturer(String id, {CancelToken? cancelToken}) async {
+  Future<ManufacturerOut> fetchManufacturer(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
         PrintingApiPaths.manufacturer(id),
@@ -167,7 +194,10 @@ class PrintingRepository {
 
   // ─── Spools ─────────────────────────────────────────────────────────────────
 
-  Future<List<SpoolOut>> fetchSpools({bool? archived, CancelToken? cancelToken}) async {
+  Future<List<SpoolOut>> fetchSpools({
+    bool? archived,
+    CancelToken? cancelToken,
+  }) async {
     final queryParameters = <String, dynamic>{};
     if (archived != null) {
       queryParameters['archived'] = archived;
@@ -182,7 +212,10 @@ class PrintingRepository {
     return _parseListOrEnvelope<SpoolOut>(response.data, SpoolOut.fromJson);
   }
 
-  Future<SpoolOut> createSpool(SpoolCreate request, {CancelToken? cancelToken}) async {
+  Future<SpoolOut> createSpool(
+    SpoolCreate request, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         PrintingApiPaths.spools,
@@ -195,23 +228,33 @@ class PrintingRepository {
 
   Future<List<SpoolOut>> fetchLowStockSpools({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<dynamic>(PrintingApiPaths.spoolsLow, cancelToken: cancelToken),
+      () => _dio.get<dynamic>(
+        PrintingApiPaths.spoolsLow,
+        cancelToken: cancelToken,
+      ),
     );
     return _parseListOrEnvelope<SpoolOut>(response.data, SpoolOut.fromJson);
   }
 
   Future<SpoolOut> fetchSpool(String id, {CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(PrintingApiPaths.spool(id), cancelToken: cancelToken),
+      () => _dio.get<Map<String, dynamic>>(
+        PrintingApiPaths.spool(id),
+        cancelToken: cancelToken,
+      ),
     );
     return SpoolOut.fromJson(response.data ?? const {});
   }
 
   /// PUT /spools/{id}. Routes the body through [spoolUpdateToJson] so the
-/// triple-state rules for `locationId` and `extraFields` apply (parallels
-/// PrinterUpdate.clearApiKey). Never call the auto-generated
-/// `SpoolUpdate.toJson` here.
-Future<SpoolOut> updateSpool(String id, SpoolUpdate request, {CancelToken? cancelToken}) async {
+  /// triple-state rules for `locationId` and `extraFields` apply (parallels
+  /// PrinterUpdate.clearApiKey). Never call the auto-generated
+  /// `SpoolUpdate.toJson` here.
+  Future<SpoolOut> updateSpool(
+    String id,
+    SpoolUpdate request, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.put<Map<String, dynamic>>(
         PrintingApiPaths.spool(id),
@@ -223,7 +266,12 @@ Future<SpoolOut> updateSpool(String id, SpoolUpdate request, {CancelToken? cance
   }
 
   Future<void> deleteSpool(String id, {CancelToken? cancelToken}) async {
-    await _guard(() => _dio.delete<void>(PrintingApiPaths.spool(id), cancelToken: cancelToken));
+    await _guard(
+      () => _dio.delete<void>(
+        PrintingApiPaths.spool(id),
+        cancelToken: cancelToken,
+      ),
+    );
   }
 
   Future<SpoolOut> adjustSpoolWeight(
@@ -244,16 +292,17 @@ Future<SpoolOut> updateSpool(String id, SpoolUpdate request, {CancelToken? cance
   // ─── Print Jobs ─────────────────────────────────────────────────────────────
 
   /// List jobs for a spool. Defaults to 100 so the round-trip stays bounded
-/// (divergence #14: omitting `?limit=` returns ALL jobs for the spool —
-/// thousands of jobs on active spools block the response). Caller can pass
-/// a different [limit] or `null` to suppress.
-Future<List<PrintJobOut>> fetchSpoolJobs(
+  /// (divergence #14: omitting `?limit=` returns ALL jobs for the spool —
+  /// thousands of jobs on active spools block the response). Caller can pass
+  /// a different [limit] or `null` to suppress.
+  Future<List<PrintJobOut>> fetchSpoolJobs(
     String spoolId, {
     int? limit = 100,
     CancelToken? cancelToken,
   }) async {
-    final queryParameters =
-        limit != null ? <String, dynamic>{'limit': limit} : null;
+    final queryParameters = limit != null
+        ? <String, dynamic>{'limit': limit}
+        : null;
     final response = await _guard(
       () => _dio.get<dynamic>(
         PrintingApiPaths.spoolJobs(spoolId),
@@ -261,7 +310,10 @@ Future<List<PrintJobOut>> fetchSpoolJobs(
         cancelToken: cancelToken,
       ),
     );
-    return _parseListOrEnvelope<PrintJobOut>(response.data, PrintJobOut.fromJson);
+    return _parseListOrEnvelope<PrintJobOut>(
+      response.data,
+      PrintJobOut.fromJson,
+    );
   }
 
   Future<PrintJobOut> createPrintJob(
@@ -279,9 +331,15 @@ Future<List<PrintJobOut>> fetchSpoolJobs(
     return PrintJobOut.fromJson(response.data ?? const {});
   }
 
-  Future<PrintJobOut> fetchPrintJob(String id, {CancelToken? cancelToken}) async {
+  Future<PrintJobOut> fetchPrintJob(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(PrintingApiPaths.printJob(id), cancelToken: cancelToken),
+      () => _dio.get<Map<String, dynamic>>(
+        PrintingApiPaths.printJob(id),
+        cancelToken: cancelToken,
+      ),
     );
     return PrintJobOut.fromJson(response.data ?? const {});
   }
@@ -302,30 +360,46 @@ Future<List<PrintJobOut>> fetchSpoolJobs(
   }
 
   Future<void> deletePrintJob(String id, {CancelToken? cancelToken}) async {
-    await _guard(() => _dio.delete<void>(PrintingApiPaths.printJob(id), cancelToken: cancelToken));
+    await _guard(
+      () => _dio.delete<void>(
+        PrintingApiPaths.printJob(id),
+        cancelToken: cancelToken,
+      ),
+    );
   }
 
   // ─── Stats & Analytics ──────────────────────────────────────────────────────
 
   Future<PrintingStats> fetchStats({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(PrintingApiPaths.stats, cancelToken: cancelToken),
+      () => _dio.get<Map<String, dynamic>>(
+        PrintingApiPaths.stats,
+        cancelToken: cancelToken,
+      ),
     );
     return PrintingStats.fromJson(response.data ?? const {});
   }
 
-  Future<AnalyticsSummary> fetchAnalyticsSummary({CancelToken? cancelToken}) async {
+  Future<AnalyticsSummary> fetchAnalyticsSummary({
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(PrintingApiPaths.analyticsSummary, cancelToken: cancelToken),
+      () => _dio.get<Map<String, dynamic>>(
+        PrintingApiPaths.analyticsSummary,
+        cancelToken: cancelToken,
+      ),
     );
     return AnalyticsSummary.fromJson(response.data ?? const {});
   }
 
   /// GET /analytics/consumption?months=N. [months] is clamped client-side
-/// to the backend's accepted range of [1, 120] (divergence #23 — server
-/// returns 400 on out-of-range; we send a valid value to keep the round-trip
-/// cheap and the UX predictable).
-Future<ConsumptionResponse> fetchConsumption({int months = 6, CancelToken? cancelToken}) async {
+  /// to the backend's accepted range of [1, 120] (divergence #23 — server
+  /// returns 400 on out-of-range; we send a valid value to keep the round-trip
+  /// cheap and the UX predictable).
+  Future<ConsumptionResponse> fetchConsumption({
+    int months = 6,
+    CancelToken? cancelToken,
+  }) async {
     final clamped = months < 1 ? 1 : (months > 120 ? 120 : months);
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
@@ -339,14 +413,19 @@ Future<ConsumptionResponse> fetchConsumption({int months = 6, CancelToken? cance
 
   Future<BreakdownResponse> fetchBreakdown({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(PrintingApiPaths.analyticsBreakdown, cancelToken: cancelToken),
+      () => _dio.get<Map<String, dynamic>>(
+        PrintingApiPaths.analyticsBreakdown,
+        cancelToken: cancelToken,
+      ),
     );
     return BreakdownResponse.fromJson(response.data ?? const {});
   }
 
   /// Print-time aggregates by material + per-printer. Returns 200 OK with
   /// `byPrinter: []` if no printers exist (divergence #24).
-  Future<TimeBreakdownResponse> fetchTimeBreakdown({CancelToken? cancelToken}) async {
+  Future<TimeBreakdownResponse> fetchTimeBreakdown({
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
         PrintingApiPaths.analyticsTime,
@@ -357,7 +436,9 @@ Future<ConsumptionResponse> fetchConsumption({int months = 6, CancelToken? cance
   }
 
   /// Cost metrics per material family.
-  Future<CostBreakdownResponse> fetchCostBreakdown({CancelToken? cancelToken}) async {
+  Future<CostBreakdownResponse> fetchCostBreakdown({
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
         PrintingApiPaths.analyticsCosts,
@@ -380,8 +461,7 @@ Future<ConsumptionResponse> fetchConsumption({int months = 6, CancelToken? cance
     bool print = false,
     CancelToken? cancelToken,
   }) async {
-    final queryParameters =
-        print ? <String, dynamic>{'print': 'true'} : null;
+    final queryParameters = print ? <String, dynamic>{'print': 'true'} : null;
     final response = await _guard(
       () => _dio.get<List<int>>(
         PrintingApiPaths.spoolLabel(id),
@@ -486,7 +566,10 @@ Future<ConsumptionResponse> fetchConsumption({int months = 6, CancelToken? cance
 
   /// DELETE /extra-field-defs/{id}. 404 inline-error if the def is not in
   /// this group's data (divergence #25); caller inspects the AppException.
-  Future<void> deleteExtraFieldDef(String id, {CancelToken? cancelToken}) async {
+  Future<void> deleteExtraFieldDef(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
     await _guard<void>(
       () => _dio.delete<void>(
         PrintingApiPaths.extraFieldDef(id),
@@ -703,12 +786,12 @@ Future<ConsumptionResponse> fetchConsumption({int months = 6, CancelToken? cance
   // re-listing; see also `bulkDeleteSpools` below.
 
   /// GET /spools/{id}/weight-history?page=&limit= — newest first.
-/// Backend returns the standard pagination envelope (`{items:[...],total,...}`),
-/// not the legacy `{entries:[...]}` shape the prior client parsed. The
-/// envelope helper handles both, but in practice only the new shape will
-/// come over the wire (post-95). Limit is server-clamped to 1..200; we
-/// default to [kPrintingDefaultPageSize] (50) and the screen requests 20.
-Future<List<WeightHistoryEntry>> fetchSpoolWeightHistory(
+  /// Backend returns the standard pagination envelope (`{items:[...],total,...}`),
+  /// not the legacy `{entries:[...]}` shape the prior client parsed. The
+  /// envelope helper handles both, but in practice only the new shape will
+  /// come over the wire (post-95). Limit is server-clamped to 1..200; we
+  /// default to [kPrintingDefaultPageSize] (50) and the screen requests 20.
+  Future<List<WeightHistoryEntry>> fetchSpoolWeightHistory(
     String spoolId, {
     int page = 1,
     int limit = kPrintingDefaultPageSize,

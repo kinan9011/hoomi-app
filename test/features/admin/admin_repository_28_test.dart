@@ -23,9 +23,7 @@ void main() {
       'REPO28-01: fetchLandingPage() returns LandingPageContent with non-null content field',
       () async {
         when(
-          () => mockDio.get<Map<String, dynamic>>(
-            '/api/v1/admin/landing-page',
-          ),
+          () => mockDio.get<Map<String, dynamic>>('/api/v1/admin/landing-page'),
         ).thenAnswer(
           (_) async => Response(
             data: {'content': '<html><body>Hello</body></html>'},
@@ -221,118 +219,97 @@ void main() {
       },
     );
 
-    test(
-      'REPO28-05b: fetchBackupJob(jobId) returns BackupJob',
-      () async {
-        when(
-          () => mockDio.get<Map<String, dynamic>>(
-            BackupsApiPaths.job('job1'),
-          ),
-        ).thenAnswer(
-          (_) async => Response(
-            data: {'id': 'job1', 'status': 'complete', 'progress': 1.0},
-            statusCode: 200,
-            requestOptions: RequestOptions(path: ''),
-          ),
-        );
+    test('REPO28-05b: fetchBackupJob(jobId) returns BackupJob', () async {
+      when(
+        () => mockDio.get<Map<String, dynamic>>(BackupsApiPaths.job('job1')),
+      ).thenAnswer(
+        (_) async => Response(
+          data: {'id': 'job1', 'status': 'complete', 'progress': 1.0},
+          statusCode: 200,
+          requestOptions: RequestOptions(path: ''),
+        ),
+      );
 
-        final result = await repository.fetchBackupJob('job1');
-        expect(result, isA<BackupJob>());
-      },
-    );
+      final result = await repository.fetchBackupJob('job1');
+      expect(result, isA<BackupJob>());
+    });
 
-    test(
-      'REPO28-05c: importBackup completes',
-      () async {
-        when(
-          () => mockDio.post<void>(
-            BackupsApiPaths.import_,
-            data: any(named: 'data'),
-          ),
-        ).thenAnswer(
-          (_) async => Response(
-            data: null,
-            statusCode: 204,
-            requestOptions: RequestOptions(path: ''),
-          ),
-        );
+    test('REPO28-05c: importBackup completes', () async {
+      when(
+        () => mockDio.post<void>(
+          BackupsApiPaths.import_,
+          data: any(named: 'data'),
+        ),
+      ).thenAnswer(
+        (_) async => Response(
+          data: null,
+          statusCode: 204,
+          requestOptions: RequestOptions(path: ''),
+        ),
+      );
 
-        await expectLater(
-          repository.importBackup('/tmp/backup.zip', 'merge'),
-          completes,
-        );
-      },
-    );
+      await expectLater(
+        repository.importBackup('/tmp/backup.zip', 'merge'),
+        completes,
+      );
+    });
 
-    test(
-      'REPO28-05d: deleteBackup(id) completes',
-      () async {
-        when(
-          () => mockDio.delete<void>(BackupsApiPaths.file('b1')),
-        ).thenAnswer(
-          (_) async => Response(
-            data: null,
-            statusCode: 204,
-            requestOptions: RequestOptions(path: ''),
-          ),
-        );
+    test('REPO28-05d: deleteBackup(id) completes', () async {
+      when(() => mockDio.delete<void>(BackupsApiPaths.file('b1'))).thenAnswer(
+        (_) async => Response(
+          data: null,
+          statusCode: 204,
+          requestOptions: RequestOptions(path: ''),
+        ),
+      );
 
-        await expectLater(repository.deleteBackup('b1'), completes);
-      },
-    );
+      await expectLater(repository.deleteBackup('b1'), completes);
+    });
 
     // REPO28-06: schedules
-    test(
-      'REPO28-06a: fetchSchedules() returns List<BackupSchedule>',
-      () async {
-        when(
-          () => mockDio.get<dynamic>(BackupsApiPaths.schedules),
-        ).thenAnswer(
-          (_) async => Response(
-            data: [
-              {
-                'id': 's1',
-                'label': 'Daily',
-                'cron': '0 2 * * *',
-                'nextRun': null,
-              },
-            ],
-            statusCode: 200,
-            requestOptions: RequestOptions(path: ''),
-          ),
-        );
-
-        final result = await repository.fetchSchedules();
-        expect(result, isA<List<BackupSchedule>>());
-      },
-    );
-
-    test(
-      'REPO28-06b: createSchedule(input) returns BackupSchedule',
-      () async {
-        final input = BackupScheduleInput(label: 'Daily', cron: '0 2 * * *');
-        when(
-          () => mockDio.post<Map<String, dynamic>>(
-            BackupsApiPaths.schedules,
-            data: any(named: 'data'),
-          ),
-        ).thenAnswer(
-          (_) async => Response(
-            data: {
+    test('REPO28-06a: fetchSchedules() returns List<BackupSchedule>', () async {
+      when(() => mockDio.get<dynamic>(BackupsApiPaths.schedules)).thenAnswer(
+        (_) async => Response(
+          data: [
+            {
               'id': 's1',
               'label': 'Daily',
               'cron': '0 2 * * *',
               'nextRun': null,
             },
-            statusCode: 201,
-            requestOptions: RequestOptions(path: ''),
-          ),
-        );
+          ],
+          statusCode: 200,
+          requestOptions: RequestOptions(path: ''),
+        ),
+      );
 
-        final result = await repository.createSchedule(input);
-        expect(result, isA<BackupSchedule>());
-      },
-    );
+      final result = await repository.fetchSchedules();
+      expect(result, isA<List<BackupSchedule>>());
+    });
+
+    test('REPO28-06b: createSchedule(input) returns BackupSchedule', () async {
+      final input = BackupScheduleInput(label: 'Daily', cron: '0 2 * * *');
+      when(
+        () => mockDio.post<Map<String, dynamic>>(
+          BackupsApiPaths.schedules,
+          data: any(named: 'data'),
+        ),
+      ).thenAnswer(
+        (_) async => Response(
+          data: {
+            'id': 's1',
+            'label': 'Daily',
+            'cron': '0 2 * * *',
+            'nextRun': null,
+          },
+          statusCode: 201,
+          requestOptions: RequestOptions(path: ''),
+        ),
+      );
+
+      final result = await repository.createSchedule(input);
+      expect(result, isA<BackupSchedule>());
+    });
 
     test(
       'REPO28-06c: updateSchedule(id, input) returns BackupSchedule',
@@ -361,67 +338,56 @@ void main() {
       },
     );
 
-    test(
-      'REPO28-06d: deleteSchedule(id) completes',
-      () async {
-        when(
-          () => mockDio.delete<void>(BackupsApiPaths.schedule('s1')),
-        ).thenAnswer(
-          (_) async => Response(
-            data: null,
-            statusCode: 204,
-            requestOptions: RequestOptions(path: ''),
-          ),
-        );
+    test('REPO28-06d: deleteSchedule(id) completes', () async {
+      when(
+        () => mockDio.delete<void>(BackupsApiPaths.schedule('s1')),
+      ).thenAnswer(
+        (_) async => Response(
+          data: null,
+          statusCode: 204,
+          requestOptions: RequestOptions(path: ''),
+        ),
+      );
 
-        await expectLater(repository.deleteSchedule('s1'), completes);
-      },
-    );
+      await expectLater(repository.deleteSchedule('s1'), completes);
+    });
 
     // REPO28-07: modules
-    test(
-      'REPO28-07a: fetchModules() returns List<AppModule>',
-      () async {
-        when(
-          () => mockDio.get<dynamic>('/api/v1/admin/modules'),
-        ).thenAnswer(
-          (_) async => Response(
-            data: [
-              {
-                'id': 'm1',
-                'name': 'Maintenance',
-                'description': 'Maintenance module',
-                'enabled': true,
-              },
-            ],
-            statusCode: 200,
-            requestOptions: RequestOptions(path: ''),
-          ),
-        );
+    test('REPO28-07a: fetchModules() returns List<AppModule>', () async {
+      when(() => mockDio.get<dynamic>('/api/v1/admin/modules')).thenAnswer(
+        (_) async => Response(
+          data: [
+            {
+              'id': 'm1',
+              'name': 'Maintenance',
+              'description': 'Maintenance module',
+              'enabled': true,
+            },
+          ],
+          statusCode: 200,
+          requestOptions: RequestOptions(path: ''),
+        ),
+      );
 
-        final result = await repository.fetchModules();
-        expect(result, isA<List<AppModule>>());
-      },
-    );
+      final result = await repository.fetchModules();
+      expect(result, isA<List<AppModule>>());
+    });
 
-    test(
-      'REPO28-07b: toggleModule(id, true) completes',
-      () async {
-        when(
-          () => mockDio.put<void>(
-            '/api/v1/admin/modules/m1',
-            data: any(named: 'data'),
-          ),
-        ).thenAnswer(
-          (_) async => Response(
-            data: null,
-            statusCode: 204,
-            requestOptions: RequestOptions(path: ''),
-          ),
-        );
+    test('REPO28-07b: toggleModule(id, true) completes', () async {
+      when(
+        () => mockDio.put<void>(
+          '/api/v1/admin/modules/m1',
+          data: any(named: 'data'),
+        ),
+      ).thenAnswer(
+        (_) async => Response(
+          data: null,
+          statusCode: 204,
+          requestOptions: RequestOptions(path: ''),
+        ),
+      );
 
-        await expectLater(repository.toggleModule('m1', true), completes);
-      },
-    );
+      await expectLater(repository.toggleModule('m1', true), completes);
+    });
   });
 }

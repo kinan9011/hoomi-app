@@ -70,7 +70,8 @@ class UnblockRequestCard extends ConsumerWidget {
                 )
               else ...[
                 TextButton.icon(
-                  onPressed: () => _onDeny(context, notifier, l10n, colorScheme),
+                  onPressed: () =>
+                      _onDeny(context, notifier, l10n, colorScheme),
                   icon: const Icon(Icons.cancel_outlined),
                   label: Text(l10n.adminDeny),
                   style: TextButton.styleFrom(
@@ -126,10 +127,7 @@ class UnblockRequestCard extends ConsumerWidget {
       ),
     );
     if (result != null) {
-      await notifier.denyRequest(
-        request.id,
-        result.isNotEmpty ? result : '',
-      );
+      await notifier.denyRequest(request.id, result.isNotEmpty ? result : '');
     }
   }
 

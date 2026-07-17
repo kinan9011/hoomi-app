@@ -5,11 +5,7 @@ import '../../../../core/theme/hoomi_spacing.dart';
 import '../../models/shopping_models.dart';
 
 class ShoppingStoreCard extends StatelessWidget {
-  const ShoppingStoreCard({
-    super.key,
-    required this.store,
-    this.onTap,
-  });
+  const ShoppingStoreCard({super.key, required this.store, this.onTap});
   final StoreOut store;
   final VoidCallback? onTap;
 
@@ -75,9 +71,7 @@ class ShoppingStoreCard extends StatelessWidget {
               const SizedBox(width: HoomiSpacing.sm),
               Text(
                 '${store.aisles.length} aisles',
-                style: textTheme.labelSmall?.copyWith(
-                  color: colors.inkMuted,
-                ),
+                style: textTheme.labelSmall?.copyWith(color: colors.inkMuted),
               ),
               const SizedBox(width: HoomiSpacing.xs),
               Icon(Icons.chevron_right, color: colors.inkMuted),

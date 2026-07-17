@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/hoomi_color_picker_field.dart';
 import '../../data/printing_filaments_controller.dart';
 import '../../data/printing_manufacturers_controller.dart';
 import '../../models/printing_models.dart';
@@ -11,10 +12,7 @@ import '../../models/printing_models.dart';
 /// Sectioned: Basics / Color / Filament temps (if filament) / Resin (if resin)
 /// / Costs / Notes.
 class PrintingFilamentFormDialog extends ConsumerStatefulWidget {
-  const PrintingFilamentFormDialog({
-    super.key,
-    this.existing,
-  });
+  const PrintingFilamentFormDialog({super.key, this.existing});
 
   final FilamentOut? existing;
 
@@ -36,7 +34,6 @@ class _PrintingFilamentFormDialogState
 
   // Color
   late final TextEditingController _colorNameCtrl;
-  late final TextEditingController _colorInputCtrl;
   List<String> _colors = [];
 
   // Filament temps
@@ -79,7 +76,6 @@ class _PrintingFilamentFormDialogState
     _type = e?.type ?? 'filament';
 
     _colorNameCtrl = TextEditingController(text: e?.colorName ?? '');
-    _colorInputCtrl = TextEditingController();
     _colors = List.of(e?.colors ?? const <String>[]);
 
     _diameterCtrl = TextEditingController(
@@ -112,13 +108,13 @@ class _PrintingFilamentFormDialogState
     );
 
     _priceCtrl = TextEditingController(text: e?.price?.toString() ?? '');
-    _netWeightCtrl = TextEditingController(text: e?.netWeight?.toString() ?? '');
+    _netWeightCtrl = TextEditingController(
+      text: e?.netWeight?.toString() ?? '',
+    );
     _spoolWeightCtrl = TextEditingController(
       text: e?.spoolWeight?.toString() ?? '',
     );
-    _articleNumberCtrl = TextEditingController(
-      text: e?.articleNumber ?? '',
-    );
+    _articleNumberCtrl = TextEditingController(text: e?.articleNumber ?? '');
     _commentCtrl = TextEditingController(text: e?.comment ?? '');
   }
 
@@ -128,7 +124,6 @@ class _PrintingFilamentFormDialogState
     _materialCtrl.dispose();
     _densityCtrl.dispose();
     _colorNameCtrl.dispose();
-    _colorInputCtrl.dispose();
     _diameterCtrl.dispose();
     _printTempMinCtrl.dispose();
     _printTempMaxCtrl.dispose();
@@ -158,13 +153,12 @@ class _PrintingFilamentFormDialogState
     return int.tryParse(t);
   }
 
-  void _addColor() {
-    final hex = _colorInputCtrl.text.trim();
-    if (hex.isEmpty) return;
+  void _addColor(String hex) {
+    final clean = hex.trim();
+    if (clean.isEmpty) return;
     if (_colors.length >= 5) return;
     setState(() {
-      _colors = [..._colors, hex];
-      _colorInputCtrl.clear();
+      _colors = [..._colors, clean];
     });
   }
 
@@ -290,26 +284,19 @@ class _PrintingFilamentFormDialogState
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    final manufacturers =
-        ref.watch(printingManufacturersControllerProvider).manufacturers;
+    final manufacturers = ref
+        .watch(printingManufacturersControllerProvider)
+        .manufacturers;
     final mfrItems = <DropdownMenuItem<String?>>[
-      const DropdownMenuItem<String?>(
-        value: null,
-        child: Text('None'),
-      ),
+      const DropdownMenuItem<String?>(value: null, child: Text('None')),
       ...manufacturers.map(
-        (m) => DropdownMenuItem<String?>(
-          value: m.id,
-          child: Text(m.name),
-        ),
+        (m) => DropdownMenuItem<String?>(value: m.id, child: Text(m.name)),
       ),
     ];
 
     return AlertDialog(
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.all(
-          Radius.circular(HoomiSpacing.radiusXl),
-        ),
+        borderRadius: BorderRadius.all(Radius.circular(HoomiSpacing.radiusXl)),
       ),
       title: Text(
         _isEditing ? 'Edit Material' : 'Create Material',
@@ -350,9 +337,7 @@ class _PrintingFilamentFormDialogState
                 _section('Basics'),
                 TextFormField(
                   controller: _nameCtrl,
-                  decoration: const InputDecoration(
-                    labelText: 'Material name',
-                  ),
+                  decoration: const InputDecoration(labelText: 'Material name'),
                   validator: (v) {
                     if (v == null || v.trim().isEmpty) {
                       return 'Name is required';
@@ -371,24 +356,24 @@ class _PrintingFilamentFormDialogState
                         ? 'e.g. Standard, ABS-like'
                         : 'e.g. PLA, PETG',
                   ),
-                  validator: (v) =>
-                      (v == null || v.trim().isEmpty) ? 'Material is required' : null,
+                  validator: (v) => (v == null || v.trim().isEmpty)
+                      ? 'Material is required'
+                      : null,
                 ),
                 const SizedBox(height: HoomiSpacing.sm),
                 DropdownButtonFormField<String?>(
                   key: const ValueKey('manufacturerPicker'),
                   initialValue: _manufacturerId,
-                  decoration: const InputDecoration(
-                    labelText: 'Manufacturer',
-                  ),
+                  decoration: const InputDecoration(labelText: 'Manufacturer'),
                   items: mfrItems,
                   onChanged: (v) => setState(() => _manufacturerId = v),
                 ),
                 const SizedBox(height: HoomiSpacing.sm),
                 TextFormField(
                   controller: _densityCtrl,
-                  keyboardType:
-                      const TextInputType.numberWithOptions(decimal: true),
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
                   decoration: const InputDecoration(labelText: 'Density'),
                   validator: (v) {
                     final n = double.tryParse((v ?? '').trim());
@@ -407,52 +392,23 @@ class _PrintingFilamentFormDialogState
                   ),
                 ),
                 const SizedBox(height: HoomiSpacing.sm),
-                Row(
-                  children: [
-                    Expanded(
-                      child: TextFormField(
-                        controller: _colorInputCtrl,
-                        decoration: const InputDecoration(
-                          labelText: 'Color hex',
-                          hintText: '#FF0000',
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: HoomiSpacing.sm),
-                    IconButton(
-                      key: const ValueKey('addColorBtn'),
-                      onPressed: _colors.length >= 5 ? null : _addColor,
-                      icon: const Icon(Icons.add),
-                      tooltip: 'Add color',
-                    ),
-                  ],
-                ),
-                const SizedBox(height: HoomiSpacing.xs),
-                Wrap(
-                  spacing: HoomiSpacing.xs,
-                  children: [
-                    for (var i = 0; i < _colors.length; i++)
-                      InputChip(
-                        label: Text(_colors[i]),
-                        onDeleted: () => _removeColor(i),
-                      ),
-                  ],
+                HoomiColorPickerField(
+                  value: _colors.isNotEmpty ? _colors.last : '#000000',
+                  onChanged: _addColor,
                 ),
                 if (_colors.length >= 5)
                   Padding(
                     padding: const EdgeInsets.only(top: 4),
-                    child: Text(
-                      'Maximum 5 colors',
-                      style: textTheme.bodySmall,
-                    ),
+                    child: Text('Maximum 5 colors', style: textTheme.bodySmall),
                   ),
                 const SizedBox(height: HoomiSpacing.md),
                 if (!_isResin) ...[
                   _section('Filament temperatures'),
                   TextFormField(
                     controller: _diameterCtrl,
-                    keyboardType:
-                        const TextInputType.numberWithOptions(decimal: true),
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
                     decoration: const InputDecoration(
                       labelText: 'Diameter (mm)',
                     ),
@@ -518,8 +474,9 @@ class _PrintingFilamentFormDialogState
                   const SizedBox(height: HoomiSpacing.sm),
                   TextFormField(
                     controller: _exposureTimeCtrl,
-                    keyboardType:
-                        const TextInputType.numberWithOptions(decimal: true),
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
                     decoration: const InputDecoration(
                       labelText: 'Exposure time (s)',
                     ),
@@ -527,8 +484,9 @@ class _PrintingFilamentFormDialogState
                   const SizedBox(height: HoomiSpacing.sm),
                   TextFormField(
                     controller: _bottomExposureCtrl,
-                    keyboardType:
-                        const TextInputType.numberWithOptions(decimal: true),
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
                     decoration: const InputDecoration(
                       labelText: 'Bottom exposure time (s)',
                     ),
@@ -536,8 +494,9 @@ class _PrintingFilamentFormDialogState
                   const SizedBox(height: HoomiSpacing.sm),
                   TextFormField(
                     controller: _viscosityCtrl,
-                    keyboardType:
-                        const TextInputType.numberWithOptions(decimal: true),
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
                     decoration: const InputDecoration(
                       labelText: 'Viscosity (cP)',
                     ),
@@ -547,8 +506,9 @@ class _PrintingFilamentFormDialogState
                 _section('Costs / Misc'),
                 TextFormField(
                   controller: _priceCtrl,
-                  keyboardType:
-                      const TextInputType.numberWithOptions(decimal: true),
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
                   decoration: const InputDecoration(
                     labelText: 'Price (optional)',
                   ),
@@ -559,8 +519,9 @@ class _PrintingFilamentFormDialogState
                     Expanded(
                       child: TextFormField(
                         controller: _netWeightCtrl,
-                        keyboardType:
-                            const TextInputType.numberWithOptions(decimal: true),
+                        keyboardType: const TextInputType.numberWithOptions(
+                          decimal: true,
+                        ),
                         decoration: const InputDecoration(
                           labelText: 'Net weight (g)',
                         ),
@@ -570,8 +531,9 @@ class _PrintingFilamentFormDialogState
                     Expanded(
                       child: TextFormField(
                         controller: _spoolWeightCtrl,
-                        keyboardType:
-                            const TextInputType.numberWithOptions(decimal: true),
+                        keyboardType: const TextInputType.numberWithOptions(
+                          decimal: true,
+                        ),
                         decoration: const InputDecoration(
                           labelText: 'Spool weight (g)',
                         ),
@@ -620,13 +582,12 @@ class _PrintingFilamentFormDialogState
   }
 
   Widget _section(String title) => Padding(
-        padding: const EdgeInsets.only(bottom: 4),
-        child: Text(
-          title,
-          style: Theme.of(context)
-              .textTheme
-              .labelMedium
-              ?.copyWith(fontWeight: FontWeight.w600),
-        ),
-      );
+    padding: const EdgeInsets.only(bottom: 4),
+    child: Text(
+      title,
+      style: Theme.of(
+        context,
+      ).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600),
+    ),
+  );
 }

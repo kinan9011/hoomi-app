@@ -34,8 +34,7 @@ String? authRedirect(Ref ref, GoRouterState state) {
     return Routes.verifyTwoFactor_;
   }
 
-  if (auth.status == AuthStatus.blocked &&
-      currentLocation != Routes.blocked_) {
+  if (auth.status == AuthStatus.blocked && currentLocation != Routes.blocked_) {
     return Routes.blocked_;
   }
 
@@ -257,7 +256,8 @@ String? moduleRedirectForPath(String path, Set<String> enabled) {
 String? resolvePathModule(String path) {
   // ponytail: ordered longest-prefix match covers all pantry children; the
   // manifest has no deeper prefix overlap so a table beats a regex fan-out.
-  if (path == '/pantry' || path.startsWith('/pantry/food') ||
+  if (path == '/pantry' ||
+      path.startsWith('/pantry/food') ||
       path.startsWith('/pantry/supplies')) {
     if (path.startsWith('/pantry/food')) return 'food';
     if (path.startsWith('/pantry/supplies')) return 'supplies';

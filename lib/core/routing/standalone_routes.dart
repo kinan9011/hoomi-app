@@ -118,10 +118,9 @@ final List<RouteBase> standaloneTopLevelRoutes = [
   GoRoute(
     path: Routes.expensesTransactionsList_,
     redirect: (context, state) {
-      final tier = ProviderScope.containerOf(context)
-          .read(subscriptionStatusNotifierProvider)
-          .valueOrNull
-          ?.tier;
+      final tier = ProviderScope.containerOf(
+        context,
+      ).read(subscriptionStatusNotifierProvider).valueOrNull?.tier;
       if (tier != null && !tier.hasAccess(SubscriptionTier.premium)) {
         return Routes.billingRoot_;
       }
@@ -139,7 +138,8 @@ final List<RouteBase> standaloneTopLevelRoutes = [
         routes: [
           GoRoute(
             path: 'edit',
-            builder: (c, s) => screenFactories['expensesTransactionEdit']!(c, s),
+            builder: (c, s) =>
+                screenFactories['expensesTransactionEdit']!(c, s),
           ),
         ],
       ),
@@ -180,8 +180,7 @@ final List<RouteBase> standaloneTopLevelRoutes = [
         routes: [
           GoRoute(
             path: ':groupId',
-            builder: (c, s) =>
-                screenFactories['expensesTagGroupDetail']!(c, s),
+            builder: (c, s) => screenFactories['expensesTagGroupDetail']!(c, s),
           ),
         ],
       ),
@@ -299,10 +298,7 @@ final List<RouteBase> standaloneTopLevelRoutes = [
       ),
     ],
   ),
-  GoRoute(
-    path: '/utilities/meters',
-    redirect: (_, _) => Routes.utilitiesRoot_,
-  ),
+  GoRoute(path: '/utilities/meters', redirect: (_, _) => Routes.utilitiesRoot_),
 ];
 
 final GoRoute scanRoute = GoRoute(

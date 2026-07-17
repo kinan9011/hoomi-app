@@ -7,11 +7,8 @@ class _MockDio extends Mock implements Dio {}
 
 RequestOptions _options() => RequestOptions(path: '', extra: const {});
 
-Response<T> _resp<T>(T data, {int status = 200}) => Response<T>(
-      requestOptions: _options(),
-      data: data,
-      statusCode: status,
-    );
+Response<T> _resp<T>(T data, {int status = 200}) =>
+    Response<T>(requestOptions: _options(), data: data, statusCode: status);
 
 void main() {
   late _MockDio dio;
@@ -30,13 +27,18 @@ void main() {
   group('fetchConsumption months clamp', () {
     Future<Map<String, dynamic>> captureQuery(int months) async {
       Map<String, dynamic>? captured;
-      when(() => dio.get<Map<String, dynamic>>(any(),
-              queryParameters: any(named: 'queryParameters'),
-              cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((invocation) async {
-        captured = invocation.namedArguments[#queryParameters]
-            as Map<String, dynamic>;
-        return _resp<Map<String, dynamic>>(<String, dynamic>{'months': <dynamic>[]});
+      when(
+        () => dio.get<Map<String, dynamic>>(
+          any(),
+          queryParameters: any(named: 'queryParameters'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((invocation) async {
+        captured =
+            invocation.namedArguments[#queryParameters] as Map<String, dynamic>;
+        return _resp<Map<String, dynamic>>(<String, dynamic>{
+          'months': <dynamic>[],
+        });
       });
 
       await repo.fetchConsumption(months: months);

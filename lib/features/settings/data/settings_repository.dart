@@ -28,7 +28,10 @@ class SettingsRepository {
   /// Fetches the current user's full profile from GET /api/v1/users/self.
   Future<AuthUser> fetchProfile({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(SettingsApiPaths.usersSelf, cancelToken: cancelToken)
+      () => _dio.get<Map<String, dynamic>>(
+        SettingsApiPaths.usersSelf,
+        cancelToken: cancelToken,
+      ),
     );
     return WrappedAuthUser.fromJson(response.data ?? const {}).item;
   }
@@ -36,7 +39,10 @@ class SettingsRepository {
   /// Updates the user's profile via PUT /api/v1/users/self.
   /// The PUT response returns a partial UserUpdate shape, not a full AuthUser.
   /// This method re-fetches via GET after a successful PUT (Pitfall 1 in RESEARCH.md).
-  Future<AuthUser> updateProfile(UserUpdateRequest request, {CancelToken? cancelToken}) async {
+  Future<AuthUser> updateProfile(
+    UserUpdateRequest request, {
+    CancelToken? cancelToken,
+  }) async {
     await _guard(
       () => _dio.put<Map<String, dynamic>>(
         SettingsApiPaths.usersSelf,
@@ -53,7 +59,7 @@ class SettingsRepository {
   Future<void> changePassword({
     required String current,
     required String newPassword,
-  CancelToken? cancelToken,
+    CancelToken? cancelToken,
   }) async {
     await _guard(
       () => _dio.put<void>(
@@ -68,7 +74,10 @@ class SettingsRepository {
   /// Fetches the group info from GET /api/v1/groups.
   Future<GroupInfo> fetchGroup({CancelToken? cancelToken}) async {
     final r = await _guard(
-      () => _dio.get<Map<String, dynamic>>(SettingsApiPaths.groups, cancelToken: cancelToken)
+      () => _dio.get<Map<String, dynamic>>(
+        SettingsApiPaths.groups,
+        cancelToken: cancelToken,
+      ),
     );
     return GroupInfo.fromJson(r.data ?? {});
   }
@@ -76,10 +85,15 @@ class SettingsRepository {
   /// Fetches all groups the user belongs to from GET /api/v1/groups/all.
   Future<List<GroupInfo>> fetchAllGroups({CancelToken? cancelToken}) async {
     final r = await _guard(
-      () => _dio.get<dynamic>(SettingsApiPaths.groupsAll, cancelToken: cancelToken)
+      () => _dio.get<dynamic>(
+        SettingsApiPaths.groupsAll,
+        cancelToken: cancelToken,
+      ),
     );
     final data = r.data;
-    final items = data is List ? data : (data as Map<String, dynamic>)['items'] as List? ?? [];
+    final items = data is List
+        ? data
+        : (data as Map<String, dynamic>)['items'] as List? ?? [];
     return items.cast<Map<String, dynamic>>().map(GroupInfo.fromJson).toList();
   }
 
@@ -87,10 +101,15 @@ class SettingsRepository {
   /// Wire shape: `[{ code, name, symbol }, ...]`.
   Future<List<CurrencyDto>> fetchCurrencies({CancelToken? cancelToken}) async {
     final r = await _guard(
-      () => _dio.get<dynamic>(CurrenciesApiPaths.currencies, cancelToken: cancelToken),
+      () => _dio.get<dynamic>(
+        CurrenciesApiPaths.currencies,
+        cancelToken: cancelToken,
+      ),
     );
     final data = r.data;
-    final items = data is List ? data : (data as Map<String, dynamic>)['items'] as List? ?? [];
+    final items = data is List
+        ? data
+        : (data as Map<String, dynamic>)['items'] as List? ?? [];
     return items
         .cast<Map<String, dynamic>>()
         .map(CurrencyDto.fromJson)
@@ -103,7 +122,7 @@ class SettingsRepository {
     required String name,
     required String currency,
     required int warrantyAlertDays,
-  CancelToken? cancelToken,
+    CancelToken? cancelToken,
   }) async {
     await _guard(
       () => _dio.put<void>(
@@ -121,11 +140,15 @@ class SettingsRepository {
   /// Fetches all group members from GET /api/v1/groups/members.
   Future<List<GroupMember>> fetchMembers({CancelToken? cancelToken}) async {
     final r = await _guard(
-      () => _dio.get<dynamic>(SettingsApiPaths.groupsMembers, cancelToken: cancelToken)
+      () => _dio.get<dynamic>(
+        SettingsApiPaths.groupsMembers,
+        cancelToken: cancelToken,
+      ),
     );
     final data = r.data;
-    final items =
-        data is List ? data : (data as Map<String, dynamic>)['items'] as List? ?? [];
+    final items = data is List
+        ? data
+        : (data as Map<String, dynamic>)['items'] as List? ?? [];
     return items
         .cast<Map<String, dynamic>>()
         .map(GroupMember.fromJson)
@@ -146,12 +169,19 @@ class SettingsRepository {
   /// Removes a member via DELETE /api/v1/groups/members/{id} (204 No Content).
   Future<void> removeMember(String id, {CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.delete<void>(SettingsApiPaths.groupsMember(id), cancelToken: cancelToken)
+      () => _dio.delete<void>(
+        SettingsApiPaths.groupsMember(id),
+        cancelToken: cancelToken,
+      ),
     );
   }
 
   /// Updates a member's role via PUT /api/v1/groups/members/{id}/role (204 No Content).
-  Future<void> updateMemberRole(String id, String role, {CancelToken? cancelToken}) async {
+  Future<void> updateMemberRole(
+    String id,
+    String role, {
+    CancelToken? cancelToken,
+  }) async {
     await _guard(
       () => _dio.put<void>(
         SettingsApiPaths.groupsMemberRole(id),
@@ -164,7 +194,10 @@ class SettingsRepository {
   /// Fetches group storage quota from GET /api/v1/groups/storage.
   Future<GroupStorageInfo> fetchGroupStorage({CancelToken? cancelToken}) async {
     final r = await _guard(
-      () => _dio.get<Map<String, dynamic>>(SettingsApiPaths.groupsStorage, cancelToken: cancelToken),
+      () => _dio.get<Map<String, dynamic>>(
+        SettingsApiPaths.groupsStorage,
+        cancelToken: cancelToken,
+      ),
     );
     return GroupStorageInfo.fromJson(r.data ?? {});
   }
@@ -186,13 +219,19 @@ class SettingsRepository {
   }
 
   /// Fetches all group invitations from GET /api/v1/groups/invitations.
-  Future<List<GroupInvitation>> fetchInvitations({CancelToken? cancelToken}) async {
+  Future<List<GroupInvitation>> fetchInvitations({
+    CancelToken? cancelToken,
+  }) async {
     final r = await _guard(
-      () => _dio.get<dynamic>(SettingsApiPaths.groupsInvitations, cancelToken: cancelToken)
+      () => _dio.get<dynamic>(
+        SettingsApiPaths.groupsInvitations,
+        cancelToken: cancelToken,
+      ),
     );
     final data = r.data;
-    final items =
-        data is List ? data : (data as Map<String, dynamic>)['items'] as List? ?? [];
+    final items = data is List
+        ? data
+        : (data as Map<String, dynamic>)['items'] as List? ?? [];
     return items
         .cast<Map<String, dynamic>>()
         .map(GroupInvitation.fromJson)
@@ -200,7 +239,10 @@ class SettingsRepository {
   }
 
   /// Creates an invitation via POST /api/v1/groups/invitations.
-  Future<GroupInvitation> createInvitation({String? role, CancelToken? cancelToken}) async {
+  Future<GroupInvitation> createInvitation({
+    String? role,
+    CancelToken? cancelToken,
+  }) async {
     final r = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         SettingsApiPaths.groupsInvitations,
@@ -214,7 +256,10 @@ class SettingsRepository {
   /// Deletes an invitation via DELETE /api/v1/groups/invitations/{id} (204 No Content).
   Future<void> deleteInvitation(String id, {CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.delete<void>(SettingsApiPaths.groupsInvitation(id), cancelToken: cancelToken)
+      () => _dio.delete<void>(
+        SettingsApiPaths.groupsInvitation(id),
+        cancelToken: cancelToken,
+      ),
     );
   }
 
@@ -222,16 +267,26 @@ class SettingsRepository {
 
   /// Fetches all custom roles from GET /api/v1/roles.
   Future<List<GroupRole>> fetchRoles({CancelToken? cancelToken}) async {
-    final r = await _guard(() => _dio.get<dynamic>(SettingsApiPaths.roles, cancelToken: cancelToken));
+    final r = await _guard(
+      () => _dio.get<dynamic>(SettingsApiPaths.roles, cancelToken: cancelToken),
+    );
     final data = r.data;
-    final items =
-        data is List ? data : (data as Map<String, dynamic>)['items'] as List? ?? [];
+    final items = data is List
+        ? data
+        : (data as Map<String, dynamic>)['items'] as List? ?? [];
     return items.cast<Map<String, dynamic>>().map(GroupRole.fromJson).toList();
   }
 
   /// Fetches permission categories from GET /api/v1/permissions.
-  Future<List<RolePermissionCategory>> fetchPermissions({CancelToken? cancelToken}) async {
-    final r = await _guard(() => _dio.get<dynamic>(SettingsApiPaths.permissions, cancelToken: cancelToken));
+  Future<List<RolePermissionCategory>> fetchPermissions({
+    CancelToken? cancelToken,
+  }) async {
+    final r = await _guard(
+      () => _dio.get<dynamic>(
+        SettingsApiPaths.permissions,
+        cancelToken: cancelToken,
+      ),
+    );
     final list = r.data as List;
     return list
         .cast<Map<String, dynamic>>()
@@ -243,12 +298,17 @@ class SettingsRepository {
   Future<GroupRole> createRole(
     String name,
     String description,
-    List<String> permissions,
-  {CancelToken? cancelToken}) async {
+    List<String> permissions, {
+    CancelToken? cancelToken,
+  }) async {
     final r = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         SettingsApiPaths.roles,
-        data: {'name': name, 'description': description, 'permissions': permissions},
+        data: {
+          'name': name,
+          'description': description,
+          'permissions': permissions,
+        },
         cancelToken: cancelToken,
       ),
     );
@@ -260,12 +320,17 @@ class SettingsRepository {
     String id,
     String name,
     String description,
-    List<String> permissions,
-  {CancelToken? cancelToken}) async {
+    List<String> permissions, {
+    CancelToken? cancelToken,
+  }) async {
     await _guard(
       () => _dio.put<void>(
         SettingsApiPaths.role(id),
-        data: {'name': name, 'description': description, 'permissions': permissions},
+        data: {
+          'name': name,
+          'description': description,
+          'permissions': permissions,
+        },
         cancelToken: cancelToken,
       ),
     );
@@ -273,17 +338,28 @@ class SettingsRepository {
 
   /// Deletes a role via DELETE /api/v1/roles/{id} (204 No Content).
   Future<void> deleteRole(String id, {CancelToken? cancelToken}) async {
-    await _guard(() => _dio.delete<void>(SettingsApiPaths.role(id), cancelToken: cancelToken));
+    await _guard(
+      () => _dio.delete<void>(
+        SettingsApiPaths.role(id),
+        cancelToken: cancelToken,
+      ),
+    );
   }
 
   // --- Notifiers ---
 
   /// Fetches all notifiers from GET /api/v1/notifiers.
   Future<List<GroupNotifier>> fetchNotifiers({CancelToken? cancelToken}) async {
-    final r = await _guard(() => _dio.get<dynamic>(SettingsApiPaths.notifiers, cancelToken: cancelToken));
+    final r = await _guard(
+      () => _dio.get<dynamic>(
+        SettingsApiPaths.notifiers,
+        cancelToken: cancelToken,
+      ),
+    );
     final data = r.data;
-    final items =
-        data is List ? data : (data as Map<String, dynamic>)['items'] as List? ?? [];
+    final items = data is List
+        ? data
+        : (data as Map<String, dynamic>)['items'] as List? ?? [];
     return items
         .cast<Map<String, dynamic>>()
         .map(GroupNotifier.fromJson)
@@ -294,8 +370,9 @@ class SettingsRepository {
   Future<GroupNotifier> createNotifier(
     String name,
     String url,
-    bool isActive,
-  {CancelToken? cancelToken}) async {
+    bool isActive, {
+    CancelToken? cancelToken,
+  }) async {
     final r = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         SettingsApiPaths.notifiers,
@@ -313,7 +390,7 @@ class SettingsRepository {
     required String name,
     String? url,
     required bool isActive,
-  CancelToken? cancelToken,
+    CancelToken? cancelToken,
   }) async {
     await _guard(
       () => _dio.put<void>(
@@ -326,13 +403,22 @@ class SettingsRepository {
 
   /// Deletes a notifier via DELETE /api/v1/notifiers/{id} (204 No Content).
   Future<void> deleteNotifier(String id, {CancelToken? cancelToken}) async {
-    await _guard(() => _dio.delete<void>(SettingsApiPaths.notifier(id), cancelToken: cancelToken));
+    await _guard(
+      () => _dio.delete<void>(
+        SettingsApiPaths.notifier(id),
+        cancelToken: cancelToken,
+      ),
+    );
   }
 
   /// Sends a test notification via POST /api/v1/notifiers/test.
   Future<void> testNotifier(String id, {CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.post<void>(SettingsApiPaths.notifierTest, data: {'id': id}, cancelToken: cancelToken)
+      () => _dio.post<void>(
+        SettingsApiPaths.notifierTest,
+        data: {'id': id},
+        cancelToken: cancelToken,
+      ),
     );
   }
 
@@ -340,18 +426,22 @@ class SettingsRepository {
 
   /// Fetches all share links from GET /api/v1/shares.
   Future<List<GroupShare>> fetchShares({CancelToken? cancelToken}) async {
-    final r = await _guard(() => _dio.get<dynamic>(SettingsApiPaths.shares, cancelToken: cancelToken));
+    final r = await _guard(
+      () =>
+          _dio.get<dynamic>(SettingsApiPaths.shares, cancelToken: cancelToken),
+    );
     final data = r.data;
-    final items =
-        data is List ? data : (data as Map<String, dynamic>)['items'] as List? ?? [];
-    return items
-        .cast<Map<String, dynamic>>()
-        .map(GroupShare.fromJson)
-        .toList();
+    final items = data is List
+        ? data
+        : (data as Map<String, dynamic>)['items'] as List? ?? [];
+    return items.cast<Map<String, dynamic>>().map(GroupShare.fromJson).toList();
   }
 
   /// Creates a share link via POST /api/v1/shares with optional expiry and scope.
-  Future<GroupShare> createShare(CreateShareRequest request, {CancelToken? cancelToken}) async {
+  Future<GroupShare> createShare(
+    CreateShareRequest request, {
+    CancelToken? cancelToken,
+  }) async {
     final r = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         SettingsApiPaths.shares,
@@ -367,15 +457,25 @@ class SettingsRepository {
 
   /// Deletes a share link via DELETE /api/v1/shares/{id} (204 No Content).
   Future<void> deleteShare(String id, {CancelToken? cancelToken}) async {
-    await _guard(() => _dio.delete<void>(SettingsApiPaths.share(id), cancelToken: cancelToken));
+    await _guard(
+      () => _dio.delete<void>(
+        SettingsApiPaths.share(id),
+        cancelToken: cancelToken,
+      ),
+    );
   }
 
   // --- Subscription ---
 
   /// Returns subscription tier/status from GET /api/v1/users/self/subscription.
-  Future<UserSubscriptionDetail> fetchSubscriptionDetail({CancelToken? cancelToken}) async {
+  Future<UserSubscriptionDetail> fetchSubscriptionDetail({
+    CancelToken? cancelToken,
+  }) async {
     final r = await _guard(
-      () => _dio.get<Map<String, dynamic>>(SettingsApiPaths.usersSelfSubscription, cancelToken: cancelToken)
+      () => _dio.get<Map<String, dynamic>>(
+        SettingsApiPaths.usersSelfSubscription,
+        cancelToken: cancelToken,
+      ),
     );
     return UserSubscriptionDetail.fromJson(r.data ?? {});
   }
@@ -383,7 +483,10 @@ class SettingsRepository {
   /// Returns usage quotas from GET /api/v1/users/self/usage.
   Future<UserUsage> fetchUsage({CancelToken? cancelToken}) async {
     final r = await _guard(
-      () => _dio.get<Map<String, dynamic>>(SettingsApiPaths.usersSelfUsage, cancelToken: cancelToken)
+      () => _dio.get<Map<String, dynamic>>(
+        SettingsApiPaths.usersSelfUsage,
+        cancelToken: cancelToken,
+      ),
     );
     return UserUsage.fromJson(r.data ?? {});
   }
@@ -391,7 +494,10 @@ class SettingsRepository {
   /// Returns last 5 payment entries from GET /api/v1/users/self/payments.
   Future<List<PaymentEntry>> fetchPayments({CancelToken? cancelToken}) async {
     final r = await _guard(
-      () => _dio.get<dynamic>(SettingsApiPaths.usersSelfPayments, cancelToken: cancelToken)
+      () => _dio.get<dynamic>(
+        SettingsApiPaths.usersSelfPayments,
+        cancelToken: cancelToken,
+      ),
     );
     final data = r.data;
     final items = data is List
@@ -407,7 +513,11 @@ class SettingsRepository {
   /// Cancels the active subscription via POST /api/v1/subscription/cancel (204).
   Future<void> cancelSubscription({CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.post<void>(SettingsApiPaths.subscriptionCancel, data: {}, cancelToken: cancelToken)
+      () => _dio.post<void>(
+        SettingsApiPaths.subscriptionCancel,
+        data: {},
+        cancelToken: cancelToken,
+      ),
     );
   }
 
@@ -415,7 +525,10 @@ class SettingsRepository {
 
   /// Exports a backup archive via POST /api/v1/backups/export.
   /// [modules] filters which data is included (empty = all).
-  Future<Uint8List> exportBackup(List<String> modules, {CancelToken? cancelToken}) async {
+  Future<Uint8List> exportBackup(
+    List<String> modules, {
+    CancelToken? cancelToken,
+  }) async {
     final r = await _guard(
       () => _dio.post<List<int>>(
         SettingsApiPaths.backupsExport,
@@ -429,13 +542,21 @@ class SettingsRepository {
 
   /// Imports a backup archive via POST /api/v1/backups/import (204).
   /// [strategy] is one of 'merge' or 'replace'.
-  Future<void> importBackup(File file, String strategy, {CancelToken? cancelToken}) async {
+  Future<void> importBackup(
+    File file,
+    String strategy, {
+    CancelToken? cancelToken,
+  }) async {
     final formData = FormData.fromMap({
       'file': await MultipartFile.fromFile(file.path, filename: 'backup.zip'),
       'strategy': strategy,
     });
     await _guard(
-      () => _dio.post<void>(SettingsApiPaths.backupsImport, data: formData, cancelToken: cancelToken)
+      () => _dio.post<void>(
+        SettingsApiPaths.backupsImport,
+        data: formData,
+        cancelToken: cancelToken,
+      ),
     );
   }
 
@@ -444,22 +565,22 @@ class SettingsRepository {
   /// Returns all soft-deleted items from GET /api/v1/trash.
   Future<List<TrashItem>> fetchTrash({CancelToken? cancelToken}) async {
     final r = await _guard(
-      () => _dio.get<dynamic>(SettingsApiPaths.trash, cancelToken: cancelToken)
+      () => _dio.get<dynamic>(SettingsApiPaths.trash, cancelToken: cancelToken),
     );
     final data = r.data;
     final items = data is List
         ? data
         : (data as Map<String, dynamic>)['items'] as List? ?? [];
-    return items
-        .cast<Map<String, dynamic>>()
-        .map(TrashItem.fromJson)
-        .toList();
+    return items.cast<Map<String, dynamic>>().map(TrashItem.fromJson).toList();
   }
 
   /// Restores a trashed item via POST /api/v1/trash/{id}/restore (204).
   Future<void> restoreTrashItem(String id, {CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.post<void>(SettingsApiPaths.trashRestore(id), cancelToken: cancelToken)
+      () => _dio.post<void>(
+        SettingsApiPaths.trashRestore(id),
+        cancelToken: cancelToken,
+      ),
     );
   }
 
@@ -468,35 +589,55 @@ class SettingsRepository {
   /// POST /api/v1/actions/ensure-asset-ids — backfill missing asset IDs.
   Future<void> runEnsureAssetIds({CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.post<void>(ActionsApiPaths.ensureAssetIds, data: {}, cancelToken: cancelToken),
+      () => _dio.post<void>(
+        ActionsApiPaths.ensureAssetIds,
+        data: {},
+        cancelToken: cancelToken,
+      ),
     );
   }
 
   /// POST /api/v1/actions/set-primary-photos — promote one photo per item.
   Future<void> runSetPrimaryPhotos({CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.post<void>(ActionsApiPaths.setPrimaryPhotos, data: {}, cancelToken: cancelToken),
+      () => _dio.post<void>(
+        ActionsApiPaths.setPrimaryPhotos,
+        data: {},
+        cancelToken: cancelToken,
+      ),
     );
   }
 
   /// POST /api/v1/actions/create-missing-thumbnails — generate thumbnails.
   Future<void> runCreateMissingThumbnails({CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.post<void>(ActionsApiPaths.createMissingThumbnails, data: {}, cancelToken: cancelToken),
+      () => _dio.post<void>(
+        ActionsApiPaths.createMissingThumbnails,
+        data: {},
+        cancelToken: cancelToken,
+      ),
     );
   }
 
   /// POST /api/v1/actions/zero-item-time-fields — zero out invalid timestamps.
   Future<void> runZeroItemTimeFields({CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.post<void>(ActionsApiPaths.zeroItemTimeFields, data: {}, cancelToken: cancelToken),
+      () => _dio.post<void>(
+        ActionsApiPaths.zeroItemTimeFields,
+        data: {},
+        cancelToken: cancelToken,
+      ),
     );
   }
 
   /// POST /api/v1/actions/ensure-import-refs — backfill missing import source IDs.
   Future<void> runEnsureImportRefs({CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.post<void>(ActionsApiPaths.ensureImportRefs, data: {}, cancelToken: cancelToken),
+      () => _dio.post<void>(
+        ActionsApiPaths.ensureImportRefs,
+        data: {},
+        cancelToken: cancelToken,
+      ),
     );
   }
 
@@ -505,7 +646,10 @@ class SettingsRepository {
   /// 'DELETE' confirmation is performed by the ToolsController.
   Future<void> wipeInventory({CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.post<void>(ActionsApiPaths.wipeInventory, cancelToken: cancelToken),
+      () => _dio.post<void>(
+        ActionsApiPaths.wipeInventory,
+        cancelToken: cancelToken,
+      ),
     );
   }
 
@@ -514,7 +658,10 @@ class SettingsRepository {
   /// Fetches all API keys from GET /api/v1/api-keys.
   Future<List<ApiKey>> fetchApiKeys({CancelToken? cancelToken}) async {
     final r = await _guard(
-      () => _dio.get<List<dynamic>>(SettingsApiPaths.apiKeys, cancelToken: cancelToken)
+      () => _dio.get<List<dynamic>>(
+        SettingsApiPaths.apiKeys,
+        cancelToken: cancelToken,
+      ),
     );
     return (r.data ?? [])
         .cast<Map<String, dynamic>>()
@@ -537,7 +684,10 @@ class SettingsRepository {
   /// Deletes an API key via DELETE /api/v1/api-keys/{id} (204 No Content).
   Future<void> deleteApiKey(String id, {CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.delete<void>(SettingsApiPaths.apiKey(id), cancelToken: cancelToken)
+      () => _dio.delete<void>(
+        SettingsApiPaths.apiKey(id),
+        cancelToken: cancelToken,
+      ),
     );
   }
 
@@ -549,7 +699,7 @@ class SettingsRepository {
     String? topic,
     String? status,
     int? limit,
-  CancelToken? cancelToken,
+    CancelToken? cancelToken,
   }) async {
     final r = await _guard(
       () => _dio.get<dynamic>(
@@ -574,7 +724,12 @@ class SettingsRepository {
 
   /// Clears all notification log entries via DELETE /api/v1/notifications/log.
   Future<void> clearNotificationLog({CancelToken? cancelToken}) async {
-    await _guard(() => _dio.delete<void>(NotificationsApiPaths.log, cancelToken: cancelToken));
+    await _guard(
+      () => _dio.delete<void>(
+        NotificationsApiPaths.log,
+        cancelToken: cancelToken,
+      ),
+    );
   }
 
   // ─── MCP (Model Context Protocol) ────────────────────────────────────────────
@@ -582,13 +737,19 @@ class SettingsRepository {
   /// GET /api/v1/mcp/config.
   Future<McpConfig> getMcpConfig({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(McpApiPaths.mcpConfig, cancelToken: cancelToken),
+      () => _dio.get<Map<String, dynamic>>(
+        McpApiPaths.mcpConfig,
+        cancelToken: cancelToken,
+      ),
     );
     return McpConfig.fromJson(response.data!);
   }
 
   /// PUT /api/v1/mcp/config.
-  Future<McpConfig> updateMcpConfig(McpConfig config, {CancelToken? cancelToken}) async {
+  Future<McpConfig> updateMcpConfig(
+    McpConfig config, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.put<Map<String, dynamic>>(
         McpApiPaths.mcpConfig,

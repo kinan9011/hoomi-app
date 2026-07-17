@@ -18,9 +18,11 @@ Widget _wrap({required Widget child}) {
 
 void main() {
   testWidgets('renders loading state with skeleton', (tester) async {
-    await tester.pumpWidget(_wrap(
-      child: RecentTransactionsWidget(onSeeAll: () {}, onRetry: () {}),
-    ));
+    await tester.pumpWidget(
+      _wrap(
+        child: RecentTransactionsWidget(onSeeAll: () {}, onRetry: () {}),
+      ),
+    );
     await tester.pump();
     expect(find.text('Recent'), findsOneWidget);
     expect(find.text('See all'), findsOneWidget);
@@ -52,8 +54,9 @@ void main() {
   testWidgets('renders rows when data present', (tester) async {
     final container = ProviderContainer();
     addTearDown(container.dispose);
-    container.read(recentTransactionsProvider.notifier).state =
-        AsyncValue.data([
+    container
+        .read(recentTransactionsProvider.notifier)
+        .state = AsyncValue.data([
       RecentTransactionRow(
         payeeLabel: 'Coffee Shop',
         amountLabel: r'-$5.50',

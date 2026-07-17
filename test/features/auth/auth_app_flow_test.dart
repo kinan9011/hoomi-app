@@ -14,6 +14,7 @@ import 'package:hoomi_app/features/dashboard/data/dashboard_repository.dart';
 import 'package:hoomi_app/features/dashboard/models/dashboard_models.dart';
 import 'package:hoomi_app/features/payments/data/payment_repository.dart';
 import 'package:hoomi_app/features/payments/models/subscription_models.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class _FakeTokenStore extends AuthTokenStore {
   _FakeTokenStore() : super(_InMemorySecureStorage());
@@ -31,8 +32,7 @@ class _InMemorySecureStorage extends FlutterSecureStorage {
     WebOptions? webOptions,
     AppleOptions? mOptions,
     WindowsOptions? wOptions,
-  }) async =>
-      _store[key];
+  }) async => _store[key];
 
   @override
   Future<void> write({
@@ -77,7 +77,9 @@ class _FakePaymentRepository extends PaymentRepository {
   void initIAP(dynamic notifier) {}
 
   @override
-  Future<SubscriptionStatus> fetchSubscriptionStatus({CancelToken? cancelToken}) async {
+  Future<SubscriptionStatus> fetchSubscriptionStatus({
+    CancelToken? cancelToken,
+  }) async {
     return const SubscriptionStatus(
       tier: SubscriptionTier.free,
       isActive: true,
@@ -212,6 +214,9 @@ void main() {
           serverConfigControllerProvider.overrideWith(
             (ref) => _TestServerConfigController('http://localhost:7745'),
           ),
+          sharedPreferencesProvider.overrideWithValue(
+            await SharedPreferences.getInstance(),
+          ),
         ],
         child: const HoomiApp(),
       ),
@@ -245,6 +250,9 @@ void main() {
             ),
             serverConfigControllerProvider.overrideWith(
               (ref) => _TestServerConfigController('http://localhost:7745'),
+            ),
+            sharedPreferencesProvider.overrideWithValue(
+              await SharedPreferences.getInstance(),
             ),
           ],
           child: const HoomiApp(),
@@ -281,6 +289,9 @@ void main() {
           ),
           serverConfigControllerProvider.overrideWith(
             (ref) => _TestServerConfigController('http://localhost:7745'),
+          ),
+          sharedPreferencesProvider.overrideWithValue(
+            await SharedPreferences.getInstance(),
           ),
         ],
         child: const HoomiApp(),
@@ -336,6 +347,9 @@ void main() {
           ),
           serverConfigControllerProvider.overrideWith(
             (ref) => _TestServerConfigController('http://localhost:7745'),
+          ),
+          sharedPreferencesProvider.overrideWithValue(
+            await SharedPreferences.getInstance(),
           ),
         ],
         child: const HoomiApp(),

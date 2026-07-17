@@ -24,7 +24,7 @@ class FoodTableView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // We gracefully fallback to default themes if HoomiColors is missing, 
+    // We gracefully fallback to default themes if HoomiColors is missing,
     // though the app ensures it is provided.
     final colors = Theme.of(context).extension<HoomiColors>();
     final l10n = AppLocalizations.of(context)!;
@@ -41,7 +41,11 @@ class FoodTableView extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.fastfood_outlined, size: 48, color: colors?.inkMuted ?? Theme.of(context).disabledColor),
+              Icon(
+                Icons.fastfood_outlined,
+                size: 48,
+                color: colors?.inkMuted ?? Theme.of(context).disabledColor,
+              ),
               const SizedBox(height: 16),
               Text(
                 'No food items available', // Kept generic as empty state localization wasn't added
@@ -71,16 +75,22 @@ class FoodTableView extends StatelessWidget {
           );
         }
 
-        return _buildDesktopTable(context, colors, isDarkMode, sortedColumns, l10n);
-      }
+        return _buildDesktopTable(
+          context,
+          colors,
+          isDarkMode,
+          sortedColumns,
+          l10n,
+        );
+      },
     );
   }
 
   Widget _buildMobileCard(
-    BuildContext context, 
-    FoodItemOut item, 
-    HoomiColors? colors, 
-    bool isDarkMode, 
+    BuildContext context,
+    FoodItemOut item,
+    HoomiColors? colors,
+    bool isDarkMode,
     AppLocalizations l10n,
   ) {
     return Card(
@@ -89,7 +99,10 @@ class FoodTableView extends StatelessWidget {
       color: colors?.surface ?? Theme.of(context).cardColor,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        side: BorderSide(color: colors?.hairline ?? Theme.of(context).dividerColor, width: 1),
+        side: BorderSide(
+          color: colors?.hairline ?? Theme.of(context).dividerColor,
+          width: 1,
+        ),
       ),
       child: InkWell(
         onTap: () => onTap(item.id),
@@ -123,24 +136,44 @@ class FoodTableView extends StatelessWidget {
                 runSpacing: 8,
                 children: [
                   if (visibleColumns.contains(FoodTableColumn.category))
-                    _buildInfoChip(Icons.category_outlined, item.category?.name ?? '-', colors),
+                    _buildInfoChip(
+                      Icons.category_outlined,
+                      item.category?.name ?? '-',
+                      colors,
+                    ),
                   if (visibleColumns.contains(FoodTableColumn.quantity))
-                    _buildInfoChip(Icons.scale_outlined, '${item.quantity} ${item.unit.name}', colors),
+                    _buildInfoChip(
+                      Icons.scale_outlined,
+                      '${item.quantity} ${item.unit.name}',
+                      colors,
+                    ),
                   if (visibleColumns.contains(FoodTableColumn.price))
                     _buildInfoChip(
-                      Icons.attach_money_outlined, 
-                      item.price != null ? NumberFormat.currency(symbol: '\$').format(item.price) : '-', 
+                      Icons.attach_money_outlined,
+                      item.price != null
+                          ? NumberFormat.currency(
+                              symbol: '\$',
+                            ).format(item.price)
+                          : '-',
                       colors,
                     ),
                   if (visibleColumns.contains(FoodTableColumn.expiry))
                     _buildInfoChip(
-                      Icons.event_outlined, 
-                      item.expiryDate != null ? DateFormat.yMd().format(item.expiryDate!) : '-', 
+                      Icons.event_outlined,
+                      item.expiryDate != null
+                          ? DateFormat.yMd().format(item.expiryDate!)
+                          : '-',
                       colors,
-                      isExpired: item.expiryDate != null && item.expiryDate!.isBefore(DateTime.now()),
+                      isExpired:
+                          item.expiryDate != null &&
+                          item.expiryDate!.isBefore(DateTime.now()),
                     ),
                   if (visibleColumns.contains(FoodTableColumn.location))
-                    _buildInfoChip(Icons.place_outlined, item.location?.name ?? '-', colors),
+                    _buildInfoChip(
+                      Icons.place_outlined,
+                      item.location?.name ?? '-',
+                      colors,
+                    ),
                 ],
               ),
             ],
@@ -150,8 +183,15 @@ class FoodTableView extends StatelessWidget {
     );
   }
 
-  Widget _buildInfoChip(IconData icon, String text, HoomiColors? colors, {bool isExpired = false}) {
-    final color = isExpired ? (colors?.danger ?? Colors.red) : (colors?.inkMuted ?? Colors.grey);
+  Widget _buildInfoChip(
+    IconData icon,
+    String text,
+    HoomiColors? colors, {
+    bool isExpired = false,
+  }) {
+    final color = isExpired
+        ? (colors?.danger ?? Colors.red)
+        : (colors?.inkMuted ?? Colors.grey);
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -170,9 +210,9 @@ class FoodTableView extends StatelessWidget {
   }
 
   Widget _buildDesktopTable(
-    BuildContext context, 
-    HoomiColors? colors, 
-    bool isDarkMode, 
+    BuildContext context,
+    HoomiColors? colors,
+    bool isDarkMode,
     List<FoodTableColumn> sortedColumns,
     AppLocalizations l10n,
   ) {
@@ -182,7 +222,10 @@ class FoodTableView extends StatelessWidget {
       color: colors?.surface ?? Theme.of(context).cardColor,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        side: BorderSide(color: colors?.hairline ?? Theme.of(context).dividerColor, width: 1),
+        side: BorderSide(
+          color: colors?.hairline ?? Theme.of(context).dividerColor,
+          width: 1,
+        ),
       ),
       clipBehavior: Clip.antiAlias,
       child: SingleChildScrollView(
@@ -191,7 +234,9 @@ class FoodTableView extends StatelessWidget {
           child: DataTable(
             showCheckboxColumn: false,
             headingRowColor: WidgetStateProperty.resolveWith(
-              (states) => colors?.surfaceAlt ?? Theme.of(context).colorScheme.surfaceContainerHighest,
+              (states) =>
+                  colors?.surfaceAlt ??
+                  Theme.of(context).colorScheme.surfaceContainerHighest,
             ),
             headingTextStyle: Theme.of(context).textTheme.titleSmall?.copyWith(
               fontWeight: FontWeight.bold,
@@ -231,34 +276,68 @@ class FoodTableView extends StatelessWidget {
                                 Text(item.icon),
                                 const SizedBox(width: 8),
                               ],
-                              Text(item.name, style: TextStyle(fontWeight: FontWeight.w500, color: colors?.ink)),
+                              Text(
+                                item.name,
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w500,
+                                  color: colors?.ink,
+                                ),
+                              ),
                             ],
                           ),
                         );
                       case FoodTableColumn.category:
-                        return DataCell(Text(item.category?.name ?? '-', style: TextStyle(color: colors?.inkSoft)));
-                      case FoodTableColumn.quantity:
-                        return DataCell(Text('${item.quantity} ${item.unit.name}', style: TextStyle(color: colors?.inkSoft)));
-                      case FoodTableColumn.price:
-                        return DataCell(Text(
-                          item.price != null
-                              ? NumberFormat.currency(symbol: '\$').format(item.price)
-                              : '-',
-                          style: TextStyle(color: colors?.inkSoft),
-                        ));
-                      case FoodTableColumn.expiry:
-                        final isExpired = item.expiryDate != null && item.expiryDate!.isBefore(DateTime.now());
-                        return DataCell(Text(
-                          item.expiryDate != null
-                              ? DateFormat.yMd().format(item.expiryDate!)
-                              : '-',
-                          style: TextStyle(
-                            color: isExpired ? (colors?.danger ?? Theme.of(context).colorScheme.error) : colors?.inkSoft,
-                            fontWeight: isExpired ? FontWeight.bold : FontWeight.normal,
+                        return DataCell(
+                          Text(
+                            item.category?.name ?? '-',
+                            style: TextStyle(color: colors?.inkSoft),
                           ),
-                        ));
+                        );
+                      case FoodTableColumn.quantity:
+                        return DataCell(
+                          Text(
+                            '${item.quantity} ${item.unit.name}',
+                            style: TextStyle(color: colors?.inkSoft),
+                          ),
+                        );
+                      case FoodTableColumn.price:
+                        return DataCell(
+                          Text(
+                            item.price != null
+                                ? NumberFormat.currency(
+                                    symbol: '\$',
+                                  ).format(item.price)
+                                : '-',
+                            style: TextStyle(color: colors?.inkSoft),
+                          ),
+                        );
+                      case FoodTableColumn.expiry:
+                        final isExpired =
+                            item.expiryDate != null &&
+                            item.expiryDate!.isBefore(DateTime.now());
+                        return DataCell(
+                          Text(
+                            item.expiryDate != null
+                                ? DateFormat.yMd().format(item.expiryDate!)
+                                : '-',
+                            style: TextStyle(
+                              color: isExpired
+                                  ? (colors?.danger ??
+                                        Theme.of(context).colorScheme.error)
+                                  : colors?.inkSoft,
+                              fontWeight: isExpired
+                                  ? FontWeight.bold
+                                  : FontWeight.normal,
+                            ),
+                          ),
+                        );
                       case FoodTableColumn.location:
-                        return DataCell(Text(item.location?.name ?? '-', style: TextStyle(color: colors?.inkSoft)));
+                        return DataCell(
+                          Text(
+                            item.location?.name ?? '-',
+                            style: TextStyle(color: colors?.inkSoft),
+                          ),
+                        );
                     }
                   }),
                   DataCell(_buildActionButtons(context, item, colors, l10n)),
@@ -271,7 +350,12 @@ class FoodTableView extends StatelessWidget {
     );
   }
 
-  Widget _buildActionButtons(BuildContext context, FoodItemOut item, HoomiColors? colors, AppLocalizations l10n) {
+  Widget _buildActionButtons(
+    BuildContext context,
+    FoodItemOut item,
+    HoomiColors? colors,
+    AppLocalizations l10n,
+  ) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [

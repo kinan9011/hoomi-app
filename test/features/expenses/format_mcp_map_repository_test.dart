@@ -109,24 +109,27 @@ void main() {
   });
 
   group('Map tile proxy (API-16)', () {
-    test('fetchMapTile GETs /map/tiles/{provider}/{z}/{x}/{y} as bytes', () async {
-      adapter.onGetBytes = (_) => Uint8List.fromList(<int>[
-        0x89,
-        0x50,
-        0x4E,
-        0x47,
-        0x0D,
-        0x0A,
-        0x1A,
-        0x0A,
-      ]);
-      final bytes = await repo.fetchMapTile('osm', 5, 14, 12);
-      expect(bytes, isA<List<int>>());
-      expect(bytes, hasLength(8));
-      expect(bytes[0], 0x89);
-      expect(bytes[1], 0x50);
-      expect(adapter.lastGet, '/api/v1/expenses/map/tiles/osm/5/14/12');
-    });
+    test(
+      'fetchMapTile GETs /map/tiles/{provider}/{z}/{x}/{y} as bytes',
+      () async {
+        adapter.onGetBytes = (_) => Uint8List.fromList(<int>[
+          0x89,
+          0x50,
+          0x4E,
+          0x47,
+          0x0D,
+          0x0A,
+          0x1A,
+          0x0A,
+        ]);
+        final bytes = await repo.fetchMapTile('osm', 5, 14, 12);
+        expect(bytes, isA<List<int>>());
+        expect(bytes, hasLength(8));
+        expect(bytes[0], 0x89);
+        expect(bytes[1], 0x50);
+        expect(adapter.lastGet, '/api/v1/expenses/map/tiles/osm/5/14/12');
+      },
+    );
 
     test('fetchMapTile round-trips arbitrary binary payload', () async {
       final payload = Uint8List.fromList(List<int>.generate(64, (i) => i));

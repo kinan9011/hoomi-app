@@ -41,7 +41,8 @@ class SubscriptionScreen extends ConsumerWidget {
     ThemeData theme,
     ColorScheme colorScheme,
   ) {
-    final isAnyLoading = state.subscriptionData is AsyncLoading ||
+    final isAnyLoading =
+        state.subscriptionData is AsyncLoading ||
         state.usageData is AsyncLoading ||
         state.paymentsData is AsyncLoading;
 
@@ -78,8 +79,7 @@ class SubscriptionScreen extends ConsumerWidget {
           used: usageValue.itemsUsed,
           max: usageValue.itemsMax,
           unlimitedLabel: l10n.subscriptionUsageUnlimited,
-          valueLabel: (used, max) =>
-              l10n.subscriptionUsageValue(used, max),
+          valueLabel: (used, max) => l10n.subscriptionUsageValue(used, max),
         ),
         const SizedBox(height: 8),
         _UsageMeter(
@@ -87,8 +87,7 @@ class SubscriptionScreen extends ConsumerWidget {
           used: usageValue.storageUsedMb,
           max: usageValue.storageMaxMb,
           unlimitedLabel: l10n.subscriptionUsageUnlimited,
-          valueLabel: (used, max) =>
-              l10n.subscriptionUsageValue(used, max),
+          valueLabel: (used, max) => l10n.subscriptionUsageValue(used, max),
         ),
         const SizedBox(height: 8),
         _UsageMeter(
@@ -96,14 +95,15 @@ class SubscriptionScreen extends ConsumerWidget {
           used: usageValue.membersUsed,
           max: usageValue.membersMax,
           unlimitedLabel: l10n.subscriptionUsageUnlimited,
-          valueLabel: (used, max) =>
-              l10n.subscriptionUsageValue(used, max),
+          valueLabel: (used, max) => l10n.subscriptionUsageValue(used, max),
         ),
         const SizedBox(height: 24),
 
         // Section 3: Billing History
-        Text(l10n.subscriptionBillingSection,
-            style: theme.textTheme.titleMedium),
+        Text(
+          l10n.subscriptionBillingSection,
+          style: theme.textTheme.titleMedium,
+        ),
         const SizedBox(height: 8),
         if (paymentsValue.isEmpty)
           ListTile(
@@ -111,9 +111,9 @@ class SubscriptionScreen extends ConsumerWidget {
             title: Text(l10n.subscriptionBillingEmpty),
           )
         else
-          ...paymentsValue.take(5).map(
-                (p) => _PaymentTile(payment: p, theme: theme),
-              ),
+          ...paymentsValue
+              .take(5)
+              .map((p) => _PaymentTile(payment: p, theme: theme)),
         TextButton(
           onPressed: null,
           child: Text(l10n.subscriptionBillingViewAll),
@@ -167,7 +167,9 @@ class SubscriptionScreen extends ConsumerWidget {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          success ? l10n.subscriptionCancelSuccess : l10n.subscriptionCancelError,
+          success
+              ? l10n.subscriptionCancelSuccess
+              : l10n.subscriptionCancelError,
         ),
       ),
     );
@@ -224,10 +226,7 @@ class _PlanCard extends StatelessWidget {
                   l10n.subscriptionCurrentPlan,
                   style: theme.textTheme.titleMedium,
                 ),
-                Chip(
-                  label: Text(tierLabel),
-                  backgroundColor: chipColor,
-                ),
+                Chip(label: Text(tierLabel), backgroundColor: chipColor),
               ],
             ),
             const SizedBox(height: 8),
@@ -318,9 +317,7 @@ class _UsageMeter extends StatelessWidget {
             children: [
               Text(label, style: theme.textTheme.bodyMedium),
               Text(
-                isUnlimited
-                    ? unlimitedLabel
-                    : valueLabel('$used', '${max!}'),
+                isUnlimited ? unlimitedLabel : valueLabel('$used', '${max!}'),
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                 ),

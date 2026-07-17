@@ -13,7 +13,10 @@ void main() {
     });
 
     test('location detail path matches backend spec', () {
-      expect(LocationsApiPaths.location('abc'), equals('/api/v1/locations/abc'));
+      expect(
+        LocationsApiPaths.location('abc'),
+        equals('/api/v1/locations/abc'),
+      );
     });
 
     test('floor plan path matches backend spec', () {

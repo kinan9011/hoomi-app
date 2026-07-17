@@ -21,12 +21,12 @@ class FoodBatchesState {
   });
 
   const FoodBatchesState.initial(this.itemId)
-      : status = FoodBatchesStatus.initial,
-        batches = const <FoodItemBatchOut>[],
-        isRefreshing = false,
-        error = null,
-        mutationStatus = FoodBatchesMutationStatus.idle,
-        mutationError = null;
+    : status = FoodBatchesStatus.initial,
+      batches = const <FoodItemBatchOut>[],
+      isRefreshing = false,
+      error = null,
+      mutationStatus = FoodBatchesMutationStatus.idle,
+      mutationError = null;
 
   final String itemId;
   final FoodBatchesStatus status;
@@ -53,8 +53,9 @@ class FoodBatchesState {
       isRefreshing: isRefreshing ?? this.isRefreshing,
       error: clearError ? null : (error ?? this.error),
       mutationStatus: mutationStatus ?? this.mutationStatus,
-      mutationError:
-          clearMutationError ? null : (mutationError ?? this.mutationError),
+      mutationError: clearMutationError
+          ? null
+          : (mutationError ?? this.mutationError),
     );
   }
 }
@@ -64,9 +65,9 @@ class FoodBatchesController extends StateNotifier<FoodBatchesState> {
     required FoodRepository repository,
     required CancelToken cancelToken,
     required String itemId,
-  })  : _repository = repository,
-        _cancelToken = cancelToken,
-        super(FoodBatchesState.initial(itemId));
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(FoodBatchesState.initial(itemId));
 
   final FoodRepository _repository;
   final CancelToken _cancelToken;
@@ -78,8 +79,10 @@ class FoodBatchesController extends StateNotifier<FoodBatchesState> {
       clearError: true,
     );
     try {
-      final results = await _repository.fetchBatches(state.itemId,
-          cancelToken: _cancelToken);
+      final results = await _repository.fetchBatches(
+        state.itemId,
+        cancelToken: _cancelToken,
+      );
       if (!mounted) return;
       state = state.copyWith(
         status: results.isEmpty
@@ -92,25 +95,21 @@ class FoodBatchesController extends StateNotifier<FoodBatchesState> {
       if (e.type == DioExceptionType.cancel) return;
       if (!mounted) return;
       printError(e, null, '[FoodBatchesController] load failed');
-      state = state.copyWith(
-        status: FoodBatchesStatus.failure,
-        error: e,
-      );
+      state = state.copyWith(status: FoodBatchesStatus.failure, error: e);
     } catch (error) {
       if (!mounted) return;
       printError(error, null, '[FoodBatchesController] load failed');
-      state = state.copyWith(
-        status: FoodBatchesStatus.failure,
-        error: error,
-      );
+      state = state.copyWith(status: FoodBatchesStatus.failure, error: error);
     }
   }
 
   Future<void> refresh() async {
     state = state.copyWith(isRefreshing: true, clearError: true);
     try {
-      final results = await _repository.fetchBatches(state.itemId,
-          cancelToken: _cancelToken);
+      final results = await _repository.fetchBatches(
+        state.itemId,
+        cancelToken: _cancelToken,
+      );
       if (!mounted) return;
       state = state.copyWith(
         status: results.isEmpty
@@ -133,8 +132,11 @@ class FoodBatchesController extends StateNotifier<FoodBatchesState> {
       clearMutationError: true,
     );
     try {
-      await _repository.createBatch(state.itemId, request,
-          cancelToken: _cancelToken);
+      await _repository.createBatch(
+        state.itemId,
+        request,
+        cancelToken: _cancelToken,
+      );
       if (!mounted) return;
       state = state.copyWith(mutationStatus: FoodBatchesMutationStatus.success);
       await load();
@@ -162,8 +164,12 @@ class FoodBatchesController extends StateNotifier<FoodBatchesState> {
       clearMutationError: true,
     );
     try {
-      await _repository.updateBatch(state.itemId, batchId, request,
-          cancelToken: _cancelToken);
+      await _repository.updateBatch(
+        state.itemId,
+        batchId,
+        request,
+        cancelToken: _cancelToken,
+      );
       if (!mounted) return;
       state = state.copyWith(mutationStatus: FoodBatchesMutationStatus.success);
       await load();
@@ -191,8 +197,11 @@ class FoodBatchesController extends StateNotifier<FoodBatchesState> {
       clearMutationError: true,
     );
     try {
-      await _repository.deleteBatch(state.itemId, batchId,
-          cancelToken: _cancelToken);
+      await _repository.deleteBatch(
+        state.itemId,
+        batchId,
+        cancelToken: _cancelToken,
+      );
       if (!mounted) return;
       state = state.copyWith(mutationStatus: FoodBatchesMutationStatus.success);
       await load();
@@ -224,11 +233,11 @@ class FoodBatchesController extends StateNotifier<FoodBatchesState> {
 
 final foodBatchesControllerProvider = StateNotifierProvider.autoDispose
     .family<FoodBatchesController, FoodBatchesState, String>((ref, itemId) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return FoodBatchesController(
-    repository: ref.read(foodRepositoryProvider),
-    cancelToken: cancelToken,
-    itemId: itemId,
-  )..load();
-});
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return FoodBatchesController(
+        repository: ref.read(foodRepositoryProvider),
+        cancelToken: cancelToken,
+        itemId: itemId,
+      )..load();
+    });

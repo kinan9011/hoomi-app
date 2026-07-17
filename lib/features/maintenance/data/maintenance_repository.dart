@@ -26,11 +26,7 @@ class MaintenanceRepository {
     final response = await _guard(
       () => _dio.get<dynamic>(
         ItemsApiPaths.maintenanceList,
-        queryParameters: {
-          'status': status,
-          'page': page,
-          'pageSize': pageSize,
-        },
+        queryParameters: {'status': status, 'page': page, 'pageSize': pageSize},
         cancelToken: cancelToken,
       ),
     );
@@ -66,10 +62,7 @@ class MaintenanceRepository {
     final response = await _guard(
       () => _dio.put<Map<String, dynamic>>(
         ItemsApiPaths.maintenance(entryId),
-        data: {
-          'name': name,
-          'completedDate': apiDateOnly(DateTime.now()),
-        },
+        data: {'name': name, 'completedDate': apiDateOnly(DateTime.now())},
         cancelToken: cancelToken,
       ),
     );
@@ -85,10 +78,7 @@ class MaintenanceRepository {
     final response = await _guard(
       () => _dio.put<Map<String, dynamic>>(
         ItemsApiPaths.maintenance(entryId),
-        data: {
-          'name': name,
-          'scheduledDate': apiDateOnly(newScheduledDate),
-        },
+        data: {'name': name, 'scheduledDate': apiDateOnly(newScheduledDate)},
         cancelToken: cancelToken,
       ),
     );
@@ -96,7 +86,12 @@ class MaintenanceRepository {
   }
 
   Future<void> deleteEntry(String entryId, {CancelToken? cancelToken}) async {
-    await _guard(() => _dio.delete<void>(ItemsApiPaths.maintenance(entryId), cancelToken: cancelToken));
+    await _guard(
+      () => _dio.delete<void>(
+        ItemsApiPaths.maintenance(entryId),
+        cancelToken: cancelToken,
+      ),
+    );
   }
 
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {

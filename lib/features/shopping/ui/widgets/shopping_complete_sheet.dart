@@ -22,13 +22,11 @@ class ShoppingCompleteSheet extends ConsumerStatefulWidget {
       _ShoppingCompleteSheetState();
 }
 
-class _ShoppingCompleteSheetState
-    extends ConsumerState<ShoppingCompleteSheet> {
+class _ShoppingCompleteSheetState extends ConsumerState<ShoppingCompleteSheet> {
   final Map<String, CompleteAction> _resolutions = {};
   bool _submitting = false;
 
-  bool get allResolved =>
-      _resolutions.length == widget.uncheckedItems.length;
+  bool get allResolved => _resolutions.length == widget.uncheckedItems.length;
 
   Future<void> _submit() async {
     setState(() => _submitting = true);
@@ -38,9 +36,9 @@ class _ShoppingCompleteSheetState
           .completeList(widget.listId);
       if (!mounted) return;
       Navigator.of(context).pop();
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('List marked complete')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('List marked complete')));
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -130,9 +128,9 @@ class _ShoppingCompleteSheetState
                 FilledButton(
                   onPressed:
                       (allResolved || widget.uncheckedItems.isEmpty) &&
-                              !_submitting
-                          ? _submit
-                          : null,
+                          !_submitting
+                      ? _submit
+                      : null,
                   child: _submitting
                       ? const SizedBox(
                           width: 16,

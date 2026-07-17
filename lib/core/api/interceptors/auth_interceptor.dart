@@ -9,11 +9,11 @@ class AuthInterceptor extends QueuedInterceptor {
     required Future<String?> Function() readActiveToken,
     required Future<String?> Function() refreshToken,
     required Future<void> Function() onLogout,
-  })  : _dio = dio,
-        _tokenStore = tokenStore,
-        _readActiveToken = readActiveToken,
-        _refreshToken = refreshToken,
-        _onLogout = onLogout;
+  }) : _dio = dio,
+       _tokenStore = tokenStore,
+       _readActiveToken = readActiveToken,
+       _refreshToken = refreshToken,
+       _onLogout = onLogout;
 
   final Dio _dio;
   final AuthTokenStore _tokenStore;
@@ -76,10 +76,7 @@ class AuthInterceptor extends QueuedInterceptor {
 
       // Retry original request with the refreshed token (verbatim, see onRequest)
       final retryOptions = err.requestOptions.copyWith(
-        headers: {
-          ...err.requestOptions.headers,
-          'Authorization': newToken,
-        },
+        headers: {...err.requestOptions.headers, 'Authorization': newToken},
       );
       final response = await _dio.fetch<dynamic>(retryOptions);
       handler.resolve(response);

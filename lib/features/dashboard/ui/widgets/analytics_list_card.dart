@@ -32,7 +32,11 @@ class AnalyticsListCard extends StatelessWidget {
       children: [
         for (var i = 0; i < displayItems.length; i++) ...[
           if (i > 0)
-            const Divider(height: 1, indent: HoomiSpacing.md, endIndent: HoomiSpacing.md),
+            const Divider(
+              height: 1,
+              indent: HoomiSpacing.md,
+              endIndent: HoomiSpacing.md,
+            ),
           AnalyticsItemRow(
             item: displayItems[i],
             rank: showRank ? i + 1 : null,
@@ -80,7 +84,8 @@ class _WarrantyBadge extends StatelessWidget {
         vertical: HoomiSpacing.xs,
       ),
       decoration: BoxDecoration(
-        color: hoomiColors?.warningContainer ?? theme.colorScheme.errorContainer,
+        color:
+            hoomiColors?.warningContainer ?? theme.colorScheme.errorContainer,
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
       ),
       child: Text(

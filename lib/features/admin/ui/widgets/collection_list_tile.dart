@@ -129,8 +129,9 @@ class _CollectionListTileState extends ConsumerState<CollectionListTile> {
                     padding: const EdgeInsets.all(HoomiSpacing.md),
                     child: Text(
                       'Failed to load members',
-                      style: theme.textTheme.bodyMedium
-                          ?.copyWith(color: colorScheme.error),
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: colorScheme.error,
+                      ),
                     ),
                   );
                 }
@@ -143,10 +144,12 @@ class _CollectionListTileState extends ConsumerState<CollectionListTile> {
                 }
                 return Column(
                   children: members
-                      .map((m) => _MemberTile(
-                            member: m,
-                            onRemove: () => _removeMember(m),
-                          ))
+                      .map(
+                        (m) => _MemberTile(
+                          member: m,
+                          onRemove: () => _removeMember(m),
+                        ),
+                      )
                       .toList(),
                 );
               },
@@ -210,8 +213,10 @@ class _MemberTile extends StatelessWidget {
       title: Text(member.userName, style: theme.textTheme.bodyMedium),
       subtitle: Text('${member.userEmail} · ${member.roleName}'),
       trailing: IconButton(
-        icon: Icon(Icons.person_remove_outlined,
-            color: theme.colorScheme.error),
+        icon: Icon(
+          Icons.person_remove_outlined,
+          color: theme.colorScheme.error,
+        ),
         tooltip: 'Remove member',
         onPressed: onRemove,
       ),

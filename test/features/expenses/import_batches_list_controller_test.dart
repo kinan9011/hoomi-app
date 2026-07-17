@@ -45,7 +45,10 @@ void main() {
   group('ImportBatchesListController', () {
     test('load() populates batches from repo', () async {
       final repo = _FakeRepo(
-        seedBatches: [makeBatch(id: 'b1'), makeBatch(id: 'b2')],
+        seedBatches: [
+          makeBatch(id: 'b1'),
+          makeBatch(id: 'b2'),
+        ],
       );
       final controller = ImportBatchesListController(
         repository: repo,
@@ -70,10 +73,7 @@ void main() {
       await controller.load();
       final deleted = await controller.rollback('b1');
       expect(deleted.deleted, 1);
-      expect(
-        controller.state.batches.where((b) => b.id == 'b1'),
-        isEmpty,
-      );
+      expect(controller.state.batches.where((b) => b.id == 'b1'), isEmpty);
       expect(controller.state.batches, hasLength(1));
     });
   });

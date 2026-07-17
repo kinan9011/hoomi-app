@@ -17,7 +17,10 @@ class TagsRepository {
   final Dio _dio;
 
   Future<List<InventoryTag>> fetchTags({CancelToken? cancelToken}) async {
-    final response = await _guard(() => _dio.get<List<dynamic>>(ItemsApiPaths.tags, cancelToken: cancelToken));
+    final response = await _guard(
+      () =>
+          _dio.get<List<dynamic>>(ItemsApiPaths.tags, cancelToken: cancelToken),
+    );
 
     return (response.data ?? const <dynamic>[])
         .whereType<Map<String, dynamic>>()
@@ -25,7 +28,10 @@ class TagsRepository {
         .toList(growable: false);
   }
 
-  Future<InventoryTag> createTag(TagCreateInput input, {CancelToken? cancelToken}) async {
+  Future<InventoryTag> createTag(
+    TagCreateInput input, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         ItemsApiPaths.tags,
@@ -41,7 +47,11 @@ class TagsRepository {
     return InventoryTag.fromJson(response.data ?? const {});
   }
 
-  Future<InventoryTag> updateTag(String id, TagUpdateInput input, {CancelToken? cancelToken}) async {
+  Future<InventoryTag> updateTag(
+    String id,
+    TagUpdateInput input, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.put<Map<String, dynamic>>(
         ItemsApiPaths.tag(id),
@@ -59,13 +69,18 @@ class TagsRepository {
 
   Future<InventoryTag> getTag(String id, {CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(ItemsApiPaths.tag(id), cancelToken: cancelToken)
+      () => _dio.get<Map<String, dynamic>>(
+        ItemsApiPaths.tag(id),
+        cancelToken: cancelToken,
+      ),
     );
     return InventoryTag.fromJson(response.data ?? const {});
   }
 
   Future<void> deleteTag(String id, {CancelToken? cancelToken}) async {
-    await _guard(() => _dio.delete<void>(ItemsApiPaths.tag(id), cancelToken: cancelToken));
+    await _guard(
+      () => _dio.delete<void>(ItemsApiPaths.tag(id), cancelToken: cancelToken),
+    );
   }
 
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {

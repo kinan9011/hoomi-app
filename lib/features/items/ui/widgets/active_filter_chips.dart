@@ -30,9 +30,7 @@ class ActiveFilterChips extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final taxonomyState = ref.watch(taxonomyControllerProvider);
     final locationNames = _locationNames(taxonomyState.locationTree);
-    final tagNames = {
-      for (final tag in taxonomyState.tags) tag.id: tag.name,
-    };
+    final tagNames = {for (final tag in taxonomyState.tags) tag.id: tag.name};
     final chips = <Widget>[
       for (final locationId in query.locationIds)
         InputChip(

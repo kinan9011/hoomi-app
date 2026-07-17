@@ -75,7 +75,10 @@ void main() {
       initialLocation: '/',
       routes: [
         GoRoute(path: '/', builder: (c, s) => home),
-        GoRoute(path: drilldownPath, builder: (c, s) => const Scaffold(body: Text('drill'))),
+        GoRoute(
+          path: drilldownPath,
+          builder: (c, s) => const Scaffold(body: Text('drill')),
+        ),
       ],
     );
   }
@@ -97,14 +100,11 @@ void main() {
       );
 
       await tester.pumpWidget(
-        _wrapRouter(
-          _stubRouter(home: const ExpensesTagGroupsScreen()),
-          [
-            tagGroupsListControllerProvider.overrideWith(
-              (ref) => _FakeTagGroupsController(state),
-            ),
-          ],
-        ),
+        _wrapRouter(_stubRouter(home: const ExpensesTagGroupsScreen()), [
+          tagGroupsListControllerProvider.overrideWith(
+            (ref) => _FakeTagGroupsController(state),
+          ),
+        ]),
       );
       await tester.pumpAndSettle();
 
@@ -114,7 +114,9 @@ void main() {
       expect(find.text('1 tag'), findsOneWidget);
     });
 
-    testWidgets('renders empty state when groups list is empty', (tester) async {
+    testWidgets('renders empty state when groups list is empty', (
+      tester,
+    ) async {
       const state = TagGroupsListState(
         status: TagGroupsListStatus.loaded,
         groups: [],
@@ -122,14 +124,11 @@ void main() {
       );
 
       await tester.pumpWidget(
-        _wrapRouter(
-          _stubRouter(home: const ExpensesTagGroupsScreen()),
-          [
-            tagGroupsListControllerProvider.overrideWith(
-              (ref) => _FakeTagGroupsController(state),
-            ),
-          ],
-        ),
+        _wrapRouter(_stubRouter(home: const ExpensesTagGroupsScreen()), [
+          tagGroupsListControllerProvider.overrideWith(
+            (ref) => _FakeTagGroupsController(state),
+          ),
+        ]),
       );
       await tester.pumpAndSettle();
 
@@ -150,14 +149,11 @@ void main() {
       );
 
       await tester.pumpWidget(
-        _wrap(
-          const ExpensesTagsScreen(groupId: 'g1'),
-          [
-            tagsListControllerProvider('g1').overrideWith(
-              (ref) => _FakeTagsController(state),
-            ),
-          ],
-        ),
+        _wrap(const ExpensesTagsScreen(groupId: 'g1'), [
+          tagsListControllerProvider(
+            'g1',
+          ).overrideWith((ref) => _FakeTagsController(state)),
+        ]),
       );
       await tester.pumpAndSettle();
 
@@ -174,14 +170,11 @@ void main() {
       );
 
       await tester.pumpWidget(
-        _wrap(
-          const ExpensesTagsScreen(groupId: 'g1'),
-          [
-            tagsListControllerProvider('g1').overrideWith(
-              (ref) => _FakeTagsController(state),
-            ),
-          ],
-        ),
+        _wrap(const ExpensesTagsScreen(groupId: 'g1'), [
+          tagsListControllerProvider(
+            'g1',
+          ).overrideWith((ref) => _FakeTagsController(state)),
+        ]),
       );
       await tester.pumpAndSettle();
 

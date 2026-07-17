@@ -92,29 +92,32 @@ class SuppliesDetailState {
       batchStatus: batchStatus ?? this.batchStatus,
       batchError: clearBatchError ? null : (batchError ?? this.batchError),
       restockStatus: restockStatus ?? this.restockStatus,
-      restockError:
-          clearRestockError ? null : (restockError ?? this.restockError),
+      restockError: clearRestockError
+          ? null
+          : (restockError ?? this.restockError),
       consumeStatus: consumeStatus ?? this.consumeStatus,
-      consumeError:
-          clearConsumeError ? null : (consumeError ?? this.consumeError),
+      consumeError: clearConsumeError
+          ? null
+          : (consumeError ?? this.consumeError),
     );
   }
 }
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
-final suppliesDetailControllerProvider = StateNotifierProvider.autoDispose.family<
-    SuppliesDetailController,
-    SuppliesDetailState,
-    String>((ref, itemId) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return SuppliesDetailController(
-    itemId: itemId,
-    repository: ref.read(suppliesRepositoryProvider),
-    cancelToken: cancelToken,
-  )..load();
-});
+final suppliesDetailControllerProvider = StateNotifierProvider.autoDispose
+    .family<SuppliesDetailController, SuppliesDetailState, String>((
+      ref,
+      itemId,
+    ) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return SuppliesDetailController(
+        itemId: itemId,
+        repository: ref.read(suppliesRepositoryProvider),
+        cancelToken: cancelToken,
+      )..load();
+    });
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 
@@ -164,7 +167,10 @@ class SuppliesDetailController extends StateNotifier<SuppliesDetailState> {
     );
 
     try {
-      await _repository.deleteSupplyItem(state.itemId, cancelToken: _cancelToken);
+      await _repository.deleteSupplyItem(
+        state.itemId,
+        cancelToken: _cancelToken,
+      );
       state = state.copyWith(
         deleteStatus: SuppliesMutationStatus.success,
         clearDetail: true,
@@ -201,7 +207,11 @@ class SuppliesDetailController extends StateNotifier<SuppliesDetailState> {
     );
 
     try {
-      await _repository.restockSupplyItem(state.itemId, request, cancelToken: _cancelToken);
+      await _repository.restockSupplyItem(
+        state.itemId,
+        request,
+        cancelToken: _cancelToken,
+      );
       await _loadDetail(refreshing: true);
       if (!mounted) return;
       if (state.status == SuppliesDetailStatus.failure) {
@@ -285,10 +295,13 @@ class SuppliesDetailController extends StateNotifier<SuppliesDetailState> {
 
   // ─── Batch CRUD ───────────────────────────────────────────────────────────────
 
-  Future<void> addBatch(SupplyItemBatchCreate request) =>
-      _runBatchMutation(
-        () => _repository.createSupplyItemBatch(state.itemId, request, cancelToken: _cancelToken),
-      );
+  Future<void> addBatch(SupplyItemBatchCreate request) => _runBatchMutation(
+    () => _repository.createSupplyItemBatch(
+      state.itemId,
+      request,
+      cancelToken: _cancelToken,
+    ),
+  );
 
   Future<void> updateBatch(String batchId, SupplyItemBatchUpdate request) =>
       _runBatchMutation(
@@ -300,10 +313,13 @@ class SuppliesDetailController extends StateNotifier<SuppliesDetailState> {
         ),
       );
 
-  Future<void> deleteBatch(String batchId) =>
-      _runBatchMutation(
-        () => _repository.deleteSupplyItemBatch(state.itemId, batchId, cancelToken: _cancelToken),
-      );
+  Future<void> deleteBatch(String batchId) => _runBatchMutation(
+    () => _repository.deleteSupplyItemBatch(
+      state.itemId,
+      batchId,
+      cancelToken: _cancelToken,
+    ),
+  );
 
   void clearBatchFeedback() {
     state = state.copyWith(
@@ -316,7 +332,10 @@ class SuppliesDetailController extends StateNotifier<SuppliesDetailState> {
 
   Future<void> _loadDetail({required bool refreshing}) async {
     try {
-      final detail = await _repository.fetchSupplyItem(state.itemId, cancelToken: _cancelToken);
+      final detail = await _repository.fetchSupplyItem(
+        state.itemId,
+        cancelToken: _cancelToken,
+      );
       if (!mounted) return;
       state = state.copyWith(
         status: SuppliesDetailStatus.loaded,
@@ -370,14 +389,22 @@ class SuppliesDetailController extends StateNotifier<SuppliesDetailState> {
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       if (!mounted) return;
-      printError(e, null, '[SuppliesDetailController] _runBatchMutation failed');
+      printError(
+        e,
+        null,
+        '[SuppliesDetailController] _runBatchMutation failed',
+      );
       state = state.copyWith(
         batchStatus: SuppliesMutationStatus.failure,
         batchError: e,
       );
     } catch (error) {
       if (!mounted) return;
-      printError(error, null, '[SuppliesDetailController] _runBatchMutation failed');
+      printError(
+        error,
+        null,
+        '[SuppliesDetailController] _runBatchMutation failed',
+      );
       state = state.copyWith(
         batchStatus: SuppliesMutationStatus.failure,
         batchError: error,

@@ -31,10 +31,7 @@ class ExpensesRepository {
         .toList(growable: false);
   }
 
-  Future<AccountOut> fetchAccount(
-    String id, {
-    CancelToken? cancelToken,
-  }) async {
+  Future<AccountOut> fetchAccount(String id, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
         ExpensesApiPaths.account(id),
@@ -251,10 +248,7 @@ class ExpensesRepository {
     return TransactionOut.fromJson(response.data ?? const {});
   }
 
-  Future<void> deleteTransaction(
-    String id, {
-    CancelToken? cancelToken,
-  }) async {
+  Future<void> deleteTransaction(String id, {CancelToken? cancelToken}) async {
     await _guard(
       () => _dio.delete<void>(
         ExpensesApiPaths.transaction(id),
@@ -578,10 +572,8 @@ class ExpensesRepository {
 
   Future<void> deleteTag(String id, {CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.delete<void>(
-        ExpensesApiPaths.tag(id),
-        cancelToken: cancelToken,
-      ),
+      () =>
+          _dio.delete<void>(ExpensesApiPaths.tag(id), cancelToken: cancelToken),
     );
   }
 
@@ -719,10 +711,7 @@ class ExpensesRepository {
         .toList(growable: false);
   }
 
-  Future<BudgetOut> fetchBudget(
-    String id, {
-    CancelToken? cancelToken,
-  }) async {
+  Future<BudgetOut> fetchBudget(String id, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
         ExpensesApiPaths.budget(id),
@@ -1044,10 +1033,7 @@ class ExpensesRepository {
     return ImportRuleCreated.fromJson(response.data ?? const {});
   }
 
-  Future<void> deleteImportRule(
-    String id, {
-    CancelToken? cancelToken,
-  }) async {
+  Future<void> deleteImportRule(String id, {CancelToken? cancelToken}) async {
     await _guard(
       () => _dio.delete<void>(
         ExpensesApiPaths.importRule(id),

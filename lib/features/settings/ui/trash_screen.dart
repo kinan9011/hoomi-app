@@ -18,9 +18,7 @@ class TrashScreen extends ConsumerWidget {
     final notifier = ref.read(trashControllerProvider.notifier);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.trashTitle),
-      ),
+      appBar: AppBar(title: Text(l10n.trashTitle)),
       floatingActionButton: state.data.maybeWhen(
         data: (items) => items.isEmpty
             ? null
@@ -41,8 +39,7 @@ class TrashScreen extends ConsumerWidget {
             child: RefreshIndicator(
               onRefresh: () async => notifier.load(),
               child: state.data.when(
-                loading: () =>
-                    const Center(child: CircularProgressIndicator()),
+                loading: () => const Center(child: CircularProgressIndicator()),
                 error: (e, _) => Center(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
@@ -57,8 +54,15 @@ class TrashScreen extends ConsumerWidget {
                 ),
                 data: (items) => items.isEmpty
                     ? _buildEmptyState(context, theme, colorScheme, l10n)
-                    : _buildList(context, ref, theme, colorScheme, l10n, items,
-                        state.isSubmitting),
+                    : _buildList(
+                        context,
+                        ref,
+                        theme,
+                        colorScheme,
+                        l10n,
+                        items,
+                        state.isSubmitting,
+                      ),
               ),
             ),
           ),
@@ -85,10 +89,7 @@ class TrashScreen extends ConsumerWidget {
               color: colorScheme.onSurfaceVariant,
             ),
             const SizedBox(height: 16),
-            Text(
-              l10n.trashEmpty,
-              style: theme.textTheme.titleMedium,
-            ),
+            Text(l10n.trashEmpty, style: theme.textTheme.titleMedium),
             const SizedBox(height: 8),
             Text(
               l10n.trashEmptyHint,
@@ -169,13 +170,13 @@ class TrashScreen extends ConsumerWidget {
     if (!context.mounted) return;
     final state = ref.read(trashControllerProvider);
     if (state.sectionError == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.trashRestoreSuccess)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.trashRestoreSuccess)));
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.trashRestoreError)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.trashRestoreError)));
     }
   }
 
@@ -207,13 +208,13 @@ class TrashScreen extends ConsumerWidget {
     if (!context.mounted) return;
     final state = ref.read(trashControllerProvider);
     if (state.sectionError == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.trashRestoreSuccess)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.trashRestoreSuccess)));
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.trashRestoreError)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.trashRestoreError)));
     }
   }
 }

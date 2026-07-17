@@ -28,8 +28,7 @@ class PrintingBackupScreen extends ConsumerStatefulWidget {
       _PrintingBackupScreenState();
 }
 
-class _PrintingBackupScreenState
-    extends ConsumerState<PrintingBackupScreen> {
+class _PrintingBackupScreenState extends ConsumerState<PrintingBackupScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -67,9 +66,9 @@ class _ExportCard extends ConsumerWidget {
           children: [
             Text(
               l10n.printingBackupExportSection,
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
+              style: Theme.of(
+                context,
+              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: HoomiSpacing.sm),
             FilledButton.icon(
@@ -113,11 +112,14 @@ class _ExportCard extends ConsumerWidget {
         .exportBackup();
     if (!context.mounted || response == null) return;
 
-    final bytes = Uint8List.fromList(utf8.encode(jsonEncode(response.toJson())));
+    final bytes = Uint8List.fromList(
+      utf8.encode(jsonEncode(response.toJson())),
+    );
     final filename = _defaultFilename();
 
     try {
-      final isDesktop = !kIsWeb &&
+      final isDesktop =
+          !kIsWeb &&
           (Platform.isMacOS || Platform.isWindows || Platform.isLinux);
       if (isDesktop) {
         final saved = await FilePicker.platform.saveFile(
@@ -137,16 +139,15 @@ class _ExportCard extends ConsumerWidget {
         final tempFile = File(p.join(dir.path, filename));
         await tempFile.writeAsBytes(bytes, flush: true);
         if (!context.mounted) return;
-        await Share.shareXFiles(
-          [XFile(tempFile.path)],
-          subject: l10n.printingBackupExportSuccess,
-        );
+        await Share.shareXFiles([
+          XFile(tempFile.path),
+        ], subject: l10n.printingBackupExportSuccess);
       }
     } catch (_) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.printingBackupExportFailed)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.printingBackupExportFailed)));
     }
   }
 
@@ -174,9 +175,9 @@ class _ImportCard extends ConsumerWidget {
           children: [
             Text(
               l10n.printingBackupImportSection,
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
+              style: Theme.of(
+                context,
+              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: HoomiSpacing.sm),
             FilledButton.icon(
@@ -211,19 +212,19 @@ class _ImportCard extends ConsumerWidget {
                 state.lastImport != null) ...[
               const SizedBox(height: HoomiSpacing.sm),
               Text(
-                l10n.printingBackupImportSuccess(
-                  state.lastImport!.imported,
-                ),
+                l10n.printingBackupImportSuccess(state.lastImport!.imported),
                 style: TextStyle(color: colors.accent),
               ),
               if (state.lastImport!.skipped > 0)
-                Text(l10n.printingBackupImportSkipped(
-                  state.lastImport!.skipped,
-                )),
+                Text(
+                  l10n.printingBackupImportSkipped(state.lastImport!.skipped),
+                ),
               if (state.lastImport!.errors.isNotEmpty)
-                Text(l10n.printingBackupImportErrors(
-                  state.lastImport!.errors.length,
-                )),
+                Text(
+                  l10n.printingBackupImportErrors(
+                    state.lastImport!.errors.length,
+                  ),
+                ),
             ],
           ],
         ),
@@ -277,15 +278,18 @@ class _ImportCard extends ConsumerWidget {
               if (preview.printJobs > 0)
                 Text(l10n.printingBackupPreviewPrintJobs(preview.printJobs)),
               if (preview.manufacturers > 0)
-                Text(l10n.printingBackupPreviewManufacturers(
-                  preview.manufacturers,
-                )),
+                Text(
+                  l10n.printingBackupPreviewManufacturers(
+                    preview.manufacturers,
+                  ),
+                ),
               if (preview.extraFieldDefs > 0)
-                Text(l10n.printingBackupPreviewExtraFieldDefs(
-                  preview.extraFieldDefs,
-                )),
-              if (preview.hasSettings)
-                Text(l10n.printingBackupPreviewSettings),
+                Text(
+                  l10n.printingBackupPreviewExtraFieldDefs(
+                    preview.extraFieldDefs,
+                  ),
+                ),
+              if (preview.hasSettings) Text(l10n.printingBackupPreviewSettings),
             ],
           ),
         ),

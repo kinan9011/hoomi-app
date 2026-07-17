@@ -49,9 +49,7 @@ class SupplyCategoryRow extends StatelessWidget {
             onTap: onTap,
             borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
             child: Padding(
-              padding: const EdgeInsets.symmetric(
-                vertical: HoomiSpacing.sm,
-              ),
+              padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
               child: ListTile(
                 leading: CircleAvatar(
                   backgroundColor: colorScheme.primaryContainer,
@@ -103,7 +101,9 @@ class SupplyCategoryRow extends StatelessWidget {
                     : PopupMenuButton<_CategoryAction>(
                         icon: const Icon(Icons.more_vert),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                          borderRadius: BorderRadius.circular(
+                            HoomiSpacing.radiusMd,
+                          ),
                         ),
                         onSelected: (action) {
                           switch (action) {
@@ -119,8 +119,8 @@ class SupplyCategoryRow extends StatelessWidget {
                             child: Row(
                               children: [
                                 Icon(
-                                  Icons.edit_outlined, 
-                                  size: 20, 
+                                  Icons.edit_outlined,
+                                  size: 20,
                                   color: colorScheme.onSurface,
                                 ),
                                 const SizedBox(width: HoomiSpacing.sm),
@@ -133,8 +133,8 @@ class SupplyCategoryRow extends StatelessWidget {
                             child: Row(
                               children: [
                                 Icon(
-                                  Icons.delete_outline, 
-                                  size: 20, 
+                                  Icons.delete_outline,
+                                  size: 20,
                                   color: colors.danger,
                                 ),
                                 const SizedBox(width: HoomiSpacing.sm),

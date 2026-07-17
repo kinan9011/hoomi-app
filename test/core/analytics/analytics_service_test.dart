@@ -12,10 +12,7 @@ void main() {
     test('logEvent does not throw when service is uninitialised', () async {
       final service = AnalyticsService.instance;
       // Should return immediately without error (no Firebase, flag is false).
-      await expectLater(
-        () => service.logEvent('test_event'),
-        returnsNormally,
-      );
+      await expectLater(() => service.logEvent('test_event'), returnsNormally);
     });
 
     test('logEvent with null parameters does not throw', () async {
@@ -26,13 +23,16 @@ void main() {
       );
     });
 
-    test('logScreenView does not throw when service is uninitialised', () async {
-      final service = AnalyticsService.instance;
-      await expectLater(
-        () => service.logScreenView(screenName: 'home'),
-        returnsNormally,
-      );
-    });
+    test(
+      'logScreenView does not throw when service is uninitialised',
+      () async {
+        final service = AnalyticsService.instance;
+        await expectLater(
+          () => service.logScreenView(screenName: 'home'),
+          returnsNormally,
+        );
+      },
+    );
   });
 
   group('AnalyticsNavigatorObserver', () {
@@ -54,7 +54,10 @@ void main() {
     test('didReplace with null newRoute does not throw', () {
       final service = AnalyticsService.instance;
       final observer = AnalyticsNavigatorObserver(service);
-      expect(() => observer.didReplace(newRoute: null, oldRoute: null), returnsNormally);
+      expect(
+        () => observer.didReplace(newRoute: null, oldRoute: null),
+        returnsNormally,
+      );
     });
   });
 }
@@ -66,6 +69,5 @@ class _NamelessRoute extends Route<void> {
 
 /// A minimal Route stub with a fixed name.
 class _NamedRoute extends Route<void> {
-  _NamedRoute(String name)
-      : super(settings: RouteSettings(name: name));
+  _NamedRoute(String name) : super(settings: RouteSettings(name: name));
 }

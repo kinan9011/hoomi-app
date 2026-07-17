@@ -48,14 +48,11 @@ void main() {
         ],
       );
       await tester.pumpWidget(
-        _wrap(
-          const ExpensesExplorersScreen(),
-          [
-            explorersListControllerProvider.overrideWith(
-              (ref) => _FakeExplorersController(state),
-            ),
-          ],
-        ),
+        _wrap(const ExpensesExplorersScreen(), [
+          explorersListControllerProvider.overrideWith(
+            (ref) => _FakeExplorersController(state),
+          ),
+        ]),
       );
       await tester.pumpAndSettle();
       expect(find.text('Q1 Food'), findsOneWidget);
@@ -68,14 +65,11 @@ void main() {
         explorers: [],
       );
       await tester.pumpWidget(
-        _wrap(
-          const ExpensesExplorersScreen(),
-          [
-            explorersListControllerProvider.overrideWith(
-              (ref) => _FakeExplorersController(state),
-            ),
-          ],
-        ),
+        _wrap(const ExpensesExplorersScreen(), [
+          explorersListControllerProvider.overrideWith(
+            (ref) => _FakeExplorersController(state),
+          ),
+        ]),
       );
       await tester.pumpAndSettle();
       expect(find.text('No explorers yet'), findsOneWidget);
@@ -89,14 +83,11 @@ void main() {
         error: 'boom',
       );
       await tester.pumpWidget(
-        _wrap(
-          const ExpensesExplorersScreen(),
-          [
-            explorersListControllerProvider.overrideWith(
-              (ref) => _FakeExplorersController(state),
-            ),
-          ],
-        ),
+        _wrap(const ExpensesExplorersScreen(), [
+          explorersListControllerProvider.overrideWith(
+            (ref) => _FakeExplorersController(state),
+          ),
+        ]),
       );
       await tester.pumpAndSettle();
       expect(find.textContaining('Could not load'), findsOneWidget);
@@ -119,22 +110,19 @@ void main() {
         ],
       );
       await tester.pumpWidget(
-        _wrap(
-          const ExpensesExplorerResultsScreen(explorerId: 'e1'),
-          [
-            explorerResultsControllerProvider('e1').overrideWith(
-              (ref) => _FakeResultsController(state),
-            ),
-            explorersListControllerProvider.overrideWith(
-              (ref) => _FakeExplorersController(
-                const ExplorersListState(
-                  status: ExplorersListStatus.loaded,
-                  explorers: [],
-                ),
+        _wrap(const ExpensesExplorerResultsScreen(explorerId: 'e1'), [
+          explorerResultsControllerProvider(
+            'e1',
+          ).overrideWith((ref) => _FakeResultsController(state)),
+          explorersListControllerProvider.overrideWith(
+            (ref) => _FakeExplorersController(
+              const ExplorersListState(
+                status: ExplorersListStatus.loaded,
+                explorers: [],
               ),
             ),
-          ],
-        ),
+          ),
+        ]),
       );
       await tester.pumpAndSettle();
       expect(find.text('Food'), findsOneWidget);
@@ -146,22 +134,19 @@ void main() {
         rows: [],
       );
       await tester.pumpWidget(
-        _wrap(
-          const ExpensesExplorerResultsScreen(explorerId: 'e1'),
-          [
-            explorerResultsControllerProvider('e1').overrideWith(
-              (ref) => _FakeResultsController(state),
-            ),
-            explorersListControllerProvider.overrideWith(
-              (ref) => _FakeExplorersController(
-                const ExplorersListState(
-                  status: ExplorersListStatus.loaded,
-                  explorers: [],
-                ),
+        _wrap(const ExpensesExplorerResultsScreen(explorerId: 'e1'), [
+          explorerResultsControllerProvider(
+            'e1',
+          ).overrideWith((ref) => _FakeResultsController(state)),
+          explorersListControllerProvider.overrideWith(
+            (ref) => _FakeExplorersController(
+              const ExplorersListState(
+                status: ExplorersListStatus.loaded,
+                explorers: [],
               ),
             ),
-          ],
-        ),
+          ),
+        ]),
       );
       await tester.pumpAndSettle();
       expect(find.text('No results yet'), findsOneWidget);

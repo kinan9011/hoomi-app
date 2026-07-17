@@ -50,8 +50,8 @@ class _ExpensesFormatPreferencesScreenState
         actions: [
           IconButton(
             icon: const Icon(Icons.save_outlined),
-            onPressed: prefs == null ||
-                    state.status == FormatPreferencesStatus.saving
+            onPressed:
+                prefs == null || state.status == FormatPreferencesStatus.saving
                 ? null
                 : () => _save(context, controller),
           ),
@@ -108,8 +108,9 @@ class _ExpensesFormatPreferencesScreenState
     FormatPreferencesController controller,
   ) {
     return ListView(
-      padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md)
-          .copyWith(top: HoomiSpacing.lg, bottom: HoomiSpacing.xl),
+      padding: const EdgeInsets.symmetric(
+        horizontal: HoomiSpacing.md,
+      ).copyWith(top: HoomiSpacing.lg, bottom: HoomiSpacing.xl),
       children: [
         _SectionTitle(text: l10n.expensesFormatDateSection),
         const SizedBox(height: HoomiSpacing.sm),
@@ -120,9 +121,8 @@ class _ExpensesFormatPreferencesScreenState
             helperText: l10n.expensesFormatDateFormatHelper,
             border: const OutlineInputBorder(),
           ),
-          onChanged: (v) => controller.updateDraft(
-            prefs.copyWith(dateFormat: v),
-          ),
+          onChanged: (v) =>
+              controller.updateDraft(prefs.copyWith(dateFormat: v)),
         ),
         const SizedBox(height: HoomiSpacing.md),
         _EnumChoice<TimeFormat>(
@@ -154,8 +154,7 @@ class _ExpensesFormatPreferencesScreenState
           labelOf: (v) => switch (v) {
             CalendarSystem.gregorian => l10n.expensesFormatCalendarGregorian,
             CalendarSystem.jalali => l10n.expensesFormatCalendarJalali,
-            CalendarSystem.lunarAnnotation =>
-              l10n.expensesFormatCalendarLunar,
+            CalendarSystem.lunarAnnotation => l10n.expensesFormatCalendarLunar,
           },
           onChanged: (v) =>
               controller.updateDraft(prefs.copyWith(calendarSystem: v)),
@@ -170,9 +169,8 @@ class _ExpensesFormatPreferencesScreenState
             helperText: l10n.expensesFormatNumberFormatHelper,
             border: const OutlineInputBorder(),
           ),
-          onChanged: (v) => controller.updateDraft(
-            prefs.copyWith(numberFormat: v),
-          ),
+          onChanged: (v) =>
+              controller.updateDraft(prefs.copyWith(numberFormat: v)),
         ),
         const SizedBox(height: HoomiSpacing.md),
         _EnumChoice<int>(
@@ -180,9 +178,8 @@ class _ExpensesFormatPreferencesScreenState
           value: prefs.decimalPrecision,
           options: const <int>[0, 1, 2, 3],
           labelOf: (v) => v.toString(),
-          onChanged: (v) => controller.updateDraft(
-            prefs.copyWith(decimalPrecision: v),
-          ),
+          onChanged: (v) =>
+              controller.updateDraft(prefs.copyWith(decimalPrecision: v)),
         ),
         const SizedBox(height: HoomiSpacing.md),
         _EnumChoice<NegativeFormat>(
@@ -204,11 +201,9 @@ class _ExpensesFormatPreferencesScreenState
           label: l10n.expensesFormatFiscalYearStartLabel,
           value: prefs.fiscalYearStart,
           options: const <int>[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-          labelOf: (v) =>
-              v == 0 ? l10n.expensesFormatFiscalYearNone : '$v',
-          onChanged: (v) => controller.updateDraft(
-            prefs.copyWith(fiscalYearStart: v),
-          ),
+          labelOf: (v) => v == 0 ? l10n.expensesFormatFiscalYearNone : '$v',
+          onChanged: (v) =>
+              controller.updateDraft(prefs.copyWith(fiscalYearStart: v)),
         ),
       ],
     );
@@ -228,9 +223,7 @@ class _ExpensesFormatPreferencesScreenState
     messenger.showSnackBar(
       SnackBar(
         content: Text(
-          ok
-              ? l10n.expensesFormatSavedSuccess
-              : l10n.expensesFormatSaveError,
+          ok ? l10n.expensesFormatSavedSuccess : l10n.expensesFormatSaveError,
         ),
       ),
     );
@@ -248,10 +241,9 @@ class _SectionTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       text,
-      style: Theme.of(context)
-          .textTheme
-          .titleMedium
-          ?.copyWith(fontWeight: FontWeight.w600),
+      style: Theme.of(
+        context,
+      ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
     );
   }
 }

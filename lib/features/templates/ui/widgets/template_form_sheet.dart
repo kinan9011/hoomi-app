@@ -55,10 +55,10 @@ class _TemplateFormSheetState extends ConsumerState<TemplateFormSheet> {
   @override
   void initState() {
     super.initState();
-    _nameController =
-        TextEditingController(text: widget.template?.name ?? '');
-    _descController =
-        TextEditingController(text: widget.template?.description ?? '');
+    _nameController = TextEditingController(text: widget.template?.name ?? '');
+    _descController = TextEditingController(
+      text: widget.template?.description ?? '',
+    );
   }
 
   @override
@@ -82,7 +82,9 @@ class _TemplateFormSheetState extends ConsumerState<TemplateFormSheet> {
     if (widget.mode == _FormMode.create) {
       success = await ref
           .read(templatesControllerProvider.notifier)
-          .createTemplate(TemplateCreateBody(name: name, description: description));
+          .createTemplate(
+            TemplateCreateBody(name: name, description: description),
+          );
     } else {
       success = await ref
           .read(templatesControllerProvider.notifier)
@@ -133,15 +135,12 @@ class _TemplateFormSheetState extends ConsumerState<TemplateFormSheet> {
             const SizedBox(height: HoomiSpacing.md),
             TextFormField(
               controller: _nameController,
-              decoration: InputDecoration(
-                labelText: l10n.templatesFieldName,
-              ),
+              decoration: InputDecoration(labelText: l10n.templatesFieldName),
               autofocus: widget.mode == _FormMode.create,
               textCapitalization: TextCapitalization.sentences,
-              validator: (v) =>
-                  (v == null || v.trim().isEmpty)
-                      ? l10n.templatesFieldNameRequired
-                      : null,
+              validator: (v) => (v == null || v.trim().isEmpty)
+                  ? l10n.templatesFieldNameRequired
+                  : null,
             ),
             const SizedBox(height: HoomiSpacing.sm),
             TextFormField(

@@ -31,10 +31,11 @@ class OnboardingDraftStore {
       // ponytail: modules are device-local UI state; mirror them to the
       // dedicated key on every wizard change so the settings page and route
       // gating see them even if sign-in never completes.
-      final optional = prefs.enabledModules
-          .where((id) => !coreModules.any((m) => m.id == id))
-          .toList()
-        ..sort();
+      final optional =
+          prefs.enabledModules
+              .where((id) => !coreModules.any((m) => m.id == id))
+              .toList()
+            ..sort();
       await sp.setStringList(Env.keyEnabledModules, optional);
     } catch (e) {
       printLog('[OnboardingDraftStore] save failed: $e');
@@ -47,9 +48,7 @@ class OnboardingDraftStore {
       final sp = await SharedPreferences.getInstance();
       final raw = sp.getString(Env.keyOnboardingDraft);
       if (raw == null || raw.isEmpty) return null;
-      return UserPreferences.fromJson(
-        jsonDecode(raw) as Map<String, dynamic>,
-      );
+      return UserPreferences.fromJson(jsonDecode(raw) as Map<String, dynamic>);
     } catch (e) {
       printLog('[OnboardingDraftStore] read failed: $e');
       return null;

@@ -14,18 +14,21 @@ class MockAnalyticsRepository extends Mock implements AnalyticsRepository {}
 
 void _stubAllMethods(MockAnalyticsRepository mock) {
   when(() => mock.fetchTagStats()).thenAnswer((_) async => <TagStat>[]);
-  when(() => mock.fetchLocationStats())
-      .thenAnswer((_) async => <LocationStat>[]);
-  when(() => mock.fetchMostExpensive()).thenAnswer((_) async => <ItemSummary>[]);
-  when(() => mock.fetchWarrantyExpiring())
-      .thenAnswer((_) async => <ItemSummary>[]);
-  when(() => mock.fetchActiveLending(
-              cancelToken: any(named: 'cancelToken'),
-            )).thenAnswer(
-    (_) async => const ActiveLendingResponse(count: 0, items: []),
-  );
-  when(() => mock.fetchMaintenanceCosts())
-      .thenAnswer((_) async => <MaintenanceCostByPeriod>[]);
+  when(
+    () => mock.fetchLocationStats(),
+  ).thenAnswer((_) async => <LocationStat>[]);
+  when(
+    () => mock.fetchMostExpensive(),
+  ).thenAnswer((_) async => <ItemSummary>[]);
+  when(
+    () => mock.fetchWarrantyExpiring(),
+  ).thenAnswer((_) async => <ItemSummary>[]);
+  when(
+    () => mock.fetchActiveLending(cancelToken: any(named: 'cancelToken')),
+  ).thenAnswer((_) async => const ActiveLendingResponse(count: 0, items: []));
+  when(
+    () => mock.fetchMaintenanceCosts(),
+  ).thenAnswer((_) async => <MaintenanceCostByPeriod>[]);
   when(
     () => mock.fetchPurchasePrice(
       start: any(named: 'start'),
@@ -96,41 +99,67 @@ void main() {
     final controller = container.read(analyticsControllerProvider.notifier);
     await controller.load();
 
-    verify(() => mockRepo.fetchTagStats(cancelToken: any(named: 'cancelToken'))).called(1);
-    verify(() => mockRepo.fetchLocationStats(cancelToken: any(named: 'cancelToken'))).called(1);
-    verify(() => mockRepo.fetchMostExpensive(cancelToken: any(named: 'cancelToken'))).called(1);
-    verify(() => mockRepo.fetchWarrantyExpiring(cancelToken: any(named: 'cancelToken'))).called(1);
-    verify(() => mockRepo.fetchActiveLending(
-              cancelToken: any(named: 'cancelToken'),
-            )).called(1);
-    verify(() => mockRepo.fetchMaintenanceCosts(cancelToken: any(named: 'cancelToken'))).called(1);
+    verify(
+      () => mockRepo.fetchTagStats(cancelToken: any(named: 'cancelToken')),
+    ).called(1);
+    verify(
+      () => mockRepo.fetchLocationStats(cancelToken: any(named: 'cancelToken')),
+    ).called(1);
+    verify(
+      () => mockRepo.fetchMostExpensive(cancelToken: any(named: 'cancelToken')),
+    ).called(1);
+    verify(
+      () => mockRepo.fetchWarrantyExpiring(
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).called(1);
+    verify(
+      () => mockRepo.fetchActiveLending(cancelToken: any(named: 'cancelToken')),
+    ).called(1);
+    verify(
+      () => mockRepo.fetchMaintenanceCosts(
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).called(1);
     verify(
       () => mockRepo.fetchPurchasePrice(
         start: any(named: 'start'),
-        end: any(named: 'end'), cancelToken: any(named: 'cancelToken')),
+        end: any(named: 'end'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
     ).called(1);
   });
 
   // ANLT-03: Per-section failure isolates — others still loaded
   test('ANLT-03: per-section failure leaves other sections loaded', () async {
-    when(() => mockRepo.fetchTagStats(cancelToken: any(named: 'cancelToken'))).thenThrow(Exception('network error'));
-    when(() => mockRepo.fetchLocationStats(cancelToken: any(named: 'cancelToken')))
-        .thenAnswer((_) async => <LocationStat>[]);
-    when(() => mockRepo.fetchMostExpensive(cancelToken: any(named: 'cancelToken')))
-        .thenAnswer((_) async => <ItemSummary>[]);
-    when(() => mockRepo.fetchWarrantyExpiring(cancelToken: any(named: 'cancelToken')))
-        .thenAnswer((_) async => <ItemSummary>[]);
-    when(() => mockRepo.fetchActiveLending(
-              cancelToken: any(named: 'cancelToken'),
-            )).thenAnswer(
-      (_) async => const ActiveLendingResponse(count: 0, items: []),
-    );
-    when(() => mockRepo.fetchMaintenanceCosts(cancelToken: any(named: 'cancelToken')))
-        .thenAnswer((_) async => <MaintenanceCostByPeriod>[]);
+    when(
+      () => mockRepo.fetchTagStats(cancelToken: any(named: 'cancelToken')),
+    ).thenThrow(Exception('network error'));
+    when(
+      () => mockRepo.fetchLocationStats(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => <LocationStat>[]);
+    when(
+      () => mockRepo.fetchMostExpensive(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => <ItemSummary>[]);
+    when(
+      () => mockRepo.fetchWarrantyExpiring(
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async => <ItemSummary>[]);
+    when(
+      () => mockRepo.fetchActiveLending(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => const ActiveLendingResponse(count: 0, items: []));
+    when(
+      () => mockRepo.fetchMaintenanceCosts(
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async => <MaintenanceCostByPeriod>[]);
     when(
       () => mockRepo.fetchPurchasePrice(
         start: any(named: 'start'),
-        end: any(named: 'end'), cancelToken: any(named: 'cancelToken')),
+        end: any(named: 'end'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
     ).thenAnswer(
       (_) async => const ValueOverTime(
         priceAtStart: 0,
@@ -183,9 +212,13 @@ void main() {
     verify(
       () => mockRepo.fetchPurchasePrice(
         start: any(named: 'start'),
-        end: any(named: 'end'), cancelToken: any(named: 'cancelToken')),
+        end: any(named: 'end'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
     ).called(2);
-    verify(() => mockRepo.fetchTagStats(cancelToken: any(named: 'cancelToken'))).called(1);
+    verify(
+      () => mockRepo.fetchTagStats(cancelToken: any(named: 'cancelToken')),
+    ).called(1);
   });
 
   // ANLT-05: refresh() sets isRefreshing true then false

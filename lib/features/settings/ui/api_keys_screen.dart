@@ -37,11 +37,14 @@ class _ApiKeysScreenState extends ConsumerState<ApiKeysScreen> {
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
                   : const Icon(Icons.add),
-              onPressed: state.isSubmitting ? null : () => _showCreateDialog(context),
+              onPressed: state.isSubmitting
+                  ? null
+                  : () => _showCreateDialog(context),
             )
           : null,
       body: state.apiKeys.when(
-        loading: () => const Center(child: CircularProgressIndicator.adaptive()),
+        loading: () =>
+            const Center(child: CircularProgressIndicator.adaptive()),
         error: (e, _) => Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -83,8 +86,9 @@ class _ApiKeysScreenState extends ConsumerState<ApiKeysScreen> {
                 itemBuilder: (context, i) => _ApiKeyTile(
                   apiKey: keys[i],
                   isDeleting: state.deletingId == keys[i].id,
-                  onDelete:
-                      canWrite ? () => _confirmDelete(context, keys[i]) : null,
+                  onDelete: canWrite
+                      ? () => _confirmDelete(context, keys[i])
+                      : null,
                 ),
               ),
       ),
@@ -125,21 +129,22 @@ class _ApiKeysScreenState extends ConsumerState<ApiKeysScreen> {
     if (confirmed != true || !mounted) return;
     final name = nameController.text.trim();
     if (name.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.apiKeyNameRequired)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.apiKeyNameRequired)));
       return;
     }
 
-    final newKey =
-        await ref.read(apiKeysControllerProvider.notifier).createKey(name);
+    final newKey = await ref
+        .read(apiKeysControllerProvider.notifier)
+        .createKey(name);
 
     if (!mounted) return;
 
     if (newKey == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.apiKeyCreateError)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.apiKeyCreateError)));
       return;
     }
 
@@ -165,10 +170,9 @@ class _ApiKeysScreenState extends ConsumerState<ApiKeysScreen> {
               ),
               child: SelectableText(
                 newKey.value!,
-                style: Theme.of(ctx)
-                    .textTheme
-                    .bodyMedium
-                    ?.copyWith(fontFamily: 'monospace'),
+                style: Theme.of(
+                  ctx,
+                ).textTheme.bodyMedium?.copyWith(fontFamily: 'monospace'),
               ),
             ),
           ],
@@ -179,9 +183,9 @@ class _ApiKeysScreenState extends ConsumerState<ApiKeysScreen> {
               Clipboard.setData(ClipboardData(text: newKey.value!));
               Navigator.of(ctx).pop();
               if (mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(l10n.apiKeyCopiedHint)),
-                );
+                ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(SnackBar(content: Text(l10n.apiKeyCopiedHint)));
               }
             },
             child: Text(l10n.apiKeyCopyAndClose),
@@ -219,9 +223,9 @@ class _ApiKeysScreenState extends ConsumerState<ApiKeysScreen> {
     } catch (e) {
       printLog('[ApiKeysScreen] _confirmDelete: $e');
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.apiKeyDeleteError)),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.apiKeyDeleteError)));
       }
     }
   }
@@ -253,8 +257,9 @@ class _ApiKeyTile extends StatelessWidget {
       title: Text(apiKey.name, style: textTheme.bodyLarge),
       subtitle: Text(
         'Created ${_formatDate(apiKey.createdAt)} · $lastUsedText',
-        style: textTheme.bodySmall
-            ?.copyWith(color: colorScheme.onSurfaceVariant),
+        style: textTheme.bodySmall?.copyWith(
+          color: colorScheme.onSurfaceVariant,
+        ),
       ),
       trailing: isDeleting
           ? const SizedBox(

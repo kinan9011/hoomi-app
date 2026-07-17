@@ -95,9 +95,9 @@ class InvitationListTile extends ConsumerWidget {
     final link = '$baseUrl/invite/${invitation.token}';
     await Clipboard.setData(ClipboardData(text: link));
     if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Invitation link copied.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Invitation link copied.')));
     }
   }
 

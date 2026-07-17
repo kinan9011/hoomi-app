@@ -29,11 +29,7 @@ class PrintingLowStockRow extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(
-            Icons.warning_amber_outlined,
-            color: colors.warning,
-            size: 18,
-          ),
+          Icon(Icons.warning_amber_outlined, color: colors.warning, size: 18),
           const SizedBox(width: HoomiSpacing.sm),
           Expanded(
             child: Text(
@@ -48,10 +44,7 @@ class PrintingLowStockRow extends StatelessWidget {
           ),
           Text(
             '${spool.weightRemaining.toStringAsFixed(0)}g low',
-            style: TextStyle(
-              fontSize: 13,
-              color: colors.warning,
-            ),
+            style: TextStyle(fontSize: 13, color: colors.warning),
           ),
         ],
       ),

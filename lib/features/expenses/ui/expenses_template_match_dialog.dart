@@ -73,10 +73,7 @@ class _ExpensesTemplateMatchDialogState
               onSubmitted: (_) {},
             ),
             const SizedBox(height: HoomiSpacing.md),
-            SizedBox(
-              height: 240,
-              child: _buildBody(state, colors, l10n),
-            ),
+            SizedBox(height: 240, child: _buildBody(state, colors, l10n)),
           ],
         ),
       ),
@@ -122,7 +119,9 @@ class _ExpensesTemplateMatchDialogState
             final tpl = state.matches[i];
             return ListTile(
               title: Text(tpl.name),
-              subtitle: Text(tpl.comment.isEmpty ? tpl.templateType : tpl.comment),
+              subtitle: Text(
+                tpl.comment.isEmpty ? tpl.templateType : tpl.comment,
+              ),
               onTap: () => Navigator.pop(context, tpl),
             );
           },

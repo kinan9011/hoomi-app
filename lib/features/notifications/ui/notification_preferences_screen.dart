@@ -22,17 +22,18 @@ class NotificationPreferencesScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(notificationPreferencesControllerProvider);
-    final controller =
-        ref.read(notificationPreferencesControllerProvider.notifier);
+    final controller = ref.read(
+      notificationPreferencesControllerProvider.notifier,
+    );
 
     // Show a snackbar whenever a save error is stored in state.
     ref.listen<NotificationPreferencesState>(
       notificationPreferencesControllerProvider,
       (prev, next) {
         if (next.saveError != null && next.saveError != prev?.saveError) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(next.saveError!)),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(next.saveError!)));
         }
       },
     );
@@ -43,8 +44,14 @@ class NotificationPreferencesScreen extends ConsumerWidget {
         loading: () =>
             const Center(child: CircularProgressIndicator.adaptive()),
         error: (e, _) => Center(child: Text(l10n.notifLoadError)),
-        data: (prefs) => _buildBody(context, prefs, state.notifiers,
-            state.triggers, state.isSubmitting, controller),
+        data: (prefs) => _buildBody(
+          context,
+          prefs,
+          state.notifiers,
+          state.triggers,
+          state.isSubmitting,
+          controller,
+        ),
       ),
     );
   }
@@ -81,8 +88,7 @@ class NotificationPreferencesScreen extends ConsumerWidget {
               for (final topicEntry in _topicLabels.entries)
                 CheckboxListTile(
                   title: Text('${notifier.name} — ${topicEntry.value}'),
-                  value:
-                      triggers[topicEntry.key]?[notifier.id] ?? false,
+                  value: triggers[topicEntry.key]?[notifier.id] ?? false,
                   onChanged: (v) => controller.setTrigger(
                     topicEntry.key,
                     notifier.id,
@@ -132,16 +138,12 @@ class NotificationPreferencesScreen extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ListTile(
-            title: Text(
-              label,
-              style: Theme.of(context).textTheme.titleSmall,
-            ),
+            title: Text(label, style: Theme.of(context).textTheme.titleSmall),
           ),
           SwitchListTile.adaptive(
             title: const Text('Enabled'),
             value: pref.enabled,
-            onChanged: (v) =>
-                controller.setPreference(topic, enabled: v),
+            onChanged: (v) => controller.setPreference(topic, enabled: v),
           ),
           SwitchListTile.adaptive(
             title: const Text('External Notifications'),
@@ -152,8 +154,7 @@ class NotificationPreferencesScreen extends ConsumerWidget {
           SwitchListTile.adaptive(
             title: const Text('In-App Notifications'),
             value: pref.inAppEnabled,
-            onChanged: (v) =>
-                controller.setPreference(topic, inAppEnabled: v),
+            onChanged: (v) => controller.setPreference(topic, inAppEnabled: v),
           ),
         ],
       ),

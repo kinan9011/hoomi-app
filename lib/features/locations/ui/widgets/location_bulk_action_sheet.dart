@@ -79,7 +79,9 @@ class _LocationBulkActionSheetState
             DropdownButtonFormField<_LocationBulkAction>(
               key: const Key('bulkActionDropdown'),
               initialValue: _action,
-              decoration: InputDecoration(labelText: l10n.itemsBulkChooseAction),
+              decoration: InputDecoration(
+                labelText: l10n.itemsBulkChooseAction,
+              ),
               items: const [
                 DropdownMenuItem(
                   value: _LocationBulkAction.setLocation,
@@ -165,8 +167,9 @@ class _LocationBulkActionSheetState
       a == _LocationBulkAction.removeTags;
 
   Future<void> _onSubmit(BuildContext context) async {
-    final controller =
-        ref.read(locationDetailControllerProvider(widget.locationId).notifier);
+    final controller = ref.read(
+      locationDetailControllerProvider(widget.locationId).notifier,
+    );
 
     switch (_action) {
       case _LocationBulkAction.setLocation:

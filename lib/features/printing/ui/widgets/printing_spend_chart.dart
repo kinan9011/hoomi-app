@@ -35,8 +35,10 @@ class PrintingSpendChart extends StatelessWidget {
     final semanticsLabel = () {
       final pts = data
           .take(5)
-          .map((e) =>
-              '${e.quarter} ${NumberFormat.compact(locale: locale).format(e.amount)}')
+          .map(
+            (e) =>
+                '${e.quarter} ${NumberFormat.compact(locale: locale).format(e.amount)}',
+          )
           .join(', ');
       return '${l10n.semanticsLineChart}: ${l10n.printingSpendChartSemantics}, $pts';
     }();

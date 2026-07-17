@@ -7,8 +7,9 @@ import '../../../core/api/api_error_mapper.dart';
 import '../../../core/api/dio_provider.dart';
 import '../../../core/logging/logs.dart';
 
-final reportsRepositoryProvider = Provider<ReportsRepository>((ref) =>
-    ReportsRepository(ref.watch(dioProvider)));
+final reportsRepositoryProvider = Provider<ReportsRepository>(
+  (ref) => ReportsRepository(ref.watch(dioProvider)),
+);
 
 class ReportsRepository {
   ReportsRepository(this._dio);
@@ -19,10 +20,11 @@ class ReportsRepository {
     List<String> locationIds = const [],
     List<String> tagIds = const [],
     bool insuredOnly = false,
-  CancelToken? cancelToken,
+    CancelToken? cancelToken,
   }) async {
     final queryParameters = <String, dynamic>{};
-    if (locationIds.isNotEmpty) queryParameters['location_id'] = locationIds.join(',');
+    if (locationIds.isNotEmpty)
+      queryParameters['location_id'] = locationIds.join(',');
     if (tagIds.isNotEmpty) queryParameters['tag_id'] = tagIds.join(',');
     if (insuredOnly) queryParameters['insured_only'] = 'true';
 

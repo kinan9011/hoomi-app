@@ -45,12 +45,15 @@ void main() {
     expect(s.query.locationIds, ['loc-1']);
   });
 
-  test('copyWith enforces locked locationIds even when caller supplies different value', () {
-    final s = controller.state.copyWith(
-      query: controller.state.query.copyWith(locationIds: const ['evil-id']),
-    );
-    expect(s.query.locationIds, ['loc-1']);
-  });
+  test(
+    'copyWith enforces locked locationIds even when caller supplies different value',
+    () {
+      final s = controller.state.copyWith(
+        query: controller.state.query.copyWith(locationIds: const ['evil-id']),
+      );
+      expect(s.query.locationIds, ['loc-1']);
+    },
+  );
 
   final items = [
     ItemSummary(
@@ -76,7 +79,9 @@ void main() {
 
   setUp(() {
     itemsRepo = _MockItemsRepository();
-    when(() => itemsRepo.fetchItems(any(), cancelToken: any(named: 'cancelToken'))).thenAnswer(
+    when(
+      () => itemsRepo.fetchItems(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer(
       (_) async => ItemsPage(page: 1, pageSize: 25, total: 2, items: items),
     );
     controller = LocationDetailController(
@@ -93,9 +98,13 @@ void main() {
     await Future<void>.delayed(const Duration(milliseconds: 500));
 
     final captured =
-        verify(() => itemsRepo.fetchItems(captureAny(), cancelToken: any(named: 'cancelToken')))
-            .captured
-            .single as ItemsQuery;
+        verify(
+              () => itemsRepo.fetchItems(
+                captureAny(),
+                cancelToken: any(named: 'cancelToken'),
+              ),
+            ).captured.single
+            as ItemsQuery;
     expect(captured.search, 'lamp');
     expect(captured.locationIds, ['loc-1']);
     expect(captured.page, 1);
@@ -109,22 +118,25 @@ void main() {
     expect(controller.state.query.locationIds, ['loc-1']);
   });
 
-  test('applyFilters keeps [locationId] locked and applies other filters', () async {
-    await controller.applyFilters(
-      tagIds: const ['tag-1'],
-    );
-    expect(controller.state.query.locationIds, ['loc-1']);
-    expect(controller.state.query.tagIds, ['tag-1']);
-  });
+  test(
+    'applyFilters keeps [locationId] locked and applies other filters',
+    () async {
+      await controller.applyFilters(tagIds: const ['tag-1']);
+      expect(controller.state.query.locationIds, ['loc-1']);
+      expect(controller.state.query.tagIds, ['tag-1']);
+    },
+  );
 
   test('loadMore appends and preserves selection across pages', () async {
     controller.setItemsForTest(items);
     controller.setTotalForTest(4);
     controller.toggleSelection('item-1');
-    when(() => itemsRepo.fetchItems(
-          any(that: predicate<ItemsQuery>((q) => q.page == 2)),
-          cancelToken: any(named: 'cancelToken'),
-        )).thenAnswer(
+    when(
+      () => itemsRepo.fetchItems(
+        any(that: predicate<ItemsQuery>((q) => q.page == 2)),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer(
       (_) async => ItemsPage(
         page: 2,
         pageSize: 25,
@@ -152,13 +164,22 @@ void main() {
     controller.setItemsForTest(items);
     controller.toggleSelection('item-1');
     controller.toggleSelection('item-2');
-    when(() => itemsRepo.deleteItem(any(), cancelToken: any(named: 'cancelToken')))
-        .thenAnswer((_) async {});
+    when(
+      () => itemsRepo.deleteItem(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async {});
     await controller.bulkDelete();
-    verify(() => itemsRepo.deleteItem('item-1', cancelToken: any(named: 'cancelToken')))
-        .called(1);
-    verify(() => itemsRepo.deleteItem('item-2', cancelToken: any(named: 'cancelToken')))
-        .called(1);
+    verify(
+      () => itemsRepo.deleteItem(
+        'item-1',
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).called(1);
+    verify(
+      () => itemsRepo.deleteItem(
+        'item-2',
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).called(1);
     expect(controller.state.selectedItemIds, isEmpty);
     expect(controller.state.bulkProgress, isNull);
   });
@@ -168,73 +189,90 @@ void main() {
     controller.toggleSelection('item-1');
     controller.toggleSelection('item-2');
     var calls = 0;
-    when(() => itemsRepo.deleteItem(any(), cancelToken: any(named: 'cancelToken')))
-        .thenAnswer((_) async {
+    when(
+      () => itemsRepo.deleteItem(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async {
       calls++;
-      if (calls == 1) throw DioException(requestOptions: RequestOptions(path: '/'));
+      if (calls == 1)
+        throw DioException(requestOptions: RequestOptions(path: '/'));
     });
     await controller.bulkDelete();
     expect(calls, 2);
     expect(controller.state.selectedItemIds, isEmpty);
   });
 
-  test('bulkDuplicate calls duplicateItem once per selected item with nameSuffix', () async {
-    controller.setItemsForTest(items);
-    controller.toggleSelection('item-1');
-    controller.toggleSelection('item-2');
-    when(
-      () => itemsRepo.duplicateItem(
-        any(),
-        any(),
-        cancelToken: any(named: 'cancelToken'),
-      ),
-    ).thenAnswer((_) async => ItemDetail(
+  test(
+    'bulkDuplicate calls duplicateItem once per selected item with nameSuffix',
+    () async {
+      controller.setItemsForTest(items);
+      controller.toggleSelection('item-1');
+      controller.toggleSelection('item-2');
+      when(
+        () => itemsRepo.duplicateItem(
+          any(),
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => ItemDetail(
           id: 'new',
           assetId: 'A-001',
           name: 'X',
           quantity: 1,
           createdAt: DateTime.parse('2026-05-01T08:30:00.000Z'),
           updatedAt: DateTime.parse('2026-05-02T09:45:00.000Z'),
-        ));
-    await controller.bulkDuplicate(nameSuffix: ' (Copy)');
-    final captured = verify(() => itemsRepo.duplicateItem(
+        ),
+      );
+      await controller.bulkDuplicate(nameSuffix: ' (Copy)');
+      final captured = verify(
+        () => itemsRepo.duplicateItem(
           captureAny(),
           captureAny(),
           cancelToken: any(named: 'cancelToken'),
-        )).captured;
-    expect(captured.length, 4);
-    final ids = captured.whereType<String>().toList();
-    final reqs = captured.whereType<ItemDuplicateRequest>().toList();
-    expect(ids, containsAll(['item-1', 'item-2']));
-    expect(reqs.every((r) => r.nameSuffix == ' (Copy)'), isTrue);
-    expect(controller.state.selectedItemIds, isEmpty);
-  });
+        ),
+      ).captured;
+      expect(captured.length, 4);
+      final ids = captured.whereType<String>().toList();
+      final reqs = captured.whereType<ItemDuplicateRequest>().toList();
+      expect(ids, containsAll(['item-1', 'item-2']));
+      expect(reqs.every((r) => r.nameSuffix == ' (Copy)'), isTrue);
+      expect(controller.state.selectedItemIds, isEmpty);
+    },
+  );
 
   test('bulkCreateMaintenance posts same body to each item', () async {
     controller.setItemsForTest(items);
     controller.toggleSelection('item-1');
     controller.toggleSelection('item-2');
     const body = MaintenanceEntryCreate(name: 'Oil change');
-    when(() => itemsRepo.createMaintenanceEntry(
-          any(),
-          any(),
-          cancelToken: any(named: 'cancelToken'),
-        )).thenAnswer((_) async => MaintenanceEntrySummary(
-          id: 'm-1',
-          itemId: 'item-1',
-          name: 'Oil change',
-        ));
+    when(
+      () => itemsRepo.createMaintenanceEntry(
+        any(),
+        any(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer(
+      (_) async => MaintenanceEntrySummary(
+        id: 'm-1',
+        itemId: 'item-1',
+        name: 'Oil change',
+      ),
+    );
     await controller.bulkCreateMaintenance(body);
-    verify(() => itemsRepo.createMaintenanceEntry(
-          'item-1',
-          body,
-          cancelToken: any(named: 'cancelToken'),
-        )).called(1);
-    verify(() => itemsRepo.createMaintenanceEntry(
-          'item-2',
-          body,
-          cancelToken: any(named: 'cancelToken'),
-        )).called(1);
+    verify(
+      () => itemsRepo.createMaintenanceEntry(
+        'item-1',
+        body,
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).called(1);
+    verify(
+      () => itemsRepo.createMaintenanceEntry(
+        'item-2',
+        body,
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).called(1);
     expect(controller.state.selectedItemIds, isEmpty);
   });
 
@@ -243,18 +281,21 @@ void main() {
     controller.toggleSelection('item-1');
     controller.toggleSelection('item-2');
     controller.toggleSelection('item-3');
-    when(() => itemsRepo.deleteItem(any(), cancelToken: any(named: 'cancelToken')))
-        .thenAnswer((_) async {
+    when(
+      () => itemsRepo.deleteItem(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async {
       await Future<void>.delayed(const Duration(milliseconds: 5));
     });
     final fut = controller.bulkDelete();
     await Future<void>.delayed(const Duration(milliseconds: 1));
     controller.cancelBulkProgress();
     await fut;
-    final calls = verify(() => itemsRepo.deleteItem(
-          captureAny(),
-          cancelToken: any(named: 'cancelToken'),
-        )).captured.length;
+    final calls = verify(
+      () => itemsRepo.deleteItem(
+        captureAny(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).captured.length;
     expect(calls, lessThan(3));
   });
 }

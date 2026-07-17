@@ -19,7 +19,12 @@ class RecipesRepository {
 
   // ─── Recipes CRUD ─────────────────────────────────────────────────────────────
 
-  Future<List<RecipeOutSummary>> fetchRecipes(RecipeQuery query, {CancelToken? cancelToken}) async {
+  /// GET `/recipes/search` — alias of `/recipes` with full filter support.
+  /// Hits `/recipes` directly to keep a single endpoint in the client surface.
+  Future<List<RecipeOutSummary>> fetchRecipes(
+    RecipeQuery query, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.get<List<dynamic>>(
         PantryApiPaths.recipes,
@@ -36,12 +41,18 @@ class RecipesRepository {
 
   Future<RecipeOut> fetchRecipe(String id, {CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(PantryApiPaths.recipe(id), cancelToken: cancelToken)
+      () => _dio.get<Map<String, dynamic>>(
+        PantryApiPaths.recipe(id),
+        cancelToken: cancelToken,
+      ),
     );
     return RecipeOut.fromJson(response.data ?? const {});
   }
 
-  Future<RecipeOut> createRecipe(RecipeCreate request, {CancelToken? cancelToken}) async {
+  Future<RecipeOut> createRecipe(
+    RecipeCreate request, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         PantryApiPaths.recipes,
@@ -52,9 +63,13 @@ class RecipesRepository {
     return RecipeOut.fromJson(response.data ?? const {});
   }
 
-  Future<RecipeOut> updateRecipe(String id, RecipeUpdate request, {CancelToken? cancelToken}) async {
+  Future<RecipeOut> updateRecipe(
+    String id,
+    RecipeUpdate request, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
-      () => _dio.patch<Map<String, dynamic>>(
+      () => _dio.put<Map<String, dynamic>>(
         PantryApiPaths.recipe(id),
         data: request.toJson(),
         cancelToken: cancelToken,
@@ -64,29 +79,20 @@ class RecipesRepository {
   }
 
   Future<void> deleteRecipe(String id, {CancelToken? cancelToken}) async {
-    await _guard(() => _dio.delete<void>(PantryApiPaths.recipe(id), cancelToken: cancelToken));
-  }
-
-  // ─── Search ───────────────────────────────────────────────────────────────────
-
-  Future<List<RecipeOutSummary>> searchRecipes(RecipeQuery query, {CancelToken? cancelToken}) async {
-    final response = await _guard(
-      () => _dio.get<List<dynamic>>(
-        PantryApiPaths.recipeSearch,
-        queryParameters: query.toQueryParameters(),
+    await _guard(
+      () => _dio.delete<void>(
+        PantryApiPaths.recipe(id),
         cancelToken: cancelToken,
       ),
     );
-    final data = response.data ?? const <dynamic>[];
-    return data
-        .whereType<Map<String, dynamic>>()
-        .map(RecipeOutSummary.fromJson)
-        .toList(growable: false);
   }
 
   // ─── Import / Scrape ──────────────────────────────────────────────────────────
 
-  Future<RecipeOut> importRecipe(RecipeImportRequest request, {CancelToken? cancelToken}) async {
+  Future<RecipeOut> importRecipe(
+    RecipeImportRequest request, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         PantryApiPaths.recipeImport,
@@ -97,10 +103,13 @@ class RecipesRepository {
     return RecipeOut.fromJson(response.data ?? const {});
   }
 
-  Future<RecipeScrapeResponse> scrapeRecipe(String url, {CancelToken? cancelToken}) async {
+  Future<RecipeScrapeResponse> scrapeRecipe(
+    String url, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
-        PantryApiPaths.recipeImport,
+        PantryApiPaths.recipeScrape,
         data: {'url': url},
         cancelToken: cancelToken,
       ),
@@ -110,9 +119,15 @@ class RecipesRepository {
 
   // ─── Ingredients ──────────────────────────────────────────────────────────────
 
-  Future<List<RecipeIngredientOut>> fetchIngredients(String recipeId, {CancelToken? cancelToken}) async {
+  Future<List<RecipeIngredientOut>> fetchIngredients(
+    String recipeId, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
-      () => _dio.get<List<dynamic>>(PantryApiPaths.recipeIngredients(recipeId), cancelToken: cancelToken)
+      () => _dio.get<List<dynamic>>(
+        PantryApiPaths.recipeIngredients(recipeId),
+        cancelToken: cancelToken,
+      ),
     );
     final data = response.data ?? const <dynamic>[];
     return data
@@ -123,8 +138,9 @@ class RecipesRepository {
 
   Future<RecipeIngredientOut> addIngredient(
     String recipeId,
-    RecipeIngredientCreate request,
-  {CancelToken? cancelToken}) async {
+    RecipeIngredientCreate request, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         PantryApiPaths.recipeIngredients(recipeId),
@@ -136,13 +152,13 @@ class RecipesRepository {
   }
 
   Future<RecipeIngredientOut> updateIngredient(
-    String recipeId,
     String ingredientId,
-    RecipeIngredientUpdate request,
-  {CancelToken? cancelToken}) async {
+    RecipeIngredientUpdate request, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
-      () => _dio.patch<Map<String, dynamic>>(
-        PantryApiPaths.recipeIngredient(recipeId, ingredientId),
+      () => _dio.put<Map<String, dynamic>>(
+        PantryApiPaths.recipeIngredient(ingredientId),
         data: request.toJson(),
         cancelToken: cancelToken,
       ),
@@ -150,10 +166,13 @@ class RecipesRepository {
     return RecipeIngredientOut.fromJson(response.data ?? const {});
   }
 
-  Future<void> deleteIngredient(String recipeId, String ingredientId, {CancelToken? cancelToken}) async {
+  Future<void> deleteIngredient(
+    String ingredientId, {
+    CancelToken? cancelToken,
+  }) async {
     await _guard(
       () => _dio.delete<void>(
-        PantryApiPaths.recipeIngredient(recipeId, ingredientId),
+        PantryApiPaths.recipeIngredient(ingredientId),
         cancelToken: cancelToken,
       ),
     );
@@ -161,9 +180,15 @@ class RecipesRepository {
 
   // ─── Steps ────────────────────────────────────────────────────────────────────
 
-  Future<List<RecipeStepOut>> fetchSteps(String recipeId, {CancelToken? cancelToken}) async {
+  Future<List<RecipeStepOut>> fetchSteps(
+    String recipeId, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
-      () => _dio.get<List<dynamic>>(PantryApiPaths.recipeSteps(recipeId), cancelToken: cancelToken)
+      () => _dio.get<List<dynamic>>(
+        PantryApiPaths.recipeSteps(recipeId),
+        cancelToken: cancelToken,
+      ),
     );
     final data = response.data ?? const <dynamic>[];
     return data
@@ -174,8 +199,9 @@ class RecipesRepository {
 
   Future<RecipeStepOut> createStep(
     String recipeId,
-    RecipeStepCreate request,
-  {CancelToken? cancelToken}) async {
+    RecipeStepCreate request, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         PantryApiPaths.recipeSteps(recipeId),
@@ -187,13 +213,13 @@ class RecipesRepository {
   }
 
   Future<RecipeStepOut> updateStep(
-    String recipeId,
     String stepId,
-    RecipeStepUpdate request,
-  {CancelToken? cancelToken}) async {
+    RecipeStepUpdate request, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
-      () => _dio.patch<Map<String, dynamic>>(
-        PantryApiPaths.recipeStep(recipeId, stepId),
+      () => _dio.put<Map<String, dynamic>>(
+        PantryApiPaths.recipeStep(stepId),
         data: request.toJson(),
         cancelToken: cancelToken,
       ),
@@ -201,13 +227,20 @@ class RecipesRepository {
     return RecipeStepOut.fromJson(response.data ?? const {});
   }
 
-  Future<void> deleteStep(String recipeId, String stepId, {CancelToken? cancelToken}) async {
+  Future<void> deleteStep(String stepId, {CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.delete<void>(PantryApiPaths.recipeStep(recipeId, stepId), cancelToken: cancelToken)
+      () => _dio.delete<void>(
+        PantryApiPaths.recipeStep(stepId),
+        cancelToken: cancelToken,
+      ),
     );
   }
 
-  Future<void> reorderSteps(String recipeId, List<String> stepIds, {CancelToken? cancelToken}) async {
+  Future<void> reorderSteps(
+    String recipeId,
+    List<String> stepIds, {
+    CancelToken? cancelToken,
+  }) async {
     await _guard(
       () => _dio.put<void>(
         PantryApiPaths.recipeStepsReorder(recipeId),
@@ -218,13 +251,13 @@ class RecipesRepository {
   }
 
   Future<RecipeStepOut> uploadStepPhoto(
-    String recipeId,
     String stepId,
-    FormData formData,
-  {CancelToken? cancelToken}) async {
+    FormData formData, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
-        PantryApiPaths.recipeStepPhoto(recipeId, stepId),
+        PantryApiPaths.recipeStepPhoto(stepId),
         data: formData,
         cancelToken: cancelToken,
       ),
@@ -234,9 +267,15 @@ class RecipesRepository {
 
   // ─── Photos ───────────────────────────────────────────────────────────────────
 
-  Future<List<RecipePhotoOut>> fetchPhotos(String recipeId, {CancelToken? cancelToken}) async {
+  Future<List<RecipePhotoOut>> fetchPhotos(
+    String recipeId, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
-      () => _dio.get<List<dynamic>>(PantryApiPaths.recipePhotos(recipeId), cancelToken: cancelToken)
+      () => _dio.get<List<dynamic>>(
+        PantryApiPaths.recipePhotos(recipeId),
+        cancelToken: cancelToken,
+      ),
     );
     final data = response.data ?? const <dynamic>[];
     return data
@@ -247,8 +286,9 @@ class RecipesRepository {
 
   Future<RecipePhotoOut> uploadPhoto(
     String recipeId,
-    FormData formData,
-  {CancelToken? cancelToken}) async {
+    FormData formData, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         PantryApiPaths.recipePhotos(recipeId),
@@ -259,24 +299,19 @@ class RecipesRepository {
     return RecipePhotoOut.fromJson(response.data ?? const {});
   }
 
-  Future<RecipePhotoOut> fetchPhoto(String recipeId, String photoId, {CancelToken? cancelToken}) async {
-    final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(
-        PantryApiPaths.recipePhoto(recipeId, photoId),
-        cancelToken: cancelToken,
-      ),
-    );
-    return RecipePhotoOut.fromJson(response.data ?? const {});
-  }
+  /// Build the photo file URL (no network call). Backend serves via
+  /// `GET /api/v1/recipes/photos/{id}/file`.
+  String photoFileUrl(String photoId) =>
+      PantryApiPaths.recipePhotoFile(photoId);
 
   Future<RecipePhotoOut> updatePhoto(
-    String recipeId,
     String photoId,
-    RecipePhotoUpdate request,
-  {CancelToken? cancelToken}) async {
+    RecipePhotoUpdate request, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
-      () => _dio.patch<Map<String, dynamic>>(
-        PantryApiPaths.recipePhoto(recipeId, photoId),
+      () => _dio.put<Map<String, dynamic>>(
+        PantryApiPaths.recipePhoto(photoId),
         data: request.toJson(),
         cancelToken: cancelToken,
       ),
@@ -284,23 +319,30 @@ class RecipesRepository {
     return RecipePhotoOut.fromJson(response.data ?? const {});
   }
 
-  Future<void> deletePhoto(String recipeId, String photoId, {CancelToken? cancelToken}) async {
+  Future<void> deletePhoto(String photoId, {CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.delete<void>(PantryApiPaths.recipePhoto(recipeId, photoId), cancelToken: cancelToken)
+      () => _dio.delete<void>(
+        PantryApiPaths.recipePhoto(photoId),
+        cancelToken: cancelToken,
+      ),
     );
   }
 
-  Future<void> setPhotoCover(String recipeId, String photoId, {CancelToken? cancelToken}) async {
+  Future<void> setPhotoCover(String photoId, {CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.post<void>(
-        PantryApiPaths.recipePhotoCover(recipeId, photoId),
+      () => _dio.put<void>(
+        PantryApiPaths.recipePhotoCover(photoId),
         data: <String, dynamic>{},
         cancelToken: cancelToken,
       ),
     );
   }
 
-  Future<void> reorderPhotos(String recipeId, List<String> photoIds, {CancelToken? cancelToken}) async {
+  Future<void> reorderPhotos(
+    String recipeId,
+    List<String> photoIds, {
+    CancelToken? cancelToken,
+  }) async {
     await _guard(
       () => _dio.put<void>(
         PantryApiPaths.recipePhotosReorder(recipeId),
@@ -314,7 +356,10 @@ class RecipesRepository {
 
   Future<List<TagOut>> fetchTags({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<List<dynamic>>(PantryApiPaths.recipeTags, cancelToken: cancelToken)
+      () => _dio.get<List<dynamic>>(
+        PantryApiPaths.recipeTags,
+        cancelToken: cancelToken,
+      ),
     );
     final data = response.data ?? const <dynamic>[];
     return data
@@ -323,7 +368,10 @@ class RecipesRepository {
         .toList(growable: false);
   }
 
-  Future<TagOut> createTag(TagCreate request, {CancelToken? cancelToken}) async {
+  Future<TagOut> createTag(
+    TagCreate request, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         PantryApiPaths.recipeTags,
@@ -334,16 +382,13 @@ class RecipesRepository {
     return TagOut.fromJson(response.data ?? const {});
   }
 
-  Future<TagOut> fetchTag(String id, {CancelToken? cancelToken}) async {
+  Future<TagOut> updateTag(
+    String id,
+    TagUpdate request, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(PantryApiPaths.recipeTag(id), cancelToken: cancelToken)
-    );
-    return TagOut.fromJson(response.data ?? const {});
-  }
-
-  Future<TagOut> updateTag(String id, TagUpdate request, {CancelToken? cancelToken}) async {
-    final response = await _guard(
-      () => _dio.patch<Map<String, dynamic>>(
+      () => _dio.put<Map<String, dynamic>>(
         PantryApiPaths.recipeTag(id),
         data: request.toJson(),
         cancelToken: cancelToken,
@@ -353,30 +398,50 @@ class RecipesRepository {
   }
 
   Future<void> deleteTag(String id, {CancelToken? cancelToken}) async {
-    await _guard(() => _dio.delete<void>(PantryApiPaths.recipeTag(id), cancelToken: cancelToken));
-  }
-
-  Future<void> attachTag(String recipeId, String tagId, {CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.post<void>(
-        PantryApiPaths.recipeTagAttach(recipeId),
-        data: {'tagId': tagId},
+      () => _dio.delete<void>(
+        PantryApiPaths.recipeTag(id),
         cancelToken: cancelToken,
       ),
     );
   }
 
-  Future<void> detachTag(String recipeId, String tagId, {CancelToken? cancelToken}) async {
+  Future<void> attachTag(
+    String recipeId,
+    String tagId, {
+    CancelToken? cancelToken,
+  }) async {
     await _guard(
-      () => _dio.delete<void>(PantryApiPaths.recipeTagDetach(recipeId, tagId), cancelToken: cancelToken)
+      () => _dio.post<void>(
+        PantryApiPaths.recipeTagAttach(recipeId, tagId),
+        cancelToken: cancelToken,
+      ),
     );
   }
 
-  // ─── Categories ───────────────────────────────────────────────────────────────
+  Future<void> detachTag(
+    String recipeId,
+    String tagId, {
+    CancelToken? cancelToken,
+  }) async {
+    await _guard(
+      () => _dio.delete<void>(
+        PantryApiPaths.recipeTagDetach(recipeId, tagId),
+        cancelToken: cancelToken,
+      ),
+    );
+  }
 
-  Future<List<FoodCategoryOut>> fetchCategories({CancelToken? cancelToken}) async {
+  // ─── Categories (food module, recipe-scoped) ─────────────────────────────────
+
+  Future<List<FoodCategoryOut>> fetchCategories({
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
-      () => _dio.get<List<dynamic>>(PantryApiPaths.recipeCategories, cancelToken: cancelToken)
+      () => _dio.get<List<dynamic>>(
+        PantryApiPaths.foodCategories,
+        cancelToken: cancelToken,
+      ),
     );
     final data = response.data ?? const <dynamic>[];
     return data
@@ -385,10 +450,13 @@ class RecipesRepository {
         .toList(growable: false);
   }
 
-  Future<FoodCategoryOut> createCategory(FoodCategoryCreate request, {CancelToken? cancelToken}) async {
+  Future<FoodCategoryOut> createCategory(
+    FoodCategoryCreate request, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
-        PantryApiPaths.recipeCategories,
+        PantryApiPaths.foodCategories,
         data: request.toJson(),
         cancelToken: cancelToken,
       ),
@@ -396,20 +464,14 @@ class RecipesRepository {
     return FoodCategoryOut.fromJson(response.data ?? const {});
   }
 
-  Future<FoodCategoryOut> fetchCategory(String id, {CancelToken? cancelToken}) async {
-    final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(PantryApiPaths.recipeCategory(id), cancelToken: cancelToken)
-    );
-    return FoodCategoryOut.fromJson(response.data ?? const {});
-  }
-
   Future<FoodCategoryOut> updateCategory(
     String id,
-    FoodCategoryUpdate request,
-  {CancelToken? cancelToken}) async {
+    FoodCategoryUpdate request, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
-      () => _dio.patch<Map<String, dynamic>>(
-        PantryApiPaths.recipeCategory(id),
+      () => _dio.put<Map<String, dynamic>>(
+        PantryApiPaths.foodCategory(id),
         data: request.toJson(),
         cancelToken: cancelToken,
       ),
@@ -418,12 +480,20 @@ class RecipesRepository {
   }
 
   Future<void> deleteCategory(String id, {CancelToken? cancelToken}) async {
-    await _guard(() => _dio.delete<void>(PantryApiPaths.recipeCategory(id), cancelToken: cancelToken));
+    await _guard(
+      () => _dio.delete<void>(
+        PantryApiPaths.foodCategory(id),
+        cancelToken: cancelToken,
+      ),
+    );
   }
 
-  // ─── Favorites / Readiness / Related ─────────────────────────────────────────
+  // ─── Favorites / Links ───────────────────────────────────────────────────────
 
-  Future<RecipeOut> toggleFavorite(String id, {CancelToken? cancelToken}) async {
+  Future<RecipeOut> toggleFavorite(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.patch<Map<String, dynamic>>(
         PantryApiPaths.recipeFavorite(id),
@@ -434,38 +504,27 @@ class RecipesRepository {
     return RecipeOut.fromJson(response.data ?? const {});
   }
 
-  Future<RecipeReadiness> fetchReadiness(String id, {CancelToken? cancelToken}) async {
-    final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(PantryApiPaths.recipeReadiness(id), cancelToken: cancelToken)
-    );
-    return RecipeReadiness.fromJson(response.data ?? const {});
-  }
-
-  Future<List<RecipeOutSummary>> fetchRelated(String id, {CancelToken? cancelToken}) async {
-    final response = await _guard(
-      () => _dio.get<List<dynamic>>(PantryApiPaths.recipeRelated(id), cancelToken: cancelToken)
-    );
-    final data = response.data ?? const <dynamic>[];
-    return data
-        .whereType<Map<String, dynamic>>()
-        .map(RecipeOutSummary.fromJson)
-        .toList(growable: false);
-  }
-
-  Future<void> linkRelated(String recipeId, String relatedId, {CancelToken? cancelToken}) async {
+  Future<void> linkRelated(
+    String recipeId,
+    String targetId, {
+    CancelToken? cancelToken,
+  }) async {
     await _guard(
       () => _dio.post<void>(
-        PantryApiPaths.recipeRelatedLink(recipeId, relatedId),
-        data: <String, dynamic>{},
+        PantryApiPaths.recipeLinkAdd(recipeId, targetId),
         cancelToken: cancelToken,
       ),
     );
   }
 
-  Future<void> unlinkRelated(String recipeId, String relatedId, {CancelToken? cancelToken}) async {
+  Future<void> unlinkRelated(
+    String recipeId,
+    String targetId, {
+    CancelToken? cancelToken,
+  }) async {
     await _guard(
       () => _dio.delete<void>(
-        PantryApiPaths.recipeRelatedLink(recipeId, relatedId),
+        PantryApiPaths.recipeLinkRemove(recipeId, targetId),
         cancelToken: cancelToken,
       ),
     );
@@ -475,8 +534,9 @@ class RecipesRepository {
 
   Future<AddToListResponse> addToShoppingList(
     String id,
-    AddToListRequest request,
-  {CancelToken? cancelToken}) async {
+    AddToListRequest request, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         PantryApiPaths.recipeAddToShoppingList(id),
@@ -494,12 +554,7 @@ class RecipesRepository {
       return await request();
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) rethrow;
-      if (error.type == DioExceptionType.cancel) rethrow;
-      printError(
-        error,
-        error.stackTrace,
-        '[RecipesRepository] request failed',
-      );
+      printError(error, error.stackTrace, '[RecipesRepository] request failed');
       throw ApiErrorMapper.map(error);
     }
   }

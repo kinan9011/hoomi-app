@@ -51,8 +51,8 @@ class _AdminLandingPageScreenState
       canPop: false,
       onPopInvokedWithResult: (didPop, _) async {
         if (didPop) return;
-        final isDirty = _htmlCtrl.text !=
-            (state.content.value?.customHtml ?? '');
+        final isDirty =
+            _htmlCtrl.text != (state.content.value?.customHtml ?? '');
         if (!isDirty) {
           if (context.mounted) Navigator.pop(context);
           return;
@@ -167,8 +167,6 @@ class _AdminLandingPageScreenState
 
   Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
-    await ref
-        .read(landingPageControllerProvider.notifier)
-        .save(_htmlCtrl.text);
+    await ref.read(landingPageControllerProvider.notifier).save(_htmlCtrl.text);
   }
 }

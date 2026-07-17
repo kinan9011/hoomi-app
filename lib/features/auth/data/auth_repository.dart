@@ -8,11 +8,12 @@ import '../../../core/logging/logs.dart';
 import '../../admin/models/admin_models.dart' as admin;
 import '../models/auth_models.dart';
 
-final Provider<AuthRepository> authRepositoryProvider = Provider<AuthRepository>((ref) {
-  final dio = ref.watch(dioProvider);
-  printLog('[AuthRepository] Created with baseUrl: ${dio.options.baseUrl}');
-  return AuthRepository(dio);
-});
+final Provider<AuthRepository> authRepositoryProvider =
+    Provider<AuthRepository>((ref) {
+      final dio = ref.watch(dioProvider);
+      printLog('[AuthRepository] Created with baseUrl: ${dio.options.baseUrl}');
+      return AuthRepository(dio);
+    });
 
 class AuthRepository {
   AuthRepository(this._dio);
@@ -25,7 +26,10 @@ class AuthRepository {
 
   Future<bool> checkServerStatus({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(AuthApiPaths.status, cancelToken: cancelToken),
+      () => _dio.get<Map<String, dynamic>>(
+        AuthApiPaths.status,
+        cancelToken: cancelToken,
+      ),
     );
     return response.statusCode == 200;
   }
@@ -51,16 +55,26 @@ class AuthRepository {
     return TokenResponse.fromJson(response.data ?? const {});
   }
 
-  Future<void> register(RegisterRequest request, {CancelToken? cancelToken}) async {
+  Future<void> register(
+    RegisterRequest request, {
+    CancelToken? cancelToken,
+  }) async {
     await _guard(
-      () => _dio.post<void>(AuthApiPaths.register, data: request.toJson(), cancelToken: cancelToken),
+      () => _dio.post<void>(
+        AuthApiPaths.register,
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
     );
   }
 
   Future<AuthUser> currentUser({CancelToken? cancelToken}) async {
     printLog('[AuthRepository] currentUser baseUrl: ${_dio.options.baseUrl}');
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(AuthApiPaths.self, cancelToken: cancelToken),
+      () => _dio.get<Map<String, dynamic>>(
+        AuthApiPaths.self,
+        cancelToken: cancelToken,
+      ),
     );
 
     return WrappedAuthUser.fromJson(response.data ?? const {}).item;
@@ -86,13 +100,18 @@ class AuthRepository {
 
   Future<TokenResponse> refreshToken({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.post<Map<String, dynamic>>(AuthApiPaths.refresh, cancelToken: cancelToken),
+      () => _dio.post<Map<String, dynamic>>(
+        AuthApiPaths.refresh,
+        cancelToken: cancelToken,
+      ),
     );
     return TokenResponse.fromJson(response.data ?? const {});
   }
 
   Future<void> logout({CancelToken? cancelToken}) async {
-    await _guard(() => _dio.post<void>(AuthApiPaths.logout, cancelToken: cancelToken));
+    await _guard(
+      () => _dio.post<void>(AuthApiPaths.logout, cancelToken: cancelToken),
+    );
   }
 
   Future<List<OidcProvider>> fetchOidcProviders() async {
@@ -138,7 +157,10 @@ class AuthRepository {
     );
   }
 
-  Future<void> submitUnblockRequest(String reason, {CancelToken? cancelToken}) async {
+  Future<void> submitUnblockRequest(
+    String reason, {
+    CancelToken? cancelToken,
+  }) async {
     await _guard(
       () => _dio.post<void>(
         AuthApiPaths.unblockRequest,
@@ -148,7 +170,9 @@ class AuthRepository {
     );
   }
 
-  Future<UnblockRequest?> fetchUnblockRequest({CancelToken? cancelToken}) async {
+  Future<UnblockRequest?> fetchUnblockRequest({
+    CancelToken? cancelToken,
+  }) async {
     try {
       final r = await _guard(
         () => _dio.get<Map<String, dynamic>>(
@@ -167,23 +191,26 @@ class AuthRepository {
   /// Used by PaywallScreen before the user is authenticated.
   Future<List<PublicTier>> fetchPublicTiers({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<dynamic>(AuthApiPaths.publicTiers, cancelToken: cancelToken),
+      () =>
+          _dio.get<dynamic>(AuthApiPaths.publicTiers, cancelToken: cancelToken),
     );
     final data = response.data;
     final List<dynamic> items = data is List
         ? data
         : ((data as Map<String, dynamic>)['items'] as List?) ?? [];
-    return items
-        .cast<Map<String, dynamic>>()
-        .map(PublicTier.fromJson)
-        .toList();
+    return items.cast<Map<String, dynamic>>().map(PublicTier.fromJson).toList();
   }
 
   /// GET /api/v1/landing-page — public (no auth), returns landing page content.
   /// Used by pre-auth landing screen to display server-configured content.
-  Future<admin.LandingPageContent> fetchLandingPage({CancelToken? cancelToken}) async {
+  Future<admin.LandingPageContent> fetchLandingPage({
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(AuthApiPaths.landingPage, cancelToken: cancelToken),
+      () => _dio.get<Map<String, dynamic>>(
+        AuthApiPaths.landingPage,
+        cancelToken: cancelToken,
+      ),
     );
     return admin.LandingPageContent.fromJson(response.data ?? const {});
   }

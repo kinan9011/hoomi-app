@@ -19,7 +19,10 @@ class ItemsRepository {
 
   final Dio _dio;
 
-  Future<ItemsPage> fetchItems(ItemsQuery query, {CancelToken? cancelToken}) async {
+  Future<ItemsPage> fetchItems(
+    ItemsQuery query, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
         ItemsApiPaths.items,
@@ -31,7 +34,10 @@ class ItemsRepository {
     return ItemsPage.fromJson(response.data ?? const {});
   }
 
-  Future<BulkEditResult> bulkEdit(BulkEditRequest request, {CancelToken? cancelToken}) async {
+  Future<BulkEditResult> bulkEdit(
+    BulkEditRequest request, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         ItemsApiPaths.itemsBulkEdit,
@@ -45,13 +51,19 @@ class ItemsRepository {
 
   Future<ItemDetail> fetchItem(String id, {CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(ItemsApiPaths.item(id), cancelToken: cancelToken),
+      () => _dio.get<Map<String, dynamic>>(
+        ItemsApiPaths.item(id),
+        cancelToken: cancelToken,
+      ),
     );
 
     return ItemDetail.fromJson(response.data ?? const {});
   }
 
-  Future<ItemSummary> createItem(ItemCreateRequest request, {CancelToken? cancelToken}) async {
+  Future<ItemSummary> createItem(
+    ItemCreateRequest request, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         ItemsApiPaths.items,
@@ -63,7 +75,11 @@ class ItemsRepository {
     return ItemSummary.fromJson(response.data ?? const {});
   }
 
-  Future<ItemDetail> updateItem(String id, ItemUpdateRequest request, {CancelToken? cancelToken}) async {
+  Future<ItemDetail> updateItem(
+    String id,
+    ItemUpdateRequest request, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.put<Map<String, dynamic>>(
         ItemsApiPaths.item(id),
@@ -75,7 +91,11 @@ class ItemsRepository {
     return ItemDetail.fromJson(response.data ?? const {});
   }
 
-  Future<ItemDetail> patchItem(String id, ItemPatchRequest request, {CancelToken? cancelToken}) async {
+  Future<ItemDetail> patchItem(
+    String id,
+    ItemPatchRequest request, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.patch<Map<String, dynamic>>(
         ItemsApiPaths.item(id),
@@ -88,12 +108,18 @@ class ItemsRepository {
   }
 
   Future<void> deleteItem(String id, {CancelToken? cancelToken}) async {
-    await _guard(() => _dio.delete<void>(ItemsApiPaths.item(id), cancelToken: cancelToken));
+    await _guard(
+      () => _dio.delete<void>(ItemsApiPaths.item(id), cancelToken: cancelToken),
+    );
   }
 
   // Phase 12: Actions
 
-  Future<ItemDetail> duplicateItem(String id, ItemDuplicateRequest request, {CancelToken? cancelToken}) async {
+  Future<ItemDetail> duplicateItem(
+    String id,
+    ItemDuplicateRequest request, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         ItemsApiPaths.itemDuplicate(id),
@@ -114,9 +140,15 @@ class ItemsRepository {
     );
   }
 
-  Future<List<ItemPathEntry>> fetchItemPath(String id, {CancelToken? cancelToken}) async {
+  Future<List<ItemPathEntry>> fetchItemPath(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
-      () => _dio.get<List<dynamic>>(ItemsApiPaths.itemPath(id), cancelToken: cancelToken),
+      () => _dio.get<List<dynamic>>(
+        ItemsApiPaths.itemPath(id),
+        cancelToken: cancelToken,
+      ),
     );
 
     final data = response.data ?? const <dynamic>[];
@@ -126,7 +158,10 @@ class ItemsRepository {
         .toList(growable: false);
   }
 
-  Future<Uint8List> fetchItemQrCode(String id, {CancelToken? cancelToken}) async {
+  Future<Uint8List> fetchItemQrCode(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.get<List<int>>(
         ItemsApiPaths.itemQrCode(id),
@@ -137,9 +172,15 @@ class ItemsRepository {
     return Uint8List.fromList(response.data ?? const []);
   }
 
-  Future<List<MaintenanceEntrySummary>> fetchItemMaintenance(String id, {CancelToken? cancelToken}) async {
+  Future<List<MaintenanceEntrySummary>> fetchItemMaintenance(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
-      () => _dio.get<List<dynamic>>(ItemsApiPaths.itemMaintenance(id), cancelToken: cancelToken),
+      () => _dio.get<List<dynamic>>(
+        ItemsApiPaths.itemMaintenance(id),
+        cancelToken: cancelToken,
+      ),
     );
 
     final data = response.data ?? const <dynamic>[];
@@ -191,9 +232,16 @@ class ItemsRepository {
     return ItemDetail.fromJson(response.data ?? const {});
   }
 
-  Future<void> deleteAttachment(String itemId, String attachmentId, {CancelToken? cancelToken}) async {
+  Future<void> deleteAttachment(
+    String itemId,
+    String attachmentId, {
+    CancelToken? cancelToken,
+  }) async {
     await _guard(
-      () => _dio.delete<void>(ItemsApiPaths.itemAttachment(itemId, attachmentId), cancelToken: cancelToken),
+      () => _dio.delete<void>(
+        ItemsApiPaths.itemAttachment(itemId, attachmentId),
+        cancelToken: cancelToken,
+      ),
     );
   }
 
@@ -231,7 +279,10 @@ class ItemsRepository {
     return (response.data?['count'] as int?) ?? 0;
   }
 
-  Future<Uint8List> exportItems({List<String>? itemIds, CancelToken? cancelToken}) async {
+  Future<Uint8List> exportItems({
+    List<String>? itemIds,
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.get<List<int>>(
         ItemsApiPaths.itemsExport,
@@ -247,23 +298,34 @@ class ItemsRepository {
 
   Future<List<String>> fetchCustomFieldNames({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<List<dynamic>>(ItemsApiPaths.itemsFields, cancelToken: cancelToken),
+      () => _dio.get<List<dynamic>>(
+        ItemsApiPaths.itemsFields,
+        cancelToken: cancelToken,
+      ),
     );
-    return (response.data ?? const <dynamic>[])
-        .whereType<String>()
-        .toList(growable: false);
+    return (response.data ?? const <dynamic>[]).whereType<String>().toList(
+      growable: false,
+    );
   }
 
-  Future<List<String>> fetchCustomFieldValues({CancelToken? cancelToken}) async {
+  Future<List<String>> fetchCustomFieldValues({
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
-      () => _dio.get<List<dynamic>>(ItemsApiPaths.itemsFieldsValues, cancelToken: cancelToken),
+      () => _dio.get<List<dynamic>>(
+        ItemsApiPaths.itemsFieldsValues,
+        cancelToken: cancelToken,
+      ),
     );
-    return (response.data ?? const <dynamic>[])
-        .whereType<String>()
-        .toList(growable: false);
+    return (response.data ?? const <dynamic>[]).whereType<String>().toList(
+      growable: false,
+    );
   }
 
-  Future<ItemSummary?> getItemByAssetId(String assetId, {CancelToken? cancelToken}) async {
+  Future<ItemSummary?> getItemByAssetId(
+    String assetId, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
         ItemsApiPaths.items,
@@ -277,7 +339,10 @@ class ItemsRepository {
 
   /// Direct asset-ID lookup via `GET /api/v1/assets/{id}`.
   /// Returns the paginated list of items that carry the given asset ID.
-  Future<ItemsPage> fetchItemsByAssetId(String assetId, {CancelToken? cancelToken}) async {
+  Future<ItemsPage> fetchItemsByAssetId(
+    String assetId, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
         ItemsApiPaths.asset(assetId),
@@ -289,9 +354,15 @@ class ItemsRepository {
 
   // Phase 11: Lending
 
-  Future<List<LendingRecord>> fetchLendingRecords(String itemId, {CancelToken? cancelToken}) async {
+  Future<List<LendingRecord>> fetchLendingRecords(
+    String itemId, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
-      () => _dio.get<List<dynamic>>(ItemsApiPaths.itemLending(itemId), cancelToken: cancelToken),
+      () => _dio.get<List<dynamic>>(
+        ItemsApiPaths.itemLending(itemId),
+        cancelToken: cancelToken,
+      ),
     );
     final data = response.data ?? const <dynamic>[];
     return data
@@ -330,8 +401,16 @@ class ItemsRepository {
     return LendingRecord.fromJson(response.data ?? const {});
   }
 
-  Future<void> deleteLendingRecord(String recordId, {CancelToken? cancelToken}) async {
-    await _guard(() => _dio.delete<void>(ItemsApiPaths.lending(recordId), cancelToken: cancelToken));
+  Future<void> deleteLendingRecord(
+    String recordId, {
+    CancelToken? cancelToken,
+  }) async {
+    await _guard(
+      () => _dio.delete<void>(
+        ItemsApiPaths.lending(recordId),
+        cancelToken: cancelToken,
+      ),
+    );
   }
 
   // Phase 11: Activity
@@ -359,9 +438,15 @@ class ItemsRepository {
 
   // Phase 11: Condition History
 
-  Future<List<ConditionEntry>> fetchConditionEntries(String itemId, {CancelToken? cancelToken}) async {
+  Future<List<ConditionEntry>> fetchConditionEntries(
+    String itemId, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
-      () => _dio.get<List<dynamic>>(ItemsApiPaths.itemConditionEntries(itemId), cancelToken: cancelToken),
+      () => _dio.get<List<dynamic>>(
+        ItemsApiPaths.itemConditionEntries(itemId),
+        cancelToken: cancelToken,
+      ),
     );
     final data = response.data ?? const <dynamic>[];
     return data
@@ -402,8 +487,16 @@ class ItemsRepository {
     return MaintenanceEntrySummary.fromJson(response.data ?? const {});
   }
 
-  Future<void> deleteMaintenanceEntry(String entryId, {CancelToken? cancelToken}) async {
-    await _guard(() => _dio.delete<void>(ItemsApiPaths.maintenance(entryId), cancelToken: cancelToken));
+  Future<void> deleteMaintenanceEntry(
+    String entryId, {
+    CancelToken? cancelToken,
+  }) async {
+    await _guard(
+      () => _dio.delete<void>(
+        ItemsApiPaths.maintenance(entryId),
+        cancelToken: cancelToken,
+      ),
+    );
   }
 
   Future<Response<List<int>>> downloadAttachment(
@@ -422,7 +515,11 @@ class ItemsRepository {
 
   // Phase 116: Labelmaker, Barcode, QR code, Trash, Active Lending
 
-  Future<Uint8List> fetchAssetLabel(String assetId, {bool print = false, CancelToken? cancelToken}) async {
+  Future<Uint8List> fetchAssetLabel(
+    String assetId, {
+    bool print = false,
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.get<List<int>>(
         ItemsApiPaths.labelmakerAsset(assetId),
@@ -434,7 +531,10 @@ class ItemsRepository {
     return Uint8List.fromList(response.data ?? const []);
   }
 
-  Future<List<BarcodeProduct>> searchFromBarcode(String data, {CancelToken? cancelToken}) async {
+  Future<List<BarcodeProduct>> searchFromBarcode(
+    String data, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.get<List<dynamic>>(
         ItemsApiPaths.barcodeSearch,
@@ -462,26 +562,43 @@ class ItemsRepository {
 
   Future<TrashItemsResult> fetchTrashItems({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(ItemsApiPaths.trashItems, cancelToken: cancelToken),
+      () => _dio.get<Map<String, dynamic>>(
+        ItemsApiPaths.trashItems,
+        cancelToken: cancelToken,
+      ),
     );
     return TrashItemsResult.fromJson(response.data ?? const {});
   }
 
-  Future<void> permanentlyDeleteTrashItem(String id, {CancelToken? cancelToken}) async {
+  Future<void> permanentlyDeleteTrashItem(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
     await _guard(
-      () => _dio.delete<void>(ItemsApiPaths.trashItemPermanent(id), cancelToken: cancelToken),
+      () => _dio.delete<void>(
+        ItemsApiPaths.trashItemPermanent(id),
+        cancelToken: cancelToken,
+      ),
     );
   }
 
   Future<void> restoreTrashItem(String id, {CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.post<void>(ItemsApiPaths.trashItemRestore(id), cancelToken: cancelToken),
+      () => _dio.post<void>(
+        ItemsApiPaths.trashItemRestore(id),
+        cancelToken: cancelToken,
+      ),
     );
   }
 
-  Future<ActiveLendingResponse> fetchActiveLendingCount({CancelToken? cancelToken}) async {
+  Future<ActiveLendingResponse> fetchActiveLendingCount({
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(ItemsApiPaths.lendingActiveCount, cancelToken: cancelToken),
+      () => _dio.get<Map<String, dynamic>>(
+        ItemsApiPaths.lendingActiveCount,
+        cancelToken: cancelToken,
+      ),
     );
     return ActiveLendingResponse.fromJson(response.data ?? const {});
   }

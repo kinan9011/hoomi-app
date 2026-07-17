@@ -36,8 +36,9 @@ class SubscriptionTiersState {
   }) {
     return SubscriptionTiersState(
       tiers: tiers ?? this.tiers,
-      sectionError:
-          clearSectionError ? null : (sectionError ?? this.sectionError),
+      sectionError: clearSectionError
+          ? null
+          : (sectionError ?? this.sectionError),
       isSubmitting: isSubmitting ?? this.isSubmitting,
       deletingId: clearDeletingId ? null : (deletingId ?? this.deletingId),
     );
@@ -45,23 +46,25 @@ class SubscriptionTiersState {
 }
 
 final subscriptionTiersControllerProvider =
-    StateNotifierProvider<SubscriptionTiersController, SubscriptionTiersState>(
-      (ref) {
-        final cancelToken = CancelToken();
-        ref.onDispose(cancelToken.cancel);
-        return SubscriptionTiersController(
-          repository: ref.read(adminRepositoryProvider),
-          cancelToken: cancelToken,
-        )..load();
-      },
-    );
+    StateNotifierProvider<SubscriptionTiersController, SubscriptionTiersState>((
+      ref,
+    ) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return SubscriptionTiersController(
+        repository: ref.read(adminRepositoryProvider),
+        cancelToken: cancelToken,
+      )..load();
+    });
 
 class SubscriptionTiersController
     extends StateNotifier<SubscriptionTiersState> {
-  SubscriptionTiersController({required AdminRepository repository, required CancelToken cancelToken})
-    : _repository = repository,
-      _cancelToken = cancelToken,
-      super(const SubscriptionTiersState.initial());
+  SubscriptionTiersController({
+    required AdminRepository repository,
+    required CancelToken cancelToken,
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(const SubscriptionTiersState.initial());
 
   final AdminRepository _repository;
   final CancelToken _cancelToken;
@@ -89,13 +92,14 @@ class SubscriptionTiersController
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[SubscriptionTiersController] createTier failed');
-      state = state.copyWith(
-        isSubmitting: false,
-        sectionError: e.toString(),
-      );
+      state = state.copyWith(isSubmitting: false, sectionError: e.toString());
       return;
     } catch (error) {
-      printError(error, null, '[SubscriptionTiersController] createTier failed');
+      printError(
+        error,
+        null,
+        '[SubscriptionTiersController] createTier failed',
+      );
       state = state.copyWith(
         isSubmitting: false,
         sectionError: error.toString(),
@@ -113,13 +117,14 @@ class SubscriptionTiersController
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[SubscriptionTiersController] updateTier failed');
-      state = state.copyWith(
-        isSubmitting: false,
-        sectionError: e.toString(),
-      );
+      state = state.copyWith(isSubmitting: false, sectionError: e.toString());
       return;
     } catch (error) {
-      printError(error, null, '[SubscriptionTiersController] updateTier failed');
+      printError(
+        error,
+        null,
+        '[SubscriptionTiersController] updateTier failed',
+      );
       state = state.copyWith(
         isSubmitting: false,
         sectionError: error.toString(),
@@ -138,13 +143,14 @@ class SubscriptionTiersController
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[SubscriptionTiersController] deleteTier failed');
-      state = state.copyWith(
-        clearDeletingId: true,
-        sectionError: e.toString(),
-      );
+      state = state.copyWith(clearDeletingId: true, sectionError: e.toString());
       return;
     } catch (error) {
-      printError(error, null, '[SubscriptionTiersController] deleteTier failed');
+      printError(
+        error,
+        null,
+        '[SubscriptionTiersController] deleteTier failed',
+      );
       state = state.copyWith(
         clearDeletingId: true,
         sectionError: error.toString(),

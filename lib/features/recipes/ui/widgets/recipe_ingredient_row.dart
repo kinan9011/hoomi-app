@@ -24,9 +24,7 @@ class RecipeIngredientRow extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        border: Border(
-          left: BorderSide(color: borderColor, width: 4),
-        ),
+        border: Border(left: BorderSide(color: borderColor, width: 4)),
       ),
       padding: const EdgeInsets.symmetric(
         horizontal: HoomiSpacing.md,
@@ -42,8 +40,9 @@ class RecipeIngredientRow extends StatelessWidget {
                 if (ingredient.optional)
                   Text(
                     'Optional',
-                    style: textTheme.bodySmall
-                        ?.copyWith(color: colors.inkMuted),
+                    style: textTheme.bodySmall?.copyWith(
+                      color: colors.inkMuted,
+                    ),
                   ),
               ],
             ),

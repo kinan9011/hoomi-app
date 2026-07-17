@@ -77,7 +77,9 @@ class _ExpensesImportScreenState extends ConsumerState<ExpensesImportScreen> {
       messenger.showSnackBar(
         SnackBar(
           content: Text(
-            csv.isEmpty ? 'Empty template' : 'Template ready (${csv.length} chars)',
+            csv.isEmpty
+                ? 'Empty template'
+                : 'Template ready (${csv.length} chars)',
           ),
         ),
       );
@@ -112,17 +114,19 @@ class _Tabs extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final resolved = labels.map((key) {
-      switch (key) {
-        case 'expensesImportTabPreview':
-          return l10n.expensesImportTabPreview;
-        case 'expensesImportTabBatches':
-          return l10n.expensesImportTabBatches;
-        case 'expensesImportTabRules':
-          return l10n.expensesImportTabRules;
-      }
-      return key;
-    }).toList(growable: false);
+    final resolved = labels
+        .map((key) {
+          switch (key) {
+            case 'expensesImportTabPreview':
+              return l10n.expensesImportTabPreview;
+            case 'expensesImportTabBatches':
+              return l10n.expensesImportTabBatches;
+            case 'expensesImportTabRules':
+              return l10n.expensesImportTabRules;
+          }
+          return key;
+        })
+        .toList(growable: false);
     return Row(
       children: [
         for (var i = 0; i < resolved.length; i++)
@@ -130,9 +134,7 @@ class _Tabs extends StatelessWidget {
             child: InkWell(
               onTap: () => onChanged(i),
               child: Container(
-                padding: const EdgeInsets.symmetric(
-                  vertical: HoomiSpacing.md,
-                ),
+                padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
                 decoration: BoxDecoration(
                   border: Border(
                     bottom: BorderSide(
@@ -185,9 +187,7 @@ class _PreviewTabState extends ConsumerState<_PreviewTab> {
   }
 
   Future<void> _pickFile() async {
-    final result = await FilePicker.platform.pickFiles(
-      type: FileType.any,
-    );
+    final result = await FilePicker.platform.pickFiles(type: FileType.any);
     if (result != null && mounted) {
       setState(() {
         _pickedFilePath = result.files.single.path;
@@ -199,9 +199,9 @@ class _PreviewTabState extends ConsumerState<_PreviewTab> {
   Future<void> _runPreview() async {
     final l10n = AppLocalizations.of(context)!;
     if (_pickedFilePath == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.expensesImportPickFile)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.expensesImportPickFile)));
       return;
     }
     setState(() => _busy = true);
@@ -217,11 +217,7 @@ class _PreviewTabState extends ConsumerState<_PreviewTab> {
       if (!mounted) return;
       setState(() => _preview = preview);
     } catch (error) {
-      printError(
-        error,
-        null,
-        '[ExpensesImportScreen] importPreview failed',
-      );
+      printError(error, null, '[ExpensesImportScreen] importPreview failed');
       if (!mounted) return;
       messenger.showSnackBar(
         SnackBar(content: Text(l10n.expensesImportPreviewError)),
@@ -234,9 +230,9 @@ class _PreviewTabState extends ConsumerState<_PreviewTab> {
   Future<void> _runConfirm() async {
     final l10n = AppLocalizations.of(context)!;
     if (_pickedFilePath == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.expensesImportPickFile)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.expensesImportPickFile)));
       return;
     }
     setState(() => _busy = true);
@@ -266,11 +262,7 @@ class _PreviewTabState extends ConsumerState<_PreviewTab> {
       if (!mounted) return;
       setState(() => _preview = null);
     } catch (error) {
-      printError(
-        error,
-        null,
-        '[ExpensesImportScreen] importConfirm failed',
-      );
+      printError(error, null, '[ExpensesImportScreen] importConfirm failed');
       if (!mounted) return;
       messenger.showSnackBar(
         SnackBar(content: Text(l10n.expensesImportConfirmError)),
@@ -390,9 +382,13 @@ class _PreviewTable extends StatelessWidget {
                 .map(
                   (r) => DataRow(
                     cells: [
-                      DataCell(Text(dateFmt.format(
-                        DateTime.fromMillisecondsSinceEpoch(r.date),
-                      ))),
+                      DataCell(
+                        Text(
+                          dateFmt.format(
+                            DateTime.fromMillisecondsSinceEpoch(r.date),
+                          ),
+                        ),
+                      ),
                       DataCell(Text(r.amount.toStringAsFixed(2))),
                       DataCell(Text(r.currency)),
                       DataCell(Text(r.description)),
@@ -438,8 +434,7 @@ class _BatchesTab extends ConsumerWidget {
         } else {
           body = ListView.separated(
             itemCount: state.batches.length,
-            separatorBuilder: (_, _) =>
-                const SizedBox(height: HoomiSpacing.xs),
+            separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.xs),
             itemBuilder: (context, i) {
               final b = state.batches[i];
               return _BatchRow(
@@ -483,11 +478,13 @@ class _BatchesTab extends ConsumerWidget {
     if (!context.mounted) return;
     final messenger = ScaffoldMessenger.of(context);
     try {
-      final deleted =
-          await ref.read(importBatchesListControllerProvider.notifier)
-              .rollback(batchId);
+      final deleted = await ref
+          .read(importBatchesListControllerProvider.notifier)
+          .rollback(batchId);
       messenger.showSnackBar(
-        SnackBar(content: Text(l10n.expensesImportRollbackDone(deleted.deleted))),
+        SnackBar(
+          content: Text(l10n.expensesImportRollbackDone(deleted.deleted)),
+        ),
       );
     } catch (_) {
       messenger.showSnackBar(
@@ -579,8 +576,7 @@ class _RulesTab extends ConsumerWidget {
         } else {
           body = ListView.separated(
             itemCount: state.rules.length,
-            separatorBuilder: (_, _) =>
-                const SizedBox(height: HoomiSpacing.xs),
+            separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.xs),
             itemBuilder: (context, i) {
               final r = state.rules[i];
               return _RuleRow(
@@ -621,10 +617,12 @@ class _RulesTab extends ConsumerWidget {
     final messenger = ScaffoldMessenger.of(context);
     try {
       if (existing == null) {
-        await ref.read(importRulesListControllerProvider.notifier)
+        await ref
+            .read(importRulesListControllerProvider.notifier)
             .create(request);
       } else {
-        await ref.read(importRulesListControllerProvider.notifier)
+        await ref
+            .read(importRulesListControllerProvider.notifier)
             .update(existing.id, request);
       }
       messenger.showSnackBar(
@@ -733,12 +731,8 @@ class _RuleDialogState extends State<_RuleDialog> {
   @override
   void initState() {
     super.initState();
-    _pattern = TextEditingController(
-      text: widget.existing?.payeePattern ?? '',
-    );
-    _category = TextEditingController(
-      text: widget.existing?.categoryId ?? '',
-    );
+    _pattern = TextEditingController(text: widget.existing?.payeePattern ?? '');
+    _category = TextEditingController(text: widget.existing?.categoryId ?? '');
     _priority = TextEditingController(
       text: (widget.existing?.priority ?? 0).toString(),
     );

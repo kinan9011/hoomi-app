@@ -44,19 +44,20 @@ class ExchangeRateHistoryState {
 /// Family by `ExchangeRateHistoryQuery.cacheKey` (e.g. `EUR|USD|7D`).
 /// Auto-fires `load()` on first access — same pattern as
 /// `tagsListControllerProvider`.
-final exchangeRateHistoryControllerProvider = StateNotifierProvider.family<
-  ExchangeRateHistoryController,
-  ExchangeRateHistoryState,
-  ExchangeRateHistoryQuery
->((ref, query) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return ExchangeRateHistoryController(
-    repository: ref.read(expensesRepositoryProvider),
-    query: query,
-    cancelToken: cancelToken,
-  )..load();
-});
+final exchangeRateHistoryControllerProvider =
+    StateNotifierProvider.family<
+      ExchangeRateHistoryController,
+      ExchangeRateHistoryState,
+      ExchangeRateHistoryQuery
+    >((ref, query) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return ExchangeRateHistoryController(
+        repository: ref.read(expensesRepositoryProvider),
+        query: query,
+        cancelToken: cancelToken,
+      )..load();
+    });
 
 // ─── Controller ──────────────────────────────────────────────────────────────
 
@@ -93,22 +94,14 @@ class ExchangeRateHistoryController
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[ExchangeRateHistoryController] load failed',
-      );
+      printError(error, null, '[ExchangeRateHistoryController] load failed');
       state = state.copyWith(
         status: ExchangeRateHistoryStatus.error,
         error: error,
       );
     } catch (error) {
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[ExchangeRateHistoryController] load failed',
-      );
+      printError(error, null, '[ExchangeRateHistoryController] load failed');
       state = state.copyWith(
         status: ExchangeRateHistoryStatus.error,
         error: error,

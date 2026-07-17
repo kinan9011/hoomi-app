@@ -54,7 +54,8 @@ class HoomiNetworkImage extends ConsumerWidget {
       ...uri.queryParameters,
       if (thumbWidth != null) 'w': '$thumbWidth',
       'q': '$thumbQuality',
-      if (accessToken != null && accessToken.isNotEmpty) 'access_token': accessToken,
+      if (accessToken != null && accessToken.isNotEmpty)
+        'access_token': accessToken,
     };
     return uri.replace(queryParameters: query).toString();
   }
@@ -64,7 +65,9 @@ class HoomiNetworkImage extends ConsumerWidget {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final token = ref.watch(activeAuthTokenProvider);
     final resolvedUrl = _resolvedUrl(accessToken: token);
-    printLog('[HoomiNetworkImage] url=$resolvedUrl token=${token == null ? "null" : "set (${token.length} chars)"}');
+    printLog(
+      '[HoomiNetworkImage] url=$resolvedUrl token=${token == null ? "null" : "set (${token.length} chars)"}',
+    );
 
     Widget image = CachedNetworkImage(
       imageUrl: resolvedUrl,

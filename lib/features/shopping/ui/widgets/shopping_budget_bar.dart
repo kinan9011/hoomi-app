@@ -19,8 +19,8 @@ class ShoppingBudgetBar extends StatelessWidget {
     final color = ratio >= 1.0
         ? colors.danger
         : ratio >= 0.8
-            ? colors.warning
-            : colors.success;
+        ? colors.warning
+        : colors.success;
     return Padding(
       padding: const EdgeInsets.all(HoomiSpacing.md),
       child: Column(
@@ -31,8 +31,7 @@ class ShoppingBudgetBar extends StatelessWidget {
             children: [
               Text(
                 'Budget',
-                style: textTheme.labelSmall
-                    ?.copyWith(color: colors.inkMuted),
+                style: textTheme.labelSmall?.copyWith(color: colors.inkMuted),
               ),
               Text(
                 '${(spent / 100).toStringAsFixed(2)} / '

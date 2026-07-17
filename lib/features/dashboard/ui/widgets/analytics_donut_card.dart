@@ -11,10 +11,7 @@ import '../../../../l10n/app_localizations.dart';
 ///
 /// Each entry in [stats] must have a [name] and [total].
 class AnalyticsDonutCard extends StatelessWidget {
-  const AnalyticsDonutCard({
-    super.key,
-    required this.stats,
-  });
+  const AnalyticsDonutCard({super.key, required this.stats});
 
   final List<({String name, double total})> stats;
 
@@ -26,15 +23,19 @@ class AnalyticsDonutCard extends StatelessWidget {
     final locale = Localizations.localeOf(context).toString();
 
     final grandTotal = stats.fold<double>(0, (sum, s) => sum + s.total);
-    final totalFormatted = NumberFormat.compact(locale: locale).format(grandTotal);
+    final totalFormatted = NumberFormat.compact(
+      locale: locale,
+    ).format(grandTotal);
 
     final semanticsLabel = stats.isEmpty
         ? '${l10n.semanticsDonutChart}: ${l10n.analyticsTotalLabel}'
         : () {
             final pts = stats
                 .take(5)
-                .map((s) =>
-                    '${s.name} ${NumberFormat.compact(locale: locale).format(s.total)}')
+                .map(
+                  (s) =>
+                      '${s.name} ${NumberFormat.compact(locale: locale).format(s.total)}',
+                )
                 .join(', ');
             return '${l10n.semanticsDonutChart}: ${l10n.analyticsTotalLabel}, $pts';
           }();
@@ -45,43 +46,40 @@ class AnalyticsDonutCard extends StatelessWidget {
           label: semanticsLabel,
           excludeSemantics: true,
           child: SizedBox(
-          height: 200,
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              PieChart(
-                PieChartData(
-                  sections: List.generate(stats.length, (i) {
-                    final s = stats[i];
-                    return PieChartSectionData(
-                      value: s.total,
-                      color: _segmentColor(i, hoomiColors),
-                      radius: 60,
-                      title: '',
-                    );
-                  }),
-                  centerSpaceRadius: 60,
-                  centerSpaceColor: Colors.transparent,
-                  sectionsSpace: 2,
-                  startDegreeOffset: -90,
-                  pieTouchData: PieTouchData(enabled: false),
+            height: 200,
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                PieChart(
+                  PieChartData(
+                    sections: List.generate(stats.length, (i) {
+                      final s = stats[i];
+                      return PieChartSectionData(
+                        value: s.total,
+                        color: _segmentColor(i, hoomiColors),
+                        radius: 60,
+                        title: '',
+                      );
+                    }),
+                    centerSpaceRadius: 60,
+                    centerSpaceColor: Colors.transparent,
+                    sectionsSpace: 2,
+                    startDegreeOffset: -90,
+                    pieTouchData: PieTouchData(enabled: false),
+                  ),
                 ),
-              ),
-              Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    totalFormatted,
-                    style: theme.textTheme.titleLarge,
-                  ),
-                  Text(
-                    l10n.analyticsTotalLabel,
-                    style: theme.textTheme.bodySmall,
-                  ),
-                ],
-              ),
-            ],
-          ),
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(totalFormatted, style: theme.textTheme.titleLarge),
+                    Text(
+                      l10n.analyticsTotalLabel,
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
         Padding(
@@ -95,8 +93,9 @@ class AnalyticsDonutCard extends StatelessWidget {
             children: List.generate(stats.length, (i) {
               final s = stats[i];
               final color = _segmentColor(i, hoomiColors);
-              final valueFormatted =
-                  NumberFormat.compact(locale: locale).format(s.total);
+              final valueFormatted = NumberFormat.compact(
+                locale: locale,
+              ).format(s.total);
               return Padding(
                 padding: const EdgeInsets.symmetric(vertical: 2),
                 child: Row(
@@ -117,10 +116,7 @@ class AnalyticsDonutCard extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
-                    Text(
-                      valueFormatted,
-                      style: theme.textTheme.labelMedium,
-                    ),
+                    Text(valueFormatted, style: theme.textTheme.labelMedium),
                   ],
                 ),
               );

@@ -66,17 +66,12 @@ void main() {
     testWidgets('categories pie chart empty state', (tester) async {
       await tester.pumpWidget(
         _wrap(
-          const Scaffold(
-            body: ExpensesCategoriesPieChart(rows: []),
-          ),
+          const Scaffold(body: ExpensesCategoriesPieChart(rows: [])),
           const [],
         ),
       );
       await tester.pump();
-      expect(
-        find.text('No category data for this filter.'),
-        findsOneWidget,
-      );
+      expect(find.text('No category data for this filter.'), findsOneWidget);
     });
 
     testWidgets('monthly bar chart renders + empty state', (tester) async {
@@ -85,8 +80,16 @@ void main() {
           Scaffold(
             body: ExpensesMonthlyBarChart(
               rows: const [
-                MonthlyTrendRow(month: '2026-01', income: '500', expense: '300'),
-                MonthlyTrendRow(month: '2026-02', income: '700', expense: '400'),
+                MonthlyTrendRow(
+                  month: '2026-01',
+                  income: '500',
+                  expense: '300',
+                ),
+                MonthlyTrendRow(
+                  month: '2026-02',
+                  income: '700',
+                  expense: '400',
+                ),
               ],
             ),
           ),
@@ -128,16 +131,11 @@ void main() {
     testWidgets('asset-trends empty state', (tester) async {
       await tester.pumpWidget(
         _wrap(
-          const Scaffold(
-            body: ExpensesAssetTrendsLineChart(rows: []),
-          ),
+          const Scaffold(body: ExpensesAssetTrendsLineChart(rows: [])),
           const [],
         ),
       );
-      expect(
-        find.text('No asset-trend data for this filter.'),
-        findsOneWidget,
-      );
+      expect(find.text('No asset-trend data for this filter.'), findsOneWidget);
     });
 
     testWidgets('sankey stacked-bar approximation renders', (tester) async {
@@ -162,17 +160,9 @@ void main() {
 
     testWidgets('sankey empty state', (tester) async {
       await tester.pumpWidget(
-        _wrap(
-          const Scaffold(
-            body: ExpensesSankeyChart(rows: []),
-          ),
-          const [],
-        ),
+        _wrap(const Scaffold(body: ExpensesSankeyChart(rows: [])), const []),
       );
-      expect(
-        find.text('No flow data for this filter.'),
-        findsOneWidget,
-      );
+      expect(find.text('No flow data for this filter.'), findsOneWidget);
     });
 
     testWidgets('heatmap renders + empty state', (tester) async {
@@ -220,8 +210,9 @@ void main() {
   });
 
   group('ExpensesStatisticsScreen', () {
-    testWidgets('renders dashboard sections from controller state',
-        (tester) async {
+    testWidgets('renders dashboard sections from controller state', (
+      tester,
+    ) async {
       tester.view.physicalSize = const Size(800, 4000);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(() {
@@ -243,11 +234,7 @@ void main() {
           MonthlyTrendRow(month: '2026-01', income: '500', expense: '300'),
         ],
         assetTrends: const [
-          AssetTrendPoint(
-            date: '2026-05-17',
-            accountId: 'a1',
-            balance: '1500',
-          ),
+          AssetTrendPoint(date: '2026-05-17', accountId: 'a1', balance: '1500'),
         ],
         sankey: const [
           SankeyFlowRow(source: 'Salary', target: 'Rent', value: '500'),
@@ -267,14 +254,11 @@ void main() {
         ],
       );
       await tester.pumpWidget(
-        _wrap(
-          const ExpensesStatisticsScreen(),
-          [
-            statisticsControllerProvider.overrideWith(
-              (ref) => _FakeStatisticsController(state),
-            ),
-          ],
-        ),
+        _wrap(const ExpensesStatisticsScreen(), [
+          statisticsControllerProvider.overrideWith(
+            (ref) => _FakeStatisticsController(state),
+          ),
+        ]),
       );
       await tester.pumpAndSettle();
       expect(find.text('Statistics'), findsOneWidget);
@@ -298,14 +282,11 @@ void main() {
         amounts: [],
       ).copyWith(error: 'boom');
       await tester.pumpWidget(
-        _wrap(
-          const ExpensesStatisticsScreen(),
-          [
-            statisticsControllerProvider.overrideWith(
-              (ref) => _FakeStatisticsController(state),
-            ),
-          ],
-        ),
+        _wrap(const ExpensesStatisticsScreen(), [
+          statisticsControllerProvider.overrideWith(
+            (ref) => _FakeStatisticsController(state),
+          ),
+        ]),
       );
       await tester.pumpAndSettle();
       expect(find.text('Could not load statistics.'), findsOneWidget);
@@ -319,10 +300,7 @@ class _FakeRepo extends ExpensesRepository {
 
 class _FakeStatisticsController extends StatisticsController {
   _FakeStatisticsController(this._initial)
-    : super(
-        repository: _FakeRepo(),
-        cancelToken: CancelToken(),
-      ) {
+    : super(repository: _FakeRepo(), cancelToken: CancelToken()) {
     state = _initial;
   }
 

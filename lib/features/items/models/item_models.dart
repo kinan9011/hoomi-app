@@ -51,10 +51,7 @@ class ItemSummary with _$ItemSummary {
     @Default(<ItemTagSummary>[]) List<ItemTagSummary> tags,
     String? imageId,
     @JsonKey(name: 'thumbnailId') String? thumbnailId,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? warrantyExpires,
     String? barcode,
   }) = _ItemSummary;
@@ -127,10 +124,7 @@ class ItemDetail with _$ItemDetail {
     required DateTime updatedAt,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
     num? purchasePrice,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? purchaseTime,
     String? purchaseFrom,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
@@ -138,22 +132,13 @@ class ItemDetail with _$ItemDetail {
     @Default(false) bool insured,
     String? insuranceProvider,
     String? insurancePolicyNumber,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? insuranceStartDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? insuranceEndDate,
     String? insuranceNotes,
     @Default(false) bool lifetimeWarranty,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? warrantyExpires,
     String? warrantyDetails,
     String? serialNumber,
@@ -170,10 +155,7 @@ class ItemDetail with _$ItemDetail {
     @Default(<ItemCustomField>[]) List<ItemCustomField> fields,
     @Default(false) bool archived,
     @Default(false) bool syncChildItemsLocations,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? soldTime,
     String? soldTo,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
@@ -347,15 +329,9 @@ class MaintenanceEntrySummary with _$MaintenanceEntrySummary {
   const factory MaintenanceEntrySummary({
     required String id,
     required String itemId,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? completedDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? scheduledDate,
     required String name,
     String? description,
@@ -538,26 +514,14 @@ class LendingRecord with _$LendingRecord {
     required String id,
     required String itemId,
     required String borrowerName,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? lentDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? expectedReturnDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? returnedDate,
     String? notes,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
   }) = _LendingRecord;
 
@@ -610,10 +574,7 @@ class ActivityLogEntry with _$ActivityLogEntry {
     String? oldValue,
     String? newValue,
     String? userId,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
   }) = _ActivityLogEntry;
 
@@ -865,10 +826,7 @@ class OcrReceiptResult with _$OcrReceiptResult {
   const factory OcrReceiptResult({
     String? purchasePrice,
     String? vendor,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? purchaseDate,
   }) = _OcrReceiptResult;
 
@@ -897,35 +855,17 @@ class ItemTrashOut with _$ItemTrashOut {
     @Default(0) int lowStockThreshold,
     String? imageId,
     String? thumbnailId,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? warrantyExpires,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? soldTime,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? deletedAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? expiresAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
     num? purchasePrice,

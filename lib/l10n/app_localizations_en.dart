@@ -10321,4 +10321,322 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shoppingLoadingRecipes => 'Loading recipes…';
+
+  @override
+  String get recipeListTitle => 'Recipes';
+
+  @override
+  String get recipeListSearchHint => 'Search recipes…';
+
+  @override
+  String get recipeListLoading => 'Loading recipes…';
+
+  @override
+  String get recipeListEmpty => 'No recipes yet';
+
+  @override
+  String get recipeListEmptyBody => 'Tap + to add your first recipe.';
+
+  @override
+  String get recipeListEmptyCta => 'Add recipe';
+
+  @override
+  String get recipeListFilteredEmpty => 'No matches';
+
+  @override
+  String get recipeListFilteredEmptyBody => 'Try adjusting your filters.';
+
+  @override
+  String get recipeListFilteredEmptyCta => 'Clear filters';
+
+  @override
+  String get recipeListFilterTitle => 'Filter recipes';
+
+  @override
+  String get recipeListViewGrid => 'Grid view';
+
+  @override
+  String get recipeListViewList => 'List view';
+
+  @override
+  String get recipeListFilterCategory => 'Category';
+
+  @override
+  String get recipeListFilterCategoryAll => 'All categories';
+
+  @override
+  String get recipeListFilterReadiness => 'Readiness';
+
+  @override
+  String get recipeListFilterReadinessAll => 'All readiness';
+
+  @override
+  String get recipeListFilterSort => 'Sort';
+
+  @override
+  String get recipeListFilterSortRecent => 'Most Recent';
+
+  @override
+  String get recipeListFilterSortStocked => 'Best Stocked';
+
+  @override
+  String get recipeListFilterFavorites => 'Favorites only';
+
+  @override
+  String get recipeListFilterReset => 'Reset';
+
+  @override
+  String get recipeListFilterApply => 'Apply';
+
+  @override
+  String get recipeSourceManual => 'Manual';
+
+  @override
+  String get recipeSourceImport => 'Imported';
+
+  @override
+  String get recipeSourceUrl => 'From URL';
+
+  @override
+  String recipeCoverageLabel(int percent) {
+    return '$percent% in pantry';
+  }
+
+  @override
+  String recipeMissingLabel(int count) {
+    return '$count missing';
+  }
+
+  @override
+  String recipeServingsShort(int n) {
+    return '$n serv';
+  }
+
+  @override
+  String recipeMinutesShort(int n) {
+    return '$n min';
+  }
+
+  @override
+  String recipeStepsShort(int n) {
+    return '$n steps';
+  }
+
+  @override
+  String recipeIngredientsShort(int n) {
+    return '$n items';
+  }
+
+  @override
+  String get recipeCreateTitle => 'New Recipe';
+
+  @override
+  String get recipeEditTitle => 'Edit Recipe';
+
+  @override
+  String get recipeCreateTabManual => 'Manual';
+
+  @override
+  String get recipeCreateTabImportUrl => 'Import URL';
+
+  @override
+  String get recipeCreateTabImportJson => 'Import JSON';
+
+  @override
+  String get recipeCreateFieldName => 'Name';
+
+  @override
+  String get recipeCreateFieldDescription => 'Description';
+
+  @override
+  String get recipeCreateFieldInstructions => 'Instructions';
+
+  @override
+  String get recipeCreateFieldInstructionsHint =>
+      'Step-by-step cooking instructions...';
+
+  @override
+  String get recipeCreateFieldServings => 'Servings';
+
+  @override
+  String get recipeCreateFieldPrep => 'Prep time (min)';
+
+  @override
+  String get recipeCreateFieldCook => 'Cook time (min)';
+
+  @override
+  String get recipeCreateFieldCuisine => 'Cuisine';
+
+  @override
+  String get recipeCreateFieldCuisineHint => 'e.g. Italian';
+
+  @override
+  String get recipeCreateFieldCalories => 'Calories (kcal)';
+
+  @override
+  String get recipeCreateFieldCaloriesHint => 'e.g. 450';
+
+  @override
+  String get recipeCreateFieldNutrition => 'Nutrition (per serving)';
+
+  @override
+  String get recipeCreateFieldNotes => 'Notes & Tips';
+
+  @override
+  String get recipeCreateFieldNotesHint =>
+      'Add notes, substitution tips, or variations…';
+
+  @override
+  String get recipeCreateSave => 'Save Recipe';
+
+  @override
+  String get recipeCreateCancel => 'Cancel';
+
+  @override
+  String get recipeCreateRequired => 'Required';
+
+  @override
+  String get recipeCreateImportUrl => 'Recipe URL';
+
+  @override
+  String get recipeCreateImportUrlHint => 'Paste a recipe URL…';
+
+  @override
+  String get recipeCreateImportPreview => 'Preview';
+
+  @override
+  String get recipeCreateImportRecipe => 'Import Recipe';
+
+  @override
+  String get recipeCreateImporting => 'Importing…';
+
+  @override
+  String get recipeCreateImportJsonHint => 'Paste recipe JSON here…';
+
+  @override
+  String get recipeCreateImportJsonAction => 'Import';
+
+  @override
+  String get recipeCreatePreviewPartialWarning =>
+      'Partial extraction — review carefully';
+
+  @override
+  String get recipeCreatePreviewPartialBody =>
+      'We could only pull the title and image automatically. Fill in the ingredients and steps below.';
+
+  @override
+  String get recipeCreateScrapeFailed =>
+      'Could not fetch recipe from that URL. Check the URL and try again.';
+
+  @override
+  String get recipeCreateImportFailed => 'Import failed. Try again.';
+
+  @override
+  String get recipeCreateSaveFailed => 'Could not save changes. Try again.';
+
+  @override
+  String get recipeCreatePickIngredient => 'Add ingredient';
+
+  @override
+  String get recipeCreateIngredientName => 'Name';
+
+  @override
+  String get recipeCreateIngredientQty => 'Qty';
+
+  @override
+  String get recipeCreateIngredientUnit => 'Unit';
+
+  @override
+  String get recipeCreateRemoveIngredient => 'Remove ingredient';
+
+  @override
+  String get recipeCreateTagChip => 'Tags';
+
+  @override
+  String get recipeCreateTagAdd => 'Add tag…';
+
+  @override
+  String get recipeDetailEditNotes => 'Edit notes';
+
+  @override
+  String get recipeDetailSaveNotes => 'Save notes';
+
+  @override
+  String get recipeDetailNotesEmpty => 'No notes added yet.';
+
+  @override
+  String get recipeDetailNutritionFacts => 'Nutrition Facts';
+
+  @override
+  String get recipeDetailAddToPlan => 'Add to plan';
+
+  @override
+  String get recipeDetailAddToPlanDialogTitle => 'Add to Meal Plan';
+
+  @override
+  String get recipeDetailAddToPlanDialogDesc =>
+      'Schedule this recipe for a specific date and meal.';
+
+  @override
+  String get recipeDetailMealPlanDate => 'Date';
+
+  @override
+  String get recipeDetailMealPlanMeal => 'Meal';
+
+  @override
+  String get recipeDetailMealPlanNotes => 'Notes (optional)';
+
+  @override
+  String get recipeDetailMealPlanNotesHint => 'e.g. use leftover chicken';
+
+  @override
+  String get recipeDetailAddToPlanSuccess => 'Added to meal plan';
+
+  @override
+  String get recipeDetailAddToPlanError => 'Failed to add to meal plan';
+
+  @override
+  String get recipeDetailIngredientLinkFood => 'Linked to food';
+
+  @override
+  String get recipeDetailIngredientLinkSupplies => 'Linked to supplies';
+
+  @override
+  String get recipeDetailIngredientOptional => 'Optional';
+
+  @override
+  String get recipeDetailStatCuisine => 'Cuisine';
+
+  @override
+  String get recipeDetailStatCalories => 'kcal';
+
+  @override
+  String get recipeDetailStatTotalTime => 'Total Time';
+
+  @override
+  String mealPlanAddToShoppingButton(int count) {
+    return 'Add to Shopping List ($count)';
+  }
+
+  @override
+  String get mealPlanRangeFrom => 'From';
+
+  @override
+  String get mealPlanRangeTo => 'To';
+
+  @override
+  String get mealPlanEmptyInRange => 'No meals in range.';
+
+  @override
+  String get mealPlanNoActiveList => 'Create a shopping list first.';
+
+  @override
+  String mealPlanBulkProgress(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String mealPlanBulkDone(int count, int created, int skipped) {
+    return 'Added $count recipe(s) ($created items, $skipped skipped)';
+  }
 }

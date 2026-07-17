@@ -27,12 +27,9 @@ void main() {
   testWidgets('renders empty state when no points', (tester) async {
     final repo = _StubRepo(points: const <TransactionMapPoint>[]);
     await tester.pumpWidget(
-      _wrap(
-        const ExpensesTransactionsMapView(),
-        [
-          expensesRepositoryProvider.overrideWithValue(repo),
-        ],
-      ),
+      _wrap(const ExpensesTransactionsMapView(), [
+        expensesRepositoryProvider.overrideWithValue(repo),
+      ]),
     );
     for (var i = 0; i < 5; i++) {
       await tester.pump(const Duration(milliseconds: 50));
@@ -57,12 +54,9 @@ void main() {
     ];
     final repo = _StubRepo(points: pts);
     await tester.pumpWidget(
-      _wrap(
-        const ExpensesTransactionsMapView(),
-        [
-          expensesRepositoryProvider.overrideWithValue(repo),
-        ],
-      ),
+      _wrap(const ExpensesTransactionsMapView(), [
+        expensesRepositoryProvider.overrideWithValue(repo),
+      ]),
     );
     // First pump: initial frame. Then loop until the points list text
     // appears (or we hit a sane timeout).
@@ -87,8 +81,7 @@ class _StubRepo extends ExpensesRepository {
   Future<List<TransactionMapPoint>> fetchTransactionsMap({
     Map<String, dynamic>? query,
     CancelToken? cancelToken,
-  }) async =>
-      points;
+  }) async => points;
   @override
   Future<List<int>> fetchMapTile(
     String provider,
@@ -96,6 +89,5 @@ class _StubRepo extends ExpensesRepository {
     int x,
     int y, {
     CancelToken? cancelToken,
-  }) async =>
-      <int>[];
+  }) async => <int>[];
 }

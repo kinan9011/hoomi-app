@@ -9,10 +9,7 @@ import '../../../../core/theme/appearance_notifier.dart';
 import '../../models/food_models.dart';
 
 class FoodStatsGrid extends ConsumerWidget {
-  const FoodStatsGrid({
-    super.key,
-    required this.statsAsync,
-  });
+  const FoodStatsGrid({super.key, required this.statsAsync});
 
   final AsyncValue<FoodStats> statsAsync;
 
@@ -53,8 +50,9 @@ class FoodStatsGrid extends ConsumerWidget {
                 label: l10n.foodStatsStockValue,
                 value: isLoading
                     ? null
-                    : NumberFormat.compactSimpleCurrency()
-                        .format(stats?.stockValue ?? 0),
+                    : NumberFormat.compactSimpleCurrency().format(
+                        stats?.stockValue ?? 0,
+                      ),
               ),
             ),
             SizedBox(width: density.gap),

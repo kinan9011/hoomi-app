@@ -41,11 +41,11 @@ class _ShoppingAnalyticsScreenState
   }
 
   int? _monthsForPeriod(String p) => switch (p) {
-        'week' => 1,
-        'month' => 3,
-        'year' => 12,
-        _ => null,
-      };
+    'week' => 1,
+    'month' => 3,
+    'year' => 12,
+    _ => null,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -54,14 +54,18 @@ class _ShoppingAnalyticsScreenState
       spendingProvider((period: _period, months: _monthsForPeriod(_period))),
     );
     final frequencyAsync = ref.watch(frequencyProvider(20));
-    final seasonalAsync =
-        ref.watch(seasonalProvider(DateTime.now().month));
+    final seasonalAsync = ref.watch(seasonalProvider(DateTime.now().month));
 
     final loading =
-        spendingAsync.isLoading || frequencyAsync.isLoading || seasonalAsync.isLoading;
+        spendingAsync.isLoading ||
+        frequencyAsync.isLoading ||
+        seasonalAsync.isLoading;
     final errored =
-        spendingAsync.hasError || frequencyAsync.hasError || seasonalAsync.hasError;
-    final empty = !loading &&
+        spendingAsync.hasError ||
+        frequencyAsync.hasError ||
+        seasonalAsync.hasError;
+    final empty =
+        !loading &&
         !errored &&
         (spendingAsync.value?.totals.isEmpty ?? true) &&
         (spendingAsync.value?.byStore.isEmpty ?? true) &&
@@ -72,8 +76,10 @@ class _ShoppingAnalyticsScreenState
     return Scaffold(
       appBar: AppBar(title: Text(l10n.shoppingAnalyticsTitle)),
       body: () {
-        if (loading && spendingAsync.value == null &&
-            frequencyAsync.value == null && seasonalAsync.value == null) {
+        if (loading &&
+            spendingAsync.value == null &&
+            frequencyAsync.value == null &&
+            seasonalAsync.value == null) {
           return LoadingView(message: l10n.dashboardLoading);
         }
         if (errored) {
@@ -143,10 +149,10 @@ class _PeriodSelector extends StatelessWidget {
   Widget build(BuildContext context) {
     return SegmentedButton<String>(
       segments: options
-          .map((p) => ButtonSegment<String>(
-                value: p,
-                label: Text(_labels[p] ?? p),
-              ))
+          .map(
+            (p) =>
+                ButtonSegment<String>(value: p, label: Text(_labels[p] ?? p)),
+          )
           .toList(),
       selected: {value},
       onSelectionChanged: (sel) => onChanged(sel.first),
@@ -229,7 +235,9 @@ class _SpendingSection extends StatelessWidget {
                           label:
                               '${l10n.semanticsDonutChart}: ${overview.byStore.take(5).map((s) => '${s.storeName} ${s.total}').join(', ')}',
                           excludeSemantics: true,
-                          child: PieChart(_buildDonutData(overview.byStore, colors)),
+                          child: PieChart(
+                            _buildDonutData(overview.byStore, colors),
+                          ),
                         ),
                 ),
               ],
@@ -263,7 +271,9 @@ class _SpendingSection extends StatelessWidget {
                           label:
                               '${l10n.semanticsBarChart}: ${overview.topItems.take(5).map((t) => '${t.name} ${t.total}').join(', ')}',
                           excludeSemantics: true,
-                          child: BarChart(_buildBarData(overview.topItems, colors)),
+                          child: BarChart(
+                            _buildBarData(overview.topItems, colors),
+                          ),
                         ),
                 ),
               ],
@@ -307,10 +317,7 @@ class _SpendingSection extends StatelessWidget {
                 meta: meta,
                 child: Text(
                   overview.totals[i].period,
-                  style: TextStyle(
-                    fontSize: 11,
-                    color: colors.inkMuted,
-                  ),
+                  style: TextStyle(fontSize: 11, color: colors.inkMuted),
                 ),
               );
             },
@@ -319,9 +326,7 @@ class _SpendingSection extends StatelessWidget {
         leftTitles: const AxisTitles(
           sideTitles: SideTitles(showTitles: true, reservedSize: 36),
         ),
-        topTitles: const AxisTitles(
-          sideTitles: SideTitles(showTitles: false),
-        ),
+        topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
         rightTitles: const AxisTitles(
           sideTitles: SideTitles(showTitles: false),
         ),
@@ -385,9 +390,7 @@ class _SpendingSection extends StatelessWidget {
         leftTitles: const AxisTitles(
           sideTitles: SideTitles(showTitles: true, reservedSize: 36),
         ),
-        topTitles: const AxisTitles(
-          sideTitles: SideTitles(showTitles: false),
-        ),
+        topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
         rightTitles: const AxisTitles(
           sideTitles: SideTitles(showTitles: false),
         ),
@@ -460,13 +463,18 @@ class _FrequencySection extends StatelessWidget {
                         DataColumn(label: Text('Prediction')),
                       ],
                       rows: result.items
-                          .map((it) => DataRow(cells: [
+                          .map(
+                            (it) => DataRow(
+                              cells: [
                                 DataCell(Text(it.name)),
                                 DataCell(Text('${it.purchaseCount}')),
                                 DataCell(Text('${it.avgDaysBetween}')),
                                 DataCell(
-                                    _PredictionLabel(predicted: it.predictedNext)),
-                              ]))
+                                  _PredictionLabel(predicted: it.predictedNext),
+                                ),
+                              ],
+                            ),
+                          )
                           .toList(),
                     ),
                   ),
@@ -489,27 +497,23 @@ class _PredictionLabel extends StatelessWidget {
     final today = DateTime(now.year, now.month, now.day);
     DateTime? dateOnly;
     if (predicted != null) {
-      dateOnly = DateTime(
-        predicted!.year,
-        predicted!.month,
-        predicted!.day,
-      );
+      dateOnly = DateTime(predicted!.year, predicted!.month, predicted!.day);
     }
     final daysUntil = dateOnly?.difference(today).inDays;
     final label = daysUntil == null
         ? 'unknown'
         : daysUntil < 0
-            ? 'overdue'
-            : daysUntil == 0
-                ? 'today'
-                : '${daysUntil}d';
+        ? 'overdue'
+        : daysUntil == 0
+        ? 'today'
+        : '${daysUntil}d';
     final color = daysUntil == null
         ? colors.info
         : daysUntil < 0
-            ? colors.danger
-            : daysUntil == 0
-                ? colors.warning
-                : colors.info;
+        ? colors.danger
+        : daysUntil == 0
+        ? colors.warning
+        : colors.info;
     final dateText = dateOnly == null
         ? ''
         : DateFormat.yMMMd().format(dateOnly);
@@ -622,10 +626,7 @@ class _SeasonalPill extends StatelessWidget {
           if (lastBoughtLabel != null)
             Text(
               'last $lastBoughtLabel · ${item.yearsBought}y',
-              style: TextStyle(
-                fontSize: 11,
-                color: colors.inkMuted,
-              ),
+              style: TextStyle(fontSize: 11, color: colors.inkMuted),
             ),
         ],
       ),

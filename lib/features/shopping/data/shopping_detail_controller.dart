@@ -89,8 +89,7 @@ class ShoppingDetailState {
           ? null
           : (itemMutationError ?? this.itemMutationError),
       deleteStatus: deleteStatus ?? this.deleteStatus,
-      deleteError:
-          clearDeleteError ? null : (deleteError ?? this.deleteError),
+      deleteError: clearDeleteError ? null : (deleteError ?? this.deleteError),
     );
   }
 }
@@ -98,27 +97,28 @@ class ShoppingDetailState {
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
 final shoppingDetailControllerProvider = StateNotifierProvider.autoDispose
-    .family<ShoppingDetailController, ShoppingDetailState, String>(
-  (ref, listId) {
-    final cancelToken = CancelToken();
-    ref.onDispose(cancelToken.cancel);
-    final controller = ShoppingDetailController(
-      listId: listId,
-      repository: ref.read(shoppingRepositoryProvider),
-      cancelToken: cancelToken,
-    )..load();
+    .family<ShoppingDetailController, ShoppingDetailState, String>((
+      ref,
+      listId,
+    ) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      final controller = ShoppingDetailController(
+        listId: listId,
+        repository: ref.read(shoppingRepositoryProvider),
+        cancelToken: cancelToken,
+      )..load();
 
-    // Subscribe to SSE events — re-fetch on mutations.
-    ref.listen<AsyncValue<ShoppingSSEEvent>>(
-      shoppingSSEProvider(listId),
-      (_, next) {
+      // Subscribe to SSE events — re-fetch on mutations.
+      ref.listen<AsyncValue<ShoppingSSEEvent>>(shoppingSSEProvider(listId), (
+        _,
+        next,
+      ) {
         next.whenData(controller._onSseEvent);
-      },
-    );
+      });
 
-    return controller;
-  },
-);
+      return controller;
+    });
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 
@@ -175,8 +175,8 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
           ? false
           : item.stores.any((s) => s.id == store.id);
       // ponytail: trip partitions = (here grouped, elsewhere, other).
-      final categoryId = item.foodItem?.categoryId ??
-          item.suppliesItem?.categoryId;
+      final categoryId =
+          item.foodItem?.categoryId ?? item.suppliesItem?.categoryId;
       final aisle = categoryId == null ? null : aisleForCategory[categoryId];
 
       final tripItem = TripItem(
@@ -200,16 +200,17 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
       groups.putIfAbsent(aisle.position, () => []).add(tripItem);
     }
 
-    final result = groups.entries
-        .map(
-          (entry) => TripGroup(
-            aisleName: aisleNames[entry.key] ?? 'Aisle ${entry.key}',
-            aisleOrder: entry.key,
-            items: entry.value,
-          ),
-        )
-        .toList(growable: true)
-      ..sort((a, b) => a.aisleOrder.compareTo(b.aisleOrder));
+    final result =
+        groups.entries
+            .map(
+              (entry) => TripGroup(
+                aisleName: aisleNames[entry.key] ?? 'Aisle ${entry.key}',
+                aisleOrder: entry.key,
+                items: entry.value,
+              ),
+            )
+            .toList(growable: true)
+          ..sort((a, b) => a.aisleOrder.compareTo(b.aisleOrder));
     if (otherItems.isNotEmpty) {
       result.add(
         TripGroup(aisleName: 'Other items', aisleOrder: 999, items: otherItems),
@@ -231,9 +232,7 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
 
   Future<void> load() async {
     state = state.copyWith(
-      status: state.list == null
-          ? ShoppingDetailStatus.loading
-          : state.status,
+      status: state.list == null ? ShoppingDetailStatus.loading : state.status,
       clearError: true,
     );
     await _loadDetail(refreshing: false);
@@ -262,7 +261,11 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
     );
 
     try {
-      await _repository.addItem(state.listId, request, cancelToken: _cancelToken);
+      await _repository.addItem(
+        state.listId,
+        request,
+        cancelToken: _cancelToken,
+      );
       await _loadDetail(refreshing: true);
       if (!mounted) return;
       if (state.status != ShoppingDetailStatus.failure) {
@@ -296,7 +299,12 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
     );
 
     try {
-      await _repository.updateItem(state.listId, itemId, request, cancelToken: _cancelToken);
+      await _repository.updateItem(
+        state.listId,
+        itemId,
+        request,
+        cancelToken: _cancelToken,
+      );
       await _loadDetail(refreshing: true);
       if (!mounted) return;
       if (state.status != ShoppingDetailStatus.failure) {
@@ -330,11 +338,13 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
     int? actualPrice,
   }) async {
     // Optimistic update — replace item in list immediately.
-    final optimisticItems = state.items.map((item) {
-      return item.id == itemId
-          ? item.copyWith(checked: newStatus == ShoppingItemStatus.checked)
-          : item;
-    }).toList(growable: false);
+    final optimisticItems = state.items
+        .map((item) {
+          return item.id == itemId
+              ? item.copyWith(checked: newStatus == ShoppingItemStatus.checked)
+              : item;
+        })
+        .toList(growable: false);
 
     state = state.copyWith(
       items: optimisticItems,
@@ -360,7 +370,11 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       if (!mounted) return;
-      printError(e, null, '[ShoppingDetailController] toggleItemChecked failed');
+      printError(
+        e,
+        null,
+        '[ShoppingDetailController] toggleItemChecked failed',
+      );
       // Revert optimistic update by reloading from server.
       await _loadDetail(refreshing: true);
       if (!mounted) return;
@@ -393,7 +407,11 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
     );
 
     try {
-      await _repository.deleteItem(state.listId, itemId, cancelToken: _cancelToken);
+      await _repository.deleteItem(
+        state.listId,
+        itemId,
+        cancelToken: _cancelToken,
+      );
       await _loadDetail(refreshing: true);
       if (!mounted) return;
       if (state.status != ShoppingDetailStatus.failure) {
@@ -431,7 +449,12 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
     );
 
     try {
-      await _repository.uploadItemPhoto(itemId, bytes, filename, cancelToken: _cancelToken);
+      await _repository.uploadItemPhoto(
+        itemId,
+        bytes,
+        filename,
+        cancelToken: _cancelToken,
+      );
       await _loadDetail(refreshing: true);
       if (!mounted) return;
       if (state.status != ShoppingDetailStatus.failure) {
@@ -471,7 +494,11 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
       printError(e, null, '[ShoppingDetailController] deleteItemPhoto failed');
     } catch (error) {
       if (!mounted) return;
-      printError(error, null, '[ShoppingDetailController] deleteItemPhoto failed');
+      printError(
+        error,
+        null,
+        '[ShoppingDetailController] deleteItemPhoto failed',
+      );
     }
   }
 
@@ -483,11 +510,13 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
     int? actualQuantity,
     int? actualPrice,
   }) async {
-    final optimisticItems = state.items.map((item) {
-      return item.id == itemId
-          ? item.copyWith(checked: newStatus == ShoppingItemStatus.checked)
-          : item;
-    }).toList(growable: false);
+    final optimisticItems = state.items
+        .map((item) {
+          return item.id == itemId
+              ? item.copyWith(checked: newStatus == ShoppingItemStatus.checked)
+              : item;
+        })
+        .toList(growable: false);
 
     state = state.copyWith(
       items: optimisticItems,
@@ -522,7 +551,11 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
       );
     } catch (error) {
       if (!mounted) return;
-      printError(error, null, '[ShoppingDetailController] toggleActuals failed');
+      printError(
+        error,
+        null,
+        '[ShoppingDetailController] toggleActuals failed',
+      );
       await _loadDetail(refreshing: true);
       if (!mounted) return;
       state = state.copyWith(
@@ -542,7 +575,11 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
     );
 
     try {
-      await _repository.moveItem(itemId, targetListId, cancelToken: _cancelToken);
+      await _repository.moveItem(
+        itemId,
+        targetListId,
+        cancelToken: _cancelToken,
+      );
       await _loadDetail(refreshing: true);
       if (!mounted) return;
       state = state.copyWith(
@@ -569,7 +606,10 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
   // ─── Unlinked / New / Sync Items ──────────────────────────────────────────────
 
   Future<List<ShoppingItemOut>> loadUnlinkedItems() async {
-    return _repository.fetchUnlinkedItems(state.listId, cancelToken: _cancelToken);
+    return _repository.fetchUnlinkedItems(
+      state.listId,
+      cancelToken: _cancelToken,
+    );
   }
 
   Future<List<ShoppingItemOut>> loadNewItems() async {
@@ -577,7 +617,11 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
   }
 
   Future<void> syncNewItems(List<String> itemIds) async {
-    await _repository.syncItems(state.listId, itemIds, cancelToken: _cancelToken);
+    await _repository.syncItems(
+      state.listId,
+      itemIds,
+      cancelToken: _cancelToken,
+    );
     await _loadDetail(refreshing: true);
   }
 
@@ -724,11 +768,7 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
       );
     } catch (error) {
       if (requestId != _requestId || !mounted) return;
-      printError(
-        error,
-        null,
-        '[ShoppingDetailController] _loadDetail failed',
-      );
+      printError(error, null, '[ShoppingDetailController] _loadDetail failed');
       state = state.copyWith(
         status: state.list == null
             ? ShoppingDetailStatus.failure

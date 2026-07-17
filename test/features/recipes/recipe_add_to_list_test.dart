@@ -10,29 +10,33 @@ class _MockRepo extends Mock implements RecipesRepository {}
 
 void main() {
   setUpAll(() {
-    registerFallbackValue(AddToListRequest(
-      shoppingListId: '',
-      servings: 0,
-      mode: 'all',
-      ingredientSelections: const [],
-    ));
-    registerFallbackValue(IngredientSelection(
-      ingredientId: '',
-      include: true,
-      quantity: 0,
-    ));
+    registerFallbackValue(
+      AddToListRequest(
+        shoppingListId: '',
+        servings: 0,
+        mode: 'all',
+        ingredientSelections: const [],
+      ),
+    );
+    registerFallbackValue(
+      IngredientSelection(ingredientId: '', include: true, quantity: 0),
+    );
   });
 
   test('submit sends mode + ingredient selections', () async {
     final repo = _MockRepo();
-    final container = ProviderContainer(overrides: [
-      recipesRepositoryProvider.overrideWithValue(repo),
-    ]);
+    final container = ProviderContainer(
+      overrides: [recipesRepositoryProvider.overrideWithValue(repo)],
+    );
     addTearDown(container.dispose);
 
-    when(() => repo.addToShoppingList(any(), any(),
-            cancelToken: any(named: 'cancelToken')))
-        .thenAnswer((inv) async {
+    when(
+      () => repo.addToShoppingList(
+        any(),
+        any(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((inv) async {
       final req = inv.positionalArguments[1] as AddToListRequest;
       expect(req.mode, 'missing-only');
       expect(req.servings, 2);
@@ -43,8 +47,9 @@ void main() {
       return const AddToListResponse();
     });
 
-    final controller =
-        container.read(recipeAddToListControllerProvider('r1').notifier);
+    final controller = container.read(
+      recipeAddToListControllerProvider('r1').notifier,
+    );
     await controller.submit(
       shoppingListId: 'l1',
       servings: 2,
@@ -55,11 +60,13 @@ void main() {
       ],
     );
 
-    verify(() => repo.addToShoppingList(
-          'r1',
-          any(),
-          cancelToken: any(named: 'cancelToken'),
-        )).called(1);
+    verify(
+      () => repo.addToShoppingList(
+        'r1',
+        any(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).called(1);
 
     final state = container.read(recipeAddToListControllerProvider('r1'));
     expect(state.status, RecipeAddToListStatus.success);
@@ -68,17 +75,22 @@ void main() {
 
   test('submit on failure sets failure status', () async {
     final repo = _MockRepo();
-    final container = ProviderContainer(overrides: [
-      recipesRepositoryProvider.overrideWithValue(repo),
-    ]);
+    final container = ProviderContainer(
+      overrides: [recipesRepositoryProvider.overrideWithValue(repo)],
+    );
     addTearDown(container.dispose);
 
-    when(() => repo.addToShoppingList(any(), any(),
-            cancelToken: any(named: 'cancelToken')))
-        .thenThrow(Exception('boom'));
+    when(
+      () => repo.addToShoppingList(
+        any(),
+        any(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenThrow(Exception('boom'));
 
-    final controller =
-        container.read(recipeAddToListControllerProvider('r2').notifier);
+    final controller = container.read(
+      recipeAddToListControllerProvider('r2').notifier,
+    );
     await controller.submit(
       shoppingListId: 'l1',
       servings: 1,

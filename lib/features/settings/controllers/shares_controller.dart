@@ -36,8 +36,9 @@ class SharesState {
       shares: shares ?? this.shares,
       isCreating: isCreating ?? this.isCreating,
       deletingId: clearDeletingId ? null : (deletingId ?? this.deletingId),
-      sectionError:
-          clearSectionError ? null : (sectionError ?? this.sectionError),
+      sectionError: clearSectionError
+          ? null
+          : (sectionError ?? this.sectionError),
     );
   }
 }
@@ -96,8 +97,7 @@ class SharesController extends StateNotifier<SharesState> {
       state = state.copyWith(isCreating: false, sectionError: e.toString());
     } catch (error) {
       printError(error, null, '[SharesController] createShare failed');
-      state =
-          state.copyWith(isCreating: false, sectionError: error.toString());
+      state = state.copyWith(isCreating: false, sectionError: error.toString());
     }
   }
 

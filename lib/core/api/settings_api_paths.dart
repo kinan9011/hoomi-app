@@ -31,11 +31,11 @@ class SettingsApiPaths {
   static const String groups = '/api/v1/groups';
   static const String groupsAll = '/api/v1/groups/all';
   static const String groupsInvitations = '/api/v1/groups/invitations';
-  static String groupsInvitation(String id) =>
-      '/api/v1/groups/invitations/$id';
+  static String groupsInvitation(String id) => '/api/v1/groups/invitations/$id';
   static const String groupsMembers = '/api/v1/groups/members';
   static String groupsMember(String id) => '/api/v1/groups/members/$id';
-  static String groupsMemberRole(String id) => '/api/v1/groups/members/$id/role';
+  static String groupsMemberRole(String id) =>
+      '/api/v1/groups/members/$id/role';
   static const String groupsStorage = '/api/v1/groups/storage';
 
   // ── Notifiers ─────────────────────────────────────────────────────────

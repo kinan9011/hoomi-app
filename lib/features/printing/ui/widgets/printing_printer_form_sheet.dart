@@ -95,7 +95,8 @@ class _PrintingPrinterFormSheetState
               left: HoomiSpacing.md,
               right: HoomiSpacing.md,
               top: HoomiSpacing.md,
-              bottom: MediaQuery.of(context).viewInsets.bottom + HoomiSpacing.md,
+              bottom:
+                  MediaQuery.of(context).viewInsets.bottom + HoomiSpacing.md,
             ),
             child: Form(
               key: _formKey,
@@ -212,7 +213,9 @@ class _PrintingPrinterFormSheetState
                                 )
                               : const Icon(Icons.wifi_tethering),
                           label: Text(l10n.printingPrinterTestConnectionButton),
-                          onPressed: _testing ? null : () => _onTestConnection(l10n),
+                          onPressed: _testing
+                              ? null
+                              : () => _onTestConnection(l10n),
                         ),
                       ),
                       const SizedBox(width: HoomiSpacing.sm),
@@ -223,7 +226,9 @@ class _PrintingPrinterFormSheetState
                               ? const SizedBox(
                                   width: 16,
                                   height: 16,
-                                  child: CircularProgressIndicator(strokeWidth: 2),
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                  ),
                                 )
                               : Text(l10n.save),
                         ),
@@ -247,9 +252,9 @@ class _PrintingPrinterFormSheetState
       children: [
         Text(
           l10n.printingPrinterFieldApiKey,
-          style: Theme.of(context).textTheme.labelMedium?.copyWith(
-            color: colors.inkMuted,
-          ),
+          style: Theme.of(
+            context,
+          ).textTheme.labelMedium?.copyWith(color: colors.inkMuted),
         ),
         const SizedBox(height: HoomiSpacing.xs),
         SegmentedButton<_ApiKeyMode>(
@@ -311,9 +316,9 @@ class _PrintingPrinterFormSheetState
       children: [
         Text(
           l10n.printingPrinterFieldActiveSpool,
-          style: Theme.of(context).textTheme.labelMedium?.copyWith(
-            color: colors.inkMuted,
-          ),
+          style: Theme.of(
+            context,
+          ).textTheme.labelMedium?.copyWith(color: colors.inkMuted),
         ),
         const SizedBox(height: HoomiSpacing.xs),
         Container(
@@ -327,7 +332,7 @@ class _PrintingPrinterFormSheetState
             _unassignRequested
                 ? l10n.printingPrinterNoActiveSpool
                 : (_activeSpoolName ??
-                    (_activeSpoolId ?? l10n.printingPrinterNoActiveSpool)),
+                      (_activeSpoolId ?? l10n.printingPrinterNoActiveSpool)),
           ),
         ),
         const SizedBox(height: HoomiSpacing.xs),
@@ -383,8 +388,7 @@ class _PrintingPrinterFormSheetState
               : spools
                     .map(
                       (s) => SimpleDialogOption(
-                        onPressed: () =>
-                            Navigator.of(dialogContext).pop(s),
+                        onPressed: () => Navigator.of(dialogContext).pop(s),
                         child: Text(
                           s.lotNumber?.isNotEmpty == true
                               ? '#${s.lotNumber}'
@@ -445,9 +449,9 @@ class _PrintingPrinterFormSheetState
     final rejection = _ssrfPreflightRejection(url);
     if (rejection != null) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(rejection)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(rejection)));
       return;
     }
 
@@ -491,18 +495,14 @@ class _PrintingPrinterFormSheetState
         final update = PrinterUpdate(
           name: _nameCtrl.text.trim(),
           moonrakerUrl: _urlCtrl.text.trim(),
-          apiKey: _apiKeyMode == _ApiKeyMode.set
-              ? _apiKeyCtrl.text.trim()
-              : '',
+          apiKey: _apiKeyMode == _ApiKeyMode.set ? _apiKeyCtrl.text.trim() : '',
           clearApiKey: _apiKeyMode == _ApiKeyMode.clear,
           activeSpoolId: _activeSpoolId,
           clearActiveSpool: _unassignRequested,
           enabled: _enabled,
         );
         final notifier = ref.read(
-          printingPrinterDetailControllerProvider(
-            widget.existing!.id,
-          ).notifier,
+          printingPrinterDetailControllerProvider(widget.existing!.id).notifier,
         );
         await notifier.update(update);
       } else {
@@ -634,10 +634,7 @@ class _RestartBanner extends StatelessWidget {
           Icon(Icons.warning_amber_rounded, color: colors.warning),
           const SizedBox(width: HoomiSpacing.sm),
           Expanded(
-            child: Text(
-              message,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
+            child: Text(message, style: Theme.of(context).textTheme.bodySmall),
           ),
         ],
       ),

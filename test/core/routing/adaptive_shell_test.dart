@@ -55,7 +55,9 @@ class _FakePaymentRepository extends PaymentRepository {
   void initIAP(dynamic notifier) {}
 
   @override
-  Future<SubscriptionStatus> fetchSubscriptionStatus({CancelToken? cancelToken}) async {
+  Future<SubscriptionStatus> fetchSubscriptionStatus({
+    CancelToken? cancelToken,
+  }) async {
     return const SubscriptionStatus(
       tier: SubscriptionTier.premium,
       isActive: true,
@@ -70,10 +72,14 @@ class _FakeSettingsRepository extends SettingsRepository {
   _FakeSettingsRepository() : super(Dio());
 
   @override
-  Future<AuthUser> fetchProfile({CancelToken? cancelToken}) async => _authenticatedUser;
+  Future<AuthUser> fetchProfile({CancelToken? cancelToken}) async =>
+      _authenticatedUser;
 
   @override
-  Future<AuthUser> updateProfile(UserUpdateRequest request, {CancelToken? cancelToken}) async {
+  Future<AuthUser> updateProfile(
+    UserUpdateRequest request, {
+    CancelToken? cancelToken,
+  }) async {
     return _authenticatedUser;
   }
 }
@@ -110,16 +116,13 @@ class _TestServerConfigController extends ServerConfigController {
 
 class _StubCurrenciesController extends CurrenciesController {
   _StubCurrenciesController({required super.prefs})
-      : super(repository: _FakeSettingsRepository()) {
+    : super(repository: _FakeSettingsRepository()) {
     state = const [CurrencyDto(code: 'USD', name: 'US Dollar', symbol: r'$')];
   }
 }
 
 class _ShellTestController extends AuthController {
-  _ShellTestController({
-    required super.read,
-    required super.tokenStore,
-  }) {
+  _ShellTestController({required super.read, required super.tokenStore}) {
     state = const AuthState(
       status: AuthStatus.authenticated,
       user: _authenticatedUser,
@@ -131,7 +134,11 @@ class _ShellTestController extends AuthController {
 }
 
 class _ShellDashboardController extends DashboardController {
-  _ShellDashboardController() : super(repository: _FakeDashboardRepository(), cancelToken: CancelToken()) {
+  _ShellDashboardController()
+    : super(
+        repository: _FakeDashboardRepository(),
+        cancelToken: CancelToken(),
+      ) {
     state = DashboardState(
       stats: DashboardSection<GroupStatistics>.loaded(
         GroupStatistics(
@@ -176,7 +183,8 @@ class _ShellDashboardController extends DashboardController {
 }
 
 class _ShellItemsController extends ItemsController {
-  _ShellItemsController() : super(repository: _FakeItemsRepository(), cancelToken: CancelToken()) {
+  _ShellItemsController()
+    : super(repository: _FakeItemsRepository(), cancelToken: CancelToken()) {
     state = ItemsState(
       query: const ItemsQuery(),
       items: const <ItemSummary>[],
@@ -302,11 +310,7 @@ void main() {
   testWidgets(
     '700 width on a primary route outside the 4-tab set does not throw',
     (tester) async {
-      await pumpShellApp(
-        tester,
-        width: 700,
-        initialLocation: Routes.settings_,
-      );
+      await pumpShellApp(tester, width: 700, initialLocation: Routes.settings_);
 
       expect(find.byType(NavigationRail), findsOneWidget);
       expect(tester.takeException(), isNull);
@@ -379,7 +383,11 @@ void main() {
   testWidgets('compact /profile hides shell AppBar and bottom bar', (
     tester,
   ) async {
-    await pumpShellApp(tester, width: 390, initialLocation: Routes.profileRoot_);
+    await pumpShellApp(
+      tester,
+      width: 390,
+      initialLocation: Routes.profileRoot_,
+    );
 
     expect(find.byTooltip('Open Module Drawer'), findsNothing);
     expect(find.text('Scan'), findsNothing);
@@ -443,8 +451,7 @@ void main() {
 /// Preferences stub that flags every HoomiModule as opted-in, so the
 /// drawer/sidebar renders the full set of showInDrawer entries.
 class _ShellAllModulesPrefs extends PreferencesController {
-  _ShellAllModulesPrefs()
-    : super(_ShellAllModulesRepo()) {
+  _ShellAllModulesPrefs() : super(_ShellAllModulesRepo()) {
     state = const UserPreferences(
       locale: 'en',
       currency: 'USD',

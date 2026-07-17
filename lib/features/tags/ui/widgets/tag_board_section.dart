@@ -63,9 +63,11 @@ class _TagBoardSectionState extends ConsumerState<TagBoardSection> {
               ),
               const SizedBox(height: HoomiSpacing.md),
             ],
-            if (state.tagsStatus == TaxonomyLoadStatus.failure && state.tags.isEmpty)
+            if (state.tagsStatus == TaxonomyLoadStatus.failure &&
+                state.tags.isEmpty)
               ErrorView(
-                message: 'Hoomi could not load tags. Check the connection and try again.',
+                message:
+                    'Hoomi could not load tags. Check the connection and try again.',
                 retryLabel: 'Reload Tags',
                 onRetry: controller.refresh,
               )
@@ -73,7 +75,8 @@ class _TagBoardSectionState extends ConsumerState<TagBoardSection> {
               EmptyStateView(
                 icon: Icons.sell_outlined,
                 title: 'No tags yet',
-                subtitle: 'Create tags to group inventory items across locations.',
+                subtitle:
+                    'Create tags to group inventory items across locations.',
                 action: FilledButton.icon(
                   onPressed: () => setState(() => _isCreating = true),
                   icon: const Icon(Icons.add),

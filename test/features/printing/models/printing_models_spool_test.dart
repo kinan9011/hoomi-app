@@ -4,10 +4,7 @@ import 'package:hoomi_app/features/printing/models/printing_models.dart';
 void main() {
   group('SpoolCreate round-trip', () {
     test('required materialId + weightTotal; defaults weightUsed=0', () {
-      final sc = SpoolCreate(
-        materialId: 'mat-1',
-        weightTotal: 1000.0,
-      );
+      final sc = SpoolCreate(materialId: 'mat-1', weightTotal: 1000.0);
       expect(sc.weightUsed, 0);
       expect(sc.price, 0);
       expect(sc.notes, '');

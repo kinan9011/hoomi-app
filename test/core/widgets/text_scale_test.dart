@@ -24,9 +24,7 @@ class _HighTextScaleScreen extends StatelessWidget {
                   title: Text('Long item title that might overflow'),
                   subtitle: Text('And a long subtitle too'),
                 ),
-                TextField(
-                  decoration: InputDecoration(labelText: 'Input'),
-                ),
+                TextField(decoration: InputDecoration(labelText: 'Input')),
                 ElevatedButton(onPressed: null, child: Text('Action')),
               ],
             ),
@@ -38,8 +36,9 @@ class _HighTextScaleScreen extends StatelessWidget {
 }
 
 void main() {
-  testWidgets('200% text scale does not throw RenderFlex overflow',
-      (tester) async {
+  testWidgets('200% text scale does not throw RenderFlex overflow', (
+    tester,
+  ) async {
     await tester.pumpWidget(const _HighTextScaleScreen());
     await tester.pump();
 
@@ -48,25 +47,25 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('200% text scale on SafeAsyncBoundary row',
-      (tester) async {
+  testWidgets('200% text scale on SafeAsyncBoundary row', (tester) async {
     final snapshot = AsyncSnapshot<List<String>>.withData(
       ConnectionState.done,
       ['short', 'longer string here', 'x'],
     );
-    await tester.pumpWidget(MaterialApp(
-      home: MediaQuery(
-        data: const MediaQueryData(textScaler: TextScaler.linear(2.0)),
-        child: Scaffold(
-          body: SafeAsyncBoundary<List<String>>(
-            snapshot: snapshot,
-            builder: (_, data) => Column(
-              children: data.map((s) => Text(s)).toList(),
+    await tester.pumpWidget(
+      MaterialApp(
+        home: MediaQuery(
+          data: const MediaQueryData(textScaler: TextScaler.linear(2.0)),
+          child: Scaffold(
+            body: SafeAsyncBoundary<List<String>>(
+              snapshot: snapshot,
+              builder: (_, data) =>
+                  Column(children: data.map((s) => Text(s)).toList()),
             ),
           ),
         ),
       ),
-    ));
+    );
     await tester.pump();
     expect(tester.takeException(), isNull);
   });

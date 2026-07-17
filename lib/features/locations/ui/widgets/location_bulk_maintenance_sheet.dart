@@ -53,27 +53,51 @@ class _LocationBulkMaintenanceSheetState
     final viewInsets = MediaQuery.viewInsetsOf(context);
     return Padding(
       padding: EdgeInsets.fromLTRB(
-        HoomiSpacing.md, HoomiSpacing.lg, HoomiSpacing.md, viewInsets.bottom + HoomiSpacing.lg,
+        HoomiSpacing.md,
+        HoomiSpacing.lg,
+        HoomiSpacing.md,
+        viewInsets.bottom + HoomiSpacing.lg,
       ),
       child: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(l10n.locationBulkMaintenanceTitle,
-                style: Theme.of(context).textTheme.titleLarge),
+            Text(
+              l10n.locationBulkMaintenanceTitle,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
             const SizedBox(height: HoomiSpacing.md),
-            TextField(controller: _name, decoration: InputDecoration(labelText: l10n.locationBulkMaintenanceName)),
+            TextField(
+              controller: _name,
+              decoration: InputDecoration(
+                labelText: l10n.locationBulkMaintenanceName,
+              ),
+            ),
             const SizedBox(height: HoomiSpacing.sm),
-            TextField(controller: _cost, keyboardType: TextInputType.number, decoration: InputDecoration(labelText: l10n.locationBulkMaintenanceCost)),
+            TextField(
+              controller: _cost,
+              keyboardType: TextInputType.number,
+              decoration: InputDecoration(
+                labelText: l10n.locationBulkMaintenanceCost,
+              ),
+            ),
             const SizedBox(height: HoomiSpacing.sm),
-            TextField(controller: _notes, maxLines: 3, decoration: InputDecoration(labelText: l10n.locationBulkMaintenanceNotes)),
+            TextField(
+              controller: _notes,
+              maxLines: 3,
+              decoration: InputDecoration(
+                labelText: l10n.locationBulkMaintenanceNotes,
+              ),
+            ),
             const SizedBox(height: HoomiSpacing.sm),
             OutlinedButton.icon(
               icon: const Icon(Icons.calendar_today_outlined, size: 18),
-              label: Text(_scheduledDate == null
-                  ? l10n.locationBulkMaintenanceScheduled
-                  : DateFormat.yMMMd().format(_scheduledDate!)),
+              label: Text(
+                _scheduledDate == null
+                    ? l10n.locationBulkMaintenanceScheduled
+                    : DateFormat.yMMMd().format(_scheduledDate!),
+              ),
               onPressed: () async {
                 final picked = await showDatePicker(
                   context: context,
@@ -89,12 +113,16 @@ class _LocationBulkMaintenanceSheetState
               key: const Key('applyButton'),
               onPressed: _name.text.trim().isEmpty
                   ? null
-                  : () => widget.onSubmit(MaintenanceEntryCreate(
+                  : () => widget.onSubmit(
+                      MaintenanceEntryCreate(
                         name: _name.text.trim(),
                         cost: num.tryParse(_cost.text.trim()) ?? 0,
-                        description: _notes.text.trim().isEmpty ? null : _notes.text.trim(),
+                        description: _notes.text.trim().isEmpty
+                            ? null
+                            : _notes.text.trim(),
                         scheduledDate: _scheduledDate,
-                      )),
+                      ),
+                    ),
               child: Text(l10n.locationBulkMaintenanceApply(widget.count)),
             ),
           ],

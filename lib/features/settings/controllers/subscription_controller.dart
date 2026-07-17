@@ -40,8 +40,9 @@ class SubscriptionState {
       usageData: usageData ?? this.usageData,
       paymentsData: paymentsData ?? this.paymentsData,
       isSubmitting: isSubmitting ?? this.isSubmitting,
-      sectionError:
-          clearSectionError ? null : (sectionError ?? this.sectionError),
+      sectionError: clearSectionError
+          ? null
+          : (sectionError ?? this.sectionError),
     );
   }
 }
@@ -81,8 +82,7 @@ class SubscriptionController extends StateNotifier<SubscriptionState> {
         _repository.fetchPayments(cancelToken: _cancelToken),
       ]);
       state = state.copyWith(
-        subscriptionData:
-            AsyncData(results[0] as UserSubscriptionDetail),
+        subscriptionData: AsyncData(results[0] as UserSubscriptionDetail),
         usageData: AsyncData(results[1] as UserUsage),
         paymentsData: AsyncData(results[2] as List<PaymentEntry>),
       );
@@ -115,12 +115,13 @@ class SubscriptionController extends StateNotifier<SubscriptionState> {
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[SubscriptionController] cancelSubscription failed');
-      state = state.copyWith(
-        isSubmitting: false,
-        sectionError: e.toString(),
-      );
+      state = state.copyWith(isSubmitting: false, sectionError: e.toString());
     } catch (error) {
-      printError(error, null, '[SubscriptionController] cancelSubscription failed');
+      printError(
+        error,
+        null,
+        '[SubscriptionController] cancelSubscription failed',
+      );
       state = state.copyWith(
         isSubmitting: false,
         sectionError: error.toString(),

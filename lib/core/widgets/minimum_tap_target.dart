@@ -29,10 +29,7 @@ class MinimumTapTarget extends StatelessWidget {
       button: true,
       container: true,
       child: ConstrainedBox(
-        constraints: BoxConstraints(
-          minWidth: minSize,
-          minHeight: minSize,
-        ),
+        constraints: BoxConstraints(minWidth: minSize, minHeight: minSize),
         child: child,
       ),
     );

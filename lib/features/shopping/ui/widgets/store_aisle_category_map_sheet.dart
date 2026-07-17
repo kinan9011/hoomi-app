@@ -9,10 +9,7 @@ import '../../data/shopping_stores_controller.dart';
 import '../../models/shopping_models.dart';
 
 class StoreAisleCategoryMapSheet extends ConsumerStatefulWidget {
-  const StoreAisleCategoryMapSheet({
-    super.key,
-    required this.store,
-  });
+  const StoreAisleCategoryMapSheet({super.key, required this.store});
 
   final StoreOut store;
 
@@ -96,14 +93,14 @@ class _StoreAisleCategoryMapSheetState
           );
       if (!mounted) return;
       Navigator.of(context).pop();
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Mapping saved.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Mapping saved.')));
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not save mapping.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Could not save mapping.')));
     } finally {
       if (mounted) setState(() => _submitting = false);
     }
@@ -144,8 +141,7 @@ class _StoreAisleCategoryMapSheetState
                 padding: const EdgeInsets.all(HoomiSpacing.md),
                 child: Text(
                   'No aisles to map. Add some first.',
-                  style:
-                      textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+                  style: textTheme.bodySmall?.copyWith(color: colors.inkMuted),
                 ),
               )
             else
@@ -158,10 +154,7 @@ class _StoreAisleCategoryMapSheetState
                         padding: const EdgeInsets.symmetric(
                           vertical: HoomiSpacing.sm,
                         ),
-                        child: Text(
-                          aisle.name,
-                          style: textTheme.titleSmall,
-                        ),
+                        child: Text(aisle.name, style: textTheme.titleSmall),
                       ),
                       Wrap(
                         spacing: HoomiSpacing.xs,
@@ -170,8 +163,9 @@ class _StoreAisleCategoryMapSheetState
                           for (final cat in _categories)
                             FilterChip(
                               label: Text(cat.name),
-                              selected: (_selected[aisle.id] ?? const <String>{})
-                                  .contains(cat.id),
+                              selected:
+                                  (_selected[aisle.id] ?? const <String>{})
+                                      .contains(cat.id),
                               onSelected: aisle.id == null
                                   ? null
                                   : (_) => _toggle(aisle.id!, cat.id),

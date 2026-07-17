@@ -15,32 +15,32 @@ import 'package:hoomi_app/core/network/connectivity_service.dart';
 void main() {
   group('ConnectivityService.mapResults', () {
     test('returns false when list contains only ConnectivityResult.none', () {
-      final result = ConnectivityService.mapResults(
-        [ConnectivityResult.none],
-      );
+      final result = ConnectivityService.mapResults([ConnectivityResult.none]);
       expect(result, isFalse);
     });
 
     test('returns true when list contains ConnectivityResult.wifi', () {
-      final result = ConnectivityService.mapResults(
-        [ConnectivityResult.wifi],
-      );
+      final result = ConnectivityService.mapResults([ConnectivityResult.wifi]);
       expect(result, isTrue);
     });
 
     test('returns true when list contains ConnectivityResult.mobile', () {
-      final result = ConnectivityService.mapResults(
-        [ConnectivityResult.mobile],
-      );
+      final result = ConnectivityService.mapResults([
+        ConnectivityResult.mobile,
+      ]);
       expect(result, isTrue);
     });
 
-    test('returns true when list contains multiple results including non-none', () {
-      final result = ConnectivityService.mapResults(
-        [ConnectivityResult.none, ConnectivityResult.wifi],
-      );
-      expect(result, isTrue);
-    });
+    test(
+      'returns true when list contains multiple results including non-none',
+      () {
+        final result = ConnectivityService.mapResults([
+          ConnectivityResult.none,
+          ConnectivityResult.wifi,
+        ]);
+        expect(result, isTrue);
+      },
+    );
 
     test('returns false when list is empty', () {
       final result = ConnectivityService.mapResults([]);
@@ -105,7 +105,9 @@ void main() {
       final sub = stream.listen(emitted.add);
 
       controller.add([ConnectivityResult.wifi]);
-      controller.add([ConnectivityResult.wifi]); // duplicate — should be suppressed
+      controller.add([
+        ConnectivityResult.wifi,
+      ]); // duplicate — should be suppressed
       controller.add([ConnectivityResult.none]);
       await Future.delayed(Duration.zero);
 
@@ -125,10 +127,7 @@ void main() {
     });
 
     test('checkOnline equivalent: true for [ConnectivityResult.wifi]', () {
-      expect(
-        ConnectivityService.mapResults([ConnectivityResult.wifi]),
-        isTrue,
-      );
+      expect(ConnectivityService.mapResults([ConnectivityResult.wifi]), isTrue);
     });
   });
 }

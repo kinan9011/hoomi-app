@@ -35,8 +35,7 @@ class PrintingFilamentCard extends ConsumerWidget {
           : firstColor.trim();
       if (h.length == 6 || h.length == 8) {
         try {
-          swatchColor = Color(
-              int.parse(h.length == 6 ? 'FF$h' : h, radix: 16));
+          swatchColor = Color(int.parse(h.length == 6 ? 'FF$h' : h, radix: 16));
         } catch (e) {
           printLog('[PrintingFilamentCard] loading filament failed: $e');
         }
@@ -113,9 +112,7 @@ Widget _typeBadge(String type, HoomiColors colors) {
       vertical: HoomiSpacing.xs,
     ),
     decoration: BoxDecoration(
-      color: isResin
-          ? colors.info.withValues(alpha: 0.12)
-          : colors.surfaceAlt,
+      color: isResin ? colors.info.withValues(alpha: 0.12) : colors.surfaceAlt,
       borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
     ),
     child: Text(

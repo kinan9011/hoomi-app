@@ -47,9 +47,7 @@ class PrintingJobTile extends StatelessWidget {
     final weightText = job.weightUsed > 0
         ? '${job.weightUsed.toStringAsFixed(0)}g'
         : null;
-    final durationText = job.durationMins > 0
-        ? '${job.durationMins}min'
-        : null;
+    final durationText = job.durationMins > 0 ? '${job.durationMins}min' : null;
 
     if (weightText == null && durationText == null) {
       return const SizedBox.shrink();
@@ -123,16 +121,10 @@ class PrintingJobTile extends StatelessWidget {
       itemBuilder: (context) {
         final colors = Theme.of(context).extension<HoomiColors>()!;
         return [
-          const PopupMenuItem<String>(
-            value: 'edit',
-            child: Text('Edit job'),
-          ),
+          const PopupMenuItem<String>(value: 'edit', child: Text('Edit job')),
           PopupMenuItem<String>(
             value: 'delete',
-            child: Text(
-              'Delete job',
-              style: TextStyle(color: colors.danger),
-            ),
+            child: Text('Delete job', style: TextStyle(color: colors.danger)),
           ),
         ];
       },

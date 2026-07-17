@@ -12,16 +12,13 @@ void main() {
   group('pantry dashboard registry', () {
     test('contains 5 widgets in expected order', () {
       expect(pantryDashboardWidgets.length, 5);
-      expect(
-        pantryDashboardWidgets.map((e) => e.id),
-        [
-          'pantry.warnings',
-          'pantry.recentFood',
-          'pantry.expiry',
-          'pantry.activeShoppingList',
-          'pantry.activeRecipes',
-        ],
-      );
+      expect(pantryDashboardWidgets.map((e) => e.id), [
+        'pantry.warnings',
+        'pantry.recentFood',
+        'pantry.expiry',
+        'pantry.activeShoppingList',
+        'pantry.activeRecipes',
+      ]);
     });
 
     test('orders are sequential starting at 0', () {
@@ -39,18 +36,12 @@ void main() {
         pantryDashboardWidgets[1].builder(),
         isA<PantryRecentFoodSection>(),
       );
-      expect(
-        pantryDashboardWidgets[2].builder(),
-        isA<PantryExpiryWidget>(),
-      );
+      expect(pantryDashboardWidgets[2].builder(), isA<PantryExpiryWidget>());
       expect(
         pantryDashboardWidgets[3].builder(),
         isA<ActiveShoppingListWidget>(),
       );
-      expect(
-        pantryDashboardWidgets[4].builder(),
-        isA<ActiveRecipesWidget>(),
-      );
+      expect(pantryDashboardWidgets[4].builder(), isA<ActiveRecipesWidget>());
     });
 
     test('every component string points to a Dashboard/Pantry/* path', () {
@@ -58,7 +49,8 @@ void main() {
         expect(
           entry.component.startsWith('Dashboard/Pantry/'),
           isTrue,
-          reason: 'component ${entry.component} must live under Dashboard/Pantry/',
+          reason:
+              'component ${entry.component} must live under Dashboard/Pantry/',
         );
       }
     });

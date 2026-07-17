@@ -257,7 +257,11 @@ void main() {
 
     await repository.patchItem(
       'item-1',
-      const ItemPatchRequest(quantity: 3, locationId: 'loc-2', tagIds: ['tag-2']),
+      const ItemPatchRequest(
+        quantity: 3,
+        locationId: 'loc-2',
+        tagIds: ['tag-2'],
+      ),
     );
     expect(adapter.lastRequest?.path, '/api/v1/items/item-1');
     expect(adapter.lastRequest?.method, 'PATCH');
@@ -387,7 +391,10 @@ void main() {
       expect(adapter.lastRequest?.method, 'GET');
       expect(adapter.lastRequest?.queryParameters['page'], 1);
       expect(adapter.lastRequest?.queryParameters['pageSize'], 25);
-      expect(adapter.lastRequest?.queryParameters.containsKey('eventType'), isFalse);
+      expect(
+        adapter.lastRequest?.queryParameters.containsKey('eventType'),
+        isFalse,
+      );
       expect(result, isA<ActivityLogPage>());
     });
 
@@ -396,23 +403,32 @@ void main() {
 
       await repository.fetchActivity('item-1', eventType: 'EventTypeMove');
 
-      expect(adapter.lastRequest?.queryParameters['eventType'], 'EventTypeMove');
+      expect(
+        adapter.lastRequest?.queryParameters['eventType'],
+        'EventTypeMove',
+      );
     });
   });
 
   group('condition-entries endpoint', () {
-    test('fetchConditionEntries sends GET to items/{id}/condition-entries', () async {
-      adapter.responseData = [
-        {'id': 'ce-1', 'item_id': 'item-1', 'condition': 'good'},
-      ];
+    test(
+      'fetchConditionEntries sends GET to items/{id}/condition-entries',
+      () async {
+        adapter.responseData = [
+          {'id': 'ce-1', 'item_id': 'item-1', 'condition': 'good'},
+        ];
 
-      final result = await repository.fetchConditionEntries('item-1');
+        final result = await repository.fetchConditionEntries('item-1');
 
-      expect(adapter.lastRequest?.path, '/api/v1/items/item-1/condition-entries');
-      expect(adapter.lastRequest?.method, 'GET');
-      expect(result, isA<List<ConditionEntry>>());
-      expect(result.single.condition, 'good');
-    });
+        expect(
+          adapter.lastRequest?.path,
+          '/api/v1/items/item-1/condition-entries',
+        );
+        expect(adapter.lastRequest?.method, 'GET');
+        expect(result, isA<List<ConditionEntry>>());
+        expect(result.single.condition, 'good');
+      },
+    );
   });
 
   group('maintenance CRUD endpoints', () {
@@ -424,19 +440,22 @@ void main() {
       'recurringIntervalDays': 0,
     };
 
-    test('createMaintenanceEntry sends POST to items/{id}/maintenance', () async {
-      adapter.responseData = maintenancePayload;
+    test(
+      'createMaintenanceEntry sends POST to items/{id}/maintenance',
+      () async {
+        adapter.responseData = maintenancePayload;
 
-      final result = await repository.createMaintenanceEntry(
-        'item-1',
-        const MaintenanceEntryCreate(name: 'Replace bulb'),
-      );
+        final result = await repository.createMaintenanceEntry(
+          'item-1',
+          const MaintenanceEntryCreate(name: 'Replace bulb'),
+        );
 
-      expect(adapter.lastRequest?.path, '/api/v1/items/item-1/maintenance');
-      expect(adapter.lastRequest?.method, 'POST');
-      expect((adapter.lastRequest?.body as Map)['name'], 'Replace bulb');
-      expect(result, isA<MaintenanceEntrySummary>());
-    });
+        expect(adapter.lastRequest?.path, '/api/v1/items/item-1/maintenance');
+        expect(adapter.lastRequest?.method, 'POST');
+        expect((adapter.lastRequest?.body as Map)['name'], 'Replace bulb');
+        expect(result, isA<MaintenanceEntrySummary>());
+      },
+    );
 
     test('updateMaintenanceEntry sends PUT to maintenance/{id}', () async {
       adapter.responseData = maintenancePayload;
@@ -463,59 +482,71 @@ void main() {
     });
   });
 
-  test('attachment endpoints use multipart, update, delete, and bytes download', () async {
-    adapter.responseData = _itemDetailPayload();
+  test(
+    'attachment endpoints use multipart, update, delete, and bytes download',
+    () async {
+      adapter.responseData = _itemDetailPayload();
 
-    await repository.uploadAttachment(
-      'item-1',
-      const ItemMediaUploadDraft(
-        name: 'photo.jpg',
-        filePath: '/tmp/photo.jpg',
-        type: 'photo',
-        primary: true,
-        bytes: [1, 2, 3],
-      ),
-    );
-    expect(adapter.lastRequest?.path, '/api/v1/items/item-1/attachments');
-    expect(adapter.lastRequest?.method, 'POST');
-    final formData = adapter.lastRequest?.body as FormData;
-    final formFields = {
-      for (final entry in formData.fields) entry.key: entry.value,
-    };
-    expect(formFields, {
-      'name': 'photo.jpg',
-      'type': 'photo',
-      'primary': 'true',
-    });
-    expect(formData.files.single.key, 'file');
-    expect(formData.files.single.value.filename, 'photo.jpg');
+      await repository.uploadAttachment(
+        'item-1',
+        const ItemMediaUploadDraft(
+          name: 'photo.jpg',
+          filePath: '/tmp/photo.jpg',
+          type: 'photo',
+          primary: true,
+          bytes: [1, 2, 3],
+        ),
+      );
+      expect(adapter.lastRequest?.path, '/api/v1/items/item-1/attachments');
+      expect(adapter.lastRequest?.method, 'POST');
+      final formData = adapter.lastRequest?.body as FormData;
+      final formFields = {
+        for (final entry in formData.fields) entry.key: entry.value,
+      };
+      expect(formFields, {
+        'name': 'photo.jpg',
+        'type': 'photo',
+        'primary': 'true',
+      });
+      expect(formData.files.single.key, 'file');
+      expect(formData.files.single.value.filename, 'photo.jpg');
 
-    await repository.updateAttachment(
-      'item-1',
-      'att-1',
-      const ItemAttachmentUpdateRequest(
-        type: 'photo',
-        title: 'Updated title',
-        primary: true,
-      ),
-    );
-    expect(adapter.lastRequest?.path, '/api/v1/items/item-1/attachments/att-1');
-    expect(adapter.lastRequest?.method, 'PUT');
-    expect(adapter.lastRequest?.body, {
-      'type': 'photo',
-      'title': 'Updated title',
-      'primary': true,
-    });
+      await repository.updateAttachment(
+        'item-1',
+        'att-1',
+        const ItemAttachmentUpdateRequest(
+          type: 'photo',
+          title: 'Updated title',
+          primary: true,
+        ),
+      );
+      expect(
+        adapter.lastRequest?.path,
+        '/api/v1/items/item-1/attachments/att-1',
+      );
+      expect(adapter.lastRequest?.method, 'PUT');
+      expect(adapter.lastRequest?.body, {
+        'type': 'photo',
+        'title': 'Updated title',
+        'primary': true,
+      });
 
-    adapter.responseData = null;
-    await repository.deleteAttachment('item-1', 'att-1');
-    expect(adapter.lastRequest?.path, '/api/v1/items/item-1/attachments/att-1');
-    expect(adapter.lastRequest?.method, 'DELETE');
+      adapter.responseData = null;
+      await repository.deleteAttachment('item-1', 'att-1');
+      expect(
+        adapter.lastRequest?.path,
+        '/api/v1/items/item-1/attachments/att-1',
+      );
+      expect(adapter.lastRequest?.method, 'DELETE');
 
-    adapter.responseData = [1, 2, 3];
-    final downloaded = await repository.downloadAttachment('item-1', 'att-1');
-    expect(adapter.lastRequest?.path, '/api/v1/items/item-1/attachments/att-1');
-    expect(adapter.lastRequest?.method, 'GET');
-    expect(downloaded.requestOptions.responseType, ResponseType.bytes);
-  });
+      adapter.responseData = [1, 2, 3];
+      final downloaded = await repository.downloadAttachment('item-1', 'att-1');
+      expect(
+        adapter.lastRequest?.path,
+        '/api/v1/items/item-1/attachments/att-1',
+      );
+      expect(adapter.lastRequest?.method, 'GET');
+      expect(downloaded.requestOptions.responseType, ResponseType.bytes);
+    },
+  );
 }

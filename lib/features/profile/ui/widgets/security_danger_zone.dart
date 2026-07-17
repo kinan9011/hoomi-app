@@ -47,8 +47,7 @@ class _SecurityDangerZoneState extends ConsumerState<SecurityDangerZone> {
             side: BorderSide(color: theme.colorScheme.error),
           ),
           child: ListTile(
-            leading:
-                Icon(Icons.delete_forever, color: theme.colorScheme.error),
+            leading: Icon(Icons.delete_forever, color: theme.colorScheme.error),
             title: Text(
               l10n.securityDeleteAccount,
               style: TextStyle(color: theme.colorScheme.error),
@@ -111,17 +110,16 @@ class _SecurityDangerZoneState extends ConsumerState<SecurityDangerZone> {
                   style: FilledButton.styleFrom(
                     backgroundColor: theme.colorScheme.error,
                   ),
-                  onPressed:
-                      (emailMatches && !securityState.isDeleting)
-                          ? () async {
-                              Navigator.of(ctx).pop();
-                              await ref
-                                  .read(securityControllerProvider.notifier)
-                                  .deleteAccount();
-                              // GoRouter listens to authControllerProvider;
-                              // redirect to /login fires automatically.
-                            }
-                          : null,
+                  onPressed: (emailMatches && !securityState.isDeleting)
+                      ? () async {
+                          Navigator.of(ctx).pop();
+                          await ref
+                              .read(securityControllerProvider.notifier)
+                              .deleteAccount();
+                          // GoRouter listens to authControllerProvider;
+                          // redirect to /login fires automatically.
+                        }
+                      : null,
                   child: securityState.isDeleting
                       ? const SizedBox(
                           width: 16,

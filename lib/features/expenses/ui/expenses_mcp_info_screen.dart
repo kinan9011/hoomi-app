@@ -32,18 +32,19 @@ class ExpensesMcpInfoScreen extends ConsumerWidget {
       ),
       body: SafeArea(
         child: switch (state.status) {
-          McpInfoStatus.loading =>
-            const Center(child: CircularProgressIndicator()),
+          McpInfoStatus.loading => const Center(
+            child: CircularProgressIndicator(),
+          ),
           McpInfoStatus.error => _ErrorBody(
-              message: state.error?.toString() ?? '',
-              onRetry: controller.probe,
-              colors: colors,
-            ),
+            message: state.error?.toString() ?? '',
+            onRetry: controller.probe,
+            colors: colors,
+          ),
           McpInfoStatus.loaded => _LoadedBody(
-              info: state.info,
-              l10n: l10n,
-              colors: colors,
-            ),
+            info: state.info,
+            l10n: l10n,
+            colors: colors,
+          ),
         },
       ),
     );
@@ -64,8 +65,9 @@ class _LoadedBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md)
-          .copyWith(top: HoomiSpacing.lg, bottom: HoomiSpacing.xl),
+      padding: const EdgeInsets.symmetric(
+        horizontal: HoomiSpacing.md,
+      ).copyWith(top: HoomiSpacing.lg, bottom: HoomiSpacing.xl),
       children: [
         _SectionTitle(text: l10n.expensesMcpEndpointSection),
         const SizedBox(height: HoomiSpacing.sm),
@@ -105,7 +107,8 @@ class _LoadedBody extends StatelessWidget {
         const SizedBox(height: HoomiSpacing.md),
         _SampleBlock(
           title: l10n.expensesMcpSampleRequest,
-          payload: 'POST ${info.endpoint}\n'
+          payload:
+              'POST ${info.endpoint}\n'
               'Content-Type: application/json\n\n'
               '{"jsonrpc":"2.0","id":"1","method":"tools/list"}',
           colors: colors,
@@ -135,19 +138,16 @@ class _EndpointCard extends StatelessWidget {
     return Card(
       child: ListTile(
         leading: const Icon(Icons.link),
-        title: Text(
-          endpoint,
-          style: const TextStyle(fontFamily: 'monospace'),
-        ),
+        title: Text(endpoint, style: const TextStyle(fontFamily: 'monospace')),
         trailing: IconButton(
           icon: const Icon(Icons.copy_outlined),
           tooltip: copyLabel,
           onPressed: () async {
             await Clipboard.setData(ClipboardData(text: endpoint));
             if (!context.mounted) return;
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(copiedLabel)),
-            );
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(SnackBar(content: Text(copiedLabel)));
           },
         ),
       ),
@@ -181,19 +181,16 @@ class _SampleBlock extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  title,
-                  style: Theme.of(context).textTheme.titleSmall,
-                ),
+                Text(title, style: Theme.of(context).textTheme.titleSmall),
                 IconButton(
                   icon: const Icon(Icons.copy_outlined),
                   tooltip: copyLabel,
                   onPressed: () async {
                     await Clipboard.setData(ClipboardData(text: payload));
                     if (!context.mounted) return;
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(copiedLabel)),
-                    );
+                    ScaffoldMessenger.of(
+                      context,
+                    ).showSnackBar(SnackBar(content: Text(copiedLabel)));
                   },
                 ),
               ],
@@ -218,10 +215,9 @@ class _SectionTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       text,
-      style: Theme.of(context)
-          .textTheme
-          .titleMedium
-          ?.copyWith(fontWeight: FontWeight.w600),
+      style: Theme.of(
+        context,
+      ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
     );
   }
 }

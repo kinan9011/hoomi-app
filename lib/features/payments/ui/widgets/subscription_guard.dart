@@ -48,14 +48,14 @@ class SubscriptionGuard extends ConsumerWidget {
 
         return useOverlay
             ? _BlurOverlay(
-          child: child,
-          locked: true,
-          onTap: () => context.push(Routes.billingRoot_),
-        )
+                child: child,
+                locked: true,
+                onTap: () => context.push(Routes.billingRoot_),
+              )
             : _UpgradePrompt(
-          requiredTier: requiredTier,
-          featureName: featureName,
-        );
+                requiredTier: requiredTier,
+                featureName: featureName,
+              );
       },
     );
   }
@@ -122,16 +122,19 @@ class _UpgradePrompt extends StatelessWidget {
             Semantics(
               label: featureName != null
                   ? l10n.payGuardUpgradeSemantics(
-                _tierLabel(l10n, requiredTier),
-                featureName!,
-              )
+                      _tierLabel(l10n, requiredTier),
+                      featureName!,
+                    )
                   : l10n.payGuardUpgrade,
               child: FilledButton.icon(
                 icon: const Icon(Icons.workspace_premium, size: 18),
                 onPressed: () => context.push(Routes.billingRoot_),
                 label: Text(l10n.payGuardUpgrade),
                 style: FilledButton.styleFrom(
-                  minimumSize: const Size(double.infinity, 48), // Easier mobile tap target
+                  minimumSize: const Size(
+                    double.infinity,
+                    48,
+                  ), // Easier mobile tap target
                 ),
               ),
             ),
@@ -208,7 +211,7 @@ class _BlurOverlay extends StatelessWidget {
                           color: Colors.black.withOpacity(0.1),
                           blurRadius: 8,
                           offset: const Offset(0, 2),
-                        )
+                        ),
                       ],
                     ),
                     child: _buildIcon(theme),
@@ -225,8 +228,9 @@ class _BlurOverlay extends StatelessWidget {
   Widget _buildIcon(ThemeData theme) {
     if (isLoading) {
       return const SizedBox(
-          width: 24, height: 24,
-          child: CircularProgressIndicator(strokeWidth: 2)
+        width: 24,
+        height: 24,
+        child: CircularProgressIndicator(strokeWidth: 2),
       );
     }
     if (isError) {

@@ -36,7 +36,9 @@ class PrintingExtraFieldDefsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(printingExtraFieldDefsControllerProvider);
-    final notifier = ref.read(printingExtraFieldDefsControllerProvider.notifier);
+    final notifier = ref.read(
+      printingExtraFieldDefsControllerProvider.notifier,
+    );
     final density = ref.watch(appearanceNotifierProvider).density;
 
     if (state.status == PrintingExtraFieldDefsStatus.loading &&
@@ -176,8 +178,7 @@ class PrintingExtraFieldDefsScreen extends ConsumerWidget {
   void _showCreate(BuildContext context, String entityType) {
     showDialog<void>(
       context: context,
-      builder: (_) =>
-          PrintingExtraFieldDefFormDialog(entityType: entityType),
+      builder: (_) => PrintingExtraFieldDefFormDialog(entityType: entityType),
     );
   }
 

@@ -12,11 +12,11 @@ import '../models/subscription_tracker_models.dart';
 
 final subscriptionTrackerCalendarProvider =
     FutureProvider.autoDispose<SubscriptionCalendarOut>((ref) {
-  final now = DateTime.now();
-  return ref
-      .read(subscriptionTrackerRepositoryProvider)
-      .fetchCalendar(year: now.year, month: now.month + 1);
-});
+      final now = DateTime.now();
+      return ref
+          .read(subscriptionTrackerRepositoryProvider)
+          .fetchCalendar(year: now.year, month: now.month + 1);
+    });
 
 class SubscriptionTrackerCalendarScreen extends ConsumerWidget {
   const SubscriptionTrackerCalendarScreen({super.key});
@@ -83,9 +83,9 @@ class _MonthGrid extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 '${entry.value.length} • ${money.format(sum)}',
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: colors.inkMuted,
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
               ),
             ],
           ),

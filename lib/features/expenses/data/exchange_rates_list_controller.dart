@@ -53,17 +53,17 @@ class ExchangeRatesListState {
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
-final exchangeRatesListControllerProvider = StateNotifierProvider<
-  ExchangeRatesListController,
-  ExchangeRatesListState
->((ref) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return ExchangeRatesListController(
-    repository: ref.read(expensesRepositoryProvider),
-    cancelToken: cancelToken,
-  )..load();
-});
+final exchangeRatesListControllerProvider =
+    StateNotifierProvider<ExchangeRatesListController, ExchangeRatesListState>((
+      ref,
+    ) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return ExchangeRatesListController(
+        repository: ref.read(expensesRepositoryProvider),
+        cancelToken: cancelToken,
+      )..load();
+    });
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 
@@ -97,22 +97,14 @@ class ExchangeRatesListController
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[ExchangeRatesListController] load failed',
-      );
+      printError(error, null, '[ExchangeRatesListController] load failed');
       state = state.copyWith(
         status: ExchangeRatesListStatus.error,
         error: error,
       );
     } catch (error) {
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[ExchangeRatesListController] load failed',
-      );
+      printError(error, null, '[ExchangeRatesListController] load failed');
       state = state.copyWith(
         status: ExchangeRatesListStatus.error,
         error: error,
@@ -133,20 +125,12 @@ class ExchangeRatesListController
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) rethrow;
       if (!mounted) rethrow;
-      printError(
-        error,
-        null,
-        '[ExchangeRatesListController] refresh failed',
-      );
+      printError(error, null, '[ExchangeRatesListController] refresh failed');
       state = state.copyWith(error: error);
       rethrow;
     } catch (error) {
       if (!mounted) rethrow;
-      printError(
-        error,
-        null,
-        '[ExchangeRatesListController] refresh failed',
-      );
+      printError(error, null, '[ExchangeRatesListController] refresh failed');
       state = state.copyWith(error: error);
       rethrow;
     }
@@ -185,20 +169,12 @@ class ExchangeRatesListController
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) rethrow;
       if (!mounted) rethrow;
-      printError(
-        error,
-        null,
-        '[ExchangeRatesListController] setCustom failed',
-      );
+      printError(error, null, '[ExchangeRatesListController] setCustom failed');
       state = state.copyWith(error: error);
       rethrow;
     } catch (error) {
       if (!mounted) rethrow;
-      printError(
-        error,
-        null,
-        '[ExchangeRatesListController] setCustom failed',
-      );
+      printError(error, null, '[ExchangeRatesListController] setCustom failed');
       state = state.copyWith(error: error);
       rethrow;
     }

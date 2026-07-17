@@ -86,7 +86,9 @@ class _LocationSheet extends StatelessWidget {
               subtitle: l.description == null || l.description!.isEmpty
                   ? null
                   : Text(l.description!),
-              trailing: l.id == selectedLocationId ? const Icon(Icons.check) : null,
+              trailing: l.id == selectedLocationId
+                  ? const Icon(Icons.check)
+                  : null,
               onTap: () => Navigator.of(context).pop(l.id),
             ),
           ),

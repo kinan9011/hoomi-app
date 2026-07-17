@@ -75,10 +75,7 @@ void main() {
         status: ExplorersListStatus.loaded,
         explorers: [makeExp(id: 'e1', name: 'Original')],
       );
-      await controller.update(
-        'e1',
-        const ExplorerUpdate(name: 'Renamed'),
-      );
+      await controller.update('e1', const ExplorerUpdate(name: 'Renamed'));
       expect(fake.lastUpdateId, 'e1');
       expect(controller.state.explorers, hasLength(1));
       expect(controller.state.explorers.first.name, 'Renamed');

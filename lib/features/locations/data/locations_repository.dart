@@ -17,7 +17,9 @@ class LocationsRepository {
 
   final Dio _dio;
 
-  Future<List<LocationTreeNode>> fetchLocationTree({CancelToken? cancelToken}) async {
+  Future<List<LocationTreeNode>> fetchLocationTree({
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.get<List<dynamic>>(
         LocationsApiPaths.locationsTree,
@@ -34,9 +36,15 @@ class LocationsRepository {
     return normalizeLocationTree(nodes);
   }
 
-  Future<LocationSummary> getLocation(String id, {CancelToken? cancelToken}) async {
+  Future<LocationSummary> getLocation(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(LocationsApiPaths.location(id), cancelToken: cancelToken),
+      () => _dio.get<Map<String, dynamic>>(
+        LocationsApiPaths.location(id),
+        cancelToken: cancelToken,
+      ),
     );
     return LocationSummary.fromJson(response.data ?? const {});
   }
@@ -59,7 +67,10 @@ class LocationsRepository {
         .toList(growable: false);
   }
 
-  Future<LocationSummary> createLocation(LocationCreateInput input, {CancelToken? cancelToken}) async {
+  Future<LocationSummary> createLocation(
+    LocationCreateInput input, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         LocationsApiPaths.locations,
@@ -96,10 +107,18 @@ class LocationsRepository {
   }
 
   Future<void> deleteLocation(String id, {CancelToken? cancelToken}) async {
-    await _guard(() => _dio.delete<void>(LocationsApiPaths.location(id), cancelToken: cancelToken));
+    await _guard(
+      () => _dio.delete<void>(
+        LocationsApiPaths.location(id),
+        cancelToken: cancelToken,
+      ),
+    );
   }
 
-  Future<FloorPlan?> fetchFloorPlan(String locationId, {CancelToken? cancelToken}) async {
+  Future<FloorPlan?> fetchFloorPlan(
+    String locationId, {
+    CancelToken? cancelToken,
+  }) async {
     try {
       final response = await _guard(
         () => _dio.get<Map<String, dynamic>>(
@@ -113,7 +132,11 @@ class LocationsRepository {
     }
   }
 
-  Future<FloorPlan> uploadFloorPlan(String locationId, String filePath, {CancelToken? cancelToken}) async {
+  Future<FloorPlan> uploadFloorPlan(
+    String locationId,
+    String filePath, {
+    CancelToken? cancelToken,
+  }) async {
     final multipartFile = await MultipartFile.fromFile(
       filePath,
       filename: filePath.split('/').last,
@@ -144,9 +167,15 @@ class LocationsRepository {
     );
   }
 
-  Future<void> deleteFloorPlan(String locationId, {CancelToken? cancelToken}) async {
+  Future<void> deleteFloorPlan(
+    String locationId, {
+    CancelToken? cancelToken,
+  }) async {
     await _guard(
-      () => _dio.delete<void>(LocationsApiPaths.floorPlan(locationId), cancelToken: cancelToken),
+      () => _dio.delete<void>(
+        LocationsApiPaths.floorPlan(locationId),
+        cancelToken: cancelToken,
+      ),
     );
   }
 
@@ -155,7 +184,11 @@ class LocationsRepository {
       return await request();
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) rethrow;
-      printError(error, error.stackTrace, '[LocationsRepository] request failed');
+      printError(
+        error,
+        error.stackTrace,
+        '[LocationsRepository] request failed',
+      );
       final mapped = error.error;
       if (mapped is Exception) {
         throw mapped;

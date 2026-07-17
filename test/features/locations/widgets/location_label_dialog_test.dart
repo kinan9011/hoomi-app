@@ -6,29 +6,36 @@ import 'package:hoomi_app/features/locations/ui/widgets/location_label_dialog.da
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
 void main() {
-  testWidgets('renders title, breadcrumb, download + print buttons', (tester) async {
-    await tester.pumpWidget(MaterialApp(
-      theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      home: Builder(
-        builder: (ctx) => Scaffold(
-          body: Center(
-            child: ElevatedButton(
-              onPressed: () => LocationLabelDialog.show(ctx,
-                location: LocationSummary(
-                  id: 'loc-1', name: 'Bedroom',
-                  createdAt: DateTime(2026), updatedAt: DateTime(2026),
+  testWidgets('renders title, breadcrumb, download + print buttons', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Builder(
+          builder: (ctx) => Scaffold(
+            body: Center(
+              child: ElevatedButton(
+                onPressed: () => LocationLabelDialog.show(
+                  ctx,
+                  location: LocationSummary(
+                    id: 'loc-1',
+                    name: 'Bedroom',
+                    createdAt: DateTime(2026),
+                    updatedAt: DateTime(2026),
+                  ),
+                  breadcrumb: 'Home / Bedroom',
+                  itemCount: 7,
                 ),
-                breadcrumb: 'Home / Bedroom',
-                itemCount: 7,
+                child: const Text('open'),
               ),
-              child: const Text('open'),
             ),
           ),
         ),
       ),
-    ));
+    );
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
     expect(find.text('Bedroom'), findsOneWidget);

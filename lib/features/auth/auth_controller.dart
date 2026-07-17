@@ -66,25 +66,22 @@ final authControllerProvider = StateNotifierProvider<AuthController, AuthState>(
     );
     // Defer checkSession until server config has loaded so the correct
     // base URL (not the compile-time default) is used for the first request.
-    ref.listen<AsyncValue<ServerConfigState>>(
-      serverConfigControllerProvider,
-      (previous, next) {
-        if (previous is! AsyncData && next is AsyncData) {
-          controller.checkSession();
-        }
-      },
-      fireImmediately: true,
-    );
+    ref.listen<AsyncValue<ServerConfigState>>(serverConfigControllerProvider, (
+      previous,
+      next,
+    ) {
+      if (previous is! AsyncData && next is AsyncData) {
+        controller.checkSession();
+      }
+    }, fireImmediately: true);
     return controller;
   },
 );
 
 class AuthController extends StateNotifier<AuthState> {
-  AuthController({
-    required this.read,
-    required AuthTokenStore tokenStore,
-  }) : _tokenStore = tokenStore,
-       super(const AuthState(status: AuthStatus.checkingSession));
+  AuthController({required this.read, required AuthTokenStore tokenStore})
+    : _tokenStore = tokenStore,
+      super(const AuthState(status: AuthStatus.checkingSession));
 
   final T Function<T>(ProviderListenable<T> provider) read;
   final AuthTokenStore _tokenStore;
@@ -127,7 +124,10 @@ class AuthController extends StateNotifier<AuthState> {
       // Network/server error — token still valid, stay authenticated with cached state.
       printLog('[AuthController] checkSession network/server error: $e');
       read(activeAuthTokenProvider.notifier).state = storedToken;
-      state = const AuthState(status: AuthStatus.authenticated, keepSignedIn: true);
+      state = const AuthState(
+        status: AuthStatus.authenticated,
+        keepSignedIn: true,
+      );
       _scheduleUserFetchRetry(storedToken);
     }
   }
@@ -144,11 +144,9 @@ class AuthController extends StateNotifier<AuthState> {
     );
 
     try {
-      final response = await read(authRepositoryProvider).login(
-        email: email,
-        password: password,
-        stayLoggedIn: keepSignedIn,
-      );
+      final response = await read(
+        authRepositoryProvider,
+      ).login(email: email, password: password, stayLoggedIn: keepSignedIn);
 
       if (response.twoFactorRequired) {
         _pendingToken = response.token;
@@ -216,11 +214,9 @@ class AuthController extends StateNotifier<AuthState> {
     state = state.copyWith(status: AuthStatus.authenticating, clearError: true);
 
     try {
-      final response = await read(authRepositoryProvider).verifyTwoFactor(
-        pendingToken: pendingToken,
-        method: method,
-        code: code,
-      );
+      final response = await read(
+        authRepositoryProvider,
+      ).verifyTwoFactor(pendingToken: pendingToken, method: method, code: code);
 
       _pendingToken = null;
       await _completeAuthenticatedSession(
@@ -276,7 +272,9 @@ class AuthController extends StateNotifier<AuthState> {
   void _scheduleUserFetchRetry(String token) {
     _userFetchRetryTimer?.cancel();
     if (_userFetchRetryCount >= 5) {
-      printLog('[AuthController] _scheduleUserFetchRetry: max retries reached, giving up');
+      printLog(
+        '[AuthController] _scheduleUserFetchRetry: max retries reached, giving up',
+      );
       return;
     }
     final delaySec = (2 * (1 << _userFetchRetryCount.clamp(0, 5))).clamp(2, 64);
@@ -338,11 +336,19 @@ class AuthController extends StateNotifier<AuthState> {
         NotificationService.instance.registerFcmToken(read(dioProvider)),
       );
     } on SessionExpiredException catch (e) {
-      printError(e, null, '[AuthController] _completeAuthenticatedSession session expired');
+      printError(
+        e,
+        null,
+        '[AuthController] _completeAuthenticatedSession session expired',
+      );
       await _clearSession();
       state = const AuthState(status: AuthStatus.unauthenticated);
     } on AppException catch (e) {
-      printError(e, null, '[AuthController] _completeAuthenticatedSession failed');
+      printError(
+        e,
+        null,
+        '[AuthController] _completeAuthenticatedSession failed',
+      );
       await _clearSession();
       state = AuthState(
         status: AuthStatus.failure,
@@ -368,8 +374,7 @@ class AuthController extends StateNotifier<AuthState> {
 
   Future<void> _backfillLocalModules() async {
     final prefs = read(preferencesControllerProvider);
-    final notifier =
-        read(enabledModulesControllerProvider.notifier);
+    final notifier = read(enabledModulesControllerProvider.notifier);
     await notifier.backfillFromServerPrefs(prefs.enabledModules);
   }
 

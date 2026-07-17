@@ -43,16 +43,18 @@ class PrintingDashboardConfigState {
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
-final printingDashboardConfigControllerProvider = StateNotifierProvider<
-    PrintingDashboardConfigController,
-    PrintingDashboardConfigState>((ref) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return PrintingDashboardConfigController(
-    repository: ref.read(printingRepositoryProvider),
-    cancelToken: cancelToken,
-  )..load();
-});
+final printingDashboardConfigControllerProvider =
+    StateNotifierProvider<
+      PrintingDashboardConfigController,
+      PrintingDashboardConfigState
+    >((ref) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return PrintingDashboardConfigController(
+        repository: ref.read(printingRepositoryProvider),
+        cancelToken: cancelToken,
+      )..load();
+    });
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 
@@ -120,9 +122,11 @@ class PrintingDashboardConfigController
   /// Toggle a single widget's visibility, then auto-save the full list.
   Future<void> setVisible(String id, bool visible) async {
     final next = state.widgets
-        .map((w) => w.id == id
-            ? WidgetConfig(id: w.id, visible: visible, order: w.order)
-            : w)
+        .map(
+          (w) => w.id == id
+              ? WidgetConfig(id: w.id, visible: visible, order: w.order)
+              : w,
+        )
         .toList(growable: false);
     state = state.copyWith(widgets: next);
     await _persist(next);

@@ -9,10 +9,7 @@ import '../../../locations/ui/widgets/taxonomy_picker.dart';
 import '../../data/templates_controller.dart';
 
 class TemplateLocationPickerSheet extends ConsumerStatefulWidget {
-  const TemplateLocationPickerSheet({
-    super.key,
-    required this.templateId,
-  });
+  const TemplateLocationPickerSheet({super.key, required this.templateId});
 
   final String templateId;
 
@@ -107,8 +104,7 @@ class _TemplateLocationPickerSheetState
           ),
           const SizedBox(height: HoomiSpacing.sm),
           OutlinedButton(
-            onPressed:
-                _isSubmitting ? null : () => _createItem(context, null),
+            onPressed: _isSubmitting ? null : () => _createItem(context, null),
             child: Text(l10n.templatesLocationPickerSkip),
           ),
         ],

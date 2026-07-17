@@ -68,7 +68,9 @@ class EnabledModulesController extends StateNotifier<Set<String>> {
   Future<void> _load() async {
     _hasLocalState = await _store.exists();
     final saved = await _store.read();
-    final backfill = _hasLocalState ? const <String>{} : _optional(_serverModules);
+    final backfill = _hasLocalState
+        ? const <String>{}
+        : _optional(_serverModules);
     final next = <String>{
       for (final m in coreModules) m.id,
       ...saved,
@@ -107,33 +109,29 @@ class EnabledModulesController extends StateNotifier<Set<String>> {
 
   Future<void> setAll(Iterable<String> ids) async {
     await load();
-    final next = <String>{
-      for (final m in coreModules) m.id,
-      ...ids,
-    };
+    final next = <String>{for (final m in coreModules) m.id, ...ids};
     state = next;
     _hasLocalState = true;
     await _store.write(_optional(next));
   }
 
-  Set<String> _optional(Iterable<String> all) => all
-      .where((id) => !coreModules.any((m) => m.id == id))
-      .toSet();
+  Set<String> _optional(Iterable<String> all) =>
+      all.where((id) => !coreModules.any((m) => m.id == id)).toSet();
 }
 
 final enabledModulesControllerProvider =
     StateNotifierProvider<EnabledModulesController, Set<String>>((ref) {
-  final serverModules = ref.exists(preferencesControllerProvider)
-      ? ref.read(preferencesControllerProvider).enabledModules
-      : const <String>[];
-  final c = EnabledModulesController(
-    ref.watch(enabledModulesStoreProvider),
-    serverModules,
-  );
-  // ponytail: mirror PreferencesController — kick off load() so the route guard
-  // unblocks without waiting for an explicit trigger. Errors are swallowed
-  // inside load(); a missing prefs-controller override (in tests) is the only
-  // realistic failure mode and must never bubble.
-  c.load();
-  return c;
-});
+      final serverModules = ref.exists(preferencesControllerProvider)
+          ? ref.read(preferencesControllerProvider).enabledModules
+          : const <String>[];
+      final c = EnabledModulesController(
+        ref.watch(enabledModulesStoreProvider),
+        serverModules,
+      );
+      // ponytail: mirror PreferencesController — kick off load() so the route guard
+      // unblocks without waiting for an explicit trigger. Errors are swallowed
+      // inside load(); a missing prefs-controller override (in tests) is the only
+      // realistic failure mode and must never bubble.
+      c.load();
+      return c;
+    });

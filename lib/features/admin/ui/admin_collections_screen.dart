@@ -29,9 +29,8 @@ class AdminCollectionsScreen extends ConsumerWidget {
               onRefresh: () async => notifier.load(),
               child: state.collections.when(
                 loading: () => const LoadingView(),
-                error: (e, _) => const ErrorView(
-                  message: 'Failed to load collections.',
-                ),
+                error: (e, _) =>
+                    const ErrorView(message: 'Failed to load collections.'),
                 data: (collections) {
                   if (collections.isEmpty) {
                     return EmptyStateView(

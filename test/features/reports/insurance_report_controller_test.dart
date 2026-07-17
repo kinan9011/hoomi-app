@@ -15,7 +15,7 @@ void main() {
   late ProviderContainer container;
 
   setUp(() {
-      cancelToken = CancelToken();
+    cancelToken = CancelToken();
     mockRepo = MockReportsRepository();
   });
   tearDown(() {
@@ -23,25 +23,30 @@ void main() {
   });
 
   // RPT-02: generate() calls getInsurancePdf with correct params
-  test('RPT-02: generate() calls getInsurancePdf with correct params',
-      () async {
+  test('RPT-02: generate() calls getInsurancePdf with correct params', () async {
     when(
       () => mockRepo.getInsurancePdf(
         locationIds: any(named: 'locationIds'),
         tagIds: any(named: 'tagIds'),
-        insuredOnly: any(named: 'insuredOnly'), cancelToken: any(named: 'cancelToken')),
+        insuredOnly: any(named: 'insuredOnly'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
     ).thenAnswer((_) async => Uint8List.fromList([1, 2, 3]));
 
     container = ProviderContainer(
       overrides: [
         insuranceReportControllerProvider.overrideWith(
-          (ref) => InsuranceReportController(repository: mockRepo, cancelToken: cancelToken),
+          (ref) => InsuranceReportController(
+            repository: mockRepo,
+            cancelToken: cancelToken,
+          ),
         ),
       ],
     );
 
-    final controller =
-        container.read(insuranceReportControllerProvider.notifier);
+    final controller = container.read(
+      insuranceReportControllerProvider.notifier,
+    );
 
     // Add a location and tag, enable insuredOnly to test param forwarding
     controller.toggleLocation('loc-1');
@@ -56,7 +61,9 @@ void main() {
       () => mockRepo.getInsurancePdf(
         locationIds: ['loc-1'],
         tagIds: ['tag-1'],
-        insuredOnly: true, cancelToken: any(named: 'cancelToken')),
+        insuredOnly: true,
+        cancelToken: any(named: 'cancelToken'),
+      ),
     ).called(1);
   });
 
@@ -64,7 +71,10 @@ void main() {
     container = ProviderContainer(
       overrides: [
         insuranceReportControllerProvider.overrideWith(
-          (ref) => InsuranceReportController(repository: mockRepo, cancelToken: cancelToken),
+          (ref) => InsuranceReportController(
+            repository: mockRepo,
+            cancelToken: cancelToken,
+          ),
         ),
       ],
     );
@@ -81,23 +91,29 @@ void main() {
     container = ProviderContainer(
       overrides: [
         insuranceReportControllerProvider.overrideWith(
-          (ref) => InsuranceReportController(repository: mockRepo, cancelToken: cancelToken),
+          (ref) => InsuranceReportController(
+            repository: mockRepo,
+            cancelToken: cancelToken,
+          ),
         ),
       ],
     );
 
-    final controller =
-        container.read(insuranceReportControllerProvider.notifier);
+    final controller = container.read(
+      insuranceReportControllerProvider.notifier,
+    );
 
     controller.toggleLocation('loc-1');
     expect(
-        container.read(insuranceReportControllerProvider).selectedLocationIds,
-        contains('loc-1'));
+      container.read(insuranceReportControllerProvider).selectedLocationIds,
+      contains('loc-1'),
+    );
 
     controller.toggleLocation('loc-1');
     expect(
-        container.read(insuranceReportControllerProvider).selectedLocationIds,
-        isNot(contains('loc-1')));
+      container.read(insuranceReportControllerProvider).selectedLocationIds,
+      isNot(contains('loc-1')),
+    );
   });
 
   test('RPT-02d: copyWith(error: null) clears error field', () {
@@ -111,19 +127,25 @@ void main() {
       () => mockRepo.getInsurancePdf(
         locationIds: any(named: 'locationIds'),
         tagIds: any(named: 'tagIds'),
-        insuredOnly: any(named: 'insuredOnly'), cancelToken: any(named: 'cancelToken')),
+        insuredOnly: any(named: 'insuredOnly'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
     ).thenThrow(Exception('network error'));
 
     container = ProviderContainer(
       overrides: [
         insuranceReportControllerProvider.overrideWith(
-          (ref) => InsuranceReportController(repository: mockRepo, cancelToken: cancelToken),
+          (ref) => InsuranceReportController(
+            repository: mockRepo,
+            cancelToken: cancelToken,
+          ),
         ),
       ],
     );
 
-    final controller =
-        container.read(insuranceReportControllerProvider.notifier);
+    final controller = container.read(
+      insuranceReportControllerProvider.notifier,
+    );
     await controller.generate();
 
     final state = container.read(insuranceReportControllerProvider);

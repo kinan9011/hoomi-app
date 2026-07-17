@@ -37,10 +37,10 @@ class _FakeRepo implements PreferencesRepository {
 
   @override
   Future<UserPreferences> get() async => const UserPreferences(
-        locale: 'en',
-        currency: 'USD',
-        enabledModules: <String>[],
-      );
+    locale: 'en',
+    currency: 'USD',
+    enabledModules: <String>[],
+  );
 
   @override
   Future<UserPreferences> patch(UserPreferences prefs) async {
@@ -51,10 +51,12 @@ class _FakeRepo implements PreferencesRepository {
 }
 
 ProviderContainer _container(_FakeStore store, _FakeRepo repo) {
-  final c = ProviderContainer(overrides: [
-    onboardingDraftStoreProvider.overrideWithValue(store),
-    preferencesRepositoryProvider.overrideWithValue(repo),
-  ]);
+  final c = ProviderContainer(
+    overrides: [
+      onboardingDraftStoreProvider.overrideWithValue(store),
+      preferencesRepositoryProvider.overrideWithValue(repo),
+    ],
+  );
   addTearDown(c.dispose);
   return c;
 }

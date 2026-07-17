@@ -51,8 +51,7 @@ class PrintingSpoolCard extends ConsumerWidget {
           : colorHex.trim();
       if (h.length == 6 || h.length == 8) {
         try {
-          swatchColor = Color(
-              int.parse(h.length == 6 ? 'FF$h' : h, radix: 16));
+          swatchColor = Color(int.parse(h.length == 6 ? 'FF$h' : h, radix: 16));
         } catch (e) {
           printLog('[PrintingSpoolCard] loading spool failed: $e');
         }
@@ -62,7 +61,8 @@ class PrintingSpoolCard extends ConsumerWidget {
     final filamentName = spool.filament?.name ?? 'Unknown filament';
 
     return Semantics(
-      label: '$filamentName, ${spool.weightRemaining.toStringAsFixed(0)}g remaining',
+      label:
+          '$filamentName, ${spool.weightRemaining.toStringAsFixed(0)}g remaining',
       child: HoomiCard(
         onTap: onTap,
         onLongPress: onLongPress,
@@ -100,9 +100,7 @@ class PrintingSpoolCard extends ConsumerWidget {
             const SizedBox(width: HoomiSpacing.xs),
             if (selectionMode)
               Icon(
-                selected
-                    ? Icons.check_box
-                    : Icons.check_box_outline_blank,
+                selected ? Icons.check_box : Icons.check_box_outline_blank,
                 color: selected ? colors.accent : colors.inkMuted,
               )
             else

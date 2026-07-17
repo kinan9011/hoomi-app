@@ -26,8 +26,9 @@ class _SharedItemViewerScreenState
     extends ConsumerState<SharedItemViewerScreen> {
   @override
   Widget build(BuildContext context) {
-    final asyncState =
-        ref.watch(sharedItemViewerControllerProvider(widget.token));
+    final asyncState = ref.watch(
+      sharedItemViewerControllerProvider(widget.token),
+    );
     final colors =
         Theme.of(context).extension<HoomiColors>() ?? HoomiColors.light;
     final textTheme = Theme.of(context).textTheme;
@@ -42,8 +43,7 @@ class _SharedItemViewerScreenState
         actions: [
           TextButton(
             onPressed: () => context.go('/'),
-            child:
-                Text('Open App', style: TextStyle(color: colors.primary)),
+            child: Text('Open App', style: TextStyle(color: colors.primary)),
           ),
         ],
       ),
@@ -56,8 +56,7 @@ class _SharedItemViewerScreenState
     );
   }
 
-  Widget _buildError(
-      BuildContext context, Object error, HoomiColors colors) {
+  Widget _buildError(BuildContext context, Object error, HoomiColors colors) {
     // Determine error message from DioException status code (per D-07):
     // 404 → invalid token, 410 → expired token, other → network error
     String message = 'Unable to load shared items.';
@@ -101,13 +100,17 @@ class _SharedItemViewerScreenState
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.inventory_2_outlined,
-                size: 48, color: colors.onSurfaceVariant),
+            Icon(
+              Icons.inventory_2_outlined,
+              size: 48,
+              color: colors.onSurfaceVariant,
+            ),
             const SizedBox(height: HoomiSpacing.md),
             Text(
               'No items in this share',
-              style: textTheme.bodyLarge
-                  ?.copyWith(color: colors.onSurfaceVariant),
+              style: textTheme.bodyLarge?.copyWith(
+                color: colors.onSurfaceVariant,
+              ),
             ),
           ],
         ),
@@ -152,8 +155,7 @@ class _SharedItemCard extends StatelessWidget {
         ),
         leading: item.primaryPhotoUrl != null
             ? ClipRRect(
-                borderRadius:
-                    BorderRadius.circular(HoomiSpacing.radiusMd),
+                borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
                 child: HoomiNetworkImage(
                   url: item.primaryPhotoUrl!,
                   width: 48,
@@ -184,19 +186,24 @@ class _SharedItemCard extends StatelessWidget {
             if (item.assetId != null)
               Text(
                 '#${item.assetId}',
-                style: textTheme.bodySmall
-                    ?.copyWith(color: colors.onSurfaceVariant),
+                style: textTheme.bodySmall?.copyWith(
+                  color: colors.onSurfaceVariant,
+                ),
               ),
             if (item.locationName != null)
               Row(
                 children: [
-                  Icon(Icons.location_on_outlined,
-                      size: 12, color: colors.onSurfaceVariant),
+                  Icon(
+                    Icons.location_on_outlined,
+                    size: 12,
+                    color: colors.onSurfaceVariant,
+                  ),
                   const SizedBox(width: 2),
                   Text(
                     item.locationName!,
-                    style: textTheme.bodySmall
-                        ?.copyWith(color: colors.onSurfaceVariant),
+                    style: textTheme.bodySmall?.copyWith(
+                      color: colors.onSurfaceVariant,
+                    ),
                   ),
                 ],
               ),
@@ -214,8 +221,7 @@ class _SharedItemCard extends StatelessWidget {
         color: colors.primaryContainer,
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
       ),
-      child:
-          Icon(Icons.inventory_2_outlined, size: 24, color: colors.primary),
+      child: Icon(Icons.inventory_2_outlined, size: 24, color: colors.primary),
     );
   }
 }

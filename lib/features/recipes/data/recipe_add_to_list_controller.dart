@@ -33,26 +33,23 @@ class RecipeAddToListState {
   }
 }
 
-final recipeAddToListControllerProvider =
-    StateNotifierProvider.autoDispose
-        .family<RecipeAddToListController, RecipeAddToListState, String>(
-  (ref, recipeId) {
-    final cancelToken = CancelToken();
-    ref.onDispose(cancelToken.cancel);
-    return RecipeAddToListController(
-      ref.read(recipesRepositoryProvider),
+final recipeAddToListControllerProvider = StateNotifierProvider.autoDispose
+    .family<RecipeAddToListController, RecipeAddToListState, String>((
+      ref,
       recipeId,
-      cancelToken,
-    );
-  },
-);
+    ) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return RecipeAddToListController(
+        ref.read(recipesRepositoryProvider),
+        recipeId,
+        cancelToken,
+      );
+    });
 
 class RecipeAddToListController extends StateNotifier<RecipeAddToListState> {
-  RecipeAddToListController(
-    this._repository,
-    this._recipeId,
-    this._cancelToken,
-  ) : super(const RecipeAddToListState());
+  RecipeAddToListController(this._repository, this._recipeId, this._cancelToken)
+    : super(const RecipeAddToListState());
 
   final RecipesRepository _repository;
   final String _recipeId;

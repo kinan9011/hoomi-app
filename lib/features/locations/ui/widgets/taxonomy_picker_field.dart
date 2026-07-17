@@ -26,10 +26,7 @@ class TaxonomyPickerField extends StatelessWidget {
         Row(
           children: [
             Expanded(
-              child: Text(
-                label,
-                style: Theme.of(context).textTheme.titleSmall,
-              ),
+              child: Text(label, style: Theme.of(context).textTheme.titleSmall),
             ),
             FilledButton.tonalIcon(
               onPressed: onOpenPicker,
@@ -40,10 +37,7 @@ class TaxonomyPickerField extends StatelessWidget {
         ),
         const SizedBox(height: HoomiSpacing.sm),
         if (selectedItems.isEmpty)
-          Text(
-            emptyLabel,
-            style: Theme.of(context).textTheme.bodyMedium,
-          )
+          Text(emptyLabel, style: Theme.of(context).textTheme.bodyMedium)
         else
           Wrap(
             spacing: HoomiSpacing.sm,

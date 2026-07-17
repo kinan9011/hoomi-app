@@ -68,7 +68,10 @@ class _FakeRepo implements PrintingRepository {
   }
 
   @override
-  Future<void> deleteExtraFieldDef(String id, {CancelToken? cancelToken}) async {
+  Future<void> deleteExtraFieldDef(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
     deleteCalls += 1;
   }
 
@@ -96,8 +99,7 @@ ExtraFieldDefOut _def(String name, {String entityType = 'spool'}) {
 
 void main() {
   test('load() reaches loaded status with list', () async {
-    final repo = _FakeRepo()
-      ..spoolResult = [_def('Storage'), _def('Color')];
+    final repo = _FakeRepo()..spoolResult = [_def('Storage'), _def('Color')];
     final controller = _controller(repo);
     await controller.load();
 

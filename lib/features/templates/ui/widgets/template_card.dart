@@ -23,7 +23,9 @@ class TemplateCard extends ConsumerWidget {
     if (!context.mounted) return;
     if (result == true) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context)!.templatesUpdatedSnackbar)),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.templatesUpdatedSnackbar),
+        ),
       );
     }
   }
@@ -32,10 +34,7 @@ class TemplateCard extends ConsumerWidget {
     await TemplateLocationPickerSheet.show(context, template.id);
   }
 
-  Future<void> _confirmDelete(
-    BuildContext context,
-    WidgetRef ref,
-  ) async {
+  Future<void> _confirmDelete(BuildContext context, WidgetRef ref) async {
     final l10n = AppLocalizations.of(context)!;
     final colors =
         Theme.of(context).extension<HoomiColors>() ?? HoomiColors.light;
@@ -51,9 +50,7 @@ class TemplateCard extends ConsumerWidget {
             child: Text(l10n.templatesDeleteConfirmCancel),
           ),
           TextButton(
-            style: TextButton.styleFrom(
-              foregroundColor: colors.danger,
-            ),
+            style: TextButton.styleFrom(foregroundColor: colors.danger),
             onPressed: () {
               Navigator.of(ctx).pop();
               ref
@@ -84,131 +81,129 @@ class TemplateCard extends ConsumerWidget {
           ),
           padding: const EdgeInsets.all(HoomiSpacing.md),
           child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // 48dp icon circle
-                Container(
-                  width: 48,
-                  height: 48,
-                  decoration: BoxDecoration(
-                    color: colors.accentSoft,
-                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // 48dp icon circle
+                  Container(
+                    width: 48,
+                    height: 48,
+                    decoration: BoxDecoration(
+                      color: colors.accentSoft,
+                      borderRadius: BorderRadius.circular(
+                        HoomiSpacing.radiusFull,
+                      ),
+                    ),
+                    child: Icon(Icons.copy_all, size: 24, color: colors.accent),
                   ),
-                  child: Icon(
-                    Icons.copy_all,
-                    size: 24,
-                    color: colors.accent,
+                  const Spacer(),
+                  // Popup menu — preserved unchanged
+                  PopupMenuButton<_TemplateAction>(
+                    icon: Icon(
+                      Icons.more_vert,
+                      size: 20,
+                      color: colors.inkMuted,
+                    ),
+                    onSelected: (action) {
+                      switch (action) {
+                        case _TemplateAction.edit:
+                          _showEditSheet(context, ref);
+                        case _TemplateAction.duplicate:
+                          ref
+                              .read(templatesControllerProvider.notifier)
+                              .duplicateTemplate(template.id);
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(l10n.templatesDuplicatedSnackbar),
+                            ),
+                          );
+                        case _TemplateAction.createItem:
+                          _showLocationPicker(context, ref);
+                        case _TemplateAction.delete:
+                          _confirmDelete(context, ref);
+                      }
+                    },
+                    itemBuilder: (context) => [
+                      PopupMenuItem<_TemplateAction>(
+                        value: _TemplateAction.edit,
+                        child: Row(
+                          children: [
+                            const Icon(Icons.edit_outlined, size: 18),
+                            const SizedBox(width: 8),
+                            Text(l10n.templatesEditAction),
+                          ],
+                        ),
+                      ),
+                      PopupMenuItem<_TemplateAction>(
+                        value: _TemplateAction.duplicate,
+                        child: Row(
+                          children: [
+                            const Icon(Icons.content_copy_outlined, size: 18),
+                            const SizedBox(width: 8),
+                            Text(l10n.templatesDuplicateAction),
+                          ],
+                        ),
+                      ),
+                      PopupMenuItem<_TemplateAction>(
+                        value: _TemplateAction.createItem,
+                        child: Row(
+                          children: [
+                            const Icon(Icons.add_box_outlined, size: 18),
+                            const SizedBox(width: 8),
+                            Text(l10n.templatesCreateItemAction),
+                          ],
+                        ),
+                      ),
+                      PopupMenuItem<_TemplateAction>(
+                        value: _TemplateAction.delete,
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.delete_outlined,
+                              size: 18,
+                              color: colors.danger,
+                            ),
+                            const SizedBox(width: 8),
+                            Text(
+                              l10n.templatesDeleteAction,
+                              style: TextStyle(color: colors.danger),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
-                ),
-                const Spacer(),
-                // Popup menu — preserved unchanged
-                PopupMenuButton<_TemplateAction>(
-                  icon: Icon(
-                    Icons.more_vert,
-                    size: 20,
-                    color: colors.inkMuted,
-                  ),
-                  onSelected: (action) {
-                    switch (action) {
-                      case _TemplateAction.edit:
-                        _showEditSheet(context, ref);
-                      case _TemplateAction.duplicate:
-                        ref
-                            .read(templatesControllerProvider.notifier)
-                            .duplicateTemplate(template.id);
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(l10n.templatesDuplicatedSnackbar),
-                          ),
-                        );
-                      case _TemplateAction.createItem:
-                        _showLocationPicker(context, ref);
-                      case _TemplateAction.delete:
-                        _confirmDelete(context, ref);
-                    }
-                  },
-                  itemBuilder: (context) => [
-                    PopupMenuItem<_TemplateAction>(
-                      value: _TemplateAction.edit,
-                      child: Row(
-                        children: [
-                          const Icon(Icons.edit_outlined, size: 18),
-                          const SizedBox(width: 8),
-                          Text(l10n.templatesEditAction),
-                        ],
-                      ),
-                    ),
-                    PopupMenuItem<_TemplateAction>(
-                      value: _TemplateAction.duplicate,
-                      child: Row(
-                        children: [
-                          const Icon(Icons.content_copy_outlined, size: 18),
-                          const SizedBox(width: 8),
-                          Text(l10n.templatesDuplicateAction),
-                        ],
-                      ),
-                    ),
-                    PopupMenuItem<_TemplateAction>(
-                      value: _TemplateAction.createItem,
-                      child: Row(
-                        children: [
-                          const Icon(Icons.add_box_outlined, size: 18),
-                          const SizedBox(width: 8),
-                          Text(l10n.templatesCreateItemAction),
-                        ],
-                      ),
-                    ),
-                    PopupMenuItem<_TemplateAction>(
-                      value: _TemplateAction.delete,
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.delete_outlined,
-                            size: 18,
-                            color: colors.danger,
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            l10n.templatesDeleteAction,
-                            style: TextStyle(color: colors.danger),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            // Template name
-            Text(
-              template.name,
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w700,
-                color: colors.ink,
+                ],
               ),
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-            ),
-            // Meta: itemCount if available
-            if (template.itemCount != null && template.itemCount! > 0) ...[
-              const SizedBox(height: HoomiSpacing.xs),
+              const SizedBox(height: HoomiSpacing.sm),
+              // Template name
               Text(
-                l10n.templatesItemCount(template.itemCount!),
+                template.name,
                 style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w400,
-                  color: colors.inkMuted,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                  color: colors.ink,
                 ),
-                maxLines: 1,
+                maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
+              // Meta: itemCount if available
+              if (template.itemCount != null && template.itemCount! > 0) ...[
+                const SizedBox(height: HoomiSpacing.xs),
+                Text(
+                  l10n.templatesItemCount(template.itemCount!),
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w400,
+                    color: colors.inkMuted,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
             ],
-          ],
           ),
         ),
       ),

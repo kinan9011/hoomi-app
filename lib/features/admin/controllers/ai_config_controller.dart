@@ -6,12 +6,16 @@ import '../data/admin_repository.dart';
 import '../models/admin_models.dart';
 
 class AiConfigState {
-  const AiConfigState({required this.config, this.sectionError, this.isSubmitting = false});
+  const AiConfigState({
+    required this.config,
+    this.sectionError,
+    this.isSubmitting = false,
+  });
 
   const AiConfigState.initial()
-      : config = const AsyncLoading(),
-        sectionError = null,
-        isSubmitting = false;
+    : config = const AsyncLoading(),
+      sectionError = null,
+      isSubmitting = false;
 
   final AsyncValue<McpConfig> config;
   final String? sectionError;
@@ -25,29 +29,31 @@ class AiConfigState {
   }) {
     return AiConfigState(
       config: config ?? this.config,
-      sectionError: clearSectionError ? null : (sectionError ?? this.sectionError),
+      sectionError: clearSectionError
+          ? null
+          : (sectionError ?? this.sectionError),
       isSubmitting: isSubmitting ?? this.isSubmitting,
     );
   }
 }
 
 final aiConfigControllerProvider =
-    StateNotifierProvider<AiConfigController, AiConfigState>(
-      (ref) {
-        final cancelToken = CancelToken();
-        ref.onDispose(cancelToken.cancel);
-        return AiConfigController(
-          repository: ref.read(adminRepositoryProvider),
-          cancelToken: cancelToken,
-        )..load();
-      },
-    );
+    StateNotifierProvider<AiConfigController, AiConfigState>((ref) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return AiConfigController(
+        repository: ref.read(adminRepositoryProvider),
+        cancelToken: cancelToken,
+      )..load();
+    });
 
 class AiConfigController extends StateNotifier<AiConfigState> {
-  AiConfigController({required AdminRepository repository, required CancelToken cancelToken})
-      : _repository = repository,
-        _cancelToken = cancelToken,
-        super(const AiConfigState.initial());
+  AiConfigController({
+    required AdminRepository repository,
+    required CancelToken cancelToken,
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(const AiConfigState.initial());
 
   final AdminRepository _repository;
   final CancelToken _cancelToken;
@@ -75,10 +81,7 @@ class AiConfigController extends StateNotifier<AiConfigState> {
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[AiConfigController] save failed');
-      state = state.copyWith(
-        isSubmitting: false,
-        sectionError: e.toString(),
-      );
+      state = state.copyWith(isSubmitting: false, sectionError: e.toString());
       return;
     } catch (error) {
       printError(error, null, '[AiConfigController] save failed');

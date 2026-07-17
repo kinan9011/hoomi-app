@@ -33,7 +33,7 @@ abstract final class Env {
 
   /// Runtime environment tag sent to Sentry. Values: dev, staging, prod.
   static const String appEnv = String.fromEnvironment(
-    'APP_ENV',
+    'app_env',
     defaultValue: 'dev',
   );
 
@@ -89,10 +89,9 @@ abstract final class Env {
   // ponytail: dev-only bypass for premium gates (stats lock, route guards,
   // SubscriptionGuard). Const-folded at compile time → always false in release.
   // Activate: flutter run --dart-define=DEV_UNLOCK_ALL=true
-  // static const bool devUnlockAll = kDebugMode &&
-  //     String.fromEnvironment('DEV_UNLOCK_ALL', defaultValue: 'false') ==
-  //         'true';
-  static const bool devUnlockAll = true;
+  static const bool devUnlockAll =
+      kDebugMode &&
+      String.fromEnvironment('dev_unlock_all', defaultValue: 'false') == 'true';
   // ── Auth settings ─────────────────────────────────────────────────────────
   static const int authTokenExpiryDays = 30;
   static const bool authAllowGuestMode = false;
@@ -159,6 +158,7 @@ abstract final class Env {
   static const String keyCustomServerUrl = 'custom_server_url';
   static const String keyThemeMode = 'theme_mode';
   static const String keyAccentPalette = 'accent_palette';
+  static const String keyCustomAccentHex = 'custom_accent_hex';
   static const String keyDensity = 'density';
   static const String keyCardStyle = 'card_style';
   static const String keyAppLocale = 'app_locale';

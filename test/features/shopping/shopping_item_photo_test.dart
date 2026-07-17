@@ -8,9 +8,12 @@ class _MockRepo extends Mock implements ShoppingRepository {}
 void main() {
   test('fetchItemPhotoBytes returns bytes for valid item', () async {
     final repo = _MockRepo();
-    when(() => repo.fetchItemPhotoBytes('item-1',
-            cancelToken: any(named: 'cancelToken')))
-        .thenAnswer((_) async => [1, 2, 3, 4]);
+    when(
+      () => repo.fetchItemPhotoBytes(
+        'item-1',
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async => [1, 2, 3, 4]);
 
     final bytes = await repo.fetchItemPhotoBytes('item-1');
     expect(bytes, [1, 2, 3, 4]);
@@ -18,39 +21,58 @@ void main() {
 
   test('uploadItemPhoto calls photo endpoint', () async {
     final repo = _MockRepo();
-    when(() => repo.uploadItemPhoto(
-          'item-1',
-          any(),
-          'test.jpg',
-          cancelToken: any(named: 'cancelToken'),
-        )).thenAnswer((_) async => const ShoppingItemOut(
-              id: 'item-1',
-              name: 'X',
-              quantity: 1,
-              unit: 'piece',
-              checked: false,
-              photoPath: '/photo.jpg',
-            ));
+    when(
+      () => repo.uploadItemPhoto(
+        'item-1',
+        any(),
+        'test.jpg',
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer(
+      (_) async => const ShoppingItemOut(
+        id: 'item-1',
+        name: 'X',
+        quantity: 1,
+        unit: 'piece',
+        checked: false,
+        photoPath: '/photo.jpg',
+      ),
+    );
 
     await repo.uploadItemPhoto('item-1', [1, 2, 3], 'test.jpg');
-    verify(() => repo.uploadItemPhoto('item-1', [1, 2, 3], 'test.jpg',
-        cancelToken: any(named: 'cancelToken'))).called(1);
+    verify(
+      () => repo.uploadItemPhoto(
+        'item-1',
+        [1, 2, 3],
+        'test.jpg',
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).called(1);
   });
 
   test('deleteItemPhoto calls DELETE endpoint', () async {
     final repo = _MockRepo();
-    when(() => repo.deleteItemPhoto('item-1',
-            cancelToken: any(named: 'cancelToken')))
-        .thenAnswer((_) async => const ShoppingItemOut(
-              id: 'item-1',
-              name: 'X',
-              quantity: 1,
-              unit: 'piece',
-              checked: false,
-            ));
+    when(
+      () => repo.deleteItemPhoto(
+        'item-1',
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer(
+      (_) async => const ShoppingItemOut(
+        id: 'item-1',
+        name: 'X',
+        quantity: 1,
+        unit: 'piece',
+        checked: false,
+      ),
+    );
 
     await repo.deleteItemPhoto('item-1');
-    verify(() => repo.deleteItemPhoto('item-1',
-        cancelToken: any(named: 'cancelToken'))).called(1);
+    verify(
+      () => repo.deleteItemPhoto(
+        'item-1',
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).called(1);
   });
 }

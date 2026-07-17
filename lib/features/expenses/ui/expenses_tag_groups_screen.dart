@@ -108,10 +108,7 @@ class _TagGroupsEmptyState extends ConsumerWidget {
 // ─── Group List (drag-reorder) ────────────────────────────────────────────────
 
 class _TagGroupsList extends ConsumerWidget {
-  const _TagGroupsList({
-    required this.groups,
-    required this.tagCountFor,
-  });
+  const _TagGroupsList({required this.groups, required this.tagCountFor});
 
   final List<TagGroupOut> groups;
   final List<TagOut> Function(String groupId) tagCountFor;
@@ -144,11 +141,8 @@ class _TagGroupsList extends ConsumerWidget {
           tagCountLabel: l10n.expensesTagCount(count),
         );
       },
-      proxyDecorator: (child, index, animation) => Material(
-        elevation: 4,
-        color: colors.surface,
-        child: child,
-      ),
+      proxyDecorator: (child, index, animation) =>
+          Material(elevation: 4, color: colors.surface, child: child),
     );
   }
 }
@@ -186,11 +180,7 @@ class _TagGroupRow extends ConsumerWidget {
           children: [
             ReorderableDragStartListener(
               index: index,
-              child: Icon(
-                Icons.drag_handle,
-                color: colors.inkMuted,
-                size: 24,
-              ),
+              child: Icon(Icons.drag_handle, color: colors.inkMuted, size: 24),
             ),
             const SizedBox(width: HoomiSpacing.sm),
             Expanded(
@@ -296,14 +286,12 @@ class _TagGroupRow extends ConsumerWidget {
     );
     if (ok != true) return;
     try {
-      await ref
-          .read(tagGroupsListControllerProvider.notifier)
-          .delete(group.id);
+      await ref.read(tagGroupsListControllerProvider.notifier).delete(group.id);
     } catch (_) {
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.expensesTagGroupSaveError)),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.expensesTagGroupSaveError)));
       }
     }
   }
@@ -311,10 +299,7 @@ class _TagGroupRow extends ConsumerWidget {
 
 // ─── Create Group Sheet ───────────────────────────────────────────────────────
 
-Future<void> _showCreateGroupSheet(
-  BuildContext context,
-  WidgetRef ref,
-) async {
+Future<void> _showCreateGroupSheet(BuildContext context, WidgetRef ref) async {
   final l10n = AppLocalizations.of(context)!;
   final controller = TextEditingController();
   final formKey = GlobalKey<FormState>();

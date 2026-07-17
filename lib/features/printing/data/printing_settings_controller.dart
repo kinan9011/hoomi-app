@@ -64,8 +64,7 @@ final printingSettingsControllerProvider =
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 
-class PrintingSettingsController
-    extends StateNotifier<PrintingSettingsState> {
+class PrintingSettingsController extends StateNotifier<PrintingSettingsState> {
   PrintingSettingsController({
     required PrintingRepository repository,
     required CancelToken cancelToken,
@@ -96,11 +95,7 @@ class PrintingSettingsController
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[PrintingSettingsController] load failed',
-      );
+      printError(error, null, '[PrintingSettingsController] load failed');
       state = state.copyWith(
         status: state.settings == null
             ? PrintingSettingsStatus.failure
@@ -109,11 +104,7 @@ class PrintingSettingsController
       );
     } catch (error) {
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[PrintingSettingsController] load failed',
-      );
+      printError(error, null, '[PrintingSettingsController] load failed');
       state = state.copyWith(
         status: state.settings == null
             ? PrintingSettingsStatus.failure
@@ -145,11 +136,7 @@ class PrintingSettingsController
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) rethrow;
       if (!mounted) rethrow;
-      printError(
-        error,
-        null,
-        '[PrintingSettingsController] save failed',
-      );
+      printError(error, null, '[PrintingSettingsController] save failed');
       state = state.copyWith(
         mutationStatus: PrintingSettingsMutationStatus.failure,
         error: error,
@@ -157,11 +144,7 @@ class PrintingSettingsController
       rethrow;
     } catch (error) {
       if (!mounted) rethrow;
-      printError(
-        error,
-        null,
-        '[PrintingSettingsController] save failed',
-      );
+      printError(error, null, '[PrintingSettingsController] save failed');
       state = state.copyWith(
         mutationStatus: PrintingSettingsMutationStatus.failure,
         error: error,

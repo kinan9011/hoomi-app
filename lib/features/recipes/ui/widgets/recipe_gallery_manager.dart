@@ -77,9 +77,7 @@ class _RecipeGalleryManagerState extends ConsumerState<RecipeGalleryManager> {
     messenger.clearSnackBars();
     messenger.showSnackBar(
       SnackBar(
-        content: Text(
-          ok ? 'Photo replaced' : 'Photo replace failed',
-        ),
+        content: Text(ok ? 'Photo replaced' : 'Photo replace failed'),
         backgroundColor: ok ? null : colors.danger,
       ),
     );
@@ -94,9 +92,7 @@ class _RecipeGalleryManagerState extends ConsumerState<RecipeGalleryManager> {
         title: const Text('Edit caption'),
         content: TextField(
           controller: ctrl,
-          decoration: InputDecoration(
-            labelText: l10n.recipeGalleryCaptionHint,
-          ),
+          decoration: InputDecoration(labelText: l10n.recipeGalleryCaptionHint),
           autofocus: true,
         ),
         actions: [
@@ -259,9 +255,9 @@ class _RecipeGalleryManagerState extends ConsumerState<RecipeGalleryManager> {
             Expanded(
               child: Text(
                 l10n.recipeGalleryReorderHint,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: colors.inkSoft,
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(color: colors.inkSoft),
               ),
             ),
             if (_uploading)
@@ -295,9 +291,7 @@ class _RecipeGalleryManagerState extends ConsumerState<RecipeGalleryManager> {
               photo: photo,
               onTap: () => _openViewer(i),
               onLongPress: () => _showOverflowMenu(photo),
-              onMoveLeft: i == 0
-                  ? null
-                  : () => _movePhoto(i, i - 1),
+              onMoveLeft: i == 0 ? null : () => _movePhoto(i, i - 1),
               onMoveRight: i == widget.photos.length - 1
                   ? null
                   : () => _movePhoto(i, i + 1),
@@ -335,10 +329,7 @@ class _GalleryCell extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-            child: HoomiNetworkImage(
-              url: photo.fileUrl,
-              thumbWidth: 320,
-            ),
+            child: HoomiNetworkImage(url: photo.fileUrl, thumbWidth: 320),
           ),
           if (photo.isCover)
             Positioned(
@@ -365,15 +356,9 @@ class _GalleryCell extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (onMoveLeft != null)
-                    _MoveChip(
-                      icon: Icons.chevron_left,
-                      onTap: onMoveLeft!,
-                    ),
+                    _MoveChip(icon: Icons.chevron_left, onTap: onMoveLeft!),
                   if (onMoveRight != null)
-                    _MoveChip(
-                      icon: Icons.chevron_right,
-                      onTap: onMoveRight!,
-                    ),
+                    _MoveChip(icon: Icons.chevron_right, onTap: onMoveRight!),
                 ],
               ),
             ),
@@ -390,7 +375,9 @@ class _MoveChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Theme.of(context).extension<HoomiColors>()!.surface.withValues(alpha: 0.85),
+      color: Theme.of(
+        context,
+      ).extension<HoomiColors>()!.surface.withValues(alpha: 0.85),
       shape: const CircleBorder(),
       child: InkWell(
         customBorder: const CircleBorder(),

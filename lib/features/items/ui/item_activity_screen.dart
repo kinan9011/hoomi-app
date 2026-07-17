@@ -34,8 +34,9 @@ class _ItemActivityScreenState extends ConsumerState<ItemActivityScreen> {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final state = ref.watch(activityTabControllerProvider(widget.itemId));
-    final controller =
-        ref.read(activityTabControllerProvider(widget.itemId).notifier);
+    final controller = ref.read(
+      activityTabControllerProvider(widget.itemId).notifier,
+    );
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
@@ -118,21 +119,18 @@ class _ItemActivityScreenState extends ConsumerState<ItemActivityScreen> {
         ),
       ),
       SliverList(
-        delegate: SliverChildBuilderDelegate(
-          (context, index) {
-            if (index < state.entries.length) {
-              return Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  ActivityEventTile(entry: state.entries[index]),
-                  const Divider(height: 1),
-                ],
-              );
-            }
-            return _buildFooter(context, state, controller, l10n);
-          },
-          childCount: state.entries.length + 1,
-        ),
+        delegate: SliverChildBuilderDelegate((context, index) {
+          if (index < state.entries.length) {
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ActivityEventTile(entry: state.entries[index]),
+                const Divider(height: 1),
+              ],
+            );
+          }
+          return _buildFooter(context, state, controller, l10n);
+        }, childCount: state.entries.length + 1),
       ),
     ];
   }

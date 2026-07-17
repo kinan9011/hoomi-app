@@ -36,8 +36,7 @@ class NotifiersScreen extends ConsumerWidget {
             child: RefreshIndicator(
               onRefresh: () async => controller.load(),
               child: state.notifiers.when(
-                loading: () =>
-                    const Center(child: CircularProgressIndicator()),
+                loading: () => const Center(child: CircularProgressIndicator()),
                 error: (e, _) =>
                     Center(child: AuthErrorBanner(message: e.toString())),
                 data: (notifiers) {
@@ -50,8 +49,11 @@ class NotifiersScreen extends ConsumerWidget {
                     itemCount: notifiers.length,
                     itemBuilder: (_, i) => NotifierListTile(
                       notifier: notifiers[i],
-                      onEdit: () =>
-                          _showNotifierDialog(context, ref, existing: notifiers[i]),
+                      onEdit: () => _showNotifierDialog(
+                        context,
+                        ref,
+                        existing: notifiers[i],
+                      ),
                     ),
                   );
                 },
@@ -104,8 +106,9 @@ class NotifiersScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
 
     // Infer type from existing URL.
-    final existingType =
-        existing != null ? _inferType(existing.url) : NotifierType.generic;
+    final existingType = existing != null
+        ? _inferType(existing.url)
+        : NotifierType.generic;
 
     // Seed controllers based on inferred type.
     String existingToken = '';
@@ -166,11 +169,9 @@ class NotifiersScreen extends ConsumerWidget {
                     channelCtrl.text.trim().isEmpty,
               NotifierType.slack => urlCtrl.text.trim().isEmpty,
               NotifierType.telegram =>
-                tokenCtrl.text.trim().isEmpty ||
-                    chatIdCtrl.text.trim().isEmpty,
+                tokenCtrl.text.trim().isEmpty || chatIdCtrl.text.trim().isEmpty,
               NotifierType.gotify =>
-                hostCtrl.text.trim().isEmpty ||
-                    tokenCtrl.text.trim().isEmpty,
+                hostCtrl.text.trim().isEmpty || tokenCtrl.text.trim().isEmpty,
             };
           }
 
@@ -188,9 +189,11 @@ class NotifiersScreen extends ConsumerWidget {
           }
 
           return AlertDialog(
-            title: Text(existing == null
-                ? l10n.notifierCreateTitle
-                : l10n.notifierEditTitle),
+            title: Text(
+              existing == null
+                  ? l10n.notifierCreateTitle
+                  : l10n.notifierEditTitle,
+            ),
             content: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -266,8 +269,9 @@ class NotifiersScreen extends ConsumerWidget {
                     const SizedBox(height: HoomiSpacing.sm),
                     TextField(
                       controller: channelCtrl,
-                      decoration:
-                          const InputDecoration(labelText: 'Channel ID'),
+                      decoration: const InputDecoration(
+                        labelText: 'Channel ID',
+                      ),
                       keyboardType: TextInputType.number,
                     ),
                   ] else if (selectedType == NotifierType.slack) ...[
@@ -310,8 +314,7 @@ class NotifiersScreen extends ConsumerWidget {
                     const SizedBox(height: HoomiSpacing.sm),
                     TextField(
                       controller: tokenCtrl,
-                      decoration:
-                          const InputDecoration(labelText: 'App Token'),
+                      decoration: const InputDecoration(labelText: 'App Token'),
                     ),
                   ],
                   const SizedBox(height: HoomiSpacing.sm),
@@ -335,8 +338,9 @@ class NotifiersScreen extends ConsumerWidget {
               ),
               Consumer(
                 builder: (context, ref, _) {
-                  final isSubmitting =
-                      ref.watch(notifiersControllerProvider).isSubmitting;
+                  final isSubmitting = ref
+                      .watch(notifiersControllerProvider)
+                      .isSubmitting;
                   return FilledButton(
                     onPressed: isSubmitting || isEmpty()
                         ? null
@@ -412,11 +416,7 @@ class _TypeLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
-      children: [
-        Icon(icon, size: 16),
-        const SizedBox(width: 4),
-        Text(label),
-      ],
+      children: [Icon(icon, size: 16), const SizedBox(width: 4), Text(label)],
     );
   }
 }

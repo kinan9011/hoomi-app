@@ -112,7 +112,9 @@ class _AdminBackupScreenState extends ConsumerState<AdminBackupScreen>
                     const SizedBox(height: HoomiSpacing.md),
                     OutlinedButton.icon(
                       icon: const Icon(Icons.attach_file),
-                      label: Text(selectedFileName ?? l10n.adminBackupSelectFile),
+                      label: Text(
+                        selectedFileName ?? l10n.adminBackupSelectFile,
+                      ),
                       onPressed: pickFile,
                     ),
                     const SizedBox(height: HoomiSpacing.md),
@@ -122,10 +124,7 @@ class _AdminBackupScreenState extends ConsumerState<AdminBackupScreen>
                         labelText: l10n.adminBackupStrategy,
                       ),
                       items: const [
-                        DropdownMenuItem(
-                          value: 'merge',
-                          child: Text('Merge'),
-                        ),
+                        DropdownMenuItem(value: 'merge', child: Text('Merge')),
                         DropdownMenuItem(
                           value: 'replace',
                           child: Text('Replace'),
@@ -165,10 +164,7 @@ class _AdminBackupScreenState extends ConsumerState<AdminBackupScreen>
   // Delete backup
   // ---------------------------------------------------------------------------
 
-  Future<void> _confirmDeleteBackup(
-    BuildContext context,
-    String id,
-  ) async {
+  Future<void> _confirmDeleteBackup(BuildContext context, String id) async {
     final l10n = AppLocalizations.of(context)!;
     final confirmed = await showDialog<bool>(
       context: context,
@@ -182,8 +178,7 @@ class _AdminBackupScreenState extends ConsumerState<AdminBackupScreen>
           ),
           FilledButton(
             style: FilledButton.styleFrom(
-              backgroundColor:
-                  Theme.of(ctx).extension<HoomiColors>()?.danger,
+              backgroundColor: Theme.of(ctx).extension<HoomiColors>()?.danger,
             ),
             onPressed: () => Navigator.pop(ctx, true),
             child: Text(l10n.adminDelete),
@@ -290,11 +285,8 @@ class _AdminBackupScreenState extends ConsumerState<AdminBackupScreen>
                     : ListView.builder(
                         physics: const AlwaysScrollableScrollPhysics(),
                         itemCount: backups.length,
-                        itemBuilder: (_, i) => _buildBackupTile(
-                          context,
-                          backups[i],
-                          state,
-                        ),
+                        itemBuilder: (_, i) =>
+                            _buildBackupTile(context, backups[i], state),
                       ),
               ),
             ),
@@ -328,15 +320,12 @@ class _AdminBackupScreenState extends ConsumerState<AdminBackupScreen>
         Icons.folder_zip_outlined,
         color: colorScheme.onSurfaceVariant,
       ),
-      title: Text(
-        file.filename,
-        style: Theme.of(context).textTheme.bodyLarge,
-      ),
+      title: Text(file.filename, style: Theme.of(context).textTheme.bodyLarge),
       subtitle: Text(
         '${_formatBytes(file.size)}  •  ${_formatDate(file.createdAt)}',
-        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: colorScheme.onSurfaceVariant,
-            ),
+        style: Theme.of(
+          context,
+        ).textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant),
       ),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
@@ -354,10 +343,7 @@ class _AdminBackupScreenState extends ConsumerState<AdminBackupScreen>
             )
           else
             IconButton(
-              icon: Icon(
-                Icons.delete_outline,
-                color: hoomiColors?.danger,
-              ),
+              icon: Icon(Icons.delete_outline, color: hoomiColors?.danger),
               tooltip: l10n.adminDelete,
               onPressed: () => _confirmDeleteBackup(context, file.id),
             ),
@@ -433,10 +419,7 @@ class _AdminBackupScreenState extends ConsumerState<AdminBackupScreen>
     );
   }
 
-  Future<void> _confirmDeleteSchedule(
-    BuildContext context,
-    String id,
-  ) async {
+  Future<void> _confirmDeleteSchedule(BuildContext context, String id) async {
     final l10n = AppLocalizations.of(context)!;
     final confirmed = await showDialog<bool>(
       context: context,
@@ -450,8 +433,7 @@ class _AdminBackupScreenState extends ConsumerState<AdminBackupScreen>
           ),
           FilledButton(
             style: FilledButton.styleFrom(
-              backgroundColor:
-                  Theme.of(ctx).extension<HoomiColors>()?.danger,
+              backgroundColor: Theme.of(ctx).extension<HoomiColors>()?.danger,
             ),
             onPressed: () => Navigator.pop(ctx, true),
             child: Text(l10n.adminDelete),
@@ -482,10 +464,7 @@ class _AdminBackupScreenState extends ConsumerState<AdminBackupScreen>
 // ---------------------------------------------------------------------------
 
 class _ExportProgressBanner extends StatelessWidget {
-  const _ExportProgressBanner({
-    required this.progress,
-    required this.label,
-  });
+  const _ExportProgressBanner({required this.progress, required this.label});
 
   final double progress;
   final String label;
@@ -512,9 +491,7 @@ class _ExportProgressBanner extends StatelessWidget {
                   style: Theme.of(context).textTheme.labelLarge,
                 ),
                 const SizedBox(height: HoomiSpacing.xs),
-                LinearProgressIndicator(
-                  value: progress > 0 ? progress : null,
-                ),
+                LinearProgressIndicator(value: progress > 0 ? progress : null),
               ],
             ),
           ),

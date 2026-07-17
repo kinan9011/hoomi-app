@@ -137,7 +137,8 @@ class _TaxonomyPickerShell extends ConsumerStatefulWidget {
   final Future<void> Function()? onRefresh;
 
   @override
-  ConsumerState<_TaxonomyPickerShell> createState() => _TaxonomyPickerShellState();
+  ConsumerState<_TaxonomyPickerShell> createState() =>
+      _TaxonomyPickerShellState();
 }
 
 class _TaxonomyPickerShellState extends ConsumerState<_TaxonomyPickerShell> {
@@ -165,10 +166,12 @@ class _TaxonomyPickerShellState extends ConsumerState<_TaxonomyPickerShell> {
     final query = _searchController.text.trim().toLowerCase();
     final options = query.isEmpty
         ? allOptions
-        : allOptions.where((option) {
-            return option.label.toLowerCase().contains(query) ||
-                option.id.toLowerCase().contains(query);
-          }).toList(growable: false);
+        : allOptions
+              .where((option) {
+                return option.label.toLowerCase().contains(query) ||
+                    option.id.toLowerCase().contains(query);
+              })
+              .toList(growable: false);
 
     return Padding(
       padding: EdgeInsets.fromLTRB(
@@ -218,61 +221,60 @@ class _TaxonomyPickerShellState extends ConsumerState<_TaxonomyPickerShell> {
     );
   }
 
-  Widget _buildBody(
-    TaxonomyLoadStatus status,
-    List<_TaxonomyOption> options,
-  ) {
+  Widget _buildBody(TaxonomyLoadStatus status, List<_TaxonomyOption> options) {
     return switch (status) {
-      TaxonomyLoadStatus.initial || TaxonomyLoadStatus.loading => const LoadingView(
-          message: 'Loading taxonomy...',
-        ),
+      TaxonomyLoadStatus.initial || TaxonomyLoadStatus.loading =>
+        const LoadingView(message: 'Loading taxonomy...'),
       TaxonomyLoadStatus.failure => const ErrorView(
-          message: 'Taxonomy could not load. Try refreshing.',
-        ),
+        message: 'Taxonomy could not load. Try refreshing.',
+      ),
       TaxonomyLoadStatus.empty => const EmptyStateView(
-          icon: Icons.filter_alt_off_outlined,
-          title: 'No matching taxonomy options',
-          subtitle: 'Try a different search term or refresh taxonomy options.',
-        ),
-      TaxonomyLoadStatus.loaded => options.isEmpty
-          ? const EmptyStateView(
-              icon: Icons.search_off_outlined,
-              title: 'No matching taxonomy options',
-              subtitle: 'Try a different search term or refresh taxonomy options.',
-            )
-          : ListView.separated(
-              itemCount: options.length,
-              separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.xs),
-              itemBuilder: (context, index) {
-                final option = options[index];
-                final isSelected = _selectedIds.contains(option.id);
-                return CheckboxListTile(
-                  value: isSelected,
-                  controlAffinity: ListTileControlAffinity.leading,
-                  contentPadding: EdgeInsets.only(
-                    left: HoomiSpacing.md + (option.level * HoomiSpacing.sm),
-                    right: HoomiSpacing.sm,
-                  ),
-                  secondary: option.metadata == null
-                      ? null
-                      : Text(
-                          option.metadata!,
-                          style: Theme.of(context).textTheme.bodySmall,
-                        ),
-                  title: Text(option.label),
-                  subtitle: Text(option.id),
-                  onChanged: (_) => setState(() {
-                    if (widget.mode == _TaxonomyPickerMode.single) {
-                      _selectedIds = isSelected ? <String>{} : {option.id};
-                    } else if (!isSelected) {
-                      _selectedIds = {..._selectedIds, option.id};
-                    } else {
-                      _selectedIds = {..._selectedIds}..remove(option.id);
-                    }
-                  }),
-                );
-              },
-            ),
+        icon: Icons.filter_alt_off_outlined,
+        title: 'No matching taxonomy options',
+        subtitle: 'Try a different search term or refresh taxonomy options.',
+      ),
+      TaxonomyLoadStatus.loaded =>
+        options.isEmpty
+            ? const EmptyStateView(
+                icon: Icons.search_off_outlined,
+                title: 'No matching taxonomy options',
+                subtitle:
+                    'Try a different search term or refresh taxonomy options.',
+              )
+            : ListView.separated(
+                itemCount: options.length,
+                separatorBuilder: (_, _) =>
+                    const SizedBox(height: HoomiSpacing.xs),
+                itemBuilder: (context, index) {
+                  final option = options[index];
+                  final isSelected = _selectedIds.contains(option.id);
+                  return CheckboxListTile(
+                    value: isSelected,
+                    controlAffinity: ListTileControlAffinity.leading,
+                    contentPadding: EdgeInsets.only(
+                      left: HoomiSpacing.md + (option.level * HoomiSpacing.sm),
+                      right: HoomiSpacing.sm,
+                    ),
+                    secondary: option.metadata == null
+                        ? null
+                        : Text(
+                            option.metadata!,
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                    title: Text(option.label),
+                    subtitle: Text(option.id),
+                    onChanged: (_) => setState(() {
+                      if (widget.mode == _TaxonomyPickerMode.single) {
+                        _selectedIds = isSelected ? <String>{} : {option.id};
+                      } else if (!isSelected) {
+                        _selectedIds = {..._selectedIds, option.id};
+                      } else {
+                        _selectedIds = {..._selectedIds}..remove(option.id);
+                      }
+                    }),
+                  );
+                },
+              ),
     };
   }
 }

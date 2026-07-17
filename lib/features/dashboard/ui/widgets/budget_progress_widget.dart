@@ -21,8 +21,8 @@ class BudgetProgressRow {
 
 final budgetProgressProvider =
     StateProvider<AsyncValue<List<BudgetProgressRow>>>(
-  (ref) => const AsyncValue.loading(),
-);
+      (ref) => const AsyncValue.loading(),
+    );
 
 /// Top 3 active budgets by proximity to limit.
 class BudgetProgressWidget extends ConsumerWidget {
@@ -68,9 +68,7 @@ class BudgetProgressWidget extends ConsumerWidget {
                     title: l10n.expensesBudgetsEmpty,
                   )
                 : Column(
-                    children: [
-                      for (final row in rows) _BudgetRow(row: row),
-                    ],
+                    children: [for (final row in rows) _BudgetRow(row: row)],
                   ),
             loading: () => const _BudgetSkeleton(),
             error: (e, st) => DashboardInlineError(
@@ -127,8 +125,7 @@ class _BudgetRow extends StatelessWidget {
                   child: LinearProgressIndicator(
                     value: clamped,
                     minHeight: 6,
-                    backgroundColor:
-                        theme.colorScheme.surfaceContainerHighest,
+                    backgroundColor: theme.colorScheme.surfaceContainerHighest,
                     valueColor: AlwaysStoppedAnimation<Color>(
                       clamped > 0.9
                           ? theme.colorScheme.error

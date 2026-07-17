@@ -9,16 +9,16 @@ import 'package:mocktail/mocktail.dart';
 class _MockSuppliesRepository extends Mock implements SuppliesRepository {}
 
 SupplyItemOut _stubItem({num quantity = 10}) => SupplyItemOut(
-      id: 'item-1',
-      name: 'Olive oil',
-      description: '',
-      quantity: quantity,
-      unit: PantryUnit.liter,
-      lowStockThreshold: 1,
-      barcode: '',
-      notes: '',
-      icon: '',
-    );
+  id: 'item-1',
+  name: 'Olive oil',
+  description: '',
+  quantity: quantity,
+  unit: PantryUnit.liter,
+  lowStockThreshold: 1,
+  barcode: '',
+  notes: '',
+  icon: '',
+);
 
 void main() {
   late _MockSuppliesRepository repository;
@@ -47,14 +47,19 @@ void main() {
 
     test('successful consume sets success and reloads detail', () async {
       final updated = _stubItem(quantity: 7);
-      when(() => repository.consumeSupplyItem(
-            itemId,
-            any(),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => updated);
-      when(() => repository.fetchSupplyItem(itemId,
-              cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => updated);
+      when(
+        () => repository.consumeSupplyItem(
+          itemId,
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => updated);
+      when(
+        () => repository.fetchSupplyItem(
+          itemId,
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => updated);
 
       await controller.consumeItem(SupplyConsumeRequest(quantity: 3));
 
@@ -64,14 +69,19 @@ void main() {
 
     test('returns false when detail reload fails after consume', () async {
       var fetchCount = 0;
-      when(() => repository.consumeSupplyItem(
-            itemId,
-            any(),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => _stubItem(quantity: 9));
-      when(() => repository.fetchSupplyItem(itemId,
-              cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async {
+      when(
+        () => repository.consumeSupplyItem(
+          itemId,
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => _stubItem(quantity: 9));
+      when(
+        () => repository.fetchSupplyItem(
+          itemId,
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async {
         fetchCount++;
         if (fetchCount == 1) return _stubItem();
         throw Exception('reload failed');
@@ -87,14 +97,19 @@ void main() {
     });
 
     test('failed consume sets failure without crashing', () async {
-      when(() => repository.consumeSupplyItem(
-            itemId,
-            any(),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenThrow(Exception('boom'));
-      when(() => repository.fetchSupplyItem(itemId,
-              cancelToken: any(named: 'cancelToken')))
-          .thenThrow(Exception('boom'));
+      when(
+        () => repository.consumeSupplyItem(
+          itemId,
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(Exception('boom'));
+      when(
+        () => repository.fetchSupplyItem(
+          itemId,
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(Exception('boom'));
 
       await controller.consumeItem(SupplyConsumeRequest(quantity: 1));
 

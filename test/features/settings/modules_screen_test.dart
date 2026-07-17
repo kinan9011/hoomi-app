@@ -25,8 +25,9 @@ void main() {
     SharedPreferences.setMockInitialValues(<String, Object>{});
   });
 
-  testWidgets('toggle persists to local store, never touches server prefs',
-      (tester) async {
+  testWidgets('toggle persists to local store, never touches server prefs', (
+    tester,
+  ) async {
     final repo = _MockRepository();
     final container = ProviderContainer(
       overrides: [

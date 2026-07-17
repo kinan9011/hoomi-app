@@ -8,8 +8,7 @@ class UserPreferences with _$UserPreferences {
   const factory UserPreferences({
     required String locale,
     required String currency,
-    @JsonKey(name: 'enabled_modules')
-    required List<String> enabledModules,
+    @JsonKey(name: 'enabled_modules') required List<String> enabledModules,
     @JsonKey(name: 'dashboard_layout')
     @Default(<String, dynamic>{})
     Map<String, dynamic> dashboardLayout,

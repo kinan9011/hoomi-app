@@ -18,6 +18,7 @@ import 'package:hoomi_app/features/maintenance/data/maintenance_controller.dart'
 import 'package:hoomi_app/features/maintenance/data/maintenance_repository.dart';
 import 'package:hoomi_app/features/notifications/controllers/notifications_controller.dart';
 import 'package:hoomi_app/features/notifications/data/notifications_repository.dart';
+import 'package:hoomi_app/features/notifications/models/notification_models.dart';
 import 'package:hoomi_app/features/tags/data/tags_repository.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -38,23 +39,6 @@ class _MockNotificationsRepo extends Mock implements NotificationsRepository {}
 
 // -- Stub controllers that bypass real load() calls --
 
-class _StubNotificationsController extends NotificationsController {
-  _StubNotificationsController()
-    : super(repository: _MockNotificationsRepo(), cancelToken: CancelToken());
-
-  int fetchUnreadCountCalls = 0;
-
-  @override
-  Future<void> fetchUnreadCount() async {
-    fetchUnreadCountCalls++;
-  }
-
-  @override
-  Future<void> load() async {
-    // No-op.
-  }
-}
-
 void main() {
   group('wsEventStreamProvider', () {
     test('emits WsEvent objects from the service event stream', () async {
@@ -62,9 +46,7 @@ void main() {
       final mockService = _MockWebSocketService(eventController);
 
       final container = ProviderContainer(
-        overrides: [
-          webSocketServiceProvider.overrideWithValue(mockService),
-        ],
+        overrides: [webSocketServiceProvider.overrideWithValue(mockService)],
       );
       addTearDown(() {
         container.dispose();
@@ -80,11 +62,7 @@ void main() {
       final value = container.read(wsEventStreamProvider);
       expect(
         value.valueOrNull,
-        isA<WsEventItemCreated>().having(
-          (e) => e.itemId,
-          'itemId',
-          'item-1',
-        ),
+        isA<WsEventItemCreated>().having((e) => e.itemId, 'itemId', 'item-1'),
       );
     });
 
@@ -93,9 +71,7 @@ void main() {
       final mockService = _MockWebSocketService(eventController);
 
       final container = ProviderContainer(
-        overrides: [
-          webSocketServiceProvider.overrideWithValue(mockService),
-        ],
+        overrides: [webSocketServiceProvider.overrideWithValue(mockService)],
       );
       addTearDown(() {
         container.dispose();
@@ -116,13 +92,27 @@ void main() {
   group('wsEventStreamProvider', () {
     late StreamController<WsEvent> eventController;
     late _MockWebSocketService mockService;
-    late _StubNotificationsController stubNotifications;
+    late _MockNotificationsRepo notificationsRepo;
     late ProviderContainer container;
 
     setUp(() {
       eventController = StreamController<WsEvent>.broadcast();
       mockService = _MockWebSocketService(eventController);
-      stubNotifications = _StubNotificationsController();
+      notificationsRepo = _MockNotificationsRepo();
+      when(
+        () => notificationsRepo.fetchNotifications(
+          page: any(named: 'page'),
+          pageSize: any(named: 'pageSize'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => const PaginatedNotifications(items: [], total: 0),
+      );
+      when(
+        () => notificationsRepo.fetchUnreadCount(
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => 7);
 
       container = ProviderContainer(
         overrides: [
@@ -158,11 +148,10 @@ void main() {
               cancelToken: CancelToken(),
             ),
           ),
-          notificationsControllerProvider.overrideWith(
-            (_) => stubNotifications,
-          ),
+          notificationsRepositoryProvider.overrideWithValue(notificationsRepo),
         ],
       );
+      container.read(notificationsControllerProvider);
     });
 
     tearDown(() {
@@ -178,7 +167,7 @@ void main() {
       eventController.add(const WsEvent.itemCreated(itemId: 'item-1'));
       await Future<void>.delayed(const Duration(milliseconds: 10));
 
-      expect(stubNotifications.fetchUnreadCountCalls, 0);
+      expect(container.read(notificationsControllerProvider).unreadCount, 0);
     });
 
     test('WS-03a: item updated event dispatches without error', () async {
@@ -188,7 +177,7 @@ void main() {
       eventController.add(const WsEvent.itemUpdated(itemId: 'item-2'));
       await Future<void>.delayed(const Duration(milliseconds: 10));
 
-      expect(stubNotifications.fetchUnreadCountCalls, 0);
+      expect(container.read(notificationsControllerProvider).unreadCount, 0);
     });
 
     test('WS-03a: item deleted event dispatches without error', () async {
@@ -198,7 +187,7 @@ void main() {
       eventController.add(const WsEvent.itemDeleted(itemId: 'item-3'));
       await Future<void>.delayed(const Duration(milliseconds: 10));
 
-      expect(stubNotifications.fetchUnreadCountCalls, 0);
+      expect(container.read(notificationsControllerProvider).unreadCount, 0);
     });
 
     test('WS-03b: location mutated event dispatches without error', () async {
@@ -208,7 +197,7 @@ void main() {
       eventController.add(const WsEvent.locationMutated());
       await Future<void>.delayed(const Duration(milliseconds: 10));
 
-      expect(stubNotifications.fetchUnreadCountCalls, 0);
+      expect(container.read(notificationsControllerProvider).unreadCount, 0);
     });
 
     test('WS-03b: tag mutated event dispatches without error', () async {
@@ -218,7 +207,7 @@ void main() {
       eventController.add(const WsEvent.tagMutated());
       await Future<void>.delayed(const Duration(milliseconds: 10));
 
-      expect(stubNotifications.fetchUnreadCountCalls, 0);
+      expect(container.read(notificationsControllerProvider).unreadCount, 0);
     });
 
     test(
@@ -230,7 +219,7 @@ void main() {
         eventController.add(const WsEvent.maintenanceMutated());
         await Future<void>.delayed(const Duration(milliseconds: 10));
 
-        expect(stubNotifications.fetchUnreadCountCalls, 0);
+        expect(container.read(notificationsControllerProvider).unreadCount, 0);
       },
     );
 
@@ -243,7 +232,7 @@ void main() {
         eventController.add(const WsEvent.notificationReceived());
         await Future<void>.delayed(const Duration(milliseconds: 10));
 
-        expect(stubNotifications.fetchUnreadCountCalls, 1);
+        expect(container.read(notificationsControllerProvider).unreadCount, 7);
       },
     );
 
@@ -266,7 +255,7 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 50));
 
       // Only the single notification event should trigger fetchUnreadCount.
-      expect(stubNotifications.fetchUnreadCountCalls, 1);
+      expect(container.read(notificationsControllerProvider).unreadCount, 7);
     });
   });
 }
@@ -274,7 +263,7 @@ void main() {
 /// A lightweight mock [WebSocketService] with a controllable event stream.
 class _MockWebSocketService extends WebSocketService {
   _MockWebSocketService(this._eventController)
-      : super(baseUrl: 'http://localhost', token: 'test');
+    : super(baseUrl: 'http://localhost', token: 'test');
 
   final StreamController<WsEvent> _eventController;
 

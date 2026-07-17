@@ -128,10 +128,15 @@ class InvitesScreen extends ConsumerWidget {
           ),
           Consumer(
             builder: (context, ref, _) {
-              final isCreating = ref.watch(invitesControllerProvider).isCreating;
+              final isCreating = ref
+                  .watch(invitesControllerProvider)
+                  .isCreating;
               final dialogColors = Theme.of(context).extension<HoomiColors>()!;
               return FilledButton(
-                style: FilledButton.styleFrom(backgroundColor: dialogColors.accent, foregroundColor: Colors.white),
+                style: FilledButton.styleFrom(
+                  backgroundColor: dialogColors.accent,
+                  foregroundColor: Colors.white,
+                ),
                 onPressed: isCreating
                     ? null
                     : () async {

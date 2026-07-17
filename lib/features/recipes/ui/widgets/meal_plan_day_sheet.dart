@@ -29,8 +29,7 @@ class _MealPlanDaySheetState extends ConsumerState<MealPlanDaySheet> {
   MealSlot _selectedMealSlot = MealSlot.lunch;
   bool _isSubmitting = false;
 
-  String get _dateKey =>
-      DateFormat('yyyy-MM-dd').format(widget.selectedDate);
+  String get _dateKey => DateFormat('yyyy-MM-dd').format(widget.selectedDate);
 
   Future<void> _assignMeal() async {
     if (_selectedRecipeId == null) return;
@@ -64,8 +63,9 @@ class _MealPlanDaySheetState extends ConsumerState<MealPlanDaySheet> {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
 
-    final calState =
-        ref.watch(mealPlanCalendarControllerProvider(widget.rangeKey));
+    final calState = ref.watch(
+      mealPlanCalendarControllerProvider(widget.rangeKey),
+    );
     final existingEntries = calState.byDate[_dateKey] ?? [];
 
     final recipeState = ref.watch(recipeListControllerProvider);
@@ -130,10 +130,7 @@ class _MealPlanDaySheetState extends ConsumerState<MealPlanDaySheet> {
                   .map(
                     (r) => DropdownMenuItem(
                       value: r.id,
-                      child: Text(
-                        r.name,
-                        overflow: TextOverflow.ellipsis,
-                      ),
+                      child: Text(r.name, overflow: TextOverflow.ellipsis),
                     ),
                   )
                   .toList(),
@@ -152,12 +149,7 @@ class _MealPlanDaySheetState extends ConsumerState<MealPlanDaySheet> {
                 ),
               ),
               items: MealSlot.values
-                  .map(
-                    (s) => DropdownMenuItem(
-                      value: s,
-                      child: Text(s.name),
-                    ),
-                  )
+                  .map((s) => DropdownMenuItem(value: s, child: Text(s.name)))
                   .toList(),
               onChanged: (v) {
                 if (v != null) setState(() => _selectedMealSlot = v);
@@ -167,10 +159,9 @@ class _MealPlanDaySheetState extends ConsumerState<MealPlanDaySheet> {
             SizedBox(
               width: double.infinity,
               child: FilledButton(
-                onPressed:
-                    (_selectedRecipeId == null || _isSubmitting)
-                        ? null
-                        : _assignMeal,
+                onPressed: (_selectedRecipeId == null || _isSubmitting)
+                    ? null
+                    : _assignMeal,
                 child: _isSubmitting
                     ? const SizedBox(
                         width: 16,

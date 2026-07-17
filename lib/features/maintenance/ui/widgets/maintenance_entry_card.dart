@@ -37,8 +37,10 @@ class _MaintenanceEntryCardState extends ConsumerState<MaintenanceEntryCard> {
     // Register mutation-error listener once, not on every build.
     // A single listener per card instance ensures exactly one snackbar per
     // error event, even when multiple cards are visible simultaneously.
-    ref.listenManual<MaintenanceState>(maintenanceControllerProvider,
-        (prev, next) {
+    ref.listenManual<MaintenanceState>(maintenanceControllerProvider, (
+      prev,
+      next,
+    ) {
       if (next.mutationError != null &&
           prev?.mutationError != next.mutationError) {
         final l10n = AppLocalizations.of(context)!;
@@ -78,148 +80,145 @@ class _MaintenanceEntryCardState extends ConsumerState<MaintenanceEntryCard> {
         child: InkWell(
           borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
           onTap: () => context.push(Routes.itemsDetail_(id: entry.itemId)),
-        child: Padding(
-          padding: const EdgeInsets.all(HoomiSpacing.md),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Header row
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Expanded(
-                    child: Text(
-                      entry.name,
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                        color: colors.ink,
+          child: Padding(
+            padding: const EdgeInsets.all(HoomiSpacing.md),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Header row
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        entry.name,
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                          color: colors.ink,
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(width: HoomiSpacing.sm),
-                  _EntryStatusBadge(
-                    isOverdue: _isOverdue,
-                    isCompleted: _isCompleted,
-                  ),
-                ],
-              ),
-              const SizedBox(height: HoomiSpacing.xs),
-              // Metadata row
-              Row(
-                children: [
-                  Icon(
-                    Icons.calendar_today_outlined,
-                    size: 16.0,
-                    color: colors.inkMuted,
-                  ),
-                  const SizedBox(width: HoomiSpacing.xs),
-                  Text(
-                    scheduledDateText,
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w400,
+                    const SizedBox(width: HoomiSpacing.sm),
+                    _EntryStatusBadge(
+                      isOverdue: _isOverdue,
+                      isCompleted: _isCompleted,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: HoomiSpacing.xs),
+                // Metadata row
+                Row(
+                  children: [
+                    Icon(
+                      Icons.calendar_today_outlined,
+                      size: 16.0,
                       color: colors.inkMuted,
                     ),
-                  ),
-                  const SizedBox(width: HoomiSpacing.md),
-                  Icon(
-                    Icons.payments_outlined,
-                    size: 16.0,
-                    color: colors.inkMuted,
-                  ),
-                  const SizedBox(width: HoomiSpacing.xs),
-                  Text(
-                    costText,
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w400,
-                      color: colors.inkMuted,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              // Footer row
-              Row(
-                children: [
-                  ActionChip(
-                    avatar: const Icon(Icons.inventory_2_outlined, size: 14),
-                    label: Text(
-                      entry.itemName ?? entry.itemId,
+                    const SizedBox(width: HoomiSpacing.xs),
+                    Text(
+                      scheduledDateText,
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w400,
                         color: colors.inkMuted,
                       ),
                     ),
-                    backgroundColor: colors.accentSoft,
-                    onPressed: () =>
-                        context.push(Routes.itemsDetail_(id: entry.itemId)),
-                    visualDensity: VisualDensity.compact,
-                  ),
-                  const Spacer(),
-                  // Mark complete (scheduled only)
-                  if (_isScheduled)
-                    state.isSubmitting
-                        ? const SizedBox(
-                            width: 16,
-                            height: 16,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : OutlinedButton(
-                            style: OutlinedButton.styleFrom(
-                              foregroundColor: colors.accent,
-                              side: BorderSide(color: colors.accent),
-                            ),
-                            onPressed: () => ref
-                                .read(maintenanceControllerProvider.notifier)
-                                .markComplete(entry),
-                            child: Text(l10n.maintenanceMarkCompleteAction),
-                          ),
-                  // Snooze (scheduled only)
-                  if (_isScheduled)
-                    IconButton(
-                      icon: const Icon(Icons.snooze),
-                      tooltip: 'Snooze',
-                      onPressed: () => _showSnoozeSheet(context),
-                    ),
-                  // Edit
-                  IconButton(
-                    icon: Icon(
-                      Icons.edit_outlined,
+                    const SizedBox(width: HoomiSpacing.md),
+                    Icon(
+                      Icons.payments_outlined,
+                      size: 16.0,
                       color: colors.inkMuted,
                     ),
-                    tooltip: l10n.maintenanceEditAction,
-                    onPressed: () async {
-                      await showModalBottomSheet<void>(
-                        context: context,
-                        isScrollControlled: true,
-                        builder: (_) => MaintenanceFormSheet(
-                          itemId: entry.itemId,
-                          existing: entry,
+                    const SizedBox(width: HoomiSpacing.xs),
+                    Text(
+                      costText,
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w400,
+                        color: colors.inkMuted,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: HoomiSpacing.sm),
+                // Footer row
+                Row(
+                  children: [
+                    ActionChip(
+                      avatar: const Icon(Icons.inventory_2_outlined, size: 14),
+                      label: Text(
+                        entry.itemName ?? entry.itemId,
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w400,
+                          color: colors.inkMuted,
                         ),
-                      );
-                      if (context.mounted) {
-                        ref
-                            .read(maintenanceControllerProvider.notifier)
-                            .load();
-                      }
-                    },
-                  ),
-                  // Delete
-                  IconButton(
-                    icon: Icon(Icons.delete_outlined, color: colors.danger),
-                    tooltip: l10n.maintenanceDeleteAction,
-                    onPressed: () => _confirmDelete(context, l10n, colors),
-                  ),
-                ],
-              ),
-            ],
+                      ),
+                      backgroundColor: colors.accentSoft,
+                      onPressed: () =>
+                          context.push(Routes.itemsDetail_(id: entry.itemId)),
+                      visualDensity: VisualDensity.compact,
+                    ),
+                    const Spacer(),
+                    // Mark complete (scheduled only)
+                    if (_isScheduled)
+                      state.isSubmitting
+                          ? const SizedBox(
+                              width: 16,
+                              height: 16,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : OutlinedButton(
+                              style: OutlinedButton.styleFrom(
+                                foregroundColor: colors.accent,
+                                side: BorderSide(color: colors.accent),
+                              ),
+                              onPressed: () => ref
+                                  .read(maintenanceControllerProvider.notifier)
+                                  .markComplete(entry),
+                              child: Text(l10n.maintenanceMarkCompleteAction),
+                            ),
+                    // Snooze (scheduled only)
+                    if (_isScheduled)
+                      IconButton(
+                        icon: const Icon(Icons.snooze),
+                        tooltip: 'Snooze',
+                        onPressed: () => _showSnoozeSheet(context),
+                      ),
+                    // Edit
+                    IconButton(
+                      icon: Icon(Icons.edit_outlined, color: colors.inkMuted),
+                      tooltip: l10n.maintenanceEditAction,
+                      onPressed: () async {
+                        await showModalBottomSheet<void>(
+                          context: context,
+                          isScrollControlled: true,
+                          builder: (_) => MaintenanceFormSheet(
+                            itemId: entry.itemId,
+                            existing: entry,
+                          ),
+                        );
+                        if (context.mounted) {
+                          ref
+                              .read(maintenanceControllerProvider.notifier)
+                              .load();
+                        }
+                      },
+                    ),
+                    // Delete
+                    IconButton(
+                      icon: Icon(Icons.delete_outlined, color: colors.danger),
+                      tooltip: l10n.maintenanceDeleteAction,
+                      onPressed: () => _confirmDelete(context, l10n, colors),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),
-    ),
     );
   }
 
@@ -323,10 +322,7 @@ class _MaintenanceEntryCardState extends ConsumerState<MaintenanceEntryCard> {
 }
 
 class _EntryStatusBadge extends StatelessWidget {
-  const _EntryStatusBadge({
-    required this.isOverdue,
-    required this.isCompleted,
-  });
+  const _EntryStatusBadge({required this.isOverdue, required this.isCompleted});
 
   final bool isOverdue;
   final bool isCompleted;
@@ -356,7 +352,10 @@ class _EntryStatusBadge extends StatelessWidget {
     }
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.xs, vertical: 2),
+      padding: const EdgeInsets.symmetric(
+        horizontal: HoomiSpacing.xs,
+        vertical: 2,
+      ),
       decoration: BoxDecoration(
         color: badgeBackground,
         borderRadius: BorderRadius.circular(6),

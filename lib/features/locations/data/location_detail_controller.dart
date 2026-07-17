@@ -37,13 +37,12 @@ class BulkProgress {
     int? total,
     String? currentLabel,
     BulkProgressStatus? status,
-  }) =>
-      BulkProgress(
-        done: done ?? this.done,
-        total: total ?? this.total,
-        currentLabel: currentLabel ?? this.currentLabel,
-        status: status ?? this.status,
-      );
+  }) => BulkProgress(
+    done: done ?? this.done,
+    total: total ?? this.total,
+    currentLabel: currentLabel ?? this.currentLabel,
+    status: status ?? this.status,
+  );
 }
 
 class LocationDetailState {
@@ -65,16 +64,16 @@ class LocationDetailState {
   });
 
   factory LocationDetailState.initial(String locationId) => LocationDetailState(
-        locationId: locationId,
-        status: LocationDetailStatus.initial,
-        query: ItemsQuery(locationIds: [locationId]),
-        viewMode: ItemsViewMode.grid,
-        selectedItemIds: const <String>{},
-        items: const <ItemSummary>[],
-        total: 0,
-        page: 1,
-        isLoadingMore: false,
-      );
+    locationId: locationId,
+    status: LocationDetailStatus.initial,
+    query: ItemsQuery(locationIds: [locationId]),
+    viewMode: ItemsViewMode.grid,
+    selectedItemIds: const <String>{},
+    items: const <ItemSummary>[],
+    total: 0,
+    page: 1,
+    isLoadingMore: false,
+  );
 
   final String locationId;
   final LocationDetailStatus status;
@@ -122,8 +121,8 @@ class LocationDetailState {
   }) {
     // locationIds is locked to [locationId]; ignore any incoming change.
     final nextQuery = (query ?? this.query).copyWith(
-          locationIds: this.query.locationIds,
-        );
+      locationIds: this.query.locationIds,
+    );
     return LocationDetailState(
       locationId: locationId,
       status: status ?? this.status,
@@ -138,23 +137,27 @@ class LocationDetailState {
       floorPlan: floorPlan ?? this.floorPlan,
       error: clearError ? null : (error ?? this.error),
       isRefreshing: isRefreshing ?? this.isRefreshing,
-      bulkProgress:
-          clearBulkProgress ? null : (bulkProgress ?? this.bulkProgress),
+      bulkProgress: clearBulkProgress
+          ? null
+          : (bulkProgress ?? this.bulkProgress),
     );
   }
 }
 
-final locationDetailControllerProvider = StateNotifierProvider.autoDispose.family<
-    LocationDetailController, LocationDetailState, String>((ref, locationId) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return LocationDetailController(
-    locationId: locationId,
-    repository: ref.read(locationsRepositoryProvider),
-    itemsRepository: ref.read(itemsRepositoryProvider),
-    cancelToken: cancelToken,
-  ).._loadInitial();
-});
+final locationDetailControllerProvider = StateNotifierProvider.autoDispose
+    .family<LocationDetailController, LocationDetailState, String>((
+      ref,
+      locationId,
+    ) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return LocationDetailController(
+        locationId: locationId,
+        repository: ref.read(locationsRepositoryProvider),
+        itemsRepository: ref.read(itemsRepositoryProvider),
+        cancelToken: cancelToken,
+      ).._loadInitial();
+    });
 
 class LocationDetailController extends StateNotifier<LocationDetailState> {
   LocationDetailController({
@@ -162,10 +165,10 @@ class LocationDetailController extends StateNotifier<LocationDetailState> {
     required LocationsRepository repository,
     required ItemsRepository itemsRepository,
     required CancelToken cancelToken,
-  })  : _repository = repository,
-        _itemsRepo = itemsRepository,
-        _cancelToken = cancelToken,
-        super(LocationDetailState.initial(locationId));
+  }) : _repository = repository,
+       _itemsRepo = itemsRepository,
+       _cancelToken = cancelToken,
+       super(LocationDetailState.initial(locationId));
 
   final LocationsRepository _repository;
   final ItemsRepository _itemsRepo;
@@ -204,10 +207,16 @@ class LocationDetailController extends StateNotifier<LocationDetailState> {
 
   Future<void> _loadLocation() async {
     try {
-      final loc = await _repository.getLocation(state.locationId, cancelToken: _cancelToken);
+      final loc = await _repository.getLocation(
+        state.locationId,
+        cancelToken: _cancelToken,
+      );
       FloorPlan? fp;
       try {
-        fp = await _repository.fetchFloorPlan(state.locationId, cancelToken: _cancelToken);
+        fp = await _repository.fetchFloorPlan(
+          state.locationId,
+          cancelToken: _cancelToken,
+        );
       } catch (e) {
         printLog('[LocationDetailController] fetchFloorPlan: $e');
       }
@@ -219,12 +228,15 @@ class LocationDetailController extends StateNotifier<LocationDetailState> {
         );
       }
     } on NotFoundException {
-      if (mounted) state = state.copyWith(status: LocationDetailStatus.notFound);
+      if (mounted)
+        state = state.copyWith(status: LocationDetailStatus.notFound);
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
-      if (mounted) state = state.copyWith(status: LocationDetailStatus.failure, error: e);
+      if (mounted)
+        state = state.copyWith(status: LocationDetailStatus.failure, error: e);
     } catch (e) {
-      if (mounted) state = state.copyWith(status: LocationDetailStatus.failure, error: e);
+      if (mounted)
+        state = state.copyWith(status: LocationDetailStatus.failure, error: e);
     }
   }
 
@@ -233,14 +245,19 @@ class LocationDetailController extends StateNotifier<LocationDetailState> {
     if (showLoading) {
       state = state.copyWith(
         query: query,
-        status: state.items.isEmpty ? LocationDetailStatus.loading : state.status,
+        status: state.items.isEmpty
+            ? LocationDetailStatus.loading
+            : state.status,
         clearError: true,
       );
     } else {
       state = state.copyWith(query: query, clearError: true);
     }
     try {
-      final page = await _itemsRepo.fetchItems(query, cancelToken: _cancelToken);
+      final page = await _itemsRepo.fetchItems(
+        query,
+        cancelToken: _cancelToken,
+      );
       if (requestId != _requestId) return;
       final items = sortItemsClient(page.items, query.sort);
       state = state.copyWith(
@@ -255,7 +272,9 @@ class LocationDetailController extends StateNotifier<LocationDetailState> {
       if (requestId != _requestId) return;
       if (mounted) {
         state = state.copyWith(
-          status: state.items.isEmpty ? LocationDetailStatus.failure : state.status,
+          status: state.items.isEmpty
+              ? LocationDetailStatus.failure
+              : state.status,
           error: e,
         );
       }
@@ -263,7 +282,9 @@ class LocationDetailController extends StateNotifier<LocationDetailState> {
       if (requestId != _requestId) return;
       if (mounted) {
         state = state.copyWith(
-          status: state.items.isEmpty ? LocationDetailStatus.failure : state.status,
+          status: state.items.isEmpty
+              ? LocationDetailStatus.failure
+              : state.status,
           error: e,
         );
       }
@@ -272,9 +293,15 @@ class LocationDetailController extends StateNotifier<LocationDetailState> {
 
   void updateSearch(String value) {
     _searchDebounce?.cancel();
-    _searchDebounce = Timer(const Duration(milliseconds: Env.searchDebounceMsec), () {
-      _loadPage(state.query.copyWith(search: value.trim(), page: 1), showLoading: false);
-    });
+    _searchDebounce = Timer(
+      const Duration(milliseconds: Env.searchDebounceMsec),
+      () {
+        _loadPage(
+          state.query.copyWith(search: value.trim(), page: 1),
+          showLoading: false,
+        );
+      },
+    );
   }
 
   Future<void> applyFilters({
@@ -292,7 +319,8 @@ class LocationDetailController extends StateNotifier<LocationDetailState> {
         photoFilter: photoFilter ?? state.query.photoFilter,
         pageSize: pageSize ?? state.query.pageSize,
         negateTags: negateTags ?? state.query.negateTags,
-        customFieldFilters: customFieldFilters ?? state.query.customFieldFilters,
+        customFieldFilters:
+            customFieldFilters ?? state.query.customFieldFilters,
         page: 1,
       ),
       showLoading: false,
@@ -300,7 +328,10 @@ class LocationDetailController extends StateNotifier<LocationDetailState> {
   }
 
   Future<void> applySort(ItemsSort sort) async {
-    await _loadPage(state.query.copyWith(sort: sort, page: 1), showLoading: false);
+    await _loadPage(
+      state.query.copyWith(sort: sort, page: 1),
+      showLoading: false,
+    );
   }
 
   Future<void> clearFilters() async {
@@ -330,8 +361,14 @@ class LocationDetailController extends StateNotifier<LocationDetailState> {
     state = state.copyWith(isLoadingMore: true, clearError: true);
     final nextQuery = state.query.copyWith(page: state.page + 1);
     try {
-      final page = await _itemsRepo.fetchItems(nextQuery, cancelToken: _cancelToken);
-      final combined = sortItemsClient([...state.items, ...page.items], nextQuery.sort);
+      final page = await _itemsRepo.fetchItems(
+        nextQuery,
+        cancelToken: _cancelToken,
+      );
+      final combined = sortItemsClient([
+        ...state.items,
+        ...page.items,
+      ], nextQuery.sort);
       state = state.copyWith(
         query: nextQuery,
         items: combined,
@@ -372,7 +409,10 @@ class LocationDetailController extends StateNotifier<LocationDetailState> {
 
   Future<void> deleteLocation(BuildContext context) async {
     try {
-      await _repository.deleteLocation(state.locationId, cancelToken: _cancelToken);
+      await _repository.deleteLocation(
+        state.locationId,
+        cancelToken: _cancelToken,
+      );
       if (mounted && context.mounted) Navigator.of(context).maybePop();
     } catch (e) {
       state = state.copyWith(error: e);
@@ -417,7 +457,11 @@ class LocationDetailController extends StateNotifier<LocationDetailState> {
     await _runBulk(
       ids: ids,
       labelFor: (id) => _labelForId(id),
-      action: (id) => _itemsRepo.createMaintenanceEntry(id, body, cancelToken: _cancelToken),
+      action: (id) => _itemsRepo.createMaintenanceEntry(
+        id,
+        body,
+        cancelToken: _cancelToken,
+      ),
     );
     if (mounted) {
       state = state.copyWith(selectedItemIds: const <String>{});
@@ -452,11 +496,7 @@ class LocationDetailController extends StateNotifier<LocationDetailState> {
     final ids = state.selectedItemIds.toList(growable: false);
     if (ids.isEmpty || tagIds.isEmpty) return;
     await _itemsRepo.bulkEdit(
-      BulkEditRequest(
-        itemIds: ids,
-        action: action,
-        value: tagIds.join(','),
-      ),
+      BulkEditRequest(itemIds: ids, action: action, value: tagIds.join(',')),
       cancelToken: _cancelToken,
     );
     if (mounted) {
@@ -517,7 +557,9 @@ class LocationDetailController extends StateNotifier<LocationDetailState> {
 
   String _labelForId(String id) {
     if (state.items.isEmpty) return id;
-    return state.items.firstWhere((i) => i.id == id, orElse: () => state.items.first).name;
+    return state.items
+        .firstWhere((i) => i.id == id, orElse: () => state.items.first)
+        .name;
   }
 
   @visibleForTesting

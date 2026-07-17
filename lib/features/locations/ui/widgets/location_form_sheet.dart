@@ -53,7 +53,8 @@ class _LocationFormSheetState extends ConsumerState<LocationFormSheet> {
   Widget build(BuildContext context) {
     final state = ref.watch(taxonomyControllerProvider);
     final controller = ref.read(taxonomyControllerProvider.notifier);
-    final isSubmitting = state.mutationStatus == TaxonomyMutationStatus.submitting;
+    final isSubmitting =
+        state.mutationStatus == TaxonomyMutationStatus.submitting;
 
     return Padding(
       padding: EdgeInsets.fromLTRB(
@@ -105,40 +106,47 @@ class _LocationFormSheetState extends ConsumerState<LocationFormSheet> {
             SizedBox(
               width: double.infinity,
               child: FilledButton(
-                onPressed: isSubmitting ? null : () async {
-                  final navigator = Navigator.of(context);
-                  final name = _nameController.text.trim();
-                  if (name.isEmpty) {
-                    setState(() => _validationError = 'Location name is required.');
-                    return;
-                  }
-                  setState(() => _validationError = null);
+                onPressed: isSubmitting
+                    ? null
+                    : () async {
+                        final navigator = Navigator.of(context);
+                        final name = _nameController.text.trim();
+                        if (name.isEmpty) {
+                          setState(
+                            () =>
+                                _validationError = 'Location name is required.',
+                          );
+                          return;
+                        }
+                        setState(() => _validationError = null);
 
-                  if (widget.isEditing) {
-                    await controller.updateLocation(
-                      widget.editingLocationId!,
-                      LocationUpdateInput(
-                        name: name,
-                        description: _descriptionController.text.trim(),
-                        parentId: _parentId,
-                      ),
-                    );
-                  } else {
-                    await controller.createLocation(
-                      LocationCreateInput(
-                        name: name,
-                        description: _descriptionController.text.trim(),
-                        parentId: _parentId,
-                      ),
-                    );
-                  }
+                        if (widget.isEditing) {
+                          await controller.updateLocation(
+                            widget.editingLocationId!,
+                            LocationUpdateInput(
+                              name: name,
+                              description: _descriptionController.text.trim(),
+                              parentId: _parentId,
+                            ),
+                          );
+                        } else {
+                          await controller.createLocation(
+                            LocationCreateInput(
+                              name: name,
+                              description: _descriptionController.text.trim(),
+                              parentId: _parentId,
+                            ),
+                          );
+                        }
 
-                  if (mounted &&
-                      ref.read(taxonomyControllerProvider).mutationStatus ==
-                          TaxonomyMutationStatus.success) {
-                    navigator.pop();
-                  }
-                },
+                        if (mounted &&
+                            ref
+                                    .read(taxonomyControllerProvider)
+                                    .mutationStatus ==
+                                TaxonomyMutationStatus.success) {
+                          navigator.pop();
+                        }
+                      },
                 child: Text(
                   isSubmitting
                       ? 'Saving...'

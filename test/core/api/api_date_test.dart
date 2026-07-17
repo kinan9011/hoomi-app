@@ -15,8 +15,11 @@ void main() {
       // which for an east-of-UTC user would produce "2025-01-14".
       final dt = DateTime(2025, 1, 15);
       final s = apiDateOnly(dt);
-      expect(s, '2025-01-15',
-          reason: 'must use the DateTime\'s own y/m/d, no UTC shift');
+      expect(
+        s,
+        '2025-01-15',
+        reason: 'must use the DateTime\'s own y/m/d, no UTC shift',
+      );
     });
 
     test('handles leap-year boundary', () {
@@ -35,9 +38,11 @@ void main() {
       final s = apiDateTime(dt);
       // Should end in Z (UTC) and contain 2025-01-15
       expect(s.endsWith('Z'), isTrue);
-      expect(s.contains('2025-01-15') || s.contains('2025-01-14'),
-          isTrue,
-          reason: 'converts to UTC, may shift date for local-time users');
+      expect(
+        s.contains('2025-01-15') || s.contains('2025-01-14'),
+        isTrue,
+        reason: 'converts to UTC, may shift date for local-time users',
+      );
     });
   });
 
@@ -55,8 +60,10 @@ void main() {
     });
 
     test('apiDateTimeOrNull delegates for non-null', () {
-      expect(apiDateTimeOrNull(DateTime.utc(2025, 6, 1, 10, 0, 0)),
-          '2025-06-01T10:00:00.000Z');
+      expect(
+        apiDateTimeOrNull(DateTime.utc(2025, 6, 1, 10, 0, 0)),
+        '2025-06-01T10:00:00.000Z',
+      );
     });
   });
 }

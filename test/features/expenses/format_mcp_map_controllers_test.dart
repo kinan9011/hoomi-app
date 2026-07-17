@@ -73,8 +73,7 @@ void main() {
       expect(repo.formatPrefsSaveCount, 1);
     });
 
-    test('updateDraft mutates local preferences without remote call',
-        () async {
+    test('updateDraft mutates local preferences without remote call', () async {
       final repo = _FakeRepo(
         formatPreferencesToReturn: const FormatPreferences(
           dateFormat: 'yyyy-MM-dd',

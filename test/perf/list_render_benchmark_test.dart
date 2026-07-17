@@ -60,8 +60,10 @@ void main() {
     // Soft threshold: must be well under 500ms; CI machine may be slower
     // than dev workstation, so allow up to 1500ms but warn if > 500ms.
     if (elapsed > 1500) {
-      fail('1000-item list took ${elapsed}ms (>1500ms ceiling). '
-          'Investigate itemBuilder cost; consider const widgets + RepaintBoundary.');
+      fail(
+        '1000-item list took ${elapsed}ms (>1500ms ceiling). '
+        'Investigate itemBuilder cost; consider const widgets + RepaintBoundary.',
+      );
     }
     if (elapsed > 500) {
       // Allow but report — SC3 target is 500ms for "heavy screens".
@@ -72,10 +74,7 @@ void main() {
   });
 
   testWidgets('1000-item rebuild cost is bounded', (tester) async {
-    final items = List<_Item>.generate(
-      1000,
-      (i) => _Item(i, 'Item $i'),
-    );
+    final items = List<_Item>.generate(1000, (i) => _Item(i, 'Item $i'));
     await tester.pumpWidget(_MockListScreen(items));
     await tester.pump();
 
@@ -86,7 +85,10 @@ void main() {
     await tester.pump();
     final elapsed = sw.elapsedMilliseconds;
 
-    expect(elapsed, lessThan(300),
-        reason: 'rebuild with identical data took ${elapsed}ms');
+    expect(
+      elapsed,
+      lessThan(300),
+      reason: 'rebuild with identical data took ${elapsed}ms',
+    );
   });
 }

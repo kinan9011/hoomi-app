@@ -62,9 +62,9 @@ class _NotificationChannelSettingsScreenState
           .updateChannelSettings(_draft);
       if (!mounted) return;
       final l10n = AppLocalizations.of(context)!;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.notificationChannelsSaved)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.notificationChannelsSaved)));
       setState(() {
         _draft = updated;
         _isSaving = false;
@@ -72,9 +72,9 @@ class _NotificationChannelSettingsScreenState
     } catch (e) {
       if (!mounted) return;
       setState(() => _isSaving = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.toString())),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(e.toString())));
     }
   }
 
@@ -147,79 +147,76 @@ class _NotificationChannelSettingsScreenState
       body: _isLoading
           ? const LoadingView()
           : _loadError != null
-              ? Column(
-                  children: [
-                    AuthErrorBanner(message: _loadError!),
-                    Padding(
-                      padding: const EdgeInsets.all(HoomiSpacing.md),
-                      child: FilledButton(
-                        onPressed: _load,
-                        child: const Text('Retry'),
-                      ),
-                    ),
-                  ],
-                )
-              : ListView(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: HoomiSpacing.md,
+          ? Column(
+              children: [
+                AuthErrorBanner(message: _loadError!),
+                Padding(
+                  padding: const EdgeInsets.all(HoomiSpacing.md),
+                  child: FilledButton(
+                    onPressed: _load,
+                    child: const Text('Retry'),
                   ),
-                  children: [
-                    SwitchListTile(
-                      title: Text(l10n.notificationChannelsPushEnabled),
-                      value: _draft.pushEnabled,
-                      onChanged: (v) => setState(
-                        () => _draft = _draft.copyWith(pushEnabled: v),
-                      ),
-                    ),
-                    SwitchListTile(
-                      title: Text(l10n.notificationChannelsEmailDigest),
-                      value: _draft.emailDigestEnabled,
-                      onChanged: (v) => setState(
-                        () => _draft = _draft.copyWith(emailDigestEnabled: v),
-                      ),
-                    ),
-                    const SizedBox(height: HoomiSpacing.md),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: HoomiSpacing.md,
-                      ),
-                      child: Text(
-                        l10n.notificationChannelsQuietHours,
-                        style: theme.textTheme.titleSmall?.copyWith(
-                          color: colors.inkSoft,
-                        ),
-                      ),
-                    ),
-                    ListTile(
-                      title: Text(l10n.notificationChannelsQuietHoursStart),
-                      subtitle: Text(
-                        _draft.quietHoursStart ??
-                            l10n.notificationChannelsQuietHoursOff,
-                      ),
-                      trailing: _draft.quietHoursStart == null
-                          ? const Icon(Icons.chevron_right)
-                          : IconButton(
-                              icon: const Icon(Icons.close),
-                              onPressed: () => _clearTime(true),
-                            ),
-                      onTap: () => _pickTime(true),
-                    ),
-                    ListTile(
-                      title: Text(l10n.notificationChannelsQuietHoursEnd),
-                      subtitle: Text(
-                        _draft.quietHoursEnd ??
-                            l10n.notificationChannelsQuietHoursOff,
-                      ),
-                      trailing: _draft.quietHoursEnd == null
-                          ? const Icon(Icons.chevron_right)
-                          : IconButton(
-                              icon: const Icon(Icons.close),
-                              onPressed: () => _clearTime(false),
-                            ),
-                      onTap: () => _pickTime(false),
-                    ),
-                  ],
                 ),
+              ],
+            )
+          : ListView(
+              padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
+              children: [
+                SwitchListTile(
+                  title: Text(l10n.notificationChannelsPushEnabled),
+                  value: _draft.pushEnabled,
+                  onChanged: (v) =>
+                      setState(() => _draft = _draft.copyWith(pushEnabled: v)),
+                ),
+                SwitchListTile(
+                  title: Text(l10n.notificationChannelsEmailDigest),
+                  value: _draft.emailDigestEnabled,
+                  onChanged: (v) => setState(
+                    () => _draft = _draft.copyWith(emailDigestEnabled: v),
+                  ),
+                ),
+                const SizedBox(height: HoomiSpacing.md),
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: HoomiSpacing.md,
+                  ),
+                  child: Text(
+                    l10n.notificationChannelsQuietHours,
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      color: colors.inkSoft,
+                    ),
+                  ),
+                ),
+                ListTile(
+                  title: Text(l10n.notificationChannelsQuietHoursStart),
+                  subtitle: Text(
+                    _draft.quietHoursStart ??
+                        l10n.notificationChannelsQuietHoursOff,
+                  ),
+                  trailing: _draft.quietHoursStart == null
+                      ? const Icon(Icons.chevron_right)
+                      : IconButton(
+                          icon: const Icon(Icons.close),
+                          onPressed: () => _clearTime(true),
+                        ),
+                  onTap: () => _pickTime(true),
+                ),
+                ListTile(
+                  title: Text(l10n.notificationChannelsQuietHoursEnd),
+                  subtitle: Text(
+                    _draft.quietHoursEnd ??
+                        l10n.notificationChannelsQuietHoursOff,
+                  ),
+                  trailing: _draft.quietHoursEnd == null
+                      ? const Icon(Icons.chevron_right)
+                      : IconButton(
+                          icon: const Icon(Icons.close),
+                          onPressed: () => _clearTime(false),
+                        ),
+                  onTap: () => _pickTime(false),
+                ),
+              ],
+            ),
     );
   }
 }

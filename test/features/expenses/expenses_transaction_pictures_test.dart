@@ -23,9 +23,9 @@ void main() {
   Widget wrap(TransactionPicturesState state) {
     return ProviderScope(
       overrides: [
-        transactionPicturesControllerProvider('tx1').overrideWith(
-          (ref) => _FakeController(state),
-        ),
+        transactionPicturesControllerProvider(
+          'tx1',
+        ).overrideWith((ref) => _FakeController(state)),
       ],
       child: MaterialApp(
         theme: ThemeData(extensions: [HoomiColors.light]),

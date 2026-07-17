@@ -38,8 +38,9 @@ Widget _buildTestWidget({
 
 void main() {
   group('QuickCreateSheet', () {
-    testWidgets('FAB-02a: shows 3 core options when only legacy flags true',
-        (tester) async {
+    testWidgets('FAB-02a: shows 3 core options when only legacy flags true', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         _buildTestWidget(canItems: true, canLocations: true, canTags: true),
       );
@@ -78,9 +79,7 @@ void main() {
       expect(find.byIcon(Icons.location_on_outlined), findsNothing);
     });
 
-    testWidgets('FAB-02d: hides New Tag when canTags is false', (
-      tester,
-    ) async {
+    testWidgets('FAB-02d: hides New Tag when canTags is false', (tester) async {
       await tester.pumpWidget(
         _buildTestWidget(canItems: true, canLocations: true, canTags: false),
       );
@@ -133,23 +132,25 @@ void main() {
       expect(find.byIcon(Icons.set_meal_outlined), findsNothing);
     });
 
-    testWidgets('FAB-02g: hides Pantry Supplies when canPantrySupplies is false',
-        (tester) async {
-      await tester.pumpWidget(
-        _buildTestWidget(
-          canItems: true,
-          canLocations: true,
-          canTags: true,
-          canPantryFood: true,
-          canPantrySupplies: false,
-          canShopping: true,
-          canRecipes: true,
-        ),
-      );
-      await tester.pumpAndSettle();
+    testWidgets(
+      'FAB-02g: hides Pantry Supplies when canPantrySupplies is false',
+      (tester) async {
+        await tester.pumpWidget(
+          _buildTestWidget(
+            canItems: true,
+            canLocations: true,
+            canTags: true,
+            canPantryFood: true,
+            canPantrySupplies: false,
+            canShopping: true,
+            canRecipes: true,
+          ),
+        );
+        await tester.pumpAndSettle();
 
-      expect(find.byIcon(Icons.local_drink_outlined), findsNothing);
-    });
+        expect(find.byIcon(Icons.local_drink_outlined), findsNothing);
+      },
+    );
 
     testWidgets('FAB-02h: hides Shopping when canShopping is false', (
       tester,
@@ -189,17 +190,19 @@ void main() {
       expect(find.byIcon(Icons.menu_book_outlined), findsNothing);
     });
 
-    testWidgets('FAB-02j: legacy callers (no pantry flags) render 3 cells only',
-        (tester) async {
-      await tester.pumpWidget(
-        _buildTestWidget(canItems: true, canLocations: false, canTags: false),
-      );
-      await tester.pumpAndSettle();
+    testWidgets(
+      'FAB-02j: legacy callers (no pantry flags) render 3 cells only',
+      (tester) async {
+        await tester.pumpWidget(
+          _buildTestWidget(canItems: true, canLocations: false, canTags: false),
+        );
+        await tester.pumpAndSettle();
 
-      expect(find.byIcon(Icons.inventory_2_outlined), findsOneWidget);
-      expect(find.byIcon(Icons.location_on_outlined), findsNothing);
-      expect(find.byIcon(Icons.label_outlined), findsNothing);
-      expect(find.byIcon(Icons.set_meal_outlined), findsNothing);
-    });
+        expect(find.byIcon(Icons.inventory_2_outlined), findsOneWidget);
+        expect(find.byIcon(Icons.location_on_outlined), findsNothing);
+        expect(find.byIcon(Icons.label_outlined), findsNothing);
+        expect(find.byIcon(Icons.set_meal_outlined), findsNothing);
+      },
+    );
   });
 }

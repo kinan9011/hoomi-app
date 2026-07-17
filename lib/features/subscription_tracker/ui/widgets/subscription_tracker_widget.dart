@@ -39,9 +39,9 @@ class SubscriptionTrackerWidget extends ConsumerWidget {
       return HoomiCard(
         child: Text(
           '—',
-          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: colors.inkMuted,
-              ),
+          style: Theme.of(
+            context,
+          ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
         ),
       );
     }
@@ -56,7 +56,9 @@ class SubscriptionTrackerWidget extends ConsumerWidget {
     double? trendPercent;
     if (stats.lastMonthTotal > 0) {
       trendPercent =
-          (stats.monthlyTotal - stats.lastMonthTotal) / stats.lastMonthTotal * 100;
+          (stats.monthlyTotal - stats.lastMonthTotal) /
+          stats.lastMonthTotal *
+          100;
     }
 
     return HoomiCard(
@@ -67,7 +69,11 @@ class SubscriptionTrackerWidget extends ConsumerWidget {
           // Header row
           Row(
             children: [
-              Icon(Icons.subscriptions_outlined, color: colors.accent, size: 20),
+              Icon(
+                Icons.subscriptions_outlined,
+                color: colors.accent,
+                size: 20,
+              ),
               const SizedBox(width: HoomiSpacing.xs),
               Text(
                 l10n.subTrackerWidgetTitle,
@@ -81,7 +87,8 @@ class SubscriptionTrackerWidget extends ConsumerWidget {
                 message: l10n.subTrackerOpenTooltip,
                 child: IconButton(
                   icon: const Icon(Icons.arrow_forward_ios, size: 16),
-                  onPressed: () => context.push(Routes.subscriptionTrackerRoot_),
+                  onPressed: () =>
+                      context.push(Routes.subscriptionTrackerRoot_),
                   visualDensity: VisualDensity.compact,
                 ),
               ),
@@ -102,9 +109,9 @@ class SubscriptionTrackerWidget extends ConsumerWidget {
               const SizedBox(width: HoomiSpacing.xs),
               Text(
                 l10n.subTrackerPerMonthFull,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: colors.inkMuted,
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
               ),
               if (trendPercent != null) ...[
                 const SizedBox(width: HoomiSpacing.sm),
@@ -118,16 +125,16 @@ class SubscriptionTrackerWidget extends ConsumerWidget {
             children: [
               Text(
                 l10n.subTrackerAnnualProjection,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: colors.inkMuted,
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
               ),
               const SizedBox(width: HoomiSpacing.xs),
               Text(
                 _formatCurrency(stats.yearlyTotal, stats),
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600),
               ),
             ],
           ),
@@ -140,9 +147,9 @@ class SubscriptionTrackerWidget extends ConsumerWidget {
               children: [
                 Text(
                   l10n.subTrackerNextPaymentLabel,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: colors.inkMuted,
-                      ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
                 ),
                 const SizedBox(width: HoomiSpacing.xs),
                 Expanded(
@@ -158,9 +165,9 @@ class SubscriptionTrackerWidget extends ConsumerWidget {
                 ),
                 Text(
                   DateFormat('MMM d').format(nextPayment.nextBilling),
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: colors.inkMuted,
-                      ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
                 ),
               ],
             ),
@@ -196,8 +203,7 @@ class _TrendChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final isUp = percent > 0;
     final bgColor = isUp ? colors.warning : colors.info;
-    final label =
-        '${isUp ? '+' : ''}${percent.toStringAsFixed(0)}%';
+    final label = '${isUp ? '+' : ''}${percent.toStringAsFixed(0)}%';
 
     return Container(
       padding: const EdgeInsets.symmetric(

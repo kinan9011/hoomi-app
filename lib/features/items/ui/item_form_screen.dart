@@ -135,7 +135,9 @@ class ItemFormScreen extends ConsumerWidget {
               label: l10n.itemForm409ViewItem,
               onPressed: () {
                 if (context.mounted) {
-                  context.go(Routes.itemsDetail_(id: postState.conflictItemId!));
+                  context.go(
+                    Routes.itemsDetail_(id: postState.conflictItemId!),
+                  );
                 }
               },
             ),

@@ -33,8 +33,9 @@ class SubscriptionCard extends StatelessWidget {
     final isPaused = subscription.isPaused;
     final isCancelled = subscription.cancelledAt != null;
 
-    final statusLabel =
-        isCancelled ? 'cancelled' : (isPaused ? 'paused' : 'active');
+    final statusLabel = isCancelled
+        ? 'cancelled'
+        : (isPaused ? 'paused' : 'active');
 
     // Currency-formatted amount with fallback for invalid currency codes.
     String formattedAmount;
@@ -49,8 +50,9 @@ class SubscriptionCard extends StatelessWidget {
     }
 
     // Next billing date string.
-    final nextBillingStr =
-        DateFormat('MMM d, y').format(subscription.nextBilling);
+    final nextBillingStr = DateFormat(
+      'MMM d, y',
+    ).format(subscription.nextBilling);
 
     final semanticsLabel =
         '${subscription.name}, $statusLabel, $formattedAmount per ${subscription.billingCycle}';
@@ -77,9 +79,8 @@ class SubscriptionCard extends StatelessWidget {
                           Expanded(
                             child: Text(
                               subscription.name,
-                              style: Theme.of(
-                                context,
-                              ).textTheme.titleLarge?.copyWith(
+                              style: Theme.of(context).textTheme.titleLarge
+                                  ?.copyWith(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w600,
                                   ),
@@ -95,9 +96,8 @@ class SubscriptionCard extends StatelessWidget {
                       if (subscription.provider.isNotEmpty)
                         Text(
                           subscription.provider,
-                          style: Theme.of(
-                            context,
-                          ).textTheme.bodySmall?.copyWith(
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w400,
                                 color: colors.inkSoft,
@@ -112,13 +112,12 @@ class SubscriptionCard extends StatelessWidget {
                           const SizedBox(width: HoomiSpacing.sm),
                           Text(
                             'Next: $nextBillingStr',
-                              style: Theme.of(
-                                context,
-                              ).textTheme.bodySmall?.copyWith(
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w400,
-                                    color: colors.inkMuted,
-                                  ),
+                            style: Theme.of(context).textTheme.bodySmall
+                                ?.copyWith(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w400,
+                                  color: colors.inkMuted,
+                                ),
                           ),
                         ],
                       ),
@@ -138,11 +137,7 @@ class SubscriptionCard extends StatelessWidget {
                         fontWeight: FontWeight.w600,
                       ),
                     ),
-                    Icon(
-                      Icons.chevron_right,
-                      size: 16,
-                      color: colors.inkMuted,
-                    ),
+                    Icon(Icons.chevron_right, size: 16, color: colors.inkMuted),
                   ],
                 ),
               ],

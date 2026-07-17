@@ -49,8 +49,9 @@ ProviderContainer _container({UserPreferences? initial}) {
       data: (initial ?? init).toJson(),
     ),
   );
-  when(() => dio.patch<Map<String, dynamic>>(any(), data: any(named: 'data')))
-      .thenAnswer(
+  when(
+    () => dio.patch<Map<String, dynamic>>(any(), data: any(named: 'data')),
+  ).thenAnswer(
     (inv) async => Response<Map<String, dynamic>>(
       requestOptions: RequestOptions(path: '/prefs'),
       statusCode: 200,
@@ -59,9 +60,7 @@ ProviderContainer _container({UserPreferences? initial}) {
   );
   final repo = _StubRepo(_StubApi(dio));
   final c = ProviderContainer(
-    overrides: [
-      preferencesRepositoryProvider.overrideWith((ref) => repo),
-    ],
+    overrides: [preferencesRepositoryProvider.overrideWith((ref) => repo)],
   );
   addTearDown(c.dispose);
   return c;

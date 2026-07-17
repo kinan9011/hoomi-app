@@ -28,16 +28,16 @@ class MaintenanceState {
   });
 
   const MaintenanceState.initial()
-      : activeTab = MaintenanceFilterStatus.scheduled,
-        status = MaintenanceLoadStatus.initial,
-        entries = const <MaintenanceEntrySummary>[],
-        isSubmitting = false,
-        isLoadingMore = false,
-        currentPage = 1,
-        hasMore = true,
-        dateFilter = MaintenanceDateFilter.all,
-        error = null,
-        mutationError = null;
+    : activeTab = MaintenanceFilterStatus.scheduled,
+      status = MaintenanceLoadStatus.initial,
+      entries = const <MaintenanceEntrySummary>[],
+      isSubmitting = false,
+      isLoadingMore = false,
+      currentPage = 1,
+      hasMore = true,
+      dateFilter = MaintenanceDateFilter.all,
+      error = null,
+      mutationError = null;
 
   final MaintenanceFilterStatus activeTab;
   final MaintenanceLoadStatus status;
@@ -74,8 +74,9 @@ class MaintenanceState {
       hasMore: hasMore ?? this.hasMore,
       dateFilter: dateFilter ?? this.dateFilter,
       error: clearError ? null : (error ?? this.error),
-      mutationError:
-          clearMutationError ? null : (mutationError ?? this.mutationError),
+      mutationError: clearMutationError
+          ? null
+          : (mutationError ?? this.mutationError),
     );
   }
 }
@@ -83,29 +84,29 @@ class MaintenanceState {
 // CRITICAL: No ..load() — widget initState triggers load via addPostFrameCallback
 final maintenanceControllerProvider =
     StateNotifierProvider<MaintenanceController, MaintenanceState>((ref) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  final controller = MaintenanceController(
-    repository: ref.read(maintenanceRepositoryProvider),
-    cancelToken: cancelToken,
-  );
-
-  ref.listen<AsyncValue<WsEvent>>(wsEventStreamProvider, (_, next) {
-    next.whenData((event) {
-      event.mapOrNull(
-        maintenanceMutated: (_) => ref.invalidateSelf(),
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      final controller = MaintenanceController(
+        repository: ref.read(maintenanceRepositoryProvider),
+        cancelToken: cancelToken,
       );
-    });
-  });
 
-  return controller;
-});
+      ref.listen<AsyncValue<WsEvent>>(wsEventStreamProvider, (_, next) {
+        next.whenData((event) {
+          event.mapOrNull(maintenanceMutated: (_) => ref.invalidateSelf());
+        });
+      });
+
+      return controller;
+    });
 
 class MaintenanceController extends StateNotifier<MaintenanceState> {
-  MaintenanceController({required MaintenanceRepository repository, required CancelToken cancelToken})
-      : _repository = repository,
-        _cancelToken = cancelToken,
-        super(const MaintenanceState.initial());
+  MaintenanceController({
+    required MaintenanceRepository repository,
+    required CancelToken cancelToken,
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(const MaintenanceState.initial());
 
   final MaintenanceRepository _repository;
   final CancelToken _cancelToken;
@@ -130,7 +131,8 @@ class MaintenanceController extends StateNotifier<MaintenanceState> {
         entries: page.items,
         currentPage: 1,
         hasMore: page.total > page.items.length,
-        isLoadingMore: false, // defensive reset in case load() is called while loadMore is in-flight
+        isLoadingMore:
+            false, // defensive reset in case load() is called while loadMore is in-flight
       );
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
@@ -199,7 +201,11 @@ class MaintenanceController extends StateNotifier<MaintenanceState> {
     state = state.copyWith(isSubmitting: true, clearMutationError: true);
 
     try {
-      await _repository.markComplete(entry.id, name: entry.name, cancelToken: _cancelToken);
+      await _repository.markComplete(
+        entry.id,
+        name: entry.name,
+        cancelToken: _cancelToken,
+      );
       await load();
       state = state.copyWith(isSubmitting: false);
     } catch (error) {

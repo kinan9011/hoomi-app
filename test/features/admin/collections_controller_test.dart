@@ -42,7 +42,8 @@ void main() {
       'COL-01: load() sets state.collections to AsyncData<List<AdminCollection>>',
       () async {
         when(
-          () => mockRepo.fetchCollections(cancelToken: any(named: 'cancelToken')),
+          () =>
+              mockRepo.fetchCollections(cancelToken: any(named: 'cancelToken')),
         ).thenAnswer((_) async => [tCollection]);
 
         final notifier = container.read(collectionsControllerProvider.notifier);
@@ -57,38 +58,43 @@ void main() {
       },
     );
 
-    test(
-      'COL-02: load() sets AsyncError when repo throws',
-      () async {
-        when(
-          () => mockRepo.fetchCollections(cancelToken: any(named: 'cancelToken')),
-        ).thenThrow(Exception('network'));
+    test('COL-02: load() sets AsyncError when repo throws', () async {
+      when(
+        () => mockRepo.fetchCollections(cancelToken: any(named: 'cancelToken')),
+      ).thenThrow(Exception('network'));
 
-        final notifier = container.read(collectionsControllerProvider.notifier);
-        await notifier.load();
+      final notifier = container.read(collectionsControllerProvider.notifier);
+      await notifier.load();
 
-        expect(
-          container.read(collectionsControllerProvider).collections,
-          isA<AsyncError>(),
-        );
-      },
-    );
+      expect(
+        container.read(collectionsControllerProvider).collections,
+        isA<AsyncError>(),
+      );
+    });
 
     test(
       'COL-03: deleteCollection(id) calls repo.deleteCollection then load()',
       () async {
         when(
-          () => mockRepo.deleteCollection('c1', cancelToken: any(named: 'cancelToken')),
+          () => mockRepo.deleteCollection(
+            'c1',
+            cancelToken: any(named: 'cancelToken'),
+          ),
         ).thenAnswer((_) async {});
         when(
-          () => mockRepo.fetchCollections(cancelToken: any(named: 'cancelToken')),
+          () =>
+              mockRepo.fetchCollections(cancelToken: any(named: 'cancelToken')),
         ).thenAnswer((_) async => [tCollection]);
 
         final notifier = container.read(collectionsControllerProvider.notifier);
         await notifier.deleteCollection('c1');
 
-        verify(() => mockRepo.deleteCollection('c1',
-              cancelToken: any(named: 'cancelToken'))).called(1);
+        verify(
+          () => mockRepo.deleteCollection(
+            'c1',
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).called(1);
       },
     );
   });

@@ -126,12 +126,13 @@ final itemsControllerProvider =
     StateNotifierProvider<ItemsController, ItemsState>((ref) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
-      final controller = ItemsController(
-        repository: ref.read(itemsRepositoryProvider),
-        cancelToken: cancelToken,
-      )
-        ..load()
-        .._loadViewMode();
+      final controller =
+          ItemsController(
+              repository: ref.read(itemsRepositoryProvider),
+              cancelToken: cancelToken,
+            )
+            ..load()
+            .._loadViewMode();
 
       ref.listen<AsyncValue<WsEvent>>(wsEventStreamProvider, (_, next) {
         next.whenData((event) {
@@ -147,10 +148,12 @@ final itemsControllerProvider =
     });
 
 class ItemsController extends StateNotifier<ItemsState> {
-  ItemsController({required ItemsRepository repository, required CancelToken cancelToken})
-    : _repository = repository,
-      _cancelToken = cancelToken,
-      super(const ItemsState.initial());
+  ItemsController({
+    required ItemsRepository repository,
+    required CancelToken cancelToken,
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(const ItemsState.initial());
 
   final ItemsRepository _repository;
   final CancelToken _cancelToken;
@@ -202,7 +205,10 @@ class ItemsController extends StateNotifier<ItemsState> {
     state = state.copyWith(isLoadingMore: true, clearAppendError: true);
     try {
       final nextQuery = state.query.copyWith(page: state.query.page + 1);
-      final page = await _repository.fetchItems(nextQuery, cancelToken: _cancelToken);
+      final page = await _repository.fetchItems(
+        nextQuery,
+        cancelToken: _cancelToken,
+      );
       final combined = _sortItems([
         ...state.items,
         ...page.items,
@@ -228,11 +234,14 @@ class ItemsController extends StateNotifier<ItemsState> {
 
   void updateSearch(String value) {
     _searchDebounce?.cancel();
-    _searchDebounce = Timer(const Duration(milliseconds: Env.searchDebounceMsec), () {
-      unawaited(
-        _applyQuery(state.query.copyWith(search: value.trim(), page: 1)),
-      );
-    });
+    _searchDebounce = Timer(
+      const Duration(milliseconds: Env.searchDebounceMsec),
+      () {
+        unawaited(
+          _applyQuery(state.query.copyWith(search: value.trim(), page: 1)),
+        );
+      },
+    );
   }
 
   Future<void> applyFilters({
@@ -252,7 +261,8 @@ class ItemsController extends StateNotifier<ItemsState> {
         photoFilter: photoFilter ?? state.query.photoFilter,
         pageSize: pageSize ?? state.query.pageSize,
         negateTags: negateTags ?? state.query.negateTags,
-        customFieldFilters: customFieldFilters ?? state.query.customFieldFilters,
+        customFieldFilters:
+            customFieldFilters ?? state.query.customFieldFilters,
         page: 1,
       ),
     );
@@ -308,7 +318,10 @@ class ItemsController extends StateNotifier<ItemsState> {
     );
 
     try {
-      final page = await _repository.fetchItems(query, cancelToken: _cancelToken);
+      final page = await _repository.fetchItems(
+        query,
+        cancelToken: _cancelToken,
+      );
       if (requestId != _requestId) {
         return;
       }
@@ -344,7 +357,11 @@ class ItemsController extends StateNotifier<ItemsState> {
         return;
       }
 
-      printError(error, null, '[ItemsController] refreshAfterItemMutation failed');
+      printError(
+        error,
+        null,
+        '[ItemsController] refreshAfterItemMutation failed',
+      );
       state = state.copyWith(
         query: query,
         status: previousItems.isEmpty ? ItemsStatus.failure : state.status,
@@ -440,9 +457,11 @@ class ItemsController extends StateNotifier<ItemsState> {
 
   // Phase 15: Import / Export / Asset-ID lookup
 
-  Future<int> importItems(File csvFile) => _repository.importItems(csvFile, cancelToken: _cancelToken);
+  Future<int> importItems(File csvFile) =>
+      _repository.importItems(csvFile, cancelToken: _cancelToken);
 
-  Future<Uint8List> exportItems() => _repository.exportItems(cancelToken: _cancelToken);
+  Future<Uint8List> exportItems() =>
+      _repository.exportItems(cancelToken: _cancelToken);
 
   Future<Uint8List> exportSelected() {
     final ids = state.selectedItemIds.toList(growable: false);
@@ -495,7 +514,10 @@ class ItemsController extends StateNotifier<ItemsState> {
     }
 
     try {
-      final page = await _repository.fetchItems(query, cancelToken: _cancelToken);
+      final page = await _repository.fetchItems(
+        query,
+        cancelToken: _cancelToken,
+      );
       if (requestId != _requestId) {
         return;
       }

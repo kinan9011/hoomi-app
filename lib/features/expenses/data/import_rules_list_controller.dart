@@ -37,17 +37,17 @@ class ImportRulesListState {
   }
 }
 
-final importRulesListControllerProvider = StateNotifierProvider<
-  ImportRulesListController,
-  ImportRulesListState
->((ref) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return ImportRulesListController(
-    repository: ref.read(expensesRepositoryProvider),
-    cancelToken: CancelToken(),
-  )..load();
-});
+final importRulesListControllerProvider =
+    StateNotifierProvider<ImportRulesListController, ImportRulesListState>((
+      ref,
+    ) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return ImportRulesListController(
+        repository: ref.read(expensesRepositoryProvider),
+        cancelToken: CancelToken(),
+      )..load();
+    });
 
 class ImportRulesListController extends StateNotifier<ImportRulesListState> {
   ImportRulesListController({
@@ -77,26 +77,12 @@ class ImportRulesListController extends StateNotifier<ImportRulesListState> {
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[ImportRulesListController] load failed',
-      );
-      state = state.copyWith(
-        status: ImportRulesListStatus.error,
-        error: error,
-      );
+      printError(error, null, '[ImportRulesListController] load failed');
+      state = state.copyWith(status: ImportRulesListStatus.error, error: error);
     } catch (error) {
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[ImportRulesListController] load failed',
-      );
-      state = state.copyWith(
-        status: ImportRulesListStatus.error,
-        error: error,
-      );
+      printError(error, null, '[ImportRulesListController] load failed');
+      state = state.copyWith(status: ImportRulesListStatus.error, error: error);
     }
   }
 
@@ -128,29 +114,18 @@ class ImportRulesListController extends StateNotifier<ImportRulesListState> {
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) rethrow;
       if (!mounted) rethrow;
-      printError(
-        error,
-        null,
-        '[ImportRulesListController] create failed',
-      );
+      printError(error, null, '[ImportRulesListController] create failed');
       state = state.copyWith(error: error);
       rethrow;
     } catch (error) {
       if (!mounted) rethrow;
-      printError(
-        error,
-        null,
-        '[ImportRulesListController] create failed',
-      );
+      printError(error, null, '[ImportRulesListController] create failed');
       state = state.copyWith(error: error);
       rethrow;
     }
   }
 
-  Future<ImportRuleOut> update(
-    String id,
-    ImportRuleCreate request,
-  ) async {
+  Future<ImportRuleOut> update(String id, ImportRuleCreate request) async {
     try {
       final updated = await _repository.updateImportRule(
         id,
@@ -182,20 +157,12 @@ class ImportRulesListController extends StateNotifier<ImportRulesListState> {
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) rethrow;
       if (!mounted) rethrow;
-      printError(
-        error,
-        null,
-        '[ImportRulesListController] update failed',
-      );
+      printError(error, null, '[ImportRulesListController] update failed');
       state = state.copyWith(error: error);
       rethrow;
     } catch (error) {
       if (!mounted) rethrow;
-      printError(
-        error,
-        null,
-        '[ImportRulesListController] update failed',
-      );
+      printError(error, null, '[ImportRulesListController] update failed');
       state = state.copyWith(error: error);
       rethrow;
     }
@@ -211,11 +178,7 @@ class ImportRulesListController extends StateNotifier<ImportRulesListState> {
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[ImportRulesListController] delete failed',
-      );
+      printError(error, null, '[ImportRulesListController] delete failed');
       if (removed.isNotEmpty) {
         state = state.copyWith(rules: [...state.rules, ...removed]);
       }
@@ -223,11 +186,7 @@ class ImportRulesListController extends StateNotifier<ImportRulesListState> {
       rethrow;
     } catch (error) {
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[ImportRulesListController] delete failed',
-      );
+      printError(error, null, '[ImportRulesListController] delete failed');
       if (removed.isNotEmpty) {
         state = state.copyWith(rules: [...state.rules, ...removed]);
       }

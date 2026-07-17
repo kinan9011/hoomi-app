@@ -11,11 +11,13 @@ final preferencesRepositoryProvider = Provider<PreferencesRepository>((ref) {
 
 class PreferencesController extends StateNotifier<UserPreferences> {
   PreferencesController(this._repo)
-      : super(const UserPreferences(
+    : super(
+        const UserPreferences(
           locale: '',
           currency: '',
           enabledModules: <String>[],
-        ));
+        ),
+      );
 
   final PreferencesRepository _repo;
 
@@ -36,9 +38,9 @@ class PreferencesController extends StateNotifier<UserPreferences> {
 
 final preferencesControllerProvider =
     StateNotifierProvider<PreferencesController, UserPreferences>((ref) {
-  final c = PreferencesController(ref.watch(preferencesRepositoryProvider));
-  // Fire-and-forget; consumers either re-render on state changes or gate
-  // on `PreferencesController.loaded` (see auth_redirect._moduleRedirect).
-  c.load();
-  return c;
-});
+      final c = PreferencesController(ref.watch(preferencesRepositoryProvider));
+      // Fire-and-forget; consumers either re-render on state changes or gate
+      // on `PreferencesController.loaded` (see auth_redirect._moduleRedirect).
+      c.load();
+      return c;
+    });

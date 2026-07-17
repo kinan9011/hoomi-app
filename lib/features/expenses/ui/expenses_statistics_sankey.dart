@@ -9,10 +9,7 @@ import '../models/expenses_models.dart';
 /// widget; we render one horizontal `BarChart` rod per unique source, with
 /// each `SankeyFlowRow` as a stacked rod-segment sized by `value`.
 class ExpensesSankeyChart extends StatelessWidget {
-  const ExpensesSankeyChart({
-    super.key,
-    required this.rows,
-  });
+  const ExpensesSankeyChart({super.key, required this.rows});
 
   final List<SankeyFlowRow> rows;
 
@@ -48,8 +45,10 @@ class ExpensesSankeyChart extends StatelessWidget {
     }
 
     final maxY = rows.fold<double>(0, (m, r) {
-      final total = bySource[r.source]!
-          .fold<double>(0, (sum, x) => sum + x.displayValue.abs());
+      final total = bySource[r.source]!.fold<double>(
+        0,
+        (sum, x) => sum + x.displayValue.abs(),
+      );
       return total > m ? total : m;
     });
     final pad = (maxY * 0.1).clamp(1.0, double.infinity);
@@ -152,10 +151,7 @@ class ExpensesSankeyChart extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: 4),
-                      Text(
-                        t,
-                        style: theme.textTheme.bodySmall,
-                      ),
+                      Text(t, style: theme.textTheme.bodySmall),
                     ],
                   ),
               ],

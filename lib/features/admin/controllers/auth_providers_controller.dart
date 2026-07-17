@@ -14,10 +14,10 @@ class AuthProvidersState {
   });
 
   const AuthProvidersState.initial()
-      : providers = const AsyncLoading(),
-        sectionError = null,
-        isSubmitting = false,
-        deletingId = null;
+    : providers = const AsyncLoading(),
+      sectionError = null,
+      isSubmitting = false,
+      deletingId = null;
 
   final AsyncValue<List<AuthProvider>> providers;
   final String? sectionError;
@@ -34,7 +34,9 @@ class AuthProvidersState {
   }) {
     return AuthProvidersState(
       providers: providers ?? this.providers,
-      sectionError: clearSectionError ? null : (sectionError ?? this.sectionError),
+      sectionError: clearSectionError
+          ? null
+          : (sectionError ?? this.sectionError),
       isSubmitting: isSubmitting ?? this.isSubmitting,
       deletingId: clearDeletingId ? null : (deletingId ?? this.deletingId),
     );
@@ -42,22 +44,22 @@ class AuthProvidersState {
 }
 
 final authProvidersControllerProvider =
-    StateNotifierProvider<AuthProvidersController, AuthProvidersState>(
-      (ref) {
-        final cancelToken = CancelToken();
-        ref.onDispose(cancelToken.cancel);
-        return AuthProvidersController(
-          repository: ref.read(adminRepositoryProvider),
-          cancelToken: cancelToken,
-        )..load();
-      },
-    );
+    StateNotifierProvider<AuthProvidersController, AuthProvidersState>((ref) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return AuthProvidersController(
+        repository: ref.read(adminRepositoryProvider),
+        cancelToken: cancelToken,
+      )..load();
+    });
 
 class AuthProvidersController extends StateNotifier<AuthProvidersState> {
-  AuthProvidersController({required AdminRepository repository, required CancelToken cancelToken})
-      : _repository = repository,
-        _cancelToken = cancelToken,
-        super(const AuthProvidersState.initial());
+  AuthProvidersController({
+    required AdminRepository repository,
+    required CancelToken cancelToken,
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(const AuthProvidersState.initial());
 
   final AdminRepository _repository;
   final CancelToken _cancelToken;
@@ -65,7 +67,9 @@ class AuthProvidersController extends StateNotifier<AuthProvidersState> {
   Future<void> load() async {
     state = state.copyWith(providers: const AsyncLoading());
     try {
-      final data = await _repository.fetchAuthProviders(cancelToken: _cancelToken);
+      final data = await _repository.fetchAuthProviders(
+        cancelToken: _cancelToken,
+      );
       state = state.copyWith(providers: AsyncData(data));
     } on DioException catch (e, stack) {
       if (e.type == DioExceptionType.cancel) return;
@@ -88,8 +92,15 @@ class AuthProvidersController extends StateNotifier<AuthProvidersState> {
       state = state.copyWith(isSubmitting: false, sectionError: e.toString());
       return;
     } catch (error) {
-      printError(error, null, '[AuthProvidersController] createProvider failed');
-      state = state.copyWith(isSubmitting: false, sectionError: error.toString());
+      printError(
+        error,
+        null,
+        '[AuthProvidersController] createProvider failed',
+      );
+      state = state.copyWith(
+        isSubmitting: false,
+        sectionError: error.toString(),
+      );
       return;
     }
     state = state.copyWith(isSubmitting: false);
@@ -98,7 +109,11 @@ class AuthProvidersController extends StateNotifier<AuthProvidersState> {
   Future<void> updateProvider(String id, AuthProviderInput input) async {
     state = state.copyWith(isSubmitting: true, clearSectionError: true);
     try {
-      await _repository.updateAuthProvider(id, input, cancelToken: _cancelToken);
+      await _repository.updateAuthProvider(
+        id,
+        input,
+        cancelToken: _cancelToken,
+      );
       await load();
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
@@ -106,8 +121,15 @@ class AuthProvidersController extends StateNotifier<AuthProvidersState> {
       state = state.copyWith(isSubmitting: false, sectionError: e.toString());
       return;
     } catch (error) {
-      printError(error, null, '[AuthProvidersController] updateProvider failed');
-      state = state.copyWith(isSubmitting: false, sectionError: error.toString());
+      printError(
+        error,
+        null,
+        '[AuthProvidersController] updateProvider failed',
+      );
+      state = state.copyWith(
+        isSubmitting: false,
+        sectionError: error.toString(),
+      );
       return;
     }
     state = state.copyWith(isSubmitting: false);
@@ -125,8 +147,15 @@ class AuthProvidersController extends StateNotifier<AuthProvidersState> {
       state = state.copyWith(clearDeletingId: true, sectionError: e.toString());
       return;
     } catch (error) {
-      printError(error, null, '[AuthProvidersController] deleteProvider failed');
-      state = state.copyWith(clearDeletingId: true, sectionError: error.toString());
+      printError(
+        error,
+        null,
+        '[AuthProvidersController] deleteProvider failed',
+      );
+      state = state.copyWith(
+        clearDeletingId: true,
+        sectionError: error.toString(),
+      );
       return;
     }
     state = state.copyWith(clearDeletingId: true);

@@ -63,10 +63,7 @@ class _ShoppingCompleteItemRowState extends State<ShoppingCompleteItemRow> {
                 value: CompleteAction.linkExisting,
                 label: Text('Link'),
               ),
-              ButtonSegment(
-                value: CompleteAction.skip,
-                label: Text('Skip'),
-              ),
+              ButtonSegment(value: CompleteAction.skip, label: Text('Skip')),
             ],
             selected: _selected != null ? {_selected!} : {},
             onSelectionChanged: (Set<CompleteAction> s) {

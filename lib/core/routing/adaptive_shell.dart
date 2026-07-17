@@ -113,7 +113,8 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
     final l10n = AppLocalizations.of(context)!;
     final hoomiColors = Theme.of(context).extension<HoomiColors>()!;
     final currentRoute = GoRouterState.of(context).uri.path;
-    final isDesktop = !kIsWeb &&
+    final isDesktop =
+        !kIsWeb &&
         (defaultTargetPlatform == TargetPlatform.macOS ||
             defaultTargetPlatform == TargetPlatform.linux ||
             defaultTargetPlatform == TargetPlatform.windows);
@@ -122,132 +123,128 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
     );
     final variant = chromeVariantFor(currentRoute);
 
-    return _wrapWithShortcuts(
-      context,
-      isDesktop,
-      switch (breakpoint) {
-        LayoutBreakpoint.compact => Scaffold(
-          appBar: switch (variant) {
-            ChromeVariant.moduleBar => AppBar(
-                leading: _DrawerButton(tooltip: l10n.openModuleDrawer),
-                title: const CollectionSwitcherTitle(),
-                automaticallyImplyLeading: false,
-                actions: [
-                  _SearchButton(isDesktop: isDesktop),
-                  const NotificationBell(),
-                ],
-              ),
-            ChromeVariant.backButton => AppBar(
-                leading: const BackButton(),
-                title: const CollectionSwitcherTitle(),
-              ),
-            ChromeVariant.none => null,
-          },
-          drawer: variant == ChromeVariant.moduleBar
-              ? ModuleDrawer(
-                  selectedRoute: currentRoute,
-                  onNavigate: (route) => _navigateFromDrawer(context, route),
-                )
-              : null,
-          body: Column(
-            children: [
-              const _WsReconnectionBanner(),
-              Expanded(child: widget.navigationShell),
+    return _wrapWithShortcuts(context, isDesktop, switch (breakpoint) {
+      LayoutBreakpoint.compact => Scaffold(
+        appBar: switch (variant) {
+          ChromeVariant.moduleBar => AppBar(
+            leading: _DrawerButton(tooltip: l10n.openModuleDrawer),
+            title: const CollectionSwitcherTitle(),
+            automaticallyImplyLeading: false,
+            actions: [
+              _SearchButton(isDesktop: isDesktop),
+              const NotificationBell(),
             ],
           ),
-          bottomNavigationBar: isOnPrimaryDestination
-              ? _NotchedBottomBar(
+          ChromeVariant.backButton => AppBar(
+            leading: const BackButton(),
+            title: const CollectionSwitcherTitle(),
+          ),
+          ChromeVariant.none => null,
+        },
+        drawer: variant == ChromeVariant.moduleBar
+            ? ModuleDrawer(
+                selectedRoute: currentRoute,
+                onNavigate: (route) => _navigateFromDrawer(context, route),
+              )
+            : null,
+        body: Column(
+          children: [
+            const _WsReconnectionBanner(),
+            Expanded(child: widget.navigationShell),
+          ],
+        ),
+        bottomNavigationBar: isOnPrimaryDestination
+            ? _NotchedBottomBar(
+                selectedIndex: widget.navigationShell.currentIndex,
+                onBranchSelected: _goToBranch,
+                hoomiColors: hoomiColors,
+                l10n: l10n,
+              )
+            : null,
+      ),
+      LayoutBreakpoint.medium => Scaffold(
+        appBar: switch (variant) {
+          ChromeVariant.moduleBar => AppBar(
+            leading: _DrawerButton(tooltip: l10n.openModuleDrawer),
+            title: const CollectionSwitcherTitle(),
+            automaticallyImplyLeading: false,
+            actions: [
+              _SearchButton(isDesktop: isDesktop),
+              const NotificationBell(),
+            ],
+          ),
+          ChromeVariant.backButton => AppBar(
+            leading: const BackButton(),
+            title: const CollectionSwitcherTitle(),
+          ),
+          ChromeVariant.none => null,
+        },
+        drawer: variant == ChromeVariant.moduleBar
+            ? ModuleDrawer(
+                selectedRoute: currentRoute,
+                onNavigate: (route) => _navigateFromDrawer(context, route),
+              )
+            : null,
+        body: Row(
+          children: [
+            NavigationRail(
+              selectedIndex: isOnPrimaryDestination
+                  ? widget.navigationShell.currentIndex
+                  : null,
+              labelType: NavigationRailLabelType.all,
+              destinations: _primaryRailDestinations(l10n),
+              onDestinationSelected: (index) => _goToBranch(index),
+            ),
+            const VerticalDivider(width: 1),
+            Expanded(
+              child: Column(
+                children: [
+                  const _WsReconnectionBanner(),
+                  Expanded(child: widget.navigationShell),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+      LayoutBreakpoint.expanded => Scaffold(
+        body: Row(
+          children: [
+            SizedBox(
+              width: 304,
+              child: SafeArea(
+                child: _DesktopSidebar(
+                  currentRoute: currentRoute,
                   selectedIndex: widget.navigationShell.currentIndex,
-                  onBranchSelected: _goToBranch,
-                  hoomiColors: hoomiColors,
-                  l10n: l10n,
-                )
-              : null,
-        ),
-        LayoutBreakpoint.medium => Scaffold(
-          appBar: switch (variant) {
-            ChromeVariant.moduleBar => AppBar(
-                leading: _DrawerButton(tooltip: l10n.openModuleDrawer),
-                title: const CollectionSwitcherTitle(),
-                automaticallyImplyLeading: false,
-                actions: [
-                  _SearchButton(isDesktop: isDesktop),
-                  const NotificationBell(),
+                  onPrimarySelected: _goToBranch,
+                  onNavigate: (route) => context.go(route),
+                  onSignOut: () {
+                    ref.read(authControllerProvider.notifier).logout();
+                  },
+                  isDesktop: isDesktop,
+                ),
+              ),
+            ),
+            const VerticalDivider(width: 1),
+            Expanded(
+              child: Column(
+                children: [
+                  const _WsReconnectionBanner(),
+                  Expanded(child: widget.navigationShell),
                 ],
               ),
-            ChromeVariant.backButton => AppBar(
-                leading: const BackButton(),
-                title: const CollectionSwitcherTitle(),
-              ),
-            ChromeVariant.none => null,
-          },
-          drawer: variant == ChromeVariant.moduleBar
-              ? ModuleDrawer(
-                  selectedRoute: currentRoute,
-                  onNavigate: (route) => _navigateFromDrawer(context, route),
-                )
-              : null,
-          body: Row(
-            children: [
-              NavigationRail(
-                selectedIndex: isOnPrimaryDestination
-                    ? widget.navigationShell.currentIndex
-                    : null,
-                labelType: NavigationRailLabelType.all,
-                destinations: _primaryRailDestinations(l10n),
-                onDestinationSelected: (index) => _goToBranch(index),
-              ),
-              const VerticalDivider(width: 1),
-              Expanded(
-                child: Column(
-                  children: [
-                    const _WsReconnectionBanner(),
-                    Expanded(child: widget.navigationShell),
-                  ],
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
-        LayoutBreakpoint.expanded => Scaffold(
-          body: Row(
-            children: [
-              SizedBox(
-                width: 304,
-                child: SafeArea(
-                  child: _DesktopSidebar(
-                    currentRoute: currentRoute,
-                    selectedIndex: widget.navigationShell.currentIndex,
-                    onPrimarySelected: _goToBranch,
-                    onNavigate: (route) => context.go(route),
-                    onSignOut: () {
-                      ref.read(authControllerProvider.notifier).logout();
-                    },
-                    isDesktop: isDesktop,
-                  ),
-                ),
-              ),
-              const VerticalDivider(width: 1),
-              Expanded(
-                child: Column(
-                  children: [
-                    const _WsReconnectionBanner(),
-                    Expanded(child: widget.navigationShell),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      },
-    );
+      ),
+    });
   }
 
   Widget _wrapWithShortcuts(
-      BuildContext context,
-      bool isDesktop,
-      Widget child,
-      ) {
+    BuildContext context,
+    bool isDesktop,
+    Widget child,
+  ) {
     if (!isDesktop) return child;
 
     final modifier = defaultTargetPlatform == TargetPlatform.macOS
@@ -257,13 +254,13 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
     return Shortcuts(
       shortcuts: {
         LogicalKeySet(modifier, LogicalKeyboardKey.keyN):
-        const _QuickCreateIntent(),
+            const _QuickCreateIntent(),
         LogicalKeySet(modifier, LogicalKeyboardKey.keyF):
-        const _OpenSearchIntent(),
+            const _OpenSearchIntent(),
         LogicalKeySet(modifier, LogicalKeyboardKey.keyK):
-        const _OpenSearchIntent(),
+            const _OpenSearchIntent(),
         LogicalKeySet(modifier, LogicalKeyboardKey.slash):
-        const _ShowShortcutsIntent(),
+            const _ShowShortcutsIntent(),
       },
       child: Actions(
         actions: {
@@ -304,15 +301,15 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
   }
 
   List<NavigationRailDestination> _primaryRailDestinations(
-      AppLocalizations l10n,
-      ) {
+    AppLocalizations l10n,
+  ) {
     return bottomNavDestinations
         .map(
           (destination) => NavigationRailDestination(
-        icon: Icon(destination.icon),
-        label: Text(destination.label(l10n)),
-      ),
-    )
+            icon: Icon(destination.icon),
+            label: Text(destination.label(l10n)),
+          ),
+        )
         .toList(growable: false);
   }
 }
@@ -445,10 +442,7 @@ class _WsReconnectionBanner extends ConsumerWidget {
                     color: colorScheme.onSurfaceVariant,
                   ),
                   const SizedBox(width: HoomiSpacing.sm),
-                  Text(
-                    l10n.wsReconnecting,
-                    style: textTheme.bodySmall,
-                  ),
+                  Text(l10n.wsReconnecting, style: textTheme.bodySmall),
                 ],
               ),
             ),
@@ -632,7 +626,9 @@ class _NotchedBottomBar extends StatelessWidget {
   Widget _buildTab(BuildContext context, int index, ColorScheme colorScheme) {
     final dest = bottomNavDestinations[index];
     final isSelected = selectedIndex == index;
-    final color = isSelected ? hoomiColors.accent : colorScheme.onSurfaceVariant;
+    final color = isSelected
+        ? hoomiColors.accent
+        : colorScheme.onSurfaceVariant;
 
     return Expanded(
       child: Semantics(
@@ -654,11 +650,10 @@ class _NotchedBottomBar extends StatelessWidget {
               const SizedBox(height: 2),
               AnimatedDefaultTextStyle(
                 duration: const Duration(milliseconds: 200),
-                style: Theme.of(context).textTheme.labelSmall!.copyWith(color: color),
-                child: Text(
-                  dest.label(l10n),
-                  overflow: TextOverflow.ellipsis,
-                ),
+                style: Theme.of(
+                  context,
+                ).textTheme.labelSmall!.copyWith(color: color),
+                child: Text(dest.label(l10n), overflow: TextOverflow.ellipsis),
               ),
             ],
           ),
@@ -675,9 +670,9 @@ class _NotchedBottomBar extends StatelessWidget {
         children: [
           Text(
             'Scan', // You can localize this string if needed
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: hoomiColors.accent,
-            ),
+            style: Theme.of(
+              context,
+            ).textTheme.labelSmall?.copyWith(color: hoomiColors.accent),
           ),
           const SizedBox(height: 8),
         ],
@@ -687,14 +682,12 @@ class _NotchedBottomBar extends StatelessWidget {
 }
 
 class _NotchedBarPainter extends CustomPainter {
-  _NotchedBarPainter({
-    required this.barColor,
-    required this.borderColor,
-  })  : _fillPaint = Paint()..color = barColor,
-        _borderPaint = Paint()
-          ..color = borderColor
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 0.5;
+  _NotchedBarPainter({required this.barColor, required this.borderColor})
+    : _fillPaint = Paint()..color = barColor,
+      _borderPaint = Paint()
+        ..color = borderColor
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.5;
 
   final Color barColor;
   final Color borderColor;

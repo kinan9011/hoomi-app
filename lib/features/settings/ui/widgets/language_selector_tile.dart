@@ -22,21 +22,13 @@ class LanguageSelectorTile extends ConsumerWidget {
       title: Text(l10n.languageLabel),
       subtitle: SegmentedButton<String>(
         segments: [
-          ButtonSegment(
-            value: 'en',
-            label: Text(l10n.languageEnglish),
-          ),
-          ButtonSegment(
-            value: 'ar',
-            label: Text(l10n.languageArabic),
-          ),
+          ButtonSegment(value: 'en', label: Text(l10n.languageEnglish)),
+          ButtonSegment(value: 'ar', label: Text(l10n.languageArabic)),
         ],
         selected: {currentCode},
         multiSelectionEnabled: false,
         onSelectionChanged: (selection) {
-          ref
-              .read(localeNotifierProvider.notifier)
-              .setLocale(selection.first);
+          ref.read(localeNotifierProvider.notifier).setLocale(selection.first);
         },
       ),
     );

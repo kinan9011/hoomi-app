@@ -28,10 +28,7 @@ class QuickCreateFab extends ConsumerWidget {
     );
   }
 
-  void _showQuickCreate(
-    BuildContext context,
-    _CreateFlags flags,
-  ) {
+  void _showQuickCreate(BuildContext context, _CreateFlags flags) {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: false,

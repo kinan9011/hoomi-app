@@ -85,9 +85,8 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
           IconButton(
             icon: const Icon(Icons.history),
             tooltip: l10n.printingWeightHistoryTooltip,
-            onPressed: () => context.push(
-              Routes.printingSpoolWeightHistory_(id: spoolId),
-            ),
+            onPressed: () =>
+                context.push(Routes.printingSpoolWeightHistory_(id: spoolId)),
           ),
           // Adjust weight icon
           IconButton(
@@ -144,14 +143,13 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
         ],
       ),
       body: RefreshIndicator(
-        onRefresh:
-            ref.read(printingSpoolDetailControllerProvider(spoolId).notifier).refresh,
+        onRefresh: ref
+            .read(printingSpoolDetailControllerProvider(spoolId).notifier)
+            .refresh,
         child: CustomScrollView(
           slivers: [
             // Spool header with color swatch, weight gauge, detail grid
-            SliverToBoxAdapter(
-              child: _SpoolHeaderSection(spool: spool),
-            ),
+            SliverToBoxAdapter(child: _SpoolHeaderSection(spool: spool)),
 
             // Print jobs section header with add button
             SliverToBoxAdapter(
@@ -165,7 +163,9 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
                 child: Row(
                   children: [
                     Expanded(
-                      child: SectionHeader(label: l10n.printingPrintJobsSection),
+                      child: SectionHeader(
+                        label: l10n.printingPrintJobsSection,
+                      ),
                     ),
                     IconButton(
                       icon: const Icon(Icons.add),
@@ -187,9 +187,9 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
                   ),
                   child: Text(
                     l10n.printingEmptyJobs,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: colors.inkMuted,
-                        ),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
                   ),
                 ),
               ),
@@ -207,9 +207,7 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
               ),
             ),
 
-            const SliverToBoxAdapter(
-              child: SizedBox(height: HoomiSpacing.xl2),
-            ),
+            const SliverToBoxAdapter(child: SizedBox(height: HoomiSpacing.xl2)),
           ],
         ),
       ),
@@ -396,8 +394,7 @@ class _SpoolHeaderSection extends StatelessWidget {
           : colorHex.trim();
       if (h.length == 6 || h.length == 8) {
         try {
-          swatchColor = Color(
-              int.parse(h.length == 6 ? 'FF$h' : h, radix: 16));
+          swatchColor = Color(int.parse(h.length == 6 ? 'FF$h' : h, radix: 16));
         } catch (e) {
           printLog('[PrintingSpoolDetailScreen] operation failed: $e');
         }

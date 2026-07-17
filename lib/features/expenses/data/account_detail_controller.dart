@@ -6,17 +6,19 @@ import '../models/expenses_models.dart';
 import 'expenses_repository.dart';
 
 final accountDetailControllerProvider =
-    StateNotifierProvider.family<AccountDetailController, AsyncValue<AccountOut>, String>(
-      (ref, accountId) {
-        final cancelToken = CancelToken();
-        ref.onDispose(cancelToken.cancel);
-        return AccountDetailController(
-          repository: ref.read(expensesRepositoryProvider),
-          accountId: accountId,
-          cancelToken: cancelToken,
-        )..load();
-      },
-    );
+    StateNotifierProvider.family<
+      AccountDetailController,
+      AsyncValue<AccountOut>,
+      String
+    >((ref, accountId) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return AccountDetailController(
+        repository: ref.read(expensesRepositoryProvider),
+        accountId: accountId,
+        cancelToken: cancelToken,
+      )..load();
+    });
 
 class AccountDetailController extends StateNotifier<AsyncValue<AccountOut>> {
   AccountDetailController({

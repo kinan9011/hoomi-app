@@ -397,8 +397,9 @@ class _AccountDetailBody extends StatelessWidget {
               leading: const Icon(Icons.receipt_long_outlined),
               title: Text(l10n.expensesTransactionViewTransactions),
               trailing: const Icon(Icons.chevron_right),
-              onTap: () =>
-                  context.push(Routes.expensesWalletTransactions_(id: account.id)),
+              onTap: () => context.push(
+                Routes.expensesWalletTransactions_(id: account.id),
+              ),
             ),
             Divider(color: colors.hairlineSoft),
           ],

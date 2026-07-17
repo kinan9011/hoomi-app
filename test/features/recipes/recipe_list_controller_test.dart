@@ -42,7 +42,10 @@ void main() {
     setUp(() {
       cancelToken = CancelToken();
       repository = _MockRecipesRepository();
-      controller = RecipeListController(repository: repository, cancelToken: cancelToken);
+      controller = RecipeListController(
+        repository: repository,
+        cancelToken: cancelToken,
+      );
     });
 
     tearDown(() => controller.dispose());
@@ -56,22 +59,34 @@ void main() {
     });
 
     test('load sets empty state when no recipes', () async {
-      when(() => repository.fetchRecipes(any(), cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => const <RecipeOutSummary>[]);
+      when(
+        () => repository.fetchRecipes(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => const <RecipeOutSummary>[]);
       await controller.load();
       expect(controller.state.status, RecipeListStatus.empty);
     });
 
     test('load sets failure state on error', () async {
-      when(() => repository.fetchRecipes(any(), cancelToken: any(named: 'cancelToken')))
-          .thenThrow(Exception('network error'));
+      when(
+        () => repository.fetchRecipes(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(Exception('network error'));
       await controller.load();
       expect(controller.state.status, RecipeListStatus.failure);
     });
 
     test('load clears error on success', () async {
-      when(() => repository.fetchRecipes(any(), cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => const <RecipeOutSummary>[]);
+      when(
+        () => repository.fetchRecipes(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => const <RecipeOutSummary>[]);
       await controller.load();
       expect(controller.state.error, isNull);
     });

@@ -154,9 +154,7 @@ class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
               child: FilledButton(
                 onPressed: () =>
                     ref.read(securityControllerProvider.notifier).setupTotp(),
-                style: FilledButton.styleFrom(
-                  backgroundColor: colors.accent,
-                ),
+                style: FilledButton.styleFrom(backgroundColor: colors.accent),
                 child: Text(
                   l10n.securityTotpSetup,
                   style: TextStyle(color: colors.accentInk),
@@ -258,9 +256,7 @@ class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
               child: FilledButton(
                 onPressed: () =>
                     ref.read(securityControllerProvider.notifier).disableTotp(),
-                style: FilledButton.styleFrom(
-                  backgroundColor: colors.danger,
-                ),
+                style: FilledButton.styleFrom(backgroundColor: colors.danger),
                 child: Text(
                   'Remove Authenticator',
                   style: TextStyle(color: colors.accentInk),
@@ -341,19 +337,14 @@ class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              l10n.securityTotpEnterCode,
-              style: theme.textTheme.bodyMedium,
-            ),
+            Text(l10n.securityTotpEnterCode, style: theme.textTheme.bodyMedium),
             const SizedBox(height: HoomiSpacing.md),
             Pinput(
               controller: _totpCodeController,
               length: 6,
               onCompleted: (code) {
                 setState(() => _showPinInput = false);
-                ref
-                    .read(securityControllerProvider.notifier)
-                    .verifyTotp(code);
+                ref.read(securityControllerProvider.notifier).verifyTotp(code);
               },
             ),
           ],
@@ -399,9 +390,8 @@ class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
                 TextButton.icon(
                   icon: const Icon(Icons.copy_all),
                   label: Text(l10n.securityTotpCopyAll),
-                  onPressed: () => Clipboard.setData(
-                    ClipboardData(text: codes.join('\n')),
-                  ),
+                  onPressed: () =>
+                      Clipboard.setData(ClipboardData(text: codes.join('\n'))),
                 ),
               ],
             ),

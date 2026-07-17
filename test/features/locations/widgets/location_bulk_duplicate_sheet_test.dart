@@ -8,20 +8,24 @@ import 'package:hoomi_app/l10n/app_localizations.dart';
 void main() {
   testWidgets('submits with count + suffix', (tester) async {
     ItemDuplicateRequest? captured;
-    await tester.pumpWidget(MaterialApp(
-      theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      home: Scaffold(
-        body: LocationBulkDuplicateSheet(
-          count: 4,
-          onSubmit: (req) {
-            captured = req;
-            Navigator.of(tester.element(find.byKey(const Key('applyButton')))).pop();
-          },
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: LocationBulkDuplicateSheet(
+            count: 4,
+            onSubmit: (req) {
+              captured = req;
+              Navigator.of(
+                tester.element(find.byKey(const Key('applyButton'))),
+              ).pop();
+            },
+          ),
         ),
       ),
-    ));
+    );
     await tester.enterText(find.byKey(const Key('suffixField')), ' (dup)');
     await tester.tap(find.byKey(const Key('applyButton')));
     await tester.pumpAndSettle();

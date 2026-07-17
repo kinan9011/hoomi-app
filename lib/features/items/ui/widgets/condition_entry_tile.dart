@@ -52,10 +52,7 @@ class ConditionEntryTile extends StatelessWidget {
             width: 12,
             height: 12,
             margin: const EdgeInsets.only(top: 4),
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: color,
-            ),
+            decoration: BoxDecoration(shape: BoxShape.circle, color: color),
           ),
           const SizedBox(width: HoomiSpacing.sm),
           Expanded(

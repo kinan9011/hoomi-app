@@ -10,16 +10,16 @@ import '../../models/shopping_models.dart';
 
 final _shoppingTemplatesProvider =
     FutureProvider.autoDispose<List<ShoppingListOut>>((ref) async {
-  final lists = await ref
-      .read(shoppingRepositoryProvider)
-      .fetchLists(const ShoppingListQuery(isTemplate: true));
-  return lists.where((l) => l.isTemplate).toList(growable: false);
-});
+      final lists = await ref
+          .read(shoppingRepositoryProvider)
+          .fetchLists(const ShoppingListQuery(isTemplate: true));
+      return lists.where((l) => l.isTemplate).toList(growable: false);
+    });
 
 final _shoppingStoresForPickerProvider =
     FutureProvider.autoDispose<List<StoreOut>>((ref) {
-  return ref.read(shoppingRepositoryProvider).fetchStores();
-});
+      return ref.read(shoppingRepositoryProvider).fetchStores();
+    });
 
 class ShoppingCreateListSheet extends ConsumerStatefulWidget {
   const ShoppingCreateListSheet({super.key, this.fromTemplate});
@@ -62,15 +62,17 @@ class _ShoppingCreateListSheetState
   void _submit() {
     final name = _nameController.text.trim();
     if (name.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('List name is required.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('List name is required.')));
       return;
     }
     final budgetText = _budgetController.text.trim();
     final budget = budgetText.isEmpty ? null : int.tryParse(budgetText);
     final description = _descriptionController.text.trim();
-    ref.read(shoppingListsControllerProvider.notifier).createList(
+    ref
+        .read(shoppingListsControllerProvider.notifier)
+        .createList(
           ShoppingListCreate(
             name: name,
             description: description.isEmpty ? '' : description,
@@ -84,22 +86,24 @@ class _ShoppingCreateListSheetState
 
   @override
   Widget build(BuildContext context) {
-    final createStatus =
-        ref.watch(shoppingListsControllerProvider).createStatus;
+    final createStatus = ref
+        .watch(shoppingListsControllerProvider)
+        .createStatus;
     final isSubmitting = createStatus == ShoppingMutationStatus.submitting;
 
-    ref.listen<ShoppingListsState>(shoppingListsControllerProvider,
-        (prev, next) {
+    ref.listen<ShoppingListsState>(shoppingListsControllerProvider, (
+      prev,
+      next,
+    ) {
       if (prev?.createStatus == ShoppingMutationStatus.submitting) {
         if (next.createStatus == ShoppingMutationStatus.success) {
           Navigator.of(context).pop();
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('List created.')),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(const SnackBar(content: Text('List created.')));
         } else if (next.createStatus == ShoppingMutationStatus.failure) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-                content: Text('Could not create list. Try again.')),
+            const SnackBar(content: Text('Could not create list. Try again.')),
           );
         }
       }
@@ -126,8 +130,7 @@ class _ShoppingCreateListSheetState
                 height: 4,
                 decoration: BoxDecoration(
                   color: Theme.of(context).colorScheme.outlineVariant,
-                  borderRadius:
-                      BorderRadius.circular(HoomiSpacing.radiusFull),
+                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
                 ),
               ),
             ),
@@ -162,19 +165,18 @@ class _ShoppingCreateListSheetState
                 DropdownMenuItem(value: 'food', child: Text('Food')),
                 DropdownMenuItem(value: 'supplies', child: Text('Supplies')),
               ],
-              onChanged: (v) =>
-                  setState(() => _selectedDefaultCategory = v),
+              onChanged: (v) => setState(() => _selectedDefaultCategory = v),
             ),
             const SizedBox(height: HoomiSpacing.md),
             TextField(
               controller: _budgetController,
-              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
               inputFormatters: [
                 FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*')),
               ],
-              decoration: const InputDecoration(
-                labelText: 'Budget (optional)',
-              ),
+              decoration: const InputDecoration(labelText: 'Budget (optional)'),
             ),
             const SizedBox(height: HoomiSpacing.md),
             stores.when(
@@ -217,10 +219,8 @@ class _ShoppingCreateListSheetState
                   hint: const Text('Select template'),
                   items: list
                       .map(
-                        (t) => DropdownMenuItem(
-                          value: t.id,
-                          child: Text(t.name),
-                        ),
+                        (t) =>
+                            DropdownMenuItem(value: t.id, child: Text(t.name)),
                       )
                       .toList(),
                   onChanged: (v) => setState(() => _selectedTemplateId = v),

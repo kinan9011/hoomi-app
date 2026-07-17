@@ -68,9 +68,7 @@ final Provider<Dio> dioProvider = Provider<Dio>((ref) {
           );
           final response = await refreshDio.post<Map<String, dynamic>>(
             AuthApiPaths.refresh,
-            options: Options(
-              headers: {'Authorization': currentToken},
-            ),
+            options: Options(headers: {'Authorization': currentToken}),
           );
           final newToken = response.data?['token'] as String?;
           if (newToken == null || newToken.isEmpty) return null;
@@ -90,9 +88,7 @@ final Provider<Dio> dioProvider = Provider<Dio>((ref) {
     ),
   );
   dio.interceptors.add(
-    GroupHeaderInterceptor(
-      readGroupId: () => ref.read(activeGroupIdProvider),
-    ),
+    GroupHeaderInterceptor(readGroupId: () => ref.read(activeGroupIdProvider)),
   );
   dio.interceptors.add(LoggingInterceptor());
   dio.interceptors.add(ErrorInterceptor());
@@ -112,7 +108,8 @@ final Provider<Dio> dioProvider = Provider<Dio>((ref) {
   dio.interceptors.add(DioCacheInterceptor(options: cacheOptions));
 
   const pinnedFingerprint = Env.pinnedCertSha256;
-  final shouldPin = kReleaseMode &&
+  final shouldPin =
+      kReleaseMode &&
       pinnedFingerprint.isNotEmpty &&
       pinnedFingerprint != 'REPLACE_WITH_PRODUCTION_CERT_SHA256';
 

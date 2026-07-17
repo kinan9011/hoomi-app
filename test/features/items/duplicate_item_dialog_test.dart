@@ -10,11 +10,12 @@ import 'package:flutter_test/flutter_test.dart';
 // the real widget ships.  Test bodies require zero edits at that point.
 // ---------------------------------------------------------------------------
 
-typedef _OnConfirmCallback = void Function(
-  bool copyMaintenance,
-  bool copyAttachments,
-  bool copyCustomFields,
-);
+typedef _OnConfirmCallback =
+    void Function(
+      bool copyMaintenance,
+      bool copyAttachments,
+      bool copyCustomFields,
+    );
 
 class DuplicateItemDialog extends StatefulWidget {
   const DuplicateItemDialog({
@@ -79,10 +80,10 @@ class _DuplicateItemDialogState extends State<DuplicateItemDialog> {
           onPressed: widget.isSubmitting
               ? null
               : () => widget.onConfirm(
-                    _copyMaintenance,
-                    _copyAttachments,
-                    _copyCustomFields,
-                  ),
+                  _copyMaintenance,
+                  _copyAttachments,
+                  _copyCustomFields,
+                ),
           child: const Text('Duplicate Item'),
         ),
       ],
@@ -99,9 +100,7 @@ void main() {
     testWidgets('all 3 checkboxes default to checked on open', (tester) async {
       await tester.pumpWidget(
         MaterialApp(
-          home: Scaffold(
-            body: DuplicateItemDialog(onConfirm: (_, __, ___) {}),
-          ),
+          home: Scaffold(body: DuplicateItemDialog(onConfirm: (_, __, ___) {})),
         ),
       );
 
@@ -115,16 +114,26 @@ void main() {
         find.byKey(const Key('copyCustomFields')),
       );
 
-      expect(maintenanceTile.value, isTrue,
-          reason: 'Copy Maintenance should default to checked');
-      expect(attachmentsTile.value, isTrue,
-          reason: 'Copy Attachments should default to checked');
-      expect(customFieldsTile.value, isTrue,
-          reason: 'Copy Custom Fields should default to checked');
+      expect(
+        maintenanceTile.value,
+        isTrue,
+        reason: 'Copy Maintenance should default to checked',
+      );
+      expect(
+        attachmentsTile.value,
+        isTrue,
+        reason: 'Copy Attachments should default to checked',
+      );
+      expect(
+        customFieldsTile.value,
+        isTrue,
+        reason: 'Copy Custom Fields should default to checked',
+      );
     });
 
-    testWidgets(
-        'tapping Keep Original closes dialog without API call', (tester) async {
+    testWidgets('tapping Keep Original closes dialog without API call', (
+      tester,
+    ) async {
       bool confirmCalled = false;
 
       await tester.pumpWidget(
@@ -154,34 +163,46 @@ void main() {
       await tester.tap(find.byKey(const Key('cancelButton')));
       await tester.pumpAndSettle();
 
-      expect(confirmCalled, isFalse,
-          reason: 'onConfirm must not be called when cancel is tapped');
-      expect(find.byType(DuplicateItemDialog), findsNothing,
-          reason: 'Dialog should be dismissed after cancel');
+      expect(
+        confirmCalled,
+        isFalse,
+        reason: 'onConfirm must not be called when cancel is tapped',
+      );
+      expect(
+        find.byType(DuplicateItemDialog),
+        findsNothing,
+        reason: 'Dialog should be dismissed after cancel',
+      );
     });
 
-    testWidgets('Duplicate Item button is disabled while isSubmitting is true',
-        (tester) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: DuplicateItemDialog(
-              isSubmitting: true,
-              onConfirm: (_, __, ___) {},
+    testWidgets(
+      'Duplicate Item button is disabled while isSubmitting is true',
+      (tester) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: DuplicateItemDialog(
+                isSubmitting: true,
+                onConfirm: (_, __, ___) {},
+              ),
             ),
           ),
-        ),
-      );
+        );
 
-      final button = tester.widget<ElevatedButton>(
-        find.byKey(const Key('confirmButton')),
-      );
-      expect(button.onPressed, isNull,
-          reason: 'ElevatedButton.onPressed must be null when isSubmitting');
-    });
+        final button = tester.widget<ElevatedButton>(
+          find.byKey(const Key('confirmButton')),
+        );
+        expect(
+          button.onPressed,
+          isNull,
+          reason: 'ElevatedButton.onPressed must be null when isSubmitting',
+        );
+      },
+    );
 
-    testWidgets('Duplicate Item button is enabled when isSubmitting is false',
-        (tester) async {
+    testWidgets('Duplicate Item button is enabled when isSubmitting is false', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -196,12 +217,16 @@ void main() {
       final button = tester.widget<ElevatedButton>(
         find.byKey(const Key('confirmButton')),
       );
-      expect(button.onPressed, isNotNull,
-          reason: 'ElevatedButton.onPressed must be set when not submitting');
+      expect(
+        button.onPressed,
+        isNotNull,
+        reason: 'ElevatedButton.onPressed must be set when not submitting',
+      );
     });
 
-    testWidgets('tapping Duplicate Item button triggers onConfirm callback',
-        (tester) async {
+    testWidgets('tapping Duplicate Item button triggers onConfirm callback', (
+      tester,
+    ) async {
       bool? gotMaintenance;
       bool? gotAttachments;
       bool? gotCustomFields;

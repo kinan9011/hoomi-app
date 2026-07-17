@@ -36,9 +36,7 @@ class PrintingPrinterDetailScreen extends ConsumerWidget {
 
     if (state.status == PrintingPrinterDetailStatus.loading &&
         state.printer == null) {
-      return Scaffold(
-        body: LoadingView(message: l10n.printingPrinterLoading),
-      );
+      return Scaffold(body: LoadingView(message: l10n.printingPrinterLoading));
     }
 
     if (state.status == PrintingPrinterDetailStatus.notFound) {
@@ -135,9 +133,7 @@ class PrintingPrinterDetailScreen extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    SectionHeader(
-                      label: l10n.printingPrinterSectionConnection,
-                    ),
+                    SectionHeader(label: l10n.printingPrinterSectionConnection),
                     _DetailRow(
                       label: l10n.printingPrinterFieldUrl,
                       value: printer.moonrakerUrl,
@@ -177,15 +173,17 @@ class PrintingPrinterDetailScreen extends ConsumerWidget {
                         ),
                         trailing: const Icon(Icons.chevron_right),
                         onTap: () => context.push(
-                          Routes.printingSpoolDetail_(id: printer.activeSpoolId!),
+                          Routes.printingSpoolDetail_(
+                            id: printer.activeSpoolId!,
+                          ),
                         ),
                       )
                     else
                       Text(
                         l10n.printingPrinterNoActiveSpool,
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: colors.inkMuted,
-                        ),
+                        style: Theme.of(
+                          context,
+                        ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
                       ),
                   ],
                 ),
@@ -201,20 +199,13 @@ class PrintingPrinterDetailScreen extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    SectionHeader(
-                      label: l10n.printingPrinterSectionMonitoring,
-                    ),
+                    SectionHeader(label: l10n.printingPrinterSectionMonitoring),
                     SwitchListTile(
                       contentPadding: EdgeInsets.zero,
                       title: Text(l10n.printingPrinterToggleMonitoring),
                       value: printer.enabled,
-                      onChanged: (v) => _onToggle(
-                        context,
-                        ref,
-                        l10n,
-                        notifier,
-                        v,
-                      ),
+                      onChanged: (v) =>
+                          _onToggle(context, ref, l10n, notifier, v),
                     ),
                   ],
                 ),
@@ -248,9 +239,7 @@ class PrintingPrinterDetailScreen extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    SectionHeader(
-                      label: l10n.printingPrinterSectionActions,
-                    ),
+                    SectionHeader(label: l10n.printingPrinterSectionActions),
                     OutlinedButton.icon(
                       icon: const Icon(Icons.wifi_tethering),
                       label: Text(l10n.printingPrinterTestConnectionButton),
@@ -278,9 +267,7 @@ class PrintingPrinterDetailScreen extends ConsumerWidget {
               ),
             ),
 
-            const SliverToBoxAdapter(
-              child: SizedBox(height: HoomiSpacing.xl2),
-            ),
+            const SliverToBoxAdapter(child: SizedBox(height: HoomiSpacing.xl2)),
           ],
         ),
       ),
@@ -323,9 +310,9 @@ class PrintingPrinterDetailScreen extends ConsumerWidget {
       }
     } catch (error) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(_errorMessage(l10n, error))),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(_errorMessage(l10n, error))));
     }
   }
 
@@ -336,9 +323,9 @@ class PrintingPrinterDetailScreen extends ConsumerWidget {
     PrintingPrinterDetailController notifier,
   ) async {
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final printer = ref.read(
-      printingPrinterDetailControllerProvider(printerId),
-    ).printer;
+    final printer = ref
+        .read(printingPrinterDetailControllerProvider(printerId))
+        .printer;
     if (printer == null) return;
 
     final confirmed = await showDialog<bool>(
@@ -379,7 +366,8 @@ class PrintingPrinterDetailScreen extends ConsumerWidget {
         ..showSnackBar(
           SnackBar(content: Text(l10n.printingPrinterDeletedSnackbar)),
         );
-    } else if (listState.mutationStatus == PrintingPrintersMutationStatus.failure) {
+    } else if (listState.mutationStatus ==
+        PrintingPrintersMutationStatus.failure) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(_errorMessage(l10n, listState.error))),
       );
@@ -397,9 +385,9 @@ class PrintingPrinterDetailScreen extends ConsumerWidget {
       await notifier.toggleEnabled(value);
     } catch (error) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(_errorMessage(l10n, error))),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(_errorMessage(l10n, error))));
     }
   }
 

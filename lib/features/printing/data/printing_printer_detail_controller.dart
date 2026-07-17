@@ -55,11 +55,13 @@ class PrintingPrinterDetailState {
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
-final printingPrinterDetailControllerProvider = StateNotifierProvider.autoDispose
-    .family<PrintingPrinterDetailController, PrintingPrinterDetailState, String>((
-      ref,
-      printerId,
-    ) {
+final printingPrinterDetailControllerProvider = StateNotifierProvider
+    .autoDispose
+    .family<
+      PrintingPrinterDetailController,
+      PrintingPrinterDetailState,
+      String
+    >((ref, printerId) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       return PrintingPrinterDetailController(
@@ -108,11 +110,7 @@ class PrintingPrinterDetailController
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[PrintingPrinterDetailController] load failed',
-      );
+      printError(error, null, '[PrintingPrinterDetailController] load failed');
       state = state.copyWith(
         status: state.printer == null
             ? PrintingPrinterDetailStatus.failure
@@ -121,11 +119,7 @@ class PrintingPrinterDetailController
       );
     } catch (error) {
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[PrintingPrinterDetailController] load failed',
-      );
+      printError(error, null, '[PrintingPrinterDetailController] load failed');
       if (error is NotFoundException) {
         state = state.copyWith(
           status: PrintingPrinterDetailStatus.notFound,

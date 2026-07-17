@@ -28,14 +28,18 @@ void main() {
   );
 
   setUp(() {
-      cancelToken = CancelToken();
+    cancelToken = CancelToken();
     mockRepo = MockSettingsRepository();
-    when(() => mockRepo.fetchTrash(cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => [itemA, itemB]);
+    when(
+      () => mockRepo.fetchTrash(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => [itemA, itemB]);
 
     container = ProviderContainer(
       overrides: [
         trashControllerProvider.overrideWith(
-          (ref) => TrashController(repository: mockRepo, cancelToken: cancelToken)..load(),
+          (ref) =>
+              TrashController(repository: mockRepo, cancelToken: cancelToken)
+                ..load(),
         ),
       ],
     );
@@ -56,8 +60,12 @@ void main() {
     test('TRS-02: restoreItem removes the item from state list', () async {
       await container.read(trashControllerProvider.notifier).load();
 
-      when(() => mockRepo.restoreTrashItem('a',
-              cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async {});
+      when(
+        () => mockRepo.restoreTrashItem(
+          'a',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async {});
       await container.read(trashControllerProvider.notifier).restoreItem('a');
 
       final state = container.read(trashControllerProvider);

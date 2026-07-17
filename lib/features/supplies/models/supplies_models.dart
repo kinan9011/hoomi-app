@@ -37,15 +37,9 @@ class SupplyCategoryOut with _$SupplyCategoryOut {
     required String id,
     required String name,
     required String description,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
     required int itemCount,
   }) = _SupplyCategoryOut;
@@ -112,21 +106,12 @@ class SupplyItemBatchOut with _$SupplyItemBatchOut {
     required String batchNumber,
     required String lotNumber,
     required String manufacturer,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? purchaseDate,
     required String notes,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   }) = _SupplyItemBatchOut;
 
@@ -180,31 +165,23 @@ class SupplyItemOut with _$SupplyItemOut {
     required String id,
     required String name,
     required String description,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) @Default(0) num quantity,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+    @Default(0)
+    num quantity,
     @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
     required PantryUnit unit,
-    @JsonKey(fromJson: _nullableExpiryFromJson)
-    String? expiryDate,
+    @JsonKey(fromJson: _nullableExpiryFromJson) String? expiryDate,
     required int lowStockThreshold,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
     num? price,
     required String barcode,
     required String notes,
     required String icon,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? consumedAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
     String? categoryId,
     SupplyCategoryOut? category,
@@ -224,15 +201,9 @@ class SupplyLocationSummary with _$SupplyLocationSummary {
     required String id,
     required String name,
     required String description,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   }) = _SupplyLocationSummary;
 

@@ -107,7 +107,7 @@ class DashboardStatsGrid extends ConsumerWidget {
                   for (int i = 0; i < cards.length; i++) ...[
                     Expanded(child: cards[i]),
                     if (i < cards.length - 1) SizedBox(width: density.gap),
-                  ]
+                  ],
                 ],
               );
             }

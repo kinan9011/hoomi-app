@@ -63,7 +63,8 @@ class ItemFormAttachmentSection extends StatefulWidget {
 
   final void Function(String category, ItemMediaUploadDraft draft) onAddQueued;
   final void Function(String category, String draftId) onRemoveQueued;
-  final void Function(String category, String draftId, String title) onRenameQueued;
+  final void Function(String category, String draftId, String title)
+  onRenameQueued;
   final void Function(int oldIndex, int newIndex) onReorderQueuedPhotos;
   final void Function(String attachmentId, String title) onRenameSaved;
   final void Function(String attachmentId) onDeleteSaved;
@@ -74,13 +75,11 @@ class ItemFormAttachmentSection extends StatefulWidget {
       _ItemFormAttachmentSectionState();
 }
 
-class _ItemFormAttachmentSectionState
-    extends State<ItemFormAttachmentSection> {
+class _ItemFormAttachmentSectionState extends State<ItemFormAttachmentSection> {
   /// Returns true if current platform uses pointer (desktop/web) for drag.
   bool get _isDesktop =>
       kIsWeb ||
-      (!kIsWeb &&
-          (Platform.isLinux || Platform.isMacOS || Platform.isWindows));
+      (!kIsWeb && (Platform.isLinux || Platform.isMacOS || Platform.isWindows));
 
   void _showCategoryThenSourceSheet(BuildContext context) {
     showAttachmentCategorySheet(
@@ -113,8 +112,9 @@ class _ItemFormAttachmentSectionState
   }
 
   bool _hasAnyAttachments() {
-    final hasQueued = widget.queuedMediaByCategory.values
-        .any((list) => list.isNotEmpty);
+    final hasQueued = widget.queuedMediaByCategory.values.any(
+      (list) => list.isNotEmpty,
+    );
     final hasSaved = widget.savedAttachments.isNotEmpty;
     return hasQueued || hasSaved;
   }
@@ -172,12 +172,11 @@ class _ItemFormAttachmentSectionState
                   Expanded(
                     child: AttachmentQueuedRow(
                       draft: draft,
-                      isUploading: draft.draftId != null &&
+                      isUploading:
+                          draft.draftId != null &&
                           widget.uploadingDraftIds.contains(draft.draftId),
-                      onDelete: () => widget.onRemoveQueued(
-                        'photo',
-                        draft.draftId ?? '',
-                      ),
+                      onDelete: () =>
+                          widget.onRemoveQueued('photo', draft.draftId ?? ''),
                       onRename: (title) => widget.onRenameQueued(
                         'photo',
                         draft.draftId ?? '',
@@ -192,12 +191,11 @@ class _ItemFormAttachmentSectionState
                 index: entry.key,
                 child: AttachmentQueuedRow(
                   draft: draft,
-                  isUploading: draft.draftId != null &&
+                  isUploading:
+                      draft.draftId != null &&
                       widget.uploadingDraftIds.contains(draft.draftId),
-                  onDelete: () => widget.onRemoveQueued(
-                    'photo',
-                    draft.draftId ?? '',
-                  ),
+                  onDelete: () =>
+                      widget.onRemoveQueued('photo', draft.draftId ?? ''),
                   onRename: (title) => widget.onRenameQueued(
                     'photo',
                     draft.draftId ?? '',
@@ -228,8 +226,7 @@ class _ItemFormAttachmentSectionState
             key: ValueKey('saved_photo_${attachment.id}'),
             attachment: attachment,
             itemId: widget.itemId,
-            onRename: (title) =>
-                widget.onRenameSaved(attachment.id, title),
+            onRename: (title) => widget.onRenameSaved(attachment.id, title),
             onDelete: () => widget.onDeleteSaved(attachment.id),
             onUndo: () => widget.onUndoDeleteSaved(attachment),
           ),
@@ -259,7 +256,8 @@ class _ItemFormAttachmentSectionState
           return AttachmentQueuedRow(
             key: ValueKey(draft.draftId ?? 'draft_${category}_${entry.key}'),
             draft: draft,
-            isUploading: draft.draftId != null &&
+            isUploading:
+                draft.draftId != null &&
                 widget.uploadingDraftIds.contains(draft.draftId),
             onDelete: () =>
                 widget.onRemoveQueued(category, draft.draftId ?? ''),
@@ -272,8 +270,7 @@ class _ItemFormAttachmentSectionState
             key: ValueKey('saved_${attachment.id}'),
             attachment: attachment,
             itemId: widget.itemId,
-            onRename: (title) =>
-                widget.onRenameSaved(attachment.id, title),
+            onRename: (title) => widget.onRenameSaved(attachment.id, title),
             onDelete: () => widget.onDeleteSaved(attachment.id),
             onUndo: () => widget.onUndoDeleteSaved(attachment),
           ),
@@ -291,9 +288,7 @@ class _ItemFormAttachmentSectionState
     // Group saved attachments by category
     final savedByCategory = <String, List<ItemAttachment>>{};
     for (final attachment in widget.savedAttachments) {
-      savedByCategory
-          .putIfAbsent(attachment.type, () => [])
-          .add(attachment);
+      savedByCategory.putIfAbsent(attachment.type, () => []).add(attachment);
     }
 
     return HoomiCard(

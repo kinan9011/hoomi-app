@@ -65,8 +65,7 @@ final printingPrintersControllerProvider =
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 
-class PrintingPrintersController
-    extends StateNotifier<PrintingPrintersState> {
+class PrintingPrintersController extends StateNotifier<PrintingPrintersState> {
   PrintingPrintersController({
     required PrintingRepository repository,
     required CancelToken cancelToken,
@@ -102,11 +101,7 @@ class PrintingPrintersController
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[PrintingPrintersController] load failed',
-      );
+      printError(error, null, '[PrintingPrintersController] load failed');
       state = state.copyWith(
         status: state.printers.isEmpty
             ? PrintingPrintersStatus.failure
@@ -115,11 +110,7 @@ class PrintingPrintersController
       );
     } catch (error) {
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[PrintingPrintersController] load failed',
-      );
+      printError(error, null, '[PrintingPrintersController] load failed');
       if (error is NotFoundException) {
         state = state.copyWith(
           status: state.printers.isEmpty

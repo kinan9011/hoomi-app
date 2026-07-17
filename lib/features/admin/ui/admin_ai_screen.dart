@@ -110,7 +110,8 @@ class _AdminAiScreenState extends ConsumerState<AdminAiScreen> {
                         const Text('No configurable settings available.')
                       else
                         ...config.settings.keys.map((key) {
-                          final ctrl = _fieldControllers[key] ??
+                          final ctrl =
+                              _fieldControllers[key] ??
                               TextEditingController(
                                 text: config.settings[key]?.toString() ?? '',
                               );

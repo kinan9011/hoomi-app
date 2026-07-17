@@ -79,9 +79,7 @@ class SupplyItemCard extends ConsumerWidget {
                         Text(
                           item.location!.name,
                           textAlign: TextAlign.end,
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodySmall
+                          style: Theme.of(context).textTheme.bodySmall
                               ?.copyWith(color: colors.inkSoft),
                         ),
                     ],
@@ -97,10 +95,9 @@ class SupplyItemCard extends ConsumerWidget {
                       const Spacer(),
                       Text(
                         '${item.quantity} ${item.unit.name}',
-                        style: Theme.of(context)
-                            .textTheme
-                            .bodySmall
-                            ?.copyWith(color: colors.inkSoft),
+                        style: Theme.of(
+                          context,
+                        ).textTheme.bodySmall?.copyWith(color: colors.inkSoft),
                       ),
                     ],
                   ),
@@ -141,10 +138,7 @@ class SupplyItemCard extends ConsumerWidget {
                 PopupMenuItem(
                   value: _SupplyAction.delete,
                   child: ListTile(
-                    leading: Icon(
-                      Icons.delete_outline,
-                      color: colors.danger,
-                    ),
+                    leading: Icon(Icons.delete_outline, color: colors.danger),
                     title: Text(
                       l10n.pantrySuppliesDeleteItemMenu,
                       style: TextStyle(color: colors.danger),
@@ -174,10 +168,7 @@ Widget _categoryBadge(String? name, HoomiColors colors) {
     ),
     child: Text(
       name,
-      style: const TextStyle(
-        fontSize: 13,
-        fontWeight: FontWeight.w600,
-      ),
+      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
     ),
   );
 }
@@ -203,15 +194,18 @@ Widget _lowStockBadge(AppLocalizations l10n, HoomiColors colors) {
   );
 }
 
-Widget _expiryChip(String? expiryIso, AppLocalizations l10n, HoomiColors colors) {
+Widget _expiryChip(
+  String? expiryIso,
+  AppLocalizations l10n,
+  HoomiColors colors,
+) {
   if (expiryIso == null || expiryIso.isEmpty) {
     return const SizedBox.shrink();
   }
   final expiry = DateTime.tryParse(expiryIso);
   if (expiry == null) return const SizedBox.shrink();
   final today = DateUtils.dateOnly(DateTime.now());
-  final daysUntilExpiry =
-      DateUtils.dateOnly(expiry).difference(today).inDays;
+  final daysUntilExpiry = DateUtils.dateOnly(expiry).difference(today).inDays;
 
   final String label;
   final Color bg;
@@ -236,11 +230,7 @@ Widget _expiryChip(String? expiryIso, AppLocalizations l10n, HoomiColors colors)
     ),
     child: Text(
       label,
-      style: TextStyle(
-        fontSize: 13,
-        fontWeight: FontWeight.w600,
-        color: bg,
-      ),
+      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: bg),
     ),
   );
 }

@@ -105,9 +105,7 @@ class _SuppliesColumnsSheetState extends State<SuppliesColumnsSheet> {
                   widget.onApply(_selectedColumns);
                   Navigator.of(context).pop();
                 },
-                child: Text(
-                  AppLocalizations.of(context)!.foodFilterApply,
-                ),
+                child: Text(AppLocalizations.of(context)!.foodFilterApply),
               ),
             ),
           ],

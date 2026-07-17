@@ -24,7 +24,8 @@ class FoodFilterSheet extends ConsumerStatefulWidget {
     bool? expiringSoon,
     bool? lowStock,
     String? locationId,
-  }) onApply;
+  })
+  onApply;
 
   @override
   ConsumerState<FoodFilterSheet> createState() => _FoodFilterSheetState();
@@ -53,8 +54,7 @@ class _FoodFilterSheetState extends ConsumerState<FoodFilterSheet> {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
     final viewInsets = MediaQuery.viewInsetsOf(context);
-    final categories =
-        ref.watch(foodCategoriesControllerProvider).categories;
+    final categories = ref.watch(foodCategoriesControllerProvider).categories;
     final foodState = ref.watch(foodControllerProvider);
 
     return Padding(
@@ -76,8 +76,7 @@ class _FoodFilterSheetState extends ConsumerState<FoodFilterSheet> {
                 height: 4,
                 decoration: BoxDecoration(
                   color: colors.surfaceAlt,
-                  borderRadius:
-                      BorderRadius.circular(HoomiSpacing.radiusFull),
+                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
                 ),
               ),
             ),
@@ -87,7 +86,10 @@ class _FoodFilterSheetState extends ConsumerState<FoodFilterSheet> {
               children: [
                 Text(l10n.foodFilterTitle, style: textTheme.titleLarge),
                 Text(
-                  l10n.foodItemsShowingCount(foodState.items.length, foodState.total),
+                  l10n.foodItemsShowingCount(
+                    foodState.items.length,
+                    foodState.total,
+                  ),
                   style: textTheme.bodySmall?.copyWith(color: colors.inkSoft),
                 ),
               ],

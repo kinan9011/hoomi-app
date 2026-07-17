@@ -114,9 +114,7 @@ class _PrintingBatchSpoolFormSheetState
       setState(() => _submitting = false);
       ScaffoldMessenger.of(context)
         ..clearSnackBars()
-        ..showSnackBar(
-          SnackBar(content: Text(l10n.printingBatchCreateError)),
-        );
+        ..showSnackBar(SnackBar(content: Text(l10n.printingBatchCreateError)));
     }
   }
 
@@ -175,17 +173,14 @@ class _PrintingBatchSpoolFormSheetState
                   itemCount: _rows.length,
                   separatorBuilder: (_, _) =>
                       const SizedBox(height: HoomiSpacing.sm),
-                  itemBuilder: (context, i) =>
-                      _BatchRowTile(
-                        state: _rows[i],
-                        index: i,
-                        onRemove: _rows.length > 1
-                            ? () => _removeRow(i)
-                            : null,
-                        onChanged: () {
-                          if (mounted) setState(() {});
-                        },
-                      ),
+                  itemBuilder: (context, i) => _BatchRowTile(
+                    state: _rows[i],
+                    index: i,
+                    onRemove: _rows.length > 1 ? () => _removeRow(i) : null,
+                    onChanged: () {
+                      if (mounted) setState(() {});
+                    },
+                  ),
                 ),
               ),
               const SizedBox(height: HoomiSpacing.sm),
@@ -233,9 +228,7 @@ class _PrintingBatchSpoolFormSheetState
                           ? const SizedBox(
                               width: 20,
                               height: 20,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                              ),
+                              child: CircularProgressIndicator(strokeWidth: 2),
                             )
                           : Text(
                               l10n.printingBatchCreateSubmitCta(_rows.length),
@@ -363,9 +356,7 @@ class _BatchRowTile extends ConsumerWidget {
             inputFormatters: [
               FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}')),
             ],
-            decoration: const InputDecoration(
-              labelText: 'Price (optional)',
-            ),
+            decoration: const InputDecoration(labelText: 'Price (optional)'),
             onChanged: (_) => onChanged(),
           ),
           const SizedBox(height: HoomiSpacing.sm),
@@ -393,8 +384,9 @@ class _BatchRowTile extends ConsumerWidget {
       builder: (_) => PrintingFilamentPickerSheet(
         selectedFilamentId: state.materialId,
         onSelected: (id) {
-          final filaments =
-              ref.read(printingFilamentsControllerProvider).filaments;
+          final filaments = ref
+              .read(printingFilamentsControllerProvider)
+              .filaments;
           final filament = filaments.where((f) => f.id == id).firstOrNull;
           state.materialId = id;
           state.materialName = filament?.name;

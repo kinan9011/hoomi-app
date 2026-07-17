@@ -93,9 +93,7 @@ class SecurityAuthLinksSection extends ConsumerWidget {
 
   void _showComingSoon(BuildContext context) {
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Coming soon in a future update'),
-      ),
+      const SnackBar(content: Text('Coming soon in a future update')),
     );
   }
 }

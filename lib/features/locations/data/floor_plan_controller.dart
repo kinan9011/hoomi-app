@@ -8,7 +8,14 @@ import 'locations_repository.dart';
 
 enum FloorPlanLoadStatus { initial, loading, loaded, empty, failure }
 
-enum FloorPlanMutationStatus { idle, uploading, saving, deleting, success, failure }
+enum FloorPlanMutationStatus {
+  idle,
+  uploading,
+  saving,
+  deleting,
+  success,
+  failure,
+}
 
 class FloorPlanState {
   const FloorPlanState({
@@ -52,7 +59,9 @@ class FloorPlanState {
       floorPlan: clearFloorPlan ? null : (floorPlan ?? this.floorPlan),
       placementMode: placementMode ?? this.placementMode,
       error: clearError ? null : (error ?? this.error),
-      mutationError: clearMutationError ? null : (mutationError ?? this.mutationError),
+      mutationError: clearMutationError
+          ? null
+          : (mutationError ?? this.mutationError),
     );
   }
 }
@@ -74,7 +83,10 @@ class FloorPlanController extends StateNotifier<FloorPlanState> {
   Future<void> load() async {
     state = state.copyWith(loadStatus: FloorPlanLoadStatus.loading);
     try {
-      final plan = await _repository.fetchFloorPlan(_locationId, cancelToken: _cancelToken);
+      final plan = await _repository.fetchFloorPlan(
+        _locationId,
+        cancelToken: _cancelToken,
+      );
       if (plan == null) {
         state = state.copyWith(loadStatus: FloorPlanLoadStatus.empty);
       } else {
@@ -89,14 +101,21 @@ class FloorPlanController extends StateNotifier<FloorPlanState> {
       state = state.copyWith(loadStatus: FloorPlanLoadStatus.failure, error: e);
     } catch (error) {
       printError(error, null, '[FloorPlanController] load failed');
-      state = state.copyWith(loadStatus: FloorPlanLoadStatus.failure, error: error);
+      state = state.copyWith(
+        loadStatus: FloorPlanLoadStatus.failure,
+        error: error,
+      );
     }
   }
 
   Future<void> uploadFloorPlan(String filePath) async {
     state = state.copyWith(mutationStatus: FloorPlanMutationStatus.uploading);
     try {
-      final result = await _repository.uploadFloorPlan(_locationId, filePath, cancelToken: _cancelToken);
+      final result = await _repository.uploadFloorPlan(
+        _locationId,
+        filePath,
+        cancelToken: _cancelToken,
+      );
       state = state.copyWith(
         mutationStatus: FloorPlanMutationStatus.success,
         floorPlan: result.copyWith(locationId: _locationId),
@@ -134,7 +153,11 @@ class FloorPlanController extends StateNotifier<FloorPlanState> {
     final updatedMarkers = [...existing, newMarker];
     state = state.copyWith(mutationStatus: FloorPlanMutationStatus.saving);
     try {
-      await _repository.updateFloorPlanMarkers(_locationId, updatedMarkers, cancelToken: _cancelToken);
+      await _repository.updateFloorPlanMarkers(
+        _locationId,
+        updatedMarkers,
+        cancelToken: _cancelToken,
+      );
       state = state.copyWith(
         mutationStatus: FloorPlanMutationStatus.success,
         floorPlan: state.floorPlan?.copyWith(markers: updatedMarkers),
@@ -157,10 +180,16 @@ class FloorPlanController extends StateNotifier<FloorPlanState> {
 
   Future<void> deleteMarker(String markerId) async {
     final existing = state.floorPlan?.markers ?? const <FloorPlanMarker>[];
-    final filteredMarkers = existing.where((m) => m.id != markerId).toList(growable: false);
+    final filteredMarkers = existing
+        .where((m) => m.id != markerId)
+        .toList(growable: false);
     state = state.copyWith(mutationStatus: FloorPlanMutationStatus.saving);
     try {
-      await _repository.updateFloorPlanMarkers(_locationId, filteredMarkers, cancelToken: _cancelToken);
+      await _repository.updateFloorPlanMarkers(
+        _locationId,
+        filteredMarkers,
+        cancelToken: _cancelToken,
+      );
       state = state.copyWith(
         mutationStatus: FloorPlanMutationStatus.success,
         floorPlan: state.floorPlan?.copyWith(markers: filteredMarkers),
@@ -218,15 +247,13 @@ class FloorPlanController extends StateNotifier<FloorPlanState> {
   }
 }
 
-final floorPlanControllerProvider = StateNotifierProvider.autoDispose.family<
-    FloorPlanController, FloorPlanState, String>(
-  (ref, locationId) {
-    final cancelToken = CancelToken();
-    ref.onDispose(cancelToken.cancel);
-    return FloorPlanController(
-      repository: ref.read(locationsRepositoryProvider),
-      locationId: locationId,
-      cancelToken: cancelToken,
-    )..load();
-  },
-);
+final floorPlanControllerProvider = StateNotifierProvider.autoDispose
+    .family<FloorPlanController, FloorPlanState, String>((ref, locationId) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return FloorPlanController(
+        repository: ref.read(locationsRepositoryProvider),
+        locationId: locationId,
+        cancelToken: cancelToken,
+      )..load();
+    });

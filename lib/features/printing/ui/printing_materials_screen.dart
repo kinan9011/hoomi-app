@@ -58,8 +58,7 @@ class PrintingMaterialsScreen extends ConsumerWidget {
           IconButton(
             icon: const Icon(Icons.business_outlined),
             tooltip: 'Manufacturers',
-            onPressed: () =>
-                context.push(Routes.printingManufacturers_),
+            onPressed: () => context.push(Routes.printingManufacturers_),
           ),
           IconButton(
             icon: const Icon(Icons.add),
@@ -77,7 +76,14 @@ class PrintingMaterialsScreen extends ConsumerWidget {
         onRefresh: notifier.refresh,
         child: state.filaments.isEmpty
             ? _buildEmptyState(context, l10n)
-            : _buildList(context, ref, l10n, state.filaments, notifier, density),
+            : _buildList(
+                context,
+                ref,
+                l10n,
+                state.filaments,
+                notifier,
+                density,
+              ),
       ),
     );
   }
@@ -120,7 +126,8 @@ class PrintingMaterialsScreen extends ConsumerWidget {
         return _FilamentCardWithMenu(
           filament: filament,
           onEdit: () => _showEditDialog(context, filament),
-          onDelete: () => _showDeleteConfirm(context, ref, l10n, notifier, filament),
+          onDelete: () =>
+              _showDeleteConfirm(context, ref, l10n, notifier, filament),
         );
       },
     );
@@ -193,10 +200,7 @@ class _FilamentCardWithMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        PrintingFilamentCard(
-          filament: filament,
-          onTap: onEdit,
-        ),
+        PrintingFilamentCard(filament: filament, onTap: onEdit),
         Positioned(
           top: 0,
           right: 0,

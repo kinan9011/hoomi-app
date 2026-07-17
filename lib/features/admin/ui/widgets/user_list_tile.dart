@@ -51,7 +51,14 @@ class UserListTile extends ConsumerWidget {
             )
           : PopupMenuButton<String>(
               icon: const Icon(Icons.more_vert),
-              onSelected: (value) => _onAction(context, ref, l10n, hoomiColors, colorScheme, value),
+              onSelected: (value) => _onAction(
+                context,
+                ref,
+                l10n,
+                hoomiColors,
+                colorScheme,
+                value,
+              ),
               itemBuilder: (_) => _buildItems(l10n, hoomiColors, colorScheme),
             ),
     );
@@ -169,9 +176,11 @@ class UserListTile extends ConsumerWidget {
     BuildContext context,
     AppLocalizations l10n,
     HoomiColors? hoomiColors,
-    ColorScheme colorScheme,
-    {required String title, required String body, required String confirmLabel}
-  ) {
+    ColorScheme colorScheme, {
+    required String title,
+    required String body,
+    required String confirmLabel,
+  }) {
     final dangerColor = hoomiColors?.danger ?? colorScheme.error;
     return showDialog<bool>(
       context: context,

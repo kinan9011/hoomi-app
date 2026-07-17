@@ -71,13 +71,13 @@ class MoreMenuScreen extends ConsumerWidget {
             () => context.push(Routes.settings_),
           ),
           if (isSuperuser)
-          _tile(
-            context,
-            colors,
-            Icons.admin_panel_settings_outlined,
-            l10n.adminPanelTitle,
-            () => context.push(Routes.adminUsers_),
-          ),
+            _tile(
+              context,
+              colors,
+              Icons.admin_panel_settings_outlined,
+              l10n.adminPanelTitle,
+              () => context.push(Routes.adminUsers_),
+            ),
           _tile(
             context,
             colors,

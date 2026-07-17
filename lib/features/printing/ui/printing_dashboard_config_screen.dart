@@ -21,8 +21,9 @@ class PrintingDashboardConfigScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(printingDashboardConfigControllerProvider);
-    final notifier =
-        ref.read(printingDashboardConfigControllerProvider.notifier);
+    final notifier = ref.read(
+      printingDashboardConfigControllerProvider.notifier,
+    );
     final colors = Theme.of(context).extension<HoomiColors>()!;
 
     ref.listen<PrintingDashboardConfigState>(
@@ -77,9 +78,7 @@ class PrintingDashboardConfigScreen extends ConsumerWidget {
           onReorder: notifier.reorder,
           proxyDecorator: (child, index, animation) => Material(
             color: Colors.transparent,
-            child: HoomiCard(
-              child: child,
-            ),
+            child: HoomiCard(child: child),
           ),
           itemBuilder: (context, index) {
             final widget = state.widgets[index];
@@ -152,22 +151,13 @@ class _WidgetRow extends StatelessWidget {
                   horizontal: HoomiSpacing.xs,
                   vertical: HoomiSpacing.sm,
                 ),
-                child: Icon(
-                  Icons.drag_handle,
-                  color: colors.inkMuted,
-                ),
+                child: Icon(Icons.drag_handle, color: colors.inkMuted),
               ),
             ),
             Expanded(
-              child: Text(
-                title,
-                style: Theme.of(context).textTheme.titleSmall,
-              ),
+              child: Text(title, style: Theme.of(context).textTheme.titleSmall),
             ),
-            Switch(
-              value: widget.visible,
-              onChanged: onToggle,
-            ),
+            Switch(value: widget.visible, onChanged: onToggle),
           ],
         ),
       ),

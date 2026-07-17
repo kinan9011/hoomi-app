@@ -14,8 +14,7 @@ class SecurityEventsSection extends ConsumerStatefulWidget {
       _SecurityEventsSectionState();
 }
 
-class _SecurityEventsSectionState
-    extends ConsumerState<SecurityEventsSection> {
+class _SecurityEventsSectionState extends ConsumerState<SecurityEventsSection> {
   bool _expanded = false;
   Future<List<SecurityEvent>>? _eventsFuture;
 
@@ -23,8 +22,9 @@ class _SecurityEventsSectionState
     setState(() {
       _expanded = expanded;
       if (expanded && _eventsFuture == null) {
-        _eventsFuture =
-            ref.read(securityRepositoryProvider).fetchSecurityEvents();
+        _eventsFuture = ref
+            .read(securityRepositoryProvider)
+            .fetchSecurityEvents();
       }
     });
   }
@@ -78,14 +78,19 @@ class _EventTile extends StatelessWidget {
 
     return ListTile(
       leading: const Icon(Icons.shield_outlined),
-      title: Text(_humanize(event.eventType), style: theme.textTheme.bodyMedium),
+      title: Text(
+        _humanize(event.eventType),
+        style: theme.textTheme.bodyMedium,
+      ),
       subtitle: Text(subtitle),
     );
   }
 
-  String _humanize(String s) =>
-      s.replaceAll('_', ' ').split(' ').map((w) =>
-          w.isEmpty ? w : '${w[0].toUpperCase()}${w.substring(1)}').join(' ');
+  String _humanize(String s) => s
+      .replaceAll('_', ' ')
+      .split(' ')
+      .map((w) => w.isEmpty ? w : '${w[0].toUpperCase()}${w.substring(1)}')
+      .join(' ');
 
   String _formatDate(DateTime dt) =>
       '${dt.year}-${dt.month.toString().padLeft(2, '0')}-${dt.day.toString().padLeft(2, '0')}';

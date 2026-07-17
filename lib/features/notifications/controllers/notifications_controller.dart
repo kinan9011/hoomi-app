@@ -53,31 +53,32 @@ class NotificationsState {
       isLoadingMore: isLoadingMore ?? this.isLoadingMore,
       unreadCount: unreadCount ?? this.unreadCount,
       typeFilter: clearTypeFilter ? null : (typeFilter ?? this.typeFilter),
-      sectionError:
-          clearSectionError ? null : (sectionError ?? this.sectionError),
+      sectionError: clearSectionError
+          ? null
+          : (sectionError ?? this.sectionError),
     );
   }
 }
 
 final notificationsControllerProvider =
     StateNotifierProvider<NotificationsController, NotificationsState>((ref) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  final controller = NotificationsController(
-    repository: ref.read(notificationsRepositoryProvider),
-    cancelToken: cancelToken,
-  )..load();
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      final controller = NotificationsController(
+        repository: ref.read(notificationsRepositoryProvider),
+        cancelToken: cancelToken,
+      )..load();
 
-  ref.listen<AsyncValue<WsEvent>>(wsEventStreamProvider, (_, next) {
-    next.whenData((event) {
-      event.mapOrNull(
-        notificationReceived: (_) => controller.fetchUnreadCount(),
-      );
+      ref.listen<AsyncValue<WsEvent>>(wsEventStreamProvider, (_, next) {
+        next.whenData((event) {
+          event.mapOrNull(
+            notificationReceived: (_) => controller.fetchUnreadCount(),
+          );
+        });
+      });
+
+      return controller;
     });
-  });
-
-  return controller;
-});
 
 class NotificationsController extends StateNotifier<NotificationsState> {
   NotificationsController({
@@ -140,16 +141,10 @@ class NotificationsController extends StateNotifier<NotificationsState> {
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[NotificationsController] loadMore failed');
-      state = state.copyWith(
-        isLoadingMore: false,
-        sectionError: e.toString(),
-      );
+      state = state.copyWith(isLoadingMore: false, sectionError: e.toString());
     } catch (e) {
       printError(e, null, '[NotificationsController] loadMore failed');
-      state = state.copyWith(
-        isLoadingMore: false,
-        sectionError: e.toString(),
-      );
+      state = state.copyWith(isLoadingMore: false, sectionError: e.toString());
     }
   }
 
@@ -165,12 +160,20 @@ class NotificationsController extends StateNotifier<NotificationsState> {
       await _repository.deleteNotification(id, cancelToken: _cancelToken);
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
-      printError(e, null, '[NotificationsController] deleteNotification failed');
+      printError(
+        e,
+        null,
+        '[NotificationsController] deleteNotification failed',
+      );
       // Restore original list on failure
       await load();
       rethrow;
     } catch (e) {
-      printError(e, null, '[NotificationsController] deleteNotification failed');
+      printError(
+        e,
+        null,
+        '[NotificationsController] deleteNotification failed',
+      );
       // Restore original list on failure
       await load();
       rethrow;
@@ -192,15 +195,14 @@ class NotificationsController extends StateNotifier<NotificationsState> {
   }
 
   void setTypeFilter(String? type) {
-    state = state.copyWith(
-      typeFilter: type,
-      clearTypeFilter: type == null,
-    );
+    state = state.copyWith(typeFilter: type, clearTypeFilter: type == null);
   }
 
   Future<void> fetchUnreadCount() async {
     try {
-      final count = await _repository.fetchUnreadCount(cancelToken: _cancelToken);
+      final count = await _repository.fetchUnreadCount(
+        cancelToken: _cancelToken,
+      );
       if (mounted) {
         state = state.copyWith(unreadCount: count);
       }

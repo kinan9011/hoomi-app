@@ -80,7 +80,9 @@ class _AuthProviderDialogState extends ConsumerState<AuthProviderDialog> {
     final theme = Theme.of(context);
 
     return AlertDialog(
-      title: Text(isEdit ? l10n.adminAuthEditProvider : l10n.adminAuthAddProvider),
+      title: Text(
+        isEdit ? l10n.adminAuthEditProvider : l10n.adminAuthAddProvider,
+      ),
       content: ConstrainedBox(
         constraints: BoxConstraints(
           maxWidth: MediaQuery.sizeOf(context).width - 48 < 480

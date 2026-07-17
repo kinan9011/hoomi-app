@@ -14,18 +14,17 @@ RecipeScrapeResponse _scrape({
   bool partial = false,
   List<String>? tags,
   String name = 'Pancakes',
-}) =>
-    RecipeScrapeResponse(
-      recipe: ScrapedRecipeData(
-        name: name,
-        description: 'Light and fluffy',
-        ingredients: const [],
-        steps: const [],
-      ),
-      imageUrl: 'https://example.com/img.jpg',
-      partial: partial,
-      tags: tags,
-    );
+}) => RecipeScrapeResponse(
+  recipe: ScrapedRecipeData(
+    name: name,
+    description: 'Light and fluffy',
+    ingredients: const [],
+    steps: const [],
+  ),
+  imageUrl: 'https://example.com/img.jpg',
+  partial: partial,
+  tags: tags,
+);
 
 void main() {
   late _MockRecipesRepository repo;
@@ -36,9 +35,7 @@ void main() {
 
   Widget wrap(Widget child) {
     return ProviderScope(
-      overrides: [
-        recipesRepositoryProvider.overrideWithValue(repo),
-      ],
+      overrides: [recipesRepositoryProvider.overrideWithValue(repo)],
       child: MaterialApp(
         theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -49,34 +46,46 @@ void main() {
   }
 
   testWidgets('partial=true shows warning banner', (tester) async {
-    await tester.pumpWidget(wrap(RecipeScrapePreview(scrapeResult: _scrape(partial: true))));
+    await tester.pumpWidget(
+      wrap(RecipeScrapePreview(scrapeResult: _scrape(partial: true))),
+    );
     await tester.pump();
-    expect(find.textContaining('Partial scrape'), findsOneWidget);
+    expect(find.textContaining('Partial extraction'), findsOneWidget);
     expect(find.byIcon(Icons.warning_amber_rounded), findsOneWidget);
   });
 
   testWidgets('partial=false does not show warning banner', (tester) async {
-    await tester.pumpWidget(wrap(RecipeScrapePreview(scrapeResult: _scrape(partial: false))));
+    await tester.pumpWidget(
+      wrap(RecipeScrapePreview(scrapeResult: _scrape(partial: false))),
+    );
     await tester.pump();
-    expect(find.textContaining('Partial scrape'), findsNothing);
+    expect(find.textContaining('Partial extraction'), findsNothing);
   });
 
   testWidgets('tags=null renders no chips', (tester) async {
-    await tester.pumpWidget(wrap(RecipeScrapePreview(scrapeResult: _scrape(tags: null))));
+    await tester.pumpWidget(
+      wrap(RecipeScrapePreview(scrapeResult: _scrape(tags: null))),
+    );
     await tester.pump();
     expect(find.text('breakfast'), findsNothing);
   });
 
   testWidgets('tags=empty renders no chips', (tester) async {
-    await tester.pumpWidget(wrap(RecipeScrapePreview(scrapeResult: _scrape(tags: const []))));
+    await tester.pumpWidget(
+      wrap(RecipeScrapePreview(scrapeResult: _scrape(tags: const []))),
+    );
     await tester.pump();
     expect(find.text('breakfast'), findsNothing);
   });
 
   testWidgets('tags non-empty renders chips', (tester) async {
-    await tester.pumpWidget(wrap(RecipeScrapePreview(
-      scrapeResult: _scrape(tags: const ['breakfast', 'quick']),
-    )));
+    await tester.pumpWidget(
+      wrap(
+        RecipeScrapePreview(
+          scrapeResult: _scrape(tags: const ['breakfast', 'quick']),
+        ),
+      ),
+    );
     await tester.pump();
     expect(find.text('breakfast'), findsOneWidget);
     expect(find.text('quick'), findsOneWidget);

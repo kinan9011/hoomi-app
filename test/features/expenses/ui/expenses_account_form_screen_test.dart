@@ -22,7 +22,7 @@ class _MockAccountDetailController extends Mock
 
 class _StubCurrenciesController extends CurrenciesController {
   _StubCurrenciesController({required super.prefs})
-      : super(repository: _MockRepo()) {
+    : super(repository: _MockRepo()) {
     state = const [
       CurrencyDto(code: 'USD', name: 'US Dollar', symbol: r'$'),
       CurrencyDto(code: 'EUR', name: 'Euro', symbol: '€'),
@@ -79,14 +79,8 @@ void main() {
       await tester.tap(find.byType(DropdownButtonFormField<String>));
       await tester.pumpAndSettle();
 
-      expect(
-        find.text('USD — US Dollar (\$)').hitTestable(),
-        findsOneWidget,
-      );
-      expect(
-        find.text('EUR — Euro (€)').hitTestable(),
-        findsOneWidget,
-      );
+      expect(find.text('USD — US Dollar (\$)').hitTestable(), findsOneWidget);
+      expect(find.text('EUR — Euro (€)').hitTestable(), findsOneWidget);
     },
   );
 

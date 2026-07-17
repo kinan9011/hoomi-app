@@ -32,7 +32,10 @@ class _StubItemsRepository extends ItemsRepository {
   int fetchCallCount = 0;
 
   @override
-  Future<ItemsPage> fetchItems(ItemsQuery query, {CancelToken? cancelToken}) async {
+  Future<ItemsPage> fetchItems(
+    ItemsQuery query, {
+    CancelToken? cancelToken,
+  }) async {
     fetchCallCount++;
     return fetchResult ??
         const ItemsPage(page: 1, pageSize: 10, total: 0, items: []);
@@ -51,10 +54,7 @@ class _StubSuppliesRepository extends SuppliesRepository {
     CancelToken? cancelToken,
   }) async {
     fetchCallCount++;
-    return SupplyItemPaginatedResult(
-      items: items,
-      total: items.length,
-    );
+    return SupplyItemPaginatedResult(items: items, total: items.length);
   }
 }
 
@@ -176,8 +176,9 @@ void main() {
     await tester.pump();
   }
 
-  testWidgets('SRCH-01: overlay renders with autofocused TextField',
-      (tester) async {
+  testWidgets('SRCH-01: overlay renders with autofocused TextField', (
+    tester,
+  ) async {
     await pumpOverlay(tester);
 
     expect(find.byType(TextField), findsOneWidget);
@@ -194,87 +195,90 @@ void main() {
       await tester.enterText(find.byType(TextField), 'a');
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
-      expect(itemsStub.fetchCallCount, 0,
-          reason: '1 char must not trigger search');
+      expect(
+        itemsStub.fetchCallCount,
+        0,
+        reason: '1 char must not trigger search',
+      );
 
       await tester.enterText(find.byType(TextField), 'ab');
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
-      expect(itemsStub.fetchCallCount, 0,
-          reason: 'Should not trigger before 300ms debounce');
+      expect(
+        itemsStub.fetchCallCount,
+        0,
+        reason: 'Should not trigger before 300ms debounce',
+      );
 
       await tester.pump(const Duration(milliseconds: 250));
-      expect(itemsStub.fetchCallCount, 1,
-          reason: '2+ chars should trigger search after debounce');
-    },
-  );
-
-  testWidgets(
-    'SRCH-03: typing 2+ chars fans out to supplies/tags/locations',
-    (tester) async {
-      await pumpOverlay(tester);
-
-      await tester.enterText(find.byType(TextField), 'ab');
-      await tester.pump(const Duration(milliseconds: 400));
-
-      expect(itemsStub.fetchCallCount, 1);
-      expect(suppliesStub.fetchCallCount, 1);
-      expect(tagsStub.fetchCallCount, 1);
-      expect(locationsStub.fetchCallCount, 1);
-    },
-  );
-
-  testWidgets(
-    'SRCH-04: tags/locations are client-filtered by name contains',
-    (tester) async {
-      final now = DateTime.now();
-      tagsStub = _StubTagsRepository(
-        tags: [
-          InventoryTag(
-            id: 't-1',
-            name: 'Holiday',
-            createdAt: now,
-            updatedAt: now,
-          ),
-          InventoryTag(
-            id: 't-2',
-            name: 'Office',
-            createdAt: now,
-            updatedAt: now,
-          ),
-        ],
+      expect(
+        itemsStub.fetchCallCount,
+        1,
+        reason: '2+ chars should trigger search after debounce',
       );
-      locationsStub = _StubLocationsRepository(
-        locations: [
-          LocationSummary(
-            id: 'l-1',
-            name: 'Kitchen',
-            createdAt: now,
-            updatedAt: now,
-          ),
-          LocationSummary(
-            id: 'l-2',
-            name: 'Garage',
-            createdAt: now,
-            updatedAt: now,
-          ),
-        ],
-      );
-
-      await pumpOverlay(tester);
-      await tester.enterText(find.byType(TextField), 'kit');
-      await tester.pump(const Duration(milliseconds: 400));
-
-      // Both stubs are still called once; UI filters to matching subset.
-      expect(tagsStub.fetchCallCount, 1);
-      expect(locationsStub.fetchCallCount, 1);
     },
   );
 
-  testWidgets(
-    'SRCH-05: shopping section filters by query client-side',
-    (tester) async {
-      shoppingStub = _StubShoppingRepository(lists: const [
+  testWidgets('SRCH-03: typing 2+ chars fans out to supplies/tags/locations', (
+    tester,
+  ) async {
+    await pumpOverlay(tester);
+
+    await tester.enterText(find.byType(TextField), 'ab');
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(itemsStub.fetchCallCount, 1);
+    expect(suppliesStub.fetchCallCount, 1);
+    expect(tagsStub.fetchCallCount, 1);
+    expect(locationsStub.fetchCallCount, 1);
+  });
+
+  testWidgets('SRCH-04: tags/locations are client-filtered by name contains', (
+    tester,
+  ) async {
+    final now = DateTime.now();
+    tagsStub = _StubTagsRepository(
+      tags: [
+        InventoryTag(
+          id: 't-1',
+          name: 'Holiday',
+          createdAt: now,
+          updatedAt: now,
+        ),
+        InventoryTag(id: 't-2', name: 'Office', createdAt: now, updatedAt: now),
+      ],
+    );
+    locationsStub = _StubLocationsRepository(
+      locations: [
+        LocationSummary(
+          id: 'l-1',
+          name: 'Kitchen',
+          createdAt: now,
+          updatedAt: now,
+        ),
+        LocationSummary(
+          id: 'l-2',
+          name: 'Garage',
+          createdAt: now,
+          updatedAt: now,
+        ),
+      ],
+    );
+
+    await pumpOverlay(tester);
+    await tester.enterText(find.byType(TextField), 'kit');
+    await tester.pump(const Duration(milliseconds: 400));
+
+    // Both stubs are still called once; UI filters to matching subset.
+    expect(tagsStub.fetchCallCount, 1);
+    expect(locationsStub.fetchCallCount, 1);
+  });
+
+  testWidgets('SRCH-05: shopping section filters by query client-side', (
+    tester,
+  ) async {
+    shoppingStub = _StubShoppingRepository(
+      lists: const [
         ShoppingListOut(
           id: 'l1',
           name: 'Costco run',
@@ -299,16 +303,19 @@ void main() {
           createdAt: null,
           updatedAt: null,
         ),
-      ]);
+      ],
+    );
 
-      await pumpOverlay(tester);
-      await tester.enterText(find.byType(TextField), 'cost');
-      await tester.pump(const Duration(milliseconds: 400));
+    await pumpOverlay(tester);
+    await tester.enterText(find.byType(TextField), 'cost');
+    await tester.pump(const Duration(milliseconds: 400));
 
-      expect(shoppingStub.fetchCallCount, 1,
-          reason: 'shopping fetched once without server search');
-      expect(find.text('Costco run'), findsOneWidget);
-      expect(find.text('Weekly'), findsNothing);
-    },
-  );
+    expect(
+      shoppingStub.fetchCallCount,
+      1,
+      reason: 'shopping fetched once without server search',
+    );
+    expect(find.text('Costco run'), findsOneWidget);
+    expect(find.text('Weekly'), findsNothing);
+  });
 }

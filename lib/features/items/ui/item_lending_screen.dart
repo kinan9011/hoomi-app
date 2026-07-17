@@ -38,8 +38,9 @@ class _ItemLendingScreenState extends ConsumerState<ItemLendingScreen> {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final state = ref.watch(lendingTabControllerProvider(widget.itemId));
-    final controller =
-        ref.read(lendingTabControllerProvider(widget.itemId).notifier);
+    final controller = ref.read(
+      lendingTabControllerProvider(widget.itemId).notifier,
+    );
     final l10n = AppLocalizations.of(context)!;
 
     final activeRecords = state.records.where((r) => !r.isReturned).toList()
@@ -62,7 +63,8 @@ class _ItemLendingScreenState extends ConsumerState<ItemLendingScreen> {
         return bDate.compareTo(aDate);
       });
 
-    final showFab = state.status == LendingTabStatus.loaded ||
+    final showFab =
+        state.status == LendingTabStatus.loaded ||
         state.status == LendingTabStatus.failure ||
         state.records.isNotEmpty;
 
@@ -96,7 +98,14 @@ class _ItemLendingScreenState extends ConsumerState<ItemLendingScreen> {
                 ),
               ),
               ..._buildBody(
-                  context, colors, state, controller, l10n, activeRecords, historyRecords),
+                context,
+                colors,
+                state,
+                controller,
+                l10n,
+                activeRecords,
+                historyRecords,
+              ),
             ],
           ),
         ),
@@ -170,7 +179,9 @@ class _ItemLendingScreenState extends ConsumerState<ItemLendingScreen> {
             ),
             child: Text(
               l10n.lendingNoActiveLoans,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: colors.inkMuted),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(color: colors.inkMuted),
             ),
           ),
         )
@@ -181,7 +192,11 @@ class _ItemLendingScreenState extends ConsumerState<ItemLendingScreen> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 _buildDismissibleRecord(
-                    context, activeRecords[index], controller, l10n),
+                  context,
+                  activeRecords[index],
+                  controller,
+                  l10n,
+                ),
                 const Divider(height: 1),
               ],
             ),
@@ -210,7 +225,9 @@ class _ItemLendingScreenState extends ConsumerState<ItemLendingScreen> {
             ),
             child: Text(
               l10n.lendingNoHistory,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: colors.inkMuted),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(color: colors.inkMuted),
             ),
           ),
         )
@@ -221,7 +238,11 @@ class _ItemLendingScreenState extends ConsumerState<ItemLendingScreen> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 _buildDismissibleRecord(
-                    context, historyRecords[index], controller, l10n),
+                  context,
+                  historyRecords[index],
+                  controller,
+                  l10n,
+                ),
                 const Divider(height: 1),
               ],
             ),
@@ -250,7 +271,8 @@ class _ItemLendingScreenState extends ConsumerState<ItemLendingScreen> {
           padding: const EdgeInsets.only(right: HoomiSpacing.md),
           child: const Icon(Icons.delete, color: Colors.white),
         ),
-        confirmDismiss: (_) => _confirmDelete(context, record.borrowerName, l10n),
+        confirmDismiss: (_) =>
+            _confirmDelete(context, record.borrowerName, l10n),
         onDismissed: (_) async {
           try {
             await controller.deleteRecord(record.id);
@@ -258,9 +280,9 @@ class _ItemLendingScreenState extends ConsumerState<ItemLendingScreen> {
             printLog('[ItemLendingScreen] deleteRecord: $e');
             await controller.load();
             if (context.mounted) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text(l10n.lendingDeleteError)),
-              );
+              ScaffoldMessenger.of(
+                context,
+              ).showSnackBar(SnackBar(content: Text(l10n.lendingDeleteError)));
             }
           }
         },
@@ -268,8 +290,11 @@ class _ItemLendingScreenState extends ConsumerState<ItemLendingScreen> {
           record: record,
           onMarkReturned: () {},
           onDelete: () async {
-            final confirmed =
-                await _confirmDelete(context, record.borrowerName, l10n);
+            final confirmed = await _confirmDelete(
+              context,
+              record.borrowerName,
+              l10n,
+            );
             if (confirmed == true) controller.deleteRecord(record.id);
           },
         ),
@@ -311,9 +336,9 @@ class _ItemLendingScreenState extends ConsumerState<ItemLendingScreen> {
           printLog('[ItemLendingScreen] onDismissed action: $e');
           await controller.load();
           if (context.mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(l10n.lendingDeleteError)),
-            );
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(SnackBar(content: Text(l10n.lendingDeleteError)));
           }
         }
       },
@@ -324,8 +349,11 @@ class _ItemLendingScreenState extends ConsumerState<ItemLendingScreen> {
           if (confirmed == true) await controller.markReturned(record.id);
         },
         onDelete: () async {
-          final confirmed =
-              await _confirmDelete(context, record.borrowerName, l10n);
+          final confirmed = await _confirmDelete(
+            context,
+            record.borrowerName,
+            l10n,
+          );
           if (confirmed == true) controller.deleteRecord(record.id);
         },
       ),

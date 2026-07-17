@@ -78,10 +78,7 @@ class _SubscriptionTrackerListScreenState
       subscriptionTrackerListControllerProvider.notifier,
     );
     notifier.setPausedOnly(pausedOnly);
-    notifier.applyFilters(
-      active: active,
-      category: _activeCategoryFilter,
-    );
+    notifier.applyFilters(active: active, category: _activeCategoryFilter);
   }
 
   void _applyCategoryFilter(String? category) {
@@ -124,14 +121,13 @@ class _SubscriptionTrackerListScreenState
     return list;
   }
 
-  String _statusLabel(String status, AppLocalizations l10n) =>
-      switch (status) {
-        'all' => l10n.subTrackerFilterAll,
-        'active' => l10n.subTrackerFilterActive,
-        'paused' => l10n.subTrackerFilterPaused,
-        'cancelled' => l10n.subTrackerFilterCancelled,
-        _ => status,
-      };
+  String _statusLabel(String status, AppLocalizations l10n) => switch (status) {
+    'all' => l10n.subTrackerFilterAll,
+    'active' => l10n.subTrackerFilterActive,
+    'paused' => l10n.subTrackerFilterPaused,
+    'cancelled' => l10n.subTrackerFilterCancelled,
+    _ => status,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -148,21 +144,20 @@ class _SubscriptionTrackerListScreenState
           PopupMenuButton<String>(
             icon: const Icon(Icons.sort_outlined),
             onSelected: (v) => setState(() => _sortMode = v),
-            itemBuilder:
-                (_) => [
-                  PopupMenuItem(
-                    value: 'name',
-                    child: Text(l10n.subTrackerSortName),
-                  ),
-                  PopupMenuItem(
-                    value: 'nextBilling',
-                    child: Text(l10n.subTrackerSortNextBilling),
-                  ),
-                  PopupMenuItem(
-                    value: 'amount',
-                    child: Text(l10n.subTrackerSortAmount),
-                  ),
-                ],
+            itemBuilder: (_) => [
+              PopupMenuItem(
+                value: 'name',
+                child: Text(l10n.subTrackerSortName),
+              ),
+              PopupMenuItem(
+                value: 'nextBilling',
+                child: Text(l10n.subTrackerSortNextBilling),
+              ),
+              PopupMenuItem(
+                value: 'amount',
+                child: Text(l10n.subTrackerSortAmount),
+              ),
+            ],
           ),
           IconButton(
             icon: const Icon(Icons.add_outlined),
@@ -306,9 +301,8 @@ class _SubscriptionTrackerListScreenState
         return SubscriptionCard(
           subscription: sub,
           density: density,
-          onTap: () => context.push(
-            Routes.subscriptionTrackerDetail_(id: sub.id),
-          ),
+          onTap: () =>
+              context.push(Routes.subscriptionTrackerDetail_(id: sub.id)),
         );
       },
     );

@@ -32,30 +32,31 @@ class CollectionsState {
   }) {
     return CollectionsState(
       collections: collections ?? this.collections,
-      sectionError:
-          clearSectionError ? null : (sectionError ?? this.sectionError),
+      sectionError: clearSectionError
+          ? null
+          : (sectionError ?? this.sectionError),
       deletingId: clearDeletingId ? null : (deletingId ?? this.deletingId),
     );
   }
 }
 
 final collectionsControllerProvider =
-    StateNotifierProvider<CollectionsController, CollectionsState>(
-      (ref) {
-        final cancelToken = CancelToken();
-        ref.onDispose(cancelToken.cancel);
-        return CollectionsController(
-          repository: ref.read(adminRepositoryProvider),
-          cancelToken: cancelToken,
-        )..load();
-      },
-    );
+    StateNotifierProvider<CollectionsController, CollectionsState>((ref) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return CollectionsController(
+        repository: ref.read(adminRepositoryProvider),
+        cancelToken: cancelToken,
+      )..load();
+    });
 
 class CollectionsController extends StateNotifier<CollectionsState> {
-  CollectionsController({required AdminRepository repository, required CancelToken cancelToken})
-    : _repository = repository,
-      _cancelToken = cancelToken,
-      super(const CollectionsState.initial());
+  CollectionsController({
+    required AdminRepository repository,
+    required CancelToken cancelToken,
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(const CollectionsState.initial());
 
   final AdminRepository _repository;
   final CancelToken _cancelToken;
@@ -63,7 +64,9 @@ class CollectionsController extends StateNotifier<CollectionsState> {
   Future<void> load() async {
     state = state.copyWith(collections: const AsyncLoading());
     try {
-      final data = await _repository.fetchCollections(cancelToken: _cancelToken);
+      final data = await _repository.fetchCollections(
+        cancelToken: _cancelToken,
+      );
       state = state.copyWith(collections: AsyncData(data));
     } on DioException catch (e, stack) {
       if (e.type == DioExceptionType.cancel) return;
@@ -78,18 +81,22 @@ class CollectionsController extends StateNotifier<CollectionsState> {
   Future<void> deleteCollection(String collectionId) async {
     state = state.copyWith(deletingId: collectionId, clearSectionError: true);
     try {
-      await _repository.deleteCollection(collectionId, cancelToken: _cancelToken);
+      await _repository.deleteCollection(
+        collectionId,
+        cancelToken: _cancelToken,
+      );
       await load();
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[CollectionsController] deleteCollection failed');
-      state = state.copyWith(
-        clearDeletingId: true,
-        sectionError: e.toString(),
-      );
+      state = state.copyWith(clearDeletingId: true, sectionError: e.toString());
       return;
     } catch (error) {
-      printError(error, null, '[CollectionsController] deleteCollection failed');
+      printError(
+        error,
+        null,
+        '[CollectionsController] deleteCollection failed',
+      );
       state = state.copyWith(
         clearDeletingId: true,
         sectionError: error.toString(),

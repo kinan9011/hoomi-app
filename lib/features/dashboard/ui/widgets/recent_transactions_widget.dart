@@ -25,8 +25,8 @@ class RecentTransactionRow {
 
 final recentTransactionsProvider =
     StateProvider<AsyncValue<List<RecentTransactionRow>>>(
-  (ref) => const AsyncValue.loading(),
-);
+      (ref) => const AsyncValue.loading(),
+    );
 
 /// Vertical list of the 5 most recent expenses transactions.
 class RecentTransactionsWidget extends ConsumerWidget {

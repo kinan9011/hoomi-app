@@ -15,24 +15,24 @@ import '../models/shopping_models.dart';
 
 /// Provides a [ShoppingSSEService] instance per [listId].
 /// Automatically connects on creation and disposes on removal.
-final shoppingSSEServiceProvider =
-    Provider.autoDispose.family<ShoppingSSEService, String>((ref, listId) {
-  final service = ShoppingSSEService(
-    dio: ref.watch(dioProvider),
-    listId: listId,
-    readActiveToken: () async => ref.read(activeAuthTokenProvider),
-  );
-  service.connect();
-  ref.onDispose(service.dispose);
-  return service;
-});
+final shoppingSSEServiceProvider = Provider.autoDispose
+    .family<ShoppingSSEService, String>((ref, listId) {
+      final service = ShoppingSSEService(
+        dio: ref.watch(dioProvider),
+        listId: listId,
+        readActiveToken: () async => ref.read(activeAuthTokenProvider),
+      );
+      service.connect();
+      ref.onDispose(service.dispose);
+      return service;
+    });
 
 /// Exposes the SSE event stream per [listId] as a [StreamProvider].
-final shoppingSSEProvider =
-    StreamProvider.autoDispose.family<ShoppingSSEEvent, String>((ref, listId) {
-  final service = ref.watch(shoppingSSEServiceProvider(listId));
-  return service.events;
-});
+final shoppingSSEProvider = StreamProvider.autoDispose
+    .family<ShoppingSSEEvent, String>((ref, listId) {
+      final service = ref.watch(shoppingSSEServiceProvider(listId));
+      return service.events;
+    });
 
 // ─── ShoppingSSEService ───────────────────────────────────────────────────────
 
@@ -149,9 +149,7 @@ class ShoppingSSEService {
     try {
       final response = await dio.post<Map<String, dynamic>>(
         PantryApiPaths.sseToken,
-        options: Options(
-          extra: const {'__sseStream': true},
-        ),
+        options: Options(extra: const {'__sseStream': true}),
       );
       final data = response.data;
       if (data == null) return null;
@@ -188,10 +186,7 @@ class ShoppingSSEService {
         queryParameters: {'access_token': token},
         options: Options(
           responseType: ResponseType.stream,
-          headers: {
-            'Accept': 'text/event-stream',
-            'Cache-Control': 'no-cache',
-          },
+          headers: {'Accept': 'text/event-stream', 'Cache-Control': 'no-cache'},
           extra: const {'__sseStream': true},
         ),
       );
@@ -243,7 +238,8 @@ class ShoppingSSEService {
 
       // 401 mid-stream or on connect → invalidate cached token + retry once
       // (one immediate retry, not full backoff).
-      final isAuth = e.response?.statusCode == 401 ||
+      final isAuth =
+          e.response?.statusCode == 401 ||
           e.error?.toString().contains('401') == true;
       if (isAuth && !_intentionalClose && !_disposed) {
         _invalidateToken();

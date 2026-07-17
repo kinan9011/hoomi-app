@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/core/widgets/empty_state_view.dart';
 import 'package:hoomi_app/core/widgets/loading_view.dart';
 import 'package:hoomi_app/features/items/models/item_models.dart';
@@ -27,7 +28,8 @@ class FakeTemplatesController extends StateNotifier<TemplatesState>
   Future<bool> createTemplate(TemplateCreateBody body) async => false;
 
   @override
-  Future<bool> updateTemplate(String id, TemplateUpdateBody body) async => false;
+  Future<bool> updateTemplate(String id, TemplateUpdateBody body) async =>
+      false;
 
   @override
   Future<void> deleteTemplate(String id) async {}
@@ -36,7 +38,10 @@ class FakeTemplatesController extends StateNotifier<TemplatesState>
   Future<void> duplicateTemplate(String id) async {}
 
   @override
-  Future<ItemSummary?> createItemFromTemplate(String id, String? locationId) async => null;
+  Future<ItemSummary?> createItemFromTemplate(
+    String id,
+    String? locationId,
+  ) async => null;
 }
 
 /// Helper: wraps [child] with ProviderScope, MaterialApp, and localization.
@@ -44,6 +49,7 @@ Widget _buildTestApp(Widget child, {List<Override> overrides = const []}) {
   return ProviderScope(
     overrides: overrides,
     child: MaterialApp(
+      theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: child,
@@ -63,18 +69,22 @@ void main() {
   // -------------------------------------------------------------------------
   // Test 1: Empty state — EmptyStateView shown, FAB hidden
   // -------------------------------------------------------------------------
-  testWidgets('shows EmptyStateView when templates list is empty', (tester) async {
+  testWidgets('shows EmptyStateView when templates list is empty', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       _buildTestApp(
         const TemplatesScreen(),
-        overrides: _overrideWith(const TemplatesState(
-          status: TemplatesLoadStatus.loaded,
-          templates: [],
-          isSubmitting: false,
-          isLoadingMore: false,
-          currentPage: 1,
-          hasMore: false,
-        )),
+        overrides: _overrideWith(
+          const TemplatesState(
+            status: TemplatesLoadStatus.loaded,
+            templates: [],
+            isSubmitting: false,
+            isLoadingMore: false,
+            currentPage: 1,
+            hasMore: false,
+          ),
+        ),
       ),
     );
     await tester.pump();
@@ -90,14 +100,16 @@ void main() {
     await tester.pumpWidget(
       _buildTestApp(
         const TemplatesScreen(),
-        overrides: _overrideWith(const TemplatesState(
-          status: TemplatesLoadStatus.loading,
-          templates: [],
-          isSubmitting: false,
-          isLoadingMore: false,
-          currentPage: 1,
-          hasMore: false,
-        )),
+        overrides: _overrideWith(
+          const TemplatesState(
+            status: TemplatesLoadStatus.loading,
+            templates: [],
+            isSubmitting: false,
+            isLoadingMore: false,
+            currentPage: 1,
+            hasMore: false,
+          ),
+        ),
       ),
     );
     await tester.pump();
@@ -108,7 +120,9 @@ void main() {
   // -------------------------------------------------------------------------
   // Test 3: Loaded state — GridView shown, TemplateCard present
   // -------------------------------------------------------------------------
-  testWidgets('shows GridView with TemplateCard when templates are loaded', (tester) async {
+  testWidgets('shows GridView with TemplateCard when templates are loaded', (
+    tester,
+  ) async {
     final template = ItemTemplateSummary(
       id: '1',
       name: 'Template A',
@@ -119,14 +133,16 @@ void main() {
     await tester.pumpWidget(
       _buildTestApp(
         const TemplatesScreen(),
-        overrides: _overrideWith(TemplatesState(
-          status: TemplatesLoadStatus.loaded,
-          templates: [template],
-          isSubmitting: false,
-          isLoadingMore: false,
-          currentPage: 1,
-          hasMore: false,
-        )),
+        overrides: _overrideWith(
+          TemplatesState(
+            status: TemplatesLoadStatus.loaded,
+            templates: [template],
+            isSubmitting: false,
+            isLoadingMore: false,
+            currentPage: 1,
+            hasMore: false,
+          ),
+        ),
       ),
     );
     await tester.pump();
@@ -138,7 +154,9 @@ void main() {
   // -------------------------------------------------------------------------
   // Test 4: Delete confirmation dialog shown when Delete tapped in popup
   // -------------------------------------------------------------------------
-  testWidgets('shows AlertDialog when delete tapped in popup menu', (tester) async {
+  testWidgets('shows AlertDialog when delete tapped in popup menu', (
+    tester,
+  ) async {
     // Suppress overflow errors — the popup items overflow in small test viewports,
     // which doesn't affect the dialog assertion under test.
     final prevOnError = FlutterError.onError;
@@ -158,14 +176,16 @@ void main() {
     await tester.pumpWidget(
       _buildTestApp(
         const TemplatesScreen(),
-        overrides: _overrideWith(TemplatesState(
-          status: TemplatesLoadStatus.loaded,
-          templates: [template],
-          isSubmitting: false,
-          isLoadingMore: false,
-          currentPage: 1,
-          hasMore: false,
-        )),
+        overrides: _overrideWith(
+          TemplatesState(
+            status: TemplatesLoadStatus.loaded,
+            templates: [template],
+            isSubmitting: false,
+            isLoadingMore: false,
+            currentPage: 1,
+            hasMore: false,
+          ),
+        ),
       ),
     );
     await tester.pump();

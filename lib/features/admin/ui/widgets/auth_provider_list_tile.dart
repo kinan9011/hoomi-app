@@ -58,10 +58,15 @@ class AuthProviderListTile extends ConsumerWidget {
           else
             PopupMenuButton<String>(
               icon: const Icon(Icons.more_vert),
-              onSelected: (value) =>
-                  _onAction(context, ref, l10n, hoomiColors, colorScheme, value),
-              itemBuilder: (_) =>
-                  _buildItems(l10n, hoomiColors, colorScheme),
+              onSelected: (value) => _onAction(
+                context,
+                ref,
+                l10n,
+                hoomiColors,
+                colorScheme,
+                value,
+              ),
+              itemBuilder: (_) => _buildItems(l10n, hoomiColors, colorScheme),
             ),
         ],
       ),
@@ -154,4 +159,3 @@ class AuthProviderListTile extends ConsumerWidget {
     );
   }
 }
-

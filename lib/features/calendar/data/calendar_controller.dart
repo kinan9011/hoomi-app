@@ -18,10 +18,10 @@ class CalendarState {
   });
 
   const CalendarState.initial()
-      : status = CalendarLoadStatus.initial,
-        eventsByDay = const {},
-        loadedMonths = const {},
-        error = null;
+    : status = CalendarLoadStatus.initial,
+      eventsByDay = const {},
+      loadedMonths = const {},
+      error = null;
 
   final CalendarLoadStatus status;
 
@@ -62,29 +62,29 @@ class CalendarState {
 // addPostFrameCallback (same pattern as MaintenanceController).
 final calendarControllerProvider =
     StateNotifierProvider<CalendarController, CalendarState>((ref) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  final controller = CalendarController(
-    repository: ref.read(calendarRepositoryProvider),
-    cancelToken: cancelToken,
-  );
-
-  ref.listen<AsyncValue<WsEvent>>(wsEventStreamProvider, (_, next) {
-    next.whenData((event) {
-      event.mapOrNull(
-        maintenanceMutated: (_) => ref.invalidateSelf(),
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      final controller = CalendarController(
+        repository: ref.read(calendarRepositoryProvider),
+        cancelToken: cancelToken,
       );
-    });
-  });
 
-  return controller;
-});
+      ref.listen<AsyncValue<WsEvent>>(wsEventStreamProvider, (_, next) {
+        next.whenData((event) {
+          event.mapOrNull(maintenanceMutated: (_) => ref.invalidateSelf());
+        });
+      });
+
+      return controller;
+    });
 
 class CalendarController extends StateNotifier<CalendarState> {
-  CalendarController({required CalendarRepository repository, required CancelToken cancelToken})
-      : _repository = repository,
-        _cancelToken = cancelToken,
-        super(const CalendarState.initial());
+  CalendarController({
+    required CalendarRepository repository,
+    required CancelToken cancelToken,
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(const CalendarState.initial());
 
   final CalendarRepository _repository;
   final CancelToken _cancelToken;
@@ -106,7 +106,10 @@ class CalendarController extends StateNotifier<CalendarState> {
     );
 
     try {
-      final newEvents = await _repository.fetchMonthEvents(month, cancelToken: _cancelToken);
+      final newEvents = await _repository.fetchMonthEvents(
+        month,
+        cancelToken: _cancelToken,
+      );
 
       // Merge new events into existing eventsByDay map.
       final merged = Map<DateTime, List<MaintenanceEntrySummary>>.from(
@@ -121,16 +124,10 @@ class CalendarController extends StateNotifier<CalendarState> {
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[CalendarController] loadMonth failed');
-      state = state.copyWith(
-        status: CalendarLoadStatus.failure,
-        error: e,
-      );
+      state = state.copyWith(status: CalendarLoadStatus.failure, error: e);
     } catch (e) {
       printError(e, null, '[CalendarController] loadMonth failed');
-      state = state.copyWith(
-        status: CalendarLoadStatus.failure,
-        error: e,
-      );
+      state = state.copyWith(status: CalendarLoadStatus.failure, error: e);
     }
   }
 

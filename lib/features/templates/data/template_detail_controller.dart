@@ -52,19 +52,19 @@ class TemplateDetailState {
 // Provider
 // ---------------------------------------------------------------------------
 
-final templateDetailControllerProvider = StateNotifierProvider.autoDispose.family<
-  TemplateDetailController,
-  TemplateDetailState,
-  String
->((ref, templateId) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return TemplateDetailController(
-    templateId: templateId,
-    repository: ref.read(templatesRepositoryProvider),
-    cancelToken: cancelToken,
-  )..load();
-});
+final templateDetailControllerProvider = StateNotifierProvider.autoDispose
+    .family<TemplateDetailController, TemplateDetailState, String>((
+      ref,
+      templateId,
+    ) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return TemplateDetailController(
+        templateId: templateId,
+        repository: ref.read(templatesRepositoryProvider),
+        cancelToken: cancelToken,
+      )..load();
+    });
 
 // ---------------------------------------------------------------------------
 // Controller
@@ -75,17 +75,23 @@ class TemplateDetailController extends StateNotifier<TemplateDetailState> {
     required String templateId,
     required TemplatesRepository repository,
     required CancelToken cancelToken,
-  })  : _repository = repository,
-        _cancelToken = cancelToken,
-        super(TemplateDetailState.initial(templateId));
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(TemplateDetailState.initial(templateId));
 
   final TemplatesRepository _repository;
   final CancelToken _cancelToken;
 
   Future<void> load() async {
-    state = state.copyWith(status: TemplateDetailStatus.loading, clearError: true);
+    state = state.copyWith(
+      status: TemplateDetailStatus.loading,
+      clearError: true,
+    );
     try {
-      final template = await _repository.fetchTemplate(state.templateId, cancelToken: _cancelToken);
+      final template = await _repository.fetchTemplate(
+        state.templateId,
+        cancelToken: _cancelToken,
+      );
       if (mounted) {
         state = state.copyWith(
           status: TemplateDetailStatus.loaded,
@@ -95,26 +101,44 @@ class TemplateDetailController extends StateNotifier<TemplateDetailState> {
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[TemplateDetailController] load failed');
-      if (mounted) state = state.copyWith(status: TemplateDetailStatus.failure, error: e);
+      if (mounted)
+        state = state.copyWith(status: TemplateDetailStatus.failure, error: e);
     } on NotFoundException {
-      if (mounted) state = state.copyWith(status: TemplateDetailStatus.notFound);
+      if (mounted)
+        state = state.copyWith(status: TemplateDetailStatus.notFound);
     } catch (error) {
       printError(error, null, '[TemplateDetailController] load failed');
-      if (mounted) state = state.copyWith(status: TemplateDetailStatus.failure, error: error);
+      if (mounted)
+        state = state.copyWith(
+          status: TemplateDetailStatus.failure,
+          error: error,
+        );
     }
   }
 
   Future<void> deleteTemplate(BuildContext context) async {
     try {
-      await _repository.deleteTemplate(state.templateId, cancelToken: _cancelToken);
+      await _repository.deleteTemplate(
+        state.templateId,
+        cancelToken: _cancelToken,
+      );
       if (mounted && context.mounted) Navigator.of(context).maybePop();
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[TemplateDetailController] deleteTemplate failed');
-      if (mounted) state = state.copyWith(status: TemplateDetailStatus.failure, error: e);
+      if (mounted)
+        state = state.copyWith(status: TemplateDetailStatus.failure, error: e);
     } catch (error) {
-      printError(error, null, '[TemplateDetailController] deleteTemplate failed');
-      if (mounted) state = state.copyWith(status: TemplateDetailStatus.failure, error: error);
+      printError(
+        error,
+        null,
+        '[TemplateDetailController] deleteTemplate failed',
+      );
+      if (mounted)
+        state = state.copyWith(
+          status: TemplateDetailStatus.failure,
+          error: error,
+        );
     }
   }
 

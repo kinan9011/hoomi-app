@@ -108,7 +108,7 @@ final currentServerUrlValidationProvider = Provider<ServerUrlValidationResult>((
 class ServerConfigController
     extends StateNotifier<AsyncValue<ServerConfigState>> {
   ServerConfigController(this._preferences, String? preloadedUrl)
-      : super(AsyncData(_resolveInitial(preloadedUrl)));
+    : super(AsyncData(_resolveInitial(preloadedUrl)));
 
   final ServerPreferencesStore _preferences;
 

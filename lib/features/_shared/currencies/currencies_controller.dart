@@ -13,20 +13,20 @@ import 'currencies_models.dart';
 /// [CurrenciesController.refresh].
 final currenciesControllerProvider =
     StateNotifierProvider<CurrenciesController, List<CurrencyDto>>((ref) {
-  return CurrenciesController(
-    repository: ref.read(settingsRepositoryProvider),
-    prefs: ref.read(sharedPreferencesProvider),
-  )..hydrateFromCache();
-});
+      return CurrenciesController(
+        repository: ref.read(settingsRepositoryProvider),
+        prefs: ref.read(sharedPreferencesProvider),
+      )..hydrateFromCache();
+    });
 
 /// Holds the supported currencies list and persists it to SharedPreferences.
 class CurrenciesController extends StateNotifier<List<CurrencyDto>> {
   CurrenciesController({
     required SettingsRepository repository,
     required SharedPreferences prefs,
-  })  : _repository = repository,
-        _prefs = prefs,
-        super(const []);
+  }) : _repository = repository,
+       _prefs = prefs,
+       super(const []);
 
   static const _cacheKey = 'currencies_cache_v1';
 

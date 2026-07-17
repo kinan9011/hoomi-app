@@ -49,7 +49,9 @@ List<RouteBase> _buildRoutes(
           builder: (ctx, s) {
             final factory = screenFactories[c.id];
             if (factory == null) {
-              throw StateError('No screen factory registered for route "${c.id}"');
+              throw StateError(
+                'No screen factory registered for route "${c.id}"',
+              );
             }
             return factory(ctx, s);
           },

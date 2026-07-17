@@ -22,8 +22,9 @@ Widget _harness(WidgetRef ref) {
         builder: (c, s) => const CurrenciesBootstrapScreen(),
       ),
       GoRoute(
-          path: Routes.dashboard_,
-          builder: (c, s) => const Scaffold(body: Text('DASH'))),
+        path: Routes.dashboard_,
+        builder: (c, s) => const Scaffold(body: Text('DASH')),
+      ),
     ],
   );
   return MaterialApp.router(
@@ -45,7 +46,9 @@ void main() {
 
   testWidgets('refresh success navigates to dashboard', (tester) async {
     when(() => repo.fetchCurrencies()).thenAnswer(
-      (_) async => const [CurrencyDto(code: 'USD', name: 'US Dollar', symbol: r'$')],
+      (_) async => const [
+        CurrencyDto(code: 'USD', name: 'US Dollar', symbol: r'$'),
+      ],
     );
 
     await tester.pumpWidget(
@@ -63,30 +66,37 @@ void main() {
     verify(() => repo.fetchCurrencies()).called(1);
   });
 
-  testWidgets('refresh failure shows retry; tapping retry calls refresh again',
-      (tester) async {
-    when(() => repo.fetchCurrencies()).thenThrow(Exception('offline'));
+  testWidgets(
+    'refresh failure shows retry; tapping retry calls refresh again',
+    (tester) async {
+      when(() => repo.fetchCurrencies()).thenThrow(Exception('offline'));
 
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          sharedPreferencesProvider.overrideWithValue(prefs),
-          settingsRepositoryProvider.overrideWithValue(repo),
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            sharedPreferencesProvider.overrideWithValue(prefs),
+            settingsRepositoryProvider.overrideWithValue(repo),
+          ],
+          child: Consumer(builder: (c, ref, _) => _harness(ref)),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        find.byKey(const Key('currencies.bootstrap.retry')),
+        findsOneWidget,
+      );
+
+      when(() => repo.fetchCurrencies()).thenAnswer(
+        (_) async => const [
+          CurrencyDto(code: 'EUR', name: 'Euro', symbol: '€'),
         ],
-        child: Consumer(builder: (c, ref, _) => _harness(ref)),
-      ),
-    );
-    await tester.pumpAndSettle();
+      );
+      await tester.tap(find.byKey(const Key('currencies.bootstrap.retry')));
+      await tester.pumpAndSettle();
 
-    expect(find.byKey(const Key('currencies.bootstrap.retry')), findsOneWidget);
-
-    when(() => repo.fetchCurrencies()).thenAnswer(
-      (_) async => const [CurrencyDto(code: 'EUR', name: 'Euro', symbol: '€')],
-    );
-    await tester.tap(find.byKey(const Key('currencies.bootstrap.retry')));
-    await tester.pumpAndSettle();
-
-    expect(find.text('DASH'), findsOneWidget);
-    verify(() => repo.fetchCurrencies()).called(2);
-  });
+      expect(find.text('DASH'), findsOneWidget);
+      verify(() => repo.fetchCurrencies()).called(2);
+    },
+  );
 }

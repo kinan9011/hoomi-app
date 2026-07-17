@@ -83,9 +83,9 @@ class _HoomiAppState extends ConsumerState<HoomiApp> {
         final tier = _tierLabel(l10n, status?.tier ?? SubscriptionTier.premium);
 
         router.go(Routes.dashboard_);
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(l10n.payDeepLinkSuccessToast(tier))));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(l10n.payDeepLinkSuccessToast(tier))),
+        );
 
       case 'items':
         if (uri.pathSegments.isEmpty) {
@@ -143,8 +143,14 @@ class _HoomiAppState extends ConsumerState<HoomiApp> {
     return NetworkBanner(
       child: MaterialApp.router(
         onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
-        theme: AppTheme.buildTheme(state: appearance, brightness: Brightness.light),
-        darkTheme: AppTheme.buildTheme(state: appearance, brightness: Brightness.dark),
+        theme: AppTheme.buildTheme(
+          state: appearance,
+          brightness: Brightness.light,
+        ),
+        darkTheme: AppTheme.buildTheme(
+          state: appearance,
+          brightness: Brightness.dark,
+        ),
         themeMode: appearance.themeMode,
         locale: locale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,

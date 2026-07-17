@@ -24,9 +24,7 @@ class RolesScreen extends ConsumerWidget {
     final canManageRoles = user?.can('roles:manage') ?? false;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.rolesTitle),
-      ),
+      appBar: AppBar(title: Text(l10n.rolesTitle)),
       floatingActionButton: canManageRoles
           ? FloatingActionButton(
               onPressed: () => _showRoleDialog(context, ref),
@@ -72,8 +70,7 @@ class RolesScreen extends ConsumerWidget {
             child: RefreshIndicator(
               onRefresh: () async => notifier.load(),
               child: state.roles.when(
-                loading: () =>
-                    const Center(child: CircularProgressIndicator()),
+                loading: () => const Center(child: CircularProgressIndicator()),
                 error: (e, _) =>
                     Center(child: AuthErrorBanner(message: e.toString())),
                 data: (roles) {
@@ -87,8 +84,11 @@ class RolesScreen extends ConsumerWidget {
                     itemBuilder: (_, i) => RoleListTile(
                       role: roles[i],
                       onEdit: canManageRoles
-                          ? () => _showRoleDialog(context, ref,
-                              existing: roles[i])
+                          ? () => _showRoleDialog(
+                              context,
+                              ref,
+                              existing: roles[i],
+                            )
                           : null,
                       canManage: canManageRoles,
                     ),
@@ -149,7 +149,9 @@ class RolesScreen extends ConsumerWidget {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(existing == null ? l10n.roleCreateTitle : l10n.roleEditTitle),
+        title: Text(
+          existing == null ? l10n.roleCreateTitle : l10n.roleEditTitle,
+        ),
         content: StatefulBuilder(
           builder: (context, setStateLocal) => SizedBox(
             width: double.maxFinite,
@@ -158,24 +160,20 @@ class RolesScreen extends ConsumerWidget {
               children: [
                 TextField(
                   controller: nameCtrl,
-                  decoration: InputDecoration(
-                    labelText: l10n.roleName,
-                  ),
+                  decoration: InputDecoration(labelText: l10n.roleName),
                 ),
                 const SizedBox(height: HoomiSpacing.sm),
                 TextField(
                   controller: descCtrl,
                   maxLines: 2,
-                  decoration: InputDecoration(
-                    labelText: l10n.roleDescription,
-                  ),
+                  decoration: InputDecoration(labelText: l10n.roleDescription),
                 ),
                 const SizedBox(height: HoomiSpacing.sm),
                 Text(
                   l10n.rolePermissions,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        fontWeight: FontWeight.w500,
-                      ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500),
                 ),
                 Flexible(
                   child: ListView(
@@ -193,9 +191,9 @@ class RolesScreen extends ConsumerWidget {
                                   (perm) => CheckboxListTile(
                                     title: Text(
                                       perm,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodySmall,
+                                      style: Theme.of(
+                                        context,
+                                      ).textTheme.bodySmall,
                                     ),
                                     value: selected.contains(perm),
                                     onChanged: (v) => setStateLocal(() {
@@ -227,8 +225,9 @@ class RolesScreen extends ConsumerWidget {
           ),
           Consumer(
             builder: (context, ref, _) {
-              final isSubmitting =
-                  ref.watch(rolesControllerProvider).isSubmitting;
+              final isSubmitting = ref
+                  .watch(rolesControllerProvider)
+                  .isSubmitting;
               return FilledButton(
                 onPressed: isSubmitting
                     ? null
@@ -262,9 +261,7 @@ class RolesScreen extends ConsumerWidget {
                           color: Colors.white,
                         ),
                       )
-                    : Text(
-                        existing == null ? l10n.roleCreate : l10n.roleSave,
-                      ),
+                    : Text(existing == null ? l10n.roleCreate : l10n.roleSave),
               );
             },
           ),

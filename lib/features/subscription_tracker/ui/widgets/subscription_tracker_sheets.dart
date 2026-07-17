@@ -17,16 +17,13 @@ import 'insights_widgets.dart';
 
 final subscriptionTrackerDocumentsProvider = FutureProvider.autoDispose
     .family<List<SubscriptionDocumentOut>, String>((ref, id) {
-  return ref.read(subscriptionTrackerRepositoryProvider).fetchDocuments(id);
-});
+      return ref.read(subscriptionTrackerRepositoryProvider).fetchDocuments(id);
+    });
 
 // ─── Documents sheet (B2) ────────────────────────────────────────────────────
 
 class SubscriptionDocumentsSheet extends ConsumerWidget {
-  const SubscriptionDocumentsSheet({
-    super.key,
-    required this.subscriptionId,
-  });
+  const SubscriptionDocumentsSheet({super.key, required this.subscriptionId});
 
   final String subscriptionId;
 
@@ -34,7 +31,9 @@ class SubscriptionDocumentsSheet extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final async = ref.watch(subscriptionTrackerDocumentsProvider(subscriptionId));
+    final async = ref.watch(
+      subscriptionTrackerDocumentsProvider(subscriptionId),
+    );
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.all(HoomiSpacing.md),
@@ -42,8 +41,10 @@ class SubscriptionDocumentsSheet extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(l10n.subTrackerDocumentsHeader,
-                style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              l10n.subTrackerDocumentsHeader,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             const SizedBox(height: HoomiSpacing.sm),
             async.when(
               data: (docs) => SizedBox(
@@ -117,8 +118,8 @@ class SubscriptionDocumentsSheet extends ConsumerWidget {
                 errorText: urlCtl.text.isEmpty
                     ? null
                     : SubscriptionHttpUrl.isValid(urlCtl.text)
-                        ? null
-                        : l10n.subTrackerUrlInvalid,
+                    ? null
+                    : l10n.subTrackerUrlInvalid,
               ),
               onChanged: (_) => (ctx as Element).markNeedsBuild(),
             ),
@@ -141,11 +142,12 @@ class SubscriptionDocumentsSheet extends ConsumerWidget {
     if (ok != true) return;
     final title = titleCtl.text.trim();
     if (title.isEmpty) return;
-    if (urlCtl.text.isNotEmpty &&
-        !SubscriptionHttpUrl.isValid(urlCtl.text)) {
+    if (urlCtl.text.isNotEmpty && !SubscriptionHttpUrl.isValid(urlCtl.text)) {
       return;
     }
-    await ref.read(subscriptionTrackerRepositoryProvider).createDocument(
+    await ref
+        .read(subscriptionTrackerRepositoryProvider)
+        .createDocument(
           subscriptionId,
           SubscriptionDocumentCreate(
             title: title,
@@ -155,8 +157,9 @@ class SubscriptionDocumentsSheet extends ConsumerWidget {
         );
     ref.invalidate(subscriptionTrackerDocumentsProvider(subscriptionId));
     ref
-        .read(subscriptionTrackerDetailControllerProvider(subscriptionId)
-            .notifier)
+        .read(
+          subscriptionTrackerDetailControllerProvider(subscriptionId).notifier,
+        )
         .load();
   }
 
@@ -275,8 +278,10 @@ class SubscriptionSavedViewsSheet extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(l10n.subTrackerSavedViewsTitle,
-                style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              l10n.subTrackerSavedViewsTitle,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             FutureBuilder<List<SubscriptionSavedView>>(
               future: ref
                   .read(subscriptionTrackerRepositoryProvider)
@@ -306,7 +311,9 @@ class SubscriptionSavedViewsSheet extends ConsumerWidget {
                       final v = views[i];
                       return ListTile(
                         title: Text(v.label),
-                        subtitle: Text(v.category.isEmpty ? v.search : v.category),
+                        subtitle: Text(
+                          v.category.isEmpty ? v.search : v.category,
+                        ),
                         trailing: IconButton(
                           icon: const Icon(Icons.delete_outline),
                           onPressed: () async {
@@ -368,8 +375,10 @@ class _SubscriptionExportSheetState
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(l10n.subTrackerExportTitle,
-              style: Theme.of(context).textTheme.titleMedium),
+          Text(
+            l10n.subTrackerExportTitle,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
           const SizedBox(height: HoomiSpacing.sm),
           Text(l10n.subTrackerExportFormat),
           RadioListTile<SubscriptionExportFormat>(
@@ -441,6 +450,5 @@ class _SubscriptionExportSheetState
 
 // ponytail: silence unused-import warnings on roadmap paths we touch.
 // ignore: unused_element
-void _unusedRenewalForecastHeader() => RenewalForecastHeader(
-      forecast: const SubscriptionRenewalForecast(),
-    );
+void _unusedRenewalForecastHeader() =>
+    RenewalForecastHeader(forecast: const SubscriptionRenewalForecast());

@@ -57,8 +57,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   Future<void> _loadOidcProviders() async {
     try {
-      final providers =
-          await ref.read(authRepositoryProvider).fetchOidcProviders();
+      final providers = await ref
+          .read(authRepositoryProvider)
+          .fetchOidcProviders();
       if (mounted) setState(() => _oidcProviders = providers);
     } catch (e) {
       // Silent failure — OIDC section simply won't appear
@@ -218,7 +219,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               const SizedBox(height: HoomiSpacing.sm),
               Text(
                 l10n.insecureHttpWarning,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(color: colors.inkSoft),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(color: colors.inkSoft),
               ),
             ],
             const SizedBox(height: HoomiSpacing.sm),
@@ -282,7 +285,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   validator: (value) {
                     final trimmed = value?.trim() ?? '';
                     if (trimmed.isEmpty) return l10n.loginEmailRequired;
-                    if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(trimmed)) return l10n.emailInvalidFormat;
+                    if (!RegExp(
+                      r'^[^@\s]+@[^@\s]+\.[^@\s]+$',
+                    ).hasMatch(trimmed))
+                      return l10n.emailInvalidFormat;
                     return null;
                   },
                 ),
@@ -314,7 +320,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   decoration: _fieldDecoration(colors, suffixIcon: eyeButton),
                   obscureText: _obscurePassword,
                   validator: (value) {
-                    return (value == null || value.isEmpty) ? l10n.loginPasswordRequired : null;
+                    return (value == null || value.isEmpty)
+                        ? l10n.loginPasswordRequired
+                        : null;
                   },
                 ),
               ],
@@ -374,13 +382,15 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               width: double.infinity,
               height: 44,
               child: FilledButton(
-                onPressed: _cooldownSeconds > 0 || isSubmitting ? null : _submit,
+                onPressed: _cooldownSeconds > 0 || isSubmitting
+                    ? null
+                    : _submit,
                 child: Text(
                   _cooldownSeconds > 0
                       ? 'Try again in ${_cooldownSeconds}s'
                       : isSubmitting
-                          ? l10n.signingIn
-                          : l10n.signInToHoomi,
+                      ? l10n.signingIn
+                      : l10n.signInToHoomi,
                 ),
               ),
             ),
@@ -560,10 +570,7 @@ class _OrContinueWithDivider extends StatelessWidget {
         const Expanded(child: Divider()),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
-          child: Text(
-            label,
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
+          child: Text(label, style: Theme.of(context).textTheme.bodySmall),
         ),
         const Expanded(child: Divider()),
       ],

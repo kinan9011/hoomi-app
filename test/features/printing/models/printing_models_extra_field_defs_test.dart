@@ -38,12 +38,19 @@ void main() {
       expect(c.defaultValue, isNull);
     });
 
-    test('entityType preserved across strings (spool/filament/manufacturer)', () {
-      for (final et in <String>['spool', 'filament', 'manufacturer']) {
-        final c = ExtraFieldDefCreate(entityType: et, name: 'x', fieldType: 'text');
-        expect(c.toJson()['entityType'], et);
-      }
-    });
+    test(
+      'entityType preserved across strings (spool/filament/manufacturer)',
+      () {
+        for (final et in <String>['spool', 'filament', 'manufacturer']) {
+          final c = ExtraFieldDefCreate(
+            entityType: et,
+            name: 'x',
+            fieldType: 'text',
+          );
+          expect(c.toJson()['entityType'], et);
+        }
+      },
+    );
   });
 
   group('ExtraFieldDefUpdate', () {

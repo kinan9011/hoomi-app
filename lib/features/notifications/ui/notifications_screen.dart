@@ -35,10 +35,7 @@ class NotificationsScreen extends ConsumerStatefulWidget {
             begin: const Offset(0, -0.05),
             end: Offset.zero,
           ).animate(curved),
-          child: FadeTransition(
-            opacity: curved,
-            child: child,
-          ),
+          child: FadeTransition(opacity: curved, child: child),
         );
       },
       pageBuilder: (context, animation, secondaryAnimation) {
@@ -83,9 +80,9 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
       printLog('[NotificationsScreen] markAllRead failed: $e\n$stackTrace');
       if (mounted) {
         final l10n = AppLocalizations.of(context)!;
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.notifMarkAllReadError)),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.notifMarkAllReadError)));
       }
     }
   }
@@ -121,10 +118,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                 value: 'maintenance',
                 child: Text('Maintenance'),
               ),
-              DropdownMenuItem(
-                value: 'warranty',
-                child: Text('Warranty'),
-              ),
+              DropdownMenuItem(value: 'warranty', child: Text('Warranty')),
               DropdownMenuItem(value: 'lending', child: Text('Lending')),
               DropdownMenuItem(value: 'label', child: Text('Label')),
             ],
@@ -181,8 +175,8 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
               final filtered = state.typeFilter == null
                   ? notifications
                   : notifications
-                  .where((n) => n.type == state.typeFilter)
-                  .toList();
+                        .where((n) => n.type == state.typeFilter)
+                        .toList();
 
               if (filtered.isEmpty) {
                 return EmptyStateView(
@@ -217,7 +211,9 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                             .read(notificationsControllerProvider.notifier)
                             .deleteNotification(notification.id);
                       } catch (e, stackTrace) {
-                        printLog('[NotificationsScreen] deleteNotification failed: $e\n$stackTrace');
+                        printLog(
+                          '[NotificationsScreen] deleteNotification failed: $e\n$stackTrace',
+                        );
                         if (mounted) {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(content: Text(l10n.notifDeleteError)),

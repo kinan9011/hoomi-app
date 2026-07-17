@@ -9,9 +9,9 @@ import 'package:mocktail/mocktail.dart';
 class _MockRepo extends Mock implements FoodRepository {}
 
 ProviderContainer _makeContainer(FoodRepository repo) {
-  final container = ProviderContainer(overrides: [
-    foodRepositoryProvider.overrideWithValue(repo),
-  ]);
+  final container = ProviderContainer(
+    overrides: [foodRepositoryProvider.overrideWithValue(repo)],
+  );
   // Keep the autoDispose provider alive for the duration of the test.
   container.listen(foodAuditControllerProvider, (_, __) {});
   return container;
@@ -24,22 +24,24 @@ void main() {
 
   test('load() sets entries from first page', () async {
     final repo = _MockRepo();
-    when(() => repo.fetchAuditLog(any(),
-            cancelToken: any(named: 'cancelToken')))
-        .thenAnswer((_) async => FoodAuditLogPaginatedResult(
-              entries: const [
-                FoodAuditLogOut(
-                  id: 'a1',
-                  itemName: 'Olive oil',
-                  categoryName: 'Pantry',
-                  locationName: 'Kitchen',
-                  action: 'consumed',
-                  quantity: 1,
-                  unit: PantryUnit.liter,
-                ),
-              ],
-              total: 1,
-            ));
+    when(
+      () => repo.fetchAuditLog(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer(
+      (_) async => FoodAuditLogPaginatedResult(
+        entries: const [
+          FoodAuditLogOut(
+            id: 'a1',
+            itemName: 'Olive oil',
+            categoryName: 'Pantry',
+            locationName: 'Kitchen',
+            action: 'consumed',
+            quantity: 1,
+            unit: PantryUnit.liter,
+          ),
+        ],
+        total: 1,
+      ),
+    );
 
     final container = _makeContainer(repo);
     addTearDown(container.dispose);
@@ -54,9 +56,9 @@ void main() {
   test('loadMore appends entries and stops at end', () async {
     final repo = _MockRepo();
     var callCount = 0;
-    when(() => repo.fetchAuditLog(any(),
-            cancelToken: any(named: 'cancelToken')))
-        .thenAnswer((_) async {
+    when(
+      () => repo.fetchAuditLog(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async {
       callCount++;
       if (callCount == 1) {
         return FoodAuditLogPaginatedResult(

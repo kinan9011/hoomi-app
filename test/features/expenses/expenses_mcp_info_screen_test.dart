@@ -33,21 +33,14 @@ void main() {
       protocolVersion: '2.0',
     );
     await tester.pumpWidget(
-      _wrap(
-        const ExpensesMcpInfoScreen(),
-        [
-          mcpInfoControllerProvider.overrideWith(
-            (ref) => _StubController(
-              McpInfoState(
-                status: McpInfoStatus.loaded,
-                info: info,
-                error: null,
-              ),
-              repo,
-            ),
+      _wrap(const ExpensesMcpInfoScreen(), [
+        mcpInfoControllerProvider.overrideWith(
+          (ref) => _StubController(
+            McpInfoState(status: McpInfoStatus.loaded, info: info, error: null),
+            repo,
           ),
-        ],
-      ),
+        ),
+      ]),
     );
     await tester.pumpAndSettle();
     expect(find.text('/api/v1/expenses/mcp'), findsOneWidget);
@@ -58,21 +51,18 @@ void main() {
   testWidgets('renders error state on probe failure', (tester) async {
     final repo = _StubRepo();
     await tester.pumpWidget(
-      _wrap(
-        const ExpensesMcpInfoScreen(),
-        [
-          mcpInfoControllerProvider.overrideWith(
-            (ref) => _StubController(
-              const McpInfoState(
-                status: McpInfoStatus.error,
-                info: McpInfo.empty,
-                error: 'boom',
-              ),
-              repo,
+      _wrap(const ExpensesMcpInfoScreen(), [
+        mcpInfoControllerProvider.overrideWith(
+          (ref) => _StubController(
+            const McpInfoState(
+              status: McpInfoStatus.error,
+              info: McpInfo.empty,
+              error: 'boom',
             ),
+            repo,
           ),
-        ],
-      ),
+        ),
+      ]),
     );
     await tester.pumpAndSettle();
     expect(find.text('boom'), findsOneWidget);
@@ -81,11 +71,11 @@ void main() {
 
 class _StubController extends McpInfoController {
   _StubController(McpInfoState initial, this._repo)
-      : super(
-          repository: _repo,
-          endpoint: '/api/v1/expenses/mcp',
-          cancelToken: CancelToken(),
-        ) {
+    : super(
+        repository: _repo,
+        endpoint: '/api/v1/expenses/mcp',
+        cancelToken: CancelToken(),
+      ) {
     state = initial;
   }
   final ExpensesRepository _repo;
@@ -97,6 +87,5 @@ class _StubRepo extends ExpensesRepository {
   Future<JsonRpcResponse> callMcp(
     JsonRpcRequest request, {
     CancelToken? cancelToken,
-  }) async =>
-      const JsonRpcResponse(id: 'x', result: <String, dynamic>{});
+  }) async => const JsonRpcResponse(id: 'x', result: <String, dynamic>{});
 }

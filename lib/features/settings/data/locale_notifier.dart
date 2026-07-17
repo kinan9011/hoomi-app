@@ -8,8 +8,9 @@ import 'theme_mode_notifier.dart';
 
 /// Riverpod provider for the current app locale.
 /// Null state means device default — passed directly to MaterialApp.locale.
-final localeNotifierProvider =
-    StateNotifierProvider<LocaleNotifier, Locale?>((ref) {
+final localeNotifierProvider = StateNotifierProvider<LocaleNotifier, Locale?>((
+  ref,
+) {
   return LocaleNotifier(ref.read(appPreferencesStoreProvider))..load();
 });
 

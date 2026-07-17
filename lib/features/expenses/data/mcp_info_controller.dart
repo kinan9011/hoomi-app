@@ -121,17 +121,15 @@ class McpInfoController extends StateNotifier<McpInfoState> {
   }
 }
 
-final mcpInfoControllerProvider = StateNotifierProvider.autoDispose<
-  McpInfoController,
-  McpInfoState
->((ref) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  final controller = McpInfoController(
-    repository: ref.read(expensesRepositoryProvider),
-    endpoint: ExpensesApiPaths.mcp,
-    cancelToken: cancelToken,
-  );
-  controller.probe();
-  return controller;
-});
+final mcpInfoControllerProvider =
+    StateNotifierProvider.autoDispose<McpInfoController, McpInfoState>((ref) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      final controller = McpInfoController(
+        repository: ref.read(expensesRepositoryProvider),
+        endpoint: ExpensesApiPaths.mcp,
+        cancelToken: cancelToken,
+      );
+      controller.probe();
+      return controller;
+    });

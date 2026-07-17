@@ -51,9 +51,7 @@ class ShoppingSSEIndicator extends StatelessWidget {
             ),
           ),
         Semantics(
-          label: isSseConnected
-              ? 'SSE status: live'
-              : 'SSE status: connecting',
+          label: isSseConnected ? 'SSE status: live' : 'SSE status: connecting',
           child: Chip(
             avatar: Container(
               width: 8,
@@ -64,8 +62,12 @@ class ShoppingSSEIndicator extends StatelessWidget {
               ),
             ),
             label: Text(
-              isSseConnected ? l10n.shoppingSseLive : l10n.shoppingSseConnecting,
-              style: theme.textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+              isSseConnected
+                  ? l10n.shoppingSseLive
+                  : l10n.shoppingSseConnecting,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: colors.inkMuted,
+              ),
             ),
             backgroundColor: colors.surfaceAlt,
             padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.xs),

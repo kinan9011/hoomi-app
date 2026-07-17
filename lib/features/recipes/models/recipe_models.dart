@@ -89,9 +89,7 @@ class TagOut with _$TagOut {
 
 @freezed
 class TagCreate with _$TagCreate {
-  const factory TagCreate({
-    required String name,
-  }) = _TagCreate;
+  const factory TagCreate({required String name}) = _TagCreate;
 
   factory TagCreate.fromJson(Map<String, dynamic> json) =>
       _$TagCreateFromJson(json);
@@ -99,9 +97,7 @@ class TagCreate with _$TagCreate {
 
 @freezed
 class TagUpdate with _$TagUpdate {
-  const factory TagUpdate({
-    required String name,
-  }) = _TagUpdate;
+  const factory TagUpdate({required String name}) = _TagUpdate;
 
   factory TagUpdate.fromJson(Map<String, dynamic> json) =>
       _$TagUpdateFromJson(json);
@@ -565,12 +561,7 @@ class RecipeQuery {
   final List<String>? tag;
   final bool? favorites;
 
-  const RecipeQuery({
-    this.categoryId,
-    this.q,
-    this.tag,
-    this.favorites,
-  });
+  const RecipeQuery({this.categoryId, this.q, this.tag, this.favorites});
 
   Map<String, dynamic> toQueryParameters() {
     final params = <String, dynamic>{};

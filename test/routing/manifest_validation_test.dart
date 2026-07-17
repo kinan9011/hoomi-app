@@ -6,28 +6,40 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('manifest contains show_drawer + show_back_button on every route',
-      () async {
-    final yaml =
-        File('lib/core/routing/generated/manifest.yaml').readAsStringSync();
-    final routeCount = RegExp(r'^[ \t]*- id:', multiLine: true)
-            .allMatches(yaml)
-            .length -
-        1; // -1 module
-    final drawerCount = 'show_drawer:'.allMatches(yaml).length;
-    final backCount = 'show_back_button:'.allMatches(yaml).length;
+  test(
+    'manifest contains show_drawer + show_back_button on every route',
+    () async {
+      final yaml = File(
+        'lib/core/routing/generated/manifest.yaml',
+      ).readAsStringSync();
+      final routeCount =
+          RegExp(r'^[ \t]*- id:', multiLine: true).allMatches(yaml).length -
+          1; // -1 module
+      final drawerCount = 'show_drawer:'.allMatches(yaml).length;
+      final backCount = 'show_back_button:'.allMatches(yaml).length;
 
-    expect(drawerCount, routeCount,
-        reason: 'every route must declare show_drawer');
-    expect(backCount, routeCount,
-        reason: 'every route must declare show_back_button');
-    expect(routeCount, greaterThanOrEqualTo(100),
-        reason: 'expected at least 100 routes');
-  });
+      expect(
+        drawerCount,
+        routeCount,
+        reason: 'every route must declare show_drawer',
+      );
+      expect(
+        backCount,
+        routeCount,
+        reason: 'every route must declare show_back_button',
+      );
+      expect(
+        routeCount,
+        greaterThanOrEqualTo(100),
+        reason: 'expected at least 100 routes',
+      );
+    },
+  );
 
   test('no route has both show_drawer and show_back_button true', () {
-    final lines = File('lib/core/routing/generated/manifest.yaml')
-        .readAsLinesSync();
+    final lines = File(
+      'lib/core/routing/generated/manifest.yaml',
+    ).readAsLinesSync();
     final routeBlocks = <String, Map<String, bool>>{};
     String? currentId;
     bool? drawer;
@@ -44,10 +56,13 @@ void main() {
         back = null;
         continue;
       }
-      final drawerMatch = RegExp(r'show_drawer:\s*(true|false)').firstMatch(line);
+      final drawerMatch = RegExp(
+        r'show_drawer:\s*(true|false)',
+      ).firstMatch(line);
       if (drawerMatch != null) drawer = drawerMatch.group(1) == 'true';
-      final backMatch =
-          RegExp(r'show_back_button:\s*(true|false)').firstMatch(line);
+      final backMatch = RegExp(
+        r'show_back_button:\s*(true|false)',
+      ).firstMatch(line);
       if (backMatch != null) back = backMatch.group(1) == 'true';
     }
     if (currentId != null && drawer != null && back != null) {
@@ -58,13 +73,17 @@ void main() {
         .where((e) => e.value['drawer']! && e.value['back']!)
         .map((e) => e.key)
         .toList();
-    expect(violations, isEmpty,
-        reason: 'routes with both true: ${violations.join(', ')}');
+    expect(
+      violations,
+      isEmpty,
+      reason: 'routes with both true: ${violations.join(', ')}',
+    );
   });
 
   test('every show_drawer / show_back_button value is strict bool', () {
-    final lines =
-        File('lib/core/routing/generated/manifest.yaml').readAsLinesSync();
+    final lines = File(
+      'lib/core/routing/generated/manifest.yaml',
+    ).readAsLinesSync();
     final bad = <String>[];
     String? currentId;
     for (final line in lines) {
@@ -82,7 +101,10 @@ void main() {
         }
       }
     }
-    expect(bad, isEmpty,
-        reason: 'non-bool chrome flags crash codegen: ${bad.join(', ')}');
+    expect(
+      bad,
+      isEmpty,
+      reason: 'non-bool chrome flags crash codegen: ${bad.join(', ')}',
+    );
   });
 }

@@ -26,7 +26,14 @@ import 'widgets/shopping_toggle_capture_dialog.dart';
 import 'widgets/shopping_unchecked_items_sheet.dart';
 import 'widgets/shopping_unlinked_items_sheet.dart';
 
-enum _DetailAction { complete, archive, saveAsTemplate, syncNewItems, share, delete }
+enum _DetailAction {
+  complete,
+  archive,
+  saveAsTemplate,
+  syncNewItems,
+  share,
+  delete,
+}
 
 class ShoppingListDetailScreen extends ConsumerStatefulWidget {
   const ShoppingListDetailScreen({super.key, required this.listId});
@@ -46,7 +53,9 @@ class _ShoppingListDetailScreenState
 
   Future<void> _completeWithUnlinkedSheet() async {
     try {
-      final detailState = ref.read(shoppingDetailControllerProvider(widget.listId));
+      final detailState = ref.read(
+        shoppingDetailControllerProvider(widget.listId),
+      );
       final unchecked = detailState.items.where((i) => !i.checked).toList();
       if (unchecked.isNotEmpty) {
         if (!mounted) return;
@@ -61,19 +70,24 @@ class _ShoppingListDetailScreenState
           case UncheckedChoice.checkAll:
             for (final item in unchecked) {
               await ref
-                  .read(shoppingDetailControllerProvider(widget.listId).notifier)
+                  .read(
+                    shoppingDetailControllerProvider(widget.listId).notifier,
+                  )
                   .toggleItemChecked(item.id, ShoppingItemStatus.checked);
             }
           case UncheckedChoice.moveToNew:
-            final newList = await ref.read(shoppingRepositoryProvider).createList(
+            final newList = await ref
+                .read(shoppingRepositoryProvider)
+                .createList(
                   ShoppingListCreate(
-                    name:
-                        '${detailState.list?.name ?? 'Shopping'} (continued)',
+                    name: '${detailState.list?.name ?? 'Shopping'} (continued)',
                   ),
                 );
             for (final item in unchecked) {
               await ref
-                  .read(shoppingDetailControllerProvider(widget.listId).notifier)
+                  .read(
+                    shoppingDetailControllerProvider(widget.listId).notifier,
+                  )
                   .moveItemTo(item.id, newList.id);
             }
           case UncheckedChoice.ignore:
@@ -143,9 +157,9 @@ class _ShoppingListDetailScreenState
           .read(shoppingDetailControllerProvider(widget.listId).notifier)
           .archive();
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('List archived')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('List archived')));
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -182,18 +196,16 @@ class _ShoppingListDetailScreenState
           .loadNewItems();
       if (!mounted) return;
       if (newItems.isEmpty) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('No new items to sync.')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('No new items to sync.')));
         return;
       }
       showModalBottomSheet<void>(
         context: context,
         isScrollControlled: true,
-        builder: (_) => ShoppingNewItemsSheet(
-          listId: widget.listId,
-          newItems: newItems,
-        ),
+        builder: (_) =>
+            ShoppingNewItemsSheet(listId: widget.listId, newItems: newItems),
       );
     } catch (_) {
       if (!mounted) return;
@@ -207,21 +219,25 @@ class _ShoppingListDetailScreenState
     final detail = ref.read(shoppingDetailControllerProvider(widget.listId));
     final list = detail.list;
     if (list == null) return;
-    final visible = detail.items.where((i) {
-      if (_categoryFilter != null && i.category != _categoryFilter) {
-        return false;
-      }
-      if (_storeFilter != null &&
-          !i.stores.any((s) => s.id == _storeFilter)) {
-        return false;
-      }
-      return true;
-    }).toList(growable: false);
+    final visible = detail.items
+        .where((i) {
+          if (_categoryFilter != null && i.category != _categoryFilter) {
+            return false;
+          }
+          if (_storeFilter != null &&
+              !i.stores.any((s) => s.id == _storeFilter)) {
+            return false;
+          }
+          return true;
+        })
+        .toList(growable: false);
     final body = fmt == _ShareFormat.text
         ? _toText(list, visible)
         : _toCsv(list, visible);
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('${fmt.name.toUpperCase()} ready (${body.length} chars)')),
+      SnackBar(
+        content: Text('${fmt.name.toUpperCase()} ready (${body.length} chars)'),
+      ),
     );
     // ponytail: real share via share_plus would require extra setup; the
     // backend doesn't expose an email endpoint either.
@@ -264,19 +280,22 @@ class _ShoppingListDetailScreenState
           ),
           FilledButton(
             style: FilledButton.styleFrom(
-              backgroundColor:
-                  Theme.of(context).extension<HoomiColors>()?.danger,
+              backgroundColor: Theme.of(
+                context,
+              ).extension<HoomiColors>()?.danger,
             ),
             onPressed: () async {
               Navigator.of(ctx).pop();
               await ref
-                  .read(shoppingDetailControllerProvider(widget.listId).notifier)
+                  .read(
+                    shoppingDetailControllerProvider(widget.listId).notifier,
+                  )
                   .deleteList();
               if (mounted) {
                 context.pop();
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('List deleted')),
-                );
+                ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(const SnackBar(content: Text('List deleted')));
               }
             },
             child: const Text('Delete'),
@@ -296,10 +315,8 @@ class _ShoppingListDetailScreenState
     }
     final saved = await showDialog<bool>(
       context: context,
-      builder: (_) => ShoppingToggleCaptureDialog(
-        listId: widget.listId,
-        item: item,
-      ),
+      builder: (_) =>
+          ShoppingToggleCaptureDialog(listId: widget.listId, item: item),
     );
     if (saved == null) {
       await ref
@@ -309,16 +326,18 @@ class _ShoppingListDetailScreenState
   }
 
   List<ShoppingItemOut> _filteredSorted(List<ShoppingItemOut> items) {
-    final filtered = items.where((i) {
-      if (_categoryFilter != null && i.category != _categoryFilter) {
-        return false;
-      }
-      if (_storeFilter != null &&
-          !i.stores.any((s) => s.id == _storeFilter)) {
-        return false;
-      }
-      return true;
-    }).toList(growable: false);
+    final filtered = items
+        .where((i) {
+          if (_categoryFilter != null && i.category != _categoryFilter) {
+            return false;
+          }
+          if (_storeFilter != null &&
+              !i.stores.any((s) => s.id == _storeFilter)) {
+            return false;
+          }
+          return true;
+        })
+        .toList(growable: false);
     filtered.sort((a, b) {
       switch (_sort) {
         case ItemSort.nameAsc:
@@ -337,8 +356,9 @@ class _ShoppingListDetailScreenState
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(shoppingDetailControllerProvider(widget.listId));
-    final controller =
-        ref.read(shoppingDetailControllerProvider(widget.listId).notifier);
+    final controller = ref.read(
+      shoppingDetailControllerProvider(widget.listId).notifier,
+    );
     final storesState = ref.watch(shoppingStoresControllerProvider);
 
     if (state.status == ShoppingDetailStatus.loading && state.items.isEmpty) {
@@ -362,8 +382,7 @@ class _ShoppingListDetailScreenState
 
     final isTemplateDerived = state.list?.sourceTemplateId != null;
     final isActive = state.list?.status == ShoppingListStatus.active;
-    final isCompleted =
-        state.list?.status == ShoppingListStatus.completed;
+    final isCompleted = state.list?.status == ShoppingListStatus.completed;
     final menuItems = <PopupMenuEntry<_DetailAction>>[
       if (isActive)
         PopupMenuItem(
@@ -547,10 +566,8 @@ class _ShoppingListDetailScreenState
                 showModalBottomSheet<void>(
                   context: context,
                   isScrollControlled: true,
-                  builder: (_) => ShoppingItemPhotoSheet(
-                    listId: widget.listId,
-                    item: item,
-                  ),
+                  builder: (_) =>
+                      ShoppingItemPhotoSheet(listId: widget.listId, item: item),
                 );
               }
             },
@@ -563,7 +580,8 @@ class _ShoppingListDetailScreenState
           ),
         );
       },
-      separatorBuilder: (_, _) => Divider(height: 1, color: colors.hairlineSoft),
+      separatorBuilder: (_, _) =>
+          Divider(height: 1, color: colors.hairlineSoft),
     );
   }
 }
@@ -604,8 +622,7 @@ class _HeaderStrip extends StatelessWidget {
                 ),
                 decoration: BoxDecoration(
                   color: colors.accentSoft,
-                  borderRadius:
-                      BorderRadius.circular(HoomiSpacing.radiusFull),
+                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
                 ),
                 child: Text(
                   list.status.toJson(),
@@ -668,10 +685,7 @@ class _SeasonalBanner extends ConsumerWidget {
 }
 
 class _ShopAtStoreButtons extends ConsumerWidget {
-  const _ShopAtStoreButtons({
-    required this.listId,
-    required this.stores,
-  });
+  const _ShopAtStoreButtons({required this.listId, required this.stores});
 
   final String listId;
   final List<StoreOut> stores;
@@ -688,7 +702,7 @@ class _ShopAtStoreButtons extends ConsumerWidget {
         scrollDirection: Axis.horizontal,
         child: Row(
           children: [
-              for (final s in stores)
+            for (final s in stores)
               Padding(
                 padding: const EdgeInsets.only(right: HoomiSpacing.xs),
                 child: OutlinedButton.icon(
@@ -746,10 +760,10 @@ class _FilterStrip extends StatelessWidget {
               store == null
                   ? 'All stores'
                   : stores
-                      .where((s) => s.id == store)
-                      .map((s) => s.name)
-                      .firstOrNull ??
-                      'Store',
+                            .where((s) => s.id == store)
+                            .map((s) => s.name)
+                            .firstOrNull ??
+                        'Store',
             ),
             selected: store != null,
             onSelected: (_) => onStore(null),

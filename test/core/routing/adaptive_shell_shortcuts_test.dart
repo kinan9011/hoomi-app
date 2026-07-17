@@ -56,7 +56,9 @@ class _FakePaymentRepository extends PaymentRepository {
   void initIAP(dynamic notifier) {}
 
   @override
-  Future<SubscriptionStatus> fetchSubscriptionStatus({CancelToken? cancelToken}) async {
+  Future<SubscriptionStatus> fetchSubscriptionStatus({
+    CancelToken? cancelToken,
+  }) async {
     return const SubscriptionStatus(
       tier: SubscriptionTier.premium,
       isActive: true,
@@ -71,10 +73,14 @@ class _FakeSettingsRepository extends SettingsRepository {
   _FakeSettingsRepository() : super(Dio());
 
   @override
-  Future<AuthUser> fetchProfile({CancelToken? cancelToken}) async => _authenticatedUser;
+  Future<AuthUser> fetchProfile({CancelToken? cancelToken}) async =>
+      _authenticatedUser;
 
   @override
-  Future<AuthUser> updateProfile(UserUpdateRequest request, {CancelToken? cancelToken}) async {
+  Future<AuthUser> updateProfile(
+    UserUpdateRequest request, {
+    CancelToken? cancelToken,
+  }) async {
     return _authenticatedUser;
   }
 }
@@ -111,16 +117,13 @@ class _TestServerConfigController extends ServerConfigController {
 
 class _StubCurrenciesController extends CurrenciesController {
   _StubCurrenciesController({required super.prefs})
-      : super(repository: _FakeSettingsRepository()) {
+    : super(repository: _FakeSettingsRepository()) {
     state = const [CurrencyDto(code: 'USD', name: 'US Dollar', symbol: r'$')];
   }
 }
 
 class _ShellTestController extends AuthController {
-  _ShellTestController({
-    required super.read,
-    required super.tokenStore,
-  }) {
+  _ShellTestController({required super.read, required super.tokenStore}) {
     state = const AuthState(
       status: AuthStatus.authenticated,
       user: _authenticatedUser,
@@ -133,7 +136,10 @@ class _ShellTestController extends AuthController {
 
 class _ShellDashboardController extends DashboardController {
   _ShellDashboardController()
-    : super(repository: _FakeDashboardRepository(), cancelToken: CancelToken()) {
+    : super(
+        repository: _FakeDashboardRepository(),
+        cancelToken: CancelToken(),
+      ) {
     state = DashboardState(
       stats: DashboardSection<GroupStatistics>.loaded(
         GroupStatistics(
@@ -171,7 +177,8 @@ class _ShellDashboardController extends DashboardController {
 }
 
 class _ShellItemsController extends ItemsController {
-  _ShellItemsController() : super(repository: _FakeItemsRepository(), cancelToken: CancelToken()) {
+  _ShellItemsController()
+    : super(repository: _FakeItemsRepository(), cancelToken: CancelToken()) {
     state = ItemsState(
       query: const ItemsQuery(),
       items: const <ItemSummary>[],

@@ -45,11 +45,13 @@ class _PrintingWeightAdjustSheetState
   @override
   void initState() {
     super.initState();
-    final spoolState =
-        ref.read(printingSpoolDetailControllerProvider(widget.spoolId));
+    final spoolState = ref.read(
+      printingSpoolDetailControllerProvider(widget.spoolId),
+    );
     final spool = spoolState.spool;
-    final initial =
-        spool != null ? spool.weightRemaining : widget.currentWeight;
+    final initial = spool != null
+        ? spool.weightRemaining
+        : widget.currentWeight;
     _previewWeight = initial;
     _sliderValue = initial.clamp(0.0, spool?.weightTotal ?? initial);
     _weightCtrl = TextEditingController(text: initial.toStringAsFixed(0));
@@ -60,8 +62,9 @@ class _PrintingWeightAdjustSheetState
   }
 
   void _onWeightChanged() {
-    final spoolState =
-        ref.read(printingSpoolDetailControllerProvider(widget.spoolId));
+    final spoolState = ref.read(
+      printingSpoolDetailControllerProvider(widget.spoolId),
+    );
     final s = spoolState.spool;
     final weightTotal = s?.weightTotal ?? widget.currentWeight;
     final parsed = double.tryParse(_weightCtrl.text.trim());
@@ -90,8 +93,9 @@ class _PrintingWeightAdjustSheetState
   Future<void> _doSubmit() async {
     if (!_formKey.currentState!.validate()) return;
 
-    final spoolState =
-        ref.read(printingSpoolDetailControllerProvider(widget.spoolId));
+    final spoolState = ref.read(
+      printingSpoolDetailControllerProvider(widget.spoolId),
+    );
     final s = spoolState.spool;
     final weightTotal = s?.weightTotal ?? widget.currentWeight;
     final currentRemaining = s?.weightRemaining ?? widget.currentWeight;
@@ -125,8 +129,9 @@ class _PrintingWeightAdjustSheetState
       return;
     }
 
-    final state =
-        ref.read(printingSpoolDetailControllerProvider(widget.spoolId));
+    final state = ref.read(
+      printingSpoolDetailControllerProvider(widget.spoolId),
+    );
     setState(() => _submitting = false);
 
     if (state.mutationStatus == PrintingMutationStatus.failure) {
@@ -146,8 +151,9 @@ class _PrintingWeightAdjustSheetState
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
     final l10n = AppLocalizations.of(context)!;
-    final spoolState =
-        ref.watch(printingSpoolDetailControllerProvider(widget.spoolId));
+    final spoolState = ref.watch(
+      printingSpoolDetailControllerProvider(widget.spoolId),
+    );
     final s = spoolState.spool;
     final weightTotal = s?.weightTotal ?? widget.currentWeight;
     final weightUsed = s?.weightUsed ?? 0.0;
@@ -176,8 +182,9 @@ class _PrintingWeightAdjustSheetState
                     height: 4,
                     decoration: BoxDecoration(
                       color: colors.surfaceAlt,
-                      borderRadius:
-                          BorderRadius.circular(HoomiSpacing.radiusFull),
+                      borderRadius: BorderRadius.circular(
+                        HoomiSpacing.radiusFull,
+                      ),
                     ),
                   ),
                 ),
@@ -223,7 +230,9 @@ class _PrintingWeightAdjustSheetState
                     decimal: true,
                   ),
                   inputFormatters: [
-                    FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,1}')),
+                    FilteringTextInputFormatter.allow(
+                      RegExp(r'^\d*\.?\d{0,1}'),
+                    ),
                   ],
                   decoration: const InputDecoration(
                     labelText: 'New weight remaining (g)',
@@ -250,9 +259,9 @@ class _PrintingWeightAdjustSheetState
                 TextButton.icon(
                   onPressed: () =>
                       setState(() => _showAdvanced = !_showAdvanced),
-                  icon: Icon(_showAdvanced
-                      ? Icons.expand_less
-                      : Icons.expand_more),
+                  icon: Icon(
+                    _showAdvanced ? Icons.expand_less : Icons.expand_more,
+                  ),
                   label: const Text('Advanced'),
                 ),
                 if (_showAdvanced) ...[

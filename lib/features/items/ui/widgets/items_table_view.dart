@@ -55,7 +55,7 @@ class _ItemsTableViewState extends State<ItemsTableView> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    
+
     if (widget.items.isEmpty) {
       return Center(
         child: Padding(
@@ -63,7 +63,11 @@ class _ItemsTableViewState extends State<ItemsTableView> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.inbox_outlined, size: 64, color: Theme.of(context).disabledColor.withValues(alpha: 0.5)),
+              Icon(
+                Icons.inbox_outlined,
+                size: 64,
+                color: Theme.of(context).disabledColor.withValues(alpha: 0.5),
+              ),
               const SizedBox(height: 16),
               Text(
                 'No items found',
@@ -92,25 +96,36 @@ class _ItemsTableViewState extends State<ItemsTableView> {
     return Column(
       children: widget.items.map((item) {
         final num? valueNum = item.insuranceValue ?? item.purchasePrice;
-        final String valueText =
-            valueNum != null ? '\$${valueNum.toStringAsFixed(2)}' : '—';
+        final String valueText = valueNum != null
+            ? '\$${valueNum.toStringAsFixed(2)}'
+            : '—';
 
         final isSelected = _selectedItems.contains(item.id);
 
         return Card(
           margin: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
           elevation: isSelected ? 2 : 0,
-          color: isSelected 
-              ? Theme.of(context).colorScheme.primaryContainer.withValues(alpha: 0.3)
+          color: isSelected
+              ? Theme.of(
+                  context,
+                ).colorScheme.primaryContainer.withValues(alpha: 0.3)
               : Theme.of(context).colorScheme.surfaceContainerLowest,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
             side: isSelected
-                ? BorderSide(color: Theme.of(context).colorScheme.primary, width: 1.5)
-                : BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
+                ? BorderSide(
+                    color: Theme.of(context).colorScheme.primary,
+                    width: 1.5,
+                  )
+                : BorderSide(
+                    color: Theme.of(context).colorScheme.outlineVariant,
+                  ),
           ),
           child: ListTile(
-            contentPadding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 4.0),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 12.0,
+              vertical: 4.0,
+            ),
             leading: Checkbox(
               value: isSelected,
               onChanged: (val) => _onRowSelected(val, item.id),
@@ -129,9 +144,9 @@ class _ItemsTableViewState extends State<ItemsTableView> {
             trailing: Text(
               valueText,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                    color: Theme.of(context).colorScheme.primary,
-                  ),
+                fontWeight: FontWeight.w600,
+                color: Theme.of(context).colorScheme.primary,
+              ),
             ),
             onTap: () => widget.onRowTap(item.id),
           ),
@@ -166,26 +181,45 @@ class _ItemsTableViewState extends State<ItemsTableView> {
       scrollDirection: Axis.horizontal,
       physics: const ClampingScrollPhysics(),
       child: ConstrainedBox(
-        constraints: BoxConstraints(minWidth: MediaQuery.of(context).size.width),
+        constraints: BoxConstraints(
+          minWidth: MediaQuery.of(context).size.width,
+        ),
         child: DataTable(
           sortColumnIndex: sortColumnIndex,
           sortAscending: sortAscending,
           onSelectAll: _onSelectAll,
           headingRowColor: WidgetStateProperty.resolveWith(
-              (states) => Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.5)),
+            (states) => Theme.of(
+              context,
+            ).colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
+          ),
           columns: [
             DataColumn(
-              label: Text(l10n.itemsTableColName, style: Theme.of(context).textTheme.titleMedium),
-              onSort: widget.sort == ItemsSort.name ? null : (col, asc) => widget.onSort(ItemsSort.name),
+              label: Text(
+                l10n.itemsTableColName,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              onSort: widget.sort == ItemsSort.name
+                  ? null
+                  : (col, asc) => widget.onSort(ItemsSort.name),
             ),
             DataColumn(
-              label: Text(l10n.itemsTableColCategory, style: Theme.of(context).textTheme.titleMedium),
+              label: Text(
+                l10n.itemsTableColCategory,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
             ),
             DataColumn(
-              label: Text(l10n.itemsTableColLocation, style: Theme.of(context).textTheme.titleMedium),
+              label: Text(
+                l10n.itemsTableColLocation,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
             ),
             DataColumn(
-              label: Text(l10n.itemsTableColValue, style: Theme.of(context).textTheme.titleMedium),
+              label: Text(
+                l10n.itemsTableColValue,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
               numeric: true,
               onSort: (col, asc) => widget.onSort(
                 widget.sort == ItemsSort.valueHigh
@@ -194,25 +228,33 @@ class _ItemsTableViewState extends State<ItemsTableView> {
               ),
             ),
             DataColumn(
-              label: Text(l10n.itemsTableColCondition, style: Theme.of(context).textTheme.titleMedium),
+              label: Text(
+                l10n.itemsTableColCondition,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
             ),
           ],
           rows: widget.items.map((item) {
             final num? valueNum = item.insuranceValue ?? item.purchasePrice;
-            final String valueText =
-                valueNum != null ? '\$${valueNum.toStringAsFixed(2)}' : '—';
+            final String valueText = valueNum != null
+                ? '\$${valueNum.toStringAsFixed(2)}'
+                : '—';
             final isSelected = _selectedItems.contains(item.id);
 
             return DataRow(
               selected: isSelected,
               onSelectChanged: (val) {
-                 _onRowSelected(val, item.id);
+                _onRowSelected(val, item.id);
               },
-              color: WidgetStateProperty.resolveWith<Color?>((Set<WidgetState> states) {
+              color: WidgetStateProperty.resolveWith<Color?>((
+                Set<WidgetState> states,
+              ) {
                 if (states.contains(WidgetState.selected)) {
-                  return Theme.of(context).colorScheme.primaryContainer.withValues(alpha: 0.3);
+                  return Theme.of(
+                    context,
+                  ).colorScheme.primaryContainer.withValues(alpha: 0.3);
                 }
-                return null; 
+                return null;
               }),
               cells: [
                 DataCell(

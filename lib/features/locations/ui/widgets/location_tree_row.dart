@@ -32,7 +32,9 @@ class LocationTreeRow extends ConsumerWidget {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final expanded = expandedIds.contains(node.id);
     final hasChildren = node.children.isNotEmpty;
-    final indent = (level * HoomiSpacing.sm).clamp(0, HoomiSpacing.lg).toDouble();
+    final indent = (level * HoomiSpacing.sm)
+        .clamp(0, HoomiSpacing.lg)
+        .toDouble();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -48,96 +50,98 @@ class LocationTreeRow extends ConsumerWidget {
               child: Padding(
                 padding: const EdgeInsets.all(HoomiSpacing.sm),
                 child: Row(
-              children: [
-                SizedBox(
-                  width: 40,
-                  child: hasChildren
-                      ? IconButton(
-                          tooltip: expanded ? 'Collapse' : 'Expand',
-                          onPressed: () => onToggleExpanded(node.id),
-                          icon: Icon(
-                            expanded
-                                ? Icons.expand_more
-                                : Icons.chevron_right,
-                            color: colors.inkSoft,
+                  children: [
+                    SizedBox(
+                      width: 40,
+                      child: hasChildren
+                          ? IconButton(
+                              tooltip: expanded ? 'Collapse' : 'Expand',
+                              onPressed: () => onToggleExpanded(node.id),
+                              icon: Icon(
+                                expanded
+                                    ? Icons.expand_more
+                                    : Icons.chevron_right,
+                                color: colors.inkSoft,
+                              ),
+                            )
+                          : const SizedBox.shrink(),
+                    ),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            node.name,
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                              color: colors.ink,
+                            ),
                           ),
-                        )
-                      : const SizedBox.shrink(),
-                ),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        node.name,
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700,
-                          color: colors.ink,
-                        ),
-                      ),
-                      if (node.description != null && node.description!.isNotEmpty) ...[
-                        const SizedBox(height: HoomiSpacing.xs),
-                        Text(
-                          node.description!,
-                          style: Theme.of(context).textTheme.bodySmall,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ],
-                      const SizedBox(height: HoomiSpacing.xs),
-                      Text(
-                        '${node.recursiveItemCount} items',
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w400,
-                          color: colors.inkMuted,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                IconButton(
-                  tooltip: 'Edit Location',
-                  onPressed: () => showModalBottomSheet<void>(
-                    context: context,
-                    isScrollControlled: true,
-                    shape: const RoundedRectangleBorder(
-                      borderRadius: BorderRadius.vertical(
-                        top: Radius.circular(HoomiSpacing.radiusXl),
+                          if (node.description != null &&
+                              node.description!.isNotEmpty) ...[
+                            const SizedBox(height: HoomiSpacing.xs),
+                            Text(
+                              node.description!,
+                              style: Theme.of(context).textTheme.bodySmall,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ],
+                          const SizedBox(height: HoomiSpacing.xs),
+                          Text(
+                            '${node.recursiveItemCount} items',
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w400,
+                              color: colors.inkMuted,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                    builder: (context) => LocationFormSheet(
-                      initialName: node.name,
-                      initialParentId: parentId,
-                      editingLocationId: node.id,
+                    IconButton(
+                      tooltip: 'Edit Location',
+                      onPressed: () => showModalBottomSheet<void>(
+                        context: context,
+                        isScrollControlled: true,
+                        shape: const RoundedRectangleBorder(
+                          borderRadius: BorderRadius.vertical(
+                            top: Radius.circular(HoomiSpacing.radiusXl),
+                          ),
+                        ),
+                        builder: (context) => LocationFormSheet(
+                          initialName: node.name,
+                          initialParentId: parentId,
+                          editingLocationId: node.id,
+                        ),
+                      ),
+                      icon: const Icon(Icons.edit_outlined),
                     ),
-                  ),
-                  icon: const Icon(Icons.edit_outlined),
+                    IconButton(
+                      tooltip: 'Delete Location',
+                      onPressed: () => LocationDeleteDialog.show(
+                        context,
+                        locationName: node.name,
+                        childCount: node.children.length,
+                        itemCount: node.recursiveItemCount,
+                        onConfirm: () => ref
+                            .read(taxonomyControllerProvider.notifier)
+                            .deleteLocation(node.id),
+                      ),
+                      icon: const Icon(Icons.delete_outline),
+                    ),
+                    IconButton(
+                      tooltip: AppLocalizations.of(context)!.locationsFloorPlan,
+                      onPressed: () =>
+                          context.push('/locations/${node.id}/floor-plan'),
+                      icon: const Icon(Icons.map_outlined),
+                    ),
+                  ],
                 ),
-                IconButton(
-                  tooltip: 'Delete Location',
-                  onPressed: () => LocationDeleteDialog.show(
-                    context,
-                    locationName: node.name,
-                    childCount: node.children.length,
-                    itemCount: node.recursiveItemCount,
-                    onConfirm: () => ref
-                        .read(taxonomyControllerProvider.notifier)
-                        .deleteLocation(node.id),
-                  ),
-                  icon: const Icon(Icons.delete_outline),
-                ),
-                IconButton(
-                  tooltip: AppLocalizations.of(context)!.locationsFloorPlan,
-                  onPressed: () => context.push('/locations/${node.id}/floor-plan'),
-                  icon: const Icon(Icons.map_outlined),
-                ),
-              ],
+              ),
             ),
           ),
-          ),
-        ),
         ),
         if (expanded) ...[
           for (final child in node.children) ...[
@@ -174,7 +178,10 @@ class _ItemTreeRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final indent = ((level * HoomiSpacing.sm).clamp(0, HoomiSpacing.lg)).toDouble();
+    final indent = ((level * HoomiSpacing.sm).clamp(
+      0,
+      HoomiSpacing.lg,
+    )).toDouble();
     return Padding(
       padding: EdgeInsetsDirectional.only(start: indent),
       child: HoomiCard(

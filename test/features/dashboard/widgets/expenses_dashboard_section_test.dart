@@ -12,18 +12,14 @@ Widget _wrap() {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: Scaffold(
-        body: ExpensesDashboardSection(
-          onSeeAll: () {},
-          onRetry: () {},
-        ),
+        body: ExpensesDashboardSection(onSeeAll: () {}, onRetry: () {}),
       ),
     ),
   );
 }
 
 void main() {
-  testWidgets('renders loading state with skeleton by default',
-      (tester) async {
+  testWidgets('renders loading state with skeleton by default', (tester) async {
     await tester.pumpWidget(_wrap());
     await tester.pump();
     expect(find.text('Expenses'), findsOneWidget);
@@ -33,8 +29,7 @@ void main() {
   testWidgets('renders data state when provider has stats', (tester) async {
     final container = ProviderContainer();
     addTearDown(container.dispose);
-    container.read(expensesDashboardProvider.notifier).state =
-        AsyncValue.data(
+    container.read(expensesDashboardProvider.notifier).state = AsyncValue.data(
       const ExpensesDashboardStats(
         netThisMonthLabel: r'+$1,234',
         activeBudgetsCount: 3,
@@ -64,8 +59,10 @@ void main() {
   testWidgets('renders error state with retry button', (tester) async {
     final container = ProviderContainer();
     addTearDown(container.dispose);
-    container.read(expensesDashboardProvider.notifier).state =
-        AsyncValue.error('boom', StackTrace.current);
+    container.read(expensesDashboardProvider.notifier).state = AsyncValue.error(
+      'boom',
+      StackTrace.current,
+    );
 
     await tester.pumpWidget(
       UncontrolledProviderScope(
@@ -84,12 +81,14 @@ void main() {
     expect(find.text('Retry'), findsOneWidget);
   });
 
-  testWidgets('renders empty message when all stats are zero/empty',
-      (tester) async {
+  testWidgets('renders empty message when all stats are zero/empty', (
+    tester,
+  ) async {
     final container = ProviderContainer();
     addTearDown(container.dispose);
-    container.read(expensesDashboardProvider.notifier).state =
-        const AsyncValue.data(
+    container
+        .read(expensesDashboardProvider.notifier)
+        .state = const AsyncValue.data(
       ExpensesDashboardStats(
         netThisMonthLabel: '',
         activeBudgetsCount: 0,
@@ -122,8 +121,10 @@ void main() {
     var retryTaps = 0;
     final container = ProviderContainer();
     addTearDown(container.dispose);
-    container.read(expensesDashboardProvider.notifier).state =
-        AsyncValue.error('boom', StackTrace.current);
+    container.read(expensesDashboardProvider.notifier).state = AsyncValue.error(
+      'boom',
+      StackTrace.current,
+    );
 
     await tester.pumpWidget(
       UncontrolledProviderScope(

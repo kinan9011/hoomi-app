@@ -85,8 +85,7 @@ class _PrintingSettingsScreenState
         title: Text(l10n.printingSettingsTitle),
         actions: [
           TextButton(
-            onPressed:
-                (_submitting || !dirty) ? null : () => _onSubmit(l10n),
+            onPressed: (_submitting || !dirty) ? null : () => _onSubmit(l10n),
             child: _submitting
                 ? const SizedBox(
                     width: 16,
@@ -131,14 +130,10 @@ class _PrintingSettingsScreenState
                 const SizedBox(height: HoomiSpacing.lg),
                 Center(
                   child: Text(
-                    _footerSummary(
-                      colors,
-                      l10n,
-                      settings,
-                    ),
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: colors.inkMuted,
-                    ),
+                    _footerSummary(colors, l10n, settings),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
                   ),
                 ),
                 const SizedBox(height: HoomiSpacing.lg),
@@ -146,8 +141,7 @@ class _PrintingSettingsScreenState
                   key: const ValueKey('extraFieldDefsLink'),
                   icon: const Icon(Icons.extension_outlined),
                   label: const Text('Extra field definitions'),
-                  onPressed: () =>
-                      context.push(Routes.printingExtraFieldDefs_),
+                  onPressed: () => context.push(Routes.printingExtraFieldDefs_),
                 ),
               ],
             ),
@@ -159,7 +153,8 @@ class _PrintingSettingsScreenState
 
   String? _validateMonths(String? v) {
     final l10n = AppLocalizations.of(context)!;
-    if (v == null || v.trim().isEmpty) return l10n.printingSettingsMonthsRequired;
+    if (v == null || v.trim().isEmpty)
+      return l10n.printingSettingsMonthsRequired;
     final parsed = int.tryParse(v.trim());
     if (parsed == null || parsed < 1 || parsed > 120) {
       return l10n.printingSettingsMonthsRange;
@@ -175,7 +170,9 @@ class _PrintingSettingsScreenState
 
     setState(() => _submitting = true);
     try {
-      await ref.read(printingSettingsControllerProvider.notifier).save(
+      await ref
+          .read(printingSettingsControllerProvider.notifier)
+          .save(
             SettingsUpdate(
               lowStockThreshold: threshold,
               analyticsWindowMonths: analytics,
@@ -190,9 +187,9 @@ class _PrintingSettingsScreenState
         );
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.printingSettingsSaveError)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.printingSettingsSaveError)));
     } finally {
       if (mounted) setState(() => _submitting = false);
     }

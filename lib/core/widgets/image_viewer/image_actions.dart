@@ -32,14 +32,13 @@ class ImageEditResult {
     required Uint8List originalBytes,
     required Object? heroTag,
     required bool wasPrimary,
-  }) =>
-      ImageEditResult._(
-        croppedFile: croppedFile,
-        canonicalFile: canonicalFile,
-        originalBytes: originalBytes,
-        heroTag: heroTag,
-        wasPrimary: wasPrimary,
-      );
+  }) => ImageEditResult._(
+    croppedFile: croppedFile,
+    canonicalFile: canonicalFile,
+    originalBytes: originalBytes,
+    heroTag: heroTag,
+    wasPrimary: wasPrimary,
+  );
 
   final File croppedFile;
   final File canonicalFile;
@@ -86,21 +85,21 @@ Future<void> saveImageToGallery(
     final file = await resolveLocalFile(image);
     await Gal.putImage(file.path, album: 'Hoomi');
     if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(l10n.imageViewerDownloaded)),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(l10n.imageViewerDownloaded)));
   } on GalException catch (e) {
     printError(e, null, '[ImageViewer] gal failed');
     if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(l10n.imageViewerDownloadFailed)),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(l10n.imageViewerDownloadFailed)));
   } catch (e, st) {
     printError(e, st, '[ImageViewer] saveImageToGallery');
     if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(l10n.imageViewerDownloadFailed)),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(l10n.imageViewerDownloadFailed)));
   }
 }
 
@@ -139,20 +138,21 @@ Future<ImageEditResult?> editImageCropRotate(
   } catch (e, st) {
     printError(e, st, '[ImageViewer] editImageCropRotate');
     if (!context.mounted) return null;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(l10n.imageViewerEditFailed)),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(l10n.imageViewerEditFailed)));
     return null;
   }
 }
 
 Future<File> _copyToTemp(File source) async {
   final dir = await getTemporaryDirectory();
-  final ext = p.extension(source.path).isEmpty ? '.jpg' : p.extension(source.path);
-  final dest = File(p.join(
-    dir.path,
-    'edit_${DateTime.now().millisecondsSinceEpoch}$ext',
-  ));
+  final ext = p.extension(source.path).isEmpty
+      ? '.jpg'
+      : p.extension(source.path);
+  final dest = File(
+    p.join(dir.path, 'edit_${DateTime.now().millisecondsSinceEpoch}$ext'),
+  );
   return source.copy(dest.path);
 }
 
@@ -183,10 +183,9 @@ class _CropScreenState extends State<_CropScreen> {
       if (decoded == null) throw StateError('decodePng returned null');
       final jpg = img.encodeJpg(decoded, quality: 95);
       final dir = await getTemporaryDirectory();
-      final out = File(p.join(
-        dir.path,
-        'crop_${DateTime.now().millisecondsSinceEpoch}.jpg',
-      ));
+      final out = File(
+        p.join(dir.path, 'crop_${DateTime.now().millisecondsSinceEpoch}.jpg'),
+      );
       await out.writeAsBytes(jpg, flush: true);
       if (!mounted) return;
       Navigator.of(context).pop(out);

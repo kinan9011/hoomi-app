@@ -32,20 +32,17 @@ class _MockAuthRepository extends Mock implements AuthRepository {}
 
 class _StubCurrenciesController extends CurrenciesController {
   _StubCurrenciesController({required super.prefs})
-      : super(repository: _StubCurrenciesSettingsRepository()) {
+    : super(repository: _StubCurrenciesSettingsRepository()) {
     state = const [CurrencyDto(code: 'USD', name: 'US Dollar', symbol: r'$')];
   }
 }
 
-class _StubCurrenciesSettingsRepository extends Mock implements SettingsRepository {}
+class _StubCurrenciesSettingsRepository extends Mock
+    implements SettingsRepository {}
 
 class _StubAuthController extends AuthController {
-  _StubAuthController({
-    required super.read,
-    required AuthState initialState,
-  }) : super(
-         tokenStore: _MockAuthTokenStore(),
-       ) {
+  _StubAuthController({required super.read, required AuthState initialState})
+    : super(tokenStore: _MockAuthTokenStore()) {
     state = initialState;
   }
 
@@ -58,7 +55,11 @@ class _NullDashboardRepository extends DashboardRepository {
 }
 
 class _StubDashboardController extends DashboardController {
-  _StubDashboardController() : super(repository: _NullDashboardRepository(), cancelToken: CancelToken()) {
+  _StubDashboardController()
+    : super(
+        repository: _NullDashboardRepository(),
+        cancelToken: CancelToken(),
+      ) {
     state = DashboardState(
       stats: DashboardSection<GroupStatistics>.loaded(
         GroupStatistics(
@@ -71,8 +72,9 @@ class _StubDashboardController extends DashboardController {
         ),
       ),
       recentItems: DashboardSection<List<RecentDashboardItem>>.loaded(const []),
-      maintenanceAlerts:
-          DashboardSection<List<MaintenanceAlert>>.loaded(const []),
+      maintenanceAlerts: DashboardSection<List<MaintenanceAlert>>.loaded(
+        const [],
+      ),
     );
   }
 
@@ -88,7 +90,11 @@ class _NullItemsRepositoryImpl extends ItemsRepository {
 }
 
 class _StubItemsController extends ItemsController {
-  _StubItemsController() : super(repository: _NullItemsRepositoryImpl(), cancelToken: CancelToken()) {
+  _StubItemsController()
+    : super(
+        repository: _NullItemsRepositoryImpl(),
+        cancelToken: CancelToken(),
+      ) {
     state = const ItemsState.initial();
   }
 

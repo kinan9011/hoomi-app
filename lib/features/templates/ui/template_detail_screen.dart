@@ -22,8 +22,9 @@ class TemplateDetailScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(templateDetailControllerProvider(templateId));
-    final controller =
-        ref.read(templateDetailControllerProvider(templateId).notifier);
+    final controller = ref.read(
+      templateDetailControllerProvider(templateId).notifier,
+    );
     final theme = Theme.of(context);
     final colors = theme.extension<HoomiColors>()!;
     final textTheme = theme.textTheme;
@@ -31,10 +32,7 @@ class TemplateDetailScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: colors.bg,
       appBar: AppBar(
-        title: Text(
-          state.template?.name ?? '',
-          style: textTheme.titleLarge,
-        ),
+        title: Text(state.template?.name ?? '', style: textTheme.titleLarge),
         backgroundColor: colors.bgRaised,
         elevation: 0,
         actions: [
@@ -85,7 +83,11 @@ class TemplateDetailScreen extends ConsumerWidget {
                   value: 'delete',
                   child: Row(
                     children: [
-                      Icon(Icons.delete_outline, size: 18, color: colors.danger),
+                      Icon(
+                        Icons.delete_outline,
+                        size: 18,
+                        color: colors.danger,
+                      ),
                       SizedBox(width: HoomiSpacing.sm),
                       Text(
                         'Delete template',
@@ -105,14 +107,23 @@ class TemplateDetailScreen extends ConsumerWidget {
               icon: const Icon(Icons.add_outlined),
               label: Text(
                 'Create item',
-                style: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                style: textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
               ),
               onPressed: () =>
                   TemplateLocationPickerSheet.show(context, templateId),
             )
           : null,
       body: CustomScrollView(
-        slivers: _buildSlivers(context, state, controller, theme, colors, textTheme),
+        slivers: _buildSlivers(
+          context,
+          state,
+          controller,
+          theme,
+          colors,
+          textTheme,
+        ),
       ),
     );
   }

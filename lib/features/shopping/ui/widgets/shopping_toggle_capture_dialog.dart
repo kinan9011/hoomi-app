@@ -36,8 +36,8 @@ class _ShoppingToggleCaptureDialogState
       text: widget.item.actualPrice > 0
           ? widget.item.actualPrice.toString()
           : (widget.item.estimatedPrice > 0
-              ? widget.item.estimatedPrice.toString()
-              : ''),
+                ? widget.item.estimatedPrice.toString()
+                : ''),
     );
   }
 

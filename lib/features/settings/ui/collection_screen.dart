@@ -38,8 +38,10 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
     super.initState();
     // ref.listen only fires on changes — seed immediately if provider already has data
     // (happens on 2nd+ visit when the non-autoDispose provider is still alive).
-    final groupInfo =
-        ref.read(collectionControllerProvider).groupInfo.valueOrNull;
+    final groupInfo = ref
+        .read(collectionControllerProvider)
+        .groupInfo
+        .valueOrNull;
     if (groupInfo != null) {
       _nameController.text = groupInfo.name;
       _warrantyDaysController.text = groupInfo.warrantyAlertDays.toString();
@@ -71,9 +73,9 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
           !next.isSaving &&
           next.sectionError == null) {
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(l10n.collectionSaveSuccess)),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(l10n.collectionSaveSuccess)));
         }
       }
     });
@@ -141,7 +143,9 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
           DropdownButtonFormField<String>(
             key: ValueKey(_selectedCurrency),
             initialValue: _selectedCurrency,
-            decoration: InputDecoration(labelText: l10n.collectionCurrencyLabel),
+            decoration: InputDecoration(
+              labelText: l10n.collectionCurrencyLabel,
+            ),
             items: _currencies
                 .map((c) => DropdownMenuItem(value: c.$1, child: Text(c.$2)))
                 .toList(),
@@ -173,7 +177,9 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
 
   void _onSave() {
     if (!(_formKey.currentState?.validate() ?? false)) return;
-    ref.read(collectionControllerProvider.notifier).save(
+    ref
+        .read(collectionControllerProvider.notifier)
+        .save(
           name: _nameController.text.trim(),
           currency: _selectedCurrency!,
           warrantyAlertDays: int.parse(_warrantyDaysController.text),

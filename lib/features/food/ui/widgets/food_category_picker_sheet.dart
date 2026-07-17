@@ -23,8 +23,7 @@ class FoodCategoryPickerSheet extends ConsumerWidget {
     final textTheme = Theme.of(context).textTheme;
     final viewInsets = MediaQuery.viewInsetsOf(context);
 
-    final categories =
-        ref.watch(foodCategoriesControllerProvider).categories;
+    final categories = ref.watch(foodCategoriesControllerProvider).categories;
 
     return Padding(
       padding: EdgeInsets.fromLTRB(
@@ -45,8 +44,7 @@ class FoodCategoryPickerSheet extends ConsumerWidget {
                 height: 4,
                 decoration: BoxDecoration(
                   color: colors.surfaceAlt,
-                  borderRadius:
-                      BorderRadius.circular(HoomiSpacing.radiusFull),
+                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
                 ),
               ),
             ),
@@ -76,10 +74,7 @@ class FoodCategoryPickerSheet extends ConsumerWidget {
                 ),
                 title: Text(category.name),
                 subtitle: category.description.isNotEmpty
-                    ? Text(
-                        category.description,
-                        style: textTheme.bodySmall,
-                      )
+                    ? Text(category.description, style: textTheme.bodySmall)
                     : null,
                 onTap: () {
                   onSelected(category.id);

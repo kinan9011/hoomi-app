@@ -25,21 +25,27 @@ void main() {
   );
 
   setUp(() {
-      cancelToken = CancelToken();
+    cancelToken = CancelToken();
     mockRepo = MockSettingsRepository();
-    when(() => mockRepo.fetchSubscriptionDetail(
-              cancelToken: any(named: 'cancelToken'),
-            ))
-        .thenAnswer((_) async => fakeSubscription);
-    when(() => mockRepo.fetchUsage(
-              cancelToken: any(named: 'cancelToken'),
-            )).thenAnswer((_) async => fakeUsage);
-    when(() => mockRepo.fetchPayments(cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => []);
+    when(
+      () => mockRepo.fetchSubscriptionDetail(
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async => fakeSubscription);
+    when(
+      () => mockRepo.fetchUsage(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => fakeUsage);
+    when(
+      () => mockRepo.fetchPayments(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => []);
 
     container = ProviderContainer(
       overrides: [
         subscriptionControllerProvider.overrideWith(
-          (ref) => SubscriptionController(repository: mockRepo, cancelToken: cancelToken)..load(),
+          (ref) => SubscriptionController(
+            repository: mockRepo,
+            cancelToken: cancelToken,
+          )..load(),
         ),
       ],
     );
@@ -63,9 +69,11 @@ void main() {
       () async {
         await container.read(subscriptionControllerProvider.notifier).load();
 
-        when(() => mockRepo.cancelSubscription(
-              cancelToken: any(named: 'cancelToken'),
-            )).thenAnswer((_) async {});
+        when(
+          () => mockRepo.cancelSubscription(
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer((_) async {});
         await container
             .read(subscriptionControllerProvider.notifier)
             .cancelSubscription();

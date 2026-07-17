@@ -30,7 +30,8 @@ class ForceUpdateDialog extends StatelessWidget {
                 showDialog<void>(
                   context: context,
                   barrierDismissible: false,
-                  builder: (_) => _ForceUpdateAlertDialog(minVersion: minVersion),
+                  builder: (_) =>
+                      _ForceUpdateAlertDialog(minVersion: minVersion),
                 );
               }
             });

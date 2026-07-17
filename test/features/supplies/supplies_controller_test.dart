@@ -53,7 +53,10 @@ void main() {
     setUp(() {
       cancelToken = CancelToken();
       repository = _MockSuppliesRepository();
-      controller = SuppliesController(repository: repository, cancelToken: cancelToken);
+      controller = SuppliesController(
+        repository: repository,
+        cancelToken: cancelToken,
+      );
     });
 
     tearDown(() => controller.dispose());
@@ -67,32 +70,37 @@ void main() {
     });
 
     test('load sets empty state when no items', () async {
-      when(() => repository.fetchSupplyItems(any(),
-              cancelToken: any(named: 'cancelToken'))).thenAnswer(
-        (_) async => const SupplyItemPaginatedResult(
-          items: [],
-          total: 0,
+      when(
+        () => repository.fetchSupplyItems(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
         ),
+      ).thenAnswer(
+        (_) async => const SupplyItemPaginatedResult(items: [], total: 0),
       );
       await controller.load();
       expect(controller.state.status, SuppliesStatus.empty);
     });
 
     test('load sets failure state on error', () async {
-      when(() => repository.fetchSupplyItems(any(),
-              cancelToken: any(named: 'cancelToken')))
-          .thenThrow(Exception('network error'));
+      when(
+        () => repository.fetchSupplyItems(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(Exception('network error'));
       await controller.load();
       expect(controller.state.status, SuppliesStatus.failure);
     });
 
     test('load clears error on success', () async {
-      when(() => repository.fetchSupplyItems(any(),
-              cancelToken: any(named: 'cancelToken'))).thenAnswer(
-        (_) async => const SupplyItemPaginatedResult(
-          items: [],
-          total: 0,
+      when(
+        () => repository.fetchSupplyItems(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
         ),
+      ).thenAnswer(
+        (_) async => const SupplyItemPaginatedResult(items: [], total: 0),
       );
       await controller.load();
       expect(controller.state.error, isNull);

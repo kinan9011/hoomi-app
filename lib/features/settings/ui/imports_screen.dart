@@ -71,7 +71,9 @@ class _ImportsScreenState extends ConsumerState<ImportsScreen> {
     setState(() => _busy = true);
     File? exportFile;
     try {
-      final bytes = await ref.read(itemsControllerProvider.notifier).exportItems();
+      final bytes = await ref
+          .read(itemsControllerProvider.notifier)
+          .exportItems();
       if (!mounted) return;
       final dir = await getTemporaryDirectory();
       exportFile = File('${dir.path}/hoomi-imports-export.csv');
@@ -79,15 +81,15 @@ class _ImportsScreenState extends ConsumerState<ImportsScreen> {
       if (!mounted) return;
       await Share.shareXFiles([XFile(exportFile.path)]);
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.importsExportSuccess)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.importsExportSuccess)));
     } catch (e) {
       printLog('[ImportsScreen] _onExport: $e');
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.importsExportError)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.importsExportError)));
     } finally {
       try {
         await exportFile?.delete();
@@ -102,7 +104,9 @@ class _ImportsScreenState extends ConsumerState<ImportsScreen> {
       type: FileType.custom,
       allowedExtensions: ['csv'],
     );
-    if (result == null || result.files.isEmpty || result.files.single.path == null) {
+    if (result == null ||
+        result.files.isEmpty ||
+        result.files.single.path == null) {
       return;
     }
     if (!mounted) return;
@@ -115,15 +119,15 @@ class _ImportsScreenState extends ConsumerState<ImportsScreen> {
           .importItems(File(path));
       if (!mounted) return;
       ref.read(itemsControllerProvider.notifier).refresh();
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.importsImportSuccess(count))),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.importsImportSuccess(count))));
     } catch (e) {
       printLog('[ImportsScreen] _onImport: $e');
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.importsImportError)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.importsImportError)));
     } finally {
       if (mounted) setState(() => _busy = false);
     }

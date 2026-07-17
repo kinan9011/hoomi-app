@@ -73,9 +73,9 @@ class _ExpensesExchangeRateSetDialogState
 
     // Backend stores as Int64String × 1e8 (per OpenAPI doc on ExchangeRateOut.rate).
     final intValue = (parsed * 1e8).round();
-    Navigator.of(context).pop(
-      SetExchangeRateRequest(rate: intValue.toString()),
-    );
+    Navigator.of(
+      context,
+    ).pop(SetExchangeRateRequest(rate: intValue.toString()));
   }
 
   @override
@@ -112,9 +112,7 @@ class _ExpensesExchangeRateSetDialogState
                 decimal: true,
               ),
               inputFormatters: [
-                FilteringTextInputFormatter.allow(
-                  RegExp(r'^\d*\.?\d{0,8}'),
-                ),
+                FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,8}')),
               ],
               decoration: InputDecoration(
                 labelText: l10n.expensesExchangeRateSetRateLabel,
@@ -129,7 +127,10 @@ class _ExpensesExchangeRateSetDialogState
           onPressed: () => Navigator.of(context).pop(),
           child: Text(l10n.expensesExchangeRateSetCancel),
         ),
-        FilledButton(onPressed: _onSave, child: Text(l10n.expensesExchangeRateSetSave)),
+        FilledButton(
+          onPressed: _onSave,
+          child: Text(l10n.expensesExchangeRateSetSave),
+        ),
       ],
     );
   }

@@ -24,8 +24,7 @@ class _FakeRepo implements PrintingRepository {
   }) async {
     updateCalls += 1;
     return SettingsOut(
-      lowStockThreshold:
-          request.lowStockThreshold ?? result.lowStockThreshold,
+      lowStockThreshold: request.lowStockThreshold ?? result.lowStockThreshold,
       analyticsWindowMonths:
           request.analyticsWindowMonths ?? result.analyticsWindowMonths,
       historyRetentionMonths:
@@ -72,13 +71,10 @@ void main() {
   });
 
   test('save() updates settings and sets mutationStatus success', () async {
-    final repo = _FakeRepo()
-      ..result = const SettingsOut();
+    final repo = _FakeRepo()..result = const SettingsOut();
     final controller = _controller(repo);
     await controller.load();
-    await controller.save(
-      const SettingsUpdate(lowStockThreshold: 0.20),
-    );
+    await controller.save(const SettingsUpdate(lowStockThreshold: 0.20));
 
     expect(repo.updateCalls, 1);
     expect(controller.state.settings?.lowStockThreshold, 0.20);

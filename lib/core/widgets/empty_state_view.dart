@@ -21,8 +21,8 @@ class EmptyStateView extends StatelessWidget {
     this.titleStyle,
     this.subtitleStyle,
     this.maxWidth = 420,
-  })  : assert(iconSize > 0, 'iconSize must be greater than 0'),
-        assert(maxWidth > 0, 'maxWidth must be greater than 0');
+  }) : assert(iconSize > 0, 'iconSize must be greater than 0'),
+       assert(maxWidth > 0, 'maxWidth must be greater than 0');
 
   final IconData icon;
   final String title;
@@ -80,7 +80,8 @@ class EmptyStateView extends StatelessWidget {
                 const SizedBox(height: HoomiSpacing.lg),
                 Text(
                   title.trim(),
-                  style: titleStyle ??
+                  style:
+                      titleStyle ??
                       theme.textTheme.titleLarge?.copyWith(
                         color: colorScheme.onSurface,
                         fontWeight: FontWeight.w700,
@@ -91,7 +92,8 @@ class EmptyStateView extends StatelessWidget {
                   const SizedBox(height: HoomiSpacing.sm),
                   Text(
                     trimmedSubtitle!,
-                    style: subtitleStyle ??
+                    style:
+                        subtitleStyle ??
                         theme.textTheme.bodyMedium?.copyWith(
                           color: colorScheme.onSurfaceVariant,
                           height: 1.35,
@@ -128,11 +130,7 @@ class _EmptyStateIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final iconWidget = ExcludeSemantics(
-      child: Icon(
-        icon,
-        size: size,
-        color: color,
-      ),
+      child: Icon(icon, size: size, color: color),
     );
 
     if (!showBackground) return iconWidget;

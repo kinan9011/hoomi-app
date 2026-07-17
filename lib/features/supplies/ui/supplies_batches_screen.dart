@@ -21,8 +21,9 @@ class SuppliesBatchesScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final state = ref.watch(suppliesBatchesControllerProvider(itemId));
-    final controller =
-        ref.read(suppliesBatchesControllerProvider(itemId).notifier);
+    final controller = ref.read(
+      suppliesBatchesControllerProvider(itemId).notifier,
+    );
 
     if (state.status == SuppliesBatchesStatus.loading &&
         state.batches.isEmpty) {
@@ -89,8 +90,7 @@ class SuppliesBatchesScreen extends ConsumerWidget {
                   return PantryBatchCard(
                     batch: batch,
                     unitName: '',
-                    onEdit: () =>
-                        _openEditSheet(context, controller, batch),
+                    onEdit: () => _openEditSheet(context, controller, batch),
                     onDelete: () => _confirmDelete(context, controller, batch),
                   );
                 },
@@ -129,9 +129,9 @@ class SuppliesBatchesScreen extends ConsumerWidget {
               const SizedBox(height: HoomiSpacing.sm),
               Text(
                 l10n.pantryBatchesEmptyBody,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: colors.inkSoft,
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: HoomiSpacing.lg),

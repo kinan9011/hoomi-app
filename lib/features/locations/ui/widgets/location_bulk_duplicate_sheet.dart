@@ -30,8 +30,8 @@ class _LocationBulkDuplicateSheetState
     super.dispose();
   }
 
-  TextEditingController _ensureSuffix(AppLocalizations l10n) =>
-      _suffix ??= TextEditingController(text: l10n.locationBulkDuplicateDefaultSuffix);
+  TextEditingController _ensureSuffix(AppLocalizations l10n) => _suffix ??=
+      TextEditingController(text: l10n.locationBulkDuplicateDefaultSuffix);
 
   @override
   Widget build(BuildContext context) {
@@ -40,27 +40,36 @@ class _LocationBulkDuplicateSheetState
     final viewInsets = MediaQuery.viewInsetsOf(context);
     return Padding(
       padding: EdgeInsets.fromLTRB(
-        HoomiSpacing.md, HoomiSpacing.lg, HoomiSpacing.md, viewInsets.bottom + HoomiSpacing.lg,
+        HoomiSpacing.md,
+        HoomiSpacing.lg,
+        HoomiSpacing.md,
+        viewInsets.bottom + HoomiSpacing.lg,
       ),
       child: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(l10n.locationBulkDuplicateTitle,
-                style: Theme.of(context).textTheme.titleLarge),
+            Text(
+              l10n.locationBulkDuplicateTitle,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
             const SizedBox(height: HoomiSpacing.md),
             TextField(
               key: const Key('suffixField'),
               controller: suffix,
-              decoration: InputDecoration(labelText: l10n.locationBulkDuplicateSuffixLabel),
+              decoration: InputDecoration(
+                labelText: l10n.locationBulkDuplicateSuffixLabel,
+              ),
             ),
             const SizedBox(height: HoomiSpacing.lg),
             FilledButton(
               key: const Key('applyButton'),
-              onPressed: () => widget.onSubmit(ItemDuplicateRequest(
-                nameSuffix: suffix.text.isEmpty ? null : suffix.text,
-              )),
+              onPressed: () => widget.onSubmit(
+                ItemDuplicateRequest(
+                  nameSuffix: suffix.text.isEmpty ? null : suffix.text,
+                ),
+              ),
               child: Text(l10n.locationBulkDuplicateApply(widget.count)),
             ),
           ],

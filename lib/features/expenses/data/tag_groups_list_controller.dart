@@ -80,9 +80,14 @@ class TagGroupsListController extends StateNotifier<TagGroupsListState> {
   final CancelToken _cancelToken;
 
   Future<void> load() async {
-    state = state.copyWith(status: TagGroupsListStatus.loading, clearError: true);
+    state = state.copyWith(
+      status: TagGroupsListStatus.loading,
+      clearError: true,
+    );
     try {
-      final groups = await _repository.fetchTagGroups(cancelToken: _cancelToken);
+      final groups = await _repository.fetchTagGroups(
+        cancelToken: _cancelToken,
+      );
       if (!mounted) return;
       final tags = await _repository.fetchTags(cancelToken: _cancelToken);
       if (!mounted) return;
@@ -157,7 +162,9 @@ class TagGroupsListController extends StateNotifier<TagGroupsListState> {
 
   Future<void> delete(String id) async {
     final removed = state.groups.where((g) => g.id == id).toList();
-    final updated = state.groups.where((g) => g.id != id).toList(growable: false);
+    final updated = state.groups
+        .where((g) => g.id != id)
+        .toList(growable: false);
     state = state.copyWith(groups: updated);
     try {
       await _repository.deleteTagGroup(id, cancelToken: _cancelToken);

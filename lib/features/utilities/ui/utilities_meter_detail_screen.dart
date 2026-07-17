@@ -898,8 +898,7 @@ class _DevicesSection extends ConsumerWidget {
           Align(
             alignment: Alignment.centerRight,
             child: TextButton(
-              onPressed: () =>
-                  context.push(Routes.meterDevices_(id: meter.id)),
+              onPressed: () => context.push(Routes.meterDevices_(id: meter.id)),
               child: Text(l10n.utilitiesContractsManageCta),
             ),
           ),

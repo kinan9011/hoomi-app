@@ -30,8 +30,9 @@ class TrashState {
     return TrashState(
       data: data ?? this.data,
       isSubmitting: isSubmitting ?? this.isSubmitting,
-      sectionError:
-          clearSectionError ? null : (sectionError ?? this.sectionError),
+      sectionError: clearSectionError
+          ? null
+          : (sectionError ?? this.sectionError),
     );
   }
 }
@@ -90,10 +91,7 @@ class TrashController extends StateNotifier<TrashState> {
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[TrashController] restoreItem failed');
-      state = state.copyWith(
-        isSubmitting: false,
-        sectionError: e.toString(),
-      );
+      state = state.copyWith(isSubmitting: false, sectionError: e.toString());
     } catch (error) {
       printError(error, null, '[TrashController] restoreItem failed');
       state = state.copyWith(

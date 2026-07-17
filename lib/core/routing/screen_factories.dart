@@ -131,29 +131,24 @@ final Map<String, ScreenFactory> screenFactories = {
   'dashboard': (c, s) => const DashboardScreen(),
   'items': (c, s) => const ItemsListScreen(),
   'itemsNew': (c, s) => ItemFormScreen(
-        args: ItemFormArgs.create(
-          initialBarcode: s.uri.queryParameters['barcode'],
-        ),
-      ),
+    args: ItemFormArgs.create(initialBarcode: s.uri.queryParameters['barcode']),
+  ),
   'itemsDetail': (c, s) => ItemDetailScreen(itemId: s.pathParameters['id']!),
-  'itemsEdit': (c, s) => ItemFormScreen(
-        args: ItemFormArgs.edit(s.pathParameters['id']!),
-      ),
+  'itemsEdit': (c, s) =>
+      ItemFormScreen(args: ItemFormArgs.edit(s.pathParameters['id']!)),
   'itemsActivity': (c, s) =>
       ItemActivityScreen(itemId: s.pathParameters['id']!),
-  'itemsLending': (c, s) =>
-      ItemLendingScreen(itemId: s.pathParameters['id']!),
+  'itemsLending': (c, s) => ItemLendingScreen(itemId: s.pathParameters['id']!),
   'locations': (c, s) => const LocationsScreen(),
   'locationsTags': (c, s) => const TagsListScreen(),
   'locationDetail': (c, s) =>
       LocationDetailScreen(locationId: s.pathParameters['id']!),
   'locationFloorPlan': (c, s) => FloorPlanScreen(
-        locationId: s.pathParameters['id']!,
-        locationName: s.extra as String?,
-      ),
+    locationId: s.pathParameters['id']!,
+    locationName: s.extra as String?,
+  ),
   'tags': (c, s) => const TagsListScreen(),
-  'tagDetail': (c, s) =>
-      TagDetailScreen(tagId: s.pathParameters['id']!),
+  'tagDetail': (c, s) => TagDetailScreen(tagId: s.pathParameters['id']!),
   'more': (c, s) => const MoreMenuScreen(),
   'settings': (c, s) => const SettingsScreen(),
   'pantryRoot': (c, s) => const FoodDashboardScreen(),
@@ -190,9 +185,9 @@ final Map<String, ScreenFactory> screenFactories = {
   'shoppingListDetail': (c, s) =>
       ShoppingListDetailScreen(listId: s.pathParameters['id']!),
   'shoppingListTrip': (c, s) => ShoppingTripScreen(
-        listId: s.pathParameters['id']!,
-        storeId: s.uri.queryParameters['storeId'],
-      ),
+    listId: s.pathParameters['id']!,
+    storeId: s.uri.queryParameters['storeId'],
+  ),
   'recipesRoot': (c, s) => const RecipesScreen(),
   'recipesNew': (c, s) => const RecipeCreateScreen(),
   'recipesCategories': (c, s) {
@@ -263,9 +258,9 @@ final Map<String, ScreenFactory> screenFactories = {
   'meterContractCreate': (c, s) =>
       UtilitiesContractFormScreen(meterId: s.pathParameters['id']!),
   'meterContractEdit': (c, s) => UtilitiesContractFormScreen(
-        meterId: s.pathParameters['id']!,
-        contractId: s.pathParameters['cid']!,
-      ),
+    meterId: s.pathParameters['id']!,
+    contractId: s.pathParameters['cid']!,
+  ),
   'meterReadings': (c, s) =>
       UtilitiesReadingHistoryScreen(meterId: s.pathParameters['id']!),
   'meterDevices': (c, s) =>
@@ -285,12 +280,10 @@ final Map<String, ScreenFactory> screenFactories = {
       const SubscriptionTrackerBudgetsScreen(),
   'subscriptionTrackerImport': (c, s) =>
       const SubscriptionTrackerImportScreen(),
-  'subscriptionTrackerDetail': (c, s) => SubscriptionTrackerDetailScreen(
-        subscriptionId: s.pathParameters['id']!,
-      ),
-  'subscriptionTrackerEdit': (c, s) => SubscriptionTrackerCreateScreen(
-        subscriptionId: s.pathParameters['id']!,
-      ),
+  'subscriptionTrackerDetail': (c, s) =>
+      SubscriptionTrackerDetailScreen(subscriptionId: s.pathParameters['id']!),
+  'subscriptionTrackerEdit': (c, s) =>
+      SubscriptionTrackerCreateScreen(subscriptionId: s.pathParameters['id']!),
 
   // Settings sub-routes (Task 9) — all hand-typed before, now from manifest.
   'settingsChangePassword': (c, s) => const ChangePasswordScreen(),
@@ -336,15 +329,15 @@ final Map<String, ScreenFactory> screenFactories = {
       actionLabel: l10n.comingSoon,
     );
   },
-  'expensesTransactionCreate': (c, s) =>
-      ExpensesTransactionFormScreen(accountId: s.uri.queryParameters['accountId']),
-  'expensesTransactionDetail': (c, s) => ExpensesTransactionDetailScreen(
-        transactionId: s.pathParameters['txId']!,
-      ),
+  'expensesTransactionCreate': (c, s) => ExpensesTransactionFormScreen(
+    accountId: s.uri.queryParameters['accountId'],
+  ),
+  'expensesTransactionDetail': (c, s) =>
+      ExpensesTransactionDetailScreen(transactionId: s.pathParameters['txId']!),
   'expensesTransactionEdit': (c, s) => ExpensesTransactionFormScreen(
-        transactionId: s.pathParameters['txId']!,
-        accountId: s.uri.queryParameters['accountId'],
-      ),
+    transactionId: s.pathParameters['txId']!,
+    accountId: s.uri.queryParameters['accountId'],
+  ),
 
   'expensesBudgets': (c, s) => const ExpensesBudgetListScreen(),
   'expensesBudgetCreate': (c, s) => const ExpensesBudgetFormScreen(),
@@ -373,9 +366,7 @@ final Map<String, ScreenFactory> screenFactories = {
   'expensesMap': (c, s) {
     final l10n = AppLocalizations.of(c);
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n?.expensesMapTitle ?? 'Map'),
-      ),
+      appBar: AppBar(title: Text(l10n?.expensesMapTitle ?? 'Map')),
       body: ExpensesTransactionsMapView(
         accountId: s.uri.queryParameters['accountId'],
       ),
@@ -386,8 +377,9 @@ final Map<String, ScreenFactory> screenFactories = {
   'expensesExplorerCreate': (c, s) => const ExpensesExplorerFormScreen(),
   'expensesExplorerEdit': (c, s) =>
       ExpensesExplorerFormScreen(explorerId: s.pathParameters['explorerId']!),
-  'expensesExplorerResults': (c, s) =>
-      ExpensesExplorerResultsScreen(explorerId: s.pathParameters['explorerId']!),
+  'expensesExplorerResults': (c, s) => ExpensesExplorerResultsScreen(
+    explorerId: s.pathParameters['explorerId']!,
+  ),
 
   // Notifications + maintenance + templates + calendar + reports +
   // api-keys + profile + appearance + billing (Task 9).

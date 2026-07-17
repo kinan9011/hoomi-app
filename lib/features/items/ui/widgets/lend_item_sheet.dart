@@ -49,9 +49,7 @@ class _LendItemSheetState extends ConsumerState<LendItemSheet> {
     final colors = Theme.of(context).extension<HoomiColors>()!;
 
     return Padding(
-      padding: EdgeInsets.only(
-        bottom: MediaQuery.viewInsetsOf(context).bottom,
-      ),
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
@@ -82,9 +80,17 @@ class _LendItemSheetState extends ConsumerState<LendItemSheet> {
                 decoration: InputDecoration(
                   labelText: l10n.lendingBorrowerNameLabel,
                   errorText: _borrowerError,
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd)),
-                  enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd), borderSide: BorderSide(color: colors.hairlineSoft)),
-                  focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd), borderSide: BorderSide(color: colors.accent, width: 2)),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                    borderSide: BorderSide(color: colors.hairlineSoft),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                    borderSide: BorderSide(color: colors.accent, width: 2),
+                  ),
                 ),
                 textCapitalization: TextCapitalization.words,
                 onChanged: (_) {
@@ -143,9 +149,17 @@ class _LendItemSheetState extends ConsumerState<LendItemSheet> {
                 controller: _notesController,
                 decoration: InputDecoration(
                   labelText: l10n.lendingNotesLabel,
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd)),
-                  enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd), borderSide: BorderSide(color: colors.hairlineSoft)),
-                  focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd), borderSide: BorderSide(color: colors.accent, width: 2)),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                    borderSide: BorderSide(color: colors.hairlineSoft),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                    borderSide: BorderSide(color: colors.accent, width: 2),
+                  ),
                 ),
                 maxLines: 3,
               ),
@@ -153,7 +167,10 @@ class _LendItemSheetState extends ConsumerState<LendItemSheet> {
 
               // Save button — T-11-03-01: disabled when submitting
               FilledButton.icon(
-                style: FilledButton.styleFrom(backgroundColor: colors.accent, foregroundColor: Colors.white),
+                style: FilledButton.styleFrom(
+                  backgroundColor: colors.accent,
+                  foregroundColor: Colors.white,
+                ),
                 onPressed: _isSubmitting ? null : () => _submit(context),
                 icon: _isSubmitting
                     ? const SizedBox(
@@ -234,9 +251,9 @@ class _LendItemSheetState extends ConsumerState<LendItemSheet> {
       // Check for mutation error
       final state = ref.read(lendingTabControllerProvider(widget.itemId));
       if (state.mutationError != null) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.lendingSaveError)),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.lendingSaveError)));
         return;
       }
 

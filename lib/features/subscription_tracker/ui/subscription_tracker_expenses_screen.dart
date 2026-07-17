@@ -34,45 +34,42 @@ class SubscriptionTrackerExpensesScreen extends ConsumerWidget {
           PopupMenuButton<String>(
             icon: const Icon(Icons.file_download_outlined),
             tooltip: l10n.subTrackerExportTooltip,
-            itemBuilder:
-                (_) => [
-                  PopupMenuItem(
-                    enabled: false,
-                    child: Text(
-                      l10n.subTrackerExportCsv,
-                      style: TextStyle(color: colors.inkMuted),
-                    ),
-                  ),
-                  PopupMenuItem(
-                    enabled: false,
-                    child: Text(
-                      l10n.subTrackerExportJson,
-                      style: TextStyle(color: colors.inkMuted),
-                    ),
-                  ),
-                  PopupMenuItem(
-                    enabled: false,
-                    child: Text(
-                      l10n.subTrackerExportPdf,
-                      style: TextStyle(color: colors.inkMuted),
-                    ),
-                  ),
-                ],
+            itemBuilder: (_) => [
+              PopupMenuItem(
+                enabled: false,
+                child: Text(
+                  l10n.subTrackerExportCsv,
+                  style: TextStyle(color: colors.inkMuted),
+                ),
+              ),
+              PopupMenuItem(
+                enabled: false,
+                child: Text(
+                  l10n.subTrackerExportJson,
+                  style: TextStyle(color: colors.inkMuted),
+                ),
+              ),
+              PopupMenuItem(
+                enabled: false,
+                child: Text(
+                  l10n.subTrackerExportPdf,
+                  style: TextStyle(color: colors.inkMuted),
+                ),
+              ),
+            ],
           ),
         ],
       ),
       body: expensesAsync.when(
         loading: () => LoadingView(message: l10n.subTrackerLoadingExpenses),
-        error:
-            (error, stack) => ErrorView(
-              message: l10n.subTrackerErrorExpenses,
-              onRetry: () =>
-                  ref.invalidate(subscriptionTrackerMonthlyHistoryProvider),
-            ),
+        error: (error, stack) => ErrorView(
+          message: l10n.subTrackerErrorExpenses,
+          onRetry: () =>
+              ref.invalidate(subscriptionTrackerMonthlyHistoryProvider),
+        ),
         data: (monthlyData) {
           final isEmpty =
-              monthlyData.isEmpty ||
-              monthlyData.every((e) => e.total == 0);
+              monthlyData.isEmpty || monthlyData.every((e) => e.total == 0);
 
           if (isEmpty) {
             return Center(
@@ -116,10 +113,7 @@ class SubscriptionTrackerExpensesScreen extends ConsumerWidget {
 // ─── Private widget ───────────────────────────────────────────────────────────
 
 class _ExpenseTable extends StatelessWidget {
-  const _ExpenseTable({
-    required this.subscriptions,
-    required this.colors,
-  });
+  const _ExpenseTable({required this.subscriptions, required this.colors});
 
   final List<TrackedSubscriptionOut> subscriptions;
   final HoomiColors colors;
@@ -157,20 +151,23 @@ class _ExpenseTable extends StatelessWidget {
               Expanded(
                 child: Text(
                   'Name',
-                  style: theme.textTheme.bodySmall
-                      ?.copyWith(color: colors.inkMuted),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: colors.inkMuted,
+                  ),
                 ),
               ),
               Text(
                 'Monthly',
-                style: theme.textTheme.bodySmall
-                    ?.copyWith(color: colors.inkMuted),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: colors.inkMuted,
+                ),
               ),
               const SizedBox(width: HoomiSpacing.md),
               Text(
                 'Annual',
-                style: theme.textTheme.bodySmall
-                    ?.copyWith(color: colors.inkMuted),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: colors.inkMuted,
+                ),
               ),
             ],
           ),

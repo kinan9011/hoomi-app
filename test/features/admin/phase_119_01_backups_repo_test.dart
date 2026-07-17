@@ -43,8 +43,9 @@ void main() {
     });
 
     test('fetchBackupFile hits /backups/files/{id}', () async {
-      when(() => mockDio.get<Map<String, dynamic>>(BackupsApiPaths.file('b1')))
-          .thenAnswer(
+      when(
+        () => mockDio.get<Map<String, dynamic>>(BackupsApiPaths.file('b1')),
+      ).thenAnswer(
         (_) async => Response(
           data: const {
             'id': 'b1',
@@ -96,7 +97,12 @@ void main() {
         (_) async => Response(
           data: const {
             'modules': [
-              {'id': 'm1', 'name': 'Items', 'description': 'Items', 'enabled': true},
+              {
+                'id': 'm1',
+                'name': 'Items',
+                'description': 'Items',
+                'enabled': true,
+              },
             ],
           },
           statusCode: 200,
@@ -137,25 +143,24 @@ void main() {
       addTearDown(() async {
         if (await tmp.exists()) await tmp.delete(recursive: true);
       });
-      await expectLater(
-        repository.validateBackup(f.path),
-        completes,
-      );
+      await expectLater(repository.validateBackup(f.path), completes);
     });
 
-    test('testScheduleDestinations POSTs to /backups/schedules/{id}/test-destinations',
-        () async {
-      when(
-        () => mockDio.post<void>(BackupsApiPaths.scheduleDestinations('s1')),
-      ).thenAnswer(
-        (_) async => Response(
-          data: null,
-          statusCode: 204,
-          requestOptions: RequestOptions(path: ''),
-        ),
-      );
+    test(
+      'testScheduleDestinations POSTs to /backups/schedules/{id}/test-destinations',
+      () async {
+        when(
+          () => mockDio.post<void>(BackupsApiPaths.scheduleDestinations('s1')),
+        ).thenAnswer(
+          (_) async => Response(
+            data: null,
+            statusCode: 204,
+            requestOptions: RequestOptions(path: ''),
+          ),
+        );
 
-      await expectLater(repository.testScheduleDestinations('s1'), completes);
-    });
+        await expectLater(repository.testScheduleDestinations('s1'), completes);
+      },
+    );
   });
 }

@@ -43,19 +43,20 @@ class ExplorerResultsState {
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
-final explorerResultsControllerProvider = StateNotifierProvider.family<
-  ExplorerResultsController,
-  ExplorerResultsState,
-  String
->((ref, explorerId) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return ExplorerResultsController(
-    repository: ref.read(expensesRepositoryProvider),
-    cancelToken: cancelToken,
-    explorerId: explorerId,
-  )..load();
-});
+final explorerResultsControllerProvider =
+    StateNotifierProvider.family<
+      ExplorerResultsController,
+      ExplorerResultsState,
+      String
+    >((ref, explorerId) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return ExplorerResultsController(
+        repository: ref.read(expensesRepositoryProvider),
+        cancelToken: cancelToken,
+        explorerId: explorerId,
+      )..load();
+    });
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 
@@ -92,17 +93,11 @@ class ExplorerResultsController extends StateNotifier<ExplorerResultsState> {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
       printError(error, null, '[ExplorerResultsController] load failed');
-      state = state.copyWith(
-        status: ExplorerResultsStatus.error,
-        error: error,
-      );
+      state = state.copyWith(status: ExplorerResultsStatus.error, error: error);
     } catch (error) {
       if (!mounted) return;
       printError(error, null, '[ExplorerResultsController] load failed');
-      state = state.copyWith(
-        status: ExplorerResultsStatus.error,
-        error: error,
-      );
+      state = state.copyWith(status: ExplorerResultsStatus.error, error: error);
     }
   }
 }

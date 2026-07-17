@@ -48,7 +48,10 @@ class _ItemParentPickerState extends ConsumerState<ItemParentPicker> {
 
   void _onSearchChanged(String v) {
     _debounce?.cancel();
-    _debounce = Timer(const Duration(milliseconds: Env.searchDebounceMsec), () => _load(v));
+    _debounce = Timer(
+      const Duration(milliseconds: Env.searchDebounceMsec),
+      () => _load(v),
+    );
   }
 
   Future<void> _load(String query) async {
@@ -130,9 +133,7 @@ class _ItemParentPickerState extends ConsumerState<ItemParentPicker> {
             ),
             const SizedBox(height: HoomiSpacing.sm),
             // Content
-            Expanded(
-              child: _buildContent(l10n, scrollController),
-            ),
+            Expanded(child: _buildContent(l10n, scrollController)),
           ],
         );
       },
@@ -144,9 +145,7 @@ class _ItemParentPickerState extends ConsumerState<ItemParentPicker> {
     ScrollController scrollController,
   ) {
     if (_loading) {
-      return const Center(
-        child: CircularProgressIndicator(strokeWidth: 2),
-      );
+      return const Center(child: CircularProgressIndicator(strokeWidth: 2));
     }
 
     if (_error.isNotEmpty) {

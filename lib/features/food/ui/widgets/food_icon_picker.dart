@@ -108,10 +108,7 @@ class FoodIconPicker extends StatelessWidget {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
-      builder: (_) => _IconGrid(
-        icons: _icons,
-        selected: value,
-      ),
+      builder: (_) => _IconGrid(icons: _icons, selected: value),
     );
     if (picked != null) {
       onChanged(picked);

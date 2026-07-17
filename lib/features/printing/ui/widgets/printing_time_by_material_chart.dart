@@ -96,10 +96,7 @@ class PrintingTimeByMaterialChart extends StatelessWidget {
                       final label = hours > 0 ? '${hours}h${rem}m' : '${mins}m';
                       return SideTitleWidget(
                         meta: meta,
-                        child: Text(
-                          label,
-                          style: theme.textTheme.bodySmall,
-                        ),
+                        child: Text(label, style: theme.textTheme.bodySmall),
                       );
                     },
                   ),

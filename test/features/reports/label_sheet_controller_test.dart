@@ -32,20 +32,22 @@ void main() {
     expect(state.isLoading, false);
   });
 
-  test('RPT-03b: toId < fromId → generate() sets error Must be >= From ID',
-      () async {
-    final controller = container.read(labelSheetControllerProvider.notifier);
-    controller.setFromId(5);
-    controller.setToId(3);
+  test(
+    'RPT-03b: toId < fromId → generate() sets error Must be >= From ID',
+    () async {
+      final controller = container.read(labelSheetControllerProvider.notifier);
+      controller.setFromId(5);
+      controller.setToId(3);
 
-    final dummyKey = GlobalKey();
-    await controller.generate(dummyKey);
+      final dummyKey = GlobalKey();
+      await controller.generate(dummyKey);
 
-    final state = container.read(labelSheetControllerProvider);
-    expect(state.error, isNotNull);
-    expect(state.error.toString(), contains('>='));
-    expect(state.isLoading, false);
-  });
+      final state = container.read(labelSheetControllerProvider);
+      expect(state.error, isNotNull);
+      expect(state.error.toString(), contains('>='));
+      expect(state.isLoading, false);
+    },
+  );
 
   test('RPT-03c: range > 100 → generate() sets OOM cap error', () async {
     final controller = container.read(labelSheetControllerProvider.notifier);
@@ -61,24 +63,26 @@ void main() {
     expect(state.isLoading, false);
   });
 
-  test('RPT-03d: valid range fromId=1 toId=10 does not trigger validation error',
-      () async {
-    final controller = container.read(labelSheetControllerProvider.notifier);
-    controller.setFromId(1);
-    controller.setToId(10);
+  test(
+    'RPT-03d: valid range fromId=1 toId=10 does not trigger validation error',
+    () async {
+      final controller = container.read(labelSheetControllerProvider.notifier);
+      controller.setFromId(1);
+      controller.setToId(10);
 
-    // Dummy key with no context — generate() will fail at context == null check
-    final dummyKey = GlobalKey();
-    await controller.generate(dummyKey);
+      // Dummy key with no context — generate() will fail at context == null check
+      final dummyKey = GlobalKey();
+      await controller.generate(dummyKey);
 
-    final state = container.read(labelSheetControllerProvider);
-    // Error is set because context is null (not in widget tree), but it must
-    // NOT be the range/null validation error — it should be the context error.
-    expect(state.error.toString(), isNot(contains('Required')));
-    expect(state.error.toString(), isNot(contains('>=')));
-    expect(state.error.toString(), isNot(contains('100')));
-    expect(state.isLoading, false);
-  });
+      final state = container.read(labelSheetControllerProvider);
+      // Error is set because context is null (not in widget tree), but it must
+      // NOT be the range/null validation error — it should be the context error.
+      expect(state.error.toString(), isNot(contains('Required')));
+      expect(state.error.toString(), isNot(contains('>=')));
+      expect(state.error.toString(), isNot(contains('100')));
+      expect(state.isLoading, false);
+    },
+  );
 
   test('RPT-03e: setFromId/setToId/setColumns update state correctly', () {
     final controller = container.read(labelSheetControllerProvider.notifier);

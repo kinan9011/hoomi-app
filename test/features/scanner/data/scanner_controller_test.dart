@@ -22,8 +22,12 @@ void main() {
   });
 
   test('returns hoomi match when item URI resolves directly', () async {
-    when(() => repository.fetchItem('item-1',
-              cancelToken: any(named: 'cancelToken'))).thenAnswer(
+    when(
+      () => repository.fetchItem(
+        'item-1',
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer(
       (_) async => ItemDetail(
         id: 'item-1',
         assetId: 'A-1',
@@ -43,8 +47,12 @@ void main() {
   test(
     'returns barcode match when search result contains exact barcode',
     () async {
-      when(() => repository.fetchItems(any(),
-              cancelToken: any(named: 'cancelToken'))).thenAnswer(
+      when(
+        () => repository.fetchItems(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
         (_) async => ItemsPage(
           page: 1,
           pageSize: 25,

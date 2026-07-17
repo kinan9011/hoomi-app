@@ -51,7 +51,8 @@ class FoodAuditState {
 }
 
 class FoodAuditController extends StateNotifier<FoodAuditState> {
-  FoodAuditController(this._repository) : super(const FoodAuditState.initial()) {
+  FoodAuditController(this._repository)
+    : super(const FoodAuditState.initial()) {
     load();
   }
 
@@ -102,5 +103,5 @@ class FoodAuditController extends StateNotifier<FoodAuditState> {
 
 final foodAuditControllerProvider =
     StateNotifierProvider.autoDispose<FoodAuditController, FoodAuditState>(
-  (ref) => FoodAuditController(ref.watch(foodRepositoryProvider)),
-);
+      (ref) => FoodAuditController(ref.watch(foodRepositoryProvider)),
+    );

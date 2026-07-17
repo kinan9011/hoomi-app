@@ -27,8 +27,9 @@ Widget _wrap({required PrintingExtraFieldDefsController controller}) {
   return ProviderScope(
     overrides: [
       dioProvider.overrideWithValue(_MockDio()),
-      printingExtraFieldDefsControllerProvider
-          .overrideWith((ref) => controller),
+      printingExtraFieldDefsControllerProvider.overrideWith(
+        (ref) => controller,
+      ),
     ],
     child: MaterialApp.router(
       theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
@@ -141,11 +142,11 @@ List<ExtraFieldDefOut> _seedByEntity(String entityType) {
 }
 
 const _epoch = _Epoch();
+
 class _Epoch implements DateTime {
   const _Epoch();
   @override
-  dynamic noSuchMethod(Invocation i) =>
-      DateTime.fromMillisecondsSinceEpoch(0);
+  dynamic noSuchMethod(Invocation i) => DateTime.fromMillisecondsSinceEpoch(0);
 }
 
 void main() {

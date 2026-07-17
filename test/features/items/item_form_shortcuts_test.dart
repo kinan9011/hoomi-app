@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/features/items/data/item_form_controller.dart';
 import 'package:hoomi_app/features/items/data/items_repository.dart';
 import 'package:hoomi_app/features/items/ui/item_form_screen.dart';
@@ -90,6 +91,7 @@ void main() {
           taxonomyControllerProvider.overrideWith((ref) => taxonomyController),
         ],
         child: MaterialApp(
+          theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: ItemFormScreen(args: args),
@@ -113,9 +115,9 @@ void main() {
         await pumpForm(
           tester,
           args: args,
-          state: ItemFormState.initial(args).copyWith(
-            status: ItemFormStatus.ready,
-          ),
+          state: ItemFormState.initial(
+            args,
+          ).copyWith(status: ItemFormStatus.ready),
         );
 
         // On desktop, the Shortcuts widget wrapping the form should exist
@@ -134,9 +136,9 @@ void main() {
         await pumpForm(
           tester,
           args: args,
-          state: ItemFormState.initial(args).copyWith(
-            status: ItemFormStatus.ready,
-          ),
+          state: ItemFormState.initial(
+            args,
+          ).copyWith(status: ItemFormStatus.ready),
         );
 
         // On mobile, verify no Shortcuts widget contains _SaveFormIntent mapping.
@@ -166,9 +168,9 @@ void main() {
         await pumpForm(
           tester,
           args: args,
-          state: ItemFormState.initial(args).copyWith(
-            status: ItemFormStatus.ready,
-          ),
+          state: ItemFormState.initial(
+            args,
+          ).copyWith(status: ItemFormStatus.ready),
         );
 
         // On macOS, the Shortcuts widget should be present
@@ -189,7 +191,11 @@ void main() {
             }
           }
         }
-        expect(foundMetaS, isTrue, reason: 'Cmd+S should be registered on macOS');
+        expect(
+          foundMetaS,
+          isTrue,
+          reason: 'Cmd+S should be registered on macOS',
+        );
       },
     );
   });

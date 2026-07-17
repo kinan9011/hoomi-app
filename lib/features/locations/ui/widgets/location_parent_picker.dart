@@ -21,7 +21,9 @@ class LocationParentPicker extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(taxonomyControllerProvider);
     final options = _flatten(state.locationTree);
-    final selected = options.where((option) => option.id == selectedParentId).firstOrNull;
+    final selected = options
+        .where((option) => option.id == selectedParentId)
+        .firstOrNull;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -84,15 +86,19 @@ class LocationParentPicker extends ConsumerWidget {
                             option.id != editingLocationId &&
                             !blockedIds.contains(option.id),
                         contentPadding: EdgeInsetsDirectional.only(
-                          start: HoomiSpacing.md + (option.level * HoomiSpacing.sm),
+                          start:
+                              HoomiSpacing.md +
+                              (option.level * HoomiSpacing.sm),
                           end: HoomiSpacing.sm,
                         ),
                         title: Text(option.name),
-                        subtitle: option.id == editingLocationId ||
+                        subtitle:
+                            option.id == editingLocationId ||
                                 blockedIds.contains(option.id)
                             ? const Text('Blocked descendant choice')
                             : Text(option.id),
-                        onTap: option.id != editingLocationId &&
+                        onTap:
+                            option.id != editingLocationId &&
                                 !blockedIds.contains(option.id)
                             ? () {
                                 onChanged(option.id);

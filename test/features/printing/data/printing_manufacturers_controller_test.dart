@@ -15,7 +15,9 @@ class _FakeRepo implements PrintingRepository {
   int deleteCalls = 0;
 
   @override
-  Future<List<ManufacturerOut>> fetchManufacturers({CancelToken? cancelToken}) async {
+  Future<List<ManufacturerOut>> fetchManufacturers({
+    CancelToken? cancelToken,
+  }) async {
     fetchCalls += 1;
     if (error != null) throw error!;
     return result;
@@ -28,7 +30,11 @@ class _FakeRepo implements PrintingRepository {
   }) async {
     createCalls += 1;
     return createResult ??
-        ManufacturerOut(id: 'mfr-new', name: request.name, comment: request.comment);
+        ManufacturerOut(
+          id: 'mfr-new',
+          name: request.name,
+          comment: request.comment,
+        );
   }
 
   @override

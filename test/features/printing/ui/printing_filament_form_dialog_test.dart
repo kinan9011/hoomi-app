@@ -7,7 +7,8 @@ import 'package:hoomi_app/core/api/dio_provider.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/features/printing/data/printing_filaments_controller.dart';
 import 'package:hoomi_app/features/printing/data/printing_manufacturers_controller.dart';
-import 'package:hoomi_app/features/printing/data/printing_repository.dart' as repo;
+import 'package:hoomi_app/features/printing/data/printing_repository.dart'
+    as repo;
 import 'package:hoomi_app/features/printing/models/printing_models.dart';
 import 'package:hoomi_app/features/printing/ui/widgets/printing_filament_form_dialog.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
@@ -24,8 +25,9 @@ Widget _wrap({
     dioProvider.overrideWithValue(_MockDio()),
     printingFilamentsControllerProvider.overrideWith((ref) => filaments),
     if (manufacturers != null)
-      printingManufacturersControllerProvider
-          .overrideWith((ref) => manufacturers),
+      printingManufacturersControllerProvider.overrideWith(
+        (ref) => manufacturers,
+      ),
     if (repository != null)
       repo.printingRepositoryProvider.overrideWithValue(repository),
   ];
@@ -35,18 +37,14 @@ Widget _wrap({
       theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      home: const Scaffold(
-        body: PrintingFilamentFormDialog(),
-      ),
+      home: const Scaffold(body: PrintingFilamentFormDialog()),
     ),
   );
 }
 
 class _StubFilaments extends PrintingFilamentsController {
-  _StubFilaments({
-    required super.repository,
-    required super.cancelToken,
-  }) : super() {
+  _StubFilaments({required super.repository, required super.cancelToken})
+    : super() {
     state = state.copyWith(
       status: PrintingFilamentsStatus.loaded,
       filaments: const [],
@@ -69,11 +67,7 @@ class _StubFilaments extends PrintingFilamentsController {
   @override
   Future<FilamentOut> updateFilament(String id, FilamentUpdate request) async {
     lastUpdate = request;
-    return FilamentOut(
-      id: id,
-      name: request.name,
-      material: request.material,
-    );
+    return FilamentOut(id: id, name: request.name, material: request.material);
   }
 }
 
@@ -103,25 +97,22 @@ Future<void> _openAdvanced(WidgetTester tester) async {
 
 void main() {
   group('filament form dialog — full backend fields', () {
-    testWidgets(
-      'all required fields validated when submit',
-      (tester) async {
-        final filaments = _StubFilaments(
-          repository: _repo(),
-          cancelToken: CancelToken(),
-        );
-        await tester.pumpWidget(_wrap(filaments: filaments));
-        await tester.pumpAndSettle();
+    testWidgets('all required fields validated when submit', (tester) async {
+      final filaments = _StubFilaments(
+        repository: _repo(),
+        cancelToken: CancelToken(),
+      );
+      await tester.pumpWidget(_wrap(filaments: filaments));
+      await tester.pumpAndSettle();
 
-        // Submit without filling anything — should NOT call createFilament.
-        await tester.tap(find.widgetWithText(FilledButton, 'Create Material'));
-        await tester.pumpAndSettle();
+      // Submit without filling anything — should NOT call createFilament.
+      await tester.tap(find.widgetWithText(FilledButton, 'Create Material'));
+      await tester.pumpAndSettle();
 
-        expect(filaments.lastCreate, isNull);
-        // validation errors visible
-        expect(find.text('Name is required'), findsOneWidget);
-      },
-    );
+      expect(filaments.lastCreate, isNull);
+      // validation errors visible
+      expect(find.text('Name is required'), findsOneWidget);
+    });
 
     testWidgets(
       'submit emits JSON with backend field names (manufacturerId, colors[], density)',
@@ -137,10 +128,9 @@ void main() {
             ManufacturerOut(id: 'mfr-1', name: 'Polymaker'),
           ],
         );
-        await tester.pumpWidget(_wrap(
-          filaments: filaments,
-          manufacturers: manufacturers,
-        ));
+        await tester.pumpWidget(
+          _wrap(filaments: filaments, manufacturers: manufacturers),
+        );
         await tester.pumpAndSettle();
 
         // Fill required name + material + density.
@@ -192,62 +182,63 @@ void main() {
       },
     );
 
-    testWidgets(
-      'resin fields shown when type=resin, hidden when filament',
-      (tester) async {
-        final filaments = _StubFilaments(
-          repository: _repo(),
-          cancelToken: CancelToken(),
+    testWidgets('resin fields shown when type=resin, hidden when filament', (
+      tester,
+    ) async {
+      final filaments = _StubFilaments(
+        repository: _repo(),
+        cancelToken: CancelToken(),
+      );
+      await tester.pumpWidget(_wrap(filaments: filaments));
+      await tester.pumpAndSettle();
+
+      // Default type=filament — resin fields (wavelength etc) hidden.
+      expect(find.widgetWithText(TextFormField, 'Wavelength'), findsNothing);
+
+      // Switch to resin via segmented button.
+      await tester.tap(find.text('Resin').first);
+      await tester.pumpAndSettle();
+
+      // Now resin fields should be visible.
+      expect(find.widgetWithText(TextFormField, 'Wavelength'), findsOneWidget);
+      // And filament temps (e.g. bed temp) hidden.
+      expect(find.widgetWithText(TextFormField, 'Bed temp max'), findsNothing);
+    });
+
+    testWidgets('colors[] capped at 5', (tester) async {
+      final filaments = _StubFilaments(
+        repository: _repo(),
+        cancelToken: CancelToken(),
+      );
+      await tester.pumpWidget(_wrap(filaments: filaments));
+      await tester.pumpAndSettle();
+
+      for (final hex in [
+        '#FF0000',
+        '#00FF00',
+        '#0000FF',
+        '#FFFF00',
+        '#FF00FF',
+      ]) {
+        await tester.enterText(
+          find.widgetWithText(TextFormField, 'Color hex').first,
+          hex,
         );
-        await tester.pumpWidget(_wrap(filaments: filaments));
         await tester.pumpAndSettle();
-
-        // Default type=filament — resin fields (wavelength etc) hidden.
-        expect(find.widgetWithText(TextFormField, 'Wavelength'), findsNothing);
-
-        // Switch to resin via segmented button.
-        await tester.tap(find.text('Resin').first);
+        await tester.tap(find.byKey(const ValueKey('addColorBtn')));
         await tester.pumpAndSettle();
+      }
 
-        // Now resin fields should be visible.
-        expect(find.widgetWithText(TextFormField, 'Wavelength'), findsOneWidget);
-        // And filament temps (e.g. bed temp) hidden.
-        expect(find.widgetWithText(TextFormField, 'Bed temp max'),
-            findsNothing);
-      },
-    );
-
-    testWidgets(
-      'colors[] capped at 5',
-      (tester) async {
-        final filaments = _StubFilaments(
-          repository: _repo(),
-          cancelToken: CancelToken(),
-        );
-        await tester.pumpWidget(_wrap(filaments: filaments));
-        await tester.pumpAndSettle();
-
-        for (final hex in ['#FF0000', '#00FF00', '#0000FF', '#FFFF00', '#FF00FF']) {
-          await tester.enterText(
-            find.widgetWithText(TextFormField, 'Color hex').first,
-            hex,
-          );
-          await tester.pumpAndSettle();
-          await tester.tap(find.byKey(const ValueKey('addColorBtn')));
-          await tester.pumpAndSettle();
-        }
-
-        // 6th attempt: addColorBtn should be disabled or absent.
-        final addBtn = find.byKey(const ValueKey('addColorBtn'));
-        if (addBtn.evaluate().isNotEmpty) {
-          final widget = tester.widget<Widget>(addBtn);
-          // If it's still rendered, check it can't accept input.
-          expect(addBtn, findsOneWidget);
-          // The text input for new color should also be disabled or
-          // simply the new color is rejected on submit.
-          expect(widget, isNotNull);
-        }
-      },
-    );
+      // 6th attempt: addColorBtn should be disabled or absent.
+      final addBtn = find.byKey(const ValueKey('addColorBtn'));
+      if (addBtn.evaluate().isNotEmpty) {
+        final widget = tester.widget<Widget>(addBtn);
+        // If it's still rendered, check it can't accept input.
+        expect(addBtn, findsOneWidget);
+        // The text input for new color should also be disabled or
+        // simply the new color is rejected on submit.
+        expect(widget, isNotNull);
+      }
+    });
   });
 }

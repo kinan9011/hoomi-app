@@ -55,13 +55,11 @@ class _ItemsFilterSheetState extends ConsumerState<ItemsFilterSheet> {
     _photoFilter = widget.initialQuery.photoFilter;
     _pageSize = widget.initialQuery.pageSize;
     _negateTags = widget.initialQuery.negateTags;
-    _customFieldFilters = widget.initialQuery.customFieldFilters
-        .map((s) {
-          final idx = s.indexOf('=');
-          if (idx < 0) return (fieldName: s, value: '');
-          return (fieldName: s.substring(0, idx), value: s.substring(idx + 1));
-        })
-        .toList();
+    _customFieldFilters = widget.initialQuery.customFieldFilters.map((s) {
+      final idx = s.indexOf('=');
+      if (idx < 0) return (fieldName: s, value: '');
+      return (fieldName: s.substring(0, idx), value: s.substring(idx + 1));
+    }).toList();
     for (final f in _customFieldFilters) {
       _valueControllers.add(TextEditingController(text: f.value));
     }
@@ -79,8 +77,9 @@ class _ItemsFilterSheetState extends ConsumerState<ItemsFilterSheet> {
   Future<void> _loadFieldNames() async {
     setState(() => _fieldsLoading = true);
     try {
-      final names =
-          await ref.read(itemsRepositoryProvider).fetchCustomFieldNames();
+      final names = await ref
+          .read(itemsRepositoryProvider)
+          .fetchCustomFieldNames();
       if (mounted) {
         setState(() {
           _availableFieldNames = names;
@@ -252,16 +251,16 @@ class _ItemsFilterSheetState extends ConsumerState<ItemsFilterSheet> {
             child: _fieldsLoading
                 ? const Center(child: CircularProgressIndicator())
                 : DropdownButtonFormField<String>(
-                    initialValue: filter.fieldName.isNotEmpty ? filter.fieldName : null,
+                    initialValue: filter.fieldName.isNotEmpty
+                        ? filter.fieldName
+                        : null,
                     decoration: InputDecoration(
                       labelText: l10n.itemsCustomFieldName,
                     ),
                     items: _availableFieldNames
                         .map(
-                          (name) => DropdownMenuItem(
-                            value: name,
-                            child: Text(name),
-                          ),
+                          (name) =>
+                              DropdownMenuItem(value: name, child: Text(name)),
                         )
                         .toList(growable: false),
                     onChanged: (val) {
@@ -280,7 +279,9 @@ class _ItemsFilterSheetState extends ConsumerState<ItemsFilterSheet> {
           Expanded(
             child: TextField(
               controller: valueCtrl,
-              decoration: InputDecoration(labelText: l10n.itemsCustomFieldValue),
+              decoration: InputDecoration(
+                labelText: l10n.itemsCustomFieldValue,
+              ),
               onChanged: (val) {
                 _customFieldFilters[index] = (
                   fieldName: filter.fieldName,
@@ -325,9 +326,7 @@ class _ItemsFilterSheetState extends ConsumerState<ItemsFilterSheet> {
   }
 
   List<TaxonomyPickerSelection> _tagSelections(TaxonomyState state) {
-    final labelsById = {
-      for (final tag in state.tags) tag.id: tag.name,
-    };
+    final labelsById = {for (final tag in state.tags) tag.id: tag.name};
 
     return _tagIds
         .map(

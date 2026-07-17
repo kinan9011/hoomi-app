@@ -76,8 +76,9 @@ class _ItemFormFieldsState extends ConsumerState<ItemFormFields> {
     _serialCtrl = TextEditingController(text: widget.state.serialNumber);
     _modelCtrl = TextEditingController(text: widget.state.modelNumber);
     _manufacturerCtrl = TextEditingController(text: widget.state.manufacturer);
-    _thresholdCtrl =
-        TextEditingController(text: widget.state.lowStockThresholdText);
+    _thresholdCtrl = TextEditingController(
+      text: widget.state.lowStockThresholdText,
+    );
   }
 
   @override
@@ -402,8 +403,7 @@ class _ItemFormFieldsState extends ConsumerState<ItemFormFields> {
         if (isConsumable)
           TextFormField(
             controller: _thresholdCtrl,
-            keyboardType:
-                const TextInputType.numberWithOptions(decimal: false),
+            keyboardType: const TextInputType.numberWithOptions(decimal: false),
             decoration: fieldDecoration(
               label: l10n.itemFormLowStockThresholdLabel,
             ),
@@ -575,8 +575,9 @@ class _ItemFormFieldsState extends ConsumerState<ItemFormFields> {
       context: context,
       isScrollControlled: true,
       builder: (context) => LocationSingleSelectPicker(
-        initialSelectedId:
-            widget.state.locationId.isEmpty ? null : widget.state.locationId,
+        initialSelectedId: widget.state.locationId.isEmpty
+            ? null
+            : widget.state.locationId,
         onApply: (value) => widget.onChanged(locationId: value ?? ''),
       ),
     );

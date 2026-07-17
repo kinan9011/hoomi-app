@@ -36,19 +36,13 @@ void main() {
     });
 
     test('set emptySpoolWeight emits value', () {
-      final u = ManufacturerUpdate(
-        name: 'X',
-        emptySpoolWeight: 240.0,
-      );
+      final u = ManufacturerUpdate(name: 'X', emptySpoolWeight: 240.0);
       final json = manufacturerUpdateToJson(u);
       expect(json['emptySpoolWeight'], 240.0);
     });
 
     test('clearEmptySpoolWeight emits null in body', () {
-      final u = ManufacturerUpdate(
-        name: 'X',
-        clearEmptySpoolWeight: true,
-      );
+      final u = ManufacturerUpdate(name: 'X', clearEmptySpoolWeight: true);
       final json = manufacturerUpdateToJson(u);
       expect(json['emptySpoolWeight'], isNull);
     });

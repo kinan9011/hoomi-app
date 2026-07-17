@@ -52,9 +52,11 @@ class _PrintingPrinterAutoJobsSectionState
     final printerId = widget.printer.id;
     final printerName = widget.printer.name;
     return all
-        .where((j) =>
-            j.printerId == printerId ||
-            (printerName.isNotEmpty && j.printerName == printerName))
+        .where(
+          (j) =>
+              j.printerId == printerId ||
+              (printerName.isNotEmpty && j.printerName == printerName),
+        )
         .toList(growable: false);
   }
 
@@ -74,16 +76,14 @@ class _PrintingPrinterAutoJobsSectionState
           return Text(
             'No auto-tracked jobs yet for this printer.',
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: Theme.of(context)
-                      .extension<HoomiColors>()!
-                      .inkMuted,
-                ),
+              color: Theme.of(context).extension<HoomiColors>()!.inkMuted,
+            ),
           );
         }
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: jobs.take(8).map(_JobTile.new).toList(),
-      );
+        );
       },
     );
   }
@@ -122,9 +122,9 @@ class _JobTile extends StatelessWidget {
                 ),
                 Text(
                   '$printedAt · ${job.weightUsed.toStringAsFixed(0)}g · ${job.status}',
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: colors.inkMuted,
-                      ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
                 ),
               ],
             ),

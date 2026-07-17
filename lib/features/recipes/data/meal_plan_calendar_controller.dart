@@ -64,31 +64,33 @@ class MealPlanCalendarState {
       isRefreshing: isRefreshing ?? this.isRefreshing,
       error: clearError ? null : (error ?? this.error),
       mutationStatus: mutationStatus ?? this.mutationStatus,
-      mutationError:
-          clearMutationError ? null : (mutationError ?? this.mutationError),
+      mutationError: clearMutationError
+          ? null
+          : (mutationError ?? this.mutationError),
     );
   }
 }
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
-final mealPlanCalendarControllerProvider = StateNotifierProvider.autoDispose.family<
-    MealPlanCalendarController,
-    MealPlanCalendarState,
-    String>((ref, rangeKey) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  final parts = rangeKey.split(',');
-  final query = MealPlanQuery(
-    from: parts.isNotEmpty ? parts[0] : '',
-    to: parts.length > 1 ? parts[1] : '',
-  );
-  return MealPlanCalendarController(
-    query: query,
-    repository: ref.read(mealPlanRepositoryProvider),
-    cancelToken: cancelToken,
-  )..load();
-});
+final mealPlanCalendarControllerProvider = StateNotifierProvider.autoDispose
+    .family<MealPlanCalendarController, MealPlanCalendarState, String>((
+      ref,
+      rangeKey,
+    ) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      final parts = rangeKey.split(',');
+      final query = MealPlanQuery(
+        from: parts.isNotEmpty ? parts[0] : '',
+        to: parts.length > 1 ? parts[1] : '',
+      );
+      return MealPlanCalendarController(
+        query: query,
+        repository: ref.read(mealPlanRepositoryProvider),
+        cancelToken: cancelToken,
+      )..load();
+    });
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 
@@ -112,7 +114,10 @@ class MealPlanCalendarController extends StateNotifier<MealPlanCalendarState> {
       clearError: true,
     );
     try {
-      final results = await _repository.fetchMealPlans(state.query, cancelToken: _cancelToken);
+      final results = await _repository.fetchMealPlans(
+        state.query,
+        cancelToken: _cancelToken,
+      );
       if (!mounted) return;
       state = state.copyWith(
         entries: results,
@@ -241,7 +246,10 @@ class MealPlanCalendarController extends StateNotifier<MealPlanCalendarState> {
 
   Future<void> _reload() async {
     try {
-      final results = await _repository.fetchMealPlans(state.query, cancelToken: _cancelToken);
+      final results = await _repository.fetchMealPlans(
+        state.query,
+        cancelToken: _cancelToken,
+      );
       if (!mounted) return;
       state = state.copyWith(
         entries: results,

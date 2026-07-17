@@ -39,7 +39,8 @@ void main() {
       'CTR28-01: load() sets state.content to AsyncData<LandingPageContent>',
       () async {
         when(
-          () => mockRepo.fetchLandingPage(cancelToken: any(named: 'cancelToken')),
+          () =>
+              mockRepo.fetchLandingPage(cancelToken: any(named: 'cancelToken')),
         ).thenAnswer(
           (_) async => const LandingPageContent(customHtml: '<html></html>'),
         );
@@ -87,11 +88,16 @@ void main() {
         );
 
         when(
-          () => mockRepo.fetchAuthProviders(cancelToken: any(named: 'cancelToken')),
+          () => mockRepo.fetchAuthProviders(
+            cancelToken: any(named: 'cancelToken'),
+          ),
         ).thenAnswer((_) async => [provider]);
 
         when(
-          () => mockRepo.createAuthProvider(any(), cancelToken: any(named: 'cancelToken')),
+          () => mockRepo.createAuthProvider(
+            any(),
+            cancelToken: any(named: 'cancelToken'),
+          ),
         ).thenAnswer((_) async => provider);
 
         final container = ProviderContainer(
@@ -106,8 +112,9 @@ void main() {
         );
         addTearDown(container.dispose);
 
-        final notifier =
-            container.read(authProvidersControllerProvider.notifier);
+        final notifier = container.read(
+          authProvidersControllerProvider.notifier,
+        );
         await notifier.createProvider(input);
 
         final state = container.read(authProvidersControllerProvider);
@@ -126,18 +133,21 @@ void main() {
         final completer = Completer<BackupJob>();
 
         when(
-          () => mockRepo.startExport(any(), cancelToken: any(named: 'cancelToken')),
+          () => mockRepo.startExport(
+            any(),
+            cancelToken: any(named: 'cancelToken'),
+          ),
         ).thenAnswer((_) => completer.future);
 
         // fetchBackupJob called during polling — returns completed job
         when(
-          () => mockRepo.fetchBackupJob(any(), cancelToken: any(named: 'cancelToken')),
-        ).thenAnswer(
-          (_) async => BackupJob(
-            id: 'job1',
-            status: 'completed',
-            progress: 1.0,
+          () => mockRepo.fetchBackupJob(
+            any(),
+            cancelToken: any(named: 'cancelToken'),
           ),
+        ).thenAnswer(
+          (_) async =>
+              BackupJob(id: 'job1', status: 'completed', progress: 1.0),
         );
 
         // fetchBackups called by loadBackups() after timer completes
@@ -160,10 +170,7 @@ void main() {
         final notifier = container.read(backupControllerProvider.notifier);
 
         // Before startExport: isExporting should be false
-        expect(
-          container.read(backupControllerProvider).isExporting,
-          isFalse,
-        );
+        expect(container.read(backupControllerProvider).isExporting, isFalse);
 
         // Start export (do not await) — isExporting=true set synchronously
         // before the first await inside startExport
@@ -173,13 +180,12 @@ void main() {
         await Future.microtask(() {});
 
         // isExporting must be true while the job is still in-flight
-        expect(
-          container.read(backupControllerProvider).isExporting,
-          isTrue,
-        );
+        expect(container.read(backupControllerProvider).isExporting, isTrue);
 
         // Unblock the repository call to allow clean teardown
-        completer.complete(BackupJob(id: 'job1', status: 'pending', progress: 0.0));
+        completer.complete(
+          BackupJob(id: 'job1', status: 'pending', progress: 0.0),
+        );
       },
     );
   });
@@ -203,7 +209,11 @@ void main() {
         );
 
         when(
-          () => mockRepo.toggleModule(any(), any(), cancelToken: any(named: 'cancelToken')),
+          () => mockRepo.toggleModule(
+            any(),
+            any(),
+            cancelToken: any(named: 'cancelToken'),
+          ),
         ).thenAnswer((_) async {});
 
         final container = ProviderContainer(
@@ -221,10 +231,7 @@ void main() {
         final notifier = container.read(modulesControllerProvider.notifier);
 
         // Before toggle: actionId is null
-        expect(
-          container.read(modulesControllerProvider).actionId,
-          isNull,
-        );
+        expect(container.read(modulesControllerProvider).actionId, isNull);
 
         // After toggleModule completes: actionId cleared, modules loaded
         await notifier.toggleModule('m1', true);

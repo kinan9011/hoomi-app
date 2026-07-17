@@ -41,8 +41,9 @@ void main() {
 
     await c.toggle('utilities');
     expect(c.state, isNot(contains('utilities')));
-    final afterRemove =
-        await container.read(enabledModulesStoreProvider).read();
+    final afterRemove = await container
+        .read(enabledModulesStoreProvider)
+        .read();
     expect(afterRemove, isNot(contains('utilities')));
   });
 
@@ -81,8 +82,7 @@ void main() {
     expect(c.state, isNot(contains('utilities')));
   });
 
-  test('load backfills from server prefs when local store is empty',
-      () async {
+  test('load backfills from server prefs when local store is empty', () async {
     const store = EnabledModulesStore();
     final c = EnabledModulesController(store, ['utilities', 'expenses']);
     await c.load();

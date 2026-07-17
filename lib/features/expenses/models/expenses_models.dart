@@ -72,7 +72,9 @@ class AccountOut with _$AccountOut {
     @JsonKey(name: 'displayOrder') @Default(0) int displayOrder,
     @JsonKey(name: 'hidden') @Default(false) bool hidden,
     @JsonKey(name: 'deleted') @Default(false) bool deleted,
-    @JsonKey(name: 'status') @Default(AccountStatus.active) AccountStatus status,
+    @JsonKey(name: 'status')
+    @Default(AccountStatus.active)
+    AccountStatus status,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -219,9 +221,8 @@ class TagOut with _$TagOut {
 
 @freezed
 class AssignTagsRequest with _$AssignTagsRequest {
-  const factory AssignTagsRequest({
-    @Default(<String>[]) List<String> tagIds,
-  }) = _AssignTagsRequest;
+  const factory AssignTagsRequest({@Default(<String>[]) List<String> tagIds}) =
+      _AssignTagsRequest;
 
   factory AssignTagsRequest.fromJson(Map<String, dynamic> json) =>
       _$AssignTagsRequestFromJson(json);
@@ -328,7 +329,9 @@ class TemplateCreate with _$TemplateCreate {
     @JsonKey(name: 'categoryId') String? categoryId,
     @Default('0') String amount,
     @JsonKey(name: 'relatedAccountId') String? relatedAccountId,
-    @JsonKey(name: 'relatedAccountAmount') @Default('0') String relatedAccountAmount,
+    @JsonKey(name: 'relatedAccountAmount')
+    @Default('0')
+    String relatedAccountAmount,
     @Default('') String comment,
     required ScheduleType scheduleType,
     required int scheduleInterval,
@@ -389,7 +392,9 @@ class TemplateOut with _$TemplateOut {
     @JsonKey(name: 'categoryId') String? categoryId,
     @Default('0') String amount,
     @JsonKey(name: 'relatedAccountId') String? relatedAccountId,
-    @JsonKey(name: 'relatedAccountAmount') @Default('0') String relatedAccountAmount,
+    @JsonKey(name: 'relatedAccountAmount')
+    @Default('0')
+    String relatedAccountAmount,
     @Default('') String comment,
     required ScheduleType scheduleType,
     required int scheduleInterval,
@@ -404,7 +409,9 @@ class TemplateOut with _$TemplateOut {
     @JsonKey(name: 'scheduleTimezone') @Default('') String scheduleTimezone,
     @JsonKey(name: 'scheduleStartDate') @Default('0') String scheduleStartDate,
     @JsonKey(name: 'scheduleEndDate') @Default('0') String scheduleEndDate,
-    @JsonKey(name: 'scheduleOccurrenceCount') @Default(0) int scheduleOccurrenceCount,
+    @JsonKey(name: 'scheduleOccurrenceCount')
+    @Default(0)
+    int scheduleOccurrenceCount,
     @JsonKey(name: 'tagIds') @Default(<String>[]) List<String> tagIds,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
@@ -622,9 +629,8 @@ class SetLocationRequest with _$SetLocationRequest {
 
 @freezed
 class BatchDeleteRequest with _$BatchDeleteRequest {
-  const factory BatchDeleteRequest({
-    @Default(<String>[]) List<String> ids,
-  }) = _BatchDeleteRequest;
+  const factory BatchDeleteRequest({@Default(<String>[]) List<String> ids}) =
+      _BatchDeleteRequest;
 
   factory BatchDeleteRequest.fromJson(Map<String, dynamic> json) =>
       _$BatchDeleteRequestFromJson(json);
@@ -845,8 +851,7 @@ extension ExchangeRateOutDisplay on ExchangeRateOut {
     return n / 1e8;
   }
 
-  DateTime get fetchedAt =>
-      DateTime.fromMillisecondsSinceEpoch(fetchedAtMs);
+  DateTime get fetchedAt => DateTime.fromMillisecondsSinceEpoch(fetchedAtMs);
 }
 
 @freezed
@@ -884,7 +889,8 @@ class ExchangeRateHistoryQuery with _$ExchangeRateHistoryQuery {
   const ExchangeRateHistoryQuery._();
 
   /// Composite cache key for the family-keyed history controller.
-  String get cacheKey => '${fromCurrency.toUpperCase()}|'
+  String get cacheKey =>
+      '${fromCurrency.toUpperCase()}|'
       '${toCurrency.toUpperCase()}|${range.wireValue}';
 
   Map<String, dynamic> toQueryParameters() => <String, dynamic>{
@@ -1067,17 +1073,15 @@ class StatsQuery with _$StatsQuery {
   const StatsQuery._();
 
   /// Composite cache key for the family-keyed dashboard controller.
-  String get cacheKey => '$startTime|$endTime|'
+  String get cacheKey =>
+      '$startTime|$endTime|'
       '${accountId ?? ''}|${categoryId ?? ''}|'
       '${tagIds.join(",")}|${type?.wireValue ?? ""}|'
       '${granularity?.wireValue ?? ""}';
 
   /// Build the Dio query string, omitting empty/optional fields.
   Map<String, dynamic> toQueryParameters() {
-    final out = <String, dynamic>{
-      'startTime': startTime,
-      'endTime': endTime,
-    };
+    final out = <String, dynamic>{'startTime': startTime, 'endTime': endTime};
     if (accountId != null && accountId!.isNotEmpty) {
       out['accountId'] = accountId;
     }
@@ -1398,8 +1402,7 @@ class ExplorerOut with _$ExplorerOut {
       _$ExplorerOutFromJson(json);
 
   /// Parsed view of `settingsJson`. Throws `FormatException` on malformed JSON.
-  ExplorerSettings get decodedSettings =>
-      ExplorerSettings.decode(settingsJson);
+  ExplorerSettings get decodedSettings => ExplorerSettings.decode(settingsJson);
 }
 
 // ─── Private Serialization Helpers ───────────────────────────────────────────

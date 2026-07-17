@@ -37,15 +37,9 @@ class FoodCategoryOut with _$FoodCategoryOut {
     required String id,
     required String name,
     required String description,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
     required int itemCount,
   }) = _FoodCategoryOut;
@@ -119,36 +113,21 @@ class FoodItemBatchOut with _$FoodItemBatchOut {
   const factory FoodItemBatchOut({
     required String id,
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required num quantity,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? expiryDate,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
     num? price,
     required String batchNumber,
     required String lotNumber,
     required String manufacturer,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? purchaseDate,
     required String notes,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? consumedAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   }) = _FoodItemBatchOut;
 
@@ -207,13 +186,12 @@ class FoodItemOut with _$FoodItemOut {
     required String id,
     required String name,
     required String description,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) @Default(0) num quantity,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+    @Default(0)
+    num quantity,
     @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
     required PantryUnit unit,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? expiryDate,
     required int lowStockThreshold,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
@@ -222,21 +200,12 @@ class FoodItemOut with _$FoodItemOut {
     required String notes,
     required String icon,
     required String imageURL,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? consumedAt,
     @Default(<int>[]) List<int> firedReminders,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
     FoodCategoryOut? category,
     FoodLocationSummary? location,
@@ -315,10 +284,7 @@ class FoodWarningOut with _$FoodWarningOut {
     required String id,
     required String warningId,
     required String title,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? publishedDate,
     required String detailUrl,
   }) = _FoodWarningOut;
@@ -332,8 +298,12 @@ class FoodStats with _$FoodStats {
   const factory FoodStats({
     required int totalItems,
     required int expiringSoon,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) @Default(0) num stockValue,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) @Default(0) num healthScore,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+    @Default(0)
+    num stockValue,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+    @Default(0)
+    num healthScore,
   }) = _FoodStats;
 
   factory FoodStats.fromJson(Map<String, dynamic> json) =>
@@ -371,15 +341,9 @@ class FoodLocationSummary with _$FoodLocationSummary {
     required String id,
     required String name,
     required String description,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   }) = _FoodLocationSummary;
 
@@ -393,17 +357,16 @@ class FoodLocationSummary with _$FoodLocationSummary {
 class FoodAuditLogOut with _$FoodAuditLogOut {
   const factory FoodAuditLogOut({
     required String id,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
     String? foodItemId,
     required String itemName,
     required String categoryName,
     required String locationName,
     required String action,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) @Default(0) num quantity,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+    @Default(0)
+    num quantity,
     @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
     required PantryUnit unit,
   }) = _FoodAuditLogOut;
@@ -427,10 +390,8 @@ class FoodAuditLogPaginatedResult with _$FoodAuditLogPaginatedResult {
 class FoodAuditLogQuery with _$FoodAuditLogQuery {
   const FoodAuditLogQuery._();
 
-  const factory FoodAuditLogQuery({
-    int? limit,
-    int? offset,
-  }) = _FoodAuditLogQuery;
+  const factory FoodAuditLogQuery({int? limit, int? offset}) =
+      _FoodAuditLogQuery;
 
   factory FoodAuditLogQuery.fromJson(Map<String, dynamic> json) =>
       _$FoodAuditLogQueryFromJson(json);

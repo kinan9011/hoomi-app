@@ -44,12 +44,12 @@ class _MaintenanceTabViewState extends ConsumerState<MaintenanceTabView>
     super.build(context); // REQUIRED — AutomaticKeepAliveClientMixin contract
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(maintenanceTabControllerProvider(widget.itemId));
-    final controller =
-        ref.read(maintenanceTabControllerProvider(widget.itemId).notifier);
+    final controller = ref.read(
+      maintenanceTabControllerProvider(widget.itemId).notifier,
+    );
 
     // Loading guard
-    if (state.status == MaintenanceTabStatus.loading &&
-        state.entries.isEmpty) {
+    if (state.status == MaintenanceTabStatus.loading && state.entries.isEmpty) {
       return const LoadingView();
     }
 
@@ -187,10 +187,8 @@ class _MaintenanceTabViewState extends ConsumerState<MaintenanceTabView>
           top: Radius.circular(HoomiSpacing.radiusXl),
         ),
       ),
-      builder: (_) => MaintenanceFormSheet(
-        itemId: widget.itemId,
-        existing: existing,
-      ),
+      builder: (_) =>
+          MaintenanceFormSheet(itemId: widget.itemId, existing: existing),
     );
   }
 }

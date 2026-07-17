@@ -22,8 +22,7 @@ class _SecuritySessionsSectionState
     setState(() {
       _expanded = expanded;
       if (expanded && _sessionsFuture == null) {
-        _sessionsFuture =
-            ref.read(securityRepositoryProvider).fetchSessions();
+        _sessionsFuture = ref.read(securityRepositoryProvider).fetchSessions();
       }
     });
   }
@@ -56,12 +55,11 @@ class _SecuritySessionsSectionState
     await ref.read(securityRepositoryProvider).revokeSession(session.id);
     if (!mounted) return;
     setState(() {
-      _sessionsFuture =
-          ref.read(securityRepositoryProvider).fetchSessions();
+      _sessionsFuture = ref.read(securityRepositoryProvider).fetchSessions();
     });
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Session revoked')),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(const SnackBar(content: Text('Session revoked')));
   }
 
   @override
@@ -89,10 +87,9 @@ class _SecuritySessionsSectionState
                   padding: const EdgeInsets.all(HoomiSpacing.md),
                   child: Text(
                     'Failed to load sessions',
-                    style:
-                        theme.textTheme.bodyMedium?.copyWith(
-                          color: theme.colorScheme.error,
-                        ),
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.error,
+                    ),
                   ),
                 );
               }
@@ -104,10 +101,14 @@ class _SecuritySessionsSectionState
                 );
               }
               return Column(
-                children: sessions.map((s) => _SessionTile(
-                  session: s,
-                  onRevoke: () => _revokeSession(s),
-                )).toList(),
+                children: sessions
+                    .map(
+                      (s) => _SessionTile(
+                        session: s,
+                        onRevoke: () => _revokeSession(s),
+                      ),
+                    )
+                    .toList(),
               );
             },
           ),
@@ -129,8 +130,8 @@ class _SessionTile extends StatelessWidget {
     final expires = session.expiresAt != null
         ? 'Expires ${_formatDate(session.expiresAt!)}'
         : session.ipAddress.isNotEmpty
-            ? session.ipAddress
-            : '';
+        ? session.ipAddress
+        : '';
 
     return ListTile(
       leading: const Icon(Icons.phone_android_outlined),

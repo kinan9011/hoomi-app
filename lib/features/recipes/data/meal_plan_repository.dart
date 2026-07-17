@@ -18,7 +18,10 @@ class MealPlanRepository {
 
   // ─── Meal Plans CRUD ──────────────────────────────────────────────────────────
 
-  Future<List<MealPlanOut>> fetchMealPlans(MealPlanQuery query, {CancelToken? cancelToken}) async {
+  Future<List<MealPlanOut>> fetchMealPlans(
+    MealPlanQuery query, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.get<List<dynamic>>(
         PantryApiPaths.mealPlans,
@@ -33,7 +36,10 @@ class MealPlanRepository {
         .toList(growable: false);
   }
 
-  Future<MealPlanOut> createMealPlan(MealPlanCreate request, {CancelToken? cancelToken}) async {
+  Future<MealPlanOut> createMealPlan(
+    MealPlanCreate request, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         PantryApiPaths.mealPlans,
@@ -44,26 +50,13 @@ class MealPlanRepository {
     return MealPlanOut.fromJson(response.data ?? const {});
   }
 
-  Future<MealPlanOut> fetchMealPlan(String id, {CancelToken? cancelToken}) async {
-    final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(PantryApiPaths.mealPlan(id), cancelToken: cancelToken),
-    );
-    return MealPlanOut.fromJson(response.data ?? const {});
-  }
-
-  Future<MealPlanOut> updateMealPlan(String id, MealPlanCreate request, {CancelToken? cancelToken}) async {
-    final response = await _guard(
-      () => _dio.patch<Map<String, dynamic>>(
+  Future<void> deleteMealPlan(String id, {CancelToken? cancelToken}) async {
+    await _guard(
+      () => _dio.delete<void>(
         PantryApiPaths.mealPlan(id),
-        data: request.toJson(),
         cancelToken: cancelToken,
       ),
     );
-    return MealPlanOut.fromJson(response.data ?? const {});
-  }
-
-  Future<void> deleteMealPlan(String id, {CancelToken? cancelToken}) async {
-    await _guard(() => _dio.delete<void>(PantryApiPaths.mealPlan(id), cancelToken: cancelToken));
   }
 
   // ─── Guard ────────────────────────────────────────────────────────────────────

@@ -23,9 +23,13 @@ class _CapturingAdapter implements HttpClientAdapter {
   ) async {
     lastPath = options.path;
     final bytes = utf8.encode(json.encode(_body));
-    return ResponseBody.fromBytes(bytes, 200, headers: {
-      Headers.contentTypeHeader: [Headers.jsonContentType],
-    });
+    return ResponseBody.fromBytes(
+      bytes,
+      200,
+      headers: {
+        Headers.contentTypeHeader: [Headers.jsonContentType],
+      },
+    );
   }
 
   @override
@@ -70,8 +74,10 @@ void main() {
     });
 
     test('webauthn begin path matches backend spec', () {
-      expect(AuthApiPaths.webauthnBegin,
-          equals('/api/v1/users/self/webauthn/register/begin'));
+      expect(
+        AuthApiPaths.webauthnBegin,
+        equals('/api/v1/users/self/webauthn/register/begin'),
+      );
     });
 
     test('public tiers path matches backend spec', () {
@@ -97,17 +103,19 @@ void main() {
   });
 
   group('SecurityRepository WebAuthn stubs', () {
-    test('beginWebAuthnRegistration calls POST /api/v1/users/self/webauthn/register/begin',
-        () async {
-      final adapter = _CapturingAdapter(_webauthnBeginJson);
-      final dio = Dio(BaseOptions(baseUrl: 'https://test.local'));
-      dio.httpClientAdapter = adapter;
-      final repo = SecurityRepository(dio);
+    test(
+      'beginWebAuthnRegistration calls POST /api/v1/users/self/webauthn/register/begin',
+      () async {
+        final adapter = _CapturingAdapter(_webauthnBeginJson);
+        final dio = Dio(BaseOptions(baseUrl: 'https://test.local'));
+        dio.httpClientAdapter = adapter;
+        final repo = SecurityRepository(dio);
 
-      await repo.beginWebAuthnRegistration();
+        await repo.beginWebAuthnRegistration();
 
-      expect(adapter.lastPath, equals(AuthApiPaths.webauthnBegin));
-    });
+        expect(adapter.lastPath, equals(AuthApiPaths.webauthnBegin));
+      },
+    );
 
     test('deleteWebAuthnCredential calls DELETE with credential id', () async {
       final adapter = _VoidAdapter();
@@ -118,7 +126,10 @@ void main() {
       await repo.deleteWebAuthnCredential('cred-123');
 
       expect(adapter.lastMethod, equals('DELETE'));
-      expect(adapter.lastPath, equals('${AuthApiPaths.webauthnDelete}cred-123'));
+      expect(
+        adapter.lastPath,
+        equals('${AuthApiPaths.webauthnDelete}cred-123'),
+      );
     });
   });
 }

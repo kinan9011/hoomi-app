@@ -63,9 +63,8 @@ class _AdminBrandingScreenState extends ConsumerState<AdminBrandingScreen> {
           Expanded(
             child: state.branding.when(
               loading: () => const LoadingView(),
-              error: (e, _) => Center(
-                child: AuthErrorBanner(message: e.toString()),
-              ),
+              error: (e, _) =>
+                  Center(child: AuthErrorBanner(message: e.toString())),
               data: (settings) => _buildForm(context, state, settings),
             ),
           ),
@@ -100,8 +99,7 @@ class _AdminBrandingScreenState extends ConsumerState<AdminBrandingScreen> {
               TextFormField(
                 controller: _appNameCtrl,
                 decoration: InputDecoration(labelText: l10n.adminAppName),
-                validator: (v) =>
-                    v == null || v.isEmpty ? 'Required' : null,
+                validator: (v) => v == null || v.isEmpty ? 'Required' : null,
                 textInputAction: TextInputAction.next,
               ),
               const SizedBox(height: HoomiSpacing.lg),
@@ -204,7 +202,8 @@ class _AdminBrandingScreenState extends ConsumerState<AdminBrandingScreen> {
           child: CircleAvatar(
             radius: 64,
             backgroundColor:
-                hoomiColors?.surfaceVariant ?? colorScheme.surfaceContainerHighest,
+                hoomiColors?.surfaceVariant ??
+                colorScheme.surfaceContainerHighest,
             backgroundImage: backgroundImage,
             child: backgroundImage == null ? child : null,
           ),
@@ -222,9 +221,7 @@ class _AdminBrandingScreenState extends ConsumerState<AdminBrandingScreen> {
               TextButton.icon(
                 icon: const Icon(Icons.delete_outline),
                 label: Text(l10n.adminDeleteLogo),
-                style: TextButton.styleFrom(
-                  foregroundColor: colorScheme.error,
-                ),
+                style: TextButton.styleFrom(foregroundColor: colorScheme.error),
                 onPressed: () =>
                     ref.read(brandingControllerProvider.notifier).deleteLogo(),
               ),
@@ -249,7 +246,9 @@ class _AdminBrandingScreenState extends ConsumerState<AdminBrandingScreen> {
 
   void _save() {
     if (!_formKey.currentState!.validate()) return;
-    ref.read(brandingControllerProvider.notifier).save(
+    ref
+        .read(brandingControllerProvider.notifier)
+        .save(
           BrandingInput(
             appName: _appNameCtrl.text.trim(),
             supportUrl: _supportUrlCtrl.text.trim(),

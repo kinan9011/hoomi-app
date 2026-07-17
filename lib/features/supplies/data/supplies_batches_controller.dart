@@ -21,12 +21,12 @@ class SuppliesBatchesState {
   });
 
   const SuppliesBatchesState.initial(this.itemId)
-      : status = SuppliesBatchesStatus.initial,
-        batches = const <SupplyItemBatchOut>[],
-        isRefreshing = false,
-        error = null,
-        mutationStatus = SuppliesBatchesMutationStatus.idle,
-        mutationError = null;
+    : status = SuppliesBatchesStatus.initial,
+      batches = const <SupplyItemBatchOut>[],
+      isRefreshing = false,
+      error = null,
+      mutationStatus = SuppliesBatchesMutationStatus.idle,
+      mutationError = null;
 
   final String itemId;
   final SuppliesBatchesStatus status;
@@ -53,8 +53,9 @@ class SuppliesBatchesState {
       isRefreshing: isRefreshing ?? this.isRefreshing,
       error: clearError ? null : (error ?? this.error),
       mutationStatus: mutationStatus ?? this.mutationStatus,
-      mutationError:
-          clearMutationError ? null : (mutationError ?? this.mutationError),
+      mutationError: clearMutationError
+          ? null
+          : (mutationError ?? this.mutationError),
     );
   }
 }
@@ -64,9 +65,9 @@ class SuppliesBatchesController extends StateNotifier<SuppliesBatchesState> {
     required SuppliesRepository repository,
     required CancelToken cancelToken,
     required String itemId,
-  })  : _repository = repository,
-        _cancelToken = cancelToken,
-        super(SuppliesBatchesState.initial(itemId));
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(SuppliesBatchesState.initial(itemId));
 
   final SuppliesRepository _repository;
   final CancelToken _cancelToken;
@@ -78,8 +79,10 @@ class SuppliesBatchesController extends StateNotifier<SuppliesBatchesState> {
       clearError: true,
     );
     try {
-      final results = await _repository.fetchSupplyItemBatches(state.itemId,
-          cancelToken: _cancelToken);
+      final results = await _repository.fetchSupplyItemBatches(
+        state.itemId,
+        cancelToken: _cancelToken,
+      );
       if (!mounted) return;
       state = state.copyWith(
         status: results.isEmpty
@@ -92,10 +95,7 @@ class SuppliesBatchesController extends StateNotifier<SuppliesBatchesState> {
       if (e.type == DioExceptionType.cancel) return;
       if (!mounted) return;
       printError(e, null, '[SuppliesBatchesController] load failed');
-      state = state.copyWith(
-        status: SuppliesBatchesStatus.failure,
-        error: e,
-      );
+      state = state.copyWith(status: SuppliesBatchesStatus.failure, error: e);
     } catch (error) {
       if (!mounted) return;
       printError(error, null, '[SuppliesBatchesController] load failed');
@@ -109,8 +109,10 @@ class SuppliesBatchesController extends StateNotifier<SuppliesBatchesState> {
   Future<void> refresh() async {
     state = state.copyWith(isRefreshing: true, clearError: true);
     try {
-      final results = await _repository.fetchSupplyItemBatches(state.itemId,
-          cancelToken: _cancelToken);
+      final results = await _repository.fetchSupplyItemBatches(
+        state.itemId,
+        cancelToken: _cancelToken,
+      );
       if (!mounted) return;
       state = state.copyWith(
         status: results.isEmpty
@@ -133,11 +135,15 @@ class SuppliesBatchesController extends StateNotifier<SuppliesBatchesState> {
       clearMutationError: true,
     );
     try {
-      await _repository.createSupplyItemBatch(state.itemId, request,
-          cancelToken: _cancelToken);
+      await _repository.createSupplyItemBatch(
+        state.itemId,
+        request,
+        cancelToken: _cancelToken,
+      );
       if (!mounted) return;
       state = state.copyWith(
-          mutationStatus: SuppliesBatchesMutationStatus.success);
+        mutationStatus: SuppliesBatchesMutationStatus.success,
+      );
       await load();
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
@@ -157,17 +163,25 @@ class SuppliesBatchesController extends StateNotifier<SuppliesBatchesState> {
     }
   }
 
-  Future<void> updateBatch(String batchId, SupplyItemBatchUpdate request) async {
+  Future<void> updateBatch(
+    String batchId,
+    SupplyItemBatchUpdate request,
+  ) async {
     state = state.copyWith(
       mutationStatus: SuppliesBatchesMutationStatus.submitting,
       clearMutationError: true,
     );
     try {
-      await _repository.updateSupplyItemBatch(state.itemId, batchId, request,
-          cancelToken: _cancelToken);
+      await _repository.updateSupplyItemBatch(
+        state.itemId,
+        batchId,
+        request,
+        cancelToken: _cancelToken,
+      );
       if (!mounted) return;
       state = state.copyWith(
-          mutationStatus: SuppliesBatchesMutationStatus.success);
+        mutationStatus: SuppliesBatchesMutationStatus.success,
+      );
       await load();
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
@@ -193,11 +207,15 @@ class SuppliesBatchesController extends StateNotifier<SuppliesBatchesState> {
       clearMutationError: true,
     );
     try {
-      await _repository.deleteSupplyItemBatch(state.itemId, batchId,
-          cancelToken: _cancelToken);
+      await _repository.deleteSupplyItemBatch(
+        state.itemId,
+        batchId,
+        cancelToken: _cancelToken,
+      );
       if (!mounted) return;
       state = state.copyWith(
-          mutationStatus: SuppliesBatchesMutationStatus.success);
+        mutationStatus: SuppliesBatchesMutationStatus.success,
+      );
       await load();
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
@@ -226,13 +244,15 @@ class SuppliesBatchesController extends StateNotifier<SuppliesBatchesState> {
 }
 
 final suppliesBatchesControllerProvider = StateNotifierProvider.autoDispose
-    .family<SuppliesBatchesController, SuppliesBatchesState, String>(
-        (ref, itemId) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return SuppliesBatchesController(
-    repository: ref.read(suppliesRepositoryProvider),
-    cancelToken: cancelToken,
-    itemId: itemId,
-  )..load();
-});
+    .family<SuppliesBatchesController, SuppliesBatchesState, String>((
+      ref,
+      itemId,
+    ) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return SuppliesBatchesController(
+        repository: ref.read(suppliesRepositoryProvider),
+        cancelToken: cancelToken,
+        itemId: itemId,
+      )..load();
+    });

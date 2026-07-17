@@ -117,8 +117,7 @@ class _DrawerNode {
 /// Footer entries — settings (real route) plus a synthetic sign-out action.
 /// Sign-out is not a route, so it lives outside the manifest.
 List<RouteSpec> footerEntries() {
-  return [
-  ];
+  return [];
 }
 
 class ModuleDrawer extends ConsumerWidget {
@@ -224,9 +223,9 @@ class _DrawerHeader extends StatelessWidget {
           ),
           child: Text(
             title,
-            style: Theme.of(context).textTheme.titleLarge?.copyWith(
-              fontWeight: FontWeight.bold,
-            ),
+            style: Theme.of(
+              context,
+            ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
             semanticsLabel: 'Application title: $title',
           ),
         ),
@@ -275,7 +274,9 @@ class _DestinationTile extends StatelessWidget {
           : null,
       selected: selected,
       selectedColor: theme.colorScheme.primary,
-      selectedTileColor: theme.colorScheme.primaryContainer.withValues(alpha: 0.4),
+      selectedTileColor: theme.colorScheme.primaryContainer.withValues(
+        alpha: 0.4,
+      ),
       onTap: onTap,
     );
 
@@ -351,7 +352,9 @@ class _ExpandableGroup extends StatelessWidget {
             ? Icon(
                 Icons.lock_outline,
                 size: 18,
-                color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.5),
+                color: theme.colorScheme.onSurfaceVariant.withValues(
+                  alpha: 0.5,
+                ),
                 semanticLabel: 'Requires Premium Subscription',
               )
             : null,
@@ -399,7 +402,9 @@ class _FooterTile extends StatelessWidget {
       ),
       selected: selected,
       selectedColor: theme.colorScheme.primary,
-      selectedTileColor: theme.colorScheme.primaryContainer.withValues(alpha: 0.4),
+      selectedTileColor: theme.colorScheme.primaryContainer.withValues(
+        alpha: 0.4,
+      ),
       onTap: onTap,
     );
   }

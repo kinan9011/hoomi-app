@@ -116,8 +116,7 @@ class _TemplatesList extends ConsumerWidget {
     return ListView.separated(
       padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
       itemCount: templates.length,
-      separatorBuilder: (_, _) =>
-          const SizedBox(height: HoomiSpacing.xs),
+      separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.xs),
       itemBuilder: (context, i) {
         final tpl = templates[i];
         return _TemplateRow(template: tpl);
@@ -247,9 +246,9 @@ class _TemplateRow extends ConsumerWidget {
           .delete(template.id);
     } catch (_) {
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.expensesTemplateSaveError)),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.expensesTemplateSaveError)));
       }
     }
   }

@@ -27,7 +27,8 @@ class DashboardHeader extends StatelessWidget {
         : l10n.dashboardGreetingWithoutUser;
 
     // Grouping the texts into one cohesive semantic label for screen readers
-    final semanticLabel = '${l10n.dashboardWelcomeBack}. $greeting. ${l10n.dashboardHomeInventory}.';
+    final semanticLabel =
+        '${l10n.dashboardWelcomeBack}. $greeting. ${l10n.dashboardHomeInventory}.';
 
     return Semantics(
       container: true,
@@ -48,7 +49,8 @@ class DashboardHeader extends StatelessWidget {
                     // Optional UI tweak: Greetings often look better slightly bolder
                     fontWeight: FontWeight.w600,
                   ),
-                  maxLines: 2, // Allow wrapping for long names, but cap at 2 lines
+                  maxLines:
+                      2, // Allow wrapping for long names, but cap at 2 lines
                   overflow: TextOverflow.ellipsis,
                 ),
               ],

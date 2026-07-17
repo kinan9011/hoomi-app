@@ -25,7 +25,8 @@ class FloorPlanScreen extends ConsumerStatefulWidget {
 }
 
 class _FloorPlanScreenState extends ConsumerState<FloorPlanScreen> {
-  final TransformationController _transformController = TransformationController();
+  final TransformationController _transformController =
+      TransformationController();
   Size? _imageSize;
 
   @override
@@ -38,9 +39,12 @@ class _FloorPlanScreenState extends ConsumerState<FloorPlanScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(floorPlanControllerProvider(widget.locationId));
-    final controller = ref.read(floorPlanControllerProvider(widget.locationId).notifier);
+    final controller = ref.read(
+      floorPlanControllerProvider(widget.locationId).notifier,
+    );
     final hasFloorPlan =
-        state.loadStatus == FloorPlanLoadStatus.loaded && state.floorPlan != null;
+        state.loadStatus == FloorPlanLoadStatus.loaded &&
+        state.floorPlan != null;
 
     return Scaffold(
       appBar: AppBar(
@@ -61,21 +65,23 @@ class _FloorPlanScreenState extends ConsumerState<FloorPlanScreen> {
         ],
       ),
       body: switch (state.loadStatus) {
-        FloorPlanLoadStatus.initial ||
-        FloorPlanLoadStatus.loading =>
+        FloorPlanLoadStatus.initial || FloorPlanLoadStatus.loading =>
           const Center(child: CircularProgressIndicator()),
-        FloorPlanLoadStatus.failure =>
-          Center(child: Text(l10n.locationsFloorPlanLoadError)),
-        FloorPlanLoadStatus.empty =>
-          _EmptyFloorPlanView(onUpload: () => _onUpload(controller)),
+        FloorPlanLoadStatus.failure => Center(
+          child: Text(l10n.locationsFloorPlanLoadError),
+        ),
+        FloorPlanLoadStatus.empty => _EmptyFloorPlanView(
+          onUpload: () => _onUpload(controller),
+        ),
         FloorPlanLoadStatus.loaded => FloorPlanCanvas(
-            floorPlan: state.floorPlan!,
-            transformController: _transformController,
-            imageSize: _imageSize,
-            onImageSizeResolved: (size) => setState(() => _imageSize = size),
-            onTap: state.placementMode ? _onCanvasTap : null,
-            onDeleteMarker: (id) => _onDeleteMarker(context, controller, id, state),
-          ),
+          floorPlan: state.floorPlan!,
+          transformController: _transformController,
+          imageSize: _imageSize,
+          onImageSizeResolved: (size) => setState(() => _imageSize = size),
+          onTap: state.placementMode ? _onCanvasTap : null,
+          onDeleteMarker: (id) =>
+              _onDeleteMarker(context, controller, id, state),
+        ),
       },
       floatingActionButton: hasFloorPlan
           ? FloatingActionButton.extended(
@@ -118,14 +124,17 @@ class _FloorPlanScreenState extends ConsumerState<FloorPlanScreen> {
         );
       controller.resetMutationStatus();
     }
-
   }
 
   Future<void> _onCanvasTap(Offset normalized) async {
-    final controller =
-        ref.read(floorPlanControllerProvider(widget.locationId).notifier);
+    final controller = ref.read(
+      floorPlanControllerProvider(widget.locationId).notifier,
+    );
     controller.togglePlacementMode(); // exit placement mode
-    final item = await showItemSearchSheet(context, locationId: widget.locationId);
+    final item = await showItemSearchSheet(
+      context,
+      locationId: widget.locationId,
+    );
     if (item == null || !mounted) return;
     await controller.addMarker(normalized, item.id, item.name);
   }

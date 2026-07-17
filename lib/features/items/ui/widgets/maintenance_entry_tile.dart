@@ -41,8 +41,7 @@ class MaintenanceEntryTile extends StatelessWidget {
               children: [
                 if (entry.scheduledDate != null)
                   Text(dateFormat.format(entry.scheduledDate!)),
-                if (entry.cost > 0)
-                  Text('Cost: ${entry.cost}'),
+                if (entry.cost > 0) Text('Cost: ${entry.cost}'),
               ],
             ),
             trailing: Row(
@@ -60,10 +59,7 @@ class MaintenanceEntryTile extends StatelessWidget {
                   onPressed: onEdit,
                 ),
                 IconButton(
-                  icon: Icon(
-                    Icons.delete_outlined,
-                    color: colorScheme.error,
-                  ),
+                  icon: Icon(Icons.delete_outlined, color: colorScheme.error),
                   tooltip: l10n.maintenanceDeleteAction,
                   onPressed: onDelete,
                 ),

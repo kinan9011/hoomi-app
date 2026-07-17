@@ -21,11 +21,7 @@ class FoodExpiryAlertRow extends StatelessWidget {
     HoomiColors colors,
   ) {
     if (expiryDate == null) {
-      return (
-        label: '',
-        color: colors.inkMuted,
-        icon: Icons.schedule_outlined,
-      );
+      return (label: '', color: colors.inkMuted, icon: Icons.schedule_outlined);
     }
     final today = DateUtils.dateOnly(DateTime.now());
     final expiry = DateUtils.dateOnly(expiryDate);
@@ -79,10 +75,7 @@ class FoodExpiryAlertRow extends StatelessWidget {
                   if (details.label.isNotEmpty)
                     Text(
                       details.label,
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: details.color,
-                      ),
+                      style: TextStyle(fontSize: 13, color: details.color),
                     ),
                 ],
               ),

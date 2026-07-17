@@ -20,12 +20,18 @@ class _ErrorHandler extends ErrorInterceptorHandler {
   }
 
   @override
-  void reject(DioException error, [bool callFollowingErrorInterceptor = false]) {
+  void reject(
+    DioException error, [
+    bool callFollowingErrorInterceptor = false,
+  ]) {
     forwarded = error;
   }
 
   @override
-  void resolve(Response<dynamic> response, [bool callFollowingResponseInterceptor = false]) {
+  void resolve(
+    Response<dynamic> response, [
+    bool callFollowingResponseInterceptor = false,
+  ]) {
     resolved = true;
     resolvedResponse = response;
   }
@@ -86,8 +92,11 @@ void main() {
 
         expect(refreshCalls, 0, reason: 'should not refresh on SSE stream');
         expect(logoutCalls, 0, reason: 'should not logout on SSE stream');
-        expect(handler.forwarded, isNotNull,
-            reason: 'error must propagate so service can reconnect');
+        expect(
+          handler.forwarded,
+          isNotNull,
+          reason: 'error must propagate so service can reconnect',
+        );
       },
     );
 

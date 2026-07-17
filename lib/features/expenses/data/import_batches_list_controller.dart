@@ -37,17 +37,17 @@ class ImportBatchesListState {
   }
 }
 
-final importBatchesListControllerProvider = StateNotifierProvider<
-  ImportBatchesListController,
-  ImportBatchesListState
->((ref) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return ImportBatchesListController(
-    repository: ref.read(expensesRepositoryProvider),
-    cancelToken: cancelToken,
-  )..load();
-});
+final importBatchesListControllerProvider =
+    StateNotifierProvider<ImportBatchesListController, ImportBatchesListState>((
+      ref,
+    ) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return ImportBatchesListController(
+        repository: ref.read(expensesRepositoryProvider),
+        cancelToken: cancelToken,
+      )..load();
+    });
 
 class ImportBatchesListController
     extends StateNotifier<ImportBatchesListState> {
@@ -78,22 +78,14 @@ class ImportBatchesListController
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[ImportBatchesListController] load failed',
-      );
+      printError(error, null, '[ImportBatchesListController] load failed');
       state = state.copyWith(
         status: ImportBatchesListStatus.error,
         error: error,
       );
     } catch (error) {
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[ImportBatchesListController] load failed',
-      );
+      printError(error, null, '[ImportBatchesListController] load failed');
       state = state.copyWith(
         status: ImportBatchesListStatus.error,
         error: error,
@@ -117,20 +109,12 @@ class ImportBatchesListController
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) rethrow;
       if (!mounted) rethrow;
-      printError(
-        error,
-        null,
-        '[ImportBatchesListController] rollback failed',
-      );
+      printError(error, null, '[ImportBatchesListController] rollback failed');
       state = state.copyWith(error: error);
       rethrow;
     } catch (error) {
       if (!mounted) rethrow;
-      printError(
-        error,
-        null,
-        '[ImportBatchesListController] rollback failed',
-      );
+      printError(error, null, '[ImportBatchesListController] rollback failed');
       state = state.copyWith(error: error);
       rethrow;
     }

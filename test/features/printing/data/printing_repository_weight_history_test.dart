@@ -8,11 +8,8 @@ class _MockDio extends Mock implements Dio {}
 
 RequestOptions _options() => RequestOptions(path: '', extra: const {});
 
-Response<T> _resp<T>(T data, {int status = 200}) => Response<T>(
-      requestOptions: _options(),
-      data: data,
-      statusCode: status,
-    );
+Response<T> _resp<T>(T data, {int status = 200}) =>
+    Response<T>(requestOptions: _options(), data: data, statusCode: status);
 
 void main() {
   late _MockDio dio;
@@ -30,32 +27,37 @@ void main() {
 
   group('fetchSpoolWeightHistory', () {
     test('parses envelope {items: [...]} into typed list', () async {
-      when(() => dio.get<dynamic>(any(),
-              queryParameters: any(named: 'queryParameters'),
-              cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => _resp<dynamic>(<String, dynamic>{
-                'items': <Map<String, dynamic>>[
-                  {
-                    'id': 'wh-1',
-                    'source': 'print_job',
-                    'delta': -25.0,
-                    'resultingWeight': 750.0,
-                    'printJobId': 'job-1',
-                    'createdAt': '2024-01-15T12:00:00Z',
-                  },
-                  {
-                    'id': 'wh-2',
-                    'source': 'manual',
-                    'delta': -10.0,
-                    'resultingWeight': 740.0,
-                    'printJobId': null,
-                    'createdAt': '2024-01-16T12:00:00Z',
-                  },
-                ],
-                'total': 2,
-                'page': 1,
-                'pageSize': 50,
-              }));
+      when(
+        () => dio.get<dynamic>(
+          any(),
+          queryParameters: any(named: 'queryParameters'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => _resp<dynamic>(<String, dynamic>{
+          'items': <Map<String, dynamic>>[
+            {
+              'id': 'wh-1',
+              'source': 'print_job',
+              'delta': -25.0,
+              'resultingWeight': 750.0,
+              'printJobId': 'job-1',
+              'createdAt': '2024-01-15T12:00:00Z',
+            },
+            {
+              'id': 'wh-2',
+              'source': 'manual',
+              'delta': -10.0,
+              'resultingWeight': 740.0,
+              'printJobId': null,
+              'createdAt': '2024-01-16T12:00:00Z',
+            },
+          ],
+          'total': 2,
+          'page': 1,
+          'pageSize': 50,
+        }),
+      );
 
       final result = await repo.fetchSpoolWeightHistory('spool-1');
       expect(result, hasLength(2));
@@ -67,12 +69,15 @@ void main() {
 
     test('sends ?page=1&limit=50 query params by default', () async {
       Map<String, dynamic>? captured;
-      when(() => dio.get<dynamic>(any(),
-              queryParameters: any(named: 'queryParameters'),
-              cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((invocation) async {
-        captured = invocation.namedArguments[#queryParameters]
-            as Map<String, dynamic>;
+      when(
+        () => dio.get<dynamic>(
+          any(),
+          queryParameters: any(named: 'queryParameters'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((invocation) async {
+        captured =
+            invocation.namedArguments[#queryParameters] as Map<String, dynamic>;
         return _resp<dynamic>(<String, dynamic>{
           'items': <dynamic>[],
           'total': 0,
@@ -85,13 +90,16 @@ void main() {
     });
 
     test('empty response returns []', () async {
-      when(() => dio.get<dynamic>(any(),
-              queryParameters: any(named: 'queryParameters'),
-              cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => _resp<dynamic>(<String, dynamic>{
-                'items': <dynamic>[],
-                'total': 0,
-              }));
+      when(
+        () => dio.get<dynamic>(
+          any(),
+          queryParameters: any(named: 'queryParameters'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async =>
+            _resp<dynamic>(<String, dynamic>{'items': <dynamic>[], 'total': 0}),
+      );
 
       final result = await repo.fetchSpoolWeightHistory('spool-1');
       expect(result, isEmpty);

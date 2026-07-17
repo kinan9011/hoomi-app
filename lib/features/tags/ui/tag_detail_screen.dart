@@ -31,9 +31,7 @@ class TagDetailScreen extends ConsumerWidget {
           slivers: [
             SliverFillRemaining(
               child: Center(
-                child: CircularProgressIndicator(
-                  color: colors.accent,
-                ),
+                child: CircularProgressIndicator(color: colors.accent),
               ),
             ),
           ],
@@ -46,10 +44,7 @@ class TagDetailScreen extends ConsumerWidget {
       return Scaffold(
         backgroundColor: colors.bg,
         appBar: AppBar(
-          title: Text(
-            state.tag?.name ?? '',
-            style: textTheme.titleLarge,
-          ),
+          title: Text(state.tag?.name ?? '', style: textTheme.titleLarge),
         ),
         body: CustomScrollView(
           slivers: [
@@ -71,10 +66,7 @@ class TagDetailScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: colors.bg,
       appBar: AppBar(
-        title: Text(
-          state.tag?.name ?? '',
-          style: textTheme.titleLarge,
-        ),
+        title: Text(state.tag?.name ?? '', style: textTheme.titleLarge),
         backgroundColor: colors.surface,
         actions: [
           IconButton(
@@ -127,10 +119,7 @@ class TagDetailScreen extends ConsumerWidget {
                       width: 40,
                       height: 40,
                       decoration: BoxDecoration(
-                        color: _parseTagColor(
-                          state.tag?.color ?? '',
-                          colors,
-                        ),
+                        color: _parseTagColor(state.tag?.color ?? '', colors),
                         borderRadius: BorderRadius.circular(
                           HoomiSpacing.radiusMd,
                         ),
@@ -203,73 +192,62 @@ class TagDetailScreen extends ConsumerWidget {
           else ...[
             // Item list
             SliverList(
-              delegate: SliverChildBuilderDelegate(
-                (context, index) {
-                  final item = state.items[index];
-                  final value = item.insuranceValue ?? item.purchasePrice;
-                  return ListTile(
-                    leading: ClipRRect(
-                      borderRadius: BorderRadius.circular(
-                        HoomiSpacing.radiusMd,
-                      ),
-                      child: item.thumbnailId != null || item.imageId != null
-                          ? SizedBox(
-                              width: 60,
-                              height: 60,
-                              child: Icon(
-                                Icons.image_outlined,
-                                size: 32,
-                                color: colors.inkSoft,
-                              ),
-                            )
-                          : Container(
-                              width: 60,
-                              height: 60,
-                              color: colors.surfaceAlt,
-                              child: Icon(
-                                Icons.inventory_2_outlined,
-                                size: 32,
-                                color: colors.inkSoft,
-                              ),
-                            ),
-                    ),
-                    title: Text(
-                      item.name,
-                      style: textTheme.titleMedium?.copyWith(
-                        color: colors.ink,
-                      ),
-                    ),
-                    subtitle: Text(
-                      item.location?.name ?? '',
-                      style: textTheme.bodyMedium?.copyWith(
-                        color: colors.inkSoft,
-                      ),
-                    ),
-                    trailing: value != null
-                        ? Text(
-                            value.toString(),
-                            style: textTheme.bodyMedium?.copyWith(
+              delegate: SliverChildBuilderDelegate((context, index) {
+                final item = state.items[index];
+                final value = item.insuranceValue ?? item.purchasePrice;
+                return ListTile(
+                  leading: ClipRRect(
+                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                    child: item.thumbnailId != null || item.imageId != null
+                        ? SizedBox(
+                            width: 60,
+                            height: 60,
+                            child: Icon(
+                              Icons.image_outlined,
+                              size: 32,
                               color: colors.inkSoft,
                             ),
                           )
-                        : null,
-                  );
-                },
-                childCount: state.items.length,
-              ),
+                        : Container(
+                            width: 60,
+                            height: 60,
+                            color: colors.surfaceAlt,
+                            child: Icon(
+                              Icons.inventory_2_outlined,
+                              size: 32,
+                              color: colors.inkSoft,
+                            ),
+                          ),
+                  ),
+                  title: Text(
+                    item.name,
+                    style: textTheme.titleMedium?.copyWith(color: colors.ink),
+                  ),
+                  subtitle: Text(
+                    item.location?.name ?? '',
+                    style: textTheme.bodyMedium?.copyWith(
+                      color: colors.inkSoft,
+                    ),
+                  ),
+                  trailing: value != null
+                      ? Text(
+                          value.toString(),
+                          style: textTheme.bodyMedium?.copyWith(
+                            color: colors.inkSoft,
+                          ),
+                        )
+                      : null,
+                );
+              }, childCount: state.items.length),
             ),
 
             // Pagination footer
             if (state.hasMore)
               SliverToBoxAdapter(
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 12,
-                  ),
+                  padding: const EdgeInsets.symmetric(vertical: 12),
                   child: state.isLoadingMore
-                      ? LinearProgressIndicator(
-                          color: colors.accent,
-                        )
+                      ? LinearProgressIndicator(color: colors.accent)
                       : Center(
                           child: TextButton(
                             style: TextButton.styleFrom(

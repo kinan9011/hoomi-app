@@ -20,7 +20,9 @@ class FoodItemGridCard extends StatelessWidget {
 
   bool get _isExpired {
     if (item.expiryDate == null) return false;
-    return item.expiryDate!.isBefore(DateTime.now().copyWith(hour: 0, minute: 0, second: 0, millisecond: 0));
+    return item.expiryDate!.isBefore(
+      DateTime.now().copyWith(hour: 0, minute: 0, second: 0, millisecond: 0),
+    );
   }
 
   bool get _isExpiringSoon {
@@ -35,7 +37,7 @@ class FoodItemGridCard extends StatelessWidget {
     final colors = theme.extension<HoomiColors>()!;
     final colorScheme = theme.colorScheme;
     final hasIcon = item.icon.isNotEmpty;
-    
+
     // Determine expiry styling
     Color? expiryColor = colors.inkMuted;
     FontWeight expiryWeight = FontWeight.normal;
@@ -54,8 +56,8 @@ class FoodItemGridCard extends StatelessWidget {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
         side: BorderSide(
-          color: _isExpired 
-              ? colorScheme.error.withOpacity(0.5) 
+          color: _isExpired
+              ? colorScheme.error.withOpacity(0.5)
               : colors.surfaceAlt.withOpacity(0.5),
           width: 1,
         ),
@@ -76,11 +78,12 @@ class FoodItemGridCard extends StatelessWidget {
                     height: 44,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: _isExpired 
-                          ? colorScheme.error.withOpacity(0.1) 
+                      color: _isExpired
+                          ? colorScheme.error.withOpacity(0.1)
                           : colors.surfaceAlt,
-                      borderRadius:
-                          BorderRadius.circular(HoomiSpacing.radiusXs),
+                      borderRadius: BorderRadius.circular(
+                        HoomiSpacing.radiusXs,
+                      ),
                     ),
                     child: Text(
                       hasIcon ? item.icon : '\u{1F37D}',
@@ -91,7 +94,11 @@ class FoodItemGridCard extends StatelessWidget {
                   Material(
                     color: Colors.transparent,
                     child: PopupMenuButton<String>(
-                      icon: Icon(Icons.more_horiz, size: 24, color: colors.inkMuted),
+                      icon: Icon(
+                        Icons.more_horiz,
+                        size: 24,
+                        color: colors.inkMuted,
+                      ),
                       splashRadius: 20,
                       padding: EdgeInsets.zero,
                       tooltip: 'Item options',
@@ -104,7 +111,11 @@ class FoodItemGridCard extends StatelessWidget {
                           value: 'consume',
                           child: Row(
                             children: [
-                              Icon(Icons.check_circle_outline, color: colorScheme.primary, size: 20),
+                              Icon(
+                                Icons.check_circle_outline,
+                                color: colorScheme.primary,
+                                size: 20,
+                              ),
                               const SizedBox(width: HoomiSpacing.sm),
                               const Text('Mark Consumed'),
                             ],
@@ -114,9 +125,16 @@ class FoodItemGridCard extends StatelessWidget {
                           value: 'delete',
                           child: Row(
                             children: [
-                              Icon(Icons.delete_outline, color: colorScheme.error, size: 20),
+                              Icon(
+                                Icons.delete_outline,
+                                color: colorScheme.error,
+                                size: 20,
+                              ),
                               const SizedBox(width: HoomiSpacing.sm),
-                              Text('Delete', style: TextStyle(color: colorScheme.error)),
+                              Text(
+                                'Delete',
+                                style: TextStyle(color: colorScheme.error),
+                              ),
                             ],
                           ),
                         ),
@@ -138,7 +156,10 @@ class FoodItemGridCard extends StatelessWidget {
               if (item.category != null) ...[
                 const SizedBox(height: 4),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 6,
+                    vertical: 2,
+                  ),
                   decoration: BoxDecoration(
                     color: colors.surfaceAlt.withOpacity(0.6),
                     borderRadius: BorderRadius.circular(4),
@@ -179,16 +200,22 @@ class FoodItemGridCard extends StatelessWidget {
                           Row(
                             children: [
                               Icon(
-                                _isExpired ? Icons.error_outline : (_isExpiringSoon ? Icons.warning_amber_rounded : Icons.event_available),
+                                _isExpired
+                                    ? Icons.error_outline
+                                    : (_isExpiringSoon
+                                          ? Icons.warning_amber_rounded
+                                          : Icons.event_available),
                                 size: 14,
                                 color: expiryColor,
                               ),
                               const SizedBox(width: 4),
                               Expanded(
                                 child: Text(
-                                  _isExpired 
-                                      ? 'Expired' 
-                                      : (_isExpiringSoon ? 'Exp soon' : 'Exp ${item.expiryDate!.toIso8601String().substring(0, 10)}'),
+                                  _isExpired
+                                      ? 'Expired'
+                                      : (_isExpiringSoon
+                                            ? 'Exp soon'
+                                            : 'Exp ${item.expiryDate!.toIso8601String().substring(0, 10)}'),
                                   style: theme.textTheme.bodySmall?.copyWith(
                                     color: expiryColor,
                                     fontWeight: expiryWeight,

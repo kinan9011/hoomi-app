@@ -32,7 +32,8 @@ class SubscriptionTrackerStatsGrid extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final typo = Theme.of(context).extension<HoomiTypography>()!;
-    final effectiveDensity = density ?? ref.watch(appearanceNotifierProvider).density;
+    final effectiveDensity =
+        density ?? ref.watch(appearanceNotifierProvider).density;
 
     final currencyFmt = NumberFormat.currency(symbol: '', decimalDigits: 2);
     final formattedMonthly = currencyFmt.format(stats.monthlyTotal);
@@ -48,9 +49,9 @@ class SubscriptionTrackerStatsGrid extends ConsumerWidget {
             children: [
               Text(
                 label,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: colors.inkMuted,
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
               ),
               const SizedBox(height: HoomiSpacing.xs),
               valueWidget,

@@ -7,10 +7,7 @@ import '../models/expenses_models.dart';
 /// 7×N heatmap (weekday × week). Intensity = `amount / maxAmount`. 0 values
 /// render as the surface color. Empty when no rows.
 class ExpensesHeatmapChart extends StatelessWidget {
-  const ExpensesHeatmapChart({
-    super.key,
-    required this.rows,
-  });
+  const ExpensesHeatmapChart({super.key, required this.rows});
 
   final List<HeatmapDayRow> rows;
 
@@ -30,9 +27,7 @@ class ExpensesHeatmapChart extends StatelessWidget {
       (m, r) => r.displayAmount.abs() > m ? r.displayAmount.abs() : m,
     );
 
-    final byDate = <String, HeatmapDayRow>{
-      for (final r in sorted) r.date: r,
-    };
+    final byDate = <String, HeatmapDayRow>{for (final r in sorted) r.date: r};
     final firstDate = _parseDate(sorted.first.date);
     final lastDate = _parseDate(sorted.last.date);
     if (firstDate == null || lastDate == null) {
@@ -79,7 +74,8 @@ class ExpensesHeatmapChart extends StatelessWidget {
                                 }
                                 final key = _formatDate(cellDate);
                                 final row = byDate[key];
-                                final intensity = (maxAmount <= 0 || row == null)
+                                final intensity =
+                                    (maxAmount <= 0 || row == null)
                                     ? 0.0
                                     : row.displayAmount.abs() / maxAmount;
                                 return Padding(
@@ -92,8 +88,8 @@ class ExpensesHeatmapChart extends StatelessWidget {
                                     decoration: BoxDecoration(
                                       color: intensity == 0
                                           ? theme
-                                              .colorScheme
-                                              .surfaceContainerHighest
+                                                .colorScheme
+                                                .surfaceContainerHighest
                                           : Color.lerp(
                                               theme
                                                   .colorScheme

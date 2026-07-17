@@ -16,12 +16,8 @@ class _MockAuthRepository extends Mock implements AuthRepository {}
 class _MockAuthTokenStore extends Mock implements AuthTokenStore {}
 
 class _StubAuthController extends AuthController {
-  _StubAuthController({
-    required super.read,
-    required AuthState initialState,
-  }) : super(
-         tokenStore: _MockAuthTokenStore(),
-       ) {
+  _StubAuthController({required super.read, required AuthState initialState})
+    : super(tokenStore: _MockAuthTokenStore()) {
     state = initialState;
   }
 
@@ -40,9 +36,7 @@ Widget _buildTestWidget({required List<Override> overrides}) {
         GlobalCupertinoLocalizations.delegate,
       ],
       supportedLocales: AppLocalizations.supportedLocales,
-      home: const Scaffold(
-        floatingActionButton: QuickCreateFab(),
-      ),
+      home: const Scaffold(floatingActionButton: QuickCreateFab()),
     ),
   );
 }
@@ -73,9 +67,7 @@ void main() {
 
       await tester.pumpWidget(
         _buildTestWidget(
-          overrides: [
-            authControllerProvider.overrideWith((ref) => controller),
-          ],
+          overrides: [authControllerProvider.overrideWith((ref) => controller)],
         ),
       );
       await tester.pumpAndSettle();
@@ -108,9 +100,7 @@ void main() {
 
       await tester.pumpWidget(
         _buildTestWidget(
-          overrides: [
-            authControllerProvider.overrideWith((ref) => controller),
-          ],
+          overrides: [authControllerProvider.overrideWith((ref) => controller)],
         ),
       );
       await tester.pumpAndSettle();
@@ -126,16 +116,12 @@ void main() {
 
       final controller = _StubAuthController(
         read: container.read,
-        initialState: const AuthState(
-          status: AuthStatus.unauthenticated,
-        ),
+        initialState: const AuthState(status: AuthStatus.unauthenticated),
       );
 
       await tester.pumpWidget(
         _buildTestWidget(
-          overrides: [
-            authControllerProvider.overrideWith((ref) => controller),
-          ],
+          overrides: [authControllerProvider.overrideWith((ref) => controller)],
         ),
       );
       await tester.pumpAndSettle();

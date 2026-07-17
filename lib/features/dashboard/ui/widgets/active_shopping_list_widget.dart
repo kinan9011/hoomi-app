@@ -23,10 +23,7 @@ class ActiveShoppingListWidget extends ConsumerWidget {
     // ponytail: pick the first non-completed/non-archived/non-template list;
     // never silently fall back to a completed one.
     final active = state.items
-        .where(
-          (l) =>
-              l.status == ShoppingListStatus.active && !l.isTemplate,
-        )
+        .where((l) => l.status == ShoppingListStatus.active && !l.isTemplate)
         .toList();
 
     if (active.isEmpty) {
@@ -110,8 +107,7 @@ class ActiveShoppingListWidget extends ConsumerWidget {
                   child: LinearProgressIndicator(
                     value: progress,
                     minHeight: 8.0,
-                    backgroundColor:
-                        theme.colorScheme.surfaceContainerHighest,
+                    backgroundColor: theme.colorScheme.surfaceContainerHighest,
                     valueColor: AlwaysStoppedAnimation<Color>(
                       theme.colorScheme.primary,
                     ),
@@ -203,8 +199,7 @@ class _PreviewRow extends ConsumerWidget {
       title: Text(
         item.name,
         style: theme.textTheme.bodySmall?.copyWith(
-          decoration:
-              item.checked ? TextDecoration.lineThrough : null,
+          decoration: item.checked ? TextDecoration.lineThrough : null,
         ),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
@@ -245,13 +240,7 @@ class _QuickAddRowState extends ConsumerState<_QuickAddRow> {
     _controller.clear();
     await ref
         .read(shoppingDetailControllerProvider(widget.listId).notifier)
-        .addItem(
-          ShoppingItemCreate(
-            name: name,
-            quantity: 1,
-            unit: 'pieces',
-          ),
-        );
+        .addItem(ShoppingItemCreate(name: name, quantity: 1, unit: 'pieces'));
   }
 
   @override

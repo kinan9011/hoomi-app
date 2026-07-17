@@ -153,10 +153,7 @@ class _PrintingDashboardScreenState
             ListTile(
               key: const ValueKey('bulkDeleteBtn'),
               leading: Icon(Icons.delete_outline, color: colors.danger),
-              title: Text(
-                'Delete',
-                style: TextStyle(color: colors.danger),
-              ),
+              title: Text('Delete', style: TextStyle(color: colors.danger)),
               onTap: () => Navigator.of(sheetCtx).pop('delete'),
             ),
             const SizedBox(height: HoomiSpacing.sm),
@@ -178,11 +175,11 @@ class _PrintingDashboardScreenState
     final l10n = AppLocalizations.of(context)!;
     setState(() => _bulkBusy = true);
     try {
-      final notifier =
-          ref.read(printingSpoolsControllerProvider.notifier);
+      final notifier = ref.read(printingSpoolsControllerProvider.notifier);
       final int affected = switch (action) {
         'delete' => await notifier.bulkDeleteSpools(ids),
-        'archive' || 'unarchive' => await notifier.bulkUpdateSpools(action, ids),
+        'archive' ||
+        'unarchive' => await notifier.bulkUpdateSpools(action, ids),
         _ => 0,
       };
       if (!mounted) return;
@@ -238,8 +235,7 @@ class _PrintingDashboardScreenState
     final spoolsState = ref.watch(printingSpoolsControllerProvider);
     final controller = ref.read(printingSpoolsControllerProvider.notifier);
     final analyticsState = ref.watch(printingAnalyticsControllerProvider);
-    final configState =
-        ref.watch(printingDashboardConfigControllerProvider);
+    final configState = ref.watch(printingDashboardConfigControllerProvider);
     final density = ref.watch(appearanceNotifierProvider).density;
     final colors = Theme.of(context).extension<HoomiColors>()!;
 
@@ -269,7 +265,8 @@ class _PrintingDashboardScreenState
     // State guard 3: empty — no spools exist
     if (spoolsState.status == PrintingSpoolsStatus.empty) {
       return Scaffold(
-        appBar: AppBar(title: Text(l10n.printingDashboardTitle),
+        appBar: AppBar(
+          title: Text(l10n.printingDashboardTitle),
           leading: IconButton(
             icon: const Icon(Icons.arrow_back),
             onPressed: () => context.go(Routes.dashboard_),
@@ -295,12 +292,12 @@ class _PrintingDashboardScreenState
     // Source-of-truth low-stock list. Prefer the backend's `fetchLowStockSpools`
     // (which honours settings.lowStockThreshold); fall back to a 10% local
     // calc when the endpoint hasn't returned yet or has errored.
-    final lowStockSpools = spoolsState.lowStockSpools ??
+    final lowStockSpools =
+        spoolsState.lowStockSpools ??
         spoolsState.allSpools
             .where(
               (s) =>
-                  s.weightTotal > 0 &&
-                  s.weightRemaining / s.weightTotal < 0.10,
+                  s.weightTotal > 0 && s.weightRemaining / s.weightTotal < 0.10,
             )
             .toList();
 
@@ -377,14 +374,14 @@ class _PrintingDashboardScreenState
                             IconButton(
                               icon: const Icon(Icons.category_outlined),
                               tooltip: l10n.printingMaterialsTooltip,
-                              onPressed: () => context.push(
-                                Routes.printingMaterials_,
-                              ),
+                              onPressed: () =>
+                                  context.push(Routes.printingMaterials_),
                             ),
                             IconButton(
                               icon: const Icon(Icons.print_outlined),
                               tooltip: l10n.printingPrintersTooltip,
-                              onPressed: () => context.push(Routes.printingPrinters_),
+                              onPressed: () =>
+                                  context.push(Routes.printingPrinters_),
                             ),
                             IconButton(
                               icon: const Icon(Icons.tune),
@@ -400,9 +397,8 @@ class _PrintingDashboardScreenState
                             IconButton(
                               icon: const Icon(Icons.add_outlined),
                               tooltip: l10n.printingAddSpoolTooltip,
-                              onPressed: () => context.push(
-                                Routes.printingCreate_,
-                              ),
+                              onPressed: () =>
+                                  context.push(Routes.printingCreate_),
                             ),
                           ],
                   ),
@@ -445,8 +441,8 @@ class _PrintingDashboardScreenState
                               onTap: _selecting
                                   ? () => _toggleSelected(s.id)
                                   : () => context.push(
-                                        Routes.printingSpoolDetail_(id: s.id),
-                                      ),
+                                      Routes.printingSpoolDetail_(id: s.id),
+                                    ),
                               onLongPress: () {
                                 if (_selecting) {
                                   _toggleSelected(s.id);
@@ -492,7 +488,7 @@ class _PrintingDashboardScreenState
     final ordered = configState.widgets.isEmpty
         ? defaults
         : ([...configState.widgets]
-          ..sort((a, b) => a.order.compareTo(b.order)));
+            ..sort((a, b) => a.order.compareTo(b.order)));
 
     final out = <Widget>[];
     for (final w in ordered) {
@@ -533,16 +529,16 @@ class _PrintingDashboardScreenState
     switch (id) {
       case 'stat_cards':
         final AsyncValue<AnalyticsSummary> async = switch (s.status) {
-          PrintingAnalyticsStatus.initial ||
-          PrintingAnalyticsStatus.loading =>
+          PrintingAnalyticsStatus.initial || PrintingAnalyticsStatus.loading =>
             const AsyncValue<AnalyticsSummary>.loading(),
           PrintingAnalyticsStatus.failure => AsyncValue<AnalyticsSummary>.error(
-              s.error ?? 'Unknown error',
-              StackTrace.empty,
-            ),
-          PrintingAnalyticsStatus.loaded => s.summary != null
-              ? AsyncValue<AnalyticsSummary>.data(s.summary!)
-              : const AsyncValue<AnalyticsSummary>.loading(),
+            s.error ?? 'Unknown error',
+            StackTrace.empty,
+          ),
+          PrintingAnalyticsStatus.loaded =>
+            s.summary != null
+                ? AsyncValue<AnalyticsSummary>.data(s.summary!)
+                : const AsyncValue<AnalyticsSummary>.loading(),
         };
         return PrintingStatsGrid(statsAsync: async);
       case 'consumption_chart':
@@ -567,7 +563,8 @@ class _PrintingDashboardScreenState
         );
       case 'time_by_printer':
         return PrintingTimeByPrinterChart(
-          data: s.time ??
+          data:
+              s.time ??
               const TimeBreakdownResponse(byMaterial: [], byPrinter: []),
         );
       default:

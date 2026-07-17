@@ -8,17 +8,15 @@ import '../../settings/data/settings_repository.dart';
 import '../models/profile_models.dart';
 
 final profileControllerProvider =
-    StateNotifierProvider<ProfileController, AsyncValue<AuthUser>>(
-  (ref) {
-    final cancelToken = CancelToken();
-    ref.onDispose(cancelToken.cancel);
-    return ProfileController(
-      repository: ref.read(settingsRepositoryProvider),
-      authController: ref.read(authControllerProvider.notifier),
-      cancelToken: cancelToken,
-    )..load();
-  },
-);
+    StateNotifierProvider<ProfileController, AsyncValue<AuthUser>>((ref) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return ProfileController(
+        repository: ref.read(settingsRepositoryProvider),
+        authController: ref.read(authControllerProvider.notifier),
+        cancelToken: cancelToken,
+      )..load();
+    });
 
 class ProfileController extends StateNotifier<AsyncValue<AuthUser>> {
   ProfileController({

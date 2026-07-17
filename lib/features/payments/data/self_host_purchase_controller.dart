@@ -48,13 +48,16 @@ final selfHostPurchaseControllerProvider =
     >((ref) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
-      return SelfHostPurchaseController(ref.read(paymentRepositoryProvider), cancelToken: cancelToken);
+      return SelfHostPurchaseController(
+        ref.read(paymentRepositoryProvider),
+        cancelToken: cancelToken,
+      );
     });
 
 class SelfHostPurchaseController extends StateNotifier<SelfHostWizardState> {
   SelfHostPurchaseController(this._repo, {required CancelToken cancelToken})
-      : _cancelToken = cancelToken,
-        super(const SelfHostWizardState());
+    : _cancelToken = cancelToken,
+      super(const SelfHostWizardState());
 
   final PaymentRepository _repo;
   final CancelToken _cancelToken;

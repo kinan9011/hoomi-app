@@ -41,10 +41,10 @@ class MonthlyExpenseChart extends StatelessWidget {
             Text(
               l10n.subTrackerMonthlyHistory,
               style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    color: colors.ink,
-                  ),
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+                color: colors.ink,
+              ),
             ),
             const SizedBox(height: HoomiSpacing.md),
             Semantics(
@@ -86,9 +86,7 @@ class MonthlyExpenseChart extends StatelessWidget {
                               padding: const EdgeInsets.only(top: 4),
                               child: Text(
                                 expenses[i].month,
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodySmall
+                                style: Theme.of(context).textTheme.bodySmall
                                     ?.copyWith(color: colors.inkMuted),
                               ),
                             );

@@ -61,17 +61,23 @@ void main() {
     });
 
     test('load sets loaded state when batches returned', () async {
-      when(() => repository.fetchBatches(itemId, cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => [
-                const FoodItemBatchOut(
-                  id: batchId,
-                  quantity: 5,
-                  batchNumber: 'B-001',
-                  lotNumber: 'L-1',
-                  manufacturer: 'Acme',
-                  notes: '',
-                ),
-              ]);
+      when(
+        () => repository.fetchBatches(
+          itemId,
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => [
+          const FoodItemBatchOut(
+            id: batchId,
+            quantity: 5,
+            batchNumber: 'B-001',
+            lotNumber: 'L-1',
+            manufacturer: 'Acme',
+            notes: '',
+          ),
+        ],
+      );
       await controller.load();
       expect(controller.state.status, FoodBatchesStatus.loaded);
       expect(controller.state.batches, hasLength(1));
@@ -79,33 +85,51 @@ void main() {
     });
 
     test('load sets empty state when no batches', () async {
-      when(() => repository.fetchBatches(itemId, cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => const []);
+      when(
+        () => repository.fetchBatches(
+          itemId,
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => const []);
       await controller.load();
       expect(controller.state.status, FoodBatchesStatus.empty);
     });
 
     test('load sets failure state on error', () async {
-      when(() => repository.fetchBatches(itemId, cancelToken: any(named: 'cancelToken')))
-          .thenThrow(Exception('boom'));
+      when(
+        () => repository.fetchBatches(
+          itemId,
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(Exception('boom'));
       await controller.load();
       expect(controller.state.status, FoodBatchesStatus.failure);
       expect(controller.state.error, isNotNull);
     });
 
     test('addBatch calls createBatch and reloads', () async {
-      when(() => repository.createBatch(itemId, any(),
-              cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => const FoodItemBatchOut(
-                id: batchId,
-                quantity: 3,
-                batchNumber: 'B',
-                lotNumber: '',
-                manufacturer: '',
-                notes: '',
-              ));
-      when(() => repository.fetchBatches(itemId, cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => const []);
+      when(
+        () => repository.createBatch(
+          itemId,
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => const FoodItemBatchOut(
+          id: batchId,
+          quantity: 3,
+          batchNumber: 'B',
+          lotNumber: '',
+          manufacturer: '',
+          notes: '',
+        ),
+      );
+      when(
+        () => repository.fetchBatches(
+          itemId,
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => const []);
       await controller.addBatch(
         const FoodItemBatchCreate(
           quantity: 3,
@@ -115,24 +139,43 @@ void main() {
           notes: '',
         ),
       );
-      verify(() => repository.createBatch(itemId, any(),
-          cancelToken: any(named: 'cancelToken'))).called(1);
-      expect(controller.state.mutationStatus, FoodBatchesMutationStatus.success);
+      verify(
+        () => repository.createBatch(
+          itemId,
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).called(1);
+      expect(
+        controller.state.mutationStatus,
+        FoodBatchesMutationStatus.success,
+      );
     });
 
     test('updateBatch calls updateBatch and reloads', () async {
-      when(() => repository.updateBatch(itemId, batchId, any(),
-              cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => const FoodItemBatchOut(
-                id: batchId,
-                quantity: 7,
-                batchNumber: 'B-updated',
-                lotNumber: '',
-                manufacturer: '',
-                notes: '',
-              ));
-      when(() => repository.fetchBatches(itemId, cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => const []);
+      when(
+        () => repository.updateBatch(
+          itemId,
+          batchId,
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => const FoodItemBatchOut(
+          id: batchId,
+          quantity: 7,
+          batchNumber: 'B-updated',
+          lotNumber: '',
+          manufacturer: '',
+          notes: '',
+        ),
+      );
+      when(
+        () => repository.fetchBatches(
+          itemId,
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => const []);
       await controller.updateBatch(
         batchId,
         const FoodItemBatchUpdate(
@@ -143,21 +186,46 @@ void main() {
           notes: '',
         ),
       );
-      verify(() => repository.updateBatch(itemId, batchId, any(),
-          cancelToken: any(named: 'cancelToken'))).called(1);
-      expect(controller.state.mutationStatus, FoodBatchesMutationStatus.success);
+      verify(
+        () => repository.updateBatch(
+          itemId,
+          batchId,
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).called(1);
+      expect(
+        controller.state.mutationStatus,
+        FoodBatchesMutationStatus.success,
+      );
     });
 
     test('deleteBatch calls deleteBatch and reloads', () async {
-      when(() => repository.deleteBatch(itemId, batchId,
-              cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async {});
-      when(() => repository.fetchBatches(itemId, cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => const []);
+      when(
+        () => repository.deleteBatch(
+          itemId,
+          batchId,
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async {});
+      when(
+        () => repository.fetchBatches(
+          itemId,
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => const []);
       await controller.deleteBatch(batchId);
-      verify(() => repository.deleteBatch(itemId, batchId,
-          cancelToken: any(named: 'cancelToken'))).called(1);
-      expect(controller.state.mutationStatus, FoodBatchesMutationStatus.success);
+      verify(
+        () => repository.deleteBatch(
+          itemId,
+          batchId,
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).called(1);
+      expect(
+        controller.state.mutationStatus,
+        FoodBatchesMutationStatus.success,
+      );
     });
 
     test('clearMutationFeedback resets mutationStatus', () async {

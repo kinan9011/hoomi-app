@@ -52,10 +52,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     super.dispose();
   }
 
-  InputDecoration _fieldDecoration(
-      HoomiColors colors, {
-        Widget? suffixIcon,
-      }) {
+  InputDecoration _fieldDecoration(HoomiColors colors, {Widget? suffixIcon}) {
     final border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(16),
       borderSide: BorderSide(color: colors.hairlineSoft),
@@ -96,7 +93,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
 
     final showBackendError =
         authState.status == AuthStatus.failure &&
-            authState.errorMessage == 'register';
+        authState.errorMessage == 'register';
     final isSubmitting = authState.status == AuthStatus.authenticating;
 
     final labelStyle = TextStyle(
@@ -143,7 +140,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     decoration: _fieldDecoration(colors),
                     onFieldSubmitted: (_) => _emailFocus.requestFocus(),
                     validator: (value) =>
-                    (value == null || value.trim().isEmpty)
+                        (value == null || value.trim().isEmpty)
                         ? l10n.registerNameRequired
                         : null,
                   ),
@@ -171,7 +168,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     validator: (value) {
                       final trimmed = value?.trim() ?? '';
                       if (trimmed.isEmpty) return l10n.registerEmailRequired;
-                      if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(trimmed)) return l10n.emailInvalidFormat;
+                      if (!RegExp(
+                        r'^[^@\s]+@[^@\s]+\.[^@\s]+$',
+                      ).hasMatch(trimmed))
+                        return l10n.emailInvalidFormat;
                       return null;
                     },
                   ),
@@ -227,15 +227,17 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                         onPressed: isSubmitting
                             ? null
                             : () {
-                          setState(() {
-                            _obscurePassword = !_obscurePassword;
-                          });
-                        },
+                                setState(() {
+                                  _obscurePassword = !_obscurePassword;
+                                });
+                              },
                       ),
                     ),
-                    onFieldSubmitted: (_) => _confirmPasswordFocus.requestFocus(),
+                    onFieldSubmitted: (_) =>
+                        _confirmPasswordFocus.requestFocus(),
                     validator: (value) {
-                      if (value == null || value.isEmpty) return l10n.registerPasswordRequired;
+                      if (value == null || value.isEmpty)
+                        return l10n.registerPasswordRequired;
                       if (value.length < 8) return l10n.passwordTooShort;
                       return null;
                     },
@@ -248,7 +250,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(l10n.confirmPasswordLabel.toUpperCase(), style: labelStyle),
+                  Text(
+                    l10n.confirmPasswordLabel.toUpperCase(),
+                    style: labelStyle,
+                  ),
                   const SizedBox(height: 6),
                   TextFormField(
                     controller: _confirmPasswordController,
@@ -262,7 +267,9 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     onFieldSubmitted: (_) => _submit(),
                     validator: (v) => (v == null || v.isEmpty)
                         ? l10n.registerConfirmPasswordRequired
-                        : (v != _passwordController.text ? l10n.registerPasswordMismatch : null),
+                        : (v != _passwordController.text
+                              ? l10n.registerPasswordMismatch
+                              : null),
                   ),
                 ],
               ),
@@ -271,7 +278,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
               // 6. Terms Checkbox
               FormField<bool>(
                 initialValue: _termsAccepted,
-                validator: (v) => (v != true) ? l10n.registerTermsRequired : null,
+                validator: (v) =>
+                    (v != true) ? l10n.registerTermsRequired : null,
                 builder: (field) => Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -280,9 +288,9 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                       onChanged: isSubmitting
                           ? null
                           : (v) {
-                        setState(() => _termsAccepted = v ?? false);
-                        field.didChange(v ?? false);
-                      },
+                              setState(() => _termsAccepted = v ?? false);
+                              field.didChange(v ?? false);
+                            },
                       title: Text(
                         l10n.registerTermsLabel,
                         style: TextStyle(
@@ -317,13 +325,13 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 ),
                 child: isSubmitting
                     ? SizedBox(
-                  height: 20,
-                  width: 20,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2.5,
-                    color: Theme.of(context).colorScheme.onPrimary,
-                  ),
-                )
+                        height: 20,
+                        width: 20,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2.5,
+                          color: Theme.of(context).colorScheme.onPrimary,
+                        ),
+                      )
                     : Text(l10n.createAccountCta),
               ),
               const SizedBox(height: HoomiSpacing.md),
@@ -365,16 +373,18 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
       return;
     }
 
-    await ref.read(authControllerProvider.notifier).register(
-      RegisterRequest(
-        token: _groupTokenController.text.trim().isEmpty
-            ? null
-            : _groupTokenController.text.trim(),
-        name: _nameController.text.trim(),
-        email: _emailController.text.trim(),
-        password: _passwordController.text,
-      ),
-    );
+    await ref
+        .read(authControllerProvider.notifier)
+        .register(
+          RegisterRequest(
+            token: _groupTokenController.text.trim().isEmpty
+                ? null
+                : _groupTokenController.text.trim(),
+            name: _nameController.text.trim(),
+            email: _emailController.text.trim(),
+            password: _passwordController.text,
+          ),
+        );
 
     if (!mounted) {
       return;

@@ -124,9 +124,7 @@ final shoppingListsControllerProvider =
 
       ref.listen<AsyncValue<WsEvent>>(wsEventStreamProvider, (_, next) {
         next.whenData((event) {
-          event.mapOrNull(
-            shoppingMutated: (_) => ref.invalidateSelf(),
-          );
+          event.mapOrNull(shoppingMutated: (_) => ref.invalidateSelf());
         });
       });
 
@@ -163,10 +161,7 @@ class ShoppingListsController extends StateNotifier<ShoppingListsState> {
   }
 
   Future<void> refresh() async {
-    state = state.copyWith(
-      isRefreshing: true,
-      clearError: true,
-    );
+    state = state.copyWith(isRefreshing: true, clearError: true);
 
     try {
       await _loadPage(
@@ -351,7 +346,11 @@ class ShoppingListsController extends StateNotifier<ShoppingListsState> {
         archiveError: e,
       );
     } catch (error) {
-      printError(error, null, '[ShoppingListsController] saveAsTemplate failed');
+      printError(
+        error,
+        null,
+        '[ShoppingListsController] saveAsTemplate failed',
+      );
       state = state.copyWith(
         archiveStatus: ShoppingMutationStatus.failure,
         archiveError: error,
@@ -409,10 +408,7 @@ class ShoppingListsController extends StateNotifier<ShoppingListsState> {
         clearError: true,
       );
     } else {
-      state = state.copyWith(
-        query: query,
-        clearError: true,
-      );
+      state = state.copyWith(query: query, clearError: true);
     }
 
     try {

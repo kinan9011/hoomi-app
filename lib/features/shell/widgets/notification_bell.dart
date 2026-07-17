@@ -15,16 +15,15 @@ class NotificationBell extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final unreadCount =
-        ref.watch(notificationsControllerProvider).unreadCount;
+    final unreadCount = ref.watch(notificationsControllerProvider).unreadCount;
 
     return Badge(
       isLabelVisible: unreadCount > 0,
       label: Text(unreadCount > 99 ? '99+' : '$unreadCount'),
       child: IconButton(
-        icon: Icon(unreadCount > 0
-            ? Icons.notifications
-            : Icons.notifications_outlined),
+        icon: Icon(
+          unreadCount > 0 ? Icons.notifications : Icons.notifications_outlined,
+        ),
         tooltip: l10n.notifBell,
         onPressed: () => context.push(Routes.notifications_),
       ),

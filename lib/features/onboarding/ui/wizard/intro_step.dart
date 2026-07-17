@@ -31,10 +31,7 @@ class IntroStep extends ConsumerWidget {
       title: content.title,
       body: Padding(
         padding: const EdgeInsets.symmetric(vertical: 16),
-        child: Text(
-          content.body,
-          textAlign: TextAlign.center,
-        ),
+        child: Text(content.body, textAlign: TextAlign.center),
       ),
       primaryCta: content.cta,
       onPrimary: flowCtl.next,

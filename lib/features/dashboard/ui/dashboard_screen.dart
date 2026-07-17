@@ -103,20 +103,26 @@ class DashboardScreen extends ConsumerWidget {
                     ),
                     sliver: Builder(
                       builder: (context) {
-                        final inventoryOn =
-                            enabledModules.contains(HoomiModule.inventory.id);
-                        final pantryOn = enabledModules.contains(HoomiModule.food.id) ||
+                        final inventoryOn = enabledModules.contains(
+                          HoomiModule.inventory.id,
+                        );
+                        final pantryOn =
+                            enabledModules.contains(HoomiModule.food.id) ||
                             enabledModules.contains(HoomiModule.supplies.id) ||
                             enabledModules.contains(HoomiModule.shopping.id) ||
                             enabledModules.contains(HoomiModule.recipes.id);
-                        final printingOn =
-                            enabledModules.contains(HoomiModule.printing.id);
-                        final subsOn = enabledModules
-                            .contains(HoomiModule.subscriptionTracker.id);
-                        final utilitiesOn =
-                            enabledModules.contains(HoomiModule.utilities.id);
-                        final maintenanceOn =
-                            enabledModules.contains(HoomiModule.maintenance.id);
+                        final printingOn = enabledModules.contains(
+                          HoomiModule.printing.id,
+                        );
+                        final subsOn = enabledModules.contains(
+                          HoomiModule.subscriptionTracker.id,
+                        );
+                        final utilitiesOn = enabledModules.contains(
+                          HoomiModule.utilities.id,
+                        );
+                        final maintenanceOn = enabledModules.contains(
+                          HoomiModule.maintenance.id,
+                        );
 
                         final sections = <Widget>[
                           if (state.isRefreshing) ...[
@@ -246,8 +252,7 @@ class _UtilitiesDashboardWidgets extends ConsumerWidget {
       children: [
         for (var i = 0; i < visible.length; i++) ...[
           visible[i].builder(),
-          if (i != visible.length - 1)
-            const SizedBox(height: HoomiSpacing.md),
+          if (i != visible.length - 1) const SizedBox(height: HoomiSpacing.md),
         ],
       ],
     );
@@ -269,8 +274,7 @@ class _PantryDashboardWidgets extends ConsumerWidget {
       children: [
         for (var i = 0; i < visible.length; i++) ...[
           visible[i].builder(),
-          if (i != visible.length - 1)
-            const SizedBox(height: HoomiSpacing.md),
+          if (i != visible.length - 1) const SizedBox(height: HoomiSpacing.md),
         ],
       ],
     );

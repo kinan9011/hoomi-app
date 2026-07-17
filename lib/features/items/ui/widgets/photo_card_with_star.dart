@@ -43,20 +43,24 @@ class PhotoCardWithStar extends ConsumerWidget {
           top: HoomiSpacing.xs,
           end: HoomiSpacing.xs,
           child: Semantics(
-            label: isPrimary ? l10n.primaryPhotoTooltip : l10n.setPrimaryPhotoTooltip,
+            label: isPrimary
+                ? l10n.primaryPhotoTooltip
+                : l10n.setPrimaryPhotoTooltip,
             child: Tooltip(
-              message: isPrimary ? l10n.primaryPhotoTooltip : l10n.setPrimaryPhotoTooltip,
+              message: isPrimary
+                  ? l10n.primaryPhotoTooltip
+                  : l10n.setPrimaryPhotoTooltip,
               child: SizedBox(
                 width: 44,
                 height: 44,
                 child: GestureDetector(
                   onTap: isPrimary
                       ? () => ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(l10n.primaryPhotoAlreadySet),
-                              duration: const Duration(seconds: 4),
-                            ),
-                          )
+                          SnackBar(
+                            content: Text(l10n.primaryPhotoAlreadySet),
+                            duration: const Duration(seconds: 4),
+                          ),
+                        )
                       : onSetPrimary,
                   child: Center(
                     child: Container(
@@ -92,9 +96,7 @@ class _PlaceholderPhoto extends StatelessWidget {
   Widget build(BuildContext context) {
     return ColoredBox(
       color: Theme.of(context).colorScheme.surfaceContainerHighest,
-      child: const Center(
-        child: Icon(Icons.photo_library, size: 40),
-      ),
+      child: const Center(child: Icon(Icons.photo_library, size: 40)),
     );
   }
 }

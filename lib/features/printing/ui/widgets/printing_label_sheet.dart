@@ -71,9 +71,9 @@ class _PrintingLabelSheetState extends ConsumerState<PrintingLabelSheet> {
           children: [
             Text(
               l10n.printingSpoolLabelTitle,
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
+              style: Theme.of(
+                context,
+              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: HoomiSpacing.md),
             ConstrainedBox(
@@ -93,7 +93,9 @@ class _PrintingLabelSheetState extends ConsumerState<PrintingLabelSheet> {
                       ),
                     );
                   }
-                  if (snap.hasError || snap.data == null || snap.data!.isEmpty) {
+                  if (snap.hasError ||
+                      snap.data == null ||
+                      snap.data!.isEmpty) {
                     return Center(
                       child: Text(
                         l10n.printingSpoolLabelLoadError,
@@ -158,7 +160,8 @@ class _PrintingLabelSheetState extends ConsumerState<PrintingLabelSheet> {
     final filename = 'spool-${widget.spoolId}-label.png';
 
     try {
-      final isDesktop = !kIsWeb &&
+      final isDesktop =
+          !kIsWeb &&
           (Platform.isMacOS || Platform.isWindows || Platform.isLinux);
       if (isDesktop) {
         await FilePicker.platform.saveFile(
@@ -172,16 +175,15 @@ class _PrintingLabelSheetState extends ConsumerState<PrintingLabelSheet> {
       final tempFile = File(p.join(dir.path, filename));
       await tempFile.writeAsBytes(bytes, flush: true);
       if (!mounted) return;
-      await Share.shareXFiles(
-        [XFile(tempFile.path)],
-        subject: l10n.printingSpoolLabelSave,
-      );
+      await Share.shareXFiles([
+        XFile(tempFile.path),
+      ], subject: l10n.printingSpoolLabelSave);
     } catch (e) {
       printLog('[PrintingLabelSheet] save failed: $e');
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.printingSpoolLabelSaveError)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.printingSpoolLabelSaveError)));
     }
   }
 
@@ -193,9 +195,9 @@ class _PrintingLabelSheetState extends ConsumerState<PrintingLabelSheet> {
           .read(printingRepositoryProvider)
           .fetchSpoolLabel(widget.spoolId, print: true);
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.printingSpoolLabelPrintSent)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.printingSpoolLabelPrintSent)));
     } catch (e) {
       printLog('[PrintingLabelSheet] print failed: $e');
       if (!mounted) return;

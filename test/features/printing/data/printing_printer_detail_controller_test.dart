@@ -9,14 +9,21 @@ class _FakeRepo implements PrintingRepository {
   PrinterOut detailResult;
   DioException? detailError;
   NotFoundException? notFoundError;
-  PrinterTestResult testResult = const PrinterTestResult(success: true, message: 'ok');
+  PrinterTestResult testResult = const PrinterTestResult(
+    success: true,
+    message: 'ok',
+  );
   int fetchCalls = 0;
   int updateCalls = 0;
   int deleteCalls = 0;
   int testCalls = 0;
 
   _FakeRepo()
-    : detailResult = PrinterOut(id: 'p1', name: 'Voron', moonrakerUrl: 'http://voron');
+    : detailResult = PrinterOut(
+        id: 'p1',
+        name: 'Voron',
+        moonrakerUrl: 'http://voron',
+      );
 
   @override
   Future<PrinterOut> fetchPrinter(String id, {CancelToken? cancelToken}) async {
@@ -33,7 +40,11 @@ class _FakeRepo implements PrintingRepository {
     CancelToken? cancelToken,
   }) async {
     updateCalls += 1;
-    return PrinterOut(id: id, name: request.name, moonrakerUrl: request.moonrakerUrl);
+    return PrinterOut(
+      id: id,
+      name: request.name,
+      moonrakerUrl: request.moonrakerUrl,
+    );
   }
 
   @override
@@ -123,20 +134,25 @@ void main() {
     );
   });
 
-  test('testConnection() returns result without changing mutation status to success',
-      () async {
-    final repo = _FakeRepo()
-      ..testResult = const PrinterTestResult(success: true, message: 'all good');
-    final controller = _controller(repo);
-    await controller.load();
-    final result = await controller.testConnection();
+  test(
+    'testConnection() returns result without changing mutation status to success',
+    () async {
+      final repo = _FakeRepo()
+        ..testResult = const PrinterTestResult(
+          success: true,
+          message: 'all good',
+        );
+      final controller = _controller(repo);
+      await controller.load();
+      final result = await controller.testConnection();
 
-    expect(result.success, true);
-    expect(
-      controller.state.mutationStatus,
-      PrintingPrinterMutationStatus.idle,
-    );
-  });
+      expect(result.success, true);
+      expect(
+        controller.state.mutationStatus,
+        PrintingPrinterMutationStatus.idle,
+      );
+    },
+  );
 
   test('toggleEnabled updates printer and resets mutation', () async {
     final repo = _FakeRepo();
@@ -145,10 +161,7 @@ void main() {
     await controller.toggleEnabled(false);
 
     expect(controller.state.printer?.enabled, false);
-    expect(
-      controller.state.mutationStatus,
-      PrintingPrinterMutationStatus.idle,
-    );
+    expect(controller.state.mutationStatus, PrintingPrinterMutationStatus.idle);
   });
 
   test('delete() sets mutationStatus success and calls repository', () async {

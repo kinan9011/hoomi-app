@@ -21,8 +21,7 @@ abstract final class UtilitiesApiPaths {
       '/api/v1/utilities/contracts/$contractId/prepayments';
 
   /// GET / PUT / DELETE a single prepayment.
-  static String prepayment(String id) =>
-      '/api/v1/utilities/prepayments/$id';
+  static String prepayment(String id) => '/api/v1/utilities/prepayments/$id';
 
   /// List / create payments for a contract.
   static String payments(String contractId) =>

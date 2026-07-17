@@ -7,6 +7,7 @@ import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../data/meal_plan_calendar_controller.dart';
 import '../models/recipe_models.dart';
+import 'widgets/meal_plan_date_range_picker.dart';
 import 'widgets/meal_plan_day_sheet.dart';
 
 class MealPlanCalendarScreen extends ConsumerStatefulWidget {
@@ -42,11 +43,11 @@ class _MealPlanCalendarScreenState
       '${day.day.toString().padLeft(2, '0')}';
 
   Color _mealSlotColor(MealSlot slot, HoomiColors colors) => switch (slot) {
-        MealSlot.breakfast => colors.info,
-        MealSlot.lunch => colors.warning,
-        MealSlot.dinner => colors.accent,
-        _ => colors.inkMuted,
-      };
+    MealSlot.breakfast => colors.info,
+    MealSlot.lunch => colors.warning,
+    MealSlot.dinner => colors.accent,
+    _ => colors.inkMuted,
+  };
 
   void _onDayTap(DateTime selected) {
     showModalBottomSheet<void>(
@@ -58,12 +59,10 @@ class _MealPlanCalendarScreenState
         ),
       ),
       builder: (_) => Padding(
-        padding:
-            EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-        child: MealPlanDaySheet(
-          selectedDate: selected,
-          rangeKey: _rangeKey,
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.viewInsetsOf(context).bottom,
         ),
+        child: MealPlanDaySheet(selectedDate: selected, rangeKey: _rangeKey),
       ),
     );
   }
@@ -169,10 +168,7 @@ class _MealPlanCalendarScreenState
               alignment: Alignment.topCenter,
               children: [
                 _calendar(state, colors, textTheme),
-                const Positioned(
-                  top: 8,
-                  child: CircularProgressIndicator(),
-                ),
+                const Positioned(top: 8, child: CircularProgressIndicator()),
               ],
             )
           else
@@ -184,6 +180,11 @@ class _MealPlanCalendarScreenState
                 'Could not load meal plan.',
                 style: textTheme.bodyMedium?.copyWith(color: colors.danger),
               ),
+            ),
+          if (state.entries.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.all(HoomiSpacing.md),
+              child: MealPlanDateRangePicker(entries: state.entries),
             ),
         ],
       ),

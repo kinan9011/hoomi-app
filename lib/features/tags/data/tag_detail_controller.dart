@@ -96,15 +96,19 @@ class TagDetailController extends StateNotifier<TagDetailState> {
   Future<void> load() async {
     state = state.copyWith(status: TagDetailStatus.loading, clearError: true);
     try {
-      final tag = await _tagsRepo.getTag(state.tagId, cancelToken: _cancelToken);
+      final tag = await _tagsRepo.getTag(
+        state.tagId,
+        cancelToken: _cancelToken,
+      );
       final page = await _itemsRepo.fetchItems(
         ItemsQuery(tagIds: [state.tagId], page: 1, pageSize: 25),
         cancelToken: _cancelToken,
       );
       if (mounted) {
         state = state.copyWith(
-          status:
-              page.items.isEmpty ? TagDetailStatus.empty : TagDetailStatus.loaded,
+          status: page.items.isEmpty
+              ? TagDetailStatus.empty
+              : TagDetailStatus.loaded,
           tag: tag,
           items: page.items,
           total: page.total,
@@ -163,10 +167,12 @@ class TagDetailController extends StateNotifier<TagDetailState> {
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[TagDetailController] deleteTag failed');
-      if (mounted) state = state.copyWith(status: TagDetailStatus.failure, error: e);
+      if (mounted)
+        state = state.copyWith(status: TagDetailStatus.failure, error: e);
     } catch (error) {
       printError(error, null, '[TagDetailController] deleteTag failed');
-      if (mounted) state = state.copyWith(status: TagDetailStatus.failure, error: error);
+      if (mounted)
+        state = state.copyWith(status: TagDetailStatus.failure, error: error);
     }
   }
 
@@ -180,17 +186,14 @@ class TagDetailController extends StateNotifier<TagDetailState> {
 // Provider
 // ---------------------------------------------------------------------------
 
-final tagDetailControllerProvider = StateNotifierProvider.autoDispose.family<
-  TagDetailController,
-  TagDetailState,
-  String
->((ref, tagId) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return TagDetailController(
-    tagId: tagId,
-    tagsRepository: ref.read(tagsRepositoryProvider),
-    itemsRepository: ref.read(itemsRepositoryProvider),
-    cancelToken: cancelToken,
-  )..load();
-});
+final tagDetailControllerProvider = StateNotifierProvider.autoDispose
+    .family<TagDetailController, TagDetailState, String>((ref, tagId) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return TagDetailController(
+        tagId: tagId,
+        tagsRepository: ref.read(tagsRepositoryProvider),
+        itemsRepository: ref.read(itemsRepositoryProvider),
+        cancelToken: cancelToken,
+      )..load();
+    });

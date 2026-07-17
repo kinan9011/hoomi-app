@@ -23,8 +23,7 @@ class FoodBatchesScreen extends ConsumerWidget {
     final state = ref.watch(foodBatchesControllerProvider(itemId));
     final controller = ref.read(foodBatchesControllerProvider(itemId).notifier);
 
-    if (state.status == FoodBatchesStatus.loading &&
-        state.batches.isEmpty) {
+    if (state.status == FoodBatchesStatus.loading && state.batches.isEmpty) {
       return Scaffold(
         body: LoadingView(
           message: l10n.pantryBatchesLoading,
@@ -33,8 +32,7 @@ class FoodBatchesScreen extends ConsumerWidget {
       );
     }
 
-    if (state.status == FoodBatchesStatus.failure &&
-        state.batches.isEmpty) {
+    if (state.status == FoodBatchesStatus.failure && state.batches.isEmpty) {
       return Scaffold(
         body: ErrorView(
           message: l10n.pantryBatchesError,
@@ -66,9 +64,9 @@ class FoodBatchesScreen extends ConsumerWidget {
                 SizedBox(height: HoomiSpacing.sm),
                 Text(
                   l10n.pantryBatchesEmptyBody,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: colors.inkSoft,
-                  ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
                   textAlign: TextAlign.center,
                 ),
                 SizedBox(height: HoomiSpacing.lg),
@@ -117,13 +115,12 @@ class FoodBatchesScreen extends ConsumerWidget {
               sliver: SliverList.separated(
                 itemCount: state.batches.length,
                 separatorBuilder: (context, index) =>
-                const SizedBox(height: HoomiSpacing.md),
+                    const SizedBox(height: HoomiSpacing.md),
                 itemBuilder: (context, index) {
                   final batch = state.batches[index];
                   return _BatchTile(
                     batch: batch,
-                    onEdit: () =>
-                        _openEditSheet(context, controller, batch),
+                    onEdit: () => _openEditSheet(context, controller, batch),
                     onDelete: () => _confirmDelete(context, controller, batch),
                   );
                 },
@@ -166,10 +163,10 @@ class FoodBatchesScreen extends ConsumerWidget {
   }
 
   void _openEditSheet(
-      BuildContext context,
-      FoodBatchesController controller,
-      FoodItemBatchOut batch,
-      ) {
+    BuildContext context,
+    FoodBatchesController controller,
+    FoodItemBatchOut batch,
+  ) {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -214,10 +211,10 @@ class FoodBatchesScreen extends ConsumerWidget {
   }
 
   Future<void> _confirmDelete(
-      BuildContext context,
-      FoodBatchesController controller,
-      FoodItemBatchOut batch,
-      ) async {
+    BuildContext context,
+    FoodBatchesController controller,
+    FoodItemBatchOut batch,
+  ) async {
     final l10n = AppLocalizations.of(context)!;
     final confirmed = await showDialog<bool>(
       context: context,
@@ -353,11 +350,7 @@ Widget _buildExpiryChip(BuildContext context, DateTime expiryDate) {
     ),
     child: Text(
       label,
-      style: TextStyle(
-        fontSize: 13,
-        fontWeight: FontWeight.w600,
-        color: bg,
-      ),
+      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: bg),
     ),
   );
 }

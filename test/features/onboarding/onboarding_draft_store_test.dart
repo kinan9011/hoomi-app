@@ -30,22 +30,29 @@ void main() {
     expect(loaded.enabledModules, ['utilities', 'expenses']);
   });
 
-  test('save also mirrors non-core enabled modules to the local module store',
-      () async {
-    const store = OnboardingDraftStore();
-    await store.save(draft);
-    final sp = await SharedPreferences.getInstance();
-    // ponytail: sorted at write time for stable disk representation.
-    expect(sp.getStringList(Env.keyEnabledModules), ['expenses', 'utilities']);
-  });
+  test(
+    'save also mirrors non-core enabled modules to the local module store',
+    () async {
+      const store = OnboardingDraftStore();
+      await store.save(draft);
+      final sp = await SharedPreferences.getInstance();
+      // ponytail: sorted at write time for stable disk representation.
+      expect(sp.getStringList(Env.keyEnabledModules), [
+        'expenses',
+        'utilities',
+      ]);
+    },
+  );
 
   test('save omits core modules from the local module store mirror', () async {
     const store = OnboardingDraftStore();
-    await store.save(const UserPreferences(
-      locale: 'en',
-      currency: 'EUR',
-      enabledModules: ['inventory', 'locations', 'utilities'],
-    ));
+    await store.save(
+      const UserPreferences(
+        locale: 'en',
+        currency: 'EUR',
+        enabledModules: ['inventory', 'locations', 'utilities'],
+      ),
+    );
     final sp = await SharedPreferences.getInstance();
     // ponytail: core modules are implicit and never written; only opted-in
     // optional modules land in the device-local module store.

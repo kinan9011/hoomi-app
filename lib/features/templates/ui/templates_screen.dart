@@ -34,21 +34,18 @@ class _TemplatesScreenState extends ConsumerState<TemplatesScreen> {
     // Mutation-error listener: fires a snackbar for each unique mutationError
     // value. Registered here in initState (not build) to prevent duplicate
     // snackbars on widget rebuilds.
-    ref.listenManual<TemplatesState>(
-      templatesControllerProvider,
-      (prev, next) {
-        if (next.mutationError != null &&
-            prev?.mutationError != next.mutationError) {
-          final l10n = AppLocalizations.of(context)!;
-          final message = next.mutationError is String
-              ? next.mutationError as String
-              : l10n.templatesCreateError;
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(message)),
-          );
-        }
-      },
-    );
+    ref.listenManual<TemplatesState>(templatesControllerProvider, (prev, next) {
+      if (next.mutationError != null &&
+          prev?.mutationError != next.mutationError) {
+        final l10n = AppLocalizations.of(context)!;
+        final message = next.mutationError is String
+            ? next.mutationError as String
+            : l10n.templatesCreateError;
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(message)));
+      }
+    });
   }
 
   Future<void> _showCreateSheet(BuildContext context) async {
@@ -56,7 +53,9 @@ class _TemplatesScreenState extends ConsumerState<TemplatesScreen> {
     if (!context.mounted) return;
     if (result == true) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context)!.templatesCreatedSnackbar)),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.templatesCreatedSnackbar),
+        ),
       );
     }
   }
@@ -84,13 +83,14 @@ class _TemplatesScreenState extends ConsumerState<TemplatesScreen> {
         ),
       ),
       floatingActionButton:
-          state.status == TemplatesLoadStatus.loaded && state.templates.isNotEmpty
-              ? FloatingActionButton.extended(
-                  icon: const Icon(Icons.add_outlined),
-                  label: Text(l10n.templatesCreateAction),
-                  onPressed: () => _showCreateSheet(context),
-                )
-              : null,
+          state.status == TemplatesLoadStatus.loaded &&
+              state.templates.isNotEmpty
+          ? FloatingActionButton.extended(
+              icon: const Icon(Icons.add_outlined),
+              label: Text(l10n.templatesCreateAction),
+              onPressed: () => _showCreateSheet(context),
+            )
+          : null,
     );
   }
 
@@ -108,11 +108,11 @@ class _TemplatesScreenState extends ConsumerState<TemplatesScreen> {
     }
 
     // Error state — initial load failed.
-    if (state.status == TemplatesLoadStatus.failure && state.templates.isEmpty) {
+    if (state.status == TemplatesLoadStatus.failure &&
+        state.templates.isEmpty) {
       return ErrorView(
         message: l10n.templatesLoadError,
-        onRetry: () =>
-            ref.read(templatesControllerProvider.notifier).refresh(),
+        onRetry: () => ref.read(templatesControllerProvider.notifier).refresh(),
       );
     }
 

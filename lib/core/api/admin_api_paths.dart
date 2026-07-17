@@ -11,8 +11,7 @@ class AdminApiPaths {
   // ── Users ─────────────────────────────────────────────────────────────
   static const String users = '/api/v1/admin/users';
   static String user(String userId) => '/api/v1/admin/users/$userId';
-  static String userBlock(String userId) =>
-      '/api/v1/admin/users/$userId/block';
+  static String userBlock(String userId) => '/api/v1/admin/users/$userId/block';
   static String userUnblock(String userId) =>
       '/api/v1/admin/users/$userId/unblock';
   static String userRole(String userId) => '/api/v1/admin/users/$userId/role';

@@ -16,10 +16,10 @@ class ConditionHistoryTabState {
   });
 
   const ConditionHistoryTabState.initial(String itemId)
-      : itemId = itemId,
-        status = ConditionHistoryTabStatus.initial,
-        entries = const [],
-        error = null;
+    : itemId = itemId,
+      status = ConditionHistoryTabStatus.initial,
+      entries = const [],
+      error = null;
 
   final String itemId;
   final ConditionHistoryTabStatus status;
@@ -43,28 +43,30 @@ class ConditionHistoryTabState {
 
 /// Provider — does NOT call ..load().
 /// Lazy load is triggered by the widget via addPostFrameCallback in initState (D-05).
-final conditionHistoryTabControllerProvider =
-    StateNotifierProvider.autoDispose.family<ConditionHistoryTabController, ConditionHistoryTabState, String>(
-  (ref, itemId) {
-    final cancelToken = CancelToken();
-    ref.onDispose(cancelToken.cancel);
-    return ConditionHistoryTabController(
-      itemId: itemId,
-      repository: ref.read(itemsRepositoryProvider),
-      cancelToken: cancelToken,
-    );
-    // NO ..load() — widget initState triggers load
-  },
-);
+final conditionHistoryTabControllerProvider = StateNotifierProvider.autoDispose
+    .family<ConditionHistoryTabController, ConditionHistoryTabState, String>((
+      ref,
+      itemId,
+    ) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return ConditionHistoryTabController(
+        itemId: itemId,
+        repository: ref.read(itemsRepositoryProvider),
+        cancelToken: cancelToken,
+      );
+      // NO ..load() — widget initState triggers load
+    });
 
-class ConditionHistoryTabController extends StateNotifier<ConditionHistoryTabState> {
+class ConditionHistoryTabController
+    extends StateNotifier<ConditionHistoryTabState> {
   ConditionHistoryTabController({
     required String itemId,
     required ItemsRepository repository,
     required CancelToken cancelToken,
-  })  : _repository = repository,
-        _cancelToken = cancelToken,
-        super(ConditionHistoryTabState.initial(itemId));
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(ConditionHistoryTabState.initial(itemId));
 
   final ItemsRepository _repository;
   final CancelToken _cancelToken;
@@ -75,7 +77,10 @@ class ConditionHistoryTabController extends StateNotifier<ConditionHistoryTabSta
       clearError: true,
     );
     try {
-      final entries = await _repository.fetchConditionEntries(state.itemId, cancelToken: _cancelToken);
+      final entries = await _repository.fetchConditionEntries(
+        state.itemId,
+        cancelToken: _cancelToken,
+      );
       state = state.copyWith(
         status: ConditionHistoryTabStatus.loaded,
         entries: entries,

@@ -174,8 +174,7 @@ abstract final class ExpensesApiPaths {
   static const String explorers = '/api/v1/expenses/analysis-configs';
 
   /// GET / PUT / DELETE a single explorer.
-  static String explorer(String id) =>
-      '/api/v1/expenses/analysis-configs/$id';
+  static String explorer(String id) => '/api/v1/expenses/analysis-configs/$id';
 
   /// Get results for a saved explorer.
   static String explorerResults(String id) =>

@@ -63,7 +63,10 @@ class ItemAttachmentRow extends ConsumerWidget {
           IconButton(
             tooltip: l10n.previewAttachment,
             onPressed: onPreview,
-            icon: Icon(Icons.visibility_outlined, color: colors.onSurfaceVariant),
+            icon: Icon(
+              Icons.visibility_outlined,
+              color: colors.onSurfaceVariant,
+            ),
           ),
           IconButton(
             tooltip: l10n.downloadAttachment,

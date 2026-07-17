@@ -9,11 +9,7 @@ import '../../data/item_detail_controller.dart';
 import '../../models/item_models.dart';
 
 class DuplicateItemDialog extends ConsumerStatefulWidget {
-  const DuplicateItemDialog({
-    super.key,
-    required this.itemId,
-    this.onSuccess,
-  });
+  const DuplicateItemDialog({super.key, required this.itemId, this.onSuccess});
 
   final String itemId;
   final VoidCallback? onSuccess;
@@ -80,7 +76,8 @@ class _DuplicateItemDialogState extends ConsumerState<DuplicateItemDialog> {
             value: _copyMaintenance,
             onChanged: _isSubmitting
                 ? null
-                : (v) => setState(() => _copyMaintenance = v ?? _copyMaintenance),
+                : (v) =>
+                      setState(() => _copyMaintenance = v ?? _copyMaintenance),
           ),
           CheckboxListTile(
             key: const Key('copyAttachments'),
@@ -88,7 +85,8 @@ class _DuplicateItemDialogState extends ConsumerState<DuplicateItemDialog> {
             value: _copyAttachments,
             onChanged: _isSubmitting
                 ? null
-                : (v) => setState(() => _copyAttachments = v ?? _copyAttachments),
+                : (v) =>
+                      setState(() => _copyAttachments = v ?? _copyAttachments),
           ),
           CheckboxListTile(
             key: const Key('copyCustomFields'),
@@ -97,8 +95,8 @@ class _DuplicateItemDialogState extends ConsumerState<DuplicateItemDialog> {
             onChanged: _isSubmitting
                 ? null
                 : (v) => setState(
-                      () => _copyCustomFields = v ?? _copyCustomFields,
-                    ),
+                    () => _copyCustomFields = v ?? _copyCustomFields,
+                  ),
           ),
           CheckboxListTile(
             key: const Key('copyChildren'),
@@ -113,7 +111,9 @@ class _DuplicateItemDialogState extends ConsumerState<DuplicateItemDialog> {
             child: TextFormField(
               initialValue: _nameSuffix,
               enabled: !_isSubmitting,
-              decoration: InputDecoration(labelText: l10n.duplicateItemNameSuffix),
+              decoration: InputDecoration(
+                labelText: l10n.duplicateItemNameSuffix,
+              ),
               onChanged: (v) => setState(() => _nameSuffix = v),
             ),
           ),
@@ -121,14 +121,24 @@ class _DuplicateItemDialogState extends ConsumerState<DuplicateItemDialog> {
             padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
             child: DropdownButtonFormField<String>(
               value: _quantityBehavior,
-              decoration: InputDecoration(labelText: l10n.duplicateItemQuantityBehavior),
+              decoration: InputDecoration(
+                labelText: l10n.duplicateItemQuantityBehavior,
+              ),
               items: [
-                DropdownMenuItem(value: 'keep', child: Text(l10n.duplicateItemQuantityKeep)),
-                DropdownMenuItem(value: 'reset', child: Text(l10n.duplicateItemQuantityReset)),
+                DropdownMenuItem(
+                  value: 'keep',
+                  child: Text(l10n.duplicateItemQuantityKeep),
+                ),
+                DropdownMenuItem(
+                  value: 'reset',
+                  child: Text(l10n.duplicateItemQuantityReset),
+                ),
               ],
               onChanged: _isSubmitting
                   ? null
-                  : (v) => setState(() => _quantityBehavior = v ?? _quantityBehavior),
+                  : (v) => setState(
+                      () => _quantityBehavior = v ?? _quantityBehavior,
+                    ),
             ),
           ),
         ],

@@ -48,10 +48,7 @@ void main() {
     });
 
     test('log path matches backend spec', () {
-      expect(
-        NotificationsApiPaths.log,
-        equals('/api/v1/notifications/log'),
-      );
+      expect(NotificationsApiPaths.log, equals('/api/v1/notifications/log'));
     });
 
     test('log export path matches backend spec', () {
@@ -122,10 +119,7 @@ void main() {
 
   group('McpApiPaths', () {
     test('mcp config path matches backend spec', () {
-      expect(
-        McpApiPaths.mcpConfig,
-        equals('/api/v1/mcp/config'),
-      );
+      expect(McpApiPaths.mcpConfig, equals('/api/v1/mcp/config'));
     });
   });
 }

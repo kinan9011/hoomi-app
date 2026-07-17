@@ -122,7 +122,9 @@ Future<void> _checkPantryExpiry(
       // Only notify if expiry is in the future but within 3 days.
       if (expiry.isAfter(now) && expiry.isBefore(threshold)) {
         final daysLeft = expiry.difference(now).inDays;
-        final daysText = daysLeft == 0 ? 'today' : 'in $daysLeft day${daysLeft == 1 ? '' : 's'}';
+        final daysText = daysLeft == 0
+            ? 'today'
+            : 'in $daysLeft day${daysLeft == 1 ? '' : 's'}';
 
         await plugin.show(
           id: id.hashCode.abs() % 100000,
@@ -174,7 +176,9 @@ Future<void> _checkSubscriptionRenewal(
 
     if (renewsAt.isAfter(now) && renewsAt.isBefore(threshold)) {
       final daysLeft = renewsAt.difference(now).inDays;
-      final daysText = daysLeft == 0 ? 'today' : 'in $daysLeft day${daysLeft == 1 ? '' : 's'}';
+      final daysText = daysLeft == 0
+          ? 'today'
+          : 'in $daysLeft day${daysLeft == 1 ? '' : 's'}';
 
       // Derive a display name from tier info if available.
       final tierName = (data['tier'] as String?) ?? 'Subscription';

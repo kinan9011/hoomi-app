@@ -118,6 +118,7 @@ void main() {
         );
 
         service.connect();
+        await Future<void>.delayed(Duration.zero);
         expect(service.connectionState.value, WsConnectionState.connected);
 
         // Simulate unexpected close
@@ -126,10 +127,7 @@ void main() {
         // Allow microtask to propagate the onDone callback
         await Future<void>.delayed(Duration.zero);
 
-        expect(
-          service.connectionState.value,
-          WsConnectionState.reconnecting,
-        );
+        expect(service.connectionState.value, WsConnectionState.reconnecting);
         service.dispose();
       },
     );
@@ -179,6 +177,7 @@ class _FakeChannel {
   final Stream<dynamic> _stream;
 
   Stream<dynamic> get stream => _stream;
+  Future<void> get ready => Future.value();
   _FakeSink get sink => _FakeSink();
 }
 

@@ -25,7 +25,9 @@ void main() {
       () => dio.get<Map<String, dynamic>>(UserPreferencesApiPaths.preferences),
     ).thenAnswer(
       (_) async => Response<Map<String, dynamic>>(
-        requestOptions: RequestOptions(path: UserPreferencesApiPaths.preferences),
+        requestOptions: RequestOptions(
+          path: UserPreferencesApiPaths.preferences,
+        ),
         statusCode: 200,
         data: wrap(const {
           'locale': 'ar',
@@ -50,7 +52,9 @@ void main() {
       ),
     ).thenAnswer(
       (_) async => Response<Map<String, dynamic>>(
-        requestOptions: RequestOptions(path: UserPreferencesApiPaths.preferences),
+        requestOptions: RequestOptions(
+          path: UserPreferencesApiPaths.preferences,
+        ),
         statusCode: 200,
         data: wrap(const {
           'locale': 'de',
@@ -61,12 +65,14 @@ void main() {
       ),
     );
 
-    final updated = await repository.patch(const UserPreferences(
-      locale: 'de',
-      currency: 'EUR',
-      enabledModules: [],
-      dashboardLayout: {},
-    ));
+    final updated = await repository.patch(
+      const UserPreferences(
+        locale: 'de',
+        currency: 'EUR',
+        enabledModules: [],
+        dashboardLayout: {},
+      ),
+    );
     expect(updated.locale, 'de');
     expect(updated.currency, 'EUR');
   });
@@ -76,7 +82,9 @@ void main() {
       () => dio.get<Map<String, dynamic>>(UserPreferencesApiPaths.preferences),
     ).thenAnswer(
       (_) async => Response<Map<String, dynamic>>(
-        requestOptions: RequestOptions(path: UserPreferencesApiPaths.preferences),
+        requestOptions: RequestOptions(
+          path: UserPreferencesApiPaths.preferences,
+        ),
         statusCode: 200,
         // ponytail: backend envelope is `{item: ...}`. A bare root means the
         // wire format changed — fail loud instead of silently dropping fields.

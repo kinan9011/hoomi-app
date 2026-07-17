@@ -30,7 +30,9 @@ class NoCollectionsScreen extends StatelessWidget {
             const SizedBox(height: HoomiSpacing.sm),
             Text(
               'No home found',
-              style: theme.textTheme.headlineLarge?.copyWith(color: colors.onSurface),
+              style: theme.textTheme.headlineLarge?.copyWith(
+                color: colors.onSurface,
+              ),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: HoomiSpacing.sm),
@@ -49,8 +51,7 @@ class NoCollectionsScreen extends StatelessWidget {
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
-                    onPressed: () =>
-                        context.push(Routes.settingsCollection_),
+                    onPressed: () => context.push(Routes.settingsCollection_),
                     child: const Text('Create Collection'),
                   ),
                 ),
@@ -58,8 +59,7 @@ class NoCollectionsScreen extends StatelessWidget {
                 SizedBox(
                   width: double.infinity,
                   child: OutlinedButton(
-                    onPressed: () =>
-                        context.push(Routes.settingsInvites_),
+                    onPressed: () => context.push(Routes.settingsInvites_),
                     child: const Text('Join with Invite'),
                   ),
                 ),

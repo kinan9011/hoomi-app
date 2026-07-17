@@ -16,7 +16,7 @@ class _CapturingAdapter implements HttpClientAdapter {
   final int _statusCode;
 
   _CapturingAdapter(this._responseBody, {int statusCode = 200})
-      : _statusCode = statusCode;
+    : _statusCode = statusCode;
 
   @override
   Future<ResponseBody> fetch(
@@ -30,9 +30,13 @@ class _CapturingAdapter implements HttpClientAdapter {
       return ResponseBody.fromBytes([], _statusCode);
     }
     final bytes = utf8.encode(json.encode(_responseBody));
-    return ResponseBody.fromBytes(bytes, _statusCode, headers: {
-      Headers.contentTypeHeader: [Headers.jsonContentType],
-    });
+    return ResponseBody.fromBytes(
+      bytes,
+      _statusCode,
+      headers: {
+        Headers.contentTypeHeader: [Headers.jsonContentType],
+      },
+    );
   }
 
   @override
@@ -54,7 +58,10 @@ void main() {
     });
 
     test('user sessions path matches backend spec', () {
-      expect(GroupApiPaths.userSelfSessions, equals('/api/v1/users/self/sessions'));
+      expect(
+        GroupApiPaths.userSelfSessions,
+        equals('/api/v1/users/self/sessions'),
+      );
     });
 
     test('user security events path matches backend spec', () {
@@ -76,13 +83,16 @@ void main() {
   // ── SettingsRepository path fix + new methods ────────────────────────────
 
   group('SettingsRepository', () {
-    test('fetchMembers calls GET /api/v1/groups/members (not /details)', () async {
-      final adapter = _CapturingAdapter({'items': []});
-      final repo = SettingsRepository(_makeDio(adapter));
-      await repo.fetchMembers();
-      expect(adapter.lastPath, '/api/v1/groups/members');
-      expect(adapter.lastPath, isNot(contains('/details')));
-    });
+    test(
+      'fetchMembers calls GET /api/v1/groups/members (not /details)',
+      () async {
+        final adapter = _CapturingAdapter({'items': []});
+        final repo = SettingsRepository(_makeDio(adapter));
+        await repo.fetchMembers();
+        expect(adapter.lastPath, '/api/v1/groups/members');
+        expect(adapter.lastPath, isNot(contains('/details')));
+      },
+    );
 
     test('fetchGroupStorage calls GET /api/v1/groups/storage', () async {
       final adapter = _CapturingAdapter({
@@ -114,53 +124,77 @@ void main() {
       expect(adapter.lastPath, '/api/v1/users/self/sessions');
     });
 
-    test('revokeSession calls DELETE /api/v1/users/self/sessions/{id}', () async {
-      final adapter = _CapturingAdapter(null, statusCode: 204);
-      final repo = SecurityRepository(_makeDio(adapter));
-      await repo.revokeSession('session-abc');
-      expect(adapter.lastPath, endsWith('/api/v1/users/self/sessions/session-abc'));
-      expect(adapter.lastMethod, 'DELETE');
-    });
+    test(
+      'revokeSession calls DELETE /api/v1/users/self/sessions/{id}',
+      () async {
+        final adapter = _CapturingAdapter(null, statusCode: 204);
+        final repo = SecurityRepository(_makeDio(adapter));
+        await repo.revokeSession('session-abc');
+        expect(
+          adapter.lastPath,
+          endsWith('/api/v1/users/self/sessions/session-abc'),
+        );
+        expect(adapter.lastMethod, 'DELETE');
+      },
+    );
 
-    test('fetchSecurityEvents calls GET /api/v1/users/self/security-events', () async {
-      final adapter = _CapturingAdapter({'items': []});
-      final repo = SecurityRepository(_makeDio(adapter));
-      await repo.fetchSecurityEvents();
-      expect(adapter.lastPath, '/api/v1/users/self/security-events');
-    });
+    test(
+      'fetchSecurityEvents calls GET /api/v1/users/self/security-events',
+      () async {
+        final adapter = _CapturingAdapter({'items': []});
+        final repo = SecurityRepository(_makeDio(adapter));
+        await repo.fetchSecurityEvents();
+        expect(adapter.lastPath, '/api/v1/users/self/security-events');
+      },
+    );
   });
 
   // ── AdminRepository: collection member management ────────────────────────
 
   group('AdminRepository', () {
-    test('fetchCollectionMembers calls /api/v1/admin/collections/{id}/members', () async {
-      final adapter = _CapturingAdapter({'items': []});
-      final repo = AdminRepository(_makeDio(adapter));
-      await repo.fetchCollectionMembers('col-1');
-      expect(adapter.lastPath, '/api/v1/admin/collections/col-1/members');
-    });
+    test(
+      'fetchCollectionMembers calls /api/v1/admin/collections/{id}/members',
+      () async {
+        final adapter = _CapturingAdapter({'items': []});
+        final repo = AdminRepository(_makeDio(adapter));
+        await repo.fetchCollectionMembers('col-1');
+        expect(adapter.lastPath, '/api/v1/admin/collections/col-1/members');
+      },
+    );
 
     test('removeCollectionMember calls DELETE …/members/{userId}', () async {
       final adapter = _CapturingAdapter(null, statusCode: 204);
       final repo = AdminRepository(_makeDio(adapter));
       await repo.removeCollectionMember('col-1', 'user-2');
-      expect(adapter.lastPath, '/api/v1/admin/collections/col-1/members/user-2');
+      expect(
+        adapter.lastPath,
+        '/api/v1/admin/collections/col-1/members/user-2',
+      );
       expect(adapter.lastMethod, 'DELETE');
     });
 
-    test('updateCollectionMemberRole calls PUT …/members/{userId}/role', () async {
-      final adapter = _CapturingAdapter(null, statusCode: 204);
-      final repo = AdminRepository(_makeDio(adapter));
-      await repo.updateCollectionMemberRole('col-1', 'user-2', 'editor');
-      expect(adapter.lastPath, '/api/v1/admin/collections/col-1/members/user-2/role');
-      expect(adapter.lastMethod, 'PUT');
-    });
+    test(
+      'updateCollectionMemberRole calls PUT …/members/{userId}/role',
+      () async {
+        final adapter = _CapturingAdapter(null, statusCode: 204);
+        final repo = AdminRepository(_makeDio(adapter));
+        await repo.updateCollectionMemberRole('col-1', 'user-2', 'editor');
+        expect(
+          adapter.lastPath,
+          '/api/v1/admin/collections/col-1/members/user-2/role',
+        );
+        expect(adapter.lastMethod, 'PUT');
+      },
+    );
 
-    test('fetchCollectionRoles calls GET /api/v1/admin/collections/{id}/roles', () async {
-      final adapter = _CapturingAdapter({'items': []});
-      final repo = AdminRepository(_makeDio(adapter));
-      await repo.fetchCollectionRoles('col-1');
-      expect(adapter.lastPath, '/api/v1/admin/collections/col-1/roles');
-    });
+    test(
+      'fetchCollectionRoles calls GET /api/v1/admin/collections/{id}/roles',
+      () async {
+        final adapter = _CapturingAdapter({'items': []});
+        final repo = AdminRepository(_makeDio(adapter));
+        await repo.fetchCollectionRoles('col-1');
+        expect(adapter.lastPath, '/api/v1/admin/collections/col-1/roles');
+      },
+    );
   });
 }

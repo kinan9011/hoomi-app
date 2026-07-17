@@ -12,8 +12,8 @@ import '../../models/supplies_models.dart';
 
 final _suppliesLocationsProvider =
     FutureProvider.autoDispose<List<LocationSummary>>((ref) {
-  return ref.read(locationsRepositoryProvider).fetchLocations();
-});
+      return ref.read(locationsRepositoryProvider).fetchLocations();
+    });
 
 class SuppliesFilterSheet extends ConsumerStatefulWidget {
   const SuppliesFilterSheet({
@@ -27,7 +27,8 @@ class SuppliesFilterSheet extends ConsumerStatefulWidget {
     required String? categoryId,
     required String? locationId,
     required bool lowStock,
-  }) onApply;
+  })
+  onApply;
 
   @override
   ConsumerState<SuppliesFilterSheet> createState() =>
@@ -53,8 +54,9 @@ class _SuppliesFilterSheetState extends ConsumerState<SuppliesFilterSheet> {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
     final viewInsets = MediaQuery.viewInsetsOf(context);
-    final categories =
-        ref.watch(suppliesCategoriesControllerProvider).categories;
+    final categories = ref
+        .watch(suppliesCategoriesControllerProvider)
+        .categories;
     final locationsAsync = ref.watch(_suppliesLocationsProvider);
     final state = ref.watch(suppliesControllerProvider);
 
@@ -76,8 +78,7 @@ class _SuppliesFilterSheetState extends ConsumerState<SuppliesFilterSheet> {
                 height: 4,
                 decoration: BoxDecoration(
                   color: colors.surfaceAlt,
-                  borderRadius:
-                      BorderRadius.circular(HoomiSpacing.radiusFull),
+                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
                 ),
               ),
             ),
@@ -199,11 +200,7 @@ class _SuppliesFilterSheetState extends ConsumerState<SuppliesFilterSheet> {
       _locationId = null;
       _lowStockOnly = false;
     });
-    await widget.onApply(
-      categoryId: null,
-      locationId: null,
-      lowStock: false,
-    );
+    await widget.onApply(categoryId: null, locationId: null, lowStock: false);
     if (!mounted) return;
     Navigator.of(context).pop();
   }

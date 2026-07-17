@@ -51,8 +51,7 @@ final notificationLogControllerProvider =
       )..load();
     });
 
-class NotificationLogController
-    extends StateNotifier<NotificationLogState> {
+class NotificationLogController extends StateNotifier<NotificationLogState> {
   NotificationLogController({
     required SettingsRepository repository,
     required CancelToken cancelToken,
@@ -94,10 +93,7 @@ class NotificationLogController
     state = state.copyWith(isClearing: true);
     try {
       await _repository.clearNotificationLog(cancelToken: _cancelToken);
-      state = state.copyWith(
-        isClearing: false,
-        entries: const AsyncData([]),
-      );
+      state = state.copyWith(isClearing: false, entries: const AsyncData([]));
     } catch (e, st) {
       if (e is DioException && e.type == DioExceptionType.cancel) return;
       printError(e, st, '[NotificationLogController] clearLog failed');

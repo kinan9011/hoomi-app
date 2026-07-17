@@ -72,9 +72,7 @@ class TemplatesListController extends StateNotifier<TemplatesListState> {
       clearError: true,
     );
     try {
-      final tpls = await _repository.fetchTemplates(
-        cancelToken: _cancelToken,
-      );
+      final tpls = await _repository.fetchTemplates(cancelToken: _cancelToken);
       if (!mounted) return;
       state = state.copyWith(
         status: TemplatesListStatus.loaded,
@@ -85,17 +83,11 @@ class TemplatesListController extends StateNotifier<TemplatesListState> {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
       printError(error, null, '[TemplatesListController] load failed');
-      state = state.copyWith(
-        status: TemplatesListStatus.error,
-        error: error,
-      );
+      state = state.copyWith(status: TemplatesListStatus.error, error: error);
     } catch (error) {
       if (!mounted) return;
       printError(error, null, '[TemplatesListController] load failed');
-      state = state.copyWith(
-        status: TemplatesListStatus.error,
-        error: error,
-      );
+      state = state.copyWith(status: TemplatesListStatus.error, error: error);
     }
   }
 

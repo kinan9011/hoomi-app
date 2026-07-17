@@ -74,29 +74,36 @@ void main() {
     });
 
     test('load → empty', () async {
-      when(() => repository.fetchSubscriptions(
-            query: any(named: 'query'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer(
-          (_) async => const PaginatedSubscriptions());
+      when(
+        () => repository.fetchSubscriptions(
+          query: any(named: 'query'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => const PaginatedSubscriptions());
       await controller.load();
       expect(controller.state.status, SubscriptionTrackerListStatus.empty);
     });
 
     test('load → failure on error', () async {
-      when(() => repository.fetchSubscriptions(
-            query: any(named: 'query'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenThrow(Exception('network'));
+      when(
+        () => repository.fetchSubscriptions(
+          query: any(named: 'query'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(Exception('network'));
       await controller.load();
       expect(controller.state.status, SubscriptionTrackerListStatus.failure);
     });
 
     test('load → 404 not-found handled', () async {
-      when(() => repository.fetchSubscriptions(
-            query: any(named: 'query'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenThrow(const NotFoundException(message: 'missing', code: 'not_found'));
+      when(
+        () => repository.fetchSubscriptions(
+          query: any(named: 'query'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(
+        const NotFoundException(message: 'missing', code: 'not_found'),
+      );
       await controller.load();
       expect(controller.state.status, SubscriptionTrackerListStatus.failure);
     });
@@ -236,10 +243,7 @@ void main() {
 
   group('TrackedSubscriptionUpdate', () {
     test('clearUrl flag survives toJson', () {
-      final u = TrackedSubscriptionUpdate(
-        url: 'https://x',
-        clearUrl: true,
-      );
+      final u = TrackedSubscriptionUpdate(url: 'https://x', clearUrl: true);
       final j = u.toJson();
       expect(j['clearUrl'], true);
       expect(j['url'], 'https://x');

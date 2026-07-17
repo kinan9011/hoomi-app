@@ -22,8 +22,7 @@ class LoggingInterceptor extends Interceptor {
     ResponseInterceptorHandler handler,
   ) {
     if (kDebugMode) {
-      final start =
-          response.requestOptions.extra['_requestStart'] as DateTime?;
+      final start = response.requestOptions.extra['_requestStart'] as DateTime?;
       printLog(
         '[Dio] <-- ${response.statusCode} ${response.requestOptions.method} ${response.requestOptions.uri}',
         start,

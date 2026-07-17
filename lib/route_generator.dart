@@ -38,7 +38,9 @@ class _RouteGenerator implements Builder {
     buffer.writeln('// Regenerate: dart run build_runner build');
     buffer.writeln("import 'package:flutter/material.dart';");
     buffer.writeln("import 'package:go_router/go_router.dart';");
-    buffer.writeln("import 'package:hoomi_app/core/routing/screen_factories.dart' show screenFactories;");
+    buffer.writeln(
+      "import 'package:hoomi_app/core/routing/screen_factories.dart' show screenFactories;",
+    );
 
     buffer.writeln('class RouteRef {');
     buffer.writeln('  const RouteRef(this.path, [this.params = const []]);');
@@ -53,32 +55,44 @@ class _RouteGenerator implements Builder {
       final path = map['path'] as String;
       final params = _params(map);
       final camelId = _toCamel(id);
-      buffer.writeln('  static const $camelId = RouteRef(\'$path\', '
-          '${_paramListLiteral(params)});');
+      buffer.writeln(
+        '  static const $camelId = RouteRef(\'$path\', '
+        '${_paramListLiteral(params)});',
+      );
       if (params.isEmpty) {
-        buffer.writeln('  static const String ${camelId}_ = '
-            "'${_interpolate(fullPath[id] ?? path, params)}';");
+        buffer.writeln(
+          '  static const String ${camelId}_ = '
+          "'${_interpolate(fullPath[id] ?? path, params)}';",
+        );
       } else {
-        buffer.writeln('  static String ${camelId}_(${_paramSig(params)}) '
-            "=> '${_interpolate(fullPath[id] ?? path, params)}';");
+        buffer.writeln(
+          '  static String ${camelId}_(${_paramSig(params)}) '
+          "=> '${_interpolate(fullPath[id] ?? path, params)}';",
+        );
       }
     }
     buffer.writeln('}');
 
-    buffer.writeln('typedef ScreenFactory = Widget Function('
-        'BuildContext, GoRouterState);');
+    buffer.writeln(
+      'typedef ScreenFactory = Widget Function('
+      'BuildContext, GoRouterState);',
+    );
     buffer.writeln('class RouteSpec {');
-    buffer.writeln('  const RouteSpec({required this.id, '
-        'required this.path, required this.module, '
-        'required this.screenFactory, '
-        'required this.showInDrawer, required this.showDrawer, '
-        'required this.showBackButton, required this.primary, '
-        'this.parent, this.params = const [], this.redirectTo, '
-        'this.premium = false});');
+    buffer.writeln(
+      '  const RouteSpec({required this.id, '
+      'required this.path, required this.module, '
+      'required this.screenFactory, '
+      'required this.showInDrawer, required this.showDrawer, '
+      'required this.showBackButton, required this.primary, '
+      'this.parent, this.params = const [], this.redirectTo, '
+      'this.premium = false});',
+    );
     buffer.writeln('  final String id, path, module;');
     buffer.writeln('  final ScreenFactory screenFactory;');
-    buffer.writeln('  final bool showInDrawer, showDrawer, '
-        'showBackButton, primary, premium;');
+    buffer.writeln(
+      '  final bool showInDrawer, showDrawer, '
+      'showBackButton, primary, premium;',
+    );
     buffer.writeln('  final String? parent;');
     buffer.writeln('  final List<String> params;');
     buffer.writeln('  final String? redirectTo;');
@@ -102,20 +116,26 @@ class _RouteGenerator implements Builder {
       final factoryExpr = screen != null
           ? "(c, s) => screenFactories['$id']!(c, s)"
           : "// ignore: dead_code\n          (c, s) { throw UnimplementedError('Route $id'); }";
-      buffer.writeln('  RouteSpec(id: \'$id\', path: \'$path\', '
-          'module: \'$module\', screenFactory: $factoryExpr, '
-          'showInDrawer: $showInDrawer, '
-          'showDrawer: $showDrawer, showBackButton: $showBackButton, '
-          'primary: $primary, premium: $premium, '
-          'parent: ${parent == null ? 'null' : '\'$parent\''}, '
-          'params: ${_paramListLiteral(params)}, '
-          'redirectTo: ${redirect == null ? 'null' : '\'$redirect\''}),');
+      buffer.writeln(
+        '  RouteSpec(id: \'$id\', path: \'$path\', '
+        'module: \'$module\', screenFactory: $factoryExpr, '
+        'showInDrawer: $showInDrawer, '
+        'showDrawer: $showDrawer, showBackButton: $showBackButton, '
+        'primary: $primary, premium: $premium, '
+        'parent: ${parent == null ? 'null' : '\'$parent\''}, '
+        'params: ${_paramListLiteral(params)}, '
+        'redirectTo: ${redirect == null ? 'null' : '\'$redirect\''}),',
+      );
     }
     buffer.writeln('];');
 
     await buildStep.writeAsString(
-        AssetId(buildStep.inputId.package, 'lib/core/routing/generated/manifest.dart'),
-        buffer.toString());
+      AssetId(
+        buildStep.inputId.package,
+        'lib/core/routing/generated/manifest.dart',
+      ),
+      buffer.toString(),
+    );
   }
 
   @override
@@ -143,13 +163,16 @@ String _paramSig(List<String> ps) =>
 
 String _interpolate(String path, List<String> ps) {
   if (ps.isEmpty) return path;
-  final segments = path.split('/').map((seg) {
-    if (seg.startsWith(':')) {
-      final name = seg.substring(1);
-      return '\$$name';
-    }
-    return seg;
-  }).join('/');
+  final segments = path
+      .split('/')
+      .map((seg) {
+        if (seg.startsWith(':')) {
+          final name = seg.substring(1);
+          return '\$$name';
+        }
+        return seg;
+      })
+      .join('/');
   return segments;
 }
 

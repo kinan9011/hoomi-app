@@ -22,8 +22,8 @@ class ExpensesDashboardStats {
 /// Async state wrapper for the section.
 final expensesDashboardProvider =
     StateProvider<AsyncValue<ExpensesDashboardStats>>(
-  (ref) => const AsyncValue.loading(),
-);
+      (ref) => const AsyncValue.loading(),
+    );
 
 /// Expenses dashboard section — 3-cell stat grid with header.
 ///
@@ -109,22 +109,24 @@ class _StatsGrid extends StatelessWidget {
     final theme = Theme.of(context);
 
     Widget cell(String value, String label) => Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(value, style: theme.textTheme.headlineSmall),
-              const SizedBox(height: HoomiSpacing.xs),
-              Text(label, style: theme.textTheme.bodySmall),
-            ],
-          ),
-        );
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(value, style: theme.textTheme.headlineSmall),
+          const SizedBox(height: HoomiSpacing.xs),
+          Text(label, style: theme.textTheme.bodySmall),
+        ],
+      ),
+    );
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         cell(stats.netThisMonthLabel, l10n.expensesDashboardNetThisMonth),
-        cell(stats.activeBudgetsCount.toString(),
-            l10n.expensesDashboardActiveBudgets),
+        cell(
+          stats.activeBudgetsCount.toString(),
+          l10n.expensesDashboardActiveBudgets,
+        ),
         cell(stats.lowestBalanceLabel, l10n.expensesDashboardLowestBalance),
       ],
     );
@@ -137,12 +139,12 @@ class _StatsGridSkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Widget shimmer() => Container(
-          height: 32,
-          decoration: BoxDecoration(
-            color: Theme.of(context).colorScheme.surfaceContainerHighest,
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
-          ),
-        );
+      height: 32,
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
+      ),
+    );
 
     return Row(
       children: [

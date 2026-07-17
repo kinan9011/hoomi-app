@@ -67,7 +67,14 @@ class NotificationLogScreen extends ConsumerWidget {
       body: Column(
         children: [
           _FilterBar(state: state, colors: colors, theme: theme, ref: ref),
-          Expanded(child: _AsyncContent(state: state, colors: colors, theme: theme, ref: ref)),
+          Expanded(
+            child: _AsyncContent(
+              state: state,
+              colors: colors,
+              theme: theme,
+              ref: ref,
+            ),
+          ),
         ],
       ),
     );
@@ -90,12 +97,11 @@ class NotificationLogScreen extends ConsumerWidget {
             ),
             Consumer(
               builder: (ctx2, innerRef, child) {
-                final isClearing =
-                    innerRef.watch(notificationLogControllerProvider).isClearing;
+                final isClearing = innerRef
+                    .watch(notificationLogControllerProvider)
+                    .isClearing;
                 return FilledButton(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: colors.danger,
-                  ),
+                  style: FilledButton.styleFrom(backgroundColor: colors.danger),
                   onPressed: isClearing
                       ? null
                       : () async {
@@ -142,33 +148,30 @@ class NotificationLogScreen extends ConsumerWidget {
     } catch (e) {
       printLog('[NotificationLogScreen] exportCsv: $e');
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Export failed.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Export failed.')));
     } finally {
       await tempFile?.delete().catchError((_) => File(''));
     }
   }
 
-  static Future<void> _retryFailed(
-    BuildContext context,
-    WidgetRef ref,
-  ) async {
+  static Future<void> _retryFailed(BuildContext context, WidgetRef ref) async {
     try {
       final n = await ref
           .read(notificationsRepositoryProvider)
           .retryFailedNotifications();
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Retried $n notifications.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Retried $n notifications.')));
       await ref.read(notificationLogControllerProvider.notifier).load();
     } catch (e) {
       printLog('[NotificationLogScreen] retryFailed: $e');
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.toString())),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(e.toString())));
     }
   }
 }
@@ -199,9 +202,7 @@ class _FilterBar extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: colors.surfaceAlt,
-        border: Border(
-          bottom: BorderSide(color: colors.hairline, width: 1),
-        ),
+        border: Border(bottom: BorderSide(color: colors.hairline, width: 1)),
       ),
       padding: const EdgeInsets.symmetric(
         horizontal: HoomiSpacing.md,
@@ -289,8 +290,7 @@ class _AsyncContent extends StatelessWidget {
             child: EmptyStateView(
               icon: Icons.notifications_none_outlined,
               title: 'No notification history',
-              subtitle:
-                  'Notifications sent to your notifiers will appear here',
+              subtitle: 'Notifications sent to your notifiers will appear here',
             ),
           );
         }
@@ -303,8 +303,11 @@ class _AsyncContent extends StatelessWidget {
             itemCount: entries.length,
             separatorBuilder: (context, index) =>
                 Divider(height: 1, color: colors.hairlineSoft),
-            itemBuilder: (_, i) =>
-                _NotificationLogTile(entry: entries[i], colors: colors, theme: theme),
+            itemBuilder: (_, i) => _NotificationLogTile(
+              entry: entries[i],
+              colors: colors,
+              theme: theme,
+            ),
           ),
         );
       },
@@ -361,8 +364,9 @@ class _NotificationLogTile extends StatelessWidget {
                     FilterChip(
                       label: Text(
                         entry.eventTopic,
-                        style: theme.textTheme.bodySmall
-                            ?.copyWith(color: colors.accent),
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: colors.accent,
+                        ),
                       ),
                       backgroundColor: colors.accentSoft,
                       padding: const EdgeInsets.symmetric(
@@ -379,22 +383,25 @@ class _NotificationLogTile extends StatelessWidget {
                     const Spacer(),
                     Text(
                       formattedDate,
-                      style: theme.textTheme.bodySmall
-                          ?.copyWith(color: colors.inkMuted),
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: colors.inkMuted,
+                      ),
                     ),
                   ],
                 ),
                 const SizedBox(height: 2),
                 Text(
                   entry.notifierId,
-                  style: theme.textTheme.bodyMedium
-                      ?.copyWith(color: colors.ink),
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: colors.ink,
+                  ),
                 ),
                 if (entry.errorMessage != null)
                   Text(
                     entry.errorMessage!,
-                    style: theme.textTheme.bodySmall
-                        ?.copyWith(color: colors.danger),
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: colors.danger,
+                    ),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),

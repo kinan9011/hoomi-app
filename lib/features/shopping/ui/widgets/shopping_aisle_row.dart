@@ -23,11 +23,7 @@ class ShoppingAisleRow extends StatelessWidget {
     final theme = Theme.of(context);
 
     return ListTile(
-      leading: Container(
-        width: 4,
-        height: 40,
-        color: colors.accent,
-      ),
+      leading: Container(width: 4, height: 40, color: colors.accent),
       title: Text(
         aisle.name,
         style: theme.textTheme.titleLarge?.copyWith(

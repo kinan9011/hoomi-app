@@ -7,7 +7,7 @@ class ConnectivityService {
   final Connectivity _connectivity;
 
   ConnectivityService({Connectivity? connectivity})
-      : _connectivity = connectivity ?? Connectivity();
+    : _connectivity = connectivity ?? Connectivity();
 
   /// Maps a list of ConnectivityResult values to an online boolean.
   ///
@@ -32,9 +32,9 @@ class ConnectivityService {
   ///
   /// Uses connectivity_plus v7 API: onConnectivityChanged emits
   /// `List<ConnectivityResult>` (not a single ConnectivityResult).
-  Stream<bool> get isOnline =>
-      buildOnlineStream(_connectivity.onConnectivityChanged)
-          .handleError((_) {});
+  Stream<bool> get isOnline => buildOnlineStream(
+    _connectivity.onConnectivityChanged,
+  ).handleError((_) {});
 
   /// Checks current connectivity state synchronously (one-shot).
   ///

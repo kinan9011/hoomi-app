@@ -161,18 +161,15 @@ class _MaintenanceTabBodyState extends ConsumerState<_MaintenanceTabBody>
     if ((state.status == MaintenanceLoadStatus.initial ||
             state.status == MaintenanceLoadStatus.loading) &&
         state.entries.isEmpty) {
-      return LoadingView(
-        message: '',
-        semanticsLabel: l10n.maintenanceModule,
-      );
+      return LoadingView(message: '', semanticsLabel: l10n.maintenanceModule);
     }
 
     // Error state with no entries
-    if (state.status == MaintenanceLoadStatus.failure && state.entries.isEmpty) {
+    if (state.status == MaintenanceLoadStatus.failure &&
+        state.entries.isEmpty) {
       return ErrorView(
         message: l10n.maintenanceLoadError,
-        onRetry: () =>
-            ref.read(maintenanceControllerProvider.notifier).load(),
+        onRetry: () => ref.read(maintenanceControllerProvider.notifier).load(),
       );
     }
 
@@ -223,10 +220,12 @@ class _MaintenanceTabBodyState extends ConsumerState<_MaintenanceTabBody>
     MaintenanceState state,
     AppLocalizations l10n,
   ) {
-    final isCompletedTab =
-        widget.status == MaintenanceFilterStatus.completed;
-    final displayEntries =
-        _applyDateFilter(state.entries, state.dateFilter, isCompletedTab);
+    final isCompletedTab = widget.status == MaintenanceFilterStatus.completed;
+    final displayEntries = _applyDateFilter(
+      state.entries,
+      state.dateFilter,
+      isCompletedTab,
+    );
 
     return RefreshIndicator(
       onRefresh: () async =>
@@ -250,7 +249,8 @@ class _MaintenanceTabBodyState extends ConsumerState<_MaintenanceTabBody>
           // Only show load-more spinner when filtered list is non-empty; avoids
           // a stuck spinner when client-side filter reduces visible count to 0
           // but state.hasMore is still true (more unfiltered pages exist).
-          itemCount: displayEntries.length +
+          itemCount:
+              displayEntries.length +
               (state.hasMore && displayEntries.isNotEmpty ? 1 : 0) +
               1,
           itemBuilder: (context, index) {
@@ -285,9 +285,7 @@ class _DateFilterChipRow extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.symmetric(
-        vertical: HoomiSpacing.xs,
-      ),
+      padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xs),
       child: Row(
         children: MaintenanceDateFilter.values.map((f) {
           final label = switch (f) {
@@ -352,8 +350,9 @@ class _ItemPickerDialogState extends ConsumerState<_ItemPickerDialog> {
   void _onSearch() {
     final q = _searchController.text.toLowerCase();
     setState(() {
-      _filtered =
-          _allItems.where((i) => i.name.toLowerCase().contains(q)).toList();
+      _filtered = _allItems
+          .where((i) => i.name.toLowerCase().contains(q))
+          .toList();
     });
   }
 
@@ -384,17 +383,17 @@ class _ItemPickerDialogState extends ConsumerState<_ItemPickerDialog> {
               child: _loading
                   ? const Center(child: CircularProgressIndicator())
                   : _filtered.isEmpty
-                      ? const Center(child: Text('No items found'))
-                      : ListView.builder(
-                          itemCount: _filtered.length,
-                          itemBuilder: (ctx, i) {
-                            final item = _filtered[i];
-                            return ListTile(
-                              title: Text(item.name),
-                              onTap: () => Navigator.of(ctx).pop(item.id),
-                            );
-                          },
-                        ),
+                  ? const Center(child: Text('No items found'))
+                  : ListView.builder(
+                      itemCount: _filtered.length,
+                      itemBuilder: (ctx, i) {
+                        final item = _filtered[i];
+                        return ListTile(
+                          title: Text(item.name),
+                          onTap: () => Navigator.of(ctx).pop(item.id),
+                        );
+                      },
+                    ),
             ),
           ],
         ),

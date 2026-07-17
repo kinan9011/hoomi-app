@@ -58,14 +58,11 @@ void main() {
         ],
       );
       await tester.pumpWidget(
-        _wrap(
-          const ExpensesTemplatesScreen(),
-          [
-            templatesListControllerProvider.overrideWith(
-              (ref) => _FakeTemplatesController(state),
-            ),
-          ],
-        ),
+        _wrap(const ExpensesTemplatesScreen(), [
+          templatesListControllerProvider.overrideWith(
+            (ref) => _FakeTemplatesController(state),
+          ),
+        ]),
       );
       await tester.pumpAndSettle();
       expect(find.text('Salary'), findsOneWidget);
@@ -78,14 +75,11 @@ void main() {
         templates: [],
       );
       await tester.pumpWidget(
-        _wrap(
-          const ExpensesTemplatesScreen(),
-          [
-            templatesListControllerProvider.overrideWith(
-              (ref) => _FakeTemplatesController(state),
-            ),
-          ],
-        ),
+        _wrap(const ExpensesTemplatesScreen(), [
+          templatesListControllerProvider.overrideWith(
+            (ref) => _FakeTemplatesController(state),
+          ),
+        ]),
       );
       await tester.pumpAndSettle();
       expect(find.text('No templates yet'), findsOneWidget);

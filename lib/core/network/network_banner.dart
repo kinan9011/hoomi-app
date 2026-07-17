@@ -63,9 +63,9 @@ class _NetworkBannerState extends ConsumerState<NetworkBanner> {
                   child: Text(
                     'No internet connection',
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w500,
-                        ),
+                      color: Colors.white,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
                 ),
               ),

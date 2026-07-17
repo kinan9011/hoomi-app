@@ -15,9 +15,9 @@ class RenewalForecastHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
-    final money = NumberFormat.simpleCurrency(name: 'USD').format(
-      forecast.monthlyAmount,
-    );
+    final money = NumberFormat.simpleCurrency(
+      name: 'USD',
+    ).format(forecast.monthlyAmount);
     return Padding(
       padding: const EdgeInsets.all(HoomiSpacing.md),
       child: Row(
@@ -167,7 +167,9 @@ class PriceHistoryList extends StatelessWidget {
               dense: true,
               title: Text(money.format(e.amount)),
               subtitle: Text('${e.billingCycle} • ${e.currency}'),
-              trailing: Text(e.createdAt != null ? fmt.format(e.createdAt!) : ''),
+              trailing: Text(
+                e.createdAt != null ? fmt.format(e.createdAt!) : '',
+              ),
             ),
           )
           .toList(growable: false),
@@ -191,9 +193,7 @@ class DocumentsSummaryTile extends StatelessWidget {
     return ListTile(
       leading: Icon(Icons.description_outlined, color: colors.primary),
       title: Text('${summary.count} document(s)'),
-      subtitle: summary.latest != null
-          ? Text(summary.latest!.title)
-          : null,
+      subtitle: summary.latest != null ? Text(summary.latest!.title) : null,
       trailing: const Icon(Icons.chevron_right),
       onTap: onTap,
     );
@@ -225,9 +225,7 @@ class CancelReminderBanner extends StatelessWidget {
         children: [
           Icon(Icons.alarm, color: colors.warning),
           const SizedBox(width: HoomiSpacing.sm),
-          Expanded(
-            child: Text('Cancel by ${fmt.format(deadline!)}'),
-          ),
+          Expanded(child: Text('Cancel by ${fmt.format(deadline!)}')),
         ],
       ),
     );

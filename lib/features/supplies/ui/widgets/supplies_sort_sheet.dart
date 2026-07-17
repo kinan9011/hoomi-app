@@ -38,10 +38,7 @@ class _SuppliesSortSheetState extends State<SuppliesSortSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              l10n.sort,
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
+            Text(l10n.sort, style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 8),
             for (final key in SuppliesSortKey.values)
               RadioListTile<SuppliesSortKey>(
@@ -68,10 +65,8 @@ class _SuppliesSortSheetState extends State<SuppliesSortSheet> {
                 const SizedBox(width: 12),
                 Expanded(
                   child: FilledButton(
-                    onPressed: () => Navigator.pop(
-                      context,
-                      (key: _selected, asc: _asc),
-                    ),
+                    onPressed: () =>
+                        Navigator.pop(context, (key: _selected, asc: _asc)),
                     child: Text(l10n.foodFilterApply),
                   ),
                 ),

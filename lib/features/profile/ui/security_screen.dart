@@ -26,9 +26,7 @@ class _SecurityScreenState extends ConsumerState<SecurityScreen> {
     final notifier = ref.read(securityControllerProvider.notifier);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.securityTitle),
-      ),
+      appBar: AppBar(title: Text(l10n.securityTitle)),
       body: RefreshIndicator(
         onRefresh: () async {
           await notifier.load();
@@ -66,10 +64,7 @@ class _SecurityScreenState extends ConsumerState<SecurityScreen> {
 // ── Active Sessions ────────────────────────────────────────────────────────────
 
 class _SessionsExpansionTile extends StatefulWidget {
-  const _SessionsExpansionTile({
-    required this.notifier,
-    required this.state,
-  });
+  const _SessionsExpansionTile({required this.notifier, required this.state});
 
   final SecurityController notifier;
   final SecurityState state;
@@ -105,7 +100,10 @@ class _SessionsExpansionTileState extends State<_SessionsExpansionTile> {
             ),
             error: (e, _) => Padding(
               padding: const EdgeInsets.all(HoomiSpacing.md),
-              child: Text('Failed to load sessions', style: TextStyle(color: theme.colorScheme.error)),
+              child: Text(
+                'Failed to load sessions',
+                style: TextStyle(color: theme.colorScheme.error),
+              ),
             ),
             data: (sessions) {
               if (sessions.isEmpty) {
@@ -115,7 +113,12 @@ class _SessionsExpansionTileState extends State<_SessionsExpansionTile> {
                 );
               }
               return Column(
-                children: sessions.map((s) => _SessionTile(session: s, notifier: widget.notifier)).toList(),
+                children: sessions
+                    .map(
+                      (s) =>
+                          _SessionTile(session: s, notifier: widget.notifier),
+                    )
+                    .toList(),
               );
             },
           ),
@@ -134,7 +137,11 @@ class _SessionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final label = (session.deviceLabel?.isNotEmpty == true ? session.deviceLabel! : null) ?? (session.userAgent.isNotEmpty ? session.userAgent : 'Unknown device');
+    final label =
+        (session.deviceLabel?.isNotEmpty == true
+            ? session.deviceLabel!
+            : null) ??
+        (session.userAgent.isNotEmpty ? session.userAgent : 'Unknown device');
     return ListTile(
       leading: Icon(
         session.isCurrent ? Icons.phone_android : Icons.devices_other,
@@ -155,7 +162,9 @@ class _SessionTile extends StatelessWidget {
           ? null
           : TextButton(
               onPressed: () => notifier.revokeSession(session.id),
-              style: TextButton.styleFrom(foregroundColor: theme.colorScheme.error),
+              style: TextButton.styleFrom(
+                foregroundColor: theme.colorScheme.error,
+              ),
               child: const Text('Revoke'),
             ),
     );
@@ -174,10 +183,12 @@ class _SecurityEventsExpansionTile extends StatefulWidget {
   final SecurityState state;
 
   @override
-  State<_SecurityEventsExpansionTile> createState() => _SecurityEventsExpansionTileState();
+  State<_SecurityEventsExpansionTile> createState() =>
+      _SecurityEventsExpansionTileState();
 }
 
-class _SecurityEventsExpansionTileState extends State<_SecurityEventsExpansionTile> {
+class _SecurityEventsExpansionTileState
+    extends State<_SecurityEventsExpansionTile> {
   bool _loaded = false;
 
   void _onExpand(bool expanded) {
@@ -204,7 +215,10 @@ class _SecurityEventsExpansionTileState extends State<_SecurityEventsExpansionTi
             ),
             error: (e, _) => Padding(
               padding: const EdgeInsets.all(HoomiSpacing.md),
-              child: Text('Failed to load events', style: TextStyle(color: theme.colorScheme.error)),
+              child: Text(
+                'Failed to load events',
+                style: TextStyle(color: theme.colorScheme.error),
+              ),
             ),
             data: (events) {
               if (events.isEmpty) {
@@ -214,7 +228,10 @@ class _SecurityEventsExpansionTileState extends State<_SecurityEventsExpansionTi
                 );
               }
               return Column(
-                children: events.take(5).map((e) => _EventTile(event: e)).toList(),
+                children: events
+                    .take(5)
+                    .map((e) => _EventTile(event: e))
+                    .toList(),
               );
             },
           ),

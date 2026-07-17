@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/hoomi_color_picker_field.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/tag_groups_list_controller.dart';
@@ -57,8 +58,7 @@ class ExpensesTagsScreen extends ConsumerWidget {
         tooltip: l10n.expensesAddTagCta,
         backgroundColor: colors.accent,
         foregroundColor: colors.accentInk,
-        onPressed: () =>
-                _showCreateTagSheet(context, ref, groupId: groupId),
+        onPressed: () => _showCreateTagSheet(context, ref, groupId: groupId),
         child: const Icon(Icons.add),
       ),
       body: SafeArea(child: body),
@@ -107,7 +107,8 @@ class _TagsEmptyState extends ConsumerWidget {
             ),
             const SizedBox(height: HoomiSpacing.xl),
             FilledButton(
-onPressed: () => _showCreateTagSheet(context, ref, groupId: groupId),
+              onPressed: () =>
+                  _showCreateTagSheet(context, ref, groupId: groupId),
               child: Text(l10n.expensesAddTagCta),
             ),
           ],
@@ -150,11 +151,8 @@ class _TagsList extends ConsumerWidget {
           groupId: groupId,
         );
       },
-      proxyDecorator: (child, index, animation) => Material(
-        elevation: 4,
-        color: colors.surface,
-        child: child,
-      ),
+      proxyDecorator: (child, index, animation) =>
+          Material(elevation: 4, color: colors.surface, child: child),
     );
   }
 }
@@ -192,11 +190,7 @@ class _TagRow extends ConsumerWidget {
           children: [
             ReorderableDragStartListener(
               index: index,
-              child: Icon(
-                Icons.drag_handle,
-                color: colors.inkMuted,
-                size: 24,
-              ),
+              child: Icon(Icons.drag_handle, color: colors.inkMuted, size: 24),
             ),
             const SizedBox(width: HoomiSpacing.sm),
             Container(
@@ -282,9 +276,9 @@ class _TagRow extends ConsumerWidget {
           .delete(tag.id);
     } catch (_) {
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.expensesTagSaveError)),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.expensesTagSaveError)));
       }
     }
   }
@@ -293,11 +287,26 @@ class _TagRow extends ConsumerWidget {
 // ─── Create Tag Sheet ─────────────────────────────────────────────────────────
 
 const _kPalette = <String>[
-  '#F44336', '#E91E63', '#9C27B0', '#673AB7',
-  '#3F51B5', '#2196F3', '#03A9F4', '#00BCD4',
-  '#009688', '#4CAF50', '#8BC34A', '#CDDC39',
-  '#FFEB3B', '#FFC107', '#FF9800', '#FF5722',
-  '#795548', '#9E9E9E', '#607D8B', '#000000',
+  '#F44336',
+  '#E91E63',
+  '#9C27B0',
+  '#673AB7',
+  '#3F51B5',
+  '#2196F3',
+  '#03A9F4',
+  '#00BCD4',
+  '#009688',
+  '#4CAF50',
+  '#8BC34A',
+  '#CDDC39',
+  '#FFEB3B',
+  '#FFC107',
+  '#FF9800',
+  '#FF5722',
+  '#795548',
+  '#9E9E9E',
+  '#607D8B',
+  '#000000',
 ];
 
 Future<void> _showCreateTagSheet(
@@ -365,33 +374,11 @@ Future<void> _showCreateTagSheet(
                 ),
               ),
               const SizedBox(height: HoomiSpacing.sm),
-              Wrap(
-                spacing: HoomiSpacing.sm,
-                runSpacing: HoomiSpacing.sm,
-                children: [
-                  for (final hex in _kPalette)
-                    GestureDetector(
-                      onTap: () => setSheetState(() {
-                        selectedColor = hex;
-                      }),
-                      child: Container(
-                        width: 32,
-                        height: 32,
-                        decoration: BoxDecoration(
-                          color: Color(
-                            int.parse('FF${hex.substring(1)}', radix: 16),
-                          ),
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: selectedColor == hex
-                                ? colors.ink
-                                : Colors.transparent,
-                            width: 2,
-                          ),
-                        ),
-                      ),
-                    ),
-                ],
+              HoomiColorPickerField(
+                value: selectedColor,
+                onChanged: (v) => setSheetState(() {
+                  selectedColor = v;
+                }),
               ),
               const SizedBox(height: HoomiSpacing.lg),
               FilledButton(

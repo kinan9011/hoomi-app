@@ -14,10 +14,7 @@ import '../../models/printing_models.dart';
 /// Uses [AnalyticsSummary] which carries spool counts, spend, weight, and
 /// success-rate data needed for the 5 KPI cards.
 class PrintingStatsGrid extends ConsumerWidget {
-  const PrintingStatsGrid({
-    super.key,
-    required this.statsAsync,
-  });
+  const PrintingStatsGrid({super.key, required this.statsAsync});
 
   final AsyncValue<AnalyticsSummary> statsAsync;
 
@@ -60,8 +57,9 @@ class PrintingStatsGrid extends ConsumerWidget {
                 label: l10n.printingStatsTotalSpend,
                 value: isLoading
                     ? null
-                    : NumberFormat.compactSimpleCurrency()
-                        .format(stats?.totalSpend ?? 0),
+                    : NumberFormat.compactSimpleCurrency().format(
+                        stats?.totalSpend ?? 0,
+                      ),
               ),
             ),
             SizedBox(width: density.gap),

@@ -43,11 +43,10 @@ class ImageViewer {
     required ViewerImage image,
     Future<bool> Function(ImageEditResult result)? onEdit,
     Future<void> Function()? onSetPrimary,
-  }) =>
-      open(
-        context,
-        images: [image],
-        onEdit: onEdit,
-        onSetPrimary: onSetPrimary,
-      );
+  }) => open(
+    context,
+    images: [image],
+    onEdit: onEdit,
+    onSetPrimary: onSetPrimary,
+  );
 }

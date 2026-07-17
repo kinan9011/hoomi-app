@@ -18,9 +18,10 @@ void main() {
 
   group('AnalyticsRepository phase 119 wiring', () {
     test('fetchTagStats hits groupsStatisticsTags constant', () async {
-      when(() => mockDio.get<List<dynamic>>(
-        StatisticsApiPaths.groupsStatisticsTags,
-      )).thenAnswer(
+      when(
+        () =>
+            mockDio.get<List<dynamic>>(StatisticsApiPaths.groupsStatisticsTags),
+      ).thenAnswer(
         (_) async => Response(
           data: const [],
           statusCode: 200,
@@ -30,63 +31,76 @@ void main() {
 
       await repository.fetchTagStats();
       verify(
-        () => mockDio.get<List<dynamic>>(
-          StatisticsApiPaths.groupsStatisticsTags,
-        ),
+        () =>
+            mockDio.get<List<dynamic>>(StatisticsApiPaths.groupsStatisticsTags),
       ).called(1);
     });
 
-    test('fetchLocationStats hits groupsStatisticsLocations constant', () async {
-      when(() => mockDio.get<List<dynamic>>(
-        StatisticsApiPaths.groupsStatisticsLocations,
-      )).thenAnswer(
-        (_) async => Response(
-          data: const [],
-          statusCode: 200,
-          requestOptions: RequestOptions(path: ''),
-        ),
-      );
+    test(
+      'fetchLocationStats hits groupsStatisticsLocations constant',
+      () async {
+        when(
+          () => mockDio.get<List<dynamic>>(
+            StatisticsApiPaths.groupsStatisticsLocations,
+          ),
+        ).thenAnswer(
+          (_) async => Response(
+            data: const [],
+            statusCode: 200,
+            requestOptions: RequestOptions(path: ''),
+          ),
+        );
 
-      await repository.fetchLocationStats();
-      verify(
-        () => mockDio.get<List<dynamic>>(
-          StatisticsApiPaths.groupsStatisticsLocations,
-        ),
-      ).called(1);
-    });
+        await repository.fetchLocationStats();
+        verify(
+          () => mockDio.get<List<dynamic>>(
+            StatisticsApiPaths.groupsStatisticsLocations,
+          ),
+        ).called(1);
+      },
+    );
 
-    test('fetchPurchasePrice hits groupsStatisticsPurchasePrice constant',
-        () async {
-      when(() => mockDio.get<Map<String, dynamic>>(
-        StatisticsApiPaths.groupsStatisticsPurchasePrice,
-        queryParameters: any(named: 'queryParameters'),
-      )).thenAnswer(
-        (_) async => Response(
-          data: const <String, dynamic>{
-            'valueAtStart': 0.0,
-            'valueAtEnd': 0.0,
-            'start': '2026-01-01T00:00:00Z',
-            'end': '2026-12-31T00:00:00Z',
-            'entries': <Map<String, dynamic>>[],
-          },
-          statusCode: 200,
-          requestOptions: RequestOptions(path: ''),
-        ),
-      );
+    test(
+      'fetchPurchasePrice hits groupsStatisticsPurchasePrice constant',
+      () async {
+        when(
+          () => mockDio.get<Map<String, dynamic>>(
+            StatisticsApiPaths.groupsStatisticsPurchasePrice,
+            queryParameters: any(named: 'queryParameters'),
+          ),
+        ).thenAnswer(
+          (_) async => Response(
+            data: const <String, dynamic>{
+              'valueAtStart': 0.0,
+              'valueAtEnd': 0.0,
+              'start': '2026-01-01T00:00:00Z',
+              'end': '2026-12-31T00:00:00Z',
+              'entries': <Map<String, dynamic>>[],
+            },
+            statusCode: 200,
+            requestOptions: RequestOptions(path: ''),
+          ),
+        );
 
-      await repository.fetchPurchasePrice(start: '2026-01-01', end: '2026-12-31');
-      verify(
-        () => mockDio.get<Map<String, dynamic>>(
-          StatisticsApiPaths.groupsStatisticsPurchasePrice,
-          queryParameters: any(named: 'queryParameters'),
-        ),
-      ).called(1);
-    });
+        await repository.fetchPurchasePrice(
+          start: '2026-01-01',
+          end: '2026-12-31',
+        );
+        verify(
+          () => mockDio.get<Map<String, dynamic>>(
+            StatisticsApiPaths.groupsStatisticsPurchasePrice,
+            queryParameters: any(named: 'queryParameters'),
+          ),
+        ).called(1);
+      },
+    );
 
     test('fetchGroupStatistics hits groupsStatistics base', () async {
-      when(() => mockDio.get<Map<String, dynamic>>(
-        StatisticsApiPaths.groupsStatistics,
-      )).thenAnswer(
+      when(
+        () => mockDio.get<Map<String, dynamic>>(
+          StatisticsApiPaths.groupsStatistics,
+        ),
+      ).thenAnswer(
         (_) async => Response(
           data: const <String, dynamic>{'totalItems': 0},
           statusCode: 200,

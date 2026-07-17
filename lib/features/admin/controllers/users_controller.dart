@@ -50,10 +50,12 @@ class UsersState {
       currentPage: currentPage ?? this.currentPage,
       hasMore: hasMore ?? this.hasMore,
       isLoadingMore: isLoadingMore ?? this.isLoadingMore,
-      actionUserId:
-          clearActionUserId ? null : (actionUserId ?? this.actionUserId),
-      sectionError:
-          clearSectionError ? null : (sectionError ?? this.sectionError),
+      actionUserId: clearActionUserId
+          ? null
+          : (actionUserId ?? this.actionUserId),
+      sectionError: clearSectionError
+          ? null
+          : (sectionError ?? this.sectionError),
     );
   }
 }
@@ -69,10 +71,12 @@ final usersControllerProvider =
     });
 
 class UsersController extends StateNotifier<UsersState> {
-  UsersController({required AdminRepository repository, required CancelToken cancelToken})
-    : _repository = repository,
-      _cancelToken = cancelToken,
-      super(const UsersState.initial());
+  UsersController({
+    required AdminRepository repository,
+    required CancelToken cancelToken,
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(const UsersState.initial());
 
   final AdminRepository _repository;
   final CancelToken _cancelToken;
@@ -91,10 +95,7 @@ class UsersController extends StateNotifier<UsersState> {
         query: state.searchQuery,
         cancelToken: _cancelToken,
       );
-      state = state.copyWith(
-        users: AsyncData(result.items),
-        currentPage: 1,
-      );
+      state = state.copyWith(users: AsyncData(result.items), currentPage: 1);
     } on DioException catch (e, st) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, st, '[UsersController] load failed');
@@ -107,8 +108,7 @@ class UsersController extends StateNotifier<UsersState> {
 
   Future<void> loadMore() async {
     if (state.isLoadingMore || !state.hasMore) return;
-    final existingItems =
-        (state.users as AsyncData<List<AdminUser>>).value;
+    final existingItems = (state.users as AsyncData<List<AdminUser>>).value;
     state = state.copyWith(isLoadingMore: true);
     try {
       final nextPage = state.currentPage + 1;
@@ -127,16 +127,10 @@ class UsersController extends StateNotifier<UsersState> {
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[UsersController] loadMore failed');
-      state = state.copyWith(
-        isLoadingMore: false,
-        sectionError: e.toString(),
-      );
+      state = state.copyWith(isLoadingMore: false, sectionError: e.toString());
     } catch (e) {
       printError(e, null, '[UsersController] loadMore failed');
-      state = state.copyWith(
-        isLoadingMore: false,
-        sectionError: e.toString(),
-      );
+      state = state.copyWith(isLoadingMore: false, sectionError: e.toString());
     }
   }
 

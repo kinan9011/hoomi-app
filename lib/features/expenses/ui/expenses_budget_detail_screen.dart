@@ -67,10 +67,7 @@ class _Header extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          budget.name,
-          style: Theme.of(context).textTheme.headlineSmall,
-        ),
+        Text(budget.name, style: Theme.of(context).textTheme.headlineSmall),
         const SizedBox(height: HoomiSpacing.xs),
         Text(
           '${budget.currency} ${budget.amount.toStringAsFixed(2)} · '

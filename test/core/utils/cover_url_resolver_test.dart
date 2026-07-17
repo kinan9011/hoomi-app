@@ -23,14 +23,17 @@ void main() {
   });
 
   test('prepends baseUrl to relative path starting with /', () {
-    expect(resolveCoverUrl('/uploads/recipes/1.jpg', baseUrl: base),
-        '$base/uploads/recipes/1.jpg');
+    expect(
+      resolveCoverUrl('/uploads/recipes/1.jpg', baseUrl: base),
+      '$base/uploads/recipes/1.jpg',
+    );
   });
 
-  test('prepends baseUrl + slash to relative path without leading slash',
-      () {
-    expect(resolveCoverUrl('uploads/recipes/1.jpg', baseUrl: base),
-        '$base/uploads/recipes/1.jpg');
+  test('prepends baseUrl + slash to relative path without leading slash', () {
+    expect(
+      resolveCoverUrl('uploads/recipes/1.jpg', baseUrl: base),
+      '$base/uploads/recipes/1.jpg',
+    );
   });
 
   test('returns relative path unchanged when baseUrl is empty', () {

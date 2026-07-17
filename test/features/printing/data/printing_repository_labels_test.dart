@@ -11,20 +11,14 @@ class _MockDio extends Mock implements Dio {}
 
 RequestOptions _options() => RequestOptions(path: '', extra: const {});
 
-Response<T> _resp<T>(T data, {int status = 200}) => Response<T>(
-      requestOptions: _options(),
-      data: data,
-      statusCode: status,
-    );
+Response<T> _resp<T>(T data, {int status = 200}) =>
+    Response<T>(requestOptions: _options(), data: data, statusCode: status);
 
 DioException _dioErr(int status) => DioException(
-      requestOptions: _options(),
-      response: Response<dynamic>(
-        requestOptions: _options(),
-        statusCode: status,
-      ),
-      type: DioExceptionType.badResponse,
-    );
+  requestOptions: _options(),
+  response: Response<dynamic>(requestOptions: _options(), statusCode: status),
+  type: DioExceptionType.badResponse,
+);
 
 void main() {
   late _MockDio dio;
@@ -44,15 +38,18 @@ void main() {
     test('no query param by default', () async {
       Map<String, dynamic>? capturedQuery;
       String? capturedPath;
-      when(() => dio.get<List<int>>(
-            any(),
-            queryParameters: any(named: 'queryParameters'),
-            options: any(named: 'options'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((invocation) async {
+      when(
+        () => dio.get<List<int>>(
+          any(),
+          queryParameters: any(named: 'queryParameters'),
+          options: any(named: 'options'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((invocation) async {
         capturedPath = invocation.positionalArguments[0] as String;
-        capturedQuery = invocation.namedArguments[#queryParameters]
-            as Map<String, dynamic>?;
+        capturedQuery =
+            invocation.namedArguments[#queryParameters]
+                as Map<String, dynamic>?;
         return _resp<List<int>>(<int>[0x89, 0x50, 0x4E, 0x47]);
       });
 
@@ -65,14 +62,17 @@ void main() {
 
     test('print:true appends ?print=true', () async {
       Map<String, dynamic>? capturedQuery;
-      when(() => dio.get<List<int>>(
-            any(),
-            queryParameters: any(named: 'queryParameters'),
-            options: any(named: 'options'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((invocation) async {
-        capturedQuery = invocation.namedArguments[#queryParameters]
-            as Map<String, dynamic>?;
+      when(
+        () => dio.get<List<int>>(
+          any(),
+          queryParameters: any(named: 'queryParameters'),
+          options: any(named: 'options'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((invocation) async {
+        capturedQuery =
+            invocation.namedArguments[#queryParameters]
+                as Map<String, dynamic>?;
         return _resp<List<int>>(<int>[0x01, 0x02]);
       });
 
@@ -84,14 +84,17 @@ void main() {
 
     test('print:false omits query param', () async {
       Map<String, dynamic>? capturedQuery;
-      when(() => dio.get<List<int>>(
-            any(),
-            queryParameters: any(named: 'queryParameters'),
-            options: any(named: 'options'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((invocation) async {
-        capturedQuery = invocation.namedArguments[#queryParameters]
-            as Map<String, dynamic>?;
+      when(
+        () => dio.get<List<int>>(
+          any(),
+          queryParameters: any(named: 'queryParameters'),
+          options: any(named: 'options'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((invocation) async {
+        capturedQuery =
+            invocation.namedArguments[#queryParameters]
+                as Map<String, dynamic>?;
         return _resp<List<int>>(<int>[0x01]);
       });
 
@@ -101,14 +104,15 @@ void main() {
 
     test('uses bytes response type', () async {
       Options? capturedOptions;
-      when(() => dio.get<List<int>>(
-            any(),
-            queryParameters: any(named: 'queryParameters'),
-            options: any(named: 'options'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((invocation) async {
-        capturedOptions =
-            invocation.namedArguments[#options] as Options?;
+      when(
+        () => dio.get<List<int>>(
+          any(),
+          queryParameters: any(named: 'queryParameters'),
+          options: any(named: 'options'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((invocation) async {
+        capturedOptions = invocation.namedArguments[#options] as Options?;
         return _resp<List<int>>(<int>[0x89]);
       });
 
@@ -117,12 +121,14 @@ void main() {
     });
 
     test('401 propagates as AppException', () async {
-      when(() => dio.get<List<int>>(
-            any(),
-            queryParameters: any(named: 'queryParameters'),
-            options: any(named: 'options'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenThrow(_dioErr(401));
+      when(
+        () => dio.get<List<int>>(
+          any(),
+          queryParameters: any(named: 'queryParameters'),
+          options: any(named: 'options'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(_dioErr(401));
 
       expect(
         () => repo.fetchSpoolLabel('spool-1'),
@@ -134,12 +140,14 @@ void main() {
   group('fetchItemLabel', () {
     test('GET /labelmaker/item/{id} returns Uint8List', () async {
       String? capturedPath;
-      when(() => dio.get<List<int>>(
-            any(),
-            queryParameters: any(named: 'queryParameters'),
-            options: any(named: 'options'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((invocation) async {
+      when(
+        () => dio.get<List<int>>(
+          any(),
+          queryParameters: any(named: 'queryParameters'),
+          options: any(named: 'options'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((invocation) async {
         capturedPath = invocation.positionalArguments[0] as String;
         return _resp<List<int>>(<int>[0xCA, 0xFE, 0xBA, 0xBE]);
       });
@@ -151,12 +159,14 @@ void main() {
     });
 
     test('401 propagates', () async {
-      when(() => dio.get<List<int>>(
-            any(),
-            queryParameters: any(named: 'queryParameters'),
-            options: any(named: 'options'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenThrow(_dioErr(401));
+      when(
+        () => dio.get<List<int>>(
+          any(),
+          queryParameters: any(named: 'queryParameters'),
+          options: any(named: 'options'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(_dioErr(401));
 
       expect(
         () => repo.fetchItemLabel('item-42'),
@@ -168,12 +178,14 @@ void main() {
   group('fetchAssetLabel', () {
     test('GET /labelmaker/asset/{id} returns Uint8List', () async {
       String? capturedPath;
-      when(() => dio.get<List<int>>(
-            any(),
-            queryParameters: any(named: 'queryParameters'),
-            options: any(named: 'options'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((invocation) async {
+      when(
+        () => dio.get<List<int>>(
+          any(),
+          queryParameters: any(named: 'queryParameters'),
+          options: any(named: 'options'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((invocation) async {
         capturedPath = invocation.positionalArguments[0] as String;
         return _resp<List<int>>(<int>[0xDE, 0xAD, 0xBE, 0xEF]);
       });
@@ -185,12 +197,14 @@ void main() {
     });
 
     test('404 propagates', () async {
-      when(() => dio.get<List<int>>(
-            any(),
-            queryParameters: any(named: 'queryParameters'),
-            options: any(named: 'options'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenThrow(_dioErr(404));
+      when(
+        () => dio.get<List<int>>(
+          any(),
+          queryParameters: any(named: 'queryParameters'),
+          options: any(named: 'options'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(_dioErr(404));
 
       expect(
         () => repo.fetchAssetLabel('asset-7'),

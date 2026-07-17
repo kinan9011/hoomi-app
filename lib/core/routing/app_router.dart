@@ -50,17 +50,13 @@ final goRouterProvider = Provider<GoRouter>((ref) {
     },
     routes: [
       ...authRoutes,
-      buildShell(
-        () {
-          final tier = ref
-              .read(subscriptionStatusNotifierProvider)
-              .valueOrNull
-              ?.tier;
-          return tier == null ||
-              !tier.hasAccess(SubscriptionTier.premium);
-        },
-        routeManifest,
-      ),
+      buildShell(() {
+        final tier = ref
+            .read(subscriptionStatusNotifierProvider)
+            .valueOrNull
+            ?.tier;
+        return tier == null || !tier.hasAccess(SubscriptionTier.premium);
+      }, routeManifest),
       ...standaloneTopLevelRoutes,
       scanRoute,
       foodBarcodeRoute,

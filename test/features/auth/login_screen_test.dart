@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:hoomi_app/core/api/server_config_provider.dart'
+    as server_config;
+import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/core/api/auth_token_store.dart';
 import 'package:hoomi_app/core/api/server_config_provider.dart';
 import 'package:hoomi_app/core/api/server_url.dart';
@@ -17,14 +20,12 @@ class _FakeAuthRepository extends AuthRepository {
   final bool _connected;
 
   @override
-  Future<bool> checkServerStatus({CancelToken? cancelToken}) async => _connected;
+  Future<bool> checkServerStatus({CancelToken? cancelToken}) async =>
+      _connected;
 }
 
 class _TestAuthController extends AuthController {
-  _TestAuthController({
-    required super.read,
-    required super.tokenStore,
-  });
+  _TestAuthController({required super.read, required super.tokenStore});
 
   @override
   Future<void> login({
@@ -40,6 +41,7 @@ class _TestAuthController extends AuthController {
     );
   }
 }
+
 class _FakeTokenStore extends AuthTokenStore {
   _FakeTokenStore() : super(_InMemorySecureStorage());
 }
@@ -56,8 +58,7 @@ class _InMemorySecureStorage extends FlutterSecureStorage {
     WebOptions? webOptions,
     AppleOptions? mOptions,
     WindowsOptions? wOptions,
-  }) async =>
-      _store[key];
+  }) async => _store[key];
 
   @override
   Future<void> write({
@@ -136,6 +137,7 @@ Widget _wrap(Widget child, List<Override> overrides) {
   return ProviderScope(
     overrides: overrides,
     child: MaterialApp(
+      theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: child,
@@ -166,6 +168,9 @@ void main() {
         authRepositoryProvider.overrideWithValue(_FakeAuthRepository(true)),
         serverConfigControllerProvider.overrideWith(
           (ref) => _TestServerConfigController('http://localhost:7745'),
+        ),
+        serverConfig.sharedPreferencesProvider.overrideWithValue(
+          await SharedPreferences.getInstance(),
         ),
       ]),
     );

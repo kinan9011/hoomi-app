@@ -27,27 +27,24 @@ void main() {
   group('ExpensesImportScreen', () {
     testWidgets('renders wizard title + tabs', (tester) async {
       await tester.pumpWidget(
-        _wrap(
-          const ExpensesImportScreen(),
-          [
-            importBatchesListControllerProvider.overrideWith(
-              (ref) => _FakeBatchesController(
-                const ImportBatchesListState(
-                  status: ImportBatchesListStatus.loaded,
-                  batches: <ImportBatchOut>[],
-                ),
+        _wrap(const ExpensesImportScreen(), [
+          importBatchesListControllerProvider.overrideWith(
+            (ref) => _FakeBatchesController(
+              const ImportBatchesListState(
+                status: ImportBatchesListStatus.loaded,
+                batches: <ImportBatchOut>[],
               ),
             ),
-            importRulesListControllerProvider.overrideWith(
-              (ref) => _FakeRulesController(
-                const ImportRulesListState(
-                  status: ImportRulesListStatus.loaded,
-                  rules: <ImportRuleOut>[],
-                ),
+          ),
+          importRulesListControllerProvider.overrideWith(
+            (ref) => _FakeRulesController(
+              const ImportRulesListState(
+                status: ImportRulesListStatus.loaded,
+                rules: <ImportRuleOut>[],
               ),
             ),
-          ],
-        ),
+          ),
+        ]),
       );
       await tester.pump();
       expect(find.text('Import'), findsOneWidget);
@@ -62,27 +59,24 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(
-        _wrap(
-          const ExpensesImportScreen(),
-          [
-            importBatchesListControllerProvider.overrideWith(
-              (ref) => _FakeBatchesController(
-                const ImportBatchesListState(
-                  status: ImportBatchesListStatus.loaded,
-                  batches: <ImportBatchOut>[],
-                ),
+        _wrap(const ExpensesImportScreen(), [
+          importBatchesListControllerProvider.overrideWith(
+            (ref) => _FakeBatchesController(
+              const ImportBatchesListState(
+                status: ImportBatchesListStatus.loaded,
+                batches: <ImportBatchOut>[],
               ),
             ),
-            importRulesListControllerProvider.overrideWith(
-              (ref) => _FakeRulesController(
-                const ImportRulesListState(
-                  status: ImportRulesListStatus.loaded,
-                  rules: <ImportRuleOut>[],
-                ),
+          ),
+          importRulesListControllerProvider.overrideWith(
+            (ref) => _FakeRulesController(
+              const ImportRulesListState(
+                status: ImportRulesListStatus.loaded,
+                rules: <ImportRuleOut>[],
               ),
             ),
-          ],
-        ),
+          ),
+        ]),
       );
       await tester.pump();
       expect(find.byIcon(Icons.upload_file_outlined), findsOneWidget);
@@ -92,27 +86,24 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(
-        _wrap(
-          const ExpensesImportScreen(),
-          [
-            importBatchesListControllerProvider.overrideWith(
-              (ref) => _FakeBatchesController(
-                const ImportBatchesListState(
-                  status: ImportBatchesListStatus.loaded,
-                  batches: <ImportBatchOut>[],
-                ),
+        _wrap(const ExpensesImportScreen(), [
+          importBatchesListControllerProvider.overrideWith(
+            (ref) => _FakeBatchesController(
+              const ImportBatchesListState(
+                status: ImportBatchesListStatus.loaded,
+                batches: <ImportBatchOut>[],
               ),
             ),
-            importRulesListControllerProvider.overrideWith(
-              (ref) => _FakeRulesController(
-                const ImportRulesListState(
-                  status: ImportRulesListStatus.loaded,
-                  rules: <ImportRuleOut>[],
-                ),
+          ),
+          importRulesListControllerProvider.overrideWith(
+            (ref) => _FakeRulesController(
+              const ImportRulesListState(
+                status: ImportRulesListStatus.loaded,
+                rules: <ImportRuleOut>[],
               ),
             ),
-          ],
-        ),
+          ),
+        ]),
       );
       await tester.pump();
       // Switch to batches tab
@@ -129,10 +120,7 @@ class _FakeRepo extends ExpensesRepository {
 
 class _FakeBatchesController extends ImportBatchesListController {
   _FakeBatchesController(this._initial)
-    : super(
-        repository: _FakeRepo(),
-        cancelToken: CancelToken(),
-      ) {
+    : super(repository: _FakeRepo(), cancelToken: CancelToken()) {
     state = _initial;
   }
 
@@ -144,10 +132,7 @@ class _FakeBatchesController extends ImportBatchesListController {
 
 class _FakeRulesController extends ImportRulesListController {
   _FakeRulesController(this._initial)
-    : super(
-        repository: _FakeRepo(),
-        cancelToken: CancelToken(),
-      ) {
+    : super(repository: _FakeRepo(), cancelToken: CancelToken()) {
     state = _initial;
   }
 

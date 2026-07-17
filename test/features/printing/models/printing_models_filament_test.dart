@@ -3,38 +3,44 @@ import 'package:hoomi_app/features/printing/models/printing_models.dart';
 
 void main() {
   group('FilamentCreate round-trip', () {
-    test('serialises colors array + manufacturerId, no colorHex/manufacturer', () {
-      final fc = FilamentCreate(
-        name: 'PLA Pro',
-        material: 'PLA',
-        manufacturerId: 'mfr-1',
-        colors: ['#FF0000', '#00FF00'],
-        density: 1.24,
-        type: 'filament',
-        price: 24.99,
-        netWeight: 1000.0,
-      );
-      final json = fc.toJson();
-      expect(json['name'], 'PLA Pro');
-      expect(json['material'], 'PLA');
-      expect(json['manufacturerId'], 'mfr-1');
-      expect(json['colors'], ['#FF0000', '#00FF00']);
-      expect(json['density'], 1.24);
-      expect(json['type'], 'filament');
-      expect(json['price'], 24.99);
-      expect(json['netWeight'], 1000.0);
-      expect(json.containsKey('manufacturer'), isFalse);
-      expect(json.containsKey('colorHex'), isFalse);
-    });
+    test(
+      'serialises colors array + manufacturerId, no colorHex/manufacturer',
+      () {
+        final fc = FilamentCreate(
+          name: 'PLA Pro',
+          material: 'PLA',
+          manufacturerId: 'mfr-1',
+          colors: ['#FF0000', '#00FF00'],
+          density: 1.24,
+          type: 'filament',
+          price: 24.99,
+          netWeight: 1000.0,
+        );
+        final json = fc.toJson();
+        expect(json['name'], 'PLA Pro');
+        expect(json['material'], 'PLA');
+        expect(json['manufacturerId'], 'mfr-1');
+        expect(json['colors'], ['#FF0000', '#00FF00']);
+        expect(json['density'], 1.24);
+        expect(json['type'], 'filament');
+        expect(json['price'], 24.99);
+        expect(json['netWeight'], 1000.0);
+        expect(json.containsKey('manufacturer'), isFalse);
+        expect(json.containsKey('colorHex'), isFalse);
+      },
+    );
 
-    test('defaults: empty colors, empty comment, density 1.24, type filament', () {
-      final fc = FilamentCreate(name: 'X', material: 'PLA');
-      expect(fc.colors, isEmpty);
-      expect(fc.comment, '');
-      expect(fc.density, 1.24);
-      expect(fc.type, 'filament');
-      expect(fc.manufacturerId, isNull);
-    });
+    test(
+      'defaults: empty colors, empty comment, density 1.24, type filament',
+      () {
+        final fc = FilamentCreate(name: 'X', material: 'PLA');
+        expect(fc.colors, isEmpty);
+        expect(fc.comment, '');
+        expect(fc.density, 1.24);
+        expect(fc.type, 'filament');
+        expect(fc.manufacturerId, isNull);
+      },
+    );
 
     test('parse from backend JSON', () {
       final fc = FilamentCreate.fromJson(<String, dynamic>{
@@ -108,10 +114,7 @@ void main() {
         'name': 'PLA Pro',
         'material': 'PLA',
         'manufacturerId': 'mfr-1',
-        'manufacturer': <String, dynamic>{
-          'id': 'mfr-1',
-          'name': 'Polymaker',
-        },
+        'manufacturer': <String, dynamic>{'id': 'mfr-1', 'name': 'Polymaker'},
         'colorName': 'Black',
         'colors': ['#000000'],
         'density': 1.24,

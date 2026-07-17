@@ -7,11 +7,12 @@
 /// (e.g. '/api/v1/locations/$id/floor-plan').
 abstract final class LocationsApiPaths {
   // ── Locations ────────────────────────────────────────────────────────────
-  static const String locations            = '/api/v1/locations';
-  static const String locationsTree        = '/api/v1/locations/tree';
-  static String location(String id)        => '/api/v1/locations/$id';
+  static const String locations = '/api/v1/locations';
+  static const String locationsTree = '/api/v1/locations/tree';
+  static String location(String id) => '/api/v1/locations/$id';
 
   // ── Floor Plans ──────────────────────────────────────────────────────────
-  static String floorPlan(String id)        => '/api/v1/locations/$id/floor-plan';
-  static String floorPlanMarkers(String id) => '/api/v1/locations/$id/floor-plan/markers';
+  static String floorPlan(String id) => '/api/v1/locations/$id/floor-plan';
+  static String floorPlanMarkers(String id) =>
+      '/api/v1/locations/$id/floor-plan/markers';
 }

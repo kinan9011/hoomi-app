@@ -33,20 +33,19 @@ void main() {
       capturedPostBodies = [];
 
       // Stub the SSE token POST.
-      when(() => mockDio.post<Map<String, dynamic>>(
-            any<String>(),
-            options: any(named: 'options'),
-            data: any(named: 'data'),
-          )).thenAnswer((invocation) async {
+      when(
+        () => mockDio.post<Map<String, dynamic>>(
+          any<String>(),
+          options: any(named: 'options'),
+          data: any(named: 'data'),
+        ),
+      ).thenAnswer((invocation) async {
         return Response<Map<String, dynamic>>(
           requestOptions: RequestOptions(
             path: invocation.positionalArguments.first as String,
           ),
           statusCode: 200,
-          data: const {
-            'token': _stubHexToken,
-            'expiresIn': 300,
-          },
+          data: const {'token': _stubHexToken, 'expiresIn': 300},
         );
       });
 
@@ -59,8 +58,7 @@ void main() {
         ),
       ).thenAnswer((invocation) async {
         capturedPaths.add(invocation.positionalArguments.first as String);
-        capturedOptions
-            .add(invocation.namedArguments[#options] as Options);
+        capturedOptions.add(invocation.namedArguments[#options] as Options);
         capturedPostBodies.add(
           invocation.namedArguments[#queryParameters] as Map<String, dynamic>?,
         );
@@ -72,9 +70,13 @@ void main() {
             path: invocation.positionalArguments.first as String,
           ),
           statusCode: 200,
-          data: ResponseBody(controller.stream, 200, headers: {
-            'content-type': ['text/event-stream'],
-          }),
+          data: ResponseBody(
+            controller.stream,
+            200,
+            headers: {
+              'content-type': ['text/event-stream'],
+            },
+          ),
         );
       });
     });
@@ -95,15 +97,16 @@ void main() {
         await Future<void>.delayed(const Duration(milliseconds: 10));
 
         // Verify POST fired exactly once with the SSE token endpoint.
-        verify(() => mockDio.post<Map<String, dynamic>>(
-              '/api/v1/sse/token',
-              options: any(named: 'options'),
-            )).called(1);
+        verify(
+          () => mockDio.post<Map<String, dynamic>>(
+            '/api/v1/sse/token',
+            options: any(named: 'options'),
+          ),
+        ).called(1);
 
         // Verify GET fired exactly once with the shopping list SSE path.
         expect(capturedPaths, hasLength(1));
-        expect(capturedPaths.single,
-            '/api/v1/shopping/lists/list-abc/sse');
+        expect(capturedPaths.single, '/api/v1/shopping/lists/list-abc/sse');
 
         tearDownHelper(service);
       },
@@ -142,8 +145,7 @@ void main() {
         await Future<void>.delayed(const Duration(milliseconds: 10));
 
         expect(capturedOptions.single.responseType, ResponseType.stream);
-        expect(capturedOptions.single.headers?['Accept'],
-            'text/event-stream');
+        expect(capturedOptions.single.headers?['Accept'], 'text/event-stream');
 
         tearDownHelper(service);
       },
@@ -161,10 +163,12 @@ void main() {
         await Future<void>.delayed(const Duration(milliseconds: 10));
 
         // Verify POST carried the extra.
-        final captured = verify(() => mockDio.post<Map<String, dynamic>>(
-              '/api/v1/sse/token',
-              options: captureAny(named: 'options'),
-            )).captured;
+        final captured = verify(
+          () => mockDio.post<Map<String, dynamic>>(
+            '/api/v1/sse/token',
+            options: captureAny(named: 'options'),
+          ),
+        ).captured;
         expect(captured.single.extra?['__sseStream'], isTrue);
 
         // Verify GET carried the extra.
@@ -178,11 +182,13 @@ void main() {
       'no GET fires when POST /sse/token fails (no token available)',
       () async {
         // Override POST to fail.
-        when(() => mockDio.post<Map<String, dynamic>>(
-              any<String>(),
-              options: any(named: 'options'),
-              data: any(named: 'data'),
-            )).thenThrow(
+        when(
+          () => mockDio.post<Map<String, dynamic>>(
+            any<String>(),
+            options: any(named: 'options'),
+            data: any(named: 'data'),
+          ),
+        ).thenThrow(
           DioException(
             requestOptions: RequestOptions(path: '/api/v1/sse/token'),
             response: Response(

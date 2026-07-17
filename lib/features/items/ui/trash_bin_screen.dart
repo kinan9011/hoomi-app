@@ -18,9 +18,7 @@ class TrashBinScreen extends ConsumerWidget {
     final notifier = ref.read(trashBinControllerProvider.notifier);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.trashTitle),
-      ),
+      appBar: AppBar(title: Text(l10n.trashTitle)),
       body: Column(
         children: [
           if (state.sectionError != null)
@@ -29,8 +27,7 @@ class TrashBinScreen extends ConsumerWidget {
             child: RefreshIndicator(
               onRefresh: () async => notifier.load(),
               child: state.data.when(
-                loading: () =>
-                    const Center(child: CircularProgressIndicator()),
+                loading: () => const Center(child: CircularProgressIndicator()),
                 error: (e, _) => Center(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
@@ -84,8 +81,9 @@ class TrashBinScreen extends ConsumerWidget {
             const SizedBox(height: 8),
             Text(
               l10n.trashEmptyHint,
-              style: theme.textTheme.bodyMedium
-                  ?.copyWith(color: colorScheme.onSurfaceVariant),
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: colorScheme.onSurfaceVariant,
+              ),
               textAlign: TextAlign.center,
             ),
           ],
@@ -135,8 +133,7 @@ class TrashBinScreen extends ConsumerWidget {
                     IconButton(
                       icon: const Icon(Icons.restore),
                       tooltip: l10n.trashRestore,
-                      onPressed: () =>
-                          _onRestore(context, ref, l10n, item.id),
+                      onPressed: () => _onRestore(context, ref, l10n, item.id),
                     ),
                     IconButton(
                       icon: Icon(
@@ -166,8 +163,9 @@ class TrashBinScreen extends ConsumerWidget {
     AppLocalizations l10n,
     String id,
   ) async {
-    final ok =
-        await ref.read(trashBinControllerProvider.notifier).restoreItem(id);
+    final ok = await ref
+        .read(trashBinControllerProvider.notifier)
+        .restoreItem(id);
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(

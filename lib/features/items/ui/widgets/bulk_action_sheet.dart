@@ -250,15 +250,15 @@ class _BulkActionSheetState extends ConsumerState<BulkActionSheet> {
               _selectedIds = id == null ? const <String>[] : <String>[id];
             }),
           ),
-          BulkEditAction.addTags || BulkEditAction.removeTags =>
-            TagMultiSelectPicker(
-              initialSelectedIds: _selectedIds,
-              title: _action == BulkEditAction.addTags
-                  ? l10n.itemsBulkAddTags
-                  : l10n.itemsBulkRemoveTags,
-              applyLabel: l10n.itemsBulkApply,
-              onApply: (ids) => setState(() => _selectedIds = ids),
-            ),
+          BulkEditAction.addTags ||
+          BulkEditAction.removeTags => TagMultiSelectPicker(
+            initialSelectedIds: _selectedIds,
+            title: _action == BulkEditAction.addTags
+                ? l10n.itemsBulkAddTags
+                : l10n.itemsBulkRemoveTags,
+            applyLabel: l10n.itemsBulkApply,
+            onApply: (ids) => setState(() => _selectedIds = ids),
+          ),
           BulkEditAction.setField => const SizedBox.shrink(),
         };
       },

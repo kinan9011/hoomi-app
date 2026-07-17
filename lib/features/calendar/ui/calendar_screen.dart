@@ -45,9 +45,11 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
 
-    final isInitialLoad = calState.status == CalendarLoadStatus.loading &&
+    final isInitialLoad =
+        calState.status == CalendarLoadStatus.loading &&
         calState.eventsByDay.isEmpty;
-    final isMonthLoading = calState.status == CalendarLoadStatus.loading &&
+    final isMonthLoading =
+        calState.status == CalendarLoadStatus.loading &&
         calState.eventsByDay.isNotEmpty;
 
     return Scaffold(
@@ -77,7 +79,9 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
               calState.eventsByDay.isEmpty)
             SliverFillRemaining(
               child: ErrorView(
-                message: AppLocalizations.of(context)!.couldNotLoadCalendarEvents,
+                message: AppLocalizations.of(
+                  context,
+                )!.couldNotLoadCalendarEvents,
                 retryLabel: 'Try again',
                 onRetry: () => ref
                     .read(calendarControllerProvider.notifier)
@@ -131,9 +135,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
   Widget _buildFormatToggle(BuildContext context, HoomiColors colors) {
     return IconButton(
       icon: Icon(
-        _isListMode
-            ? Icons.calendar_month_outlined
-            : Icons.view_list_outlined,
+        _isListMode ? Icons.calendar_month_outlined : Icons.view_list_outlined,
         color: colors.primary,
       ),
       tooltip: _isListMode ? 'Switch to month view' : 'Switch to list view',
@@ -144,8 +146,6 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
       },
     );
   }
-
-
 
   Widget _buildCalendar(
     BuildContext context,
@@ -177,8 +177,10 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
       calendarStyle: CalendarStyle(
         outsideDaysVisible: false,
         markersMaxCount: 2,
-        todayDecoration:
-            BoxDecoration(color: colors.primary, shape: BoxShape.circle),
+        todayDecoration: BoxDecoration(
+          color: colors.primary,
+          shape: BoxShape.circle,
+        ),
         selectedDecoration: BoxDecoration(
           color: colors.primary.withValues(alpha: 0.85),
           shape: BoxShape.circle,
@@ -244,8 +246,11 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     HoomiColors colors,
     TextTheme textTheme,
   ) {
-    final dayKey =
-        DateTime.utc(_selectedDay.year, _selectedDay.month, _selectedDay.day);
+    final dayKey = DateTime.utc(
+      _selectedDay.year,
+      _selectedDay.month,
+      _selectedDay.day,
+    );
     final events = calState.eventsByDay[dayKey] ?? const [];
 
     // Whole month empty (loaded, no events anywhere).
@@ -270,8 +275,9 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
           child: Center(
             child: Text(
               'No maintenance on ${DateFormat('MMMM d, y').format(_selectedDay)}',
-              style:
-                  textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+              style: textTheme.bodySmall?.copyWith(
+                color: colors.onSurfaceVariant,
+              ),
               textAlign: TextAlign.center,
             ),
           ),
@@ -286,19 +292,16 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
         vertical: HoomiSpacing.sm,
       ),
       sliver: SliverList(
-        delegate: SliverChildBuilderDelegate(
-          (context, index) {
-            final entry = events[index];
-            return Padding(
-              padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
-              child: CalendarEventCard(
-                entry: entry,
-                onTap: () => context.go('/items/${entry.itemId}'),
-              ),
-            );
-          },
-          childCount: events.length,
-        ),
+        delegate: SliverChildBuilderDelegate((context, index) {
+          final entry = events[index];
+          return Padding(
+            padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
+            child: CalendarEventCard(
+              entry: entry,
+              onTap: () => context.go('/items/${entry.itemId}'),
+            ),
+          );
+        }, childCount: events.length),
       ),
     );
   }
@@ -310,14 +313,15 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     TextTheme textTheme,
   ) {
     // Filter to only the focused month, sorted by day ascending.
-    final monthEntries = calState.eventsByDay.entries
-        .where(
-          (e) =>
-              e.key.year == _focusedDay.year &&
-              e.key.month == _focusedDay.month,
-        )
-        .toList()
-      ..sort((a, b) => a.key.compareTo(b.key));
+    final monthEntries =
+        calState.eventsByDay.entries
+            .where(
+              (e) =>
+                  e.key.year == _focusedDay.year &&
+                  e.key.month == _focusedDay.month,
+            )
+            .toList()
+          ..sort((a, b) => a.key.compareTo(b.key));
 
     if (monthEntries.isEmpty) {
       return const EmptyStateView(

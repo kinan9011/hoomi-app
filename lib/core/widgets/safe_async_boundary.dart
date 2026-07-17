@@ -38,18 +38,19 @@ class SafeAsyncBoundary<T> extends StatelessWidget {
       case ConnectionState.active:
         if (snapshot.hasData) break;
         return loadingBuilder?.call(context) ??
-            const Center(child: Padding(
-              padding: EdgeInsets.all(16),
-              child: SizedBox(
-                width: 24,
-                height: 24,
-                child: CircularProgressIndicator(strokeWidth: 2),
+            const Center(
+              child: Padding(
+                padding: EdgeInsets.all(16),
+                child: SizedBox(
+                  width: 24,
+                  height: 24,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                ),
               ),
-            ));
+            );
       case ConnectionState.done:
         if (!snapshot.hasData || _isEmpty(snapshot.data)) {
-          return emptyBuilder?.call(context) ??
-              const SizedBox.shrink();
+          return emptyBuilder?.call(context) ?? const SizedBox.shrink();
         }
     }
 
@@ -79,8 +80,11 @@ class _DefaultError extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(Icons.error_outline,
-              color: Theme.of(context).colorScheme.onErrorContainer, size: 20),
+          Icon(
+            Icons.error_outline,
+            color: Theme.of(context).colorScheme.onErrorContainer,
+            size: 20,
+          ),
           const SizedBox(width: 8),
           Expanded(
             child: Text(

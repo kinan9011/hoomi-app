@@ -9,8 +9,8 @@ import '../models/shopping_models.dart';
 
 final shoppingAnalyticsRepositoryProvider =
     Provider<ShoppingAnalyticsRepository>((ref) {
-  return ShoppingAnalyticsRepository(ref.watch(dioProvider));
-});
+      return ShoppingAnalyticsRepository(ref.watch(dioProvider));
+    });
 
 class ShoppingAnalyticsRepository {
   const ShoppingAnalyticsRepository(this._dio);
@@ -22,10 +22,12 @@ class ShoppingAnalyticsRepository {
     int? months,
     CancelToken? cancelToken,
   }) async {
-    final response = await _guard(() => _dio.get<Map<String, dynamic>>(
-          PantryApiPaths.shoppingAnalyticsSpending(period, months),
-          cancelToken: cancelToken,
-        ));
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        PantryApiPaths.shoppingAnalyticsSpending(period, months),
+        cancelToken: cancelToken,
+      ),
+    );
     return SpendingOverview.fromJson(response.data ?? const {});
   }
 
@@ -33,10 +35,12 @@ class ShoppingAnalyticsRepository {
     int? limit,
     CancelToken? cancelToken,
   }) async {
-    final response = await _guard(() => _dio.get<Map<String, dynamic>>(
-          PantryApiPaths.shoppingAnalyticsFrequency(limit),
-          cancelToken: cancelToken,
-        ));
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        PantryApiPaths.shoppingAnalyticsFrequency(limit),
+        cancelToken: cancelToken,
+      ),
+    );
     return FrequencyResult.fromJson(response.data ?? const {});
   }
 
@@ -44,10 +48,12 @@ class ShoppingAnalyticsRepository {
     int? month,
     CancelToken? cancelToken,
   }) async {
-    final response = await _guard(() => _dio.get<Map<String, dynamic>>(
-          PantryApiPaths.shoppingAnalyticsSeasonal(month),
-          cancelToken: cancelToken,
-        ));
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        PantryApiPaths.shoppingAnalyticsSeasonal(month),
+        cancelToken: cancelToken,
+      ),
+    );
     return SeasonalResult.fromJson(response.data ?? const {});
   }
 

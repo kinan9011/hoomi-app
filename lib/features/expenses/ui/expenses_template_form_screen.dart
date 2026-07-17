@@ -116,17 +116,17 @@ class _ExpensesTemplateFormScreenState
       }
       if (!mounted) return;
       final l10n = AppLocalizations.of(context)!;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.expensesTemplateSaved)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.expensesTemplateSaved)));
       context.pop();
     } catch (error) {
       if (!mounted) return;
       printError(error, null, '[TemplateForm] save failed');
       final l10n = AppLocalizations.of(context)!;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.expensesTemplateSaveError)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.expensesTemplateSaveError)));
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -165,9 +165,7 @@ class _ExpensesTemplateFormScreenState
                       const SizedBox(height: HoomiSpacing.md),
                       DropdownButtonFormField<TransactionType>(
                         initialValue: _transactionType,
-                        decoration: const InputDecoration(
-                          labelText: 'Type',
-                        ),
+                        decoration: const InputDecoration(labelText: 'Type'),
                         items: TransactionType.values
                             .map(
                               (t) => DropdownMenuItem(
@@ -245,7 +243,9 @@ class _ExpensesTemplateFormScreenState
                             ? const SizedBox(
                                 height: 18,
                                 width: 18,
-                                child: CircularProgressIndicator(strokeWidth: 2),
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
                               )
                             : Text(l10n.expensesTemplateSave),
                       ),

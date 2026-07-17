@@ -14,19 +14,28 @@ void main() {
   });
 
   test('saveAsTemplate calls correct endpoint with no body', () async {
-    when(() => repo.saveAsTemplate('list-123',
-            cancelToken: any(named: 'cancelToken')))
-        .thenAnswer((_) async => const ShoppingListOut(
-              id: 'tpl-1',
-              name: 'My List',
-              isTemplate: true,
-              itemCount: 5,
-              status: ShoppingListStatus.active,
-            ));
+    when(
+      () => repo.saveAsTemplate(
+        'list-123',
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer(
+      (_) async => const ShoppingListOut(
+        id: 'tpl-1',
+        name: 'My List',
+        isTemplate: true,
+        itemCount: 5,
+        status: ShoppingListStatus.active,
+      ),
+    );
 
     final result = await repo.saveAsTemplate('list-123');
     expect(result.name, 'My List');
-    verify(() => repo.saveAsTemplate('list-123',
-        cancelToken: any(named: 'cancelToken'))).called(1);
+    verify(
+      () => repo.saveAsTemplate(
+        'list-123',
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).called(1);
   });
 }

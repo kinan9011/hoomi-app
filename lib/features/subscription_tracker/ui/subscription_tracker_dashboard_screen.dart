@@ -71,7 +71,8 @@ class SubscriptionTrackerDashboardScreen extends ConsumerWidget {
           child: SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             child: SizedBox(
-              height: MediaQuery.of(context).size.height -
+              height:
+                  MediaQuery.of(context).size.height -
                   AppBar().preferredSize.height -
                   MediaQuery.of(context).padding.top,
               child: ErrorView(
@@ -105,7 +106,8 @@ class SubscriptionTrackerDashboardScreen extends ConsumerWidget {
           child: SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             child: SizedBox(
-              height: MediaQuery.of(context).size.height -
+              height:
+                  MediaQuery.of(context).size.height -
                   AppBar().preferredSize.height -
                   MediaQuery.of(context).padding.top,
               child: Center(
@@ -144,8 +146,7 @@ class SubscriptionTrackerDashboardScreen extends ConsumerWidget {
           IconButton(
             icon: const Icon(Icons.bar_chart_outlined),
             tooltip: 'Expenses',
-            onPressed: () =>
-                context.push(Routes.subscriptionTrackerExpenses_),
+            onPressed: () => context.push(Routes.subscriptionTrackerExpenses_),
           ),
         ],
       ),
@@ -183,9 +184,9 @@ class SubscriptionTrackerDashboardScreen extends ConsumerWidget {
                     return Chip(
                       label: Text(
                         label,
-                        style: Theme.of(context)
-                            .extension<HoomiTypography>()!
-                            .valueFigure,
+                        style: Theme.of(
+                          context,
+                        ).extension<HoomiTypography>()!.valueFigure,
                       ),
                       backgroundColor: colors.surfaceAlt,
                     );
@@ -206,10 +207,11 @@ class SubscriptionTrackerDashboardScreen extends ConsumerWidget {
                 SizedBox(height: density.gap),
                 const SectionHeader(label: 'Upcoming Renewals'),
                 const SizedBox(height: HoomiSpacing.sm),
-                ...upcoming.take(5).map(
+                ...upcoming
+                    .take(5)
+                    .map(
                       (sub) => Padding(
-                        padding:
-                            const EdgeInsets.only(bottom: HoomiSpacing.sm),
+                        padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
                         child: SubscriptionCard(
                           subscription: sub,
                           density: density,

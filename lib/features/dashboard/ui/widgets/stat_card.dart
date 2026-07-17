@@ -73,7 +73,8 @@ class StatCard extends ConsumerWidget {
                     label,
                     style: TextStyle(
                       fontSize: 13,
-                      fontWeight: FontWeight.w500, // Slightly bolder for legibility
+                      fontWeight:
+                          FontWeight.w500, // Slightly bolder for legibility
                       color: colors.inkMuted,
                     ),
                     maxLines: 1,
@@ -92,7 +93,8 @@ class StatCard extends ConsumerWidget {
                         letterSpacing: -0.5, // UI Polish: tighter numbers
                       ),
                       maxLines: 1,
-                      overflow: TextOverflow.ellipsis, // FIX: Prevents layout breaking on huge values
+                      overflow: TextOverflow
+                          .ellipsis, // FIX: Prevents layout breaking on huge values
                     ),
                     if (hint != null) ...[
                       const SizedBox(height: 2),
@@ -127,10 +129,15 @@ class StatCard extends ConsumerWidget {
           child: ClipRRect(
             borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
             child: BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 4.0, sigmaY: 4.0), // UI Polish: Blur effect
+              filter: ImageFilter.blur(
+                sigmaX: 4.0,
+                sigmaY: 4.0,
+              ), // UI Polish: Blur effect
               child: Container(
                 decoration: BoxDecoration(
-                  color: colors.surface.withValues(alpha: 0.6), // Adapts to light/dark mode better
+                  color: colors.surface.withValues(
+                    alpha: 0.6,
+                  ), // Adapts to light/dark mode better
                 ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -142,7 +149,8 @@ class StatCard extends ConsumerWidget {
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w800,
-                        color: colors.accent, // Match icon color for consistency
+                        color:
+                            colors.accent, // Match icon color for consistency
                       ),
                     ),
                   ],

@@ -16,7 +16,9 @@ class _FakeRepo implements PrintingRepository {
   int persistCalls = 0;
 
   @override
-  Future<DashboardConfigOut> fetchDashboardConfig({CancelToken? cancelToken}) async {
+  Future<DashboardConfigOut> fetchDashboardConfig({
+    CancelToken? cancelToken,
+  }) async {
     fetchCalls += 1;
     return result;
   }

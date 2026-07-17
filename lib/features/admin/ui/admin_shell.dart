@@ -20,36 +20,28 @@ class AdminShell extends ConsumerWidget {
     final selectedIndex = currentRoute.startsWith(Routes.adminUnblockRequests_)
         ? 1
         : currentRoute.startsWith(Routes.adminSubscriptions_)
-            ? 2
-            : currentRoute.startsWith(Routes.adminCollections_)
-                ? 3
-                : currentRoute.startsWith(Routes.adminBranding_)
-                    ? 4
-                    : currentRoute.startsWith(Routes.adminLandingPage_)
-                        ? 5
-                        : currentRoute.startsWith(Routes.adminAuth_)
-                            ? 6
-                            : currentRoute.startsWith(Routes.adminAi_)
-                                ? 7
-                                : currentRoute.startsWith(Routes.adminBackup_)
-                                    ? 8
-                                    : currentRoute.startsWith(
-                                          Routes.adminModules_,
-                                        )
-                                        ? 9
-                                        : currentRoute.startsWith(
-                                              Routes.adminSupportLinks_,
-                                            )
-                                            ? 10
-                                            : currentRoute.startsWith(
-                                                  Routes.adminInstanceSettings_,
-                                                )
-                                                ? 11
-                                                : currentRoute.startsWith(
-                                                      Routes.adminMcpConfig_,
-                                                    )
-                                                    ? 12
-                                                    : 0;
+        ? 2
+        : currentRoute.startsWith(Routes.adminCollections_)
+        ? 3
+        : currentRoute.startsWith(Routes.adminBranding_)
+        ? 4
+        : currentRoute.startsWith(Routes.adminLandingPage_)
+        ? 5
+        : currentRoute.startsWith(Routes.adminAuth_)
+        ? 6
+        : currentRoute.startsWith(Routes.adminAi_)
+        ? 7
+        : currentRoute.startsWith(Routes.adminBackup_)
+        ? 8
+        : currentRoute.startsWith(Routes.adminModules_)
+        ? 9
+        : currentRoute.startsWith(Routes.adminSupportLinks_)
+        ? 10
+        : currentRoute.startsWith(Routes.adminInstanceSettings_)
+        ? 11
+        : currentRoute.startsWith(Routes.adminMcpConfig_)
+        ? 12
+        : 0;
 
     void onDestinationSelected(int i) => context.go(switch (i) {
       1 => Routes.adminUnblockRequests_,
@@ -121,7 +113,9 @@ class AdminShell extends ConsumerWidget {
       const NavigationRailDestination(
         icon: Icon(Icons.link_outlined),
         selectedIcon: Icon(Icons.link),
-        label: Text('Support Links'), // TODO: add l10n key adminSupportLinksTitle
+        label: Text(
+          'Support Links',
+        ), // TODO: add l10n key adminSupportLinksTitle
       ),
       const NavigationRailDestination(
         icon: Icon(Icons.settings_outlined),
@@ -186,9 +180,7 @@ class AdminShell extends ConsumerWidget {
         endIndent: HoomiSpacing.md,
       ),
       ListTile(
-        leading: Icon(
-          selectedIndex == 5 ? Icons.web : Icons.web_outlined,
-        ),
+        leading: Icon(selectedIndex == 5 ? Icons.web : Icons.web_outlined),
         title: Text(l10n.adminLandingPageTitle),
         selected: selectedIndex == 5,
         onTap: () => context.go(Routes.adminLandingPage_),
@@ -226,10 +218,10 @@ class AdminShell extends ConsumerWidget {
         onTap: () => context.go(Routes.adminModules_),
       ),
       ListTile(
-        leading: Icon(
-          selectedIndex == 10 ? Icons.link : Icons.link_outlined,
-        ),
-        title: const Text('Support Links'), // TODO: add l10n key adminSupportLinksTitle
+        leading: Icon(selectedIndex == 10 ? Icons.link : Icons.link_outlined),
+        title: const Text(
+          'Support Links',
+        ), // TODO: add l10n key adminSupportLinksTitle
         selected: selectedIndex == 10,
         onTap: () => context.go(Routes.adminSupportLinks_),
       ),
@@ -243,9 +235,7 @@ class AdminShell extends ConsumerWidget {
       ),
       ListTile(
         leading: Icon(
-          selectedIndex == 12
-              ? Icons.smart_toy
-              : Icons.smart_toy_outlined,
+          selectedIndex == 12 ? Icons.smart_toy : Icons.smart_toy_outlined,
         ),
         title: const Text('MCP Configuration'),
         selected: selectedIndex == 12,

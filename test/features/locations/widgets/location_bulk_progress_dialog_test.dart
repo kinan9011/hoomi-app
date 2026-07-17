@@ -11,11 +11,11 @@ import 'package:hoomi_app/l10n/app_localizations.dart';
 
 void main() {
   Widget wrap(Widget child) => MaterialApp(
-        theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: child,
-      );
+    theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    home: child,
+  );
 
   testWidgets('shows current/total progress + Cancel button', (tester) async {
     final controller = _StubController();
@@ -72,12 +72,12 @@ void main() {
 
 class _StubController extends LocationDetailController {
   _StubController()
-      : super(
-          locationId: 'loc-1',
-          repository: _FakeLocationsRepository(),
-          itemsRepository: _FakeItemsRepository(),
-          cancelToken: CancelToken(),
-        );
+    : super(
+        locationId: 'loc-1',
+        repository: _FakeLocationsRepository(),
+        itemsRepository: _FakeItemsRepository(),
+        cancelToken: CancelToken(),
+      );
 
   bool cancelCalled = false;
 

@@ -9,11 +9,8 @@ class _MockDio extends Mock implements Dio {}
 
 RequestOptions _options() => RequestOptions(path: '', extra: const {});
 
-Response<T> _resp<T>(T data, {int status = 200}) => Response<T>(
-      requestOptions: _options(),
-      data: data,
-      statusCode: status,
-    );
+Response<T> _resp<T>(T data, {int status = 200}) =>
+    Response<T>(requestOptions: _options(), data: data, statusCode: status);
 
 void main() {
   late _MockDio dio;
@@ -31,12 +28,16 @@ void main() {
 
   group('fetchSpools', () {
     test('parses envelope + applies archived query', () async {
-      when(() => dio.get<dynamic>(any(),
-              queryParameters: any(named: 'queryParameters'),
-              cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((invocation) async {
-        final qp = invocation.namedArguments[#queryParameters]
-            as Map<String, dynamic>?;
+      when(
+        () => dio.get<dynamic>(
+          any(),
+          queryParameters: any(named: 'queryParameters'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((invocation) async {
+        final qp =
+            invocation.namedArguments[#queryParameters]
+                as Map<String, dynamic>?;
         expect(qp?['archived'], false);
         return _resp<dynamic>(<String, dynamic>{
           'items': <Map<String, dynamic>>[
@@ -61,12 +62,14 @@ void main() {
   group('createSpool', () {
     test('sends SpoolCreate.toJson()', () async {
       Map<String, dynamic>? captured;
-      when(() => dio.post<Map<String, dynamic>>(
-            any(),
-            data: any(named: 'data'),
-            options: any(named: 'options'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((invocation) async {
+      when(
+        () => dio.post<Map<String, dynamic>>(
+          any(),
+          data: any(named: 'data'),
+          options: any(named: 'options'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((invocation) async {
         captured = invocation.namedArguments[#data] as Map<String, dynamic>;
         return _resp<Map<String, dynamic>>(<String, dynamic>{
           'id': 'spool-1',
@@ -77,12 +80,14 @@ void main() {
         });
       });
 
-      await repo.createSpool(SpoolCreate(
-        materialId: 'mat-1',
-        weightTotal: 1000.0,
-        weightUsed: 0,
-        emptySpoolWeight: 230.0,
-      ));
+      await repo.createSpool(
+        SpoolCreate(
+          materialId: 'mat-1',
+          weightTotal: 1000.0,
+          weightUsed: 0,
+          emptySpoolWeight: 230.0,
+        ),
+      );
 
       expect(captured!['materialId'], 'mat-1');
       expect(captured!['weightTotal'], 1000.0);
@@ -92,39 +97,46 @@ void main() {
   });
 
   group('updateSpool', () {
-    test('routes body through spoolUpdateToJson — sets only weightTotal', () async {
-      Map<String, dynamic>? captured;
-      when(() => dio.put<Map<String, dynamic>>(
+    test(
+      'routes body through spoolUpdateToJson — sets only weightTotal',
+      () async {
+        Map<String, dynamic>? captured;
+        when(
+          () => dio.put<Map<String, dynamic>>(
             any(),
             data: any(named: 'data'),
             options: any(named: 'options'),
             cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((invocation) async {
-        captured = invocation.namedArguments[#data] as Map<String, dynamic>;
-        return _resp<Map<String, dynamic>>(<String, dynamic>{
-          'id': 'spool-1',
-          'materialId': 'mat-1',
-          'weightTotal': 500.0,
-          'weightRemaining': 500.0,
-          'percentRemaining': 100.0,
+          ),
+        ).thenAnswer((invocation) async {
+          captured = invocation.namedArguments[#data] as Map<String, dynamic>;
+          return _resp<Map<String, dynamic>>(<String, dynamic>{
+            'id': 'spool-1',
+            'materialId': 'mat-1',
+            'weightTotal': 500.0,
+            'weightRemaining': 500.0,
+            'percentRemaining': 100.0,
+          });
         });
-      });
 
-      await repo.updateSpool('spool-1', SpoolUpdate(weightTotal: 500.0));
+        await repo.updateSpool('spool-1', SpoolUpdate(weightTotal: 500.0));
 
-      expect(captured!['weightTotal'], 500.0);
-      expect(captured!.containsKey('locationId'), isFalse);
-      expect(captured!.containsKey('extraFields'), isFalse);
-    });
+        expect(captured!['weightTotal'], 500.0);
+        expect(captured!.containsKey('locationId'), isFalse);
+        expect(captured!.containsKey('extraFields'), isFalse);
+      },
+    );
 
     test('clearLocationId emits null + flag', () async {
       Map<String, dynamic>? captured;
-      when(() => dio.put<Map<String, dynamic>>(
-            any(),
-            data: any(named: 'data'),
-            options: any(named: 'options'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((invocation) async {
+      when(
+        () => dio.put<Map<String, dynamic>>(
+          any(),
+          data: any(named: 'data'),
+          options: any(named: 'options'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((invocation) async {
         captured = invocation.namedArguments[#data] as Map<String, dynamic>;
         return _resp<Map<String, dynamic>>(<String, dynamic>{
           'id': 'spool-1',
@@ -145,12 +157,14 @@ void main() {
   group('adjustSpoolWeight', () {
     test('sends WeightAdjustment to /spools/{id}/adjust-weight', () async {
       Map<String, dynamic>? captured;
-      when(() => dio.patch<Map<String, dynamic>>(
-            any(),
-            data: any(named: 'data'),
-            options: any(named: 'options'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((invocation) async {
+      when(
+        () => dio.patch<Map<String, dynamic>>(
+          any(),
+          data: any(named: 'data'),
+          options: any(named: 'options'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((invocation) async {
         captured = invocation.namedArguments[#data] as Map<String, dynamic>;
         return _resp<Map<String, dynamic>>(<String, dynamic>{
           'id': 'spool-1',
@@ -162,27 +176,34 @@ void main() {
         });
       });
 
-      await repo.adjustSpoolWeight('spool-1', WeightAdjustment(weightUsed: 250.0));
+      await repo.adjustSpoolWeight(
+        'spool-1',
+        WeightAdjustment(weightUsed: 250.0),
+      );
 
       expect(captured!['weightUsed'], 250.0);
-      verify(() => dio.patch<Map<String, dynamic>>(
-            PrintingApiPaths.spoolAdjustWeight('spool-1'),
-            data: any(named: 'data'),
-            options: any(named: 'options'),
-            cancelToken: any(named: 'cancelToken'),
-          )).called(1);
+      verify(
+        () => dio.patch<Map<String, dynamic>>(
+          PrintingApiPaths.spoolAdjustWeight('spool-1'),
+          data: any(named: 'data'),
+          options: any(named: 'options'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).called(1);
     });
   });
 
   group('bulkDeleteSpools — wire shape', () {
     test('sends {action: "delete", ids: [...]} — NOT {spoolIds}', () async {
       Map<String, dynamic>? captured;
-      when(() => dio.post<Map<String, dynamic>>(
-            any(),
-            data: any(named: 'data'),
-            options: any(named: 'options'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((invocation) async {
+      when(
+        () => dio.post<Map<String, dynamic>>(
+          any(),
+          data: any(named: 'data'),
+          options: any(named: 'options'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((invocation) async {
         captured = invocation.namedArguments[#data] as Map<String, dynamic>;
         return _resp<Map<String, dynamic>>(<String, dynamic>{
           'affected': 2,
@@ -198,18 +219,25 @@ void main() {
     });
 
     test('affected=0 for foreign IDs is by design (divergence #1)', () async {
-      when(() => dio.post<Map<String, dynamic>>(
-            any(),
-            data: any(named: 'data'),
-            options: any(named: 'options'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => _resp<Map<String, dynamic>>(<String, dynamic>{
-                'affected': 0,
-                'requested': 3,
-              }));
+      when(
+        () => dio.post<Map<String, dynamic>>(
+          any(),
+          data: any(named: 'data'),
+          options: any(named: 'options'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => _resp<Map<String, dynamic>>(<String, dynamic>{
+          'affected': 0,
+          'requested': 3,
+        }),
+      );
 
-      final r = await repo.bulkDeleteSpools(
-          const ['foreign-1', 'foreign-2', 'foreign-3']);
+      final r = await repo.bulkDeleteSpools(const [
+        'foreign-1',
+        'foreign-2',
+        'foreign-3',
+      ]);
       expect(r.affected, 0);
       expect(r.requested, 3);
     });
@@ -218,12 +246,14 @@ void main() {
   group('bulkUpdateSpools — archive / unarchive', () {
     test('sends {action: "archive", ids} and parses affected', () async {
       Map<String, dynamic>? captured;
-      when(() => dio.post<Map<String, dynamic>>(
-            any(),
-            data: any(named: 'data'),
-            options: any(named: 'options'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((invocation) async {
+      when(
+        () => dio.post<Map<String, dynamic>>(
+          any(),
+          data: any(named: 'data'),
+          options: any(named: 'options'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((invocation) async {
         captured = invocation.namedArguments[#data] as Map<String, dynamic>;
         return _resp<Map<String, dynamic>>(<String, dynamic>{
           'affected': 2,
@@ -239,12 +269,14 @@ void main() {
 
     test('sends {action: "unarchive", ids}', () async {
       Map<String, dynamic>? captured;
-      when(() => dio.post<Map<String, dynamic>>(
-            any(),
-            data: any(named: 'data'),
-            options: any(named: 'options'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((invocation) async {
+      when(
+        () => dio.post<Map<String, dynamic>>(
+          any(),
+          data: any(named: 'data'),
+          options: any(named: 'options'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((invocation) async {
         captured = invocation.namedArguments[#data] as Map<String, dynamic>;
         return _resp<Map<String, dynamic>>(<String, dynamic>{
           'affected': 1,

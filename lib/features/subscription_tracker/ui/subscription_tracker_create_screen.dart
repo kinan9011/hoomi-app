@@ -89,8 +89,11 @@ class _SubscriptionTrackerCreateScreenState
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
         final detail = ref
-            .read(subscriptionTrackerDetailControllerProvider(
-                widget.subscriptionId!))
+            .read(
+              subscriptionTrackerDetailControllerProvider(
+                widget.subscriptionId!,
+              ),
+            )
             .detail;
         if (detail != null) {
           _populated = true;
@@ -112,7 +115,9 @@ class _SubscriptionTrackerCreateScreenState
 
   void _populateForm() {
     final detail = ref
-        .read(subscriptionTrackerDetailControllerProvider(widget.subscriptionId!))
+        .read(
+          subscriptionTrackerDetailControllerProvider(widget.subscriptionId!),
+        )
         .detail;
     if (detail == null) return;
 
@@ -125,8 +130,9 @@ class _SubscriptionTrackerCreateScreenState
       _currency = detail.currency.toUpperCase();
       _billingCycle = detail.billingCycle;
       _category = detail.category;
-      _contractDuration =
-          detail.contractDuration.isEmpty ? null : detail.contractDuration;
+      _contractDuration = detail.contractDuration.isEmpty
+          ? null
+          : detail.contractDuration;
       _nextBilling = detail.nextBilling;
     });
   }
@@ -179,9 +185,11 @@ class _SubscriptionTrackerCreateScreenState
 
       if (_isEditing) {
         await ref
-            .read(subscriptionTrackerDetailControllerProvider(
-                    widget.subscriptionId!)
-                .notifier)
+            .read(
+              subscriptionTrackerDetailControllerProvider(
+                widget.subscriptionId!,
+              ).notifier,
+            )
             .update(
               TrackedSubscriptionUpdate(
                 name: _nameController.text.trim(),
@@ -248,7 +256,9 @@ class _SubscriptionTrackerCreateScreenState
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(_isEditing ? l10n.subTrackerEditTitle : l10n.subTrackerCreateTitle),
+        title: Text(
+          _isEditing ? l10n.subTrackerEditTitle : l10n.subTrackerCreateTitle,
+        ),
         leading: IconButton(
           icon: const Icon(Icons.close),
           onPressed: () => context.pop(),
@@ -305,10 +315,12 @@ class _SubscriptionTrackerCreateScreenState
                     flex: 2,
                     child: TextFormField(
                       controller: _amountController,
-                      decoration:
-                          InputDecoration(labelText: l10n.subTrackerAmount),
+                      decoration: InputDecoration(
+                        labelText: l10n.subTrackerAmount,
+                      ),
                       keyboardType: const TextInputType.numberWithOptions(
-                          decimal: true),
+                        decimal: true,
+                      ),
                       textInputAction: TextInputAction.next,
                       validator: (v) {
                         if (v == null || v.trim().isEmpty) {
@@ -326,13 +338,16 @@ class _SubscriptionTrackerCreateScreenState
                     flex: 3,
                     child: DropdownButtonFormField<String>(
                       value: _currency,
-                      decoration:
-                          InputDecoration(labelText: l10n.subTrackerCurrency),
+                      decoration: InputDecoration(
+                        labelText: l10n.subTrackerCurrency,
+                      ),
                       items: _currencies
-                          .map((c) => DropdownMenuItem(
-                                value: c.$1,
-                                child: Text(c.$1),
-                              ))
+                          .map(
+                            (c) => DropdownMenuItem(
+                              value: c.$1,
+                              child: Text(c.$1),
+                            ),
+                          )
                           .toList(),
                       onChanged: (v) => setState(() => _currency = v!),
                     ),
@@ -344,13 +359,16 @@ class _SubscriptionTrackerCreateScreenState
               // Billing Cycle
               DropdownButtonFormField<String>(
                 value: _billingCycle,
-                decoration:
-                    InputDecoration(labelText: l10n.subTrackerBillingCycle),
+                decoration: InputDecoration(
+                  labelText: l10n.subTrackerBillingCycle,
+                ),
                 items: _billingCycles
-                    .map((c) => DropdownMenuItem(
-                          value: c,
-                          child: Text(_cycleLabel(c, l10n)),
-                        ))
+                    .map(
+                      (c) => DropdownMenuItem(
+                        value: c,
+                        child: Text(_cycleLabel(c, l10n)),
+                      ),
+                    )
                     .toList(),
                 onChanged: (v) => setState(() => _billingCycle = v!),
               ),
@@ -363,14 +381,18 @@ class _SubscriptionTrackerCreateScreenState
                   Expanded(
                     child: DropdownButtonFormField<String>(
                       value: _category,
-                      decoration:
-                          InputDecoration(labelText: l10n.subTrackerCategory),
+                      decoration: InputDecoration(
+                        labelText: l10n.subTrackerCategory,
+                      ),
                       items: _categories
-                          .map((c) => DropdownMenuItem(
-                                value: c,
-                                child: Text(
-                                    '${c[0].toUpperCase()}${c.substring(1)}'),
-                              ))
+                          .map(
+                            (c) => DropdownMenuItem(
+                              value: c,
+                              child: Text(
+                                '${c[0].toUpperCase()}${c.substring(1)}',
+                              ),
+                            ),
+                          )
                           .toList(),
                       onChanged: (v) => setState(() => _category = v!),
                     ),
@@ -385,12 +407,15 @@ class _SubscriptionTrackerCreateScreenState
               DropdownButtonFormField<String?>(
                 value: _contractDuration,
                 decoration: InputDecoration(
-                    labelText: l10n.subTrackerContractDurationOptional),
+                  labelText: l10n.subTrackerContractDurationOptional,
+                ),
                 items: _contractDurations
-                    .map((d) => DropdownMenuItem<String?>(
-                          value: d,
-                          child: Text(d ?? l10n.subTrackerFilterAll),
-                        ))
+                    .map(
+                      (d) => DropdownMenuItem<String?>(
+                        value: d,
+                        child: Text(d ?? l10n.subTrackerFilterAll),
+                      ),
+                    )
                     .toList(),
                 onChanged: (v) => setState(() => _contractDuration = v),
               ),
@@ -421,8 +446,9 @@ class _SubscriptionTrackerCreateScreenState
               // Notes (optional)
               TextFormField(
                 controller: _notesController,
-                decoration:
-                    InputDecoration(labelText: l10n.subTrackerNotesOptional),
+                decoration: InputDecoration(
+                  labelText: l10n.subTrackerNotesOptional,
+                ),
                 maxLines: 3,
                 textInputAction: TextInputAction.done,
               ),

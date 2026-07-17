@@ -67,7 +67,9 @@ class _AdminInstanceSettingsScreenState
       _error = null;
     });
     try {
-      final data = await ref.read(adminRepositoryProvider).fetchInstanceSettings();
+      final data = await ref
+          .read(adminRepositoryProvider)
+          .fetchInstanceSettings();
       if (!mounted) return;
       setState(() {
         _registrationEnabled = data['registrationEnabled'] as bool? ?? true;
@@ -124,9 +126,9 @@ class _AdminInstanceSettingsScreenState
       };
       await ref.read(adminRepositoryProvider).updateInstanceSettings(settings);
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Instance settings saved')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Instance settings saved')));
     } catch (e) {
       printLog('[AdminInstanceSettingsScreen] _save: $e');
       if (!mounted) return;
@@ -141,9 +143,7 @@ class _AdminInstanceSettingsScreenState
     final theme = Theme.of(context);
 
     if (_isLoading) {
-      return const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
-      );
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
     return Scaffold(
@@ -154,151 +154,153 @@ class _AdminInstanceSettingsScreenState
             if (_error != null) AuthErrorBanner(message: _error!),
             Expanded(
               child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(
-                horizontal: HoomiSpacing.md,
-                vertical: HoomiSpacing.lg,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Group 1: Registration
-                  Text('Registration', style: theme.textTheme.titleMedium),
-                  SwitchListTile(
-                    title: const Text('Registration Enabled'),
-                    value: _registrationEnabled,
-                    onChanged: (v) => setState(() => _registrationEnabled = v),
-                    contentPadding: EdgeInsets.zero,
-                  ),
-                  SwitchListTile(
-                    title: const Text('Invite Only'),
-                    value: _inviteOnly,
-                    onChanged: (v) => setState(() => _inviteOnly = v),
-                    contentPadding: EdgeInsets.zero,
-                  ),
-                  SwitchListTile(
-                    title: const Text('Require 2FA'),
-                    value: _require2fa,
-                    onChanged: (v) => setState(() => _require2fa = v),
-                    contentPadding: EdgeInsets.zero,
-                  ),
-                  const SizedBox(height: HoomiSpacing.lg),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: HoomiSpacing.md,
+                  vertical: HoomiSpacing.lg,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Group 1: Registration
+                    Text('Registration', style: theme.textTheme.titleMedium),
+                    SwitchListTile(
+                      title: const Text('Registration Enabled'),
+                      value: _registrationEnabled,
+                      onChanged: (v) =>
+                          setState(() => _registrationEnabled = v),
+                      contentPadding: EdgeInsets.zero,
+                    ),
+                    SwitchListTile(
+                      title: const Text('Invite Only'),
+                      value: _inviteOnly,
+                      onChanged: (v) => setState(() => _inviteOnly = v),
+                      contentPadding: EdgeInsets.zero,
+                    ),
+                    SwitchListTile(
+                      title: const Text('Require 2FA'),
+                      value: _require2fa,
+                      onChanged: (v) => setState(() => _require2fa = v),
+                      contentPadding: EdgeInsets.zero,
+                    ),
+                    const SizedBox(height: HoomiSpacing.lg),
 
-                  // Group 2: Localization
-                  Text('Localization', style: theme.textTheme.titleMedium),
-                  const SizedBox(height: HoomiSpacing.sm),
-                  TextFormField(
-                    controller: _defaultCurrencyCtrl,
-                    decoration: const InputDecoration(
-                      labelText: 'Default Currency',
-                      hintText: 'USD',
+                    // Group 2: Localization
+                    Text('Localization', style: theme.textTheme.titleMedium),
+                    const SizedBox(height: HoomiSpacing.sm),
+                    TextFormField(
+                      controller: _defaultCurrencyCtrl,
+                      decoration: const InputDecoration(
+                        labelText: 'Default Currency',
+                        hintText: 'USD',
+                      ),
+                      textInputAction: TextInputAction.next,
                     ),
-                    textInputAction: TextInputAction.next,
-                  ),
-                  const SizedBox(height: HoomiSpacing.md),
-                  TextFormField(
-                    controller: _defaultTimezoneCtrl,
-                    decoration: const InputDecoration(
-                      labelText: 'Default Timezone',
-                      hintText: 'UTC',
+                    const SizedBox(height: HoomiSpacing.md),
+                    TextFormField(
+                      controller: _defaultTimezoneCtrl,
+                      decoration: const InputDecoration(
+                        labelText: 'Default Timezone',
+                        hintText: 'UTC',
+                      ),
+                      textInputAction: TextInputAction.next,
                     ),
-                    textInputAction: TextInputAction.next,
-                  ),
-                  const SizedBox(height: HoomiSpacing.lg),
+                    const SizedBox(height: HoomiSpacing.lg),
 
-                  // Group 3: Limits
-                  Text('Limits', style: theme.textTheme.titleMedium),
-                  const SizedBox(height: HoomiSpacing.sm),
-                  TextFormField(
-                    controller: _maxCollectionsCtrl,
-                    decoration: const InputDecoration(
-                      labelText: 'Max Collections Per User',
+                    // Group 3: Limits
+                    Text('Limits', style: theme.textTheme.titleMedium),
+                    const SizedBox(height: HoomiSpacing.sm),
+                    TextFormField(
+                      controller: _maxCollectionsCtrl,
+                      decoration: const InputDecoration(
+                        labelText: 'Max Collections Per User',
+                      ),
+                      keyboardType: TextInputType.number,
+                      textInputAction: TextInputAction.next,
                     ),
-                    keyboardType: TextInputType.number,
-                    textInputAction: TextInputAction.next,
-                  ),
-                  const SizedBox(height: HoomiSpacing.md),
-                  TextFormField(
-                    controller: _maxMembersCtrl,
-                    decoration: const InputDecoration(
-                      labelText: 'Max Members Per Collection',
+                    const SizedBox(height: HoomiSpacing.md),
+                    TextFormField(
+                      controller: _maxMembersCtrl,
+                      decoration: const InputDecoration(
+                        labelText: 'Max Members Per Collection',
+                      ),
+                      keyboardType: TextInputType.number,
+                      textInputAction: TextInputAction.next,
                     ),
-                    keyboardType: TextInputType.number,
-                    textInputAction: TextInputAction.next,
-                  ),
-                  const SizedBox(height: HoomiSpacing.md),
-                  TextFormField(
-                    controller: _storageLimitCtrl,
-                    decoration: const InputDecoration(
-                      labelText: 'Storage Limit',
+                    const SizedBox(height: HoomiSpacing.md),
+                    TextFormField(
+                      controller: _storageLimitCtrl,
+                      decoration: const InputDecoration(
+                        labelText: 'Storage Limit',
+                      ),
+                      keyboardType: TextInputType.number,
+                      textInputAction: TextInputAction.next,
                     ),
-                    keyboardType: TextInputType.number,
-                    textInputAction: TextInputAction.next,
-                  ),
-                  const SizedBox(height: HoomiSpacing.lg),
+                    const SizedBox(height: HoomiSpacing.lg),
 
-                  // Group 4: Subscriptions
-                  Text('Subscriptions', style: theme.textTheme.titleMedium),
-                  SwitchListTile(
-                    title: const Text('Subscriptions Enabled'),
-                    value: _subscriptionsEnabled,
-                    onChanged: (v) =>
-                        setState(() => _subscriptionsEnabled = v),
-                    contentPadding: EdgeInsets.zero,
-                  ),
-                  TextFormField(
-                    controller: _graceHoursCtrl,
-                    decoration: const InputDecoration(
-                      labelText: 'Grace Period (hours)',
+                    // Group 4: Subscriptions
+                    Text('Subscriptions', style: theme.textTheme.titleMedium),
+                    SwitchListTile(
+                      title: const Text('Subscriptions Enabled'),
+                      value: _subscriptionsEnabled,
+                      onChanged: (v) =>
+                          setState(() => _subscriptionsEnabled = v),
+                      contentPadding: EdgeInsets.zero,
                     ),
-                    keyboardType: TextInputType.number,
-                    textInputAction: TextInputAction.next,
-                  ),
-                  const SizedBox(height: HoomiSpacing.lg),
-
-                  // Group 5: Features
-                  Text('Features', style: theme.textTheme.titleMedium),
-                  SwitchListTile(
-                    title: const Text('Owner Role Management Enabled'),
-                    value: _ownerRoleManagementEnabled,
-                    onChanged: (v) =>
-                        setState(() => _ownerRoleManagementEnabled = v),
-                    contentPadding: EdgeInsets.zero,
-                  ),
-                  SwitchListTile(
-                    title: const Text('Self-Select Free Tier'),
-                    value: _selfSelectFreeTierEnabled,
-                    onChanged: (v) =>
-                        setState(() => _selfSelectFreeTierEnabled = v),
-                    contentPadding: EdgeInsets.zero,
-                  ),
-                  SwitchListTile(
-                    title: const Text('Landing Page Enabled'),
-                    value: _landingPageEnabled,
-                    onChanged: (v) =>
-                        setState(() => _landingPageEnabled = v),
-                    contentPadding: EdgeInsets.zero,
-                  ),
-                  const SizedBox(height: HoomiSpacing.xl),
-
-                  // Save button
-                  SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton(
-                      onPressed: _isSaving ? null : _save,
-                      child: _isSaving
-                          ? const SizedBox(
-                              width: 16,
-                              height: 16,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : const Text('Save Changes'),
+                    TextFormField(
+                      controller: _graceHoursCtrl,
+                      decoration: const InputDecoration(
+                        labelText: 'Grace Period (hours)',
+                      ),
+                      keyboardType: TextInputType.number,
+                      textInputAction: TextInputAction.next,
                     ),
-                  ),
-                ],
+                    const SizedBox(height: HoomiSpacing.lg),
+
+                    // Group 5: Features
+                    Text('Features', style: theme.textTheme.titleMedium),
+                    SwitchListTile(
+                      title: const Text('Owner Role Management Enabled'),
+                      value: _ownerRoleManagementEnabled,
+                      onChanged: (v) =>
+                          setState(() => _ownerRoleManagementEnabled = v),
+                      contentPadding: EdgeInsets.zero,
+                    ),
+                    SwitchListTile(
+                      title: const Text('Self-Select Free Tier'),
+                      value: _selfSelectFreeTierEnabled,
+                      onChanged: (v) =>
+                          setState(() => _selfSelectFreeTierEnabled = v),
+                      contentPadding: EdgeInsets.zero,
+                    ),
+                    SwitchListTile(
+                      title: const Text('Landing Page Enabled'),
+                      value: _landingPageEnabled,
+                      onChanged: (v) => setState(() => _landingPageEnabled = v),
+                      contentPadding: EdgeInsets.zero,
+                    ),
+                    const SizedBox(height: HoomiSpacing.xl),
+
+                    // Save button
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton(
+                        onPressed: _isSaving ? null : _save,
+                        child: _isSaving
+                            ? const SizedBox(
+                                width: 16,
+                                height: 16,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            : const Text('Save Changes'),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-        ],
+          ],
         ),
       ),
     );

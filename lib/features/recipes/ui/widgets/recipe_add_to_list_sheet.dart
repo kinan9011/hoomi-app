@@ -37,8 +37,7 @@ class _RecipeAddToListSheetState extends ConsumerState<RecipeAddToListSheet> {
     final state = ref.read(recipeDetailControllerProvider(widget.recipeId));
     final ingredients = state.detail?.ingredients ?? const [];
     for (final ing in ingredients) {
-      _qtyCtrls[ing.id] =
-          TextEditingController(text: ing.quantity.toString());
+      _qtyCtrls[ing.id] = TextEditingController(text: ing.quantity.toString());
     }
   }
 
@@ -104,20 +103,19 @@ class _RecipeAddToListSheetState extends ConsumerState<RecipeAddToListSheet> {
     final textTheme = Theme.of(context).textTheme;
     final listsState = ref.watch(shoppingListsControllerProvider);
     final detail = ref.watch(recipeDetailControllerProvider(widget.recipeId));
-    final result = ref.watch(recipeAddToListControllerProvider(widget.recipeId));
+    final result = ref.watch(
+      recipeAddToListControllerProvider(widget.recipeId),
+    );
 
     final activeLists = listsState.items
-        .where(
-          (l) =>
-              l.status == ShoppingListStatus.active && !l.isTemplate,
-        )
+        .where((l) => l.status == ShoppingListStatus.active && !l.isTemplate)
         .toList(growable: false);
 
     _selectedListId ??= activeLists.isNotEmpty ? activeLists.first.id : null;
 
-    final ingredients = detail.detail?.ingredients ?? const <RecipeIngredientOut>[];
-    final isSubmitting =
-        result.status == RecipeAddToListStatus.submitting;
+    final ingredients =
+        detail.detail?.ingredients ?? const <RecipeIngredientOut>[];
+    final isSubmitting = result.status == RecipeAddToListStatus.submitting;
 
     return SafeArea(
       child: Padding(
@@ -125,8 +123,7 @@ class _RecipeAddToListSheetState extends ConsumerState<RecipeAddToListSheet> {
           left: HoomiSpacing.lg,
           right: HoomiSpacing.lg,
           top: HoomiSpacing.lg,
-          bottom:
-              MediaQuery.viewInsetsOf(context).bottom + HoomiSpacing.lg,
+          bottom: MediaQuery.viewInsetsOf(context).bottom + HoomiSpacing.lg,
         ),
         child: SingleChildScrollView(
           child: Column(
@@ -139,16 +136,14 @@ class _RecipeAddToListSheetState extends ConsumerState<RecipeAddToListSheet> {
                   height: 4,
                   decoration: BoxDecoration(
                     color: colors.hairlineSoft,
-                    borderRadius:
-                        BorderRadius.circular(HoomiSpacing.radiusFull),
+                    borderRadius: BorderRadius.circular(
+                      HoomiSpacing.radiusFull,
+                    ),
                   ),
                 ),
               ),
               const SizedBox(height: HoomiSpacing.md),
-              Text(
-                'Add to Shopping List',
-                style: textTheme.titleLarge,
-              ),
+              Text('Add to Shopping List', style: textTheme.titleLarge),
               const SizedBox(height: HoomiSpacing.md),
               if (activeLists.isEmpty)
                 Text(
@@ -163,8 +158,9 @@ class _RecipeAddToListSheetState extends ConsumerState<RecipeAddToListSheet> {
                     filled: true,
                     fillColor: colors.surfaceAlt,
                     border: OutlineInputBorder(
-                      borderRadius:
-                          BorderRadius.circular(HoomiSpacing.radiusMd),
+                      borderRadius: BorderRadius.circular(
+                        HoomiSpacing.radiusMd,
+                      ),
                       borderSide: BorderSide.none,
                     ),
                   ),
@@ -172,10 +168,7 @@ class _RecipeAddToListSheetState extends ConsumerState<RecipeAddToListSheet> {
                       .map(
                         (l) => DropdownMenuItem(
                           value: l.id,
-                          child: Text(
-                            l.name,
-                            overflow: TextOverflow.ellipsis,
-                          ),
+                          child: Text(l.name, overflow: TextOverflow.ellipsis),
                         ),
                       )
                       .toList(),
@@ -188,8 +181,7 @@ class _RecipeAddToListSheetState extends ConsumerState<RecipeAddToListSheet> {
                   filled: true,
                   fillColor: colors.surfaceAlt,
                   border: OutlineInputBorder(
-                    borderRadius:
-                        BorderRadius.circular(HoomiSpacing.radiusMd),
+                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
                     borderSide: BorderSide.none,
                   ),
                 ),
@@ -202,20 +194,15 @@ class _RecipeAddToListSheetState extends ConsumerState<RecipeAddToListSheet> {
               SegmentedButton<String>(
                 segments: const [
                   ButtonSegment(value: 'all', label: Text('All')),
-                  ButtonSegment(
-                      value: 'missing-only', label: Text('Missing')),
+                  ButtonSegment(value: 'missing-only', label: Text('Missing')),
                   ButtonSegment(value: 'selected', label: Text('Selected')),
                 ],
                 selected: {_mode},
-                onSelectionChanged: (s) =>
-                    setState(() => _mode = s.first),
+                onSelectionChanged: (s) => setState(() => _mode = s.first),
               ),
               const SizedBox(height: HoomiSpacing.md),
               if (ingredients.isNotEmpty) ...[
-                Text(
-                  'Ingredients',
-                  style: textTheme.titleSmall,
-                ),
+                Text('Ingredients', style: textTheme.titleSmall),
                 const SizedBox(height: HoomiSpacing.sm),
                 for (final ing in ingredients)
                   Padding(
@@ -271,7 +258,8 @@ class _RecipeAddToListSheetState extends ConsumerState<RecipeAddToListSheet> {
               SizedBox(
                 width: double.infinity,
                 child: FilledButton(
-                  onPressed: (isSubmitting ||
+                  onPressed:
+                      (isSubmitting ||
                           _selectedListId == null ||
                           activeLists.isEmpty)
                       ? null

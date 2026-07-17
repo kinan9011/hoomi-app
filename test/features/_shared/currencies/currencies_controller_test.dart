@@ -40,7 +40,7 @@ void main() {
     await prefs.setString(
       'currencies_cache_v1',
       '[{"code":"USD","name":"US Dollar","symbol":"\$"},'
-      '{"code":"EUR","name":"Euro","symbol":"€"}]',
+          '{"code":"EUR","name":"Euro","symbol":"€"}]',
     );
 
     final ctl = CurrenciesController(repository: repo, prefs: prefs)
@@ -119,34 +119,41 @@ void main() {
     expect(ctl.state, isEmpty);
   });
 
-  test('refresh returns false when setString returns false (state preserved)',
-      () async {
-    final mockPrefs = _MockPrefs();
-    when(() => mockPrefs.getString(any())).thenReturn(null);
-    when(() => mockPrefs.setString(any(), any())).thenAnswer((_) async => false);
-    when(() => repo.fetchCurrencies()).thenAnswer((_) async => [usd()]);
+  test(
+    'refresh returns false when setString returns false (state preserved)',
+    () async {
+      final mockPrefs = _MockPrefs();
+      when(() => mockPrefs.getString(any())).thenReturn(null);
+      when(
+        () => mockPrefs.setString(any(), any()),
+      ).thenAnswer((_) async => false);
+      when(() => repo.fetchCurrencies()).thenAnswer((_) async => [usd()]);
 
-    final ctl = CurrenciesController(repository: repo, prefs: mockPrefs);
-    final ok = await ctl.refresh();
+      final ctl = CurrenciesController(repository: repo, prefs: mockPrefs);
+      final ok = await ctl.refresh();
 
-    expect(ok, isFalse);
-    expect(ctl.state, isEmpty);
-    verify(() => mockPrefs.setString('currencies_cache_v1', any())).called(1);
-  });
+      expect(ok, isFalse);
+      expect(ctl.state, isEmpty);
+      verify(() => mockPrefs.setString('currencies_cache_v1', any())).called(1);
+    },
+  );
 
-  test('refresh returns false when setString throws (state preserved)',
-      () async {
-    silenceLogger();
-    final mockPrefs = _MockPrefs();
-    when(() => mockPrefs.getString(any())).thenReturn(null);
-    when(() => mockPrefs.setString(any(), any()))
-        .thenThrow(Exception('disk full'));
-    when(() => repo.fetchCurrencies()).thenAnswer((_) async => [usd()]);
+  test(
+    'refresh returns false when setString throws (state preserved)',
+    () async {
+      silenceLogger();
+      final mockPrefs = _MockPrefs();
+      when(() => mockPrefs.getString(any())).thenReturn(null);
+      when(
+        () => mockPrefs.setString(any(), any()),
+      ).thenThrow(Exception('disk full'));
+      when(() => repo.fetchCurrencies()).thenAnswer((_) async => [usd()]);
 
-    final ctl = CurrenciesController(repository: repo, prefs: mockPrefs);
-    final ok = await ctl.refresh();
+      final ctl = CurrenciesController(repository: repo, prefs: mockPrefs);
+      final ok = await ctl.refresh();
 
-    expect(ok, isFalse);
-    expect(ctl.state, isEmpty);
-  });
+      expect(ok, isFalse);
+      expect(ctl.state, isEmpty);
+    },
+  );
 }

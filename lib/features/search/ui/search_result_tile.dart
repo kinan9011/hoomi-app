@@ -45,7 +45,9 @@ class SearchResultTile extends StatelessWidget {
         subtitle: item.location != null
             ? Text(
                 item.location!.name,
-                style: theme.textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: colors.inkSoft,
+                ),
               )
             : null,
         trailing: Icon(
@@ -63,7 +65,11 @@ class SearchResultTile extends StatelessWidget {
     final lowerName = name.toLowerCase();
     final lowerQuery = query.toLowerCase();
     final matchIndex = lowerName.indexOf(lowerQuery);
-    final baseStyle = Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700) ?? const TextStyle(fontWeight: FontWeight.w700);
+    final baseStyle =
+        Theme.of(
+          context,
+        ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700) ??
+        const TextStyle(fontWeight: FontWeight.w700);
 
     if (matchIndex < 0 || query.isEmpty) {
       return Text(name, style: baseStyle.copyWith(color: colors.ink));
@@ -80,10 +86,7 @@ class SearchResultTile extends StatelessWidget {
           if (before.isNotEmpty) TextSpan(text: before),
           TextSpan(
             text: match,
-            style: TextStyle(
-              fontWeight: FontWeight.w700,
-              color: colors.accent,
-            ),
+            style: TextStyle(fontWeight: FontWeight.w700, color: colors.accent),
           ),
           if (after.isNotEmpty) TextSpan(text: after),
         ],

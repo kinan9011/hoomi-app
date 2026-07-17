@@ -29,8 +29,7 @@ class ItemDeleteDialog {
       builder: (_) => ConfirmDeleteSheet(
         icon: Icons.delete_outline,
         title: 'Delete item?',
-        description:
-            'This will permanently remove the item and all its data.',
+        description: 'This will permanently remove the item and all its data.',
         onConfirm: onConfirm,
         destructiveLabel: 'Delete',
         keepLabel: 'Keep item',

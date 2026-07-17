@@ -23,8 +23,9 @@ class SuppliesCategoryPickerSheet extends ConsumerWidget {
     final textTheme = Theme.of(context).textTheme;
     final viewInsets = MediaQuery.viewInsetsOf(context);
 
-    final categories =
-        ref.watch(suppliesCategoriesControllerProvider).categories;
+    final categories = ref
+        .watch(suppliesCategoriesControllerProvider)
+        .categories;
 
     return Padding(
       padding: EdgeInsets.fromLTRB(
@@ -45,8 +46,7 @@ class SuppliesCategoryPickerSheet extends ConsumerWidget {
                 height: 4,
                 decoration: BoxDecoration(
                   color: colors.surfaceAlt,
-                  borderRadius:
-                      BorderRadius.circular(HoomiSpacing.radiusFull),
+                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
                 ),
               ),
             ),
@@ -84,9 +84,7 @@ class SuppliesCategoryPickerSheet extends ConsumerWidget {
                 subtitle: cat.description.isNotEmpty
                     ? Text(cat.description, style: textTheme.bodySmall)
                     : null,
-                trailing: selectedCategoryId == cat.id
-                    ? null
-                    : null,
+                trailing: selectedCategoryId == cat.id ? null : null,
                 onTap: () {
                   onSelected(cat.id);
                   Navigator.of(context).pop();

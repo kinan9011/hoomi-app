@@ -70,35 +70,35 @@ class RoleListTile extends ConsumerWidget {
               size: 16,
             )
           : canManage
-              ? Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (onEdit != null)
-                      IconButton(
-                        icon: const Icon(Icons.edit_outlined),
-                        onPressed: onEdit,
-                        tooltip: 'Edit role',
+          ? Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (onEdit != null)
+                  IconButton(
+                    icon: const Icon(Icons.edit_outlined),
+                    onPressed: onEdit,
+                    tooltip: 'Edit role',
+                  ),
+                const SizedBox(width: HoomiSpacing.xs),
+                isDeleting
+                    ? const SizedBox(
+                        width: 16,
+                        height: 16,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : IconButton(
+                        icon: Icon(
+                          Icons.delete_outline,
+                          color: colorScheme.error,
+                        ),
+                        onPressed: () => ref
+                            .read(rolesControllerProvider.notifier)
+                            .deleteRole(role.id),
+                        tooltip: 'Delete role',
                       ),
-                    const SizedBox(width: HoomiSpacing.xs),
-                    isDeleting
-                        ? const SizedBox(
-                            width: 16,
-                            height: 16,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : IconButton(
-                            icon: Icon(
-                              Icons.delete_outline,
-                              color: colorScheme.error,
-                            ),
-                            onPressed: () => ref
-                                .read(rolesControllerProvider.notifier)
-                                .deleteRole(role.id),
-                            tooltip: 'Delete role',
-                          ),
-                  ],
-                )
-              : null,
+              ],
+            )
+          : null,
     );
   }
 }

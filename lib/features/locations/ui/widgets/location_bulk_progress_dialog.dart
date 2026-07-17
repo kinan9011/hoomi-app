@@ -13,7 +13,9 @@ class LocationBulkProgressDialog extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final progress = ref.watch(
-      locationDetailControllerProvider(locationId).select((s) => s.bulkProgress),
+      locationDetailControllerProvider(
+        locationId,
+      ).select((s) => s.bulkProgress),
     );
     if (progress == null) return const SizedBox.shrink();
     final value = progress.total == 0 ? null : progress.done / progress.total;
@@ -34,8 +36,8 @@ class LocationBulkProgressDialog extends ConsumerWidget {
           onPressed: progress.status == BulkProgressStatus.cancelling
               ? null
               : () => ref
-                  .read(locationDetailControllerProvider(locationId).notifier)
-                  .cancelBulkProgress(),
+                    .read(locationDetailControllerProvider(locationId).notifier)
+                    .cancelBulkProgress(),
           child: Text(l10n.locationBulkCancel),
         ),
       ],

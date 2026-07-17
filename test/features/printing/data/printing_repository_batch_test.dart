@@ -9,11 +9,8 @@ class _MockDio extends Mock implements Dio {}
 
 RequestOptions _options() => RequestOptions(path: '', extra: const {});
 
-Response<T> _resp<T>(T data, {int status = 200}) => Response<T>(
-      requestOptions: _options(),
-      data: data,
-      statusCode: status,
-    );
+Response<T> _resp<T>(T data, {int status = 200}) =>
+    Response<T>(requestOptions: _options(), data: data, statusCode: status);
 
 void main() {
   late _MockDio dio;
@@ -32,12 +29,14 @@ void main() {
   group('batchCreateSpools — wire shape', () {
     test('sends flat array of items (not {spools: [...]})', () async {
       List<dynamic>? captured;
-      when(() => dio.post<dynamic>(
-            any(),
-            data: any(named: 'data'),
-            options: any(named: 'options'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((invocation) async {
+      when(
+        () => dio.post<dynamic>(
+          any(),
+          data: any(named: 'data'),
+          options: any(named: 'options'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((invocation) async {
         captured = invocation.namedArguments[#data] as List<dynamic>;
         return _resp<dynamic>(<Map<String, dynamic>>[
           {
@@ -62,12 +61,14 @@ void main() {
 
     test('each row gets count=1 by default (was 500 single field)', () async {
       List<dynamic>? captured;
-      when(() => dio.post<dynamic>(
-            any(),
-            data: any(named: 'data'),
-            options: any(named: 'options'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((invocation) async {
+      when(
+        () => dio.post<dynamic>(
+          any(),
+          data: any(named: 'data'),
+          options: any(named: 'options'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((invocation) async {
         captured = invocation.namedArguments[#data] as List<dynamic>;
         return _resp<dynamic>(<Map<String, dynamic>>[
           {
@@ -99,38 +100,43 @@ void main() {
 
     test('rejects > 50 rows client-side (defensive cap)', () async {
       final list = List.generate(
-          51, (_) => SpoolCreate(materialId: 'mat-1', weightTotal: 1000.0));
-      expect(
-        () => repo.batchCreateSpools(list),
-        throwsA(isA<ArgumentError>()),
+        51,
+        (_) => SpoolCreate(materialId: 'mat-1', weightTotal: 1000.0),
       );
+      expect(() => repo.batchCreateSpools(list), throwsA(isA<ArgumentError>()));
     });
 
     test('hits POST /spools/batch (not /bulk)', () async {
-      when(() => dio.post<dynamic>(
-            any(),
-            data: any(named: 'data'),
-            options: any(named: 'options'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => _resp<dynamic>(<Map<String, dynamic>>[
-                {
-                  'id': 's1',
-                  'materialId': 'mat-1',
-                  'weightTotal': 1000.0,
-                  'weightRemaining': 1000.0,
-                  'percentRemaining': 100.0,
-                },
-              ]));
+      when(
+        () => dio.post<dynamic>(
+          any(),
+          data: any(named: 'data'),
+          options: any(named: 'options'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => _resp<dynamic>(<Map<String, dynamic>>[
+          {
+            'id': 's1',
+            'materialId': 'mat-1',
+            'weightTotal': 1000.0,
+            'weightRemaining': 1000.0,
+            'percentRemaining': 100.0,
+          },
+        ]),
+      );
 
       await repo.batchCreateSpools([
         SpoolCreate(materialId: 'mat-1', weightTotal: 1000.0),
       ]);
-      verify(() => dio.post<dynamic>(
-            PrintingApiPaths.spoolsBatch,
-            data: any(named: 'data'),
-            options: any(named: 'options'),
-            cancelToken: any(named: 'cancelToken'),
-          )).called(1);
+      verify(
+        () => dio.post<dynamic>(
+          PrintingApiPaths.spoolsBatch,
+          data: any(named: 'data'),
+          options: any(named: 'options'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).called(1);
     });
   });
 }

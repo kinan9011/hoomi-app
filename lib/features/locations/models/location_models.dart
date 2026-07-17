@@ -27,7 +27,8 @@ class LocationSummary with _$LocationSummary {
     required DateTime createdAt,
     required DateTime updatedAt,
     LocationRelationSummary? parent,
-    @Default(<LocationRelationSummary>[]) List<LocationRelationSummary> children,
+    @Default(<LocationRelationSummary>[])
+    List<LocationRelationSummary> children,
     @Default(0) int itemCount,
     num? totalPrice,
   }) = _LocationSummary;
@@ -92,10 +93,8 @@ class LocationUpdateInput with _$LocationUpdateInput {
 
 @freezed
 class ItemTreeNode with _$ItemTreeNode {
-  const factory ItemTreeNode({
-    required String id,
-    required String name,
-  }) = _ItemTreeNode;
+  const factory ItemTreeNode({required String id, required String name}) =
+      _ItemTreeNode;
 
   factory ItemTreeNode.fromJson(Map<String, dynamic> json) =>
       _$ItemTreeNodeFromJson(json);
@@ -125,9 +124,9 @@ class FloorPlan with _$FloorPlan {
     // ponytail: server stores `markers` as a JSON-encoded string ("[]"),
     // not a JSON array — custom decoder handles both shapes.
     @JsonKey(fromJson: _markersFromJson)
-    @Default(<FloorPlanMarker>[]) List<FloorPlanMarker> markers,
+    @Default(<FloorPlanMarker>[])
+    List<FloorPlanMarker> markers,
   }) = _FloorPlan;
-
 
   factory FloorPlan.fromJson(Map<String, dynamic> json) =>
       _$FloorPlanFromJson(json);

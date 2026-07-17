@@ -27,14 +27,17 @@ class PrintingMaterialDonut extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     final grandTotal = data.fold<double>(0, (sum, e) => sum + e.weightG);
-    final totalFormatted =
-        NumberFormat.compact(locale: locale).format(grandTotal);
+    final totalFormatted = NumberFormat.compact(
+      locale: locale,
+    ).format(grandTotal);
 
     final semanticsLabel = () {
       final pts = data
           .take(5)
-          .map((e) =>
-              '${e.material} ${NumberFormat.compact(locale: locale).format(e.weightG)}g')
+          .map(
+            (e) =>
+                '${e.material} ${NumberFormat.compact(locale: locale).format(e.weightG)}g',
+          )
           .join(', ');
       return '${l10n.semanticsDonutChart}: ${l10n.printingMaterialDonutSemantics}, $pts';
     }();
@@ -69,14 +72,8 @@ class PrintingMaterialDonut extends StatelessWidget {
                 Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
-                      totalFormatted,
-                      style: theme.textTheme.titleLarge,
-                    ),
-                    Text(
-                      'g total',
-                      style: theme.textTheme.bodySmall,
-                    ),
+                    Text(totalFormatted, style: theme.textTheme.titleLarge),
+                    Text('g total', style: theme.textTheme.bodySmall),
                   ],
                 ),
               ],
@@ -93,11 +90,13 @@ class PrintingMaterialDonut extends StatelessWidget {
               children: List.generate(data.length, (i) {
                 final entry = data[i];
                 final color = _segmentColor(i, colors);
-                final valueFormatted =
-                    NumberFormat.compact(locale: locale).format(entry.weightG);
+                final valueFormatted = NumberFormat.compact(
+                  locale: locale,
+                ).format(entry.weightG);
                 return Padding(
-                  padding:
-                      const EdgeInsets.symmetric(vertical: HoomiSpacing.xs / 2),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: HoomiSpacing.xs / 2,
+                  ),
                   child: Row(
                     children: [
                       Container(

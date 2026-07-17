@@ -38,14 +38,11 @@ void main() {
     );
     final repo = _StubRepo(fp);
     await tester.pumpWidget(
-      _wrap(
-        const ExpensesFormatPreferencesScreen(),
-        [
-          formatPreferencesControllerProvider.overrideWith(
-            (ref) => _StubController(_Loaded(fp), repo),
-          ),
-        ],
-      ),
+      _wrap(const ExpensesFormatPreferencesScreen(), [
+        formatPreferencesControllerProvider.overrideWith(
+          (ref) => _StubController(_Loaded(fp), repo),
+        ),
+      ]),
     );
     await tester.pumpAndSettle();
     expect(find.text('yyyy-MM-dd'), findsOneWidget);
@@ -55,14 +52,12 @@ void main() {
   testWidgets('renders loading state when no preferences yet', (tester) async {
     final repo = _StubRepo(null);
     await tester.pumpWidget(
-      _wrap(
-        const ExpensesFormatPreferencesScreen(),
-        [
-          formatPreferencesControllerProvider.overrideWith(
-            (ref) => _StubController(const FormatPreferencesState.initial(), repo),
-          ),
-        ],
-      ),
+      _wrap(const ExpensesFormatPreferencesScreen(), [
+        formatPreferencesControllerProvider.overrideWith(
+          (ref) =>
+              _StubController(const FormatPreferencesState.initial(), repo),
+        ),
+      ]),
     );
     await tester.pump();
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
@@ -70,27 +65,27 @@ void main() {
 }
 
 class _Loaded extends FormatPreferencesState {
-  const _Loaded(this.pref) : super(
-    status: FormatPreferencesStatus.loaded,
-    preferences: null,
-    error: null,
-  );
+  const _Loaded(this.pref)
+    : super(
+        status: FormatPreferencesStatus.loaded,
+        preferences: null,
+        error: null,
+      );
   // ignore: unused_element_parameter
   final FormatPreferences pref;
 }
 
 class _StubController extends FormatPreferencesController {
   _StubController(FormatPreferencesState initial, this._stubRepo)
-      : super(
-          repository: _stubRepo,
-          cancelToken: CancelToken(),
-        ) {
+    : super(repository: _stubRepo, cancelToken: CancelToken()) {
     state = initial is _Loaded
         ? const FormatPreferencesState(
             status: FormatPreferencesStatus.loaded,
             preferences: null,
             error: null,
-          ).copyWith(preferences: (initial as dynamic).pref as FormatPreferences)
+          ).copyWith(
+            preferences: (initial as dynamic).pref as FormatPreferences,
+          )
         : initial;
   }
 
@@ -103,12 +98,10 @@ class _StubRepo extends ExpensesRepository {
   @override
   Future<FormatPreferences> fetchFormatPreferences({
     CancelToken? cancelToken,
-  }) async =>
-      _fp!;
+  }) async => _fp!;
   @override
   Future<FormatPreferences> setFormatPreferences(
     FormatPreferences request, {
     CancelToken? cancelToken,
-  }) async =>
-      request;
+  }) async => request;
 }

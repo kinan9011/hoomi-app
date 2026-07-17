@@ -17,13 +17,19 @@ class DashboardRepository {
 
   Future<GroupStatistics> fetchStatistics({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>('/api/v1/groups/statistics', cancelToken: cancelToken),
+      () => _dio.get<Map<String, dynamic>>(
+        '/api/v1/groups/statistics',
+        cancelToken: cancelToken,
+      ),
     );
 
     return GroupStatistics.fromJson(response.data ?? const {});
   }
 
-  Future<RecentItemsPage> fetchRecentItems({int pageSize = 10, CancelToken? cancelToken}) async {
+  Future<RecentItemsPage> fetchRecentItems({
+    int pageSize = 10,
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
         '/api/v1/items',
@@ -46,11 +52,7 @@ class DashboardRepository {
     final response = await _guard(
       () => _dio.get<List<dynamic>>(
         '/api/v1/maintenance',
-        queryParameters: {
-          'status': 'scheduled',
-          'page': 1,
-          'pageSize': limit,
-        },
+        queryParameters: {'status': 'scheduled', 'page': 1, 'pageSize': limit},
         cancelToken: cancelToken,
       ),
     );
@@ -67,7 +69,11 @@ class DashboardRepository {
       return await request();
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) rethrow;
-      printError(error, error.stackTrace, '[DashboardRepository] request failed');
+      printError(
+        error,
+        error.stackTrace,
+        '[DashboardRepository] request failed',
+      );
       throw ApiErrorMapper.map(error);
     }
   }

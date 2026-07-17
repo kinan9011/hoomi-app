@@ -30,8 +30,7 @@ class ShoppingItemLinkSheet extends ConsumerStatefulWidget {
       _ShoppingItemLinkSheetState();
 }
 
-class _ShoppingItemLinkSheetState
-    extends ConsumerState<ShoppingItemLinkSheet> {
+class _ShoppingItemLinkSheetState extends ConsumerState<ShoppingItemLinkSheet> {
   final _searchController = TextEditingController();
   List<_LinkCandidate> _results = [];
   bool _loading = false;
@@ -56,32 +55,43 @@ class _ShoppingItemLinkSheetState
     try {
       if (_isFood) {
         final repo = ref.read(foodRepositoryProvider);
-        final result = await repo.fetchFoodItems(FoodItemQuery(q: query, limit: 50));
+        final result = await repo.fetchFoodItems(
+          FoodItemQuery(q: query, limit: 50),
+        );
         _results = result.items
-            .map((e) => _LinkCandidate(
-                  id: e.id,
-                  name: e.name,
-                  subtitle: '${e.quantity} ${e.unit.toJson()}',
-                  isFoodItem: true,
-                ))
+            .map(
+              (e) => _LinkCandidate(
+                id: e.id,
+                name: e.name,
+                subtitle: '${e.quantity} ${e.unit.toJson()}',
+                isFoodItem: true,
+              ),
+            )
             .toList();
       } else {
         final repo = ref.read(suppliesRepositoryProvider);
-        final result =
-            await repo.fetchSupplyItems(SupplyItemQuery(search: query));
+        final result = await repo.fetchSupplyItems(
+          SupplyItemQuery(search: query),
+        );
         _results = result.items
-            .map((e) => _LinkCandidate(
-                  id: e.id,
-                  name: e.name,
-                  subtitle: '${e.quantity} ${e.unit.toJson()}',
-                  isFoodItem: false,
-                ))
+            .map(
+              (e) => _LinkCandidate(
+                id: e.id,
+                name: e.name,
+                subtitle: '${e.quantity} ${e.unit.toJson()}',
+                isFoodItem: false,
+              ),
+            )
             .toList();
       }
     } catch (_) {
       _results = [];
     } finally {
-      if (mounted) setState(() {_loading = false; _searched = true;});
+      if (mounted)
+        setState(() {
+          _loading = false;
+          _searched = true;
+        });
     }
   }
 
@@ -116,8 +126,9 @@ class _ShoppingItemLinkSheetState
             const SizedBox(height: HoomiSpacing.md),
             Text(
               'Link to $label item',
-              style: textTheme.titleMedium
-                  ?.copyWith(fontWeight: FontWeight.w600),
+              style: textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
             ),
             const SizedBox(height: HoomiSpacing.sm),
             TextField(
@@ -144,32 +155,33 @@ class _ShoppingItemLinkSheetState
               child: _loading
                   ? const Center(child: CircularProgressIndicator())
                   : _searched && _results.isEmpty
-                      ? Center(
-                          child: Text(
-                            'No $label items found',
-                            style: textTheme.bodyMedium
-                                ?.copyWith(color: colors.inkMuted),
-                          ),
-                        )
-                      : ListView.builder(
-                          itemCount: _results.length,
-                          itemBuilder: (context, index) {
-                            final item = _results[index];
-                            return ListTile(
-                              dense: true,
-                              title: Text(item.name),
-                              subtitle: Text(item.subtitle),
-                              trailing: const Icon(Icons.chevron_right, size: 18),
-                              onTap: () => Navigator.of(context).pop(
-                                ShoppingItemLinkResult(
-                                  id: item.id,
-                                  name: item.name,
-                                  isFoodItem: item.isFoodItem,
-                                ),
-                              ),
-                            );
-                          },
+                  ? Center(
+                      child: Text(
+                        'No $label items found',
+                        style: textTheme.bodyMedium?.copyWith(
+                          color: colors.inkMuted,
                         ),
+                      ),
+                    )
+                  : ListView.builder(
+                      itemCount: _results.length,
+                      itemBuilder: (context, index) {
+                        final item = _results[index];
+                        return ListTile(
+                          dense: true,
+                          title: Text(item.name),
+                          subtitle: Text(item.subtitle),
+                          trailing: const Icon(Icons.chevron_right, size: 18),
+                          onTap: () => Navigator.of(context).pop(
+                            ShoppingItemLinkResult(
+                              id: item.id,
+                              name: item.name,
+                              isFoodItem: item.isFoodItem,
+                            ),
+                          ),
+                        );
+                      },
+                    ),
             ),
           ],
         ),

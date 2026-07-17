@@ -20,10 +20,7 @@ class ActivityFilterChipRow extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
 
-    Widget chip({
-      required String label,
-      required String? filterValue,
-    }) {
+    Widget chip({required String label, required String? filterValue}) {
       final isSelected = selectedFilter == filterValue;
       return FilterChip(
         label: Text(label),
@@ -31,9 +28,7 @@ class ActivityFilterChipRow extends StatelessWidget {
         onSelected: (selected) =>
             onFilterChanged(selected ? filterValue : null),
         backgroundColor: isSelected ? colorScheme.primaryContainer : null,
-        labelStyle: isSelected
-            ? TextStyle(color: colorScheme.primary)
-            : null,
+        labelStyle: isSelected ? TextStyle(color: colorScheme.primary) : null,
         showCheckmark: false,
       );
     }

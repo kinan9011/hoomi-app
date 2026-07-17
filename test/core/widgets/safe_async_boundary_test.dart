@@ -10,14 +10,16 @@ void main() {
       StackTrace.current,
     );
 
-    await tester.pumpWidget(MaterialApp(
-      home: Scaffold(
-        body: SafeAsyncBoundary<String>(
-          snapshot: snapshot,
-          builder: (_, __) => const Text('DATA'),
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SafeAsyncBoundary<String>(
+            snapshot: snapshot,
+            builder: (_, __) => const Text('DATA'),
+          ),
         ),
       ),
-    ));
+    );
 
     expect(find.textContaining('pull to retry'), findsOneWidget);
     expect(find.text('DATA'), findsNothing);
@@ -26,14 +28,16 @@ void main() {
   testWidgets('shows loading UI while waiting', (tester) async {
     final snapshot = AsyncSnapshot<int>.waiting();
 
-    await tester.pumpWidget(MaterialApp(
-      home: Scaffold(
-        body: SafeAsyncBoundary<int>(
-          snapshot: snapshot,
-          builder: (_, __) => const Text('42'),
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SafeAsyncBoundary<int>(
+            snapshot: snapshot,
+            builder: (_, __) => const Text('42'),
+          ),
         ),
       ),
-    ));
+    );
 
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
   });
@@ -44,14 +48,16 @@ void main() {
       const <String>[],
     );
 
-    await tester.pumpWidget(MaterialApp(
-      home: Scaffold(
-        body: SafeAsyncBoundary<List<String>>(
-          snapshot: snapshot,
-          builder: (_, data) => Text('count=${data.length}'),
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SafeAsyncBoundary<List<String>>(
+            snapshot: snapshot,
+            builder: (_, data) => Text('count=${data.length}'),
+          ),
         ),
       ),
-    ));
+    );
 
     expect(find.text('count=0'), findsNothing);
   });
@@ -62,14 +68,16 @@ void main() {
       'hello',
     );
 
-    await tester.pumpWidget(MaterialApp(
-      home: Scaffold(
-        body: SafeAsyncBoundary<String>(
-          snapshot: snapshot,
-          builder: (_, data) => Text('data=$data'),
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SafeAsyncBoundary<String>(
+            snapshot: snapshot,
+            builder: (_, data) => Text('data=$data'),
+          ),
         ),
       ),
-    ));
+    );
 
     expect(find.text('data=hello'), findsOneWidget);
   });
@@ -82,17 +90,19 @@ void main() {
       StackTrace.current,
     );
 
-    await tester.pumpWidget(MaterialApp(
-      home: Scaffold(
-        body: SafeAsyncBoundary<String>(
-          snapshot: snapshot,
-          builder: (_, __) => const Text('DATA'),
-          onError: (e, s) {
-            captured = e;
-          },
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SafeAsyncBoundary<String>(
+            snapshot: snapshot,
+            builder: (_, __) => const Text('DATA'),
+            onError: (e, s) {
+              captured = e;
+            },
+          ),
         ),
       ),
-    ));
+    );
 
     expect(captured, isNotNull);
   });

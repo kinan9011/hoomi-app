@@ -110,9 +110,7 @@ class _LabelSheetCardState extends ConsumerState<LabelSheetCard> {
         border: const OutlineInputBorder(),
       ),
       keyboardType: const TextInputType.numberWithOptions(decimal: true),
-      inputFormatters: [
-        FilteringTextInputFormatter.allow(RegExp(r'[0-9.]')),
-      ],
+      inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))],
       onChanged: onChanged,
     );
   }
@@ -324,25 +322,17 @@ class _LabelSheetCardState extends ConsumerState<LabelSheetCard> {
                   Row(
                     children: [
                       Expanded(
-                        child: _intField(
-                          'Rows',
-                          state.rows.toString(),
-                          (v) {
-                            final parsed = int.tryParse(v);
-                            if (parsed != null) notifier.setRows(parsed);
-                          },
-                        ),
+                        child: _intField('Rows', state.rows.toString(), (v) {
+                          final parsed = int.tryParse(v);
+                          if (parsed != null) notifier.setRows(parsed);
+                        }),
                       ),
                       const SizedBox(width: HoomiSpacing.sm),
                       Expanded(
-                        child: _intField(
-                          'Cols',
-                          state.cols.toString(),
-                          (v) {
-                            final parsed = int.tryParse(v);
-                            if (parsed != null) notifier.setCols(parsed);
-                          },
-                        ),
+                        child: _intField('Cols', state.cols.toString(), (v) {
+                          final parsed = int.tryParse(v);
+                          if (parsed != null) notifier.setCols(parsed);
+                        }),
                       ),
                     ],
                   ),
@@ -368,7 +358,8 @@ class _LabelSheetCardState extends ConsumerState<LabelSheetCard> {
                           state.leftMarginMm.toString(),
                           (v) {
                             final parsed = double.tryParse(v);
-                            if (parsed != null) notifier.setLeftMarginMm(parsed);
+                            if (parsed != null)
+                              notifier.setLeftMarginMm(parsed);
                           },
                         ),
                       ),
@@ -396,7 +387,8 @@ class _LabelSheetCardState extends ConsumerState<LabelSheetCard> {
                           state.startPosition.toString(),
                           (v) {
                             final parsed = int.tryParse(v);
-                            if (parsed != null) notifier.setStartPosition(parsed);
+                            if (parsed != null)
+                              notifier.setStartPosition(parsed);
                           },
                         ),
                       ),
@@ -494,9 +486,7 @@ class _LabelSheetCardState extends ConsumerState<LabelSheetCard> {
               // Inline error row (controller-level errors, e.g. null repaintKey)
               if (state.error != null) ...[
                 const SizedBox(height: HoomiSpacing.sm),
-                _InlineErrorRow(
-                  message: l10n.reportsLabelError,
-                ),
+                _InlineErrorRow(message: l10n.reportsLabelError),
               ],
             ],
           ),
@@ -575,8 +565,10 @@ class _QrLabelGrid extends StatelessWidget {
   final int toId;
   final int columns;
   final double qrSizePx;
+
   /// Sheet width in mm — used for preview container aspect ratio.
   final double sheetWidth;
+
   /// Sheet height in mm — used for preview container aspect ratio.
   final double sheetHeight;
 

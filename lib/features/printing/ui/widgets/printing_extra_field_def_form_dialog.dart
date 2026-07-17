@@ -72,8 +72,7 @@ class _PrintingExtraFieldDefFormDialogState
     super.dispose();
   }
 
-  bool get _hasChoices =>
-      _fieldType == 'select' || _fieldType == 'multiselect';
+  bool get _hasChoices => _fieldType == 'select' || _fieldType == 'multiselect';
 
   bool get _isNumeric => _fieldType == 'number';
 
@@ -97,13 +96,15 @@ class _PrintingExtraFieldDefFormDialogState
 
     final name = _nameCtrl.text.trim();
     final unit = _unitCtrl.text.trim().isEmpty ? null : _unitCtrl.text.trim();
-    final defaultValue =
-        _defaultCtrl.text.trim().isEmpty ? null : _defaultCtrl.text.trim();
+    final defaultValue = _defaultCtrl.text.trim().isEmpty
+        ? null
+        : _defaultCtrl.text.trim();
     final sortOrder = int.tryParse(_sortCtrl.text.trim()) ?? 0;
 
     try {
-      final notifier =
-          ref.read(printingExtraFieldDefsControllerProvider.notifier);
+      final notifier = ref.read(
+        printingExtraFieldDefsControllerProvider.notifier,
+      );
       if (_isEditing) {
         await notifier.updateExtraFieldDef(
           widget.existing!.id,
@@ -133,16 +134,19 @@ class _PrintingExtraFieldDefFormDialogState
       }
       if (!mounted) return;
       final state = ref.read(printingExtraFieldDefsControllerProvider);
-      if (state.mutationStatus == PrintingExtraFieldDefsMutationStatus.failure) {
+      if (state.mutationStatus ==
+          PrintingExtraFieldDefsMutationStatus.failure) {
         setState(() => _submitting = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Failed to save extra field. Try again.')),
+          const SnackBar(
+            content: Text('Failed to save extra field. Try again.'),
+          ),
         );
       } else {
         Navigator.of(context).pop();
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Extra field "$name" saved.')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Extra field "$name" saved.')));
       }
     } catch (_) {
       if (!mounted) return;
@@ -157,13 +161,9 @@ class _PrintingExtraFieldDefFormDialogState
   Widget build(BuildContext context) {
     return AlertDialog(
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.all(
-          Radius.circular(HoomiSpacing.radiusXl),
-        ),
+        borderRadius: BorderRadius.all(Radius.circular(HoomiSpacing.radiusXl)),
       ),
-      title: Text(
-        _isEditing ? 'Edit Extra Field' : 'Create Extra Field',
-      ),
+      title: Text(_isEditing ? 'Edit Extra Field' : 'Create Extra Field'),
       content: SizedBox(
         width: 480,
         child: Form(
@@ -197,10 +197,8 @@ class _PrintingExtraFieldDefFormDialogState
                   decoration: const InputDecoration(labelText: 'Field type'),
                   items: _fieldTypes
                       .map(
-                        (t) => DropdownMenuItem<String>(
-                          value: t,
-                          child: Text(t),
-                        ),
+                        (t) =>
+                            DropdownMenuItem<String>(value: t, child: Text(t)),
                       )
                       .toList(),
                   onChanged: (v) {
@@ -237,7 +235,9 @@ class _PrintingExtraFieldDefFormDialogState
                         child: TextFormField(
                           key: const ValueKey('extraFieldChoiceInput'),
                           controller: _choiceCtrl,
-                          decoration: const InputDecoration(labelText: 'Choice'),
+                          decoration: const InputDecoration(
+                            labelText: 'Choice',
+                          ),
                           textInputAction: TextInputAction.done,
                           onFieldSubmitted: (_) => _addChoice(),
                         ),

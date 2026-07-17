@@ -67,26 +67,27 @@ void main() {
         repository: repo,
         cancelToken: CancelToken(),
       );
-      final spools = _StubSpools(
-        repository: repo,
-        cancelToken: CancelToken(),
-      );
+      final spools = _StubSpools(repository: repo, cancelToken: CancelToken());
 
-      await tester.pumpWidget(_wrap(
-        filaments: filaments,
-        spools: spools,
-        child: const PrintingSpoolCreateScreen(),
-      ));
+      await tester.pumpWidget(
+        _wrap(
+          filaments: filaments,
+          spools: spools,
+          child: const PrintingSpoolCreateScreen(),
+        ),
+      );
       await tester.pumpAndSettle();
 
       // The screen requires a material picker — we skip the pick by
       // calling createSpool directly to assert the controller contract.
-      await spools.createSpool(SpoolCreate(
-        materialId: 'mat-1',
-        weightTotal: 1000.0,
-        price: 24.99,
-        notes: 'Test spool',
-      ));
+      await spools.createSpool(
+        SpoolCreate(
+          materialId: 'mat-1',
+          weightTotal: 1000.0,
+          price: 24.99,
+          notes: 'Test spool',
+        ),
+      );
 
       expect(spools.lastCreate, isNotNull);
       expect(spools.lastCreate!.materialId, 'mat-1');

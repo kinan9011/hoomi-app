@@ -24,53 +24,51 @@ void main() {
       expect(location.totalPrice, 219.5);
     });
 
-    test('normalizeLocationTree removes item nodes and computes recursive totals', () {
-      final tree = [
-        LocationTreeApiNode.fromJson({
-          'id': 'loc-root',
-          'name': 'Home',
-          'type': 'location',
-          'children': [
-            {
-              'id': 'loc-garage',
-              'name': 'Garage',
-              'type': 'location',
-              'children': [
-                {
-                  'id': 'item-1',
-                  'name': 'Drill',
-                  'type': 'item',
-                  'children': [],
-                },
-              ],
-            },
-            {
-              'id': 'item-2',
-              'name': 'Bike',
-              'type': 'item',
-              'children': [],
-            },
-          ],
-        }),
-      ];
+    test(
+      'normalizeLocationTree removes item nodes and computes recursive totals',
+      () {
+        final tree = [
+          LocationTreeApiNode.fromJson({
+            'id': 'loc-root',
+            'name': 'Home',
+            'type': 'location',
+            'children': [
+              {
+                'id': 'loc-garage',
+                'name': 'Garage',
+                'type': 'location',
+                'children': [
+                  {
+                    'id': 'item-1',
+                    'name': 'Drill',
+                    'type': 'item',
+                    'children': [],
+                  },
+                ],
+              },
+              {'id': 'item-2', 'name': 'Bike', 'type': 'item', 'children': []},
+            ],
+          }),
+        ];
 
-      final normalized = normalizeLocationTree(tree);
-      final root = normalized.single;
-      final garage = root.children.single;
+        final normalized = normalizeLocationTree(tree);
+        final root = normalized.single;
+        final garage = root.children.single;
 
-      expect(root.directItemCount, 1);
-      expect(root.recursiveItemCount, 2);
-      expect(root.children, hasLength(1));
-      expect(garage.name, 'Garage');
-      expect(garage.directItemCount, 1);
-      expect(garage.recursiveItemCount, 1);
-      expect(garage.children, isEmpty);
-    });
+        expect(root.directItemCount, 1);
+        expect(root.recursiveItemCount, 2);
+        expect(root.children, hasLength(1));
+        expect(garage.name, 'Garage');
+        expect(garage.directItemCount, 1);
+        expect(garage.recursiveItemCount, 1);
+        expect(garage.children, isEmpty);
+      },
+    );
 
     test('FloorPlan.fromJson accepts missing id (upload response shape)', () {
       final plan = FloorPlan.fromJson({
         'locationId': 'loc-1',
-        'imageUrl': 'https://example.com/floor.png',
+        'imagePath': 'https://example.com/floor.png',
         'markers': [],
       });
 
@@ -80,29 +78,31 @@ void main() {
       expect(plan.markers, isEmpty);
     });
 
+    test(
+      'DESC-01: description propagated from LocationTreeApiNode to LocationTreeNode via normalization',
+      () {
+        final apiNodes = [
+          LocationTreeApiNode.fromJson({
+            'id': 'loc-1',
+            'name': 'Workshop',
+            'description': 'Main workshop area',
+            'type': 'location',
+            'children': [],
+          }),
+          LocationTreeApiNode.fromJson({
+            'id': 'loc-2',
+            'name': 'Storage',
+            'type': 'location',
+            'children': [],
+          }),
+        ];
 
-    test('DESC-01: description propagated from LocationTreeApiNode to LocationTreeNode via normalization', () {
-      final apiNodes = [
-        LocationTreeApiNode.fromJson({
-          'id': 'loc-1',
-          'name': 'Workshop',
-          'description': 'Main workshop area',
-          'type': 'location',
-          'children': [],
-        }),
-        LocationTreeApiNode.fromJson({
-          'id': 'loc-2',
-          'name': 'Storage',
-          'type': 'location',
-          'children': [],
-        }),
-      ];
+        final normalized = normalizeLocationTree(apiNodes);
 
-      final normalized = normalizeLocationTree(apiNodes);
-
-      expect(normalized[0].description, 'Main workshop area');
-      expect(normalized[1].description, isNull);
-    });
+        expect(normalized[0].description, 'Main workshop area');
+        expect(normalized[1].description, isNull);
+      },
+    );
 
     test('location create and update inputs serialize backend keys', () {
       const create = LocationCreateInput(

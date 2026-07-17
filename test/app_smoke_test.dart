@@ -26,6 +26,51 @@ import 'package:hoomi_app/features/settings/models/settings_models.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+import 'package:hoomi_app/core/api/server_config_provider.dart'
+    as server_config;
+import 'package:hoomi_app/core/api/server_config_provider.dart'
+    show sharedPreferencesProvider;
+import 'package:hoomi_app/features/_shared/currencies/currencies_controller.dart';
+import 'package:hoomi_app/features/_shared/currencies/currencies_models.dart';
+import 'package:hoomi_app/features/_shared/enabled_modules_store.dart';
+import 'package:hoomi_app/features/onboarding/data/onboarding_draft_store.dart';
+import 'package:hoomi_app/features/preferences/data/preferences_controller.dart';
+import 'package:hoomi_app/features/preferences/data/preferences_repository.dart';
+import 'package:hoomi_app/features/preferences/models/user_preferences.dart';
+import 'package:mocktail/mocktail.dart';
+
+class _StubCurrenciesController extends CurrenciesController {
+  _StubCurrenciesController({required SharedPreferences prefs})
+    : super(repository: _FakeSettingsRepository(), prefs: prefs) {
+    state = const [CurrencyDto(code: 'USD', name: 'US Dollar', symbol: r'$')];
+  }
+}
+
+class _FakeSettingsRepository extends Mock implements SettingsRepository {}
+
+class _StubPreferencesController extends PreferencesController {
+  _StubPreferencesController() : super(_MockPreferencesRepository());
+
+  @override
+  Future<void> load() async {}
+}
+
+class _MockPreferencesRepository extends Mock
+    implements PreferencesRepository {}
+
+class _StubEnabledModulesController extends EnabledModulesController {
+  _StubEnabledModulesController() : super(const EnabledModulesStore());
+
+  @override
+  Future<void> backfillFromServerPrefs(Iterable<String> fromServer) async {}
+}
+
+class _StubOnboardingDraftStore extends OnboardingDraftStore {
+  const _StubOnboardingDraftStore();
+
+  @override
+  Future<UserPreferences?> read() async => null;
+}
 
 class _FakeTokenStore extends AuthTokenStore {
   _FakeTokenStore() : super(const FlutterSecureStorage());
@@ -79,7 +124,11 @@ class _SmokeAuthController extends AuthController {
 }
 
 class _SmokeDashboardController extends DashboardController {
-  _SmokeDashboardController() : super(repository: _FakeDashboardRepository(), cancelToken: CancelToken()) {
+  _SmokeDashboardController()
+    : super(
+        repository: _FakeDashboardRepository(),
+        cancelToken: CancelToken(),
+      ) {
     state = DashboardState(
       stats: DashboardSection<GroupStatistics>.loaded(
         GroupStatistics(
@@ -124,7 +173,8 @@ class _SmokeDashboardController extends DashboardController {
 }
 
 class _SmokeItemsController extends ItemsController {
-  _SmokeItemsController() : super(repository: _FakeItemsRepository(), cancelToken: CancelToken()) {
+  _SmokeItemsController()
+    : super(repository: _FakeItemsRepository(), cancelToken: CancelToken()) {
     state = ItemsState(
       query: const ItemsQuery(),
       items: const <ItemSummary>[],
@@ -147,10 +197,7 @@ class _SmokeItemsController extends ItemsController {
 
 class _SmokeCollectionController extends CollectionController {
   _SmokeCollectionController()
-      : super(
-          repository: SettingsRepository(Dio()),
-          cancelToken: CancelToken(),
-        ) {
+    : super(repository: SettingsRepository(Dio()), cancelToken: CancelToken()) {
     state = const CollectionState(
       groupInfo: AsyncData(
         GroupInfo(id: 'g-1', name: 'Test Group', currency: 'USD'),
@@ -165,10 +212,10 @@ class _SmokeCollectionController extends CollectionController {
 
 class _SmokeNotificationsController extends NotificationsController {
   _SmokeNotificationsController()
-      : super(
-          repository: NotificationsRepository(Dio()),
-          cancelToken: CancelToken(),
-        ) {
+    : super(
+        repository: NotificationsRepository(Dio()),
+        cancelToken: CancelToken(),
+      ) {
     state = const NotificationsState(
       notifications: AsyncData([]),
       currentPage: 1,
@@ -217,6 +264,7 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
+    final prefs = await SharedPreferences.getInstance();
     final container = ProviderContainer();
     addTearDown(container.dispose);
     final controller = _SmokeAuthController(
@@ -250,6 +298,19 @@ void main() {
           notificationsControllerProvider.overrideWith(
             (ref) => notificationsController,
           ),
+          currenciesControllerProvider.overrideWith(
+            (ref) => _StubCurrenciesController(prefs: prefs),
+          ),
+          preferencesControllerProvider.overrideWith(
+            (_) => _StubPreferencesController(),
+          ),
+          enabledModulesControllerProvider.overrideWith(
+            (_) => _StubEnabledModulesController(),
+          ),
+          onboardingDraftStoreProvider.overrideWithValue(
+            const _StubOnboardingDraftStore(),
+          ),
+          sharedPreferencesProvider.overrideWithValue(prefs),
         ],
         child: const HoomiApp(),
       ),
@@ -269,6 +330,9 @@ void main() {
   });
 
   testWidgets('authenticated boot renders dashboard content', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.empty();
     await pumpApp(
       tester,
       initialState: const AuthState(
@@ -283,6 +347,9 @@ void main() {
   testWidgets('authenticated app navigates to Items from primary navigation', (
     tester,
   ) async {
+    SharedPreferences.setMockInitialValues({});
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.empty();
     await pumpApp(
       tester,
       initialState: const AuthState(

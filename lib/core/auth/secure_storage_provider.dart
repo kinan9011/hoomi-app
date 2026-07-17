@@ -8,6 +8,8 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 final secureStorageProvider = Provider<FlutterSecureStorage>((ref) {
   return FlutterSecureStorage(
     aOptions: const AndroidOptions(),
-    iOptions: const IOSOptions(accessibility: KeychainAccessibility.first_unlock),
+    iOptions: const IOSOptions(
+      accessibility: KeychainAccessibility.first_unlock,
+    ),
   );
 });

@@ -43,18 +43,12 @@ class ItemsSearchTipsSheet extends StatelessWidget {
                   style: theme.textTheme.titleLarge,
                 ),
                 const SizedBox(height: HoomiSpacing.md),
-                _TipRow(
-                  icon: Icons.search,
-                  label: l10n.itemsSearchTipsKeyword,
-                ),
+                _TipRow(icon: Icons.search, label: l10n.itemsSearchTipsKeyword),
                 _TipRow(
                   icon: Icons.filter_list,
                   label: l10n.itemsSearchTipsFilter,
                 ),
-                _TipRow(
-                  icon: Icons.tag,
-                  label: l10n.itemsSearchTipsAssetId,
-                ),
+                _TipRow(icon: Icons.tag, label: l10n.itemsSearchTipsAssetId),
               ],
             ),
           ),
@@ -80,9 +74,7 @@ class _TipRow extends StatelessWidget {
         children: [
           Icon(icon, size: 18, color: theme.colorScheme.primary),
           const SizedBox(width: HoomiSpacing.sm),
-          Expanded(
-            child: Text(label, style: theme.textTheme.bodyMedium),
-          ),
+          Expanded(child: Text(label, style: theme.textTheme.bodyMedium)),
         ],
       ),
     );

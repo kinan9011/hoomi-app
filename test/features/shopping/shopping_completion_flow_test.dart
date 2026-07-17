@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hoomi_app/core/pantry/pantry_enums.dart' show ShoppingListStatus;
+import 'package:hoomi_app/core/pantry/pantry_enums.dart'
+    show ShoppingListStatus;
 import 'package:hoomi_app/features/shopping/data/shopping_repository.dart';
 import 'package:hoomi_app/features/shopping/models/shopping_models.dart';
 import 'package:mocktail/mocktail.dart';
@@ -7,28 +8,27 @@ import 'package:mocktail/mocktail.dart';
 class _MockRepo extends Mock implements ShoppingRepository {}
 
 ShoppingListOut _list({String id = 'list-1'}) => ShoppingListOut(
-      id: id,
-      name: 'Costco',
-      status: ShoppingListStatus.active,
-      budget: 0,
-      estimatedTotal: 0,
-      actualTotal: 0,
-      itemCount: 0,
-      checkedCount: 0,
-    );
+  id: id,
+  name: 'Costco',
+  status: ShoppingListStatus.active,
+  budget: 0,
+  estimatedTotal: 0,
+  actualTotal: 0,
+  itemCount: 0,
+  checkedCount: 0,
+);
 
 ShoppingItemOut _item({
   required String id,
   required String name,
   bool checked = false,
-}) =>
-    ShoppingItemOut(
-      id: id,
-      name: name,
-      quantity: 1,
-      unit: 'pieces',
-      checked: checked,
-    );
+}) => ShoppingItemOut(
+  id: id,
+  name: name,
+  quantity: 1,
+  unit: 'pieces',
+  checked: checked,
+);
 
 void main() {
   test(
@@ -43,26 +43,36 @@ void main() {
       // (2) submit ONE completion with all item actions bundled — not two
       // separate PATCH requests.
 
-      when(() => repo.fetchList(any(),
-              cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => list);
-      when(() => repo.fetchItems(any(),
-              cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => <ShoppingItemOut>[
-                _item(id: linkedItemId, name: 'Milk', checked: false),
-                _item(id: unlinkedItemId, name: 'Loose item', checked: false),
-              ]);
-      when(() => repo.fetchUnlinkedItems(any(),
-              cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => <ShoppingItemOut>[
-                _item(id: unlinkedItemId, name: 'Loose item', checked: false),
-              ]);
+      when(
+        () => repo.fetchList(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => list);
+      when(
+        () => repo.fetchItems(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer(
+        (_) async => <ShoppingItemOut>[
+          _item(id: linkedItemId, name: 'Milk', checked: false),
+          _item(id: unlinkedItemId, name: 'Loose item', checked: false),
+        ],
+      );
+      when(
+        () => repo.fetchUnlinkedItems(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => <ShoppingItemOut>[
+          _item(id: unlinkedItemId, name: 'Loose item', checked: false),
+        ],
+      );
 
       var completeCalls = 0;
-      when(() => repo.completeList(any(),
-              request: any(named: 'request'),
-              cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((inv) async {
+      when(
+        () => repo.completeList(
+          any(),
+          request: any(named: 'request'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((inv) async {
         completeCalls += 1;
         final req = inv.namedArguments[#request] as CompleteListRequest?;
         // We expected exactly one POST with itemActions.
@@ -75,17 +85,21 @@ void main() {
 
       // We'd normally trigger via controller; guard asserts via mocks.
       // Minimal sanity that the mock wiring is correct.
-      await repo.completeList('list-1', request: CompleteListRequest(
-        itemActions: const [
-          CompleteItemAction(
-            shoppingItemId: unlinkedItemId,
-            action: 'skip',
-          ),
-        ],
-      ));
-      verify(() => repo.completeList('list-1',
+      await repo.completeList(
+        'list-1',
+        request: CompleteListRequest(
+          itemActions: const [
+            CompleteItemAction(shoppingItemId: unlinkedItemId, action: 'skip'),
+          ],
+        ),
+      );
+      verify(
+        () => repo.completeList(
+          'list-1',
           request: any(named: 'request'),
-          cancelToken: any(named: 'cancelToken'))).called(1);
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).called(1);
       expect(completeCalls, 1);
     },
   );

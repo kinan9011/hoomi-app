@@ -93,17 +93,11 @@ class CategoryReorderController extends StateNotifier<CategoryReorderState> {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
       printError(error, st, '[CategoryReorderController] save failed');
-      state = state.copyWith(
-        status: CategoryReorderStatus.error,
-        error: error,
-      );
+      state = state.copyWith(status: CategoryReorderStatus.error, error: error);
     } catch (error, st) {
       if (!mounted) return;
       printError(error, st, '[CategoryReorderController] save failed');
-      state = state.copyWith(
-        status: CategoryReorderStatus.error,
-        error: error,
-      );
+      state = state.copyWith(status: CategoryReorderStatus.error, error: error);
     }
   }
 
@@ -124,17 +118,11 @@ class CategoryReorderController extends StateNotifier<CategoryReorderState> {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
       printError(error, st, '[CategoryReorderController] reset failed');
-      state = state.copyWith(
-        status: CategoryReorderStatus.error,
-        error: error,
-      );
+      state = state.copyWith(status: CategoryReorderStatus.error, error: error);
     } catch (error, st) {
       if (!mounted) return;
       printError(error, st, '[CategoryReorderController] reset failed');
-      state = state.copyWith(
-        status: CategoryReorderStatus.error,
-        error: error,
-      );
+      state = state.copyWith(status: CategoryReorderStatus.error, error: error);
     }
   }
 }

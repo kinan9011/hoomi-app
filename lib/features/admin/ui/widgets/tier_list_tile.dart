@@ -7,11 +7,7 @@ import '../../controllers/subscription_tiers_controller.dart';
 import '../../models/admin_models.dart';
 
 class TierListTile extends ConsumerWidget {
-  const TierListTile({
-    super.key,
-    required this.tier,
-    required this.onEdit,
-  });
+  const TierListTile({super.key, required this.tier, required this.onEdit});
 
   final AdminSubscriptionTier tier;
   final VoidCallback onEdit;
@@ -43,8 +39,14 @@ class TierListTile extends ConsumerWidget {
             )
           : PopupMenuButton<String>(
               icon: const Icon(Icons.more_vert),
-              onSelected: (value) =>
-                  _onAction(context, ref, l10n, hoomiColors, colorScheme, value),
+              onSelected: (value) => _onAction(
+                context,
+                ref,
+                l10n,
+                hoomiColors,
+                colorScheme,
+                value,
+              ),
               itemBuilder: (_) => _buildItems(l10n, hoomiColors, colorScheme),
             ),
     );

@@ -64,7 +64,8 @@ class _ExpensesTransactionFormScreenState
     asyncTx.whenData((tx) {
       if (!mounted) return;
       setState(() {
-        _amountController.text = (double.tryParse(tx.amount) ?? 0).toStringAsFixed(2);
+        _amountController.text = (double.tryParse(tx.amount) ?? 0)
+            .toStringAsFixed(2);
         _selectedType = tx.type;
         _selectedAccountId = tx.accountId;
         _selectedCategoryId = tx.categoryId;
@@ -175,15 +176,15 @@ class _ExpensesTransactionFormScreenState
         final parsedDate = DateTime.tryParse(result.date);
         if (parsedDate != null) _selectedDate = parsedDate;
       });
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.expensesReceiptScanned)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.expensesReceiptScanned)));
     } catch (_) {
       if (!mounted) return;
       setState(() => _scanning = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.expensesReceiptScanError)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.expensesReceiptScanError)));
     }
   }
 

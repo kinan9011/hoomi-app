@@ -71,17 +71,21 @@ class SuppliesState {
     list.sort((a, b) {
       final cmp = switch (sortKey) {
         SuppliesSortKey.name => a.name.compareTo(b.name),
-        SuppliesSortKey.quantity =>
-          (a.quantity as Comparable).compareTo(b.quantity as Comparable),
-        SuppliesSortKey.category =>
-          (a.category?.name ?? '').compareTo(b.category?.name ?? ''),
-        SuppliesSortKey.location =>
-          (a.location?.name ?? '').compareTo(b.location?.name ?? ''),
-        SuppliesSortKey.expiry =>
-          (a.expiryDate ?? '9999').compareTo(b.expiryDate ?? '9999'),
-        SuppliesSortKey.price => (a.price ?? 0)
-            .toDouble()
-            .compareTo((b.price ?? 0).toDouble()),
+        SuppliesSortKey.quantity => (a.quantity as Comparable).compareTo(
+          b.quantity as Comparable,
+        ),
+        SuppliesSortKey.category => (a.category?.name ?? '').compareTo(
+          b.category?.name ?? '',
+        ),
+        SuppliesSortKey.location => (a.location?.name ?? '').compareTo(
+          b.location?.name ?? '',
+        ),
+        SuppliesSortKey.expiry => (a.expiryDate ?? '9999').compareTo(
+          b.expiryDate ?? '9999',
+        ),
+        SuppliesSortKey.price => (a.price ?? 0).toDouble().compareTo(
+          (b.price ?? 0).toDouble(),
+        ),
       };
       return cmp * dir;
     });
@@ -135,9 +139,7 @@ final suppliesControllerProvider =
 
       ref.listen<AsyncValue<WsEvent>>(wsEventStreamProvider, (_, next) {
         next.whenData((event) {
-          event.mapOrNull(
-            suppliesMutated: (_) => ref.invalidateSelf(),
-          );
+          event.mapOrNull(suppliesMutated: (_) => ref.invalidateSelf());
         });
       });
 
@@ -200,15 +202,17 @@ class SuppliesController extends StateNotifier<SuppliesState> {
         page: nextPage,
         pageSize: pageSize,
       );
-      final page = await _repository.fetchSupplyItems(nextQuery, cancelToken: _cancelToken);
+      final page = await _repository.fetchSupplyItems(
+        nextQuery,
+        cancelToken: _cancelToken,
+      );
       if (requestId != _requestId) return;
       final combined = [...state.items, ...page.items];
       state = state.copyWith(
         query: nextQuery,
         items: combined,
         total: page.total,
-        status:
-            combined.isEmpty ? SuppliesStatus.empty : SuppliesStatus.loaded,
+        status: combined.isEmpty ? SuppliesStatus.empty : SuppliesStatus.loaded,
         isLoadingMore: false,
       );
     } on DioException catch (e) {
@@ -320,8 +324,11 @@ class SuppliesController extends StateNotifier<SuppliesState> {
       clearCreateError: true,
     );
     try {
-      final updated =
-          await _repository.updateSupplyItem(id, request, cancelToken: _cancelToken);
+      final updated = await _repository.updateSupplyItem(
+        id,
+        request,
+        cancelToken: _cancelToken,
+      );
       final next = [
         for (final it in state.items)
           if (it.id == id) updated else it,
@@ -358,12 +365,14 @@ class SuppliesController extends StateNotifier<SuppliesState> {
     );
     try {
       await _repository.deleteSupplyItem(id, cancelToken: _cancelToken);
-      final next = [for (final it in state.items) if (it.id != id) it];
+      final next = [
+        for (final it in state.items)
+          if (it.id != id) it,
+      ];
       state = state.copyWith(
         items: next,
         total: (state.total - 1).clamp(0, 1 << 30),
-        status:
-            next.isEmpty ? SuppliesStatus.empty : SuppliesStatus.loaded,
+        status: next.isEmpty ? SuppliesStatus.empty : SuppliesStatus.loaded,
         createStatus: SuppliesMutationStatus.success,
       );
       return true;
@@ -440,8 +449,7 @@ class SuppliesController extends StateNotifier<SuppliesState> {
     if (showLoadingState) {
       state = state.copyWith(
         query: query,
-        status:
-            previousItems.isEmpty ? SuppliesStatus.loading : state.status,
+        status: previousItems.isEmpty ? SuppliesStatus.loading : state.status,
         clearError: true,
         clearAppendError: true,
       );
@@ -454,7 +462,10 @@ class SuppliesController extends StateNotifier<SuppliesState> {
     }
 
     try {
-      final page = await _repository.fetchSupplyItems(query, cancelToken: _cancelToken);
+      final page = await _repository.fetchSupplyItems(
+        query,
+        cancelToken: _cancelToken,
+      );
       if (requestId != _requestId) {
         return;
       }
@@ -463,8 +474,9 @@ class SuppliesController extends StateNotifier<SuppliesState> {
         query: query,
         items: page.items,
         total: page.total,
-        status:
-            page.items.isEmpty ? SuppliesStatus.empty : SuppliesStatus.loaded,
+        status: page.items.isEmpty
+            ? SuppliesStatus.empty
+            : SuppliesStatus.loaded,
         clearError: true,
         clearAppendError: true,
       );

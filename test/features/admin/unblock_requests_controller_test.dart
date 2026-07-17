@@ -42,11 +42,14 @@ void main() {
       'UBR-01: load() sets state.requests to AsyncData<List<UnblockRequest>>',
       () async {
         when(
-          () => mockRepo.fetchUnblockRequests(cancelToken: any(named: 'cancelToken')),
+          () => mockRepo.fetchUnblockRequests(
+            cancelToken: any(named: 'cancelToken'),
+          ),
         ).thenAnswer((_) async => [tRequest]);
 
-        final notifier =
-            container.read(unblockRequestsControllerProvider.notifier);
+        final notifier = container.read(
+          unblockRequestsControllerProvider.notifier,
+        );
         await notifier.load();
 
         final state = container.read(unblockRequestsControllerProvider);
@@ -62,18 +65,28 @@ void main() {
       'UBR-02: approveRequest(id) calls repo.approveUnblockRequest then load()',
       () async {
         when(
-          () => mockRepo.approveUnblockRequest('r1', cancelToken: any(named: 'cancelToken')),
+          () => mockRepo.approveUnblockRequest(
+            'r1',
+            cancelToken: any(named: 'cancelToken'),
+          ),
         ).thenAnswer((_) async {});
         when(
-          () => mockRepo.fetchUnblockRequests(cancelToken: any(named: 'cancelToken')),
+          () => mockRepo.fetchUnblockRequests(
+            cancelToken: any(named: 'cancelToken'),
+          ),
         ).thenAnswer((_) async => [tRequest]);
 
-        final notifier =
-            container.read(unblockRequestsControllerProvider.notifier);
+        final notifier = container.read(
+          unblockRequestsControllerProvider.notifier,
+        );
         await notifier.approveRequest('r1');
 
-        verify(() => mockRepo.approveUnblockRequest('r1',
-              cancelToken: any(named: 'cancelToken'))).called(1);
+        verify(
+          () => mockRepo.approveUnblockRequest(
+            'r1',
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).called(1);
       },
     );
 
@@ -81,18 +94,30 @@ void main() {
       'UBR-03: denyRequest(id, reason) calls repo.denyUnblockRequest then load()',
       () async {
         when(
-          () => mockRepo.denyUnblockRequest('r1', 'spam', cancelToken: any(named: 'cancelToken')),
+          () => mockRepo.denyUnblockRequest(
+            'r1',
+            'spam',
+            cancelToken: any(named: 'cancelToken'),
+          ),
         ).thenAnswer((_) async {});
         when(
-          () => mockRepo.fetchUnblockRequests(cancelToken: any(named: 'cancelToken')),
+          () => mockRepo.fetchUnblockRequests(
+            cancelToken: any(named: 'cancelToken'),
+          ),
         ).thenAnswer((_) async => [tRequest]);
 
-        final notifier =
-            container.read(unblockRequestsControllerProvider.notifier);
+        final notifier = container.read(
+          unblockRequestsControllerProvider.notifier,
+        );
         await notifier.denyRequest('r1', 'spam');
 
-        verify(() => mockRepo.denyUnblockRequest('r1', 'spam',
-              cancelToken: any(named: 'cancelToken'))).called(1);
+        verify(
+          () => mockRepo.denyUnblockRequest(
+            'r1',
+            'spam',
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).called(1);
       },
     );
   });

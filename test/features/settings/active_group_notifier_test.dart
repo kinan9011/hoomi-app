@@ -28,8 +28,7 @@ void main() {
 
   group('ActiveGroupNotifier', () {
     test('COL-SW-01: setGroup() updates state to provided GroupInfo', () async {
-      final notifier =
-          container.read(activeGroupNotifierProvider.notifier);
+      final notifier = container.read(activeGroupNotifierProvider.notifier);
       await notifier.setGroup(testGroup);
 
       final state = container.read(activeGroupNotifierProvider);

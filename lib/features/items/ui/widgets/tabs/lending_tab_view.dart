@@ -32,9 +32,7 @@ class _LendingTabViewState extends ConsumerState<LendingTabView>
     // D-05: lazy load — fire only on first tab tap
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
-        ref
-            .read(lendingTabControllerProvider(widget.itemId).notifier)
-            .load();
+        ref.read(lendingTabControllerProvider(widget.itemId).notifier).load();
       }
     });
   }
@@ -44,8 +42,9 @@ class _LendingTabViewState extends ConsumerState<LendingTabView>
     super.build(context); // REQUIRED — AutomaticKeepAliveClientMixin contract
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(lendingTabControllerProvider(widget.itemId));
-    final controller =
-        ref.read(lendingTabControllerProvider(widget.itemId).notifier);
+    final controller = ref.read(
+      lendingTabControllerProvider(widget.itemId).notifier,
+    );
 
     // Loading guard
     if (state.status == LendingTabStatus.loading && state.records.isEmpty) {
@@ -133,7 +132,8 @@ class _LendingTabViewState extends ConsumerState<LendingTabView>
           child: const Icon(Icons.delete, color: Colors.white),
         ),
         // T-11-03-02: confirmDismiss shows dialog before delete
-        confirmDismiss: (_) => _confirmDelete(context, record.borrowerName, l10n),
+        confirmDismiss: (_) =>
+            _confirmDelete(context, record.borrowerName, l10n),
         onDismissed: (_) async {
           try {
             await controller.deleteRecord(record.id);
@@ -141,9 +141,9 @@ class _LendingTabViewState extends ConsumerState<LendingTabView>
             printLog('[LendingTabView] deleteRecord: $e');
             await controller.load();
             if (mounted) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text(l10n.lendingDeleteError)),
-              );
+              ScaffoldMessenger.of(
+                context,
+              ).showSnackBar(SnackBar(content: Text(l10n.lendingDeleteError)));
             }
           }
         },
@@ -151,8 +151,11 @@ class _LendingTabViewState extends ConsumerState<LendingTabView>
           record: record,
           onMarkReturned: () {}, // disabled for returned records
           onDelete: () async {
-            final confirmed =
-                await _confirmDelete(context, record.borrowerName, l10n);
+            final confirmed = await _confirmDelete(
+              context,
+              record.borrowerName,
+              l10n,
+            );
             if (confirmed == true) {
               controller.deleteRecord(record.id);
             }
@@ -197,9 +200,9 @@ class _LendingTabViewState extends ConsumerState<LendingTabView>
           printLog('[LendingTabView] onDismissed action: $e');
           await controller.load();
           if (mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(l10n.lendingDeleteError)),
-            );
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(SnackBar(content: Text(l10n.lendingDeleteError)));
           }
         }
       },
@@ -212,8 +215,11 @@ class _LendingTabViewState extends ConsumerState<LendingTabView>
           }
         },
         onDelete: () async {
-          final confirmed =
-              await _confirmDelete(context, record.borrowerName, l10n);
+          final confirmed = await _confirmDelete(
+            context,
+            record.borrowerName,
+            l10n,
+          );
           if (confirmed == true) {
             controller.deleteRecord(record.id);
           }

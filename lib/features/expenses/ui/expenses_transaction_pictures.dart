@@ -122,9 +122,9 @@ class TransactionPicturesGallery extends ConsumerWidget {
           .upload(xFile.path, filename: xFile.name);
     } catch (_) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.expensesPictureUploadError)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.expensesPictureUploadError)));
     }
   }
 
@@ -163,9 +163,9 @@ class TransactionPicturesGallery extends ConsumerWidget {
           .delete(pic.id);
     } catch (_) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.expensesPictureDeleteError)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.expensesPictureDeleteError)));
     }
   }
 }

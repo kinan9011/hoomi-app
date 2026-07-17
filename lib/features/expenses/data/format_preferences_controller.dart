@@ -118,8 +118,10 @@ class FormatPreferencesController
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
 final formatPreferencesControllerProvider =
-    StateNotifierProvider.autoDispose<FormatPreferencesController,
-        FormatPreferencesState>((ref) {
+    StateNotifierProvider.autoDispose<
+      FormatPreferencesController,
+      FormatPreferencesState
+    >((ref) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       final controller = FormatPreferencesController(

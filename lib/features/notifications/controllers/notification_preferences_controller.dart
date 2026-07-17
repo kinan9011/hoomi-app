@@ -56,16 +56,18 @@ class NotificationPreferencesState {
 }
 
 final notificationPreferencesControllerProvider =
-    StateNotifierProvider<NotificationPreferencesController,
-        NotificationPreferencesState>((ref) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return NotificationPreferencesController(
-    notifRepo: ref.read(notificationsRepositoryProvider),
-    settingsRepo: ref.read(settingsRepositoryProvider),
-    cancelToken: cancelToken,
-  )..load();
-});
+    StateNotifierProvider<
+      NotificationPreferencesController,
+      NotificationPreferencesState
+    >((ref) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return NotificationPreferencesController(
+        notifRepo: ref.read(notificationsRepositoryProvider),
+        settingsRepo: ref.read(settingsRepositoryProvider),
+        cancelToken: cancelToken,
+      )..load();
+    });
 
 class NotificationPreferencesController
     extends StateNotifier<NotificationPreferencesState> {
@@ -97,7 +99,8 @@ class NotificationPreferencesController
       // Build trigger map: eventTopic → notifierId → enabled
       final triggerMap = <String, Map<String, bool>>{};
       for (final t in triggers) {
-        triggerMap.putIfAbsent(t.eventTopic, () => {})[t.notifierId] = t.enabled;
+        triggerMap.putIfAbsent(t.eventTopic, () => {})[t.notifierId] =
+            t.enabled;
       }
 
       state = state.copyWith(
@@ -137,8 +140,7 @@ class NotificationPreferencesController
 
   /// Updates the enabled state for a specific notifier trigger.
   void setTrigger(String eventTopic, String notifierId, bool enabled) {
-    final updatedTriggers =
-        Map<String, Map<String, bool>>.from(state.triggers);
+    final updatedTriggers = Map<String, Map<String, bool>>.from(state.triggers);
     updatedTriggers[eventTopic] = Map<String, bool>.from(
       updatedTriggers[eventTopic] ?? {},
     )..[notifierId] = enabled;
@@ -163,7 +165,10 @@ class NotificationPreferencesController
         }
       }
       await Future.wait([
-        _notifRepo.updatePreferencesList(state.preferences.value ?? [], cancelToken: _cancelToken),
+        _notifRepo.updatePreferencesList(
+          state.preferences.value ?? [],
+          cancelToken: _cancelToken,
+        ),
         _notifRepo.updateTriggers(triggerList, cancelToken: _cancelToken),
       ]);
       state = state.copyWith(isSubmitting: false);

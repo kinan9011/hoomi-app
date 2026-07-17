@@ -265,6 +265,5 @@ class ApiKey with _$ApiKey {
     String? value,
   }) = _ApiKey;
 
-  factory ApiKey.fromJson(Map<String, dynamic> json) =>
-      _$ApiKeyFromJson(json);
+  factory ApiKey.fromJson(Map<String, dynamic> json) => _$ApiKeyFromJson(json);
 }

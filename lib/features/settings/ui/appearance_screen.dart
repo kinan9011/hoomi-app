@@ -1,10 +1,12 @@
+import 'package:flex_color_picker/flex_color_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/appearance_notifier.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/hoomi_color_picker_field.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../../core/theme/appearance_notifier.dart';
 import 'widgets/language_selector_tile.dart';
 import 'widgets/theme_selector_tile.dart';
 
@@ -33,6 +35,8 @@ class AppearanceScreen extends ConsumerWidget {
           ...HoomiAccentPalette.values.map(
             (palette) => _AccentSwatchTile(palette: palette),
           ),
+          const SizedBox(height: HoomiSpacing.sm),
+          _CustomAccentTile(state: ref.watch(appearanceNotifierProvider)),
           const Divider(height: 1),
 
           // Section C: Card Style
@@ -143,11 +147,72 @@ class _AccentSwatchTile extends ConsumerWidget {
     return ListTile(
       leading: CircleAvatar(backgroundColor: accentColor, radius: 16),
       title: Text(displayName),
-      trailing:
-          selected ? Icon(Icons.check, color: hoomiColors.accent) : null,
+      trailing: selected ? Icon(Icons.check, color: hoomiColors.accent) : null,
       onTap: () => ref
           .read(appearanceNotifierProvider.notifier)
           .setAccentPalette(palette),
+    );
+  }
+}
+
+/// Custom accent hex override. Selecting a value via the shared picker
+/// persists the hex and lets [AppTheme] seed Material 3 colors from it.
+class _CustomAccentTile extends ConsumerWidget {
+  const _CustomAccentTile({required this.state});
+  final AppearanceState state;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final hoomiColors = Theme.of(context).extension<HoomiColors>()!;
+    final isActive = state.hasCustomAccent;
+    final selected = isActive
+        ? Color(
+            int.parse(state.customAccentHex!.substring(1), radix: 16) |
+                0xFF000000,
+          )
+        : hoomiColors.accent;
+    return ListTile(
+      leading: CircleAvatar(backgroundColor: selected, radius: 16),
+      title: const Text('Custom accent color'),
+      subtitle: Text(
+        isActive ? state.customAccentHex! : 'Default palette',
+        style: Theme.of(context).textTheme.bodySmall,
+      ),
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (isActive)
+            IconButton(
+              icon: const Icon(Icons.clear),
+              tooltip: 'Reset',
+              onPressed: () => ref
+                  .read(appearanceNotifierProvider.notifier)
+                  .setCustomAccentHex(null),
+            ),
+          if (isActive) Icon(Icons.check, color: hoomiColors.accent),
+        ],
+      ),
+      onTap: () async {
+        final initial = state.customAccentHex ?? hoomiColorToHex(selected);
+        final picked = await showColorPickerDialog(
+          context,
+          selected,
+          enableOpacity: false,
+          pickersEnabled: const <ColorPickerType, bool>{
+            ColorPickerType.both: false,
+            ColorPickerType.primary: true,
+            ColorPickerType.accent: true,
+            ColorPickerType.bw: false,
+            ColorPickerType.custom: false,
+            ColorPickerType.wheel: true,
+          },
+        );
+        final hex = hoomiColorToHex(picked);
+        if (hex == initial) return;
+        await ref
+            .read(appearanceNotifierProvider.notifier)
+            .setCustomAccentHex(hex);
+      },
     );
   }
 }

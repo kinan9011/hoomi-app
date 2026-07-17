@@ -29,7 +29,8 @@ class RecentItemsSection extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     // Safety check: Ensure we show empty state if the backend returns an empty array
-    final isTrulyEmpty = section.status == DashboardSectionStatus.empty ||
+    final isTrulyEmpty =
+        section.status == DashboardSectionStatus.empty ||
         (section.data != null && section.data!.isEmpty);
 
     return HoomiCard(
@@ -56,19 +57,17 @@ class RecentItemsSection extends StatelessWidget {
               onRetry: onRetry,
             )
           else if (section.hasData && section.data != null)
-              _RecentItemsList(
-                // Cap at 5 items max for dashboard UI safety
-                  items: section.data!.take(5).toList(),
-                  onOpenItem: onOpenItem
-              )
-            else
+            _RecentItemsList(
+              // Cap at 5 items max for dashboard UI safety
+              items: section.data!.take(5).toList(),
+              onOpenItem: onOpenItem,
+            )
+          else
             // Improved Loading State
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: HoomiSpacing.xl),
-                child: Center(
-                  child: CircularProgressIndicator.adaptive(),
-                ),
-              ),
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: HoomiSpacing.xl),
+              child: Center(child: CircularProgressIndicator.adaptive()),
+            ),
 
           // If we have cached data but the background refresh failed
           if (section.isFailure && section.hasData) ...[
@@ -102,16 +101,22 @@ class _RecentItemsList extends StatelessWidget {
       children: [
         for (var index = 0; index < items.length; index++) ...[
           if (index > 0)
-            const Divider(height: 1, thickness: 1), // Thinner divider, space moved to InkWell padding
+            const Divider(
+              height: 1,
+              thickness: 1,
+            ), // Thinner divider, space moved to InkWell padding
 
           MergeSemantics(
             child: Semantics(
               hint: l10n.semanticsOpenRecentItem,
               child: Material(
-                color: Colors.transparent, // Ensures InkWell shows ripple over card background
+                color: Colors
+                    .transparent, // Ensures InkWell shows ripple over card background
                 child: InkWell(
                   borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-                  onTap: onOpenItem == null ? null : () => onOpenItem!(items[index].id),
+                  onTap: onOpenItem == null
+                      ? null
+                      : () => onOpenItem!(items[index].id),
                   // Moved padding inside InkWell to vastly improve touch target size
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
@@ -126,7 +131,9 @@ class _RecentItemsList extends StatelessWidget {
                           height: 44,
                           decoration: BoxDecoration(
                             color: theme.colorScheme.surfaceContainerHighest,
-                            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                            borderRadius: BorderRadius.circular(
+                              HoomiSpacing.radiusMd,
+                            ),
                           ),
                           child: Icon(
                             Icons.inventory_2_outlined,
@@ -145,9 +152,12 @@ class _RecentItemsList extends StatelessWidget {
                                 overflow: TextOverflow.ellipsis,
                               ),
                               const SizedBox(height: HoomiSpacing.xs),
-                              if (items[index].location?.name case final location?)
+                              if (items[index].location?.name
+                                  case final location?)
                                 Padding(
-                                  padding: const EdgeInsets.only(bottom: HoomiSpacing.xs),
+                                  padding: const EdgeInsets.only(
+                                    bottom: HoomiSpacing.xs,
+                                  ),
                                   child: Text(
                                     location,
                                     style: theme.textTheme.bodyMedium?.copyWith(

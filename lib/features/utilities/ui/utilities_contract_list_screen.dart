@@ -105,8 +105,7 @@ class UtilitiesContractListScreen extends ConsumerWidget {
         tooltip: l10n.utilitiesAddContractCta,
         backgroundColor: colors.accent,
         foregroundColor: colors.accentInk,
-        onPressed: () =>
-            context.push(Routes.meterContractCreate_(id: meterId)),
+        onPressed: () => context.push(Routes.meterContractCreate_(id: meterId)),
         child: const Icon(Icons.add),
       ),
       body: SafeArea(child: body),

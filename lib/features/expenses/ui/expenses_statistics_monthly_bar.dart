@@ -9,10 +9,7 @@ import '../models/expenses_models.dart';
 /// Grouped bar chart (income vs expense) per month. Months are derived from
 /// the wire `month` string (YYYY-MM) and shown abbreviated on the X-axis.
 class ExpensesMonthlyBarChart extends StatelessWidget {
-  const ExpensesMonthlyBarChart({
-    super.key,
-    required this.rows,
-  });
+  const ExpensesMonthlyBarChart({super.key, required this.rows});
 
   final List<MonthlyTrendRow> rows;
 
@@ -177,10 +174,7 @@ class _LegendDot extends StatelessWidget {
       child: Container(
         width: 10,
         height: 10,
-        decoration: BoxDecoration(
-          color: color,
-          shape: BoxShape.circle,
-        ),
+        decoration: BoxDecoration(color: color, shape: BoxShape.circle),
       ),
     );
   }

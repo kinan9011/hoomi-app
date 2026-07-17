@@ -5,8 +5,10 @@ import 'package:hoomi_app/features/_shared/enabled_modules_store.dart';
 import 'package:hoomi_app/features/_shared/module_definitions.dart';
 import 'package:hoomi_app/features/_shared/providers.dart';
 
-Set<String> _resolveEnabled(Set<String> persisted) =>
-    <String>{for (final m in coreModules) m.id, ...persisted};
+Set<String> _resolveEnabled(Set<String> persisted) => <String>{
+  for (final m in coreModules) m.id,
+  ...persisted,
+};
 
 void main() {
   group('settings module gating', () {
@@ -23,23 +25,23 @@ void main() {
         );
         // Route guard logic: settingsSubscription's resolved module is
         // 'settings' (always allowed) — there is no module gate to add here.
-        final r = moduleRedirectForPath('/settings/subscription', disabledEnabled);
+        final r = moduleRedirectForPath(
+          '/settings/subscription',
+          disabledEnabled,
+        );
         expect(r, isNull);
       },
     );
 
-    test(
-      'subscriptionTracker route IS module-gated via redirect',
-      () {
-        // Settings has no module-aware tile, but /subscription-tracker is
-        // the actual subscription module surface; the route guard catches it.
-        final r = moduleRedirectForPath(
-          '/subscription-tracker',
-          _resolveEnabled(const <String>{}),
-        );
-        expect(r, '/dashboard');
-      },
-    );
+    test('subscriptionTracker route IS module-gated via redirect', () {
+      // Settings has no module-aware tile, but /subscription-tracker is
+      // the actual subscription module surface; the route guard catches it.
+      final r = moduleRedirectForPath(
+        '/subscription-tracker',
+        _resolveEnabled(const <String>{}),
+      );
+      expect(r, '/dashboard');
+    });
 
     test(
       'enabledModulesProvider surfaces persisted subscription tracker id',
@@ -47,9 +49,7 @@ void main() {
         final container = ProviderContainer(
           overrides: [
             enabledModulesControllerProvider.overrideWith(
-              (ref) => _StubEnabledModulesController(
-                {'subscriptionTracker'},
-              ),
+              (ref) => _StubEnabledModulesController({'subscriptionTracker'}),
             ),
           ],
         );
@@ -64,7 +64,7 @@ void main() {
 
 class _StubEnabledModulesController extends EnabledModulesController {
   _StubEnabledModulesController(Set<String> optional)
-      : super(const EnabledModulesStore()) {
+    : super(const EnabledModulesStore()) {
     state = <String>{for (final m in coreModules) m.id, ...optional};
     loaded = true;
   }

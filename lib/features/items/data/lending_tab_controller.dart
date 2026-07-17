@@ -48,23 +48,24 @@ class LendingTabState {
       records: records ?? this.records,
       isSubmitting: isSubmitting ?? this.isSubmitting,
       error: clearError ? null : (error ?? this.error),
-      mutationError:
-          clearMutationError ? null : (mutationError ?? this.mutationError),
+      mutationError: clearMutationError
+          ? null
+          : (mutationError ?? this.mutationError),
     );
   }
 }
 
 // CRITICAL: No ..load() — widget initState triggers load via addPostFrameCallback
-final lendingTabControllerProvider = StateNotifierProvider.autoDispose.family<
-    LendingTabController, LendingTabState, String>((ref, itemId) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return LendingTabController(
-    itemId: itemId,
-    repository: ref.read(itemsRepositoryProvider),
-    cancelToken: cancelToken,
-  );
-});
+final lendingTabControllerProvider = StateNotifierProvider.autoDispose
+    .family<LendingTabController, LendingTabState, String>((ref, itemId) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return LendingTabController(
+        itemId: itemId,
+        repository: ref.read(itemsRepositoryProvider),
+        cancelToken: cancelToken,
+      );
+    });
 
 class LendingTabController extends StateNotifier<LendingTabState> {
   LendingTabController({
@@ -80,31 +81,23 @@ class LendingTabController extends StateNotifier<LendingTabState> {
 
   Future<void> load() async {
     state = state.copyWith(
-      status: state.records.isEmpty
-          ? LendingTabStatus.loading
-          : state.status,
+      status: state.records.isEmpty ? LendingTabStatus.loading : state.status,
       clearError: true,
     );
 
     try {
-      final records = await _repository.fetchLendingRecords(state.itemId, cancelToken: _cancelToken);
-      state = state.copyWith(
-        status: LendingTabStatus.loaded,
-        records: records,
+      final records = await _repository.fetchLendingRecords(
+        state.itemId,
+        cancelToken: _cancelToken,
       );
+      state = state.copyWith(status: LendingTabStatus.loaded, records: records);
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[LendingTabController] load failed');
-      state = state.copyWith(
-        status: LendingTabStatus.failure,
-        error: e,
-      );
+      state = state.copyWith(status: LendingTabStatus.failure, error: e);
     } catch (error) {
       printError(error, null, '[LendingTabController] load failed');
-      state = state.copyWith(
-        status: LendingTabStatus.failure,
-        error: error,
-      );
+      state = state.copyWith(status: LendingTabStatus.failure, error: error);
     }
   }
 
@@ -112,7 +105,11 @@ class LendingTabController extends StateNotifier<LendingTabState> {
     state = state.copyWith(isSubmitting: true, clearMutationError: true);
 
     try {
-      await _repository.createLendingRecord(state.itemId, request, cancelToken: _cancelToken);
+      await _repository.createLendingRecord(
+        state.itemId,
+        request,
+        cancelToken: _cancelToken,
+      );
       // D-10: always reload from API after mutation — no optimistic update
       await load();
       state = state.copyWith(isSubmitting: false);
@@ -140,7 +137,11 @@ class LendingTabController extends StateNotifier<LendingTabState> {
     );
 
     try {
-      await _repository.markLendingReturned(recordId, LendingReturnBody(), cancelToken: _cancelToken);
+      await _repository.markLendingReturned(
+        recordId,
+        LendingReturnBody(),
+        cancelToken: _cancelToken,
+      );
       // D-11: record stays in list with isReturned=true; no reload needed
       state = state.copyWith(isSubmitting: false);
     } catch (error) {
@@ -171,7 +172,10 @@ class LendingTabController extends StateNotifier<LendingTabState> {
     );
 
     try {
-      await _repository.deleteLendingRecord(recordId, cancelToken: _cancelToken);
+      await _repository.deleteLendingRecord(
+        recordId,
+        cancelToken: _cancelToken,
+      );
       state = state.copyWith(isSubmitting: false);
     } catch (error) {
       printError(error, null, '[LendingTabController] deleteRecord failed');

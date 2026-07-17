@@ -36,10 +36,7 @@ class _FoodSortSheetState extends State<FoodSortSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              'Sort by',
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
+            Text('Sort by', style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 8),
             for (final key in FoodSortKey.values)
               RadioListTile<FoodSortKey>(
@@ -66,10 +63,8 @@ class _FoodSortSheetState extends State<FoodSortSheet> {
                 const SizedBox(width: 12),
                 Expanded(
                   child: FilledButton(
-                    onPressed: () => Navigator.pop(
-                      context,
-                      (key: _selected, asc: _asc),
-                    ),
+                    onPressed: () =>
+                        Navigator.pop(context, (key: _selected, asc: _asc)),
                     child: const Text('Apply'),
                   ),
                 ),

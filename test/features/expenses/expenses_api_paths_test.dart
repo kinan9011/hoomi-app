@@ -111,16 +111,14 @@ void main() {
       expect(
         declaredPaths.difference(validPaths),
         isEmpty,
-        reason: 'ExpensesApiPaths declared constants that the backend does '
+        reason:
+            'ExpensesApiPaths declared constants that the backend does '
             'not mount. Update either the path constant or the backend.',
       );
     });
 
     test('parameterized helpers produce valid paths', () {
-      expect(
-        ExpensesApiPaths.account('x'),
-        '/api/v1/expenses/accounts/x',
-      );
+      expect(ExpensesApiPaths.account('x'), '/api/v1/expenses/accounts/x');
       expect(
         ExpensesApiPaths.accountBalance('x'),
         '/api/v1/expenses/accounts/x/balance',

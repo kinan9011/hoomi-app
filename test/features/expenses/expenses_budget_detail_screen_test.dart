@@ -61,23 +61,20 @@ void main() {
     final progress = _progress(percent: 40);
 
     await tester.pumpWidget(
-      _wrap(
-        const ExpensesBudgetDetailScreen(budgetId: 'b1'),
-        [
-          budgetListControllerProvider.overrideWith(
-            (ref) => _StubBudgetListController([budget]),
+      _wrap(const ExpensesBudgetDetailScreen(budgetId: 'b1'), [
+        budgetListControllerProvider.overrideWith(
+          (ref) => _StubBudgetListController([budget]),
+        ),
+        budgetProgressControllerProvider('b1').overrideWith(
+          (ref) => _StubBudgetProgressController(
+            const BudgetProgressState(
+              status: BudgetProgressStatus.loaded,
+              progress: null,
+              error: null,
+            ).copyWith(progress: progress),
           ),
-          budgetProgressControllerProvider('b1').overrideWith(
-            (ref) => _StubBudgetProgressController(
-              const BudgetProgressState(
-                status: BudgetProgressStatus.loaded,
-                progress: null,
-                error: null,
-              ).copyWith(progress: progress),
-            ),
-          ),
-        ],
-      ),
+        ),
+      ]),
     );
     await tester.pumpAndSettle();
     // Title shows the budget name.
@@ -86,14 +83,12 @@ void main() {
     expect(find.textContaining('40'), findsWidgets);
   });
 
-  testWidgets('renders budget without progress (loading state) without crashing', (
-    tester,
-  ) async {
-    final budget = _budget('b2');
-    await tester.pumpWidget(
-      _wrap(
-        const ExpensesBudgetDetailScreen(budgetId: 'b2'),
-        [
+  testWidgets(
+    'renders budget without progress (loading state) without crashing',
+    (tester) async {
+      final budget = _budget('b2');
+      await tester.pumpWidget(
+        _wrap(const ExpensesBudgetDetailScreen(budgetId: 'b2'), [
           budgetListControllerProvider.overrideWith(
             (ref) => _StubBudgetListController([budget]),
           ),
@@ -102,24 +97,18 @@ void main() {
               const BudgetProgressState.initial(),
             ),
           ),
-        ],
-      ),
-    );
-    await tester.pump();
-    expect(find.byType(ExpensesBudgetDetailScreen), findsOneWidget);
-  });
+        ]),
+      );
+      await tester.pump();
+      expect(find.byType(ExpensesBudgetDetailScreen), findsOneWidget);
+    },
+  );
 }
 
 class _StubBudgetListController extends BudgetListController {
   _StubBudgetListController(this._budgets)
-    : super(
-        repository: _UnusedRepo(),
-        cancelToken: CancelToken(),
-      ) {
-    state = BudgetListState(
-      status: BudgetListStatus.loaded,
-      budgets: _budgets,
-    );
+    : super(repository: _UnusedRepo(), cancelToken: CancelToken()) {
+    state = BudgetListState(status: BudgetListStatus.loaded, budgets: _budgets);
   }
 
   final List<BudgetOut> _budgets;
@@ -139,5 +128,3 @@ class _StubBudgetProgressController extends BudgetProgressController {
 class _UnusedRepo extends ExpensesRepository {
   _UnusedRepo() : super(Dio());
 }
-
-

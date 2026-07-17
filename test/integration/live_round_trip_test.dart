@@ -29,30 +29,37 @@ void main() {
       return;
     }
 
-    final dio = Dio(BaseOptions(
-      baseUrl: 'https://hoomi-backend.kinan.me',
-      connectTimeout: const Duration(seconds: 10),
-      receiveTimeout: const Duration(seconds: 10),
-    ));
+    final dio = Dio(
+      BaseOptions(
+        baseUrl: 'https://hoomi-backend.kinan.me',
+        connectTimeout: const Duration(seconds: 10),
+        receiveTimeout: const Duration(seconds: 10),
+      ),
+    );
 
     // 1. Login → token
     final loginResp = await dio.post<Map<String, dynamic>>(
       '/api/v1/users/login',
       data: {'email': email, 'password': password},
     );
-    expect(loginResp.statusCode, anyOf(200, 201),
-        reason: 'login must succeed for live integration tests');
+    expect(
+      loginResp.statusCode,
+      anyOf(200, 201),
+      reason: 'login must succeed for live integration tests',
+    );
     final token = loginResp.data?['token'] as String?;
-    expect(token, isNotNull,
-        reason: 'login response must contain token');
+    expect(token, isNotNull, reason: 'login response must contain token');
 
     // 2. Hit a representative list endpoint (items) with the token
     final itemsResp = await dio.get<dynamic>(
       '/api/v1/items',
       options: Options(headers: {'Authorization': 'Bearer $token'}),
     );
-    expect(itemsResp.statusCode, 200,
-        reason: 'GET /items must succeed when authenticated');
+    expect(
+      itemsResp.statusCode,
+      200,
+      reason: 'GET /items must succeed when authenticated',
+    );
   }, skip: null);
 
   test('account list returns 2xx with date payload round-trip', () async {
@@ -61,11 +68,13 @@ void main() {
       return;
     }
 
-    final dio = Dio(BaseOptions(
-      baseUrl: 'https://hoomi-backend.kinan.me',
-      connectTimeout: const Duration(seconds: 10),
-      receiveTimeout: const Duration(seconds: 10),
-    ));
+    final dio = Dio(
+      BaseOptions(
+        baseUrl: 'https://hoomi-backend.kinan.me',
+        connectTimeout: const Duration(seconds: 10),
+        receiveTimeout: const Duration(seconds: 10),
+      ),
+    );
 
     final loginResp = await dio.post<Map<String, dynamic>>(
       '/api/v1/users/login',
@@ -90,8 +99,9 @@ void main() {
       if (e.response?.statusCode == 404) {
         // skip with explanation
         markTestSkipped(
-            'expenses module not deployed to backend yet '
-            '(404 — see Phase 142 diff record for 221 module-stub endpoints)');
+          'expenses module not deployed to backend yet '
+          '(404 — see Phase 142 diff record for 221 module-stub endpoints)',
+        );
       } else {
         rethrow;
       }
@@ -104,11 +114,13 @@ void main() {
       return;
     }
 
-    final dio = Dio(BaseOptions(
-      baseUrl: 'https://hoomi-backend.kinan.me',
-      connectTimeout: const Duration(seconds: 10),
-      receiveTimeout: const Duration(seconds: 10),
-    ));
+    final dio = Dio(
+      BaseOptions(
+        baseUrl: 'https://hoomi-backend.kinan.me',
+        connectTimeout: const Duration(seconds: 10),
+        receiveTimeout: const Duration(seconds: 10),
+      ),
+    );
 
     final loginResp = await dio.post<Map<String, dynamic>>(
       '/api/v1/users/login',
@@ -126,9 +138,13 @@ void main() {
       );
       // If it succeeds, that's a bonus — endpoint exists.
     } on DioException catch (e) {
-      expect(e.response?.statusCode, 404,
-          reason: 'subscription-status endpoint is not in backend — '
-              'SubscriptionStatusNotifier catches NotFoundException and logs');
+      expect(
+        e.response?.statusCode,
+        404,
+        reason:
+            'subscription-status endpoint is not in backend — '
+            'SubscriptionStatusNotifier catches NotFoundException and logs',
+      );
     }
   }, skip: null);
 }

@@ -9,12 +9,19 @@ import 'package:package_info_plus/package_info_plus.dart';
 /// can call it directly without going through the full async check.
 @visibleForTesting
 bool isVersionLessThan(String current, String min) {
-  final currentParts = current.split('.').map((s) => int.tryParse(s) ?? 0).toList();
+  final currentParts = current
+      .split('.')
+      .map((s) => int.tryParse(s) ?? 0)
+      .toList();
   final minParts = min.split('.').map((s) => int.tryParse(s) ?? 0).toList();
 
   // Pad to at least 3 segments
-  while (currentParts.length < 3) { currentParts.add(0); }
-  while (minParts.length < 3) { minParts.add(0); }
+  while (currentParts.length < 3) {
+    currentParts.add(0);
+  }
+  while (minParts.length < 3) {
+    minParts.add(0);
+  }
 
   for (var i = 0; i < 3; i++) {
     if (currentParts[i] < minParts[i]) return true;

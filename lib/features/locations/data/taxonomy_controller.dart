@@ -52,7 +52,6 @@ class TaxonomyState {
     this.mutationNote,
     this.lastStaleIds = const TaxonomyStaleIds(),
     this.parentOfId = const <String, String>{},
-
   });
 
   const TaxonomyState.initial()
@@ -84,7 +83,6 @@ class TaxonomyState {
   final TaxonomyStaleIds lastStaleIds;
   final Map<String, String> parentOfId;
 
-
   bool get hasAnyData => locationTree.isNotEmpty || tags.isNotEmpty;
 
   TaxonomyState copyWith({
@@ -105,7 +103,6 @@ class TaxonomyState {
     bool clearMutationNote = false,
     TaxonomyStaleIds? lastStaleIds,
     Map<String, String>? parentOfId,
-
   }) {
     return TaxonomyState(
       locationTree: locationTree ?? this.locationTree,
@@ -122,10 +119,11 @@ class TaxonomyState {
           ? null
           : (mutationError ?? this.mutationError),
       expandedLocationIds: expandedLocationIds ?? this.expandedLocationIds,
-      mutationNote: clearMutationNote ? null : (mutationNote ?? this.mutationNote),
+      mutationNote: clearMutationNote
+          ? null
+          : (mutationNote ?? this.mutationNote),
       lastStaleIds: lastStaleIds ?? this.lastStaleIds,
       parentOfId: parentOfId ?? this.parentOfId,
-
     );
   }
 }
@@ -316,7 +314,9 @@ class TaxonomyController extends StateNotifier<TaxonomyState> {
     Object? tagsError;
 
     try {
-      nextLocationTree = await _locationsRepository.fetchLocationTree(cancelToken: _cancelToken);
+      nextLocationTree = await _locationsRepository.fetchLocationTree(
+        cancelToken: _cancelToken,
+      );
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[TaxonomyController] fetchLocationTree failed');
@@ -339,11 +339,13 @@ class TaxonomyController extends StateNotifier<TaxonomyState> {
 
     final resolvedLocationTree = nextLocationTree ?? state.locationTree;
     final resolvedTags = nextTags ?? state.tags;
-    final prunedExpanded = _pruneExpandedIds(previousExpanded, resolvedLocationTree);
+    final prunedExpanded = _pruneExpandedIds(
+      previousExpanded,
+      resolvedLocationTree,
+    );
     final parentIndex = nextLocationTree != null
         ? _buildParentIndex(nextLocationTree)
         : state.parentOfId;
-
 
     state = state.copyWith(
       locationTree: resolvedLocationTree,
@@ -463,5 +465,4 @@ class TaxonomyController extends StateNotifier<TaxonomyState> {
 
     return index;
   }
-
 }

@@ -120,9 +120,7 @@ class _AttachmentSavedRowState extends ConsumerState<AttachmentSavedRow> {
     final filename = attachment.title.isNotEmpty
         ? attachment.title
         : p.basename(result.croppedFile.path);
-    final controller = ref.read(
-      itemDetailControllerProvider(itemId).notifier,
-    );
+    final controller = ref.read(itemDetailControllerProvider(itemId).notifier);
     final croppedBytes = await result.croppedFile.readAsBytes();
     final ok = await controller.replaceAttachmentBytes(
       attachment.id,
@@ -152,8 +150,9 @@ class _AttachmentSavedRowState extends ConsumerState<AttachmentSavedRow> {
 
     return Dismissible(
       key: ValueKey('saved_${widget.attachment.id}'),
-      direction:
-          isRtl ? DismissDirection.startToEnd : DismissDirection.endToStart,
+      direction: isRtl
+          ? DismissDirection.startToEnd
+          : DismissDirection.endToStart,
       background: Container(
         alignment: isRtl ? Alignment.centerLeft : Alignment.centerRight,
         padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
@@ -162,8 +161,7 @@ class _AttachmentSavedRowState extends ConsumerState<AttachmentSavedRow> {
       ),
       onDismissed: (_) => _handleDismiss(context),
       child: Semantics(
-        label:
-            '${widget.attachment.title}, ${widget.attachment.type}, saved',
+        label: '${widget.attachment.title}, ${widget.attachment.type}, saved',
         child: SizedBox(
           height: 72,
           child: Row(
@@ -176,47 +174,53 @@ class _AttachmentSavedRowState extends ConsumerState<AttachmentSavedRow> {
                   width: 48,
                   height: 48,
                   child: widget.attachment.isPhoto
-                      ? Builder(builder: (context) {
-                          final viewerImage = ViewerImage.url(
-                            attachmentImageUrl(
-                              baseUrl,
-                              widget.itemId,
-                              widget.attachment.id,
-                            ),
-                            heroTag:
-                                'item-${widget.itemId}-attach-${widget.attachment.id}',
-                            accessToken: ref.watch(activeAuthTokenProvider),
-                            wasPrimary: widget.attachment.primary,
-                            isPrimary: widget.attachment.primary,
-                          );
-                          final attachment = widget.attachment;
-                          final itemId = widget.itemId;
-                          return HoomiNetworkImage(
-                            url: viewerImage.url!,
-                            width: 48,
-                            height: 48,
-                            thumbWidth: 96,
-                            heroTag: viewerImage.heroTag,
-                            onTap: () => ImageViewer.openOne(
-                              context,
-                              image: viewerImage,
-                              onEdit: (result) => _pushEdit(
-                                context,
-                                ref: ref,
-                                itemId: itemId,
-                                attachment: attachment,
-                                result: result,
+                      ? Builder(
+                          builder: (context) {
+                            final viewerImage = ViewerImage.url(
+                              attachmentImageUrl(
+                                baseUrl,
+                                widget.itemId,
+                                widget.attachment.id,
                               ),
-                              onSetPrimary: () => ref
-                                  .read(itemDetailControllerProvider(itemId).notifier)
-                                  .setPrimaryPhoto(attachment.id),
-                            ),
-                            errorWidget: Icon(
-                              Icons.insert_drive_file_outlined,
-                              color: theme.colorScheme.onSurfaceVariant,
-                            ),
-                          );
-                        })
+                              heroTag:
+                                  'item-${widget.itemId}-attach-${widget.attachment.id}',
+                              accessToken: ref.watch(activeAuthTokenProvider),
+                              wasPrimary: widget.attachment.primary,
+                              isPrimary: widget.attachment.primary,
+                            );
+                            final attachment = widget.attachment;
+                            final itemId = widget.itemId;
+                            return HoomiNetworkImage(
+                              url: viewerImage.url!,
+                              width: 48,
+                              height: 48,
+                              thumbWidth: 96,
+                              heroTag: viewerImage.heroTag,
+                              onTap: () => ImageViewer.openOne(
+                                context,
+                                image: viewerImage,
+                                onEdit: (result) => _pushEdit(
+                                  context,
+                                  ref: ref,
+                                  itemId: itemId,
+                                  attachment: attachment,
+                                  result: result,
+                                ),
+                                onSetPrimary: () => ref
+                                    .read(
+                                      itemDetailControllerProvider(
+                                        itemId,
+                                      ).notifier,
+                                    )
+                                    .setPrimaryPhoto(attachment.id),
+                              ),
+                              errorWidget: Icon(
+                                Icons.insert_drive_file_outlined,
+                                color: theme.colorScheme.onSurfaceVariant,
+                              ),
+                            );
+                          },
+                        )
                       : Icon(
                           Icons.insert_drive_file_outlined,
                           color: theme.colorScheme.onSurfaceVariant,
@@ -235,8 +239,7 @@ class _AttachmentSavedRowState extends ConsumerState<AttachmentSavedRow> {
                         focusNode: _keyboardListenerFocusNode,
                         onKeyEvent: (event) {
                           if (event is KeyDownEvent &&
-                              event.logicalKey ==
-                                  LogicalKeyboardKey.escape) {
+                              event.logicalKey == LogicalKeyboardKey.escape) {
                             _cancelRename();
                           }
                         },

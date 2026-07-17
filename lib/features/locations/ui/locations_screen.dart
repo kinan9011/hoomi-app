@@ -12,11 +12,7 @@ import '../data/taxonomy_controller.dart';
 import 'widgets/location_form_sheet.dart';
 import 'widgets/location_tree_section.dart';
 
-enum _LocationMenuAction {
-  expandAll,
-  collapseAll,
-  openTags,
-}
+enum _LocationMenuAction { expandAll, collapseAll, openTags }
 
 class LocationsScreen extends ConsumerWidget {
   const LocationsScreen({super.key});
@@ -163,36 +159,35 @@ class LocationsScreen extends ConsumerWidget {
                   ),
                   SliverToBoxAdapter(
                     child: Center(
-                        child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              // Smooth animated transition for the loading bar to prevent layout jumps
-                              AnimatedSize(
-                                duration: const Duration(milliseconds: 300),
-                                curve: Curves.easeInOut,
-                                child: state.isRefreshing
-                                    ? const Padding(
-                                        padding: EdgeInsets.only(
-                                          bottom: HoomiSpacing.md,
-                                        ),
-                                        child: LinearProgressIndicator(
-                                          borderRadius: BorderRadius.all(
-                                            Radius.circular(4),
-                                          ),
-                                        ),
-                                      )
-                                    : const SizedBox.shrink(),
-                              ),
-                              const SizedBox(height: HoomiSpacing.lg),
-                              LocationTreeSection(
-                                state: state,
-                                onRefresh: controller.refresh,
-                                onCreateLocation: () =>
-                                    _showLocationSheet(context),
-                              ),
-                            ],
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // Smooth animated transition for the loading bar to prevent layout jumps
+                          AnimatedSize(
+                            duration: const Duration(milliseconds: 300),
+                            curve: Curves.easeInOut,
+                            child: state.isRefreshing
+                                ? const Padding(
+                                    padding: EdgeInsets.only(
+                                      bottom: HoomiSpacing.md,
+                                    ),
+                                    child: LinearProgressIndicator(
+                                      borderRadius: BorderRadius.all(
+                                        Radius.circular(4),
+                                      ),
+                                    ),
+                                  )
+                                : const SizedBox.shrink(),
                           ),
+                          const SizedBox(height: HoomiSpacing.lg),
+                          LocationTreeSection(
+                            state: state,
+                            onRefresh: controller.refresh,
+                            onCreateLocation: () => _showLocationSheet(context),
+                          ),
+                        ],
                       ),
+                    ),
                   ),
                 ],
               );

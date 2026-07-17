@@ -2,12 +2,14 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/features/locations/data/locations_repository.dart';
 import 'package:hoomi_app/features/locations/data/taxonomy_controller.dart';
 import 'package:hoomi_app/features/locations/models/location_models.dart';
 import 'package:hoomi_app/features/tags/data/tags_repository.dart';
 import 'package:hoomi_app/features/tags/models/tag_models.dart';
 import 'package:hoomi_app/features/tags/ui/widgets/tag_board_section.dart';
+import 'package:hoomi_app/l10n/app_localizations.dart';
 
 class _FakeLocationsRepository extends LocationsRepository {
   _FakeLocationsRepository() : super(Dio());
@@ -39,8 +41,15 @@ void main() {
     final controller = _TagBoardController(initialState: state);
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [taxonomyControllerProvider.overrideWith((ref) => controller)],
-        child: const MaterialApp(home: Scaffold(body: TagBoardSection())),
+        overrides: [
+          taxonomyControllerProvider.overrideWith((ref) => controller),
+        ],
+        child: MaterialApp(
+          theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const Scaffold(body: TagBoardSection()),
+        ),
       ),
     );
     await tester.pump();
@@ -63,7 +72,9 @@ void main() {
     expect(find.text('Create First Tag'), findsOneWidget);
   });
 
-  testWidgets('board renders chips and inline editor affordance', (tester) async {
+  testWidgets('board renders chips and inline editor affordance', (
+    tester,
+  ) async {
     await pumpBoard(
       tester,
       TaxonomyState(

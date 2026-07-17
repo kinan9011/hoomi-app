@@ -19,7 +19,7 @@ class TemplatesRepository {
   Future<TemplatesPage> fetchTemplates({
     int page = 1,
     int pageSize = 25,
-  CancelToken? cancelToken,
+    CancelToken? cancelToken,
   }) async {
     final response = await _guard(
       () => _dio.get<List<dynamic>>(
@@ -32,17 +32,31 @@ class TemplatesRepository {
         .whereType<Map<String, dynamic>>()
         .map(ItemTemplateSummary.fromJson)
         .toList();
-    return TemplatesPage(items: items, total: items.length, page: 1, pageSize: items.length);
+    return TemplatesPage(
+      items: items,
+      total: items.length,
+      page: 1,
+      pageSize: items.length,
+    );
   }
 
-  Future<ItemTemplateOut> fetchTemplate(String id, {CancelToken? cancelToken}) async {
+  Future<ItemTemplateOut> fetchTemplate(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(ItemsApiPaths.template(id), cancelToken: cancelToken)
+      () => _dio.get<Map<String, dynamic>>(
+        ItemsApiPaths.template(id),
+        cancelToken: cancelToken,
+      ),
     );
     return ItemTemplateOut.fromJson(response.data ?? const {});
   }
 
-  Future<ItemTemplateOut> createTemplate(TemplateCreateBody body, {CancelToken? cancelToken}) async {
+  Future<ItemTemplateOut> createTemplate(
+    TemplateCreateBody body, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         ItemsApiPaths.templates,
@@ -55,8 +69,9 @@ class TemplatesRepository {
 
   Future<ItemTemplateOut> updateTemplate(
     String id,
-    TemplateUpdateBody body,
-  {CancelToken? cancelToken}) async {
+    TemplateUpdateBody body, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.put<Map<String, dynamic>>(
         ItemsApiPaths.template(id),
@@ -68,13 +83,21 @@ class TemplatesRepository {
   }
 
   Future<void> deleteTemplate(String id, {CancelToken? cancelToken}) async {
-    await _guard(() => _dio.delete<void>(ItemsApiPaths.template(id), cancelToken: cancelToken));
+    await _guard(
+      () => _dio.delete<void>(
+        ItemsApiPaths.template(id),
+        cancelToken: cancelToken,
+      ),
+    );
   }
 
   // ⚠ INVENTED: POST /api/v1/templates/{id}/duplicate is not in the swagger spec.
   Future<void> duplicateTemplate(String id, {CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.post<void>(ItemsApiPaths.templateDuplicate(id), cancelToken: cancelToken)
+      () => _dio.post<void>(
+        ItemsApiPaths.templateDuplicate(id),
+        cancelToken: cancelToken,
+      ),
     );
   }
 
@@ -84,12 +107,14 @@ class TemplatesRepository {
   Future<ItemSummary> createItemFromTemplate(
     String id, {
     String? locationId,
-  CancelToken? cancelToken,
+    CancelToken? cancelToken,
   }) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         ItemsApiPaths.templateCreateItem(id),
-        data: locationId != null ? {'locationId': locationId} : const <String, dynamic>{},
+        data: locationId != null
+            ? {'locationId': locationId}
+            : const <String, dynamic>{},
         cancelToken: cancelToken,
       ),
     );
@@ -101,7 +126,11 @@ class TemplatesRepository {
       return await request();
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) rethrow;
-      printError(error, error.stackTrace, '[TemplatesRepository] request failed');
+      printError(
+        error,
+        error.stackTrace,
+        '[TemplatesRepository] request failed',
+      );
       final mapped = error.error;
       if (mapped is Exception) {
         throw mapped;

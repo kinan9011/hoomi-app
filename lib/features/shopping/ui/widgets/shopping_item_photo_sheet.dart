@@ -52,14 +52,14 @@ class _ShoppingItemPhotoSheetState
           .uploadItemPhoto(widget.item.id, bytes, 'photo.$ext');
       if (!mounted) return;
       Navigator.of(context).pop();
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Photo uploaded.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Photo uploaded.')));
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not upload photo.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Could not upload photo.')));
     } finally {
       if (mounted) setState(() => _submitting = false);
     }
@@ -81,9 +81,9 @@ class _ShoppingItemPhotoSheetState
                 .deleteItemPhoto(widget.item.id);
             if (!mounted) return;
             Navigator.of(context).pop();
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Photo deleted.')),
-            );
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(const SnackBar(content: Text('Photo deleted.')));
           } catch (_) {
             if (!mounted) return;
             ScaffoldMessenger.of(context).showSnackBar(
@@ -111,9 +111,9 @@ class _ShoppingItemPhotoSheetState
             Text(
               'Item photo',
               style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w600,
-                  ),
+                fontSize: 20,
+                fontWeight: FontWeight.w600,
+              ),
             ),
             const SizedBox(height: HoomiSpacing.md),
             Container(
@@ -125,9 +125,7 @@ class _ShoppingItemPhotoSheetState
               ),
               child: Center(
                 child: Icon(
-                  hasPhoto
-                      ? Icons.image
-                      : Icons.add_photo_alternate_outlined,
+                  hasPhoto ? Icons.image : Icons.add_photo_alternate_outlined,
                   size: 64,
                   color: colors.inkMuted,
                 ),

@@ -23,11 +23,11 @@ class RecipeTagsState {
   });
 
   const RecipeTagsState.initial()
-      : tags = const [],
-        status = RecipeTagsStatus.initial,
-        error = null,
-        mutationStatus = RecipeTagMutationStatus.idle,
-        mutationError = null;
+    : tags = const [],
+      status = RecipeTagsStatus.initial,
+      error = null,
+      mutationStatus = RecipeTagMutationStatus.idle,
+      mutationError = null;
 
   final List<TagOut> tags;
   final RecipeTagsStatus status;
@@ -49,8 +49,9 @@ class RecipeTagsState {
       status: status ?? this.status,
       error: clearError ? null : (error ?? this.error),
       mutationStatus: mutationStatus ?? this.mutationStatus,
-      mutationError:
-          clearMutationError ? null : (mutationError ?? this.mutationError),
+      mutationError: clearMutationError
+          ? null
+          : (mutationError ?? this.mutationError),
     );
   }
 }
@@ -59,13 +60,13 @@ class RecipeTagsState {
 
 final recipeTagsControllerProvider =
     StateNotifierProvider<RecipeTagsController, RecipeTagsState>((ref) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return RecipeTagsController(
-    repository: ref.read(recipesRepositoryProvider),
-    cancelToken: cancelToken,
-  )..load();
-});
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return RecipeTagsController(
+        repository: ref.read(recipesRepositoryProvider),
+        cancelToken: cancelToken,
+      )..load();
+    });
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 
@@ -81,10 +82,7 @@ class RecipeTagsController extends StateNotifier<RecipeTagsState> {
   final CancelToken _cancelToken;
 
   Future<void> load() async {
-    state = state.copyWith(
-      status: RecipeTagsStatus.loading,
-      clearError: true,
-    );
+    state = state.copyWith(status: RecipeTagsStatus.loading, clearError: true);
     try {
       final result = await _repository.fetchTags(cancelToken: _cancelToken);
       if (!mounted) return;
@@ -104,10 +102,7 @@ class RecipeTagsController extends StateNotifier<RecipeTagsState> {
     } catch (error) {
       if (!mounted) return;
       printError(error, null, '[RecipeTagsController] load failed');
-      state = state.copyWith(
-        status: RecipeTagsStatus.failure,
-        error: error,
-      );
+      state = state.copyWith(status: RecipeTagsStatus.failure, error: error);
     }
   }
 

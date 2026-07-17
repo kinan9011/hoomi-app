@@ -8,11 +8,7 @@ import '../../data/maintenance_tab_controller.dart';
 import '../../models/item_models.dart';
 
 class MaintenanceFormSheet extends ConsumerStatefulWidget {
-  const MaintenanceFormSheet({
-    super.key,
-    required this.itemId,
-    this.existing,
-  });
+  const MaintenanceFormSheet({super.key, required this.itemId, this.existing});
 
   final String itemId;
   final MaintenanceEntrySummary? existing;
@@ -41,8 +37,7 @@ class _MaintenanceFormSheetState extends ConsumerState<MaintenanceFormSheet> {
           ? existing.cost.toString()
           : '',
     );
-    _notesController =
-        TextEditingController(text: existing?.description ?? '');
+    _notesController = TextEditingController(text: existing?.description ?? '');
     _scheduledDate = existing?.scheduledDate;
     _isCompleted = existing?.completedDate != null;
   }
@@ -63,9 +58,7 @@ class _MaintenanceFormSheetState extends ConsumerState<MaintenanceFormSheet> {
     final isCreate = widget.existing == null;
 
     return Padding(
-      padding: EdgeInsets.only(
-        bottom: MediaQuery.viewInsetsOf(context).bottom,
-      ),
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
@@ -131,7 +124,9 @@ class _MaintenanceFormSheetState extends ConsumerState<MaintenanceFormSheet> {
                   labelText: l10n.maintenanceCostLabel,
                   border: const OutlineInputBorder(),
                 ),
-                keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
               ),
               const SizedBox(height: 12),
 
@@ -189,7 +184,10 @@ class _MaintenanceFormSheetState extends ConsumerState<MaintenanceFormSheet> {
   Future<void> _submit(BuildContext context) async {
     final name = _nameController.text.trim();
     if (name.isEmpty) {
-      setState(() => _nameError = AppLocalizations.of(context)!.maintenanceNameRequired);
+      setState(
+        () =>
+            _nameError = AppLocalizations.of(context)!.maintenanceNameRequired,
+      );
       return;
     }
 
@@ -237,7 +235,9 @@ class _MaintenanceFormSheetState extends ConsumerState<MaintenanceFormSheet> {
       final state = ref.read(maintenanceTabControllerProvider(widget.itemId));
       if (state.mutationError != null) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(AppLocalizations.of(context)!.maintenanceSaveError)),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.maintenanceSaveError),
+          ),
         );
         return;
       }
@@ -248,7 +248,9 @@ class _MaintenanceFormSheetState extends ConsumerState<MaintenanceFormSheet> {
       printLog('[MaintenanceFormSheet] _submit: $e');
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context)!.maintenanceSaveError)),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.maintenanceSaveError),
+        ),
       );
     } finally {
       if (mounted) setState(() => _isSubmitting = false);

@@ -174,7 +174,9 @@ class _TransactionTile extends StatelessWidget {
         typeLabel = l10n.expensesTransactionTypeTransfer;
     }
 
-    final title = transaction.merchant.isNotEmpty ? transaction.merchant : typeLabel;
+    final title = transaction.merchant.isNotEmpty
+        ? transaction.merchant
+        : typeLabel;
     final amountStr = NumberFormat('#,##0.00').format(transaction.amount);
 
     return ListTile(

@@ -22,8 +22,7 @@ class PrintingWeightHistoryScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final state =
-        ref.watch(printingWeightHistoryControllerProvider(spoolId));
+    final state = ref.watch(printingWeightHistoryControllerProvider(spoolId));
     final notifier = ref.read(
       printingWeightHistoryControllerProvider(spoolId).notifier,
     );
@@ -103,8 +102,7 @@ class _HistoryRow extends StatelessWidget {
     final isPositive = entry.delta >= 0;
     final deltaColor = isPositive ? colors.success : colors.danger;
     final sign = isPositive ? '+' : '−';
-    final deltaText =
-        '$sign${entry.delta.abs().toStringAsFixed(1)} g';
+    final deltaText = '$sign${entry.delta.abs().toStringAsFixed(1)} g';
 
     return Padding(
       padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),

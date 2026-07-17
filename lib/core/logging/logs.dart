@@ -29,8 +29,8 @@ void printLog([dynamic rawData, DateTime? startTime, Level? level]) {
     final icon = elapsed.inMilliseconds > 2000
         ? '⌛️Slow-'
         : elapsed.inMilliseconds > 1000
-            ? '⏰Medium-'
-            : '⚡️Fast-';
+        ? '⏰Medium-'
+        : '⚡️Fast-';
     time = '[$icon${elapsed.inMilliseconds}ms]';
   }
 
@@ -71,7 +71,8 @@ void printError(dynamic err, [dynamic trace, dynamic message]) {
   if (!kDebugMode) return;
 
   final traceStr = '$trace';
-  final shouldHide = trace == null ||
+  final shouldHide =
+      trace == null ||
       traceStr.isEmpty ||
       traceStr.contains('package:hoomi_app');
   if (shouldHide) {
@@ -79,5 +80,9 @@ void printError(dynamic err, [dynamic trace, dynamic message]) {
     return;
   }
 
-  logger.e(err, error: message ?? 'Stack trace:', stackTrace: trace is StackTrace ? trace : null);
+  logger.e(
+    err,
+    error: message ?? 'Stack trace:',
+    stackTrace: trace is StackTrace ? trace : null,
+  );
 }

@@ -20,8 +20,9 @@ void main() {
 
   setUp(() {
     dio = _MockDio();
-    when(() => dio.get<List<int>>(any(), options: any(named: 'options')))
-        .thenThrow(Exception('network disabled in test'));
+    when(
+      () => dio.get<List<int>>(any(), options: any(named: 'options')),
+    ).thenThrow(Exception('network disabled in test'));
   });
 
   Future<void> pumpDialog(WidgetTester tester) async {

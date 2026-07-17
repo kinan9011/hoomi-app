@@ -43,10 +43,7 @@ void main() {
     });
 
     test('schedules path matches backend spec', () {
-      expect(
-        BackupsApiPaths.schedules,
-        equals('/api/v1/backups/schedules'),
-      );
+      expect(BackupsApiPaths.schedules, equals('/api/v1/backups/schedules'));
     });
 
     test('schedule(id) path matches backend spec', () {

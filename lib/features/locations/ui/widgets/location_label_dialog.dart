@@ -55,7 +55,8 @@ class LocationLabelDialog extends StatelessWidget {
             Text(breadcrumb, style: Theme.of(context).textTheme.bodySmall),
             const SizedBox(height: 16),
             SizedBox(
-              width: 240, height: 240,
+              width: 240,
+              height: 240,
               child: QrImageView(
                 data: 'hoomi://location/${location.id}',
                 backgroundColor: Colors.white,
@@ -99,10 +100,14 @@ class LocationLabelDialog extends StatelessWidget {
       final dir = await getTemporaryDirectory();
       final file = File('${dir.path}/location-${location.id}.png');
       await file.writeAsBytes(bytes, flush: true);
-      await Share.shareXFiles([XFile(file.path, mimeType: 'image/png')], text: location.name);
+      await Share.shareXFiles([
+        XFile(file.path, mimeType: 'image/png'),
+      ], text: location.name);
     } catch (e) {
       printLog('[LocationLabelDialog] share: $e');
-      messenger.showSnackBar(SnackBar(content: Text(l10n.labelMakerDownloadError)));
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.labelMakerDownloadError)),
+      );
     }
   }
 
@@ -114,23 +119,38 @@ class LocationLabelDialog extends StatelessWidget {
         name: 'location-${location.id}-label',
         onLayout: (PdfPageFormat format) async {
           final doc = pw.Document();
-          doc.addPage(pw.Page(
-            pageFormat: format,
-            build: (_) => pw.Center(
-              child: pw.Column(
-                mainAxisAlignment: pw.MainAxisAlignment.center,
-                children: [
-                  pw.Text(location.name, style: pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold)),
-                  pw.SizedBox(height: 4),
-                  pw.Text(breadcrumb, style: const pw.TextStyle(fontSize: 12)),
-                  pw.SizedBox(height: 16),
-                  if (bytes != null) pw.Image(pw.MemoryImage(bytes), width: 240, height: 240),
-                  pw.SizedBox(height: 8),
-                  pw.Text(l10n.locationItemCountLabel(itemCount), style: const pw.TextStyle(fontSize: 10)),
-                ],
+          doc.addPage(
+            pw.Page(
+              pageFormat: format,
+              build: (_) => pw.Center(
+                child: pw.Column(
+                  mainAxisAlignment: pw.MainAxisAlignment.center,
+                  children: [
+                    pw.Text(
+                      location.name,
+                      style: pw.TextStyle(
+                        fontSize: 18,
+                        fontWeight: pw.FontWeight.bold,
+                      ),
+                    ),
+                    pw.SizedBox(height: 4),
+                    pw.Text(
+                      breadcrumb,
+                      style: const pw.TextStyle(fontSize: 12),
+                    ),
+                    pw.SizedBox(height: 16),
+                    if (bytes != null)
+                      pw.Image(pw.MemoryImage(bytes), width: 240, height: 240),
+                    pw.SizedBox(height: 8),
+                    pw.Text(
+                      l10n.locationItemCountLabel(itemCount),
+                      style: const pw.TextStyle(fontSize: 10),
+                    ),
+                  ],
+                ),
               ),
             ),
-          ));
+          );
           return doc.save();
         },
       );

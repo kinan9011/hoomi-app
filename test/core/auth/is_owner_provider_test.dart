@@ -19,10 +19,10 @@ void main() {
   });
 
   Map<String, dynamic> claims({required bool isOwner}) => {
-        'user_id': 'u1',
-        'group_id': 'g1',
-        'is_owner': isOwner,
-      };
+    'user_id': 'u1',
+    'group_id': 'g1',
+    'is_owner': isOwner,
+  };
 
   String makeToken(Map<String, dynamic> claims) {
     final header = base64Url.encode(utf8.encode(jsonEncode({'alg': 'none'})));

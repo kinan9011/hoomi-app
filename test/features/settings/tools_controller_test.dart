@@ -14,12 +14,13 @@ void main() {
   late ProviderContainer container;
 
   setUp(() {
-      cancelToken = CancelToken();
+    cancelToken = CancelToken();
     mockRepo = MockSettingsRepository();
     container = ProviderContainer(
       overrides: [
         toolsControllerProvider.overrideWith(
-          (ref) => ToolsController(repository: mockRepo, cancelToken: cancelToken),
+          (ref) =>
+              ToolsController(repository: mockRepo, cancelToken: cancelToken),
         ),
       ],
     );
@@ -41,18 +42,18 @@ void main() {
 
         // Wrong confirmation — repo must NOT be called.
         await notifier.wipeInventory('WRONG');
-        verifyNever(() => mockRepo.wipeInventory(
-              cancelToken: any(named: 'cancelToken'),
-            ));
+        verifyNever(
+          () => mockRepo.wipeInventory(cancelToken: any(named: 'cancelToken')),
+        );
 
         // Correct confirmation — repo must be called exactly once.
-        when(() => mockRepo.wipeInventory(
-              cancelToken: any(named: 'cancelToken'),
-            )).thenAnswer((_) async {});
+        when(
+          () => mockRepo.wipeInventory(cancelToken: any(named: 'cancelToken')),
+        ).thenAnswer((_) async {});
         await notifier.wipeInventory('DELETE');
-        verify(() => mockRepo.wipeInventory(
-              cancelToken: any(named: 'cancelToken'),
-            )).called(1);
+        verify(
+          () => mockRepo.wipeInventory(cancelToken: any(named: 'cancelToken')),
+        ).called(1);
       },
     );
   });

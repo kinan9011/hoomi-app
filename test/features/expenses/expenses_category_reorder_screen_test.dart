@@ -41,12 +41,9 @@ void main() {
       _cat('c2', 'Travel'),
     ]);
     await tester.pumpWidget(
-      _wrap(
-        const ExpensesCategoryReorderScreen(),
-        [
-          categoryReorderControllerProvider.overrideWith((ref) => controller),
-        ],
-      ),
+      _wrap(const ExpensesCategoryReorderScreen(), [
+        categoryReorderControllerProvider.overrideWith((ref) => controller),
+      ]),
     );
     await tester.pumpAndSettle();
     expect(find.text('Food'), findsOneWidget);
@@ -58,12 +55,9 @@ void main() {
     final controller = _StubReorderController();
     controller.seedFrom(<CategoryOut>[]);
     await tester.pumpWidget(
-      _wrap(
-        const ExpensesCategoryReorderScreen(),
-        [
-          categoryReorderControllerProvider.overrideWith((ref) => controller),
-        ],
-      ),
+      _wrap(const ExpensesCategoryReorderScreen(), [
+        categoryReorderControllerProvider.overrideWith((ref) => controller),
+      ]),
     );
     await tester.pumpAndSettle();
     expect(find.byIcon(Icons.label_outline), findsOneWidget);
@@ -86,5 +80,3 @@ class _StubReorderController extends CategoryReorderController {
 class _UnusedRepo extends ExpensesRepository {
   _UnusedRepo() : super(Dio());
 }
-
-

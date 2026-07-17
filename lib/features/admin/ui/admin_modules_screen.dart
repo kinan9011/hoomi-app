@@ -29,9 +29,7 @@ class AdminModulesScreen extends ConsumerWidget {
                   ref.read(modulesControllerProvider.notifier).load(),
               child: state.modules.when(
                 loading: () => const LoadingView(),
-                error: (e, _) => ErrorView(
-                  message: l10n.adminModulesLoadError,
-                ),
+                error: (e, _) => ErrorView(message: l10n.adminModulesLoadError),
                 data: (modules) {
                   if (modules.isEmpty) {
                     return EmptyStateView(
@@ -78,13 +76,15 @@ class _ModuleTile extends ConsumerWidget {
       child: SwitchListTile(
         title: Text(
           module.name,
-          style: theme.textTheme.bodyLarge
-              ?.copyWith(fontWeight: FontWeight.w600),
+          style: theme.textTheme.bodyLarge?.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
         ),
         subtitle: Text(
           module.description,
-          style: theme.textTheme.bodySmall
-              ?.copyWith(color: colorScheme.onSurfaceVariant),
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: colorScheme.onSurfaceVariant,
+          ),
         ),
         secondary: isToggling
             ? const SizedBox(
@@ -92,14 +92,17 @@ class _ModuleTile extends ConsumerWidget {
                 height: 24,
                 child: CircularProgressIndicator(strokeWidth: 2),
               )
-            : Icon(Icons.extension_outlined, color: colorScheme.onSurfaceVariant),
+            : Icon(
+                Icons.extension_outlined,
+                color: colorScheme.onSurfaceVariant,
+              ),
         value: module.enabled,
         activeThumbColor: colorScheme.primary,
         onChanged: isToggling
             ? null
             : (v) => ref
-                .read(modulesControllerProvider.notifier)
-                .toggleModule(module.id, v),
+                  .read(modulesControllerProvider.notifier)
+                  .toggleModule(module.id, v),
       ),
     );
   }

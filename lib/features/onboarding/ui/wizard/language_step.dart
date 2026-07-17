@@ -104,9 +104,9 @@ class _LanguageTile extends StatelessWidget {
   }
 
   static String _labelFor(String code) => switch (code) {
-        'en' => 'English',
-        'ar' => 'العربية',
-        'de' => 'Deutsch',
-        _ => code,
-      };
+    'en' => 'English',
+    'ar' => 'العربية',
+    'de' => 'Deutsch',
+    _ => code,
+  };
 }

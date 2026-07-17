@@ -58,7 +58,10 @@ class _FakeItemsRepository extends ItemsRepository {
   }
 
   @override
-  Future<List<ItemPathEntry>> fetchItemPath(String id, {CancelToken? cancelToken}) async {
+  Future<List<ItemPathEntry>> fetchItemPath(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
     return [
       const ItemPathEntry(
         type: ItemPathEntryType.location,
@@ -74,7 +77,10 @@ class _FakeItemsRepository extends ItemsRepository {
   }
 
   @override
-  Future<List<MaintenanceEntrySummary>> fetchItemMaintenance(String id, {CancelToken? cancelToken}) async {
+  Future<List<MaintenanceEntrySummary>> fetchItemMaintenance(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
     return const [
       MaintenanceEntrySummary(
         id: 'maint-1',
@@ -125,7 +131,7 @@ class _TestServerConfigController extends ServerConfigController {
 
 class _StubCurrenciesController extends CurrenciesController {
   _StubCurrenciesController({required super.prefs})
-      : super(repository: _FakeSettingsRepository()) {
+    : super(repository: _FakeSettingsRepository()) {
     state = const [CurrencyDto(code: 'USD', name: 'US Dollar', symbol: r'$')];
   }
 }
@@ -148,7 +154,11 @@ class _RouterTestController extends AuthController {
 }
 
 class _RouterDashboardController extends DashboardController {
-  _RouterDashboardController() : super(repository: _FakeDashboardRepository(), cancelToken: CancelToken()) {
+  _RouterDashboardController()
+    : super(
+        repository: _FakeDashboardRepository(),
+        cancelToken: CancelToken(),
+      ) {
     state = DashboardState(
       stats: DashboardSection<GroupStatistics>.loaded(
         GroupStatistics(
@@ -193,7 +203,8 @@ class _RouterDashboardController extends DashboardController {
 }
 
 class _RouterItemsController extends ItemsController {
-  _RouterItemsController() : super(repository: _FakeItemsRepository(), cancelToken: CancelToken()) {
+  _RouterItemsController()
+    : super(repository: _FakeItemsRepository(), cancelToken: CancelToken()) {
     state = const ItemsState.initial();
   }
 
@@ -371,10 +382,7 @@ void main() {
     );
 
     expect(find.text('Home Pulse'), findsOneWidget);
-    expect(
-      currentLocation(tester, find.text('Home Pulse')),
-      Routes.dashboard_,
-    );
+    expect(currentLocation(tester, find.text('Home Pulse')), Routes.dashboard_);
   });
 
   testWidgets('checking session direct /dashboard renders loading', (

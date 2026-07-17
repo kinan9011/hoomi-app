@@ -7,28 +7,30 @@ import 'package:hoomi_app/features/expenses/models/expenses_models.dart';
 void main() {
   group('ItemSummary — warrantyExpires (date-only)', () {
     ItemSummary makeItem({DateTime? warrantyExpires}) => ItemSummary(
-          id: 'item-1',
-          assetId: 'asset-1',
-          name: 'Refrigerator',
-          quantity: 1,
-          createdAt: DateTime.utc(2024, 1, 1),
-          updatedAt: DateTime.utc(2024, 1, 1),
-          warrantyExpires: warrantyExpires,
-        );
+      id: 'item-1',
+      assetId: 'asset-1',
+      name: 'Refrigerator',
+      quantity: 1,
+      createdAt: DateTime.utc(2024, 1, 1),
+      updatedAt: DateTime.utc(2024, 1, 1),
+      warrantyExpires: warrantyExpires,
+    );
 
     test('emits YYYY-MM-DD, not full timestamp', () {
       final item = makeItem(warrantyExpires: DateTime(2025, 1, 15));
       final json = item.toJson();
-      expect(json['warrantyExpires'], '2025-01-15',
-          reason: 'warrantyExpires must be date-only, not full timestamp');
+      expect(
+        json['warrantyExpires'],
+        '2025-01-15',
+        reason: 'warrantyExpires must be date-only, not full timestamp',
+      );
     });
 
     test('omitted when null (includeIfNull behavior)', () {
       final item = makeItem();
       final json = item.toJson();
       expect(
-        json['warrantyExpires'] == null ||
-            !json.containsKey('warrantyExpires'),
+        json['warrantyExpires'] == null || !json.containsKey('warrantyExpires'),
         isTrue,
       );
     });
@@ -73,8 +75,11 @@ void main() {
         updatedAt: DateTime.utc(2025, 1, 15, 12, 0, 0),
       );
       final json = item.toJson();
-      expect(json['createdAt'], '2025-01-15T12:00:00.000Z',
-          reason: 'createdAt must be timestamp, not date-only');
+      expect(
+        json['createdAt'],
+        '2025-01-15T12:00:00.000Z',
+        reason: 'createdAt must be timestamp, not date-only',
+      );
     });
   });
 
@@ -102,10 +107,14 @@ void main() {
         warrantyExpires: DateTime(2025, 1, 15),
       );
       final json = item.toJson();
-      expect(json['warrantyExpires'], '2025-01-15',
-          reason: 'the old _utcDateOnlyToJson did .toUtc() which shifted '
-              'the calendar day for east-of-UTC users; the new apiDateOnly '
-              'helper must not');
+      expect(
+        json['warrantyExpires'],
+        '2025-01-15',
+        reason:
+            'the old _utcDateOnlyToJson did .toUtc() which shifted '
+            'the calendar day for east-of-UTC users; the new apiDateOnly '
+            'helper must not',
+      );
     });
   });
 }

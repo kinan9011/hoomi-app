@@ -73,64 +73,66 @@ class _TwoFactorScreenState extends ConsumerState<TwoFactorScreen> {
       child: Form(
         key: _formKey,
         child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (showBackendError) ...[
-            AuthErrorBanner(message: l10n.twoFactorBackendError),
-            const SizedBox(height: HoomiSpacing.md),
-          ],
-          SegmentedButton<bool>(
-            segments: [
-              ButtonSegment<bool>(
-                value: false,
-                label: Text(l10n.useAuthenticatorCode),
-              ),
-              ButtonSegment<bool>(
-                value: true,
-                label: Text(l10n.useRecoveryCode),
-              ),
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (showBackendError) ...[
+              AuthErrorBanner(message: l10n.twoFactorBackendError),
+              const SizedBox(height: HoomiSpacing.md),
             ],
-            selected: {_useRecoveryCode},
-            onSelectionChanged: isSubmitting
-                ? null
-                : (selection) {
-                    setState(() {
-                      _useRecoveryCode = selection.first;
-                    });
-                  },
-          ),
-          const SizedBox(height: HoomiSpacing.lg),
-          if (_useRecoveryCode)
-            TextFormField(
-              controller: _recoveryController,
-              decoration: InputDecoration(labelText: l10n.recoveryCodeLabel),
-              validator: (v) => (v == null || v.trim().isEmpty) ? l10n.twoFactorCodeRequired : null,
-            )
-          else
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.twoFactorCodeLabel,
-                  style: Theme.of(context).textTheme.labelLarge,
+            SegmentedButton<bool>(
+              segments: [
+                ButtonSegment<bool>(
+                  value: false,
+                  label: Text(l10n.useAuthenticatorCode),
                 ),
-                const SizedBox(height: HoomiSpacing.sm),
-                Pinput(
-                  controller: _totpController,
-                  length: 6,
-                  defaultPinTheme: defaultPinTheme,
-                  focusedPinTheme: focusedPinTheme,
+                ButtonSegment<bool>(
+                  value: true,
+                  label: Text(l10n.useRecoveryCode),
                 ),
               ],
+              selected: {_useRecoveryCode},
+              onSelectionChanged: isSubmitting
+                  ? null
+                  : (selection) {
+                      setState(() {
+                        _useRecoveryCode = selection.first;
+                      });
+                    },
             ),
-          const SizedBox(height: HoomiSpacing.lg),
-          FilledButton(
-            onPressed: isSubmitting ? null : _submit,
-            child: Text(
-              isSubmitting ? l10n.twoFactorLoading : l10n.verifyLoginCode,
+            const SizedBox(height: HoomiSpacing.lg),
+            if (_useRecoveryCode)
+              TextFormField(
+                controller: _recoveryController,
+                decoration: InputDecoration(labelText: l10n.recoveryCodeLabel),
+                validator: (v) => (v == null || v.trim().isEmpty)
+                    ? l10n.twoFactorCodeRequired
+                    : null,
+              )
+            else
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.twoFactorCodeLabel,
+                    style: Theme.of(context).textTheme.labelLarge,
+                  ),
+                  const SizedBox(height: HoomiSpacing.sm),
+                  Pinput(
+                    controller: _totpController,
+                    length: 6,
+                    defaultPinTheme: defaultPinTheme,
+                    focusedPinTheme: focusedPinTheme,
+                  ),
+                ],
+              ),
+            const SizedBox(height: HoomiSpacing.lg),
+            FilledButton(
+              onPressed: isSubmitting ? null : _submit,
+              child: Text(
+                isSubmitting ? l10n.twoFactorLoading : l10n.verifyLoginCode,
+              ),
             ),
-          ),
-        ],
+          ],
         ),
       ),
     );

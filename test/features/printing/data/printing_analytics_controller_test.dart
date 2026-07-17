@@ -18,7 +18,9 @@ class _FakeRepo implements PrintingRepository {
   int costCalls = 0;
 
   @override
-  Future<AnalyticsSummary> fetchAnalyticsSummary({CancelToken? cancelToken}) async {
+  Future<AnalyticsSummary> fetchAnalyticsSummary({
+    CancelToken? cancelToken,
+  }) async {
     summaryCalls += 1;
     if (error != null) throw error!;
     return summary;
@@ -42,14 +44,18 @@ class _FakeRepo implements PrintingRepository {
   }
 
   @override
-  Future<TimeBreakdownResponse> fetchTimeBreakdown({CancelToken? cancelToken}) async {
+  Future<TimeBreakdownResponse> fetchTimeBreakdown({
+    CancelToken? cancelToken,
+  }) async {
     timeCalls += 1;
     if (error != null) throw error!;
     return time;
   }
 
   @override
-  Future<CostBreakdownResponse> fetchCostBreakdown({CancelToken? cancelToken}) async {
+  Future<CostBreakdownResponse> fetchCostBreakdown({
+    CancelToken? cancelToken,
+  }) async {
     costCalls += 1;
     if (error != null) throw error!;
     return cost;

@@ -61,7 +61,8 @@ class SpendBreakdownChart extends StatelessWidget {
               ),
               const SizedBox(height: HoomiSpacing.xs),
               Semantics(
-                label: '${entry.category}: ${currencyFmt.format(entry.monthlyTotal)}',
+                label:
+                    '${entry.category}: ${currencyFmt.format(entry.monthlyTotal)}',
                 child: LinearProgressIndicator(
                   // T-65-03: clamp value 0.0–1.0
                   value: (entry.monthlyTotal / maxAmount).clamp(0.0, 1.0),

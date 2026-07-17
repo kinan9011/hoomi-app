@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/features/calendar/data/calendar_controller.dart';
 import 'package:hoomi_app/features/calendar/data/calendar_repository.dart';
 import 'package:hoomi_app/features/calendar/ui/calendar_screen.dart';
@@ -49,8 +50,12 @@ Future<void> _pumpCalendarScreen(
   addTearDown(tester.view.resetDevicePixelRatio);
 
   final mockRepo = _MockCalendarRepository();
-  when(() => mockRepo.fetchMonthEvents(any(), cancelToken: any(named: 'cancelToken')))
-      .thenAnswer((_) async => {});
+  when(
+    () => mockRepo.fetchMonthEvents(
+      any(),
+      cancelToken: any(named: 'cancelToken'),
+    ),
+  ).thenAnswer((_) async => {});
 
   final controller = _StubCalendarController(
     initialState: calendarState,
@@ -59,10 +64,9 @@ Future<void> _pumpCalendarScreen(
 
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [
-        calendarControllerProvider.overrideWith((ref) => controller),
-      ],
+      overrides: [calendarControllerProvider.overrideWith((ref) => controller)],
       child: const MaterialApp(
+        theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: CalendarScreen(),
@@ -81,7 +85,12 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
 
       final mockRepo = _MockCalendarRepository();
-      when(() => mockRepo.fetchMonthEvents(any(), cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => {});
+      when(
+        () => mockRepo.fetchMonthEvents(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => {});
       final controller = _StubCalendarController(
         initialState: const CalendarState(
           status: CalendarLoadStatus.loading,
@@ -110,8 +119,9 @@ void main() {
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
     });
 
-    testWidgets('renders error view when failure with no cached data',
-        (tester) async {
+    testWidgets('renders error view when failure with no cached data', (
+      tester,
+    ) async {
       await _pumpCalendarScreen(
         tester,
         calendarState: const CalendarState(
@@ -144,8 +154,9 @@ void main() {
       );
     });
 
-    testWidgets('renders calendar and event card when events present',
-        (tester) async {
+    testWidgets('renders calendar and event card when events present', (
+      tester,
+    ) async {
       final now = DateTime.now();
       final todayUtc = DateTime.utc(now.year, now.month, now.day);
       final monthKey = DateTime.utc(now.year, now.month);
@@ -155,7 +166,9 @@ void main() {
         tester,
         calendarState: CalendarState(
           status: CalendarLoadStatus.loaded,
-          eventsByDay: {todayUtc: [entry]},
+          eventsByDay: {
+            todayUtc: [entry],
+          },
           loadedMonths: {monthKey},
         ),
       );

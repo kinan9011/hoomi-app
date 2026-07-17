@@ -10,9 +10,7 @@ final _testColors = HoomiColors.light;
 
 Widget _wrap(Widget child) {
   return MaterialApp(
-    theme: ThemeData.light().copyWith(
-      extensions: [_testColors],
-    ),
+    theme: ThemeData.light().copyWith(extensions: [_testColors]),
     localizationsDelegates: const [
       AppLocalizations.delegate,
       GlobalMaterialLocalizations.delegate,
@@ -27,9 +25,9 @@ Widget _wrap(Widget child) {
 void main() {
   group('PrintingWeightGauge — _gaugeColor thresholds', () {
     testWidgets('>50% → success color bar', (tester) async {
-      await tester.pumpWidget(_wrap(
-        const PrintingWeightGauge(remaining: 600, initial: 1000),
-      ));
+      await tester.pumpWidget(
+        _wrap(const PrintingWeightGauge(remaining: 600, initial: 1000)),
+      );
       await tester.pumpAndSettle();
 
       final indicator = tester.widget<LinearProgressIndicator>(
@@ -41,9 +39,9 @@ void main() {
     });
 
     testWidgets('exactly 50% (ratio == 0.50) → warning color', (tester) async {
-      await tester.pumpWidget(_wrap(
-        const PrintingWeightGauge(remaining: 500, initial: 1000),
-      ));
+      await tester.pumpWidget(
+        _wrap(const PrintingWeightGauge(remaining: 500, initial: 1000)),
+      );
       await tester.pumpAndSettle();
 
       final indicator = tester.widget<LinearProgressIndicator>(
@@ -55,9 +53,9 @@ void main() {
     });
 
     testWidgets('exactly 10% (ratio == 0.10) → warning color', (tester) async {
-      await tester.pumpWidget(_wrap(
-        const PrintingWeightGauge(remaining: 100, initial: 1000),
-      ));
+      await tester.pumpWidget(
+        _wrap(const PrintingWeightGauge(remaining: 100, initial: 1000)),
+      );
       await tester.pumpAndSettle();
 
       final indicator = tester.widget<LinearProgressIndicator>(
@@ -69,9 +67,9 @@ void main() {
     });
 
     testWidgets('<10% → danger color', (tester) async {
-      await tester.pumpWidget(_wrap(
-        const PrintingWeightGauge(remaining: 90, initial: 1000),
-      ));
+      await tester.pumpWidget(
+        _wrap(const PrintingWeightGauge(remaining: 90, initial: 1000)),
+      );
       await tester.pumpAndSettle();
 
       final indicator = tester.widget<LinearProgressIndicator>(
@@ -82,11 +80,12 @@ void main() {
       expect(valueColor, equals(_testColors.danger));
     });
 
-    testWidgets('0g initial (divide-by-zero guard) → no crash, success color',
-        (tester) async {
-      await tester.pumpWidget(_wrap(
-        const PrintingWeightGauge(remaining: 0, initial: 0),
-      ));
+    testWidgets('0g initial (divide-by-zero guard) → no crash, success color', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        _wrap(const PrintingWeightGauge(remaining: 0, initial: 0)),
+      );
       await tester.pumpAndSettle();
 
       // Should render without crashing
@@ -104,11 +103,12 @@ void main() {
       expect(indicator.value, equals(0.0));
     });
 
-    testWidgets('negative remaining → danger color (clamped to 0.0)',
-        (tester) async {
-      await tester.pumpWidget(_wrap(
-        const PrintingWeightGauge(remaining: -50, initial: 1000),
-      ));
+    testWidgets('negative remaining → danger color (clamped to 0.0)', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        _wrap(const PrintingWeightGauge(remaining: -50, initial: 1000)),
+      );
       await tester.pumpAndSettle();
 
       final indicator = tester.widget<LinearProgressIndicator>(
@@ -122,9 +122,9 @@ void main() {
     });
 
     testWidgets('51% → success color', (tester) async {
-      await tester.pumpWidget(_wrap(
-        const PrintingWeightGauge(remaining: 510, initial: 1000),
-      ));
+      await tester.pumpWidget(
+        _wrap(const PrintingWeightGauge(remaining: 510, initial: 1000)),
+      );
       await tester.pumpAndSettle();
 
       final indicator = tester.widget<LinearProgressIndicator>(
@@ -136,9 +136,9 @@ void main() {
     });
 
     testWidgets('25% → warning color', (tester) async {
-      await tester.pumpWidget(_wrap(
-        const PrintingWeightGauge(remaining: 250, initial: 1000),
-      ));
+      await tester.pumpWidget(
+        _wrap(const PrintingWeightGauge(remaining: 250, initial: 1000)),
+      );
       await tester.pumpAndSettle();
 
       final indicator = tester.widget<LinearProgressIndicator>(
@@ -150,9 +150,9 @@ void main() {
     });
 
     testWidgets('5% → danger color', (tester) async {
-      await tester.pumpWidget(_wrap(
-        const PrintingWeightGauge(remaining: 50, initial: 1000),
-      ));
+      await tester.pumpWidget(
+        _wrap(const PrintingWeightGauge(remaining: 50, initial: 1000)),
+      );
       await tester.pumpAndSettle();
 
       final indicator = tester.widget<LinearProgressIndicator>(
@@ -166,17 +166,17 @@ void main() {
 
   group('PrintingWeightGauge — layout', () {
     testWidgets('renders LinearProgressIndicator', (tester) async {
-      await tester.pumpWidget(_wrap(
-        const PrintingWeightGauge(remaining: 700, initial: 1000),
-      ));
+      await tester.pumpWidget(
+        _wrap(const PrintingWeightGauge(remaining: 700, initial: 1000)),
+      );
       await tester.pumpAndSettle();
       expect(find.byType(LinearProgressIndicator), findsOneWidget);
     });
 
     testWidgets('progress value is clamped 0..1', (tester) async {
-      await tester.pumpWidget(_wrap(
-        const PrintingWeightGauge(remaining: 1500, initial: 1000),
-      ));
+      await tester.pumpWidget(
+        _wrap(const PrintingWeightGauge(remaining: 1500, initial: 1000)),
+      );
       await tester.pumpAndSettle();
 
       final indicator = tester.widget<LinearProgressIndicator>(

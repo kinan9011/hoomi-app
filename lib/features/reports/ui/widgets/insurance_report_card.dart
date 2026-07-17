@@ -258,10 +258,7 @@ class _InlineErrorRow extends StatelessWidget {
             style: theme.textTheme.bodySmall?.copyWith(color: dangerColor),
           ),
         ),
-        TextButton(
-          onPressed: onRetry,
-          child: Text(retryLabel),
-        ),
+        TextButton(onPressed: onRetry, child: Text(retryLabel)),
       ],
     );
   }

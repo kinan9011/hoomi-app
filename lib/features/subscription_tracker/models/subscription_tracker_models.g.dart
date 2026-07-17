@@ -121,7 +121,7 @@ Map<String, dynamic> _$$TrackedSubscriptionUpdateImplToJson(
   'paymentMethod': instance.paymentMethod,
   'clearPaymentMethod': instance.clearPaymentMethod,
   'contractDuration': instance.contractDuration,
-  'cancelBy': apiDateOnlyOrNull(instance.cancelBy),
+  'cancelBy': apiDateTimeOrNull(instance.cancelBy),
   'clearCancelBy': instance.clearCancelBy,
   'notes': instance.notes,
   'tags': instance.tags,

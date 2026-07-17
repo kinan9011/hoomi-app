@@ -19,14 +19,13 @@ Future<void> showRecipeLinkPickerSheet({
     context: context,
     isScrollControlled: true,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(HoomiSpacing.radiusXl)),
+      borderRadius: BorderRadius.vertical(
+        top: Radius.circular(HoomiSpacing.radiusXl),
+      ),
     ),
     builder: (_) => _RecipeLinkPickerSheet(
       recipeId: recipeId,
-      excludeIds: {
-        recipeId,
-        for (final r in detail.relatedRecipes) r.id,
-      },
+      excludeIds: {recipeId, for (final r in detail.relatedRecipes) r.id},
     ),
   );
 }
@@ -82,7 +81,7 @@ class _RecipeLinkPickerSheetState
     });
     try {
       final repo = ref.read(recipesRepositoryProvider);
-      final results = await repo.searchRecipes(RecipeQuery(q: query));
+      final results = await repo.fetchRecipes(RecipeQuery(q: query));
       setState(() {
         _results = results
             .where((r) => !widget.excludeIds.contains(r.id))
@@ -131,8 +130,7 @@ class _RecipeLinkPickerSheetState
                 margin: const EdgeInsets.only(bottom: HoomiSpacing.md),
                 decoration: BoxDecoration(
                   color: colors.surfaceAlt,
-                  borderRadius:
-                      BorderRadius.circular(HoomiSpacing.radiusFull),
+                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
                 ),
               ),
             ),
@@ -155,29 +153,30 @@ class _RecipeLinkPickerSheetState
               child: _loading
                   ? const Center(child: CircularProgressIndicator())
                   : _results.isEmpty
-                      ? Center(
-                          child: Text(
-                            _hasSearched ? l10n.recipeLinksEmpty : '',
-                            style: Theme.of(context).textTheme.bodyMedium,
+                  ? Center(
+                      child: Text(
+                        _hasSearched ? l10n.recipeLinksEmpty : '',
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      ),
+                    )
+                  : ListView.separated(
+                      itemCount: _results.length,
+                      separatorBuilder: (_, _) =>
+                          const SizedBox(height: HoomiSpacing.xs),
+                      itemBuilder: (_, i) {
+                        final r = _results[i];
+                        return ListTile(
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(
+                              HoomiSpacing.radiusMd,
+                            ),
+                            side: BorderSide(color: colors.hairlineSoft),
                           ),
-                        )
-                      : ListView.separated(
-                          itemCount: _results.length,
-                          separatorBuilder: (_, _) =>
-                              const SizedBox(height: HoomiSpacing.xs),
-                          itemBuilder: (_, i) {
-                            final r = _results[i];
-                            return ListTile(
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(
-                                    HoomiSpacing.radiusMd),
-                                side: BorderSide(color: colors.hairlineSoft),
-                              ),
-                              title: Text(r.name),
-                              onTap: () => _select(r),
-                            );
-                          },
-                        ),
+                          title: Text(r.name),
+                          onTap: () => _select(r),
+                        );
+                      },
+                    ),
             ),
           ],
         ),

@@ -21,20 +21,14 @@ Widget _wrap({required PrintingRepository repo}) {
       theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
       home: const Scaffold(
         body: SingleChildScrollView(
-          child: PrintingPrinterAutoJobsSection(
-            printer: _printer,
-          ),
+          child: PrintingPrinterAutoJobsSection(printer: _printer),
         ),
       ),
     ),
   );
 }
 
-const _printer = PrinterOut(
-  id: 'p-1',
-  name: 'Voron',
-  activeSpoolId: 'spool-1',
-);
+const _printer = PrinterOut(id: 'p-1', name: 'Voron', activeSpoolId: 'spool-1');
 
 class _RecordingRepo implements PrintingRepository {
   _RecordingRepo(this._dio);
@@ -77,8 +71,9 @@ class _RecordingRepo implements PrintingRepository {
 final _epoch = DateTime.utc(2026, 1, 1);
 
 void main() {
-  testWidgets('calls fetchSpoolJobs for activeSpoolId and filters by printer',
-      (tester) async {
+  testWidgets('calls fetchSpoolJobs for activeSpoolId and filters by printer', (
+    tester,
+  ) async {
     final repo = _RecordingRepo(_MockDio());
     await tester.pumpWidget(_wrap(repo: repo));
     await tester.pumpAndSettle();
@@ -90,8 +85,9 @@ void main() {
     expect(find.text('manual job'), findsNothing);
   });
 
-  testWidgets('renders empty placeholder when printer has no active spool',
-      (tester) async {
+  testWidgets('renders empty placeholder when printer has no active spool', (
+    tester,
+  ) async {
     final repo = _RecordingRepo(_MockDio());
     await tester.pumpWidget(
       ProviderScope(

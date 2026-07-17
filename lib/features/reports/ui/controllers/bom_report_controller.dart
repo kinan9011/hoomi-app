@@ -14,18 +14,12 @@ import '../../data/reports_repository.dart';
 const Object _sentinel = Object();
 
 class BomReportState {
-  const BomReportState({
-    this.isLoading = false,
-    this.error,
-  });
+  const BomReportState({this.isLoading = false, this.error});
 
   final bool isLoading;
   final Object? error;
 
-  BomReportState copyWith({
-    bool? isLoading,
-    Object? error = _sentinel,
-  }) {
+  BomReportState copyWith({bool? isLoading, Object? error = _sentinel}) {
     return BomReportState(
       isLoading: isLoading ?? this.isLoading,
       error: identical(error, _sentinel) ? this.error : error,
@@ -35,13 +29,13 @@ class BomReportState {
 
 final bomReportControllerProvider =
     StateNotifierProvider<BomReportController, BomReportState>((ref) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return BomReportController(
-    repository: ref.read(reportsRepositoryProvider),
-    cancelToken: cancelToken,
-  );
-});
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return BomReportController(
+        repository: ref.read(reportsRepositoryProvider),
+        cancelToken: cancelToken,
+      );
+    });
 
 class BomReportController extends StateNotifier<BomReportState> {
   BomReportController({

@@ -172,17 +172,21 @@ class _ExpensesAccountFormScreenState
                         labelText: l10n.expensesWalletCurrencyLabel,
                       ),
                       items: currencies
-                          .map((c) => DropdownMenuItem<String>(
-                                value: c.code,
-                                child: Text(
-                                  '${c.code} — ${c.name} (${c.symbol})',
-                                ),
-                              ))
+                          .map(
+                            (c) => DropdownMenuItem<String>(
+                              value: c.code,
+                              child: Text(
+                                '${c.code} — ${c.name} (${c.symbol})',
+                              ),
+                            ),
+                          )
                           .toList(),
-                      onChanged: _submitting ? null : (v) {
-                        if (v == null) return;
-                        setState(() => _currency = v);
-                      },
+                      onChanged: _submitting
+                          ? null
+                          : (v) {
+                              if (v == null) return;
+                              setState(() => _currency = v);
+                            },
                     );
                   },
                 ),

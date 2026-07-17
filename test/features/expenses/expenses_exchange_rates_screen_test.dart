@@ -47,26 +47,19 @@ void main() {
         status: ExchangeRatesListStatus.loaded,
         rates: [
           _rate(from: 'EUR', to: 'USD'),
-          _rate(
-            from: 'GBP',
-            to: 'USD',
-            isCustom: true,
-            source: 'manual',
-          ),
+          _rate(from: 'GBP', to: 'USD', isCustom: true, source: 'manual'),
         ],
         refreshResults: const [],
       );
       await tester.pumpWidget(
-        _wrap(
-          const ExpensesExchangeRatesScreen(),
-          [
-            exchangeRatesListControllerProvider.overrideWith(
-              (ref) => _FakeRatesController(state),
-            ),
-            exchangeRateHistoryControllerProvider(_defaultQuery)
-                .overrideWith((ref) => _FakeHistoryController()),
-          ],
-        ),
+        _wrap(const ExpensesExchangeRatesScreen(), [
+          exchangeRatesListControllerProvider.overrideWith(
+            (ref) => _FakeRatesController(state),
+          ),
+          exchangeRateHistoryControllerProvider(
+            _defaultQuery,
+          ).overrideWith((ref) => _FakeHistoryController()),
+        ]),
       );
       await tester.pump();
       expect(find.text('EUR → USD'), findsOneWidget);
@@ -80,16 +73,14 @@ void main() {
         refreshResults: [],
       );
       await tester.pumpWidget(
-        _wrap(
-          const ExpensesExchangeRatesScreen(),
-          [
-            exchangeRatesListControllerProvider.overrideWith(
-              (ref) => _FakeRatesController(state),
-            ),
-            exchangeRateHistoryControllerProvider(_defaultQuery)
-                .overrideWith((ref) => _FakeHistoryController()),
-          ],
-        ),
+        _wrap(const ExpensesExchangeRatesScreen(), [
+          exchangeRatesListControllerProvider.overrideWith(
+            (ref) => _FakeRatesController(state),
+          ),
+          exchangeRateHistoryControllerProvider(
+            _defaultQuery,
+          ).overrideWith((ref) => _FakeHistoryController()),
+        ]),
       );
       await tester.pump();
       expect(find.text('No exchange rates yet'), findsOneWidget);
@@ -110,10 +101,7 @@ class _FakeRepo extends ExpensesRepository {
 
 class _FakeRatesController extends ExchangeRatesListController {
   _FakeRatesController(this._initial)
-    : super(
-        repository: _FakeRepo(),
-        cancelToken: CancelToken(),
-      ) {
+    : super(repository: _FakeRepo(), cancelToken: CancelToken()) {
     state = _initial;
   }
 

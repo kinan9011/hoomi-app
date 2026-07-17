@@ -9,9 +9,9 @@ class ModulesState {
   const ModulesState({required this.modules, this.sectionError, this.actionId});
 
   const ModulesState.initial()
-      : modules = const AsyncLoading(),
-        sectionError = null,
-        actionId = null;
+    : modules = const AsyncLoading(),
+      sectionError = null,
+      actionId = null;
 
   final AsyncValue<List<AppModule>> modules;
   final String? sectionError;
@@ -26,29 +26,31 @@ class ModulesState {
   }) {
     return ModulesState(
       modules: modules ?? this.modules,
-      sectionError: clearSectionError ? null : (sectionError ?? this.sectionError),
+      sectionError: clearSectionError
+          ? null
+          : (sectionError ?? this.sectionError),
       actionId: clearActionId ? null : (actionId ?? this.actionId),
     );
   }
 }
 
 final modulesControllerProvider =
-    StateNotifierProvider<ModulesController, ModulesState>(
-      (ref) {
-        final cancelToken = CancelToken();
-        ref.onDispose(cancelToken.cancel);
-        return ModulesController(
-          repository: ref.read(adminRepositoryProvider),
-          cancelToken: cancelToken,
-        )..load();
-      },
-    );
+    StateNotifierProvider<ModulesController, ModulesState>((ref) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return ModulesController(
+        repository: ref.read(adminRepositoryProvider),
+        cancelToken: cancelToken,
+      )..load();
+    });
 
 class ModulesController extends StateNotifier<ModulesState> {
-  ModulesController({required AdminRepository repository, required CancelToken cancelToken})
-      : _repository = repository,
-        _cancelToken = cancelToken,
-        super(const ModulesState.initial());
+  ModulesController({
+    required AdminRepository repository,
+    required CancelToken cancelToken,
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(const ModulesState.initial());
 
   final AdminRepository _repository;
   final CancelToken _cancelToken;
@@ -81,7 +83,10 @@ class ModulesController extends StateNotifier<ModulesState> {
       return;
     } catch (error) {
       printError(error, null, '[ModulesController] toggleModule failed');
-      state = state.copyWith(clearActionId: true, sectionError: error.toString());
+      state = state.copyWith(
+        clearActionId: true,
+        sectionError: error.toString(),
+      );
       return;
     }
     state = state.copyWith(clearActionId: true);

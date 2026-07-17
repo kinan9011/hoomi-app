@@ -48,6 +48,7 @@ class LabelSheetState {
   final double leftMarginMm;
   final double qrSizePx;
   final int startPosition;
+
   /// One of: none / all / hoomi-only / custom / regex
   final String replaceMode;
   final String customReplaceText;
@@ -91,8 +92,8 @@ class LabelSheetState {
 
 final labelSheetControllerProvider =
     StateNotifierProvider<LabelSheetController, LabelSheetState>((ref) {
-  return LabelSheetController();
-});
+      return LabelSheetController();
+    });
 
 class LabelSheetController extends StateNotifier<LabelSheetState> {
   LabelSheetController() : super(const LabelSheetState());
@@ -124,13 +125,14 @@ class LabelSheetController extends StateNotifier<LabelSheetState> {
 
     state = state.copyWith(isLoading: true, error: null);
     try {
-      final boundary =
-          context.findRenderObject() as RenderRepaintBoundary;
+      final boundary = context.findRenderObject() as RenderRepaintBoundary;
       final image = await boundary.toImage(pixelRatio: 3.0);
-      final byteData =
-          await image.toByteData(format: ui.ImageByteFormat.png);
+      final byteData = await image.toByteData(format: ui.ImageByteFormat.png);
       if (byteData == null) {
-        state = state.copyWith(isLoading: false, error: 'Failed to generate image');
+        state = state.copyWith(
+          isLoading: false,
+          error: 'Failed to generate image',
+        );
         return;
       }
       final pngBytes = byteData.buffer.asUint8List();

@@ -145,10 +145,12 @@ final dashboardControllerProvider =
     });
 
 class DashboardController extends StateNotifier<DashboardState> {
-  DashboardController({required DashboardRepository repository, required CancelToken cancelToken})
-    : _repository = repository,
-      _cancelToken = cancelToken,
-      super(const DashboardState.initial());
+  DashboardController({
+    required DashboardRepository repository,
+    required CancelToken cancelToken,
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(const DashboardState.initial());
 
   final DashboardRepository _repository;
   final CancelToken _cancelToken;
@@ -211,7 +213,9 @@ class DashboardController extends StateNotifier<DashboardState> {
 
   Future<void> _loadStats() async {
     try {
-      final stats = await _repository.fetchStatistics(cancelToken: _cancelToken);
+      final stats = await _repository.fetchStatistics(
+        cancelToken: _cancelToken,
+      );
       state = state.copyWith(
         stats: DashboardSection<GroupStatistics>.loaded(stats),
       );
@@ -237,7 +241,9 @@ class DashboardController extends StateNotifier<DashboardState> {
 
   Future<void> _loadRecentItems() async {
     try {
-      final page = await _repository.fetchRecentItems(cancelToken: _cancelToken);
+      final page = await _repository.fetchRecentItems(
+        cancelToken: _cancelToken,
+      );
       final items = page.items;
       state = state.copyWith(
         recentItems: items.isEmpty
@@ -266,7 +272,9 @@ class DashboardController extends StateNotifier<DashboardState> {
 
   Future<void> _loadMaintenanceAlerts() async {
     try {
-      final alerts = await _repository.fetchMaintenanceAlerts(cancelToken: _cancelToken);
+      final alerts = await _repository.fetchMaintenanceAlerts(
+        cancelToken: _cancelToken,
+      );
       state = state.copyWith(
         maintenanceAlerts: alerts.isEmpty
             ? DashboardSection<List<MaintenanceAlert>>.empty(data: alerts)
@@ -274,7 +282,11 @@ class DashboardController extends StateNotifier<DashboardState> {
       );
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
-      printError(e, null, '[DashboardController] _loadMaintenanceAlerts failed');
+      printError(
+        e,
+        null,
+        '[DashboardController] _loadMaintenanceAlerts failed',
+      );
       state = state.copyWith(
         maintenanceAlerts: DashboardSection<List<MaintenanceAlert>>.failure(
           e,
@@ -282,7 +294,11 @@ class DashboardController extends StateNotifier<DashboardState> {
         ),
       );
     } catch (error) {
-      printError(error, null, '[DashboardController] _loadMaintenanceAlerts failed');
+      printError(
+        error,
+        null,
+        '[DashboardController] _loadMaintenanceAlerts failed',
+      );
       state = state.copyWith(
         maintenanceAlerts: DashboardSection<List<MaintenanceAlert>>.failure(
           error,

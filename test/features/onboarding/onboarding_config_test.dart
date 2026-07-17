@@ -6,22 +6,22 @@ void main() {
     final steps = resolveOnboardingSteps();
     final kinds = steps.map((s) => s.kind).toList();
 
-    expect(
-      kinds,
-      [
-        OnboardingStepKind.intro,
-        OnboardingStepKind.language,
-        OnboardingStepKind.currency,
-        OnboardingStepKind.modules,
-        OnboardingStepKind.dashboard,
-      ],
-    );
+    expect(kinds, [
+      OnboardingStepKind.intro,
+      OnboardingStepKind.language,
+      OnboardingStepKind.currency,
+      OnboardingStepKind.modules,
+      OnboardingStepKind.dashboard,
+    ]);
   });
 
   test('does not duplicate steps when switch cases fall through', () {
     final steps = resolveOnboardingSteps();
     final uniqueKinds = steps.map((s) => s.kind).toSet();
-    expect(steps.length, uniqueKinds.length,
-        reason: 'each functional id must yield exactly one step');
+    expect(
+      steps.length,
+      uniqueKinds.length,
+      reason: 'each functional id must yield exactly one step',
+    );
   });
 }

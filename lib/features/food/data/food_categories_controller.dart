@@ -23,13 +23,13 @@ class FoodCategoriesState {
   });
 
   const FoodCategoriesState.initial()
-      : categories = const [],
-        status = FoodCategoriesStatus.initial,
-        error = null,
-        mutationStatus = FoodCategoryMutationStatus.idle,
-        mutationError = null,
-        searchQuery = '',
-        nameSort = FoodCategoryNameSort.asc;
+    : categories = const [],
+      status = FoodCategoriesStatus.initial,
+      error = null,
+      mutationStatus = FoodCategoryMutationStatus.idle,
+      mutationError = null,
+      searchQuery = '',
+      nameSort = FoodCategoryNameSort.asc;
 
   final List<FoodCategoryOut> categories;
   final FoodCategoriesStatus status;
@@ -44,10 +44,12 @@ class FoodCategoriesState {
     final filtered = query.isEmpty
         ? categories
         : categories
-            .where((c) =>
-                c.name.toLowerCase().contains(query) ||
-                c.description.toLowerCase().contains(query))
-            .toList(growable: false);
+              .where(
+                (c) =>
+                    c.name.toLowerCase().contains(query) ||
+                    c.description.toLowerCase().contains(query),
+              )
+              .toList(growable: false);
     final sorted = [...filtered];
     sorted.sort((a, b) {
       final cmp = a.name.toLowerCase().compareTo(b.name.toLowerCase());
@@ -72,8 +74,9 @@ class FoodCategoriesState {
       status: status ?? this.status,
       error: clearError ? null : (error ?? this.error),
       mutationStatus: mutationStatus ?? this.mutationStatus,
-      mutationError:
-          clearMutationError ? null : (mutationError ?? this.mutationError),
+      mutationError: clearMutationError
+          ? null
+          : (mutationError ?? this.mutationError),
       searchQuery: searchQuery ?? this.searchQuery,
       nameSort: nameSort ?? this.nameSort,
     );
@@ -82,20 +85,21 @@ class FoodCategoriesState {
 
 final foodCategoriesControllerProvider =
     StateNotifierProvider<FoodCategoriesController, FoodCategoriesState>((ref) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return FoodCategoriesController(
-    repository: ref.read(foodRepositoryProvider),
-    cancelToken: cancelToken,
-  )..load();
-});
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return FoodCategoriesController(
+        repository: ref.read(foodRepositoryProvider),
+        cancelToken: cancelToken,
+      )..load();
+    });
 
-class FoodCategoriesController
-    extends StateNotifier<FoodCategoriesState> {
-  FoodCategoriesController({required FoodRepository repository, required CancelToken cancelToken})
-      : _repository = repository,
-        _cancelToken = cancelToken,
-        super(const FoodCategoriesState.initial());
+class FoodCategoriesController extends StateNotifier<FoodCategoriesState> {
+  FoodCategoriesController({
+    required FoodRepository repository,
+    required CancelToken cancelToken,
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(const FoodCategoriesState.initial());
 
   final FoodRepository _repository;
   final CancelToken _cancelToken;
@@ -106,7 +110,9 @@ class FoodCategoriesController
       clearError: true,
     );
     try {
-      final result = await _repository.fetchCategories(cancelToken: _cancelToken);
+      final result = await _repository.fetchCategories(
+        cancelToken: _cancelToken,
+      );
       if (!mounted) return;
       state = state.copyWith(
         categories: result,
@@ -119,10 +125,7 @@ class FoodCategoriesController
       if (e.type == DioExceptionType.cancel) return;
       if (!mounted) return;
       printError(e, null, '[FoodCategoriesController] load failed');
-      state = state.copyWith(
-        status: FoodCategoriesStatus.failure,
-        error: e,
-      );
+      state = state.copyWith(status: FoodCategoriesStatus.failure, error: e);
     } catch (error) {
       if (!mounted) return;
       printError(error, null, '[FoodCategoriesController] load failed');
@@ -144,7 +147,9 @@ class FoodCategoriesController
       await _repository.createCategory(request, cancelToken: _cancelToken);
       await _reload();
       if (!mounted) return;
-      state = state.copyWith(mutationStatus: FoodCategoryMutationStatus.success);
+      state = state.copyWith(
+        mutationStatus: FoodCategoryMutationStatus.success,
+      );
     } catch (error) {
       if (!mounted) return;
       printError(
@@ -168,7 +173,9 @@ class FoodCategoriesController
       await _repository.updateCategory(id, request, cancelToken: _cancelToken);
       await _reload();
       if (!mounted) return;
-      state = state.copyWith(mutationStatus: FoodCategoryMutationStatus.success);
+      state = state.copyWith(
+        mutationStatus: FoodCategoryMutationStatus.success,
+      );
     } catch (error) {
       if (!mounted) return;
       printError(
@@ -192,7 +199,9 @@ class FoodCategoriesController
       await _repository.deleteCategory(id, cancelToken: _cancelToken);
       await _reload();
       if (!mounted) return;
-      state = state.copyWith(mutationStatus: FoodCategoryMutationStatus.success);
+      state = state.copyWith(
+        mutationStatus: FoodCategoryMutationStatus.success,
+      );
     } catch (error) {
       if (!mounted) return;
       printError(
@@ -228,7 +237,9 @@ class FoodCategoriesController
 
   Future<void> _reload() async {
     try {
-      final result = await _repository.fetchCategories(cancelToken: _cancelToken);
+      final result = await _repository.fetchCategories(
+        cancelToken: _cancelToken,
+      );
       if (!mounted) return;
       state = state.copyWith(
         categories: result,

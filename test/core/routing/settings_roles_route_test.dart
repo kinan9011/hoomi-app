@@ -39,18 +39,14 @@ class _MockSettingsRepository extends Mock implements SettingsRepository {}
 
 class _StubCurrenciesController extends CurrenciesController {
   _StubCurrenciesController({required super.prefs})
-      : super(repository: _MockSettingsRepository()) {
+    : super(repository: _MockSettingsRepository()) {
     state = const [CurrencyDto(code: 'USD', name: 'US Dollar', symbol: r'$')];
   }
 }
 
 class _StubAuthController extends AuthController {
-  _StubAuthController({
-    required super.read,
-    required AuthState initialState,
-  }) : super(
-         tokenStore: _MockAuthTokenStore(),
-       ) {
+  _StubAuthController({required super.read, required AuthState initialState})
+    : super(tokenStore: _MockAuthTokenStore()) {
     state = initialState;
   }
 
@@ -63,7 +59,11 @@ class _NullDashboardRepository extends DashboardRepository {
 }
 
 class _StubDashboardController extends DashboardController {
-  _StubDashboardController() : super(repository: _NullDashboardRepository(), cancelToken: CancelToken()) {
+  _StubDashboardController()
+    : super(
+        repository: _NullDashboardRepository(),
+        cancelToken: CancelToken(),
+      ) {
     state = DashboardState(
       stats: DashboardSection<GroupStatistics>.loaded(
         GroupStatistics(
@@ -76,8 +76,9 @@ class _StubDashboardController extends DashboardController {
         ),
       ),
       recentItems: DashboardSection<List<RecentDashboardItem>>.loaded(const []),
-      maintenanceAlerts:
-          DashboardSection<List<MaintenanceAlert>>.loaded(const []),
+      maintenanceAlerts: DashboardSection<List<MaintenanceAlert>>.loaded(
+        const [],
+      ),
     );
   }
 
@@ -93,7 +94,11 @@ class _NullItemsRepositoryImpl extends ItemsRepository {
 }
 
 class _StubItemsController extends ItemsController {
-  _StubItemsController() : super(repository: _NullItemsRepositoryImpl(), cancelToken: CancelToken()) {
+  _StubItemsController()
+    : super(
+        repository: _NullItemsRepositoryImpl(),
+        cancelToken: CancelToken(),
+      ) {
     state = const ItemsState.initial();
   }
 
@@ -161,69 +166,78 @@ void main() {
   });
 
   group('Settings Roles Routes', () {
-    testWidgets(
-      'RTE-02: navigating to /settings/roles renders RolesScreen',
-      (tester) async {
-        await tester.pumpWidget(const SizedBox.shrink());
-        await tester.pump();
+    testWidgets('RTE-02: navigating to /settings/roles renders RolesScreen', (
+      tester,
+    ) async {
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
 
-        tester.view.physicalSize = const Size(1200, 2400);
-        tester.view.devicePixelRatio = 1;
-        addTearDown(tester.view.resetPhysicalSize);
-        addTearDown(tester.view.resetDevicePixelRatio);
+      tester.view.physicalSize = const Size(1200, 2400);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
 
-        final container = ProviderContainer();
-        addTearDown(container.dispose);
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
 
-        final authController = _StubAuthController(
-          read: container.read,
-          initialState: const AuthState(
-            status: AuthStatus.authenticated,
-            user: _authenticatedUser,
-          ),
-        );
-        final mockSettingsRepo = _MockSettingsRepository();
-        when(() => mockSettingsRepo.fetchRoles(cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => []);
-        when(() => mockSettingsRepo.fetchPermissions(cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => []);
+      final authController = _StubAuthController(
+        read: container.read,
+        initialState: const AuthState(
+          status: AuthStatus.authenticated,
+          user: _authenticatedUser,
+        ),
+      );
+      final mockSettingsRepo = _MockSettingsRepository();
+      when(
+        () =>
+            mockSettingsRepo.fetchRoles(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => []);
+      when(
+        () => mockSettingsRepo.fetchPermissions(
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => []);
 
-        await tester.pumpWidget(
-          ProviderScope(
-            overrides: [
-              authControllerProvider.overrideWith((ref) => authController),
-              dashboardControllerProvider.overrideWith(
-                (ref) => _StubDashboardController(),
-              ),
-              itemsRepositoryProvider.overrideWith(
-                (ref) => _NullItemsRepositoryImpl(),
-              ),
-              itemsControllerProvider.overrideWith(
-                (ref) => _StubItemsController(),
-              ),
-              taxonomyControllerProvider.overrideWith(
-                (ref) => _StubTaxonomyController(),
-              ),
-              appRouterInitialLocationProvider.overrideWith(
-                (ref) => Routes.settingsRoles_,
-              ),
-              rolesControllerProvider.overrideWith(
-                (ref) => RolesController(repository: mockSettingsRepo, cancelToken: CancelToken()),
-              ),
-              currenciesControllerProvider.overrideWith(
-                (ref) => _StubCurrenciesController(prefs: prefs),
-              ),
-            ],
-            child: const KeyedSubtree(
-              key: ValueKey('/settings/roles'),
-              child: HoomiApp(),
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            authControllerProvider.overrideWith((ref) => authController),
+            dashboardControllerProvider.overrideWith(
+              (ref) => _StubDashboardController(),
             ),
+            itemsRepositoryProvider.overrideWith(
+              (ref) => _NullItemsRepositoryImpl(),
+            ),
+            itemsControllerProvider.overrideWith(
+              (ref) => _StubItemsController(),
+            ),
+            taxonomyControllerProvider.overrideWith(
+              (ref) => _StubTaxonomyController(),
+            ),
+            appRouterInitialLocationProvider.overrideWith(
+              (ref) => Routes.settingsRoles_,
+            ),
+            rolesControllerProvider.overrideWith(
+              (ref) => RolesController(
+                repository: mockSettingsRepo,
+                cancelToken: CancelToken(),
+              ),
+            ),
+            currenciesControllerProvider.overrideWith(
+              (ref) => _StubCurrenciesController(prefs: prefs),
+            ),
+          ],
+          child: const KeyedSubtree(
+            key: ValueKey('/settings/roles'),
+            child: HoomiApp(),
           ),
-        );
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 100));
+        ),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
 
-        expect(find.byType(RolesScreen), findsOneWidget);
-      },
-    );
+      expect(find.byType(RolesScreen), findsOneWidget);
+    });
 
     testWidgets(
       'RTE-03: navigating to /settings/notifiers renders NotifiersScreen',
@@ -247,7 +261,11 @@ void main() {
           ),
         );
         final mockSettingsRepo = _MockSettingsRepository();
-        when(() => mockSettingsRepo.fetchNotifiers(cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => []);
+        when(
+          () => mockSettingsRepo.fetchNotifiers(
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer((_) async => []);
 
         await tester.pumpWidget(
           ProviderScope(
@@ -269,7 +287,10 @@ void main() {
                 (ref) => Routes.settingsNotifiers_,
               ),
               notifiersControllerProvider.overrideWith(
-                (ref) => NotifiersController(repository: mockSettingsRepo, cancelToken: CancelToken()),
+                (ref) => NotifiersController(
+                  repository: mockSettingsRepo,
+                  cancelToken: CancelToken(),
+                ),
               ),
               currenciesControllerProvider.overrideWith(
                 (ref) => _StubCurrenciesController(prefs: prefs),
@@ -288,67 +309,73 @@ void main() {
       },
     );
 
-    testWidgets(
-      'RTE-04: navigating to /settings/shares renders SharesScreen',
-      (tester) async {
-        await tester.pumpWidget(const SizedBox.shrink());
-        await tester.pump();
+    testWidgets('RTE-04: navigating to /settings/shares renders SharesScreen', (
+      tester,
+    ) async {
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
 
-        tester.view.physicalSize = const Size(1200, 2400);
-        tester.view.devicePixelRatio = 1;
-        addTearDown(tester.view.resetPhysicalSize);
-        addTearDown(tester.view.resetDevicePixelRatio);
+      tester.view.physicalSize = const Size(1200, 2400);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
 
-        final container = ProviderContainer();
-        addTearDown(container.dispose);
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
 
-        final authController = _StubAuthController(
-          read: container.read,
-          initialState: const AuthState(
-            status: AuthStatus.authenticated,
-            user: _authenticatedUser,
-          ),
-        );
-        final mockSettingsRepo = _MockSettingsRepository();
-        when(() => mockSettingsRepo.fetchShares(cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => []);
+      final authController = _StubAuthController(
+        read: container.read,
+        initialState: const AuthState(
+          status: AuthStatus.authenticated,
+          user: _authenticatedUser,
+        ),
+      );
+      final mockSettingsRepo = _MockSettingsRepository();
+      when(
+        () => mockSettingsRepo.fetchShares(
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => []);
 
-        await tester.pumpWidget(
-          ProviderScope(
-            overrides: [
-              authControllerProvider.overrideWith((ref) => authController),
-              dashboardControllerProvider.overrideWith(
-                (ref) => _StubDashboardController(),
-              ),
-              itemsRepositoryProvider.overrideWith(
-                (ref) => _NullItemsRepositoryImpl(),
-              ),
-              itemsControllerProvider.overrideWith(
-                (ref) => _StubItemsController(),
-              ),
-              taxonomyControllerProvider.overrideWith(
-                (ref) => _StubTaxonomyController(),
-              ),
-              appRouterInitialLocationProvider.overrideWith(
-                (ref) => Routes.settingsShares_,
-              ),
-              sharesControllerProvider.overrideWith(
-                (ref) => SharesController(repository: mockSettingsRepo, cancelToken: CancelToken()),
-              ),
-              currenciesControllerProvider.overrideWith(
-                (ref) => _StubCurrenciesController(prefs: prefs),
-              ),
-            ],
-            child: const KeyedSubtree(
-              key: ValueKey('/settings/shares'),
-              child: HoomiApp(),
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            authControllerProvider.overrideWith((ref) => authController),
+            dashboardControllerProvider.overrideWith(
+              (ref) => _StubDashboardController(),
             ),
+            itemsRepositoryProvider.overrideWith(
+              (ref) => _NullItemsRepositoryImpl(),
+            ),
+            itemsControllerProvider.overrideWith(
+              (ref) => _StubItemsController(),
+            ),
+            taxonomyControllerProvider.overrideWith(
+              (ref) => _StubTaxonomyController(),
+            ),
+            appRouterInitialLocationProvider.overrideWith(
+              (ref) => Routes.settingsShares_,
+            ),
+            sharesControllerProvider.overrideWith(
+              (ref) => SharesController(
+                repository: mockSettingsRepo,
+                cancelToken: CancelToken(),
+              ),
+            ),
+            currenciesControllerProvider.overrideWith(
+              (ref) => _StubCurrenciesController(prefs: prefs),
+            ),
+          ],
+          child: const KeyedSubtree(
+            key: ValueKey('/settings/shares'),
+            child: HoomiApp(),
           ),
-        );
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 100));
+        ),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
 
-        expect(find.byType(SharesScreen), findsOneWidget);
-      },
-    );
+      expect(find.byType(SharesScreen), findsOneWidget);
+    });
   });
 }

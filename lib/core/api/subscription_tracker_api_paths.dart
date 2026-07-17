@@ -29,8 +29,7 @@ abstract final class SubscriptionTrackerApiPaths {
   static const String upcoming = '/api/v1/subscriptions/upcoming';
 
   /// Last N months spend reconstruction.
-  static const String monthlyHistory =
-      '/api/v1/subscriptions/monthly-history';
+  static const String monthlyHistory = '/api/v1/subscriptions/monthly-history';
 
   /// Budgets status (GET) + replace (PUT).
   static const String budgets = '/api/v1/subscriptions/budgets';
@@ -48,10 +47,8 @@ abstract final class SubscriptionTrackerApiPaths {
   static const String export = '/api/v1/subscriptions/export';
 
   /// Import (two-step).
-  static const String importPreview =
-      '/api/v1/subscriptions/import/preview';
-  static const String importCommit =
-      '/api/v1/subscriptions/import/commit';
+  static const String importPreview = '/api/v1/subscriptions/import/preview';
+  static const String importCommit = '/api/v1/subscriptions/import/commit';
 
   // --- Single Subscription ---
 
@@ -62,8 +59,7 @@ abstract final class SubscriptionTrackerApiPaths {
   static String cancel(String id) => '/api/v1/subscriptions/$id/cancel';
 
   /// POST reactivate.
-  static String reactivate(String id) =>
-      '/api/v1/subscriptions/$id/reactivate';
+  static String reactivate(String id) => '/api/v1/subscriptions/$id/reactivate';
 
   /// POST pause.
   static String pause(String id) => '/api/v1/subscriptions/$id/pause';
@@ -72,12 +68,10 @@ abstract final class SubscriptionTrackerApiPaths {
   static String resume(String id) => '/api/v1/subscriptions/$id/resume';
 
   /// GET detail-page insights bundle.
-  static String insights(String id) =>
-      '/api/v1/subscriptions/$id/insights';
+  static String insights(String id) => '/api/v1/subscriptions/$id/insights';
 
   /// Document links collection.
-  static String documents(String id) =>
-      '/api/v1/subscriptions/$id/documents';
+  static String documents(String id) => '/api/v1/subscriptions/$id/documents';
 
   /// Single document link.
   static String document(String id, String docId) =>

@@ -3,8 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
 import '../../items/models/item_models.dart' show ItemSummary;
-import 'dashboard_controller.dart'
-    show DashboardSection;
+import 'dashboard_controller.dart' show DashboardSection;
 import '../models/analytics_models.dart';
 import 'analytics_repository.dart';
 
@@ -17,8 +16,7 @@ extension _AnalyticsPeriodExtension on AnalyticsPeriod {
         '${now.year.toString().padLeft(4, '0')}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
     final startDate = switch (this) {
       AnalyticsPeriod.oneMonth => now.subtract(const Duration(days: 30)),
-      AnalyticsPeriod.threeMonths =>
-        DateTime(now.year, now.month - 3, now.day),
+      AnalyticsPeriod.threeMonths => DateTime(now.year, now.month - 3, now.day),
       AnalyticsPeriod.sixMonths => DateTime(now.year, now.month - 6, now.day),
       AnalyticsPeriod.oneYear => DateTime(now.year - 1, now.month, now.day),
       AnalyticsPeriod.all => DateTime(2000, 1, 1),
@@ -129,10 +127,12 @@ final analyticsControllerProvider =
     });
 
 class AnalyticsController extends StateNotifier<AnalyticsState> {
-  AnalyticsController({required AnalyticsRepository repository, required CancelToken cancelToken})
-    : _repository = repository,
-      _cancelToken = cancelToken,
-      super(const AnalyticsState.initial());
+  AnalyticsController({
+    required AnalyticsRepository repository,
+    required CancelToken cancelToken,
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(const AnalyticsState.initial());
 
   final AnalyticsRepository _repository;
   final CancelToken _cancelToken;
@@ -285,7 +285,9 @@ class AnalyticsController extends StateNotifier<AnalyticsState> {
 
   Future<void> _loadLocationStats() async {
     try {
-      final data = await _repository.fetchLocationStats(cancelToken: _cancelToken);
+      final data = await _repository.fetchLocationStats(
+        cancelToken: _cancelToken,
+      );
       state = state.copyWith(
         locationStats: data.isEmpty
             ? DashboardSection<List<LocationStat>>.empty(data: data)
@@ -301,7 +303,11 @@ class AnalyticsController extends StateNotifier<AnalyticsState> {
         ),
       );
     } catch (error) {
-      printError(error, null, '[AnalyticsController] _loadLocationStats failed');
+      printError(
+        error,
+        null,
+        '[AnalyticsController] _loadLocationStats failed',
+      );
       state = state.copyWith(
         locationStats: DashboardSection<List<LocationStat>>.failure(
           error,
@@ -313,7 +319,9 @@ class AnalyticsController extends StateNotifier<AnalyticsState> {
 
   Future<void> _loadMostExpensive() async {
     try {
-      final data = await _repository.fetchMostExpensive(cancelToken: _cancelToken);
+      final data = await _repository.fetchMostExpensive(
+        cancelToken: _cancelToken,
+      );
       state = state.copyWith(
         mostExpensive: data.isEmpty
             ? DashboardSection<List<ItemSummary>>.empty(data: data)
@@ -329,7 +337,11 @@ class AnalyticsController extends StateNotifier<AnalyticsState> {
         ),
       );
     } catch (error) {
-      printError(error, null, '[AnalyticsController] _loadMostExpensive failed');
+      printError(
+        error,
+        null,
+        '[AnalyticsController] _loadMostExpensive failed',
+      );
       state = state.copyWith(
         mostExpensive: DashboardSection<List<ItemSummary>>.failure(
           error,
@@ -341,7 +353,9 @@ class AnalyticsController extends StateNotifier<AnalyticsState> {
 
   Future<void> _loadWarrantyExpiring() async {
     try {
-      final data = await _repository.fetchWarrantyExpiring(cancelToken: _cancelToken);
+      final data = await _repository.fetchWarrantyExpiring(
+        cancelToken: _cancelToken,
+      );
       state = state.copyWith(
         warrantyExpiring: data.isEmpty
             ? DashboardSection<List<ItemSummary>>.empty(data: data)
@@ -357,7 +371,11 @@ class AnalyticsController extends StateNotifier<AnalyticsState> {
         ),
       );
     } catch (error) {
-      printError(error, null, '[AnalyticsController] _loadWarrantyExpiring failed');
+      printError(
+        error,
+        null,
+        '[AnalyticsController] _loadWarrantyExpiring failed',
+      );
       state = state.copyWith(
         warrantyExpiring: DashboardSection<List<ItemSummary>>.failure(
           error,
@@ -369,7 +387,9 @@ class AnalyticsController extends StateNotifier<AnalyticsState> {
 
   Future<void> _loadActiveLending() async {
     try {
-      final data = await _repository.fetchActiveLending(cancelToken: _cancelToken);
+      final data = await _repository.fetchActiveLending(
+        cancelToken: _cancelToken,
+      );
       state = state.copyWith(
         activeLending: data.count == 0
             ? DashboardSection<ActiveLendingResponse>.empty(data: data)
@@ -385,7 +405,11 @@ class AnalyticsController extends StateNotifier<AnalyticsState> {
         ),
       );
     } catch (error) {
-      printError(error, null, '[AnalyticsController] _loadActiveLending failed');
+      printError(
+        error,
+        null,
+        '[AnalyticsController] _loadActiveLending failed',
+      );
       state = state.copyWith(
         activeLending: DashboardSection<ActiveLendingResponse>.failure(
           error,
@@ -397,7 +421,9 @@ class AnalyticsController extends StateNotifier<AnalyticsState> {
 
   Future<void> _loadMaintenanceCosts() async {
     try {
-      final data = await _repository.fetchMaintenanceCosts(cancelToken: _cancelToken);
+      final data = await _repository.fetchMaintenanceCosts(
+        cancelToken: _cancelToken,
+      );
       state = state.copyWith(
         maintenanceCosts: data.isEmpty
             ? DashboardSection<List<MaintenanceCostByPeriod>>.empty(data: data)
@@ -407,18 +433,24 @@ class AnalyticsController extends StateNotifier<AnalyticsState> {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[AnalyticsController] _loadMaintenanceCosts failed');
       state = state.copyWith(
-        maintenanceCosts: DashboardSection<List<MaintenanceCostByPeriod>>.failure(
-          e,
-          previousData: state.maintenanceCosts.data,
-        ),
+        maintenanceCosts:
+            DashboardSection<List<MaintenanceCostByPeriod>>.failure(
+              e,
+              previousData: state.maintenanceCosts.data,
+            ),
       );
     } catch (error) {
-      printError(error, null, '[AnalyticsController] _loadMaintenanceCosts failed');
+      printError(
+        error,
+        null,
+        '[AnalyticsController] _loadMaintenanceCosts failed',
+      );
       state = state.copyWith(
-        maintenanceCosts: DashboardSection<List<MaintenanceCostByPeriod>>.failure(
-          error,
-          previousData: state.maintenanceCosts.data,
-        ),
+        maintenanceCosts:
+            DashboardSection<List<MaintenanceCostByPeriod>>.failure(
+              error,
+              previousData: state.maintenanceCosts.data,
+            ),
       );
     }
   }
@@ -426,7 +458,11 @@ class AnalyticsController extends StateNotifier<AnalyticsState> {
   Future<void> _loadValueOverTime() async {
     try {
       final (start, end) = state.period.toDateRange();
-      final data = await _repository.fetchPurchasePrice(start: start, end: end, cancelToken: _cancelToken);
+      final data = await _repository.fetchPurchasePrice(
+        start: start,
+        end: end,
+        cancelToken: _cancelToken,
+      );
       state = state.copyWith(
         valueOverTime: data.entries.isEmpty
             ? DashboardSection<ValueOverTime>.empty(data: data)
@@ -442,7 +478,11 @@ class AnalyticsController extends StateNotifier<AnalyticsState> {
         ),
       );
     } catch (error) {
-      printError(error, null, '[AnalyticsController] _loadValueOverTime failed');
+      printError(
+        error,
+        null,
+        '[AnalyticsController] _loadValueOverTime failed',
+      );
       state = state.copyWith(
         valueOverTime: DashboardSection<ValueOverTime>.failure(
           error,

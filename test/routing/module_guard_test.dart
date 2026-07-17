@@ -22,8 +22,11 @@ void main() {
         'standalone',
         'footer',
       ]) {
-        expect(isManifestModuleAllowed(m, enabled), isTrue,
-            reason: '$m should always be allowed');
+        expect(
+          isManifestModuleAllowed(m, enabled),
+          isTrue,
+          reason: '$m should always be allowed',
+        );
       }
     });
 
@@ -32,13 +35,16 @@ void main() {
       expect(isManifestModuleAllowed('threeDPrinting', {'printing'}), isTrue);
     });
 
-    test('pantry is allowed if any of food/supplies/shopping/recipes enabled', () {
-      expect(isManifestModuleAllowed('pantry', const {}), isFalse);
-      expect(isManifestModuleAllowed('pantry', {'food'}), isTrue);
-      expect(isManifestModuleAllowed('pantry', {'supplies'}), isTrue);
-      expect(isManifestModuleAllowed('pantry', {'shopping'}), isTrue);
-      expect(isManifestModuleAllowed('pantry', {'recipes'}), isTrue);
-    });
+    test(
+      'pantry is allowed if any of food/supplies/shopping/recipes enabled',
+      () {
+        expect(isManifestModuleAllowed('pantry', const {}), isFalse);
+        expect(isManifestModuleAllowed('pantry', {'food'}), isTrue);
+        expect(isManifestModuleAllowed('pantry', {'supplies'}), isTrue);
+        expect(isManifestModuleAllowed('pantry', {'shopping'}), isTrue);
+        expect(isManifestModuleAllowed('pantry', {'recipes'}), isTrue);
+      },
+    );
 
     test('pantry submodules check their own id', () {
       expect(isManifestModuleAllowed('food', {'food'}), isTrue);
@@ -57,46 +63,37 @@ void main() {
     test(
       'redirects /utilities to /dashboard when utilities module is disabled',
       () {
-        final result = moduleRedirectForPath(
-          '/utilities',
-          const <String>{
-            'inventory',
-            'locations',
-            'tags',
-            'scanner',
-          },
-        );
+        final result = moduleRedirectForPath('/utilities', const <String>{
+          'inventory',
+          'locations',
+          'tags',
+          'scanner',
+        });
         expect(result, Routes.dashboard_);
       },
     );
 
     test('allows /utilities when utilities module is enabled', () {
-      final result = moduleRedirectForPath(
-        '/utilities',
-        <String>{
-          'inventory',
-          'locations',
-          'tags',
-          'scanner',
-          'utilities',
-        },
-      );
+      final result = moduleRedirectForPath('/utilities', <String>{
+        'inventory',
+        'locations',
+        'tags',
+        'scanner',
+        'utilities',
+      });
       expect(result, isNull);
     });
 
-    test('redirects /subscription-tracker when subscriptionTracker disabled',
-        () {
-      final result = moduleRedirectForPath(
-        '/subscription-tracker',
-        const <String>{
-          'inventory',
-          'locations',
-          'tags',
-          'scanner',
-        },
-      );
-      expect(result, Routes.dashboard_);
-    });
+    test(
+      'redirects /subscription-tracker when subscriptionTracker disabled',
+      () {
+        final result = moduleRedirectForPath(
+          '/subscription-tracker',
+          const <String>{'inventory', 'locations', 'tags', 'scanner'},
+        );
+        expect(result, Routes.dashboard_);
+      },
+    );
 
     test('always-allowed core paths are not gated', () {
       for (final path in const [
@@ -107,15 +104,12 @@ void main() {
         '/settings',
         '/more',
       ]) {
-        final result = moduleRedirectForPath(
-          path,
-          const <String>{
-            'inventory',
-            'locations',
-            'tags',
-            'scanner',
-          },
-        );
+        final result = moduleRedirectForPath(path, const <String>{
+          'inventory',
+          'locations',
+          'tags',
+          'scanner',
+        });
         expect(result, isNull, reason: '$path should be allowed');
       }
     });
@@ -123,128 +117,94 @@ void main() {
     test('/3d-printing routes map manifest "threeDPrinting" → "printing"', () {
       final disabledResult = moduleRedirectForPath(
         '/3d-printing',
-        const <String>{
-          'inventory',
-          'locations',
-          'tags',
-          'scanner',
-        },
+        const <String>{'inventory', 'locations', 'tags', 'scanner'},
       );
       expect(disabledResult, Routes.dashboard_);
 
-      final enabledResult = moduleRedirectForPath(
-        '/3d-printing',
-        <String>{
-          'inventory',
-          'locations',
-          'tags',
-          'scanner',
-          'printing',
-        },
-      );
+      final enabledResult = moduleRedirectForPath('/3d-printing', <String>{
+        'inventory',
+        'locations',
+        'tags',
+        'scanner',
+        'printing',
+      });
       expect(enabledResult, isNull);
     });
 
     test(
       '/pantry routes pass when any of food/supplies/shopping/recipes enabled',
       () {
-        final enabledResult = moduleRedirectForPath(
-          '/pantry',
-          <String>{
-            'inventory',
-            'locations',
-            'tags',
-            'scanner',
-            'food',
-          },
-        );
+        final enabledResult = moduleRedirectForPath('/pantry', <String>{
+          'inventory',
+          'locations',
+          'tags',
+          'scanner',
+          'food',
+        });
         expect(enabledResult, isNull);
 
         final disabledResult = moduleRedirectForPath(
           '/pantry/food',
-          const <String>{
-            'inventory',
-            'locations',
-            'tags',
-            'scanner',
-          },
+          const <String>{'inventory', 'locations', 'tags', 'scanner'},
         );
         expect(disabledResult, Routes.dashboard_);
       },
     );
 
-    test(
-      '/pantry/food is gated by food module specifically '
-      '(recipes-enabled user is still blocked)',
-      () {
-        // Important 3: pantry leak fix — subroutes resolve to their specific
-        // submodule, not the umbrella 'pantry' id.
-        final r = moduleRedirectForPath(
-          '/pantry/food',
-          <String>{
-            'inventory',
-            'locations',
-            'tags',
-            'scanner',
-            'recipes',
-            'shopping',
-            'supplies',
-          },
-        );
-        expect(r, Routes.dashboard_);
-      },
-    );
+    test('/pantry/food is gated by food module specifically '
+        '(recipes-enabled user is still blocked)', () {
+      // Important 3: pantry leak fix — subroutes resolve to their specific
+      // submodule, not the umbrella 'pantry' id.
+      final r = moduleRedirectForPath('/pantry/food', <String>{
+        'inventory',
+        'locations',
+        'tags',
+        'scanner',
+        'recipes',
+        'shopping',
+        'supplies',
+      });
+      expect(r, Routes.dashboard_);
+    });
 
     test('/pantry/food passes when food module is enabled', () {
-      final r = moduleRedirectForPath(
-        '/pantry/food/abc-123',
-        <String>{
-          'inventory',
-          'locations',
-          'tags',
-          'scanner',
-          'food',
-        },
-      );
+      final r = moduleRedirectForPath('/pantry/food/abc-123', <String>{
+        'inventory',
+        'locations',
+        'tags',
+        'scanner',
+        'food',
+      });
       expect(r, isNull);
     });
 
     test('/pantry/supplies is gated by supplies module', () {
-      final blocked = moduleRedirectForPath(
-        '/pantry/supplies',
-        const <String>{
-          'inventory',
-          'locations',
-          'tags',
-          'scanner',
-          'food',
-        },
-      );
+      final blocked = moduleRedirectForPath('/pantry/supplies', const <String>{
+        'inventory',
+        'locations',
+        'tags',
+        'scanner',
+        'food',
+      });
       expect(blocked, Routes.dashboard_);
 
-      final ok = moduleRedirectForPath(
-        '/pantry/supplies',
-        <String>{
-          'inventory',
-          'locations',
-          'tags',
-          'scanner',
-          'supplies',
-        },
-      );
+      final ok = moduleRedirectForPath('/pantry/supplies', <String>{
+        'inventory',
+        'locations',
+        'tags',
+        'scanner',
+        'supplies',
+      });
       expect(ok, isNull);
     });
 
     test('subroute /pantry/food resolves to pantry module', () {
-      final r = moduleRedirectForPath(
-        '/pantry/food/abc-123',
-        const <String>{
-          'inventory',
-          'locations',
-          'tags',
-          'scanner',
-        },
-      );
+      final r = moduleRedirectForPath('/pantry/food/abc-123', const <String>{
+        'inventory',
+        'locations',
+        'tags',
+        'scanner',
+      });
       expect(r, Routes.dashboard_);
     });
   });

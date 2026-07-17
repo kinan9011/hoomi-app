@@ -21,18 +21,18 @@ final activeGroupIdProvider = StateProvider<String?>((ref) => null);
 /// - [init] restores the persisted group ID on app startup.
 final activeGroupNotifierProvider =
     StateNotifierProvider<ActiveGroupNotifier, GroupInfo?>((ref) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  final notifier = ActiveGroupNotifier(cancelToken: cancelToken);
-  notifier._ref = ref;
-  notifier.init();
-  return notifier;
-});
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      final notifier = ActiveGroupNotifier(cancelToken: cancelToken);
+      notifier._ref = ref;
+      notifier.init();
+      return notifier;
+    });
 
 class ActiveGroupNotifier extends StateNotifier<GroupInfo?> {
   ActiveGroupNotifier({CancelToken? cancelToken})
-      : _cancelToken = cancelToken ?? CancelToken(),
-        super(null);
+    : _cancelToken = cancelToken ?? CancelToken(),
+      super(null);
 
   final CancelToken _cancelToken;
 

@@ -52,8 +52,7 @@ class ItemFormAdvancedSections extends StatelessWidget {
     required VoidCallback onCleared,
   }) {
     final l10n = AppLocalizations.of(context)!;
-    final formatted =
-        value != null ? DateFormat.yMMMd().format(value) : null;
+    final formatted = value != null ? DateFormat.yMMMd().format(value) : null;
     return TextFormField(
       key: ValueKey('${label}_${value?.millisecondsSinceEpoch}'),
       initialValue: formatted ?? '',
@@ -102,8 +101,7 @@ class ItemFormAdvancedSections extends StatelessWidget {
               title: Text(l10n.itemFormArchivedLabel),
               subtitle: Text(l10n.itemFormArchivedSubtitle),
               value: state.archived,
-              onChanged: (v) =>
-                  onChanged(archived: v, setPurchaseTime: false),
+              onChanged: (v) => onChanged(archived: v, setPurchaseTime: false),
             ),
           ],
         ),
@@ -292,7 +290,8 @@ class ItemFormAdvancedSections extends StatelessWidget {
         ExpansionTile(
           leading: const Icon(Icons.sell_outlined),
           title: Text(l10n.itemFormSoldDetailsSection),
-          initiallyExpanded: state.soldTo.isNotEmpty ||
+          initiallyExpanded:
+              state.soldTo.isNotEmpty ||
               state.soldPriceText.isNotEmpty ||
               state.soldDate != null,
           children: [
@@ -379,8 +378,7 @@ class ItemFormAdvancedSections extends StatelessWidget {
               padding: const EdgeInsets.all(HoomiSpacing.md),
               child: TextFormField(
                 initialValue: state.notes,
-                decoration:
-                    InputDecoration(labelText: l10n.itemFormNotesLabel),
+                decoration: InputDecoration(labelText: l10n.itemFormNotesLabel),
                 maxLines: 4,
                 onChanged: (value) =>
                     onChanged(notes: value, setPurchaseTime: false),

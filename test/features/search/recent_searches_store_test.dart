@@ -36,27 +36,31 @@ void main() {
       },
     );
 
-    test('SRCH-03d: add() caps at 5 entries — adding 6th removes oldest',
-        () async {
-      await store.add('one');
-      await store.add('two');
-      await store.add('three');
-      await store.add('four');
-      await store.add('five');
-      await store.add('six');
-      final result = await store.load();
-      expect(result.length, 5);
-      expect(result.first, 'six');
-      expect(result.contains('one'), isFalse);
-    });
+    test(
+      'SRCH-03d: add() caps at 5 entries — adding 6th removes oldest',
+      () async {
+        await store.add('one');
+        await store.add('two');
+        await store.add('three');
+        await store.add('four');
+        await store.add('five');
+        await store.add('six');
+        final result = await store.load();
+        expect(result.length, 5);
+        expect(result.first, 'six');
+        expect(result.contains('one'), isFalse);
+      },
+    );
 
-    test('SRCH-03e: clear() removes all entries, load() returns empty list',
-        () async {
-      await store.add('laptop');
-      await store.add('phone');
-      await store.clear();
-      final result = await store.load();
-      expect(result, isEmpty);
-    });
+    test(
+      'SRCH-03e: clear() removes all entries, load() returns empty list',
+      () async {
+        await store.add('laptop');
+        await store.add('phone');
+        await store.clear();
+        final result = await store.load();
+        expect(result, isEmpty);
+      },
+    );
   });
 }

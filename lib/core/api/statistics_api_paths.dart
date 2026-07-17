@@ -2,10 +2,8 @@
 /// `/api/v1/groups/statistics/*` and `/api/v1/lending/*` (active lending count).
 abstract final class StatisticsApiPaths {
   // ── Group statistics aggregates ────────────────────────────────────────────
-  static const String groupsStatistics =
-      '/api/v1/groups/statistics';
-  static const String groupsStatisticsTags =
-      '/api/v1/groups/statistics/tags';
+  static const String groupsStatistics = '/api/v1/groups/statistics';
+  static const String groupsStatisticsTags = '/api/v1/groups/statistics/tags';
   static const String groupsStatisticsLocations =
       '/api/v1/groups/statistics/locations';
   static const String groupsStatisticsMostExpensive =

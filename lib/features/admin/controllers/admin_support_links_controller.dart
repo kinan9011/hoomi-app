@@ -50,22 +50,24 @@ class AdminSupportLinksState {
       bugUrl: bugUrl ?? this.bugUrl,
       featureUrl: featureUrl ?? this.featureUrl,
       supportLinks: supportLinks ?? this.supportLinks,
-      sectionError:
-          clearSectionError ? null : (sectionError ?? this.sectionError),
+      sectionError: clearSectionError
+          ? null
+          : (sectionError ?? this.sectionError),
     );
   }
 }
 
 final adminSupportLinksControllerProvider =
-    StateNotifierProvider<AdminSupportLinksController, AdminSupportLinksState>(
-        (ref) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return AdminSupportLinksController(
-    repository: ref.read(adminRepositoryProvider),
-    cancelToken: cancelToken,
-  )..load();
-});
+    StateNotifierProvider<AdminSupportLinksController, AdminSupportLinksState>((
+      ref,
+    ) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return AdminSupportLinksController(
+        repository: ref.read(adminRepositoryProvider),
+        cancelToken: cancelToken,
+      )..load();
+    });
 
 class AdminSupportLinksController
     extends StateNotifier<AdminSupportLinksState> {
@@ -82,7 +84,9 @@ class AdminSupportLinksController
   Future<void> load() async {
     state = state.copyWith(isLoading: true, clearSectionError: true);
     try {
-      final settings = await _adminRepository.fetchBranding(cancelToken: _cancelToken);
+      final settings = await _adminRepository.fetchBranding(
+        cancelToken: _cancelToken,
+      );
       state = state.copyWith(
         isLoading: false,
         docsUrl: settings.helpLinks?.documentation ?? '',
@@ -93,16 +97,10 @@ class AdminSupportLinksController
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[AdminSupportLinksController] load failed');
-      state = state.copyWith(
-        isLoading: false,
-        sectionError: e.toString(),
-      );
+      state = state.copyWith(isLoading: false, sectionError: e.toString());
     } catch (e) {
       printError(e, null, '[AdminSupportLinksController] load failed');
-      state = state.copyWith(
-        isLoading: false,
-        sectionError: e.toString(),
-      );
+      state = state.copyWith(isLoading: false, sectionError: e.toString());
     }
   }
 
@@ -120,8 +118,7 @@ class AdminSupportLinksController
   }
 
   void removeSupportLink(int index) {
-    final updated = List<SupportLink>.from(state.supportLinks)
-      ..removeAt(index);
+    final updated = List<SupportLink>.from(state.supportLinks)..removeAt(index);
     state = state.copyWith(supportLinks: updated);
   }
 
@@ -173,22 +170,19 @@ class AdminSupportLinksController
           .toList();
       await Future.wait([
         _adminRepository.updateHelpLinks(helpLinks, cancelToken: _cancelToken),
-        _adminRepository.updateSupportLinks(filteredLinks, cancelToken: _cancelToken),
+        _adminRepository.updateSupportLinks(
+          filteredLinks,
+          cancelToken: _cancelToken,
+        ),
       ]);
       state = state.copyWith(isSaving: false);
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[AdminSupportLinksController] save failed');
-      state = state.copyWith(
-        isSaving: false,
-        sectionError: e.toString(),
-      );
+      state = state.copyWith(isSaving: false, sectionError: e.toString());
     } catch (e) {
       printError(e, null, '[AdminSupportLinksController] save failed');
-      state = state.copyWith(
-        isSaving: false,
-        sectionError: e.toString(),
-      );
+      state = state.copyWith(isSaving: false, sectionError: e.toString());
     }
   }
 }

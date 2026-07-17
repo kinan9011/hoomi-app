@@ -8,11 +8,17 @@ void main() {
     });
 
     test('appStoreUrlIos starts with Apple App Store URL', () {
-      expect(Env.appStoreUrlIos, startsWith('https://apps.apple.com/app/hoomi/'));
+      expect(
+        Env.appStoreUrlIos,
+        startsWith('https://apps.apple.com/app/hoomi/'),
+      );
     });
 
     test('appStoreUrlAndroid starts with Play Store URL', () {
-      expect(Env.appStoreUrlAndroid, startsWith('https://play.google.com/store/apps/details'));
+      expect(
+        Env.appStoreUrlAndroid,
+        startsWith('https://play.google.com/store/apps/details'),
+      );
     });
   });
 }

@@ -19,18 +19,9 @@ class ThemeSelectorTile extends ConsumerWidget {
       title: Text(l10n.themeLabel),
       subtitle: SegmentedButton<ThemeMode>(
         segments: [
-          ButtonSegment(
-            value: ThemeMode.light,
-            label: Text(l10n.themeLight),
-          ),
-          ButtonSegment(
-            value: ThemeMode.dark,
-            label: Text(l10n.themeDark),
-          ),
-          ButtonSegment(
-            value: ThemeMode.system,
-            label: Text(l10n.themeSystem),
-          ),
+          ButtonSegment(value: ThemeMode.light, label: Text(l10n.themeLight)),
+          ButtonSegment(value: ThemeMode.dark, label: Text(l10n.themeDark)),
+          ButtonSegment(value: ThemeMode.system, label: Text(l10n.themeSystem)),
         ],
         selected: {currentThemeMode},
         multiSelectionEnabled: false,

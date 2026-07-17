@@ -72,9 +72,7 @@ class ExplorersListController extends StateNotifier<ExplorersListState> {
       clearError: true,
     );
     try {
-      final list = await _repository.fetchExplorers(
-        cancelToken: _cancelToken,
-      );
+      final list = await _repository.fetchExplorers(cancelToken: _cancelToken);
       if (!mounted) return;
       state = state.copyWith(
         status: ExplorersListStatus.loaded,
@@ -85,17 +83,11 @@ class ExplorersListController extends StateNotifier<ExplorersListState> {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
       printError(error, null, '[ExplorersListController] load failed');
-      state = state.copyWith(
-        status: ExplorersListStatus.error,
-        error: error,
-      );
+      state = state.copyWith(status: ExplorersListStatus.error, error: error);
     } catch (error) {
       if (!mounted) return;
       printError(error, null, '[ExplorersListController] load failed');
-      state = state.copyWith(
-        status: ExplorersListStatus.error,
-        error: error,
-      );
+      state = state.copyWith(status: ExplorersListStatus.error, error: error);
     }
   }
 
@@ -106,9 +98,7 @@ class ExplorersListController extends StateNotifier<ExplorersListState> {
         cancelToken: _cancelToken,
       );
       if (!mounted) return created;
-      state = state.copyWith(
-        explorers: [...state.explorers, created],
-      );
+      state = state.copyWith(explorers: [...state.explorers, created]);
       return created;
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) rethrow;

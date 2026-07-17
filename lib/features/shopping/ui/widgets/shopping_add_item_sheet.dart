@@ -68,11 +68,11 @@ class _ShoppingAddItemSheetState extends ConsumerState<ShoppingAddItemSheet> {
     if (name.isEmpty) return;
 
     final quantity = int.tryParse(_quantityController.text.trim()) ?? 1;
-    final estimatedPrice =
-        int.tryParse(_priceController.text.trim());
+    final estimatedPrice = int.tryParse(_priceController.text.trim());
     final notes = _notesController.text.trim();
-    final notifier =
-        ref.read(shoppingDetailControllerProvider(widget.listId).notifier);
+    final notifier = ref.read(
+      shoppingDetailControllerProvider(widget.listId).notifier,
+    );
 
     if (_isEditing) {
       final existing = widget.existingItem!;
@@ -111,9 +111,11 @@ class _ShoppingAddItemSheetState extends ConsumerState<ShoppingAddItemSheet> {
     if (state.itemMutationStatus == ShoppingMutationStatus.failure) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(_isEditing
-              ? 'Could not update item. Try again.'
-              : 'Could not add item. Try again.'),
+          content: Text(
+            _isEditing
+                ? 'Could not update item. Try again.'
+                : 'Could not add item. Try again.',
+          ),
         ),
       );
     } else {
@@ -141,7 +143,10 @@ class _ShoppingAddItemSheetState extends ConsumerState<ShoppingAddItemSheet> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              TextField(controller: _nameController, decoration: const InputDecoration(labelText: 'Item name')),
+              TextField(
+                controller: _nameController,
+                decoration: const InputDecoration(labelText: 'Item name'),
+              ),
               const SizedBox(height: HoomiSpacing.md),
               TextField(
                 controller: _quantityController,
@@ -206,7 +211,8 @@ class _ShoppingAddItemSheetState extends ConsumerState<ShoppingAddItemSheet> {
   }
 }
 
-final _addItemStoresProvider =
-    FutureProvider.autoDispose<List<StoreOut>>((ref) {
+final _addItemStoresProvider = FutureProvider.autoDispose<List<StoreOut>>((
+  ref,
+) {
   return ref.read(shoppingRepositoryProvider).fetchStores();
 });

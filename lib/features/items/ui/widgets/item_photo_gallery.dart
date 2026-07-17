@@ -29,9 +29,7 @@ Future<bool> _pushEdit(
   final filename = attachment.title.isNotEmpty
       ? attachment.title
       : p.basename(result.croppedFile.path);
-  final controller = ref.read(
-    itemDetailControllerProvider(itemId).notifier,
-  );
+  final controller = ref.read(itemDetailControllerProvider(itemId).notifier);
   final croppedBytes = await result.croppedFile.readAsBytes();
   final ok = await controller.replaceAttachmentBytes(
     attachment.id,
@@ -63,7 +61,6 @@ class ItemPhotoGallery extends ConsumerWidget {
   final String itemId;
   final List<ItemAttachment> photos;
   final VoidCallback? onAddPhoto;
-
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

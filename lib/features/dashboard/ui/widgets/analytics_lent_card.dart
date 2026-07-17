@@ -27,7 +27,8 @@ class AnalyticsLentCard extends StatelessWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
-    final isLoading = section.status == DashboardSectionStatus.initial ||
+    final isLoading =
+        section.status == DashboardSectionStatus.initial ||
         section.status == DashboardSectionStatus.loading;
     final isFailure = section.isFailure;
     final count = section.data?.count ?? 0;
@@ -52,20 +53,16 @@ class AnalyticsLentCard extends StatelessWidget {
                       height: 32,
                       decoration: BoxDecoration(
                         color: colorScheme.outlineVariant,
-                        borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
+                        borderRadius: BorderRadius.circular(
+                          HoomiSpacing.radiusXs,
+                        ),
                       ),
                     ),
                   )
                 else if (isFailure)
-                  Icon(
-                    Icons.error_outline,
-                    color: colorScheme.error,
-                  )
+                  Icon(Icons.error_outline, color: colorScheme.error)
                 else
-                  Text(
-                    '$count',
-                    style: theme.textTheme.displayLarge,
-                  ),
+                  Text('$count', style: theme.textTheme.displayLarge),
               ],
             ),
           ),

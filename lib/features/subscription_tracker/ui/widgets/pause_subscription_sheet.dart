@@ -51,8 +51,9 @@ class _PauseSubscriptionSheetState
     try {
       await ref
           .read(
-            subscriptionTrackerDetailControllerProvider(widget.subscriptionId)
-                .notifier,
+            subscriptionTrackerDetailControllerProvider(
+              widget.subscriptionId,
+            ).notifier,
           )
           .pause(_pauseUntilDate);
       if (!mounted) return;
@@ -60,7 +61,8 @@ class _PauseSubscriptionSheetState
       Navigator.pop(context);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-            content: Text(AppLocalizations.of(context)!.subTrackerPauseSuccess)),
+          content: Text(AppLocalizations.of(context)!.subTrackerPauseSuccess),
+        ),
       );
     } catch (_) {
       if (!mounted) return;
@@ -99,16 +101,17 @@ class _PauseSubscriptionSheetState
 
         // Title
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.lg)
-              .copyWith(bottom: HoomiSpacing.sm),
+          padding: const EdgeInsets.symmetric(
+            horizontal: HoomiSpacing.lg,
+          ).copyWith(bottom: HoomiSpacing.sm),
           child: Align(
             alignment: Alignment.centerLeft,
             child: Text(
               l10n.subTrackerPause,
               style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w600,
-                  ),
+                fontSize: 20,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ),
@@ -122,9 +125,9 @@ class _PauseSubscriptionSheetState
               Text(
                 l10n.subTrackerPauseSubtitle,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w400,
-                    ),
+                  fontSize: 13,
+                  fontWeight: FontWeight.w400,
+                ),
               ),
               const SizedBox(height: HoomiSpacing.md),
               SwitchListTile(

@@ -26,12 +26,15 @@ void main() {
   });
 
   test('manifest is consumable by shell factory', () {
-    expect(routeManifest.where((r) => r.id == 'pantryRoot').first.path,
-        equals('/pantry'));
+    expect(
+      routeManifest.where((r) => r.id == 'pantryRoot').first.path,
+      equals('/pantry'),
+    );
   });
 
-  testWidgets('screenFactories pantryRoot builds FoodDashboardScreen',
-      (tester) async {
+  testWidgets('screenFactories pantryRoot builds FoodDashboardScreen', (
+    tester,
+  ) async {
     final ctx = await _pumpContext(tester);
     final factory = screenFactories['pantryRoot'];
     expect(factory, isNotNull);
@@ -39,8 +42,9 @@ void main() {
     expect(widget, isA<FoodDashboardScreen>());
   });
 
-  testWidgets('screenFactories pantryFoodDetail passes parsed id',
-      (tester) async {
+  testWidgets('screenFactories pantryFoodDetail passes parsed id', (
+    tester,
+  ) async {
     final ctx = await _pumpContext(tester);
     final factory = screenFactories['pantryFoodDetail'];
     expect(factory, isNotNull);
@@ -51,8 +55,9 @@ void main() {
     expect((widget as FoodItemDetailScreen).itemId, 'abc-123');
   });
 
-  testWidgets('settings modules route is generated and registered',
-      (tester) async {
+  testWidgets('settings modules route is generated and registered', (
+    tester,
+  ) async {
     expect(Routes.settingsModules_, '/settings/modules');
     final route = routeManifest.singleWhere((r) => r.id == 'settingsModules');
     expect(route.showBackButton, isTrue);
@@ -65,15 +70,21 @@ void main() {
     );
   });
 
-  test('buildShell produces one branch per primary route, in manifest order',
-      () {
-    final shell = buildShell(() => false, routeManifest);
-    final primaryIds =
-        routeManifest.where((r) => r.primary).map((r) => r.id).toList();
-    expect(shell.branches.length, primaryIds.length);
-    expect(primaryIds.take(4).toList(),
-        equals(['dashboard', 'items', 'locations', 'more']));
-  });
+  test(
+    'buildShell produces one branch per primary route, in manifest order',
+    () {
+      final shell = buildShell(() => false, routeManifest);
+      final primaryIds = routeManifest
+          .where((r) => r.primary)
+          .map((r) => r.id)
+          .toList();
+      expect(shell.branches.length, primaryIds.length);
+      expect(
+        primaryIds.take(4).toList(),
+        equals(['dashboard', 'items', 'locations', 'more']),
+      );
+    },
+  );
 }
 
 Future<BuildContext> _pumpContext(WidgetTester tester) async {
@@ -81,10 +92,12 @@ Future<BuildContext> _pumpContext(WidgetTester tester) async {
   await tester.pumpWidget(
     MaterialApp(
       home: Scaffold(
-        body: Builder(builder: (c) {
-          ctx = c;
-          return const SizedBox.shrink();
-        }),
+        body: Builder(
+          builder: (c) {
+            ctx = c;
+            return const SizedBox.shrink();
+          },
+        ),
       ),
     ),
   );

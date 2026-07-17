@@ -56,10 +56,7 @@ class AnalyticsSectionShell<T> extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  title,
-                  style: theme.textTheme.titleMedium,
-                ),
+                Text(title, style: theme.textTheme.titleMedium),
                 if (subtitle != null) ...[
                   const SizedBox(height: HoomiSpacing.xs),
                   Text(

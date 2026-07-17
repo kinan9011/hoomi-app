@@ -7,11 +7,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../items/models/item_models.dart';
 
 class CalendarEventCard extends StatelessWidget {
-  const CalendarEventCard({
-    super.key,
-    required this.entry,
-    this.onTap,
-  });
+  const CalendarEventCard({super.key, required this.entry, this.onTap});
 
   final MaintenanceEntrySummary entry;
   final VoidCallback? onTap;

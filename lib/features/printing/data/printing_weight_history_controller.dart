@@ -63,7 +63,8 @@ class PrintingWeightHistoryState {
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
-final printingWeightHistoryControllerProvider = StateNotifierProvider.autoDispose
+final printingWeightHistoryControllerProvider = StateNotifierProvider
+    .autoDispose
     .family<
       PrintingWeightHistoryController,
       PrintingWeightHistoryState,
@@ -123,11 +124,7 @@ class PrintingWeightHistoryController
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[PrintingWeightHistoryController] load failed',
-      );
+      printError(error, null, '[PrintingWeightHistoryController] load failed');
       state = state.copyWith(
         status: state.entries.isEmpty
             ? PrintingWeightHistoryStatus.failure
@@ -136,11 +133,7 @@ class PrintingWeightHistoryController
       );
     } catch (error) {
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[PrintingWeightHistoryController] load failed',
-      );
+      printError(error, null, '[PrintingWeightHistoryController] load failed');
       state = state.copyWith(
         status: state.entries.isEmpty
             ? PrintingWeightHistoryStatus.failure

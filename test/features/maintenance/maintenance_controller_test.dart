@@ -11,7 +11,9 @@ class _MockMaintenanceRepository extends Mock
 
 void main() {
   setUpAll(() {
-    registerFallbackValue(const MaintenanceEntrySummary(id: '', itemId: '', name: ''));
+    registerFallbackValue(
+      const MaintenanceEntrySummary(id: '', itemId: '', name: ''),
+    );
     registerFallbackValue(CancelToken());
   });
 
@@ -46,9 +48,12 @@ void main() {
   );
 
   setUp(() {
-      cancelToken = CancelToken();
+    cancelToken = CancelToken();
     repository = _MockMaintenanceRepository();
-    controller = MaintenanceController(repository: repository, cancelToken: cancelToken);
+    controller = MaintenanceController(
+      repository: repository,
+      cancelToken: cancelToken,
+    );
   });
 
   group('initial state', () {
@@ -76,11 +81,14 @@ void main() {
       // Never stub fetchMaintenance — if factory calls load() this will throw
       final state = container.read(maintenanceControllerProvider);
       expect(state.status, MaintenanceLoadStatus.initial);
-      verifyNever(() => repository.fetchMaintenance(
-            status: any(named: 'status'),
-            page: any(named: 'page'),
-            pageSize: any(named: 'pageSize'),
-              cancelToken: any(named: 'cancelToken')));
+      verifyNever(
+        () => repository.fetchMaintenance(
+          status: any(named: 'status'),
+          page: any(named: 'page'),
+          pageSize: any(named: 'pageSize'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      );
     });
   });
 
@@ -90,7 +98,9 @@ void main() {
         () => repository.fetchMaintenance(
           status: any(named: 'status'),
           page: any(named: 'page'),
-          pageSize: any(named: 'pageSize'), cancelToken: any(named: 'cancelToken')),
+          pageSize: any(named: 'pageSize'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
       ).thenAnswer((_) async => page1);
 
       await controller.load();
@@ -105,7 +115,9 @@ void main() {
         () => repository.fetchMaintenance(
           status: 'scheduled',
           page: any(named: 'page'),
-          pageSize: any(named: 'pageSize'), cancelToken: any(named: 'cancelToken')),
+          pageSize: any(named: 'pageSize'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
       ).thenAnswer((_) async => emptyPage);
 
       await controller.load();
@@ -114,7 +126,9 @@ void main() {
         () => repository.fetchMaintenance(
           status: 'scheduled',
           page: 1,
-          pageSize: 25, cancelToken: any(named: 'cancelToken')),
+          pageSize: 25,
+          cancelToken: any(named: 'cancelToken'),
+        ),
       ).called(1);
     });
 
@@ -123,7 +137,9 @@ void main() {
         () => repository.fetchMaintenance(
           status: any(named: 'status'),
           page: any(named: 'page'),
-          pageSize: any(named: 'pageSize'), cancelToken: any(named: 'cancelToken')),
+          pageSize: any(named: 'pageSize'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
       ).thenThrow(Exception('network error'));
 
       await controller.load();
@@ -140,7 +156,9 @@ void main() {
         () => repository.fetchMaintenance(
           status: any(named: 'status'),
           page: any(named: 'page'),
-          pageSize: any(named: 'pageSize'), cancelToken: any(named: 'cancelToken')),
+          pageSize: any(named: 'pageSize'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
       ).thenAnswer((_) async => emptyPage);
 
       await controller.load();
@@ -159,31 +177,54 @@ void main() {
         () => repository.fetchMaintenance(
           status: 'completed',
           page: any(named: 'page'),
-          pageSize: any(named: 'pageSize'), cancelToken: any(named: 'cancelToken')),
+          pageSize: any(named: 'pageSize'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
       ).called(greaterThanOrEqualTo(1));
     });
   });
 
   group('markComplete()', () {
-    test('calls repository.markComplete with correct id then reloads', () async {
-      when(() => repository.markComplete(any(), name: any(named: 'name'), cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => entry1);
-      when(
-        () => repository.fetchMaintenance(
-          status: any(named: 'status'),
-          page: any(named: 'page'),
-          pageSize: any(named: 'pageSize'), cancelToken: any(named: 'cancelToken')),
-      ).thenAnswer((_) async => emptyPage);
+    test(
+      'calls repository.markComplete with correct id then reloads',
+      () async {
+        when(
+          () => repository.markComplete(
+            any(),
+            name: any(named: 'name'),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer((_) async => entry1);
+        when(
+          () => repository.fetchMaintenance(
+            status: any(named: 'status'),
+            page: any(named: 'page'),
+            pageSize: any(named: 'pageSize'),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer((_) async => emptyPage);
 
-      await controller.markComplete(entry1);
+        await controller.markComplete(entry1);
 
-      verify(() => repository.markComplete('maint-1', name: 'test-name', cancelToken: any(named: 'cancelToken'))).called(1);
-      expect(controller.state.isSubmitting, false);
-    });
+        verify(
+          () => repository.markComplete(
+            'maint-1',
+            name: 'Oil Change',
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).called(1);
+        expect(controller.state.isSubmitting, false);
+      },
+    );
 
     test('sets mutationError and clears isSubmitting on failure', () async {
-      when(() => repository.markComplete(any(), name: any(named: 'name'), cancelToken: any(named: 'cancelToken')))
-          .thenThrow(Exception('mark complete failed'));
+      when(
+        () => repository.markComplete(
+          any(),
+          name: any(named: 'name'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(Exception('mark complete failed'));
 
       await controller.markComplete(entry1);
 
@@ -194,31 +235,47 @@ void main() {
 
   group('deleteEntry()', () {
     test('calls repository.deleteEntry with correct id then reloads', () async {
-      when(() => repository.deleteEntry(any(),
-              cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async {});
+      when(
+        () => repository.deleteEntry(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async {});
       when(
         () => repository.fetchMaintenance(
           status: any(named: 'status'),
           page: any(named: 'page'),
-          pageSize: any(named: 'pageSize'), cancelToken: any(named: 'cancelToken')),
+          pageSize: any(named: 'pageSize'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
       ).thenAnswer((_) async => emptyPage);
 
       await controller.deleteEntry('maint-1');
 
-      verify(() => repository.deleteEntry('maint-1',
-              cancelToken: any(named: 'cancelToken'))).called(1);
+      verify(
+        () => repository.deleteEntry(
+          'maint-1',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).called(1);
       expect(controller.state.isSubmitting, false);
     });
 
-    test('sets mutationError and clears isSubmitting on delete failure', () async {
-      when(() => repository.deleteEntry(any(),
-              cancelToken: any(named: 'cancelToken')))
-          .thenThrow(Exception('delete failed'));
+    test(
+      'sets mutationError and clears isSubmitting on delete failure',
+      () async {
+        when(
+          () => repository.deleteEntry(
+            any(),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenThrow(Exception('delete failed'));
 
-      await controller.deleteEntry('maint-1');
+        await controller.deleteEntry('maint-1');
 
-      expect(controller.state.isSubmitting, false);
-      expect(controller.state.mutationError, isNotNull);
-    });
+        expect(controller.state.isSubmitting, false);
+        expect(controller.state.mutationError, isNotNull);
+      },
+    );
   });
 }

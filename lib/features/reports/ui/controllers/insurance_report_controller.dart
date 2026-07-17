@@ -44,18 +44,19 @@ class InsuranceReportState {
   }
 }
 
-final insuranceReportControllerProvider = StateNotifierProvider<
-    InsuranceReportController, InsuranceReportState>((ref) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return InsuranceReportController(
-    repository: ref.read(reportsRepositoryProvider),
-    cancelToken: cancelToken,
-  );
-});
+final insuranceReportControllerProvider =
+    StateNotifierProvider<InsuranceReportController, InsuranceReportState>((
+      ref,
+    ) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return InsuranceReportController(
+        repository: ref.read(reportsRepositoryProvider),
+        cancelToken: cancelToken,
+      );
+    });
 
-class InsuranceReportController
-    extends StateNotifier<InsuranceReportState> {
+class InsuranceReportController extends StateNotifier<InsuranceReportState> {
   InsuranceReportController({
     required ReportsRepository repository,
     required CancelToken cancelToken,

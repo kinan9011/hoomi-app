@@ -82,15 +82,9 @@ class FilamentOut with _$FilamentOut {
   @JsonSerializable(explicitToJson: true)
   const factory FilamentOut({
     required String id,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
     required String name,
     required String material,
@@ -148,6 +142,7 @@ class ManufacturerUpdate with _$ManufacturerUpdate {
   const factory ManufacturerUpdate({
     required String name,
     @Default('') String comment,
+
     /// Triple-state semantics — see [spoolUpdateToJson] for the rules.
     /// `emptySpoolWeight: null` + `clearEmptySpoolWeight: false` → omit.
     /// `emptySpoolWeight: <value>` → emit value.
@@ -166,15 +161,9 @@ class ManufacturerUpdate with _$ManufacturerUpdate {
 class ManufacturerOut with _$ManufacturerOut {
   const factory ManufacturerOut({
     required String id,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
     required String name,
     @Default('') String comment,
@@ -206,10 +195,7 @@ class SpoolCreate with _$SpoolCreate {
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     @Default(0)
     double price,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? purchaseDate,
     String? lotNumber,
     @Default('') String notes,
@@ -230,20 +216,20 @@ class SpoolCreate with _$SpoolCreate {
   /// Helper used by the batch-create form to flatten one row into the
   /// `{spool: ..., count: N}` shape expected by the backend.
   SpoolBatchCreate withCount(int count) => SpoolBatchCreate(
-        weightTotal: weightTotal,
-        weightUsed: weightUsed,
-        price: price,
-        purchaseDate: purchaseDate,
-        lotNumber: lotNumber,
-        notes: notes,
-        visibility: visibility,
-        materialId: materialId,
-        locationId: locationId,
-        volumeTotal: volumeTotal,
-        emptySpoolWeight: emptySpoolWeight,
-        extraFields: extraFields,
-        count: count,
-      );
+    weightTotal: weightTotal,
+    weightUsed: weightUsed,
+    price: price,
+    purchaseDate: purchaseDate,
+    lotNumber: lotNumber,
+    notes: notes,
+    visibility: visibility,
+    materialId: materialId,
+    locationId: locationId,
+    volumeTotal: volumeTotal,
+    emptySpoolWeight: emptySpoolWeight,
+    extraFields: extraFields,
+    count: count,
+  );
 }
 
 @freezed
@@ -258,10 +244,7 @@ class SpoolBatchCreate with _$SpoolBatchCreate {
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     @Default(0)
     double price,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? purchaseDate,
     String? lotNumber,
     @Default('') String notes,
@@ -273,6 +256,7 @@ class SpoolBatchCreate with _$SpoolBatchCreate {
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     double? emptySpoolWeight,
     @Default(<String, dynamic>{}) Map<String, dynamic> extraFields,
+
     /// Backend hard limit is 1..50 per item (divergence not yet numbered —
     /// see `repo_spool.go:51`).
     @Default(1) int count,
@@ -291,21 +275,16 @@ class SpoolUpdate with _$SpoolUpdate {
     double? weightTotal,
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     double? price,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? purchaseDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? openedAt,
     bool? archived,
     String? lotNumber,
     String? notes,
     String? visibility,
     String? materialId,
+
     /// Triple-state semantics — see [spoolUpdateToJson] for the wire rules.
     /// `locationId: null` + `clearLocationId: false` → omit (keep existing).
     /// `locationId: <uuid>` → emit uuid (set).
@@ -318,6 +297,7 @@ class SpoolUpdate with _$SpoolUpdate {
     double? volumeUsed,
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     double? emptySpoolWeight,
+
     /// Triple-state pattern: omit (null + clear=false) → don't touch;
     /// present map → set; `clearExtraFields: true` → emit null (clear).
     Map<String, dynamic>? extraFields,
@@ -348,15 +328,9 @@ class SpoolOut with _$SpoolOut {
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     @Default(0)
     double price,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? purchaseDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? openedAt,
     @Default(false) bool archived,
     String? lotNumber,
@@ -372,21 +346,12 @@ class SpoolOut with _$SpoolOut {
     double? volumeRemaining,
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     double? emptySpoolWeight,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? lastUsedAt,
     @Default(<String, dynamic>{}) Map<String, dynamic> extraFields,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   }) = _SpoolOut;
 
@@ -398,9 +363,7 @@ class SpoolOut with _$SpoolOut {
 class SpoolQuery with _$SpoolQuery {
   const SpoolQuery._();
 
-  const factory SpoolQuery({
-    bool? archived,
-  }) = _SpoolQuery;
+  const factory SpoolQuery({bool? archived}) = _SpoolQuery;
 
   factory SpoolQuery.fromJson(Map<String, dynamic> json) =>
       _$SpoolQueryFromJson(json);
@@ -478,10 +441,7 @@ class PrintJobOut with _$PrintJobOut {
     double weightUsed,
     @Default(0) int durationMins,
     @Default('completed') String status,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? printedAt,
     @Default('') String printerName,
     @Default('') String notes,
@@ -489,15 +449,9 @@ class PrintJobOut with _$PrintJobOut {
     @Default('manual') String source,
     String? moonrakerJobId,
     String? printerId,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   }) = _PrintJobOut;
 
@@ -763,9 +717,8 @@ class DashboardConfigOut with _$DashboardConfigOut {
 @freezed
 class DashboardConfigUpdate with _$DashboardConfigUpdate {
   @JsonSerializable(explicitToJson: true)
-  const factory DashboardConfigUpdate({
-    required List<WidgetConfig> widgets,
-  }) = _DashboardConfigUpdate;
+  const factory DashboardConfigUpdate({required List<WidgetConfig> widgets}) =
+      _DashboardConfigUpdate;
 
   factory DashboardConfigUpdate.fromJson(Map<String, dynamic> json) =>
       _$DashboardConfigUpdateFromJson(json);
@@ -790,10 +743,7 @@ class WeightHistoryEntry with _$WeightHistoryEntry {
     @Default(0)
     double resultingWeight,
     String? printJobId,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
   }) = _WeightHistoryEntry;
 
@@ -819,16 +769,14 @@ class PaginatedResult<T> with _$PaginatedResult<T> {
   factory PaginatedResult.fromJson(
     Map<String, dynamic> json,
     T Function(Object?) fromJsonT,
-  ) =>
-      PaginatedResult<T>(
-        items: (json['items'] as List?)
-                ?.map(fromJsonT)
-                .toList(growable: false) ??
-            <T>[],
-        total: json['total'] as int?,
-        page: json['page'] as int?,
-        pageSize: json['pageSize'] as int?,
-      );
+  ) => PaginatedResult<T>(
+    items:
+        (json['items'] as List?)?.map(fromJsonT).toList(growable: false) ??
+        <T>[],
+    total: json['total'] as int?,
+    page: json['page'] as int?,
+    pageSize: json['pageSize'] as int?,
+  );
 }
 
 /// Kept as a thin shell so the existing call sites compile — the real
@@ -908,6 +856,7 @@ class PrinterUpdate with _$PrinterUpdate {
   const factory PrinterUpdate({
     @Default('') String name,
     @Default('') String moonrakerUrl,
+
     /// Three-state apiKey discriminator (divergence #5):
     /// - empty + [clearApiKey] = false → omit from request (keep existing)
     /// - empty + [clearApiKey] = true → emit `apiKey: ""` (clear)
@@ -917,6 +866,7 @@ class PrinterUpdate with _$PrinterUpdate {
     @Default('') String apiKey,
     String? activeSpoolId,
     @Default(false) bool clearApiKey,
+
     /// Explicit unassign flag (divergence #6). When true, the serialization
     /// helper emits `activeSpoolId: null` + `clearActiveSpool: true`.
     @Default(false) bool clearActiveSpool,
@@ -933,11 +883,13 @@ class PrinterOut with _$PrinterOut {
     required String id,
     @Default('') String name,
     @Default('') String moonrakerUrl,
+
     /// True iff an API key is stored. The key itself is NEVER returned by
     /// the server (divergence #5 — Sensitive flag). Editing the printer uses
     /// the three-state picker driven by [PrinterUpdate.clearApiKey].
     @Default(false) bool hasApiKey,
     @Default(true) bool enabled,
+
     /// One of: disconnected, connecting, ready, printing, paused, error.
     /// `status` and `lastError` are overlaid from the live PrinterManager on
     /// every GET (divergence #8) so they may briefly read `disconnected`
@@ -946,15 +898,9 @@ class PrinterOut with _$PrinterOut {
     @Default('') String lastError,
     String? activeSpoolId,
     @Default('') String activeSpoolName,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   }) = _PrinterOut;
 
@@ -1125,10 +1071,7 @@ Object _doubleToJson(double value) => value;
 /// for `emptySpoolWeight` and `extraFields` (omit = keep, present-null map =
 /// clear). Pass-through for `name` and `comment`.
 Map<String, dynamic> manufacturerUpdateToJson(ManufacturerUpdate u) {
-  final json = <String, dynamic>{
-    'name': u.name,
-    'comment': u.comment,
-  };
+  final json = <String, dynamic>{'name': u.name, 'comment': u.comment};
 
   if (u.clearEmptySpoolWeight) {
     json['emptySpoolWeight'] = null;

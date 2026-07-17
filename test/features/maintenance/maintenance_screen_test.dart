@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/features/items/models/item_models.dart';
 import 'package:hoomi_app/features/maintenance/data/maintenance_controller.dart';
 import 'package:hoomi_app/features/maintenance/data/maintenance_repository.dart';
@@ -17,13 +18,11 @@ final CancelToken _cancelToken = CancelToken();
 
 /// Helper: wraps [child] with ProviderScope, MaterialApp, and localization.
 /// Pass [overrides] to inject mock providers.
-Widget _buildTestApp(
-  Widget child, {
-  List<Override> overrides = const [],
-}) {
+Widget _buildTestApp(Widget child, {List<Override> overrides = const []}) {
   return ProviderScope(
     overrides: overrides,
     child: MaterialApp(
+      theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: child,
@@ -41,10 +40,16 @@ List<Override> _loadedOverrides({
     () => repo.fetchMaintenance(
       status: any(named: 'status'),
       page: any(named: 'page'),
-      pageSize: any(named: 'pageSize'), cancelToken: any(named: 'cancelToken')),
+      pageSize: any(named: 'pageSize'),
+      cancelToken: any(named: 'cancelToken'),
+    ),
   ).thenAnswer((_) async => page);
   when(
-    () => repo.markComplete(any(), name: any(named: 'name'), cancelToken: any(named: 'cancelToken')),
+    () => repo.markComplete(
+      any(),
+      name: any(named: 'name'),
+      cancelToken: any(named: 'cancelToken'),
+    ),
   ).thenAnswer(
     (_) async => const MaintenanceEntrySummary(
       id: 'maint-1',
@@ -52,12 +57,14 @@ List<Override> _loadedOverrides({
       name: 'Done',
     ),
   );
-  when(() => repo.deleteEntry(any(),
-              cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async {});
+  when(
+    () => repo.deleteEntry(any(), cancelToken: any(named: 'cancelToken')),
+  ).thenAnswer((_) async {});
 
   return [
     maintenanceControllerProvider.overrideWith(
-      (ref) => MaintenanceController(repository: repo, cancelToken: _cancelToken),
+      (ref) =>
+          MaintenanceController(repository: repo, cancelToken: _cancelToken),
     ),
   ];
 }
@@ -70,23 +77,31 @@ void main() {
   // ---------------------------------------------------------------------------
   // Test 1: MaintenanceScreen renders AppBar with 'Maintenance' title
   // ---------------------------------------------------------------------------
-  testWidgets('MaintenanceScreen renders AppBar with Maintenance title',
-      (tester) async {
+  testWidgets('MaintenanceScreen renders AppBar with Maintenance title', (
+    tester,
+  ) async {
     // Mock: returns empty page so the screen renders without network calls
     final repo = _MockMaintenanceRepository();
     when(
       () => repo.fetchMaintenance(
         status: any(named: 'status'),
         page: any(named: 'page'),
-        pageSize: any(named: 'pageSize'), cancelToken: any(named: 'cancelToken')),
-    ).thenAnswer((_) async => const MaintenancePage(items: [], total: 0, page: 1));
+        pageSize: any(named: 'pageSize'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer(
+      (_) async => const MaintenancePage(items: [], total: 0, page: 1),
+    );
 
     await tester.pumpWidget(
       _buildTestApp(
         const MaintenanceScreen(),
         overrides: [
           maintenanceControllerProvider.overrideWith(
-            (ref) => MaintenanceController(repository: repo, cancelToken: _cancelToken),
+            (ref) => MaintenanceController(
+              repository: repo,
+              cancelToken: _cancelToken,
+            ),
           ),
         ],
       ),
@@ -99,22 +114,30 @@ void main() {
   // ---------------------------------------------------------------------------
   // Test 2: Two tabs rendered — Scheduled and Completed
   // ---------------------------------------------------------------------------
-  testWidgets('MaintenanceScreen renders Scheduled and Completed tabs',
-      (tester) async {
+  testWidgets('MaintenanceScreen renders Scheduled and Completed tabs', (
+    tester,
+  ) async {
     final repo = _MockMaintenanceRepository();
     when(
       () => repo.fetchMaintenance(
         status: any(named: 'status'),
         page: any(named: 'page'),
-        pageSize: any(named: 'pageSize'), cancelToken: any(named: 'cancelToken')),
-    ).thenAnswer((_) async => const MaintenancePage(items: [], total: 0, page: 1));
+        pageSize: any(named: 'pageSize'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer(
+      (_) async => const MaintenancePage(items: [], total: 0, page: 1),
+    );
 
     await tester.pumpWidget(
       _buildTestApp(
         const MaintenanceScreen(),
         overrides: [
           maintenanceControllerProvider.overrideWith(
-            (ref) => MaintenanceController(repository: repo, cancelToken: _cancelToken),
+            (ref) => MaintenanceController(
+              repository: repo,
+              cancelToken: _cancelToken,
+            ),
           ),
         ],
       ),
@@ -136,7 +159,9 @@ void main() {
       () => repo.fetchMaintenance(
         status: any(named: 'status'),
         page: any(named: 'page'),
-        pageSize: any(named: 'pageSize'), cancelToken: any(named: 'cancelToken')),
+        pageSize: any(named: 'pageSize'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
     ).thenAnswer((_) async {
       callCount++;
       if (callCount == 1) {
@@ -154,7 +179,10 @@ void main() {
         const MaintenanceScreen(),
         overrides: [
           maintenanceControllerProvider.overrideWith(
-            (ref) => MaintenanceController(repository: repo, cancelToken: _cancelToken),
+            (ref) => MaintenanceController(
+              repository: repo,
+              cancelToken: _cancelToken,
+            ),
           ),
         ],
       ),
@@ -170,22 +198,30 @@ void main() {
   // ---------------------------------------------------------------------------
   // Test 4: Empty state (scheduled tab) shows correct heading
   // ---------------------------------------------------------------------------
-  testWidgets('Empty scheduled tab shows No scheduled maintenance heading',
-      (tester) async {
+  testWidgets('Empty scheduled tab shows No scheduled maintenance heading', (
+    tester,
+  ) async {
     final repo = _MockMaintenanceRepository();
     when(
       () => repo.fetchMaintenance(
         status: any(named: 'status'),
         page: any(named: 'page'),
-        pageSize: any(named: 'pageSize'), cancelToken: any(named: 'cancelToken')),
-    ).thenAnswer((_) async => const MaintenancePage(items: [], total: 0, page: 1));
+        pageSize: any(named: 'pageSize'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer(
+      (_) async => const MaintenancePage(items: [], total: 0, page: 1),
+    );
 
     await tester.pumpWidget(
       _buildTestApp(
         const MaintenanceScreen(),
         overrides: [
           maintenanceControllerProvider.overrideWith(
-            (ref) => MaintenanceController(repository: repo, cancelToken: _cancelToken),
+            (ref) => MaintenanceController(
+              repository: repo,
+              cancelToken: _cancelToken,
+            ),
           ),
         ],
       ),
@@ -215,10 +251,7 @@ void main() {
     );
 
     await tester.pumpWidget(
-      _buildTestApp(
-        const MaintenanceScreen(),
-        overrides: loadedOverrides,
-      ),
+      _buildTestApp(const MaintenanceScreen(), overrides: loadedOverrides),
     );
     await tester.pump(); // addPostFrameCallback
     await tester.pump(); // settle

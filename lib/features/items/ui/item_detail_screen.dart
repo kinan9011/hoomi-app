@@ -175,13 +175,13 @@ class ItemDetailScreen extends ConsumerWidget {
                   },
                 ),
                 if (canEdit)
-                IconButton(
-                  icon: const Icon(Icons.edit),
-                  tooltip: l10n.edit,
-                  onPressed: () {
-                    context.push(Routes.itemsEdit_(id: itemId));
-                  },
-                ),
+                  IconButton(
+                    icon: const Icon(Icons.edit),
+                    tooltip: l10n.edit,
+                    onPressed: () {
+                      context.push(Routes.itemsEdit_(id: itemId));
+                    },
+                  ),
                 if (showMenu)
                   PopupMenuButton<String>(
                     enabled: !isActionInFlight,

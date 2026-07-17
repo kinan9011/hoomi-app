@@ -171,7 +171,10 @@ class HoomiColors extends ThemeExtension<HoomiColors> {
   // ---------------------------------------------------------------------------
   // Factory: compute all 17 tokens for a given accent palette and brightness
   // ---------------------------------------------------------------------------
-  static HoomiColors forAccent(HoomiAccentPalette palette, Brightness brightness) {
+  static HoomiColors forAccent(
+    HoomiAccentPalette palette,
+    Brightness brightness,
+  ) {
     final a = _accentTokens(palette, brightness);
 
     if (brightness == Brightness.dark) {

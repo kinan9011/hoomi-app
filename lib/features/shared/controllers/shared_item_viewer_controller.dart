@@ -5,19 +5,20 @@ import '../../../core/logging/logs.dart';
 import '../data/shared_view_repository.dart';
 import '../models/shared_item.dart';
 
-final sharedItemViewerControllerProvider = StateNotifierProvider.autoDispose.family<
-    SharedItemViewerController,
-    AsyncValue<List<SharedItem>>,
-    String>((ref, token) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return SharedItemViewerController(ref, token, cancelToken);
-});
+final sharedItemViewerControllerProvider = StateNotifierProvider.autoDispose
+    .family<SharedItemViewerController, AsyncValue<List<SharedItem>>, String>((
+      ref,
+      token,
+    ) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return SharedItemViewerController(ref, token, cancelToken);
+    });
 
 class SharedItemViewerController
     extends StateNotifier<AsyncValue<List<SharedItem>>> {
   SharedItemViewerController(this._ref, this._token, this._cancelToken)
-      : super(const AsyncLoading()) {
+    : super(const AsyncLoading()) {
     load();
   }
 

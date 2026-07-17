@@ -43,7 +43,11 @@ class _FakeRepo implements PrintingRepository {
     CancelToken? cancelToken,
   }) async {
     return updateResult ??
-        PrinterOut(id: id, name: request.name, moonrakerUrl: request.moonrakerUrl);
+        PrinterOut(
+          id: id,
+          name: request.name,
+          moonrakerUrl: request.moonrakerUrl,
+        );
   }
 
   @override
@@ -111,48 +115,61 @@ void main() {
     expect(controller.state.status, PrintingPrintersStatus.failure);
   });
 
-  test('createPrinter adds new printer and sets mutationStatus success',
-      () async {
-    final repo = _FakeRepo()
-      ..printersResult = [PrinterOut(id: 'p1', name: 'Voron', moonrakerUrl: 'http://voron')];
-    final controller = _controller(repo);
-    await controller.load();
-    await controller.createPrinter(
-      PrinterCreate(name: 'Bambu', moonrakerUrl: 'http://bambu'),
-    );
+  test(
+    'createPrinter adds new printer and sets mutationStatus success',
+    () async {
+      final repo = _FakeRepo()
+        ..printersResult = [
+          PrinterOut(id: 'p1', name: 'Voron', moonrakerUrl: 'http://voron'),
+        ];
+      final controller = _controller(repo);
+      await controller.load();
+      await controller.createPrinter(
+        PrinterCreate(name: 'Bambu', moonrakerUrl: 'http://bambu'),
+      );
 
-    expect(repo.createCalls, 1);
-    expect(
-      controller.state.mutationStatus,
-      PrintingPrintersMutationStatus.success,
-    );
-    // After mutation, the controller re-loads so the list count grows.
-    expect(repo.fetchCalls, greaterThanOrEqualTo(2));
-  });
+      expect(repo.createCalls, 1);
+      expect(
+        controller.state.mutationStatus,
+        PrintingPrintersMutationStatus.success,
+      );
+      // After mutation, the controller re-loads so the list count grows.
+      expect(repo.fetchCalls, greaterThanOrEqualTo(2));
+    },
+  );
 
-  test('toggleEnabled patches the printer in the list and resets mutation',
-      () async {
-    final repo = _FakeRepo()
-      ..printersResult = [
-        PrinterOut(id: 'p1', name: 'Voron', moonrakerUrl: 'http://voron', enabled: true),
-      ];
-    final controller = _controller(repo);
-    await controller.load();
-    await controller.toggleEnabled('p1', false);
+  test(
+    'toggleEnabled patches the printer in the list and resets mutation',
+    () async {
+      final repo = _FakeRepo()
+        ..printersResult = [
+          PrinterOut(
+            id: 'p1',
+            name: 'Voron',
+            moonrakerUrl: 'http://voron',
+            enabled: true,
+          ),
+        ];
+      final controller = _controller(repo);
+      await controller.load();
+      await controller.toggleEnabled('p1', false);
 
-    expect(repo.toggleCalls, 1);
-    expect(controller.state.printers.first.enabled, false);
-    expect(
-      controller.state.mutationStatus,
-      PrintingPrintersMutationStatus.idle,
-    );
-  });
+      expect(repo.toggleCalls, 1);
+      expect(controller.state.printers.first.enabled, false);
+      expect(
+        controller.state.mutationStatus,
+        PrintingPrintersMutationStatus.idle,
+      );
+    },
+  );
 
   test('Polling tick simulation: repeated load() updates the list', () async {
     final repo = _FakeRepo();
     final controller = _controller(repo);
 
-    repo.printersResult = [PrinterOut(id: 'p1', name: 'Voron', moonrakerUrl: 'http://voron')];
+    repo.printersResult = [
+      PrinterOut(id: 'p1', name: 'Voron', moonrakerUrl: 'http://voron'),
+    ];
     await controller.load();
     expect(controller.state.printers, hasLength(1));
 

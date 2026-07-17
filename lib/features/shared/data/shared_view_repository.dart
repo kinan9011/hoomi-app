@@ -10,20 +10,26 @@ import '../models/shared_item.dart';
 /// are attached, so no Authorization header is sent (per D-08).
 class SharedViewRepository {
   SharedViewRepository({required String baseUrl})
-      : _dio = Dio(
-          BaseOptions(
-            baseUrl: baseUrl,
-            headers: const {
-              'Accept': 'application/json',
-              'Content-Type': 'application/json',
-            },
-          ),
-        );
+    : _dio = Dio(
+        BaseOptions(
+          baseUrl: baseUrl,
+          headers: const {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+          },
+        ),
+      );
 
   final Dio _dio;
 
-  Future<List<SharedItem>> fetchSharedItems(String token, {CancelToken? cancelToken}) async {
-    final response = await _dio.get<dynamic>(ItemsApiPaths.shared(token), cancelToken: cancelToken);
+  Future<List<SharedItem>> fetchSharedItems(
+    String token, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _dio.get<dynamic>(
+      ItemsApiPaths.shared(token),
+      cancelToken: cancelToken,
+    );
     final data = response.data;
     if (data is List) {
       return data

@@ -34,7 +34,9 @@ class KeyboardShortcutsDialog extends StatelessWidget {
     return AlertDialog(
       title: Text(
         l10n.shortcutsTitle,
-        style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
+        style: Theme.of(
+          context,
+        ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
       ),
       content: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 400),
@@ -54,9 +56,9 @@ class KeyboardShortcutsDialog extends StatelessWidget {
                           vertical: HoomiSpacing.xs,
                         ),
                         decoration: BoxDecoration(
-                          color: Theme.of(context)
-                              .colorScheme
-                              .surfaceContainerHighest,
+                          color: Theme.of(
+                            context,
+                          ).colorScheme.surfaceContainerHighest,
                           borderRadius: BorderRadius.circular(
                             HoomiSpacing.radiusXs,
                           ),

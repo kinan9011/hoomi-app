@@ -46,11 +46,7 @@ Future<bool> _pushStepEdit(
 }
 
 class RecipeStepRow extends ConsumerWidget {
-  const RecipeStepRow({
-    super.key,
-    required this.recipeId,
-    required this.step,
-  });
+  const RecipeStepRow({super.key, required this.recipeId, required this.step});
 
   final String recipeId;
   final RecipeStepOut step;
@@ -131,16 +127,16 @@ class RecipeStepRow extends ConsumerWidget {
                 if (step.durationMinutes > 0)
                   Text(
                     '${step.durationMinutes} min',
-                    style: textTheme.bodyMedium
-                        ?.copyWith(color: colors.inkSoft),
+                    style: textTheme.bodyMedium?.copyWith(
+                      color: colors.inkSoft,
+                    ),
                   ),
               ],
             ),
           ),
           if (step.imagePath.isNotEmpty)
             ClipRRect(
-              borderRadius:
-                  BorderRadius.circular(HoomiSpacing.radiusMd),
+              borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
               child: HoomiNetworkImage(
                 url: step.imagePath,
                 width: 48,

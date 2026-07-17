@@ -49,8 +49,14 @@ void main() {
 
   group('ReadingEditController', () {
     test('RE-01: patch() succeeds and returns reading', () async {
-      when(() => repo.patchReading('m1', 'r1', any(),
-              cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async {
+      when(
+        () => repo.patchReading(
+          'm1',
+          'r1',
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async {
         final base = _reading('r1');
         return base.copyWith(value: 200);
       });
@@ -72,7 +78,12 @@ void main() {
 
     test('RE-03: patch() sets failure state when repository throws', () async {
       when(
-        () => repo.patchReading('m1', 'r1', any(), cancelToken: any(named: 'cancelToken')),
+        () => repo.patchReading(
+          'm1',
+          'r1',
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
       ).thenThrow(Exception('boom'));
 
       final ctrl = container.read(readingEditControllerProvider.notifier);
@@ -85,7 +96,12 @@ void main() {
 
     test('RE-04: clearFeedback() resets state to idle', () async {
       when(
-        () => repo.patchReading('m1', 'r1', any(), cancelToken: any(named: 'cancelToken')),
+        () => repo.patchReading(
+          'm1',
+          'r1',
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
       ).thenAnswer((_) async => _reading('r1'));
 
       final ctrl = container.read(readingEditControllerProvider.notifier);

@@ -90,7 +90,10 @@ class PaymentRepository {
     }
   }
 
-  Future<String> fetchStripeCheckoutUrl(String tier, {CancelToken? cancelToken}) async {
+  Future<String> fetchStripeCheckoutUrl(
+    String tier, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         '/api/v1/subscription/checkout',
@@ -107,9 +110,14 @@ class PaymentRepository {
     return url;
   }
 
-  Future<SubscriptionStatus> fetchSubscriptionStatus({CancelToken? cancelToken}) async {
+  Future<SubscriptionStatus> fetchSubscriptionStatus({
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>('/api/v1/subscription/status', cancelToken: cancelToken),
+      () => _dio.get<Map<String, dynamic>>(
+        '/api/v1/subscription/status',
+        cancelToken: cancelToken,
+      ),
     );
     return SubscriptionStatus.fromJson(response.data ?? const {});
   }
@@ -149,7 +157,10 @@ class PaymentRepository {
     );
 
     try {
-      final response = await bareDio.getUri<void>(Uri.parse(url), cancelToken: cancelToken);
+      final response = await bareDio.getUri<void>(
+        Uri.parse(url),
+        cancelToken: cancelToken,
+      );
       return response.statusCode != null &&
           response.statusCode! >= 200 &&
           response.statusCode! < 300;

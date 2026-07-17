@@ -36,9 +36,9 @@ class PrintingSpoolsWidget extends ConsumerWidget {
         child: Center(
           child: Text(
             l10n.printingSpoolsWidgetEmpty,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: colors.inkMuted,
-                ),
+            style: Theme.of(
+              context,
+            ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
           ),
         ),
       );
@@ -54,10 +54,7 @@ class PrintingSpoolsWidget extends ConsumerWidget {
             const SizedBox(width: HoomiSpacing.xs),
             Text(
               l10n.printingSpoolsWidgetHeader,
-              style: const TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-              ),
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
             ),
             const Spacer(),
             TextButton(
@@ -80,10 +77,7 @@ class PrintingSpoolsWidget extends ConsumerWidget {
 // ─── Mini row for a single spool ─────────────────────────────────────────────
 
 class _SpoolMiniRow extends StatelessWidget {
-  const _SpoolMiniRow({
-    required this.spool,
-    required this.colors,
-  });
+  const _SpoolMiniRow({required this.spool, required this.colors});
 
   final SpoolOut spool;
   final HoomiColors colors;
@@ -100,8 +94,7 @@ class _SpoolMiniRow extends StatelessWidget {
           : colorHex.trim();
       if (h.length == 6 || h.length == 8) {
         try {
-          swatchColor = Color(
-              int.parse(h.length == 6 ? 'FF$h' : h, radix: 16));
+          swatchColor = Color(int.parse(h.length == 6 ? 'FF$h' : h, radix: 16));
         } catch (e) {
           printLog('[PrintingSpoolsWidget] loading spools failed: $e');
         }
@@ -115,10 +108,7 @@ class _SpoolMiniRow extends StatelessWidget {
         Container(
           width: 24,
           height: 24,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: swatchColor,
-          ),
+          decoration: BoxDecoration(shape: BoxShape.circle, color: swatchColor),
         ),
         const SizedBox(width: HoomiSpacing.sm),
         Expanded(

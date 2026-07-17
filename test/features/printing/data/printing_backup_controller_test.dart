@@ -44,10 +44,7 @@ class _FakeRepo implements PrintingRepository {
 }
 
 PrintingBackupController _controller(_FakeRepo repo) {
-  return PrintingBackupController(
-    repository: repo,
-    cancelToken: CancelToken(),
-  );
+  return PrintingBackupController(repository: repo, cancelToken: CancelToken());
 }
 
 void main() {
@@ -76,8 +73,7 @@ void main() {
     });
 
     test('returns zero preview for empty bytes', () {
-      final preview =
-          PrintingBackupController.previewFromBytes(Uint8List(0));
+      final preview = PrintingBackupController.previewFromBytes(Uint8List(0));
       expect(preview.total, 0);
       expect(preview.hasSettings, false);
     });
@@ -116,10 +112,7 @@ void main() {
 
       expect(repo.exportCalls, 1);
       expect(result?.version, 1);
-      expect(
-        controller.state.exportStatus,
-        PrintingBackupExportStatus.success,
-      );
+      expect(controller.state.exportStatus, PrintingBackupExportStatus.success);
       expect(controller.state.lastExport, isNotNull);
     });
 
@@ -133,26 +126,19 @@ void main() {
       final result = await controller.exportBackup();
 
       expect(result, isNull);
-      expect(
-        controller.state.exportStatus,
-        PrintingBackupExportStatus.failure,
-      );
+      expect(controller.state.exportStatus, PrintingBackupExportStatus.failure);
     });
 
     test('importBackup submits payload and stores result', () async {
       final repo = _FakeRepo()
         ..importResult = BackupImportResult(imported: 12, skipped: 1);
-      final file = File('${tempDir.path}/backup.json')
-        ..writeAsStringSync('{}');
+      final file = File('${tempDir.path}/backup.json')..writeAsStringSync('{}');
       final controller = _controller(repo);
       final result = await controller.importBackup(file);
 
       expect(repo.importCalls, 1);
       expect(result?.imported, 12);
-      expect(
-        controller.state.importStatus,
-        PrintingBackupImportStatus.success,
-      );
+      expect(controller.state.importStatus, PrintingBackupImportStatus.success);
     });
 
     test('importBackup rejects files exceeding 25 MiB', () async {
@@ -164,10 +150,7 @@ void main() {
       final result = await controller.importBackup(fakeFile);
 
       expect(result, isNull);
-      expect(
-        controller.state.importStatus,
-        PrintingBackupImportStatus.failure,
-      );
+      expect(controller.state.importStatus, PrintingBackupImportStatus.failure);
       expect(controller.state.importError, isA<StateError>());
     });
   });

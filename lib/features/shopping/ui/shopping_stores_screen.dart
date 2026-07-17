@@ -37,7 +37,8 @@ class ShoppingStoresScreen extends ConsumerWidget {
       return Scaffold(
         appBar: AppBar(title: Text(l10n.shoppingStoresTitle)),
         body: ErrorView(
-          message: 'Could not load stores. Check your connection and try again.',
+          message:
+              'Could not load stores. Check your connection and try again.',
           onRetry: () =>
               ref.read(shoppingStoresControllerProvider.notifier).retry(),
           retryLabel: 'Retry',
@@ -74,13 +75,12 @@ class ShoppingStoresScreen extends ConsumerWidget {
               itemCount: state.stores.length,
               itemBuilder: (_, i) => ShoppingStoreCard(
                 store: state.stores[i],
-                onTap: () => context
-                    .push(Routes.shoppingStoreDetail_(id: state.stores[i].id)),
+                onTap: () => context.push(
+                  Routes.shoppingStoreDetail_(id: state.stores[i].id),
+                ),
               ),
-              separatorBuilder: (_, _) => Divider(
-                height: 1,
-                color: colors.hairlineSoft,
-              ),
+              separatorBuilder: (_, _) =>
+                  Divider(height: 1, color: colors.hairlineSoft),
             ),
     );
   }
@@ -121,8 +121,7 @@ class _ShoppingStoreCreateSheetState
 
   void _addAisle() {
     // ponytail: stable unique IDs so PUT persistence maps name <-> id correctly.
-    final id =
-        DateTime.now().microsecondsSinceEpoch.toString();
+    final id = DateTime.now().microsecondsSinceEpoch.toString();
     setState(() {
       _aisles.add(
         StoreAisle(id: id, name: 'New aisle', position: _aisles.length),
@@ -147,8 +146,7 @@ class _ShoppingStoreCreateSheetState
 
   Future<void> _submit() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
-    final notifier =
-        ref.read(shoppingStoresControllerProvider.notifier);
+    final notifier = ref.read(shoppingStoresControllerProvider.notifier);
     await notifier.createStore(
       StoreCreate(
         name: _nameController.text.trim(),
@@ -162,13 +160,12 @@ class _ShoppingStoreCreateSheetState
     final state = ref.read(shoppingStoresControllerProvider);
     if (state.mutationStatus == ShoppingMutationStatus.success) {
       Navigator.of(context).pop();
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Store created')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Store created')));
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-            content: Text('Could not save store. Try again.')),
+        const SnackBar(content: Text('Could not save store. Try again.')),
       );
     }
   }
@@ -196,14 +193,14 @@ class _ShoppingStoreCreateSheetState
                   child: Container(
                     width: 40,
                     height: 4,
-                    margin:
-                        const EdgeInsets.only(bottom: HoomiSpacing.md),
+                    margin: const EdgeInsets.only(bottom: HoomiSpacing.md),
                     decoration: BoxDecoration(
-                      color: Theme.of(context)
-                          .extension<HoomiColors>()!
-                          .hairline,
-                      borderRadius:
-                          BorderRadius.circular(HoomiSpacing.radiusFull),
+                      color: Theme.of(
+                        context,
+                      ).extension<HoomiColors>()!.hairline,
+                      borderRadius: BorderRadius.circular(
+                        HoomiSpacing.radiusFull,
+                      ),
                     ),
                   ),
                 ),
@@ -261,37 +258,34 @@ class _ShoppingStoreCreateSheetState
                 if (_aisles.isEmpty)
                   const Padding(
                     padding: EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
-                    child: Text(
-                      'No aisles. Tap "Add" to create one.',
-                    ),
+                    child: Text('No aisles. Tap "Add" to create one.'),
                   )
                 else
                   ..._aisles.asMap().entries.map(
-                        (entry) => Padding(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: HoomiSpacing.xs),
-                          child: Row(
-                            children: [
-                              Expanded(
-                                child: TextFormField(
-                                  initialValue: entry.value.name,
-                                  decoration: InputDecoration(
-                                    labelText:
-                                        'Aisle ${entry.value.position + 1}',
-                                  ),
-                                  onChanged: (v) =>
-                                      _renameAisle(entry.key, v),
-                                ),
-                              ),
-                              IconButton(
-                                icon: const Icon(Icons.delete_outline),
-                                tooltip: 'Delete',
-                                onPressed: () => _removeAisle(entry.key),
-                              ),
-                            ],
-                          ),
-                        ),
+                    (entry) => Padding(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: HoomiSpacing.xs,
                       ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: TextFormField(
+                              initialValue: entry.value.name,
+                              decoration: InputDecoration(
+                                labelText: 'Aisle ${entry.value.position + 1}',
+                              ),
+                              onChanged: (v) => _renameAisle(entry.key, v),
+                            ),
+                          ),
+                          IconButton(
+                            icon: const Icon(Icons.delete_outline),
+                            tooltip: 'Delete',
+                            onPressed: () => _removeAisle(entry.key),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
                 const SizedBox(height: HoomiSpacing.md),
                 Row(
                   children: [
@@ -312,7 +306,8 @@ class _ShoppingStoreCreateSheetState
                                 width: 18,
                                 height: 18,
                                 child: CircularProgressIndicator(
-                                    strokeWidth: 2),
+                                  strokeWidth: 2,
+                                ),
                               )
                             : const Text('Save'),
                       ),

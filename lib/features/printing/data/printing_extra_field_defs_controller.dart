@@ -23,11 +23,11 @@ class PrintingExtraFieldDefsState {
   });
 
   const PrintingExtraFieldDefsState.initial()
-      : status = PrintingExtraFieldDefsStatus.initial,
-        entityType = 'spool',
-        defs = const <ExtraFieldDefOut>[],
-        mutationStatus = PrintingExtraFieldDefsMutationStatus.idle,
-        error = null;
+    : status = PrintingExtraFieldDefsStatus.initial,
+      entityType = 'spool',
+      defs = const <ExtraFieldDefOut>[],
+      mutationStatus = PrintingExtraFieldDefsMutationStatus.idle,
+      error = null;
 
   /// Active entity filter: one of `manufacturer` | `filament` | `spool`.
   /// Defs are re-fetched whenever this changes (see `setEntityType`).
@@ -57,16 +57,18 @@ class PrintingExtraFieldDefsState {
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
-final printingExtraFieldDefsControllerProvider = StateNotifierProvider<
-    PrintingExtraFieldDefsController,
-    PrintingExtraFieldDefsState>((ref) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return PrintingExtraFieldDefsController(
-    repository: ref.read(printingRepositoryProvider),
-    cancelToken: cancelToken,
-  )..load();
-});
+final printingExtraFieldDefsControllerProvider =
+    StateNotifierProvider<
+      PrintingExtraFieldDefsController,
+      PrintingExtraFieldDefsState
+    >((ref) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return PrintingExtraFieldDefsController(
+        repository: ref.read(printingRepositoryProvider),
+        cancelToken: cancelToken,
+      )..load();
+    });
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 
@@ -75,9 +77,9 @@ class PrintingExtraFieldDefsController
   PrintingExtraFieldDefsController({
     required PrintingRepository repository,
     required CancelToken cancelToken,
-  })  : _repository = repository,
-        _cancelToken = cancelToken,
-        super(const PrintingExtraFieldDefsState.initial());
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(const PrintingExtraFieldDefsState.initial());
 
   final PrintingRepository _repository;
   final CancelToken _cancelToken;
@@ -105,11 +107,7 @@ class PrintingExtraFieldDefsController
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[PrintingExtraFieldDefsController] load failed',
-      );
+      printError(error, null, '[PrintingExtraFieldDefsController] load failed');
       state = state.copyWith(
         status: state.defs.isEmpty
             ? PrintingExtraFieldDefsStatus.failure
@@ -118,11 +116,7 @@ class PrintingExtraFieldDefsController
       );
     } catch (error) {
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[PrintingExtraFieldDefsController] load failed',
-      );
+      printError(error, null, '[PrintingExtraFieldDefsController] load failed');
       state = state.copyWith(
         status: state.defs.isEmpty
             ? PrintingExtraFieldDefsStatus.failure

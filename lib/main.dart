@@ -75,14 +75,13 @@ Future<void> main() async {
 
       final sharedPrefs = await SharedPreferences.getInstance();
       final savedUrl = sharedPrefs.getString(Env.keyCustomServerUrl);
-      printLog('[App] Custom server URL from prefs: ${savedUrl ?? "(none — using default)"}');
+      printLog(
+        '[App] Custom server URL from prefs: ${savedUrl ?? "(none — using default)"}',
+      );
 
       FlutterError.onError = (FlutterErrorDetails details) {
         FlutterError.presentError(details);
-        Sentry.captureException(
-          details.exception,
-          stackTrace: details.stack,
-        );
+        Sentry.captureException(details.exception, stackTrace: details.stack);
       };
 
       PlatformDispatcher.instance.onError = (error, stack) {

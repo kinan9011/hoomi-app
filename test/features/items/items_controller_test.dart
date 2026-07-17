@@ -59,16 +59,22 @@ void main() {
   });
 
   test('load fetches first page with default page size 25', () async {
-    when(() => repository.fetchItems(any(),
-              cancelToken: any(named: 'cancelToken'))).thenAnswer(
+    when(
+      () =>
+          repository.fetchItems(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer(
       (_) async => ItemsPage(page: 1, pageSize: 25, total: 2, items: items),
     );
 
     await controller.load();
 
     final captured =
-        verify(() => repository.fetchItems(captureAny(),
-              cancelToken: any(named: 'cancelToken'))).captured.single
+        verify(
+              () => repository.fetchItems(
+                captureAny(),
+                cancelToken: any(named: 'cancelToken'),
+              ),
+            ).captured.single
             as ItemsQuery;
     expect(captured.page, 1);
     expect(captured.pageSize, 25);
@@ -76,8 +82,10 @@ void main() {
   });
 
   test('updateSearch debounces and uses backend q parameter state', () async {
-    when(() => repository.fetchItems(any(),
-              cancelToken: any(named: 'cancelToken'))).thenAnswer(
+    when(
+      () =>
+          repository.fetchItems(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer(
       (_) async =>
           ItemsPage(page: 1, pageSize: 25, total: 1, items: [items.first]),
     );
@@ -86,8 +94,12 @@ void main() {
     await Future<void>.delayed(const Duration(milliseconds: 400));
 
     final captured =
-        verify(() => repository.fetchItems(captureAny(),
-              cancelToken: any(named: 'cancelToken'))).captured.single
+        verify(
+              () => repository.fetchItems(
+                captureAny(),
+                cancelToken: any(named: 'cancelToken'),
+              ),
+            ).captured.single
             as ItemsQuery;
     expect(captured.search, 'lamp');
     expect(captured.page, 1);
@@ -96,8 +108,12 @@ void main() {
   test(
     'applySort resets page 1 and sorts loaded valueHigh in controller',
     () async {
-      when(() => repository.fetchItems(any(),
-              cancelToken: any(named: 'cancelToken'))).thenAnswer(
+      when(
+        () => repository.fetchItems(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
         (_) async => ItemsPage(page: 1, pageSize: 25, total: 2, items: items),
       );
 
@@ -111,12 +127,20 @@ void main() {
   test(
     'loadMore appends and append failure preserves existing items',
     () async {
-      when(() => repository.fetchItems(const ItemsQuery(),
-              cancelToken: any(named: 'cancelToken'))).thenAnswer(
+      when(
+        () => repository.fetchItems(
+          const ItemsQuery(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
         (_) async => ItemsPage(page: 1, pageSize: 25, total: 4, items: items),
       );
-      when(() => repository.fetchItems(const ItemsQuery(page: 2),
-              cancelToken: any(named: 'cancelToken'))).thenAnswer(
+      when(
+        () => repository.fetchItems(
+          const ItemsQuery(page: 2),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
         (_) async => ItemsPage(
           page: 2,
           pageSize: 25,
@@ -140,7 +164,10 @@ void main() {
       expect(controller.state.items, hasLength(3));
 
       when(
-        () => repository.fetchItems(const ItemsQuery(page: 3), cancelToken: any(named: 'cancelToken')),
+        () => repository.fetchItems(
+          const ItemsQuery(page: 3),
+          cancelToken: any(named: 'cancelToken'),
+        ),
       ).thenThrow(const NetworkException(message: 'offline'));
 
       await controller.loadMore();
@@ -151,15 +178,18 @@ void main() {
   );
 
   test('refresh preserves prior loaded data while refreshing', () async {
-    when(() => repository.fetchItems(any(),
-              cancelToken: any(named: 'cancelToken'))).thenAnswer(
+    when(
+      () =>
+          repository.fetchItems(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer(
       (_) async => ItemsPage(page: 1, pageSize: 25, total: 2, items: items),
     );
     await controller.load();
 
     final completer = Completer<ItemsPage>();
     when(
-      () => repository.fetchItems(any(), cancelToken: any(named: 'cancelToken')),
+      () =>
+          repository.fetchItems(any(), cancelToken: any(named: 'cancelToken')),
     ).thenAnswer((_) => completer.future);
 
     final refreshFuture = controller.refresh();
@@ -179,12 +209,17 @@ void main() {
   test(
     'selection and successful bulk edit clear selected IDs and refresh',
     () async {
-      when(() => repository.fetchItems(any(),
-              cancelToken: any(named: 'cancelToken'))).thenAnswer(
+      when(
+        () => repository.fetchItems(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
         (_) async => ItemsPage(page: 1, pageSize: 25, total: 2, items: items),
       );
       when(
-        () => repository.bulkEdit(any(), cancelToken: any(named: 'cancelToken')),
+        () =>
+            repository.bulkEdit(any(), cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) async => const BulkEditResult(updated: 2));
 
       await controller.load();
@@ -195,16 +230,22 @@ void main() {
 
       expect(controller.state.selectedItemIds, isEmpty);
       expect(controller.state.bulkEditStatus, BulkEditStatus.success);
-      verify(() => repository.bulkEdit(any(),
-              cancelToken: any(named: 'cancelToken'))).called(1);
+      verify(
+        () =>
+            repository.bulkEdit(any(), cancelToken: any(named: 'cancelToken')),
+      ).called(1);
     },
   );
 
   test(
     'refreshAfterItemMutation reloads page 1 and prunes missing selected ids',
     () async {
-      when(() => repository.fetchItems(const ItemsQuery(),
-              cancelToken: any(named: 'cancelToken'))).thenAnswer(
+      when(
+        () => repository.fetchItems(
+          const ItemsQuery(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
         (_) async => ItemsPage(page: 1, pageSize: 25, total: 2, items: items),
       );
       await controller.load();
@@ -212,14 +253,14 @@ void main() {
       controller.enterSelection('item-1');
       controller.toggleSelection('item-2');
 
-      when(() => repository.fetchItems(const ItemsQuery(),
-              cancelToken: any(named: 'cancelToken'))).thenAnswer(
-        (_) async => ItemsPage(
-          page: 1,
-          pageSize: 25,
-          total: 1,
-          items: [items.first],
+      when(
+        () => repository.fetchItems(
+          const ItemsQuery(),
+          cancelToken: any(named: 'cancelToken'),
         ),
+      ).thenAnswer(
+        (_) async =>
+            ItemsPage(page: 1, pageSize: 25, total: 1, items: [items.first]),
       );
 
       await controller.refreshAfterItemMutation();
@@ -238,8 +279,10 @@ void main() {
       await controller.applyBulkEdit(BulkEditAction.setField, 'price:3');
 
       expect(controller.state.bulkEditStatus, BulkEditStatus.failure);
-      verifyNever(() => repository.bulkEdit(any(),
-              cancelToken: any(named: 'cancelToken')));
+      verifyNever(
+        () =>
+            repository.bulkEdit(any(), cancelToken: any(named: 'cancelToken')),
+      );
     },
   );
 }

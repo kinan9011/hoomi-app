@@ -67,21 +67,24 @@ abstract final class PantryApiPaths {
   static String suppliesItem(String id) => '/api/v1/supplies/items/$id';
 
   /// Record a restock event for a supply item.
-  static String suppliesItemRestock(String id) => '/api/v1/supplies/items/$id/restock';
+  static String suppliesItemRestock(String id) =>
+      '/api/v1/supplies/items/$id/restock';
 
   /// Record a consumption event for a supply item (decrements quantity).
   static String suppliesItemConsume(String id) =>
       '/api/v1/supplies/items/$id/consume';
 
   /// List / create batches for a supply item.
-  static String suppliesItemBatches(String id) => '/api/v1/supplies/items/$id/batches';
+  static String suppliesItemBatches(String id) =>
+      '/api/v1/supplies/items/$id/batches';
 
   /// GET / PATCH / DELETE a specific supply batch.
   static String suppliesItemBatch(String itemId, String batchId) =>
       '/api/v1/supplies/items/$itemId/batches/$batchId';
 
   /// GET / PATCH / DELETE a supply category.
-  static String suppliesCategory(String id) => '/api/v1/supplies/categories/$id';
+  static String suppliesCategory(String id) =>
+      '/api/v1/supplies/categories/$id';
 
   // --- Shopping ---
 
@@ -95,7 +98,8 @@ abstract final class PantryApiPaths {
   static String shoppingList(String id) => '/api/v1/shopping/lists/$id';
 
   /// List / add items to a shopping list.
-  static String shoppingListItems(String id) => '/api/v1/shopping/lists/$id/items';
+  static String shoppingListItems(String id) =>
+      '/api/v1/shopping/lists/$id/items';
 
   /// GET / PATCH / DELETE an item on a shopping list.
   static String shoppingListItem(String listId, String itemId) =>
@@ -106,7 +110,8 @@ abstract final class PantryApiPaths {
       '/api/v1/shopping/lists/$listId/items/$itemId/toggle';
 
   /// Mark a shopping list as complete.
-  static String shoppingListComplete(String id) => '/api/v1/shopping/lists/$id/complete';
+  static String shoppingListComplete(String id) =>
+      '/api/v1/shopping/lists/$id/complete';
 
   /// GET / PATCH (archive) a shopping list.
   static String shoppingListArchive(String id) =>
@@ -139,7 +144,8 @@ abstract final class PantryApiPaths {
       '/api/v1/shopping/lists/$id/sync-items';
 
   /// Move item to another list (single id, no list_id).
-  static String shoppingItemMove(String id) => '/api/v1/shopping/items/$id/move';
+  static String shoppingItemMove(String id) =>
+      '/api/v1/shopping/items/$id/move';
 
   /// Upload an item photo (multipart, `file` field).
   static String shoppingItemPhotoUpload(String id) =>
@@ -183,62 +189,69 @@ abstract final class PantryApiPaths {
   /// List / create recipes.
   static const String recipes = '/api/v1/recipes';
 
-  /// List / create recipe categories.
-  static const String recipeCategories = '/api/v1/recipes/categories';
+  /// Recipe search / filter endpoint (alias of `/api/v1/recipes` with same
+  /// query params — backend reuses the list handler).
+  static const String recipeSearch = '/api/v1/recipes/search';
 
-  /// List / create recipe tags.
-  static const String recipeTags = '/api/v1/recipes/tags';
+  /// Scrape a recipe from a public URL (returns preview payload).
+  static const String recipeScrape = '/api/v1/recipes/scrape';
 
   /// Import a recipe from an external URL or payload.
   static const String recipeImport = '/api/v1/recipes/import';
 
-  /// Recipe search / filter endpoint.
-  static const String recipeSearch = '/api/v1/recipes/search';
+  /// List / create recipe tags.
+  static const String recipeTags = '/api/v1/recipes/tags';
 
   /// Shopping price history feed.
   static const String shoppingPriceHistory = '/api/v1/shopping/price-history';
 
-  /// GET / PATCH / DELETE a recipe.
+  /// GET / PUT / DELETE a recipe.
   static String recipe(String id) => '/api/v1/recipes/$id';
 
   /// List / add ingredients for a recipe.
-  static String recipeIngredients(String id) => '/api/v1/recipes/$id/ingredients';
+  static String recipeIngredients(String id) =>
+      '/api/v1/recipes/$id/ingredients';
 
-  /// GET / PATCH / DELETE a specific ingredient.
-  static String recipeIngredient(String recipeId, String ingredientId) =>
-      '/api/v1/recipes/$recipeId/ingredients/$ingredientId';
+  /// PUT / DELETE a specific ingredient (no recipeId in path).
+  static String recipeIngredient(String ingredientId) =>
+      '/api/v1/recipes/ingredients/$ingredientId';
 
   /// List / create steps for a recipe.
   static String recipeSteps(String id) => '/api/v1/recipes/$id/steps';
 
-  /// GET / PATCH / DELETE a specific step.
-  static String recipeStep(String recipeId, String stepId) =>
-      '/api/v1/recipes/$recipeId/steps/$stepId';
+  /// PUT / DELETE a specific step (no recipeId in path).
+  static String recipeStep(String stepId) => '/api/v1/recipes/steps/$stepId';
 
   /// Reorder steps for a recipe (PUT).
-  static String recipeStepsReorder(String id) => '/api/v1/recipes/$id/steps/reorder';
+  static String recipeStepsReorder(String id) =>
+      '/api/v1/recipes/$id/steps/reorder';
 
-  /// Upload / replace a photo for a recipe step.
-  static String recipeStepPhoto(String recipeId, String stepId) =>
-      '/api/v1/recipes/$recipeId/steps/$stepId/photo';
+  /// Upload / replace a photo for a recipe step (POST).
+  static String recipeStepPhoto(String stepId) =>
+      '/api/v1/recipes/steps/$stepId/photo';
 
   /// List / upload photos for a recipe.
   static String recipePhotos(String id) => '/api/v1/recipes/$id/photos';
 
-  /// GET / DELETE a specific recipe photo.
-  static String recipePhoto(String recipeId, String photoId) =>
-      '/api/v1/recipes/$recipeId/photos/$photoId';
+  /// PUT / DELETE a specific recipe photo (no recipeId in path).
+  static String recipePhoto(String photoId) =>
+      '/api/v1/recipes/photos/$photoId';
 
-  /// Set a photo as the recipe cover.
-  static String recipePhotoCover(String recipeId, String photoId) =>
-      '/api/v1/recipes/$recipeId/photos/$photoId/cover';
+  /// Set a photo as the recipe cover (PUT, no recipeId in path).
+  static String recipePhotoCover(String photoId) =>
+      '/api/v1/recipes/photos/$photoId/cover';
+
+  /// Serve a photo's binary file (GET).
+  static String recipePhotoFile(String photoId) =>
+      '/api/v1/recipes/photos/$photoId/file';
 
   /// Reorder photos for a recipe (PUT).
   static String recipePhotosReorder(String id) =>
       '/api/v1/recipes/$id/photos/reorder';
 
-  /// Attach a tag to a recipe (POST).
-  static String recipeTagAttach(String id) => '/api/v1/recipes/$id/tags';
+  /// Attach a tag to a recipe (POST, tagId is in path, no body).
+  static String recipeTagAttach(String recipeId, String tagId) =>
+      '/api/v1/recipes/$recipeId/tags/$tagId';
 
   /// Detach a tag from a recipe (DELETE).
   static String recipeTagDetach(String recipeId, String tagId) =>
@@ -247,25 +260,29 @@ abstract final class PantryApiPaths {
   /// Toggle favourite status for a recipe.
   static String recipeFavorite(String id) => '/api/v1/recipes/$id/favorite';
 
-  /// Compute pantry readiness for a recipe.
-  static String recipeReadiness(String id) => '/api/v1/recipes/$id/readiness';
+  /// Link a related recipe (POST).
+  static String recipeLinkAdd(String recipeId, String targetId) =>
+      '/api/v1/recipes/$recipeId/links/$targetId';
 
-  /// List related recipes.
-  static String recipeRelated(String id) => '/api/v1/recipes/$id/related';
-
-  /// Link / unlink a related recipe.
-  static String recipeRelatedLink(String recipeId, String relatedId) =>
-      '/api/v1/recipes/$recipeId/related/$relatedId';
+  /// Unlink a related recipe (DELETE).
+  static String recipeLinkRemove(String recipeId, String targetId) =>
+      '/api/v1/recipes/$recipeId/links/$targetId';
 
   /// Add recipe ingredients to a shopping list.
   static String recipeAddToShoppingList(String id) =>
       '/api/v1/recipes/$id/add-to-list';
 
-  /// GET / PATCH / DELETE a recipe category.
-  static String recipeCategory(String id) => '/api/v1/recipes/categories/$id';
-
-  /// GET / PATCH / DELETE a recipe tag.
+  /// PUT / DELETE a recipe tag (no separate GET endpoint).
   static String recipeTag(String id) => '/api/v1/recipes/tags/$id';
+
+  // ──────────────────────────────────────────────────────────────────────────
+  // Phantom paths removed in Phase 94 — backend has no separate endpoints for
+  // recipe categories, readiness, related. Categories live in food module;
+  // readiness and related recipes are embedded in `RecipeOut`.
+  // Removed: recipeCategories, recipeCategory(id), recipeReadiness(id),
+  //          recipeRelated(id), recipeRelatedLink(recipeId, relatedId)
+  // Use `foodCategories` / `foodCategory(id)` for recipe categories.
+  // ──────────────────────────────────────────────────────────────────────────
 
   // --- Meal Planning ---
 

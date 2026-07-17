@@ -42,7 +42,9 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
     setState(() => _isSubmitting = true);
 
     try {
-      await ref.read(settingsRepositoryProvider).changePassword(
+      await ref
+          .read(settingsRepositoryProvider)
+          .changePassword(
             current: _currentPasswordController.text,
             newPassword: _newPasswordController.text,
           );
@@ -50,9 +52,9 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
       if (mounted) {
         final l10n = AppLocalizations.of(context)!;
         Navigator.of(context).pop();
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.passwordUpdatedNote)),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.passwordUpdatedNote)));
       }
     } catch (e) {
       printLog('[ChangePasswordScreen] _submit: $e');
@@ -61,9 +63,9 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
         // Clear the current password field — it is wrong/compromised and should
         // not remain in plaintext after a failed attempt.
         _currentPasswordController.clear();
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.changePasswordError)),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.changePasswordError)));
         setState(() => _isSubmitting = false);
       }
     }
@@ -113,12 +115,11 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
                     labelText: l10n.newPasswordLabel,
                     suffixIcon: IconButton(
                       icon: Icon(
-                        _obscureNew
-                            ? Icons.visibility_off
-                            : Icons.visibility,
+                        _obscureNew ? Icons.visibility_off : Icons.visibility,
                       ),
-                      tooltip:
-                          _obscureNew ? l10n.showPassword : l10n.hidePassword,
+                      tooltip: _obscureNew
+                          ? l10n.showPassword
+                          : l10n.hidePassword,
                       onPressed: () =>
                           setState(() => _obscureNew = !_obscureNew),
                     ),
@@ -126,7 +127,8 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
                   obscureText: _obscureNew,
                   textInputAction: TextInputAction.next,
                   validator: (v) {
-                    if (v == null || v.isEmpty) return l10n.requiredNewPasswordError;
+                    if (v == null || v.isEmpty)
+                      return l10n.requiredNewPasswordError;
                     if (v.length < 8) return l10n.passwordTooShort;
                     return null;
                   },

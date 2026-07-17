@@ -78,8 +78,7 @@ abstract final class PrintingApiPaths {
   static const String manufacturers = '/api/v1/printing/manufacturers';
 
   /// GET / PUT / DELETE a single manufacturer.
-  static String manufacturer(String id) =>
-      '/api/v1/printing/manufacturers/$id';
+  static String manufacturer(String id) => '/api/v1/printing/manufacturers/$id';
 
   /// Manufacturers list/create and item — same filename slot kept
   /// for controllers that prefer the historical name.

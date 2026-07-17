@@ -73,7 +73,7 @@ class NotificationChannelSettings with _$NotificationChannelSettings {
     @Default(true) bool pushEnabled,
     @Default(false) bool emailDigestEnabled,
     String? quietHoursStart, // HH:MM format, nullable
-    String? quietHoursEnd,   // HH:MM format, nullable
+    String? quietHoursEnd, // HH:MM format, nullable
   }) = _NotificationChannelSettings;
 
   factory NotificationChannelSettings.fromJson(Map<String, dynamic> json) =>

@@ -86,9 +86,7 @@ class BackupExportPreview {
 }
 
 final printingBackupControllerProvider =
-    StateNotifierProvider<PrintingBackupController, PrintingBackupState>((
-      ref,
-    ) {
+    StateNotifierProvider<PrintingBackupController, PrintingBackupState>((ref) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       return PrintingBackupController(
@@ -97,8 +95,7 @@ final printingBackupControllerProvider =
       );
     });
 
-class PrintingBackupController
-    extends StateNotifier<PrintingBackupState> {
+class PrintingBackupController extends StateNotifier<PrintingBackupState> {
   PrintingBackupController({
     required PrintingRepository repository,
     required CancelToken cancelToken,

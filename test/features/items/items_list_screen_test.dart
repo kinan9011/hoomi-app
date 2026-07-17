@@ -1,9 +1,11 @@
 import 'package:dio/dio.dart';
-import 'package:hoomi_app/features/items/models/item_models.dart' show ItemsViewMode;
+import 'package:hoomi_app/features/items/models/item_models.dart'
+    show ItemsViewMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/features/items/data/items_controller.dart';
 import 'package:hoomi_app/features/items/data/items_repository.dart';
 import 'package:hoomi_app/features/items/models/item_models.dart';
@@ -126,6 +128,7 @@ void main() {
           taxonomyControllerProvider.overrideWith((ref) => taxonomyController),
         ],
         child: MaterialApp(
+          theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const ItemsListScreen(),
@@ -149,7 +152,8 @@ void main() {
         isLoadingMore: false,
         selectedItemIds: const <String>{},
         bulkEditStatus: BulkEditStatus.idle,
-        viewMode: ItemsViewMode.grid,),
+        viewMode: ItemsViewMode.grid,
+      ),
     );
 
     expect(find.text('Inventory'), findsOneWidget);
@@ -172,7 +176,8 @@ void main() {
         isLoadingMore: false,
         selectedItemIds: const <String>{},
         bulkEditStatus: BulkEditStatus.idle,
-        viewMode: ItemsViewMode.grid,),
+        viewMode: ItemsViewMode.grid,
+      ),
     );
 
     expect(find.text('No matching inventory items'), findsOneWidget);
@@ -193,7 +198,8 @@ void main() {
         appendError: Exception('offline'),
         selectedItemIds: const <String>{},
         bulkEditStatus: BulkEditStatus.idle,
-        viewMode: ItemsViewMode.grid,),
+        viewMode: ItemsViewMode.grid,
+      ),
     );
 
     expect(find.text('Workshop Lamp'), findsOneWidget);
@@ -218,7 +224,8 @@ void main() {
         isLoadingMore: false,
         selectedItemIds: const {'item-1'},
         bulkEditStatus: BulkEditStatus.idle,
-        viewMode: ItemsViewMode.grid,),
+        viewMode: ItemsViewMode.grid,
+      ),
     );
 
     expect(find.byType(BulkSelectionBar), findsOneWidget);
@@ -238,7 +245,8 @@ void main() {
         isLoadingMore: false,
         selectedItemIds: const <String>{},
         bulkEditStatus: BulkEditStatus.idle,
-        viewMode: ItemsViewMode.grid,),
+        viewMode: ItemsViewMode.grid,
+      ),
     );
 
     expect(find.text('Workshop Lamp'), findsOneWidget);
@@ -262,7 +270,8 @@ void main() {
         isLoadingMore: false,
         selectedItemIds: const <String>{},
         bulkEditStatus: BulkEditStatus.idle,
-        viewMode: ItemsViewMode.grid,),
+        viewMode: ItemsViewMode.grid,
+      ),
     );
     final taxonomyController = _ScreenTaxonomyController(
       initialState: const TaxonomyState(
@@ -312,52 +321,54 @@ void main() {
     expect(find.text('Detail item-1'), findsOneWidget);
   });
 
-  testWidgets('active filters prefer taxonomy names and fall back to stale ids', (
-    tester,
-  ) async {
-    await pumpItemsScreen(
-      tester,
-      state: ItemsState(
-        query: const ItemsQuery(
-          locationIds: ['location-1', 'location-stale'],
-          tagIds: ['tag-1'],
+  testWidgets(
+    'active filters prefer taxonomy names and fall back to stale ids',
+    (tester) async {
+      await pumpItemsScreen(
+        tester,
+        state: ItemsState(
+          query: const ItemsQuery(
+            locationIds: ['location-1', 'location-stale'],
+            tagIds: ['tag-1'],
+          ),
+          items: items,
+          total: 1,
+          status: ItemsStatus.loaded,
+          isRefreshing: false,
+          isLoadingMore: false,
+          selectedItemIds: const <String>{},
+          bulkEditStatus: BulkEditStatus.idle,
+          viewMode: ItemsViewMode.grid,
         ),
-        items: items,
-        total: 1,
-        status: ItemsStatus.loaded,
-        isRefreshing: false,
-        isLoadingMore: false,
-        selectedItemIds: const <String>{},
-        bulkEditStatus: BulkEditStatus.idle,
-        viewMode: ItemsViewMode.grid,),
-      taxonomyState: TaxonomyState(
-        locationTree: const [
-          LocationTreeNode(
-            id: 'location-1',
-            name: 'Garage',
-            recursiveItemCount: 1,
-          ),
-        ],
-        tags: [
-          InventoryTag(
-            id: 'tag-1',
-            name: 'Lighting',
-            description: '',
-            color: '#FFAA00',
-            createdAt: DateTime.parse('2026-05-01T08:30:00.000Z'),
-            updatedAt: DateTime.parse('2026-05-02T09:45:00.000Z'),
-          ),
-        ],
-        locationsStatus: TaxonomyLoadStatus.loaded,
-        tagsStatus: TaxonomyLoadStatus.loaded,
-        isRefreshing: false,
-        mutationStatus: TaxonomyMutationStatus.idle,
-        expandedLocationIds: const <String>{},
-      ),
-    );
+        taxonomyState: TaxonomyState(
+          locationTree: const [
+            LocationTreeNode(
+              id: 'location-1',
+              name: 'Garage',
+              recursiveItemCount: 1,
+            ),
+          ],
+          tags: [
+            InventoryTag(
+              id: 'tag-1',
+              name: 'Lighting',
+              description: '',
+              color: '#FFAA00',
+              createdAt: DateTime.parse('2026-05-01T08:30:00.000Z'),
+              updatedAt: DateTime.parse('2026-05-02T09:45:00.000Z'),
+            ),
+          ],
+          locationsStatus: TaxonomyLoadStatus.loaded,
+          tagsStatus: TaxonomyLoadStatus.loaded,
+          isRefreshing: false,
+          mutationStatus: TaxonomyMutationStatus.idle,
+          expandedLocationIds: const <String>{},
+        ),
+      );
 
-    expect(find.text('Location: Garage'), findsOneWidget);
-    expect(find.text('Location: location-stale'), findsOneWidget);
-    expect(find.text('Tag: Lighting'), findsOneWidget);
-  });
+      expect(find.text('Location: Garage'), findsOneWidget);
+      expect(find.text('Location: location-stale'), findsOneWidget);
+      expect(find.text('Tag: Lighting'), findsOneWidget);
+    },
+  );
 }

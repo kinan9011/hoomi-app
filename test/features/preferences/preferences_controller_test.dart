@@ -30,11 +30,13 @@ class _MockDio extends Mock implements Dio {}
 void main() {
   test('controller exposes prefs state via initial load', () async {
     final c = PreferencesController(
-      _StubRepo(UserPreferences(
-        locale: 'en',
-        currency: 'USD',
-        enabledModules: const [],
-      )),
+      _StubRepo(
+        UserPreferences(
+          locale: 'en',
+          currency: 'USD',
+          enabledModules: const [],
+        ),
+      ),
     );
     await c.load();
     expect(c.state.locale, 'en');
@@ -43,18 +45,22 @@ void main() {
 
   test('controller.patch updates state', () async {
     final c = PreferencesController(
-      _StubRepo(UserPreferences(
-        locale: 'en',
-        currency: 'USD',
-        enabledModules: const [],
-      )),
+      _StubRepo(
+        UserPreferences(
+          locale: 'en',
+          currency: 'USD',
+          enabledModules: const [],
+        ),
+      ),
     );
     await c.load();
-    await c.patch(UserPreferences(
-      locale: 'de',
-      currency: 'EUR',
-      enabledModules: const ['utilities'],
-    ));
+    await c.patch(
+      UserPreferences(
+        locale: 'de',
+        currency: 'EUR',
+        enabledModules: const ['utilities'],
+      ),
+    );
     expect(c.state.locale, 'de');
     expect(c.state.enabledModules, ['utilities']);
   });

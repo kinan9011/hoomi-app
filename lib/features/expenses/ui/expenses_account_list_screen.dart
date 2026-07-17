@@ -26,9 +26,9 @@ class ExpensesAccountListScreen extends ConsumerWidget {
         appBar: AppBar(
           title: Text(l10n.expensesWalletsTitle),
           leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () => context.go(Routes.dashboard_),
-        ),
+            icon: const Icon(Icons.arrow_back),
+            onPressed: () => context.go(Routes.dashboard_),
+          ),
           bottom: TabBar(
             tabs: [
               Tab(text: l10n.expensesWalletsTabActive),
@@ -72,7 +72,8 @@ class _ActiveAccountList extends ConsumerWidget {
       case AccountListStatus.error:
         return ErrorView(
           message: l10n.expensesWalletsLoadError,
-          onRetry: () => ref.read(accountListControllerProvider.notifier).load(),
+          onRetry: () =>
+              ref.read(accountListControllerProvider.notifier).load(),
         );
       case AccountListStatus.loaded:
         final accounts = state.activeAccounts;
@@ -110,7 +111,8 @@ class _ArchivedAccountList extends ConsumerWidget {
       case AccountListStatus.error:
         return ErrorView(
           message: l10n.expensesWalletsLoadError,
-          onRetry: () => ref.read(accountListControllerProvider.notifier).load(),
+          onRetry: () =>
+              ref.read(accountListControllerProvider.notifier).load(),
         );
       case AccountListStatus.loaded:
         final accounts = state.archivedAccounts;

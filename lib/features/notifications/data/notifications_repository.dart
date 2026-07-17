@@ -9,8 +9,9 @@ import '../../../core/api/notifications_api_paths.dart';
 import '../../../core/logging/logs.dart';
 import '../models/notification_models.dart';
 
-final notificationsRepositoryProvider =
-    Provider<NotificationsRepository>((ref) {
+final notificationsRepositoryProvider = Provider<NotificationsRepository>((
+  ref,
+) {
   return NotificationsRepository(ref.watch(dioProvider));
 });
 
@@ -46,7 +47,8 @@ class NotificationsRepository {
       );
     }
     return PaginatedNotifications.fromJson(
-        (data as Map<String, dynamic>?) ?? const {});
+      (data as Map<String, dynamic>?) ?? const {},
+    );
   }
 
   /// Fetches the count of unread notifications.
@@ -83,9 +85,14 @@ class NotificationsRepository {
 
   /// Fetches the list of per-topic notification preferences.
   /// GET /api/v1/notifications/preferences → JSON array of NotificationPreference.
-  Future<List<NotificationPreference>> fetchPreferencesList({CancelToken? cancelToken}) async {
+  Future<List<NotificationPreference>> fetchPreferencesList({
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
-      () => _dio.get<dynamic>(NotificationsApiPaths.preferences, cancelToken: cancelToken),
+      () => _dio.get<dynamic>(
+        NotificationsApiPaths.preferences,
+        cancelToken: cancelToken,
+      ),
     );
     final data = response.data;
     final items = data is List
@@ -98,18 +105,23 @@ class NotificationsRepository {
 
   /// Updates the list of per-topic notification preferences.
   /// PUT /api/v1/notifications/preferences with body {"preferences": [...]}.
-  Future<void> updatePreferencesList(List<NotificationPreference> prefs, {CancelToken? cancelToken}) async {
+  Future<void> updatePreferencesList(
+    List<NotificationPreference> prefs, {
+    CancelToken? cancelToken,
+  }) async {
     await _guard(
       () => _dio.put<void>(
         NotificationsApiPaths.preferences,
         data: {
           'preferences': prefs
-              .map((p) => {
-                    'eventTopic': p.eventTopic,
-                    'enabled': p.enabled,
-                    'externalEnabled': p.externalEnabled,
-                    'inAppEnabled': p.inAppEnabled,
-                  })
+              .map(
+                (p) => {
+                  'eventTopic': p.eventTopic,
+                  'enabled': p.enabled,
+                  'externalEnabled': p.externalEnabled,
+                  'inAppEnabled': p.inAppEnabled,
+                },
+              )
               .toList(),
         },
         cancelToken: cancelToken,
@@ -119,9 +131,14 @@ class NotificationsRepository {
 
   /// Fetches the list of per-notifier notification triggers.
   /// GET /api/v1/notifications/triggers → JSON array of NotificationTrigger.
-  Future<List<NotificationTrigger>> fetchTriggers({CancelToken? cancelToken}) async {
+  Future<List<NotificationTrigger>> fetchTriggers({
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
-      () => _dio.get<dynamic>(NotificationsApiPaths.triggers, cancelToken: cancelToken),
+      () => _dio.get<dynamic>(
+        NotificationsApiPaths.triggers,
+        cancelToken: cancelToken,
+      ),
     );
     final data = response.data;
     final items = data is List
@@ -134,17 +151,22 @@ class NotificationsRepository {
 
   /// Updates the list of per-notifier notification triggers.
   /// PUT /api/v1/notifications/triggers with body {"triggers": [...]}.
-  Future<void> updateTriggers(List<NotificationTrigger> triggers, {CancelToken? cancelToken}) async {
+  Future<void> updateTriggers(
+    List<NotificationTrigger> triggers, {
+    CancelToken? cancelToken,
+  }) async {
     await _guard(
       () => _dio.put<void>(
         NotificationsApiPaths.triggers,
         data: {
           'triggers': triggers
-              .map((t) => {
-                    'eventTopic': t.eventTopic,
-                    'notifierId': t.notifierId,
-                    'enabled': t.enabled,
-                  })
+              .map(
+                (t) => {
+                  'eventTopic': t.eventTopic,
+                  'notifierId': t.notifierId,
+                  'enabled': t.enabled,
+                },
+              )
               .toList(),
         },
         cancelToken: cancelToken,
@@ -153,7 +175,11 @@ class NotificationsRepository {
   }
 
   /// GET /api/v1/notifications/log/export → text/csv bytes.
-  Future<Uint8List> exportLog({String? topic, String? status, int? limit}) async {
+  Future<Uint8List> exportLog({
+    String? topic,
+    String? status,
+    int? limit,
+  }) async {
     final response = await _guard(
       () => _dio.get<List<int>>(
         NotificationsApiPaths.logExport,

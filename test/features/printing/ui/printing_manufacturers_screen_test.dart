@@ -28,8 +28,7 @@ Widget _wrap({required PrintingManufacturersController controller}) {
   return ProviderScope(
     overrides: [
       dioProvider.overrideWithValue(_MockDio()),
-      printingManufacturersControllerProvider
-          .overrideWith((ref) => controller),
+      printingManufacturersControllerProvider.overrideWith((ref) => controller),
     ],
     child: MaterialApp.router(
       theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
@@ -101,8 +100,9 @@ class _StubManufacturers extends PrintingManufacturersController {
   Future<void> deleteManufacturer(String id) async {
     lastDeleteId = id;
     state = state.copyWith(
-      manufacturers:
-          state.manufacturers.where((m) => m.id != id).toList(growable: false),
+      manufacturers: state.manufacturers
+          .where((m) => m.id != id)
+          .toList(growable: false),
       mutationStatus: PrintingManufacturersMutationStatus.success,
     );
   }
@@ -115,7 +115,11 @@ void main() {
       cancelToken: CancelToken(),
       seed: const [
         ManufacturerOut(id: 'mfr-1', name: 'Polymaker'),
-        ManufacturerOut(id: 'mfr-2', name: 'Prusament', comment: 'Premium PETG'),
+        ManufacturerOut(
+          id: 'mfr-2',
+          name: 'Prusament',
+          comment: 'Premium PETG',
+        ),
       ],
     );
 

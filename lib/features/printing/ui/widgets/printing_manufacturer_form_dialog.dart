@@ -53,10 +53,14 @@ class _PrintingManufacturerFormDialogState
     final name = _nameCtrl.text.trim();
     final comment = _commentCtrl.text;
     final weightText = _emptySpoolWeightCtrl.text.trim();
-    final emptySpoolWeight = weightText.isEmpty ? null : double.tryParse(weightText);
+    final emptySpoolWeight = weightText.isEmpty
+        ? null
+        : double.tryParse(weightText);
 
     try {
-      final notifier = ref.read(printingManufacturersControllerProvider.notifier);
+      final notifier = ref.read(
+        printingManufacturersControllerProvider.notifier,
+      );
       if (_isEditing) {
         // Only emit the clear flag when the user explicitly emptied a value
         // that previously had one (mirrors PrinterUpdate.clearApiKey).
@@ -121,9 +125,7 @@ class _PrintingManufacturerFormDialogState
   Widget build(BuildContext context) {
     return AlertDialog(
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.all(
-          Radius.circular(HoomiSpacing.radiusXl),
-        ),
+        borderRadius: BorderRadius.all(Radius.circular(HoomiSpacing.radiusXl)),
       ),
       title: Text(_isEditing ? 'Edit Manufacturer' : 'Create Manufacturer'),
       content: SizedBox(
@@ -139,8 +141,9 @@ class _PrintingManufacturerFormDialogState
                   key: const ValueKey('manufacturerName'),
                   controller: _nameCtrl,
                   decoration: const InputDecoration(labelText: 'Name'),
-                  validator: (v) =>
-                      (v == null || v.trim().isEmpty) ? 'Name is required' : null,
+                  validator: (v) => (v == null || v.trim().isEmpty)
+                      ? 'Name is required'
+                      : null,
                 ),
                 const SizedBox(height: HoomiSpacing.sm),
                 TextFormField(
@@ -152,8 +155,9 @@ class _PrintingManufacturerFormDialogState
                 TextFormField(
                   key: const ValueKey('manufacturerEmptySpoolWeight'),
                   controller: _emptySpoolWeightCtrl,
-                  keyboardType:
-                      const TextInputType.numberWithOptions(decimal: true),
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
                   decoration: const InputDecoration(
                     labelText: 'Empty spool weight (g, optional)',
                   ),

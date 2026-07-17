@@ -52,32 +52,33 @@ class UserSubscriptionsState {
       currentPage: currentPage ?? this.currentPage,
       hasMore: hasMore ?? this.hasMore,
       isLoadingMore: isLoadingMore ?? this.isLoadingMore,
-      sectionError:
-          clearSectionError ? null : (sectionError ?? this.sectionError),
+      sectionError: clearSectionError
+          ? null
+          : (sectionError ?? this.sectionError),
     );
   }
 }
 
-final userSubscriptionsControllerProvider = StateNotifierProvider<
-  UserSubscriptionsController,
-  UserSubscriptionsState
->(
-  (ref) {
-    final cancelToken = CancelToken();
-    ref.onDispose(cancelToken.cancel);
-    return UserSubscriptionsController(
-      repository: ref.read(adminRepositoryProvider),
-      cancelToken: cancelToken,
-    )..load();
-  },
-);
+final userSubscriptionsControllerProvider =
+    StateNotifierProvider<UserSubscriptionsController, UserSubscriptionsState>((
+      ref,
+    ) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return UserSubscriptionsController(
+        repository: ref.read(adminRepositoryProvider),
+        cancelToken: cancelToken,
+      )..load();
+    });
 
 class UserSubscriptionsController
     extends StateNotifier<UserSubscriptionsState> {
-  UserSubscriptionsController({required AdminRepository repository, required CancelToken cancelToken})
-    : _repository = repository,
-      _cancelToken = cancelToken,
-      super(const UserSubscriptionsState.initial());
+  UserSubscriptionsController({
+    required AdminRepository repository,
+    required CancelToken cancelToken,
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(const UserSubscriptionsState.initial());
 
   final AdminRepository _repository;
   final CancelToken _cancelToken;
@@ -133,30 +134,32 @@ class UserSubscriptionsController
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[UserSubscriptionsController] loadMore failed');
-      state = state.copyWith(
-        isLoadingMore: false,
-        sectionError: e.toString(),
-      );
+      state = state.copyWith(isLoadingMore: false, sectionError: e.toString());
     } catch (e) {
       printError(e, null, '[UserSubscriptionsController] loadMore failed');
-      state = state.copyWith(
-        isLoadingMore: false,
-        sectionError: e.toString(),
-      );
+      state = state.copyWith(isLoadingMore: false, sectionError: e.toString());
     }
   }
 
   Future<void> assignTier(String userId, String tierId) async {
     state = state.copyWith(clearSectionError: true);
     try {
-      await _repository.assignUserTier(userId, tierId, cancelToken: _cancelToken);
+      await _repository.assignUserTier(
+        userId,
+        tierId,
+        cancelToken: _cancelToken,
+      );
       await load();
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[UserSubscriptionsController] assignTier failed');
       state = state.copyWith(sectionError: e.toString());
     } catch (error) {
-      printError(error, null, '[UserSubscriptionsController] assignTier failed');
+      printError(
+        error,
+        null,
+        '[UserSubscriptionsController] assignTier failed',
+      );
       state = state.copyWith(sectionError: error.toString());
     }
   }
@@ -164,7 +167,11 @@ class UserSubscriptionsController
   Future<void> bulkAssign(List<String> userIds, String tierId) async {
     state = state.copyWith(clearSectionError: true);
     try {
-      await _repository.bulkAssignTier(userIds, tierId, cancelToken: _cancelToken);
+      await _repository.bulkAssignTier(
+        userIds,
+        tierId,
+        cancelToken: _cancelToken,
+      );
       state = state.copyWith(selectedUserIds: {});
       await load();
     } on DioException catch (e) {
@@ -172,7 +179,11 @@ class UserSubscriptionsController
       printError(e, null, '[UserSubscriptionsController] bulkAssign failed');
       state = state.copyWith(sectionError: e.toString());
     } catch (error) {
-      printError(error, null, '[UserSubscriptionsController] bulkAssign failed');
+      printError(
+        error,
+        null,
+        '[UserSubscriptionsController] bulkAssign failed',
+      );
       state = state.copyWith(sectionError: error.toString());
     }
   }

@@ -42,7 +42,8 @@ class ItemsResultsGrid extends ConsumerWidget {
             itemCount: items.length,
             separatorBuilder: (_, __) =>
                 const SizedBox(height: HoomiSpacing.md),
-            itemBuilder: (_, i) => _buildCard(context, ref, items[i], isGrid: false),
+            itemBuilder: (_, i) =>
+                _buildCard(context, ref, items[i], isGrid: false),
           );
         }
 
@@ -56,13 +57,19 @@ class ItemsResultsGrid extends ConsumerWidget {
             crossAxisSpacing: HoomiSpacing.md,
             childAspectRatio: 1.08,
           ),
-          itemBuilder: (context, index) => _buildCard(context, ref, items[index], isGrid: true),
+          itemBuilder: (context, index) =>
+              _buildCard(context, ref, items[index], isGrid: true),
         );
       },
     );
   }
 
-  Widget _buildCard(BuildContext context, WidgetRef ref, ItemSummary item, {required bool isGrid}) {
+  Widget _buildCard(
+    BuildContext context,
+    WidgetRef ref,
+    ItemSummary item, {
+    required bool isGrid,
+  }) {
     return ItemCard(
       item: item,
       isSelected: selectedItemIds.contains(item.id),

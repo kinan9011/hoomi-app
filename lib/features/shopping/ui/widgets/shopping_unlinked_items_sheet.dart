@@ -8,17 +8,14 @@ import 'shopping_complete_item_row.dart';
 import 'shopping_item_link_sheet.dart';
 
 String _actionToApi(CompleteAction a) => switch (a) {
-      CompleteAction.addToFood => 'add_new',
-      CompleteAction.addToSupplies => 'add_new',
-      CompleteAction.linkExisting => 'link_existing',
-      CompleteAction.skip => 'skip',
-    };
+  CompleteAction.addToFood => 'add_new',
+  CompleteAction.addToSupplies => 'add_new',
+  CompleteAction.linkExisting => 'link_existing',
+  CompleteAction.skip => 'skip',
+};
 
 class ShoppingUnlinkedItemsSheet extends ConsumerStatefulWidget {
-  const ShoppingUnlinkedItemsSheet({
-    super.key,
-    required this.unlinkedItems,
-  });
+  const ShoppingUnlinkedItemsSheet({super.key, required this.unlinkedItems});
 
   final List<ShoppingItemOut> unlinkedItems;
 
@@ -34,19 +31,18 @@ class _ShoppingUnlinkedItemsSheetState
   void _save() {
     final actions = <CompleteItemAction>[];
     for (final entry in _resolutions.entries) {
-      actions.add(CompleteItemAction(
-        shoppingItemId: entry.key,
-        action: _actionToApi(entry.value.action),
-        linkToId: entry.value.linkToId,
-      ));
+      actions.add(
+        CompleteItemAction(
+          shoppingItemId: entry.key,
+          action: _actionToApi(entry.value.action),
+          linkToId: entry.value.linkToId,
+        ),
+      );
     }
     Navigator.of(context).pop(actions);
   }
 
-  Future<void> _onResolved(
-    ShoppingItemOut item,
-    CompleteAction action,
-  ) async {
+  Future<void> _onResolved(ShoppingItemOut item, CompleteAction action) async {
     String? linkToId;
     if (action == CompleteAction.linkExisting) {
       final result = await showModalBottomSheet<ShoppingItemLinkResult>(
@@ -58,8 +54,9 @@ class _ShoppingUnlinkedItemsSheetState
         // ponytail: no link chosen → fall back to skip; backend rejects
         // link_existing without linkToId.
         setState(() {
-          _resolutions[item.id] =
-              const _Resolution(action: CompleteAction.skip);
+          _resolutions[item.id] = const _Resolution(
+            action: CompleteAction.skip,
+          );
         });
         return;
       }
@@ -67,8 +64,7 @@ class _ShoppingUnlinkedItemsSheetState
     }
     if (!mounted) return;
     setState(() {
-      _resolutions[item.id] =
-          _Resolution(action: action, linkToId: linkToId);
+      _resolutions[item.id] = _Resolution(action: action, linkToId: linkToId);
     });
   }
 
@@ -113,8 +109,7 @@ class _ShoppingUnlinkedItemsSheetState
           Flexible(
             child: ListView(
               shrinkWrap: true,
-              padding:
-                  const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
+              padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
               children: widget.unlinkedItems
                   .map(
                     (item) => ShoppingCompleteItemRow(

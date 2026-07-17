@@ -6,18 +6,24 @@ import 'package:hoomi_app/features/shopping/models/shopping_models.dart';
 void main() {
   group('StoreCreate full payload', () {
     test('serializes color + aisles + aisleCategoryMap over the wire', () {
-      final payload = jsonDecode(jsonEncode(StoreCreate(
-        name: 'Carrefour',
-        address: '123 Main',
-        color: '#FF7043',
-        aisles: const [
-          StoreAisle(id: 'a1', name: 'Produce', position: 0),
-          StoreAisle(name: 'Dairy', position: 1),
-        ],
-        aisleCategoryMap: const {
-          'a1': ['cat-produce'],
-        },
-      ).toJson())) as Map<String, dynamic>;
+      final payload =
+          jsonDecode(
+                jsonEncode(
+                  StoreCreate(
+                    name: 'Carrefour',
+                    address: '123 Main',
+                    color: '#FF7043',
+                    aisles: const [
+                      StoreAisle(id: 'a1', name: 'Produce', position: 0),
+                      StoreAisle(name: 'Dairy', position: 1),
+                    ],
+                    aisleCategoryMap: const {
+                      'a1': ['cat-produce'],
+                    },
+                  ).toJson(),
+                ),
+              )
+              as Map<String, dynamic>;
 
       expect(payload['name'], 'Carrefour');
       expect(payload['color'], '#FF7043');
@@ -35,14 +41,24 @@ void main() {
 
   group('StoreUpdate full payload', () {
     test('serializes full store payload for PUT', () {
-      final payload = jsonDecode(jsonEncode(StoreUpdate(
-        name: 'Costco',
-        address: '456 Side St',
-        description: 'Bulk',
-        color: '#1E88E5',
-        aisles: const [StoreAisle(id: 'a1', name: 'Snacks', position: 0)],
-        aisleCategoryMap: const {'a1': ['cat-snacks']},
-      ).toJson())) as Map<String, dynamic>;
+      final payload =
+          jsonDecode(
+                jsonEncode(
+                  StoreUpdate(
+                    name: 'Costco',
+                    address: '456 Side St',
+                    description: 'Bulk',
+                    color: '#1E88E5',
+                    aisles: const [
+                      StoreAisle(id: 'a1', name: 'Snacks', position: 0),
+                    ],
+                    aisleCategoryMap: const {
+                      'a1': ['cat-snacks'],
+                    },
+                  ).toJson(),
+                ),
+              )
+              as Map<String, dynamic>;
 
       expect(payload['name'], 'Costco');
       expect(payload['address'], '456 Side St');
@@ -90,11 +106,13 @@ void main() {
         name: 'Lidl',
         color: '#43A047',
         aisles: const [StoreAisle(id: 'a1', name: 'Bread', position: 0)],
-        aisleCategoryMap: const {'a1': ['cat-bread']},
+        aisleCategoryMap: const {
+          'a1': ['cat-bread'],
+        },
       );
 
-      final wire = jsonDecode(jsonEncode(original.toJson()))
-          as Map<String, dynamic>;
+      final wire =
+          jsonDecode(jsonEncode(original.toJson())) as Map<String, dynamic>;
       final restored = StoreOut.fromJson(wire);
 
       expect(restored.color, original.color);

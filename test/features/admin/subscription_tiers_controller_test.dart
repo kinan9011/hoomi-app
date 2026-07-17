@@ -48,7 +48,9 @@ void main() {
     test(
       'STR-01: load() sets state.tiers to AsyncData<List<SubscriptionTier>> when repo returns data',
       () async {
-        when(() => mockRepo.fetchTiers(cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => [tTier]);
+        when(
+          () => mockRepo.fetchTiers(cancelToken: any(named: 'cancelToken')),
+        ).thenAnswer((_) async => [tTier]);
 
         final notifier = container.read(
           subscriptionTiersControllerProvider.notifier,
@@ -67,7 +69,9 @@ void main() {
     test(
       'STR-02: load() sets state.tiers to AsyncError when repo throws',
       () async {
-        when(() => mockRepo.fetchTiers(cancelToken: any(named: 'cancelToken'))).thenThrow(Exception('network'));
+        when(
+          () => mockRepo.fetchTiers(cancelToken: any(named: 'cancelToken')),
+        ).thenThrow(Exception('network'));
 
         final notifier = container.read(
           subscriptionTiersControllerProvider.notifier,
@@ -82,17 +86,27 @@ void main() {
     test(
       'STR-03: createTier(input) calls repo.createTier then load()',
       () async {
-        when(() => mockRepo.createTier(tInput,
-              cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => tTier);
-        when(() => mockRepo.fetchTiers(cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => [tTier]);
+        when(
+          () => mockRepo.createTier(
+            tInput,
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer((_) async => tTier);
+        when(
+          () => mockRepo.fetchTiers(cancelToken: any(named: 'cancelToken')),
+        ).thenAnswer((_) async => [tTier]);
 
         final notifier = container.read(
           subscriptionTiersControllerProvider.notifier,
         );
         await notifier.createTier(tInput);
 
-        verify(() => mockRepo.createTier(tInput,
-              cancelToken: any(named: 'cancelToken'))).called(1);
+        verify(
+          () => mockRepo.createTier(
+            tInput,
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).called(1);
       },
     );
 
@@ -100,35 +114,47 @@ void main() {
       'STR-04: updateTier(id, input) calls repo.updateTier then load()',
       () async {
         when(
-          () => mockRepo.updateTier('t1', tInput, cancelToken: any(named: 'cancelToken')),
+          () => mockRepo.updateTier(
+            't1',
+            tInput,
+            cancelToken: any(named: 'cancelToken'),
+          ),
         ).thenAnswer((_) async => tTier);
-        when(() => mockRepo.fetchTiers(cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => [tTier]);
+        when(
+          () => mockRepo.fetchTiers(cancelToken: any(named: 'cancelToken')),
+        ).thenAnswer((_) async => [tTier]);
 
         final notifier = container.read(
           subscriptionTiersControllerProvider.notifier,
         );
         await notifier.updateTier('t1', tInput);
 
-        verify(() => mockRepo.updateTier('t1', tInput,
-              cancelToken: any(named: 'cancelToken'))).called(1);
+        verify(
+          () => mockRepo.updateTier(
+            't1',
+            tInput,
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).called(1);
       },
     );
 
-    test(
-      'STR-05: deleteTier(id) calls repo.deleteTier then load()',
-      () async {
-        when(() => mockRepo.deleteTier('t1',
-              cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async {});
-        when(() => mockRepo.fetchTiers(cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => [tTier]);
+    test('STR-05: deleteTier(id) calls repo.deleteTier then load()', () async {
+      when(
+        () => mockRepo.deleteTier('t1', cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async {});
+      when(
+        () => mockRepo.fetchTiers(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => [tTier]);
 
-        final notifier = container.read(
-          subscriptionTiersControllerProvider.notifier,
-        );
-        await notifier.deleteTier('t1');
+      final notifier = container.read(
+        subscriptionTiersControllerProvider.notifier,
+      );
+      await notifier.deleteTier('t1');
 
-        verify(() => mockRepo.deleteTier('t1',
-              cancelToken: any(named: 'cancelToken'))).called(1);
-      },
-    );
+      verify(
+        () => mockRepo.deleteTier('t1', cancelToken: any(named: 'cancelToken')),
+      ).called(1);
+    });
   });
 }

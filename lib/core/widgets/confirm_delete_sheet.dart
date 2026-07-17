@@ -69,11 +69,7 @@ class ConfirmDeleteSheet extends StatelessWidget {
               color: colors.danger.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(16),
             ),
-            child: Icon(
-              icon,
-              size: 28,
-              color: colors.danger,
-            ),
+            child: Icon(icon, size: 28, color: colors.danger),
           ),
 
           // Title

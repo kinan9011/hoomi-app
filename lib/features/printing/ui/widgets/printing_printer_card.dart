@@ -10,11 +10,7 @@ import '../printer_status_label.dart';
 /// Compact representation of a single printer — used by the detail screen
 /// header. Status chip is colored via the same mapping the list screen uses.
 class PrintingPrinterCard extends StatelessWidget {
-  const PrintingPrinterCard({
-    super.key,
-    required this.printer,
-    this.onTap,
-  });
+  const PrintingPrinterCard({super.key, required this.printer, this.onTap});
 
   final PrinterOut printer;
   final VoidCallback? onTap;

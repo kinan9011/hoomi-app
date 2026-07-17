@@ -29,12 +29,13 @@ void main() {
   );
 
   setUp(() {
-      cancelToken = CancelToken();
+    cancelToken = CancelToken();
     mockRepo = MockSettingsRepository();
     container = ProviderContainer(
       overrides: [
         sharesControllerProvider.overrideWith(
-          (ref) => SharesController(repository: mockRepo, cancelToken: cancelToken),
+          (ref) =>
+              SharesController(repository: mockRepo, cancelToken: cancelToken),
         ),
       ],
     );
@@ -46,28 +47,30 @@ void main() {
     test(
       'SHR-01: load() populates shares with AsyncData<List<GroupShare>>',
       () async {
-        when(() => mockRepo.fetchShares(cancelToken: any(named: 'cancelToken')))
-            .thenAnswer((_) async => [share1, share2]);
+        when(
+          () => mockRepo.fetchShares(cancelToken: any(named: 'cancelToken')),
+        ).thenAnswer((_) async => [share1, share2]);
 
         await container.read(sharesControllerProvider.notifier).load();
 
         final state = container.read(sharesControllerProvider);
         expect(state.shares, isA<AsyncData<List<GroupShare>>>());
-        expect(
-          (state.shares as AsyncData<List<GroupShare>>).value.length,
-          2,
-        );
+        expect((state.shares as AsyncData<List<GroupShare>>).value.length, 2);
       },
     );
 
     test(
       'SHR-02: revokeShare() removes share optimistically and re-adds on backend error',
       () async {
-        when(() => mockRepo.fetchShares(cancelToken: any(named: 'cancelToken')))
-            .thenAnswer((_) async => [share1, share2]);
-        when(() => mockRepo.deleteShare(any(),
-              cancelToken: any(named: 'cancelToken')))
-            .thenThrow(Exception('Network error'));
+        when(
+          () => mockRepo.fetchShares(cancelToken: any(named: 'cancelToken')),
+        ).thenAnswer((_) async => [share1, share2]);
+        when(
+          () => mockRepo.deleteShare(
+            any(),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenThrow(Exception('Network error'));
 
         final notifier = container.read(sharesControllerProvider.notifier);
         await notifier.load();

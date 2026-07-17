@@ -51,10 +51,7 @@ class HoomiCard extends ConsumerWidget {
       ),
     };
 
-    final content = Padding(
-      padding: padding ?? defaultPadding,
-      child: child,
-    );
+    final content = Padding(padding: padding ?? defaultPadding, child: child);
 
     return Material(
       color: Colors.transparent,

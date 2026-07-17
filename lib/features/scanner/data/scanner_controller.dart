@@ -31,7 +31,10 @@ class ScannerController {
         uri.pathSegments.isNotEmpty) {
       final itemId = uri.pathSegments.first;
       try {
-        final item = await _repository.fetchItem(itemId, cancelToken: _cancelToken);
+        final item = await _repository.fetchItem(
+          itemId,
+          cancelToken: _cancelToken,
+        );
         return ScanResult.hoomiMatch(item.id);
       } on DioException catch (e) {
         if (e.type == DioExceptionType.cancel) rethrow;

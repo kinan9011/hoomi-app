@@ -137,7 +137,9 @@ class PrintingManufacturersScreen extends ConsumerWidget {
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Delete manufacturer'),
-        content: Text('Delete "${m.name}"? Linked filaments must be removed first.'),
+        content: Text(
+          'Delete "${m.name}"? Linked filaments must be removed first.',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
@@ -166,7 +168,9 @@ class PrintingManufacturersScreen extends ConsumerWidget {
       final message = error.toString().contains('linked')
           ? 'Cannot delete: filaments still reference this manufacturer.'
           : 'Failed to delete manufacturer. Try again.';
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(message)));
     }
   }
 }

@@ -130,7 +130,8 @@ class _BudgetTile extends ConsumerWidget {
     final progressColor = _progressColor(ratio, colors);
 
     return InkWell(
-      onTap: () => context.push(Routes.expensesBudgetDetail_(budgetId: budget.id)),
+      onTap: () =>
+          context.push(Routes.expensesBudgetDetail_(budgetId: budget.id)),
       onLongPress: () => _showDeleteDialog(context, ref, l10n, colors),
       child: Padding(
         padding: const EdgeInsets.symmetric(

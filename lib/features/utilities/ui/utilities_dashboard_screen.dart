@@ -243,8 +243,7 @@ class _UtilitiesDashboardScreenState
                       IconButton(
                         icon: const Icon(Icons.add),
                         tooltip: l10n.utilitiesAddMeterTooltip,
-                        onPressed: () =>
-                            context.push(Routes.metersCreate_),
+                        onPressed: () => context.push(Routes.metersCreate_),
                       ),
                     ],
                   ),

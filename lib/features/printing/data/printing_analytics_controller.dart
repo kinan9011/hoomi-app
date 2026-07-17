@@ -68,16 +68,17 @@ class PrintingAnalyticsState {
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
-final printingAnalyticsControllerProvider = StateNotifierProvider<
-    PrintingAnalyticsController,
-    PrintingAnalyticsState>((ref) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return PrintingAnalyticsController(
-    repository: ref.read(printingRepositoryProvider),
-    cancelToken: cancelToken,
-  )..load();
-});
+final printingAnalyticsControllerProvider =
+    StateNotifierProvider<PrintingAnalyticsController, PrintingAnalyticsState>((
+      ref,
+    ) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return PrintingAnalyticsController(
+        repository: ref.read(printingRepositoryProvider),
+        cancelToken: cancelToken,
+      )..load();
+    });
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 
@@ -125,11 +126,7 @@ class PrintingAnalyticsController
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[PrintingAnalyticsController] load failed',
-      );
+      printError(error, null, '[PrintingAnalyticsController] load failed');
       state = state.copyWith(
         status: state.summary == null
             ? PrintingAnalyticsStatus.failure
@@ -138,11 +135,7 @@ class PrintingAnalyticsController
       );
     } catch (error) {
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[PrintingAnalyticsController] load failed',
-      );
+      printError(error, null, '[PrintingAnalyticsController] load failed');
       state = state.copyWith(
         status: state.summary == null
             ? PrintingAnalyticsStatus.failure

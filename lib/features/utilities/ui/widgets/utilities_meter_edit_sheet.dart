@@ -184,7 +184,9 @@ class _UtilitiesMeterEditSheetState
               children: [
                 Expanded(
                   child: OutlinedButton(
-                    onPressed: _submitting ? null : () => Navigator.pop(context),
+                    onPressed: _submitting
+                        ? null
+                        : () => Navigator.pop(context),
                     child: Text(l10n.utilitiesInlineCancelAction),
                   ),
                 ),

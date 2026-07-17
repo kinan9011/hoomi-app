@@ -18,7 +18,9 @@ double _luminance(Color c) {
 }
 
 double _channel(double v) {
-  return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) * ((v + 0.055) / 1.055);
+  return v <= 0.03928
+      ? v / 12.92
+      : ((v + 0.055) / 1.055) * ((v + 0.055) / 1.055);
 }
 
 double _contrast(Color a, Color b) {
@@ -35,9 +37,11 @@ void main() {
       seedColor: Colors.indigo,
       brightness: Brightness.light,
     );
-    expect(_contrast(scheme.surface, scheme.onSurface),
-        greaterThanOrEqualTo(4.5),
-        reason: 'M3 light scheme surface must pass WCAG AA');
+    expect(
+      _contrast(scheme.surface, scheme.onSurface),
+      greaterThanOrEqualTo(4.5),
+      reason: 'M3 light scheme surface must pass WCAG AA',
+    );
   });
 
   test('M3 dark scheme surface vs onSurface meets 4.5:1', () {
@@ -45,9 +49,11 @@ void main() {
       seedColor: Colors.indigo,
       brightness: Brightness.dark,
     );
-    expect(_contrast(scheme.surface, scheme.onSurface),
-        greaterThanOrEqualTo(4.5),
-        reason: 'M3 dark scheme surface must pass WCAG AA');
+    expect(
+      _contrast(scheme.surface, scheme.onSurface),
+      greaterThanOrEqualTo(4.5),
+      reason: 'M3 dark scheme surface must pass WCAG AA',
+    );
   });
 
   test('M3 light primary vs onPrimary meets 4.5:1', () {
@@ -55,8 +61,10 @@ void main() {
       seedColor: Colors.indigo,
       brightness: Brightness.light,
     );
-    expect(_contrast(scheme.primary, scheme.onPrimary),
-        greaterThanOrEqualTo(4.5));
+    expect(
+      _contrast(scheme.primary, scheme.onPrimary),
+      greaterThanOrEqualTo(4.5),
+    );
   });
 
   test('M3 dark primary vs onPrimary meets 4.5:1', () {
@@ -64,8 +72,10 @@ void main() {
       seedColor: Colors.indigo,
       brightness: Brightness.dark,
     );
-    expect(_contrast(scheme.primary, scheme.onPrimary),
-        greaterThanOrEqualTo(4.5));
+    expect(
+      _contrast(scheme.primary, scheme.onPrimary),
+      greaterThanOrEqualTo(4.5),
+    );
   });
 
   test('M3 light error vs onError meets 4.5:1', () {
@@ -73,9 +83,11 @@ void main() {
       seedColor: Colors.indigo,
       brightness: Brightness.light,
     );
-    expect(_contrast(scheme.error, scheme.onError),
-        greaterThanOrEqualTo(4.5),
-        reason: 'Error states must be legible');
+    expect(
+      _contrast(scheme.error, scheme.onError),
+      greaterThanOrEqualTo(4.5),
+      reason: 'Error states must be legible',
+    );
   });
 
   test('M3 dark error vs onError meets 4.5:1', () {
@@ -83,49 +95,62 @@ void main() {
       seedColor: Colors.indigo,
       brightness: Brightness.dark,
     );
-    expect(_contrast(scheme.error, scheme.onError),
-        greaterThanOrEqualTo(4.5));
+    expect(_contrast(scheme.error, scheme.onError), greaterThanOrEqualTo(4.5));
   });
 
-  test('Hoomi accent seeds (terracotta, forest, slate, lavender) all pass in light', () {
-    final seeds = [
-      Colors.deepOrange,
-      Colors.green.shade800,
-      Colors.blueGrey,
-      Colors.deepPurple,
-    ];
-    for (final seed in seeds) {
-      final scheme = ColorScheme.fromSeed(
-        seedColor: seed,
-        brightness: Brightness.light,
-      );
-      expect(_contrast(scheme.surface, scheme.onSurface),
+  test(
+    'Hoomi accent seeds (terracotta, forest, slate, lavender) all pass in light',
+    () {
+      final seeds = [
+        Colors.deepOrange,
+        Colors.green.shade800,
+        Colors.blueGrey,
+        Colors.deepPurple,
+      ];
+      for (final seed in seeds) {
+        final scheme = ColorScheme.fromSeed(
+          seedColor: seed,
+          brightness: Brightness.light,
+        );
+        expect(
+          _contrast(scheme.surface, scheme.onSurface),
           greaterThanOrEqualTo(4.5),
-          reason: 'Hoomi seed $seed must produce AA surface in light');
-      expect(_contrast(scheme.primary, scheme.onPrimary),
+          reason: 'Hoomi seed $seed must produce AA surface in light',
+        );
+        expect(
+          _contrast(scheme.primary, scheme.onPrimary),
           greaterThanOrEqualTo(4.5),
-          reason: 'Hoomi seed $seed must produce AA primary in light');
-    }
-  });
+          reason: 'Hoomi seed $seed must produce AA primary in light',
+        );
+      }
+    },
+  );
 
-  test('Hoomi accent seeds (terracotta, forest, slate, lavender) all pass in dark', () {
-    final seeds = [
-      Colors.deepOrange,
-      Colors.green.shade800,
-      Colors.blueGrey,
-      Colors.deepPurple,
-    ];
-    for (final seed in seeds) {
-      final scheme = ColorScheme.fromSeed(
-        seedColor: seed,
-        brightness: Brightness.dark,
-      );
-      expect(_contrast(scheme.surface, scheme.onSurface),
+  test(
+    'Hoomi accent seeds (terracotta, forest, slate, lavender) all pass in dark',
+    () {
+      final seeds = [
+        Colors.deepOrange,
+        Colors.green.shade800,
+        Colors.blueGrey,
+        Colors.deepPurple,
+      ];
+      for (final seed in seeds) {
+        final scheme = ColorScheme.fromSeed(
+          seedColor: seed,
+          brightness: Brightness.dark,
+        );
+        expect(
+          _contrast(scheme.surface, scheme.onSurface),
           greaterThanOrEqualTo(4.5),
-          reason: 'Hoomi seed $seed must produce AA surface in dark');
-      expect(_contrast(scheme.primary, scheme.onPrimary),
+          reason: 'Hoomi seed $seed must produce AA surface in dark',
+        );
+        expect(
+          _contrast(scheme.primary, scheme.onPrimary),
           greaterThanOrEqualTo(4.5),
-          reason: 'Hoomi seed $seed must produce AA primary in dark');
-    }
-  });
+          reason: 'Hoomi seed $seed must produce AA primary in dark',
+        );
+      }
+    },
+  );
 }

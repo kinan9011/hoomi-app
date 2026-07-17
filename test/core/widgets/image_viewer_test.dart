@@ -5,16 +5,15 @@ import 'package:hoomi_app/core/widgets/image_viewer/viewer_image.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
 void main() {
-  testWidgets('ImageViewerScreen renders single image with action bar',
-      (tester) async {
+  testWidgets('ImageViewerScreen renders single image with action bar', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: const ImageViewerScreen(
-          images: [
-            ViewerImage.url('https://example.com/a.jpg', heroTag: 'a'),
-          ],
+          images: [ViewerImage.url('https://example.com/a.jpg', heroTag: 'a')],
           initialIndex: 0,
         ),
       ),
@@ -25,8 +24,9 @@ void main() {
     expect(find.byIcon(Icons.download_outlined), findsOneWidget);
   });
 
-  testWidgets('ImageViewerScreen shows page dots for multi-image lists',
-      (tester) async {
+  testWidgets('ImageViewerScreen shows page dots for multi-image lists', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,

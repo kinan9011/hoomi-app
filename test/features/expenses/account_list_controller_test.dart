@@ -56,12 +56,14 @@ void main() {
       );
     });
 
-    test('AccountListState.initial() has status == initial and accounts == []',
-        () {
-      const state = AccountListState.initial();
-      expect(state.status, equals(AccountListStatus.initial));
-      expect(state.accounts, isEmpty);
-      expect(state.error, isNull);
-    });
+    test(
+      'AccountListState.initial() has status == initial and accounts == []',
+      () {
+        const state = AccountListState.initial();
+        expect(state.status, equals(AccountListStatus.initial));
+        expect(state.accounts, isEmpty);
+        expect(state.error, isNull);
+      },
+    );
   });
 }

@@ -13,8 +13,8 @@ import '../models/subscription_tracker_models.dart';
 
 final subscriptionTrackerBudgetsProvider =
     FutureProvider.autoDispose<BudgetsStatusOut>((ref) {
-  return ref.read(subscriptionTrackerRepositoryProvider).fetchBudgets();
-});
+      return ref.read(subscriptionTrackerRepositoryProvider).fetchBudgets();
+    });
 
 class SubscriptionTrackerBudgetsScreen extends ConsumerWidget {
   const SubscriptionTrackerBudgetsScreen({super.key});
@@ -54,7 +54,10 @@ class SubscriptionTrackerBudgetsScreen extends ConsumerWidget {
             itemCount: status.budgets.length,
             itemBuilder: (_, i) {
               final b = status.budgets[i];
-              return _BudgetTile(budget: b, onTap: () => _editBudget(context, ref, b));
+              return _BudgetTile(
+                budget: b,
+                onTap: () => _editBudget(context, ref, b),
+              );
             },
           );
         },
@@ -68,7 +71,11 @@ class SubscriptionTrackerBudgetsScreen extends ConsumerWidget {
     );
   }
 
-  Future<void> _editBudget(BuildContext context, WidgetRef ref, BudgetStatusOut? existing) async {
+  Future<void> _editBudget(
+    BuildContext context,
+    WidgetRef ref,
+    BudgetStatusOut? existing,
+  ) async {
     final moneyCtl = TextEditingController(
       text: existing != null ? existing.limit.toStringAsFixed(2) : '',
     );
@@ -91,7 +98,9 @@ class SubscriptionTrackerBudgetsScreen extends ConsumerWidget {
                 controller: moneyCtl,
                 keyboardType: TextInputType.number,
                 decoration: InputDecoration(
-                  labelText: AppLocalizations.of(ctx)!.subTrackerBudgetMonthlyLimit,
+                  labelText: AppLocalizations.of(
+                    ctx,
+                  )!.subTrackerBudgetMonthlyLimit,
                 ),
               ),
               const SizedBox(height: HoomiSpacing.sm),
@@ -120,11 +129,10 @@ class SubscriptionTrackerBudgetsScreen extends ConsumerWidget {
     final repo = ref.read(subscriptionTrackerRepositoryProvider);
     final current = (await repo.fetchBudgets()).budgets;
     final next = <BudgetSetInput>[
-      ...current.where((b) => b.currency != currency).map(
-            (b) => BudgetSetInput(
-              monthlyLimit: b.limit,
-              currency: b.currency,
-            ),
+      ...current
+          .where((b) => b.currency != currency)
+          .map(
+            (b) => BudgetSetInput(monthlyLimit: b.limit, currency: b.currency),
           ),
       BudgetSetInput(monthlyLimit: limit, currency: currency),
     ];

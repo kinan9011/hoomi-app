@@ -8,11 +8,7 @@ import '../../../../core/theme/appearance_notifier.dart';
 import '../../models/shopping_models.dart';
 
 class ShoppingListCard extends ConsumerWidget {
-  const ShoppingListCard({
-    super.key,
-    required this.list,
-    this.onTap,
-  });
+  const ShoppingListCard({super.key, required this.list, this.onTap});
   final ShoppingListOut list;
   final VoidCallback? onTap;
 
@@ -70,8 +66,9 @@ class ShoppingListCard extends ConsumerWidget {
                     ),
                     decoration: BoxDecoration(
                       color: statusColor.withValues(alpha: 0.15),
-                      borderRadius:
-                          BorderRadius.circular(HoomiSpacing.radiusFull),
+                      borderRadius: BorderRadius.circular(
+                        HoomiSpacing.radiusFull,
+                      ),
                     ),
                     child: Text(
                       statusLabel,
@@ -88,9 +85,7 @@ class ShoppingListCard extends ConsumerWidget {
                 const SizedBox(height: HoomiSpacing.xs),
                 Text(
                   list.description,
-                  style: textTheme.bodySmall?.copyWith(
-                    color: colors.inkMuted,
-                  ),
+                  style: textTheme.bodySmall?.copyWith(color: colors.inkMuted),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -123,10 +118,7 @@ class ShoppingListCard extends ConsumerWidget {
                       ),
                     ),
                   const Spacer(),
-                  Icon(
-                    Icons.chevron_right,
-                    color: colors.inkMuted,
-                  ),
+                  Icon(Icons.chevron_right, color: colors.inkMuted),
                 ],
               ),
             ],

@@ -141,13 +141,18 @@ class RecipeListController extends StateNotifier<RecipeListState> {
     }
 
     try {
-      final results = await _repository.fetchRecipes(query, cancelToken: _cancelToken);
+      final results = await _repository.fetchRecipes(
+        query,
+        cancelToken: _cancelToken,
+      );
       if (requestId != _requestId) return;
 
       state = state.copyWith(
         query: query,
         recipes: results,
-        status: results.isEmpty ? RecipeListStatus.empty : RecipeListStatus.loaded,
+        status: results.isEmpty
+            ? RecipeListStatus.empty
+            : RecipeListStatus.loaded,
         clearError: true,
       );
     } on DioException catch (e) {

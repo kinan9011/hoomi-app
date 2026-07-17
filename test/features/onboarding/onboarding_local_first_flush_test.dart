@@ -20,10 +20,10 @@ class _RecordingRepo implements PreferencesRepository {
 
   @override
   Future<UserPreferences> get() async => const UserPreferences(
-        locale: 'en',
-        currency: 'USD',
-        enabledModules: <String>[],
-      );
+    locale: 'en',
+    currency: 'USD',
+    enabledModules: <String>[],
+  );
 
   @override
   Future<UserPreferences> patch(UserPreferences prefs) async {
@@ -34,15 +34,15 @@ class _RecordingRepo implements PreferencesRepository {
 }
 
 Widget _wrap(Widget child) => MaterialApp(
-      theme: AppTheme.buildTheme(
-        state: const AppearanceState(),
-        brightness: Brightness.light,
-      ),
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      locale: const Locale('en'),
-      home: child,
-    );
+  theme: AppTheme.buildTheme(
+    state: const AppearanceState(),
+    brightness: Brightness.light,
+  ),
+  localizationsDelegates: AppLocalizations.localizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,
+  locale: const Locale('en'),
+  home: child,
+);
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -53,9 +53,9 @@ void main() {
     'onboarding saves draft locally with no backend PATCH; sign-in flush PATCHes then clears',
     (tester) async {
       final repo = _RecordingRepo();
-      final container = ProviderContainer(overrides: [
-        preferencesRepositoryProvider.overrideWithValue(repo),
-      ]);
+      final container = ProviderContainer(
+        overrides: [preferencesRepositoryProvider.overrideWithValue(repo)],
+      );
       addTearDown(container.dispose);
 
       await tester.pumpWidget(
@@ -81,8 +81,11 @@ void main() {
       await tester.tap(find.text('Sign In'));
       await tester.pumpAndSettle();
 
-      expect(repo.patchCount, 0,
-          reason: 'no pre-auth backend PATCH during onboarding');
+      expect(
+        repo.patchCount,
+        0,
+        reason: 'no pre-auth backend PATCH during onboarding',
+      );
 
       final store = container.read(onboardingDraftStoreProvider);
       final draft = await store.read();

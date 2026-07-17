@@ -57,8 +57,9 @@ class SupplyItemGridCard extends StatelessWidget {
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: colors.surfaceAlt,
-                      borderRadius:
-                          BorderRadius.circular(HoomiSpacing.radiusXs),
+                      borderRadius: BorderRadius.circular(
+                        HoomiSpacing.radiusXs,
+                      ),
                     ),
                     child: hasIcon
                         ? Text(item.icon, style: const TextStyle(fontSize: 24))

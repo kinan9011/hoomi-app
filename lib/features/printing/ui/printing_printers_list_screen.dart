@@ -104,14 +104,7 @@ class _PrintingPrintersListScreenState
         onRefresh: notifier.refresh,
         child: state.printers.isEmpty
             ? _buildEmptyState(context, l10n)
-            : _buildList(
-                context,
-                ref,
-                l10n,
-                state.printers,
-                notifier,
-                density,
-              ),
+            : _buildList(context, ref, l10n, state.printers, notifier, density),
       ),
     );
   }
@@ -153,8 +146,10 @@ class _PrintingPrintersListScreenState
         final printer = printers[index];
         return _PrinterRow(
           printer: printer,
-          onToggle: (value) => _onToggle(context, ref, l10n, notifier, printer, value),
-          onTap: () => context.push(Routes.printingPrinterDetail_(id: printer.id)),
+          onToggle: (value) =>
+              _onToggle(context, ref, l10n, notifier, printer, value),
+          onTap: () =>
+              context.push(Routes.printingPrinterDetail_(id: printer.id)),
         );
       },
     );
@@ -225,11 +220,7 @@ class _PrinterRow extends StatelessWidget {
       onTap: onTap,
       child: Row(
         children: [
-          Icon(
-            Icons.precision_manufacturing,
-            color: colors.accent,
-            size: 28,
-          ),
+          Icon(Icons.precision_manufacturing, color: colors.accent, size: 28),
           const SizedBox(width: HoomiSpacing.md),
           Expanded(
             child: Column(
@@ -247,9 +238,9 @@ class _PrinterRow extends StatelessWidget {
                 const SizedBox(height: HoomiSpacing.xs),
                 Text(
                   printer.moonrakerUrl.isEmpty ? '—' : printer.moonrakerUrl,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: colors.inkMuted,
-                  ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -275,10 +266,7 @@ class _PrinterRow extends StatelessWidget {
             ),
           ),
           const SizedBox(width: HoomiSpacing.sm),
-          Switch(
-            value: printer.enabled,
-            onChanged: onToggle,
-          ),
+          Switch(value: printer.enabled, onChanged: onToggle),
         ],
       ),
     );

@@ -23,11 +23,7 @@ Future<bool> showRecipeStepEditDialog({
 }
 
 class RecipeStepEditDialog extends ConsumerStatefulWidget {
-  const RecipeStepEditDialog({
-    super.key,
-    required this.recipeId,
-    this.initial,
-  });
+  const RecipeStepEditDialog({super.key, required this.recipeId, this.initial});
 
   final String recipeId;
   final RecipeStepOut? initial;
@@ -124,16 +120,19 @@ class _RecipeStepEditDialogState extends ConsumerState<RecipeStepEditDialog> {
               SubStepData(text: subs[i], durationMinutes: 0, position: i),
           ];
 
-    final controller =
-        ref.read(recipeDetailControllerProvider(widget.recipeId).notifier);
+    final controller = ref.read(
+      recipeDetailControllerProvider(widget.recipeId).notifier,
+    );
 
     if (widget.initial == null) {
-      await controller.createStep(RecipeStepCreate(
-        title: title.isEmpty ? null : title,
-        body: body.isEmpty ? null : body,
-        durationMinutes: duration,
-        subSteps: subStepPayload,
-      ));
+      await controller.createStep(
+        RecipeStepCreate(
+          title: title.isEmpty ? null : title,
+          body: body.isEmpty ? null : body,
+          durationMinutes: duration,
+          subSteps: subStepPayload,
+        ),
+      );
     } else {
       await controller.updateStep(
         widget.initial!.id,
@@ -179,9 +178,7 @@ class _RecipeStepEditDialogState extends ConsumerState<RecipeStepEditDialog> {
               TextField(
                 controller: _durationCtrl,
                 keyboardType: TextInputType.number,
-                decoration: const InputDecoration(
-                  labelText: 'Duration (min)',
-                ),
+                decoration: const InputDecoration(labelText: 'Duration (min)'),
               ),
               const SizedBox(height: HoomiSpacing.md),
               Align(
@@ -209,8 +206,10 @@ class _RecipeStepEditDialogState extends ConsumerState<RecipeStepEditDialog> {
                         ),
                       ),
                       IconButton(
-                        icon: Icon(Icons.remove_circle_outline,
-                            color: colors.danger),
+                        icon: Icon(
+                          Icons.remove_circle_outline,
+                          color: colors.danger,
+                        ),
                         onPressed: () => _removeSubStep(i),
                       ),
                     ],
@@ -264,10 +263,7 @@ class _RecipeStepEditDialogState extends ConsumerState<RecipeStepEditDialog> {
           onPressed: () => Navigator.pop(context, false),
           child: const Text('Cancel'),
         ),
-        FilledButton(
-          onPressed: _save,
-          child: const Text('Save'),
-        ),
+        FilledButton(onPressed: _save, child: const Text('Save')),
       ],
     );
   }

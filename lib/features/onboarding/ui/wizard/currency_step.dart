@@ -41,7 +41,8 @@ class CurrencyStep extends ConsumerWidget {
       subtitle: l.onboardingStepCurrencySubtitle,
       body: DropdownButtonFormField<String>(
         key: const ValueKey('wizard.currency.dropdown'),
-        initialValue: _fallbackCurrencies
+        initialValue:
+            _fallbackCurrencies
                 .map((c) => c.$1)
                 .contains(flow.inProgress.currency)
             ? flow.inProgress.currency
@@ -57,10 +58,7 @@ class CurrencyStep extends ConsumerWidget {
         ),
         items: _fallbackCurrencies
             .map(
-              (c) => DropdownMenuItem<String>(
-                value: c.$1,
-                child: Text(c.$2),
-              ),
+              (c) => DropdownMenuItem<String>(value: c.$1, child: Text(c.$2)),
             )
             .toList(),
         onChanged: (v) {

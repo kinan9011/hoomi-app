@@ -53,17 +53,17 @@ class PrintingWeightGauge extends StatelessWidget {
             children: [
               Text(
                 l10n.printingWeightRemaining,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600),
               ),
               const Spacer(),
               Text(
                 '${remaining.toStringAsFixed(0)}g / ${initial.toStringAsFixed(0)}g',
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: gaugeColor,
-                    ),
+                  fontWeight: FontWeight.w600,
+                  color: gaugeColor,
+                ),
               ),
             ],
           ),

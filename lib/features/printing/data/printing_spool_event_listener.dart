@@ -26,7 +26,7 @@ class PrintingSpoolEventState {
 class PrintingSpoolEventListener
     extends StateNotifier<PrintingSpoolEventState> {
   PrintingSpoolEventListener(this._ref)
-      : super(const PrintingSpoolEventState()) {
+    : super(const PrintingSpoolEventState()) {
     _plugin = FlutterLocalNotificationsPlugin();
     _init();
     _sub = _ref.listen<AsyncValue<WsEvent>>(
@@ -61,7 +61,8 @@ class PrintingSpoolEventListener
       );
       await _plugin
           .resolvePlatformSpecificImplementation<
-              AndroidFlutterLocalNotificationsPlugin>()
+            AndroidFlutterLocalNotificationsPlugin
+          >()
           ?.createNotificationChannel(_channel);
       state = const PrintingSpoolEventState(initialized: true);
     } catch (e) {
@@ -134,7 +135,9 @@ class PrintingSpoolEventListener
 
 /// Side-effecting provider. Watching it (or `ref.read`ing it) keeps the
 /// subscription alive for the life of the watcher.
-final printingSpoolEventListenerProvider = StateNotifierProvider<
-    PrintingSpoolEventListener, PrintingSpoolEventState>((ref) {
-  return PrintingSpoolEventListener(ref);
-});
+final printingSpoolEventListenerProvider =
+    StateNotifierProvider<PrintingSpoolEventListener, PrintingSpoolEventState>((
+      ref,
+    ) {
+      return PrintingSpoolEventListener(ref);
+    });

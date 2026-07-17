@@ -73,15 +73,9 @@ class MaintenanceAlert with _$MaintenanceAlert {
     required String itemId,
     required String itemName,
     required String name,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     required DateTime? scheduledDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? completedDate,
     String? description,
     @Default(0) @JsonKey(fromJson: _numFromJson) num cost,
@@ -118,4 +112,3 @@ DateTime? _nullableDateTimeFromJson(Object? value) {
 
   return null;
 }
-

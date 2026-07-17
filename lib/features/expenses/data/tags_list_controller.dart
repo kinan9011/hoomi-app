@@ -51,19 +51,19 @@ class TagsListState {
 
 /// Family by `String?` — null means "all orphan tags", non-null means "tags for
 /// that group".
-final tagsListControllerProvider = StateNotifierProvider.family<
-  TagsListController,
-  TagsListState,
-  String?
->((ref, groupId) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return TagsListController(
-    repository: ref.read(expensesRepositoryProvider),
-    groupId: groupId,
-    cancelToken: cancelToken,
-  )..load();
-});
+final tagsListControllerProvider =
+    StateNotifierProvider.family<TagsListController, TagsListState, String?>((
+      ref,
+      groupId,
+    ) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return TagsListController(
+        repository: ref.read(expensesRepositoryProvider),
+        groupId: groupId,
+        cancelToken: cancelToken,
+      )..load();
+    });
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 

@@ -58,13 +58,13 @@ class _SupplyRestockDialogState extends State<SupplyRestockDialog> {
             TextFormField(
               controller: _controller,
               autofocus: true,
-              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
               inputFormatters: [
                 FilteringTextInputFormatter.allow(RegExp(r'[0-9.]')),
               ],
-              decoration: InputDecoration(
-                labelText: l10n.pantryBatchQtyLabel,
-              ),
+              decoration: InputDecoration(labelText: l10n.pantryBatchQtyLabel),
               validator: (v) {
                 final n = num.tryParse((v ?? '').trim());
                 if (n == null || n <= 0) {

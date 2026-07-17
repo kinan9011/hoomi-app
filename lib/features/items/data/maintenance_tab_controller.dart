@@ -50,23 +50,27 @@ class MaintenanceTabState {
       entries: entries ?? this.entries,
       isSubmitting: isSubmitting ?? this.isSubmitting,
       error: clearError ? null : (error ?? this.error),
-      mutationError:
-          clearMutationError ? null : (mutationError ?? this.mutationError),
+      mutationError: clearMutationError
+          ? null
+          : (mutationError ?? this.mutationError),
     );
   }
 }
 
 // CRITICAL: No ..load() — widget initState triggers load via addPostFrameCallback
-final maintenanceTabControllerProvider = StateNotifierProvider.autoDispose.family<
-    MaintenanceTabController, MaintenanceTabState, String>((ref, itemId) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return MaintenanceTabController(
-    itemId: itemId,
-    repository: ref.read(itemsRepositoryProvider),
-    cancelToken: cancelToken,
-  );
-});
+final maintenanceTabControllerProvider = StateNotifierProvider.autoDispose
+    .family<MaintenanceTabController, MaintenanceTabState, String>((
+      ref,
+      itemId,
+    ) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return MaintenanceTabController(
+        itemId: itemId,
+        repository: ref.read(itemsRepositoryProvider),
+        cancelToken: cancelToken,
+      );
+    });
 
 class MaintenanceTabController extends StateNotifier<MaintenanceTabState> {
   MaintenanceTabController({
@@ -89,7 +93,10 @@ class MaintenanceTabController extends StateNotifier<MaintenanceTabState> {
     );
 
     try {
-      final entries = await _repository.fetchItemMaintenance(state.itemId, cancelToken: _cancelToken);
+      final entries = await _repository.fetchItemMaintenance(
+        state.itemId,
+        cancelToken: _cancelToken,
+      );
       state = state.copyWith(
         status: MaintenanceTabStatus.loaded,
         entries: entries,
@@ -97,10 +104,7 @@ class MaintenanceTabController extends StateNotifier<MaintenanceTabState> {
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[MaintenanceTabController] load failed');
-      state = state.copyWith(
-        status: MaintenanceTabStatus.failure,
-        error: e,
-      );
+      state = state.copyWith(status: MaintenanceTabStatus.failure, error: e);
     } catch (error) {
       printError(error, null, '[MaintenanceTabController] load failed');
       state = state.copyWith(
@@ -114,7 +118,11 @@ class MaintenanceTabController extends StateNotifier<MaintenanceTabState> {
     state = state.copyWith(isSubmitting: true, clearMutationError: true);
 
     try {
-      await _repository.createMaintenanceEntry(state.itemId, request, cancelToken: _cancelToken);
+      await _repository.createMaintenanceEntry(
+        state.itemId,
+        request,
+        cancelToken: _cancelToken,
+      );
       await load();
       state = state.copyWith(isSubmitting: false);
     } catch (error) {
@@ -123,11 +131,18 @@ class MaintenanceTabController extends StateNotifier<MaintenanceTabState> {
     }
   }
 
-  Future<void> updateEntry(String entryId, MaintenanceEntryUpdate request) async {
+  Future<void> updateEntry(
+    String entryId,
+    MaintenanceEntryUpdate request,
+  ) async {
     state = state.copyWith(isSubmitting: true, clearMutationError: true);
 
     try {
-      await _repository.updateMaintenanceEntry(entryId, request, cancelToken: _cancelToken);
+      await _repository.updateMaintenanceEntry(
+        entryId,
+        request,
+        cancelToken: _cancelToken,
+      );
       await load();
       state = state.copyWith(isSubmitting: false);
     } catch (error) {
@@ -153,7 +168,10 @@ class MaintenanceTabController extends StateNotifier<MaintenanceTabState> {
     );
 
     try {
-      await _repository.deleteMaintenanceEntry(entryId, cancelToken: _cancelToken);
+      await _repository.deleteMaintenanceEntry(
+        entryId,
+        cancelToken: _cancelToken,
+      );
       state = state.copyWith(isSubmitting: false);
     } catch (error) {
       printError(error, null, '[MaintenanceTabController] deleteEntry failed');

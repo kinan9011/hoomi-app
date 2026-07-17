@@ -65,44 +65,62 @@ void main() {
   });
 
   test('load calls all three repository methods', () async {
-    when(() => repository.fetchStatistics(
-              cancelToken: any(named: 'cancelToken'),
-            )).thenAnswer((_) async => stats);
     when(
-      () => repository.fetchRecentItems(pageSize: any(named: 'pageSize'), cancelToken: any(named: 'cancelToken')),
+      () => repository.fetchStatistics(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => stats);
+    when(
+      () => repository.fetchRecentItems(
+        pageSize: any(named: 'pageSize'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
     ).thenAnswer(
       (_) async =>
           RecentItemsPage(page: 1, pageSize: 10, total: 1, items: recentItems),
     );
     when(
-      () => repository.fetchMaintenanceAlerts(limit: any(named: 'limit'), cancelToken: any(named: 'cancelToken')),
+      () => repository.fetchMaintenanceAlerts(
+        limit: any(named: 'limit'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
     ).thenAnswer((_) async => alerts);
 
     await controller.load();
 
-    verify(() => repository.fetchStatistics(
-              cancelToken: any(named: 'cancelToken'),
-            )).called(1);
     verify(
-      () => repository.fetchRecentItems(pageSize: any(named: 'pageSize'), cancelToken: any(named: 'cancelToken')),
+      () => repository.fetchStatistics(cancelToken: any(named: 'cancelToken')),
     ).called(1);
     verify(
-      () => repository.fetchMaintenanceAlerts(limit: any(named: 'limit'), cancelToken: any(named: 'cancelToken')),
+      () => repository.fetchRecentItems(
+        pageSize: any(named: 'pageSize'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).called(1);
+    verify(
+      () => repository.fetchMaintenanceAlerts(
+        limit: any(named: 'limit'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
     ).called(1);
   });
 
   test('full success sets sections to loaded states', () async {
-    when(() => repository.fetchStatistics(
-              cancelToken: any(named: 'cancelToken'),
-            )).thenAnswer((_) async => stats);
     when(
-      () => repository.fetchRecentItems(pageSize: any(named: 'pageSize'), cancelToken: any(named: 'cancelToken')),
+      () => repository.fetchStatistics(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => stats);
+    when(
+      () => repository.fetchRecentItems(
+        pageSize: any(named: 'pageSize'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
     ).thenAnswer(
       (_) async =>
           RecentItemsPage(page: 1, pageSize: 10, total: 1, items: recentItems),
     );
     when(
-      () => repository.fetchMaintenanceAlerts(limit: any(named: 'limit'), cancelToken: any(named: 'cancelToken')),
+      () => repository.fetchMaintenanceAlerts(
+        limit: any(named: 'limit'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
     ).thenAnswer((_) async => alerts);
 
     await controller.load();
@@ -119,10 +137,14 @@ void main() {
     'stats failure with recent and maintenance success keeps partial dashboard usable',
     () async {
       when(
-        () => repository.fetchStatistics(cancelToken: any(named: 'cancelToken')),
+        () =>
+            repository.fetchStatistics(cancelToken: any(named: 'cancelToken')),
       ).thenThrow(const NetworkException(message: 'offline'));
       when(
-        () => repository.fetchRecentItems(pageSize: any(named: 'pageSize'), cancelToken: any(named: 'cancelToken')),
+        () => repository.fetchRecentItems(
+          pageSize: any(named: 'pageSize'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
       ).thenAnswer(
         (_) async => RecentItemsPage(
           page: 1,
@@ -132,7 +154,10 @@ void main() {
         ),
       );
       when(
-        () => repository.fetchMaintenanceAlerts(limit: any(named: 'limit'), cancelToken: any(named: 'cancelToken')),
+        () => repository.fetchMaintenanceAlerts(
+          limit: any(named: 'limit'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
       ).thenAnswer((_) async => alerts);
 
       await controller.load();
@@ -156,10 +181,16 @@ void main() {
       () => repository.fetchStatistics(cancelToken: any(named: 'cancelToken')),
     ).thenThrow(const NetworkException(message: 'offline'));
     when(
-      () => repository.fetchRecentItems(pageSize: any(named: 'pageSize'), cancelToken: any(named: 'cancelToken')),
+      () => repository.fetchRecentItems(
+        pageSize: any(named: 'pageSize'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
     ).thenThrow(const NetworkException(message: 'offline'));
     when(
-      () => repository.fetchMaintenanceAlerts(limit: any(named: 'limit'), cancelToken: any(named: 'cancelToken')),
+      () => repository.fetchMaintenanceAlerts(
+        limit: any(named: 'limit'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
     ).thenThrow(const NetworkException(message: 'offline'));
 
     await controller.load();
@@ -171,11 +202,15 @@ void main() {
   test(
     'refresh keeps previous loaded data while isRefreshing is true',
     () async {
-      when(() => repository.fetchStatistics(
-              cancelToken: any(named: 'cancelToken'),
-            )).thenAnswer((_) async => stats);
       when(
-        () => repository.fetchRecentItems(pageSize: any(named: 'pageSize'), cancelToken: any(named: 'cancelToken')),
+        () =>
+            repository.fetchStatistics(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => stats);
+      when(
+        () => repository.fetchRecentItems(
+          pageSize: any(named: 'pageSize'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
       ).thenAnswer(
         (_) async => RecentItemsPage(
           page: 1,
@@ -185,7 +220,10 @@ void main() {
         ),
       );
       when(
-        () => repository.fetchMaintenanceAlerts(limit: any(named: 'limit'), cancelToken: any(named: 'cancelToken')),
+        () => repository.fetchMaintenanceAlerts(
+          limit: any(named: 'limit'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
       ).thenAnswer((_) async => alerts);
 
       await controller.load();
@@ -195,13 +233,20 @@ void main() {
       final alertsCompleter = Completer<List<MaintenanceAlert>>();
 
       when(
-        () => repository.fetchStatistics(cancelToken: any(named: 'cancelToken')),
+        () =>
+            repository.fetchStatistics(cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) => statsCompleter.future);
       when(
-        () => repository.fetchRecentItems(pageSize: any(named: 'pageSize'), cancelToken: any(named: 'cancelToken')),
+        () => repository.fetchRecentItems(
+          pageSize: any(named: 'pageSize'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
       ).thenAnswer((_) => recentCompleter.future);
       when(
-        () => repository.fetchMaintenanceAlerts(limit: any(named: 'limit'), cancelToken: any(named: 'cancelToken')),
+        () => repository.fetchMaintenanceAlerts(
+          limit: any(named: 'limit'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
       ).thenAnswer((_) => alertsCompleter.future);
 
       final refreshFuture = controller.refresh();

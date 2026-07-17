@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/hoomi_color_picker_field.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/category_form_controller.dart';
 import '../data/category_list_controller.dart';
@@ -72,11 +73,6 @@ const List<String> kCategoryIcons = [
 ];
 
 // ─── Private Helpers ──────────────────────────────────────────────────────────
-
-Color _hexToColor(String hex) {
-  final cleaned = hex.replaceFirst('#', '').padLeft(6, '0').substring(0, 6);
-  return Color(int.tryParse('FF$cleaned', radix: 16) ?? 0xFF9E9E9E);
-}
 
 IconData _materialIconFromName(String name) {
   const map = <String, IconData>{
@@ -276,9 +272,9 @@ class _ExpensesCategoryFormScreenState
                 ),
               ),
               const SizedBox(height: HoomiSpacing.sm),
-              _ColorSwatchGrid(
-                selected: _color,
-                onSelected: (c) => setState(() => _color = c),
+              HoomiColorPickerField(
+                value: _color,
+                onChanged: (c) => setState(() => _color = c),
               ),
               const SizedBox(height: HoomiSpacing.lg),
               // ── Icon picker ──
@@ -319,63 +315,6 @@ class _ExpensesCategoryFormScreenState
           ),
         ),
       ),
-    );
-  }
-}
-
-// ─── _ColorSwatchGrid ─────────────────────────────────────────────────────────
-
-class _ColorSwatchGrid extends StatelessWidget {
-  const _ColorSwatchGrid({required this.selected, required this.onSelected});
-
-  final String selected;
-  final void Function(String) onSelected;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-
-    return GridView.count(
-      crossAxisCount: 4,
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      crossAxisSpacing: HoomiSpacing.xs,
-      mainAxisSpacing: HoomiSpacing.xs,
-      children: kCategoryColors.map((hex) {
-        final isSelected = hex == selected;
-        return Semantics(
-          label: hex,
-          selected: isSelected,
-          button: true,
-          child: GestureDetector(
-            onTap: () => onSelected(hex),
-            child: Container(
-              width: 44,
-              height: 44,
-              margin: const EdgeInsets.all(HoomiSpacing.xs),
-              decoration: BoxDecoration(
-                color: _hexToColor(hex),
-                shape: BoxShape.circle,
-                border: Border.all(
-                  color: isSelected ? colors.accent : Colors.transparent,
-                  width: 2.5,
-                ),
-                boxShadow: isSelected
-                    ? [
-                        BoxShadow(
-                          color: colors.accent.withValues(alpha: 0.3),
-                          blurRadius: 4,
-                        ),
-                      ]
-                    : [],
-              ),
-              child: isSelected
-                  ? const Icon(Icons.check, color: Colors.white, size: 20)
-                  : null,
-            ),
-          ),
-        );
-      }).toList(),
     );
   }
 }

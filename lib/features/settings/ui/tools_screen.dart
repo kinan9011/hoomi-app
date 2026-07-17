@@ -29,15 +29,13 @@ class ToolsScreen extends ConsumerWidget {
             leading: const Icon(Icons.upload_file_outlined),
             title: const Text('Export as CSV'),
             subtitle: const Text('Download items as a spreadsheet'),
-            onTap:
-                state.isSubmitting ? null : () => _onExportCsv(context, ref),
+            onTap: state.isSubmitting ? null : () => _onExportCsv(context, ref),
           ),
           ListTile(
             leading: const Icon(Icons.download_outlined),
             title: const Text('Import from CSV'),
             subtitle: const Text('Upload a CSV to add items'),
-            onTap:
-                state.isSubmitting ? null : () => _onImportCsv(context, ref),
+            onTap: state.isSubmitting ? null : () => _onImportCsv(context, ref),
           ),
           const Divider(),
           // Section: Backup
@@ -46,19 +44,17 @@ class ToolsScreen extends ConsumerWidget {
             leading: const Icon(Icons.backup_outlined),
             title: const Text('Export Full Backup'),
             subtitle: const Text('Download all data as a backup file'),
-            onTap:
-                state.isSubmitting
-                    ? null
-                    : () => _onExportBackup(context, ref),
+            onTap: state.isSubmitting
+                ? null
+                : () => _onExportBackup(context, ref),
           ),
           ListTile(
             leading: const Icon(Icons.restore_outlined),
             title: const Text('Import Backup'),
             subtitle: const Text('Restore from a backup file'),
-            onTap:
-                state.isSubmitting
-                    ? null
-                    : () => _onImportBackup(context, ref),
+            onTap: state.isSubmitting
+                ? null
+                : () => _onImportBackup(context, ref),
           ),
           const Divider(),
           // Section: Utilities
@@ -66,53 +62,53 @@ class ToolsScreen extends ConsumerWidget {
           ListTile(
             leading: const Icon(Icons.tag_outlined),
             title: const Text('Ensure Asset IDs'),
-            trailing:
-                state.isSubmitting ? const CircularProgressIndicator() : null,
-            onTap:
-                state.isSubmitting
-                    ? null
-                    : () => _onEnsureAssetIds(context, ref),
+            trailing: state.isSubmitting
+                ? const CircularProgressIndicator()
+                : null,
+            onTap: state.isSubmitting
+                ? null
+                : () => _onEnsureAssetIds(context, ref),
           ),
           ListTile(
             leading: const Icon(Icons.photo_outlined),
             title: const Text('Set Primary Photos'),
-            trailing:
-                state.isSubmitting ? const CircularProgressIndicator() : null,
-            onTap:
-                state.isSubmitting
-                    ? null
-                    : () => _onSetPrimaryPhotos(context, ref),
+            trailing: state.isSubmitting
+                ? const CircularProgressIndicator()
+                : null,
+            onTap: state.isSubmitting
+                ? null
+                : () => _onSetPrimaryPhotos(context, ref),
           ),
           ListTile(
             leading: const Icon(Icons.image_outlined),
             title: const Text('Create Missing Thumbnails'),
-            trailing:
-                state.isSubmitting ? const CircularProgressIndicator() : null,
-            onTap:
-                state.isSubmitting
-                    ? null
-                    : () => _onCreateMissingThumbnails(context, ref),
+            trailing: state.isSubmitting
+                ? const CircularProgressIndicator()
+                : null,
+            onTap: state.isSubmitting
+                ? null
+                : () => _onCreateMissingThumbnails(context, ref),
           ),
           ListTile(
             leading: const Icon(Icons.schedule_outlined),
             title: const Text('Zero Item Time Fields'),
-            trailing:
-                state.isSubmitting ? const CircularProgressIndicator() : null,
-            onTap:
-                state.isSubmitting
-                    ? null
-                    : () => _onZeroItemTimeFields(context, ref),
+            trailing: state.isSubmitting
+                ? const CircularProgressIndicator()
+                : null,
+            onTap: state.isSubmitting
+                ? null
+                : () => _onZeroItemTimeFields(context, ref),
           ),
           ListTile(
             leading: const Icon(Icons.numbers_outlined),
             title: const Text('Ensure Import References'),
             subtitle: const Text('Backfill missing import source IDs'),
-            trailing:
-                state.isSubmitting ? const CircularProgressIndicator() : null,
-            onTap:
-                state.isSubmitting
-                    ? null
-                    : () => _onEnsureImportRefs(context, ref),
+            trailing: state.isSubmitting
+                ? const CircularProgressIndicator()
+                : null,
+            onTap: state.isSubmitting
+                ? null
+                : () => _onEnsureImportRefs(context, ref),
           ),
           const Divider(),
           // Section: Danger Zone
@@ -124,15 +120,12 @@ class ToolsScreen extends ConsumerWidget {
             ),
             title: Text(
               'Wipe Inventory',
-              style: TextStyle(
-                color: Theme.of(context).colorScheme.error,
-              ),
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
             subtitle: const Text('Permanently delete all items'),
-            onTap:
-                state.isSubmitting
-                    ? null
-                    : () => _onWipeInventory(context, ref),
+            onTap: state.isSubmitting
+                ? null
+                : () => _onWipeInventory(context, ref),
           ),
           if (state.isSubmitting)
             const Padding(
@@ -145,9 +138,9 @@ class ToolsScreen extends ConsumerWidget {
   }
 
   Future<void> _onExportCsv(BuildContext context, WidgetRef ref) async {
-    final bytes = await ref
-        .read(toolsControllerProvider.notifier)
-        .exportBackup(['items']);
+    final bytes = await ref.read(toolsControllerProvider.notifier).exportBackup(
+      ['items'],
+    );
     if (bytes == null) return;
     if (!context.mounted) return;
     File? tempFile;
@@ -161,9 +154,9 @@ class ToolsScreen extends ConsumerWidget {
     } catch (e) {
       printLog('[ToolsScreen] _onExportCsv: $e');
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Export failed.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Export failed.')));
     } finally {
       await tempFile?.delete().catchError((_) => File(''));
     }
@@ -186,8 +179,7 @@ class ToolsScreen extends ConsumerWidget {
     showDialog<void>(
       context: context,
       barrierDismissible: false,
-      builder:
-          (_) => const Center(child: CircularProgressIndicator()),
+      builder: (_) => const Center(child: CircularProgressIndicator()),
     );
 
     final ok = await ref
@@ -198,9 +190,7 @@ class ToolsScreen extends ConsumerWidget {
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(
-          ok ? 'CSV imported successfully.' : 'Import failed.',
-        ),
+        content: Text(ok ? 'CSV imported successfully.' : 'Import failed.'),
       ),
     );
   }
@@ -219,9 +209,9 @@ class ToolsScreen extends ConsumerWidget {
         .exportBackup(modules);
     if (!context.mounted) return;
     if (bytes == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Backup export failed.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Backup export failed.')));
       return;
     }
 
@@ -236,9 +226,9 @@ class ToolsScreen extends ConsumerWidget {
     } catch (e) {
       printLog('[ToolsScreen] _onExportBackup: $e');
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Backup export failed.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Backup export failed.')));
     } finally {
       await tempFile?.delete().catchError((_) => File(''));
     }
@@ -270,9 +260,7 @@ class ToolsScreen extends ConsumerWidget {
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(
-          ok ? 'Backup imported successfully.' : 'Import failed.',
-        ),
+        content: Text(ok ? 'Backup imported successfully.' : 'Import failed.'),
       ),
     );
   }
@@ -282,9 +270,9 @@ class ToolsScreen extends ConsumerWidget {
         .read(toolsControllerProvider.notifier)
         .runEnsureAssetIds();
     if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(ok ? 'Done.' : 'Operation failed.')),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(ok ? 'Done.' : 'Operation failed.')));
   }
 
   Future<void> _onSetPrimaryPhotos(BuildContext context, WidgetRef ref) async {
@@ -292,9 +280,9 @@ class ToolsScreen extends ConsumerWidget {
         .read(toolsControllerProvider.notifier)
         .runSetPrimaryPhotos();
     if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(ok ? 'Done.' : 'Operation failed.')),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(ok ? 'Done.' : 'Operation failed.')));
   }
 
   Future<void> _onCreateMissingThumbnails(
@@ -305,9 +293,9 @@ class ToolsScreen extends ConsumerWidget {
         .read(toolsControllerProvider.notifier)
         .runCreateMissingThumbnails();
     if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(ok ? 'Done.' : 'Operation failed.')),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(ok ? 'Done.' : 'Operation failed.')));
   }
 
   Future<void> _onZeroItemTimeFields(
@@ -318,9 +306,9 @@ class ToolsScreen extends ConsumerWidget {
         .read(toolsControllerProvider.notifier)
         .runZeroItemTimeFields();
     if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(ok ? 'Done.' : 'Operation failed.')),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(ok ? 'Done.' : 'Operation failed.')));
   }
 
   Future<void> _onEnsureImportRefs(BuildContext context, WidgetRef ref) async {
@@ -328,9 +316,9 @@ class ToolsScreen extends ConsumerWidget {
         .read(toolsControllerProvider.notifier)
         .runEnsureImportRefs();
     if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(ok ? 'Done.' : 'Operation failed.')),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(ok ? 'Done.' : 'Operation failed.')));
   }
 
   Future<void> _onWipeInventory(BuildContext context, WidgetRef ref) async {
@@ -346,9 +334,7 @@ class ToolsScreen extends ConsumerWidget {
         .wipeInventory('DELETE');
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(ok ? 'Inventory wiped.' : 'Wipe failed.'),
-      ),
+      SnackBar(content: Text(ok ? 'Inventory wiped.' : 'Wipe failed.')),
     );
   }
 }
@@ -422,19 +408,16 @@ class _BackupModuleSheetState extends State<_BackupModuleSheet> {
             (m) => CheckboxListTile(
               title: Text(m[0].toUpperCase() + m.substring(1)),
               value: _selected.contains(m),
-              onChanged:
-                  (v) => setState(
-                    () => v! ? _selected.add(m) : _selected.remove(m),
-                  ),
+              onChanged: (v) =>
+                  setState(() => v! ? _selected.add(m) : _selected.remove(m)),
             ),
           ),
           Padding(
             padding: const EdgeInsets.all(16),
             child: FilledButton(
-              onPressed:
-                  _selected.isEmpty
-                      ? null
-                      : () => Navigator.pop(context, _selected.toList()),
+              onPressed: _selected.isEmpty
+                  ? null
+                  : () => Navigator.pop(context, _selected.toList()),
               child: const Text('Export'),
             ),
           ),
@@ -476,10 +459,7 @@ class _ImportStrategySheetState extends State<_ImportStrategySheet> {
               ),
             ),
             for (final entry in _options)
-              RadioListTile<String>(
-                title: Text(entry.$2),
-                value: entry.$1,
-              ),
+              RadioListTile<String>(title: Text(entry.$2), value: entry.$1),
             Padding(
               padding: const EdgeInsets.all(16),
               child: FilledButton(
@@ -534,10 +514,9 @@ class _WipeConfirmDialogState extends State<_WipeConfirmDialog> {
           child: const Text('Cancel'),
         ),
         FilledButton(
-          onPressed:
-              _ctrl.text == 'DELETE'
-                  ? () => Navigator.pop(context, true)
-                  : null,
+          onPressed: _ctrl.text == 'DELETE'
+              ? () => Navigator.pop(context, true)
+              : null,
           style: FilledButton.styleFrom(
             backgroundColor: Theme.of(context).colorScheme.error,
           ),

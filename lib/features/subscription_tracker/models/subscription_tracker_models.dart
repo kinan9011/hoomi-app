@@ -76,7 +76,7 @@ class TrackedSubscriptionUpdate with _$TrackedSubscriptionUpdate {
     String? paymentMethod,
     bool? clearPaymentMethod,
     String? contractDuration,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? cancelBy,
     bool? clearCancelBy,
     String? notes,
@@ -322,13 +322,15 @@ class SubscriptionPriceEventOut with _$SubscriptionPriceEventOut {
 }
 
 @freezed
-class SubscriptionActivityEventOut
-    with _$SubscriptionActivityEventOut {
+class SubscriptionActivityEventOut with _$SubscriptionActivityEventOut {
   const factory SubscriptionActivityEventOut({
     required String id,
     required String eventType,
     @Default('') String message,
-    @JsonKey(fromJson: _activityMetadataFromJson, toJson: _activityMetadataToJson)
+    @JsonKey(
+      fromJson: _activityMetadataFromJson,
+      toJson: _activityMetadataToJson,
+    )
     @Default(<String, dynamic>{})
     Map<String, dynamic> metadata,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -437,8 +439,7 @@ class SubscriptionPaymentExposure with _$SubscriptionPaymentExposure {
 }
 
 @freezed
-class SubscriptionSavingsOpportunity
-    with _$SubscriptionSavingsOpportunity {
+class SubscriptionSavingsOpportunity with _$SubscriptionSavingsOpportunity {
   const factory SubscriptionSavingsOpportunity({
     @Default('') String key,
     @Default('') String label,
@@ -453,8 +454,7 @@ class SubscriptionSavingsOpportunity
 }
 
 @freezed
-class SubscriptionContractEndingOut
-    with _$SubscriptionContractEndingOut {
+class SubscriptionContractEndingOut with _$SubscriptionContractEndingOut {
   const factory SubscriptionContractEndingOut({
     required String id,
     required String name,
@@ -502,8 +502,7 @@ class SubscriptionContractEndingOut
 }
 
 @freezed
-class SubscriptionDashboardInsights
-    with _$SubscriptionDashboardInsights {
+class SubscriptionDashboardInsights with _$SubscriptionDashboardInsights {
   const factory SubscriptionDashboardInsights({
     @Default(<SubscriptionRadarBucket>[])
     List<SubscriptionRadarBucket> renewalRadar,
@@ -627,8 +626,7 @@ class SubscriptionSavedView with _$SubscriptionSavedView {
 // ─── Bulk Reminder ───────────────────────────────────────────────────────────
 
 @freezed
-class SubscriptionBulkReminderRequest
-    with _$SubscriptionBulkReminderRequest {
+class SubscriptionBulkReminderRequest with _$SubscriptionBulkReminderRequest {
   const factory SubscriptionBulkReminderRequest({
     required List<String> subscriptionIds,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -641,14 +639,13 @@ class SubscriptionBulkReminderRequest
 }
 
 @freezed
-class SubscriptionBulkReminderResponse
-    with _$SubscriptionBulkReminderResponse {
-  const factory SubscriptionBulkReminderResponse({
-    @Default(0) int count,
-  }) = _SubscriptionBulkReminderResponse;
+class SubscriptionBulkReminderResponse with _$SubscriptionBulkReminderResponse {
+  const factory SubscriptionBulkReminderResponse({@Default(0) int count}) =
+      _SubscriptionBulkReminderResponse;
 
-  factory SubscriptionBulkReminderResponse.fromJson(Map<String, dynamic> json) =>
-      _$SubscriptionBulkReminderResponseFromJson(json);
+  factory SubscriptionBulkReminderResponse.fromJson(
+    Map<String, dynamic> json,
+  ) => _$SubscriptionBulkReminderResponseFromJson(json);
 }
 
 // ─── Export ──────────────────────────────────────────────────────────────────
@@ -701,10 +698,8 @@ class ImportPreview with _$ImportPreview {
 
 @freezed
 class ImportError with _$ImportError {
-  const factory ImportError({
-    required int row,
-    required String message,
-  }) = _ImportError;
+  const factory ImportError({required int row, required String message}) =
+      _ImportError;
 
   factory ImportError.fromJson(Map<String, dynamic> json) =>
       _$ImportErrorFromJson(json);
@@ -793,5 +788,4 @@ Map<String, dynamic> _activityMetadataFromJson(Object? value) {
   return <String, dynamic>{};
 }
 
-String _activityMetadataToJson(Map<String, dynamic> value) =>
-    jsonEncode(value);
+String _activityMetadataToJson(Map<String, dynamic> value) => jsonEncode(value);

@@ -29,6 +29,7 @@ class AppearanceState {
     this.density = HoomiDensity.comfortable,
     this.cardStyle = HoomiCardStyle.elevated,
     this.themeMode = ThemeMode.system,
+    this.customAccentHex,
   });
 
   final HoomiAccentPalette accentPalette;
@@ -36,18 +37,30 @@ class AppearanceState {
   final HoomiCardStyle cardStyle;
   final ThemeMode themeMode;
 
+  /// User-selected opaque `#RRGGBB` accent override. When non-null this is
+  /// used in place of [accentPalette] for theme derivation; the enum is still
+  /// persisted for telemetry and fallback.
+  final String? customAccentHex;
+
+  bool get hasCustomAccent =>
+      customAccentHex != null && customAccentHex!.startsWith('#');
+
   AppearanceState copyWith({
     HoomiAccentPalette? accentPalette,
     HoomiDensity? density,
     HoomiCardStyle? cardStyle,
     ThemeMode? themeMode,
-  }) =>
-      AppearanceState(
-        accentPalette: accentPalette ?? this.accentPalette,
-        density: density ?? this.density,
-        cardStyle: cardStyle ?? this.cardStyle,
-        themeMode: themeMode ?? this.themeMode,
-      );
+    String? customAccentHex,
+    bool clearCustomAccentHex = false,
+  }) => AppearanceState(
+    accentPalette: accentPalette ?? this.accentPalette,
+    density: density ?? this.density,
+    cardStyle: cardStyle ?? this.cardStyle,
+    themeMode: themeMode ?? this.themeMode,
+    customAccentHex: clearCustomAccentHex
+        ? null
+        : (customAccentHex ?? this.customAccentHex),
+  );
 }
 
 /// StateNotifier that persists and loads all appearance preferences.
@@ -66,11 +79,13 @@ class AppearanceNotifier extends StateNotifier<AppearanceState> {
       final density = await _prefs.getString(Env.keyDensity);
       final cardStyle = await _prefs.getString(Env.keyCardStyle);
       final themeMode = await _prefs.getString(Env.keyThemeMode);
+      final customHex = await _prefs.getString(Env.keyCustomAccentHex);
       state = AppearanceState(
         accentPalette: _parsePalette(palette),
         density: _parseDensity(density),
         cardStyle: _parseCardStyle(cardStyle),
         themeMode: _parseThemeMode(themeMode),
+        customAccentHex: customHex,
       );
     } catch (e) {
       printLog('[AppearanceNotifier] load: $e');
@@ -81,6 +96,19 @@ class AppearanceNotifier extends StateNotifier<AppearanceState> {
   Future<void> setAccentPalette(HoomiAccentPalette p) async {
     await _prefs.setString(Env.keyAccentPalette, p.name);
     state = state.copyWith(accentPalette: p);
+  }
+
+  /// Persists the custom accent color and updates state immediately. The named
+  /// [accentPalette] is kept (used as fallback) and the hex is what the theme
+  /// builder prefers when present.
+  Future<void> setCustomAccentHex(String? hex) async {
+    if (hex == null || hex.isEmpty) {
+      await _prefs.remove(Env.keyCustomAccentHex);
+      state = state.copyWith(clearCustomAccentHex: true);
+    } else {
+      await _prefs.setString(Env.keyCustomAccentHex, hex);
+      state = state.copyWith(customAccentHex: hex);
+    }
   }
 
   /// Persists the density selection and updates state immediately.
@@ -108,35 +136,34 @@ class AppearanceNotifier extends StateNotifier<AppearanceState> {
       );
 
   HoomiDensity _parseDensity(String? v) => HoomiDensity.values.firstWhere(
-        (e) => e.name == v,
-        orElse: () => HoomiDensity.comfortable,
-      );
+    (e) => e.name == v,
+    orElse: () => HoomiDensity.comfortable,
+  );
 
-  HoomiCardStyle _parseCardStyle(String? v) =>
-      HoomiCardStyle.values.firstWhere(
-        (e) => e.name == v,
-        orElse: () => HoomiCardStyle.elevated,
-      );
+  HoomiCardStyle _parseCardStyle(String? v) => HoomiCardStyle.values.firstWhere(
+    (e) => e.name == v,
+    orElse: () => HoomiCardStyle.elevated,
+  );
 
   ThemeMode _parseThemeMode(String? v) => switch (v) {
-        'light' => ThemeMode.light,
-        'dark' => ThemeMode.dark,
-        _ => ThemeMode.system,
-      };
+    'light' => ThemeMode.light,
+    'dark' => ThemeMode.dark,
+    _ => ThemeMode.system,
+  };
 
   String _serializeThemeMode(ThemeMode mode) => switch (mode) {
-        ThemeMode.light => 'light',
-        ThemeMode.dark => 'dark',
-        ThemeMode.system => 'system',
-      };
+    ThemeMode.light => 'light',
+    ThemeMode.dark => 'dark',
+    ThemeMode.system => 'system',
+  };
 }
 
 /// Single source of truth for all appearance preferences.
 /// Replaces [ThemeModeNotifier]'s StateNotifierProvider.
 final appearanceNotifierProvider =
     StateNotifierProvider<AppearanceNotifier, AppearanceState>((ref) {
-  return AppearanceNotifier(ref.read(appPreferencesStoreProvider))..load();
-});
+      return AppearanceNotifier(ref.read(appPreferencesStoreProvider))..load();
+    });
 
 /// Backward-compatible forwarding alias for [themeModeNotifierProvider].
 /// Any code watching [themeModeNotifierProvider] for [ThemeMode] continues to work.

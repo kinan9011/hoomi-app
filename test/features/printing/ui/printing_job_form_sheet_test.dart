@@ -22,18 +22,18 @@ Widget _wrap({
   return ProviderScope(
     overrides: [
       dioProvider.overrideWithValue(_MockDio()),
-      printingSpoolDetailControllerProvider(spoolId)
-          .overrideWith((ref) => spoolController),
-      printingPrintersControllerProvider
-          .overrideWith((ref) => printersController),
+      printingSpoolDetailControllerProvider(
+        spoolId,
+      ).overrideWith((ref) => spoolController),
+      printingPrintersControllerProvider.overrideWith(
+        (ref) => printersController,
+      ),
     ],
     child: MaterialApp(
       theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      home: Scaffold(
-        body: PrintingJobFormSheet(spoolId: spoolId),
-      ),
+      home: Scaffold(body: PrintingJobFormSheet(spoolId: spoolId)),
     ),
   );
 }
@@ -97,13 +97,15 @@ SpoolOut _spool({double weightTotal = 1000.0, double weightUsed = 250.0}) =>
       archived: false,
     );
 
-_StubSpoolController _stubSpool({double weightTotal = 1000.0, double weightUsed = 250.0}) =>
-    _StubSpoolController(
-      spoolId: 'spool-1',
-      repository: PrintingRepository(_MockDio()),
-      cancelToken: CancelToken(),
-      spool: _spool(weightTotal: weightTotal, weightUsed: weightUsed),
-    );
+_StubSpoolController _stubSpool({
+  double weightTotal = 1000.0,
+  double weightUsed = 250.0,
+}) => _StubSpoolController(
+  spoolId: 'spool-1',
+  repository: PrintingRepository(_MockDio()),
+  cancelToken: CancelToken(),
+  spool: _spool(weightTotal: weightTotal, weightUsed: weightUsed),
+);
 
 _StubPrintersController _stubPrinters({List<PrinterOut> printers = const []}) =>
     _StubPrintersController(
@@ -133,34 +135,34 @@ Future<void> _tapCreate(WidgetTester tester) async {
 
 void main() {
   group('job form sheet — status enum + fit-check + source/printer', () {
-    testWidgets(
-      'status dropdown only contains completed/failed/cancelled',
-      (tester) async {
-        await tester.pumpWidget(_wrap(
+    testWidgets('status dropdown only contains completed/failed/cancelled', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        _wrap(
           spoolController: _stubSpool(),
           printersController: _stubPrinters(),
-        ));
-        await tester.pumpAndSettle();
+        ),
+      );
+      await tester.pumpAndSettle();
 
-        await tester.tap(find.byType(DropdownButtonFormField<String>).first);
-        await tester.pumpAndSettle();
+      await tester.tap(find.byType(DropdownButtonFormField<String>).first);
+      await tester.pumpAndSettle();
 
-        expect(find.text('completed').evaluate().length, greaterThanOrEqualTo(1));
-        expect(find.text('failed'), findsOneWidget);
-        expect(find.text('cancelled'), findsOneWidget);
-        expect(find.text('pending'), findsNothing);
-        expect(find.text('in_progress'), findsNothing);
-      },
-    );
+      expect(find.text('completed').evaluate().length, greaterThanOrEqualTo(1));
+      expect(find.text('failed'), findsOneWidget);
+      expect(find.text('cancelled'), findsOneWidget);
+      expect(find.text('pending'), findsNothing);
+      expect(find.text('in_progress'), findsNothing);
+    });
 
     testWidgets(
       'completed with weightUsed > remaining disables Save and shows error',
       (tester) async {
         final spool = _stubSpool(weightTotal: 1000, weightUsed: 200);
-        await tester.pumpWidget(_wrap(
-          spoolController: spool,
-          printersController: _stubPrinters(),
-        ));
+        await tester.pumpWidget(
+          _wrap(spoolController: spool, printersController: _stubPrinters()),
+        );
         await tester.pumpAndSettle();
 
         await _fillRequired(tester);
@@ -178,79 +180,79 @@ void main() {
       },
     );
 
-    testWidgets(
-      'failed status enables Save even with high weightUsed',
-      (tester) async {
-        final spool = _stubSpool(weightTotal: 1000, weightUsed: 200);
-        await tester.pumpWidget(_wrap(
-          spoolController: spool,
-          printersController: _stubPrinters(),
-        ));
-        await tester.pumpAndSettle();
+    testWidgets('failed status enables Save even with high weightUsed', (
+      tester,
+    ) async {
+      final spool = _stubSpool(weightTotal: 1000, weightUsed: 200);
+      await tester.pumpWidget(
+        _wrap(spoolController: spool, printersController: _stubPrinters()),
+      );
+      await tester.pumpAndSettle();
 
-        await _fillRequired(tester);
-        // Switch status to 'failed'. Find the status dropdown — the first one.
-        final statusDropdown = find.byType(DropdownButtonFormField<String>).first;
-        await tester.tap(statusDropdown);
-        await tester.pumpAndSettle();
-        await tester.tap(find.text('failed').last);
-        await tester.pumpAndSettle();
+      await _fillRequired(tester);
+      // Switch status to 'failed'. Find the status dropdown — the first one.
+      final statusDropdown = find.byType(DropdownButtonFormField<String>).first;
+      await tester.tap(statusDropdown);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('failed').last);
+      await tester.pumpAndSettle();
 
-        await tester.enterText(
-          find.widgetWithText(TextFormField, 'Weight used (g, optional)'),
-          '900',
-        );
-        await tester.pumpAndSettle();
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Weight used (g, optional)'),
+        '900',
+      );
+      await tester.pumpAndSettle();
 
-        final saveButton = tester.widget<FilledButton>(
-          find.widgetWithText(FilledButton, 'Create job'),
-        );
-        expect(saveButton.onPressed, isNotNull);
-      },
-    );
+      final saveButton = tester.widget<FilledButton>(
+        find.widgetWithText(FilledButton, 'Create job'),
+      );
+      expect(saveButton.onPressed, isNotNull);
+    });
 
-    testWidgets(
-      'submit serializes source=manual and all fields',
-      (tester) async {
-        final spool = _stubSpool(weightTotal: 1000, weightUsed: 0);
-        await tester.pumpWidget(_wrap(
-          spoolController: spool,
-          printersController: _stubPrinters(),
-        ));
-        await tester.pumpAndSettle();
+    testWidgets('submit serializes source=manual and all fields', (
+      tester,
+    ) async {
+      final spool = _stubSpool(weightTotal: 1000, weightUsed: 0);
+      await tester.pumpWidget(
+        _wrap(spoolController: spool, printersController: _stubPrinters()),
+      );
+      await tester.pumpAndSettle();
 
-        await _fillRequired(tester);
-        await tester.enterText(
-          find.widgetWithText(TextFormField, 'Weight used (g, optional)'),
-          '50',
-        );
-        await tester.enterText(
-          find.widgetWithText(TextFormField, 'Duration (min, optional)'),
-          '120',
-        );
-        await tester.pumpAndSettle();
+      await _fillRequired(tester);
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Weight used (g, optional)'),
+        '50',
+      );
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Duration (min, optional)'),
+        '120',
+      );
+      await tester.pumpAndSettle();
 
-        await _tapCreate(tester);
+      await _tapCreate(tester);
 
-        expect(spool.lastCreate, isNotNull);
-        expect(spool.lastCreate!.source, 'manual');
-        expect(spool.lastCreate!.status, 'completed');
-        expect(spool.lastCreate!.weightUsed, 50.0);
-        expect(spool.lastCreate!.durationMins, 120);
-        expect(spool.lastCreate!.moonrakerJobId, isNull);
-      },
-    );
+      expect(spool.lastCreate, isNotNull);
+      expect(spool.lastCreate!.source, 'manual');
+      expect(spool.lastCreate!.status, 'completed');
+      expect(spool.lastCreate!.weightUsed, 50.0);
+      expect(spool.lastCreate!.durationMins, 120);
+      expect(spool.lastCreate!.moonrakerJobId, isNull);
+    });
 
     testWidgets(
       'printer picker includes printers from controller; null is allowed',
       (tester) async {
-        await tester.pumpWidget(_wrap(
-          spoolController: _stubSpool(),
-          printersController: _stubPrinters(printers: [
-            const PrinterOut(id: 'p1', name: 'Voron'),
-            const PrinterOut(id: 'p2', name: 'Bambu'),
-          ]),
-        ));
+        await tester.pumpWidget(
+          _wrap(
+            spoolController: _stubSpool(),
+            printersController: _stubPrinters(
+              printers: [
+                const PrinterOut(id: 'p1', name: 'Voron'),
+                const PrinterOut(id: 'p2', name: 'Bambu'),
+              ],
+            ),
+          ),
+        );
         await tester.pumpAndSettle();
 
         await tester.tap(find.byKey(const ValueKey('printerPicker')));

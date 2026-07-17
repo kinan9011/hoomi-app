@@ -28,12 +28,13 @@ void main() {
   );
 
   setUp(() {
-      cancelToken = CancelToken();
+    cancelToken = CancelToken();
     mockRepo = MockSettingsRepository();
     container = ProviderContainer(
       overrides: [
         invitesControllerProvider.overrideWith(
-          (ref) => InvitesController(repository: mockRepo, cancelToken: cancelToken),
+          (ref) =>
+              InvitesController(repository: mockRepo, cancelToken: cancelToken),
         ),
       ],
     );
@@ -43,27 +44,34 @@ void main() {
 
   group('InvitesController', () {
     test(
-        'INV-01: load() populates invitations with AsyncData<List<GroupInvitation>>',
-        () async {
-      when(() => mockRepo.fetchInvitations(cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => [invite1, invite2]);
+      'INV-01: load() populates invitations with AsyncData<List<GroupInvitation>>',
+      () async {
+        when(
+          () =>
+              mockRepo.fetchInvitations(cancelToken: any(named: 'cancelToken')),
+        ).thenAnswer((_) async => [invite1, invite2]);
 
-      await container.read(invitesControllerProvider.notifier).load();
+        await container.read(invitesControllerProvider.notifier).load();
 
-      final state = container.read(invitesControllerProvider);
-      expect(state.invitations, isA<AsyncData<List<GroupInvitation>>>());
-      expect(
-        (state.invitations as AsyncData<List<GroupInvitation>>).value.length,
-        2,
-      );
-    });
+        final state = container.read(invitesControllerProvider);
+        expect(state.invitations, isA<AsyncData<List<GroupInvitation>>>());
+        expect(
+          (state.invitations as AsyncData<List<GroupInvitation>>).value.length,
+          2,
+        );
+      },
+    );
 
     test('INV-02: createInvitation() prepends new invite to list', () async {
-      when(() => mockRepo.fetchInvitations(cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => [invite1]);
-      when(() => mockRepo.createInvitation(role: any(named: 'role'),
-              cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => invite2);
+      when(
+        () => mockRepo.fetchInvitations(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => [invite1]);
+      when(
+        () => mockRepo.createInvitation(
+          role: any(named: 'role'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => invite2);
 
       final notifier = container.read(invitesControllerProvider.notifier);
       await notifier.load();
@@ -77,10 +85,15 @@ void main() {
     });
 
     test('INV-03: deleteInvitation() removes invite optimistically', () async {
-      when(() => mockRepo.fetchInvitations(cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => [invite1, invite2]);
-      when(() => mockRepo.deleteInvitation(any(),
-              cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async {});
+      when(
+        () => mockRepo.fetchInvitations(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => [invite1, invite2]);
+      when(
+        () => mockRepo.deleteInvitation(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async {});
 
       final notifier = container.read(invitesControllerProvider.notifier);
       await notifier.load();

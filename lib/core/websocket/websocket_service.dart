@@ -52,8 +52,9 @@ class WebSocketService {
   final _eventController = StreamController<WsEvent>.broadcast();
 
   /// The current connection state, observable by UI widgets.
-  final connectionState =
-      ValueNotifier<WsConnectionState>(WsConnectionState.disconnected);
+  final connectionState = ValueNotifier<WsConnectionState>(
+    WsConnectionState.disconnected,
+  );
 
   /// A broadcast stream of typed WebSocket events.
   Stream<WsEvent> get events => _eventController.stream;
@@ -100,13 +101,15 @@ class WebSocketService {
       // is correct for non-real channels.
       final ready = _channel.ready;
       if (ready is Future<void>) {
-        ready.then((_) {
-          if (!_disposed) {
-            connectionState.value = WsConnectionState.connected;
-            _reconnectAttempts = 0;
-            printLog('[WebSocket] connected');
-          }
-        }).catchError((_) {});
+        ready
+            .then((_) {
+              if (!_disposed) {
+                connectionState.value = WsConnectionState.connected;
+                _reconnectAttempts = 0;
+                printLog('[WebSocket] connected');
+              }
+            })
+            .catchError((_) {});
       }
 
       _streamSubscription = (_channel.stream as Stream<dynamic>).listen(
@@ -155,10 +158,14 @@ class WebSocketService {
     connectionState.value = WsConnectionState.reconnecting;
     _reconnectTimer?.cancel();
 
-    final delaySec =
-        min(pow(2, _reconnectAttempts).toInt(), Env.wsMaxBackoffSeconds);
+    final delaySec = min(
+      pow(2, _reconnectAttempts).toInt(),
+      Env.wsMaxBackoffSeconds,
+    );
     _reconnectAttempts++;
-    printLog('[WebSocket] reconnect in ${delaySec}s (attempt $_reconnectAttempts)');
+    printLog(
+      '[WebSocket] reconnect in ${delaySec}s (attempt $_reconnectAttempts)',
+    );
 
     _reconnectTimer = Timer(Duration(seconds: delaySec), connect);
   }
@@ -200,8 +207,7 @@ class WebSocketService {
 /// Watches [currentBaseUrlProvider] and [activeAuthTokenProvider]. When the
 /// token is null (logged out) the service is disconnected. When non-null the
 /// service connects automatically and disconnects on disposal.
-final webSocketServiceProvider =
-    Provider.autoDispose<WebSocketService>((ref) {
+final webSocketServiceProvider = Provider.autoDispose<WebSocketService>((ref) {
   final baseUrl = ref.watch(currentBaseUrlProvider);
   final token = ref.watch(activeAuthTokenProvider);
 

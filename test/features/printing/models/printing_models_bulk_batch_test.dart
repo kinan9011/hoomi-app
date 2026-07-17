@@ -4,7 +4,10 @@ import 'package:hoomi_app/features/printing/models/printing_models.dart';
 void main() {
   group('BulkSpoolRequest shape', () {
     test('serialises {action, ids} — NOT {spoolIds}', () {
-      final r = BulkSpoolRequest(action: 'delete', ids: const ['spool-1', 'spool-2']);
+      final r = BulkSpoolRequest(
+        action: 'delete',
+        ids: const ['spool-1', 'spool-2'],
+      );
       final json = r.toJson();
       expect(json['action'], 'delete');
       expect(json['ids'], ['spool-1', 'spool-2']);

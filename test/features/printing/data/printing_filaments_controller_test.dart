@@ -42,7 +42,8 @@ class _FakeRepo implements PrintingRepository {
     CancelToken? cancelToken,
   }) async {
     updateCalls += 1;
-    return updateResult ?? FilamentOut(id: id, name: 'updated', material: 'PLA');
+    return updateResult ??
+        FilamentOut(id: id, name: 'updated', material: 'PLA');
   }
 
   @override

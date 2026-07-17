@@ -79,10 +79,12 @@ class SubscriptionTrackerListState {
       filteredSubscriptions:
           filteredSubscriptions ?? this.filteredSubscriptions,
       searchQuery: searchQuery ?? this.searchQuery,
-      categoryFilter:
-          clearCategoryFilter ? null : (categoryFilter ?? this.categoryFilter),
-      activeFilter:
-          clearActiveFilter ? null : (activeFilter ?? this.activeFilter),
+      categoryFilter: clearCategoryFilter
+          ? null
+          : (categoryFilter ?? this.categoryFilter),
+      activeFilter: clearActiveFilter
+          ? null
+          : (activeFilter ?? this.activeFilter),
       pausedOnly: pausedOnly ?? this.pausedOnly,
       isRefreshing: isRefreshing ?? this.isRefreshing,
       error: clearError ? null : (error ?? this.error),
@@ -94,16 +96,18 @@ class SubscriptionTrackerListState {
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
-final subscriptionTrackerListControllerProvider = StateNotifierProvider<
-    SubscriptionTrackerListController,
-    SubscriptionTrackerListState>((ref) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return SubscriptionTrackerListController(
-    repository: ref.read(subscriptionTrackerRepositoryProvider),
-    cancelToken: cancelToken,
-  )..load();
-});
+final subscriptionTrackerListControllerProvider =
+    StateNotifierProvider<
+      SubscriptionTrackerListController,
+      SubscriptionTrackerListState
+    >((ref) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return SubscriptionTrackerListController(
+        repository: ref.read(subscriptionTrackerRepositoryProvider),
+        cancelToken: cancelToken,
+      )..load();
+    });
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 
@@ -166,7 +170,11 @@ class SubscriptionTrackerListController
       );
     } catch (error) {
       if (!mounted) return;
-      printError(error, null, '[SubscriptionTrackerListController] load failed');
+      printError(
+        error,
+        null,
+        '[SubscriptionTrackerListController] load failed',
+      );
       state = state.copyWith(
         status: state.allSubscriptions.isEmpty
             ? SubscriptionTrackerListStatus.failure
@@ -242,14 +250,22 @@ class SubscriptionTrackerListController
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       if (!mounted) return;
-      printError(e, null, '[SubscriptionTrackerListController] createSubscription failed');
+      printError(
+        e,
+        null,
+        '[SubscriptionTrackerListController] createSubscription failed',
+      );
       state = state.copyWith(
         createStatus: SubscriptionTrackerMutationStatus.failure,
         createError: e,
       );
     } catch (error) {
       if (!mounted) return;
-      printError(error, null, '[SubscriptionTrackerListController] createSubscription failed');
+      printError(
+        error,
+        null,
+        '[SubscriptionTrackerListController] createSubscription failed',
+      );
       state = state.copyWith(
         createStatus: SubscriptionTrackerMutationStatus.failure,
         createError: error,

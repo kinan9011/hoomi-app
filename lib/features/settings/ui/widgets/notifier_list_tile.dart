@@ -29,10 +29,7 @@ class NotifierListTile extends ConsumerWidget {
     final urlPreview = _labelForUrl(notifier.url);
 
     return ListTile(
-      leading: Icon(
-        _iconForUrl(notifier.url),
-        color: colorScheme.secondary,
-      ),
+      leading: Icon(_iconForUrl(notifier.url), color: colorScheme.secondary),
       title: Text(notifier.name, style: theme.textTheme.bodyMedium),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -82,10 +79,7 @@ class NotifierListTile extends ConsumerWidget {
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
               : IconButton(
-                  icon: Icon(
-                    Icons.send_outlined,
-                    color: colorScheme.secondary,
-                  ),
+                  icon: Icon(Icons.send_outlined, color: colorScheme.secondary),
                   tooltip: 'Test',
                   onPressed: () => _testNotifier(context, ref),
                 ),
@@ -96,10 +90,7 @@ class NotifierListTile extends ConsumerWidget {
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
               : IconButton(
-                  icon: Icon(
-                    Icons.delete_outline,
-                    color: colorScheme.error,
-                  ),
+                  icon: Icon(Icons.delete_outline, color: colorScheme.error),
                   tooltip: l10n.notifierDelete,
                   onPressed: () => controller.deleteNotifier(notifier.id),
                 ),
@@ -109,7 +100,9 @@ class NotifierListTile extends ConsumerWidget {
   }
 
   Future<void> _testNotifier(BuildContext context, WidgetRef ref) async {
-    await ref.read(notifiersControllerProvider.notifier).testNotifier(notifier.id);
+    await ref
+        .read(notifiersControllerProvider.notifier)
+        .testNotifier(notifier.id);
     if (context.mounted) {
       final l10n = AppLocalizations.of(context)!;
       final hasError =

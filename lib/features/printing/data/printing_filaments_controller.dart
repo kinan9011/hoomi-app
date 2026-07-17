@@ -50,16 +50,17 @@ class PrintingFilamentsState {
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
-final printingFilamentsControllerProvider = StateNotifierProvider<
-    PrintingFilamentsController,
-    PrintingFilamentsState>((ref) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return PrintingFilamentsController(
-    repository: ref.read(printingRepositoryProvider),
-    cancelToken: cancelToken,
-  )..load();
-});
+final printingFilamentsControllerProvider =
+    StateNotifierProvider<PrintingFilamentsController, PrintingFilamentsState>((
+      ref,
+    ) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return PrintingFilamentsController(
+        repository: ref.read(printingRepositoryProvider),
+        cancelToken: cancelToken,
+      )..load();
+    });
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 
@@ -84,7 +85,9 @@ class PrintingFilamentsController
     );
 
     try {
-      final filaments = await _repository.fetchFilaments(cancelToken: _cancelToken);
+      final filaments = await _repository.fetchFilaments(
+        cancelToken: _cancelToken,
+      );
       if (!mounted) return;
       state = state.copyWith(
         status: filaments.isEmpty
@@ -123,7 +126,10 @@ class PrintingFilamentsController
       clearError: true,
     );
     try {
-      final filament = await _repository.createFilament(request, cancelToken: _cancelToken);
+      final filament = await _repository.createFilament(
+        request,
+        cancelToken: _cancelToken,
+      );
       await load();
       if (mounted) {
         state = state.copyWith(
@@ -159,16 +165,17 @@ class PrintingFilamentsController
     }
   }
 
-  Future<FilamentOut> updateFilament(
-    String id,
-    FilamentUpdate request,
-  ) async {
+  Future<FilamentOut> updateFilament(String id, FilamentUpdate request) async {
     state = state.copyWith(
       mutationStatus: PrintingFilamentMutationStatus.submitting,
       clearError: true,
     );
     try {
-      final filament = await _repository.updateFilament(id, request, cancelToken: _cancelToken);
+      final filament = await _repository.updateFilament(
+        id,
+        request,
+        cancelToken: _cancelToken,
+      );
       await load();
       if (mounted) {
         state = state.copyWith(

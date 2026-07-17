@@ -14,7 +14,9 @@ List<ItemSummary> sortItemsClient(List<ItemSummary> items, ItemsSort sort) {
     case ItemsSort.valueLow:
       sorted.sort((a, b) => itemValue(a).compareTo(itemValue(b)));
     case ItemsSort.name:
-      sorted.sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+      sorted.sort(
+        (a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()),
+      );
     case ItemsSort.newest || ItemsSort.updated:
       break;
   }

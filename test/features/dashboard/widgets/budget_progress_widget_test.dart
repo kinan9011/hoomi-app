@@ -21,10 +21,12 @@ void main() {
   testWidgets('renders loading skeleton', (tester) async {
     final container = ProviderContainer();
     addTearDown(container.dispose);
-    await tester.pumpWidget(wrap(
-      container: container,
-      child: BudgetProgressWidget(onManage: () {}, onRetry: () {}),
-    ));
+    await tester.pumpWidget(
+      wrap(
+        container: container,
+        child: BudgetProgressWidget(onManage: () {}, onRetry: () {}),
+      ),
+    );
     await tester.pump();
     expect(find.text('Budgets'), findsOneWidget);
     expect(find.text('Manage'), findsOneWidget);
@@ -35,10 +37,12 @@ void main() {
     addTearDown(container.dispose);
     container.read(budgetProgressProvider.notifier).state =
         const AsyncValue.data(<BudgetProgressRow>[]);
-    await tester.pumpWidget(wrap(
-      container: container,
-      child: BudgetProgressWidget(onManage: () {}, onRetry: () {}),
-    ));
+    await tester.pumpWidget(
+      wrap(
+        container: container,
+        child: BudgetProgressWidget(onManage: () {}, onRetry: () {}),
+      ),
+    );
     await tester.pump();
     expect(find.text('No active budgets.'), findsOneWidget);
   });
@@ -50,10 +54,12 @@ void main() {
       BudgetProgressRow(label: 'Food', percentUsed: 0.4, onTap: () {}),
       BudgetProgressRow(label: 'Transport', percentUsed: 0.95, onTap: () {}),
     ]);
-    await tester.pumpWidget(wrap(
-      container: container,
-      child: BudgetProgressWidget(onManage: () {}, onRetry: () {}),
-    ));
+    await tester.pumpWidget(
+      wrap(
+        container: container,
+        child: BudgetProgressWidget(onManage: () {}, onRetry: () {}),
+      ),
+    );
     await tester.pump();
     expect(find.text('Food'), findsOneWidget);
     expect(find.text('40%'), findsOneWidget);
@@ -64,12 +70,16 @@ void main() {
   testWidgets('renders error state', (tester) async {
     final container = ProviderContainer();
     addTearDown(container.dispose);
-    container.read(budgetProgressProvider.notifier).state =
-        AsyncValue.error('boom', StackTrace.current);
-    await tester.pumpWidget(wrap(
-      container: container,
-      child: BudgetProgressWidget(onManage: () {}, onRetry: () {}),
-    ));
+    container.read(budgetProgressProvider.notifier).state = AsyncValue.error(
+      'boom',
+      StackTrace.current,
+    );
+    await tester.pumpWidget(
+      wrap(
+        container: container,
+        child: BudgetProgressWidget(onManage: () {}, onRetry: () {}),
+      ),
+    );
     await tester.pump();
     expect(find.text('Retry'), findsOneWidget);
   });

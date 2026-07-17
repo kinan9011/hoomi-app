@@ -14,21 +14,23 @@ class PantryExpiryWidget extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     // OPTIMIZATION: Using `.select` ensures this widget ONLY rebuilds
     // when the specific list of expiring items changes.
-    final expiringItems = ref.watch(foodControllerProvider.select((state) {
-      final now = DateTime.now();
+    final expiringItems = ref.watch(
+      foodControllerProvider.select((state) {
+        final now = DateTime.now();
 
-      final filtered = state.items.where((i) {
-        final expiry = i.expiryDate;
-        // IMPROVEMENT: inHours (168 = 7 days) prevents truncation edge cases
-        return expiry != null && expiry.difference(now).inHours <= 168;
-      }).toList();
+        final filtered = state.items.where((i) {
+          final expiry = i.expiryDate;
+          // IMPROVEMENT: inHours (168 = 7 days) prevents truncation edge cases
+          return expiry != null && expiry.difference(now).inHours <= 168;
+        }).toList();
 
-      // BUG FIX: Safe to use '!' since nulls were removed in the where clause above.
-      // Removes the need for dummy DateTime(0) objects.
-      filtered.sort((a, b) => a.expiryDate!.compareTo(b.expiryDate!));
+        // BUG FIX: Safe to use '!' since nulls were removed in the where clause above.
+        // Removes the need for dummy DateTime(0) objects.
+        filtered.sort((a, b) => a.expiryDate!.compareTo(b.expiryDate!));
 
-      return filtered.take(3).toList();
-    }));
+        return filtered.take(3).toList();
+      }),
+    );
 
     if (expiringItems.isEmpty) {
       return const _EmptyState();
@@ -36,11 +38,12 @@ class PantryExpiryWidget extends ConsumerWidget {
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min, // IMPROVEMENT: Prevents potential layout expansion issues
+      mainAxisSize: MainAxisSize
+          .min, // IMPROVEMENT: Prevents potential layout expansion issues
       children: [
         // IMPROVEMENT: cleaner mapping syntax using the spread operator
         ...expiringItems.map(
-              (item) => Padding(
+          (item) => Padding(
             padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
             child: FoodExpiryAlertRow(
               item: item,
@@ -73,7 +76,9 @@ class _EmptyState extends StatelessWidget {
       padding: const EdgeInsets.all(HoomiSpacing.md),
       decoration: BoxDecoration(
         // Uses standard Material 3 color roles for a soft background
-        color: Theme.of(context).colorScheme.surfaceContainerHighest.withOpacity(0.5),
+        color: Theme.of(
+          context,
+        ).colorScheme.surfaceContainerHighest.withOpacity(0.5),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(

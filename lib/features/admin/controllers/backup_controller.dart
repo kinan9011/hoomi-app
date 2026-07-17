@@ -21,15 +21,15 @@ class BackupState {
   });
 
   const BackupState.initial()
-      : backups = const AsyncLoading(),
-        schedules = const AsyncLoading(),
-        sectionError = null,
-        isExporting = false,
-        isImporting = false,
-        isSubmitting = false,
-        jobId = null,
-        jobProgress = 0.0,
-        deletingId = null;
+    : backups = const AsyncLoading(),
+      schedules = const AsyncLoading(),
+      sectionError = null,
+      isExporting = false,
+      isImporting = false,
+      isSubmitting = false,
+      jobId = null,
+      jobProgress = 0.0,
+      deletingId = null;
 
   final AsyncValue<List<BackupFile>> backups;
   final AsyncValue<List<BackupSchedule>> schedules;
@@ -58,8 +58,9 @@ class BackupState {
     return BackupState(
       backups: backups ?? this.backups,
       schedules: schedules ?? this.schedules,
-      sectionError:
-          clearSectionError ? null : (sectionError ?? this.sectionError),
+      sectionError: clearSectionError
+          ? null
+          : (sectionError ?? this.sectionError),
       isExporting: isExporting ?? this.isExporting,
       isImporting: isImporting ?? this.isImporting,
       isSubmitting: isSubmitting ?? this.isSubmitting,
@@ -71,22 +72,22 @@ class BackupState {
 }
 
 final backupControllerProvider =
-    StateNotifierProvider<BackupController, BackupState>(
-      (ref) {
-        final cancelToken = CancelToken();
-        ref.onDispose(cancelToken.cancel);
-        return BackupController(
-          repository: ref.read(adminRepositoryProvider),
-          cancelToken: cancelToken,
-        )..load();
-      },
-    );
+    StateNotifierProvider<BackupController, BackupState>((ref) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return BackupController(
+        repository: ref.read(adminRepositoryProvider),
+        cancelToken: cancelToken,
+      )..load();
+    });
 
 class BackupController extends StateNotifier<BackupState> {
-  BackupController({required AdminRepository repository, required CancelToken cancelToken})
-      : _repository = repository,
-        _cancelToken = cancelToken,
-        super(const BackupState.initial());
+  BackupController({
+    required AdminRepository repository,
+    required CancelToken cancelToken,
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(const BackupState.initial());
 
   final AdminRepository _repository;
   final CancelToken _cancelToken;
@@ -137,10 +138,15 @@ class BackupController extends StateNotifier<BackupState> {
   Future<void> startExport(List<String> modules) async {
     state = state.copyWith(isExporting: true, clearSectionError: true);
     try {
-      final job = await _repository.startExport(modules, cancelToken: _cancelToken);
+      final job = await _repository.startExport(
+        modules,
+        cancelToken: _cancelToken,
+      );
       state = state.copyWith(jobId: job.id);
-      _pollTimer =
-          Timer.periodic(const Duration(seconds: 3), (_) => _pollJob(job.id));
+      _pollTimer = Timer.periodic(
+        const Duration(seconds: 3),
+        (_) => _pollJob(job.id),
+      );
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[BackupController] startExport failed');
@@ -153,7 +159,10 @@ class BackupController extends StateNotifier<BackupState> {
 
   Future<void> _pollJob(String jobId) async {
     try {
-      final job = await _repository.fetchBackupJob(jobId, cancelToken: _cancelToken);
+      final job = await _repository.fetchBackupJob(
+        jobId,
+        cancelToken: _cancelToken,
+      );
       state = state.copyWith(jobProgress: job.progress);
       if (job.status == 'completed' || job.status == 'failed') {
         _pollTimer?.cancel();
@@ -176,7 +185,11 @@ class BackupController extends StateNotifier<BackupState> {
   Future<void> importBackup(String filePath, String strategy) async {
     state = state.copyWith(isImporting: true, clearSectionError: true);
     try {
-      await _repository.importBackup(filePath, strategy, cancelToken: _cancelToken);
+      await _repository.importBackup(
+        filePath,
+        strategy,
+        cancelToken: _cancelToken,
+      );
       await loadBackups();
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
@@ -204,17 +217,11 @@ class BackupController extends StateNotifier<BackupState> {
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[BackupController] deleteBackup failed');
-      state = state.copyWith(
-        clearDeletingId: true,
-        sectionError: e.toString(),
-      );
+      state = state.copyWith(clearDeletingId: true, sectionError: e.toString());
       return;
     } catch (e) {
       printError(e, null, '[BackupController] deleteBackup failed');
-      state = state.copyWith(
-        clearDeletingId: true,
-        sectionError: e.toString(),
-      );
+      state = state.copyWith(clearDeletingId: true, sectionError: e.toString());
       return;
     }
     state = state.copyWith(clearDeletingId: true);
@@ -232,17 +239,11 @@ class BackupController extends StateNotifier<BackupState> {
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[BackupController] createSchedule failed');
-      state = state.copyWith(
-        isSubmitting: false,
-        sectionError: e.toString(),
-      );
+      state = state.copyWith(isSubmitting: false, sectionError: e.toString());
       return;
     } catch (e) {
       printError(e, null, '[BackupController] createSchedule failed');
-      state = state.copyWith(
-        isSubmitting: false,
-        sectionError: e.toString(),
-      );
+      state = state.copyWith(isSubmitting: false, sectionError: e.toString());
       return;
     }
     state = state.copyWith(isSubmitting: false);
@@ -256,17 +257,11 @@ class BackupController extends StateNotifier<BackupState> {
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[BackupController] updateSchedule failed');
-      state = state.copyWith(
-        isSubmitting: false,
-        sectionError: e.toString(),
-      );
+      state = state.copyWith(isSubmitting: false, sectionError: e.toString());
       return;
     } catch (e) {
       printError(e, null, '[BackupController] updateSchedule failed');
-      state = state.copyWith(
-        isSubmitting: false,
-        sectionError: e.toString(),
-      );
+      state = state.copyWith(isSubmitting: false, sectionError: e.toString());
       return;
     }
     state = state.copyWith(isSubmitting: false);
@@ -280,17 +275,11 @@ class BackupController extends StateNotifier<BackupState> {
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[BackupController] deleteSchedule failed');
-      state = state.copyWith(
-        isSubmitting: false,
-        sectionError: e.toString(),
-      );
+      state = state.copyWith(isSubmitting: false, sectionError: e.toString());
       return;
     } catch (e) {
       printError(e, null, '[BackupController] deleteSchedule failed');
-      state = state.copyWith(
-        isSubmitting: false,
-        sectionError: e.toString(),
-      );
+      state = state.copyWith(isSubmitting: false, sectionError: e.toString());
       return;
     }
     state = state.copyWith(isSubmitting: false);

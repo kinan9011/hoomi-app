@@ -9,11 +9,8 @@ class _MockDio extends Mock implements Dio {}
 
 RequestOptions _options() => RequestOptions(path: '', extra: const {});
 
-Response<T> _resp<T>(T data, {int status = 200}) => Response<T>(
-      requestOptions: _options(),
-      data: data,
-      statusCode: status,
-    );
+Response<T> _resp<T>(T data, {int status = 200}) =>
+    Response<T>(requestOptions: _options(), data: data, statusCode: status);
 
 void main() {
   late _MockDio dio;
@@ -32,12 +29,16 @@ void main() {
   group('fetchSpoolJobs', () {
     test('default limit=100 query param (divergence #14)', () async {
       Map<String, dynamic>? captured;
-      when(() => dio.get<dynamic>(any(),
-              queryParameters: any(named: 'queryParameters'),
-              cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((invocation) async {
-        captured = invocation.namedArguments[#queryParameters]
-            as Map<String, dynamic>?;
+      when(
+        () => dio.get<dynamic>(
+          any(),
+          queryParameters: any(named: 'queryParameters'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((invocation) async {
+        captured =
+            invocation.namedArguments[#queryParameters]
+                as Map<String, dynamic>?;
         return _resp<dynamic>(<Map<String, dynamic>>[]);
       });
 
@@ -47,12 +48,16 @@ void main() {
 
     test('custom limit honoured', () async {
       Map<String, dynamic>? captured;
-      when(() => dio.get<dynamic>(any(),
-              queryParameters: any(named: 'queryParameters'),
-              cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((invocation) async {
-        captured = invocation.namedArguments[#queryParameters]
-            as Map<String, dynamic>?;
+      when(
+        () => dio.get<dynamic>(
+          any(),
+          queryParameters: any(named: 'queryParameters'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((invocation) async {
+        captured =
+            invocation.namedArguments[#queryParameters]
+                as Map<String, dynamic>?;
         return _resp<dynamic>(<Map<String, dynamic>>[]);
       });
 
@@ -62,12 +67,16 @@ void main() {
 
     test('null limit omits ?limit', () async {
       Map<String, dynamic>? captured;
-      when(() => dio.get<dynamic>(any(),
-              queryParameters: any(named: 'queryParameters'),
-              cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((invocation) async {
-        captured = invocation.namedArguments[#queryParameters]
-            as Map<String, dynamic>?;
+      when(
+        () => dio.get<dynamic>(
+          any(),
+          queryParameters: any(named: 'queryParameters'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((invocation) async {
+        captured =
+            invocation.namedArguments[#queryParameters]
+                as Map<String, dynamic>?;
         return _resp<dynamic>(<Map<String, dynamic>>[]);
       });
 
@@ -77,53 +86,62 @@ void main() {
   });
 
   group('createPrintJob', () {
-    test('sends PrintJobCreate body incl. source/moonrakerJobId/printerId', () async {
-      Map<String, dynamic>? captured;
-      when(() => dio.post<Map<String, dynamic>>(
+    test(
+      'sends PrintJobCreate body incl. source/moonrakerJobId/printerId',
+      () async {
+        Map<String, dynamic>? captured;
+        when(
+          () => dio.post<Map<String, dynamic>>(
             any(),
             data: any(named: 'data'),
             options: any(named: 'options'),
             cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((invocation) async {
-        captured = invocation.namedArguments[#data] as Map<String, dynamic>;
-        return _resp<Map<String, dynamic>>(<String, dynamic>{
-          'id': 'job-1',
-          'name': 'Bracket',
-          'weightUsed': 5.0,
-          'status': 'completed',
+          ),
+        ).thenAnswer((invocation) async {
+          captured = invocation.namedArguments[#data] as Map<String, dynamic>;
+          return _resp<Map<String, dynamic>>(<String, dynamic>{
+            'id': 'job-1',
+            'name': 'Bracket',
+            'weightUsed': 5.0,
+            'status': 'completed',
+          });
         });
-      });
 
-      await repo.createPrintJob(
-        'spool-1',
-        PrintJobCreate(
-          name: 'Bracket',
-          weightUsed: 5.0,
-          printedAt: DateTime.utc(2024, 1, 15),
-          source: 'moonraker',
-          moonrakerJobId: 'mj-99',
-          printerId: 'p-1',
-        ),
-      );
+        await repo.createPrintJob(
+          'spool-1',
+          PrintJobCreate(
+            name: 'Bracket',
+            weightUsed: 5.0,
+            printedAt: DateTime.utc(2024, 1, 15),
+            source: 'moonraker',
+            moonrakerJobId: 'mj-99',
+            printerId: 'p-1',
+          ),
+        );
 
-      expect(captured!['source'], 'moonraker');
-      expect(captured!['moonrakerJobId'], 'mj-99');
-      expect(captured!['printerId'], 'p-1');
-      expect(captured!['name'], 'Bracket');
-    });
+        expect(captured!['source'], 'moonraker');
+        expect(captured!['moonrakerJobId'], 'mj-99');
+        expect(captured!['printerId'], 'p-1');
+        expect(captured!['name'], 'Bracket');
+      },
+    );
 
     test('hits /spools/{spoolId}/jobs', () async {
-      when(() => dio.post<Map<String, dynamic>>(
-            any(),
-            data: any(named: 'data'),
-            options: any(named: 'options'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => _resp<Map<String, dynamic>>(<String, dynamic>{
-                'id': 'job-1',
-                'name': 'X',
-                'weightUsed': 1.0,
-                'status': 'completed',
-              }));
+      when(
+        () => dio.post<Map<String, dynamic>>(
+          any(),
+          data: any(named: 'data'),
+          options: any(named: 'options'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => _resp<Map<String, dynamic>>(<String, dynamic>{
+          'id': 'job-1',
+          'name': 'X',
+          'weightUsed': 1.0,
+          'status': 'completed',
+        }),
+      );
 
       await repo.createPrintJob(
         'spool-7',
@@ -134,24 +152,28 @@ void main() {
         ),
       );
 
-      verify(() => dio.post<Map<String, dynamic>>(
-            PrintingApiPaths.spoolJobs('spool-7'),
-            data: any(named: 'data'),
-            options: any(named: 'options'),
-            cancelToken: any(named: 'cancelToken'),
-          )).called(1);
+      verify(
+        () => dio.post<Map<String, dynamic>>(
+          PrintingApiPaths.spoolJobs('spool-7'),
+          data: any(named: 'data'),
+          options: any(named: 'options'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).called(1);
     });
   });
 
   group('updatePrintJob', () {
     test('sends PrintJobUpdate to /jobs/{id}', () async {
       Map<String, dynamic>? captured;
-      when(() => dio.put<Map<String, dynamic>>(
-            any(),
-            data: any(named: 'data'),
-            options: any(named: 'options'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((invocation) async {
+      when(
+        () => dio.put<Map<String, dynamic>>(
+          any(),
+          data: any(named: 'data'),
+          options: any(named: 'options'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((invocation) async {
         captured = invocation.namedArguments[#data] as Map<String, dynamic>;
         return _resp<Map<String, dynamic>>(<String, dynamic>{
           'id': 'job-1',
@@ -168,12 +190,14 @@ void main() {
 
       expect(captured!['status'], 'failed');
       expect(captured!['notes'], 'warped');
-      verify(() => dio.put<Map<String, dynamic>>(
-            PrintingApiPaths.printJob('job-1'),
-            data: any(named: 'data'),
-            options: any(named: 'options'),
-            cancelToken: any(named: 'cancelToken'),
-          )).called(1);
+      verify(
+        () => dio.put<Map<String, dynamic>>(
+          PrintingApiPaths.printJob('job-1'),
+          data: any(named: 'data'),
+          options: any(named: 'options'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).called(1);
     });
   });
 }

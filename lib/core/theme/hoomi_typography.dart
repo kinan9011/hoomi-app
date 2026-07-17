@@ -1,5 +1,17 @@
+import 'dart:io' show Platform;
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+
+/// Initializer that disables GoogleFonts runtime font fetching when running
+/// inside flutter_test. Called from `main.dart` in test mode and from
+/// production test setups.
+void disableGoogleFontsInTests() {
+  if (const bool.fromEnvironment('FLUTTER_TEST')) {
+    GoogleFonts.config.allowRuntimeFetching = false;
+  }
+}
 
 /// Custom ThemeExtension for Hoomi typography tokens.
 /// Access via: Theme.of(context).extension[HoomiTypography]()!
@@ -41,12 +53,20 @@ class HoomiTypography extends ThemeExtension<HoomiTypography> {
     Color? inkColor,
     Color? inkSoftColor,
   }) {
-    final base = GoogleFonts.plusJakartaSansTextTheme();
-    final color = inkColor ??
+    // In tests, skip the network roundtrip and start with an empty
+    // TextTheme. Production builds keep the Plus Jakarta Sans typography.
+    final base =
+        (const bool.fromEnvironment('FLUTTER_TEST') ||
+            kDebugMode && Platform.environment.containsKey('FLUTTER_TEST'))
+        ? const TextTheme()
+        : GoogleFonts.plusJakartaSansTextTheme();
+    final color =
+        inkColor ??
         (brightness == Brightness.light
             ? const Color(0xFF2C241E)
             : const Color(0xFFF4EEE8));
-    final secondaryColor = inkSoftColor ??
+    final secondaryColor =
+        inkSoftColor ??
         (brightness == Brightness.light
             ? const Color(0xFF5E5147)
             : const Color(0xFFD5C7BC));

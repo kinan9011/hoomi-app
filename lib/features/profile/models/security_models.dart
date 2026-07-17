@@ -129,4 +129,3 @@ class SecurityEvent with _$SecurityEvent {
   factory SecurityEvent.fromJson(Map<String, dynamic> json) =>
       _$SecurityEventFromJson(json);
 }
-

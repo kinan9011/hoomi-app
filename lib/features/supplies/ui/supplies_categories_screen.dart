@@ -418,7 +418,9 @@ class _CategoriesToolbarState extends ConsumerState<_CategoriesToolbar> {
                         onPressed: () {
                           _searchCtrl.clear();
                           ref
-                              .read(suppliesCategoriesControllerProvider.notifier)
+                              .read(
+                                suppliesCategoriesControllerProvider.notifier,
+                              )
                               .setSearch('');
                           setState(() {});
                         },
@@ -443,12 +445,15 @@ class _CategoriesToolbarState extends ConsumerState<_CategoriesToolbar> {
                         IconButton(
                           tooltip: l10n.pantryCategoriesSortByName,
                           icon: Icon(
-                            widget.state.nameSort == SuppliesCategoryNameSort.asc
+                            widget.state.nameSort ==
+                                    SuppliesCategoryNameSort.asc
                                 ? Icons.arrow_upward
                                 : Icons.arrow_downward,
                           ),
                           onPressed: () => ref
-                              .read(suppliesCategoriesControllerProvider.notifier)
+                              .read(
+                                suppliesCategoriesControllerProvider.notifier,
+                              )
                               .toggleNameSort(),
                         ),
                       ],

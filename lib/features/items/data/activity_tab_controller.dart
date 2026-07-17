@@ -22,16 +22,16 @@ class ActivityTabState {
   });
 
   const ActivityTabState.initial(String itemId)
-      : itemId = itemId,
-        status = ActivityTabStatus.initial,
-        entries = const [],
-        currentPage = 1,
-        totalCount = 0,
-        pageSize = 25,
-        selectedFilter = null,
-        isLoadingMore = false,
-        isLoadingMoreError = false,
-        error = null;
+    : itemId = itemId,
+      status = ActivityTabStatus.initial,
+      entries = const [],
+      currentPage = 1,
+      totalCount = 0,
+      pageSize = 25,
+      selectedFilter = null,
+      isLoadingMore = false,
+      isLoadingMoreError = false,
+      error = null;
 
   final String itemId;
   final ActivityTabStatus status;
@@ -66,7 +66,9 @@ class ActivityTabState {
       currentPage: currentPage ?? this.currentPage,
       totalCount: totalCount ?? this.totalCount,
       pageSize: pageSize,
-      selectedFilter: clearSelectedFilter ? null : (selectedFilter ?? this.selectedFilter),
+      selectedFilter: clearSelectedFilter
+          ? null
+          : (selectedFilter ?? this.selectedFilter),
       isLoadingMore: isLoadingMore ?? this.isLoadingMore,
       isLoadingMoreError: isLoadingMoreError ?? this.isLoadingMoreError,
       error: clearError ? null : (error ?? this.error),
@@ -76,38 +78,33 @@ class ActivityTabState {
 
 /// Provider — does NOT call ..load().
 /// Lazy load is triggered by the widget via addPostFrameCallback in initState (D-05).
-final activityTabControllerProvider =
-    StateNotifierProvider.autoDispose.family<ActivityTabController, ActivityTabState, String>(
-  (ref, itemId) {
-    final cancelToken = CancelToken();
-    ref.onDispose(cancelToken.cancel);
-    return ActivityTabController(
-      itemId: itemId,
-      repository: ref.read(itemsRepositoryProvider),
-      cancelToken: cancelToken,
-    );
-    // NO ..load() — widget initState triggers load
-  },
-);
+final activityTabControllerProvider = StateNotifierProvider.autoDispose
+    .family<ActivityTabController, ActivityTabState, String>((ref, itemId) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return ActivityTabController(
+        itemId: itemId,
+        repository: ref.read(itemsRepositoryProvider),
+        cancelToken: cancelToken,
+      );
+      // NO ..load() — widget initState triggers load
+    });
 
 class ActivityTabController extends StateNotifier<ActivityTabState> {
   ActivityTabController({
     required String itemId,
     required ItemsRepository repository,
     required CancelToken cancelToken,
-  })  : _repository = repository,
-        _cancelToken = cancelToken,
-        super(ActivityTabState.initial(itemId));
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(ActivityTabState.initial(itemId));
 
   final ItemsRepository _repository;
   final CancelToken _cancelToken;
 
   /// Load page 1 with the currently selected filter.
   Future<void> load() async {
-    state = state.copyWith(
-      status: ActivityTabStatus.loading,
-      clearError: true,
-    );
+    state = state.copyWith(status: ActivityTabStatus.loading, clearError: true);
     try {
       final page = await _repository.fetchActivity(
         state.itemId,
@@ -125,16 +122,10 @@ class ActivityTabController extends StateNotifier<ActivityTabState> {
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[ActivityTabController] load failed');
-      state = state.copyWith(
-        status: ActivityTabStatus.failure,
-        error: e,
-      );
+      state = state.copyWith(status: ActivityTabStatus.failure, error: e);
     } catch (error) {
       printError(error, null, '[ActivityTabController] load failed');
-      state = state.copyWith(
-        status: ActivityTabStatus.failure,
-        error: error,
-      );
+      state = state.copyWith(status: ActivityTabStatus.failure, error: error);
     }
   }
 

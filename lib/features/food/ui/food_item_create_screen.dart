@@ -73,8 +73,9 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
 
     if (widget.isEditMode) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        final detail =
-            ref.read(foodDetailControllerProvider(widget.itemId!)).detail;
+        final detail = ref
+            .read(foodDetailControllerProvider(widget.itemId!))
+            .detail;
         if (detail != null && mounted) {
           setState(() {
             _nameCtrl.text = detail.name;
@@ -97,14 +98,18 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
         final updates = <String, String>{
           if (params['name'] != null) 'name': params['name']!,
           if (params['barcode'] != null) 'barcode': params['barcode']!,
-          if (params['description'] != null) 'description': params['description']!,
+          if (params['description'] != null)
+            'description': params['description']!,
         };
         if (updates.containsKey('name')) _nameCtrl.text = updates['name']!;
-        if (updates.containsKey('barcode')) _barcodeCtrl.text = updates['barcode']!;
-        if (updates.containsKey('description')) _descCtrl.text = updates['description']!;
+        if (updates.containsKey('barcode'))
+          _barcodeCtrl.text = updates['barcode']!;
+        if (updates.containsKey('description'))
+          _descCtrl.text = updates['description']!;
 
         final imageURLParam = params['imageUrl'];
-        if (imageURLParam != null && _isAllowedScannerImageHost(imageURLParam)) {
+        if (imageURLParam != null &&
+            _isAllowedScannerImageHost(imageURLParam)) {
           setState(() => _imageURL = imageURLParam);
         }
 
@@ -159,12 +164,12 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
     final categoryName = _selectedCategoryId == null
         ? 'None'
         : (ref
-                .watch(foodCategoriesControllerProvider)
-                .categories
-                .where((c) => c.id == _selectedCategoryId)
-                .firstOrNull
-                ?.name ??
-            'None');
+                  .watch(foodCategoriesControllerProvider)
+                  .categories
+                  .where((c) => c.id == _selectedCategoryId)
+                  .firstOrNull
+                  ?.name ??
+              'None');
 
     return Scaffold(
       appBar: AppBar(
@@ -205,8 +210,9 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
                   Expanded(
                     child: TextFormField(
                       controller: _nameCtrl,
-                      decoration:
-                          InputDecoration(labelText: l10n.foodNameLabel),
+                      decoration: InputDecoration(
+                        labelText: l10n.foodNameLabel,
+                      ),
                       validator: (v) => (v == null || v.trim().isEmpty)
                           ? 'Name is required'
                           : null,
@@ -217,8 +223,9 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
               const SizedBox(height: HoomiSpacing.md),
               TextFormField(
                 controller: _descCtrl,
-                decoration:
-                    InputDecoration(labelText: l10n.foodDescriptionLabel),
+                decoration: InputDecoration(
+                  labelText: l10n.foodDescriptionLabel,
+                ),
                 maxLines: 2,
               ),
               const SizedBox(height: HoomiSpacing.md),
@@ -245,12 +252,7 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
               DropdownButtonFormField<PantryUnit>(
                 value: _selectedUnit,
                 items: PantryUnit.values
-                    .map(
-                      (u) => DropdownMenuItem(
-                        value: u,
-                        child: Text(u.name),
-                      ),
-                    )
+                    .map((u) => DropdownMenuItem(value: u, child: Text(u.name)))
                     .toList(),
                 onChanged: (v) => setState(() => _selectedUnit = v!),
                 decoration: InputDecoration(labelText: l10n.foodUnitLabel),
@@ -263,8 +265,7 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
                 decoration: InputDecoration(
                   labelText: l10n.foodLowStockThresholdLabel,
                 ),
-                onChanged: (v) =>
-                    _lowStockThreshold = int.tryParse(v) ?? 0,
+                onChanged: (v) => _lowStockThreshold = int.tryParse(v) ?? 0,
               ),
               const SizedBox(height: HoomiSpacing.md),
               TextFormField(
@@ -277,8 +278,7 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
                 ExpansionTile(
                   title: Text(l10n.foodCreateBatchSection),
                   initiallyExpanded: _batchExpanded,
-                  onExpansionChanged: (v) =>
-                      setState(() => _batchExpanded = v),
+                  onExpansionChanged: (v) => setState(() => _batchExpanded = v),
                   children: [_buildBatchFields(context, l10n)],
                 ),
               ],
@@ -289,10 +289,7 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
       ),
       bottomNavigationBar: Padding(
         padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: SizedBox(
-          height: 64,
-          child: _buildSubmitButton(l10n),
-        ),
+        child: SizedBox(height: 64, child: _buildSubmitButton(l10n)),
       ),
     );
   }
@@ -312,14 +309,12 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
           TextFormField(
             controller: _batchPriceCtrl,
             keyboardType: TextInputType.number,
-            decoration:
-                InputDecoration(labelText: l10n.foodBatchPriceLabel),
+            decoration: InputDecoration(labelText: l10n.foodBatchPriceLabel),
           ),
           const SizedBox(height: HoomiSpacing.md),
           TextFormField(
             controller: _batchNumberCtrl,
-            decoration:
-                InputDecoration(labelText: l10n.foodBatchNumberLabel),
+            decoration: InputDecoration(labelText: l10n.foodBatchNumberLabel),
           ),
           const SizedBox(height: HoomiSpacing.md),
           TextFormField(
@@ -329,14 +324,14 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
           const SizedBox(height: HoomiSpacing.md),
           TextFormField(
             controller: _batchManufacturerCtrl,
-            decoration:
-                InputDecoration(labelText: l10n.foodBatchManufacturerLabel),
+            decoration: InputDecoration(
+              labelText: l10n.foodBatchManufacturerLabel,
+            ),
           ),
           const SizedBox(height: HoomiSpacing.md),
           TextFormField(
             controller: _batchNotesCtrl,
-            decoration:
-                InputDecoration(labelText: l10n.foodBatchNotesLabel),
+            decoration: InputDecoration(labelText: l10n.foodBatchNotesLabel),
             maxLines: 2,
           ),
           const SizedBox(height: HoomiSpacing.md),
@@ -385,25 +380,32 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
   Future<void> _onBarcodeScanned(String barcode) async {
     _barcodeCtrl.text = barcode;
     try {
-      final result =
-          await ref.read(foodRepositoryProvider).lookupBarcode(barcode);
+      final result = await ref
+          .read(foodRepositoryProvider)
+          .lookupBarcode(barcode);
       if (!mounted) return;
       _nameCtrl.text = result.name;
       _descCtrl.text = result.description;
       ScaffoldMessenger.of(context)
         ..clearSnackBars()
         ..showSnackBar(
-          SnackBar(content: Text(AppLocalizations.of(context)!.foodBarcodeFilled)),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.foodBarcodeFilled),
+          ),
         );
     } catch (_) {
       // Auto-fill failed — barcode is already set; show a non-blocking hint
       if (mounted) {
         ScaffoldMessenger.of(context)
           ..clearSnackBars()
-          ..showSnackBar(SnackBar(
-            content: Text(AppLocalizations.of(context)!.foodBarcodeManualEntry),
-            duration: const Duration(seconds: 2),
-          ));
+          ..showSnackBar(
+            SnackBar(
+              content: Text(
+                AppLocalizations.of(context)!.foodBarcodeManualEntry,
+              ),
+              duration: const Duration(seconds: 2),
+            ),
+          );
       }
     }
   }
@@ -496,39 +498,37 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
       } catch (error) {
         if (!mounted) return;
         setState(() => _isEditSubmitting = false);
-        final msg = error is AppException ? error.message : l10n.foodCreateError;
+        final msg = error is AppException
+            ? error.message
+            : l10n.foodCreateError;
         ScaffoldMessenger.of(context)
           ..clearSnackBars()
           ..showSnackBar(
-            SnackBar(
-              content: Text(msg),
-              behavior: SnackBarBehavior.floating,
-            ),
+            SnackBar(content: Text(msg), behavior: SnackBarBehavior.floating),
           );
       }
       return;
     }
 
     // GAP-03: ALWAYS construct firstBatch — never null — use safe defaults when skipped
-    final firstBatch =
-        _batchExpanded && _batchQtyCtrl.text.isNotEmpty
-            ? FoodItemBatchCreate(
-                quantity: num.tryParse(_batchQtyCtrl.text) ?? 0,
-                expiryDate: _batchExpiryDate,
-                price: num.tryParse(_batchPriceCtrl.text),
-                batchNumber: _batchNumberCtrl.text,
-                lotNumber: _batchLotCtrl.text,
-                manufacturer: _batchManufacturerCtrl.text,
-                purchaseDate: _batchPurchaseDate,
-                notes: _batchNotesCtrl.text,
-              )
-            : const FoodItemBatchCreate(
-                quantity: 0,
-                batchNumber: '',
-                lotNumber: '',
-                manufacturer: '',
-                notes: '',
-              );
+    final firstBatch = _batchExpanded && _batchQtyCtrl.text.isNotEmpty
+        ? FoodItemBatchCreate(
+            quantity: num.tryParse(_batchQtyCtrl.text) ?? 0,
+            expiryDate: _batchExpiryDate,
+            price: num.tryParse(_batchPriceCtrl.text),
+            batchNumber: _batchNumberCtrl.text,
+            lotNumber: _batchLotCtrl.text,
+            manufacturer: _batchManufacturerCtrl.text,
+            purchaseDate: _batchPurchaseDate,
+            notes: _batchNotesCtrl.text,
+          )
+        : const FoodItemBatchCreate(
+            quantity: 0,
+            batchNumber: '',
+            lotNumber: '',
+            manufacturer: '',
+            notes: '',
+          );
 
     final request = FoodItemCreate(
       name: _nameCtrl.text.trim(),
@@ -554,10 +554,7 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
       ScaffoldMessenger.of(context)
         ..clearSnackBars()
         ..showSnackBar(
-          SnackBar(
-            content: Text(msg),
-            behavior: SnackBarBehavior.floating,
-          ),
+          SnackBar(content: Text(msg), behavior: SnackBarBehavior.floating),
         );
       return;
     }

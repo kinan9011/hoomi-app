@@ -15,12 +15,7 @@ void main() {
     test('drops entries for disabled modules', () {
       // Core modules only (inventory, locations, tags, scanner) — utilities
       // and expenses are NOT enabled.
-      final enabled = <String>{
-        'inventory',
-        'locations',
-        'tags',
-        'scanner',
-      };
+      final enabled = <String>{'inventory', 'locations', 'tags', 'scanner'};
       final entries = drawerEntries(enabled: enabled);
 
       // Disabled modules must not appear.
@@ -37,28 +32,29 @@ void main() {
       expect(entries, isEmpty);
     });
 
-    test('pantry drawer entry passes when food/shopping/recipes is enabled', () {
-      final enabled = <String>{
-        'inventory',
-        'locations',
-        'tags',
-        'scanner',
-        'food',
-      };
-      final entries = drawerEntries(enabled: enabled);
-      expect(entries.any((r) => r.id == 'pantryRoot'), isTrue);
-    });
+    test(
+      'pantry drawer entry passes when food/shopping/recipes is enabled',
+      () {
+        final enabled = <String>{
+          'inventory',
+          'locations',
+          'tags',
+          'scanner',
+          'food',
+        };
+        final entries = drawerEntries(enabled: enabled);
+        expect(entries.any((r) => r.id == 'pantryRoot'), isTrue);
+      },
+    );
 
-    test('pantry drawer entry is hidden when no pantry-related module is enabled', () {
-      final enabled = <String>{
-        'inventory',
-        'locations',
-        'tags',
-        'scanner',
-      };
-      final entries = drawerEntries(enabled: enabled);
-      expect(entries.any((r) => r.id == 'pantryRoot'), isFalse);
-    });
+    test(
+      'pantry drawer entry is hidden when no pantry-related module is enabled',
+      () {
+        final enabled = <String>{'inventory', 'locations', 'tags', 'scanner'};
+        final entries = drawerEntries(enabled: enabled);
+        expect(entries.any((r) => r.id == 'pantryRoot'), isFalse);
+      },
+    );
 
     test('threeDPrinting drawer entry requires printing id', () {
       // Manifest uses 'threeDPrinting' module string but HoomiModule id is
@@ -77,25 +73,31 @@ void main() {
         'scanner',
       };
       expect(
-        drawerEntries(enabled: enabledWithPrinting)
-            .any((r) => r.id == 'printingRoot'),
+        drawerEntries(
+          enabled: enabledWithPrinting,
+        ).any((r) => r.id == 'printingRoot'),
         isTrue,
       );
       expect(
-        drawerEntries(enabled: enabledWithout)
-            .any((r) => r.id == 'printingRoot'),
+        drawerEntries(
+          enabled: enabledWithout,
+        ).any((r) => r.id == 'printingRoot'),
         isFalse,
       );
     });
   });
 
-  test('manifest drawer consistency: every showInDrawer route exists in manifest',
-      () {
-    final ids = routeManifest.map((r) => r.id).toSet();
-    final drawerIds =
-        drawerEntries().map((r) => r.id).toSet();
-    final missing = drawerIds.difference(ids);
-    expect(missing, isEmpty,
-        reason: 'drawer entries missing from manifest: $missing');
-  });
+  test(
+    'manifest drawer consistency: every showInDrawer route exists in manifest',
+    () {
+      final ids = routeManifest.map((r) => r.id).toSet();
+      final drawerIds = drawerEntries().map((r) => r.id).toSet();
+      final missing = drawerIds.difference(ids);
+      expect(
+        missing,
+        isEmpty,
+        reason: 'drawer entries missing from manifest: $missing',
+      );
+    },
+  );
 }

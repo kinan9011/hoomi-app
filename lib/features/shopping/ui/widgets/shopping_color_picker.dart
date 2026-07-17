@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/hoomi_color_picker_field.dart';
 
 class ShoppingColorPicker extends StatelessWidget {
   const ShoppingColorPicker({
@@ -25,35 +25,6 @@ class ShoppingColorPicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Wrap(
-      spacing: HoomiSpacing.sm,
-      runSpacing: HoomiSpacing.sm,
-      children: [
-        for (final hex in swatches)
-          GestureDetector(
-            onTap: () => onChanged(hex),
-            child: Container(
-              width: 32,
-              height: 32,
-              decoration: BoxDecoration(
-                color: _parseHex(hex),
-                shape: BoxShape.circle,
-                border: Border.all(
-                  width: hex.toUpperCase() == value.toUpperCase() ? 3 : 1,
-                  color: hex.toUpperCase() == value.toUpperCase()
-                      ? Theme.of(context).colorScheme.primary
-                      : Theme.of(context).dividerColor,
-                ),
-              ),
-            ),
-          ),
-      ],
-    );
-  }
-
-  Color _parseHex(String hex) {
-    final cleaned = hex.replaceAll('#', '');
-    final value = int.tryParse(cleaned, radix: 16) ?? 0;
-    return Color(0xFF000000 | value);
+    return HoomiColorPickerField(value: value, onChanged: onChanged);
   }
 }

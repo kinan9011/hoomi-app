@@ -47,8 +47,7 @@ PrintingWeightHistoryController _controller(_FakeRepo repo) {
 
 void main() {
   test('load() fetches first page and reaches loaded status', () async {
-    final repo = _FakeRepo()
-      ..firstPageResult = [_entry('a'), _entry('b')];
+    final repo = _FakeRepo()..firstPageResult = [_entry('a'), _entry('b')];
     final controller = _controller(repo);
     await controller.load();
 
@@ -60,10 +59,7 @@ void main() {
 
   test('load() sets hasMore=true when full pageSize returned', () async {
     final repo = _FakeRepo()
-      ..firstPageResult = List.generate(
-        20,
-        (i) => _entry('e-$i'),
-      );
+      ..firstPageResult = List.generate(20, (i) => _entry('e-$i'));
     final controller = _controller(repo);
     await controller.load();
 

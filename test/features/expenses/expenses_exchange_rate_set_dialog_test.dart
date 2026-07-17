@@ -52,8 +52,7 @@ void main() {
             body: Center(
               child: FilledButton(
                 onPressed: () async {
-                  popped =
-                      await showExpensesExchangeRateSetDialog(ctx);
+                  popped = await showExpensesExchangeRateSetDialog(ctx);
                 },
                 child: const Text('open'),
               ),

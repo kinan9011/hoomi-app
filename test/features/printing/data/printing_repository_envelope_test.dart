@@ -9,11 +9,8 @@ class _MockDio extends Mock implements Dio {}
 
 RequestOptions _options() => RequestOptions(path: '', extra: const {});
 
-Response<T> _resp<T>(T data, {int status = 200}) => Response<T>(
-      requestOptions: _options(),
-      data: data,
-      statusCode: status,
-    );
+Response<T> _resp<T>(T data, {int status = 200}) =>
+    Response<T>(requestOptions: _options(), data: data, statusCode: status);
 
 void main() {
   late _MockDio dio;
@@ -30,11 +27,13 @@ void main() {
 
   group('envelope parser — list endpoints', () {
     test('null body returns []', () async {
-      when(() => dio.get<dynamic>(
-            any(),
-            queryParameters: any(named: 'queryParameters'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => _resp<dynamic>(null));
+      when(
+        () => dio.get<dynamic>(
+          any(),
+          queryParameters: any(named: 'queryParameters'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => _resp<dynamic>(null));
 
       final result = await repo.fetchSpools();
       expect(result, isEmpty);
@@ -55,11 +54,13 @@ void main() {
           'materialId': 'mat-1',
         },
       ];
-      when(() => dio.get<dynamic>(
-            any(),
-            queryParameters: any(named: 'queryParameters'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => _resp<dynamic>(data));
+      when(
+        () => dio.get<dynamic>(
+          any(),
+          queryParameters: any(named: 'queryParameters'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => _resp<dynamic>(data));
 
       final result = await repo.fetchSpools();
       expect(result, hasLength(1));
@@ -87,11 +88,13 @@ void main() {
         'page': 1,
         'pageSize': 50,
       };
-      when(() => dio.get<dynamic>(
-            any(),
-            queryParameters: any(named: 'queryParameters'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => _resp<dynamic>(data));
+      when(
+        () => dio.get<dynamic>(
+          any(),
+          queryParameters: any(named: 'queryParameters'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => _resp<dynamic>(data));
 
       final result = await repo.fetchSpools();
       expect(result, hasLength(1));
@@ -100,11 +103,13 @@ void main() {
 
     test('Map without items envelope returns []', () async {
       final data = <String, dynamic>{'total': 0};
-      when(() => dio.get<dynamic>(
-            any(),
-            queryParameters: any(named: 'queryParameters'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => _resp<dynamic>(data));
+      when(
+        () => dio.get<dynamic>(
+          any(),
+          queryParameters: any(named: 'queryParameters'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => _resp<dynamic>(data));
 
       final result = await repo.fetchSpools();
       expect(result, isEmpty);
@@ -113,30 +118,36 @@ void main() {
 
   group('path constants — materials not filaments', () {
     test('fetchFilaments calls /printing/materials', () async {
-      when(() => dio.get<dynamic>(
-            any(),
-            queryParameters: any(named: 'queryParameters'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((invocation) async {
+      when(
+        () => dio.get<dynamic>(
+          any(),
+          queryParameters: any(named: 'queryParameters'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((invocation) async {
         final opts = invocation.positionalArguments[0] as String;
         expect(opts, equals(PrintingApiPaths.materials));
         return _resp<dynamic>(<dynamic>[]);
       });
 
       await repo.fetchFilaments();
-      verify(() => dio.get<dynamic>(
-            PrintingApiPaths.materials,
-            queryParameters: any(named: 'queryParameters'),
-            cancelToken: any(named: 'cancelToken'),
-          )).called(1);
+      verify(
+        () => dio.get<dynamic>(
+          PrintingApiPaths.materials,
+          queryParameters: any(named: 'queryParameters'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).called(1);
     });
 
     test('fetchFilament(id) hits /printing/materials/{id}', () async {
-      when(() => dio.get<Map<String, dynamic>>(
-            any(),
-            queryParameters: any(named: 'queryParameters'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((invocation) async {
+      when(
+        () => dio.get<Map<String, dynamic>>(
+          any(),
+          queryParameters: any(named: 'queryParameters'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((invocation) async {
         final opts = invocation.positionalArguments[0] as String;
         expect(opts, equals('/api/v1/printing/materials/mat-7'));
         return _resp<Map<String, dynamic>>(<String, dynamic>{

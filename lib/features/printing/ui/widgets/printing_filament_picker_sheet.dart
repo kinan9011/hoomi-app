@@ -91,7 +91,10 @@ class _PrintingFilamentPickerSheetState
         final f = filaments[index];
         return ListTile(
           dense: true,
-          leading: _ColorSwatch(colorHex: f.colors.isNotEmpty ? f.colors.first : '', colors: colors),
+          leading: _ColorSwatch(
+            colorHex: f.colors.isNotEmpty ? f.colors.first : '',
+            colors: colors,
+          ),
           title: Text(f.name),
           subtitle: Text(f.material),
           selected: f.id == widget.selectedFilamentId,
@@ -121,8 +124,7 @@ class _ColorSwatch extends StatelessWidget {
           : colorHex.trim();
       if (h.length == 6 || h.length == 8) {
         try {
-          swatchColor = Color(
-              int.parse(h.length == 6 ? 'FF$h' : h, radix: 16));
+          swatchColor = Color(int.parse(h.length == 6 ? 'FF$h' : h, radix: 16));
         } catch (_) {
           swatchColor = colors.inkMuted;
         }
@@ -132,10 +134,7 @@ class _ColorSwatch extends StatelessWidget {
     return Container(
       width: 20,
       height: 20,
-      decoration: BoxDecoration(
-        color: swatchColor,
-        shape: BoxShape.circle,
-      ),
+      decoration: BoxDecoration(color: swatchColor, shape: BoxShape.circle),
     );
   }
 }

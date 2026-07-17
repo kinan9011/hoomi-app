@@ -37,7 +37,10 @@ class _SubscriptionTrackerImportScreenState
     if (path == null) return;
     final size = await File(path).length();
     if (size > 5 * 1024 * 1024) {
-      setState(() => _error = AppLocalizations.of(context)!.subTrackerImportFileTooLarge);
+      setState(
+        () =>
+            _error = AppLocalizations.of(context)!.subTrackerImportFileTooLarge,
+      );
       return;
     }
     setState(() {
@@ -70,12 +73,16 @@ class _SubscriptionTrackerImportScreenState
       final l10n = AppLocalizations.of(context)!;
       if (p.totalRows < 1 || p.totalRows > 500) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('$l10n.subTrackerImportPickFile ${p.totalRows}')),
+          SnackBar(
+            content: Text('$l10n.subTrackerImportPickFile ${p.totalRows}'),
+          ),
         );
         return;
       }
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Preview accepted — wire row mapping to commit')),
+        const SnackBar(
+          content: Text('Preview accepted — wire row mapping to commit'),
+        ),
       );
     } finally {
       if (mounted) setState(() => _committing = false);
@@ -143,8 +150,10 @@ class _PreviewTable extends StatelessWidget {
               dense: true,
               title: Text(h),
               subtitle: Text('→ ${preview.autoMapping[h] ?? '-'}'),
-              trailing: Text('rows: ${preview.totalRows}',
-                  style: TextStyle(color: colors.inkMuted)),
+              trailing: Text(
+                'rows: ${preview.totalRows}',
+                style: TextStyle(color: colors.inkMuted),
+              ),
             ),
         ],
       ),

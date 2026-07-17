@@ -50,9 +50,7 @@ class ModulesScreen extends ConsumerWidget {
                 return ModuleCard(
                   key: ValueKey('settings.module.${module.id}'),
                   module: module,
-                  enabled:
-                      module.isCore ||
-                      enabledModules.contains(module.id),
+                  enabled: module.isCore || enabledModules.contains(module.id),
                   locked: module.isCore,
                   onToggle: () => ref
                       .read(enabledModulesControllerProvider.notifier)

@@ -36,8 +36,9 @@ class InvitesState {
       invitations: invitations ?? this.invitations,
       isCreating: isCreating ?? this.isCreating,
       deletingId: clearDeletingId ? null : (deletingId ?? this.deletingId),
-      sectionError:
-          clearSectionError ? null : (sectionError ?? this.sectionError),
+      sectionError: clearSectionError
+          ? null
+          : (sectionError ?? this.sectionError),
     );
   }
 }
@@ -66,10 +67,13 @@ class InvitesController extends StateNotifier<InvitesState> {
   Future<void> load() async {
     state = state.copyWith(invitations: const AsyncLoading());
     try {
-      final data = await _repository.fetchInvitations(cancelToken: _cancelToken);
+      final data = await _repository.fetchInvitations(
+        cancelToken: _cancelToken,
+      );
       state = state.copyWith(invitations: AsyncData(data));
     } catch (error, stack) {
-      if (error is DioException && error.type == DioExceptionType.cancel) return;
+      if (error is DioException && error.type == DioExceptionType.cancel)
+        return;
       printError(error, stack, '[InvitesController] load failed');
       state = state.copyWith(invitations: AsyncError(error, stack));
     }
@@ -78,40 +82,43 @@ class InvitesController extends StateNotifier<InvitesState> {
   Future<void> createInvitation({String? role}) async {
     state = state.copyWith(isCreating: true, clearSectionError: true);
     try {
-      final newInvite = await _repository.createInvitation(role: role, cancelToken: _cancelToken);
+      final newInvite = await _repository.createInvitation(
+        role: role,
+        cancelToken: _cancelToken,
+      );
       final current = state.invitations.valueOrNull ?? [];
       state = state.copyWith(
         invitations: AsyncData([newInvite, ...current]),
         isCreating: false,
       );
     } catch (error) {
-      if (error is DioException && error.type == DioExceptionType.cancel) return;
+      if (error is DioException && error.type == DioExceptionType.cancel)
+        return;
       printError(error, null, '[InvitesController] createInvitation failed');
-      state = state.copyWith(
-        isCreating: false,
-        sectionError: error.toString(),
-      );
+      state = state.copyWith(isCreating: false, sectionError: error.toString());
     }
   }
 
   Future<void> deleteInvitation(String invitationId) async {
-    state = state.copyWith(
-      deletingId: invitationId,
-      clearSectionError: true,
-    );
+    state = state.copyWith(deletingId: invitationId, clearSectionError: true);
     try {
-      await _repository.deleteInvitation(invitationId, cancelToken: _cancelToken);
+      await _repository.deleteInvitation(
+        invitationId,
+        cancelToken: _cancelToken,
+      );
       final current = state.invitations;
       if (current is AsyncData<List<GroupInvitation>>) {
-        final updated =
-            current.value.where((i) => i.id != invitationId).toList();
+        final updated = current.value
+            .where((i) => i.id != invitationId)
+            .toList();
         state = state.copyWith(
           invitations: AsyncData(updated),
           clearDeletingId: true,
         );
       }
     } catch (error) {
-      if (error is DioException && error.type == DioExceptionType.cancel) return;
+      if (error is DioException && error.type == DioExceptionType.cancel)
+        return;
       printError(error, null, '[InvitesController] deleteInvitation failed');
       state = state.copyWith(
         clearDeletingId: true,

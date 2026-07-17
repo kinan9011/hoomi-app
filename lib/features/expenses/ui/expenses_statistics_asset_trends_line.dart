@@ -8,10 +8,7 @@ import '../models/expenses_models.dart';
 
 /// Line chart: one line per account. Empty when no points.
 class ExpensesAssetTrendsLineChart extends StatelessWidget {
-  const ExpensesAssetTrendsLineChart({
-    super.key,
-    required this.rows,
-  });
+  const ExpensesAssetTrendsLineChart({super.key, required this.rows});
 
   final List<AssetTrendPoint> rows;
 
@@ -31,8 +28,7 @@ class ExpensesAssetTrendsLineChart extends StatelessWidget {
     }
     final lines = <LineChartBarData>[];
     for (final entry in byAccount.entries) {
-      final points = entry.value
-        ..sort((a, b) => a.date.compareTo(b.date));
+      final points = entry.value..sort((a, b) => a.date.compareTo(b.date));
       final spots = <FlSpot>[];
       for (var i = 0; i < points.length; i++) {
         spots.add(FlSpot(i.toDouble(), points[i].displayBalance));
@@ -157,8 +153,7 @@ Map<String, Color> _accountPalette(Set<String> accountIds) {
   ];
   final sorted = accountIds.toList()..sort();
   return <String, Color>{
-    for (var i = 0; i < sorted.length; i++)
-      sorted[i]: base[i % base.length],
+    for (var i = 0; i < sorted.length; i++) sorted[i]: base[i % base.length],
   };
 }
 

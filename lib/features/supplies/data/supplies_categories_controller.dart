@@ -44,10 +44,12 @@ class SuppliesCategoriesState {
     final filtered = query.isEmpty
         ? categories
         : categories
-            .where((c) =>
-                c.name.toLowerCase().contains(query) ||
-                c.description.toLowerCase().contains(query))
-            .toList(growable: false);
+              .where(
+                (c) =>
+                    c.name.toLowerCase().contains(query) ||
+                    c.description.toLowerCase().contains(query),
+              )
+              .toList(growable: false);
     final sorted = [...filtered];
     sorted.sort((a, b) {
       final cmp = a.name.toLowerCase().compareTo(b.name.toLowerCase());
@@ -72,8 +74,9 @@ class SuppliesCategoriesState {
       status: status ?? this.status,
       error: clearError ? null : (error ?? this.error),
       mutationStatus: mutationStatus ?? this.mutationStatus,
-      mutationError:
-          clearMutationError ? null : (mutationError ?? this.mutationError),
+      mutationError: clearMutationError
+          ? null
+          : (mutationError ?? this.mutationError),
       searchQuery: searchQuery ?? this.searchQuery,
       nameSort: nameSort ?? this.nameSort,
     );
@@ -81,15 +84,17 @@ class SuppliesCategoriesState {
 }
 
 final suppliesCategoriesControllerProvider =
-    StateNotifierProvider<SuppliesCategoriesController,
-        SuppliesCategoriesState>((ref) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return SuppliesCategoriesController(
-    repository: ref.read(suppliesRepositoryProvider),
-    cancelToken: cancelToken,
-  )..load();
-});
+    StateNotifierProvider<
+      SuppliesCategoriesController,
+      SuppliesCategoriesState
+    >((ref) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return SuppliesCategoriesController(
+        repository: ref.read(suppliesRepositoryProvider),
+        cancelToken: cancelToken,
+      )..load();
+    });
 
 class SuppliesCategoriesController
     extends StateNotifier<SuppliesCategoriesState> {
@@ -109,7 +114,9 @@ class SuppliesCategoriesController
       clearError: true,
     );
     try {
-      final result = await _repository.fetchCategories(cancelToken: _cancelToken);
+      final result = await _repository.fetchCategories(
+        cancelToken: _cancelToken,
+      );
       if (!mounted) return;
       state = state.copyWith(
         categories: result,
@@ -153,14 +160,22 @@ class SuppliesCategoriesController
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       if (!mounted) return;
-      printError(e, null, '[SuppliesCategoriesController] createCategory failed');
+      printError(
+        e,
+        null,
+        '[SuppliesCategoriesController] createCategory failed',
+      );
       state = state.copyWith(
         mutationStatus: SuppliesCategoryMutationStatus.failure,
         mutationError: e,
       );
     } catch (error) {
       if (!mounted) return;
-      printError(error, null, '[SuppliesCategoriesController] createCategory failed');
+      printError(
+        error,
+        null,
+        '[SuppliesCategoriesController] createCategory failed',
+      );
       state = state.copyWith(
         mutationStatus: SuppliesCategoryMutationStatus.failure,
         mutationError: error,
@@ -183,14 +198,22 @@ class SuppliesCategoriesController
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       if (!mounted) return;
-      printError(e, null, '[SuppliesCategoriesController] updateCategory failed');
+      printError(
+        e,
+        null,
+        '[SuppliesCategoriesController] updateCategory failed',
+      );
       state = state.copyWith(
         mutationStatus: SuppliesCategoryMutationStatus.failure,
         mutationError: e,
       );
     } catch (error) {
       if (!mounted) return;
-      printError(error, null, '[SuppliesCategoriesController] updateCategory failed');
+      printError(
+        error,
+        null,
+        '[SuppliesCategoriesController] updateCategory failed',
+      );
       state = state.copyWith(
         mutationStatus: SuppliesCategoryMutationStatus.failure,
         mutationError: error,
@@ -213,14 +236,22 @@ class SuppliesCategoriesController
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       if (!mounted) return;
-      printError(e, null, '[SuppliesCategoriesController] deleteCategory failed');
+      printError(
+        e,
+        null,
+        '[SuppliesCategoriesController] deleteCategory failed',
+      );
       state = state.copyWith(
         mutationStatus: SuppliesCategoryMutationStatus.failure,
         mutationError: e,
       );
     } catch (error) {
       if (!mounted) return;
-      printError(error, null, '[SuppliesCategoriesController] deleteCategory failed');
+      printError(
+        error,
+        null,
+        '[SuppliesCategoriesController] deleteCategory failed',
+      );
       state = state.copyWith(
         mutationStatus: SuppliesCategoryMutationStatus.failure,
         mutationError: error,
@@ -249,7 +280,9 @@ class SuppliesCategoriesController
 
   Future<void> _reload() async {
     try {
-      final result = await _repository.fetchCategories(cancelToken: _cancelToken);
+      final result = await _repository.fetchCategories(
+        cancelToken: _cancelToken,
+      );
       if (!mounted) return;
       state = state.copyWith(
         categories: result,

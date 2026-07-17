@@ -34,8 +34,9 @@ class MultiSelectChipField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final selectedItems =
-        items.where((item) => selectedIds.contains(item.id)).toList();
+    final selectedItems = items
+        .where((item) => selectedIds.contains(item.id))
+        .toList();
 
     return Wrap(
       spacing: HoomiSpacing.sm,
@@ -51,10 +52,7 @@ class MultiSelectChipField extends StatelessWidget {
             checkmarkColor: theme.colorScheme.primary,
             side: BorderSide(color: theme.colorScheme.primary),
           ),
-        ActionChip(
-          label: Text(addLabel),
-          onPressed: onAddTap,
-        ),
+        ActionChip(label: Text(addLabel), onPressed: onAddTap),
       ],
     );
   }
@@ -71,8 +69,9 @@ class MultiSelectChipField extends StatelessWidget {
     required void Function(String id) onToggle,
     String title = 'Select items',
   }) async {
-    final available =
-        items.where((item) => !selectedIds.contains(item.id)).toList();
+    final available = items
+        .where((item) => !selectedIds.contains(item.id))
+        .toList();
 
     if (available.isEmpty) return;
 

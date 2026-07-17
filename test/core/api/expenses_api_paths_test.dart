@@ -82,27 +82,38 @@ void main() {
   late File openApiFile;
 
   setUpAll(() {
-openApiFile = File(_resolveOpenApiPath());
-      if (!openApiFile.existsSync()) {
-      fail('OpenAPI spec not found at ${_resolveOpenApiPath()}. '
-          'Path-validity test requires backend reference docs.');
+    openApiFile = File(_resolveOpenApiPath());
+    if (!openApiFile.existsSync()) {
+      fail(
+        'OpenAPI spec not found at ${_resolveOpenApiPath()}. '
+        'Path-validity test requires backend reference docs.',
+      );
     }
     openApiPaths = _parseOpenApiPaths(openApiFile.readAsStringSync());
-    expect(openApiPaths, isNotEmpty,
-        reason: 'OpenAPI yaml parsed zero paths — parser broken?');
+    expect(
+      openApiPaths,
+      isNotEmpty,
+      reason: 'OpenAPI yaml parsed zero paths — parser broken?',
+    );
   });
 
   test('OpenAPI parser sanity: more than 50 paths mounted', () {
-    expect(openApiPaths.length, greaterThan(50),
-        reason: 'Expected 50+ expenses routes, got ${openApiPaths.length}');
+    expect(
+      openApiPaths.length,
+      greaterThan(50),
+      reason: 'Expected 50+ expenses routes, got ${openApiPaths.length}',
+    );
   });
 
   group('ExpensesApiPaths — collection endpoints (static)', () {
     void check(String label, String flutterPath) {
       test(label, () {
         final p = _normalize(flutterPath);
-        expect(openApiPaths, contains(p),
-            reason: '$p not mounted in openapi.yaml');
+        expect(
+          openApiPaths,
+          contains(p),
+          reason: '$p not mounted in openapi.yaml',
+        );
       });
     }
 
@@ -115,7 +126,10 @@ openApiFile = File(_resolveOpenApiPath());
     check('transactionsCalendar', ExpensesApiPaths.transactionsCalendar);
     check('transactionsExport', ExpensesApiPaths.transactionsExport);
     check('transactionsMap', ExpensesApiPaths.transactionsMap);
-    check('transactionsDuplicateCheck', ExpensesApiPaths.transactionsDuplicateCheck);
+    check(
+      'transactionsDuplicateCheck',
+      ExpensesApiPaths.transactionsDuplicateCheck,
+    );
     check('tagGroups', ExpensesApiPaths.tagGroups);
     check('tagGroupsReorder', ExpensesApiPaths.tagGroupsReorder);
     check('tags', ExpensesApiPaths.tags);
@@ -150,43 +164,69 @@ openApiFile = File(_resolveOpenApiPath());
     void check(String label, String flutterPath, Map<String, String> args) {
       test(label, () {
         final p = _normalize(_resolveParameterized(flutterPath, args));
-        expect(_matchesAny(p, openApiPaths), isTrue,
-            reason: '$p not mounted in openapi.yaml');
+        expect(
+          _matchesAny(p, openApiPaths),
+          isTrue,
+          reason: '$p not mounted in openapi.yaml',
+        );
       });
     }
 
     check('account(id)', ExpensesApiPaths.account(id), {'id': id});
-    check('accountBalance(id)', ExpensesApiPaths.accountBalance(id), {'id': id});
-    check('accountMoveTransactions(id)',
-        ExpensesApiPaths.accountMoveTransactions(id), {'id': id});
-    check('accountReconciliation(id)',
-        ExpensesApiPaths.accountReconciliation(id), {'id': id});
+    check('accountBalance(id)', ExpensesApiPaths.accountBalance(id), {
+      'id': id,
+    });
+    check(
+      'accountMoveTransactions(id)',
+      ExpensesApiPaths.accountMoveTransactions(id),
+      {'id': id},
+    );
+    check(
+      'accountReconciliation(id)',
+      ExpensesApiPaths.accountReconciliation(id),
+      {'id': id},
+    );
     check('category(id)', ExpensesApiPaths.category(id), {'id': id});
     check('transaction(id)', ExpensesApiPaths.transaction(id), {'id': id});
-    check('transactionTags(id)', ExpensesApiPaths.transactionTags(id), {'id': id});
-    check('transactionLocation(id)',
-        ExpensesApiPaths.transactionLocation(id), {'id': id});
-    check('transactionPictures(id)',
-        ExpensesApiPaths.transactionPictures(id), {'id': id});
-    check('transactionPicture(txId, pictureId)',
-        ExpensesApiPaths.transactionPicture(id, id2),
-        {'txId': id, 'pictureId': id2});
+    check('transactionTags(id)', ExpensesApiPaths.transactionTags(id), {
+      'id': id,
+    });
+    check('transactionLocation(id)', ExpensesApiPaths.transactionLocation(id), {
+      'id': id,
+    });
+    check('transactionPictures(id)', ExpensesApiPaths.transactionPictures(id), {
+      'id': id,
+    });
+    check(
+      'transactionPicture(txId, pictureId)',
+      ExpensesApiPaths.transactionPicture(id, id2),
+      {'txId': id, 'pictureId': id2},
+    );
     check('tagGroup(id)', ExpensesApiPaths.tagGroup(id), {'id': id});
     check('tag(id)', ExpensesApiPaths.tag(id), {'id': id});
     check('template(id)', ExpensesApiPaths.template(id), {'id': id});
     check('templateTags(id)', ExpensesApiPaths.templateTags(id), {'id': id});
-    check('exchangeRate(from, to)',
-        ExpensesApiPaths.exchangeRate('USD', 'EUR'), const {});
-    check('importBatch(batchId)', ExpensesApiPaths.importBatch(id),
-        {'batchId': id});
+    check(
+      'exchangeRate(from, to)',
+      ExpensesApiPaths.exchangeRate('USD', 'EUR'),
+      const {},
+    );
+    check('importBatch(batchId)', ExpensesApiPaths.importBatch(id), {
+      'batchId': id,
+    });
     check('importRule(id)', ExpensesApiPaths.importRule(id), {'id': id});
     check('explorer(id)', ExpensesApiPaths.explorer(id), {'id': id});
-    check('explorerResults(id)', ExpensesApiPaths.explorerResults(id),
-        {'id': id});
+    check('explorerResults(id)', ExpensesApiPaths.explorerResults(id), {
+      'id': id,
+    });
     check('budget(id)', ExpensesApiPaths.budget(id), {'id': id});
-    check('budgetProgress(id)', ExpensesApiPaths.budgetProgress(id),
-        {'id': id});
-    check('mapTile(provider, z, x, y)',
-        ExpensesApiPaths.mapTile('osm', 1, 2, 3), const {});
+    check('budgetProgress(id)', ExpensesApiPaths.budgetProgress(id), {
+      'id': id,
+    });
+    check(
+      'mapTile(provider, z, x, y)',
+      ExpensesApiPaths.mapTile('osm', 1, 2, 3),
+      const {},
+    );
   });
 }

@@ -171,8 +171,7 @@ void main() {
   });
 
   group('Invented endpoints removed (Phase 101)', () {
-    test('no archiveWallet / unarchiveWallet / fetchWallets on repository',
-        () {
+    test('no archiveWallet / unarchiveWallet / fetchWallets on repository', () {
       // Compile-time check: if these methods ever come back, this file
       // fails to compile.
       expect(repo, isA<ExpensesRepository>());
@@ -180,15 +179,17 @@ void main() {
   });
 
   group('Transaction sub-resources (Phase 102 — API-03)', () {
-    test('batchDeleteTransactions DELETEs /transactions/batch with body',
-        () async {
-      adapter.onDelete = (_) {};
-      await repo.batchDeleteTransactions(
-        const BatchDeleteRequest(ids: ['t1', 't2']),
-      );
-      expect(adapter.lastDelete, '/api/v1/expenses/transactions/batch');
-      expect(adapter.lastPutBody, isNull); // no PUT body
-    });
+    test(
+      'batchDeleteTransactions DELETEs /transactions/batch with body',
+      () async {
+        adapter.onDelete = (_) {};
+        await repo.batchDeleteTransactions(
+          const BatchDeleteRequest(ids: ['t1', 't2']),
+        );
+        expect(adapter.lastDelete, '/api/v1/expenses/transactions/batch');
+        expect(adapter.lastPutBody, isNull); // no PUT body
+      },
+    );
 
     test('fetchTransactionCalendar GETs /transactions/calendar', () async {
       adapter.onGet = (path, _) => {
@@ -220,10 +221,7 @@ void main() {
         query: {'year': 2026, 'month': 1},
       );
       expect(cal.days.containsKey('2026-01-15'), isTrue);
-      expect(
-        adapter.lastGet,
-        '/api/v1/expenses/transactions/calendar',
-      );
+      expect(adapter.lastGet, '/api/v1/expenses/transactions/calendar');
       expect(adapter.lastGetQuery, {'year': 2026, 'month': 1});
     });
 
@@ -306,7 +304,9 @@ void main() {
         const AssignTagsRequest(tagIds: ['t1', 't2']),
       );
       expect(adapter.lastPatch, '/api/v1/expenses/transactions/tx1/tags');
-      expect(adapter.lastPutBody, {'tagIds': ['t1', 't2']});
+      expect(adapter.lastPutBody, {
+        'tagIds': ['t1', 't2'],
+      });
     });
 
     test('getTransactionTags GETs /transactions/{id}/tags', () async {
@@ -349,10 +349,7 @@ void main() {
       final pics = await repo.fetchPictures('tx1');
       expect(pics, hasLength(1));
       expect(pics.first.originalFilename, 'r.jpg');
-      expect(
-        adapter.lastGet,
-        '/api/v1/expenses/transactions/tx1/pictures',
-      );
+      expect(adapter.lastGet, '/api/v1/expenses/transactions/tx1/pictures');
     });
 
     test(
@@ -491,15 +488,14 @@ void main() {
         return null;
       };
       await repo.reorderTagGroups(
-        const ReorderRequest(items: [
-          ReorderItem(id: 'g2', displayOrder: 0),
-          ReorderItem(id: 'g1', displayOrder: 1),
-        ]),
+        const ReorderRequest(
+          items: [
+            ReorderItem(id: 'g2', displayOrder: 0),
+            ReorderItem(id: 'g1', displayOrder: 1),
+          ],
+        ),
       );
-      expect(
-        adapter.lastPatch,
-        '/api/v1/expenses/tag-groups/reorder',
-      );
+      expect(adapter.lastPatch, '/api/v1/expenses/tag-groups/reorder');
       final body = adapter.lastPutBody!;
       final items = (body['items'] as List)
           .map((e) => (e as ReorderItem).toJson())
@@ -596,10 +592,12 @@ void main() {
         return null;
       };
       await repo.reorderTags(
-        const ReorderRequest(items: [
-          ReorderItem(id: 't2', displayOrder: 0),
-          ReorderItem(id: 't1', displayOrder: 1),
-        ]),
+        const ReorderRequest(
+          items: [
+            ReorderItem(id: 't2', displayOrder: 0),
+            ReorderItem(id: 't1', displayOrder: 1),
+          ],
+        ),
       );
       expect(adapter.lastPatch, '/api/v1/expenses/tags/reorder');
       final body = adapter.lastPutBody!;
@@ -764,7 +762,9 @@ void main() {
           const AssignTagsRequest(tagIds: ['t1', 't2']),
         );
         expect(adapter.lastPost, '/api/v1/expenses/templates/tpl1/tags');
-        expect(adapter.lastPostBody, {'tagIds': ['t1', 't2']});
+        expect(adapter.lastPostBody, {
+          'tagIds': ['t1', 't2'],
+        });
       },
     );
   });
@@ -861,7 +861,8 @@ void main() {
       adapter.responseHeadersOverride = <String, List<String>>{
         'content-type': ['text/csv'],
       };
-      adapter.onGet = (_) => 'date,amount,currency,description\n2026-01-01,1.00,USD,Test';
+      adapter.onGet = (_) =>
+          'date,amount,currency,description\n2026-01-01,1.00,USD,Test';
       final csv = await repo.fetchImportTemplate();
       expect(csv, contains('date,amount,currency'));
       expect(adapter.lastGet, '/api/v1/expenses/import/template');
@@ -1202,10 +1203,7 @@ void main() {
       expect(rows, hasLength(1));
       expect(rows.first.dimensionName, 'Food');
       expect(rows.first.displayNet, closeTo(-100, 1e-6));
-      expect(
-        adapter.lastGet,
-        '/api/v1/expenses/analysis-configs/exp6/results',
-      );
+      expect(adapter.lastGet, '/api/v1/expenses/analysis-configs/exp6/results');
     });
   });
 
@@ -1246,33 +1244,35 @@ void main() {
       final out = await repo.resetCategoryDefaults();
       expect(out, hasLength(1));
       expect(out.first.name, 'Food');
-      expect(
-        adapter.lastPost,
-        '/api/v1/expenses/categories/reset-defaults',
-      );
+      expect(adapter.lastPost, '/api/v1/expenses/categories/reset-defaults');
     });
 
-    test('reorderCategories PUTs /categories/reorder with ReorderRequest', () async {
-      adapter.onPut = (_, body) {
-        adapter.lastPutBody = body;
-        return null;
-      };
-      await repo.reorderCategories(
-        const ReorderRequest(items: [
-          ReorderItem(id: 'c2', displayOrder: 0),
-          ReorderItem(id: 'c1', displayOrder: 1),
-        ]),
-      );
-      expect(adapter.lastPatch, '/api/v1/expenses/categories/reorder');
-      final body = adapter.lastPutBody!;
-      final items = (body['items'] as List)
-          .map((e) => (e as ReorderItem).toJson())
-          .toList();
-      expect(items, [
-        {'id': 'c2', 'displayOrder': 0},
-        {'id': 'c1', 'displayOrder': 1},
-      ]);
-    });
+    test(
+      'reorderCategories PUTs /categories/reorder with ReorderRequest',
+      () async {
+        adapter.onPut = (_, body) {
+          adapter.lastPutBody = body;
+          return null;
+        };
+        await repo.reorderCategories(
+          const ReorderRequest(
+            items: [
+              ReorderItem(id: 'c2', displayOrder: 0),
+              ReorderItem(id: 'c1', displayOrder: 1),
+            ],
+          ),
+        );
+        expect(adapter.lastPatch, '/api/v1/expenses/categories/reorder');
+        final body = adapter.lastPutBody!;
+        final items = (body['items'] as List)
+            .map((e) => (e as ReorderItem).toJson())
+            .toList();
+        expect(items, [
+          {'id': 'c2', 'displayOrder': 0},
+          {'id': 'c1', 'displayOrder': 1},
+        ]);
+      },
+    );
   });
 }
 
@@ -1335,9 +1335,7 @@ class MockAdapter implements HttpClientAdapter {
         lastPostBody = body;
         lastPostWasMultipart = isMultipart;
         try {
-          result = isMultipart
-              ? onPostMultipartJson(path)
-              : onPost(path, body);
+          result = isMultipart ? onPostMultipartJson(path) : onPost(path, body);
         } on NoSuchMethodError {
           // Allow 1-arg onPost handlers (e.g. (_) => [...])
           result = onPost(path);
@@ -1393,7 +1391,9 @@ class MockAdapter implements HttpClientAdapter {
 Future<File> _writeTempCsv(String tag) async {
   final dir = await Directory.systemTemp.createTemp('hoomi_import_test_');
   final f = File('${dir.path}/$tag.csv');
-  await f.writeAsString('date,amount,currency,description\n2026-01-01,1.00,USD,Test\n');
+  await f.writeAsString(
+    'date,amount,currency,description\n2026-01-01,1.00,USD,Test\n',
+  );
   return f;
 }
 

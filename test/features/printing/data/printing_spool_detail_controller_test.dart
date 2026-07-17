@@ -23,7 +23,8 @@ class _FakeDetailRepo implements PrintingRepository {
   int deleteJobCalls = 0;
 
   _FakeDetailRepo({SpoolOut? spool})
-    : spoolResult = spool ??
+    : spoolResult =
+          spool ??
           SpoolOut(
             id: 'spool-1',
             weightTotal: 1000,
@@ -141,30 +142,32 @@ void main() {
     expect(repo.fetchSpoolJobsCalls, 1);
   });
 
-  test('load() sets notFound when repository throws NotFoundException',
-      () async {
-    final repo = _FakeDetailRepo()
-      ..notFoundError = const NotFoundException(
-        message: 'missing',
-      );
-    final controller = _controller(repo);
-    await controller.load();
+  test(
+    'load() sets notFound when repository throws NotFoundException',
+    () async {
+      final repo = _FakeDetailRepo()
+        ..notFoundError = const NotFoundException(message: 'missing');
+      final controller = _controller(repo);
+      await controller.load();
 
-    expect(controller.state.status, PrintingSpoolDetailStatus.notFound);
-  });
+      expect(controller.state.status, PrintingSpoolDetailStatus.notFound);
+    },
+  );
 
-  test('load() sets failure when repository throws non-NotFound error',
-      () async {
-    final repo = _FakeDetailRepo()
-      ..spoolError = DioException(
-        requestOptions: RequestOptions(path: '/spool/1'),
-        type: DioExceptionType.badResponse,
-      );
-    final controller = _controller(repo);
-    await controller.load();
+  test(
+    'load() sets failure when repository throws non-NotFound error',
+    () async {
+      final repo = _FakeDetailRepo()
+        ..spoolError = DioException(
+          requestOptions: RequestOptions(path: '/spool/1'),
+          type: DioExceptionType.badResponse,
+        );
+      final controller = _controller(repo);
+      await controller.load();
 
-    expect(controller.state.status, PrintingSpoolDetailStatus.failure);
-  });
+      expect(controller.state.status, PrintingSpoolDetailStatus.failure);
+    },
+  );
 
   test('adjustWeight updates spool and sets mutationStatus success', () async {
     final repo = _FakeDetailRepo()

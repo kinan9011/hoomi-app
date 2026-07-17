@@ -25,10 +25,7 @@ class TagsListScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: colors.bg,
-      appBar: AppBar(
-        title: const Text('Tags'),
-        backgroundColor: colors.bg,
-      ),
+      appBar: AppBar(title: const Text('Tags'), backgroundColor: colors.bg),
       floatingActionButton: FloatingActionButton(
         tooltip: l10n.tagsNewTag,
         backgroundColor: colors.accent,
@@ -46,19 +43,14 @@ class TagsListScreen extends ConsumerWidget {
             final tag = tags[index];
             final tagColor = _parseTagColor(tag.color);
             return ListTile(
-              leading: CircleAvatar(
-                backgroundColor: tagColor,
-                radius: 12,
-              ),
-              title: Text(
-                tag.name,
-                style: theme.textTheme.bodyLarge,
-              ),
+              leading: CircleAvatar(backgroundColor: tagColor, radius: 12),
+              title: Text(tag.name, style: theme.textTheme.bodyLarge),
               subtitle: Text('${tag.itemCount ?? 0} items'),
               trailing: PopupMenuButton<_TagAction>(
                 tooltip: '',
                 icon: Icon(Icons.more_vert, color: colors.inkSoft),
-                onSelected: (action) => _handleAction(context, ref, action, tag),
+                onSelected: (action) =>
+                    _handleAction(context, ref, action, tag),
                 itemBuilder: (_) => [
                   PopupMenuItem(
                     value: _TagAction.edit,

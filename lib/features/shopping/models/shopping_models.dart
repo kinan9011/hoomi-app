@@ -59,7 +59,8 @@ class StoreCreate with _$StoreCreate {
     @Default('') String address,
     @Default('#000000') String color,
     @Default(<StoreAisle>[]) List<StoreAisle> aisles,
-    @Default(<String, List<String>>{}) Map<String, List<String>> aisleCategoryMap,
+    @Default(<String, List<String>>{})
+    Map<String, List<String>> aisleCategoryMap,
   }) = _StoreCreate;
 
   factory StoreCreate.fromJson(Map<String, dynamic> json) =>
@@ -74,7 +75,8 @@ class StoreUpdate with _$StoreUpdate {
     @Default('') String address,
     @Default('#000000') String color,
     @Default(<StoreAisle>[]) List<StoreAisle> aisles,
-    @Default(<String, List<String>>{}) Map<String, List<String>> aisleCategoryMap,
+    @Default(<String, List<String>>{})
+    Map<String, List<String>> aisleCategoryMap,
   }) = _StoreUpdate;
 
   factory StoreUpdate.fromJson(Map<String, dynamic> json) =>
@@ -92,16 +94,11 @@ class StoreOut with _$StoreOut {
     @Default('#000000') String color,
     @Default('') String logoPath,
     @Default(<StoreAisle>[]) List<StoreAisle> aisles,
-    @Default(<String, List<String>>{}) Map<String, List<String>> aisleCategoryMap,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @Default(<String, List<String>>{})
+    Map<String, List<String>> aisleCategoryMap,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
   }) = _StoreOut;
 
@@ -119,9 +116,7 @@ class ShoppingListCreate with _$ShoppingListCreate {
     @Default('') String defaultCategory,
     @Default(false) bool isTemplate,
     String? sourceTemplateId,
-    @JsonKey(fromJson: _intFromJson, toJson: _intToJson)
-    @Default(0)
-    int budget,
+    @JsonKey(fromJson: _intFromJson, toJson: _intToJson) @Default(0) int budget,
   }) = _ShoppingListCreate;
 
   factory ShoppingListCreate.fromJson(Map<String, dynamic> json) =>
@@ -154,29 +149,18 @@ class ShoppingListOut with _$ShoppingListOut {
       toJson: _shoppingListStatusToJson,
     )
     required ShoppingListStatus status,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? completedAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
     @Default(0) int itemCount,
     @Default(0) int checkedCount,
     @Default('') String defaultCategory,
     @Default(false) bool isTemplate,
     String? sourceTemplateId,
-    @JsonKey(fromJson: _intFromJson, toJson: _intToJson)
-    @Default(0)
-    int budget,
+    @JsonKey(fromJson: _intFromJson, toJson: _intToJson) @Default(0) int budget,
     @JsonKey(fromJson: _intFromJson, toJson: _intToJson)
     @Default(0)
     int estimatedTotal,
@@ -219,8 +203,7 @@ class ShoppingListQuery with _$ShoppingListQuery {
 class ShoppingItemCreate with _$ShoppingItemCreate {
   const factory ShoppingItemCreate({
     required String name,
-    @JsonKey(fromJson: _intFromJson, toJson: _intToJson)
-    required int quantity,
+    @JsonKey(fromJson: _intFromJson, toJson: _intToJson) required int quantity,
     required String unit,
     @Default('') String notes,
     @Default('food') String category,
@@ -265,23 +248,16 @@ class ShoppingItemOut with _$ShoppingItemOut {
   const factory ShoppingItemOut({
     required String id,
     required String name,
-    @JsonKey(fromJson: _intFromJson, toJson: _intToJson)
-    required int quantity,
+    @JsonKey(fromJson: _intFromJson, toJson: _intToJson) required int quantity,
     required String unit,
     required bool checked,
     @Default('') String origin,
     @Default('') String notes,
     @Default('food') String category,
     String? sourceItemId,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? updatedAt,
     ShoppingFoodItemSummary? foodItem,
     ShoppingSuppliesItemSummary? suppliesItem,
@@ -340,9 +316,8 @@ class ToggleItemRequest with _$ToggleItemRequest {
 
 @freezed
 class SyncItemsRequest with _$SyncItemsRequest {
-  const factory SyncItemsRequest({
-    required List<String> itemIds,
-  }) = _SyncItemsRequest;
+  const factory SyncItemsRequest({required List<String> itemIds}) =
+      _SyncItemsRequest;
 
   factory SyncItemsRequest.fromJson(Map<String, dynamic> json) =>
       _$SyncItemsRequestFromJson(json);
@@ -358,17 +333,11 @@ class ShoppingPriceHistoryOut with _$ShoppingPriceHistoryOut {
     @JsonKey(fromJson: _intFromJson, toJson: _intToJson) required int price,
     required int quantity,
     required String unit,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? purchasedAt,
     String? storeId,
     String? storeName,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
   }) = _ShoppingPriceHistoryOut;
 
@@ -433,15 +402,9 @@ class FrequencyItem with _$FrequencyItem {
     required String name,
     @Default(0) int purchaseCount,
     @JsonKey(name: 'avgDaysBetween') @Default(0) int avgDaysBetween,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? lastPurchased,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? predictedNext,
   }) = _FrequencyItem;
 
@@ -464,10 +427,7 @@ class FrequencyResult with _$FrequencyResult {
 class SeasonalItem with _$SeasonalItem {
   const factory SeasonalItem({
     required String name,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateTimeOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? lastBought,
     @Default(0) int yearsBought,
   }) = _SeasonalItem;

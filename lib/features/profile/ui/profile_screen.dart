@@ -108,7 +108,9 @@ class _ProfileBody extends StatelessWidget {
                         height: 40,
                         decoration: BoxDecoration(
                           color: colors.accentSoft,
-                          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                          borderRadius: BorderRadius.circular(
+                            HoomiSpacing.radiusMd,
+                          ),
                         ),
                         child: Icon(
                           Icons.person_outline,
@@ -137,7 +139,9 @@ class _ProfileBody extends StatelessWidget {
                         height: 40,
                         decoration: BoxDecoration(
                           color: colors.accentSoft,
-                          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                          borderRadius: BorderRadius.circular(
+                            HoomiSpacing.radiusMd,
+                          ),
                         ),
                         child: Icon(
                           Icons.lock_outline,

@@ -95,18 +95,19 @@ class BudgetProgressController extends StateNotifier<BudgetProgressState> {
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
-final budgetProgressControllerProvider = StateNotifierProvider.family<
-  BudgetProgressController,
-  BudgetProgressState,
-  String
->((ref, budgetId) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  final controller = BudgetProgressController(
-    repository: ref.read(expensesRepositoryProvider),
-    budgetId: budgetId,
-    cancelToken: cancelToken,
-  );
-  controller.load();
-  return controller;
-});
+final budgetProgressControllerProvider =
+    StateNotifierProvider.family<
+      BudgetProgressController,
+      BudgetProgressState,
+      String
+    >((ref, budgetId) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      final controller = BudgetProgressController(
+        repository: ref.read(expensesRepositoryProvider),
+        budgetId: budgetId,
+        cancelToken: cancelToken,
+      );
+      controller.load();
+      return controller;
+    });

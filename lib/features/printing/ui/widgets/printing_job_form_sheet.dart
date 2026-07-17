@@ -74,9 +74,7 @@ class _PrintingJobFormSheetState extends ConsumerState<PrintingJobFormSheet> {
   }
 
   bool get _canSubmit =>
-      !_submitting &&
-      !_violatesFitCheck &&
-      _nameCtrl.text.trim().isNotEmpty;
+      !_submitting && !_violatesFitCheck && _nameCtrl.text.trim().isNotEmpty;
 
   @override
   void initState() {
@@ -187,8 +185,9 @@ class _PrintingJobFormSheetState extends ConsumerState<PrintingJobFormSheet> {
 
     if (!mounted) return;
 
-    final state =
-        ref.read(printingSpoolDetailControllerProvider(widget.spoolId));
+    final state = ref.read(
+      printingSpoolDetailControllerProvider(widget.spoolId),
+    );
     setState(() => _submitting = false);
 
     if (state.mutationStatus == PrintingMutationStatus.failure) {
@@ -204,9 +203,7 @@ class _PrintingJobFormSheetState extends ConsumerState<PrintingJobFormSheet> {
     } else {
       Navigator.of(context).pop();
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(_isEditing ? 'Job updated.' : 'Job created.'),
-        ),
+        SnackBar(content: Text(_isEditing ? 'Job updated.' : 'Job created.')),
       );
     }
   }
@@ -216,18 +213,11 @@ class _PrintingJobFormSheetState extends ConsumerState<PrintingJobFormSheet> {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
     final remaining = _spoolRemainingG;
-    final printers =
-        ref.watch(printingPrintersControllerProvider).printers;
+    final printers = ref.watch(printingPrintersControllerProvider).printers;
     final printerItems = <DropdownMenuItem<String?>>[
-      const DropdownMenuItem<String?>(
-        value: null,
-        child: Text('None'),
-      ),
+      const DropdownMenuItem<String?>(value: null, child: Text('None')),
       ...printers.map(
-        (p) => DropdownMenuItem<String?>(
-          value: p.id,
-          child: Text(p.name),
-        ),
+        (p) => DropdownMenuItem<String?>(value: p.id, child: Text(p.name)),
       ),
     ];
 
@@ -252,8 +242,9 @@ class _PrintingJobFormSheetState extends ConsumerState<PrintingJobFormSheet> {
                     height: 4,
                     decoration: BoxDecoration(
                       color: colors.surfaceAlt,
-                      borderRadius:
-                          BorderRadius.circular(HoomiSpacing.radiusFull),
+                      borderRadius: BorderRadius.circular(
+                        HoomiSpacing.radiusFull,
+                      ),
                     ),
                   ),
                 ),
@@ -335,10 +326,7 @@ class _PrintingJobFormSheetState extends ConsumerState<PrintingJobFormSheet> {
                   initialValue: _status,
                   decoration: const InputDecoration(labelText: 'Status'),
                   items: _statusOptions.map((s) {
-                    return DropdownMenuItem<String>(
-                      value: s,
-                      child: Text(s),
-                    );
+                    return DropdownMenuItem<String>(value: s, child: Text(s));
                   }).toList(),
                   onChanged: (v) {
                     if (v != null) setState(() => _status = v);

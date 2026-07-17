@@ -36,8 +36,9 @@ class _BlockedScreenState extends ConsumerState<BlockedScreen> {
 
   Future<void> _loadUnblockRequest() async {
     try {
-      final request =
-          await ref.read(authRepositoryProvider).fetchUnblockRequest();
+      final request = await ref
+          .read(authRepositoryProvider)
+          .fetchUnblockRequest();
       if (mounted) {
         setState(() {
           _unblockRequest = request;
@@ -175,7 +176,11 @@ class _BlockedScreenState extends ConsumerState<BlockedScreen> {
         children: [
           Row(
             children: [
-              Icon(Icons.warning_amber_outlined, color: colors.warning, size: 20),
+              Icon(
+                Icons.warning_amber_outlined,
+                color: colors.warning,
+                size: 20,
+              ),
               const SizedBox(width: HoomiSpacing.sm),
               Text(
                 l10n.blockedDeniedTitle,
@@ -237,10 +242,9 @@ class _BlockedScreenState extends ConsumerState<BlockedScreen> {
                 textInputAction: TextInputAction.newline,
                 style: fieldStyle,
                 decoration: _fieldDecoration(colors),
-                validator: (v) =>
-                    (v == null || v.trim().isEmpty)
-                        ? l10n.blockedReasonRequired
-                        : null,
+                validator: (v) => (v == null || v.trim().isEmpty)
+                    ? l10n.blockedReasonRequired
+                    : null,
               ),
             ],
           ),

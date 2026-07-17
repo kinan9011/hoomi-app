@@ -119,7 +119,11 @@ class _ItemCustomFieldsEditorState extends State<ItemCustomFieldsEditor> {
     final l10n = AppLocalizations.of(context)!;
     if (field.type == 'boolean') {
       return ListTile(
-        leading: Icon(Icons.lock_outline, size: 16, color: theme.colorScheme.outline),
+        leading: Icon(
+          Icons.lock_outline,
+          size: 16,
+          color: theme.colorScheme.outline,
+        ),
         title: Text(field.name, style: theme.textTheme.labelLarge),
         subtitle: Text(
           field.booleanValue == true ? 'true' : 'false',
@@ -133,9 +137,7 @@ class _ItemCustomFieldsEditorState extends State<ItemCustomFieldsEditor> {
       leading: Icon(Icons.drag_handle, color: theme.colorScheme.outline),
       title: Text(field.name, style: theme.textTheme.labelLarge),
       subtitle: Text(
-        field.type == 'number'
-            ? field.numberValue.toString()
-            : field.textValue,
+        field.type == 'number' ? field.numberValue.toString() : field.textValue,
         style: theme.textTheme.bodyMedium,
       ),
       trailing: Tooltip(
@@ -191,9 +193,8 @@ class _ItemCustomFieldsEditorState extends State<ItemCustomFieldsEditor> {
                       ? _valueControllers[key]!.text.trim()
                       : field.textValue,
                   numberValue: field.type == 'number'
-                      ? int.tryParse(
-                              _valueControllers[key]!.text.trim()) ??
-                          field.numberValue
+                      ? int.tryParse(_valueControllers[key]!.text.trim()) ??
+                            field.numberValue
                       : field.numberValue,
                 );
                 setState(() {
@@ -219,7 +220,10 @@ class _ItemCustomFieldsEditorState extends State<ItemCustomFieldsEditor> {
         children: [
           Row(
             children: [
-              Text(l10n.itemFormFieldTypeLabel, style: theme.textTheme.bodySmall),
+              Text(
+                l10n.itemFormFieldTypeLabel,
+                style: theme.textTheme.bodySmall,
+              ),
               const SizedBox(width: HoomiSpacing.sm),
               SegmentedButton<String>(
                 segments: [

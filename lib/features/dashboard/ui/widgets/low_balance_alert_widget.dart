@@ -20,8 +20,8 @@ class LowBalanceAlert {
 /// If empty, the widget renders nothing (returns SizedBox.shrink()).
 final lowBalanceAlertsProvider =
     StateProvider<AsyncValue<List<LowBalanceAlert>>>(
-  (ref) => const AsyncValue.data(<LowBalanceAlert>[]),
-);
+      (ref) => const AsyncValue.data(<LowBalanceAlert>[]),
+    );
 
 /// Conditional low-balance alert. Renders nothing when no alerts.
 class LowBalanceAlertWidget extends ConsumerWidget {
@@ -65,10 +65,12 @@ class LowBalanceAlertWidget extends ConsumerWidget {
                   child: Row(
                     children: [
                       Expanded(child: Text(a.accountLabel)),
-                      Text(a.balanceLabel,
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: theme.colorScheme.error,
-                          )),
+                      Text(
+                        a.balanceLabel,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: theme.colorScheme.error,
+                        ),
+                      ),
                     ],
                   ),
                 ),

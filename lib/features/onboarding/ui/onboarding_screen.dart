@@ -26,7 +26,9 @@ class OnboardingScreen extends ConsumerWidget {
     final index = flow.stepIndex.clamp(0, flow.steps.length - 1);
     final step = flow.steps[index];
     return switch (step.kind) {
-      OnboardingStepKind.intro => IntroStep(introKey: step.introKey ?? 'welcome'),
+      OnboardingStepKind.intro => IntroStep(
+        introKey: step.introKey ?? 'welcome',
+      ),
       OnboardingStepKind.language => const LanguageStep(),
       OnboardingStepKind.currency => const CurrencyStep(),
       OnboardingStepKind.modules => const ModuleStep(),

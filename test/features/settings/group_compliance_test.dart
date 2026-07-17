@@ -27,19 +27,25 @@ void main() {
       );
     });
 
-    test('userSelfAuthLinks is defined (false-positive gap audit coverage)', () {
-      expect(
-        GroupApiPaths.userSelfAuthLinks,
-        '/api/v1/users/self/auth-links',
-      );
-    });
+    test(
+      'userSelfAuthLinks is defined (false-positive gap audit coverage)',
+      () {
+        expect(
+          GroupApiPaths.userSelfAuthLinks,
+          '/api/v1/users/self/auth-links',
+        );
+      },
+    );
 
-    test('groupRequire2fa is defined (501 backend stub, path constant only)', () {
-      expect(
-        GroupApiPaths.groupRequire2fa,
-        '/api/v1/groups/settings/require-2fa',
-      );
-    });
+    test(
+      'groupRequire2fa is defined (501 backend stub, path constant only)',
+      () {
+        expect(
+          GroupApiPaths.groupRequire2fa,
+          '/api/v1/groups/settings/require-2fa',
+        );
+      },
+    );
   });
 
   group('GroupMember schema (GAP-044 fix)', () {

@@ -47,8 +47,7 @@ class ExpensesExplorersScreen extends ConsumerWidget {
         tooltip: l10n.expensesAddExplorerCta,
         backgroundColor: colors.accent,
         foregroundColor: colors.accentInk,
-        onPressed: () =>
-            context.push(Routes.expensesExplorerCreate_),
+        onPressed: () => context.push(Routes.expensesExplorerCreate_),
         child: const Icon(Icons.add),
       ),
       body: SafeArea(child: body),
@@ -95,8 +94,7 @@ class _ExplorersEmptyState extends ConsumerWidget {
             ),
             const SizedBox(height: HoomiSpacing.xl),
             FilledButton(
-              onPressed: () =>
-                  context.push(Routes.expensesExplorerCreate_),
+              onPressed: () => context.push(Routes.expensesExplorerCreate_),
               child: Text(l10n.expensesAddExplorerCta),
             ),
           ],
@@ -126,11 +124,8 @@ class _ExplorersList extends StatelessWidget {
     return ListView.separated(
       padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
       itemCount: sorted.length,
-      separatorBuilder: (_, _) => Divider(
-        height: 1,
-        thickness: 1,
-        color: colors.hairline,
-      ),
+      separatorBuilder: (_, _) =>
+          Divider(height: 1, thickness: 1, color: colors.hairline),
       itemBuilder: (context, i) {
         final e = sorted[i];
         return _ExplorerRow(explorer: e);
@@ -149,11 +144,16 @@ class _ExplorerRow extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
 
-    final chartLabel = _chartTypeLabel(l10n, explorer.decodedSettings.chartType);
+    final chartLabel = _chartTypeLabel(
+      l10n,
+      explorer.decodedSettings.chartType,
+    );
 
     return ListTile(
-      leading: Icon(_iconFor(explorer.decodedSettings.chartType),
-          color: colors.accent),
+      leading: Icon(
+        _iconFor(explorer.decodedSettings.chartType),
+        color: colors.accent,
+      ),
       title: Text(explorer.name),
       subtitle: Text(chartLabel),
       trailing: IconButton(
@@ -163,9 +163,8 @@ class _ExplorerRow extends ConsumerWidget {
           Routes.expensesExplorerResults_(explorerId: explorer.id),
         ),
       ),
-      onTap: () => context.push(
-        Routes.expensesExplorerEdit_(explorerId: explorer.id),
-      ),
+      onTap: () =>
+          context.push(Routes.expensesExplorerEdit_(explorerId: explorer.id)),
     );
   }
 

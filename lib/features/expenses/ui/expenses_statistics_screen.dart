@@ -50,9 +50,7 @@ class _ExpensesStatisticsScreenState
   );
 
   void _reload() {
-    ref
-        .read(statisticsControllerProvider.notifier)
-        .load(_currentQuery);
+    ref.read(statisticsControllerProvider.notifier).load(_currentQuery);
   }
 
   Future<void> _pickDateRange() async {
@@ -66,7 +64,14 @@ class _ExpensesStatisticsScreenState
     if (!mounted) return;
     setState(() {
       _from = DateTime(picked.start.year, picked.start.month, picked.start.day);
-      _to = DateTime(picked.end.year, picked.end.month, picked.end.day, 23, 59, 59);
+      _to = DateTime(
+        picked.end.year,
+        picked.end.month,
+        picked.end.day,
+        23,
+        59,
+        59,
+      );
     });
     _reload();
   }
@@ -154,9 +159,7 @@ class _ExpensesStatisticsScreenState
 
     return Scaffold(
       backgroundColor: colors.surface,
-      appBar: AppBar(
-        title: Text(l10n.expensesStatisticsTitle),
-      ),
+      appBar: AppBar(title: Text(l10n.expensesStatisticsTitle)),
       body: SafeArea(
         child: Column(
           children: [

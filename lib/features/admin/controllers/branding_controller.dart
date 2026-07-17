@@ -36,8 +36,9 @@ class BrandingState {
   }) {
     return BrandingState(
       branding: branding ?? this.branding,
-      sectionError:
-          clearSectionError ? null : (sectionError ?? this.sectionError),
+      sectionError: clearSectionError
+          ? null
+          : (sectionError ?? this.sectionError),
       isSubmitting: isSubmitting ?? this.isSubmitting,
       pendingLogoPath: clearPendingLogoPath
           ? null
@@ -47,22 +48,22 @@ class BrandingState {
 }
 
 final brandingControllerProvider =
-    StateNotifierProvider<BrandingController, BrandingState>(
-      (ref) {
-        final cancelToken = CancelToken();
-        ref.onDispose(cancelToken.cancel);
-        return BrandingController(
-          repository: ref.read(adminRepositoryProvider),
-          cancelToken: cancelToken,
-        )..load();
-      },
-    );
+    StateNotifierProvider<BrandingController, BrandingState>((ref) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return BrandingController(
+        repository: ref.read(adminRepositoryProvider),
+        cancelToken: cancelToken,
+      )..load();
+    });
 
 class BrandingController extends StateNotifier<BrandingState> {
-  BrandingController({required AdminRepository repository, required CancelToken cancelToken})
-    : _repository = repository,
-      _cancelToken = cancelToken,
-      super(const BrandingState.initial());
+  BrandingController({
+    required AdminRepository repository,
+    required CancelToken cancelToken,
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(const BrandingState.initial());
 
   final AdminRepository _repository;
   final CancelToken _cancelToken;
@@ -88,7 +89,10 @@ class BrandingController extends StateNotifier<BrandingState> {
       await _repository.saveBranding(input, cancelToken: _cancelToken);
       if (state.pendingLogoPath != null) {
         try {
-          await _repository.uploadLogo(state.pendingLogoPath!, cancelToken: _cancelToken);
+          await _repository.uploadLogo(
+            state.pendingLogoPath!,
+            cancelToken: _cancelToken,
+          );
           state = state.copyWith(clearPendingLogoPath: true);
         } on DioException catch (e) {
           if (e.type == DioExceptionType.cancel) return;
@@ -111,10 +115,7 @@ class BrandingController extends StateNotifier<BrandingState> {
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[BrandingController] save failed');
-      state = state.copyWith(
-        isSubmitting: false,
-        sectionError: e.toString(),
-      );
+      state = state.copyWith(isSubmitting: false, sectionError: e.toString());
       return;
     } catch (error) {
       printError(error, null, '[BrandingController] save failed');

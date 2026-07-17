@@ -57,7 +57,13 @@ class MemberListTile extends ConsumerWidget {
           _buildRoleChip(context, notifier, colorScheme, theme, isSelf),
           if (canManage) ...[
             const SizedBox(width: HoomiSpacing.xs),
-            _buildRemoveButton(context, notifier, colorScheme, isSelf, isRemoving),
+            _buildRemoveButton(
+              context,
+              notifier,
+              colorScheme,
+              isSelf,
+              isRemoving,
+            ),
           ],
         ],
       ),
@@ -97,8 +103,10 @@ class MemberListTile extends ConsumerWidget {
       onSelected: (role) => notifier.updateMemberRole(member.id, role),
       itemBuilder: (_) => ['owner', 'editor', 'viewer']
           .map(
-            (role) =>
-                PopupMenuItem<String>(value: role, child: Text(_capitalize(role))),
+            (role) => PopupMenuItem<String>(
+              value: role,
+              child: Text(_capitalize(role)),
+            ),
           )
           .toList(),
       child: chip,
@@ -136,9 +144,7 @@ class MemberListTile extends ConsumerWidget {
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text('Remove ${member.name}?'),
-        content: const Text(
-          'This member will lose access to the collection.',
-        ),
+        content: const Text('This member will lose access to the collection.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),

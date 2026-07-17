@@ -131,13 +131,13 @@ class SubscriptionTrackerDetailScreen extends ConsumerWidget {
               )
               .delete()
               .then((_) {
-            if (context.mounted) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text(l10n.subTrackerDeletedSuccess)),
-              );
-              context.go(Routes.subscriptionTrackerAll_);
-            }
-          });
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(l10n.subTrackerDeletedSuccess)),
+                  );
+                  context.go(Routes.subscriptionTrackerAll_);
+                }
+              });
         },
       ),
     );
@@ -171,12 +171,12 @@ class SubscriptionTrackerDetailScreen extends ConsumerWidget {
               )
               .cancel()
               .then((_) {
-            if (context.mounted) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text(l10n.subTrackerCancelledSuccess)),
-              );
-            }
-          });
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(l10n.subTrackerCancelledSuccess)),
+                  );
+                }
+              });
         },
       ),
     );
@@ -225,10 +225,9 @@ class SubscriptionTrackerDetailScreen extends ConsumerWidget {
         appBar: AppBar(),
         body: ErrorView(
           message: l10n.subTrackerErrorDetail,
-          onRetry:
-              () => ref.invalidate(
-                subscriptionTrackerDetailControllerProvider(subscriptionId),
-              ),
+          onRetry: () => ref.invalidate(
+            subscriptionTrackerDetailControllerProvider(subscriptionId),
+          ),
         ),
       );
     }
@@ -254,29 +253,24 @@ class SubscriptionTrackerDetailScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          sub.name,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
+        title: Text(sub.name, maxLines: 1, overflow: TextOverflow.ellipsis),
         backgroundColor: colors.bgRaised,
         actions: [
           if (isOwner)
             IconButton(
               icon: const Icon(Icons.edit_outlined),
               tooltip: l10n.subTrackerEditTooltip,
-              onPressed:
-                  () =>
-                      context.push(Routes.subscriptionTrackerEdit_(id: subscriptionId)),
+              onPressed: () => context.push(
+                Routes.subscriptionTrackerEdit_(id: subscriptionId),
+              ),
             ),
           if (isOwner)
             IconButton(
               icon: const Icon(Icons.delete_outline),
               tooltip: l10n.subTrackerDeleteTooltip,
-              onPressed:
-                  isSubmitting
-                      ? null
-                      : () => _showDeleteSheet(context, ref, l10n, sub),
+              onPressed: isSubmitting
+                  ? null
+                  : () => _showDeleteSheet(context, ref, l10n, sub),
             ),
         ],
       ),
@@ -314,9 +308,7 @@ class SubscriptionTrackerDetailScreen extends ConsumerWidget {
 
             // ─── Insights bundle ─────────────────────────────────────────────
             if (state.insights != null) ...[
-              RenewalForecastHeader(
-                forecast: state.insights!.renewalForecast,
-              ),
+              RenewalForecastHeader(forecast: state.insights!.renewalForecast),
               CancelReminderBanner(deadline: state.insights!.cancelReminder),
               Padding(
                 padding: const EdgeInsets.symmetric(
@@ -389,10 +381,7 @@ class SubscriptionTrackerDetailScreen extends ConsumerWidget {
                     label: l10n.subTrackerBillingCycle,
                     value: _cycleLabel(sub.billingCycle, l10n),
                   ),
-                  _InfoRow(
-                    label: l10n.subTrackerCategory,
-                    value: sub.category,
-                  ),
+                  _InfoRow(label: l10n.subTrackerCategory, value: sub.category),
                   if (sub.provider.isNotEmpty)
                     _InfoRow(
                       label: l10n.subTrackerProvider,
@@ -436,47 +425,51 @@ class SubscriptionTrackerDetailScreen extends ConsumerWidget {
                     SectionHeader(label: l10n.subTrackerActionsHeader),
                     const SizedBox(height: HoomiSpacing.sm),
                     _LifecycleActions(
-                    status: status,
-                    isSubmitting: isSubmitting,
-                    onPause: () => _showPauseSheet(context),
-                    onResume: () {
-                      ref
-                          .read(
-                            subscriptionTrackerDetailControllerProvider(
-                              subscriptionId,
-                            ).notifier,
-                          )
-                          .resume()
-                          .then((_) {
-                        if (context.mounted) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(l10n.subTrackerResumedSuccess),
-                            ),
-                          );
-                        }
-                      });
-                    },
-                    onCancel: () => _showCancelSheet(context, ref, l10n, sub),
-                    onReactivate: () {
-                      ref
-                          .read(
-                            subscriptionTrackerDetailControllerProvider(
-                              subscriptionId,
-                            ).notifier,
-                          )
-                          .reactivate()
-                          .then((_) {
-                        if (context.mounted) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(l10n.subTrackerReactivatedSuccess),
-                            ),
-                          );
-                        }
-                      });
-                    },
-                  ),
+                      status: status,
+                      isSubmitting: isSubmitting,
+                      onPause: () => _showPauseSheet(context),
+                      onResume: () {
+                        ref
+                            .read(
+                              subscriptionTrackerDetailControllerProvider(
+                                subscriptionId,
+                              ).notifier,
+                            )
+                            .resume()
+                            .then((_) {
+                              if (context.mounted) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      l10n.subTrackerResumedSuccess,
+                                    ),
+                                  ),
+                                );
+                              }
+                            });
+                      },
+                      onCancel: () => _showCancelSheet(context, ref, l10n, sub),
+                      onReactivate: () {
+                        ref
+                            .read(
+                              subscriptionTrackerDetailControllerProvider(
+                                subscriptionId,
+                              ).notifier,
+                            )
+                            .reactivate()
+                            .then((_) {
+                              if (context.mounted) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      l10n.subTrackerReactivatedSuccess,
+                                    ),
+                                  ),
+                                );
+                              }
+                            });
+                      },
+                    ),
                   ],
 
                   const SizedBox(height: HoomiSpacing.xl2),

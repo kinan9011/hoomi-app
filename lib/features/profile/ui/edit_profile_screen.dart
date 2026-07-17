@@ -67,9 +67,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
       if (!mounted) return;
       setState(() => _isSubmitting = false);
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(AppLocalizations.of(context)!.editProfileError),
-        ),
+        SnackBar(content: Text(AppLocalizations.of(context)!.editProfileError)),
       );
     }
   }
@@ -119,9 +117,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
               children: [
                 TextFormField(
                   controller: _nameController,
-                  decoration: InputDecoration(
-                    labelText: l10n.displayNameLabel,
-                  ),
+                  decoration: InputDecoration(labelText: l10n.displayNameLabel),
                   textInputAction: TextInputAction.done,
                   validator: (v) {
                     if (v == null || v.trim().isEmpty) {

@@ -6,22 +6,26 @@ import 'package:hoomi_app/features/locations/ui/widgets/location_bulk_maintenanc
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
 void main() {
-  testWidgets('submits MaintenanceEntryCreate with entered values', (tester) async {
+  testWidgets('submits MaintenanceEntryCreate with entered values', (
+    tester,
+  ) async {
     MaintenanceEntryCreate? captured;
-    await tester.pumpWidget(MaterialApp(
-      theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      home: Scaffold(
-        body: LocationBulkMaintenanceSheet(
-          count: 3,
-          onSubmit: (body) {
-            captured = body;
-            Navigator.of(tester.element(find.byType(FilledButton))).pop();
-          },
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: LocationBulkMaintenanceSheet(
+            count: 3,
+            onSubmit: (body) {
+              captured = body;
+              Navigator.of(tester.element(find.byType(FilledButton))).pop();
+            },
+          ),
         ),
       ),
-    ));
+    );
     await tester.enterText(find.byType(TextField).at(0), 'Oil change');
     await tester.enterText(find.byType(TextField).at(1), '0');
     await tester.tap(find.byKey(const Key('applyButton')));

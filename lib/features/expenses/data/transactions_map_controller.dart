@@ -72,10 +72,7 @@ class TransactionsMapController extends StateNotifier<TransactionsMapState> {
     } catch (error, st) {
       if (!mounted) return;
       printError(error, st, '[TransactionsMapController] load failed');
-      state = state.copyWith(
-        status: TransactionsMapStatus.error,
-        error: error,
-      );
+      state = state.copyWith(status: TransactionsMapStatus.error, error: error);
     }
   }
 
@@ -91,29 +88,29 @@ class TransactionsMapController extends StateNotifier<TransactionsMapState> {
   }
 }
 
-final transactionsMapControllerProvider = StateNotifierProvider.family<
-  TransactionsMapController,
-  TransactionsMapState,
-  String
->((ref, queryKey) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  final query = _decodeQueryKey(queryKey);
-  final controller = TransactionsMapController(
-    repository: ref.read(expensesRepositoryProvider),
-    query: query,
-    cancelToken: cancelToken,
-  );
-  controller.load();
-  return controller;
-});
+final transactionsMapControllerProvider =
+    StateNotifierProvider.family<
+      TransactionsMapController,
+      TransactionsMapState,
+      String
+    >((ref, queryKey) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      final query = _decodeQueryKey(queryKey);
+      final controller = TransactionsMapController(
+        repository: ref.read(expensesRepositoryProvider),
+        query: query,
+        cancelToken: cancelToken,
+      );
+      controller.load();
+      return controller;
+    });
 
 /// Stable string key for the family — Map hashCode uses identity, which would
 /// create a fresh controller on every rebuild. Encode once, decode per call.
 String encodeTransactionsMapQuery(Map<String, dynamic> query) {
   if (query.isEmpty) return '';
-  final sorted = query.entries.toList()
-    ..sort((a, b) => a.key.compareTo(b.key));
+  final sorted = query.entries.toList()..sort((a, b) => a.key.compareTo(b.key));
   return sorted.map((e) => '${e.key}=${e.value}').join('&');
 }
 

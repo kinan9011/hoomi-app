@@ -38,12 +38,13 @@ void main() {
   );
 
   setUp(() {
-      cancelToken = CancelToken();
+    cancelToken = CancelToken();
     mockRepo = MockSettingsRepository();
     container = ProviderContainer(
       overrides: [
         rolesControllerProvider.overrideWith(
-          (ref) => RolesController(repository: mockRepo, cancelToken: cancelToken),
+          (ref) =>
+              RolesController(repository: mockRepo, cancelToken: cancelToken),
         ),
       ],
     );
@@ -55,35 +56,46 @@ void main() {
     test(
       'ROL-01: load() populates roles with AsyncData<List<GroupRole>> and populates permissions list',
       () async {
-        when(() => mockRepo.fetchRoles(cancelToken: any(named: 'cancelToken')))
-            .thenAnswer((_) async => [role1, role2]);
-        when(() => mockRepo.fetchPermissions(cancelToken: any(named: 'cancelToken')))
-            .thenAnswer((_) async => [cat1]);
+        when(
+          () => mockRepo.fetchRoles(cancelToken: any(named: 'cancelToken')),
+        ).thenAnswer((_) async => [role1, role2]);
+        when(
+          () =>
+              mockRepo.fetchPermissions(cancelToken: any(named: 'cancelToken')),
+        ).thenAnswer((_) async => [cat1]);
 
         await container.read(rolesControllerProvider.notifier).load();
 
         final state = container.read(rolesControllerProvider);
         expect(state.roles, isA<AsyncData<List<GroupRole>>>());
-        expect(
-          (state.roles as AsyncData<List<GroupRole>>).value.length,
-          2,
-        );
+        expect((state.roles as AsyncData<List<GroupRole>>).value.length, 2);
         expect(state.permissions.length, 1);
       },
     );
 
     test('ROL-02: createRole() prepends new role to front of list', () async {
-      when(() => mockRepo.fetchRoles(cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => [role1]);
-      when(() => mockRepo.fetchPermissions(cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => [cat1]);
-      when(() => mockRepo.createRole(any(), any(), any(),
-              cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => role2);
+      when(
+        () => mockRepo.fetchRoles(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => [role1]);
+      when(
+        () => mockRepo.fetchPermissions(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => [cat1]);
+      when(
+        () => mockRepo.createRole(
+          any(),
+          any(),
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => role2);
 
       final notifier = container.read(rolesControllerProvider.notifier);
       await notifier.load();
-      await notifier.createRole(role2.name, role2.description, role2.permissions);
+      await notifier.createRole(
+        role2.name,
+        role2.description,
+        role2.permissions,
+      );
 
       final state = container.read(rolesControllerProvider);
       final list = (state.roles as AsyncData<List<GroupRole>>).value;

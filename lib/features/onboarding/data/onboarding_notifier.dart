@@ -24,12 +24,12 @@ class OnboardingState {
 /// conditions together: `!isLoading && isFirstRun`.
 final firstRunProvider =
     StateNotifierProvider<OnboardingNotifier, OnboardingState>((ref) {
-  return OnboardingNotifier()..load();
-});
+      return OnboardingNotifier()..load();
+    });
 
 class OnboardingNotifier extends StateNotifier<OnboardingState> {
   OnboardingNotifier()
-      : super(const OnboardingState(isLoading: true, isFirstRun: true));
+    : super(const OnboardingState(isLoading: true, isFirstRun: true));
 
   /// Reads the [_onboardingCompleteKey] from SharedPreferences and updates
   /// state. Safe to call multiple times (idempotent after first call).

@@ -244,9 +244,8 @@ class AuthProviderInput with _$AuthProviderInput {
 /// MCP configuration settings.
 @freezed
 class McpConfig with _$McpConfig {
-  const factory McpConfig({
-    @Default({}) Map<String, dynamic> settings,
-  }) = _McpConfig;
+  const factory McpConfig({@Default({}) Map<String, dynamic> settings}) =
+      _McpConfig;
   factory McpConfig.fromJson(Map<String, dynamic> json) =>
       _$McpConfigFromJson(json);
 }
@@ -280,9 +279,8 @@ class BackupJob with _$BackupJob {
 /// Request body for POST /api/v1/backups/export.
 @freezed
 class BackupExportRequest with _$BackupExportRequest {
-  const factory BackupExportRequest({
-    @Default([]) List<String> modules,
-  }) = _BackupExportRequest;
+  const factory BackupExportRequest({@Default([]) List<String> modules}) =
+      _BackupExportRequest;
   factory BackupExportRequest.fromJson(Map<String, dynamic> json) =>
       _$BackupExportRequestFromJson(json);
 }
@@ -347,4 +345,3 @@ class MemberDetail with _$MemberDetail {
   factory MemberDetail.fromJson(Map<String, dynamic> json) =>
       _$MemberDetailFromJson(json);
 }
-

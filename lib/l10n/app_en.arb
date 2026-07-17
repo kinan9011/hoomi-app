@@ -7121,5 +7121,175 @@
   "shoppingLoadingList": "Loading list…",
   "shoppingLoadingTrip": "Loading trip…",
   "shoppingLoadingStore": "Loading store…",
-  "shoppingLoadingRecipes": "Loading recipes…"
+  "shoppingLoadingRecipes": "Loading recipes…",
+  "recipeListTitle": "Recipes",
+  "recipeListSearchHint": "Search recipes…",
+  "recipeListLoading": "Loading recipes…",
+  "recipeListEmpty": "No recipes yet",
+  "recipeListEmptyBody": "Tap + to add your first recipe.",
+  "recipeListEmptyCta": "Add recipe",
+  "recipeListFilteredEmpty": "No matches",
+  "recipeListFilteredEmptyBody": "Try adjusting your filters.",
+  "recipeListFilteredEmptyCta": "Clear filters",
+  "recipeListFilterTitle": "Filter recipes",
+  "recipeListViewGrid": "Grid view",
+  "recipeListViewList": "List view",
+  "recipeListFilterCategory": "Category",
+  "recipeListFilterCategoryAll": "All categories",
+  "recipeListFilterReadiness": "Readiness",
+  "recipeListFilterReadinessAll": "All readiness",
+  "recipeListFilterSort": "Sort",
+  "recipeListFilterSortRecent": "Most Recent",
+  "recipeListFilterSortStocked": "Best Stocked",
+  "recipeListFilterFavorites": "Favorites only",
+  "recipeListFilterReset": "Reset",
+  "recipeListFilterApply": "Apply",
+  "recipeSourceManual": "Manual",
+  "recipeSourceImport": "Imported",
+  "recipeSourceUrl": "From URL",
+  "recipeCoverageLabel": "{percent}% in pantry",
+  "@recipeCoverageLabel": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeMissingLabel": "{count} missing",
+  "@recipeMissingLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeServingsShort": "{n} serv",
+  "@recipeServingsShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeMinutesShort": "{n} min",
+  "@recipeMinutesShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeStepsShort": "{n} steps",
+  "@recipeStepsShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeIngredientsShort": "{n} items",
+  "@recipeIngredientsShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeCreateTitle": "New Recipe",
+  "recipeEditTitle": "Edit Recipe",
+  "recipeCreateTabManual": "Manual",
+  "recipeCreateTabImportUrl": "Import URL",
+  "recipeCreateTabImportJson": "Import JSON",
+  "recipeCreateFieldName": "Name",
+  "recipeCreateFieldDescription": "Description",
+  "recipeCreateFieldInstructions": "Instructions",
+  "recipeCreateFieldInstructionsHint": "Step-by-step cooking instructions...",
+  "recipeCreateFieldServings": "Servings",
+  "recipeCreateFieldPrep": "Prep time (min)",
+  "recipeCreateFieldCook": "Cook time (min)",
+  "recipeCreateFieldCuisine": "Cuisine",
+  "recipeCreateFieldCuisineHint": "e.g. Italian",
+  "recipeCreateFieldCalories": "Calories (kcal)",
+  "recipeCreateFieldCaloriesHint": "e.g. 450",
+  "recipeCreateFieldNutrition": "Nutrition (per serving)",
+  "recipeCreateFieldNotes": "Notes & Tips",
+  "recipeCreateFieldNotesHint": "Add notes, substitution tips, or variations…",
+  "recipeCreateSave": "Save Recipe",
+  "recipeCreateCancel": "Cancel",
+  "recipeCreateRequired": "Required",
+  "recipeCreateImportUrl": "Recipe URL",
+  "recipeCreateImportUrlHint": "Paste a recipe URL…",
+  "recipeCreateImportPreview": "Preview",
+  "recipeCreateImportRecipe": "Import Recipe",
+  "recipeCreateImporting": "Importing…",
+  "recipeCreateImportJsonHint": "Paste recipe JSON here…",
+  "recipeCreateImportJsonAction": "Import",
+  "recipeCreatePreviewPartialWarning": "Partial extraction — review carefully",
+  "recipeCreatePreviewPartialBody": "We could only pull the title and image automatically. Fill in the ingredients and steps below.",
+  "recipeCreateScrapeFailed": "Could not fetch recipe from that URL. Check the URL and try again.",
+  "recipeCreateImportFailed": "Import failed. Try again.",
+  "recipeCreateSaveFailed": "Could not save changes. Try again.",
+  "recipeCreatePickIngredient": "Add ingredient",
+  "recipeCreateIngredientName": "Name",
+  "recipeCreateIngredientQty": "Qty",
+  "recipeCreateIngredientUnit": "Unit",
+  "recipeCreateRemoveIngredient": "Remove ingredient",
+  "recipeCreateTagChip": "Tags",
+  "recipeCreateTagAdd": "Add tag…",
+  "recipeDetailEditNotes": "Edit notes",
+  "recipeDetailSaveNotes": "Save notes",
+  "recipeDetailNotesEmpty": "No notes added yet.",
+  "recipeDetailNutritionFacts": "Nutrition Facts",
+  "recipeDetailAddToPlan": "Add to plan",
+  "recipeDetailAddToPlanDialogTitle": "Add to Meal Plan",
+  "recipeDetailAddToPlanDialogDesc": "Schedule this recipe for a specific date and meal.",
+  "recipeDetailMealPlanDate": "Date",
+  "recipeDetailMealPlanMeal": "Meal",
+  "recipeDetailMealPlanNotes": "Notes (optional)",
+  "recipeDetailMealPlanNotesHint": "e.g. use leftover chicken",
+  "recipeDetailAddToPlanSuccess": "Added to meal plan",
+  "recipeDetailAddToPlanError": "Failed to add to meal plan",
+  "recipeDetailIngredientLinkFood": "Linked to food",
+  "recipeDetailIngredientLinkSupplies": "Linked to supplies",
+  "recipeDetailIngredientOptional": "Optional",
+  "recipeDetailStatCuisine": "Cuisine",
+  "recipeDetailStatCalories": "kcal",
+  "recipeDetailStatTotalTime": "Total Time",
+  "mealPlanAddToShoppingButton": "Add to Shopping List ({count})",
+  "@mealPlanAddToShoppingButton": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mealPlanRangeFrom": "From",
+  "mealPlanRangeTo": "To",
+  "mealPlanEmptyInRange": "No meals in range.",
+  "mealPlanNoActiveList": "Create a shopping list first.",
+  "mealPlanBulkProgress": "{done} / {total}",
+  "@mealPlanBulkProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "mealPlanBulkDone": "Added {count} recipe(s) ({created} items, {skipped} skipped)",
+  "@mealPlanBulkDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "created": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  }
 }

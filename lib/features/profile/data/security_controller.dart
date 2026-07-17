@@ -68,13 +68,16 @@ class SecurityState {
       status: status ?? this.status,
       authLinks: authLinks ?? this.authLinks,
       totpStep: totpStep ?? this.totpStep,
-      pendingSetup:
-          clearPendingSetup ? null : (pendingSetup ?? this.pendingSetup),
-      recoveryCodes:
-          clearRecoveryCodes ? null : (recoveryCodes ?? this.recoveryCodes),
+      pendingSetup: clearPendingSetup
+          ? null
+          : (pendingSetup ?? this.pendingSetup),
+      recoveryCodes: clearRecoveryCodes
+          ? null
+          : (recoveryCodes ?? this.recoveryCodes),
       isDeleting: isDeleting ?? this.isDeleting,
-      sectionError:
-          clearSectionError ? null : (sectionError ?? this.sectionError),
+      sectionError: clearSectionError
+          ? null
+          : (sectionError ?? this.sectionError),
       sessions: sessions ?? this.sessions,
       securityEvents: securityEvents ?? this.securityEvents,
     );
@@ -185,14 +188,24 @@ class SecurityController extends StateNotifier<SecurityState> {
   Future<void> loadSecurityEvents() async {
     state = state.copyWith(securityEvents: const AsyncLoading());
     try {
-      final data = await _repository.fetchSecurityEvents(cancelToken: _cancelToken);
+      final data = await _repository.fetchSecurityEvents(
+        cancelToken: _cancelToken,
+      );
       state = state.copyWith(securityEvents: AsyncData(data));
     } on DioException catch (error, stack) {
       if (error.type == DioExceptionType.cancel) return;
-      printError(error, stack, '[SecurityController] loadSecurityEvents failed');
+      printError(
+        error,
+        stack,
+        '[SecurityController] loadSecurityEvents failed',
+      );
       state = state.copyWith(securityEvents: AsyncError(error, stack));
     } catch (error, stack) {
-      printError(error, stack, '[SecurityController] loadSecurityEvents failed');
+      printError(
+        error,
+        stack,
+        '[SecurityController] loadSecurityEvents failed',
+      );
       state = state.copyWith(securityEvents: AsyncError(error, stack));
     }
   }
@@ -217,7 +230,10 @@ class SecurityController extends StateNotifier<SecurityState> {
   Future<void> verifyTotp(String code) async {
     state = state.copyWith(clearSectionError: true);
     try {
-      final codes = await _repository.verifyTotp(code, cancelToken: _cancelToken);
+      final codes = await _repository.verifyTotp(
+        code,
+        cancelToken: _cancelToken,
+      );
       state = state.copyWith(
         totpStep: TotpStep.enabled,
         recoveryCodes: codes,
@@ -259,14 +275,24 @@ class SecurityController extends StateNotifier<SecurityState> {
   Future<void> regenerateRecoveryCodes() async {
     state = state.copyWith(clearSectionError: true);
     try {
-      final codes = await _repository.regenerateRecoveryCodes(cancelToken: _cancelToken);
+      final codes = await _repository.regenerateRecoveryCodes(
+        cancelToken: _cancelToken,
+      );
       state = state.copyWith(recoveryCodes: codes);
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
-      printError(error, null, '[SecurityController] regenerateRecoveryCodes failed');
+      printError(
+        error,
+        null,
+        '[SecurityController] regenerateRecoveryCodes failed',
+      );
       state = state.copyWith(sectionError: error.toString());
     } catch (error) {
-      printError(error, null, '[SecurityController] regenerateRecoveryCodes failed');
+      printError(
+        error,
+        null,
+        '[SecurityController] regenerateRecoveryCodes failed',
+      );
       state = state.copyWith(sectionError: error.toString());
     }
   }
@@ -279,8 +305,7 @@ class SecurityController extends StateNotifier<SecurityState> {
       await _repository.deleteAuthLink(id, cancelToken: _cancelToken);
       final current = state.authLinks;
       if (current is AsyncData<List<AuthLink>>) {
-        final updated =
-            current.value.where((link) => link.id != id).toList();
+        final updated = current.value.where((link) => link.id != id).toList();
         state = state.copyWith(authLinks: AsyncData(updated));
       }
     } on DioException catch (error) {
@@ -296,7 +321,10 @@ class SecurityController extends StateNotifier<SecurityState> {
   Future<String?> initiateAuthLink(String slug) async {
     state = state.copyWith(clearSectionError: true);
     try {
-      return await _repository.initiateAuthLink(slug, cancelToken: _cancelToken);
+      return await _repository.initiateAuthLink(
+        slug,
+        cancelToken: _cancelToken,
+      );
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return null;
       printError(error, null, '[SecurityController] initiateAuthLink failed');

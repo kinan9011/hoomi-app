@@ -41,8 +41,7 @@ class _ShoppingStoreDetailScreenState
   Widget build(BuildContext context) {
     final state = ref.watch(shoppingStoresControllerProvider);
 
-    final store =
-        state.stores.where((s) => s.id == widget.storeId).firstOrNull;
+    final store = state.stores.where((s) => s.id == widget.storeId).firstOrNull;
 
     if (state.status == ShoppingStoresStatus.loading && store == null) {
       final l10n = AppLocalizations.of(context)!;
@@ -96,7 +95,9 @@ class _ShoppingStoreDetailScreenState
             const SliverToBoxAdapter(
               child: Padding(
                 padding: EdgeInsets.symmetric(
-                    horizontal: HoomiSpacing.md, vertical: HoomiSpacing.sm),
+                  horizontal: HoomiSpacing.md,
+                  vertical: HoomiSpacing.sm,
+                ),
                 child: SectionHeader(label: 'Aisles'),
               ),
             ),
@@ -121,19 +122,17 @@ class _ShoppingStoreDetailScreenState
                   childCount: store.aisles.length,
                 ),
               ),
-            const SliverToBoxAdapter(
-              child: SizedBox(height: HoomiSpacing.xl2),
-            ),
+            const SliverToBoxAdapter(child: SizedBox(height: HoomiSpacing.xl2)),
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.symmetric(
-                    horizontal: HoomiSpacing.md, vertical: HoomiSpacing.sm),
+                  horizontal: HoomiSpacing.md,
+                  vertical: HoomiSpacing.sm,
+                ),
                 child: Row(
                   children: [
                     const Expanded(
-                      child: SectionHeader(
-                        label: 'Category ↔ Aisle mapping',
-                      ),
+                      child: SectionHeader(label: 'Category ↔ Aisle mapping'),
                     ),
                     TextButton(
                       onPressed: () => _openMappingEditor(context, store),
@@ -169,7 +168,8 @@ class _ShoppingStoreDetailScreenState
         if (i != index) store.aisles[i],
     ];
     final renumbered = [
-      for (var i = 0; i < remaining.length; i++) remaining[i].copyWith(position: i),
+      for (var i = 0; i < remaining.length; i++)
+        remaining[i].copyWith(position: i),
     ];
     final nextMap = Map<String, List<String>>.of(store.aisleCategoryMap)
       ..remove(removed.id ?? removed.name);
@@ -237,15 +237,13 @@ class _ShoppingStoreDetailScreenState
             onPressed: () async {
               Navigator.of(ctx).pop();
               final navigator = Navigator.of(context);
-              final stateBefore =
-                  ref.read(shoppingStoresControllerProvider);
+              final stateBefore = ref.read(shoppingStoresControllerProvider);
               await ref
                   .read(shoppingStoresControllerProvider.notifier)
                   .deleteStore(store.id);
               if (!mounted) return;
               // ponytail: only pop on success.
-              final stateAfter =
-                  ref.read(shoppingStoresControllerProvider);
+              final stateAfter = ref.read(shoppingStoresControllerProvider);
               if (stateAfter.mutationStatus == ShoppingMutationStatus.success ||
                   (stateBefore.stores.any((s) => s.id == store.id) &&
                       !stateAfter.stores.any((s) => s.id == store.id))) {
@@ -336,15 +334,16 @@ class _ShoppingStoreEditSheetState
       list[index] = list[next];
       list[next] = tmp;
       _aisles = [
-        for (var i = 0; i < list.length; i++)
-          list[i].copyWith(position: i),
+        for (var i = 0; i < list.length; i++) list[i].copyWith(position: i),
       ];
     });
   }
 
   Future<void> _submit() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
-    await ref.read(shoppingStoresControllerProvider.notifier).updateStore(
+    await ref
+        .read(shoppingStoresControllerProvider.notifier)
+        .updateStore(
           widget.store.id,
           StoreUpdate(
             name: _nameController.text.trim(),
@@ -359,12 +358,13 @@ class _ShoppingStoreEditSheetState
     final state = ref.read(shoppingStoresControllerProvider);
     if (state.mutationStatus == ShoppingMutationStatus.success) {
       Navigator.of(context).pop();
-      ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Store updated')));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Store updated')));
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-              content: Text('Could not update store. Try again.')));
+        const SnackBar(content: Text('Could not update store. Try again.')),
+      );
     }
   }
 
@@ -375,8 +375,9 @@ class _ShoppingStoreEditSheetState
         state.mutationStatus == ShoppingMutationStatus.submitting;
 
     return Padding(
-      padding:
-          EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.of(context).viewInsets.bottom,
+      ),
       child: SafeArea(
         child: Form(
           key: _formKey,
@@ -392,11 +393,12 @@ class _ShoppingStoreEditSheetState
                     height: 4,
                     margin: const EdgeInsets.only(bottom: HoomiSpacing.md),
                     decoration: BoxDecoration(
-                      color: Theme.of(context)
-                          .extension<HoomiColors>()!
-                          .hairline,
+                      color: Theme.of(
+                        context,
+                      ).extension<HoomiColors>()!.hairline,
                       borderRadius: BorderRadius.circular(
-                          HoomiSpacing.radiusFull),
+                        HoomiSpacing.radiusFull,
+                      ),
                     ),
                   ),
                 ),
@@ -448,45 +450,44 @@ class _ShoppingStoreEditSheetState
                   )
                 else
                   ..._aisles.asMap().entries.map(
-                        (entry) => Padding(
-                          padding:
-                              const EdgeInsets.symmetric(vertical: HoomiSpacing.xs),
-                          child: Row(
-                            children: [
-                              Expanded(
-                                child: TextFormField(
-                                  initialValue: entry.value.name,
-                                  decoration: InputDecoration(
-                                    labelText:
-                                        'Aisle ${entry.value.position + 1}',
-                                  ),
-                                  onChanged: (v) => _renameAisle(entry.key, v),
-                                ),
-                              ),
-                              IconButton(
-                                icon: const Icon(Icons.arrow_upward),
-                                tooltip: 'Move up',
-                                onPressed: entry.key == 0
-                                    ? null
-                                    : () => _moveAisleLocal(entry.key, -1),
-                              ),
-                              IconButton(
-                                icon: const Icon(Icons.arrow_downward),
-                                tooltip: 'Move down',
-                                onPressed:
-                                    entry.key == _aisles.length - 1
-                                        ? null
-                                        : () => _moveAisleLocal(entry.key, 1),
-                              ),
-                              IconButton(
-                                icon: const Icon(Icons.delete_outline),
-                                tooltip: 'Delete',
-                                onPressed: () => _removeAisle(entry.key),
-                              ),
-                            ],
-                          ),
-                        ),
+                    (entry) => Padding(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: HoomiSpacing.xs,
                       ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: TextFormField(
+                              initialValue: entry.value.name,
+                              decoration: InputDecoration(
+                                labelText: 'Aisle ${entry.value.position + 1}',
+                              ),
+                              onChanged: (v) => _renameAisle(entry.key, v),
+                            ),
+                          ),
+                          IconButton(
+                            icon: const Icon(Icons.arrow_upward),
+                            tooltip: 'Move up',
+                            onPressed: entry.key == 0
+                                ? null
+                                : () => _moveAisleLocal(entry.key, -1),
+                          ),
+                          IconButton(
+                            icon: const Icon(Icons.arrow_downward),
+                            tooltip: 'Move down',
+                            onPressed: entry.key == _aisles.length - 1
+                                ? null
+                                : () => _moveAisleLocal(entry.key, 1),
+                          ),
+                          IconButton(
+                            icon: const Icon(Icons.delete_outline),
+                            tooltip: 'Delete',
+                            onPressed: () => _removeAisle(entry.key),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
                 const SizedBox(height: HoomiSpacing.md),
                 Row(
                   children: [
@@ -507,7 +508,8 @@ class _ShoppingStoreEditSheetState
                                 width: 18,
                                 height: 18,
                                 child: CircularProgressIndicator(
-                                    strokeWidth: 2),
+                                  strokeWidth: 2,
+                                ),
                               )
                             : const Text('Save'),
                       ),

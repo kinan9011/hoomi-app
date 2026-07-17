@@ -176,12 +176,17 @@ class _CreateShareSheetState extends State<_CreateShareSheet> {
           // Expiry picker tile
           ListTile(
             contentPadding: EdgeInsets.zero,
-            leading: Icon(Icons.event_outlined, color: colorScheme.onSurfaceVariant),
+            leading: Icon(
+              Icons.event_outlined,
+              color: colorScheme.onSurfaceVariant,
+            ),
             title: Text(
               _expiresAt == null
                   ? 'No expiry'
                   : 'Expires ${_expiresAt!.day}/${_expiresAt!.month}/${_expiresAt!.year}',
-              style: textTheme.bodyMedium?.copyWith(color: colorScheme.onSurface),
+              style: textTheme.bodyMedium?.copyWith(
+                color: colorScheme.onSurface,
+              ),
             ),
             subtitle: const Text('Tap to set an expiry date'),
             trailing: _expiresAt != null
@@ -208,7 +213,10 @@ class _CreateShareSheetState extends State<_CreateShareSheet> {
                 ? const SizedBox(
                     width: 20,
                     height: 20,
-                    child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: Colors.white,
+                    ),
                   )
                 : const Text('Create Share'),
           ),

@@ -16,7 +16,9 @@ class _FakeRepo extends ExpensesRepository {
   ReorderRequest? lastReorderRequest;
 
   @override
-  Future<List<CategoryOut>> resetCategoryDefaults({CancelToken? cancelToken}) async {
+  Future<List<CategoryOut>> resetCategoryDefaults({
+    CancelToken? cancelToken,
+  }) async {
     resetCount++;
     return resetDefaultsToReturn;
   }
@@ -77,7 +79,10 @@ void main() {
       // We don't call repo.fetchCategories in the controller — the list is
       // seeded by the parent screen. The controller's `seedFrom(List)` is the
       // public entry point. Verify that path here.
-      controller.seedFrom(<CategoryOut>[_cat('c1', 'Food'), _cat('c2', 'Travel')]);
+      controller.seedFrom(<CategoryOut>[
+        _cat('c1', 'Food'),
+        _cat('c2', 'Travel'),
+      ]);
       expect(controller.state.categories, hasLength(2));
       expect(controller.state.status, CategoryReorderStatus.loaded);
     });

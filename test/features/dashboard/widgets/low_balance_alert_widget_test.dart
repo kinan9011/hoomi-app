@@ -23,10 +23,9 @@ void main() {
     addTearDown(container.dispose);
     container.read(lowBalanceAlertsProvider.notifier).state =
         const AsyncValue.data(<LowBalanceAlert>[]);
-    await tester.pumpWidget(wrap(
-      container: container,
-      child: const LowBalanceAlertWidget(),
-    ));
+    await tester.pumpWidget(
+      wrap(container: container, child: const LowBalanceAlertWidget()),
+    );
     await tester.pump();
     expect(find.text('Low balance'), findsNothing);
   });
@@ -41,10 +40,9 @@ void main() {
         onTap: () {},
       ),
     ]);
-    await tester.pumpWidget(wrap(
-      container: container,
-      child: const LowBalanceAlertWidget(),
-    ));
+    await tester.pumpWidget(
+      wrap(container: container, child: const LowBalanceAlertWidget()),
+    );
     await tester.pump();
     expect(find.text('Low balance'), findsOneWidget);
     expect(find.text('Checking'), findsOneWidget);

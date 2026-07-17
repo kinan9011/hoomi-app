@@ -27,7 +27,5 @@ final subscriptionTrackerMonthlyHistoryProvider =
 /// Distinct subscription categories for filter UI.
 final subscriptionTrackerCategoriesProvider =
     FutureProvider.autoDispose<List<String>>((ref) {
-      return ref
-          .watch(subscriptionTrackerRepositoryProvider)
-          .fetchCategories();
+      return ref.watch(subscriptionTrackerRepositoryProvider).fetchCategories();
     });

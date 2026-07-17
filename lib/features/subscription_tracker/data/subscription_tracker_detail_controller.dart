@@ -77,18 +77,21 @@ enum InsightsLoadStatus { initial, loading, loaded, failure }
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
-final subscriptionTrackerDetailControllerProvider = StateNotifierProvider.autoDispose.family<
-    SubscriptionTrackerDetailController,
-    SubscriptionTrackerDetailState,
-    String>((ref, subscriptionId) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return SubscriptionTrackerDetailController(
-    subscriptionId: subscriptionId,
-    repository: ref.read(subscriptionTrackerRepositoryProvider),
-    cancelToken: cancelToken,
-  )..load();
-});
+final subscriptionTrackerDetailControllerProvider = StateNotifierProvider
+    .autoDispose
+    .family<
+      SubscriptionTrackerDetailController,
+      SubscriptionTrackerDetailState,
+      String
+    >((ref, subscriptionId) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return SubscriptionTrackerDetailController(
+        subscriptionId: subscriptionId,
+        repository: ref.read(subscriptionTrackerRepositoryProvider),
+        cancelToken: cancelToken,
+      )..load();
+    });
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 
@@ -122,25 +125,25 @@ class SubscriptionTrackerDetailController
         .fetchSubscription(state.subscriptionId, cancelToken: _cancelToken)
         .then((s) => _SubResult(s: s))
         .catchError((Object e) {
-      if (e is DioException && e.type == DioExceptionType.cancel) {
-        throw e;
-      }
-      return _SubResult(error: e);
-    });
+          if (e is DioException && e.type == DioExceptionType.cancel) {
+            throw e;
+          }
+          return _SubResult(error: e);
+        });
     final insightsFuture = _repository
         .fetchInsights(state.subscriptionId, cancelToken: _cancelToken)
         .then((i) => _InsightsResult(i: i))
         .catchError((Object e) {
-      if (e is DioException && e.type == DioExceptionType.cancel) {
-        throw e;
-      }
-      return _InsightsResult(error: e);
-    });
+          if (e is DioException && e.type == DioExceptionType.cancel) {
+            throw e;
+          }
+          return _InsightsResult(error: e);
+        });
 
-    final results = await Future.wait<Object?>(
-      [subFuture, insightsFuture],
-      eagerError: false,
-    );
+    final results = await Future.wait<Object?>([
+      subFuture,
+      insightsFuture,
+    ], eagerError: false);
 
     if (!mounted) return;
     final subResult = results[0] as _SubResult;
@@ -176,9 +179,7 @@ class SubscriptionTrackerDetailController
         null,
         '[SubscriptionTrackerDetailController] insights load failed',
       );
-      state = state.copyWith(
-        insightsStatus: InsightsLoadStatus.failure,
-      );
+      state = state.copyWith(insightsStatus: InsightsLoadStatus.failure);
     } else if (insightsResult.i != null) {
       state = state.copyWith(
         insightsStatus: InsightsLoadStatus.loaded,
@@ -195,8 +196,10 @@ class SubscriptionTrackerDetailController
       clearError: true,
     );
     try {
-      final updated =
-          await _repository.cancelSubscription(state.subscriptionId, cancelToken: _cancelToken);
+      final updated = await _repository.cancelSubscription(
+        state.subscriptionId,
+        cancelToken: _cancelToken,
+      );
       if (!mounted) return;
       state = state.copyWith(
         detail: updated,
@@ -205,14 +208,22 @@ class SubscriptionTrackerDetailController
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       if (!mounted) return;
-      printError(e, null, '[SubscriptionTrackerDetailController] cancel failed');
+      printError(
+        e,
+        null,
+        '[SubscriptionTrackerDetailController] cancel failed',
+      );
       state = state.copyWith(
         mutationStatus: SubscriptionTrackerDetailMutationStatus.failure,
         error: e,
       );
     } catch (error) {
       if (!mounted) return;
-      printError(error, null, '[SubscriptionTrackerDetailController] cancel failed');
+      printError(
+        error,
+        null,
+        '[SubscriptionTrackerDetailController] cancel failed',
+      );
       state = state.copyWith(
         mutationStatus: SubscriptionTrackerDetailMutationStatus.failure,
         error: error,
@@ -226,8 +237,10 @@ class SubscriptionTrackerDetailController
       clearError: true,
     );
     try {
-      final updated =
-          await _repository.reactivateSubscription(state.subscriptionId, cancelToken: _cancelToken);
+      final updated = await _repository.reactivateSubscription(
+        state.subscriptionId,
+        cancelToken: _cancelToken,
+      );
       if (!mounted) return;
       state = state.copyWith(
         detail: updated,
@@ -236,14 +249,22 @@ class SubscriptionTrackerDetailController
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       if (!mounted) return;
-      printError(e, null, '[SubscriptionTrackerDetailController] reactivate failed');
+      printError(
+        e,
+        null,
+        '[SubscriptionTrackerDetailController] reactivate failed',
+      );
       state = state.copyWith(
         mutationStatus: SubscriptionTrackerDetailMutationStatus.failure,
         error: e,
       );
     } catch (error) {
       if (!mounted) return;
-      printError(error, null, '[SubscriptionTrackerDetailController] reactivate failed');
+      printError(
+        error,
+        null,
+        '[SubscriptionTrackerDetailController] reactivate failed',
+      );
       state = state.copyWith(
         mutationStatus: SubscriptionTrackerDetailMutationStatus.failure,
         error: error,
@@ -277,7 +298,11 @@ class SubscriptionTrackerDetailController
       );
     } catch (error) {
       if (!mounted) return;
-      printError(error, null, '[SubscriptionTrackerDetailController] pause failed');
+      printError(
+        error,
+        null,
+        '[SubscriptionTrackerDetailController] pause failed',
+      );
       state = state.copyWith(
         mutationStatus: SubscriptionTrackerDetailMutationStatus.failure,
         error: error,
@@ -291,8 +316,10 @@ class SubscriptionTrackerDetailController
       clearError: true,
     );
     try {
-      final updated =
-          await _repository.resumeSubscription(state.subscriptionId, cancelToken: _cancelToken);
+      final updated = await _repository.resumeSubscription(
+        state.subscriptionId,
+        cancelToken: _cancelToken,
+      );
       if (!mounted) return;
       state = state.copyWith(
         detail: updated,
@@ -301,14 +328,22 @@ class SubscriptionTrackerDetailController
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       if (!mounted) return;
-      printError(e, null, '[SubscriptionTrackerDetailController] resume failed');
+      printError(
+        e,
+        null,
+        '[SubscriptionTrackerDetailController] resume failed',
+      );
       state = state.copyWith(
         mutationStatus: SubscriptionTrackerDetailMutationStatus.failure,
         error: e,
       );
     } catch (error) {
       if (!mounted) return;
-      printError(error, null, '[SubscriptionTrackerDetailController] resume failed');
+      printError(
+        error,
+        null,
+        '[SubscriptionTrackerDetailController] resume failed',
+      );
       state = state.copyWith(
         mutationStatus: SubscriptionTrackerDetailMutationStatus.failure,
         error: error,
@@ -335,14 +370,22 @@ class SubscriptionTrackerDetailController
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       if (!mounted) return;
-      printError(e, null, '[SubscriptionTrackerDetailController] update failed');
+      printError(
+        e,
+        null,
+        '[SubscriptionTrackerDetailController] update failed',
+      );
       state = state.copyWith(
         mutationStatus: SubscriptionTrackerDetailMutationStatus.failure,
         error: e,
       );
     } catch (error) {
       if (!mounted) return;
-      printError(error, null, '[SubscriptionTrackerDetailController] update failed');
+      printError(
+        error,
+        null,
+        '[SubscriptionTrackerDetailController] update failed',
+      );
       state = state.copyWith(
         mutationStatus: SubscriptionTrackerDetailMutationStatus.failure,
         error: error,
@@ -356,7 +399,10 @@ class SubscriptionTrackerDetailController
       clearError: true,
     );
     try {
-      await _repository.deleteSubscription(state.subscriptionId, cancelToken: _cancelToken);
+      await _repository.deleteSubscription(
+        state.subscriptionId,
+        cancelToken: _cancelToken,
+      );
       if (!mounted) return;
       state = state.copyWith(
         mutationStatus: SubscriptionTrackerDetailMutationStatus.success,
@@ -364,14 +410,22 @@ class SubscriptionTrackerDetailController
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       if (!mounted) return;
-      printError(e, null, '[SubscriptionTrackerDetailController] delete failed');
+      printError(
+        e,
+        null,
+        '[SubscriptionTrackerDetailController] delete failed',
+      );
       state = state.copyWith(
         mutationStatus: SubscriptionTrackerDetailMutationStatus.failure,
         error: e,
       );
     } catch (error) {
       if (!mounted) return;
-      printError(error, null, '[SubscriptionTrackerDetailController] delete failed');
+      printError(
+        error,
+        null,
+        '[SubscriptionTrackerDetailController] delete failed',
+      );
       state = state.copyWith(
         mutationStatus: SubscriptionTrackerDetailMutationStatus.failure,
         error: error,

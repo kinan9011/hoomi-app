@@ -47,6 +47,7 @@ class PrintingSpoolsState {
   final bool? archivedFilter;
   final Object? error;
   final bool isRefreshing;
+
   /// Backend-provided low-stock list (uses `settings.lowStockThreshold`).
   /// When [lowStockSource] is [LowStockSource.local] we fall back to a
   /// client-side 10% calc so the dashboard always shows something.
@@ -74,13 +75,16 @@ class PrintingSpoolsState {
       allSpools: allSpools ?? this.allSpools,
       filteredSpools: filteredSpools ?? this.filteredSpools,
       searchQuery: searchQuery ?? this.searchQuery,
-      archivedFilter:
-          clearArchivedFilter ? null : (archivedFilter ?? this.archivedFilter),
+      archivedFilter: clearArchivedFilter
+          ? null
+          : (archivedFilter ?? this.archivedFilter),
       error: clearError ? null : (error ?? this.error),
       isRefreshing: isRefreshing ?? this.isRefreshing,
       lowStockSpools: lowStockSpools ?? this.lowStockSpools,
       lowStockSource: lowStockSource ?? this.lowStockSource,
-      lowStockError: clearLowStockError ? null : (lowStockError ?? this.lowStockError),
+      lowStockError: clearLowStockError
+          ? null
+          : (lowStockError ?? this.lowStockError),
     );
   }
 }
@@ -204,9 +208,7 @@ class PrintingSpoolsController extends StateNotifier<PrintingSpoolsState> {
   List<SpoolOut> _localLowStock() {
     return state.allSpools
         .where(
-          (s) =>
-              s.weightTotal > 0 &&
-              s.weightRemaining / s.weightTotal < 0.10,
+          (s) => s.weightTotal > 0 && s.weightRemaining / s.weightTotal < 0.10,
         )
         .toList(growable: false);
   }
@@ -224,11 +226,14 @@ class PrintingSpoolsController extends StateNotifier<PrintingSpoolsState> {
 
   void setSearchQuery(String query) {
     _searchDebounce?.cancel();
-    _searchDebounce = Timer(const Duration(milliseconds: Env.searchDebounceMsec), () {
-      if (!mounted) return;
-      state = state.copyWith(searchQuery: query);
-      _applyFilters();
-    });
+    _searchDebounce = Timer(
+      const Duration(milliseconds: Env.searchDebounceMsec),
+      () {
+        if (!mounted) return;
+        state = state.copyWith(searchQuery: query);
+        _applyFilters();
+      },
+    );
   }
 
   Future<void> setArchivedFilter(bool? archived) async {
@@ -241,7 +246,10 @@ class PrintingSpoolsController extends StateNotifier<PrintingSpoolsState> {
   }
 
   Future<SpoolOut> createSpool(SpoolCreate request) async {
-    final spool = await _repository.createSpool(request, cancelToken: _cancelToken);
+    final spool = await _repository.createSpool(
+      request,
+      cancelToken: _cancelToken,
+    );
     await load();
     return spool;
   }
@@ -292,16 +300,18 @@ class PrintingSpoolsController extends StateNotifier<PrintingSpoolsState> {
       return;
     }
 
-    final filtered = state.allSpools.where((spool) {
-      final filament = spool.filament;
-      final fields = <String>[
-        if (filament != null) filament.name,
-        if (filament != null) filament.material,
-        spool.notes,
-        if (spool.lotNumber != null) spool.lotNumber!,
-      ];
-      return fields.any((f) => f.toLowerCase().contains(query));
-    }).toList(growable: false);
+    final filtered = state.allSpools
+        .where((spool) {
+          final filament = spool.filament;
+          final fields = <String>[
+            if (filament != null) filament.name,
+            if (filament != null) filament.material,
+            spool.notes,
+            if (spool.lotNumber != null) spool.lotNumber!,
+          ];
+          return fields.any((f) => f.toLowerCase().contains(query));
+        })
+        .toList(growable: false);
 
     state = state.copyWith(
       filteredSpools: filtered,

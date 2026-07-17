@@ -70,10 +70,10 @@ class _PrintingSpoolCreateScreenState
       builder: (_) => PrintingFilamentPickerSheet(
         selectedFilamentId: _selectedFilamentId,
         onSelected: (id) {
-          final filaments =
-              ref.read(printingFilamentsControllerProvider).filaments;
-          final filament =
-              filaments.where((f) => f.id == id).firstOrNull;
+          final filaments = ref
+              .read(printingFilamentsControllerProvider)
+              .filaments;
+          final filament = filaments.where((f) => f.id == id).firstOrNull;
           setState(() {
             _selectedFilamentId = id;
             _selectedFilamentName = filament?.name;
@@ -229,8 +229,9 @@ class _PrintingSpoolCreateScreenState
                   if (v == null || v.trim().isEmpty) return null;
                   final remaining = double.tryParse(v.trim());
                   if (remaining == null) return null;
-                  final initial =
-                      double.tryParse(_initialWeightCtrl.text.trim());
+                  final initial = double.tryParse(
+                    _initialWeightCtrl.text.trim(),
+                  );
                   if (initial != null && remaining > initial) {
                     return l10n.printingValidationWeightExceeds;
                   }
@@ -293,8 +294,8 @@ class _PrintingSpoolCreateScreenState
                 child: Text(
                   '—',
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: Theme.of(context).disabledColor,
-                      ),
+                    color: Theme.of(context).disabledColor,
+                  ),
                 ),
               ),
               const SizedBox(height: HoomiSpacing.md),

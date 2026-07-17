@@ -92,8 +92,7 @@ class _ImageViewerScreenState extends State<ImageViewerScreen> {
     if (mounted) setState(() {});
   }
 
-  Future<void> _onDownload() =>
-      saveImageToGallery(context, image: _current);
+  Future<void> _onDownload() => saveImageToGallery(context, image: _current);
 
   Future<void> _onSetPrimary() async {
     final cb = widget.onSetPrimary;
@@ -222,8 +221,11 @@ class _ViewerImageView extends StatelessWidget {
         );
       },
       errorBuilder: (context, error, stack) => const Center(
-        child: Icon(Icons.broken_image_outlined,
-            color: Colors.white54, size: 48),
+        child: Icon(
+          Icons.broken_image_outlined,
+          color: Colors.white54,
+          size: 48,
+        ),
       ),
     );
   }

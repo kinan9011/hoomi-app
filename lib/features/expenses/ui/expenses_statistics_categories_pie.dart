@@ -9,10 +9,7 @@ import '../models/expenses_models.dart';
 /// Pie chart of expenses grouped by category. Slices colored by the backend's
 /// `color` field, with a side legend showing category name + percentage.
 class ExpensesCategoriesPieChart extends StatelessWidget {
-  const ExpensesCategoriesPieChart({
-    super.key,
-    required this.rows,
-  });
+  const ExpensesCategoriesPieChart({super.key, required this.rows});
 
   final List<CategoryStatRow> rows;
 
@@ -26,10 +23,7 @@ class ExpensesCategoriesPieChart extends StatelessWidget {
       return _EmptyLabel(text: l10n.expensesStatisticsCategoriesEmpty);
     }
 
-    final total = rows.fold<double>(
-      0,
-      (sum, r) => sum + r.displayAmount.abs(),
-    );
+    final total = rows.fold<double>(0, (sum, r) => sum + r.displayAmount.abs());
     final fmt = NumberFormat.compact(locale: locale);
 
     return Row(

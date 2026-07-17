@@ -28,9 +28,7 @@ void main() {
     test(
       'COL-SW-02b: onRequest skips X-Group-Id header when groupId is null',
       () {
-        final interceptor = GroupHeaderInterceptor(
-          readGroupId: () => null,
-        );
+        final interceptor = GroupHeaderInterceptor(readGroupId: () => null);
         final options = RequestOptions(path: '/test');
         final handler = MockRequestInterceptorHandler();
 

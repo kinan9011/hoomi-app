@@ -24,21 +24,22 @@ class AppTheme {
     required Brightness brightness,
   }) {
     // 1. Resolve all color tokens for this palette + brightness combination.
-    final colors = HoomiColors.forAccent(state.accentPalette, brightness);
+    final colors = _colorsForState(state, brightness);
 
     // 2. Build ColorScheme, seeded from accent and with v2 overrides applied.
-    final colorScheme = ColorScheme.fromSeed(
-      seedColor: colors.accent,
-      brightness: brightness,
-    ).copyWith(
-      primary: colors.accent,
-      onPrimary: colors.accentInk,
-      primaryContainer: colors.accentSoft,
-      surface: colors.surface,
-      onSurface: colors.ink,
-      outline: colors.hairline,
-      error: colors.danger,
-    );
+    final colorScheme =
+        ColorScheme.fromSeed(
+          seedColor: colors.accent,
+          brightness: brightness,
+        ).copyWith(
+          primary: colors.accent,
+          onPrimary: colors.accentInk,
+          primaryContainer: colors.accentSoft,
+          surface: colors.surface,
+          onSurface: colors.ink,
+          outline: colors.hairline,
+          error: colors.danger,
+        );
 
     // 3. Build HoomiTypography instance with density-shifted semantic text styles.
     final typography = HoomiTypography(
@@ -90,6 +91,37 @@ class AppTheme {
       textTheme: textTheme,
       listTileTheme: listTileTheme,
       extensions: [colors, typography],
+    );
+  }
+
+  /// Picks the canonical palette unless a custom hex override is present.
+  /// Custom colors are seeded into Material 3 via [ColorScheme.fromSeed] and
+  /// blended with the matching OKLCH dark/light surfaces so the result stays
+  /// legible in both modes.
+  static HoomiColors _colorsForState(
+    AppearanceState state,
+    Brightness brightness,
+  ) {
+    if (!state.hasCustomAccent) {
+      return HoomiColors.forAccent(state.accentPalette, brightness);
+    }
+    final seed = Color(
+      int.parse(state.customAccentHex!.substring(1), radix: 16) | 0xFF000000,
+    );
+    final base = HoomiColors.forAccent(state.accentPalette, brightness);
+    final isDark = brightness == Brightness.dark;
+    final softL = isDark ? 0.30 : 0.93;
+    final softC = isDark ? 0.05 : 0.04;
+    final softH = HSLColor.fromColor(seed).hue;
+    final deepL = isDark ? 0.65 : 0.42;
+    final deepC = isDark ? 0.13 : 0.10;
+    final accentInkL = isDark ? 0.15 : 0.98;
+    final accentInkC = isDark ? 0.01 : 0.01;
+    return base.copyWith(
+      accent: seed,
+      accentSoft: HoomiColors.oklchToColor(softL, softC, softH),
+      accentInk: HoomiColors.oklchToColor(accentInkL, accentInkC, softH),
+      accentDeep: HoomiColors.oklchToColor(deepL, deepC, softH),
     );
   }
 }

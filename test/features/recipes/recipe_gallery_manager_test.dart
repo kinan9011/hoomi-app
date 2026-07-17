@@ -13,17 +13,21 @@ import 'package:mocktail/mocktail.dart';
 
 class _MockRecipesRepository extends Mock implements RecipesRepository {}
 
-RecipePhotoOut _photo({String id = 'p1', bool isCover = false, int position = 0}) =>
-    RecipePhotoOut(
-      id: id,
-      filePath: '/photos/$id.jpg',
-      fileUrl: '/photos/$id.jpg',
-      caption: null,
-      position: position,
-      isCover: isCover,
-    );
+RecipePhotoOut _photo({
+  String id = 'p1',
+  bool isCover = false,
+  int position = 0,
+}) => RecipePhotoOut(
+  id: id,
+  filePath: '/photos/$id.jpg',
+  fileUrl: '/photos/$id.jpg',
+  caption: null,
+  position: position,
+  isCover: isCover,
+);
 
-RecipeOut _stubRecipe({String id = 'r1', List<RecipePhotoOut>? photos}) => RecipeOut(
+RecipeOut _stubRecipe({String id = 'r1', List<RecipePhotoOut>? photos}) =>
+    RecipeOut(
       id: id,
       name: 'Test',
       description: '',
@@ -76,8 +80,9 @@ void main() {
 
   setUp(() {
     repo = _MockRecipesRepository();
-    when(() => repo.fetchRecipe(any(), cancelToken: any(named: 'cancelToken')))
-        .thenAnswer((_) async => _stubRecipe());
+    when(
+      () => repo.fetchRecipe(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => _stubRecipe());
   });
 
   testWidgets('shows add button when photos list is empty', (tester) async {

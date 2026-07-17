@@ -97,15 +97,15 @@ class _SupplyItemCreateScreenState
     // from rebuilding on every unrelated category mutation.
     final categoryName = _selectedCategoryId == null
         ? l10n.pantrySuppliesTotalCategoryNone
-        : ref
-                .watch(
-                  suppliesCategoriesControllerProvider.select((s) => s
-                      .categories
+        : ref.watch(
+                suppliesCategoriesControllerProvider.select(
+                  (s) => s.categories
                       .where((c) => c.id == _selectedCategoryId)
                       .firstOrNull
-                      ?.name),
-                ) ??
-            l10n.pantrySuppliesTotalCategoryNone;
+                      ?.name,
+                ),
+              ) ??
+              l10n.pantrySuppliesTotalCategoryNone;
 
     return Scaffold(
       appBar: AppBar(
@@ -178,15 +178,20 @@ class _SupplyItemCreateScreenState
                     ),
                   ),
                   const SizedBox(height: HoomiSpacing.lg),
-                  _SectionHeader(textTheme, colors, l10n.pantrySuppliesCategoryLabel),
+                  _SectionHeader(
+                    textTheme,
+                    colors,
+                    l10n.pantrySuppliesCategoryLabel,
+                  ),
                   const SizedBox(height: HoomiSpacing.sm),
                   Semantics(
                     label: l10n.semanticsSelectTag,
                     button: true,
                     child: InkWell(
                       onTap: _showCategoryPicker,
-                      borderRadius:
-                          BorderRadius.circular(HoomiSpacing.radiusMd),
+                      borderRadius: BorderRadius.circular(
+                        HoomiSpacing.radiusMd,
+                      ),
                       child: InputDecorator(
                         decoration: InputDecoration(
                           labelText: l10n.pantrySuppliesCategoryLabel,
@@ -206,11 +211,14 @@ class _SupplyItemCreateScreenState
                   const SizedBox(height: HoomiSpacing.md),
                   _LocationField(
                     selectedLocationId: _selectedLocationId,
-                    onChanged: (id) =>
-                        setState(() => _selectedLocationId = id),
+                    onChanged: (id) => setState(() => _selectedLocationId = id),
                   ),
                   const SizedBox(height: HoomiSpacing.lg),
-                  _SectionHeader(textTheme, colors, l10n.pantrySuppliesUnitLabel),
+                  _SectionHeader(
+                    textTheme,
+                    colors,
+                    l10n.pantrySuppliesUnitLabel,
+                  ),
                   const SizedBox(height: HoomiSpacing.sm),
                   if (context.isCompact) ...[
                     DropdownButtonFormField<PantryUnit>(
@@ -225,8 +233,9 @@ class _SupplyItemCreateScreenState
                           )
                           .toList(),
                       onChanged: (v) => setState(() => _selectedUnit = v!),
-                      decoration:
-                          InputDecoration(labelText: l10n.pantrySuppliesUnitLabel),
+                      decoration: InputDecoration(
+                        labelText: l10n.pantrySuppliesUnitLabel,
+                      ),
                     ),
                     const SizedBox(height: HoomiSpacing.md),
                     TextFormField(
@@ -277,8 +286,7 @@ class _SupplyItemCreateScreenState
                         Expanded(
                           child: TextFormField(
                             controller: _lowStockCtrl,
-                            keyboardType:
-                                const TextInputType.numberWithOptions(
+                            keyboardType: const TextInputType.numberWithOptions(
                               decimal: true,
                             ),
                             inputFormatters: [
@@ -295,7 +303,8 @@ class _SupplyItemCreateScreenState
                               if (v == null || v.trim().isEmpty) return null;
                               final n = int.tryParse(v.trim());
                               if (n == null || n < 0) {
-                                return l10n.pantrySuppliesLowStockThresholdInvalid;
+                                return l10n
+                                    .pantrySuppliesLowStockThresholdInvalid;
                               }
                               return null;
                             },
@@ -314,8 +323,9 @@ class _SupplyItemCreateScreenState
                     minLines: 2,
                     maxLines: 5,
                     maxLength: 500,
-                    decoration:
-                        InputDecoration(labelText: l10n.pantrySuppliesNotesLabel),
+                    decoration: InputDecoration(
+                      labelText: l10n.pantrySuppliesNotesLabel,
+                    ),
                   ),
                   const SizedBox(height: HoomiSpacing.md),
                   _buildStockHint(colors, textTheme, l10n),
@@ -340,8 +350,7 @@ class _SupplyItemCreateScreenState
                     final isSubmitting = ref.watch(
                       suppliesControllerProvider.select(
                         (s) =>
-                            s.createStatus ==
-                            SuppliesMutationStatus.submitting,
+                            s.createStatus == SuppliesMutationStatus.submitting,
                       ),
                     );
                     return FilledButton.icon(
@@ -350,17 +359,11 @@ class _SupplyItemCreateScreenState
                           ? const SizedBox(
                               width: 18,
                               height: 18,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                              ),
+                              child: CircularProgressIndicator(strokeWidth: 2),
                             )
-                          : Icon(
-                              isEdit ? Icons.save_outlined : Icons.add,
-                            ),
+                          : Icon(isEdit ? Icons.save_outlined : Icons.add),
                       label: Text(
-                        isEdit
-                            ? l10n.commonSave
-                            : l10n.pantrySuppliesCreateCta,
+                        isEdit ? l10n.commonSave : l10n.pantrySuppliesCreateCta,
                       ),
                     );
                   },
@@ -379,32 +382,26 @@ class _SupplyItemCreateScreenState
     AppLocalizations l10n,
   ) {
     return SafeArea(
-        child:Container(
-      padding: const EdgeInsets.all(HoomiSpacing.md),
-      decoration: BoxDecoration(
-        color: colors.info.withValues(alpha: 0.10),
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-        border: Border.all(color: colors.info.withValues(alpha: 0.30)),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(
-            Icons.info_outline,
-            color: colors.info,
-            size: 20,
-          ),
-          const SizedBox(width: HoomiSpacing.sm),
-          Expanded(
-            child: Text(
-              l10n.pantrySuppliesCreateStockHint,
-              style: textTheme.bodySmall?.copyWith(
-                color: colors.inkSoft,
+      child: Container(
+        padding: const EdgeInsets.all(HoomiSpacing.md),
+        decoration: BoxDecoration(
+          color: colors.info.withValues(alpha: 0.10),
+          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+          border: Border.all(color: colors.info.withValues(alpha: 0.30)),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(Icons.info_outline, color: colors.info, size: 20),
+            const SizedBox(width: HoomiSpacing.sm),
+            Expanded(
+              child: Text(
+                l10n.pantrySuppliesCreateStockHint,
+                style: textTheme.bodySmall?.copyWith(color: colors.inkSoft),
               ),
             ),
-          ),
-        ],
-      ),
+          ],
+        ),
       ),
     );
   }
@@ -474,10 +471,7 @@ class _SupplyItemCreateScreenState
       ScaffoldMessenger.of(context)
         ..clearSnackBars()
         ..showSnackBar(
-          SnackBar(
-            content: Text(msg),
-            behavior: SnackBarBehavior.floating,
-          ),
+          SnackBar(content: Text(msg), behavior: SnackBarBehavior.floating),
         );
       return;
     }
@@ -551,27 +545,25 @@ class _SectionLabel extends StatelessWidget {
       children: [
         Text(
           label,
-          style: Theme.of(context)
-              .textTheme
-              .titleSmall
-              ?.copyWith(color: colors.ink, fontWeight: FontWeight.w600),
+          style: Theme.of(context).textTheme.titleSmall?.copyWith(
+            color: colors.ink,
+            fontWeight: FontWeight.w600,
+          ),
         ),
         if (optional) ...[
           const SizedBox(width: HoomiSpacing.xs),
           Text(
             '·',
-            style: Theme.of(context)
-                .textTheme
-                .titleSmall
-                ?.copyWith(color: colors.inkMuted),
+            style: Theme.of(
+              context,
+            ).textTheme.titleSmall?.copyWith(color: colors.inkMuted),
           ),
           const SizedBox(width: HoomiSpacing.xs),
           Text(
             l10n.commonOptional,
-            style: Theme.of(context)
-                .textTheme
-                .bodySmall
-                ?.copyWith(color: colors.inkMuted),
+            style: Theme.of(
+              context,
+            ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
           ),
         ],
       ],
@@ -597,12 +589,7 @@ class _SectionHeader extends StatelessWidget {
           ),
         ),
         const SizedBox(width: HoomiSpacing.xs),
-        Expanded(
-          child: Container(
-            height: 1,
-            color: colors.hairlineSoft,
-          ),
-        ),
+        Expanded(child: Container(height: 1, color: colors.hairlineSoft)),
       ],
     );
   }
@@ -663,9 +650,7 @@ class _LocationFieldState extends ConsumerState<_LocationField> {
                 const SizedBox(width: HoomiSpacing.sm),
                 Text(
                   l10n.pantrySuppliesLocationsLoading,
-                  style: textTheme.bodyMedium?.copyWith(
-                    color: colors.inkMuted,
-                  ),
+                  style: textTheme.bodyMedium?.copyWith(color: colors.inkMuted),
                 ),
               ],
             ),

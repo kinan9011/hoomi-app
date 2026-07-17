@@ -49,7 +49,10 @@ class CalendarRepository {
     return map;
   }
 
-  Future<List<MaintenanceEntrySummary>> _fetchAllPages(String status, {CancelToken? cancelToken}) async {
+  Future<List<MaintenanceEntrySummary>> _fetchAllPages(
+    String status, {
+    CancelToken? cancelToken,
+  }) async {
     final allItems = <MaintenanceEntrySummary>[];
     int page = 1;
     const pageSize = 50;

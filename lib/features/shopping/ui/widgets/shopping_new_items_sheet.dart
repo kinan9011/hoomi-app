@@ -7,11 +7,7 @@ import '../../data/shopping_detail_controller.dart';
 import '../../models/shopping_models.dart';
 
 class ShoppingNewItemsSheet extends ConsumerStatefulWidget {
-  const ShoppingNewItemsSheet({
-    super.key,
-    required this.listId,
-    this.newItems,
-  });
+  const ShoppingNewItemsSheet({super.key, required this.listId, this.newItems});
   final String listId;
   final List<ShoppingItemOut>? newItems;
 
@@ -20,8 +16,7 @@ class ShoppingNewItemsSheet extends ConsumerStatefulWidget {
       _ShoppingNewItemsSheetState();
 }
 
-class _ShoppingNewItemsSheetState
-    extends ConsumerState<ShoppingNewItemsSheet> {
+class _ShoppingNewItemsSheetState extends ConsumerState<ShoppingNewItemsSheet> {
   final Set<String> _selected = {};
   bool _submitting = false;
 
@@ -50,8 +45,7 @@ class _ShoppingNewItemsSheetState
               ),
             ),
             Padding(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
+              padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
               child: Text(
                 'Select items to sync back to the source template.',
                 style: textTheme.bodySmall?.copyWith(color: colors.inkMuted),
@@ -104,7 +98,7 @@ class _ShoppingNewItemsSheetState
                   const SizedBox(width: HoomiSpacing.sm),
                   Expanded(
                     child: FilledButton(
-                              onPressed: _submitting || _selected.isEmpty
+                      onPressed: _submitting || _selected.isEmpty
                           ? null
                           : () async {
                               setState(() => _submitting = true);
@@ -128,9 +122,7 @@ class _ShoppingNewItemsSheetState
                           ? const SizedBox(
                               width: 16,
                               height: 16,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                              ),
+                              child: CircularProgressIndicator(strokeWidth: 2),
                             )
                           : const Text('Sync'),
                     ),

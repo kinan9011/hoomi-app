@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/core/api/auth_token_store.dart';
 import 'package:hoomi_app/features/auth/auth_controller.dart';
 import 'package:hoomi_app/features/auth/models/auth_models.dart';
@@ -9,10 +10,7 @@ import 'package:hoomi_app/features/auth/ui/register_screen.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
 class _RegisterTestController extends AuthController {
-  _RegisterTestController({
-    required super.read,
-    required super.tokenStore,
-  });
+  _RegisterTestController({required super.read, required super.tokenStore});
 
   RegisterRequest? submittedRequest;
   bool shouldFail = false;
@@ -47,8 +45,7 @@ class _InMemorySecureStorage extends FlutterSecureStorage {
     WebOptions? webOptions,
     AppleOptions? mOptions,
     WindowsOptions? wOptions,
-  }) async =>
-      _store[key];
+  }) async => _store[key];
 
   @override
   Future<void> write({
@@ -90,6 +87,7 @@ Widget _wrap(Widget child, List<Override> overrides) {
   return ProviderScope(
     overrides: overrides,
     child: MaterialApp(
+      theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: child,

@@ -6,12 +6,16 @@ import '../data/admin_repository.dart';
 import '../models/admin_models.dart';
 
 class LandingPageState {
-  const LandingPageState({required this.content, this.sectionError, this.isSubmitting = false});
+  const LandingPageState({
+    required this.content,
+    this.sectionError,
+    this.isSubmitting = false,
+  });
 
   const LandingPageState.initial()
-      : content = const AsyncLoading(),
-        sectionError = null,
-        isSubmitting = false;
+    : content = const AsyncLoading(),
+      sectionError = null,
+      isSubmitting = false;
 
   final AsyncValue<LandingPageContent> content;
   final String? sectionError;
@@ -25,29 +29,31 @@ class LandingPageState {
   }) {
     return LandingPageState(
       content: content ?? this.content,
-      sectionError: clearSectionError ? null : (sectionError ?? this.sectionError),
+      sectionError: clearSectionError
+          ? null
+          : (sectionError ?? this.sectionError),
       isSubmitting: isSubmitting ?? this.isSubmitting,
     );
   }
 }
 
 final landingPageControllerProvider =
-    StateNotifierProvider<LandingPageController, LandingPageState>(
-      (ref) {
-        final cancelToken = CancelToken();
-        ref.onDispose(cancelToken.cancel);
-        return LandingPageController(
-          repository: ref.read(adminRepositoryProvider),
-          cancelToken: cancelToken,
-        )..load();
-      },
-    );
+    StateNotifierProvider<LandingPageController, LandingPageState>((ref) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return LandingPageController(
+        repository: ref.read(adminRepositoryProvider),
+        cancelToken: cancelToken,
+      )..load();
+    });
 
 class LandingPageController extends StateNotifier<LandingPageState> {
-  LandingPageController({required AdminRepository repository, required CancelToken cancelToken})
-      : _repository = repository,
-        _cancelToken = cancelToken,
-        super(const LandingPageState.initial());
+  LandingPageController({
+    required AdminRepository repository,
+    required CancelToken cancelToken,
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(const LandingPageState.initial());
 
   final AdminRepository _repository;
   final CancelToken _cancelToken;
@@ -55,7 +61,9 @@ class LandingPageController extends StateNotifier<LandingPageState> {
   Future<void> load() async {
     state = state.copyWith(content: const AsyncLoading());
     try {
-      final data = await _repository.fetchLandingPage(cancelToken: _cancelToken);
+      final data = await _repository.fetchLandingPage(
+        cancelToken: _cancelToken,
+      );
       state = state.copyWith(content: AsyncData(data));
     } on DioException catch (e, stack) {
       if (e.type == DioExceptionType.cancel) return;
@@ -75,10 +83,7 @@ class LandingPageController extends StateNotifier<LandingPageState> {
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[LandingPageController] save failed');
-      state = state.copyWith(
-        isSubmitting: false,
-        sectionError: e.toString(),
-      );
+      state = state.copyWith(isSubmitting: false, sectionError: e.toString());
       return;
     } catch (error) {
       printError(error, null, '[LandingPageController] save failed');

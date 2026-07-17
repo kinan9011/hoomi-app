@@ -9,10 +9,7 @@ import '../models/expenses_models.dart';
 /// Renders a simple line chart of [RateHistoryOut] over time. Pure widget —
 /// no provider, no fetch; the parent screen supplies the data.
 class ExpensesExchangeRateHistoryChart extends StatelessWidget {
-  const ExpensesExchangeRateHistoryChart({
-    super.key,
-    required this.history,
-  });
+  const ExpensesExchangeRateHistoryChart({super.key, required this.history});
 
   final List<RateHistoryOut> history;
 
@@ -40,12 +37,7 @@ class ExpensesExchangeRateHistoryChart extends StatelessWidget {
     for (final point in history) {
       final ms = int.tryParse(point.fetchedAtMs);
       if (ms == null || ms <= 0) continue;
-      spots.add(
-        FlSpot(
-          ms.toDouble(),
-          point.displayRate,
-        ),
-      );
+      spots.add(FlSpot(ms.toDouble(), point.displayRate));
     }
     if (spots.isEmpty) {
       return Padding(
@@ -99,8 +91,9 @@ class ExpensesExchangeRateHistoryChart extends StatelessWidget {
                   showTitles: true,
                   reservedSize: 26,
                   getTitlesWidget: (value, meta) {
-                    final date =
-                        DateTime.fromMillisecondsSinceEpoch(value.toInt());
+                    final date = DateTime.fromMillisecondsSinceEpoch(
+                      value.toInt(),
+                    );
                     return SideTitleWidget(
                       meta: meta,
                       child: Text(

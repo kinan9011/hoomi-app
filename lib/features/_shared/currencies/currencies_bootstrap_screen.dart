@@ -28,8 +28,7 @@ class _CurrenciesBootstrapScreenState
   }
 
   Future<void> _run() async {
-    final ok =
-        await ref.read(currenciesControllerProvider.notifier).refresh();
+    final ok = await ref.read(currenciesControllerProvider.notifier).refresh();
     if (!mounted) return;
     if (ok) {
       context.go(Routes.dashboard_);
@@ -50,11 +49,15 @@ class _CurrenciesBootstrapScreenState
                 ? Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(l10n.currenciesBootstrapErrorTitle,
-                          style: Theme.of(context).textTheme.titleMedium),
+                      Text(
+                        l10n.currenciesBootstrapErrorTitle,
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
                       const SizedBox(height: HoomiSpacing.sm),
-                      Text(l10n.currenciesBootstrapErrorBody,
-                          textAlign: TextAlign.center),
+                      Text(
+                        l10n.currenciesBootstrapErrorBody,
+                        textAlign: TextAlign.center,
+                      ),
                       const SizedBox(height: HoomiSpacing.md),
                       FilledButton(
                         key: const Key('currencies.bootstrap.retry'),

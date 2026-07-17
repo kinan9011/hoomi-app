@@ -48,19 +48,20 @@ class TemplatesMatchState {
 
 // ─── Provider (family by keyword; null = idle) ────────────────────────────────
 
-final templatesMatchControllerProvider = StateNotifierProvider.family<
-  TemplatesMatchController,
-  TemplatesMatchState,
-  String
->((ref, keyword) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return TemplatesMatchController(
-    repository: ref.read(expensesRepositoryProvider),
-    cancelToken: cancelToken,
-    keyword: keyword,
-  )..match();
-});
+final templatesMatchControllerProvider =
+    StateNotifierProvider.family<
+      TemplatesMatchController,
+      TemplatesMatchState,
+      String
+    >((ref, keyword) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return TemplatesMatchController(
+        repository: ref.read(expensesRepositoryProvider),
+        cancelToken: cancelToken,
+        keyword: keyword,
+      )..match();
+    });
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 
@@ -104,17 +105,11 @@ class TemplatesMatchController extends StateNotifier<TemplatesMatchState> {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
       printError(error, null, '[TemplatesMatchController] match failed');
-      state = state.copyWith(
-        status: TemplatesMatchStatus.error,
-        error: error,
-      );
+      state = state.copyWith(status: TemplatesMatchStatus.error, error: error);
     } catch (error) {
       if (!mounted) return;
       printError(error, null, '[TemplatesMatchController] match failed');
-      state = state.copyWith(
-        status: TemplatesMatchStatus.error,
-        error: error,
-      );
+      state = state.copyWith(status: TemplatesMatchStatus.error, error: error);
     }
   }
 }

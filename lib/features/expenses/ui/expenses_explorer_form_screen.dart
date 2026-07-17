@@ -154,9 +154,9 @@ class _ExpensesExplorerFormScreenState
       if (!mounted) return;
       printError(error, null, '[ExplorerForm] save failed');
       setState(() => _saving = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.expensesExplorerSaveError)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.expensesExplorerSaveError)));
     }
   }
 
@@ -222,18 +222,18 @@ class _ExpensesExplorerFormScreenState
 
     if (_loadingExisting) {
       return Scaffold(
-        appBar: AppBar(
-          title: Text(l10n.expensesExplorerFormEditTitle),
-        ),
+        appBar: AppBar(title: Text(l10n.expensesExplorerFormEditTitle)),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(_isEdit
-            ? l10n.expensesExplorerFormEditTitle
-            : l10n.expensesExplorerFormCreateTitle),
+        title: Text(
+          _isEdit
+              ? l10n.expensesExplorerFormEditTitle
+              : l10n.expensesExplorerFormCreateTitle,
+        ),
         actions: [
           if (_isEdit)
             IconButton(
@@ -255,8 +255,7 @@ class _ExpensesExplorerFormScreenState
                   labelText: l10n.expensesExplorerNameLabel,
                   border: const OutlineInputBorder(),
                 ),
-                validator: (v) =>
-                    (v == null || v.trim().isEmpty) ? '!' : null,
+                validator: (v) => (v == null || v.trim().isEmpty) ? '!' : null,
               ),
               const SizedBox(height: HoomiSpacing.lg),
               DropdownButtonFormField<ExplorerChartType>(
@@ -287,8 +286,7 @@ class _ExpensesExplorerFormScreenState
                     child: Text(l10n.expensesExplorerChartTypeHeatmap),
                   ),
                 ],
-                onChanged: (v) =>
-                    setState(() => _chartType = v ?? _chartType),
+                onChanged: (v) => setState(() => _chartType = v ?? _chartType),
               ),
               const SizedBox(height: HoomiSpacing.lg),
               TextFormField(
@@ -345,7 +343,7 @@ class _ExpensesExplorerFormScreenState
                         _startTime == null
                             ? l10n.expensesExplorerStartTimeLabel
                             : '${l10n.expensesExplorerStartTimeLabel}: '
-                                '${_startTime!.year}-${_startTime!.month.toString().padLeft(2, '0')}-${_startTime!.day.toString().padLeft(2, '0')}',
+                                  '${_startTime!.year}-${_startTime!.month.toString().padLeft(2, '0')}-${_startTime!.day.toString().padLeft(2, '0')}',
                       ),
                     ),
                   ),
@@ -357,7 +355,7 @@ class _ExpensesExplorerFormScreenState
                         _endTime == null
                             ? l10n.expensesExplorerEndTimeLabel
                             : '${l10n.expensesExplorerEndTimeLabel}: '
-                                '${_endTime!.year}-${_endTime!.month.toString().padLeft(2, '0')}-${_endTime!.day.toString().padLeft(2, '0')}',
+                                  '${_endTime!.year}-${_endTime!.month.toString().padLeft(2, '0')}-${_endTime!.day.toString().padLeft(2, '0')}',
                       ),
                     ),
                   ),
@@ -382,8 +380,9 @@ class _ExpensesExplorerFormScreenState
                 style: FilledButton.styleFrom(
                   backgroundColor: colors.accent,
                   foregroundColor: colors.accentInk,
-                  padding:
-                      const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: HoomiSpacing.md,
+                  ),
                 ),
                 child: Text(l10n.expensesExplorerSave),
               ),

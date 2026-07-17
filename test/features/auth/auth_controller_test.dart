@@ -2,14 +2,43 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/api/auth_token_store.dart';
+import 'package:hoomi_app/features/_shared/enabled_modules_store.dart';
 import 'package:hoomi_app/features/auth/auth_controller.dart';
 import 'package:hoomi_app/features/auth/data/auth_repository.dart';
 import 'package:hoomi_app/features/auth/models/auth_models.dart';
+import 'package:hoomi_app/features/onboarding/data/onboarding_draft_store.dart';
+import 'package:hoomi_app/features/preferences/data/preferences_controller.dart';
+import 'package:hoomi_app/features/preferences/data/preferences_repository.dart';
+import 'package:hoomi_app/features/preferences/models/user_preferences.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockAuthRepository extends Mock implements AuthRepository {}
 
 class _MockAuthTokenStore extends Mock implements AuthTokenStore {}
+
+class _MockPreferencesRepository extends Mock
+    implements PreferencesRepository {}
+
+class _StubPreferencesController extends PreferencesController {
+  _StubPreferencesController() : super(_MockPreferencesRepository());
+
+  @override
+  Future<void> load() async {}
+}
+
+class _StubEnabledModulesController extends EnabledModulesController {
+  _StubEnabledModulesController() : super(const EnabledModulesStore());
+
+  @override
+  Future<void> backfillFromServerPrefs(Iterable<String> fromServer) async {}
+}
+
+class _StubOnboardingDraftStore extends OnboardingDraftStore {
+  const _StubOnboardingDraftStore();
+
+  @override
+  Future<UserPreferences?> read() async => null;
+}
 
 void main() {
   late ProviderContainer container;
@@ -45,7 +74,20 @@ void main() {
   setUp(() {
     repository = _MockAuthRepository();
     tokenStore = _MockAuthTokenStore();
-    container = ProviderContainer();
+    container = ProviderContainer(
+      overrides: [
+        authRepositoryProvider.overrideWithValue(repository),
+        preferencesControllerProvider.overrideWith(
+          (_) => _StubPreferencesController(),
+        ),
+        enabledModulesControllerProvider.overrideWith(
+          (_) => _StubEnabledModulesController(),
+        ),
+        onboardingDraftStoreProvider.overrideWithValue(
+          const _StubOnboardingDraftStore(),
+        ),
+      ],
+    );
   });
 
   tearDown(() {
@@ -53,10 +95,7 @@ void main() {
   });
 
   AuthController createController() {
-    return AuthController(
-      read: container.read,
-      tokenStore: tokenStore,
-    );
+    return AuthController(read: container.read, tokenStore: tokenStore);
   }
 
   test('missing stored token leads to unauthenticated', () async {
@@ -66,16 +105,16 @@ void main() {
     await controller.checkSession();
 
     expect(controller.state.status, AuthStatus.unauthenticated);
-    verifyNever(() => repository.currentUser(
-              cancelToken: any(named: 'cancelToken'),
-            ));
+    verifyNever(
+      () => repository.currentUser(cancelToken: any(named: 'cancelToken')),
+    );
   });
 
   test('stored final token plus current user leads to authenticated', () async {
     when(() => tokenStore.readToken()).thenAnswer((_) async => 'Bearer final');
-    when(() => repository.currentUser(
-              cancelToken: any(named: 'cancelToken'),
-            )).thenAnswer((_) async => user);
+    when(
+      () => repository.currentUser(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => user);
 
     final controller = createController();
     await controller.checkSession();
@@ -110,16 +149,18 @@ void main() {
         () => repository.login(
           email: any(named: 'email'),
           password: any(named: 'password'),
-          stayLoggedIn: any(named: 'stayLoggedIn'), cancelToken: any(named: 'cancelToken')),
+          stayLoggedIn: any(named: 'stayLoggedIn'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
       ).thenAnswer(
         (_) async => TokenResponse(
           token: 'Bearer final',
           expiresAt: DateTime.parse('2026-05-09T12:34:56.000Z'),
         ),
       );
-      when(() => repository.currentUser(
-              cancelToken: any(named: 'cancelToken'),
-            )).thenAnswer((_) async => user);
+      when(
+        () => repository.currentUser(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => user);
       when(() => tokenStore.clearToken()).thenAnswer((_) async {});
 
       final controller = createController();
@@ -141,16 +182,18 @@ void main() {
         () => repository.login(
           email: any(named: 'email'),
           password: any(named: 'password'),
-          stayLoggedIn: any(named: 'stayLoggedIn'), cancelToken: any(named: 'cancelToken')),
+          stayLoggedIn: any(named: 'stayLoggedIn'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
       ).thenAnswer(
         (_) async => TokenResponse(
           token: 'Bearer final',
           expiresAt: DateTime.parse('2026-05-09T12:34:56.000Z'),
         ),
       );
-      when(() => repository.currentUser(
-              cancelToken: any(named: 'cancelToken'),
-            )).thenAnswer((_) async => user);
+      when(
+        () => repository.currentUser(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => user);
       when(
         () => tokenStore.writeToken('Bearer final'),
       ).thenAnswer((_) async {});
@@ -174,7 +217,9 @@ void main() {
         () => repository.login(
           email: any(named: 'email'),
           password: any(named: 'password'),
-          stayLoggedIn: any(named: 'stayLoggedIn'), cancelToken: any(named: 'cancelToken')),
+          stayLoggedIn: any(named: 'stayLoggedIn'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
       ).thenAnswer(
         (_) async => TokenResponse(
           token: 'Bearer pending',
@@ -202,7 +247,9 @@ void main() {
         () => repository.login(
           email: any(named: 'email'),
           password: any(named: 'password'),
-          stayLoggedIn: any(named: 'stayLoggedIn'), cancelToken: any(named: 'cancelToken')),
+          stayLoggedIn: any(named: 'stayLoggedIn'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
       ).thenAnswer(
         (_) async => TokenResponse(
           token: 'Bearer pending',
@@ -214,16 +261,18 @@ void main() {
         () => repository.verifyTwoFactor(
           pendingToken: 'Bearer pending',
           method: 'totp',
-          code: '123456', cancelToken: any(named: 'cancelToken')),
+          code: '123456',
+          cancelToken: any(named: 'cancelToken'),
+        ),
       ).thenAnswer(
         (_) async => TokenResponse(
           token: 'Bearer verified',
           expiresAt: DateTime.parse('2026-05-09T12:34:56.000Z'),
         ),
       );
-      when(() => repository.currentUser(
-              cancelToken: any(named: 'cancelToken'),
-            )).thenAnswer((_) async => user);
+      when(
+        () => repository.currentUser(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => user);
       when(
         () => tokenStore.writeToken('Bearer verified'),
       ).thenAnswer((_) async {});
@@ -242,9 +291,9 @@ void main() {
   );
 
   test('logout clears token and emits unauthenticated', () async {
-    when(() => repository.logout(
-              cancelToken: any(named: 'cancelToken'),
-            )).thenAnswer((_) async {});
+    when(
+      () => repository.logout(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async {});
     when(() => tokenStore.clearToken()).thenAnswer((_) async {});
 
     final controller = createController();

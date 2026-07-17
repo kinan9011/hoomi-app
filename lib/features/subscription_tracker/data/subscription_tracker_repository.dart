@@ -17,8 +17,7 @@ class CsvTooLargeException implements Exception {
   final int sizeBytes;
   final int maxBytes;
   @override
-  String toString() =>
-      'CSV file exceeds $maxBytes bytes (got $sizeBytes).';
+  String toString() => 'CSV file exceeds $maxBytes bytes (got $sizeBytes).';
 }
 
 class ImportBatchSizeException implements Exception {
@@ -27,8 +26,7 @@ class ImportBatchSizeException implements Exception {
   final int min;
   final int max;
   @override
-  String toString() =>
-      'Import batch size $size outside [$min..$max].';
+  String toString() => 'Import batch size $size outside [$min..$max].';
 }
 
 final subscriptionTrackerRepositoryProvider =
@@ -160,10 +158,7 @@ class SubscriptionTrackerRepository {
     return TrackedSubscriptionOut.fromJson(response.data ?? const {});
   }
 
-  Future<void> deleteSubscription(
-    String id, {
-    CancelToken? cancelToken,
-  }) async {
+  Future<void> deleteSubscription(String id, {CancelToken? cancelToken}) async {
     await _guard(
       () => _dio.delete<void>(
         SubscriptionTrackerApiPaths.subscription(id),
@@ -298,7 +293,9 @@ class SubscriptionTrackerRepository {
     );
   }
 
-  Future<SubscriptionTrackerStats> fetchStats({CancelToken? cancelToken}) async {
+  Future<SubscriptionTrackerStats> fetchStats({
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
         SubscriptionTrackerApiPaths.stats,
@@ -446,10 +443,7 @@ class SubscriptionTrackerRepository {
     return SubscriptionSavedView.fromJson(response.data ?? const {});
   }
 
-  Future<void> deleteSavedView(
-    String key, {
-    CancelToken? cancelToken,
-  }) async {
+  Future<void> deleteSavedView(String key, {CancelToken? cancelToken}) async {
     await _guard(
       () => _dio.delete<void>(
         SubscriptionTrackerApiPaths.savedView(Uri.encodeComponent(key)),
@@ -501,10 +495,7 @@ class SubscriptionTrackerRepository {
   }) async {
     await _guard(
       () => _dio.delete<void>(
-        SubscriptionTrackerApiPaths.document(
-          subscriptionId,
-          docId,
-        ),
+        SubscriptionTrackerApiPaths.document(subscriptionId, docId),
         cancelToken: cancelToken,
       ),
     );
@@ -523,9 +514,7 @@ class SubscriptionTrackerRepository {
         cancelToken: cancelToken,
       ),
     );
-    return SubscriptionBulkReminderResponse.fromJson(
-      response.data ?? const {},
-    );
+    return SubscriptionBulkReminderResponse.fromJson(response.data ?? const {});
   }
 
   /// divergence #10 — content is raw text, not base64.
@@ -558,7 +547,8 @@ class SubscriptionTrackerRepository {
       throw CsvTooLargeException(length, _csvImportMaxBytes);
     }
     final bytes = await file.readAsBytes();
-    final filename = filenameOverride ??
+    final filename =
+        filenameOverride ??
         file.uri.pathSegments.where((s) => s.isNotEmpty).last;
     final form = FormData.fromMap({
       'file': MultipartFile.fromBytes(bytes, filename: filename),

@@ -90,7 +90,8 @@ class _AttachmentCategorySheetContent extends StatelessWidget {
             children: categories
                 .map(
                   (entry) => _CategoryTile(
-                    icon: _categoryIcons[entry.$1] ?? Icons.attach_file_outlined,
+                    icon:
+                        _categoryIcons[entry.$1] ?? Icons.attach_file_outlined,
                     label: entry.$2,
                     onTap: () => onCategorySelected(entry.$1),
                   ),

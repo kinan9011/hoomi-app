@@ -64,11 +64,7 @@ void main() {
           MonthlyTrendRow(month: '2026-01', income: '200', expense: '150'),
         ],
         assetTrends: const [
-          AssetTrendPoint(
-            date: '2026-05-17',
-            accountId: 'a1',
-            balance: '500',
-          ),
+          AssetTrendPoint(date: '2026-05-17', accountId: 'a1', balance: '500'),
         ],
         sankey: const [
           SankeyFlowRow(source: 'Salary', target: 'Food', value: '100'),
@@ -113,32 +109,34 @@ void main() {
       expect(controller.state.error, isNotNull);
     });
 
-    test('setAmountsGroupBy triggers a refetch of only the amounts list',
-        () async {
-      final repo = _FakeRepo(
-        amounts: const [
-          AmountsQueryRow(
-            dimensionId: 'd1',
-            dimensionName: 'Food',
-            totalIncome: '0',
-            totalExpense: '100',
-            net: '-100',
-            transactionCount: 5,
-          ),
-        ],
-      );
-      final controller = StatisticsController(
-        repository: repo,
-        cancelToken: CancelToken(),
-      );
-      await controller.load(query);
-      expect(repo.amountsCalls, 1);
-      controller.setAmountsGroupBy(AmountsGroupBy.tag);
-      // Give microtask queue a chance to drain the refetch.
-      await Future<void>.delayed(Duration.zero);
-      expect(repo.amountsCalls, 2);
-      expect(repo.lastGroupBy, AmountsGroupBy.tag);
-    });
+    test(
+      'setAmountsGroupBy triggers a refetch of only the amounts list',
+      () async {
+        final repo = _FakeRepo(
+          amounts: const [
+            AmountsQueryRow(
+              dimensionId: 'd1',
+              dimensionName: 'Food',
+              totalIncome: '0',
+              totalExpense: '100',
+              net: '-100',
+              transactionCount: 5,
+            ),
+          ],
+        );
+        final controller = StatisticsController(
+          repository: repo,
+          cancelToken: CancelToken(),
+        );
+        await controller.load(query);
+        expect(repo.amountsCalls, 1);
+        controller.setAmountsGroupBy(AmountsGroupBy.tag);
+        // Give microtask queue a chance to drain the refetch.
+        await Future<void>.delayed(Duration.zero);
+        expect(repo.amountsCalls, 2);
+        expect(repo.lastGroupBy, AmountsGroupBy.tag);
+      },
+    );
   });
 }
 
@@ -161,10 +159,8 @@ class _FakeRepo extends ExpensesRepository {
   final List<HeatmapDayRow> heatmap;
   final List<AmountsQueryRow> amounts;
   final Object? error;
-  final List<AmountsQueryRow> Function(
-    StatsQuery,
-    AmountsGroupBy,
-  )? amountsBuilder;
+  final List<AmountsQueryRow> Function(StatsQuery, AmountsGroupBy)?
+  amountsBuilder;
 
   int amountsCalls = 0;
   AmountsGroupBy lastGroupBy = AmountsGroupBy.category;
@@ -226,7 +222,9 @@ class _FakeRepo extends ExpensesRepository {
     lastAmountsQuery = query;
     if (error != null) throw error!;
     if (amountsBuilder != null) {
-      return List<AmountsQueryRow>.unmodifiable(amountsBuilder!(query, groupBy));
+      return List<AmountsQueryRow>.unmodifiable(
+        amountsBuilder!(query, groupBy),
+      );
     }
     return List<AmountsQueryRow>.unmodifiable(amounts);
   }

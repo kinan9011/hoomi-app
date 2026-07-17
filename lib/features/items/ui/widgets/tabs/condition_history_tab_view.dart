@@ -40,10 +40,12 @@ class _ConditionHistoryTabViewState
   Widget build(BuildContext context) {
     super.build(context); // REQUIRED — AutomaticKeepAliveClientMixin contract
 
-    final state =
-        ref.watch(conditionHistoryTabControllerProvider(widget.itemId));
-    final controller = ref
-        .read(conditionHistoryTabControllerProvider(widget.itemId).notifier);
+    final state = ref.watch(
+      conditionHistoryTabControllerProvider(widget.itemId),
+    );
+    final controller = ref.read(
+      conditionHistoryTabControllerProvider(widget.itemId).notifier,
+    );
     final l10n = AppLocalizations.of(context)!;
 
     // Full-screen loading on first load.

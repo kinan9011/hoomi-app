@@ -44,7 +44,9 @@ void main() {
   setUp(() {
     repository = _MockAuthRepository();
     tokenStore = _MockAuthTokenStore();
-    container = ProviderContainer();
+    container = ProviderContainer(
+      overrides: [authRepositoryProvider.overrideWithValue(repository)],
+    );
     when(() => tokenStore.clearToken()).thenAnswer((_) async {});
     when(() => tokenStore.writeToken(any())).thenAnswer((_) async {});
   });
@@ -54,10 +56,7 @@ void main() {
   });
 
   AuthController createController() {
-    return AuthController(
-      read: container.read,
-      tokenStore: tokenStore,
-    );
+    return AuthController(read: container.read, tokenStore: tokenStore);
   }
 
   // BLK-01
@@ -71,11 +70,13 @@ void main() {
       () => repository.login(
         email: any(named: 'email'),
         password: any(named: 'password'),
-        stayLoggedIn: any(named: 'stayLoggedIn'), cancelToken: any(named: 'cancelToken')),
+        stayLoggedIn: any(named: 'stayLoggedIn'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
     ).thenAnswer((_) async => tokenResponse);
-    when(() => repository.currentUser(
-              cancelToken: any(named: 'cancelToken'),
-            )).thenAnswer((_) async => blockedUser);
+    when(
+      () => repository.currentUser(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => blockedUser);
 
     final controller = createController();
     await controller.login(
@@ -88,16 +89,20 @@ void main() {
   });
 
   // BLK-02
-  test('checkSession emits AuthStatus.blocked when stored user isBlocked',
-      () async {
-    when(() => tokenStore.readToken()).thenAnswer((_) async => 'stored-token');
-    when(() => repository.currentUser(
-              cancelToken: any(named: 'cancelToken'),
-            )).thenAnswer((_) async => blockedUser);
+  test(
+    'checkSession emits AuthStatus.blocked when stored user isBlocked',
+    () async {
+      when(
+        () => tokenStore.readToken(),
+      ).thenAnswer((_) async => 'stored-token');
+      when(
+        () => repository.currentUser(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => blockedUser);
 
-    final controller = createController();
-    await controller.checkSession();
+      final controller = createController();
+      await controller.checkSession();
 
-    expect(controller.state.status, AuthStatus.blocked);
-  });
+      expect(controller.state.status, AuthStatus.blocked);
+    },
+  );
 }

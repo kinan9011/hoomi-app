@@ -15,7 +15,8 @@ DateTime? _nullableDateTimeFromJson(Object? value) {
         trimmed == '0001-01-01T00:00:00.000Z' ||
         trimmed == '0001-01-01T00:00:00+00:00' ||
         trimmed == '0001-01-01T00:00:00.000+00:00' ||
-        trimmed == '0001-01-01') return null;
+        trimmed == '0001-01-01')
+      return null;
     return DateTime.parse(trimmed);
   }
   return null;
@@ -48,10 +49,7 @@ class LocationStat with _$LocationStat {
 @freezed
 class ValueOverTimeEntry with _$ValueOverTimeEntry {
   const factory ValueOverTimeEntry({
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     required DateTime? date,
     required double value,
     required String name,
@@ -66,15 +64,9 @@ class ValueOverTime with _$ValueOverTime {
   const factory ValueOverTime({
     @JsonKey(name: 'valueAtStart') required double priceAtStart,
     @JsonKey(name: 'valueAtEnd') required double priceAtEnd,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     required DateTime? start,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     required DateTime? end,
     @Default([]) List<ValueOverTimeEntry> entries,
   }) = _ValueOverTime;
@@ -100,15 +92,9 @@ class LendingSummary with _$LendingSummary {
     required String id,
     required String itemId,
     required String borrowerName,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     required DateTime? lentDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: apiDateOnlyOrNull,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
     DateTime? expectedReturnDate,
     String? notes,
   }) = _LendingSummary;

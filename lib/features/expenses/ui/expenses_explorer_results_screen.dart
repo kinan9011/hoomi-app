@@ -77,11 +77,13 @@ class ExpensesExplorerResultsScreen extends ConsumerWidget {
                       ),
                       decoration: BoxDecoration(
                         color: colors.accentSoft,
-                        borderRadius:
-                            BorderRadius.circular(HoomiSpacing.sm),
+                        borderRadius: BorderRadius.circular(HoomiSpacing.sm),
                       ),
                       child: Text(
-                        _chartTypeLabel(l10n, explorer.decodedSettings.chartType),
+                        _chartTypeLabel(
+                          l10n,
+                          explorer.decodedSettings.chartType,
+                        ),
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
@@ -178,11 +180,11 @@ class _ResultsTable extends StatelessWidget {
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         child: DataTable(
-          headingRowColor: WidgetStatePropertyAll(
-            colors.surfaceAlt,
-          ),
+          headingRowColor: WidgetStatePropertyAll(colors.surfaceAlt),
           columns: [
-            DataColumn(label: Text(l10n.expensesExplorerResultsColumnDimension)),
+            DataColumn(
+              label: Text(l10n.expensesExplorerResultsColumnDimension),
+            ),
             DataColumn(
               label: Text(l10n.expensesExplorerResultsColumnIncome),
               numeric: true,

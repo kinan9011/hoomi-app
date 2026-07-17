@@ -60,18 +60,19 @@ class PrintingSpoolDetailState {
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
-final printingSpoolDetailControllerProvider = StateNotifierProvider.autoDispose.family<
-    PrintingSpoolDetailController,
-    PrintingSpoolDetailState,
-    String>((ref, spoolId) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return PrintingSpoolDetailController(
-    spoolId: spoolId,
-    repository: ref.read(printingRepositoryProvider),
-    cancelToken: cancelToken,
-  )..load();
-});
+final printingSpoolDetailControllerProvider = StateNotifierProvider.autoDispose
+    .family<PrintingSpoolDetailController, PrintingSpoolDetailState, String>((
+      ref,
+      spoolId,
+    ) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return PrintingSpoolDetailController(
+        spoolId: spoolId,
+        repository: ref.read(printingRepositoryProvider),
+        cancelToken: cancelToken,
+      )..load();
+    });
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 
@@ -113,11 +114,7 @@ class PrintingSpoolDetailController
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[PrintingSpoolDetailController] load failed',
-      );
+      printError(error, null, '[PrintingSpoolDetailController] load failed');
       state = state.copyWith(
         status: state.spool == null
             ? PrintingSpoolDetailStatus.failure
@@ -126,11 +123,7 @@ class PrintingSpoolDetailController
       );
     } catch (error) {
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[PrintingSpoolDetailController] load failed',
-      );
+      printError(error, null, '[PrintingSpoolDetailController] load failed');
       if (error is NotFoundException) {
         state = state.copyWith(
           status: PrintingSpoolDetailStatus.notFound,
@@ -201,7 +194,11 @@ class PrintingSpoolDetailController
       clearError: true,
     );
     try {
-      final updated = await _repository.updateSpool(state.spoolId, request, cancelToken: _cancelToken);
+      final updated = await _repository.updateSpool(
+        state.spoolId,
+        request,
+        cancelToken: _cancelToken,
+      );
       if (!mounted) return;
       state = state.copyWith(
         spool: updated,
@@ -241,7 +238,11 @@ class PrintingSpoolDetailController
       clearError: true,
     );
     try {
-      final job = await _repository.createPrintJob(state.spoolId, request, cancelToken: _cancelToken);
+      final job = await _repository.createPrintJob(
+        state.spoolId,
+        request,
+        cancelToken: _cancelToken,
+      );
       if (!mounted) return;
       state = state.copyWith(
         jobs: [job, ...state.jobs],
@@ -250,22 +251,14 @@ class PrintingSpoolDetailController
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[PrintingSpoolDetailController] addJob failed',
-      );
+      printError(error, null, '[PrintingSpoolDetailController] addJob failed');
       state = state.copyWith(
         mutationStatus: PrintingMutationStatus.failure,
         error: error,
       );
     } catch (error) {
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[PrintingSpoolDetailController] addJob failed',
-      );
+      printError(error, null, '[PrintingSpoolDetailController] addJob failed');
       state = state.copyWith(
         mutationStatus: PrintingMutationStatus.failure,
         error: error,
@@ -279,7 +272,11 @@ class PrintingSpoolDetailController
       clearError: true,
     );
     try {
-      final updated = await _repository.updatePrintJob(jobId, request, cancelToken: _cancelToken);
+      final updated = await _repository.updatePrintJob(
+        jobId,
+        request,
+        cancelToken: _cancelToken,
+      );
       if (!mounted) return;
       state = state.copyWith(
         jobs: state.jobs

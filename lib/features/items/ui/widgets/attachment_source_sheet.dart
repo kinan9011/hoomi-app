@@ -60,24 +60,28 @@ class _AttachmentSourceSheetContent extends StatelessWidget {
     final picker = ImagePicker();
     final file = await picker.pickImage(source: ImageSource.camera);
     if (file == null) return;
-    onDraftReady(ItemMediaUploadDraft(
-      name: file.name,
-      filePath: file.path,
-      type: category,
-      mimeType: 'image/jpeg',
-    ));
+    onDraftReady(
+      ItemMediaUploadDraft(
+        name: file.name,
+        filePath: file.path,
+        type: category,
+        mimeType: 'image/jpeg',
+      ),
+    );
   }
 
   Future<void> _pickFromGallery(BuildContext context) async {
     final picker = ImagePicker();
     final file = await picker.pickImage(source: ImageSource.gallery);
     if (file == null) return;
-    onDraftReady(ItemMediaUploadDraft(
-      name: file.name,
-      filePath: file.path,
-      type: category,
-      mimeType: _inferMimeType(file.name) ?? 'image/jpeg',
-    ));
+    onDraftReady(
+      ItemMediaUploadDraft(
+        name: file.name,
+        filePath: file.path,
+        type: category,
+        mimeType: _inferMimeType(file.name) ?? 'image/jpeg',
+      ),
+    );
   }
 
   Future<void> _pickFile(BuildContext context) async {
@@ -98,8 +102,7 @@ class _AttachmentSourceSheetContent extends StatelessWidget {
       type: fileType,
       // Only pass allowedExtensions when using FileType.custom —
       // passing extensions with FileType.any throws ArgumentError (T-14-07).
-      allowedExtensions:
-          fileType == FileType.custom ? allowedExtensions : null,
+      allowedExtensions: fileType == FileType.custom ? allowedExtensions : null,
     );
 
     if (result == null || result.files.isEmpty) return;

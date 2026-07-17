@@ -33,29 +33,32 @@ class UnblockRequestsState {
       actionRequestId: clearActionRequestId
           ? null
           : (actionRequestId ?? this.actionRequestId),
-      sectionError:
-          clearSectionError ? null : (sectionError ?? this.sectionError),
+      sectionError: clearSectionError
+          ? null
+          : (sectionError ?? this.sectionError),
     );
   }
 }
 
 final unblockRequestsControllerProvider =
-    StateNotifierProvider<UnblockRequestsController, UnblockRequestsState>(
-      (ref) {
-        final cancelToken = CancelToken();
-        ref.onDispose(cancelToken.cancel);
-        return UnblockRequestsController(
-          repository: ref.read(adminRepositoryProvider),
-          cancelToken: cancelToken,
-        )..load();
-      },
-    );
+    StateNotifierProvider<UnblockRequestsController, UnblockRequestsState>((
+      ref,
+    ) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return UnblockRequestsController(
+        repository: ref.read(adminRepositoryProvider),
+        cancelToken: cancelToken,
+      )..load();
+    });
 
 class UnblockRequestsController extends StateNotifier<UnblockRequestsState> {
-  UnblockRequestsController({required AdminRepository repository, required CancelToken cancelToken})
-    : _repository = repository,
-      _cancelToken = cancelToken,
-      super(const UnblockRequestsState.initial());
+  UnblockRequestsController({
+    required AdminRepository repository,
+    required CancelToken cancelToken,
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(const UnblockRequestsState.initial());
 
   final AdminRepository _repository;
   final CancelToken _cancelToken;
@@ -63,7 +66,9 @@ class UnblockRequestsController extends StateNotifier<UnblockRequestsState> {
   Future<void> load() async {
     state = state.copyWith(requests: const AsyncLoading());
     try {
-      final data = await _repository.fetchUnblockRequests(cancelToken: _cancelToken);
+      final data = await _repository.fetchUnblockRequests(
+        cancelToken: _cancelToken,
+      );
       state = state.copyWith(requests: AsyncData(data));
     } on DioException catch (e, stack) {
       if (e.type == DioExceptionType.cancel) return;
@@ -76,12 +81,12 @@ class UnblockRequestsController extends StateNotifier<UnblockRequestsState> {
   }
 
   Future<void> approveRequest(String requestId) async {
-    state = state.copyWith(
-      actionRequestId: requestId,
-      clearSectionError: true,
-    );
+    state = state.copyWith(actionRequestId: requestId, clearSectionError: true);
     try {
-      await _repository.approveUnblockRequest(requestId, cancelToken: _cancelToken);
+      await _repository.approveUnblockRequest(
+        requestId,
+        cancelToken: _cancelToken,
+      );
       await load();
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
@@ -92,7 +97,11 @@ class UnblockRequestsController extends StateNotifier<UnblockRequestsState> {
       );
       return;
     } catch (error) {
-      printError(error, null, '[UnblockRequestsController] approveRequest failed');
+      printError(
+        error,
+        null,
+        '[UnblockRequestsController] approveRequest failed',
+      );
       state = state.copyWith(
         clearActionRequestId: true,
         sectionError: error.toString(),
@@ -103,12 +112,13 @@ class UnblockRequestsController extends StateNotifier<UnblockRequestsState> {
   }
 
   Future<void> denyRequest(String requestId, String reason) async {
-    state = state.copyWith(
-      actionRequestId: requestId,
-      clearSectionError: true,
-    );
+    state = state.copyWith(actionRequestId: requestId, clearSectionError: true);
     try {
-      await _repository.denyUnblockRequest(requestId, reason, cancelToken: _cancelToken);
+      await _repository.denyUnblockRequest(
+        requestId,
+        reason,
+        cancelToken: _cancelToken,
+      );
       await load();
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;

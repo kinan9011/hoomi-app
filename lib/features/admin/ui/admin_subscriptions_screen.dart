@@ -39,8 +39,7 @@ class _AdminSubscriptionsScreenState
     _tabController.addListener(() {
       if (mounted) setState(() {});
     });
-    _usersScrollController = ScrollController()
-      ..addListener(_onUsersScroll);
+    _usersScrollController = ScrollController()..addListener(_onUsersScroll);
   }
 
   @override
@@ -69,8 +68,9 @@ class _AdminSubscriptionsScreenState
   Future<void> _applyBulk() async {
     final tierId = _bulkTierId;
     if (tierId == null) return;
-    final selectedIds =
-        ref.read(userSubscriptionsControllerProvider).selectedUserIds;
+    final selectedIds = ref
+        .read(userSubscriptionsControllerProvider)
+        .selectedUserIds;
     await ref
         .read(userSubscriptionsControllerProvider.notifier)
         .bulkAssign(selectedIds.toList(), tierId);
@@ -99,10 +99,7 @@ class _AdminSubscriptionsScreenState
           : null,
       body: TabBarView(
         controller: _tabController,
-        children: [
-          _buildTiersTab(context),
-          _buildUsersTab(context),
-        ],
+        children: [_buildTiersTab(context), _buildUsersTab(context)],
       ),
     );
   }
@@ -121,7 +118,8 @@ class _AdminSubscriptionsScreenState
                 ref.read(subscriptionTiersControllerProvider.notifier).load(),
             child: state.tiers.when(
               loading: () => const LoadingView(),
-              error: (e, _) => ErrorView(message: 'Failed to load subscription tiers.'),
+              error: (e, _) =>
+                  ErrorView(message: 'Failed to load subscription tiers.'),
               data: (tiers) {
                 if (tiers.isEmpty) {
                   return EmptyStateView(
@@ -165,13 +163,13 @@ class _AdminSubscriptionsScreenState
               AuthErrorBanner(message: state.sectionError!),
             Expanded(
               child: RefreshIndicator(
-                onRefresh: () async =>
-                    ref.read(userSubscriptionsControllerProvider.notifier).load(),
+                onRefresh: () async => ref
+                    .read(userSubscriptionsControllerProvider.notifier)
+                    .load(),
                 child: state.users.when(
                   loading: () => const LoadingView(),
-                  error: (e, _) => ErrorView(
-                    message: 'Failed to load user subscriptions.',
-                  ),
+                  error: (e, _) =>
+                      ErrorView(message: 'Failed to load user subscriptions.'),
                   data: (users) {
                     if (users.isEmpty) {
                       return EmptyStateView(
@@ -184,15 +182,12 @@ class _AdminSubscriptionsScreenState
                       controller: _usersScrollController,
                       physics: const AlwaysScrollableScrollPhysics(),
                       padding: const EdgeInsets.only(bottom: 80),
-                      itemCount:
-                          users.length + (state.isLoadingMore ? 1 : 0),
+                      itemCount: users.length + (state.isLoadingMore ? 1 : 0),
                       itemBuilder: (_, i) {
                         if (i == users.length) {
                           return const SizedBox(
                             height: 56,
-                            child: Center(
-                              child: CircularProgressIndicator(),
-                            ),
+                            child: Center(child: CircularProgressIndicator()),
                           );
                         }
                         return UserTierListTile(
@@ -217,9 +212,7 @@ class _AdminSubscriptionsScreenState
             height: state.selectedUserIds.isNotEmpty ? 64.0 : 0.0,
             decoration: BoxDecoration(
               color: surfaceVariantColor,
-              border: Border(
-                top: BorderSide(color: outlineVariantColor),
-              ),
+              border: Border(top: BorderSide(color: outlineVariantColor)),
             ),
             child: state.selectedUserIds.isNotEmpty
                 ? _buildBulkBar(context, l10n, state, colorScheme)
@@ -252,7 +245,8 @@ class _AdminSubscriptionsScreenState
           ),
           const Spacer(),
           DropdownButton<String>(
-            value: _bulkTierId != null &&
+            value:
+                _bulkTierId != null &&
                     state.tiers.any((t) => t.id == _bulkTierId)
                 ? _bulkTierId
                 : null,
@@ -394,8 +388,7 @@ class _TierDialogState extends ConsumerState<_TierDialog> {
               children: [
                 TextFormField(
                   controller: _nameCtrl,
-                  decoration:
-                      InputDecoration(labelText: l10n.adminTierName),
+                  decoration: InputDecoration(labelText: l10n.adminTierName),
                   validator: (v) =>
                       (v == null || v.trim().isEmpty) ? 'Required' : null,
                 ),
@@ -412,8 +405,7 @@ class _TierDialogState extends ConsumerState<_TierDialog> {
                 const SizedBox(height: HoomiSpacing.md),
                 TextFormField(
                   controller: _priceCtrl,
-                  decoration:
-                      InputDecoration(labelText: l10n.adminTierPrice),
+                  decoration: InputDecoration(labelText: l10n.adminTierPrice),
                   keyboardType: const TextInputType.numberWithOptions(
                     decimal: true,
                   ),

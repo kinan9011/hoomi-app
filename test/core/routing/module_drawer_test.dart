@@ -21,7 +21,9 @@ class _FakePaymentRepository extends PaymentRepository {
   void initIAP(dynamic notifier) {}
 
   @override
-  Future<SubscriptionStatus> fetchSubscriptionStatus({CancelToken? cancelToken}) async {
+  Future<SubscriptionStatus> fetchSubscriptionStatus({
+    CancelToken? cancelToken,
+  }) async {
     return const SubscriptionStatus(
       tier: SubscriptionTier.premium,
       isActive: true,
@@ -33,10 +35,7 @@ class _FakePaymentRepository extends PaymentRepository {
 }
 
 class _DrawerTestController extends AuthController {
-  _DrawerTestController({
-    required super.read,
-    required super.tokenStore,
-  }) {
+  _DrawerTestController({required super.read, required super.tokenStore}) {
     state = const AuthState(status: AuthStatus.unauthenticated);
   }
 
@@ -139,10 +138,9 @@ void main() {
       tokenStore: _FakeTokenStore(),
     );
 
-    await tester.pumpWidget(buildHarness(
-      controller,
-      onNavigate: (route) => navigated = route,
-    ));
+    await tester.pumpWidget(
+      buildHarness(controller, onNavigate: (route) => navigated = route),
+    );
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Pantry'));

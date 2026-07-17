@@ -14,35 +14,37 @@ class SuppliesStatsStrip extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
 
-    return ref.watch(suppliesStatsProvider).when(
-      loading: () => const SizedBox.shrink(),
-      error: (_, _) => const SizedBox.shrink(),
-      data: (stats) => Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: HoomiSpacing.md,
-          vertical: HoomiSpacing.sm,
-        ),
-        child: Row(
-          children: [
-            _statChip(
-              context,
-              Icons.inventory_2_outlined,
-              l10n.pantrySuppliesStatsTotalLabel(stats.totalItems),
-              colors.surfaceAlt,
-              colors.inkSoft,
+    return ref
+        .watch(suppliesStatsProvider)
+        .when(
+          loading: () => const SizedBox.shrink(),
+          error: (_, _) => const SizedBox.shrink(),
+          data: (stats) => Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: HoomiSpacing.md,
+              vertical: HoomiSpacing.sm,
             ),
-            const SizedBox(width: HoomiSpacing.sm),
-            _statChip(
-              context,
-              Icons.warning_amber_outlined,
-              l10n.pantrySuppliesStatsLowStockLabel(stats.lowStockCount),
-              colors.warning.withValues(alpha: 0.12),
-              colors.warning,
+            child: Row(
+              children: [
+                _statChip(
+                  context,
+                  Icons.inventory_2_outlined,
+                  l10n.pantrySuppliesStatsTotalLabel(stats.totalItems),
+                  colors.surfaceAlt,
+                  colors.inkSoft,
+                ),
+                const SizedBox(width: HoomiSpacing.sm),
+                _statChip(
+                  context,
+                  Icons.warning_amber_outlined,
+                  l10n.pantrySuppliesStatsLowStockLabel(stats.lowStockCount),
+                  colors.warning.withValues(alpha: 0.12),
+                  colors.warning,
+                ),
+              ],
             ),
-          ],
-        ),
-      ),
-    );
+          ),
+        );
   }
 }
 

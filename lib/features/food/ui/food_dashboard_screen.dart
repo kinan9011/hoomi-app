@@ -83,11 +83,8 @@ class FoodDashboardScreen extends ConsumerWidget {
     }
 
     // Build expiry alert items: items with expiryDate, sorted ascending, max 5
-    final expiryItems =
-        state.items
-            .where((i) => i.expiryDate != null)
-            .toList()
-          ..sort((a, b) => a.expiryDate!.compareTo(b.expiryDate!));
+    final expiryItems = state.items.where((i) => i.expiryDate != null).toList()
+      ..sort((a, b) => a.expiryDate!.compareTo(b.expiryDate!));
     final topExpiryItems = expiryItems.take(5).toList();
 
     // Collect all warnings from items
@@ -145,7 +142,11 @@ class FoodDashboardScreen extends ConsumerWidget {
                             ),
                             if (topExpiryItems.isNotEmpty) ...[
                               const SizedBox(height: HoomiSpacing.sm),
-                              _buildExpiryItems(topExpiryItems, breakpoint, context),
+                              _buildExpiryItems(
+                                topExpiryItems,
+                                breakpoint,
+                                context,
+                              ),
                             ],
                             SizedBox(height: density.gap),
 
@@ -156,13 +157,19 @@ class FoodDashboardScreen extends ConsumerWidget {
                                 onRefresh: () async {
                                   ref.invalidate(foodWarningsRefreshProvider);
                                   try {
-                                    await ref.read(foodWarningsRefreshProvider.future);
+                                    await ref.read(
+                                      foodWarningsRefreshProvider.future,
+                                    );
                                     ref.invalidate(foodControllerProvider);
                                   } catch (_) {
                                     if (context.mounted) {
-                                      ScaffoldMessenger.of(context).showSnackBar(
+                                      ScaffoldMessenger.of(
+                                        context,
+                                      ).showSnackBar(
                                         const SnackBar(
-                                          content: Text('Could not refresh warnings.'),
+                                          content: Text(
+                                            'Could not refresh warnings.',
+                                          ),
                                         ),
                                       );
                                     }
@@ -174,12 +181,13 @@ class FoodDashboardScreen extends ConsumerWidget {
                             FoodRecentItemsSection(
                               items: state.items,
                               onSeeAll: () => context.push(Routes.pantryFood_),
-                              onOpenItem:
-                                  (id) => context.push(
-                                    Routes.pantryFoodDetail_(id: id),
-                                  ),
+                              onOpenItem: (id) => context.push(
+                                Routes.pantryFoodDetail_(id: id),
+                              ),
                             ),
-                            const SizedBox(height: HoomiSpacing.xl2 * 3), // Bottom padding for FAB
+                            const SizedBox(
+                              height: HoomiSpacing.xl2 * 3,
+                            ), // Bottom padding for FAB
                           ]),
                         ),
                       ),
@@ -234,7 +242,11 @@ class FoodDashboardScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildExpiryItems(List<dynamic> items, LayoutBreakpoint breakpoint, BuildContext context) {
+  Widget _buildExpiryItems(
+    List<dynamic> items,
+    LayoutBreakpoint breakpoint,
+    BuildContext context,
+  ) {
     if (breakpoint == LayoutBreakpoint.compact) {
       // Mobile: Horizontal Scroll
       return SingleChildScrollView(
@@ -243,14 +255,11 @@ class FoodDashboardScreen extends ConsumerWidget {
           children: items
               .map(
                 (item) => Padding(
-                  padding: const EdgeInsets.only(
-                    right: HoomiSpacing.sm,
-                  ),
+                  padding: const EdgeInsets.only(right: HoomiSpacing.sm),
                   child: FoodExpiryAlertRow(
                     item: item,
-                    onTap: () => context.push(
-                      Routes.pantryFoodDetail_(id: item.id),
-                    ),
+                    onTap: () =>
+                        context.push(Routes.pantryFoodDetail_(id: item.id)),
                   ),
                 ),
               )
@@ -268,9 +277,8 @@ class FoodDashboardScreen extends ConsumerWidget {
                 width: 300,
                 child: FoodExpiryAlertRow(
                   item: item,
-                  onTap: () => context.push(
-                    Routes.pantryFoodDetail_(id: item.id),
-                  ),
+                  onTap: () =>
+                      context.push(Routes.pantryFoodDetail_(id: item.id)),
                 ),
               ),
             )

@@ -92,102 +92,103 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                Row(
-                  children: [
-                    const HoomiMark(size: 40),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                      Row(
                         children: [
-                          Text(
-                            l10n.payChoosePlan,
-                            style: TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: -0.5,
-                              color: colors.ink,
-                            ),
-                          ),
-                          Text(
-                            l10n.payPaywallSubheading,
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w400,
-                              color: colors.inkSoft,
+                          const HoomiMark(size: 40),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  l10n.payChoosePlan,
+                                  style: TextStyle(
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.w700,
+                                    letterSpacing: -0.5,
+                                    color: colors.ink,
+                                  ),
+                                ),
+                                Text(
+                                  l10n.payPaywallSubheading,
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w400,
+                                    color: colors.inkSoft,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ],
                       ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: HoomiSpacing.lg),
-                LayoutBuilder(
-                  builder: (context, constraints) {
-                    final cards = _buildCards(context, status);
-                    switch (constraints.breakpoint) {
-                      case LayoutBreakpoint.compact:
-                        return Column(
-                          children: cards
-                              .map(
-                                (card) => Padding(
-                                  padding: const EdgeInsets.only(
-                                    bottom: HoomiSpacing.md,
-                                  ),
-                                  child: card,
-                                ),
-                              )
-                              .toList(),
-                        );
-                      case LayoutBreakpoint.medium:
-                        return Wrap(
-                          spacing: HoomiSpacing.md,
-                          runSpacing: HoomiSpacing.md,
-                          children: cards
-                              .map(
-                                (card) => SizedBox(
-                                  width:
-                                      (constraints.maxWidth - HoomiSpacing.md) /
-                                      2,
-                                  child: card,
-                                ),
-                              )
-                              .toList(),
-                        );
-                      case LayoutBreakpoint.expanded:
-                        return Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            for (var i = 0; i < cards.length; i++) ...[
-                              Expanded(child: cards[i]),
-                              if (i != cards.length - 1)
-                                const SizedBox(width: HoomiSpacing.md),
-                            ],
-                          ],
-                        );
-                    }
-                  },
-                ),
-                const SizedBox(height: HoomiSpacing.xl),
-                Center(
-                  child: TextButton(
-                    onPressed: _isRestoring ? null : _restorePurchases,
-                    child: Text(
-                      _isRestoring
-                          ? l10n.payRestoreLoading
-                          : l10n.payRestoreAction,
-                    ),
-                  ),
-                ),
-                if (_purchaseError != null) ...[
-                  const SizedBox(height: HoomiSpacing.sm),
-                  Text(
-                    _purchaseError!,
-                    style: TextStyle(color: colors.danger),
-                    textAlign: TextAlign.center,
-                  ),
-                ],
+                      const SizedBox(height: HoomiSpacing.lg),
+                      LayoutBuilder(
+                        builder: (context, constraints) {
+                          final cards = _buildCards(context, status);
+                          switch (constraints.breakpoint) {
+                            case LayoutBreakpoint.compact:
+                              return Column(
+                                children: cards
+                                    .map(
+                                      (card) => Padding(
+                                        padding: const EdgeInsets.only(
+                                          bottom: HoomiSpacing.md,
+                                        ),
+                                        child: card,
+                                      ),
+                                    )
+                                    .toList(),
+                              );
+                            case LayoutBreakpoint.medium:
+                              return Wrap(
+                                spacing: HoomiSpacing.md,
+                                runSpacing: HoomiSpacing.md,
+                                children: cards
+                                    .map(
+                                      (card) => SizedBox(
+                                        width:
+                                            (constraints.maxWidth -
+                                                HoomiSpacing.md) /
+                                            2,
+                                        child: card,
+                                      ),
+                                    )
+                                    .toList(),
+                              );
+                            case LayoutBreakpoint.expanded:
+                              return Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  for (var i = 0; i < cards.length; i++) ...[
+                                    Expanded(child: cards[i]),
+                                    if (i != cards.length - 1)
+                                      const SizedBox(width: HoomiSpacing.md),
+                                  ],
+                                ],
+                              );
+                          }
+                        },
+                      ),
+                      const SizedBox(height: HoomiSpacing.xl),
+                      Center(
+                        child: TextButton(
+                          onPressed: _isRestoring ? null : _restorePurchases,
+                          child: Text(
+                            _isRestoring
+                                ? l10n.payRestoreLoading
+                                : l10n.payRestoreAction,
+                          ),
+                        ),
+                      ),
+                      if (_purchaseError != null) ...[
+                        const SizedBox(height: HoomiSpacing.sm),
+                        Text(
+                          _purchaseError!,
+                          style: TextStyle(color: colors.danger),
+                          textAlign: TextAlign.center,
+                        ),
+                      ],
                     ],
                   ),
                 ),

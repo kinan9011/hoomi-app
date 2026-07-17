@@ -17,7 +17,10 @@ class _LeakyRepository extends ItemsRepository {
   _LeakyRepository() : super(Dio());
 
   @override
-  Future<ItemsPage> fetchItems(ItemsQuery query, {CancelToken? cancelToken}) async {
+  Future<ItemsPage> fetchItems(
+    ItemsQuery query, {
+    CancelToken? cancelToken,
+  }) async {
     return ItemsPage(
       items: [
         ItemSummary(
@@ -371,9 +374,7 @@ void main() {
     test('parent id never appears in returned list', () async {
       final container = ProviderContainer(
         overrides: [
-          itemsRepositoryProvider.overrideWith(
-            (ref) => _LeakyRepository(),
-          ),
+          itemsRepositoryProvider.overrideWith((ref) => _LeakyRepository()),
         ],
       );
       addTearDown(container.dispose);

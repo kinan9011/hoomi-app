@@ -26,10 +26,10 @@ enum MapTileDisplayProvider { osm, maptiler, stamen }
 
 extension on MapTileDisplayProvider {
   String get wireValue => switch (this) {
-        MapTileDisplayProvider.osm => 'osm',
-        MapTileDisplayProvider.maptiler => 'maptiler',
-        MapTileDisplayProvider.stamen => 'stamen',
-      };
+    MapTileDisplayProvider.osm => 'osm',
+    MapTileDisplayProvider.maptiler => 'maptiler',
+    MapTileDisplayProvider.stamen => 'stamen',
+  };
 }
 
 class ExpensesTransactionsMapView extends ConsumerWidget {
@@ -53,8 +53,9 @@ class ExpensesTransactionsMapView extends ConsumerWidget {
     };
     final queryKey = encodeTransactionsMapQuery(query);
     final state = ref.watch(transactionsMapControllerProvider(queryKey));
-    final controller =
-        ref.read(transactionsMapControllerProvider(queryKey).notifier);
+    final controller = ref.read(
+      transactionsMapControllerProvider(queryKey).notifier,
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -78,8 +79,7 @@ class ExpensesTransactionsMapView extends ConsumerWidget {
     HoomiColors colors,
     AppLocalizations l10n,
   ) {
-    if (state.status == TransactionsMapStatus.loading &&
-        state.points.isEmpty) {
+    if (state.status == TransactionsMapStatus.loading && state.points.isEmpty) {
       return const Center(child: CircularProgressIndicator());
     }
     if (state.status == TransactionsMapStatus.error && state.points.isEmpty) {
@@ -105,10 +105,10 @@ class ExpensesTransactionsMapView extends ConsumerWidget {
   }
 
   (double, double) _centreOf(List<TransactionMapPoint> pts) {
-    final lat = pts.map((p) => p.geoLatitude).reduce((a, b) => a + b) /
-        pts.length;
-    final lng = pts.map((p) => p.geoLongitude).reduce((a, b) => a + b) /
-        pts.length;
+    final lat =
+        pts.map((p) => p.geoLatitude).reduce((a, b) => a + b) / pts.length;
+    final lng =
+        pts.map((p) => p.geoLongitude).reduce((a, b) => a + b) / pts.length;
     return (lat, lng);
   }
 
@@ -203,9 +203,7 @@ class _TilePreviewState extends State<_TilePreview> {
             return <List<ImageProvider?>>[];
           }
           row.add(
-            bytes.isEmpty
-                ? null
-                : MemoryImage(Uint8List.fromList(bytes)),
+            bytes.isEmpty ? null : MemoryImage(Uint8List.fromList(bytes)),
           );
         } catch (_) {
           row.add(null);
@@ -220,9 +218,7 @@ class _TilePreviewState extends State<_TilePreview> {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        Positioned.fill(
-          child: Container(color: Colors.grey.shade300),
-        ),
+        Positioned.fill(child: Container(color: Colors.grey.shade300)),
         Positioned.fill(
           child: FutureBuilder<List<List<ImageProvider?>>>(
             future: _tilesFuture,

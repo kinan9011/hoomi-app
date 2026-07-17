@@ -27,8 +27,9 @@ class SupplyItemDetailScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final state = ref.watch(suppliesDetailControllerProvider(itemId));
-    final controller =
-        ref.read(suppliesDetailControllerProvider(itemId).notifier);
+    final controller = ref.read(
+      suppliesDetailControllerProvider(itemId).notifier,
+    );
 
     // ref.listen for delete success navigation
     ref.listen(
@@ -114,16 +115,15 @@ class SupplyItemDetailScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          item.name,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
+        title: Text(item.name, maxLines: 1, overflow: TextOverflow.ellipsis),
         actions: [
           IconButton(
             icon: const Icon(Icons.edit_outlined),
             tooltip: l10n.pantrySuppliesEditItemMenu,
-            onPressed: () => context.push(Routes.pantrySuppliesEdit_(id: itemId), extra: item),
+            onPressed: () => context.push(
+              Routes.pantrySuppliesEdit_(id: itemId),
+              extra: item,
+            ),
           ),
           IconButton(
             icon: const Icon(Icons.delete_outline, color: Colors.red),
@@ -145,8 +145,11 @@ class SupplyItemDetailScreen extends ConsumerWidget {
                 state: state,
                 onConsume: (qty) =>
                     controller.consumeItem(SupplyConsumeRequest(quantity: qty)),
-                onShowRestockSheet: (initialQty) =>
-                    _showRestockSheet(context, item, initialQuantity: initialQty),
+                onShowRestockSheet: (initialQty) => _showRestockSheet(
+                  context,
+                  item,
+                  initialQuantity: initialQty,
+                ),
                 onShowEditBatchSheet: (batch) =>
                     _showEditBatchSheet(context, item, batch),
                 onShowDeleteBatchSheet: (batchId) =>
@@ -252,10 +255,8 @@ class SupplyItemDetailScreen extends ConsumerWidget {
         destructiveLabel: l10n.delete,
         keepLabel: l10n.pantrySuppliesDetailGoBack,
         onConfirm: () {
-          ProviderScope.containerOf(
-            context,
-            listen: false,
-          ).read(suppliesDetailControllerProvider(itemId).notifier)
+          ProviderScope.containerOf(context, listen: false)
+              .read(suppliesDetailControllerProvider(itemId).notifier)
               .deleteBatch(batchId);
         },
       ),
@@ -303,9 +304,7 @@ class _Body extends StatelessWidget {
               ],
             ),
           )
-        : Column(
-            children: [hero, status],
-          );
+        : Column(children: [hero, status]);
 
     return CustomScrollView(
       physics: const AlwaysScrollableScrollPhysics(),
@@ -348,9 +347,7 @@ class _Body extends StatelessWidget {
               onDelete: onShowDeleteBatchSheet,
             ),
           ),
-        const SliverToBoxAdapter(
-          child: SizedBox(height: HoomiSpacing.xl2),
-        ),
+        const SliverToBoxAdapter(child: SizedBox(height: HoomiSpacing.xl2)),
       ],
     );
   }
@@ -515,8 +512,8 @@ class _StockStatusCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
-    final isLowStock = item.lowStockThreshold > 0 &&
-        item.quantity < item.lowStockThreshold;
+    final isLowStock =
+        item.lowStockThreshold > 0 && item.quantity < item.lowStockThreshold;
 
     return HoomiCard(
       padding: const EdgeInsets.all(HoomiSpacing.lg),
@@ -628,8 +625,7 @@ class _StockActionsCard extends StatelessWidget {
     final restockStepper = _Stepper(
       mode: _StepperMode.restock,
       available: item.quantity,
-      isSubmitting:
-          state.restockStatus == SuppliesMutationStatus.submitting,
+      isSubmitting: state.restockStatus == SuppliesMutationStatus.submitting,
       onSubmit: (qty) {
         onRestock(qty);
         return Future.value(true);
@@ -640,8 +636,7 @@ class _StockActionsCard extends StatelessWidget {
       _Stepper(
         mode: _StepperMode.consume,
         available: item.quantity,
-        isSubmitting:
-            state.consumeStatus == SuppliesMutationStatus.submitting,
+        isSubmitting: state.consumeStatus == SuppliesMutationStatus.submitting,
         onSubmit: onConsume,
       ),
     ];
@@ -833,8 +828,9 @@ class _StepperState extends State<_Stepper> {
             child: TextField(
               controller: _qtyCtrl,
               textAlign: TextAlign.center,
-              keyboardType:
-                  const TextInputType.numberWithOptions(decimal: true),
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
               enabled: !disabled && !empty,
               decoration: InputDecoration(
                 labelText: fieldLabel,
@@ -998,9 +994,9 @@ class _EmptyBatchesCard extends StatelessWidget {
             Expanded(
               child: Text(
                 l10n.pantrySuppliesDetailNoBatches,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: colors.inkSoft,
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
               ),
             ),
             const SizedBox(width: HoomiSpacing.sm),
@@ -1019,11 +1015,7 @@ class _EmptyBatchesCard extends StatelessWidget {
 // ─── Popup menu row ──────────────────────────────────────────────────────────
 
 class _PopupMenuRow extends StatelessWidget {
-  const _PopupMenuRow({
-    required this.icon,
-    required this.label,
-    this.tone,
-  });
+  const _PopupMenuRow({required this.icon, required this.label, this.tone});
 
   final IconData icon;
   final String label;
@@ -1042,7 +1034,9 @@ class _PopupMenuRow extends StatelessWidget {
           Expanded(
             child: Text(
               label,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: fg),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(color: fg),
             ),
           ),
         ],
@@ -1067,8 +1061,9 @@ class _RestockSheetWrapper extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final controller =
-        ref.read(suppliesDetailControllerProvider(itemId).notifier);
+    final controller = ref.read(
+      suppliesDetailControllerProvider(itemId).notifier,
+    );
 
     ref.listen(
       suppliesDetailControllerProvider(itemId).select((s) => s.restockStatus),
@@ -1122,8 +1117,9 @@ class _EditBatchSheetWrapper extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final controller =
-        ref.read(suppliesDetailControllerProvider(itemId).notifier);
+    final controller = ref.read(
+      suppliesDetailControllerProvider(itemId).notifier,
+    );
 
     ref.listen(
       suppliesDetailControllerProvider(itemId).select((s) => s.batchStatus),
@@ -1134,9 +1130,7 @@ class _EditBatchSheetWrapper extends ConsumerWidget {
             Navigator.of(context).pop();
             ScaffoldMessenger.of(context)
               ..clearSnackBars()
-              ..showSnackBar(
-                SnackBar(content: Text(l10n.pantryBatchUpdated)),
-              );
+              ..showSnackBar(SnackBar(content: Text(l10n.pantryBatchUpdated)));
           }
         } else if (next == SuppliesMutationStatus.failure) {
           if (context.mounted) {

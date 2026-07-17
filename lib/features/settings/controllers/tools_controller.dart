@@ -32,8 +32,9 @@ class ToolsState {
     return ToolsState(
       isLoading: isLoading ?? this.isLoading,
       isSubmitting: isSubmitting ?? this.isSubmitting,
-      sectionError:
-          clearSectionError ? null : (sectionError ?? this.sectionError),
+      sectionError: clearSectionError
+          ? null
+          : (sectionError ?? this.sectionError),
     );
   }
 }
@@ -64,16 +65,16 @@ class ToolsController extends StateNotifier<ToolsState> {
   Future<Uint8List?> exportBackup(List<String> modules) async {
     state = state.copyWith(isSubmitting: true, clearSectionError: true);
     try {
-      final bytes = await _repository.exportBackup(modules, cancelToken: _cancelToken);
+      final bytes = await _repository.exportBackup(
+        modules,
+        cancelToken: _cancelToken,
+      );
       state = state.copyWith(isSubmitting: false);
       return bytes;
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return null;
       printError(e, null, '[ToolsController] exportBackup failed');
-      state = state.copyWith(
-        isSubmitting: false,
-        sectionError: e.toString(),
-      );
+      state = state.copyWith(isSubmitting: false, sectionError: e.toString());
       return null;
     } catch (error) {
       printError(error, null, '[ToolsController] exportBackup failed');
@@ -95,10 +96,7 @@ class ToolsController extends StateNotifier<ToolsState> {
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return false;
       printError(e, null, '[ToolsController] importBackup failed');
-      state = state.copyWith(
-        isSubmitting: false,
-        sectionError: e.toString(),
-      );
+      state = state.copyWith(isSubmitting: false, sectionError: e.toString());
       return false;
     } catch (error) {
       printError(error, null, '[ToolsController] importBackup failed');
@@ -111,10 +109,14 @@ class ToolsController extends StateNotifier<ToolsState> {
   }
 
   /// Runs a server-side maintenance utility. Returns true on success.
-  Future<bool> runEnsureAssetIds() => _runUtility(_repository.runEnsureAssetIds);
-  Future<bool> runEnsureImportRefs() => _runUtility(_repository.runEnsureImportRefs);
-  Future<bool> runZeroItemTimeFields() => _runUtility(_repository.runZeroItemTimeFields);
-  Future<bool> runSetPrimaryPhotos() => _runUtility(_repository.runSetPrimaryPhotos);
+  Future<bool> runEnsureAssetIds() =>
+      _runUtility(_repository.runEnsureAssetIds);
+  Future<bool> runEnsureImportRefs() =>
+      _runUtility(_repository.runEnsureImportRefs);
+  Future<bool> runZeroItemTimeFields() =>
+      _runUtility(_repository.runZeroItemTimeFields);
+  Future<bool> runSetPrimaryPhotos() =>
+      _runUtility(_repository.runSetPrimaryPhotos);
   Future<bool> runCreateMissingThumbnails() =>
       _runUtility(_repository.runCreateMissingThumbnails);
 
@@ -129,10 +131,7 @@ class ToolsController extends StateNotifier<ToolsState> {
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return false;
       printError(e, null, '[ToolsController] utility action failed');
-      state = state.copyWith(
-        isSubmitting: false,
-        sectionError: e.toString(),
-      );
+      state = state.copyWith(isSubmitting: false, sectionError: e.toString());
       return false;
     } catch (error) {
       printError(error, null, '[ToolsController] utility action failed');
@@ -156,10 +155,7 @@ class ToolsController extends StateNotifier<ToolsState> {
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return false;
       printError(e, null, '[ToolsController] wipeInventory failed');
-      state = state.copyWith(
-        isSubmitting: false,
-        sectionError: e.toString(),
-      );
+      state = state.copyWith(isSubmitting: false, sectionError: e.toString());
       return false;
     } catch (error) {
       printError(error, null, '[ToolsController] wipeInventory failed');

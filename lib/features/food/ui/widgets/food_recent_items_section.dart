@@ -47,8 +47,7 @@ class FoodRecentItemsSection extends StatelessWidget {
           Column(
             children: [
               for (var i = 0; i < items.take(5).length; i++) ...[
-                if (i > 0)
-                  Divider(height: 1, color: colors.hairlineSoft),
+                if (i > 0) Divider(height: 1, color: colors.hairlineSoft),
                 FoodItemCard(
                   item: items[i],
                   onTap: () => onOpenItem(items[i].id),

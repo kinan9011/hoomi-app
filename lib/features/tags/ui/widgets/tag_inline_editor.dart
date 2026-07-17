@@ -2,16 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
-import '../../../../l10n/app_localizations.dart';
+import '../../../../core/widgets/hoomi_color_picker_field.dart';
 import '../../models/tag_models.dart';
 import '../../../locations/data/taxonomy_controller.dart';
 
 class TagInlineEditor extends ConsumerStatefulWidget {
-  const TagInlineEditor({
-    super.key,
-    this.initialTag,
-    this.onDone,
-  });
+  const TagInlineEditor({super.key, this.initialTag, this.onDone});
 
   final InventoryTag? initialTag;
   final VoidCallback? onDone;
@@ -32,11 +28,15 @@ class _TagInlineEditorState extends ConsumerState<TagInlineEditor> {
   @override
   void initState() {
     super.initState();
-    _nameController = TextEditingController(text: widget.initialTag?.name ?? '');
+    _nameController = TextEditingController(
+      text: widget.initialTag?.name ?? '',
+    );
     _descriptionController = TextEditingController(
       text: widget.initialTag?.description ?? '',
     );
-    _hexController = TextEditingController(text: widget.initialTag?.color ?? '');
+    _hexController = TextEditingController(
+      text: widget.initialTag?.color ?? '',
+    );
     _selectedColor = curatedTagColors.contains(widget.initialTag?.color)
         ? widget.initialTag?.color
         : null;
@@ -54,8 +54,8 @@ class _TagInlineEditorState extends ConsumerState<TagInlineEditor> {
   Widget build(BuildContext context) {
     final state = ref.watch(taxonomyControllerProvider);
     final controller = ref.read(taxonomyControllerProvider.notifier);
-    final isSubmitting = state.mutationStatus == TaxonomyMutationStatus.submitting;
-    final l10n = AppLocalizations.of(context)!;
+    final isSubmitting =
+        state.mutationStatus == TaxonomyMutationStatus.submitting;
 
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -75,90 +75,76 @@ class _TagInlineEditorState extends ConsumerState<TagInlineEditor> {
               decoration: const InputDecoration(labelText: 'Tag Name'),
             ),
             const SizedBox(height: HoomiSpacing.sm),
-            Wrap(
-              spacing: HoomiSpacing.sm,
-              runSpacing: HoomiSpacing.sm,
-              children: [
-                for (final color in curatedTagColors)
-                  Semantics(
-                    label: l10n.semanticsSelectTag,
-                    button: true,
-                    child: InkWell(
-                      onTap: () => setState(() {
-                        _selectedColor = color;
-                        _hexController.text = color;
-                      }),
-                      child: Container(
-                        width: 28,
-                        height: 28,
-                        decoration: BoxDecoration(
-                          color: Color(int.parse(color.substring(1), radix: 16) + 0xFF000000),
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: _selectedColor == color
-                                ? Theme.of(context).colorScheme.onSurface
-                                : Colors.transparent,
-                            width: 2,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-              ],
+            HoomiColorPickerField(
+              value: _selectedColor ?? widget.initialTag?.color ?? '#000000',
+              onChanged: (v) => setState(() {
+                _selectedColor = v;
+                _hexController.text = v;
+              }),
             ),
             const SizedBox(height: HoomiSpacing.sm),
-            TextField(
-              controller: _hexController,
-              decoration: InputDecoration(
-                labelText: 'Custom Hex Color',
-                errorText: _hexError,
+            if (_hexError != null)
+              Padding(
+                padding: const EdgeInsets.only(left: 4, bottom: 8),
+                child: Text(
+                  _hexError!,
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.error,
+                    fontSize: 12,
+                  ),
+                ),
               ),
-            ),
             const SizedBox(height: HoomiSpacing.md),
             Row(
               children: [
                 TextButton(
-                  onPressed: isSubmitting ? null : () {
-                    Navigator.of(context).pop();
-                    widget.onDone?.call();
-                  },
+                  onPressed: isSubmitting
+                      ? null
+                      : () {
+                          Navigator.of(context).pop();
+                          widget.onDone?.call();
+                        },
                   child: const Text('Cancel'),
                 ),
                 const Spacer(),
                 FilledButton(
-                  onPressed: isSubmitting ? null : () async {
-                    final navigator = Navigator.of(context);
-                    final color = _hexController.text.trim();
-                    if (color.isNotEmpty && !isValidTagHexColor(color)) {
-                      setState(() => _hexError = 'Invalid hex');
-                      return;
-                    }
-                    setState(() => _hexError = null);
-                    if (widget.isEditing) {
-                      await controller.updateTag(
-                        widget.initialTag!.id,
-                        TagUpdateInput(
-                          name: _nameController.text.trim(),
-                          description: _descriptionController.text.trim(),
-                          color: color,
-                        ),
-                      );
-                    } else {
-                      await controller.createTag(
-                        TagCreateInput(
-                          name: _nameController.text.trim(),
-                          description: _descriptionController.text.trim(),
-                          color: color,
-                        ),
-                      );
-                    }
-                    if (mounted &&
-                        ref.read(taxonomyControllerProvider).mutationStatus ==
-                            TaxonomyMutationStatus.success) {
-                      navigator.pop();
-                      widget.onDone?.call();
-                    }
-                  },
+                  onPressed: isSubmitting
+                      ? null
+                      : () async {
+                          final navigator = Navigator.of(context);
+                          final color = _hexController.text.trim();
+                          if (color.isNotEmpty && !isValidTagHexColor(color)) {
+                            setState(() => _hexError = 'Invalid hex');
+                            return;
+                          }
+                          setState(() => _hexError = null);
+                          if (widget.isEditing) {
+                            await controller.updateTag(
+                              widget.initialTag!.id,
+                              TagUpdateInput(
+                                name: _nameController.text.trim(),
+                                description: _descriptionController.text.trim(),
+                                color: color,
+                              ),
+                            );
+                          } else {
+                            await controller.createTag(
+                              TagCreateInput(
+                                name: _nameController.text.trim(),
+                                description: _descriptionController.text.trim(),
+                                color: color,
+                              ),
+                            );
+                          }
+                          if (mounted &&
+                              ref
+                                      .read(taxonomyControllerProvider)
+                                      .mutationStatus ==
+                                  TaxonomyMutationStatus.success) {
+                            navigator.pop();
+                            widget.onDone?.call();
+                          }
+                        },
                   child: Text(widget.isEditing ? 'Update Tag' : 'Create Tag'),
                 ),
               ],

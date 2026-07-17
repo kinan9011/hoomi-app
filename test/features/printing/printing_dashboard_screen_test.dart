@@ -15,7 +15,7 @@ final _stubRepo = PrintingRepository(Dio());
 /// Fake spools controller: starts with empty state, never calls repository.
 class _FakeSpoolsController extends PrintingSpoolsController {
   _FakeSpoolsController()
-      : super(repository: _stubRepo, cancelToken: CancelToken());
+    : super(repository: _stubRepo, cancelToken: CancelToken());
 
   @override
   Future<void> load() async {
@@ -30,7 +30,7 @@ class _FakeSpoolsController extends PrintingSpoolsController {
 /// Fake analytics controller: starts in initial state, never calls repository.
 class _FakeAnalyticsController extends PrintingAnalyticsController {
   _FakeAnalyticsController()
-      : super(repository: _stubRepo, cancelToken: CancelToken());
+    : super(repository: _stubRepo, cancelToken: CancelToken());
 
   @override
   Future<void> load() async {
@@ -56,9 +56,7 @@ void main() {
             ),
           ],
           child: MaterialApp(
-            theme: ThemeData.light().copyWith(
-              extensions: [HoomiColors.light],
-            ),
+            theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: const PrintingDashboardScreen(),

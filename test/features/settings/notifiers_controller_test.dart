@@ -36,12 +36,15 @@ void main() {
   );
 
   setUp(() {
-      cancelToken = CancelToken();
+    cancelToken = CancelToken();
     mockRepo = MockSettingsRepository();
     container = ProviderContainer(
       overrides: [
         notifiersControllerProvider.overrideWith(
-          (ref) => NotifiersController(repository: mockRepo, cancelToken: cancelToken),
+          (ref) => NotifiersController(
+            repository: mockRepo,
+            cancelToken: cancelToken,
+          ),
         ),
       ],
     );
@@ -53,8 +56,9 @@ void main() {
     test(
       'NOT-01: load() populates notifiers with AsyncData<List<GroupNotifier>>',
       () async {
-        when(() => mockRepo.fetchNotifiers(cancelToken: any(named: 'cancelToken')))
-            .thenAnswer((_) async => [notifier1, notifier2]);
+        when(
+          () => mockRepo.fetchNotifiers(cancelToken: any(named: 'cancelToken')),
+        ).thenAnswer((_) async => [notifier1, notifier2]);
 
         await container.read(notifiersControllerProvider.notifier).load();
 
@@ -70,11 +74,17 @@ void main() {
     test(
       'NOT-02: createNotifier() prepends new notifier to front of list',
       () async {
-        when(() => mockRepo.fetchNotifiers(cancelToken: any(named: 'cancelToken')))
-            .thenAnswer((_) async => [notifier1]);
-        when(() => mockRepo.createNotifier(any(), any(), any(),
-              cancelToken: any(named: 'cancelToken')))
-            .thenAnswer((_) async => notifier2);
+        when(
+          () => mockRepo.fetchNotifiers(cancelToken: any(named: 'cancelToken')),
+        ).thenAnswer((_) async => [notifier1]);
+        when(
+          () => mockRepo.createNotifier(
+            any(),
+            any(),
+            any(),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer((_) async => notifier2);
 
         final notifier = container.read(notifiersControllerProvider.notifier);
         await notifier.load();
@@ -85,8 +95,7 @@ void main() {
         );
 
         final state = container.read(notifiersControllerProvider);
-        final list =
-            (state.notifiers as AsyncData<List<GroupNotifier>>).value;
+        final list = (state.notifiers as AsyncData<List<GroupNotifier>>).value;
         expect(list.first.id, notifier2.id);
         expect(list.length, 2);
       },

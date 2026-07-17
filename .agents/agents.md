@@ -10,6 +10,7 @@ This file provides guidance to AI Agents when working with code in this reposito
 * **Mobile-First Responsiveness:** All UI components must use a mobile-first approach. Use responsive utility classes to ensure seamless layouts on all screen sizes, from mobile phones to desktop monitors.
 * **Semantic Theme Adaptation:** Every component must fully support light and dark modes. Use adaptive color tokens (e.g., text-slate-900 dark:text-slate-100) on all texts, backgrounds, borders, and icons. Ensure high contrast and absolute readability in both states.
 * **Strict Localization (i18n):** Hard-coded text strings are strictly forbidden in UI files. All user-facing text must use localization functions (e.g., `l10n.`). If a new text key is required, the agent must automatically append it to the appropriate localization files (`lib/l10n/app_en.arb`) before writing the UI code.
+* **Centralized config:** All configs must be centralized in the file env.dart with a fallback file coomon/config/default_env.dart
 
 ## Architecture
 

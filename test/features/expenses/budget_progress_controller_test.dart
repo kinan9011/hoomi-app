@@ -6,8 +6,7 @@ import 'package:hoomi_app/features/expenses/models/expenses_models.dart';
 
 /// Minimal in-memory fake repository for controller tests — avoids Dio.
 class _FakeRepo extends ExpensesRepository {
-  _FakeRepo({this.progressToReturn, this.throwOnFetch})
-    : super(Dio());
+  _FakeRepo({this.progressToReturn, this.throwOnFetch}) : super(Dio());
 
   final BudgetProgressOut? progressToReturn;
   final Object? throwOnFetch;
@@ -54,10 +53,7 @@ void main() {
         periodStart: '1704067200000',
         periodEnd: '1706745600000',
       );
-      final next = s.copyWith(
-        status: BudgetProgressStatus.loaded,
-        progress: p,
-      );
+      final next = s.copyWith(status: BudgetProgressStatus.loaded, progress: p);
       expect(next.status, BudgetProgressStatus.loaded);
       expect(next.progress, p);
       expect(next.error, isNull);

@@ -24,9 +24,7 @@ class ShoppingCompletionSummary extends StatelessWidget {
             Text(
               'Estimated: ${(list.estimatedTotal / 100).toStringAsFixed(2)}',
             ),
-            Text(
-              'Actual:    ${(list.actualTotal / 100).toStringAsFixed(2)}',
-            ),
+            Text('Actual:    ${(list.actualTotal / 100).toStringAsFixed(2)}'),
             const SizedBox(height: HoomiSpacing.md),
             if (list.budget > 0) ...[
               LinearProgressIndicator(

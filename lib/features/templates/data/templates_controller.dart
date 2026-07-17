@@ -21,15 +21,15 @@ class TemplatesState {
   });
 
   const TemplatesState.initial()
-      : status = TemplatesLoadStatus.initial,
-        templates = const <ItemTemplateSummary>[],
-        isSubmitting = false,
-        isLoadingMore = false,
-        currentPage = 1,
-        hasMore = true,
-        error = null,
-        mutationError = null,
-        appendError = null;
+    : status = TemplatesLoadStatus.initial,
+      templates = const <ItemTemplateSummary>[],
+      isSubmitting = false,
+      isLoadingMore = false,
+      currentPage = 1,
+      hasMore = true,
+      error = null,
+      mutationError = null,
+      appendError = null;
 
   final TemplatesLoadStatus status;
   final List<ItemTemplateSummary> templates;
@@ -73,26 +73,24 @@ class TemplatesState {
       currentPage: currentPage ?? this.currentPage,
       hasMore: hasMore ?? this.hasMore,
       error: clearError ? null : (error ?? this.error),
-      mutationError:
-          clearMutationError ? null : (mutationError ?? this.mutationError),
-      appendError:
-          clearAppendError ? null : (appendError ?? this.appendError),
+      mutationError: clearMutationError
+          ? null
+          : (mutationError ?? this.mutationError),
+      appendError: clearAppendError ? null : (appendError ?? this.appendError),
     );
   }
 }
 
 // CRITICAL: No ..load() — widget initState triggers load via addPostFrameCallback
 final templatesControllerProvider =
-    StateNotifierProvider<TemplatesController, TemplatesState>(
-  (ref) {
-    final cancelToken = CancelToken();
-    ref.onDispose(cancelToken.cancel);
-    return TemplatesController(
-      repository: ref.read(templatesRepositoryProvider),
-      cancelToken: cancelToken,
-    );
-  },
-);
+    StateNotifierProvider<TemplatesController, TemplatesState>((ref) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return TemplatesController(
+        repository: ref.read(templatesRepositoryProvider),
+        cancelToken: cancelToken,
+      );
+    });
 
 class TemplatesController extends StateNotifier<TemplatesState> {
   TemplatesController({
@@ -128,16 +126,10 @@ class TemplatesController extends StateNotifier<TemplatesState> {
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[TemplatesController] load failed');
-      state = state.copyWith(
-        status: TemplatesLoadStatus.failure,
-        error: e,
-      );
+      state = state.copyWith(status: TemplatesLoadStatus.failure, error: e);
     } catch (error) {
       printError(error, null, '[TemplatesController] load failed');
-      state = state.copyWith(
-        status: TemplatesLoadStatus.failure,
-        error: error,
-      );
+      state = state.copyWith(status: TemplatesLoadStatus.failure, error: error);
     }
   }
 
@@ -281,11 +273,19 @@ class TemplatesController extends StateNotifier<TemplatesState> {
       return item;
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return null;
-      printError(e, null, '[TemplatesController] createItemFromTemplate failed');
+      printError(
+        e,
+        null,
+        '[TemplatesController] createItemFromTemplate failed',
+      );
       state = state.copyWith(isSubmitting: false, mutationError: e);
       return null;
     } catch (error) {
-      printError(error, null, '[TemplatesController] createItemFromTemplate failed');
+      printError(
+        error,
+        null,
+        '[TemplatesController] createItemFromTemplate failed',
+      );
       state = state.copyWith(isSubmitting: false, mutationError: error);
       return null;
     }

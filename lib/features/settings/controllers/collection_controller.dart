@@ -30,8 +30,9 @@ class CollectionState {
     return CollectionState(
       groupInfo: groupInfo ?? this.groupInfo,
       isSaving: isSaving ?? this.isSaving,
-      sectionError:
-          clearSectionError ? null : (sectionError ?? this.sectionError),
+      sectionError: clearSectionError
+          ? null
+          : (sectionError ?? this.sectionError),
     );
   }
 }
@@ -63,7 +64,8 @@ class CollectionController extends StateNotifier<CollectionState> {
       final data = await _repository.fetchGroup(cancelToken: _cancelToken);
       state = state.copyWith(groupInfo: AsyncData(data));
     } catch (error, stack) {
-      if (error is DioException && error.type == DioExceptionType.cancel) return;
+      if (error is DioException && error.type == DioExceptionType.cancel)
+        return;
       printError(error, stack, '[CollectionController] load failed');
       state = state.copyWith(groupInfo: AsyncError(error, stack));
     }
@@ -85,7 +87,8 @@ class CollectionController extends StateNotifier<CollectionState> {
       await load();
       state = state.copyWith(isSaving: false);
     } catch (error) {
-      if (error is DioException && error.type == DioExceptionType.cancel) return;
+      if (error is DioException && error.type == DioExceptionType.cancel)
+        return;
       printError(error, null, '[CollectionController] save failed');
       state = state.copyWith(isSaving: false, sectionError: error.toString());
     }

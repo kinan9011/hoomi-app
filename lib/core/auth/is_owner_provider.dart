@@ -7,7 +7,8 @@ import '../api/dio_provider.dart';
 
 /// ponytail: lazy derivation; refresh on each read so logout invalidates fast.
 final isOwnerProvider = FutureProvider<bool>((ref) async {
-  final token = ref.watch(activeAuthTokenProvider) ??
+  final token =
+      ref.watch(activeAuthTokenProvider) ??
       (await ref.read(authTokenStoreProvider).readToken());
   if (token == null || token.isEmpty) return false;
   // Strip "Bearer " prefix if present so we can base64-decode the payload.
@@ -15,13 +16,8 @@ final isOwnerProvider = FutureProvider<bool>((ref) async {
   final parts = raw.split('.');
   if (parts.length < 2) return false;
   try {
-    final padded = parts[1].padRight(
-      (parts[1].length + 3) & ~3,
-      '=',
-    );
-    final payload = jsonDecode(
-      utf8.decode(base64Url.decode(padded)),
-    );
+    final padded = parts[1].padRight((parts[1].length + 3) & ~3, '=');
+    final payload = jsonDecode(utf8.decode(base64Url.decode(padded)));
     if (payload is! Map<String, dynamic>) return false;
     final value = payload['is_owner'];
     if (value is bool) return value;

@@ -50,7 +50,9 @@ class LendingRecordTile extends StatelessWidget {
           // Status chip
           Chip(
             label: Text(
-              isReturned ? l10n.lendingStatusReturned : l10n.lendingStatusActive,
+              isReturned
+                  ? l10n.lendingStatusReturned
+                  : l10n.lendingStatusActive,
               style: theme.textTheme.labelSmall?.copyWith(
                 color: isReturned
                     ? colorScheme.onSurfaceVariant

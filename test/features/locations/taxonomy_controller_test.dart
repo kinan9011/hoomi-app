@@ -103,36 +103,41 @@ void main() {
     expect(controller.state.tags.single.id, 'tag-1');
   });
 
-  test('refresh keeps item counts after pull-to-refresh (no showItems gate)', () async {
-    when(
-          () => locationsRepository.fetchLocationTree(
-        cancelToken: any(named: 'cancelToken'),
-      ),
-    ).thenAnswer((_) async => locationTree);
-    when(
-          () => tagsRepository.fetchTags(cancelToken: any(named: 'cancelToken')),
-    ).thenAnswer((_) async => tags);
+  test(
+    'refresh keeps item counts after pull-to-refresh (no showItems gate)',
+    () async {
+      when(
+        () => locationsRepository.fetchLocationTree(
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => locationTree);
+      when(
+        () => tagsRepository.fetchTags(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => tags);
 
+      await controller.load();
+      expect(
+        controller.state.locationTree.single.recursiveItemCount,
+        greaterThan(0),
+      );
 
-    await controller.load();
-    expect(
-      controller.state.locationTree.single.recursiveItemCount,
-      greaterThan(0),
-    );
+      when(
+        () => locationsRepository.fetchLocationTree(
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => locationTree);
+      await controller.refresh();
 
-    when(
-          () => locationsRepository.fetchLocationTree(
-        cancelToken: any(named: 'cancelToken'),
-      ),
-    ).thenAnswer((_) async => locationTree);
-    await controller.refresh();
-
-    expect(controller.state.locationTree.single.recursiveItemCount, greaterThan(0));
-  });
+      expect(
+        controller.state.locationTree.single.recursiveItemCount,
+        greaterThan(0),
+      );
+    },
+  );
 
   test('refresh preserves existing data while isRefreshing is true', () async {
     when(
-          () => locationsRepository.fetchLocationTree(
+      () => locationsRepository.fetchLocationTree(
         cancelToken: any(named: 'cancelToken'),
       ),
     ).thenAnswer((_) async => locationTree);
@@ -144,7 +149,7 @@ void main() {
     final locationCompleter = Completer<List<LocationTreeNode>>();
     final tagsCompleter = Completer<List<InventoryTag>>();
     when(
-          () => locationsRepository.fetchLocationTree(
+      () => locationsRepository.fetchLocationTree(
         cancelToken: any(named: 'cancelToken'),
       ),
     ).thenAnswer((_) => locationCompleter.future);
@@ -178,7 +183,7 @@ void main() {
     'successful deleteLocation refreshes taxonomy and prunes removed expanded IDs',
     () async {
       when(
-            () => locationsRepository.fetchLocationTree(
+        () => locationsRepository.fetchLocationTree(
           cancelToken: any(named: 'cancelToken'),
         ),
       ).thenAnswer((_) async => locationTree);
@@ -190,10 +195,13 @@ void main() {
       controller.toggleExpanded('child');
 
       when(
-        () => locationsRepository.deleteLocation('child', cancelToken: any(named: 'cancelToken')),
+        () => locationsRepository.deleteLocation(
+          'child',
+          cancelToken: any(named: 'cancelToken'),
+        ),
       ).thenAnswer((_) async {});
       when(
-            () => locationsRepository.fetchLocationTree(
+        () => locationsRepository.fetchLocationTree(
           cancelToken: any(named: 'cancelToken'),
         ),
       ).thenAnswer((_) async => prunedLocationTree);
@@ -216,7 +224,7 @@ void main() {
     'deleteTag exposes stale active filter IDs through note and helper',
     () async {
       when(
-            () => locationsRepository.fetchLocationTree(
+        () => locationsRepository.fetchLocationTree(
           cancelToken: any(named: 'cancelToken'),
         ),
       ).thenAnswer((_) async => locationTree);
@@ -225,8 +233,12 @@ void main() {
       ).thenAnswer((_) async => tags);
       await controller.load();
 
-      when(() => tagsRepository.deleteTag('tag-1',
-              cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async {});
+      when(
+        () => tagsRepository.deleteTag(
+          'tag-1',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async {});
       when(
         () => locationsRepository.fetchLocationTree(
           cancelToken: any(named: 'cancelToken'),
@@ -317,7 +329,10 @@ void main() {
       await controller.load();
 
       when(
-        () => tagsRepository.createTag(any(), cancelToken: any(named: 'cancelToken')),
+        () => tagsRepository.createTag(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
       ).thenThrow(const NetworkException(message: 'offline'));
 
       await controller.createTag(
@@ -343,8 +358,13 @@ void main() {
       ).thenAnswer((_) async => tags);
       await controller.load();
 
-      when(() => locationsRepository.updateLocation('root', any(),
-              cancelToken: any(named: 'cancelToken'))).thenAnswer(
+      when(
+        () => locationsRepository.updateLocation(
+          'root',
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
         (_) async => LocationSummary(
           id: 'root',
           name: 'Home',

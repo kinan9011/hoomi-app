@@ -63,13 +63,13 @@ class ItemCard extends ConsumerWidget {
 
     final baseUrl = ref.watch(currentBaseUrlProvider);
     final imageUrl = _thumbUrl(item, baseUrl);
-    
+
     final imageFallback = Container(
       color: colors.surfaceAlt,
       child: Center(
         child: Icon(
-          Icons.inventory_2_outlined, 
-          color: colors.inkMuted, 
+          Icons.inventory_2_outlined,
+          color: colors.inkMuted,
           size: layout == ItemCardLayout.grid ? 48 : 24,
         ),
       ),
@@ -109,8 +109,8 @@ class ItemCard extends ConsumerWidget {
       );
     }
 
-    final selectionIcon = isSelected 
-        ? Icon(Icons.check_circle, color: colors.accent) 
+    final selectionIcon = isSelected
+        ? Icon(Icons.check_circle, color: colors.accent)
         : null;
 
     Widget content;
@@ -135,9 +135,7 @@ class ItemCard extends ConsumerWidget {
             ),
           ),
           const SizedBox(width: HoomiSpacing.md),
-          Expanded(
-            child: _buildItemInfo(theme, colors, currencyFormat, value),
-          ),
+          Expanded(child: _buildItemInfo(theme, colors, currencyFormat, value)),
           if (selectionIcon != null) ...[
             const SizedBox(width: HoomiSpacing.sm),
             selectionIcon,
@@ -224,7 +222,12 @@ class ItemCard extends ConsumerWidget {
     );
   }
 
-  Widget _buildItemInfo(ThemeData theme, HoomiColors colors, NumberFormat currencyFormat, num? value) {
+  Widget _buildItemInfo(
+    ThemeData theme,
+    HoomiColors colors,
+    NumberFormat currencyFormat,
+    num? value,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -269,7 +272,10 @@ class ItemCard extends ConsumerWidget {
               Flexible(
                 child: Container(
                   margin: const EdgeInsets.only(right: HoomiSpacing.sm),
-                  padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm, vertical: 2),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: HoomiSpacing.sm,
+                    vertical: 2,
+                  ),
                   decoration: BoxDecoration(
                     color: colors.surfaceAlt,
                     borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
@@ -286,7 +292,10 @@ class ItemCard extends ConsumerWidget {
               ),
             if (value != null)
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm, vertical: 4),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: HoomiSpacing.sm,
+                  vertical: 4,
+                ),
                 decoration: BoxDecoration(
                   color: colors.accentSoft,
                   borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),

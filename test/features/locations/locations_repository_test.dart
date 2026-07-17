@@ -73,109 +73,121 @@ void main() {
     repository = LocationsRepository(dio);
   });
 
-  test('fetchLocationTree uses tree endpoint with withItems and normalizes counts', () async {
-    adapter.responseData = [
-      {
-        'id': 'root',
-        'name': 'Home',
-        'type': 'location',
-        'children': [
-          {'id': 'item-1', 'name': 'Lamp', 'type': 'item'},
-          {
-            'id': 'child',
-            'name': 'Garage',
-            'type': 'location',
-            'children': [
-              {'id': 'item-2', 'name': 'Drill', 'type': 'item'},
-            ],
-          },
-        ],
-      },
-    ];
+  test(
+    'fetchLocationTree uses tree endpoint with withItems and normalizes counts',
+    () async {
+      adapter.responseData = [
+        {
+          'id': 'root',
+          'name': 'Home',
+          'type': 'location',
+          'children': [
+            {'id': 'item-1', 'name': 'Lamp', 'type': 'item'},
+            {
+              'id': 'child',
+              'name': 'Garage',
+              'type': 'location',
+              'children': [
+                {'id': 'item-2', 'name': 'Drill', 'type': 'item'},
+              ],
+            },
+          ],
+        },
+      ];
 
-    final tree = await repository.fetchLocationTree();
+      final tree = await repository.fetchLocationTree();
 
-    expect(adapter.lastRequest?.path, '/api/v1/locations/tree');
-    expect(adapter.lastRequest?.queryParameters, {'withItems': true});
-    expect(tree.single.directItemCount, 1);
-    expect(tree.single.recursiveItemCount, 2);
-    expect(tree.single.children.single.id, 'child');
-  });
+      expect(adapter.lastRequest?.path, '/api/v1/locations/tree');
+      expect(adapter.lastRequest?.queryParameters, {'withItems': true});
+      expect(tree.single.directItemCount, 1);
+      expect(tree.single.recursiveItemCount, 2);
+      expect(tree.single.children.single.id, 'child');
+    },
+  );
 
-  test('fetchLocations only sends filterChildren query parameter when requested', () async {
-    adapter.responseData = [
-      {
+  test(
+    'fetchLocations only sends filterChildren query parameter when requested',
+    () async {
+      adapter.responseData = [
+        {
+          'id': 'loc-1',
+          'name': 'Kitchen',
+          'description': 'Main floor',
+          'createdAt': '2026-05-01T08:30:00.000Z',
+          'updatedAt': '2026-05-02T08:30:00.000Z',
+          'itemCount': 3,
+        },
+      ];
+
+      final defaultLocations = await repository.fetchLocations();
+      expect(adapter.lastRequest?.path, '/api/v1/locations');
+      expect(adapter.lastRequest?.queryParameters, isEmpty);
+      expect(defaultLocations.single.itemCount, 3);
+
+      await repository.fetchLocations(filterChildren: true);
+      expect(adapter.lastRequest?.queryParameters, {'filterChildren': true});
+    },
+  );
+
+  test(
+    'createLocation posts backend field names to /api/v1/locations',
+    () async {
+      adapter.responseData = {
         'id': 'loc-1',
         'name': 'Kitchen',
         'description': 'Main floor',
+        'parent': {'id': 'loc-0', 'name': 'Home'},
+        'children': [],
         'createdAt': '2026-05-01T08:30:00.000Z',
         'updatedAt': '2026-05-02T08:30:00.000Z',
-        'itemCount': 3,
-      },
-    ];
+      };
 
-    final defaultLocations = await repository.fetchLocations();
-    expect(adapter.lastRequest?.path, '/api/v1/locations');
-    expect(adapter.lastRequest?.queryParameters, isEmpty);
-    expect(defaultLocations.single.itemCount, 3);
+      final created = await repository.createLocation(
+        const LocationCreateInput(
+          name: 'Kitchen',
+          description: 'Main floor',
+          parentId: 'loc-0',
+        ),
+      );
 
-    await repository.fetchLocations(filterChildren: true);
-    expect(adapter.lastRequest?.queryParameters, {'filterChildren': true});
-  });
+      expect(adapter.lastRequest?.path, '/api/v1/locations');
+      expect(adapter.lastRequest?.body, {
+        'name': 'Kitchen',
+        'description': 'Main floor',
+        'parentId': 'loc-0',
+      });
+      expect(created.parent?.id, 'loc-0');
+    },
+  );
 
-  test('createLocation posts backend field names to /api/v1/locations', () async {
-    adapter.responseData = {
-      'id': 'loc-1',
-      'name': 'Kitchen',
-      'description': 'Main floor',
-      'parent': {'id': 'loc-0', 'name': 'Home'},
-      'children': [],
-      'createdAt': '2026-05-01T08:30:00.000Z',
-      'updatedAt': '2026-05-02T08:30:00.000Z',
-    };
+  test(
+    'updateLocation puts backend field names to /api/v1/locations/{id}',
+    () async {
+      adapter.responseData = {
+        'id': 'loc-1',
+        'name': 'Kitchen Updated',
+        'description': 'Renamed',
+        'children': [],
+        'createdAt': '2026-05-01T08:30:00.000Z',
+        'updatedAt': '2026-05-03T08:30:00.000Z',
+      };
 
-    final created = await repository.createLocation(
-      const LocationCreateInput(
-        name: 'Kitchen',
-        description: 'Main floor',
-        parentId: 'loc-0',
-      ),
-    );
+      await repository.updateLocation(
+        'loc-1',
+        const LocationUpdateInput(
+          name: 'Kitchen Updated',
+          description: 'Renamed',
+        ),
+      );
 
-    expect(adapter.lastRequest?.path, '/api/v1/locations');
-    expect(adapter.lastRequest?.body, {
-      'name': 'Kitchen',
-      'description': 'Main floor',
-      'parentId': 'loc-0',
-    });
-    expect(created.parent?.id, 'loc-0');
-  });
-
-  test('updateLocation puts backend field names to /api/v1/locations/{id}', () async {
-    adapter.responseData = {
-      'id': 'loc-1',
-      'name': 'Kitchen Updated',
-      'description': 'Renamed',
-      'children': [],
-      'createdAt': '2026-05-01T08:30:00.000Z',
-      'updatedAt': '2026-05-03T08:30:00.000Z',
-    };
-
-    await repository.updateLocation(
-      'loc-1',
-      const LocationUpdateInput(
-        name: 'Kitchen Updated',
-        description: 'Renamed',
-      ),
-    );
-
-    expect(adapter.lastRequest?.path, '/api/v1/locations/loc-1');
-    expect(adapter.lastRequest?.body, {
-      'name': 'Kitchen Updated',
-      'description': 'Renamed',
-      'parentId': null,
-    });
-  });
+      expect(adapter.lastRequest?.path, '/api/v1/locations/loc-1');
+      expect(adapter.lastRequest?.body, {
+        'name': 'Kitchen Updated',
+        'description': 'Renamed',
+        'parentId': null,
+      });
+    },
+  );
 
   test('deleteLocation calls /api/v1/locations/{id}', () async {
     adapter.responseData = null;

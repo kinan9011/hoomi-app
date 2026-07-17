@@ -72,9 +72,7 @@ class ContractFormController extends StateNotifier<ContractFormState> {
       final contract = await _repository.createContract(meterId, request);
       if (mounted) {
         state = state.copyWith(status: ContractFormStatus.success);
-        _ref
-            .read(contractListControllerProvider(meterId).notifier)
-            .refresh();
+        _ref.read(contractListControllerProvider(meterId).notifier).refresh();
       }
       return contract;
     } on DioException catch (error) {
@@ -104,9 +102,7 @@ class ContractFormController extends StateNotifier<ContractFormState> {
       final contract = await _repository.updateContract(contractId, request);
       if (mounted) {
         state = state.copyWith(status: ContractFormStatus.success);
-        _ref
-            .read(contractListControllerProvider(meterId).notifier)
-            .refresh();
+        _ref.read(contractListControllerProvider(meterId).notifier).refresh();
       }
       return contract;
     } on DioException catch (error) {

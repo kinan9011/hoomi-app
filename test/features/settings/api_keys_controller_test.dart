@@ -27,12 +27,13 @@ void main() {
   );
 
   setUp(() {
-      cancelToken = CancelToken();
+    cancelToken = CancelToken();
     mockRepo = MockSettingsRepository();
     container = ProviderContainer(
       overrides: [
         apiKeysControllerProvider.overrideWith(
-          (ref) => ApiKeysController(repository: mockRepo, cancelToken: cancelToken),
+          (ref) =>
+              ApiKeysController(repository: mockRepo, cancelToken: cancelToken),
         ),
       ],
     );
@@ -42,7 +43,9 @@ void main() {
 
   group('ApiKeysController', () {
     test('KEY-01: load() populates apiKeys list', () async {
-      when(() => mockRepo.fetchApiKeys(cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => [key1]);
+      when(
+        () => mockRepo.fetchApiKeys(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => [key1]);
 
       await container.read(apiKeysControllerProvider.notifier).load();
 
@@ -52,7 +55,10 @@ void main() {
 
     test('KEY-02: createKey() returns ApiKey with value field', () async {
       when(
-        () => mockRepo.createApiKey(any(), cancelToken: any(named: 'cancelToken')),
+        () => mockRepo.createApiKey(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
       ).thenAnswer((_) async => key2);
 
       final result = await container
@@ -63,17 +69,22 @@ void main() {
     });
 
     test('KEY-03: deleteKey() removes key from list', () async {
-      when(() => mockRepo.fetchApiKeys(cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => [key1]);
-      when(() => mockRepo.deleteApiKey(any(),
-              cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async {});
+      when(
+        () => mockRepo.fetchApiKeys(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => [key1]);
+      when(
+        () => mockRepo.deleteApiKey(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async {});
 
       final notifier = container.read(apiKeysControllerProvider.notifier);
       await notifier.load();
       await notifier.deleteKey(key1.id);
 
       final state = container.read(apiKeysControllerProvider);
-      final keys =
-          (state.apiKeys as AsyncData<List<ApiKey>>).value;
+      final keys = (state.apiKeys as AsyncData<List<ApiKey>>).value;
       expect(keys.any((k) => k.id == key1.id), isFalse);
     });
   });

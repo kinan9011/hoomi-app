@@ -106,11 +106,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         // 2. Added visual confirmation icon
-        Icon(
-          Icons.mark_email_read_outlined,
-          size: 64,
-          color: colors.accent,
-        ),
+        Icon(Icons.mark_email_read_outlined, size: 64, color: colors.accent),
         const SizedBox(height: HoomiSpacing.md),
         Text(
           l10n.forgotPasswordSuccessTitle,
@@ -176,8 +172,8 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                   return trimmed.isEmpty
                       ? l10n.forgotPasswordEmailRequired
                       : (!trimmed.contains('@')
-                      ? l10n.forgotPasswordEmailInvalid
-                      : null);
+                            ? l10n.forgotPasswordEmailInvalid
+                            : null);
                 },
                 onFieldSubmitted: (_) => _submit(),
               ),
@@ -195,9 +191,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                 const SizedBox(
                   width: 16,
                   height: 16,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2,
-                  ),
+                  child: CircularProgressIndicator(strokeWidth: 2),
                 ),
                 const SizedBox(width: 8),
               ],
@@ -233,7 +227,9 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
           duration: const Duration(milliseconds: 300),
           switchInCurve: Curves.easeOut,
           switchOutCurve: Curves.easeIn,
-          child: _success ? _buildSuccess(l10n, colors) : _buildForm(l10n, colors),
+          child: _success
+              ? _buildSuccess(l10n, colors)
+              : _buildForm(l10n, colors),
         ),
       ),
     );

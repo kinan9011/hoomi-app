@@ -159,8 +159,9 @@ class _AdminSupportLinksScreenState
             const SizedBox(height: HoomiSpacing.md),
             TextFormField(
               controller: _featureCtrl,
-              decoration:
-                  const InputDecoration(labelText: 'Request Feature URL'),
+              decoration: const InputDecoration(
+                labelText: 'Request Feature URL',
+              ),
               keyboardType: TextInputType.url,
               textInputAction: TextInputAction.done,
               onChanged: controller.setFeatureUrl,
@@ -192,8 +193,9 @@ class _AdminSupportLinksScreenState
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
-                onPressed:
-                    (state.isLoading || state.isSaving) ? null : controller.save,
+                onPressed: (state.isLoading || state.isSaving)
+                    ? null
+                    : controller.save,
                 child: state.isSaving
                     ? SizedBox(
                         width: 16,
@@ -253,10 +255,7 @@ class _AdminSupportLinksScreenState
             underline: const SizedBox(),
             items: _iconOptions.entries
                 .map(
-                  (e) => DropdownMenuItem(
-                    value: e.key,
-                    child: Text(e.value),
-                  ),
+                  (e) => DropdownMenuItem(value: e.key, child: Text(e.value)),
                 )
                 .toList(),
             onChanged: (v) {

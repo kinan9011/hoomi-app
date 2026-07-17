@@ -22,10 +22,10 @@ class PrintingManufacturersState {
   });
 
   const PrintingManufacturersState.initial()
-      : status = PrintingManufacturersStatus.initial,
-        manufacturers = const <ManufacturerOut>[],
-        mutationStatus = PrintingManufacturersMutationStatus.idle,
-        error = null;
+    : status = PrintingManufacturersStatus.initial,
+      manufacturers = const <ManufacturerOut>[],
+      mutationStatus = PrintingManufacturersMutationStatus.idle,
+      error = null;
 
   final PrintingManufacturersStatus status;
   final List<ManufacturerOut> manufacturers;
@@ -51,15 +51,17 @@ class PrintingManufacturersState {
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
 final printingManufacturersControllerProvider =
-    StateNotifierProvider<PrintingManufacturersController,
-        PrintingManufacturersState>((ref) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return PrintingManufacturersController(
-    repository: ref.read(printingRepositoryProvider),
-    cancelToken: cancelToken,
-  )..load();
-});
+    StateNotifierProvider<
+      PrintingManufacturersController,
+      PrintingManufacturersState
+    >((ref) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return PrintingManufacturersController(
+        repository: ref.read(printingRepositoryProvider),
+        cancelToken: cancelToken,
+      )..load();
+    });
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 
@@ -68,9 +70,9 @@ class PrintingManufacturersController
   PrintingManufacturersController({
     required PrintingRepository repository,
     required CancelToken cancelToken,
-  })  : _repository = repository,
-        _cancelToken = cancelToken,
-        super(const PrintingManufacturersState.initial());
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(const PrintingManufacturersState.initial());
 
   final PrintingRepository _repository;
   final CancelToken _cancelToken;
@@ -97,11 +99,7 @@ class PrintingManufacturersController
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[PrintingManufacturersController] load failed',
-      );
+      printError(error, null, '[PrintingManufacturersController] load failed');
       state = state.copyWith(
         status: state.manufacturers.isEmpty
             ? PrintingManufacturersStatus.failure
@@ -110,11 +108,7 @@ class PrintingManufacturersController
       );
     } catch (error) {
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[PrintingManufacturersController] load failed',
-      );
+      printError(error, null, '[PrintingManufacturersController] load failed');
       state = state.copyWith(
         status: state.manufacturers.isEmpty
             ? PrintingManufacturersStatus.failure

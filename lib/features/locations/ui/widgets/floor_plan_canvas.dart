@@ -15,13 +15,15 @@ String floorPlanImageUrl({
   required String locationId,
   required String? authToken,
 }) {
-  final uri = Uri.parse('$baseUrl/api/v1/locations/$locationId/floor-plan/image');
+  final uri = Uri.parse(
+    '$baseUrl/api/v1/locations/$locationId/floor-plan/image',
+  );
   return uri
       .replace(
-    queryParameters: (authToken == null || authToken.isEmpty)
-        ? null
-        : {'access_token': authToken},
-  )
+        queryParameters: (authToken == null || authToken.isEmpty)
+            ? null
+            : {'access_token': authToken},
+      )
       .toString();
 }
 
@@ -51,24 +53,21 @@ class FloorPlanCanvas extends ConsumerWidget {
     final imageUrl = (locationId == null || locationId.isEmpty)
         ? null
         : floorPlanImageUrl(
-      baseUrl: baseUrl,
-      locationId: locationId,
-      authToken: authToken,
-    );
+            baseUrl: baseUrl,
+            locationId: locationId,
+            authToken: authToken,
+          );
 
     // Resolve natural image dimensions after first frame
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (imageSize != null || imageUrl == null) return;
-      final imageStream = NetworkImage(imageUrl).resolve(
-        ImageConfiguration.empty,
-      );
+      final imageStream = NetworkImage(
+        imageUrl,
+      ).resolve(ImageConfiguration.empty);
       imageStream.addListener(
         ImageStreamListener((info, _) {
           onImageSizeResolved(
-            Size(
-              info.image.width.toDouble(),
-              info.image.height.toDouble(),
-            ),
+            Size(info.image.width.toDouble(), info.image.height.toDouble()),
           );
         }),
       );
@@ -110,10 +109,7 @@ class FloorPlanCanvas extends ConsumerWidget {
                 Positioned(
                   left: marker.x * imageSize!.width - 6,
                   top: marker.y * imageSize!.height - 6,
-                  child: _MarkerDot(
-                    marker: marker,
-                    onDelete: onDeleteMarker,
-                  ),
+                  child: _MarkerDot(marker: marker, onDelete: onDeleteMarker),
                 ),
           ],
         ),
@@ -123,10 +119,7 @@ class FloorPlanCanvas extends ConsumerWidget {
 }
 
 class _MarkerDot extends StatelessWidget {
-  const _MarkerDot({
-    required this.marker,
-    required this.onDelete,
-  });
+  const _MarkerDot({required this.marker, required this.onDelete});
 
   final FloorPlanMarker marker;
   final ValueChanged<String> onDelete;

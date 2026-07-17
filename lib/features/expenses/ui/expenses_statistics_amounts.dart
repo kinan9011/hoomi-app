@@ -9,10 +9,7 @@ import '../models/expenses_models.dart';
 /// Grouped horizontal bar chart for `AmountsQueryRow`. Two rods per dimension:
 /// income (primary color) + expense (error color).
 class ExpensesAmountsChart extends StatelessWidget {
-  const ExpensesAmountsChart({
-    super.key,
-    required this.rows,
-  });
+  const ExpensesAmountsChart({super.key, required this.rows});
 
   final List<AmountsQueryRow> rows;
 
@@ -98,10 +95,9 @@ class ExpensesAmountsChart extends StatelessWidget {
                   getTitlesWidget: (value, meta) => SideTitleWidget(
                     meta: meta,
                     child: Text(
-                      rows[
-                              (value / (maxY + pad) * rows.length)
-                                  .clamp(0, rows.length - 1)
-                                  .toInt()]
+                      rows[(value / (maxY + pad) * rows.length)
+                              .clamp(0, rows.length - 1)
+                              .toInt()]
                           .dimensionName,
                       style: theme.textTheme.bodySmall,
                       overflow: TextOverflow.ellipsis,

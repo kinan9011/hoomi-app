@@ -30,8 +30,9 @@ class TrashBinState {
     return TrashBinState(
       data: data ?? this.data,
       isSubmitting: isSubmitting ?? this.isSubmitting,
-      sectionError:
-          clearSectionError ? null : (sectionError ?? this.sectionError),
+      sectionError: clearSectionError
+          ? null
+          : (sectionError ?? this.sectionError),
     );
   }
 }
@@ -60,8 +61,9 @@ class TrashBinController extends StateNotifier<TrashBinState> {
   Future<void> load() async {
     state = state.copyWith(data: const AsyncLoading(), clearSectionError: true);
     try {
-      final result =
-          await _repository.fetchTrashItems(cancelToken: _cancelToken);
+      final result = await _repository.fetchTrashItems(
+        cancelToken: _cancelToken,
+      );
       state = state.copyWith(data: AsyncData(result.items));
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
@@ -92,10 +94,7 @@ class TrashBinController extends StateNotifier<TrashBinState> {
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return false;
       printError(e, null, '[TrashBinController] restoreItem failed');
-      state = state.copyWith(
-        isSubmitting: false,
-        sectionError: e.toString(),
-      );
+      state = state.copyWith(isSubmitting: false, sectionError: e.toString());
       return false;
     } catch (error) {
       printError(error, null, '[TrashBinController] restoreItem failed');
@@ -123,10 +122,7 @@ class TrashBinController extends StateNotifier<TrashBinState> {
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return false;
       printError(e, null, '[TrashBinController] permanentlyDelete failed');
-      state = state.copyWith(
-        isSubmitting: false,
-        sectionError: e.toString(),
-      );
+      state = state.copyWith(isSubmitting: false, sectionError: e.toString());
       return false;
     } catch (error) {
       printError(error, null, '[TrashBinController] permanentlyDelete failed');

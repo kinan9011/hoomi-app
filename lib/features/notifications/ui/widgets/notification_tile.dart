@@ -56,18 +56,14 @@ class NotificationTile extends StatelessWidget {
           children: [
             Text(
               notification.message,
-              style: textTheme.bodySmall?.copyWith(
-                color: colors.inkSoft,
-              ),
+              style: textTheme.bodySmall?.copyWith(color: colors.inkSoft),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
             const SizedBox(height: HoomiSpacing.xs),
             Text(
               _formatRelativeTime(notification.createdAt),
-              style: textTheme.bodySmall?.copyWith(
-                color: colors.inkSoft,
-              ),
+              style: textTheme.bodySmall?.copyWith(color: colors.inkSoft),
             ),
           ],
         ),
@@ -79,12 +75,7 @@ class NotificationTile extends StatelessWidget {
     // Unread: wrap Card with 4dp accent left border
     return Container(
       decoration: BoxDecoration(
-        border: Border(
-          left: BorderSide(
-            color: colors.accent,
-            width: 4,
-          ),
-        ),
+        border: Border(left: BorderSide(color: colors.accent, width: 4)),
       ),
       child: card,
     );

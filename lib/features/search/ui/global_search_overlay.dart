@@ -132,23 +132,25 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
     });
 
     try {
-      final itemsFuture = ref.read(itemsRepositoryProvider).fetchItems(
-            ItemsQuery(search: query, pageSize: 10),
-          );
-      final foodFuture = ref.read(foodRepositoryProvider).fetchFoodItems(
-            FoodItemQuery(q: query, limit: 5),
-          );
-      final suppliesFuture = ref.read(suppliesRepositoryProvider).fetchSupplyItems(
-            SupplyItemQuery(search: query, pageSize: 5),
-          );
+      final itemsFuture = ref
+          .read(itemsRepositoryProvider)
+          .fetchItems(ItemsQuery(search: query, pageSize: 10));
+      final foodFuture = ref
+          .read(foodRepositoryProvider)
+          .fetchFoodItems(FoodItemQuery(q: query, limit: 5));
+      final suppliesFuture = ref
+          .read(suppliesRepositoryProvider)
+          .fetchSupplyItems(SupplyItemQuery(search: query, pageSize: 5));
       final tagsFuture = ref.read(tagsRepositoryProvider).fetchTags();
-      final locationsFuture = ref.read(locationsRepositoryProvider).fetchLocations();
-      final recipesFuture = ref.read(recipesRepositoryProvider).fetchRecipes(
-            RecipeQuery(q: query),
-          );
-      final shoppingFuture = ref.read(shoppingRepositoryProvider).fetchLists(
-            const ShoppingListQuery(),
-          );
+      final locationsFuture = ref
+          .read(locationsRepositoryProvider)
+          .fetchLocations();
+      final recipesFuture = ref
+          .read(recipesRepositoryProvider)
+          .fetchRecipes(RecipeQuery(q: query));
+      final shoppingFuture = ref
+          .read(shoppingRepositoryProvider)
+          .fetchLists(const ShoppingListQuery());
 
       final results = await Future.wait([
         itemsFuture,
@@ -264,10 +266,7 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
   Widget _buildBody(AppLocalizations l10n, ThemeData theme) {
     // Error state.
     if (_error != null) {
-      return EmptyStateView(
-        icon: Icons.error_outline,
-        title: _error!,
-      );
+      return EmptyStateView(icon: Icons.error_outline, title: _error!);
     }
 
     final queryText = _controller.text.trim();
@@ -287,14 +286,12 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
     // Loading indicator above results area.
     if (_isLoading) {
       return Column(
-        children: [
-          const LinearProgressIndicator(minHeight: 2),
-          const Spacer(),
-        ],
+        children: [const LinearProgressIndicator(minHeight: 2), const Spacer()],
       );
     }
 
-    final hasAnyResults = _results.isNotEmpty ||
+    final hasAnyResults =
+        _results.isNotEmpty ||
         _foodResults.isNotEmpty ||
         _supplyResults.isNotEmpty ||
         _tagResults.isNotEmpty ||
@@ -313,7 +310,8 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
 
     // Results list.
     if (hasAnyResults) {
-      final hasPantryResults = _foodResults.isNotEmpty ||
+      final hasPantryResults =
+          _foodResults.isNotEmpty ||
           _supplyResults.isNotEmpty ||
           _tagResults.isNotEmpty ||
           _locationResults.isNotEmpty ||
@@ -385,10 +383,7 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                l10n.globalSearchRecent,
-                style: theme.textTheme.titleMedium,
-              ),
+              Text(l10n.globalSearchRecent, style: theme.textTheme.titleMedium),
               TextButton(
                 onPressed: () async {
                   await ref.read(recentSearchesStoreProvider).clear();
@@ -499,7 +494,9 @@ class _PantrySearchSection extends StatelessWidget {
           ListTile(
             leading: const Icon(Icons.inventory_2_outlined),
             title: Text(supply.name),
-            subtitle: supply.category != null ? Text(supply.category!.name) : null,
+            subtitle: supply.category != null
+                ? Text(supply.category!.name)
+                : null,
             onTap: () {
               onClose();
               onNavigate(Routes.pantrySuppliesDetail_(id: supply.id));
@@ -583,9 +580,6 @@ class _PantrySearchSection extends StatelessWidget {
       }
     }
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: rows,
-    );
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: rows);
   }
 }

@@ -95,23 +95,25 @@ void main() {
     );
   });
 
-  test('refreshLowStock falls back to local calc on repository failure',
-      () async {
-    final repo = _FakeSpoolsRepo()
-      ..spoolsResult = [_spool(weightTotal: 1000, weightRemaining: 50)]
-      ..lowStockError = DioException(
-        requestOptions: RequestOptions(path: '/low'),
-        type: DioExceptionType.badResponse,
-      );
-    final container = _container(repo);
-    await container.read(printingSpoolsControllerProvider.notifier).load();
-    await Future<void>.delayed(const Duration(milliseconds: 50));
+  test(
+    'refreshLowStock falls back to local calc on repository failure',
+    () async {
+      final repo = _FakeSpoolsRepo()
+        ..spoolsResult = [_spool(weightTotal: 1000, weightRemaining: 50)]
+        ..lowStockError = DioException(
+          requestOptions: RequestOptions(path: '/low'),
+          type: DioExceptionType.badResponse,
+        );
+      final container = _container(repo);
+      await container.read(printingSpoolsControllerProvider.notifier).load();
+      await Future<void>.delayed(const Duration(milliseconds: 50));
 
-    final state = container.read(printingSpoolsControllerProvider);
-    expect(state.lowStockSource, LowStockSource.local);
-    expect(state.lowStockSpools, isNotEmpty);
-    expect(state.lowStockError, isA<DioException>());
-  });
+      final state = container.read(printingSpoolsControllerProvider);
+      expect(state.lowStockSource, LowStockSource.local);
+      expect(state.lowStockSpools, isNotEmpty);
+      expect(state.lowStockError, isA<DioException>());
+    },
+  );
 
   test('deleteSpool calls repository and reloads the list', () async {
     final repo = _FakeSpoolsRepo()..spoolsResult = [_spool(id: 'spool-1')];
