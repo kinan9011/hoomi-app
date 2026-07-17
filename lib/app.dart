@@ -4,6 +4,7 @@ import 'package:app_links/app_links.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_quill/flutter_quill.dart';
 
 import 'features/payments/data/payment_repository.dart';
 import 'features/payments/data/subscription_status_notifier.dart';
@@ -153,7 +154,10 @@ class _HoomiAppState extends ConsumerState<HoomiApp> {
         ),
         themeMode: appearance.themeMode,
         locale: locale,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: const [
+          ...AppLocalizations.localizationsDelegates,
+          FlutterQuillLocalizations.delegate,
+        ],
         supportedLocales: AppLocalizations.supportedLocales,
         debugShowCheckedModeBanner: false,
         routerConfig: router,
