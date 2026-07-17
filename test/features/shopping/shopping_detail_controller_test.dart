@@ -1,12 +1,21 @@
 import 'dart:async';
+import 'dart:convert';
 
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/api/server_config_provider.dart';
 import 'package:hoomi_app/core/pantry/pantry_enums.dart';
+import 'package:hoomi_app/core/theme/appearance_notifier.dart';
+import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/features/shopping/data/shopping_analytics_controller.dart';
 import 'package:hoomi_app/features/shopping/data/shopping_detail_controller.dart';
 import 'package:hoomi_app/features/shopping/data/shopping_repository.dart';
 import 'package:hoomi_app/features/shopping/data/shopping_sse_service.dart';
 import 'package:hoomi_app/features/shopping/models/shopping_models.dart';
+import 'package:hoomi_app/features/shopping/ui/shopping_list_detail_screen.dart';
+import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockShoppingRepository extends Mock implements ShoppingRepository {}
@@ -16,6 +25,90 @@ const _list = ShoppingListOut(
   name: 'List',
   status: ShoppingListStatus.active,
 );
+
+class _DelayedPreferencesStore implements ServerPreferencesStore {
+  _DelayedPreferencesStore(this._values);
+
+  final Map<String, String> _values;
+  final Completer<void> _loadGate = Completer<void>();
+
+  void releaseLoad() => _loadGate.complete();
+
+  @override
+  Future<String?> getString(String key) async {
+    final value = _values[key];
+    await _loadGate.future;
+    return value;
+  }
+
+  @override
+  Future<void> setString(String key, String value) async {
+    _values[key] = value;
+  }
+
+  @override
+  Future<void> remove(String key) async {
+    _values.remove(key);
+  }
+}
+
+void _stubDetailRepository(_MockShoppingRepository repo) {
+  when(
+    () => repo.fetchList('list-1', cancelToken: any(named: 'cancelToken')),
+  ).thenAnswer((_) async => _list);
+  when(
+    () => repo.fetchItems('list-1', cancelToken: any(named: 'cancelToken')),
+  ).thenAnswer(
+    (_) async => const [
+      ShoppingItemOut(
+        id: 'a',
+        name: 'Apples',
+        quantity: 1,
+        unit: 'x',
+        checked: false,
+      ),
+      ShoppingItemOut(
+        id: 'b',
+        name: 'Bananas',
+        quantity: 1,
+        unit: 'x',
+        checked: false,
+      ),
+    ],
+  );
+  when(
+    () => repo.fetchStores(cancelToken: any(named: 'cancelToken')),
+  ).thenAnswer((_) async => const <StoreOut>[]);
+}
+
+Widget _detailScreen(
+  _MockShoppingRepository repo,
+  ServerPreferencesStore prefs,
+) {
+  return ProviderScope(
+    overrides: [
+      shoppingRepositoryProvider.overrideWithValue(repo),
+      shoppingSSEProvider(
+        'list-1',
+      ).overrideWith((ref) => const Stream.empty()),
+      appPreferencesStoreProvider.overrideWithValue(prefs),
+      seasonalProvider(
+        DateTime.now().month,
+      ).overrideWith((ref) async => const SeasonalResult()),
+    ],
+    child: MaterialApp(
+      theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: const ShoppingListDetailScreen(listId: 'list-1'),
+    ),
+  );
+}
 
 void main() {
   setUpAll(() {
@@ -80,5 +173,93 @@ void main() {
         expect(state.isSseConnected, isTrue);
       },
     );
+  });
+
+  testWidgets('custom order survives leaving and reopening the list', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(1200, 900));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    final repo = _MockShoppingRepository();
+    final prefs = InMemoryServerStore();
+    _stubDetailRepository(repo);
+
+    Future<void> pumpScreen() => tester.pumpWidget(
+      _detailScreen(repo, prefs),
+    );
+
+    await pumpScreen();
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.sort));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Custom Order'));
+    await tester.pumpAndSettle();
+
+    tester
+        .widget<ReorderableListView>(find.byType(ReorderableListView))
+        .onReorder(1, 0);
+    await tester.pumpAndSettle();
+
+    expect(await prefs.getString('shopping_list_sort_list-1'), 'custom');
+    expect(
+      jsonDecode((await prefs.getString('shopping_list_custom_order_list-1'))!),
+      ['b', 'a'],
+    );
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
+    await pumpScreen();
+    await tester.pumpAndSettle();
+
+    final titles = tester
+        .widgetList<CheckboxListTile>(find.byType(CheckboxListTile))
+        .map((tile) => (tile.title as Text).data)
+        .toList();
+    expect(titles, ['Bananas', 'Apples']);
+  });
+
+  testWidgets('malformed custom order does not suppress saved sort', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(1200, 900));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    final repo = _MockShoppingRepository();
+    final prefs = InMemoryServerStore();
+    _stubDetailRepository(repo);
+    await prefs.setString('shopping_list_sort_list-1', 'custom');
+    await prefs.setString('shopping_list_custom_order_list-1', '{bad');
+
+    await tester.pumpWidget(_detailScreen(repo, prefs));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ReorderableListView), findsOneWidget);
+  });
+
+  testWidgets('delayed preference load does not overwrite a new sort choice', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(1200, 900));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    final repo = _MockShoppingRepository();
+    final prefs = _DelayedPreferencesStore({
+      'shopping_list_sort_list-1': 'name_asc',
+    });
+    _stubDetailRepository(repo);
+
+    await tester.pumpWidget(_detailScreen(repo, prefs));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.sort));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Custom Order'));
+    await tester.pumpAndSettle();
+
+    prefs.releaseLoad();
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ReorderableListView), findsOneWidget);
+    expect(await prefs.getString('shopping_list_sort_list-1'), 'custom');
   });
 }

@@ -1,9 +1,12 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/pantry/pantry_enums.dart';
 import '../../../core/routing/app_router.dart';
+import '../../../core/theme/appearance_notifier.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
@@ -52,6 +55,53 @@ class _ShoppingListDetailScreenState
   String? _storeFilter;
   ItemSort _sort = ItemSort.nameAsc;
   List<String>? _customOrderIds;
+  bool _sortChanged = false;
+  bool _customOrderChanged = false;
+
+  String get _sortPreferenceKey => 'shopping_list_sort_${widget.listId}';
+  String get _customOrderPreferenceKey =>
+      'shopping_list_custom_order_${widget.listId}';
+
+  @override
+  void initState() {
+    super.initState();
+    _loadPreferences();
+  }
+
+  Future<void> _loadPreferences() async {
+    final prefs = ref.read(appPreferencesStoreProvider);
+    ItemSort? sort;
+    List<String>? order;
+    try {
+      sort = _ItemSortCodec.fromKey(await prefs.getString(_sortPreferenceKey));
+    } catch (_) {}
+    try {
+      final rawOrder = await prefs.getString(_customOrderPreferenceKey);
+      if (rawOrder != null) {
+        final decoded = jsonDecode(rawOrder);
+        if (decoded is List) order = decoded.whereType<String>().toList();
+      }
+    } catch (_) {}
+    if (!mounted) return;
+    setState(() {
+      if (!_sortChanged && sort != null) _sort = sort;
+      if (!_customOrderChanged) _customOrderIds = order;
+    });
+  }
+
+  Future<void> _saveSortPreference(ItemSort sort) {
+    return ref
+        .read(appPreferencesStoreProvider)
+        .setString(_sortPreferenceKey, sort.key);
+  }
+
+  Future<void> _saveCustomOrder() {
+    final order = _customOrderIds;
+    if (order == null) return Future<void>.value();
+    return ref
+        .read(appPreferencesStoreProvider)
+        .setString(_customOrderPreferenceKey, jsonEncode(order));
+  }
 
   Future<void> _completeWithUnlinkedSheet() async {
     try {
@@ -519,7 +569,13 @@ class _ShoppingListDetailScreenState
                 stores: storesState.stores,
                 onCategory: (v) => setState(() => _categoryFilter = v),
                 onStore: (v) => setState(() => _storeFilter = v),
-                onSort: (s) => setState(() => _sort = s),
+                onSort: (s) {
+                  setState(() {
+                    _sort = s;
+                    _sortChanged = true;
+                  });
+                  _saveSortPreference(s);
+                },
               ),
               if (isActive) _InlineAddRow(listId: widget.listId),
               Expanded(
@@ -600,29 +656,37 @@ class _ShoppingListDetailScreenState
     }
 
     if (_sort == ItemSort.custom) {
+      final currentIds = state.items.map((item) => item.id).toList();
+      final currentIdSet = currentIds.toSet();
+      final reconciled = [
+        ...?_customOrderIds?.where(currentIdSet.contains),
+        ...currentIds.where((id) => !(_customOrderIds?.contains(id) ?? false)),
+      ];
+      _customOrderIds = reconciled;
       return ReorderableListView.builder(
         itemCount: items.length,
         onReorder: (int oldIndex, int newIndex) {
           setState(() {
             final originalNewIndex = newIndex;
             if (oldIndex < newIndex) newIndex -= 1;
-            
-            _customOrderIds ??= state.items.map((e) => e.id).toList();
+
             final oldId = items[oldIndex].id;
             _customOrderIds!.remove(oldId);
-            
+
             if (originalNewIndex < items.length) {
               final targetId = items[originalNewIndex].id;
-              final targetIdx = _customOrderIds!.indexOf(targetId);
-              if (targetIdx != -1) {
-                _customOrderIds!.insert(targetIdx, oldId);
-              } else {
+              final targetIndex = _customOrderIds!.indexOf(targetId);
+              if (targetIndex == -1) {
                 _customOrderIds!.add(oldId);
+              } else {
+                _customOrderIds!.insert(targetIndex, oldId);
               }
             } else {
               _customOrderIds!.add(oldId);
             }
+            _customOrderChanged = true;
           });
+          _saveCustomOrder();
         },
         itemBuilder: (_, i) => buildItem(i),
       );
@@ -640,6 +704,23 @@ class _ShoppingListDetailScreenState
 enum _ShareFormat { text, csv }
 
 enum ItemSort { nameAsc, qtyAsc, originAsc, custom }
+
+extension _ItemSortCodec on ItemSort {
+  String get key => switch (this) {
+    ItemSort.nameAsc => 'name_asc',
+    ItemSort.qtyAsc => 'qty_asc',
+    ItemSort.originAsc => 'origin_asc',
+    ItemSort.custom => 'custom',
+  };
+
+  static ItemSort fromKey(String? key) => switch (key) {
+    'name_asc' => ItemSort.nameAsc,
+    'qty_asc' => ItemSort.qtyAsc,
+    'origin_asc' => ItemSort.originAsc,
+    'custom' => ItemSort.custom,
+    _ => ItemSort.nameAsc,
+  };
+}
 
 class _HeaderStrip extends StatelessWidget {
   const _HeaderStrip({required this.state});
