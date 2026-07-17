@@ -52,7 +52,11 @@ class ShoppingStoresScreen extends ConsumerWidget {
         onPressed: () => _showCreateStoreSheet(context, ref),
         child: const Icon(Icons.add),
       ),
-      body: state.stores.isEmpty
+      body: RefreshIndicator(
+        onRefresh: () async {
+          state;
+        },
+        child: state.stores.isEmpty
           ? Center(
               child: EmptyStateView(
                 icon: Icons.store_outlined,
@@ -103,7 +107,7 @@ class ShoppingStoresScreen extends ConsumerWidget {
                 );
               },
             ),
-    );
+      ));
   }
 
   void _showCreateStoreSheet(BuildContext context, WidgetRef ref) {
