@@ -10605,4 +10605,52 @@ class AppLocalizationsAr extends AppLocalizations {
   String mealPlanBulkDone(int count, int created, int skipped) {
     return 'Added $count recipe(s) ($created items, $skipped skipped)';
   }
+
+  @override
+  String get shoppingListTabActive => 'Active';
+
+  @override
+  String get shoppingListTabCompleted => 'Completed';
+
+  @override
+  String get shoppingListTabArchived => 'Archived';
+
+  @override
+  String get shoppingListsLoading => 'Loading lists…';
+
+  @override
+  String get shoppingListsLoadFailure =>
+      'Could not load lists. Check your connection and try again.';
+
+  @override
+  String get shoppingNoActiveListsTitle => 'No active lists';
+
+  @override
+  String get shoppingNoActiveListsSubtitle =>
+      'Create a shopping list to get started.';
+
+  @override
+  String get shoppingNoCompletedListsTitle => 'No completed lists';
+
+  @override
+  String get shoppingNoCompletedListsSubtitle =>
+      'Completed lists will appear here.';
+
+  @override
+  String get shoppingNoArchivedListsTitle => 'No archived lists';
+
+  @override
+  String get shoppingNoArchivedListsSubtitle =>
+      'Archived lists will appear here.';
+
+  @override
+  String get shoppingCreateListTooltip => 'Create list';
+
+  @override
+  String get shoppingRetry => 'Retry';
+
+  @override
+  String shoppingBudgetPrefix(String amount) {
+    return 'budget $amount';
+  }
 }

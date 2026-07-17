@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../l10n/app_localizations.dart';
 import '../../../../core/pantry/pantry_enums.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
@@ -17,6 +18,8 @@ class ShoppingListCard extends ConsumerWidget {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final density = ref.watch(appearanceNotifierProvider).density;
     final textTheme = Theme.of(context).textTheme;
+    final l10n = AppLocalizations.of(context)!;
+    
     final progress = list.itemCount == 0
         ? 0.0
         : list.checkedCount / list.itemCount;
@@ -27,9 +30,9 @@ class ShoppingListCard extends ConsumerWidget {
       ShoppingListStatus.archived => colors.inkMuted,
     };
     final statusLabel = switch (list.status) {
-      ShoppingListStatus.active => 'Active',
-      ShoppingListStatus.completed => 'Completed',
-      ShoppingListStatus.archived => 'Archived',
+      ShoppingListStatus.active => l10n.shoppingListTabActive,
+      ShoppingListStatus.completed => l10n.shoppingListTabCompleted,
+      ShoppingListStatus.archived => l10n.shoppingListTabArchived,
     };
 
     return Card(
@@ -42,6 +45,8 @@ class ShoppingListCard extends ConsumerWidget {
       ),
       child: InkWell(
         onTap: onTap,
+        hoverColor: colors.surfaceAlt.withValues(alpha: 0.5),
+        focusColor: colors.surfaceAlt.withValues(alpha: 0.5),
         child: Padding(
           padding: EdgeInsets.all(density.cardPad),
           child: Column(
@@ -59,6 +64,7 @@ class ShoppingListCard extends ConsumerWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
+                  const SizedBox(width: HoomiSpacing.sm),
                   Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: HoomiSpacing.sm,
@@ -112,7 +118,7 @@ class ShoppingListCard extends ConsumerWidget {
                   const SizedBox(width: HoomiSpacing.sm),
                   if (list.budget > 0)
                     Text(
-                      'budget ${(list.budget / 100).toStringAsFixed(0)}',
+                      l10n.shoppingBudgetPrefix((list.budget / 100).toStringAsFixed(0)),
                       style: textTheme.labelSmall?.copyWith(
                         color: colors.inkMuted,
                       ),

@@ -242,5 +242,26 @@
   "foodUnitName": "{unit, select, piece{Stück} gram{g} kilogram{kg} milligram{mg} ounce{oz} pound{lb} liter{L} milliliter{ml} cup{Tasse} tablespoon{EL} teaspoon{TL} fluidOunce{fl oz} can{Dose} package{Packung} bunch{Bund} pinch{Prise} dash{Spritzer} slice{Scheibe} clove{Zehe} stick{Stück} handful{Handvoll} other{{unit}}}",
   "foodDetailAddQuantityLabel": "Chargenmenge",
   "foodDetailConsumeQuantityLabel": "Zu verbrauchende Menge",
-  "shoppingListNotFound": "Liste nicht gefunden. Möglicherweise wurde sie gelöscht."
+  "shoppingListNotFound": "Liste nicht gefunden. Möglicherweise wurde sie gelöscht.",
+  "shoppingListTabActive": "Active",
+  "shoppingListTabCompleted": "Completed",
+  "shoppingListTabArchived": "Archived",
+  "shoppingListsLoading": "Loading lists…",
+  "shoppingListsLoadFailure": "Could not load lists. Check your connection and try again.",
+  "shoppingNoActiveListsTitle": "No active lists",
+  "shoppingNoActiveListsSubtitle": "Create a shopping list to get started.",
+  "shoppingNoCompletedListsTitle": "No completed lists",
+  "shoppingNoCompletedListsSubtitle": "Completed lists will appear here.",
+  "shoppingNoArchivedListsTitle": "No archived lists",
+  "shoppingNoArchivedListsSubtitle": "Archived lists will appear here.",
+  "shoppingCreateListTooltip": "Create list",
+  "shoppingRetry": "Retry",
+  "shoppingBudgetPrefix": "budget {amount}",
+  "@shoppingBudgetPrefix": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
 }

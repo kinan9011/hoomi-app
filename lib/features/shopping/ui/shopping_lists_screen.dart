@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../l10n/app_localizations.dart';
 import '../../../core/routing/app_router.dart';
-import '../../../core/theme/hoomi_colors.dart';
+
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
-import '../../../core/widgets/section_header.dart';
 import '../../../core/theme/appearance_notifier.dart';
 import '../../../core/pantry/pantry_enums.dart';
 import '../data/shopping_lists_controller.dart';
@@ -61,28 +61,31 @@ class _ShoppingListsScreenState extends ConsumerState<ShoppingListsScreen>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Shopping Lists'),
+        title: Text(l10n.shoppingListsTitle),
         bottom: TabBar(
           controller: _tabController,
-          tabs: const [
-            Tab(text: 'Active'),
-            Tab(text: 'Completed'),
-            Tab(text: 'Archived'),
+          // Center the tabs for larger screens
+          tabAlignment: TabAlignment.center,
+          isScrollable: true,
+          tabs: [
+            Tab(text: l10n.shoppingListTabActive),
+            Tab(text: l10n.shoppingListTabCompleted),
+            Tab(text: l10n.shoppingListTabArchived),
           ],
         ),
         actions: [
-          // ponytail: SSE indicator disabled in hub — wire it to a stateful
-          // controller (not constant false) to avoid dead UI.
           IconButton(
             icon: const Icon(Icons.store_outlined),
-            tooltip: 'Stores',
+            tooltip: l10n.shoppingStoresTitle,
             onPressed: () => context.push(Routes.shoppingStores_),
           ),
           IconButton(
             icon: const Icon(Icons.analytics_outlined),
-            tooltip: 'Analytics',
+            tooltip: l10n.shoppingAnalyticsTitle,
             onPressed: () => context.push(Routes.shoppingAnalytics_),
           ),
         ],
@@ -91,20 +94,20 @@ class _ShoppingListsScreenState extends ConsumerState<ShoppingListsScreen>
         controller: _tabController,
         children: [
           _ActiveTab(onCreateList: _showCreateSheet),
-          const _FilteredTab(
+          _FilteredTab(
             status: ShoppingListStatus.completed,
-            emptyHeading: 'No completed lists',
-            emptyBody: 'Completed lists will appear here.',
+            emptyHeading: l10n.shoppingNoCompletedListsTitle,
+            emptyBody: l10n.shoppingNoCompletedListsSubtitle,
           ),
-          const _FilteredTab(
+          _FilteredTab(
             status: ShoppingListStatus.archived,
-            emptyHeading: 'No archived lists',
-            emptyBody: 'Archived lists will appear here.',
+            emptyHeading: l10n.shoppingNoArchivedListsTitle,
+            emptyBody: l10n.shoppingNoArchivedListsSubtitle,
           ),
         ],
       ),
       floatingActionButton: FloatingActionButton(
-        tooltip: 'Create list',
+        tooltip: l10n.shoppingCreateListTooltip,
         onPressed: _showCreateSheet,
         child: const Icon(Icons.add),
       ),
@@ -119,40 +122,14 @@ class _ActiveTab extends ConsumerWidget {
 
   final VoidCallback onCreateList;
 
-  void _showAllTemplates(
-    BuildContext context,
-    WidgetRef ref,
-    List<ShoppingListOut> templates,
-  ) {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      builder: (_) => SafeArea(
-        child: ListView(
-          shrinkWrap: true,
-          children: [
-            for (final t in templates)
-              ListTile(
-                leading: const Icon(Icons.dashboard_customize_outlined),
-                title: Text(t.name),
-                onTap: () {
-                  Navigator.of(context).pop();
-                  ref
-                      .read(shoppingListsControllerProvider.notifier)
-                      .createFromTemplate(t.id);
-                },
-              ),
-          ],
-        ),
-      ),
-    );
-  }
+
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(shoppingListsControllerProvider);
     final controller = ref.read(shoppingListsControllerProvider.notifier);
     final density = ref.watch(appearanceNotifierProvider).density;
+    final l10n = AppLocalizations.of(context)!;
 
     // Filter items locally so we don't mutate shared state
     final activeItems = state.items
@@ -160,13 +137,13 @@ class _ActiveTab extends ConsumerWidget {
         .toList();
 
     if (state.status == ShoppingListsStatus.loading && state.items.isEmpty) {
-      return const LoadingView(message: 'Loading lists...');
+      return LoadingView(message: l10n.shoppingListsLoading);
     }
 
     if (state.status == ShoppingListsStatus.failure && state.items.isEmpty) {
       return ErrorView(
-        message: 'Could not load lists. Check your connection and try again.',
-        retryLabel: 'Retry',
+        message: l10n.shoppingListsLoadFailure,
+        retryLabel: l10n.shoppingRetry,
         onRetry: controller.retry,
       );
     }
@@ -175,11 +152,11 @@ class _ActiveTab extends ConsumerWidget {
       return Center(
         child: EmptyStateView(
           icon: Icons.shopping_cart_outlined,
-          title: 'No active lists',
-          subtitle: 'Create a shopping list to get started.',
+          title: l10n.shoppingNoActiveListsTitle,
+          subtitle: l10n.shoppingNoActiveListsSubtitle,
           action: FilledButton(
             onPressed: onCreateList,
-            child: const Text('Create list'),
+            child: Text(l10n.shoppingCreateListTooltip),
           ),
         ),
       );
@@ -191,15 +168,18 @@ class _ActiveTab extends ConsumerWidget {
         slivers: [
           SliverPadding(
             padding: EdgeInsets.all(density.cardPad),
-            sliver: SliverList(
+            sliver: SliverGrid(
+              gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                maxCrossAxisExtent: 400,
+                mainAxisExtent: 140, // Height mapping active cards
+                mainAxisSpacing: density.gap,
+                crossAxisSpacing: density.gap,
+              ),
               delegate: SliverChildBuilderDelegate(
-                (context, i) => Padding(
-                  padding: EdgeInsets.only(bottom: density.gap),
-                  child: ShoppingListCard(
-                    list: activeItems[i],
-                    onTap: () => context.push(
-                      Routes.shoppingListDetail_(id: activeItems[i].id),
-                    ),
+                (context, i) => ShoppingListCard(
+                  list: activeItems[i],
+                  onTap: () => context.push(
+                    Routes.shoppingListDetail_(id: activeItems[i].id),
                   ),
                 ),
                 childCount: activeItems.length,
@@ -230,19 +210,20 @@ class _FilteredTab extends ConsumerWidget {
     final state = ref.watch(shoppingListsControllerProvider);
     final controller = ref.read(shoppingListsControllerProvider.notifier);
     final density = ref.watch(appearanceNotifierProvider).density;
+    final l10n = AppLocalizations.of(context)!;
 
     final filtered = state.items
         .where((l) => l.status == status && !l.isTemplate)
         .toList();
 
     if (state.status == ShoppingListsStatus.loading && state.items.isEmpty) {
-      return const LoadingView(message: 'Loading lists...');
+      return LoadingView(message: l10n.shoppingListsLoading);
     }
 
     if (state.status == ShoppingListsStatus.failure && state.items.isEmpty) {
       return ErrorView(
-        message: 'Could not load lists. Check your connection and try again.',
-        retryLabel: 'Retry',
+        message: l10n.shoppingListsLoadFailure,
+        retryLabel: l10n.shoppingRetry,
         onRetry: controller.retry,
       );
     }
@@ -259,15 +240,29 @@ class _FilteredTab extends ConsumerWidget {
 
     return RefreshIndicator(
       onRefresh: controller.refresh,
-      child: ListView.separated(
-        padding: EdgeInsets.all(density.cardPad),
-        itemCount: filtered.length,
-        separatorBuilder: (_, _) => SizedBox(height: density.gap),
-        itemBuilder: (context, i) => ShoppingListCard(
-          list: filtered[i],
-          onTap: () =>
-              context.push(Routes.shoppingListDetail_(id: filtered[i].id)),
-        ),
+      child: CustomScrollView(
+        slivers: [
+          SliverPadding(
+            padding: EdgeInsets.all(density.cardPad),
+            sliver: SliverGrid(
+              gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                maxCrossAxisExtent: 400,
+                mainAxisExtent: 140, // Height mapping completed/archived cards
+                mainAxisSpacing: density.gap,
+                crossAxisSpacing: density.gap,
+              ),
+              delegate: SliverChildBuilderDelegate(
+                (context, i) => ShoppingListCard(
+                  list: filtered[i],
+                  onTap: () => context.push(
+                    Routes.shoppingListDetail_(id: filtered[i].id),
+                  ),
+                ),
+                childCount: filtered.length,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

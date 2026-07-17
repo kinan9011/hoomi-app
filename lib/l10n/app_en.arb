@@ -7114,7 +7114,6 @@
   "shoppingShareText": "Copy as text",
   "shoppingShareCsv": "Copy as CSV",
   "shoppingLoadingStores": "Loading stores…",
-  "shoppingStoresTitle": "Stores",
   "shoppingAddStore": "Add store",
   "shoppingNoStoresTitle": "No stores saved",
   "shoppingNoStoresSubtitle": "Add a store to enable trip mode and aisle grouping.",
@@ -7289,6 +7288,27 @@
       },
       "skipped": {
         "type": "int"
+      }
+    }
+  },
+  "shoppingListTabActive": "Active",
+  "shoppingListTabCompleted": "Completed",
+  "shoppingListTabArchived": "Archived",
+  "shoppingListsLoading": "Loading lists…",
+  "shoppingListsLoadFailure": "Could not load lists. Check your connection and try again.",
+  "shoppingNoActiveListsTitle": "No active lists",
+  "shoppingNoActiveListsSubtitle": "Create a shopping list to get started.",
+  "shoppingNoCompletedListsTitle": "No completed lists",
+  "shoppingNoCompletedListsSubtitle": "Completed lists will appear here.",
+  "shoppingNoArchivedListsTitle": "No archived lists",
+  "shoppingNoArchivedListsSubtitle": "Archived lists will appear here.",
+  "shoppingCreateListTooltip": "Create list",
+  "shoppingRetry": "Retry",
+  "shoppingBudgetPrefix": "budget {amount}",
+  "@shoppingBudgetPrefix": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
       }
     }
   }

@@ -19681,6 +19681,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Added {count} recipe(s) ({created} items, {skipped} skipped)'**
   String mealPlanBulkDone(int count, int created, int skipped);
+
+  /// No description provided for @shoppingListTabActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get shoppingListTabActive;
+
+  /// No description provided for @shoppingListTabCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get shoppingListTabCompleted;
+
+  /// No description provided for @shoppingListTabArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get shoppingListTabArchived;
+
+  /// No description provided for @shoppingListsLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading lists…'**
+  String get shoppingListsLoading;
+
+  /// No description provided for @shoppingListsLoadFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load lists. Check your connection and try again.'**
+  String get shoppingListsLoadFailure;
+
+  /// No description provided for @shoppingNoActiveListsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No active lists'**
+  String get shoppingNoActiveListsTitle;
+
+  /// No description provided for @shoppingNoActiveListsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a shopping list to get started.'**
+  String get shoppingNoActiveListsSubtitle;
+
+  /// No description provided for @shoppingNoCompletedListsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No completed lists'**
+  String get shoppingNoCompletedListsTitle;
+
+  /// No description provided for @shoppingNoCompletedListsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed lists will appear here.'**
+  String get shoppingNoCompletedListsSubtitle;
+
+  /// No description provided for @shoppingNoArchivedListsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No archived lists'**
+  String get shoppingNoArchivedListsTitle;
+
+  /// No description provided for @shoppingNoArchivedListsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived lists will appear here.'**
+  String get shoppingNoArchivedListsSubtitle;
+
+  /// No description provided for @shoppingCreateListTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Create list'**
+  String get shoppingCreateListTooltip;
+
+  /// No description provided for @shoppingRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get shoppingRetry;
+
+  /// No description provided for @shoppingBudgetPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'budget {amount}'**
+  String shoppingBudgetPrefix(String amount);
 }
 
 class _AppLocalizationsDelegate

@@ -3332,5 +3332,26 @@
   "pantryBatchPriceInvalid": "أدخل سعرًا صحيحًا",
   "foodUnitName": "{unit, select, piece{قطعة} gram{غ} kilogram{كغ} milligram{ملغ} ounce{أونصة} pound{رطل} liter{لتر} milliliter{مل} cup{كوب} tablespoon{ملعقة كبيرة} teaspoon{ملعقة صغيرة} fluidOunce{أونصة سائلة} can{علبة} package{عبوة} bunch{حزمة} pinch{رشة} dash{رشة} slice{شريحة} clove{فص} stick{قطعة} handful{حفنة} other{{unit}}}",
   "foodDetailAddQuantityLabel": "كمية الدفعة",
-  "foodDetailConsumeQuantityLabel": "الكمية المراد استهلاكها"
+  "foodDetailConsumeQuantityLabel": "الكمية المراد استهلاكها",
+  "shoppingListTabActive": "Active",
+  "shoppingListTabCompleted": "Completed",
+  "shoppingListTabArchived": "Archived",
+  "shoppingListsLoading": "Loading lists…",
+  "shoppingListsLoadFailure": "Could not load lists. Check your connection and try again.",
+  "shoppingNoActiveListsTitle": "No active lists",
+  "shoppingNoActiveListsSubtitle": "Create a shopping list to get started.",
+  "shoppingNoCompletedListsTitle": "No completed lists",
+  "shoppingNoCompletedListsSubtitle": "Completed lists will appear here.",
+  "shoppingNoArchivedListsTitle": "No archived lists",
+  "shoppingNoArchivedListsSubtitle": "Archived lists will appear here.",
+  "shoppingCreateListTooltip": "Create list",
+  "shoppingRetry": "Retry",
+  "shoppingBudgetPrefix": "budget {amount}",
+  "@shoppingBudgetPrefix": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
 }
