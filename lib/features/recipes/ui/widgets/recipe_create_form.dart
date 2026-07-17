@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/quill_delta_codec.dart';
 import '../../../../core/widgets/quill_editor.dart';
 import '../../../../features/food/models/food_models.dart';
 import '../../../../features/recipes/data/recipes_repository.dart';
@@ -86,19 +87,10 @@ class RecipeCreateFormState extends ConsumerState<RecipeCreateForm> {
       text: init?.nutrition?.sodium?.toString() ?? '',
     );
 
-    _instructionsDelta = _decodeDelta(init?.instructions);
-    _notesDelta = _decodeDelta(init?.notes);
+    _instructionsDelta = decodeQuillDelta(init?.instructions);
+    _notesDelta = decodeQuillDelta(init?.notes);
     _categoryId = init?.category?.id;
     _loadCategories();
-  }
-
-  static List<dynamic> _decodeDelta(String? raw) {
-    if (raw == null || raw.trim().isEmpty) return const [];
-    try {
-      final v = jsonDecode(raw);
-      if (v is List) return v;
-    } catch (_) {}
-    return const [];
   }
 
   Future<void> _loadCategories() async {
@@ -148,8 +140,8 @@ class RecipeCreateFormState extends ConsumerState<RecipeCreateForm> {
     _fiberCtrl.text = detail.nutrition?.fiber?.toString() ?? '';
     _sugarCtrl.text = detail.nutrition?.sugar?.toString() ?? '';
     _sodiumCtrl.text = detail.nutrition?.sodium?.toString() ?? '';
-    _instructionsDelta = _decodeDelta(detail.instructions);
-    _notesDelta = _decodeDelta(detail.notes);
+    _instructionsDelta = decodeQuillDelta(detail.instructions);
+    _notesDelta = decodeQuillDelta(detail.notes);
     setState(() => _categoryId = detail.category?.id);
   }
 

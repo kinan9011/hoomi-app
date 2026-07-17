@@ -244,10 +244,15 @@ class _RecipeCreateScreenState extends ConsumerState<RecipeCreateScreen> {
   Future<void> _showAddIngredientDialog(
     RecipeDetailController controller,
   ) async {
-    final result = await showRecipeIngredientEditDialog(context);
-    if (result is RecipeIngredientCreate) {
-      await controller.addIngredient(result);
-    }
+    await showRecipeIngredientEditDialog(
+      context,
+      onCreate: (payload) async {
+        await controller.addIngredient(payload);
+        return ref.read(recipeDetailControllerProvider(widget.recipeId!))
+                .ingredientStatus ==
+            RecipeMutationStatus.success;
+      },
+    );
   }
 
   Future<void> _showEditIngredientDialog(
@@ -325,21 +330,26 @@ class _RecipeCreateScreenState extends ConsumerState<RecipeCreateScreen> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SectionHeader(
-            label: 'Steps',
-            actionLabel: 'Add',
-            onAction: () => showRecipeStepEditDialog(
-              context: context,
-              recipeId: widget.recipeId!,
-            ),
+        SectionHeader(
+          label: 'Steps',
+          actionLabel: 'Add',
+          onAction: () => showRecipeStepEditDialog(
+            context: context,
+            recipeId: widget.recipeId!,
+            onCreate: (payload) async {
+              await controller.createStep(payload);
+              return ref.read(recipeDetailControllerProvider(widget.recipeId!))
+                  .stepStatus == RecipeMutationStatus.success;
+            },
           ),
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
-            child: Text(
-              l10n.recipeDetailNotesEmpty,
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
+          child: Text(
+            l10n.recipeDetailNotesEmpty,
+            style: Theme.of(context).textTheme.bodyMedium,
           ),
+        ),
         ],
       );
     }
@@ -352,6 +362,11 @@ class _RecipeCreateScreenState extends ConsumerState<RecipeCreateScreen> {
           onAction: () => showRecipeStepEditDialog(
             context: context,
             recipeId: widget.recipeId!,
+            onCreate: (payload) async {
+              await controller.createStep(payload);
+              return ref.read(recipeDetailControllerProvider(widget.recipeId!))
+                  .stepStatus == RecipeMutationStatus.success;
+            },
           ),
         ),
         ReorderableListView.builder(
@@ -419,6 +434,15 @@ class _RecipeCreateScreenState extends ConsumerState<RecipeCreateScreen> {
                     context: context,
                     recipeId: widget.recipeId!,
                     initial: step,
+                    onUpdate: (payload) async {
+                      await controller.updateStep(step.id, payload);
+                      return ref
+                              .read(recipeDetailControllerProvider(
+                                widget.recipeId!,
+                              ))
+                              .stepStatus ==
+                          RecipeMutationStatus.success;
+                    },
                   ),
                 ),
                 IconButton(

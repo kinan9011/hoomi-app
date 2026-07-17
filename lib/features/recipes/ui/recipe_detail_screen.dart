@@ -15,6 +15,7 @@ import '../../../core/widgets/hoomi_network_image.dart';
 import '../../../core/widgets/image_viewer/image_viewer_entry.dart';
 import '../../../core/widgets/image_viewer/viewer_image.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/quill_delta_codec.dart';
 import '../../../core/widgets/quill_editor.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../l10n/app_localizations.dart';
@@ -30,6 +31,7 @@ import 'widgets/recipe_readiness_badge.dart';
 import 'widgets/recipe_step_row.dart';
 import 'widgets/recipe_tag_row.dart';
 import 'widgets/recipe_link_picker_sheet.dart';
+import 'widgets/recipe_step_edit_dialog.dart';
 
 class RecipeDetailScreen extends ConsumerStatefulWidget {
   const RecipeDetailScreen({super.key, required this.recipeId});
@@ -1038,23 +1040,21 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
     return '${now.year}-${pad2(now.month)}-01,${now.year}-${pad2(now.month)}-${pad2(lastDay)}';
   }
 
-  static List<dynamic> _decodeDelta(String? raw) {
-    if (raw == null || raw.trim().isEmpty) return const [];
-    try {
-      final v = jsonDecode(raw);
-      if (v is List) return v;
-    } catch (_) {}
-    return const [];
-  }
+  static List<dynamic> _decodeDelta(String? raw) => decodeQuillDelta(raw);
 
   void _showAddIngredientDialog(
     BuildContext context,
     RecipeDetailController controller,
   ) async {
-    final result = await showRecipeIngredientEditDialog(context);
-    if (result is RecipeIngredientCreate) {
-      await controller.addIngredient(result);
-    }
+    await showRecipeIngredientEditDialog(
+      context,
+      onCreate: (payload) async {
+        await controller.addIngredient(payload);
+        return ref.read(recipeDetailControllerProvider(widget.recipeId))
+                .ingredientStatus ==
+            RecipeMutationStatus.success;
+      },
+    );
   }
 
   void _showEditIngredientDialog(
@@ -1072,13 +1072,15 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
     BuildContext context,
     RecipeDetailController controller,
   ) {
-    showDialog<void>(
+    showRecipeStepEditDialog(
       context: context,
-      builder: (_) => _StepEditDialog(
-        onSave: (title, body) {
-          controller.createStep(RecipeStepCreate(title: title, body: body));
-        },
-      ),
+      recipeId: widget.recipeId,
+      onCreate: (payload) async {
+        await controller.createStep(payload);
+        return ref.read(recipeDetailControllerProvider(widget.recipeId))
+                .stepStatus ==
+            RecipeMutationStatus.success;
+      },
     );
   }
 
@@ -1087,17 +1089,16 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
     RecipeDetailController controller,
     RecipeStepOut step,
   ) {
-    showDialog<void>(
+    showRecipeStepEditDialog(
       context: context,
-      builder: (_) => _StepEditDialog(
-        initial: step,
-        onSave: (title, body) {
-          controller.updateStep(
-            step.id,
-            RecipeStepUpdate(title: title, body: body),
-          );
-        },
-      ),
+      recipeId: widget.recipeId,
+      initial: step,
+      onUpdate: (payload) async {
+        await controller.updateStep(step.id, payload);
+        return ref.read(recipeDetailControllerProvider(widget.recipeId))
+                .stepStatus ==
+            RecipeMutationStatus.success;
+      },
     );
   }
 }
@@ -1264,69 +1265,6 @@ class _NotesEditorState extends State<_NotesEditor> {
         widget.onChanged(d);
       },
       minHeight: 160,
-    );
-  }
-}
-
-class _StepEditDialog extends StatefulWidget {
-  const _StepEditDialog({this.initial, required this.onSave});
-  final RecipeStepOut? initial;
-  final void Function(String title, String body) onSave;
-
-  @override
-  State<_StepEditDialog> createState() => _StepEditDialogState();
-}
-
-class _StepEditDialogState extends State<_StepEditDialog> {
-  late final TextEditingController _titleCtrl;
-  late final TextEditingController _bodyCtrl;
-
-  @override
-  void initState() {
-    super.initState();
-    _titleCtrl = TextEditingController(text: widget.initial?.title ?? '');
-    _bodyCtrl = TextEditingController(text: widget.initial?.body ?? '');
-  }
-
-  @override
-  void dispose() {
-    _titleCtrl.dispose();
-    _bodyCtrl.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AlertDialog(
-      title: Text(widget.initial == null ? 'Add Step' : 'Edit Step'),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          TextField(
-            controller: _titleCtrl,
-            decoration: const InputDecoration(labelText: 'Title'),
-          ),
-          const SizedBox(height: 8),
-          TextField(
-            controller: _bodyCtrl,
-            decoration: const InputDecoration(labelText: 'Body'),
-            maxLines: 4,
-          ),
-        ],
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
-        ),
-        FilledButton(
-          onPressed: () {
-            widget.onSave(_titleCtrl.text.trim(), _bodyCtrl.text.trim());
-            Navigator.pop(context);
-          },
-          child: const Text('Save'),
-        ),
-      ],
     );
   }
 }

@@ -10,23 +10,42 @@ import '../../data/recipe_detail_controller.dart';
 import '../../models/recipe_models.dart';
 
 /// Shows the step edit/create dialog. Returns true on save, false on cancel.
+///
+/// In add mode, if [onCreate] is provided the dialog performs the mutation
+/// itself (so "Save & add another" can reset without popping). In edit mode
+/// the dialog also performs the mutation when [onUpdate] is provided.
 Future<bool> showRecipeStepEditDialog({
   required BuildContext context,
   required String recipeId,
   RecipeStepOut? initial,
+  Future<bool> Function(RecipeStepCreate payload)? onCreate,
+  Future<bool> Function(RecipeStepUpdate payload)? onUpdate,
 }) async {
   final result = await showDialog<bool>(
     context: context,
-    builder: (_) => RecipeStepEditDialog(recipeId: recipeId, initial: initial),
+    builder: (_) => RecipeStepEditDialog(
+      recipeId: recipeId,
+      initial: initial,
+      onCreate: onCreate,
+      onUpdate: onUpdate,
+    ),
   );
   return result == true;
 }
 
 class RecipeStepEditDialog extends ConsumerStatefulWidget {
-  const RecipeStepEditDialog({super.key, required this.recipeId, this.initial});
+  const RecipeStepEditDialog({
+    super.key,
+    required this.recipeId,
+    this.initial,
+    this.onCreate,
+    this.onUpdate,
+  });
 
   final String recipeId;
   final RecipeStepOut? initial;
+  final Future<bool> Function(RecipeStepCreate payload)? onCreate;
+  final Future<bool> Function(RecipeStepUpdate payload)? onUpdate;
 
   @override
   ConsumerState<RecipeStepEditDialog> createState() =>
@@ -39,6 +58,8 @@ class _RecipeStepEditDialogState extends ConsumerState<RecipeStepEditDialog> {
   late final TextEditingController _durationCtrl;
   late final List<TextEditingController> _subStepCtrls;
   bool _uploading = false;
+  bool _submitting = false;
+  final FocusNode _titleFocus = FocusNode();
 
   @override
   void initState() {
@@ -64,6 +85,7 @@ class _RecipeStepEditDialogState extends ConsumerState<RecipeStepEditDialog> {
     for (final c in _subStepCtrls) {
       c.dispose();
     }
+    _titleFocus.dispose();
     super.dispose();
   }
 
@@ -75,6 +97,18 @@ class _RecipeStepEditDialogState extends ConsumerState<RecipeStepEditDialog> {
     setState(() {
       _subStepCtrls.removeAt(index).dispose();
     });
+  }
+
+  void _resetForNext() {
+    _titleCtrl.clear();
+    _bodyCtrl.clear();
+    _durationCtrl.clear();
+    for (final c in _subStepCtrls) {
+      c.dispose();
+    }
+    _subStepCtrls.clear();
+    setState(() {});
+    _titleFocus.requestFocus();
   }
 
   Future<void> _uploadPhoto() async {
@@ -98,7 +132,7 @@ class _RecipeStepEditDialogState extends ConsumerState<RecipeStepEditDialog> {
     }
   }
 
-  Future<void> _save() async {
+  RecipeStepCreate? _buildCreate() {
     final title = _titleCtrl.text.trim();
     final body = _bodyCtrl.text.trim();
     final duration = int.tryParse(_durationCtrl.text.trim());
@@ -106,45 +140,111 @@ class _RecipeStepEditDialogState extends ConsumerState<RecipeStepEditDialog> {
         .map((c) => c.text.trim())
         .where((t) => t.isNotEmpty)
         .toList();
-    if (body.isEmpty && subs.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Provide instructions or sub-steps')),
-      );
-      return;
-    }
-
+    if (body.isEmpty && subs.isEmpty) return null;
     final subStepPayload = subs.isEmpty
         ? null
         : [
             for (var i = 0; i < subs.length; i++)
               SubStepData(text: subs[i], durationMinutes: 0, position: i),
           ];
-
-    final controller = ref.read(
-      recipeDetailControllerProvider(widget.recipeId).notifier,
+    return RecipeStepCreate(
+      title: title.isEmpty ? null : title,
+      body: body.isEmpty ? null : body,
+      durationMinutes: duration,
+      subSteps: subStepPayload,
     );
+  }
 
+  RecipeStepUpdate? _buildUpdate() {
+    final title = _titleCtrl.text.trim();
+    final body = _bodyCtrl.text.trim();
+    final duration = int.tryParse(_durationCtrl.text.trim());
+    final subs = _subStepCtrls
+        .map((c) => c.text.trim())
+        .where((t) => t.isNotEmpty)
+        .toList();
+    if (body.isEmpty && subs.isEmpty) return null;
+    final subStepPayload = subs.isEmpty
+        ? null
+        : [
+            for (var i = 0; i < subs.length; i++)
+              SubStepData(text: subs[i], durationMinutes: 0, position: i),
+          ];
+    return RecipeStepUpdate(
+      title: title.isEmpty ? null : title,
+      body: body.isEmpty ? null : body,
+      durationMinutes: duration,
+      subSteps: subStepPayload,
+    );
+  }
+
+  Future<void> _save() async {
+    if (_submitting) return;
     if (widget.initial == null) {
-      await controller.createStep(
-        RecipeStepCreate(
-          title: title.isEmpty ? null : title,
-          body: body.isEmpty ? null : body,
-          durationMinutes: duration,
-          subSteps: subStepPayload,
-        ),
-      );
+      final create = _buildCreate();
+      if (create == null) {
+        _showValidationError();
+        return;
+      }
+      final onCreate = widget.onCreate;
+      if (onCreate == null) {
+        // ponytail: legacy path — caller without controller wiring.
+        final controller = ref.read(
+          recipeDetailControllerProvider(widget.recipeId).notifier,
+        );
+        await controller.createStep(create);
+        if (!mounted) return;
+        Navigator.pop(context, true);
+        return;
+      }
+      setState(() => _submitting = true);
+      final ok = await onCreate(create);
+      if (!mounted) return;
+      setState(() => _submitting = false);
+      if (ok) Navigator.pop(context, true);
     } else {
-      await controller.updateStep(
-        widget.initial!.id,
-        RecipeStepUpdate(
-          title: title.isEmpty ? null : title,
-          body: body.isEmpty ? null : body,
-          durationMinutes: duration,
-          subSteps: subStepPayload,
-        ),
-      );
+      final update = _buildUpdate();
+      if (update == null) {
+        _showValidationError();
+        return;
+      }
+      final onUpdate = widget.onUpdate;
+      if (onUpdate == null) {
+        final controller = ref.read(
+          recipeDetailControllerProvider(widget.recipeId).notifier,
+        );
+        await controller.updateStep(widget.initial!.id, update);
+        if (!mounted) return;
+        Navigator.pop(context, true);
+        return;
+      }
+      setState(() => _submitting = true);
+      final ok = await onUpdate(update);
+      if (!mounted) return;
+      setState(() => _submitting = false);
+      if (ok) Navigator.pop(context, true);
     }
-    if (mounted) Navigator.pop(context, true);
+  }
+
+  Future<void> _saveAndAddMore() async {
+    final onCreate = widget.onCreate;
+    if (onCreate == null || _submitting) return;
+    final create = _buildCreate();
+    if (create == null) {
+      _showValidationError();
+      return;
+    }
+    setState(() => _submitting = true);
+    final ok = await onCreate(create);
+    if (!mounted) return;
+    setState(() => _submitting = false);
+    if (ok) _resetForNext();
+  }
+
+  void _showValidationError() {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Provide instructions or sub-steps')),
+    );
   }
 
   @override
@@ -152,6 +252,7 @@ class _RecipeStepEditDialogState extends ConsumerState<RecipeStepEditDialog> {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
     final isEdit = widget.initial != null;
+    final canAddMore = !isEdit && widget.onCreate != null;
     return AlertDialog(
       title: Text(isEdit ? 'Edit Step' : 'Add Step'),
       content: SizedBox(
@@ -162,6 +263,8 @@ class _RecipeStepEditDialogState extends ConsumerState<RecipeStepEditDialog> {
             children: [
               TextField(
                 controller: _titleCtrl,
+                focusNode: _titleFocus,
+                autofocus: !isEdit,
                 decoration: const InputDecoration(
                   labelText: 'Title (optional)',
                 ),
@@ -260,10 +363,22 @@ class _RecipeStepEditDialogState extends ConsumerState<RecipeStepEditDialog> {
       ),
       actions: [
         TextButton(
-          onPressed: () => Navigator.pop(context, false),
+          onPressed: _submitting ? null : () => Navigator.pop(context, false),
           child: const Text('Cancel'),
         ),
-        FilledButton(onPressed: _save, child: const Text('Save')),
+        if (canAddMore)
+          TextButton(
+            onPressed: _submitting ? null : _saveAndAddMore,
+            child: const Text('Save & add another'),
+          ),
+        FilledButton(
+          onPressed: _submitting ? null : _save,
+          child: Text(
+            _submitting
+                ? 'Saving…'
+                : (isEdit ? 'Save' : 'Add'),
+          ),
+        ),
       ],
     );
   }
