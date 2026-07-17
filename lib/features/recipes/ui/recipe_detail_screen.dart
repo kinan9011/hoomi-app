@@ -24,6 +24,7 @@ import '../models/recipe_models.dart';
 
 import 'widgets/recipe_add_to_list_sheet.dart';
 import 'widgets/recipe_gallery_manager.dart';
+import 'widgets/recipe_ingredient_edit_dialog.dart';
 import 'widgets/recipe_ingredient_row.dart';
 import 'widgets/recipe_readiness_badge.dart';
 import 'widgets/recipe_step_row.dart';
@@ -1049,141 +1050,22 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
   void _showAddIngredientDialog(
     BuildContext context,
     RecipeDetailController controller,
-  ) {
-    final nameCtrl = TextEditingController();
-    final qtyCtrl = TextEditingController(text: '1');
-    final unitCtrl = TextEditingController();
-    var optional = false;
-    showDialog<void>(
-      context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setState) => AlertDialog(
-          title: const Text('Add Ingredient'),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                controller: nameCtrl,
-                decoration: const InputDecoration(labelText: 'Name *'),
-              ),
-              const SizedBox(height: 8),
-              TextField(
-                controller: qtyCtrl,
-                keyboardType: TextInputType.number,
-                decoration: const InputDecoration(labelText: 'Quantity'),
-              ),
-              const SizedBox(height: 8),
-              TextField(
-                controller: unitCtrl,
-                decoration: const InputDecoration(
-                  labelText: 'Unit (e.g. g, ml, cup)',
-                ),
-              ),
-              const SizedBox(height: 8),
-              CheckboxListTile(
-                value: optional,
-                onChanged: (v) => setState(() => optional = v ?? false),
-                title: const Text('Optional'),
-                contentPadding: EdgeInsets.zero,
-              ),
-            ],
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx),
-              child: const Text('Cancel'),
-            ),
-            FilledButton(
-              onPressed: () {
-                final name = nameCtrl.text.trim();
-                if (name.isEmpty) return;
-                controller.addIngredient(
-                  RecipeIngredientCreate(
-                    name: name,
-                    quantity: num.tryParse(qtyCtrl.text) ?? 1,
-                    unit: unitCtrl.text.trim(),
-                    optional: optional,
-                  ),
-                );
-                Navigator.pop(ctx);
-              },
-              child: const Text('Add'),
-            ),
-          ],
-        ),
-      ),
-    );
+  ) async {
+    final result = await showRecipeIngredientEditDialog(context);
+    if (result is RecipeIngredientCreate) {
+      await controller.addIngredient(result);
+    }
   }
 
   void _showEditIngredientDialog(
     BuildContext context,
     RecipeDetailController controller,
     RecipeIngredientOut ing,
-  ) {
-    final nameCtrl = TextEditingController(text: ing.name);
-    final qtyCtrl = TextEditingController(text: ing.quantity.toString());
-    final unitCtrl = TextEditingController(text: ing.unit);
-    var optional = ing.optional;
-    showDialog<void>(
-      context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setState) => AlertDialog(
-          title: const Text('Edit Ingredient'),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                controller: nameCtrl,
-                decoration: const InputDecoration(labelText: 'Name *'),
-              ),
-              const SizedBox(height: 8),
-              TextField(
-                controller: qtyCtrl,
-                keyboardType: TextInputType.number,
-                decoration: const InputDecoration(labelText: 'Quantity'),
-              ),
-              const SizedBox(height: 8),
-              TextField(
-                controller: unitCtrl,
-                decoration: const InputDecoration(
-                  labelText: 'Unit (e.g. g, ml, cup)',
-                ),
-              ),
-              const SizedBox(height: 8),
-              CheckboxListTile(
-                value: optional,
-                onChanged: (v) => setState(() => optional = v ?? false),
-                title: const Text('Optional'),
-                contentPadding: EdgeInsets.zero,
-              ),
-            ],
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx),
-              child: const Text('Cancel'),
-            ),
-            FilledButton(
-              onPressed: () {
-                final name = nameCtrl.text.trim();
-                if (name.isEmpty) return;
-                controller.updateIngredient(
-                  ing.id,
-                  RecipeIngredientUpdate(
-                    name: name,
-                    quantity: num.tryParse(qtyCtrl.text) ?? ing.quantity,
-                    unit: unitCtrl.text.trim(),
-                    optional: optional,
-                  ),
-                );
-                Navigator.pop(ctx);
-              },
-              child: const Text('Save'),
-            ),
-          ],
-        ),
-      ),
-    );
+  ) async {
+    final result = await showRecipeIngredientEditDialog(context, initial: ing);
+    if (result is RecipeIngredientUpdate) {
+      await controller.updateIngredient(ing.id, result);
+    }
   }
 
   void _showAddStepDialog(

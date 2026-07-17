@@ -53,6 +53,18 @@ class _HoomiQuillEditorState extends State<HoomiQuillEditor> {
   }
 
   @override
+  void didUpdateWidget(covariant HoomiQuillEditor oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // ponytail: parent prefill() (e.g. edit-mode load) mutates the delta
+    // after first mount. Without this hook the controller keeps the empty
+    // Document from initState and the editor stays blank.
+    if (!identical(widget.initialDelta, oldWidget.initialDelta) &&
+        (widget.initialDelta?.isNotEmpty ?? false)) {
+      _controller.document = Document.fromJson(widget.initialDelta as List);
+    }
+  }
+
+  @override
   void dispose() {
     _controller.removeListener(_emitChange);
     _controller.dispose();

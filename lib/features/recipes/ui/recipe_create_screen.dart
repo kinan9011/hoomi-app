@@ -8,12 +8,17 @@ import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/section_header.dart';
+import '../../../l10n/app_localizations.dart';
+import '../data/recipe_detail_controller.dart';
 import '../data/recipes_repository.dart';
 import '../models/recipe_models.dart';
-import 'package:hoomi_app/l10n/app_localizations.dart';
-
 import 'widgets/recipe_create_form.dart';
+import 'widgets/recipe_gallery_manager.dart';
+import 'widgets/recipe_ingredient_edit_dialog.dart';
+import 'widgets/recipe_ingredient_row.dart';
 import 'widgets/recipe_scrape_preview.dart';
+import 'widgets/recipe_step_edit_dialog.dart';
 
 class RecipeCreateScreen extends ConsumerStatefulWidget {
   const RecipeCreateScreen({super.key, this.recipeId});
@@ -34,7 +39,6 @@ class _RecipeCreateScreenState extends ConsumerState<RecipeCreateScreen> {
   String? _scrapeError;
   bool _isImporting = false;
   String? _jsonError;
-  bool _loadingDetail = false;
 
   bool get _isEdit => widget.recipeId != null;
 
@@ -44,10 +48,6 @@ class _RecipeCreateScreenState extends ConsumerState<RecipeCreateScreen> {
     _urlCtrl = TextEditingController();
     _jsonCtrl = TextEditingController();
     _urlCtrl.addListener(() => setState(() {}));
-    if (_isEdit) {
-      _loadingDetail = true;
-      WidgetsBinding.instance.addPostFrameCallback((_) => _loadForEdit());
-    }
   }
 
   @override
@@ -55,22 +55,6 @@ class _RecipeCreateScreenState extends ConsumerState<RecipeCreateScreen> {
     _urlCtrl.dispose();
     _jsonCtrl.dispose();
     super.dispose();
-  }
-
-  Future<void> _loadForEdit() async {
-    try {
-      final detail = await ref
-          .read(recipesRepositoryProvider)
-          .fetchRecipe(widget.recipeId!);
-      if (!mounted) return;
-      setState(() => _loadingDetail = false);
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        _createFormKey.currentState?.prefill(detail);
-      });
-    } catch (_) {
-      if (!mounted) return;
-      setState(() => _loadingDetail = false);
-    }
   }
 
   Future<void> _onManualSave(RecipeCreate create) async {
@@ -120,7 +104,17 @@ class _RecipeCreateScreenState extends ConsumerState<RecipeCreateScreen> {
           .updateRecipe(widget.recipeId!, update);
       if (!mounted) return;
       setState(() => _isLoading = false);
-      context.pop();
+      // ponytail: refresh the live detail so ingredient/step/gallery
+      // mutations that ran while the form was open stay consistent.
+      ref
+          .read(recipeDetailControllerProvider(widget.recipeId!).notifier)
+          .refresh();
+      final messenger = ScaffoldMessenger.of(context);
+      messenger.clearSnackBars();
+      messenger.showSnackBar(
+        const SnackBar(content: Text('Recipe updated')),
+      );
+      if (mounted) context.pop();
     } catch (_) {
       if (!mounted) return;
       setState(() => _isLoading = false);
@@ -247,19 +241,287 @@ class _RecipeCreateScreenState extends ConsumerState<RecipeCreateScreen> {
     }
   }
 
+  Future<void> _showAddIngredientDialog(
+    RecipeDetailController controller,
+  ) async {
+    final result = await showRecipeIngredientEditDialog(context);
+    if (result is RecipeIngredientCreate) {
+      await controller.addIngredient(result);
+    }
+  }
+
+  Future<void> _showEditIngredientDialog(
+    RecipeDetailController controller,
+    RecipeIngredientOut ing,
+  ) async {
+    final result =
+        await showRecipeIngredientEditDialog(context, initial: ing);
+    if (result is RecipeIngredientUpdate) {
+      await controller.updateIngredient(ing.id, result);
+    }
+  }
+
+  Widget _ingredientsSection(
+    RecipeOut detail,
+    RecipeDetailController controller,
+    HoomiColors colors,
+    TextTheme textTheme,
+  ) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SectionHeader(
+          label: 'Ingredients',
+          actionLabel: 'Add',
+          onAction: () => _showAddIngredientDialog(controller),
+        ),
+        if (detail.ingredients.isEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
+            child: Text(
+              'No ingredients yet.',
+              style: textTheme.bodyMedium?.copyWith(color: colors.inkMuted),
+            ),
+          )
+        else
+          ListView.separated(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: detail.ingredients.length,
+            separatorBuilder: (_, __) =>
+                Divider(color: colors.hairlineSoft, height: 1),
+            itemBuilder: (_, i) {
+              final ing = detail.ingredients[i];
+              return Row(
+                children: [
+                  Expanded(child: RecipeIngredientRow(ingredient: ing)),
+                  IconButton(
+                    icon: const Icon(Icons.edit_outlined, size: 20),
+                    onPressed: () =>
+                        _showEditIngredientDialog(controller, ing),
+                  ),
+                  IconButton(
+                    icon: Icon(
+                      Icons.delete_outline,
+                      color: colors.danger,
+                      size: 20,
+                    ),
+                    onPressed: () => controller.deleteIngredient(ing.id),
+                  ),
+                ],
+              );
+            },
+          ),
+      ],
+    );
+  }
+
+  Widget _stepsSection(
+    RecipeOut detail,
+    RecipeDetailController controller,
+  ) {
+    final l10n = AppLocalizations.of(context)!;
+    if (detail.steps.isEmpty) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SectionHeader(
+            label: 'Steps',
+            actionLabel: 'Add',
+            onAction: () => showRecipeStepEditDialog(
+              context: context,
+              recipeId: widget.recipeId!,
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
+            child: Text(
+              l10n.recipeDetailNotesEmpty,
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+          ),
+        ],
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SectionHeader(
+          label: 'Steps',
+          actionLabel: 'Add',
+          onAction: () => showRecipeStepEditDialog(
+            context: context,
+            recipeId: widget.recipeId!,
+          ),
+        ),
+        ReorderableListView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: detail.steps.length,
+          buildDefaultDragHandles: false,
+          onReorder: (oldIndex, newIndex) {
+            if (newIndex > oldIndex) newIndex--;
+            final ids = detail.steps.map((s) => s.id).toList();
+            final id = ids.removeAt(oldIndex);
+            ids.insert(newIndex, id);
+            controller.reorderSteps(ids);
+          },
+          itemBuilder: (_, i) {
+            final step = detail.steps[i];
+            return Row(
+              key: ValueKey(step.id),
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ReorderableDragStartListener(
+                  index: i,
+                  child: const Padding(
+                    padding: EdgeInsets.only(right: HoomiSpacing.xs),
+                    child: Icon(Icons.drag_handle, size: 20),
+                  ),
+                ),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: HoomiSpacing.sm,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (step.title.isNotEmpty)
+                          Text(
+                            step.title,
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleMedium
+                                ?.copyWith(fontWeight: FontWeight.w700),
+                          ),
+                        if (step.body.isNotEmpty)
+                          Text(step.body),
+                        if (step.durationMinutes > 0)
+                          Text(
+                            '${step.durationMinutes} min',
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodySmall
+                                ?.copyWith(
+                                  color: Theme.of(context)
+                                      .extension<HoomiColors>()!
+                                      .inkSoft,
+                                ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.edit_outlined, size: 20),
+                  onPressed: () => showRecipeStepEditDialog(
+                    context: context,
+                    recipeId: widget.recipeId!,
+                    initial: step,
+                  ),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.delete_outline, size: 20),
+                  onPressed: () => controller.deleteStep(step.id),
+                ),
+              ],
+            );
+          },
+        ),
+      ],
+    );
+  }
+
+  Widget _gallerySection(RecipeOut detail, AppLocalizations l10n) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SectionHeader(label: l10n.recipeGalleryTitle),
+        const SizedBox(height: HoomiSpacing.sm),
+        RecipeGalleryManager(
+          recipeId: widget.recipeId!,
+          photos: detail.photos,
+        ),
+      ],
+    );
+  }
+
   Widget _manualTab() {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
 
-    if (_loadingDetail) {
-      return Scaffold(body: LoadingView(message: l10n.recipeListLoading));
+    if (_isEdit) {
+      final state = ref.watch(
+        recipeDetailControllerProvider(widget.recipeId!),
+      );
+      if (state.status == RecipeDetailStatus.loading ||
+          state.detail == null) {
+        return Scaffold(
+          body: LoadingView(message: l10n.recipeListLoading),
+        );
+      }
+      final detail = state.detail!;
+      final controller = ref.read(
+        recipeDetailControllerProvider(widget.recipeId!).notifier,
+      );
+      final textTheme = Theme.of(context).textTheme;
+      return Scaffold(
+        body: SingleChildScrollView(
+          padding: const EdgeInsets.all(HoomiSpacing.md),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              RecipeCreateForm(
+                key: _createFormKey,
+                initial: detail,
+                onSave: _onManualEdit,
+              ),
+              const SizedBox(height: HoomiSpacing.lg),
+              _ingredientsSection(detail, controller, colors, textTheme),
+              const SizedBox(height: HoomiSpacing.lg),
+              _stepsSection(detail, controller),
+              const SizedBox(height: HoomiSpacing.lg),
+              _gallerySection(detail, l10n),
+              const SizedBox(height: HoomiSpacing.xl),
+            ],
+          ),
+        ),
+        bottomNavigationBar: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(
+              HoomiSpacing.md,
+              0,
+              HoomiSpacing.md,
+              HoomiSpacing.md,
+            ),
+            child: FilledButton(
+              onPressed: _isLoading
+                  ? null
+                  : () => _createFormKey.currentState?.submit(),
+              child: _isLoading
+                  ? SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: colors.accentInk,
+                      ),
+                    )
+                  : Text(l10n.recipeCreateSave),
+            ),
+          ),
+        ),
+      );
     }
 
     return Scaffold(
-      body: RecipeCreateForm(
-        key: _createFormKey,
-        initial: null, // loaded via _loadForEdit in edit mode
-        onSave: _isEdit ? _onManualEdit : _onManualSave,
+      body: SingleChildScrollView(
+        child: RecipeCreateForm(
+          key: _createFormKey,
+          initial: null,
+          onSave: _onManualSave,
+        ),
       ),
       bottomNavigationBar: SafeArea(
         child: Padding(

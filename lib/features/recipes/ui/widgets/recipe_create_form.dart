@@ -248,8 +248,8 @@ class RecipeCreateFormState extends ConsumerState<RecipeCreateForm> {
 
     return Form(
       key: _formKey,
-      child: ListView(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           TextFormField(
             controller: _nameCtrl,
