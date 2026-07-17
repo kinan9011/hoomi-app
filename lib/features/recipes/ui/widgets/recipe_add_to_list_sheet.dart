@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
@@ -270,7 +271,7 @@ class _RecipeAddToListSheetState extends ConsumerState<RecipeAddToListSheet> {
                           height: 16,
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
-                      : const Text('Add to List'),
+                      : Text(AppLocalizations.of(context)!.recipeAddToListAction),
                 ),
               ),
             ],

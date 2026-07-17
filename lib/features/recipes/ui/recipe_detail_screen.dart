@@ -58,7 +58,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
     super.dispose();
   }
 
-  void _showDelete(BuildContext context, String id) {
+  void _showDelete(BuildContext context, AppLocalizations l10n, String id) {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -69,11 +69,10 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
       ),
       builder: (_) => ConfirmDeleteSheet(
         icon: Icons.delete_outlined,
-        title: 'Delete Recipe',
-        description:
-            'This will permanently delete the recipe and all its data. This cannot be undone.',
-        destructiveLabel: 'Delete Recipe',
-        keepLabel: 'Keep',
+        title: l10n.recipeDetailDeleteRecipe,
+        description: l10n.recipeDetailDeleteRecipeBody,
+        destructiveLabel: l10n.recipeDetailDeleteRecipeConfirm,
+        keepLabel: l10n.recipeDetailDeleteRecipeKeep,
         onConfirm: () {
           ref.read(recipeDetailControllerProvider(id).notifier).deleteRecipe();
         },
@@ -102,7 +101,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
             context.pop();
             ScaffoldMessenger.of(context)
               ..clearSnackBars()
-              ..showSnackBar(const SnackBar(content: Text('Recipe deleted')));
+              ..showSnackBar(SnackBar(content: Text(l10n.recipeDetailDeletedSuccess)));
           }
         }
       },
@@ -112,8 +111,8 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
       return Scaffold(
         appBar: AppBar(),
         body: LoadingView(
-          message: 'Loading recipe…',
-          semanticsLabel: 'Loading recipe…',
+          message: l10n.recipeDetailLoading,
+          semanticsLabel: l10n.recipeDetailLoading,
         ),
       );
     }
@@ -122,8 +121,8 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
       return Scaffold(
         appBar: AppBar(),
         body: ErrorView(
-          message: 'Could not load recipe.',
-          retryLabel: 'Retry',
+          message: l10n.recipeDetailError,
+          retryLabel: l10n.recipeDetailRetry,
           onRetry: controller.retry,
         ),
       );
@@ -149,27 +148,32 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
               ),
               IconButton(
                 icon: const Icon(Icons.edit_outlined),
-                tooltip: 'Edit',
+                tooltip: l10n.recipeDetailEdit,
                 onPressed: () => context.push(
                   '${Routes.recipesDetail_(id: widget.recipeId)}/edit',
                 ),
               ),
               IconButton(
                 icon: Icon(Icons.delete_outlined, color: colors.danger),
-                tooltip: 'Delete',
-                onPressed: () => _showDelete(context, widget.recipeId),
+                tooltip: l10n.recipeDetailDelete,
+                onPressed: () => _showDelete(context, l10n, widget.recipeId),
               ),
             ],
           ),
           SliverToBoxAdapter(
-            child: _body(
-              context,
-              ref,
-              recipe,
-              colors,
-              textTheme,
-              l10n,
-              controller,
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 840),
+                child: _body(
+                  context,
+                  ref,
+                  recipe,
+                  colors,
+                  textTheme,
+                  l10n,
+                  controller,
+                ),
+              ),
             ),
           ),
         ],
@@ -192,17 +196,17 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SizedBox(height: HoomiSpacing.md),
-          _coverHeader(context, ref, recipe, colors, textTheme),
-          _addToListButton(context, colors),
+          _coverHeader(context, ref, recipe, colors, textTheme, l10n),
+          _addToListButton(context, colors, l10n),
           _addToPlanButton(context, recipe, colors),
           const SizedBox(height: HoomiSpacing.lg),
           _instructionsSection(recipe, textTheme, l10n),
           const SizedBox(height: HoomiSpacing.lg),
           _nutritionSection(recipe, colors, textTheme, l10n),
           const SizedBox(height: HoomiSpacing.lg),
-          _ingredientsSection(context, recipe, colors, textTheme, controller),
+          _ingredientsSection(context, recipe, colors, textTheme, controller, l10n),
           const SizedBox(height: HoomiSpacing.lg),
-          _stepsSection(context, recipe, textTheme, controller),
+          _stepsSection(context, recipe, textTheme, controller, l10n),
           const SizedBox(height: HoomiSpacing.lg),
           _notesSection(recipe, colors, textTheme, l10n, controller),
           const SizedBox(height: HoomiSpacing.lg),
@@ -229,6 +233,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
     RecipeOut recipe,
     HoomiColors colors,
     TextTheme textTheme,
+    AppLocalizations l10n,
   ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -315,7 +320,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
               ),
             RecipeReadinessBadge(readiness: recipe.readiness),
             _MetaChip(
-              label: _sourceLabel(recipe.sourceType),
+              label: _sourceLabel(recipe.sourceType, l10n),
               color: colors.accentSoft,
               textColor: colors.accentDeep,
               icon: Icons.source_outlined,
@@ -326,57 +331,57 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
         if (recipe.description.isNotEmpty)
           Text(recipe.description, style: textTheme.bodyLarge),
         const SizedBox(height: HoomiSpacing.md),
-        _statsGrid(recipe, colors, textTheme),
+        _statsGrid(recipe, colors, textTheme, l10n),
       ],
     );
   }
 
-  String _sourceLabel(String sourceType) {
+  String _sourceLabel(String sourceType, AppLocalizations l10n) {
     switch (sourceType) {
       case 'import':
-        return 'Imported';
+        return l10n.recipeDetailSourceImported;
       case 'url':
-        return 'From URL';
+        return l10n.recipeDetailSourceUrl;
       default:
-        return 'Manual';
+        return l10n.recipeDetailSourceManual;
     }
   }
 
-  Widget _statsGrid(RecipeOut recipe, HoomiColors colors, TextTheme textTheme) {
+  Widget _statsGrid(RecipeOut recipe, HoomiColors colors, TextTheme textTheme, AppLocalizations l10n) {
     final total = recipe.prepTime + recipe.cookTime;
-    final l10n = AppLocalizations.of(context);
+    
     final tiles = <Widget>[
       _StatTile(
         icon: Icons.people_outline,
-        label: 'Servings',
+        label: l10n.recipeDetailServings,
         value: recipe.servings > 0 ? '${recipe.servings}' : '—',
       ),
       _StatTile(
         icon: Icons.timer_outlined,
-        label: 'Prep',
+        label: l10n.recipeDetailPrep,
         value: recipe.prepTime > 0 ? '${recipe.prepTime} min' : '—',
       ),
       _StatTile(
         icon: Icons.timer_outlined,
-        label: 'Cook',
+        label: l10n.recipeDetailCook,
         value: recipe.cookTime > 0 ? '${recipe.cookTime} min' : '—',
       ),
       if (total > 0)
         _StatTile(
           icon: Icons.timelapse_outlined,
-          label: l10n?.recipeDetailStatTotalTime ?? 'Total Time',
+          label: l10n.recipeDetailStatTotalTime,
           value: '$total min',
         ),
       if (recipe.cuisine != null && recipe.cuisine!.isNotEmpty)
         _StatTile(
           icon: Icons.public,
-          label: l10n?.recipeDetailStatCuisine ?? 'Cuisine',
+          label: l10n.recipeDetailStatCuisine,
           value: recipe.cuisine!,
         ),
       if (recipe.calories != null)
         _StatTile(
           icon: Icons.local_fire_department_outlined,
-          label: l10n?.recipeDetailStatCalories ?? 'kcal',
+          label: l10n.recipeDetailStatCalories,
           value: '${recipe.calories}',
         ),
     ];
@@ -387,14 +392,14 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
     );
   }
 
-  Widget _addToListButton(BuildContext context, HoomiColors colors) {
+  Widget _addToListButton(BuildContext context, HoomiColors colors, AppLocalizations l10n) {
     return Padding(
       padding: const EdgeInsets.only(top: HoomiSpacing.md),
       child: SizedBox(
         width: double.infinity,
         child: ElevatedButton.icon(
           icon: const Icon(Icons.add_shopping_cart_outlined),
-          label: const Text('Add to Shopping List'),
+          label: Text(l10n.recipeAddToShoppingList),
           onPressed: () => showModalBottomSheet<void>(
             context: context,
             isScrollControlled: true,
@@ -531,7 +536,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                       Expanded(
                         child: OutlinedButton(
                           onPressed: () => Navigator.pop(ctx),
-                          child: const Text('Cancel'),
+                          child: Text(l10n.recipeDetailCancel),
                         ),
                       ),
                       const SizedBox(width: HoomiSpacing.md),
@@ -622,7 +627,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SectionHeader(label: 'Instructions'),
+        SectionHeader(label: l10n.recipeDetailInstructions),
         const SizedBox(height: HoomiSpacing.sm),
         for (final step in steps)
           Padding(
@@ -644,6 +649,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                       '${step.position}',
                       style: textTheme.titleSmall?.copyWith(
                         fontWeight: FontWeight.w700,
+                        color: Theme.of(context).extension<HoomiColors>()!.accent
                       ),
                     ),
                   ),
@@ -690,12 +696,12 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
     final n = recipe.nutrition;
     if (n == null) return const SizedBox.shrink();
     final fields = <(String, num?)>[
-      ('Protein (g)', n.protein),
-      ('Fat (g)', n.fat),
-      ('Carbs (g)', n.carbs),
-      ('Fiber (g)', n.fiber),
-      ('Sugar (g)', n.sugar),
-      ('Sodium (mg)', n.sodium),
+      (l10n.recipeDetailProtein, n.protein),
+      (l10n.recipeDetailFat, n.fat),
+      (l10n.recipeDetailCarbs, n.carbs),
+      (l10n.recipeDetailFiber, n.fiber),
+      (l10n.recipeDetailSugar, n.sugar),
+      (l10n.recipeDetailSodium, n.sodium),
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -738,19 +744,20 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
     HoomiColors colors,
     TextTheme textTheme,
     RecipeDetailController controller,
+    AppLocalizations l10n,
   ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SectionHeader(
-          label: 'Ingredients',
-          actionLabel: 'Add',
+          label: l10n.recipeDetailIngredients,
+          actionLabel: l10n.recipeDetailAdd,
           onAction: () => _showAddIngredientDialog(context, controller),
         ),
         if (recipe.ingredients.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
-            child: Text('No ingredients yet.', style: textTheme.bodyMedium),
+            child: Text(l10n.recipeDetailIngredientsEmpty, style: textTheme.bodyMedium),
           )
         else
           ListView.separated(
@@ -790,14 +797,15 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
     RecipeOut recipe,
     TextTheme textTheme,
     RecipeDetailController controller,
+    AppLocalizations l10n,
   ) {
     if (recipe.steps.isEmpty) return const SizedBox.shrink();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SectionHeader(
-          label: 'Steps',
-          actionLabel: 'Add',
+          label: l10n.recipeDetailSteps,
+          actionLabel: l10n.recipeDetailAdd,
           onAction: () => _showAddStepDialog(context, controller),
         ),
         ReorderableListView.builder(
@@ -851,7 +859,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
       children: [
         Row(
           children: [
-            Expanded(child: SectionHeader(label: 'Notes & Tips')),
+            Expanded(child: SectionHeader(label: l10n.recipeDetailNotes)),
             if (!_editingNotes)
               TextButton.icon(
                 icon: const Icon(Icons.edit_outlined, size: 18),
@@ -863,7 +871,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                 children: [
                   TextButton(
                     onPressed: () => setState(() => _editingNotes = false),
-                    child: const Text('Cancel'),
+                    child: Text(l10n.recipeDetailCancel),
                   ),
                   FilledButton.icon(
                     icon: const Icon(Icons.check, size: 18),
@@ -945,7 +953,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SectionHeader(label: 'Tags'),
+        SectionHeader(label: l10n.recipeDetailTags),
         const SizedBox(height: HoomiSpacing.sm),
         RecipeTagRow(tags: recipe.tags),
       ],
@@ -964,7 +972,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SectionHeader(
-          label: 'Related Recipes',
+          label: l10n.recipeDetailRelatedRecipes,
           actionLabel: l10n.recipeLinksAdd,
           onAction: () => showRecipeLinkPickerSheet(
             context: context,
@@ -1183,7 +1191,7 @@ class _StatTile extends StatelessWidget {
                 value,
                 style: Theme.of(
                   context,
-                ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700, color: Theme.of(context).colorScheme.onPrimary),
               ),
             ],
           ),

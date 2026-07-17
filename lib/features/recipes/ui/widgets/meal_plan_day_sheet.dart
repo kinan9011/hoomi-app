@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
@@ -168,7 +169,7 @@ class _MealPlanDaySheetState extends ConsumerState<MealPlanDaySheet> {
                         height: 16,
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
-                    : const Text('Assign'),
+                    : Text(AppLocalizations.of(context)!.mealPlanDaySheetAssign),
               ),
             ),
           ],

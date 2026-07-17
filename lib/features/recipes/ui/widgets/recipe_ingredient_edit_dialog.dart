@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/pantry/pantry_enums.dart';
@@ -230,7 +231,7 @@ class _RecipeIngredientEditDialogState
             CheckboxListTile(
               value: _optional,
               onChanged: (v) => setState(() => _optional = v ?? false),
-              title: const Text('Optional'),
+              title: Text(AppLocalizations.of(context)!.recipeIngredientEditOptional),
               contentPadding: EdgeInsets.zero,
             ),
             const Divider(),
@@ -307,12 +308,12 @@ class _RecipeIngredientEditDialogState
       actions: [
         TextButton(
           onPressed: _submitting ? null : () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: Text(AppLocalizations.of(context)!.recipeIngredientEditCancel),
         ),
         if (canAddMore)
           TextButton(
             onPressed: _submitting ? null : _saveAndAddMore,
-            child: const Text('Save & add another'),
+            child: Text(AppLocalizations.of(context)!.recipeIngredientEditSaveAndAddAnother),
           ),
         FilledButton(
           onPressed: _submitting ? null : _save,

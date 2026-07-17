@@ -27,6 +27,7 @@ class RecipesScreen extends ConsumerStatefulWidget {
 class _RecipesScreenState extends ConsumerState<RecipesScreen> {
   bool _isGridView = true;
   late TextEditingController _searchCtrl;
+  late final FocusNode _searchFocusNode;
   Timer? _searchDebounce;
   String? _readinessFilter; // client-side filter on top of server query
   String _sort = 'recent';
@@ -37,6 +38,8 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
   void initState() {
     super.initState();
     _searchCtrl = TextEditingController();
+    _searchFocusNode = FocusNode();
+    _searchFocusNode.addListener(_onSearchFocusChanged);
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await _loadViewMode();
       if (!mounted) return;
@@ -44,6 +47,10 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
           .read(recipeListControllerProvider.notifier)
           .applyQuery(const RecipeQuery());
     });
+  }
+
+  void _onSearchFocusChanged() {
+    if (mounted) setState(() {});
   }
 
   Future<void> _loadViewMode() async {
@@ -62,7 +69,9 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
   @override
   void dispose() {
     _searchDebounce?.cancel();
+    _searchFocusNode.removeListener(_onSearchFocusChanged);
     _searchCtrl.dispose();
+    _searchFocusNode.dispose();
     super.dispose();
   }
 
@@ -99,26 +108,14 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
       body: Center(
         child:  CustomScrollView(
             slivers: [
-              SliverAppBar(
-                title: Text(l10n.recipeListTitle),
-                pinned: true,
-                leading: IconButton(
-                  icon: const Icon(Icons.arrow_back),
-                  onPressed: () => context.go(Routes.dashboard_),
-                ),
-                actions: [
-                  _gridListToggle(colors, l10n),
-                  _filterBadge(state, colors, l10n),
-                  IconButton(
-                    onPressed: () => context.push(Routes.recipesTags_),
-                    icon: Icon(Icons.tag),
-                  ),
-                  IconButton(
-                    onPressed: () => context.push(Routes.recipesMealPlan_),
-                    icon: Icon(Icons.calendar_month),
-                  ),
-                ],
-              ),
+              // SliverAppBar(
+              //   title: Text(l10n.recipeListTitle),
+              //   pinned: true,
+              //   leading: IconButton(
+              //     icon: const Icon(Icons.arrow_back),
+              //     onPressed: () => context.go(Routes.dashboard_),
+              //   ),
+              // ),
               SliverToBoxAdapter(
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(
@@ -127,32 +124,73 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
                     HoomiSpacing.md,
                     0,
                   ),
-                  child: TextField(
-                    controller: _searchCtrl,
-                    onChanged: (q) => _onSearchChanged(q),
-                    decoration: InputDecoration(
-                      hintText: l10n.recipeListSearchHint,
-                      prefixIcon: const Icon(Icons.search_outlined),
-                      suffixIcon: ValueListenableBuilder<TextEditingValue>(
-                        valueListenable: _searchCtrl,
-                        builder: (context, value, _) {
-                          if (value.text.isEmpty) return const SizedBox.shrink();
-                          return IconButton(
-                            icon: const Icon(Icons.clear),
-                            onPressed: () {
-                              _searchCtrl.clear();
-                              _onSearchChanged('');
-                            },
-                          );
-                        },
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          controller: _searchCtrl,
+                          focusNode: _searchFocusNode,
+                          decoration: InputDecoration(
+                            hintText: l10n.recipeListSearchHint,
+                            prefixIcon: const Icon(Icons.search_outlined),
+                            suffixIcon:
+                                _searchFocusNode.hasFocus ||
+                                    _searchCtrl.text.isNotEmpty
+                                ? IconButton(
+                                    icon: const Icon(Icons.clear),
+                                    onPressed: () {
+                                      if (_searchCtrl.text.isNotEmpty) {
+                                        _searchCtrl.clear();
+                                      } else {
+                                        _searchFocusNode.unfocus();
+                                      }
+                                      setState(() {});
+                                    },
+                                  )
+                                : null,
+                            filled: true,
+                            fillColor: colors.surfaceAlt,
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(
+                                HoomiSpacing.radiusMd,
+                              ),
+                              borderSide: BorderSide.none,
+                            ),
+                          ),
+                          onChanged: (q) {
+                            _onSearchChanged(q);
+                            setState(() {});
+                          },
+                        ),
                       ),
-                      filled: true,
-                      fillColor: colors.surfaceAlt,
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                        borderSide: BorderSide.none,
+                      AnimatedSize(
+                        duration: const Duration(milliseconds: 300),
+                        curve: Curves.easeOutCubic,
+                        child: _searchFocusNode.hasFocus
+                            ? const SizedBox(width: 0)
+                            : SingleChildScrollView(
+                                scrollDirection: Axis.horizontal,
+                                physics: const NeverScrollableScrollPhysics(),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    _gridListToggle(colors, l10n),
+                                    _filterBadge(state, colors, l10n),
+                                    IconButton(
+                                      onPressed: () =>
+                                          context.push(Routes.recipesTags_),
+                                      icon: const Icon(Icons.tag),
+                                    ),
+                                    IconButton(
+                                      onPressed: () =>
+                                          context.push(Routes.recipesMealPlan_),
+                                      icon: const Icon(Icons.calendar_month),
+                                    ),
+                                  ],
+                                ),
+                              ),
                       ),
-                    ),
+                    ],
                   ),
                 ),
               ),
@@ -240,7 +278,7 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
           crossAxisCount: crossAxisCount,
           crossAxisSpacing: HoomiSpacing.sm,
           mainAxisSpacing: HoomiSpacing.sm,
-          childAspectRatio: 0.62,
+          childAspectRatio: 0.58,
         ),
       );
     }

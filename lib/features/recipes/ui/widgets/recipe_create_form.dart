@@ -149,7 +149,7 @@ class RecipeCreateFormState extends ConsumerState<RecipeCreateForm> {
     if (!(_formKey.currentState?.validate() ?? false)) return;
     if (!_isEdit && _instructionsDelta.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Instructions are required')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.recipeCreateInstructionsRequired)),
       );
       return;
     }

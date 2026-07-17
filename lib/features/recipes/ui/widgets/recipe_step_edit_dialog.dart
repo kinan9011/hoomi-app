@@ -364,12 +364,12 @@ class _RecipeStepEditDialogState extends ConsumerState<RecipeStepEditDialog> {
       actions: [
         TextButton(
           onPressed: _submitting ? null : () => Navigator.pop(context, false),
-          child: const Text('Cancel'),
+          child: Text(AppLocalizations.of(context)!.recipeStepEditCancel),
         ),
         if (canAddMore)
           TextButton(
             onPressed: _submitting ? null : _saveAndAddMore,
-            child: const Text('Save & add another'),
+            child: Text(AppLocalizations.of(context)!.recipeStepEditSaveAndAddAnother),
           ),
         FilledButton(
           onPressed: _submitting ? null : _save,

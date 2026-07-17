@@ -89,7 +89,7 @@ class _RecipeGalleryManagerState extends ConsumerState<RecipeGalleryManager> {
     final result = await showDialog<String?>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Edit caption'),
+        title: Text(AppLocalizations.of(context)!.recipeGalleryEditCaption),
         content: TextField(
           controller: ctrl,
           decoration: InputDecoration(labelText: l10n.recipeGalleryCaptionHint),
@@ -98,11 +98,11 @@ class _RecipeGalleryManagerState extends ConsumerState<RecipeGalleryManager> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
+            child: Text(AppLocalizations.of(context)!.recipeGalleryCancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, ctrl.text.trim()),
-            child: const Text('Save'),
+            child: Text(AppLocalizations.of(context)!.recipeGallerySave),
           ),
         ],
       ),
