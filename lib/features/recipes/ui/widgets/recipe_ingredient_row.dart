@@ -44,6 +44,34 @@ class RecipeIngredientRow extends StatelessWidget {
                       color: colors.inkMuted,
                     ),
                   ),
+                if (ingredient.foodItem != null ||
+                    ingredient.suppliesItem != null) ...[
+                  const SizedBox(height: 2),
+                  Row(
+                    children: [
+                      Icon(
+                        ingredient.foodItem != null
+                            ? Icons.restaurant_outlined
+                            : Icons.inventory_2_outlined,
+                        size: 12,
+                        color: colors.info,
+                      ),
+                      const SizedBox(width: 4),
+                      Expanded(
+                        child: Text(
+                          ingredient.foodItem?.name ??
+                              ingredient.suppliesItem?.name ??
+                              '',
+                          style: textTheme.bodySmall?.copyWith(
+                            color: colors.info,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ],
             ),
           ),

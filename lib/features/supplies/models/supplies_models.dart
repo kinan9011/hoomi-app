@@ -233,6 +233,7 @@ class SupplyItemQuery with _$SupplyItemQuery {
     final params = <String, dynamic>{};
     if (categoryId != null) params['categoryId'] = categoryId!;
     if (locationId != null) params['locationId'] = locationId!;
+    if (search != null && search!.isNotEmpty) params['search'] = search!;
     if (lowStock != null) params['lowStock'] = lowStock!;
     final p = page ?? 1;
     final ps = pageSize ?? 25;
