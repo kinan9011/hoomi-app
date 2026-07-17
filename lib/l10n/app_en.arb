@@ -7440,6 +7440,7 @@
   "shoppingFilterSortName": "Name",
   "shoppingFilterSortQty": "Quantity",
   "shoppingFilterSortOrigin": "Origin",
+  "shoppingFilterSortCustom": "Custom Order",
   "shoppingInlineAddHint": "Add to list…",
   "shoppingInlineAddTooltip": "Add",
   "shoppingItemMenuEdit": "Edit",

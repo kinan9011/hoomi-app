@@ -5,8 +5,6 @@ import 'package:intl/intl.dart';
 
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
-import '../../../core/widgets/empty_state_view.dart';
-import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../l10n/app_localizations.dart';
@@ -50,80 +48,69 @@ class _ShoppingAnalyticsScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final spendingAsync = ref.watch(
-      spendingProvider((period: _period, months: _monthsForPeriod(_period))),
+    final spendingArgs = (
+      period: _period,
+      months: _monthsForPeriod(_period),
     );
+    final spendingAsync = ref.watch(spendingProvider(spendingArgs));
     final frequencyAsync = ref.watch(frequencyProvider(20));
     final seasonalAsync = ref.watch(seasonalProvider(DateTime.now().month));
 
-    final loading =
+    // Cold load: every endpoint is still in-flight and nothing is cached.
+    // Once any endpoint returns (data or error), we render sections
+    // individually so a single failure doesn't hide the rest.
+    final anyLoading =
         spendingAsync.isLoading ||
         frequencyAsync.isLoading ||
         seasonalAsync.isLoading;
-    final errored =
-        spendingAsync.hasError ||
-        frequencyAsync.hasError ||
-        seasonalAsync.hasError;
-    final empty =
-        !loading &&
-        !errored &&
-        (spendingAsync.value?.totals.isEmpty ?? true) &&
-        (spendingAsync.value?.byStore.isEmpty ?? true) &&
-        (spendingAsync.value?.topItems.isEmpty ?? true) &&
-        (frequencyAsync.value?.items.isEmpty ?? true) &&
-        (seasonalAsync.value?.suggestions.isEmpty ?? true);
+    final anyHasValue =
+        spendingAsync.hasValue ||
+        frequencyAsync.hasValue ||
+        seasonalAsync.hasValue;
+    final initialLoading = anyLoading && !anyHasValue;
+
+    void reloadSpending() => ref.invalidate(spendingProvider(spendingArgs));
+    void reloadFrequency() => ref.invalidate(frequencyProvider(20));
+    void reloadSeasonal() =>
+        ref.invalidate(seasonalProvider(DateTime.now().month));
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.shoppingAnalyticsTitle)),
-      body: () {
-        if (loading &&
-            spendingAsync.value == null &&
-            frequencyAsync.value == null &&
-            seasonalAsync.value == null) {
-          return LoadingView(message: l10n.dashboardLoading);
-        }
-        if (errored) {
-          return ErrorView(
-            message: 'Could not load analytics. Try again.',
-            retryLabel: 'Retry',
-            onRetry: _reload,
-          );
-        }
-        if (empty) {
-          return const Center(
-            child: EmptyStateView(
-              icon: Icons.bar_chart_outlined,
-              title: 'No spending data yet',
-              subtitle:
-                  'Complete shopping lists to see your spending analytics here.',
-            ),
-          );
-        }
-        return RefreshIndicator(
-          onRefresh: () async => _reload(),
-          child: SingleChildScrollView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.all(HoomiSpacing.md),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _PeriodSelector(
-                  value: _period,
-                  options: _periods,
-                  onChanged: _setPeriod,
+      body: initialLoading
+          ? LoadingView(message: l10n.dashboardLoading)
+          : RefreshIndicator(
+              onRefresh: () async => _reload(),
+              child: SingleChildScrollView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: const EdgeInsets.all(HoomiSpacing.md),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _PeriodSelector(
+                      value: _period,
+                      options: _periods,
+                      onChanged: _setPeriod,
+                    ),
+                    const SizedBox(height: HoomiSpacing.md),
+                    _SpendingSection(
+                      asyncSpending: spendingAsync,
+                      onRetry: reloadSpending,
+                    ),
+                    const SizedBox(height: HoomiSpacing.md),
+                    _FrequencySection(
+                      asyncFrequency: frequencyAsync,
+                      onRetry: reloadFrequency,
+                    ),
+                    const SizedBox(height: HoomiSpacing.md),
+                    _SeasonalSection(
+                      asyncSeasonal: seasonalAsync,
+                      onRetry: reloadSeasonal,
+                    ),
+                    const SizedBox(height: HoomiSpacing.xl2),
+                  ],
                 ),
-                const SizedBox(height: HoomiSpacing.md),
-                _SpendingSection(asyncSpending: spendingAsync),
-                const SizedBox(height: HoomiSpacing.md),
-                _FrequencySection(asyncFrequency: frequencyAsync),
-                const SizedBox(height: HoomiSpacing.md),
-                _SeasonalSection(asyncSeasonal: seasonalAsync),
-                const SizedBox(height: HoomiSpacing.xl2),
-              ],
+              ),
             ),
-          ),
-        );
-      }(),
     );
   }
 }
@@ -161,12 +148,19 @@ class _PeriodSelector extends StatelessWidget {
 }
 
 class _SpendingSection extends StatelessWidget {
-  const _SpendingSection({required this.asyncSpending});
+  const _SpendingSection({required this.asyncSpending, required this.onRetry});
 
   final AsyncValue<SpendingOverview> asyncSpending;
+  final VoidCallback onRetry;
 
   @override
   Widget build(BuildContext context) {
+    if (asyncSpending.isLoading && !asyncSpending.hasValue) {
+      return const _SectionShell(child: _SectionLoading());
+    }
+    if (asyncSpending.hasError && !asyncSpending.hasValue) {
+      return _SectionShell(child: _SectionFailure(onRetry: onRetry));
+    }
     final overview = asyncSpending.value ?? const SpendingOverview();
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
@@ -422,12 +416,19 @@ class _SpendingSection extends StatelessWidget {
 }
 
 class _FrequencySection extends StatelessWidget {
-  const _FrequencySection({required this.asyncFrequency});
+  const _FrequencySection({required this.asyncFrequency, required this.onRetry});
 
   final AsyncValue<FrequencyResult> asyncFrequency;
+  final VoidCallback onRetry;
 
   @override
   Widget build(BuildContext context) {
+    if (asyncFrequency.isLoading && !asyncFrequency.hasValue) {
+      return const _SectionShell(child: _SectionLoading());
+    }
+    if (asyncFrequency.hasError && !asyncFrequency.hasValue) {
+      return _SectionShell(child: _SectionFailure(onRetry: onRetry));
+    }
     final result = asyncFrequency.value ?? const FrequencyResult();
     final colors = Theme.of(context).extension<HoomiColors>()!;
 
@@ -539,12 +540,19 @@ class _PredictionLabel extends StatelessWidget {
 }
 
 class _SeasonalSection extends StatelessWidget {
-  const _SeasonalSection({required this.asyncSeasonal});
+  const _SeasonalSection({required this.asyncSeasonal, required this.onRetry});
 
   final AsyncValue<SeasonalResult> asyncSeasonal;
+  final VoidCallback onRetry;
 
   @override
   Widget build(BuildContext context) {
+    if (asyncSeasonal.isLoading && !asyncSeasonal.hasValue) {
+      return const _SectionShell(child: _SectionLoading());
+    }
+    if (asyncSeasonal.hasError && !asyncSeasonal.hasValue) {
+      return _SectionShell(child: _SectionFailure(onRetry: onRetry));
+    }
     final result = asyncSeasonal.value ?? const SeasonalResult();
     final colors = Theme.of(context).extension<HoomiColors>()!;
 
@@ -649,6 +657,68 @@ class _EmptyChart extends StatelessWidget {
           fontSize: 13,
           fontWeight: FontWeight.w400,
           color: colors.inkMuted,
+        ),
+      ),
+    );
+  }
+}
+
+class _SectionShell extends StatelessWidget {
+  const _SectionShell({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        const SectionHeader(label: ''),
+        child,
+      ],
+    );
+  }
+}
+
+class _SectionLoading extends StatelessWidget {
+  const _SectionLoading();
+
+  @override
+  Widget build(BuildContext context) {
+    return const SizedBox(
+      height: 180,
+      child: Center(child: CircularProgressIndicator()),
+    );
+  }
+}
+
+class _SectionFailure extends StatelessWidget {
+  const _SectionFailure({required this.onRetry});
+
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    return Card(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(HoomiSpacing.md),
+        child: Row(
+          children: [
+            Icon(Icons.error_outline, color: colors.danger),
+            const SizedBox(width: HoomiSpacing.sm),
+            const Expanded(
+              child: Text('Could not load this section.'),
+            ),
+            TextButton.icon(
+              onPressed: onRetry,
+              icon: const Icon(Icons.refresh),
+              label: const Text('Retry'),
+            ),
+          ],
         ),
       ),
     );

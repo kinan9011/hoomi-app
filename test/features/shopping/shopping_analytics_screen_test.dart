@@ -162,4 +162,31 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 50));
   });
+
+  testWidgets(
+    'analytics screen keeps healthy sections when one endpoint fails',
+    (tester) async {
+      when(
+        () => repo.fetchSpending(
+          period: any(named: 'period'),
+          months: any(named: 'months'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(Exception('boom 500'));
+
+      await tester.pumpWidget(_wrap(repo));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 50));
+
+      // No global error screen — page rendered.
+      expect(find.byType(ShoppingAnalyticsScreen), findsOneWidget);
+      // Failing Spending section shows inline failure + retry.
+      expect(find.text('Could not load this section.'), findsOneWidget);
+      expect(find.widgetWithText(TextButton, 'Retry'), findsOneWidget);
+      // Healthy Frequency + Seasonal sections still rendered.
+      expect(find.byType(DataTable), findsOneWidget);
+      expect(find.text('Milk'), findsWidgets);
+      expect(find.text('Pumpkin'), findsOneWidget);
+    },
+  );
 }

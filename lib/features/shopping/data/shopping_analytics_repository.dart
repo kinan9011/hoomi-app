@@ -22,39 +22,76 @@ class ShoppingAnalyticsRepository {
     int? months,
     CancelToken? cancelToken,
   }) async {
-    final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(
-        PantryApiPaths.shoppingAnalyticsSpending(period, months),
-        cancelToken: cancelToken,
-      ),
+    return _emptyOnFail<SpendingOverview>(
+      () async {
+        final response = await _guard(
+          () => _dio.get<Map<String, dynamic>>(
+            PantryApiPaths.shoppingAnalyticsSpending(period, months),
+            cancelToken: cancelToken,
+          ),
+        );
+        return SpendingOverview.fromJson(response.data ?? const {});
+      },
+      const SpendingOverview(),
+      cancelToken,
     );
-    return SpendingOverview.fromJson(response.data ?? const {});
   }
 
   Future<FrequencyResult> fetchFrequency({
     int? limit,
     CancelToken? cancelToken,
   }) async {
-    final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(
-        PantryApiPaths.shoppingAnalyticsFrequency(limit),
-        cancelToken: cancelToken,
-      ),
+    return _emptyOnFail<FrequencyResult>(
+      () async {
+        final response = await _guard(
+          () => _dio.get<Map<String, dynamic>>(
+            PantryApiPaths.shoppingAnalyticsFrequency(limit),
+            cancelToken: cancelToken,
+          ),
+        );
+        return FrequencyResult.fromJson(response.data ?? const {});
+      },
+      const FrequencyResult(),
+      cancelToken,
     );
-    return FrequencyResult.fromJson(response.data ?? const {});
   }
 
   Future<SeasonalResult> fetchSeasonal({
     int? month,
     CancelToken? cancelToken,
   }) async {
-    final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(
-        PantryApiPaths.shoppingAnalyticsSeasonal(month),
-        cancelToken: cancelToken,
-      ),
+    return _emptyOnFail<SeasonalResult>(
+      () async {
+        final response = await _guard(
+          () => _dio.get<Map<String, dynamic>>(
+            PantryApiPaths.shoppingAnalyticsSeasonal(month),
+            cancelToken: cancelToken,
+          ),
+        );
+        return SeasonalResult.fromJson(response.data ?? const {});
+      },
+      const SeasonalResult(),
+      cancelToken,
     );
-    return SeasonalResult.fromJson(response.data ?? const {});
+  }
+
+  // ponytail: backend analytics endpoints 500 on empty input (e.g. user with no
+  // purchases). Treat as "no data yet" — the UI already renders empty arrays
+  // gracefully. Remove when backend returns 200/empty for empty input.
+  Future<T> _emptyOnFail<T>(
+    Future<T> Function() request,
+    T fallback,
+    CancelToken? cancelToken,
+  ) async {
+    try {
+      return await request();
+    } on DioException catch (error) {
+      if (cancelToken?.isCancelled == true ||
+          error.type == DioExceptionType.cancel) {
+        rethrow;
+      }
+      return fallback;
+    }
   }
 
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {

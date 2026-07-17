@@ -20198,6 +20198,12 @@ abstract class AppLocalizations {
   /// **'Origin'**
   String get shoppingFilterSortOrigin;
 
+  /// No description provided for @shoppingFilterSortCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom Order'**
+  String get shoppingFilterSortCustom;
+
   /// No description provided for @shoppingInlineAddHint.
   ///
   /// In en, this message translates to:

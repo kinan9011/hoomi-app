@@ -10955,6 +10955,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shoppingFilterSortOrigin => 'Origin';
 
   @override
+  String get shoppingFilterSortCustom => 'Custom Order';
+
+  @override
   String get shoppingInlineAddHint => 'Add to list…';
 
   @override

@@ -51,6 +51,7 @@ class _ShoppingListDetailScreenState
   String? _categoryFilter;
   String? _storeFilter;
   ItemSort _sort = ItemSort.nameAsc;
+  List<String>? _customOrderIds;
 
   Future<void> _completeWithUnlinkedSheet() async {
     try {
@@ -348,6 +349,15 @@ class _ShoppingListDetailScreenState
           return a.quantity.compareTo(b.quantity);
         case ItemSort.originAsc:
           return a.origin.compareTo(b.origin);
+        case ItemSort.custom:
+          if (_customOrderIds == null) return 0;
+          final orderMap = {
+            for (var i = 0; i < _customOrderIds!.length; i++)
+              _customOrderIds![i]: i
+          };
+          final idxA = orderMap[a.id] ?? 999999;
+          final idxB = orderMap[b.id] ?? 999999;
+          return idxA.compareTo(idxB);
       }
     });
     return filtered;
@@ -513,7 +523,7 @@ class _ShoppingListDetailScreenState
               ),
               if (isActive) _InlineAddRow(listId: widget.listId),
               Expanded(
-                child: _buildItemList(context, visibleItems, colors, controller),
+                child: _buildItemList(context, visibleItems, colors, controller, state),
               ),
             ],
           ),
@@ -527,6 +537,7 @@ class _ShoppingListDetailScreenState
     List<ShoppingItemOut> items,
     HoomiColors colors,
     ShoppingDetailController controller,
+    ShoppingDetailState state,
   ) {
     if (items.isEmpty) {
       final l10n = AppLocalizations.of(context)!;
@@ -538,55 +549,88 @@ class _ShoppingListDetailScreenState
         ),
       );
     }
+
+    Widget buildItem(int i) {
+      final item = items[i];
+      return CheckboxListTile(
+        key: ValueKey(item.id),
+        value: item.checked,
+        title: Text(item.name),
+        subtitle: Text('${item.quantity} ${item.unit}'.trim()),
+        onChanged: (_) => _onToggleItem(item),
+        secondary: PopupMenuButton<String>(
+          onSelected: (v) {
+            if (v == 'delete') {
+              controller.removeItem(item.id);
+            } else if (v == 'edit') {
+              showModalBottomSheet<void>(
+                context: context,
+                isScrollControlled: true,
+                builder: (_) => ShoppingAddItemSheet(
+                  listId: widget.listId,
+                  existingItem: item,
+                ),
+              );
+            } else if (v == 'move') {
+              showModalBottomSheet<void>(
+                context: context,
+                isScrollControlled: true,
+                builder: (_) => ShoppingMoveItemSheet(
+                  currentListId: widget.listId,
+                  itemId: item.id,
+                ),
+              );
+            } else if (v == 'photo') {
+              showModalBottomSheet<void>(
+                context: context,
+                isScrollControlled: true,
+                builder: (_) =>
+                    ShoppingItemPhotoSheet(listId: widget.listId, item: item),
+              );
+            }
+          },
+          itemBuilder: (_) => [
+            PopupMenuItem(value: 'edit', child: Text(AppLocalizations.of(context)!.shoppingItemMenuEdit)),
+            PopupMenuItem(value: 'move', child: Text(AppLocalizations.of(context)!.shoppingItemMenuMove)),
+            PopupMenuItem(value: 'photo', child: Text(AppLocalizations.of(context)!.shoppingItemMenuPhoto)),
+            PopupMenuItem(value: 'delete', child: Text(AppLocalizations.of(context)!.shoppingItemMenuDelete)),
+          ],
+        ),
+      );
+    }
+
+    if (_sort == ItemSort.custom) {
+      return ReorderableListView.builder(
+        itemCount: items.length,
+        onReorder: (int oldIndex, int newIndex) {
+          setState(() {
+            final originalNewIndex = newIndex;
+            if (oldIndex < newIndex) newIndex -= 1;
+            
+            _customOrderIds ??= state.items.map((e) => e.id).toList();
+            final oldId = items[oldIndex].id;
+            _customOrderIds!.remove(oldId);
+            
+            if (originalNewIndex < items.length) {
+              final targetId = items[originalNewIndex].id;
+              final targetIdx = _customOrderIds!.indexOf(targetId);
+              if (targetIdx != -1) {
+                _customOrderIds!.insert(targetIdx, oldId);
+              } else {
+                _customOrderIds!.add(oldId);
+              }
+            } else {
+              _customOrderIds!.add(oldId);
+            }
+          });
+        },
+        itemBuilder: (_, i) => buildItem(i),
+      );
+    }
+
     return ListView.separated(
       itemCount: items.length,
-      itemBuilder: (_, i) {
-        final item = items[i];
-        return CheckboxListTile(
-          value: item.checked,
-          title: Text(item.name),
-          subtitle: Text('${item.quantity} ${item.unit}'.trim()),
-          onChanged: (_) => _onToggleItem(item),
-          secondary: PopupMenuButton<String>(
-            onSelected: (v) {
-              if (v == 'delete') {
-                controller.removeItem(item.id);
-              } else if (v == 'edit') {
-                showModalBottomSheet<void>(
-                  context: context,
-                  isScrollControlled: true,
-                  builder: (_) => ShoppingAddItemSheet(
-                    listId: widget.listId,
-                    existingItem: item,
-                  ),
-                );
-              } else if (v == 'move') {
-                showModalBottomSheet<void>(
-                  context: context,
-                  isScrollControlled: true,
-                  builder: (_) => ShoppingMoveItemSheet(
-                    currentListId: widget.listId,
-                    itemId: item.id,
-                  ),
-                );
-              } else if (v == 'photo') {
-                showModalBottomSheet<void>(
-                  context: context,
-                  isScrollControlled: true,
-                  builder: (_) =>
-                      ShoppingItemPhotoSheet(listId: widget.listId, item: item),
-                );
-              }
-            },
-            itemBuilder: (_) => [
-              PopupMenuItem(value: 'edit', child: Text(AppLocalizations.of(context)!.shoppingItemMenuEdit)),
-              PopupMenuItem(value: 'move', child: Text(AppLocalizations.of(context)!.shoppingItemMenuMove)),
-              PopupMenuItem(value: 'photo', child: Text(AppLocalizations.of(context)!.shoppingItemMenuPhoto)),
-              PopupMenuItem(value: 'delete', child: Text(AppLocalizations.of(context)!.shoppingItemMenuDelete)),
-            ],
-          ),
-        );
-      },
+      itemBuilder: (_, i) => buildItem(i),
       separatorBuilder: (_, _) =>
           Divider(height: 1, color: colors.hairlineSoft),
     );
@@ -595,7 +639,7 @@ class _ShoppingListDetailScreenState
 
 enum _ShareFormat { text, csv }
 
-enum ItemSort { nameAsc, qtyAsc, originAsc }
+enum ItemSort { nameAsc, qtyAsc, originAsc, custom }
 
 class _HeaderStrip extends StatelessWidget {
   const _HeaderStrip({required this.state});
@@ -789,6 +833,7 @@ class _FilterStrip extends StatelessWidget {
                 PopupMenuItem(value: ItemSort.nameAsc, child: Text(l10n.shoppingFilterSortName)),
                 PopupMenuItem(value: ItemSort.qtyAsc, child: Text(l10n.shoppingFilterSortQty)),
                 PopupMenuItem(value: ItemSort.originAsc, child: Text(l10n.shoppingFilterSortOrigin)),
+                PopupMenuItem(value: ItemSort.custom, child: Text(l10n.shoppingFilterSortCustom)),
               ],
             ),
             const SizedBox(width: HoomiSpacing.xs),
