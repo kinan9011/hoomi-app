@@ -12,6 +12,7 @@ import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/shopping_analytics_controller.dart';
 import '../data/shopping_detail_controller.dart';
+import '../data/shopping_lists_controller.dart';
 import '../data/shopping_repository.dart';
 import '../models/shopping_models.dart';
 import '../data/shopping_stores_controller.dart';
@@ -292,6 +293,7 @@ class _ShoppingListDetailScreenState
                   )
                   .deleteList();
               if (mounted) {
+                ref.invalidate(shoppingListsControllerProvider);
                 context.pop();
                 ScaffoldMessenger.of(
                   context,

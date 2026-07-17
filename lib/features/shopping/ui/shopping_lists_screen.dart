@@ -153,12 +153,10 @@ class _ActiveTab extends ConsumerWidget {
     final state = ref.watch(shoppingListsControllerProvider);
     final controller = ref.read(shoppingListsControllerProvider.notifier);
     final density = ref.watch(appearanceNotifierProvider).density;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final templates = state.items.where((l) => l.isTemplate).toList();
 
     // Filter items locally so we don't mutate shared state
     final activeItems = state.items
-        .where((l) => l.status == ShoppingListStatus.active)
+        .where((l) => l.status == ShoppingListStatus.active && !l.isTemplate)
         .toList();
 
     if (state.status == ShoppingListsStatus.loading && state.items.isEmpty) {
@@ -208,51 +206,6 @@ class _ActiveTab extends ConsumerWidget {
               ),
             ),
           ),
-          SliverPadding(
-            padding: EdgeInsets.symmetric(horizontal: density.cardPad),
-            sliver: SliverToBoxAdapter(
-              child: SectionHeader(
-                label: 'Templates',
-                // ponytail: render templates inline; backend folds them into
-                // lists via isTemplate=true. "Use this template" creates a
-                // new active list from it.
-                actionLabel: templates.length > 3 ? 'View all' : null,
-                onAction: templates.length > 3
-                    ? () => _showAllTemplates(context, ref, templates)
-                    : null,
-              ),
-            ),
-          ),
-          if (templates.isEmpty)
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: density.cardPad),
-                child: Text(
-                  'No templates yet.',
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
-                ),
-              ),
-            )
-          else
-            SliverPadding(
-              padding: EdgeInsets.all(density.cardPad),
-              sliver: SliverList(
-                delegate: SliverChildBuilderDelegate(
-                  (context, i) => Padding(
-                    padding: EdgeInsets.only(bottom: density.gap),
-                    child: ShoppingListCard(
-                      list: templates[i],
-                      onTap: () => ref
-                          .read(shoppingListsControllerProvider.notifier)
-                          .createFromTemplate(templates[i].id),
-                    ),
-                  ),
-                  childCount: templates.take(3).length,
-                ),
-              ),
-            ),
         ],
       ),
     );
@@ -278,7 +231,9 @@ class _FilteredTab extends ConsumerWidget {
     final controller = ref.read(shoppingListsControllerProvider.notifier);
     final density = ref.watch(appearanceNotifierProvider).density;
 
-    final filtered = state.items.where((l) => l.status == status).toList();
+    final filtered = state.items
+        .where((l) => l.status == status && !l.isTemplate)
+        .toList();
 
     if (state.status == ShoppingListsStatus.loading && state.items.isEmpty) {
       return const LoadingView(message: 'Loading lists...');

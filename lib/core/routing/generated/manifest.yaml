@@ -142,6 +142,15 @@ routes:
     premium: true
     show_drawer: true
     show_back_button: false
+  - id: pantryRootScreen
+    path: /pantry
+    module: pantry
+    screen: FoodDashboardScreen
+    primary: false
+    show_in_drawer: true
+    premium: true
+    show_drawer: true
+    show_back_button: false
   - id: pantryFood
     path: /pantry/food
     module: pantry
@@ -163,14 +172,6 @@ routes:
     module: pantry
     parent: pantryFood
     screen: FoodCategoriesScreen
-    show_in_drawer: false
-    show_drawer: false
-    show_back_button: true
-  - id: pantryFoodByLocation
-    path: /pantry/food/by-location
-    module: pantry
-    parent: pantryFood
-    screen: FoodByLocationScreen
     show_in_drawer: false
     show_drawer: false
     show_back_button: true
@@ -232,15 +233,15 @@ routes:
     screen: FoodBarcodeScanScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: false
+    show_back_button: true
   - id: pantrySupplies
     path: /pantry/supplies
     module: pantry
     parent: pantryRoot
     screen: SuppliesListScreen
-    show_in_drawer: false
-    show_drawer: false
-    show_back_button: true
+    show_in_drawer: true
+    show_drawer: true
+    show_back_button: false
   - id: pantrySuppliesNew
     path: /pantry/supplies/new
     module: pantry
@@ -296,6 +297,16 @@ routes:
     premium: true
     show_drawer: true
     show_back_button: false
+  - id: shoppingRootScreen
+    path: /shopping
+    module: shopping
+    parent: shoppingRoot
+    screen: ShoppingListsScreen
+    primary: false
+    show_in_drawer: true
+    premium: true
+    show_drawer: true
+    show_back_button: false
   - id: shoppingNew
     path: /shopping/new
     module: shopping
@@ -332,8 +343,15 @@ routes:
     module: shopping
     parent: shoppingRoot
     screen: ShoppingAnalyticsScreen
-    show_drawer: false
-    show_back_button: true
+    show_drawer: true
+    show_back_button: false
+  - id: shoppingTemplates
+    path: /shopping/templates
+    module: shopping
+    parent: shoppingRoot
+    screen: ShoppingTemplatesScreen
+    show_drawer: true
+    show_back_button: false
   - id: shoppingListDetail
     path: /shopping/:id
     module: shopping
@@ -357,6 +375,15 @@ routes:
     module: recipes
     screen: RecipesScreen
     primary: true
+    show_in_drawer: true
+    premium: true
+    show_drawer: true
+    show_back_button: false
+  - id: recipesRootScreen
+    path: /recipes
+    module: recipes
+    screen: RecipesScreen
+    primary: falseHi
     show_in_drawer: true
     premium: true
     show_drawer: true
