@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/api/dio_provider.dart';
 import '../../../core/api/pantry_api_paths.dart';
 import '../../../core/logging/logs.dart';
+import '../../../core/pantry/pantry_enums.dart';
 import '../models/shopping_models.dart';
 
 // ─── Riverpod Providers ───────────────────────────────────────────────────────
@@ -194,6 +195,19 @@ class ShoppingSSEService {
       _connected = true;
       _attempts = 0;
       printLog('[ShoppingSSEService] connected to list $listId');
+
+      // Emit a local connectionCount on handshake so subscribers (the detail
+      // controller) can flip their `isSseConnected` flag immediately. Without
+      // this, a solo viewer on a quiet list never receives a server event
+      // and the connectivity indicator stays stuck on "Connecting" — even
+      // though the stream is live. Idempotent: if the server later pushes
+      // its own connectionCount, the same value is simply reasserted.
+      _controller.add(
+        ShoppingSSEEvent(
+          type: ShoppingSSEEventType.connectionCount,
+          count: 1,
+        ),
+      );
 
       _subscription = response.data!.stream.cast<Uint8List>().listen(
         (Uint8List chunk) {
