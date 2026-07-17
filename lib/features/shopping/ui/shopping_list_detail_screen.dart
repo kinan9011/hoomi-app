@@ -1,8 +1,11 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../core/pantry/pantry_enums.dart';
 import '../../../core/routing/app_router.dart';
@@ -283,17 +286,22 @@ class _ShoppingListDetailScreenState
           return true;
         })
         .toList(growable: false);
-    final body = fmt == _ShareFormat.text
-        ? _toText(list, visible)
-        : _toCsv(list, visible);
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(AppLocalizations.of(context)!.shoppingShareReady(fmt.name.toUpperCase(), body.length)),
-      ),
+    if (fmt == _ShareFormat.text) {
+      await Share.share(_toText(list, visible), subject: list.name);
+      return;
+    }
+    final ext = fmt == _ShareFormat.csv ? 'csv' : 'json';
+    final mime = fmt == _ShareFormat.csv ? 'text/csv' : 'application/json';
+    final body =
+        fmt == _ShareFormat.csv ? _toCsv(list, visible) : _toJson(list, visible);
+    final dir = await getTemporaryDirectory();
+    final filename = '${_safeFileName(list.name)}.$ext';
+    final file = File('${dir.path}/$filename');
+    await file.writeAsString(body);
+    await Share.shareXFiles(
+      [XFile(file.path, mimeType: mime, name: filename)],
+      subject: list.name,
     );
-    // ponytail: real share via share_plus would require extra setup; the
-    // backend doesn't expose an email endpoint either.
-    if (mounted) Navigator.of(context).maybePop();
   }
 
   String _toText(ShoppingListOut list, List<ShoppingItemOut> items) {
@@ -318,6 +326,27 @@ class _ShoppingListDetailScreenState
   }
 
   String _escape(String s) => '"${s.replaceAll('"', '""')}"';
+
+  String _toJson(ShoppingListOut list, List<ShoppingItemOut> items) {
+    return jsonEncode({
+      'name': list.name,
+      'description': list.description,
+      'items': items
+          .map((i) => {
+                'checked': i.checked,
+                'name': i.name,
+                'quantity': i.quantity,
+                'unit': i.unit,
+                'notes': i.notes,
+                'category': i.category,
+                'stores': i.stores.map((s) => s.id).toList(),
+              })
+          .toList(),
+    });
+  }
+
+  String _safeFileName(String s) =>
+      s.trim().isEmpty ? 'shopping_list' : s.replaceAll(RegExp(r'[^A-Za-z0-9._-]+'), '_');
 
   void _showDeleteConfirm(String? name) {
     final l10n = AppLocalizations.of(context)!;
@@ -525,6 +554,13 @@ class _ShoppingListDetailScreenState
                               Navigator.of(context).pop(_ShareFormat.csv);
                             },
                           ),
+                          ListTile(
+                            leading: const Icon(Icons.data_object_outlined),
+                            title: Text(l10n.shoppingShareJson),
+                            onTap: () {
+                              Navigator.of(context).pop(_ShareFormat.json);
+                            },
+                          ),
                         ],
                       ),
                     ),
@@ -709,7 +745,7 @@ class _ShoppingListDetailScreenState
   }
 }
 
-enum _ShareFormat { text, csv }
+enum _ShareFormat { text, csv, json }
 
 enum ItemSort { nameAsc, qtyAsc, originAsc, custom }
 

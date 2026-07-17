@@ -10264,6 +10264,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shoppingShareCsv => 'Copy as CSV';
 
   @override
+  String get shoppingShareJson => 'Copy as JSON';
+
+  @override
   String get shoppingLoadingStores => 'Loading stores…';
 
   @override

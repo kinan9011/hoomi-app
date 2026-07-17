@@ -7113,6 +7113,7 @@
   "shoppingShareHeading": "Share…",
   "shoppingShareText": "Copy as text",
   "shoppingShareCsv": "Copy as CSV",
+  "shoppingShareJson": "Copy as JSON",
   "shoppingLoadingStores": "Loading stores…",
   "shoppingAddStore": "Add store",
   "shoppingNoStoresTitle": "No stores saved",

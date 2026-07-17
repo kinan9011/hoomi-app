@@ -19046,6 +19046,12 @@ abstract class AppLocalizations {
   /// **'Copy as CSV'**
   String get shoppingShareCsv;
 
+  /// No description provided for @shoppingShareJson.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy as JSON'**
+  String get shoppingShareJson;
+
   /// No description provided for @shoppingLoadingStores.
   ///
   /// In en, this message translates to:
