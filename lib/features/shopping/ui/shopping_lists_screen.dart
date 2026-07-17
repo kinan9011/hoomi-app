@@ -88,6 +88,11 @@ class _ShoppingListsScreenState extends ConsumerState<ShoppingListsScreen>
             tooltip: l10n.shoppingAnalyticsTitle,
             onPressed: () => context.push(Routes.shoppingAnalytics_),
           ),
+          IconButton(
+            icon: const Icon(Icons.grid_3x3),
+            tooltip: l10n.shoppingTemplatesTitle,
+            onPressed: () => context.push(Routes.shoppingTemplates_),
+          ),
         ],
       ),
       body: TabBarView(
