@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 
 import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/pantry/pantry_enums.dart';
+import 'package:hoomi_app/core/pantry/widgets/pantry_unit_dropdown.dart';
 import 'package:hoomi_app/core/theme/hoomi_spacing.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 import '../../locations/data/locations_repository.dart';
@@ -249,12 +250,10 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
                 onChanged: (id) => setState(() => _selectedLocationId = id),
               ),
               const SizedBox(height: HoomiSpacing.md),
-              DropdownButtonFormField<PantryUnit>(
+              PantryUnitDropdown(
                 value: _selectedUnit,
-                items: PantryUnit.values
-                    .map((u) => DropdownMenuItem(value: u, child: Text(u.name)))
-                    .toList(),
-                onChanged: (v) => setState(() => _selectedUnit = v!),
+                onChanged: (v) =>
+                    setState(() => _selectedUnit = v ?? _selectedUnit),
                 decoration: InputDecoration(labelText: l10n.foodUnitLabel),
               ),
               const SizedBox(height: HoomiSpacing.md),

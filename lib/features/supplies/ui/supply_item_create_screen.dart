@@ -21,6 +21,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/api/app_exception.dart';
 import '../../../core/pantry/pantry_enums.dart';
+import '../../../core/pantry/widgets/pantry_unit_dropdown.dart';
 import '../../../core/theme/breakpoints.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
@@ -221,18 +222,10 @@ class _SupplyItemCreateScreenState
                   ),
                   const SizedBox(height: HoomiSpacing.sm),
                   if (context.isCompact) ...[
-                    DropdownButtonFormField<PantryUnit>(
+                    PantryUnitDropdown(
                       value: _selectedUnit,
-                      isExpanded: true,
-                      items: PantryUnit.values
-                          .map(
-                            (u) => DropdownMenuItem(
-                              value: u,
-                              child: Text(_localizedUnit(context, u)),
-                            ),
-                          )
-                          .toList(),
-                      onChanged: (v) => setState(() => _selectedUnit = v!),
+                      onChanged: (v) =>
+                          setState(() => _selectedUnit = v ?? _selectedUnit),
                       decoration: InputDecoration(
                         labelText: l10n.pantrySuppliesUnitLabel,
                       ),
@@ -264,19 +257,11 @@ class _SupplyItemCreateScreenState
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Expanded(
-                          child: DropdownButtonFormField<PantryUnit>(
+                          child: PantryUnitDropdown(
                             value: _selectedUnit,
-                            isExpanded: true,
-                            items: PantryUnit.values
-                                .map(
-                                  (u) => DropdownMenuItem(
-                                    value: u,
-                                    child: Text(_localizedUnit(context, u)),
-                                  ),
-                                )
-                                .toList(),
-                            onChanged: (v) =>
-                                setState(() => _selectedUnit = v!),
+                            onChanged: (v) => setState(
+                              () => _selectedUnit = v ?? _selectedUnit,
+                            ),
                             decoration: InputDecoration(
                               labelText: l10n.pantrySuppliesUnitLabel,
                             ),
@@ -497,37 +482,6 @@ class _SupplyItemCreateScreenState
         ),
       );
   }
-
-  String _localizedUnit(BuildContext context, PantryUnit unit) {
-    // ponytail: unit display name derived from the enum's toJson slug so the
-    // backend-bound label stays meaningful even before a full i18n pass.
-    final slug = unit.toJson();
-    return _unitLabels[slug] ?? slug;
-  }
-
-  static const Map<String, String> _unitLabels = {
-    'pieces': 'pieces',
-    'grams': 'grams',
-    'kg': 'kg',
-    'mg': 'mg',
-    'oz': 'oz',
-    'lbs': 'lbs',
-    'liters': 'liters',
-    'ml': 'ml',
-    'cup': 'cup',
-    'tbsp': 'tbsp',
-    'tsp': 'tsp',
-    'fl_oz': 'fl oz',
-    'can': 'can',
-    'package': 'package',
-    'bunch': 'bunch',
-    'pinch': 'pinch',
-    'dash': 'dash',
-    'slice': 'slice',
-    'clove': 'clove',
-    'stick': 'stick',
-    'handful': 'handful',
-  };
 }
 
 // ─── Local Widgets ──────────────────────────────────────────────────────────

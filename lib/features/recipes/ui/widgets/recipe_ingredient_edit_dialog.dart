@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/pantry/pantry_enums.dart';
+import '../../../../core/pantry/widgets/pantry_unit_dropdown.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../features/food/data/food_repository.dart';
@@ -36,7 +38,7 @@ class _RecipeIngredientEditDialogState
     extends ConsumerState<RecipeIngredientEditDialog> {
   late final TextEditingController _nameCtrl;
   late final TextEditingController _qtyCtrl;
-  late final TextEditingController _unitCtrl;
+  PantryUnit? _selectedUnit;
   late bool _optional;
   late _LinkKind _linkKind;
   String? _linkedId;
@@ -52,7 +54,7 @@ class _RecipeIngredientEditDialogState
     _qtyCtrl = TextEditingController(
       text: init != null && init.quantity > 0 ? init.quantity.toString() : '',
     );
-    _unitCtrl = TextEditingController(text: init?.unit ?? '');
+    _selectedUnit = _parseUnit(init?.unit);
     _optional = init?.optional ?? false;
     if (init?.foodItem != null) {
       _linkKind = _LinkKind.food;
@@ -71,7 +73,6 @@ class _RecipeIngredientEditDialogState
   void dispose() {
     _nameCtrl.dispose();
     _qtyCtrl.dispose();
-    _unitCtrl.dispose();
     _nameFocus.dispose();
     super.dispose();
   }
@@ -82,14 +83,22 @@ class _RecipeIngredientEditDialogState
   String? get _suppliesItemId =>
       _linkKind == _LinkKind.supplies ? _linkedId : null;
 
+  PantryUnit? _parseUnit(String? raw) {
+    final value = raw?.trim();
+    if (value == null || value.isEmpty) return null;
+    for (final u in PantryUnit.values) {
+      if (u.toJson() == value || u.name == value) return u;
+    }
+    return null;
+  }
+
   RecipeIngredientCreate _buildCreate() {
     final name = _nameCtrl.text.trim();
     final qty = num.tryParse(_qtyCtrl.text.trim());
-    final unit = _unitCtrl.text.trim();
     return RecipeIngredientCreate(
       name: name,
       quantity: qty ?? 1,
-      unit: unit,
+      unit: _selectedUnit?.toJson() ?? '',
       optional: _optional,
       foodItemId: _foodItemId,
       suppliesItemId: _suppliesItemId,
@@ -99,11 +108,10 @@ class _RecipeIngredientEditDialogState
   RecipeIngredientUpdate _buildUpdate() {
     final name = _nameCtrl.text.trim();
     final qty = num.tryParse(_qtyCtrl.text.trim());
-    final unit = _unitCtrl.text.trim();
     return RecipeIngredientUpdate(
       name: name,
       quantity: qty ?? widget.initial!.quantity,
-      unit: unit,
+      unit: _selectedUnit?.toJson() ?? '',
       optional: _optional,
       foodItemId: _foodItemId,
       suppliesItemId: _suppliesItemId,
@@ -113,7 +121,7 @@ class _RecipeIngredientEditDialogState
   void _resetForNext() {
     _nameCtrl.clear();
     _qtyCtrl.clear();
-    _unitCtrl.clear();
+    _selectedUnit = null;
     setState(() {
       _optional = false;
       _linkKind = _LinkKind.none;
@@ -208,10 +216,11 @@ class _RecipeIngredientEditDialogState
                 ),
                 const SizedBox(width: HoomiSpacing.sm),
                 Expanded(
-                  child: TextField(
-                    controller: _unitCtrl,
+                  child: PantryUnitDropdown(
+                    value: _selectedUnit,
+                    onChanged: (v) => setState(() => _selectedUnit = v),
                     decoration: const InputDecoration(
-                      labelText: 'Unit (g, ml, cup…)',
+                      labelText: 'Unit',
                     ),
                   ),
                 ),
