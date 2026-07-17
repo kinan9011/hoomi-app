@@ -132,7 +132,10 @@ class _RecipeIngredientEditDialogState
           top: Radius.circular(HoomiSpacing.radiusXl),
         ),
       ),
-      builder: (_) => _LinkSearchSheet(kind: kind),
+      builder: (_) => _LinkSearchSheet(
+        kind: kind,
+        initialQuery: _nameCtrl.text.trim(),
+      ),
     );
     if (result == null) return;
     setState(() {
@@ -318,8 +321,9 @@ class _LinkPickResult {
 }
 
 class _LinkSearchSheet extends ConsumerStatefulWidget {
-  const _LinkSearchSheet({required this.kind});
+  const _LinkSearchSheet({required this.kind, this.initialQuery});
   final _LinkKind kind;
+  final String? initialQuery;
 
   @override
   ConsumerState<_LinkSearchSheet> createState() => _LinkSearchSheetState();
@@ -331,6 +335,20 @@ class _LinkSearchSheetState extends ConsumerState<_LinkSearchSheet> {
   bool _loading = false;
   List<_LinkPickResult> _results = const [];
   bool _hasSearched = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final seed = widget.initialQuery?.trim() ?? '';
+    if (seed.isNotEmpty) {
+      _searchCtrl.text = seed;
+      _searchCtrl.selection =
+          TextSelection.collapsed(offset: seed.length);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _run(seed);
+      });
+    }
+  }
 
   @override
   void dispose() {
