@@ -19765,6 +19765,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'budget {amount}'**
   String shoppingBudgetPrefix(String amount);
+
+  /// No description provided for @shoppingStoreCreateError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save store. Try again.'**
+  String get shoppingStoreCreateError;
+
+  /// No description provided for @shoppingStoreCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Store created'**
+  String get shoppingStoreCreated;
+
+  /// No description provided for @shoppingStoreName.
+  ///
+  /// In en, this message translates to:
+  /// **'Store name'**
+  String get shoppingStoreName;
+
+  /// No description provided for @shoppingStoreNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Carrefour'**
+  String get shoppingStoreNameHint;
+
+  /// No description provided for @shoppingStoreAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get shoppingStoreAddress;
+
+  /// No description provided for @shoppingStoreAddressHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 123 Main St'**
+  String get shoppingStoreAddressHint;
+
+  /// No description provided for @shoppingStoreNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get shoppingStoreNotes;
+
+  /// No description provided for @shoppingStoreNotesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional notes'**
+  String get shoppingStoreNotesHint;
+
+  /// No description provided for @shoppingStoreColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get shoppingStoreColor;
+
+  /// No description provided for @shoppingStoreAisles.
+  ///
+  /// In en, this message translates to:
+  /// **'Aisles'**
+  String get shoppingStoreAisles;
+
+  /// No description provided for @shoppingStoreAddAisle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get shoppingStoreAddAisle;
+
+  /// No description provided for @shoppingStoreNoAisles.
+  ///
+  /// In en, this message translates to:
+  /// **'No aisles. Tap \"Add\" to create one.'**
+  String get shoppingStoreNoAisles;
+
+  /// No description provided for @shoppingStoreAisleNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Aisle {number}'**
+  String shoppingStoreAisleNumber(int number);
+
+  /// No description provided for @shoppingStoreAisleDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get shoppingStoreAisleDelete;
+
+  /// No description provided for @shoppingStoreSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get shoppingStoreSave;
+
+  /// No description provided for @shoppingStoreDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get shoppingStoreDismiss;
+
+  /// No description provided for @shoppingStoreRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get shoppingStoreRequired;
+
+  /// No description provided for @shoppingStoreAislesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0 {No aisles} =1 {1 aisle} other {{count} aisles}}'**
+  String shoppingStoreAislesCount(int count);
+
+  /// No description provided for @shoppingStoresLoadFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load stores. Check your connection and try again.'**
+  String get shoppingStoresLoadFailure;
 }
 
 class _AppLocalizationsDelegate

@@ -10653,4 +10653,73 @@ class AppLocalizationsAr extends AppLocalizations {
   String shoppingBudgetPrefix(String amount) {
     return 'budget $amount';
   }
+
+  @override
+  String get shoppingStoreCreateError => 'Could not save store. Try again.';
+
+  @override
+  String get shoppingStoreCreated => 'Store created';
+
+  @override
+  String get shoppingStoreName => 'Store name';
+
+  @override
+  String get shoppingStoreNameHint => 'e.g. Carrefour';
+
+  @override
+  String get shoppingStoreAddress => 'Address';
+
+  @override
+  String get shoppingStoreAddressHint => 'e.g. 123 Main St';
+
+  @override
+  String get shoppingStoreNotes => 'Notes';
+
+  @override
+  String get shoppingStoreNotesHint => 'Optional notes';
+
+  @override
+  String get shoppingStoreColor => 'Color';
+
+  @override
+  String get shoppingStoreAisles => 'Aisles';
+
+  @override
+  String get shoppingStoreAddAisle => 'Add';
+
+  @override
+  String get shoppingStoreNoAisles => 'No aisles. Tap \"Add\" to create one.';
+
+  @override
+  String shoppingStoreAisleNumber(int number) {
+    return 'Aisle $number';
+  }
+
+  @override
+  String get shoppingStoreAisleDelete => 'Delete';
+
+  @override
+  String get shoppingStoreSave => 'Save';
+
+  @override
+  String get shoppingStoreDismiss => 'Dismiss';
+
+  @override
+  String get shoppingStoreRequired => 'Required';
+
+  @override
+  String shoppingStoreAislesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count aisles',
+      one: '1 aisle',
+      zero: 'No aisles',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shoppingStoresLoadFailure =>
+      'Could not load stores. Check your connection and try again.';
 }

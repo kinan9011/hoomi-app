@@ -7311,5 +7311,35 @@
         "type": "String"
       }
     }
-  }
+  },
+  "shoppingStoreCreateError": "Could not save store. Try again.",
+  "shoppingStoreCreated": "Store created",
+  "shoppingStoreNew": "New Store",
+  "shoppingStoreName": "Store name",
+  "shoppingStoreNameHint": "e.g. Carrefour",
+  "shoppingStoreAddress": "Address",
+  "shoppingStoreAddressHint": "e.g. 123 Main St",
+  "shoppingStoreNotes": "Notes",
+  "shoppingStoreNotesHint": "Optional notes",
+  "shoppingStoreColor": "Color",
+  "shoppingStoreAisles": "Aisles",
+  "shoppingStoreAddAisle": "Add",
+  "shoppingStoreNoAisles": "No aisles. Tap \"Add\" to create one.",
+  "shoppingStoreAisleNumber": "Aisle {number}",
+  "@shoppingStoreAisleNumber": {
+    "placeholders": {
+      "number": { "type": "int" }
+    }
+  },
+  "shoppingStoreAisleDelete": "Delete",
+  "shoppingStoreSave": "Save",
+  "shoppingStoreDismiss": "Dismiss",
+  "shoppingStoreRequired": "Required",
+  "shoppingStoreAislesCount": "{count, plural, =0 {No aisles} =1 {1 aisle} other {{count} aisles}}",
+  "@shoppingStoreAislesCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "shoppingStoresLoadFailure": "Could not load stores. Check your connection and try again."
 }
