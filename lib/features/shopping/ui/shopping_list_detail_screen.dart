@@ -147,7 +147,7 @@ class _ShoppingListDetailScreenState
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not complete list. Try again.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.shoppingListCompleteFailure)),
       );
     }
   }
@@ -160,11 +160,11 @@ class _ShoppingListDetailScreenState
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('List archived')));
+      ).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.shoppingListArchived)));
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not archive. Try again.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.shoppingListArchiveFailure)),
       );
     }
   }
@@ -178,14 +178,14 @@ class _ShoppingListDetailScreenState
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Saved as "${template.name}". Open Templates to rename.',
+            AppLocalizations.of(context)!.shoppingListSaveTemplateSuccess(template.name),
           ),
         ),
       );
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not save template. Try again.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.shoppingListSaveTemplateFailure)),
       );
     }
   }
@@ -199,7 +199,7 @@ class _ShoppingListDetailScreenState
       if (newItems.isEmpty) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(const SnackBar(content: Text('No new items to sync.')));
+        ).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.shoppingListSyncNoNewItems)));
         return;
       }
       showModalBottomSheet<void>(
@@ -211,7 +211,7 @@ class _ShoppingListDetailScreenState
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not load new items. Try again.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.shoppingListSyncFailure)),
       );
     }
   }
@@ -237,7 +237,7 @@ class _ShoppingListDetailScreenState
         : _toCsv(list, visible);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('${fmt.name.toUpperCase()} ready (${body.length} chars)'),
+        content: Text(AppLocalizations.of(context)!.shoppingShareReady(fmt.name.toUpperCase(), body.length)),
       ),
     );
     // ponytail: real share via share_plus would require extra setup; the
@@ -269,21 +269,21 @@ class _ShoppingListDetailScreenState
   String _escape(String s) => '"${s.replaceAll('"', '""')}"';
 
   void _showDeleteConfirm(String? name) {
+    final l10n = AppLocalizations.of(context)!;
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text('Delete "${name ?? 'this list'}"?'),
-        content: const Text('This cannot be undone.'),
+        title: Text(l10n.shoppingListDeleteConfirmTitle(name ?? '')),
+        content: Text(l10n.shoppingListDeleteConfirmBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Cancel'),
+            child: Text(l10n.shoppingActionCancel),
           ),
           FilledButton(
             style: FilledButton.styleFrom(
-              backgroundColor: Theme.of(
-                context,
-              ).extension<HoomiColors>()?.danger,
+              backgroundColor: Theme.of(context).colorScheme.error,
+              foregroundColor: Theme.of(context).colorScheme.onError,
             ),
             onPressed: () async {
               Navigator.of(ctx).pop();
@@ -297,10 +297,10 @@ class _ShoppingListDetailScreenState
                 context.pop();
                 ScaffoldMessenger.of(
                   context,
-                ).showSnackBar(const SnackBar(content: Text('List deleted')));
+                ).showSnackBar(SnackBar(content: Text(l10n.shoppingListDeleted)));
               }
             },
-            child: const Text('Delete'),
+            child: Text(l10n.shoppingActionDelete),
           ),
         ],
       ),
@@ -489,30 +489,35 @@ class _ShoppingListDetailScreenState
               child: const Icon(Icons.add),
             )
           : null,
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (state.list != null) ShoppingBudgetBar(list: state.list!),
-          _HeaderStrip(state: state),
-          const _SeasonalBanner(),
-          _ShopAtStoreButtons(
-            listId: widget.listId,
-            stores: storesState.stores,
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 800),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (state.list != null) ShoppingBudgetBar(list: state.list!),
+              _HeaderStrip(state: state),
+              const _SeasonalBanner(),
+              _ShopAtStoreButtons(
+                listId: widget.listId,
+                stores: storesState.stores,
+              ),
+              _FilterStrip(
+                category: _categoryFilter,
+                store: _storeFilter,
+                sort: _sort,
+                stores: storesState.stores,
+                onCategory: (v) => setState(() => _categoryFilter = v),
+                onStore: (v) => setState(() => _storeFilter = v),
+                onSort: (s) => setState(() => _sort = s),
+              ),
+              if (isActive) _InlineAddRow(listId: widget.listId),
+              Expanded(
+                child: _buildItemList(context, visibleItems, colors, controller),
+              ),
+            ],
           ),
-          _FilterStrip(
-            category: _categoryFilter,
-            store: _storeFilter,
-            sort: _sort,
-            stores: storesState.stores,
-            onCategory: (v) => setState(() => _categoryFilter = v),
-            onStore: (v) => setState(() => _storeFilter = v),
-            onSort: (s) => setState(() => _sort = s),
-          ),
-          if (isActive) _InlineAddRow(listId: widget.listId),
-          Expanded(
-            child: _buildItemList(context, visibleItems, colors, controller),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -573,11 +578,11 @@ class _ShoppingListDetailScreenState
                 );
               }
             },
-            itemBuilder: (_) => const [
-              PopupMenuItem(value: 'edit', child: Text('Edit')),
-              PopupMenuItem(value: 'move', child: Text('Move')),
-              PopupMenuItem(value: 'photo', child: Text('Photo')),
-              PopupMenuItem(value: 'delete', child: Text('Delete')),
+            itemBuilder: (_) => [
+              PopupMenuItem(value: 'edit', child: Text(AppLocalizations.of(context)!.shoppingItemMenuEdit)),
+              PopupMenuItem(value: 'move', child: Text(AppLocalizations.of(context)!.shoppingItemMenuMove)),
+              PopupMenuItem(value: 'photo', child: Text(AppLocalizations.of(context)!.shoppingItemMenuPhoto)),
+              PopupMenuItem(value: 'delete', child: Text(AppLocalizations.of(context)!.shoppingItemMenuDelete)),
             ],
           ),
         );
@@ -623,7 +628,7 @@ class _HeaderStrip extends StatelessWidget {
                   vertical: 2,
                 ),
                 decoration: BoxDecoration(
-                  color: colors.accentSoft,
+                  color: Theme.of(context).colorScheme.secondaryContainer,
                   borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
                 ),
                 child: Text(
@@ -631,14 +636,16 @@ class _HeaderStrip extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
-                    color: colors.accent,
+                    color: Theme.of(context).colorScheme.onSecondaryContainer,
                   ),
                 ),
               ),
               const SizedBox(width: HoomiSpacing.sm),
               Text(
-                '${list.checkedCount} / ${list.itemCount} checked',
-                style: textTheme.bodySmall,
+                AppLocalizations.of(context)!.shoppingHeaderCheckedCount(list.checkedCount, list.itemCount),
+                style: textTheme.bodySmall?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
               ),
             ],
           ),
@@ -654,7 +661,6 @@ class _SeasonalBanner extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final async = ref.watch(seasonalProvider(DateTime.now().month));
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final suggestions =
         async.value?.suggestions.take(3).toList() ?? const <SeasonalItem>[];
     if (suggestions.isEmpty) return const SizedBox.shrink();
@@ -666,7 +672,7 @@ class _SeasonalBanner extends ConsumerWidget {
       child: Container(
         padding: const EdgeInsets.all(HoomiSpacing.sm),
         decoration: BoxDecoration(
-          color: colors.accentSoft,
+          color: Theme.of(context).colorScheme.secondaryContainer,
           borderRadius: BorderRadius.circular(HoomiSpacing.md),
         ),
         child: Row(
@@ -675,8 +681,10 @@ class _SeasonalBanner extends ConsumerWidget {
             const SizedBox(width: HoomiSpacing.xs),
             Expanded(
               child: Text(
-                'In season: ${suggestions.map((s) => s.name).join(', ')}',
-                style: Theme.of(context).textTheme.bodySmall,
+                AppLocalizations.of(context)!.shoppingSeasonalInSeason(suggestions.map((s) => s.name).join(', ')),
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: Theme.of(context).colorScheme.onSecondaryContainer,
+                ),
               ),
             ),
           ],
@@ -709,7 +717,7 @@ class _ShopAtStoreButtons extends ConsumerWidget {
                 padding: const EdgeInsets.only(right: HoomiSpacing.xs),
                 child: OutlinedButton.icon(
                   icon: const Icon(Icons.storefront_outlined, size: 16),
-                  label: Text('Shop at ${s.name}'),
+                  label: Text(AppLocalizations.of(context)!.shoppingShopAtStore(s.name)),
                   onPressed: () => context.push(
                     '${Routes.shoppingListTrip_(id: listId)}?storeId=${Uri.encodeComponent(s.id)}',
                   ),
@@ -743,47 +751,50 @@ class _FilterStrip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final l10n = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: HoomiSpacing.md,
         vertical: HoomiSpacing.xs,
       ),
-      child: Row(
-        children: [
-          FilterChip(
-            label: Text(category ?? 'All categories'),
-            selected: category != null,
-            onSelected: (_) => onCategory(null),
-          ),
-          const SizedBox(width: HoomiSpacing.xs),
-          FilterChip(
-            label: Text(
-              store == null
-                  ? 'All stores'
-                  : stores
-                            .where((s) => s.id == store)
-                            .map((s) => s.name)
-                            .firstOrNull ??
-                        'Store',
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          children: [
+            FilterChip(
+              label: Text(category ?? l10n.shoppingFilterAllCategories),
+              selected: category != null,
+              onSelected: (_) => onCategory(null),
             ),
-            selected: store != null,
-            onSelected: (_) => onStore(null),
-          ),
-          const Spacer(),
-          PopupMenuButton<ItemSort>(
-            tooltip: 'Sort',
-            icon: const Icon(Icons.sort, size: 18),
-            onSelected: onSort,
-            itemBuilder: (_) => const [
-              PopupMenuItem(value: ItemSort.nameAsc, child: Text('Name')),
-              PopupMenuItem(value: ItemSort.qtyAsc, child: Text('Quantity')),
-              PopupMenuItem(value: ItemSort.originAsc, child: Text('Origin')),
-            ],
-          ),
-          const SizedBox(width: HoomiSpacing.xs),
-          Icon(Icons.filter_alt_outlined, size: 18, color: colors.inkMuted),
-        ],
+            const SizedBox(width: HoomiSpacing.xs),
+            FilterChip(
+              label: Text(
+                store == null
+                    ? l10n.shoppingFilterAllStores
+                    : stores
+                              .where((s) => s.id == store)
+                              .map((s) => s.name)
+                              .firstOrNull ??
+                          l10n.shoppingFilterStore,
+              ),
+              selected: store != null,
+              onSelected: (_) => onStore(null),
+            ),
+            const SizedBox(width: HoomiSpacing.md),
+            PopupMenuButton<ItemSort>(
+              tooltip: l10n.shoppingFilterSort,
+              icon: const Icon(Icons.sort, size: 18),
+              onSelected: onSort,
+              itemBuilder: (_) => [
+                PopupMenuItem(value: ItemSort.nameAsc, child: Text(l10n.shoppingFilterSortName)),
+                PopupMenuItem(value: ItemSort.qtyAsc, child: Text(l10n.shoppingFilterSortQty)),
+                PopupMenuItem(value: ItemSort.originAsc, child: Text(l10n.shoppingFilterSortOrigin)),
+              ],
+            ),
+            const SizedBox(width: HoomiSpacing.xs),
+            Icon(Icons.filter_alt_outlined, size: 18, color: Theme.of(context).colorScheme.onSurfaceVariant),
+          ],
+        ),
       ),
     );
   }
@@ -827,9 +838,9 @@ class _InlineAddRowState extends ConsumerState<_InlineAddRow> {
           Expanded(
             child: TextField(
               controller: _controller,
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 isDense: true,
-                hintText: 'Add to list…',
+                hintText: AppLocalizations.of(context)!.shoppingInlineAddHint,
               ),
               onSubmitted: (_) => _add(),
             ),
@@ -837,7 +848,7 @@ class _InlineAddRowState extends ConsumerState<_InlineAddRow> {
           IconButton(
             icon: const Icon(Icons.add),
             onPressed: _add,
-            tooltip: 'Add',
+            tooltip: AppLocalizations.of(context)!.shoppingInlineAddTooltip,
           ),
         ],
       ),

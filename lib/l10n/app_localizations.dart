@@ -19085,7 +19085,7 @@ abstract class AppLocalizations {
   /// No description provided for @shoppingLoadingStore.
   ///
   /// In en, this message translates to:
-  /// **'Loading store…'**
+  /// **'Loading store...'**
   String get shoppingLoadingStore;
 
   /// No description provided for @shoppingLoadingRecipes.
@@ -19879,6 +19879,396 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not load stores. Check your connection and try again.'**
   String get shoppingStoresLoadFailure;
+
+  /// No description provided for @shoppingStoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Store'**
+  String get shoppingStoreTitle;
+
+  /// No description provided for @shoppingStoreNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Store not found.'**
+  String get shoppingStoreNotFound;
+
+  /// No description provided for @shoppingGoBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back'**
+  String get shoppingGoBack;
+
+  /// No description provided for @shoppingEditStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit store'**
+  String get shoppingEditStore;
+
+  /// No description provided for @shoppingDeleteStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete store'**
+  String get shoppingDeleteStore;
+
+  /// No description provided for @shoppingDeleteStoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{name}\"?'**
+  String shoppingDeleteStoreTitle(String name);
+
+  /// No description provided for @shoppingDeleteStoreContent.
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be undone.'**
+  String get shoppingDeleteStoreContent;
+
+  /// No description provided for @shoppingCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get shoppingCancel;
+
+  /// No description provided for @shoppingDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get shoppingDelete;
+
+  /// No description provided for @shoppingAislesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Aisles'**
+  String get shoppingAislesTitle;
+
+  /// No description provided for @shoppingNoAislesMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'No aisles yet. Add one to group items by location.'**
+  String get shoppingNoAislesMessage;
+
+  /// No description provided for @shoppingAisleMappingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Category ↔ Aisle mapping'**
+  String get shoppingAisleMappingTitle;
+
+  /// No description provided for @shoppingEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get shoppingEdit;
+
+  /// No description provided for @shoppingEditStoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Store'**
+  String get shoppingEditStoreTitle;
+
+  /// No description provided for @shoppingStoreNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Store name'**
+  String get shoppingStoreNameLabel;
+
+  /// No description provided for @shoppingRequiredField.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get shoppingRequiredField;
+
+  /// No description provided for @shoppingAddressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get shoppingAddressLabel;
+
+  /// No description provided for @shoppingNotesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get shoppingNotesLabel;
+
+  /// No description provided for @shoppingColorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get shoppingColorLabel;
+
+  /// No description provided for @shoppingAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get shoppingAdd;
+
+  /// No description provided for @shoppingNoAislesEditMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'No aisles. Tap \"Add\" to create one.'**
+  String get shoppingNoAislesEditMessage;
+
+  /// No description provided for @shoppingAisleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Aisle {position}'**
+  String shoppingAisleLabel(int position);
+
+  /// No description provided for @shoppingMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get shoppingMoveUp;
+
+  /// No description provided for @shoppingMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get shoppingMoveDown;
+
+  /// No description provided for @shoppingDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get shoppingDismiss;
+
+  /// No description provided for @shoppingSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get shoppingSave;
+
+  /// No description provided for @shoppingStoreUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Store updated'**
+  String get shoppingStoreUpdated;
+
+  /// No description provided for @shoppingStoreUpdateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update store. Try again.'**
+  String get shoppingStoreUpdateFailed;
+
+  /// No description provided for @shoppingAislePositionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Position {position}'**
+  String shoppingAislePositionLabel(int position);
+
+  /// No description provided for @shoppingAislesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0 {0 aisles} =1 {1 aisle} other {{count} aisles}}'**
+  String shoppingAislesCount(int count);
+
+  /// No description provided for @shoppingAisleMappingDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a category to assign it to one aisle.'**
+  String get shoppingAisleMappingDescription;
+
+  /// No description provided for @shoppingNoAislesToMap.
+  ///
+  /// In en, this message translates to:
+  /// **'No aisles to map. Add some first.'**
+  String get shoppingNoAislesToMap;
+
+  /// No description provided for @shoppingSaveMapping.
+  ///
+  /// In en, this message translates to:
+  /// **'Save mapping'**
+  String get shoppingSaveMapping;
+
+  /// No description provided for @shoppingMappingSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Mapping saved.'**
+  String get shoppingMappingSaved;
+
+  /// No description provided for @shoppingMappingSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save mapping.'**
+  String get shoppingMappingSaveFailed;
+
+  /// No description provided for @shoppingListArchiveFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not archive. Try again.'**
+  String get shoppingListArchiveFailure;
+
+  /// No description provided for @shoppingListArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'List archived'**
+  String get shoppingListArchived;
+
+  /// No description provided for @shoppingListCompleteFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not complete list. Try again.'**
+  String get shoppingListCompleteFailure;
+
+  /// No description provided for @shoppingListSaveTemplateSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved as \"{templateName}\". Open Templates to rename.'**
+  String shoppingListSaveTemplateSuccess(String templateName);
+
+  /// No description provided for @shoppingListSaveTemplateFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save template. Try again.'**
+  String get shoppingListSaveTemplateFailure;
+
+  /// No description provided for @shoppingListSyncNoNewItems.
+  ///
+  /// In en, this message translates to:
+  /// **'No new items to sync.'**
+  String get shoppingListSyncNoNewItems;
+
+  /// No description provided for @shoppingListSyncFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load new items. Try again.'**
+  String get shoppingListSyncFailure;
+
+  /// No description provided for @shoppingShareReady.
+  ///
+  /// In en, this message translates to:
+  /// **'{format} ready ({chars} chars)'**
+  String shoppingShareReady(String format, int chars);
+
+  /// No description provided for @shoppingListDeleteConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{listName}\"?'**
+  String shoppingListDeleteConfirmTitle(String listName);
+
+  /// No description provided for @shoppingListDeleteConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be undone.'**
+  String get shoppingListDeleteConfirmBody;
+
+  /// No description provided for @shoppingListDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'List deleted'**
+  String get shoppingListDeleted;
+
+  /// No description provided for @shoppingFilterAllCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'All categories'**
+  String get shoppingFilterAllCategories;
+
+  /// No description provided for @shoppingFilterAllStores.
+  ///
+  /// In en, this message translates to:
+  /// **'All stores'**
+  String get shoppingFilterAllStores;
+
+  /// No description provided for @shoppingFilterStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Store'**
+  String get shoppingFilterStore;
+
+  /// No description provided for @shoppingFilterSort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get shoppingFilterSort;
+
+  /// No description provided for @shoppingFilterSortName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get shoppingFilterSortName;
+
+  /// No description provided for @shoppingFilterSortQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get shoppingFilterSortQty;
+
+  /// No description provided for @shoppingFilterSortOrigin.
+  ///
+  /// In en, this message translates to:
+  /// **'Origin'**
+  String get shoppingFilterSortOrigin;
+
+  /// No description provided for @shoppingInlineAddHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to list…'**
+  String get shoppingInlineAddHint;
+
+  /// No description provided for @shoppingInlineAddTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get shoppingInlineAddTooltip;
+
+  /// No description provided for @shoppingItemMenuEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get shoppingItemMenuEdit;
+
+  /// No description provided for @shoppingItemMenuMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Move'**
+  String get shoppingItemMenuMove;
+
+  /// No description provided for @shoppingItemMenuPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get shoppingItemMenuPhoto;
+
+  /// No description provided for @shoppingItemMenuDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get shoppingItemMenuDelete;
+
+  /// No description provided for @shoppingHeaderCheckedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{checkedCount} / {itemCount} checked'**
+  String shoppingHeaderCheckedCount(int checkedCount, int itemCount);
+
+  /// No description provided for @shoppingSeasonalInSeason.
+  ///
+  /// In en, this message translates to:
+  /// **'In season: {items}'**
+  String shoppingSeasonalInSeason(String items);
+
+  /// No description provided for @shoppingShopAtStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop at {storeName}'**
+  String shoppingShopAtStore(String storeName);
+
+  /// No description provided for @shoppingActionRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get shoppingActionRetry;
+
+  /// No description provided for @shoppingActionCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get shoppingActionCancel;
+
+  /// No description provided for @shoppingActionDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get shoppingActionDelete;
 }
 
 class _AppLocalizationsDelegate

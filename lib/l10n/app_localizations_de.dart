@@ -10329,7 +10329,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shoppingLoadingTrip => 'Loading trip…';
 
   @override
-  String get shoppingLoadingStore => 'Loading store…';
+  String get shoppingLoadingStore => 'Loading store...';
 
   @override
   String get shoppingLoadingRecipes => 'Loading recipes…';
@@ -10768,4 +10768,231 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get shoppingStoresLoadFailure =>
       'Could not load stores. Check your connection and try again.';
+
+  @override
+  String get shoppingStoreTitle => 'Store';
+
+  @override
+  String get shoppingStoreNotFound => 'Store not found.';
+
+  @override
+  String get shoppingGoBack => 'Go back';
+
+  @override
+  String get shoppingEditStore => 'Edit store';
+
+  @override
+  String get shoppingDeleteStore => 'Delete store';
+
+  @override
+  String shoppingDeleteStoreTitle(String name) {
+    return 'Delete \"$name\"?';
+  }
+
+  @override
+  String get shoppingDeleteStoreContent => 'This cannot be undone.';
+
+  @override
+  String get shoppingCancel => 'Cancel';
+
+  @override
+  String get shoppingDelete => 'Delete';
+
+  @override
+  String get shoppingAislesTitle => 'Aisles';
+
+  @override
+  String get shoppingNoAislesMessage =>
+      'No aisles yet. Add one to group items by location.';
+
+  @override
+  String get shoppingAisleMappingTitle => 'Category ↔ Aisle mapping';
+
+  @override
+  String get shoppingEdit => 'Edit';
+
+  @override
+  String get shoppingEditStoreTitle => 'Edit Store';
+
+  @override
+  String get shoppingStoreNameLabel => 'Store name';
+
+  @override
+  String get shoppingRequiredField => 'Required';
+
+  @override
+  String get shoppingAddressLabel => 'Address';
+
+  @override
+  String get shoppingNotesLabel => 'Notes';
+
+  @override
+  String get shoppingColorLabel => 'Color';
+
+  @override
+  String get shoppingAdd => 'Add';
+
+  @override
+  String get shoppingNoAislesEditMessage =>
+      'No aisles. Tap \"Add\" to create one.';
+
+  @override
+  String shoppingAisleLabel(int position) {
+    return 'Aisle $position';
+  }
+
+  @override
+  String get shoppingMoveUp => 'Move up';
+
+  @override
+  String get shoppingMoveDown => 'Move down';
+
+  @override
+  String get shoppingDismiss => 'Dismiss';
+
+  @override
+  String get shoppingSave => 'Save';
+
+  @override
+  String get shoppingStoreUpdated => 'Store updated';
+
+  @override
+  String get shoppingStoreUpdateFailed => 'Could not update store. Try again.';
+
+  @override
+  String shoppingAislePositionLabel(int position) {
+    return 'Position $position';
+  }
+
+  @override
+  String shoppingAislesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count aisles',
+      one: '1 aisle',
+      zero: '0 aisles',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shoppingAisleMappingDescription =>
+      'Tap a category to assign it to one aisle.';
+
+  @override
+  String get shoppingNoAislesToMap => 'No aisles to map. Add some first.';
+
+  @override
+  String get shoppingSaveMapping => 'Save mapping';
+
+  @override
+  String get shoppingMappingSaved => 'Mapping saved.';
+
+  @override
+  String get shoppingMappingSaveFailed => 'Could not save mapping.';
+
+  @override
+  String get shoppingListArchiveFailure => 'Could not archive. Try again.';
+
+  @override
+  String get shoppingListArchived => 'List archived';
+
+  @override
+  String get shoppingListCompleteFailure =>
+      'Could not complete list. Try again.';
+
+  @override
+  String shoppingListSaveTemplateSuccess(String templateName) {
+    return 'Saved as \"$templateName\". Open Templates to rename.';
+  }
+
+  @override
+  String get shoppingListSaveTemplateFailure =>
+      'Could not save template. Try again.';
+
+  @override
+  String get shoppingListSyncNoNewItems => 'No new items to sync.';
+
+  @override
+  String get shoppingListSyncFailure => 'Could not load new items. Try again.';
+
+  @override
+  String shoppingShareReady(String format, int chars) {
+    return '$format ready ($chars chars)';
+  }
+
+  @override
+  String shoppingListDeleteConfirmTitle(String listName) {
+    return 'Delete \"$listName\"?';
+  }
+
+  @override
+  String get shoppingListDeleteConfirmBody => 'This cannot be undone.';
+
+  @override
+  String get shoppingListDeleted => 'List deleted';
+
+  @override
+  String get shoppingFilterAllCategories => 'All categories';
+
+  @override
+  String get shoppingFilterAllStores => 'All stores';
+
+  @override
+  String get shoppingFilterStore => 'Store';
+
+  @override
+  String get shoppingFilterSort => 'Sort';
+
+  @override
+  String get shoppingFilterSortName => 'Name';
+
+  @override
+  String get shoppingFilterSortQty => 'Quantity';
+
+  @override
+  String get shoppingFilterSortOrigin => 'Origin';
+
+  @override
+  String get shoppingInlineAddHint => 'Add to list…';
+
+  @override
+  String get shoppingInlineAddTooltip => 'Add';
+
+  @override
+  String get shoppingItemMenuEdit => 'Edit';
+
+  @override
+  String get shoppingItemMenuMove => 'Move';
+
+  @override
+  String get shoppingItemMenuPhoto => 'Photo';
+
+  @override
+  String get shoppingItemMenuDelete => 'Delete';
+
+  @override
+  String shoppingHeaderCheckedCount(int checkedCount, int itemCount) {
+    return '$checkedCount / $itemCount checked';
+  }
+
+  @override
+  String shoppingSeasonalInSeason(String items) {
+    return 'In season: $items';
+  }
+
+  @override
+  String shoppingShopAtStore(String storeName) {
+    return 'Shop at $storeName';
+  }
+
+  @override
+  String get shoppingActionRetry => 'Retry';
+
+  @override
+  String get shoppingActionCancel => 'Cancel';
+
+  @override
+  String get shoppingActionDelete => 'Delete';
 }

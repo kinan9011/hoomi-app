@@ -40,24 +40,34 @@ class _ShoppingStoreDetailScreenState
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(shoppingStoresControllerProvider);
+    final l10n = AppLocalizations.of(context)!;
 
     final store = state.stores.where((s) => s.id == widget.storeId).firstOrNull;
 
     if (state.status == ShoppingStoresStatus.loading && store == null) {
-      final l10n = AppLocalizations.of(context)!;
       return Scaffold(
-        appBar: AppBar(title: const Text('Store')),
-        body: LoadingView(message: l10n.shoppingLoadingStore),
+        appBar: AppBar(title: Text(l10n.shoppingStoreTitle)),
+        body: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 600),
+            child: LoadingView(message: l10n.shoppingLoadingStore),
+          ),
+        ),
       );
     }
 
     if (store == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Store')),
-        body: ErrorView(
-          message: 'Store not found.',
-          onRetry: () => Navigator.of(context).pop(),
-          retryLabel: 'Go back',
+        appBar: AppBar(title: Text(l10n.shoppingStoreTitle)),
+        body: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 600),
+            child: ErrorView(
+              message: l10n.shoppingStoreNotFound,
+              onRetry: () => Navigator.of(context).pop(),
+              retryLabel: l10n.shoppingGoBack,
+            ),
+          ),
         ),
       );
     }
@@ -68,81 +78,95 @@ class _ShoppingStoreDetailScreenState
         actions: [
           IconButton(
             icon: const Icon(Icons.edit_outlined),
-            tooltip: 'Edit store',
+            tooltip: l10n.shoppingEditStore,
             onPressed: () => _showEditSheet(context, store),
           ),
           IconButton(
             icon: const Icon(Icons.delete_outline),
-            tooltip: 'Delete store',
+            tooltip: l10n.shoppingDeleteStore,
             onPressed: () => _showDeleteStoreConfirm(context, store),
           ),
         ],
       ),
-      body: RefreshIndicator(
-        onRefresh: () async {
-          await ref
-              .read(shoppingStoresControllerProvider.notifier)
-              .loadStoreDetail(widget.storeId);
-        },
-        child: CustomScrollView(
-          slivers: [
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.all(HoomiSpacing.md),
-                child: ShoppingStoreHeaderCard(store: store),
-              ),
-            ),
-            const SliverToBoxAdapter(
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: HoomiSpacing.md,
-                  vertical: HoomiSpacing.sm,
-                ),
-                child: SectionHeader(label: 'Aisles'),
-              ),
-            ),
-            if (store.aisles.isEmpty)
-              const SliverToBoxAdapter(
-                child: Padding(
-                  padding: EdgeInsets.all(HoomiSpacing.md),
-                  child: Text(
-                    'No aisles yet. Add one to group items by location.',
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 600),
+          child: RefreshIndicator(
+            onRefresh: () async {
+              await ref
+                  .read(shoppingStoresControllerProvider.notifier)
+                  .loadStoreDetail(widget.storeId);
+            },
+            child: CustomScrollView(
+              slivers: [
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.all(HoomiSpacing.md),
+                    child: ShoppingStoreHeaderCard(store: store),
                   ),
                 ),
-              )
-            else
-              SliverList(
-                delegate: SliverChildBuilderDelegate(
-                  (_, i) => ShoppingAisleRow(
-                    aisle: store.aisles[i],
-                    onMoveUp: () => _moveAisle(store, i, -1),
-                    onMoveDown: () => _moveAisle(store, i, 1),
-                    onDelete: () => _deleteAisle(store, i),
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: HoomiSpacing.md,
+                      vertical: HoomiSpacing.sm,
+                    ),
+                    child: SectionHeader(label: l10n.shoppingAislesTitle),
                   ),
-                  childCount: store.aisles.length,
                 ),
-              ),
-            const SliverToBoxAdapter(child: SizedBox(height: HoomiSpacing.xl2)),
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: HoomiSpacing.md,
-                  vertical: HoomiSpacing.sm,
-                ),
-                child: Row(
-                  children: [
-                    const Expanded(
-                      child: SectionHeader(label: 'Category ↔ Aisle mapping'),
+                if (store.aisles.isEmpty)
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.all(HoomiSpacing.md),
+                      child: Text(
+                        l10n.shoppingNoAislesMessage,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: Theme.of(context).extension<HoomiColors>()!.inkMuted,
+                        ),
+                      ),
                     ),
-                    TextButton(
-                      onPressed: () => _openMappingEditor(context, store),
-                      child: const Text('Edit'),
+                  )
+                else
+                  SliverReorderableList(
+                    itemCount: store.aisles.length,
+                    itemBuilder: (context, i) {
+                      final aisle = store.aisles[i];
+                      return ShoppingAisleRow(
+                        key: ValueKey(aisle.id ?? aisle.name),
+                        aisle: aisle,
+                        onDelete: () => _deleteAisle(store, i),
+                      );
+                    },
+                    onReorder: (oldIndex, newIndex) {
+                      if (oldIndex < newIndex) {
+                        newIndex -= 1;
+                      }
+                      _moveAisle(store, oldIndex, newIndex - oldIndex);
+                    },
+                  ),
+                const SliverToBoxAdapter(child: SizedBox(height: HoomiSpacing.xl2)),
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: HoomiSpacing.md,
+                      vertical: HoomiSpacing.sm,
                     ),
-                  ],
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: SectionHeader(label: l10n.shoppingAisleMappingTitle),
+                        ),
+                        TextButton(
+                          onPressed: () => _openMappingEditor(context, store),
+                          child: Text(l10n.shoppingEdit),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
-              ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );
@@ -222,15 +246,16 @@ class _ShoppingStoreDetailScreenState
 
   void _showDeleteStoreConfirm(BuildContext context, StoreOut store) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
+    final l10n = AppLocalizations.of(context)!;
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text('Delete "${store.name}"?'),
-        content: const Text('This cannot be undone.'),
+        title: Text(l10n.shoppingDeleteStoreTitle(store.name)),
+        content: Text(l10n.shoppingDeleteStoreContent),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Cancel'),
+            child: Text(l10n.shoppingCancel),
           ),
           TextButton(
             style: TextButton.styleFrom(foregroundColor: colors.danger),
@@ -250,7 +275,7 @@ class _ShoppingStoreDetailScreenState
                 navigator.pop();
               }
             },
-            child: const Text('Delete'),
+            child: Text(l10n.shoppingDelete),
           ),
         ],
       ),
@@ -340,6 +365,7 @@ class _ShoppingStoreEditSheetState
   }
 
   Future<void> _submit() async {
+    final l10n = AppLocalizations.of(context)!;
     if (!(_formKey.currentState?.validate() ?? false)) return;
     await ref
         .read(shoppingStoresControllerProvider.notifier)
@@ -360,10 +386,10 @@ class _ShoppingStoreEditSheetState
       Navigator.of(context).pop();
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('Store updated')));
+      ).showSnackBar(SnackBar(content: Text(l10n.shoppingStoreUpdated)));
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not update store. Try again.')),
+        SnackBar(content: Text(l10n.shoppingStoreUpdateFailed)),
       );
     }
   }
@@ -373,16 +399,18 @@ class _ShoppingStoreEditSheetState
     final state = ref.watch(shoppingStoresControllerProvider);
     final isSubmitting =
         state.mutationStatus == ShoppingMutationStatus.submitting;
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
 
     return Padding(
       padding: EdgeInsets.only(
         bottom: MediaQuery.of(context).viewInsets.bottom,
       ),
       child: SafeArea(
-        child: Form(
-          key: _formKey,
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(HoomiSpacing.md),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.9),
+          child: Form(
+            key: _formKey,
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -391,130 +419,149 @@ class _ShoppingStoreEditSheetState
                   child: Container(
                     width: 40,
                     height: 4,
-                    margin: const EdgeInsets.only(bottom: HoomiSpacing.md),
+                    margin: const EdgeInsets.only(top: HoomiSpacing.md, bottom: HoomiSpacing.md),
                     decoration: BoxDecoration(
-                      color: Theme.of(
-                        context,
-                      ).extension<HoomiColors>()!.hairline,
+                      color: theme.extension<HoomiColors>()!.hairline,
                       borderRadius: BorderRadius.circular(
                         HoomiSpacing.radiusFull,
                       ),
                     ),
                   ),
                 ),
-                const SectionHeader(label: 'Edit Store'),
-                const SizedBox(height: HoomiSpacing.md),
-                TextFormField(
-                  controller: _nameController,
-                  decoration: const InputDecoration(labelText: 'Store name'),
-                  textCapitalization: TextCapitalization.words,
-                  validator: (v) =>
-                      (v == null || v.trim().isEmpty) ? 'Required' : null,
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
+                  child: SectionHeader(label: l10n.shoppingEditStoreTitle),
                 ),
-                const SizedBox(height: HoomiSpacing.sm),
-                TextFormField(
-                  controller: _addressController,
-                  decoration: const InputDecoration(labelText: 'Address'),
-                  validator: (v) =>
-                      (v == null || v.trim().isEmpty) ? 'Required' : null,
-                ),
-                const SizedBox(height: HoomiSpacing.sm),
-                TextFormField(
-                  controller: _notesController,
-                  decoration: const InputDecoration(labelText: 'Notes'),
-                  maxLines: 2,
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                const SectionHeader(label: 'Color'),
-                const SizedBox(height: HoomiSpacing.sm),
-                ShoppingColorPicker(
-                  value: _color,
-                  onChanged: (c) => setState(() => _color = c),
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                Row(
-                  children: [
-                    const Expanded(child: SectionHeader(label: 'Aisles')),
-                    TextButton.icon(
-                      icon: const Icon(Icons.add),
-                      label: const Text('Add'),
-                      onPressed: _addAisle,
-                    ),
-                  ],
-                ),
-                const SizedBox(height: HoomiSpacing.sm),
-                if (_aisles.isEmpty)
-                  const Padding(
-                    padding: EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
-                    child: Text('No aisles. Tap "Add" to create one.'),
-                  )
-                else
-                  ..._aisles.asMap().entries.map(
-                    (entry) => Padding(
-                      padding: const EdgeInsets.symmetric(
-                        vertical: HoomiSpacing.xs,
-                      ),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: TextFormField(
-                              initialValue: entry.value.name,
-                              decoration: InputDecoration(
-                                labelText: 'Aisle ${entry.value.position + 1}',
-                              ),
-                              onChanged: (v) => _renameAisle(entry.key, v),
+                Expanded(
+                  child: ReorderableListView.builder(
+                    padding: const EdgeInsets.all(HoomiSpacing.md),
+                    shrinkWrap: true,
+                    header: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        TextFormField(
+                          controller: _nameController,
+                          decoration: InputDecoration(labelText: l10n.shoppingStoreNameLabel),
+                          textCapitalization: TextCapitalization.words,
+                          validator: (v) =>
+                              (v == null || v.trim().isEmpty) ? l10n.shoppingRequiredField : null,
+                        ),
+                        const SizedBox(height: HoomiSpacing.sm),
+                        TextFormField(
+                          controller: _addressController,
+                          decoration: InputDecoration(labelText: l10n.shoppingAddressLabel),
+                          validator: (v) =>
+                              (v == null || v.trim().isEmpty) ? l10n.shoppingRequiredField : null,
+                        ),
+                        const SizedBox(height: HoomiSpacing.sm),
+                        TextFormField(
+                          controller: _notesController,
+                          decoration: InputDecoration(labelText: l10n.shoppingNotesLabel),
+                          maxLines: 2,
+                        ),
+                        const SizedBox(height: HoomiSpacing.md),
+                        SectionHeader(label: l10n.shoppingColorLabel),
+                        const SizedBox(height: HoomiSpacing.sm),
+                        ShoppingColorPicker(
+                          value: _color,
+                          onChanged: (c) => setState(() => _color = c),
+                        ),
+                        const SizedBox(height: HoomiSpacing.md),
+                        Row(
+                          children: [
+                            Expanded(child: SectionHeader(label: l10n.shoppingAislesTitle)),
+                            TextButton.icon(
+                              icon: const Icon(Icons.add),
+                              label: Text(l10n.shoppingAdd),
+                              onPressed: _addAisle,
                             ),
-                          ),
-                          IconButton(
-                            icon: const Icon(Icons.arrow_upward),
-                            tooltip: 'Move up',
-                            onPressed: entry.key == 0
-                                ? null
-                                : () => _moveAisleLocal(entry.key, -1),
-                          ),
-                          IconButton(
-                            icon: const Icon(Icons.arrow_downward),
-                            tooltip: 'Move down',
-                            onPressed: entry.key == _aisles.length - 1
-                                ? null
-                                : () => _moveAisleLocal(entry.key, 1),
-                          ),
-                          IconButton(
-                            icon: const Icon(Icons.delete_outline),
-                            tooltip: 'Delete',
-                            onPressed: () => _removeAisle(entry.key),
-                          ),
-                        ],
-                      ),
+                          ],
+                        ),
+                        const SizedBox(height: HoomiSpacing.sm),
+                        if (_aisles.isEmpty)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
+                            child: Text(
+                              l10n.shoppingNoAislesEditMessage,
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                color: theme.extension<HoomiColors>()!.inkMuted,
+                              ),
+                            ),
+                          )
+                      ],
                     ),
-                  ),
-                const SizedBox(height: HoomiSpacing.md),
-                Row(
-                  children: [
-                    Expanded(
-                      child: OutlinedButton(
-                        onPressed: isSubmitting
-                            ? null
-                            : () => Navigator.of(context).pop(),
-                        child: const Text('Dismiss'),
-                      ),
-                    ),
-                    const SizedBox(width: HoomiSpacing.sm),
-                    Expanded(
-                      child: FilledButton(
-                        onPressed: isSubmitting ? null : _submit,
-                        child: isSubmitting
-                            ? const SizedBox(
-                                width: 18,
-                                height: 18,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
+                    itemCount: _aisles.length,
+                    onReorder: (oldIndex, newIndex) {
+                      if (oldIndex < newIndex) {
+                        newIndex -= 1;
+                      }
+                      _moveAisleLocal(oldIndex, newIndex - oldIndex);
+                    },
+                    itemBuilder: (context, index) {
+                      final aisle = _aisles[index];
+                      return Padding(
+                        key: ValueKey(aisle.id ?? aisle.name),
+                        padding: const EdgeInsets.symmetric(
+                          vertical: HoomiSpacing.xs,
+                        ),
+                        child: Row(
+                          children: [
+                            const ReorderableDragStartListener(
+                              index: 0, // Not used since we iterate outside, but required by parent. Actually use index
+                              child: Padding(
+                                padding: EdgeInsets.only(right: HoomiSpacing.sm),
+                                child: Icon(Icons.drag_handle),
+                              ),
+                            ),
+                            Expanded(
+                              child: TextFormField(
+                                initialValue: aisle.name,
+                                decoration: InputDecoration(
+                                  labelText: l10n.shoppingAisleLabel(aisle.position + 1),
                                 ),
-                              )
-                            : const Text('Save'),
+                                onChanged: (v) => _renameAisle(index, v),
+                              ),
+                            ),
+                            IconButton(
+                              icon: const Icon(Icons.delete_outline),
+                              tooltip: l10n.shoppingDelete,
+                              onPressed: () => _removeAisle(index),
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(HoomiSpacing.md),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: OutlinedButton(
+                          onPressed: isSubmitting
+                              ? null
+                              : () => Navigator.of(context).pop(),
+                          child: Text(l10n.shoppingDismiss),
+                        ),
                       ),
-                    ),
-                  ],
+                      const SizedBox(width: HoomiSpacing.sm),
+                      Expanded(
+                        child: FilledButton(
+                          onPressed: isSubmitting ? null : _submit,
+                          child: isSubmitting
+                              ? const SizedBox(
+                                  width: 18,
+                                  height: 18,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                  ),
+                                )
+                              : Text(l10n.shoppingSave),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),

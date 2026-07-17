@@ -7341,5 +7341,131 @@
       "count": { "type": "int" }
     }
   },
-  "shoppingStoresLoadFailure": "Could not load stores. Check your connection and try again."
+  "shoppingStoresLoadFailure": "Could not load stores. Check your connection and try again.",
+  "shoppingStoreTitle": "Store",
+  "shoppingStoreNotFound": "Store not found.",
+  "shoppingGoBack": "Go back",
+  "shoppingEditStore": "Edit store",
+  "shoppingDeleteStore": "Delete store",
+  "shoppingDeleteStoreTitle": "Delete \"{name}\"?",
+  "@shoppingDeleteStoreTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingDeleteStoreContent": "This cannot be undone.",
+  "shoppingCancel": "Cancel",
+  "shoppingDelete": "Delete",
+  "shoppingAislesTitle": "Aisles",
+  "shoppingNoAislesMessage": "No aisles yet. Add one to group items by location.",
+  "shoppingAisleMappingTitle": "Category ↔ Aisle mapping",
+  "shoppingEdit": "Edit",
+  "shoppingEditStoreTitle": "Edit Store",
+  "shoppingStoreNameLabel": "Store name",
+  "shoppingRequiredField": "Required",
+  "shoppingAddressLabel": "Address",
+  "shoppingNotesLabel": "Notes",
+  "shoppingColorLabel": "Color",
+  "shoppingAdd": "Add",
+  "shoppingNoAislesEditMessage": "No aisles. Tap \"Add\" to create one.",
+  "shoppingAisleLabel": "Aisle {position}",
+  "@shoppingAisleLabel": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingMoveUp": "Move up",
+  "shoppingMoveDown": "Move down",
+  "shoppingDismiss": "Dismiss",
+  "shoppingSave": "Save",
+  "shoppingStoreUpdated": "Store updated",
+  "shoppingStoreUpdateFailed": "Could not update store. Try again.",
+  "shoppingAislePositionLabel": "Position {position}",
+  "@shoppingAislePositionLabel": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingAislesCount": "{count, plural, =0 {0 aisles} =1 {1 aisle} other {{count} aisles}}",
+  "@shoppingAislesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingAisleMappingDescription": "Tap a category to assign it to one aisle.",
+  "shoppingNoAislesToMap": "No aisles to map. Add some first.",
+  "shoppingSaveMapping": "Save mapping",
+  "shoppingMappingSaved": "Mapping saved.",
+  "shoppingMappingSaveFailed": "Could not save mapping.",
+  "shoppingLoadingStore": "Loading store...",
+  "shoppingListArchiveFailure": "Could not archive. Try again.",
+  "shoppingListArchived": "List archived",
+  "shoppingListCompleteFailure": "Could not complete list. Try again.",
+  "shoppingListSaveTemplateSuccess": "Saved as \"{templateName}\". Open Templates to rename.",
+  "@shoppingListSaveTemplateSuccess": {
+    "placeholders": {
+      "templateName": { "type": "String" }
+    }
+  },
+  "shoppingListSaveTemplateFailure": "Could not save template. Try again.",
+  "shoppingListSyncNoNewItems": "No new items to sync.",
+  "shoppingListSyncFailure": "Could not load new items. Try again.",
+  "shoppingShareReady": "{format} ready ({chars} chars)",
+  "@shoppingShareReady": {
+    "placeholders": {
+      "format": { "type": "String" },
+      "chars": { "type": "int" }
+    }
+  },
+  "shoppingListDeleteConfirmTitle": "Delete \"{listName}\"?",
+  "@shoppingListDeleteConfirmTitle": {
+    "placeholders": {
+      "listName": { "type": "String" }
+    }
+  },
+  "shoppingListDeleteConfirmBody": "This cannot be undone.",
+  "shoppingListDeleted": "List deleted",
+  "shoppingFilterAllCategories": "All categories",
+  "shoppingFilterAllStores": "All stores",
+  "shoppingFilterStore": "Store",
+  "shoppingFilterSort": "Sort",
+  "shoppingFilterSortName": "Name",
+  "shoppingFilterSortQty": "Quantity",
+  "shoppingFilterSortOrigin": "Origin",
+  "shoppingInlineAddHint": "Add to list…",
+  "shoppingInlineAddTooltip": "Add",
+  "shoppingItemMenuEdit": "Edit",
+  "shoppingItemMenuMove": "Move",
+  "shoppingItemMenuPhoto": "Photo",
+  "shoppingItemMenuDelete": "Delete",
+  "shoppingHeaderCheckedCount": "{checkedCount} / {itemCount} checked",
+  "@shoppingHeaderCheckedCount": {
+    "placeholders": {
+      "checkedCount": { "type": "int" },
+      "itemCount": { "type": "int" }
+    }
+  },
+  "shoppingSeasonalInSeason": "In season: {items}",
+  "@shoppingSeasonalInSeason": {
+    "placeholders": {
+      "items": { "type": "String" }
+    }
+  },
+  "shoppingShopAtStore": "Shop at {storeName}",
+  "@shoppingShopAtStore": {
+    "placeholders": {
+      "storeName": { "type": "String" }
+    }
+  },
+  "shoppingActionRetry": "Retry",
+  "shoppingActionCancel": "Cancel",
+  "shoppingActionDelete": "Delete"
 }

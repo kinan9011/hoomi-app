@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../food/data/food_repository.dart';
 import '../../../food/models/food_models.dart';
 import '../../data/shopping_stores_controller.dart';
@@ -95,12 +96,12 @@ class _StoreAisleCategoryMapSheetState
       Navigator.of(context).pop();
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('Mapping saved.')));
+      ).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.shoppingMappingSaved)));
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('Could not save mapping.')));
+      ).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.shoppingMappingSaveFailed)));
     } finally {
       if (mounted) setState(() => _submitting = false);
     }
@@ -110,99 +111,103 @@ class _StoreAisleCategoryMapSheetState
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
+    final l10n = AppLocalizations.of(context)!;
 
     return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Category ↔ Aisle mapping',
-              style: textTheme.headlineLarge?.copyWith(
-                fontSize: 20,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            Text(
-              'Tap a category to assign it to one aisle.',
-              style: textTheme.bodySmall?.copyWith(color: colors.inkMuted),
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            if (_loading)
-              const Padding(
-                padding: EdgeInsets.all(HoomiSpacing.md),
-                child: Center(child: CircularProgressIndicator()),
-              )
-            else if (widget.store.aisles.isEmpty)
-              Padding(
-                padding: const EdgeInsets.all(HoomiSpacing.md),
-                child: Text(
-                  'No aisles to map. Add some first.',
-                  style: textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.9),
+        child: Padding(
+          padding: const EdgeInsets.all(HoomiSpacing.md),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                l10n.shoppingAisleMappingTitle,
+                style: textTheme.headlineLarge?.copyWith(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w600,
                 ),
-              )
-            else
-              Flexible(
-                child: ListView(
-                  shrinkWrap: true,
-                  children: [
-                    for (final aisle in widget.store.aisles) ...[
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                          vertical: HoomiSpacing.sm,
+              ),
+              const SizedBox(height: HoomiSpacing.sm),
+              Text(
+                l10n.shoppingAisleMappingDescription,
+                style: textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+              if (_loading)
+                const Padding(
+                  padding: EdgeInsets.all(HoomiSpacing.md),
+                  child: Center(child: CircularProgressIndicator()),
+                )
+              else if (widget.store.aisles.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.all(HoomiSpacing.md),
+                  child: Text(
+                    l10n.shoppingNoAislesToMap,
+                    style: textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+                  ),
+                )
+              else
+                Flexible(
+                  child: ListView(
+                    shrinkWrap: true,
+                    children: [
+                      for (final aisle in widget.store.aisles) ...[
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                            vertical: HoomiSpacing.sm,
+                          ),
+                          child: Text(aisle.name, style: textTheme.titleSmall),
                         ),
-                        child: Text(aisle.name, style: textTheme.titleSmall),
-                      ),
-                      Wrap(
-                        spacing: HoomiSpacing.xs,
-                        runSpacing: HoomiSpacing.xs,
-                        children: [
-                          for (final cat in _categories)
-                            FilterChip(
-                              label: Text(cat.name),
-                              selected:
-                                  (_selected[aisle.id] ?? const <String>{})
-                                      .contains(cat.id),
-                              onSelected: aisle.id == null
-                                  ? null
-                                  : (_) => _toggle(aisle.id!, cat.id),
-                            ),
-                        ],
-                      ),
+                        Wrap(
+                          spacing: HoomiSpacing.xs,
+                          runSpacing: HoomiSpacing.xs,
+                          children: [
+                            for (final cat in _categories)
+                              FilterChip(
+                                label: Text(cat.name),
+                                selected:
+                                    (_selected[aisle.id] ?? const <String>{})
+                                        .contains(cat.id),
+                                onSelected: aisle.id == null
+                                    ? null
+                                    : (_) => _toggle(aisle.id!, cat.id),
+                              ),
+                          ],
+                        ),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
+              const SizedBox(height: HoomiSpacing.lg),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: _submitting
+                          ? null
+                          : () => Navigator.of(context).pop(),
+                      child: Text(l10n.shoppingCancel),
+                    ),
+                  ),
+                  const SizedBox(width: HoomiSpacing.sm),
+                  Expanded(
+                    child: FilledButton(
+                      onPressed: _submitting ? null : _save,
+                      child: _submitting
+                          ? const SizedBox(
+                              width: 16,
+                              height: 16,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : Text(l10n.shoppingSaveMapping),
+                    ),
+                  ),
+                ],
               ),
-            const SizedBox(height: HoomiSpacing.lg),
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed: _submitting
-                        ? null
-                        : () => Navigator.of(context).pop(),
-                    child: const Text('Cancel'),
-                  ),
-                ),
-                const SizedBox(width: HoomiSpacing.sm),
-                Expanded(
-                  child: FilledButton(
-                    onPressed: _submitting ? null : _save,
-                    child: _submitting
-                        ? const SizedBox(
-                            width: 16,
-                            height: 16,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : const Text('Save mapping'),
-                  ),
-                ),
-              ],
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
