@@ -162,7 +162,8 @@ enum ShoppingSSEEventType {
   listCompleted,
   memberJoined,
   listUpdated,
-  connectionCount;
+  connectionCount,
+  connectionLost;
 
   String toJson() => _camelToSnake(name);
 

@@ -173,6 +173,99 @@ void main() {
         expect(state.isSseConnected, isTrue);
       },
     );
+
+    test(
+      'isSseConnected flips to false on connectionLost and back to true on a fresh connectionCount',
+      () async {
+        final sseController = StreamController<ShoppingSSEEvent>();
+        addTearDown(sseController.close);
+
+        final container = ProviderContainer(
+          overrides: [
+            shoppingRepositoryProvider.overrideWithValue(repo),
+            shoppingSSEProvider('list-1').overrideWith(
+              (ref) => sseController.stream,
+            ),
+          ],
+        );
+        addTearDown(container.dispose);
+
+        final controllerSub = container.listen<ShoppingDetailState>(
+          shoppingDetailControllerProvider('list-1'),
+          (prev, next) {},
+        );
+        addTearDown(controllerSub.close);
+
+        sseController.add(
+          const ShoppingSSEEvent(type: ShoppingSSEEventType.connectionCount, count: 1),
+        );
+        for (var i = 0; i < 5; i++) {
+          await Future<void>.delayed(Duration.zero);
+        }
+        expect(
+          container.read(shoppingDetailControllerProvider('list-1')).isSseConnected,
+          isTrue,
+        );
+
+        sseController.add(
+          const ShoppingSSEEvent(type: ShoppingSSEEventType.connectionLost),
+        );
+        for (var i = 0; i < 5; i++) {
+          await Future<void>.delayed(Duration.zero);
+        }
+        expect(
+          container.read(shoppingDetailControllerProvider('list-1')).isSseConnected,
+          isFalse,
+        );
+
+        sseController.add(
+          const ShoppingSSEEvent(type: ShoppingSSEEventType.connectionCount, count: 1),
+        );
+        for (var i = 0; i < 5; i++) {
+          await Future<void>.delayed(Duration.zero);
+        }
+        expect(
+          container.read(shoppingDetailControllerProvider('list-1')).isSseConnected,
+          isTrue,
+        );
+      },
+    );
+
+    test(
+      'non-handshake SSE events do not flip isSseConnected (regression: masking disconnects)',
+      () async {
+        final sseController = StreamController<ShoppingSSEEvent>();
+        addTearDown(sseController.close);
+
+        final container = ProviderContainer(
+          overrides: [
+            shoppingRepositoryProvider.overrideWithValue(repo),
+            shoppingSSEProvider('list-1').overrideWith(
+              (ref) => sseController.stream,
+            ),
+          ],
+        );
+        addTearDown(container.dispose);
+
+        final controllerSub = container.listen<ShoppingDetailState>(
+          shoppingDetailControllerProvider('list-1'),
+          (prev, next) {},
+        );
+        addTearDown(controllerSub.close);
+
+        sseController.add(
+          const ShoppingSSEEvent(type: ShoppingSSEEventType.itemAdded),
+        );
+        for (var i = 0; i < 5; i++) {
+          await Future<void>.delayed(Duration.zero);
+        }
+        expect(
+          container.read(shoppingDetailControllerProvider('list-1')).isSseConnected,
+          isFalse,
+          reason: 'item events alone must not imply a live stream',
+        );
+      },
+    );
   });
 
   testWidgets('custom order survives leaving and reopening the list', (

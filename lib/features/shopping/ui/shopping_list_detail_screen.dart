@@ -567,6 +567,14 @@ class _ShoppingListDetailScreenState
                 store: _storeFilter,
                 sort: _sort,
                 stores: storesState.stores,
+                categories: () {
+                  final set = <String>{};
+                  for (final i in state.items) {
+                    set.add(i.category);
+                  }
+                  final list = set.toList()..sort();
+                  return list;
+                }(),
                 onCategory: (v) => setState(() => _categoryFilter = v),
                 onStore: (v) => setState(() => _storeFilter = v),
                 onSort: (s) {
@@ -861,6 +869,7 @@ class _FilterStrip extends StatelessWidget {
     required this.store,
     required this.sort,
     required this.stores,
+    required this.categories,
     required this.onCategory,
     required this.onStore,
     required this.onSort,
@@ -870,13 +879,59 @@ class _FilterStrip extends StatelessWidget {
   final String? store;
   final ItemSort sort;
   final List<StoreOut> stores;
+  final List<String> categories;
   final ValueChanged<String?> onCategory;
   final ValueChanged<String?> onStore;
   final ValueChanged<ItemSort> onSort;
 
+  static const _clearFilter = '__clear_filter__';
+
+  Future<void> _pickCategory(BuildContext context, RenderBox anchor) async {
+    final picked = await showMenu<String>(
+      context: context,
+      position: RelativeRect.fromRect(
+        Rect.fromPoints(
+          anchor.localToGlobal(Offset.zero, ancestor: Overlay.of(context).context.findRenderObject()),
+          anchor.localToGlobal(anchor.size.bottomRight(Offset.zero), ancestor: Overlay.of(context).context.findRenderObject()),
+        ),
+        Offset.zero & anchor.size,
+      ),
+      items: [
+        PopupMenuItem(value: _clearFilter, child: Text(AppLocalizations.of(context)!.shoppingFilterAllCategories)),
+        ...categories.map((c) => PopupMenuItem(value: c, child: Text(c))),
+      ],
+    );
+    if (picked == null) return;
+    onCategory(picked == _clearFilter ? null : picked);
+  }
+
+  Future<void> _pickStore(BuildContext context, RenderBox anchor) async {
+    final picked = await showMenu<String>(
+      context: context,
+      position: RelativeRect.fromRect(
+        Rect.fromPoints(
+          anchor.localToGlobal(Offset.zero, ancestor: Overlay.of(context).context.findRenderObject()),
+          anchor.localToGlobal(anchor.size.bottomRight(Offset.zero), ancestor: Overlay.of(context).context.findRenderObject()),
+        ),
+        Offset.zero & anchor.size,
+      ),
+      items: [
+        PopupMenuItem(value: _clearFilter, child: Text(AppLocalizations.of(context)!.shoppingFilterAllStores)),
+        ...stores.map((s) => PopupMenuItem(value: s.id, child: Text(s.name))),
+      ],
+    );
+    if (picked == null) return;
+    onStore(picked == _clearFilter ? null : picked);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final categoryAnchor = GlobalKey();
+    final storeAnchor = GlobalKey();
+    final selectedStoreName = store == null
+        ? null
+        : stores.where((s) => s.id == store).map((s) => s.name).firstOrNull;
     return Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: HoomiSpacing.md,
@@ -886,24 +941,24 @@ class _FilterStrip extends StatelessWidget {
         scrollDirection: Axis.horizontal,
         child: Row(
           children: [
-            FilterChip(
-              label: Text(category ?? l10n.shoppingFilterAllCategories),
-              selected: category != null,
-              onSelected: (_) => onCategory(null),
+            Builder(
+              key: categoryAnchor,
+              builder: (ctx) => ActionChip(
+                label: Text(category ?? l10n.shoppingFilterAllCategories),
+                avatar: category == null ? null : const Icon(Icons.check, size: 16),
+                onPressed: categories.isEmpty
+                    ? null
+                    : () => _pickCategory(ctx, categoryAnchor.currentContext!.findRenderObject() as RenderBox),
+              ),
             ),
             const SizedBox(width: HoomiSpacing.xs),
-            FilterChip(
-              label: Text(
-                store == null
-                    ? l10n.shoppingFilterAllStores
-                    : stores
-                              .where((s) => s.id == store)
-                              .map((s) => s.name)
-                              .firstOrNull ??
-                          l10n.shoppingFilterStore,
+            Builder(
+              key: storeAnchor,
+              builder: (ctx) => ActionChip(
+                label: Text(selectedStoreName ?? l10n.shoppingFilterAllStores),
+                avatar: store == null ? null : const Icon(Icons.check, size: 16),
+                onPressed: () => _pickStore(ctx, storeAnchor.currentContext!.findRenderObject() as RenderBox),
               ),
-              selected: store != null,
-              onSelected: (_) => onStore(null),
             ),
             const SizedBox(width: HoomiSpacing.md),
             PopupMenuButton<ItemSort>(
@@ -917,8 +972,6 @@ class _FilterStrip extends StatelessWidget {
                 PopupMenuItem(value: ItemSort.custom, child: Text(l10n.shoppingFilterSortCustom)),
               ],
             ),
-            const SizedBox(width: HoomiSpacing.xs),
-            Icon(Icons.filter_alt_outlined, size: 18, color: Theme.of(context).colorScheme.onSurfaceVariant),
           ],
         ),
       ),

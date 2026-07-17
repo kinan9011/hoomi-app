@@ -705,8 +705,12 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
 
   // ignore: library_private_types_in_public_api
   void _onSseEvent(ShoppingSSEEvent event) {
-    // Any event confirms SSE connection is alive.
-    state = state.copyWith(isSseConnected: true);
+    // Only treat the handshake connectionCount as proof of a live stream.
+    // Counting every event would mask disconnects — the indicator would stay
+    // "live" forever even after the underlying stream has died.
+    if (event.type == ShoppingSSEEventType.connectionCount) {
+      state = state.copyWith(isSseConnected: true);
+    }
 
     switch (event.type) {
       case ShoppingSSEEventType.itemAdded:
@@ -720,6 +724,8 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
         if (count != null && count > 0) {
           state = state.copyWith(connectedUsers: count);
         }
+      case ShoppingSSEEventType.connectionLost:
+        state = state.copyWith(isSseConnected: false);
       case ShoppingSSEEventType.memberJoined:
         break;
     }

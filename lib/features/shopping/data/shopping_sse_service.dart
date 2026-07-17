@@ -233,6 +233,9 @@ class ShoppingSSEService {
         },
         onError: (Object error) {
           _connected = false;
+          _controller.add(
+            const ShoppingSSEEvent(type: ShoppingSSEEventType.connectionLost),
+          );
           printError(error, null, '[ShoppingSSEService] stream error');
           if (!_intentionalClose) {
             _scheduleReconnect();
@@ -240,6 +243,9 @@ class ShoppingSSEService {
         },
         onDone: () {
           _connected = false;
+          _controller.add(
+            const ShoppingSSEEvent(type: ShoppingSSEEventType.connectionLost),
+          );
           if (!_intentionalClose && !_disposed) {
             _scheduleReconnect();
           }
