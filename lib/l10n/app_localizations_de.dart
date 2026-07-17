@@ -4723,7 +4723,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get recipeGallerySetCover => 'Set as cover';
 
   @override
-  String get recipeGalleryEditCaption => 'Edit caption';
+  String get recipeGalleryEditCaption => '[DE] Edit caption';
 
   @override
   String get recipeGalleryReplaceImage => 'Replace image';
@@ -11001,4 +11001,173 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get shoppingActionDelete => 'Delete';
+
+  @override
+  String get recipeListFilterTooltip => 'Filter';
+
+  @override
+  String get recipeDetailDeleteRecipe => '[DE] Delete Recipe';
+
+  @override
+  String get recipeDetailDeleteRecipeBody =>
+      '[DE] This will permanently delete the recipe and all its data. This cannot be undone.';
+
+  @override
+  String get recipeDetailDeleteRecipeConfirm => '[DE] Delete Recipe';
+
+  @override
+  String get recipeDetailDeleteRecipeKeep => '[DE] Keep';
+
+  @override
+  String get recipeDetailDeletedSuccess => '[DE] Recipe deleted';
+
+  @override
+  String get recipeDetailLoading => '[DE] Loading recipe…';
+
+  @override
+  String get recipeDetailError => '[DE] Could not load recipe.';
+
+  @override
+  String get recipeDetailRetry => '[DE] Retry';
+
+  @override
+  String get recipeDetailEdit => '[DE] Edit';
+
+  @override
+  String get recipeDetailDelete => '[DE] Delete';
+
+  @override
+  String get recipeDetailSourceImported => '[DE] Imported';
+
+  @override
+  String get recipeDetailSourceUrl => '[DE] From URL';
+
+  @override
+  String get recipeDetailSourceManual => '[DE] Manual';
+
+  @override
+  String get recipeDetailServings => '[DE] Servings';
+
+  @override
+  String get recipeDetailPrep => '[DE] Prep';
+
+  @override
+  String get recipeDetailCook => '[DE] Cook';
+
+  @override
+  String get recipeDetailInstructions => '[DE] Instructions';
+
+  @override
+  String get recipeDetailIngredients => '[DE] Ingredients';
+
+  @override
+  String get recipeDetailIngredientsEmpty => '[DE] No ingredients yet.';
+
+  @override
+  String get recipeDetailSteps => '[DE] Steps';
+
+  @override
+  String get recipeDetailNotes => '[DE] Notes & Tips';
+
+  @override
+  String get recipeDetailTags => '[DE] Tags';
+
+  @override
+  String get recipeDetailRelatedRecipes => '[DE] Related Recipes';
+
+  @override
+  String get recipeDetailProtein => '[DE] Protein (g)';
+
+  @override
+  String get recipeDetailFat => '[DE] Fat (g)';
+
+  @override
+  String get recipeDetailCarbs => '[DE] Carbs (g)';
+
+  @override
+  String get recipeDetailFiber => '[DE] Fiber (g)';
+
+  @override
+  String get recipeDetailSugar => '[DE] Sugar (g)';
+
+  @override
+  String get recipeDetailSodium => '[DE] Sodium (mg)';
+
+  @override
+  String get recipeDetailAdd => '[DE] Add';
+
+  @override
+  String get recipeDetailCancel => '[DE] Cancel';
+
+  @override
+  String get recipeDetailSave => '[DE] Save';
+
+  @override
+  String get mealPlanDaySheetAddMeal => '[DE] Add Meal';
+
+  @override
+  String get mealPlanDaySheetAssign => '[DE] Assign';
+
+  @override
+  String get recipeAddToListAll => '[DE] All';
+
+  @override
+  String get recipeAddToListSelected => '[DE] Selected';
+
+  @override
+  String get recipeAddToListMissing => '[DE] Missing';
+
+  @override
+  String get recipeAddToListAction => '[DE] Add to List';
+
+  @override
+  String recipeAddToListSummary(int created, int skipped) {
+    return '[DE] Added $created, skipped $skipped';
+  }
+
+  @override
+  String get recipeStepEditCancel => '[DE] Cancel';
+
+  @override
+  String get recipeStepEditProvideInstructions =>
+      '[DE] Provide instructions or sub-steps';
+
+  @override
+  String get recipeStepEditSaveAndAddAnother => '[DE] Save & add another';
+
+  @override
+  String recipeReadinessBadgeText(int availableCount, int requiredCount) {
+    return '[DE] Readiness: $availableCount of $requiredCount ingredients available';
+  }
+
+  @override
+  String get recipeIngredientEditUnlink => '[DE] Unlink';
+
+  @override
+  String get recipeIngredientEditOptional => '[DE] Optional';
+
+  @override
+  String get recipeIngredientEditCancel => '[DE] Cancel';
+
+  @override
+  String get recipeIngredientEditSaveAndAddAnother => '[DE] Save & add another';
+
+  @override
+  String get recipeIngredientEditNone => '[DE] None';
+
+  @override
+  String get recipeIngredientEditFood => '[DE] Food';
+
+  @override
+  String get recipeIngredientEditSupplies => '[DE] Supplies';
+
+  @override
+  String get recipeCreateInstructionsRequired =>
+      '[DE] Instructions are required';
+
+  @override
+  String get recipeGallerySave => '[DE] Save';
+
+  @override
+  String get recipeGalleryCancel => '[DE] Cancel';
 }

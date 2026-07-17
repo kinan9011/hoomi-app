@@ -7120,7 +7120,7 @@
   "shoppingNoStoresSubtitle": "Add a store to enable trip mode and aisle grouping.",
   "shoppingLoadingList": "Loading list…",
   "shoppingLoadingTrip": "Loading trip…",
-  "shoppingLoadingStore": "Loading store…",
+  "shoppingLoadingStore": "Loading store...",
   "shoppingLoadingRecipes": "Loading recipes…",
   "recipeListTitle": "Recipes",
   "recipeListSearchHint": "Search recipes…",
@@ -7315,7 +7315,6 @@
   },
   "shoppingStoreCreateError": "Could not save store. Try again.",
   "shoppingStoreCreated": "Store created",
-  "shoppingStoreNew": "New Store",
   "shoppingStoreName": "Store name",
   "shoppingStoreNameHint": "e.g. Carrefour",
   "shoppingStoreAddress": "Address",
@@ -7329,7 +7328,9 @@
   "shoppingStoreAisleNumber": "Aisle {number}",
   "@shoppingStoreAisleNumber": {
     "placeholders": {
-      "number": { "type": "int" }
+      "number": {
+        "type": "int"
+      }
     }
   },
   "shoppingStoreAisleDelete": "Delete",
@@ -7339,7 +7340,9 @@
   "shoppingStoreAislesCount": "{count, plural, =0 {No aisles} =1 {1 aisle} other {{count} aisles}}",
   "@shoppingStoreAislesCount": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "shoppingStoresLoadFailure": "Could not load stores. Check your connection and try again.",
@@ -7406,14 +7409,15 @@
   "shoppingSaveMapping": "Save mapping",
   "shoppingMappingSaved": "Mapping saved.",
   "shoppingMappingSaveFailed": "Could not save mapping.",
-  "shoppingLoadingStore": "Loading store...",
   "shoppingListArchiveFailure": "Could not archive. Try again.",
   "shoppingListArchived": "List archived",
   "shoppingListCompleteFailure": "Could not complete list. Try again.",
   "shoppingListSaveTemplateSuccess": "Saved as \"{templateName}\". Open Templates to rename.",
   "@shoppingListSaveTemplateSuccess": {
     "placeholders": {
-      "templateName": { "type": "String" }
+      "templateName": {
+        "type": "String"
+      }
     }
   },
   "shoppingListSaveTemplateFailure": "Could not save template. Try again.",
@@ -7422,14 +7426,20 @@
   "shoppingShareReady": "{format} ready ({chars} chars)",
   "@shoppingShareReady": {
     "placeholders": {
-      "format": { "type": "String" },
-      "chars": { "type": "int" }
+      "format": {
+        "type": "String"
+      },
+      "chars": {
+        "type": "int"
+      }
     }
   },
   "shoppingListDeleteConfirmTitle": "Delete \"{listName}\"?",
   "@shoppingListDeleteConfirmTitle": {
     "placeholders": {
-      "listName": { "type": "String" }
+      "listName": {
+        "type": "String"
+      }
     }
   },
   "shoppingListDeleteConfirmBody": "This cannot be undone.",
@@ -7451,23 +7461,105 @@
   "shoppingHeaderCheckedCount": "{checkedCount} / {itemCount} checked",
   "@shoppingHeaderCheckedCount": {
     "placeholders": {
-      "checkedCount": { "type": "int" },
-      "itemCount": { "type": "int" }
+      "checkedCount": {
+        "type": "int"
+      },
+      "itemCount": {
+        "type": "int"
+      }
     }
   },
   "shoppingSeasonalInSeason": "In season: {items}",
   "@shoppingSeasonalInSeason": {
     "placeholders": {
-      "items": { "type": "String" }
+      "items": {
+        "type": "String"
+      }
     }
   },
   "shoppingShopAtStore": "Shop at {storeName}",
   "@shoppingShopAtStore": {
     "placeholders": {
-      "storeName": { "type": "String" }
+      "storeName": {
+        "type": "String"
+      }
     }
   },
   "shoppingActionRetry": "Retry",
   "shoppingActionCancel": "Cancel",
-  "shoppingActionDelete": "Delete"
+  "shoppingActionDelete": "Delete",
+  "recipeListFilterTooltip": "Filter",
+  "recipeDetailDeleteRecipe": "Delete Recipe",
+  "recipeDetailDeleteRecipeBody": "This will permanently delete the recipe and all its data. This cannot be undone.",
+  "recipeDetailDeleteRecipeConfirm": "Delete Recipe",
+  "recipeDetailDeleteRecipeKeep": "Keep",
+  "recipeDetailDeletedSuccess": "Recipe deleted",
+  "recipeDetailLoading": "Loading recipe…",
+  "recipeDetailError": "Could not load recipe.",
+  "recipeDetailRetry": "Retry",
+  "recipeDetailEdit": "Edit",
+  "recipeDetailDelete": "Delete",
+  "recipeDetailSourceImported": "Imported",
+  "recipeDetailSourceUrl": "From URL",
+  "recipeDetailSourceManual": "Manual",
+  "recipeDetailServings": "Servings",
+  "recipeDetailPrep": "Prep",
+  "recipeDetailCook": "Cook",
+  "recipeDetailInstructions": "Instructions",
+  "recipeDetailIngredients": "Ingredients",
+  "recipeDetailIngredientsEmpty": "No ingredients yet.",
+  "recipeDetailSteps": "Steps",
+  "recipeDetailNotes": "Notes & Tips",
+  "recipeDetailTags": "Tags",
+  "recipeDetailRelatedRecipes": "Related Recipes",
+  "recipeDetailProtein": "Protein (g)",
+  "recipeDetailFat": "Fat (g)",
+  "recipeDetailCarbs": "Carbs (g)",
+  "recipeDetailFiber": "Fiber (g)",
+  "recipeDetailSugar": "Sugar (g)",
+  "recipeDetailSodium": "Sodium (mg)",
+  "recipeDetailAdd": "Add",
+  "recipeDetailCancel": "Cancel",
+  "recipeDetailSave": "Save",
+  "mealPlanDaySheetAddMeal": "Add Meal",
+  "mealPlanDaySheetAssign": "Assign",
+  "recipeAddToListAll": "All",
+  "recipeAddToListSelected": "Selected",
+  "recipeAddToListMissing": "Missing",
+  "recipeAddToListAction": "Add to List",
+  "recipeAddToListSummary": "Added {created}, skipped {skipped}",
+  "@recipeAddToListSummary": {
+    "placeholders": {
+      "created": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeStepEditCancel": "Cancel",
+  "recipeStepEditProvideInstructions": "Provide instructions or sub-steps",
+  "recipeStepEditSaveAndAddAnother": "Save & add another",
+  "recipeReadinessBadgeText": "Readiness: {availableCount} of {requiredCount} ingredients available",
+  "@recipeReadinessBadgeText": {
+    "placeholders": {
+      "availableCount": {
+        "type": "int"
+      },
+      "requiredCount": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeIngredientEditUnlink": "Unlink",
+  "recipeIngredientEditOptional": "Optional",
+  "recipeIngredientEditCancel": "Cancel",
+  "recipeIngredientEditSaveAndAddAnother": "Save & add another",
+  "recipeIngredientEditNone": "None",
+  "recipeIngredientEditFood": "Food",
+  "recipeIngredientEditSupplies": "Supplies",
+  "recipeCreateInstructionsRequired": "Instructions are required",
+  "recipeGallerySave": "Save",
+  "recipeGalleryCancel": "Cancel"
 }

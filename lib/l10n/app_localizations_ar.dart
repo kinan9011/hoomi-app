@@ -10955,4 +10955,173 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shoppingActionDelete => 'Delete';
+
+  @override
+  String get recipeListFilterTooltip => 'تصفية';
+
+  @override
+  String get recipeDetailDeleteRecipe => '[AR] Delete Recipe';
+
+  @override
+  String get recipeDetailDeleteRecipeBody =>
+      '[AR] This will permanently delete the recipe and all its data. This cannot be undone.';
+
+  @override
+  String get recipeDetailDeleteRecipeConfirm => '[AR] Delete Recipe';
+
+  @override
+  String get recipeDetailDeleteRecipeKeep => '[AR] Keep';
+
+  @override
+  String get recipeDetailDeletedSuccess => '[AR] Recipe deleted';
+
+  @override
+  String get recipeDetailLoading => '[AR] Loading recipe…';
+
+  @override
+  String get recipeDetailError => '[AR] Could not load recipe.';
+
+  @override
+  String get recipeDetailRetry => '[AR] Retry';
+
+  @override
+  String get recipeDetailEdit => '[AR] Edit';
+
+  @override
+  String get recipeDetailDelete => '[AR] Delete';
+
+  @override
+  String get recipeDetailSourceImported => '[AR] Imported';
+
+  @override
+  String get recipeDetailSourceUrl => '[AR] From URL';
+
+  @override
+  String get recipeDetailSourceManual => '[AR] Manual';
+
+  @override
+  String get recipeDetailServings => '[AR] Servings';
+
+  @override
+  String get recipeDetailPrep => '[AR] Prep';
+
+  @override
+  String get recipeDetailCook => '[AR] Cook';
+
+  @override
+  String get recipeDetailInstructions => '[AR] Instructions';
+
+  @override
+  String get recipeDetailIngredients => '[AR] Ingredients';
+
+  @override
+  String get recipeDetailIngredientsEmpty => '[AR] No ingredients yet.';
+
+  @override
+  String get recipeDetailSteps => '[AR] Steps';
+
+  @override
+  String get recipeDetailNotes => '[AR] Notes & Tips';
+
+  @override
+  String get recipeDetailTags => '[AR] Tags';
+
+  @override
+  String get recipeDetailRelatedRecipes => '[AR] Related Recipes';
+
+  @override
+  String get recipeDetailProtein => '[AR] Protein (g)';
+
+  @override
+  String get recipeDetailFat => '[AR] Fat (g)';
+
+  @override
+  String get recipeDetailCarbs => '[AR] Carbs (g)';
+
+  @override
+  String get recipeDetailFiber => '[AR] Fiber (g)';
+
+  @override
+  String get recipeDetailSugar => '[AR] Sugar (g)';
+
+  @override
+  String get recipeDetailSodium => '[AR] Sodium (mg)';
+
+  @override
+  String get recipeDetailAdd => '[AR] Add';
+
+  @override
+  String get recipeDetailCancel => '[AR] Cancel';
+
+  @override
+  String get recipeDetailSave => '[AR] Save';
+
+  @override
+  String get mealPlanDaySheetAddMeal => '[AR] Add Meal';
+
+  @override
+  String get mealPlanDaySheetAssign => '[AR] Assign';
+
+  @override
+  String get recipeAddToListAll => '[AR] All';
+
+  @override
+  String get recipeAddToListSelected => '[AR] Selected';
+
+  @override
+  String get recipeAddToListMissing => '[AR] Missing';
+
+  @override
+  String get recipeAddToListAction => '[AR] Add to List';
+
+  @override
+  String recipeAddToListSummary(int created, int skipped) {
+    return '[AR] Added $created, skipped $skipped';
+  }
+
+  @override
+  String get recipeStepEditCancel => '[AR] Cancel';
+
+  @override
+  String get recipeStepEditProvideInstructions =>
+      '[AR] Provide instructions or sub-steps';
+
+  @override
+  String get recipeStepEditSaveAndAddAnother => '[AR] Save & add another';
+
+  @override
+  String recipeReadinessBadgeText(int availableCount, int requiredCount) {
+    return '[AR] Readiness: $availableCount of $requiredCount ingredients available';
+  }
+
+  @override
+  String get recipeIngredientEditUnlink => '[AR] Unlink';
+
+  @override
+  String get recipeIngredientEditOptional => '[AR] Optional';
+
+  @override
+  String get recipeIngredientEditCancel => '[AR] Cancel';
+
+  @override
+  String get recipeIngredientEditSaveAndAddAnother => '[AR] Save & add another';
+
+  @override
+  String get recipeIngredientEditNone => '[AR] None';
+
+  @override
+  String get recipeIngredientEditFood => '[AR] Food';
+
+  @override
+  String get recipeIngredientEditSupplies => '[AR] Supplies';
+
+  @override
+  String get recipeCreateInstructionsRequired =>
+      '[AR] Instructions are required';
+
+  @override
+  String get recipeGallerySave => '[AR] Save';
+
+  @override
+  String get recipeGalleryCancel => '[AR] Cancel';
 }

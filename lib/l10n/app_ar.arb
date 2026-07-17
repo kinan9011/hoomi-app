@@ -3353,5 +3353,79 @@
         "type": "String"
       }
     }
-  }
+  },
+  "recipeListFilterTooltip": "تصفية",
+  "recipeDetailDeleteRecipe": "[AR] Delete Recipe",
+  "recipeDetailDeleteRecipeBody": "[AR] This will permanently delete the recipe and all its data. This cannot be undone.",
+  "recipeDetailDeleteRecipeConfirm": "[AR] Delete Recipe",
+  "recipeDetailDeleteRecipeKeep": "[AR] Keep",
+  "recipeDetailDeletedSuccess": "[AR] Recipe deleted",
+  "recipeDetailLoading": "[AR] Loading recipe…",
+  "recipeDetailError": "[AR] Could not load recipe.",
+  "recipeDetailRetry": "[AR] Retry",
+  "recipeDetailEdit": "[AR] Edit",
+  "recipeDetailDelete": "[AR] Delete",
+  "recipeDetailSourceImported": "[AR] Imported",
+  "recipeDetailSourceUrl": "[AR] From URL",
+  "recipeDetailSourceManual": "[AR] Manual",
+  "recipeDetailServings": "[AR] Servings",
+  "recipeDetailPrep": "[AR] Prep",
+  "recipeDetailCook": "[AR] Cook",
+  "recipeDetailInstructions": "[AR] Instructions",
+  "recipeDetailIngredients": "[AR] Ingredients",
+  "recipeDetailIngredientsEmpty": "[AR] No ingredients yet.",
+  "recipeDetailSteps": "[AR] Steps",
+  "recipeDetailNotes": "[AR] Notes & Tips",
+  "recipeDetailTags": "[AR] Tags",
+  "recipeDetailRelatedRecipes": "[AR] Related Recipes",
+  "recipeDetailProtein": "[AR] Protein (g)",
+  "recipeDetailFat": "[AR] Fat (g)",
+  "recipeDetailCarbs": "[AR] Carbs (g)",
+  "recipeDetailFiber": "[AR] Fiber (g)",
+  "recipeDetailSugar": "[AR] Sugar (g)",
+  "recipeDetailSodium": "[AR] Sodium (mg)",
+  "recipeDetailAdd": "[AR] Add",
+  "recipeDetailCancel": "[AR] Cancel",
+  "recipeDetailSave": "[AR] Save",
+  "mealPlanDaySheetAddMeal": "[AR] Add Meal",
+  "mealPlanDaySheetAssign": "[AR] Assign",
+  "recipeAddToListAll": "[AR] All",
+  "recipeAddToListSelected": "[AR] Selected",
+  "recipeAddToListMissing": "[AR] Missing",
+  "recipeAddToListAction": "[AR] Add to List",
+  "recipeAddToListSummary": "[AR] Added {created}, skipped {skipped}",
+  "@recipeAddToListSummary": {
+    "placeholders": {
+      "created": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeStepEditCancel": "[AR] Cancel",
+  "recipeStepEditProvideInstructions": "[AR] Provide instructions or sub-steps",
+  "recipeStepEditSaveAndAddAnother": "[AR] Save & add another",
+  "recipeReadinessBadgeText": "[AR] Readiness: {availableCount} of {requiredCount} ingredients available",
+  "@recipeReadinessBadgeText": {
+    "placeholders": {
+      "availableCount": {
+        "type": "int"
+      },
+      "requiredCount": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeIngredientEditUnlink": "[AR] Unlink",
+  "recipeIngredientEditOptional": "[AR] Optional",
+  "recipeIngredientEditCancel": "[AR] Cancel",
+  "recipeIngredientEditSaveAndAddAnother": "[AR] Save & add another",
+  "recipeIngredientEditNone": "[AR] None",
+  "recipeIngredientEditFood": "[AR] Food",
+  "recipeIngredientEditSupplies": "[AR] Supplies",
+  "recipeCreateInstructionsRequired": "[AR] Instructions are required",
+  "recipeGallerySave": "[AR] Save",
+  "recipeGalleryCancel": "[AR] Cancel"
 }

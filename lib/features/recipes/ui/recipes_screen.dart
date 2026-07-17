@@ -96,57 +96,72 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
 
     return Scaffold(
       floatingActionButton: _fab(context),
-      body: CustomScrollView(
-        slivers: [
-          SliverAppBar(
-            title: Text(l10n.recipeListTitle),
-            pinned: true,
-            leading: IconButton(
-              icon: const Icon(Icons.arrow_back),
-              onPressed: () => context.go(Routes.dashboard_),
-            ),
-            actions: [
-              _gridListToggle(colors, l10n),
-              _filterBadge(state, colors),
-              IconButton(
-                onPressed: () => context.push(Routes.recipesTags_),
-                icon: Icon(Icons.tag),
+      body: Center(
+        child:  CustomScrollView(
+            slivers: [
+              SliverAppBar(
+                title: Text(l10n.recipeListTitle),
+                pinned: true,
+                leading: IconButton(
+                  icon: const Icon(Icons.arrow_back),
+                  onPressed: () => context.go(Routes.dashboard_),
+                ),
+                actions: [
+                  _gridListToggle(colors, l10n),
+                  _filterBadge(state, colors, l10n),
+                  IconButton(
+                    onPressed: () => context.push(Routes.recipesTags_),
+                    icon: Icon(Icons.tag),
+                  ),
+                  IconButton(
+                    onPressed: () => context.push(Routes.recipesMealPlan_),
+                    icon: Icon(Icons.calendar_month),
+                  ),
+                ],
               ),
-              IconButton(
-                onPressed: () => context.push(Routes.recipesMealPlan_),
-                icon: Icon(Icons.calendar_month),
-              ),
-            ],
-          ),
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(
-                HoomiSpacing.md,
-                HoomiSpacing.sm,
-                HoomiSpacing.md,
-                0,
-              ),
-              child: TextField(
-                controller: _searchCtrl,
-                onChanged: (q) => _onSearchChanged(q),
-                decoration: InputDecoration(
-                  hintText: l10n.recipeListSearchHint,
-                  prefixIcon: const Icon(Icons.search_outlined),
-                  filled: true,
-                  fillColor: colors.surfaceAlt,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                    borderSide: BorderSide.none,
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    HoomiSpacing.md,
+                    HoomiSpacing.sm,
+                    HoomiSpacing.md,
+                    0,
+                  ),
+                  child: TextField(
+                    controller: _searchCtrl,
+                    onChanged: (q) => _onSearchChanged(q),
+                    decoration: InputDecoration(
+                      hintText: l10n.recipeListSearchHint,
+                      prefixIcon: const Icon(Icons.search_outlined),
+                      suffixIcon: ValueListenableBuilder<TextEditingValue>(
+                        valueListenable: _searchCtrl,
+                        builder: (context, value, _) {
+                          if (value.text.isEmpty) return const SizedBox.shrink();
+                          return IconButton(
+                            icon: const Icon(Icons.clear),
+                            onPressed: () {
+                              _searchCtrl.clear();
+                              _onSearchChanged('');
+                            },
+                          );
+                        },
+                      ),
+                      filled: true,
+                      fillColor: colors.surfaceAlt,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                        borderSide: BorderSide.none,
+                      ),
+                    ),
                   ),
                 ),
               ),
-            ),
+              SliverPadding(
+                padding: const EdgeInsets.all(HoomiSpacing.md),
+                sliver: _buildContent(state, context, l10n),
+              ),
+            ],
           ),
-          SliverPadding(
-            padding: const EdgeInsets.all(HoomiSpacing.md),
-            sliver: _buildContent(state, context, l10n),
-          ),
-        ],
       ),
     );
   }
@@ -211,6 +226,8 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
     }
 
     if (_isGridView) {
+      final screenWidth = MediaQuery.sizeOf(context).width;
+      final crossAxisCount = (screenWidth / 180).floor().clamp(2, 6);
       return SliverGrid(
         delegate: SliverChildBuilderDelegate(
           (ctx, i) => RecipeCard(
@@ -219,8 +236,8 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
           ),
           childCount: sorted.length,
         ),
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: crossAxisCount,
           crossAxisSpacing: HoomiSpacing.sm,
           mainAxisSpacing: HoomiSpacing.sm,
           childAspectRatio: 0.62,
@@ -264,40 +281,19 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
     );
   }
 
-  Widget _filterBadge(RecipeListState state, HoomiColors colors) {
+  Widget _filterBadge(RecipeListState state, HoomiColors colors, AppLocalizations l10n) {
     final count = _activeFilterCount(state);
-    return Stack(
-      alignment: Alignment.center,
-      children: [
-        IconButton(
-          icon: const Icon(Icons.tune_outlined),
-          tooltip: 'Filter',
-          onPressed: _showFilterSheet,
-        ),
-        if (count > 0)
-          Positioned(
-            top: 8,
-            right: 8,
-            child: Container(
-              width: 16,
-              height: 16,
-              decoration: BoxDecoration(
-                color: colors.accent,
-                shape: BoxShape.circle,
-              ),
-              child: Center(
-                child: Text(
-                  '$count',
-                  style: TextStyle(
-                    fontSize: 10,
-                    fontWeight: FontWeight.w700,
-                    color: colors.accentInk,
-                  ),
-                ),
-              ),
-            ),
-          ),
-      ],
+    return Badge(
+      isLabelVisible: count > 0,
+      label: Text('$count'),
+      backgroundColor: colors.accent,
+      textColor: colors.accentInk,
+      offset: const Offset(-8, 8),
+      child: IconButton(
+        icon: const Icon(Icons.tune_outlined),
+        tooltip: l10n.recipeListFilterTooltip,
+        onPressed: _showFilterSheet,
+      ),
     );
   }
 
@@ -333,6 +329,7 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
+      constraints: const BoxConstraints(maxWidth: 600),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(HoomiSpacing.radiusXl),

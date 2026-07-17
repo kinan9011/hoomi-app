@@ -20281,6 +20281,330 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete'**
   String get shoppingActionDelete;
+
+  /// No description provided for @recipeListFilterTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter'**
+  String get recipeListFilterTooltip;
+
+  /// No description provided for @recipeDetailDeleteRecipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Recipe'**
+  String get recipeDetailDeleteRecipe;
+
+  /// No description provided for @recipeDetailDeleteRecipeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This will permanently delete the recipe and all its data. This cannot be undone.'**
+  String get recipeDetailDeleteRecipeBody;
+
+  /// No description provided for @recipeDetailDeleteRecipeConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Recipe'**
+  String get recipeDetailDeleteRecipeConfirm;
+
+  /// No description provided for @recipeDetailDeleteRecipeKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep'**
+  String get recipeDetailDeleteRecipeKeep;
+
+  /// No description provided for @recipeDetailDeletedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe deleted'**
+  String get recipeDetailDeletedSuccess;
+
+  /// No description provided for @recipeDetailLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading recipe…'**
+  String get recipeDetailLoading;
+
+  /// No description provided for @recipeDetailError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load recipe.'**
+  String get recipeDetailError;
+
+  /// No description provided for @recipeDetailRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get recipeDetailRetry;
+
+  /// No description provided for @recipeDetailEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get recipeDetailEdit;
+
+  /// No description provided for @recipeDetailDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get recipeDetailDelete;
+
+  /// No description provided for @recipeDetailSourceImported.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported'**
+  String get recipeDetailSourceImported;
+
+  /// No description provided for @recipeDetailSourceUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'From URL'**
+  String get recipeDetailSourceUrl;
+
+  /// No description provided for @recipeDetailSourceManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual'**
+  String get recipeDetailSourceManual;
+
+  /// No description provided for @recipeDetailServings.
+  ///
+  /// In en, this message translates to:
+  /// **'Servings'**
+  String get recipeDetailServings;
+
+  /// No description provided for @recipeDetailPrep.
+  ///
+  /// In en, this message translates to:
+  /// **'Prep'**
+  String get recipeDetailPrep;
+
+  /// No description provided for @recipeDetailCook.
+  ///
+  /// In en, this message translates to:
+  /// **'Cook'**
+  String get recipeDetailCook;
+
+  /// No description provided for @recipeDetailInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Instructions'**
+  String get recipeDetailInstructions;
+
+  /// No description provided for @recipeDetailIngredients.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients'**
+  String get recipeDetailIngredients;
+
+  /// No description provided for @recipeDetailIngredientsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No ingredients yet.'**
+  String get recipeDetailIngredientsEmpty;
+
+  /// No description provided for @recipeDetailSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps'**
+  String get recipeDetailSteps;
+
+  /// No description provided for @recipeDetailNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes & Tips'**
+  String get recipeDetailNotes;
+
+  /// No description provided for @recipeDetailTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get recipeDetailTags;
+
+  /// No description provided for @recipeDetailRelatedRecipes.
+  ///
+  /// In en, this message translates to:
+  /// **'Related Recipes'**
+  String get recipeDetailRelatedRecipes;
+
+  /// No description provided for @recipeDetailProtein.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein (g)'**
+  String get recipeDetailProtein;
+
+  /// No description provided for @recipeDetailFat.
+  ///
+  /// In en, this message translates to:
+  /// **'Fat (g)'**
+  String get recipeDetailFat;
+
+  /// No description provided for @recipeDetailCarbs.
+  ///
+  /// In en, this message translates to:
+  /// **'Carbs (g)'**
+  String get recipeDetailCarbs;
+
+  /// No description provided for @recipeDetailFiber.
+  ///
+  /// In en, this message translates to:
+  /// **'Fiber (g)'**
+  String get recipeDetailFiber;
+
+  /// No description provided for @recipeDetailSugar.
+  ///
+  /// In en, this message translates to:
+  /// **'Sugar (g)'**
+  String get recipeDetailSugar;
+
+  /// No description provided for @recipeDetailSodium.
+  ///
+  /// In en, this message translates to:
+  /// **'Sodium (mg)'**
+  String get recipeDetailSodium;
+
+  /// No description provided for @recipeDetailAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get recipeDetailAdd;
+
+  /// No description provided for @recipeDetailCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get recipeDetailCancel;
+
+  /// No description provided for @recipeDetailSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get recipeDetailSave;
+
+  /// No description provided for @mealPlanDaySheetAddMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Meal'**
+  String get mealPlanDaySheetAddMeal;
+
+  /// No description provided for @mealPlanDaySheetAssign.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign'**
+  String get mealPlanDaySheetAssign;
+
+  /// No description provided for @recipeAddToListAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get recipeAddToListAll;
+
+  /// No description provided for @recipeAddToListSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected'**
+  String get recipeAddToListSelected;
+
+  /// No description provided for @recipeAddToListMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing'**
+  String get recipeAddToListMissing;
+
+  /// No description provided for @recipeAddToListAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to List'**
+  String get recipeAddToListAction;
+
+  /// No description provided for @recipeAddToListSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {created}, skipped {skipped}'**
+  String recipeAddToListSummary(int created, int skipped);
+
+  /// No description provided for @recipeStepEditCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get recipeStepEditCancel;
+
+  /// No description provided for @recipeStepEditProvideInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Provide instructions or sub-steps'**
+  String get recipeStepEditProvideInstructions;
+
+  /// No description provided for @recipeStepEditSaveAndAddAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Save & add another'**
+  String get recipeStepEditSaveAndAddAnother;
+
+  /// No description provided for @recipeReadinessBadgeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Readiness: {availableCount} of {requiredCount} ingredients available'**
+  String recipeReadinessBadgeText(int availableCount, int requiredCount);
+
+  /// No description provided for @recipeIngredientEditUnlink.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlink'**
+  String get recipeIngredientEditUnlink;
+
+  /// No description provided for @recipeIngredientEditOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get recipeIngredientEditOptional;
+
+  /// No description provided for @recipeIngredientEditCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get recipeIngredientEditCancel;
+
+  /// No description provided for @recipeIngredientEditSaveAndAddAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Save & add another'**
+  String get recipeIngredientEditSaveAndAddAnother;
+
+  /// No description provided for @recipeIngredientEditNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get recipeIngredientEditNone;
+
+  /// No description provided for @recipeIngredientEditFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get recipeIngredientEditFood;
+
+  /// No description provided for @recipeIngredientEditSupplies.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplies'**
+  String get recipeIngredientEditSupplies;
+
+  /// No description provided for @recipeCreateInstructionsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Instructions are required'**
+  String get recipeCreateInstructionsRequired;
+
+  /// No description provided for @recipeGallerySave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get recipeGallerySave;
+
+  /// No description provided for @recipeGalleryCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get recipeGalleryCancel;
 }
 
 class _AppLocalizationsDelegate
