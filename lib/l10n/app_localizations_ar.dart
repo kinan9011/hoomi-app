@@ -11129,10 +11129,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get utilitiesFilterTooltip => 'Filter Utilities';
 
   @override
+  String get utilitiesSortAscending => 'Ascending';
+
+  @override
   String get utilitiesSortBy => 'Sort Utilities';
 
   @override
   String get utilitiesRefreshAction => 'Refresh Utilities';
+
+  @override
+  String get utilitiesTableConsumed => 'Consumed';
+
+  @override
+  String get utilitiesTableCost => 'Cost';
+
+  @override
+  String get utilitiesTableBalance => 'Balance';
 
   @override
   String get error => 'Error';

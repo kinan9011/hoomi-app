@@ -20612,6 +20612,12 @@ abstract class AppLocalizations {
   /// **'Filter Utilities'**
   String get utilitiesFilterTooltip;
 
+  /// Label for ascending sort toggle in utilities
+  ///
+  /// In en, this message translates to:
+  /// **'Ascending'**
+  String get utilitiesSortAscending;
+
   /// No description provided for @utilitiesSortBy.
   ///
   /// In en, this message translates to:
@@ -20623,6 +20629,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Refresh Utilities'**
   String get utilitiesRefreshAction;
+
+  /// No description provided for @utilitiesTableConsumed.
+  ///
+  /// In en, this message translates to:
+  /// **'Consumed'**
+  String get utilitiesTableConsumed;
+
+  /// No description provided for @utilitiesTableCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost'**
+  String get utilitiesTableCost;
+
+  /// No description provided for @utilitiesTableBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance'**
+  String get utilitiesTableBalance;
 
   /// No description provided for @error.
   ///

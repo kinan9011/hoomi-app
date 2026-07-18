@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/api/server_config_provider.dart';
+import '../../../core/env.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/breakpoints.dart';
 import '../../../core/theme/hoomi_colors.dart';
@@ -13,7 +15,11 @@ import '../../../core/widgets/error_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/utilities_meters_controller.dart';
 import '../models/utilities_models.dart';
+import 'widgets/utilities_columns_sheet.dart';
+import 'widgets/utilities_list_enums.dart';
 import 'widgets/utilities_meter_card.dart';
+import 'widgets/utilities_sort_sheet.dart';
+import 'widgets/utilities_table_view.dart';
 
 const _allMeterTypes = <MeterType>{
   MeterType.electricity,
@@ -46,6 +52,9 @@ class _UtilitiesDashboardScreenState
   Set<MeterType> _selectedTypes = const <MeterType>{};
   String _searchQuery = '';
   UtilitiesViewMode _viewMode = UtilitiesViewMode.grid;
+  Set<UtilitiesTableColumn> _visibleColumns = UtilitiesTableColumn.values.toSet();
+  UtilitiesSortKey _sortKey = UtilitiesSortKey.name;
+  bool _sortAsc = true;
 
   @override
   void initState() {
@@ -53,7 +62,64 @@ class _UtilitiesDashboardScreenState
     _searchController = TextEditingController();
     _searchFocusNode = FocusNode();
     _searchFocusNode.addListener(_onSearchFocusChanged);
+    _loadUiPrefs();
     WidgetsBinding.instance.addPostFrameCallback((_) => _hydrateFromRoute());
+  }
+
+  Future<void> _loadUiPrefs() async {
+    final prefs = ref.read(serverPreferencesStoreProvider);
+    final mode = await prefs.getString(Env.keyUtilitiesViewMode);
+    final cols = await prefs.getString(Env.keyUtilitiesVisibleColumns);
+    if (!mounted) return;
+    setState(() {
+      if (mode != null) {
+        _viewMode = UtilitiesViewMode.values.firstWhere(
+          (e) => e.name == mode,
+          orElse: () => UtilitiesViewMode.grid,
+        );
+      }
+      if (cols != null) {
+        final parsed = cols
+            .split(',')
+            .map((s) {
+              try {
+                return UtilitiesTableColumn.values.byName(s);
+              } catch (_) {
+                return null;
+              }
+            })
+            .whereType<UtilitiesTableColumn>()
+            .toSet();
+        if (parsed.isNotEmpty) {
+          _visibleColumns = parsed;
+        }
+      }
+    });
+  }
+
+  Future<void> _saveViewMode(UtilitiesViewMode mode) async {
+    final prefs = ref.read(serverPreferencesStoreProvider);
+    await prefs.setString(Env.keyUtilitiesViewMode, mode.name);
+  }
+
+  void _showColumnsSheet() {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      builder: (context) => UtilitiesColumnsSheet(
+        initialColumns: _visibleColumns,
+        onApply: (newCols) async {
+          setState(() {
+            _visibleColumns = newCols;
+          });
+          final prefs = ref.read(serverPreferencesStoreProvider);
+          await prefs.setString(
+            Env.keyUtilitiesVisibleColumns,
+            newCols.map((e) => e.name).join(','),
+          );
+        },
+      ),
+    );
   }
 
   void _onSearchFocusChanged() {
@@ -229,7 +295,7 @@ class _UtilitiesDashboardScreenState
       });
     }
 
-    final filtered = _filterMeters(metersState.meters);
+    final filtered = _filterMeters(metersState.meters, metersState, l10n);
 
     return Scaffold(
       floatingActionButton: _buildFab(context, l10n, colors),
@@ -376,8 +442,18 @@ class _UtilitiesDashboardScreenState
                         children: [
                           _ViewToggle(
                             viewMode: _viewMode,
-                            onChanged: (v) => setState(() => _viewMode = v),
+                            onChanged: (v) {
+                              setState(() => _viewMode = v);
+                              _saveViewMode(v);
+                            },
                           ),
+                          const Spacer(),
+                          if (_viewMode == UtilitiesViewMode.table)
+                            ActionChip(
+                              onPressed: _showColumnsSheet,
+                              label: Text(l10n.columns),
+                              avatar: const Icon(Icons.view_column_outlined, size: 18),
+                            ),
                         ],
                       ),
                     ),
@@ -410,13 +486,22 @@ class _UtilitiesDashboardScreenState
                         ),
                       ),
                     )
-                  else
+                  else if (_viewMode == UtilitiesViewMode.list)
                     SliverPadding(
                       padding: EdgeInsets.fromLTRB(hPad, HoomiSpacing.xs, hPad, 0),
                       sliver: SliverList.separated(
                         itemCount: filtered.length,
                         separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.sm),
                         itemBuilder: (context, index) => _buildCard(context, filtered[index], metersState),
+                      ),
+                    )
+                  else
+                    SliverToBoxAdapter(
+                      child: UtilitiesTableView(
+                        meters: filtered,
+                        state: metersState,
+                        visibleColumns: _visibleColumns,
+                        onTap: (id) => context.push(Routes.meterDetail_(id: id)),
                       ),
                     ),
                   const SliverPadding(
@@ -516,7 +601,21 @@ class _UtilitiesDashboardScreenState
   }
 
   Future<void> _showSortSheet() async {
-    // Basic sort placeholder
+    final picked = await showModalBottomSheet<({UtilitiesSortKey key, bool asc})>(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(HoomiSpacing.radiusXl),
+        ),
+      ),
+      builder: (_) => UtilitiesSortSheet(currentKey: _sortKey, currentAsc: _sortAsc),
+    );
+    if (picked != null) {
+      setState(() {
+        _sortKey = picked.key;
+        _sortAsc = picked.asc;
+      });
+    }
   }
 
   Widget _buildNoMatchesState(
@@ -580,17 +679,57 @@ class _UtilitiesDashboardScreenState
     );
   }
 
-  List<MeterOut> _filterMeters(List<MeterOut> meters) {
+  List<MeterOut> _filterMeters(
+    List<MeterOut> meters,
+    UtilitiesMetersState state,
+    AppLocalizations l10n,
+  ) {
     final query = _searchQuery.trim().toLowerCase();
-    return meters
-        .where((m) {
-          if (_selectedTypes.isNotEmpty && !_selectedTypes.contains(m.type)) {
-            return false;
-          }
-          if (query.isEmpty) return true;
-          return m.name.toLowerCase().contains(query);
-        })
-        .toList(growable: false);
+    var list = meters.where((m) {
+      if (_selectedTypes.isNotEmpty && !_selectedTypes.contains(m.type)) {
+        return false;
+      }
+      if (query.isEmpty) return true;
+      return m.name.toLowerCase().contains(query);
+    }).toList();
+
+    list.sort((a, b) {
+      int cmp;
+      switch (_sortKey) {
+        case UtilitiesSortKey.name:
+          cmp = a.name.compareTo(b.name);
+          break;
+        case UtilitiesSortKey.type:
+          final aType = meterTypeLabel(l10n, a.type);
+          final bType = meterTypeLabel(l10n, b.type);
+          cmp = aType.compareTo(bType);
+          break;
+        case UtilitiesSortKey.consumed:
+          final aStats = state.meterStatsById[a.id];
+          final bStats = state.meterStatsById[b.id];
+          final aVal = aStats?.consumed ?? 0.0;
+          final bVal = bStats?.consumed ?? 0.0;
+          cmp = aVal.compareTo(bVal);
+          break;
+        case UtilitiesSortKey.cost:
+          final aStats = state.meterStatsById[a.id];
+          final bStats = state.meterStatsById[b.id];
+          final aVal = aStats?.costToDate.total ?? 0.0;
+          final bVal = bStats?.costToDate.total ?? 0.0;
+          cmp = aVal.compareTo(bVal);
+          break;
+        case UtilitiesSortKey.balance:
+          final aStats = state.meterStatsById[a.id];
+          final bStats = state.meterStatsById[b.id];
+          final aVal = aStats?.balance ?? 0.0;
+          final bVal = bStats?.balance ?? 0.0;
+          cmp = aVal.compareTo(bVal);
+          break;
+      }
+      return _sortAsc ? cmp : -cmp;
+    });
+
+    return list;
   }
 }
 

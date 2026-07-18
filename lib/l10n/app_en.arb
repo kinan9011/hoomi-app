@@ -7563,7 +7563,14 @@
   "recipeGallerySave": "Save",
   "recipeGalleryCancel": "Cancel"
   ,"utilitiesFilterTooltip": "Filter Utilities",
+  "utilitiesSortAscending": "Ascending",
+  "@utilitiesSortAscending": {
+    "description": "Label for ascending sort toggle in utilities"
+  },
   "utilitiesSortBy": "Sort Utilities",
   "utilitiesRefreshAction": "Refresh Utilities",
+  "utilitiesTableConsumed": "Consumed",
+  "utilitiesTableCost": "Cost",
+  "utilitiesTableBalance": "Balance",
   "error": "Error"
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/widgets/hoomi_data_table.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/supplies_models.dart';
 import 'supplies_list_enums.dart';
@@ -204,114 +205,89 @@ class SupplyTableView extends StatelessWidget {
     List<SupplyTableColumn> sortedColumns,
     AppLocalizations l10n,
   ) {
-    return Card(
-      elevation: 0,
-      margin: const EdgeInsets.all(16),
-      color: colors?.surface ?? Theme.of(context).cardColor,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-        side: BorderSide(
-          color: colors?.hairline ?? Theme.of(context).dividerColor,
-          width: 1,
-        ),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: SingleChildScrollView(
-          child: DataTable(
-            showCheckboxColumn: false,
-            headingRowColor: WidgetStateProperty.resolveWith(
-              (states) =>
-                  colors?.surfaceAlt ??
-                  Theme.of(context).colorScheme.surfaceContainerHighest,
-            ),
-            headingTextStyle: Theme.of(context).textTheme.titleSmall?.copyWith(
-              fontWeight: FontWeight.bold,
-              color: colors?.ink ?? Theme.of(context).colorScheme.onSurface,
-            ),
-            columns: [
-              ...sortedColumns.map(
-                (col) => DataColumn(label: Text(_label(col, l10n))),
-              ),
-              DataColumn(label: Text(l10n.actions)),
-            ],
-            rows: items.map((item) {
-              final isLowStock = item.quantity <= item.lowStockThreshold;
-              return DataRow(
-                onSelectChanged: (_) => onTap(item.id),
-                cells: [
-                  ...sortedColumns.map((col) {
-                    switch (col) {
-                      case SupplyTableColumn.name:
-                        return DataCell(
-                          Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              if (item.icon.isNotEmpty) ...[
-                                Text(item.icon),
-                                const SizedBox(width: 8),
-                              ],
-                              Text(
-                                item.name,
-                                style: TextStyle(
-                                  fontWeight: FontWeight.w500,
-                                  color: colors?.ink,
-                                ),
-                              ),
-                            ],
-                          ),
-                        );
-                      case SupplyTableColumn.category:
-                        return DataCell(
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: HoomiDataTable(
+        columns: [
+          ...sortedColumns.map(
+            (col) => DataColumn(label: Text(_label(col, l10n))),
+          ),
+          DataColumn(label: Text(l10n.actions)),
+        ],
+        rows: items.map((item) {
+          final isLowStock = item.quantity <= item.lowStockThreshold;
+          return DataRow(
+            onSelectChanged: (_) => onTap(item.id),
+            cells: [
+              ...sortedColumns.map((col) {
+                switch (col) {
+                  case SupplyTableColumn.name:
+                    return DataCell(
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (item.icon.isNotEmpty) ...[
+                            Text(item.icon),
+                            const SizedBox(width: 8),
+                          ],
                           Text(
-                            item.category?.name ?? '-',
-                            style: TextStyle(color: colors?.inkSoft),
-                          ),
-                        );
-                      case SupplyTableColumn.quantity:
-                        return DataCell(
-                          Text(
-                            '${item.quantity} ${item.unit.name}',
+                            item.name,
                             style: TextStyle(
-                              color: isLowStock
-                                  ? (colors?.warning ?? Colors.orange)
-                                  : colors?.inkSoft,
-                              fontWeight: isLowStock
-                                  ? FontWeight.w600
-                                  : FontWeight.normal,
+                              fontWeight: FontWeight.w500,
+                              color: colors?.ink,
                             ),
                           ),
-                        );
-                      case SupplyTableColumn.location:
-                        return DataCell(
-                          Text(
-                            item.location?.name ?? '-',
-                            style: TextStyle(color: colors?.inkSoft),
-                          ),
-                        );
-                      case SupplyTableColumn.price:
-                        return DataCell(
-                          Text(
-                            _formatPrice(item.price),
-                            style: TextStyle(color: colors?.inkSoft),
-                          ),
-                        );
-                      case SupplyTableColumn.expiry:
-                        return DataCell(
-                          Text(
-                            _formatExpiry(item.expiryDate),
-                            style: TextStyle(color: colors?.inkSoft),
-                          ),
-                        );
-                    }
-                  }),
-                  DataCell(_buildActionButtons(context, item, colors, l10n)),
-                ],
-              );
-            }).toList(),
-          ),
-        ),
+                        ],
+                      ),
+                    );
+                  case SupplyTableColumn.category:
+                    return DataCell(
+                      Text(
+                        item.category?.name ?? '-',
+                        style: TextStyle(color: colors?.inkSoft),
+                      ),
+                    );
+                  case SupplyTableColumn.quantity:
+                    return DataCell(
+                      Text(
+                        '${item.quantity} ${item.unit.name}',
+                        style: TextStyle(
+                          color: isLowStock
+                              ? (colors?.warning ?? Colors.orange)
+                              : colors?.inkSoft,
+                          fontWeight: isLowStock
+                              ? FontWeight.w600
+                              : FontWeight.normal,
+                        ),
+                      ),
+                    );
+                  case SupplyTableColumn.location:
+                    return DataCell(
+                      Text(
+                        item.location?.name ?? '-',
+                        style: TextStyle(color: colors?.inkSoft),
+                      ),
+                    );
+                  case SupplyTableColumn.price:
+                    return DataCell(
+                      Text(
+                        _formatPrice(item.price),
+                        style: TextStyle(color: colors?.inkSoft),
+                      ),
+                    );
+                  case SupplyTableColumn.expiry:
+                    return DataCell(
+                      Text(
+                        _formatExpiry(item.expiryDate),
+                        style: TextStyle(color: colors?.inkSoft),
+                      ),
+                    );
+                }
+              }),
+              DataCell(_buildActionButtons(context, item, colors, l10n)),
+            ],
+          );
+        }).toList(),
       ),
     );
   }
