@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:hoomi_app/l10n/app_localizations.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
-import '../../../../core/theme/hoomi_typography.dart';
-import '../../../../core/widgets/hoomi_card.dart';
-import '../../../../l10n/app_localizations.dart';
 import '../../../../core/theme/appearance_notifier.dart';
 import '../../models/subscription_tracker_models.dart';
 
@@ -31,7 +29,6 @@ class SubscriptionTrackerStatsGrid extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final typo = Theme.of(context).extension<HoomiTypography>()!;
     final effectiveDensity =
         density ?? ref.watch(appearanceNotifierProvider).density;
 
@@ -39,24 +36,59 @@ class SubscriptionTrackerStatsGrid extends ConsumerWidget {
     final formattedMonthly = currencyFmt.format(stats.monthlyTotal);
     final formattedYearly = currencyFmt.format(stats.yearlyTotal);
 
-    Widget statCard({required String label, required Widget valueWidget}) {
-      return HoomiCard(
-        child: Padding(
-          padding: EdgeInsets.all(effectiveDensity.cardPad),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                label,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+    Widget statCard({
+      required String label, 
+      required String value, 
+      required IconData icon, 
+      required Color iconColor,
+    }) {
+      return Container(
+        decoration: BoxDecoration(
+          color: colors.surface,
+          borderRadius: BorderRadius.circular(HoomiSpacing.lg),
+          border: Border.all(color: colors.hairlineSoft, width: 1),
+          boxShadow: [
+            BoxShadow(
+              color: colors.ink.withValues(alpha: 0.02),
+              blurRadius: 8,
+              offset: const Offset(0, 2),
+            ),
+          ],
+        ),
+        padding: EdgeInsets.all(effectiveDensity.cardPad),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  child: Text(
+                    label,
+                    style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                      color: colors.inkMuted,
+                      fontWeight: FontWeight.w500,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                Icon(icon, size: 18, color: iconColor),
+              ],
+            ),
+            const SizedBox(height: HoomiSpacing.sm),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(
+                value,
+                style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+                  color: colors.ink,
+                ),
               ),
-              const SizedBox(height: HoomiSpacing.xs),
-              valueWidget,
-            ],
-          ),
+            ),
+          ],
         ),
       );
     }
@@ -67,41 +99,31 @@ class SubscriptionTrackerStatsGrid extends ConsumerWidget {
       physics: const NeverScrollableScrollPhysics(),
       mainAxisSpacing: effectiveDensity.gap,
       crossAxisSpacing: effectiveDensity.gap,
-      childAspectRatio: 1.4,
+      childAspectRatio: 1.5,
       children: [
         statCard(
           label: l10n.subTrackerMonthlyTotal,
-          valueWidget: Text(
-            formattedMonthly,
-            style: typo.valueFigure.copyWith(
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
+          value: formattedMonthly,
+          icon: Icons.payments_outlined,
+          iconColor: colors.accent,
         ),
         statCard(
           label: l10n.subTrackerYearlyTotal,
-          valueWidget: Text(
-            formattedYearly,
-            style: typo.valueFigure.copyWith(
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
+          value: formattedYearly,
+          icon: Icons.calendar_month_outlined,
+          iconColor: colors.accentSoft,
         ),
         statCard(
           label: l10n.subTrackerActiveCount,
-          valueWidget: Text(
-            stats.activeCount.toString(),
-            style: Theme.of(context).textTheme.displayLarge,
-          ),
+          value: stats.activeCount.toString(),
+          icon: Icons.check_circle_outline,
+          iconColor: colors.success,
         ),
         statCard(
           label: l10n.subTrackerCancelledCount,
-          valueWidget: Text(
-            stats.cancelledCount.toString(),
-            style: Theme.of(context).textTheme.displayLarge,
-          ),
+          value: stats.cancelledCount.toString(),
+          icon: Icons.cancel_outlined,
+          iconColor: colors.danger,
         ),
       ],
     );

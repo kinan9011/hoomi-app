@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:hoomi_app/l10n/app_localizations.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/theme/hoomi_typography.dart';
-import '../../../../l10n/app_localizations.dart';
+import '../../../../core/theme/hoomi_colors.dart';
 
 /// Color-coded category pill using the D-01 hardcoded category-to-color map.
 ///
@@ -16,9 +17,10 @@ class CategoryBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final typo = Theme.of(context).extension<HoomiTypography>()!;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final color = _categoryColor(category, isDark);
+    final color = _categoryColor(category, isDark, colors);
     final labelText = _localizedLabel(category, l10n);
 
     return Semantics(
@@ -29,17 +31,17 @@ class CategoryBadge extends StatelessWidget {
           vertical: HoomiSpacing.xs,
         ),
         decoration: BoxDecoration(
-          color: color.withValues(alpha: isDark ? 0.25 : 0.15),
+          color: color.withValues(alpha: isDark ? 0.20 : 0.12),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: color.withValues(alpha: isDark ? 0.4 : 0.2),
+            color: color.withValues(alpha: isDark ? 0.3 : 0.2),
             width: 1,
           ),
         ),
         child: Text(
           labelText,
           style: typo.labelStrong.copyWith(
-            fontSize: 13,
+            fontSize: 12,
             fontWeight: FontWeight.w700,
             color: color,
           ),
@@ -49,21 +51,21 @@ class CategoryBadge extends StatelessWidget {
   }
 }
 
-/// Returns the Material color for a given subscription category.
-Color _categoryColor(String category, bool isDark) {
+/// Returns the color for a given subscription category.
+Color _categoryColor(String category, bool isDark, HoomiColors colors) {
   switch (category.toLowerCase()) {
     case 'streaming':
-      return isDark ? Colors.purpleAccent : Colors.purple;
+      return isDark ? const Color(0xFFE040FB) : const Color(0xFF9C27B0);
     case 'software':
-      return isDark ? Colors.blueAccent : Colors.blue;
+      return isDark ? const Color(0xFF448AFF) : const Color(0xFF2196F3);
     case 'utilities':
-      return isDark ? Colors.greenAccent : Colors.green;
+      return isDark ? const Color(0xFF69F0AE) : const Color(0xFF4CAF50);
     case 'insurance':
-      return isDark ? Colors.orangeAccent : Colors.orange;
+      return isDark ? const Color(0xFFFFAB40) : const Color(0xFFFF9800);
     case 'fitness':
-      return isDark ? Colors.redAccent : Colors.red;
+      return isDark ? const Color(0xFFFF5252) : const Color(0xFFF44336);
     default:
-      return isDark ? Colors.grey.shade400 : Colors.grey.shade700;
+      return colors.inkSoft;
   }
 }
 

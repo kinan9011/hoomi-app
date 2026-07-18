@@ -6146,7 +6146,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get subTrackerFilterPaused => 'Paused';
 
   @override
-  String get subTrackerNoSubscriptions => 'No subscriptions yet';
+  String get subTrackerNoSubscriptions => 'No subscriptions found.';
 
   @override
   String get subTrackerNoResults => 'No matching subscriptions';
@@ -6203,13 +6203,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get subTrackerCycleWeekly => 'Weekly';
 
   @override
-  String get subTrackerCycleMonthly => 'Monthly';
+  String get subTrackerCycleMonthly => '/mo';
 
   @override
   String get subTrackerCycleQuarterly => 'Quarterly';
 
   @override
-  String get subTrackerCycleYearly => 'Yearly';
+  String get subTrackerCycleYearly => '/yr';
 
   @override
   String get subTrackerCycleCustom => 'Custom';
@@ -6404,6 +6404,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get subTrackerLastMonthsChart => 'Last 12 months';
+
+  @override
+  String get subTrackerPeriod6m => '6 Months';
+
+  @override
+  String get subTrackerPeriod1y => '1 Year';
+
+  @override
+  String get subTrackerPeriod2y => '2 Years';
 
   @override
   String get subTrackerEditTooltip => 'Edit';
@@ -11501,4 +11510,50 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get subTrackerAdditionalInfo => 'Zusätzliche Informationen';
+
+  @override
+  String get subscriptionsTitle => 'Abonnements';
+
+  @override
+  String get subscriptionsLoading => 'Abonnements werden geladen...';
+
+  @override
+  String get subscriptionsErrorRefresh =>
+      'Abonnements konnten nicht geladen werden. Zum Aktualisieren ziehen.';
+
+  @override
+  String get subscriptionsEmptyTitle => 'Noch keine Abonnements';
+
+  @override
+  String get subscriptionsEmptySubtitle =>
+      'Verfolgen Sie Ihre wiederkehrenden Zahlungen an einem Ort.';
+
+  @override
+  String get subscriptionsAdd => 'Abonnement hinzufügen';
+
+  @override
+  String get subscriptionsAll => 'Alle Abonnements';
+
+  @override
+  String get subscriptionsExpenses => 'Ausgaben';
+
+  @override
+  String get subscriptionsSpendByCategory => 'Ausgaben nach Kategorie';
+
+  @override
+  String get subscriptionsUpcomingRenewals => 'Anstehende Verlängerungen';
+
+  @override
+  String get subscriptionStatusCancelled => 'storniert';
+
+  @override
+  String get subscriptionStatusPaused => 'pausiert';
+
+  @override
+  String get subscriptionStatusActive => 'aktiv';
+
+  @override
+  String subscriptionNextBilling(String date) {
+    return 'Nächste: $date';
+  }
 }

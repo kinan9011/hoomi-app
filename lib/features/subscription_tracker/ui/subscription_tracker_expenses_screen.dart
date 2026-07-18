@@ -12,48 +12,89 @@ import '../../../core/widgets/section_header.dart';
 import '../../../core/theme/appearance_notifier.dart';
 import '../data/subscription_tracker_list_controller.dart';
 import '../data/subscription_tracker_stats_provider.dart';
+import '../data/subscription_tracker_repository.dart';
+import '../data/export_helper.dart';
 import '../models/subscription_tracker_models.dart';
 import 'widgets/monthly_expense_chart.dart';
+import 'widgets/subscription_filter_sheet.dart';
+
+final _expensesQueryProvider = StateProvider.autoDispose<SubscriptionHistoryQuery>(
+  (ref) => const SubscriptionHistoryQuery(months: 12),
+);
 
 class SubscriptionTrackerExpensesScreen extends ConsumerWidget {
   const SubscriptionTrackerExpensesScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final expensesAsync = ref.watch(subscriptionTrackerMonthlyHistoryProvider);
+    final query = ref.watch(_expensesQueryProvider);
+    final expensesAsync = ref.watch(subscriptionTrackerMonthlyHistoryProvider(query));
     final listState = ref.watch(subscriptionTrackerListControllerProvider);
     final density = ref.watch(appearanceNotifierProvider).density;
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
+      backgroundColor: colors.bg,
       appBar: AppBar(
         title: Text(l10n.subTrackerExpenses),
         backgroundColor: colors.bgRaised,
+        surfaceTintColor: Colors.transparent,
         actions: [
-          PopupMenuButton<String>(
-            icon: const Icon(Icons.file_download_outlined),
+          IconButton(
+            icon: Icon(Icons.tune, color: colors.ink),
+            tooltip: l10n.subTrackerFilterTooltip,
+            onPressed: () {
+              showModalBottomSheet(
+                context: context,
+                isScrollControlled: true,
+                builder: (context) => SubscriptionFilterSheet(
+                  initialCategory: query.category,
+                  initialActive: listState.activeFilter,
+                  initialPausedOnly: listState.pausedOnly,
+                  initialFrom: query.from,
+                  initialTo: query.to,
+                  showDateRange: true,
+                  onApply: ({category, active, pausedOnly, from, to}) {
+                    ref.read(_expensesQueryProvider.notifier).update(
+                          (q) => SubscriptionHistoryQuery(
+                            months: q.months,
+                            category: category,
+                            active: active,
+                            from: from,
+                            to: to,
+                          ),
+                        );
+                    ref
+                        .read(subscriptionTrackerListControllerProvider.notifier)
+                        .applyFilters(
+                          category: category,
+                          active: active,
+                          pausedOnly: pausedOnly ?? false,
+                        );
+                  },
+                ),
+              );
+            },
+          ),
+          PopupMenuButton<SubscriptionExportFormat>(
+            icon: Icon(Icons.file_download_outlined, color: colors.ink),
             tooltip: l10n.subTrackerExportTooltip,
+            color: colors.surface,
+            onSelected: (format) => _export(context, ref, format),
             itemBuilder: (_) => [
               PopupMenuItem(
-                enabled: false,
+                value: SubscriptionExportFormat.csv,
                 child: Text(
                   l10n.subTrackerExportCsv,
-                  style: TextStyle(color: colors.inkMuted),
+                  style: TextStyle(color: colors.ink),
                 ),
               ),
               PopupMenuItem(
-                enabled: false,
+                value: SubscriptionExportFormat.json,
                 child: Text(
                   l10n.subTrackerExportJson,
-                  style: TextStyle(color: colors.inkMuted),
-                ),
-              ),
-              PopupMenuItem(
-                enabled: false,
-                child: Text(
-                  l10n.subTrackerExportPdf,
-                  style: TextStyle(color: colors.inkMuted),
+                  style: TextStyle(color: colors.ink),
                 ),
               ),
             ],
@@ -66,13 +107,13 @@ class SubscriptionTrackerExpensesScreen extends ConsumerWidget {
           error: (error, stack) => ErrorView(
             message: l10n.subTrackerErrorExpenses,
             onRetry: () =>
-                ref.invalidate(subscriptionTrackerMonthlyHistoryProvider),
+                ref.invalidate(subscriptionTrackerMonthlyHistoryProvider(query)),
           ),
           data: (monthlyData) {
             final isEmpty =
                 monthlyData.isEmpty || monthlyData.every((e) => e.total == 0);
 
-            if (isEmpty) {
+            if (isEmpty && listState.allSubscriptions.isEmpty) {
               return Center(
                 child: EmptyStateView(
                   icon: Icons.bar_chart_outlined,
@@ -83,26 +124,46 @@ class SubscriptionTrackerExpensesScreen extends ConsumerWidget {
             }
 
             return RefreshIndicator(
-              onRefresh: () async =>
-                  ref.invalidate(subscriptionTrackerMonthlyHistoryProvider),
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.all(HoomiSpacing.md),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    SectionHeader(label: l10n.subTrackerMonthlyExpensesHeader),
-                    const SizedBox(height: HoomiSpacing.sm),
-                    MonthlyExpenseChart(expenses: monthlyData, density: density),
-                    SizedBox(height: density.gap),
-                    SectionHeader(label: l10n.subTrackerSubscriptionsHeader),
-                    const SizedBox(height: HoomiSpacing.sm),
-                    _ExpenseTable(
-                      subscriptions: listState.allSubscriptions,
-                      colors: colors,
+              onRefresh: () async {
+                ref.invalidate(subscriptionTrackerMonthlyHistoryProvider(query));
+                ref.invalidate(subscriptionTrackerStatsProvider);
+              },
+              color: colors.accent,
+              backgroundColor: colors.surface,
+              child: CustomScrollView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                slivers: [
+                  SliverPadding(
+                    padding: const EdgeInsets.all(HoomiSpacing.md),
+                    sliver: SliverToBoxAdapter(
+                      child: Center(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 800),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              const _SummaryCards(),
+                              SizedBox(height: density.gap),
+                              SectionHeader(label: l10n.subTrackerMonthlyHistory),
+                              const SizedBox(height: HoomiSpacing.sm),
+                              _PeriodTabs(currentMonths: query.months),
+                              const SizedBox(height: HoomiSpacing.md),
+                              MonthlyExpenseChart(expenses: monthlyData, density: density),
+                              SizedBox(height: density.gap),
+                              SectionHeader(label: l10n.subTrackerSubscriptionsHeader),
+                              const SizedBox(height: HoomiSpacing.sm),
+                              _SubscriptionList(
+                                subscriptions: listState.allSubscriptions,
+                                colors: colors,
+                              ),
+                              const SizedBox(height: HoomiSpacing.xl2),
+                            ],
+                          ),
+                        ),
+                      ),
                     ),
-                    const SizedBox(height: HoomiSpacing.xl2),
-                  ],
-                ),
+                  ),
+                ],
               ),
             );
           },
@@ -110,14 +171,243 @@ class SubscriptionTrackerExpensesScreen extends ConsumerWidget {
       ),
     );
   }
+
+  Future<void> _export(BuildContext context, WidgetRef ref, SubscriptionExportFormat format) async {
+    final scaffoldMessenger = ScaffoldMessenger.of(context);
+    final l10n = AppLocalizations.of(context)!;
+    try {
+      final repo = ref.read(subscriptionTrackerRepositoryProvider);
+      final listState = ref.read(subscriptionTrackerListControllerProvider);
+      
+      final req = SubscriptionExportRequest(
+        format: format,
+        category: listState.categoryFilter,
+        status: listState.activeFilter == null ? null : (listState.activeFilter! ? 'active' : 'inactive'),
+      );
+      final resp = await repo.exportSubscriptions(req);
+      await exportAndSaveFile(resp);
+    } catch (e) {
+      scaffoldMessenger.showSnackBar(SnackBar(content: Text(l10n.subTrackerSaveError)));
+    }
+  }
 }
 
-// ─── Private widget ───────────────────────────────────────────────────────────
+// ─── Private widgets ─────────────────────────────────────────────────────────
 
-class _ExpenseTable extends StatelessWidget {
-  const _ExpenseTable({required this.subscriptions, required this.colors});
+class _PeriodTabs extends ConsumerWidget {
+  const _PeriodTabs({required this.currentMonths});
+
+  final int currentMonths;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          _PeriodChip(
+            label: l10n.subTrackerPeriod6m,
+            isSelected: currentMonths == 6,
+            onSelected: () =>
+                ref.read(_expensesQueryProvider.notifier).update((q) => SubscriptionHistoryQuery(
+                      months: 6,
+                      category: q.category,
+                      active: q.active,
+                      from: q.from,
+                      to: q.to,
+                    )),
+          ),
+          const SizedBox(width: HoomiSpacing.xs),
+          _PeriodChip(
+            label: l10n.subTrackerPeriod1y,
+            isSelected: currentMonths == 12,
+            onSelected: () =>
+                ref.read(_expensesQueryProvider.notifier).update((q) => SubscriptionHistoryQuery(
+                      months: 12,
+                      category: q.category,
+                      active: q.active,
+                      from: q.from,
+                      to: q.to,
+                    )),
+          ),
+          const SizedBox(width: HoomiSpacing.xs),
+          _PeriodChip(
+            label: l10n.subTrackerPeriod2y,
+            isSelected: currentMonths == 24,
+            onSelected: () =>
+                ref.read(_expensesQueryProvider.notifier).update((q) => SubscriptionHistoryQuery(
+                      months: 24,
+                      category: q.category,
+                      active: q.active,
+                      from: q.from,
+                      to: q.to,
+                    )),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PeriodChip extends StatelessWidget {
+  final String label;
+  final bool isSelected;
+  final VoidCallback onSelected;
+
+  const _PeriodChip({required this.label, required this.isSelected, required this.onSelected});
+
+  @override
+  Widget build(BuildContext context) {
+    return ChoiceChip(
+      label: Text(label),
+      selected: isSelected,
+      onSelected: (_) => onSelected(),
+    );
+  }
+}
+
+class _SummaryCards extends ConsumerWidget {
+  const _SummaryCards();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final statsAsync = ref.watch(subscriptionTrackerStatsProvider);
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final l10n = AppLocalizations.of(context)!;
+    final typography = Theme.of(context).extension<HoomiTypography>()!;
+
+    return statsAsync.when(
+      data: (stats) {
+        return Row(
+          children: [
+            Expanded(
+              child: _StatCard(
+                title: l10n.subTrackerMonthlyTotal,
+                amount: stats.monthlyTotal,
+                colors: colors,
+                typography: typography,
+              ),
+            ),
+            const SizedBox(width: HoomiSpacing.md),
+            Expanded(
+              child: _StatCard(
+                title: l10n.subTrackerYearlyTotal,
+                amount: stats.yearlyTotal,
+                colors: colors,
+                typography: typography,
+              ),
+            ),
+          ],
+        );
+      },
+      loading: () => const SizedBox.shrink(),
+      error: (e, st) => const SizedBox.shrink(),
+    );
+  }
+}
+
+class _StatCard extends StatelessWidget {
+  const _StatCard({
+    required this.title,
+    required this.amount,
+    required this.colors,
+    required this.typography,
+  });
+
+  final String title;
+  final double amount;
+  final HoomiColors colors;
+  final HoomiTypography typography;
+
+  @override
+  Widget build(BuildContext context) {
+    final amountText = '\$${amount.toStringAsFixed(2)}';
+
+    return Container(
+      padding: const EdgeInsets.all(HoomiSpacing.md),
+      decoration: BoxDecoration(
+        color: colors.surface,
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
+        border: Border.all(color: colors.hairlineSoft),
+        boxShadow: [
+          BoxShadow(
+            color: colors.ink.withValues(alpha: 0.03),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.account_balance_wallet_outlined, size: 16, color: colors.accent),
+              const SizedBox(width: HoomiSpacing.xs),
+              Expanded(
+                child: Text(
+                  title,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: colors.inkMuted,
+                    fontWeight: FontWeight.w600,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: HoomiSpacing.sm),
+          Text(
+            amountText,
+            style: typography.valueFigure.copyWith(
+              fontSize: 22,
+              fontWeight: FontWeight.bold,
+              color: colors.ink,
+            ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SubscriptionList extends StatelessWidget {
+  const _SubscriptionList({required this.subscriptions, required this.colors});
 
   final List<TrackedSubscriptionOut> subscriptions;
+  final HoomiColors colors;
+
+  @override
+  Widget build(BuildContext context) {
+    if (subscriptions.isEmpty) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(HoomiSpacing.xl),
+          child: Text(
+            AppLocalizations.of(context)!.subTrackerNoSubscriptions,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              color: colors.inkMuted,
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: subscriptions.map((sub) => _SubscriptionExpenseCard(subscription: sub, colors: colors)).toList(),
+    );
+  }
+}
+
+class _SubscriptionExpenseCard extends StatelessWidget {
+  const _SubscriptionExpenseCard({required this.subscription, required this.colors});
+
+  final TrackedSubscriptionOut subscription;
   final HoomiColors colors;
 
   double _toMonthly(TrackedSubscriptionOut sub) {
@@ -141,78 +431,112 @@ class _ExpenseTable extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final typography = theme.extension<HoomiTypography>()!;
+    final l10n = AppLocalizations.of(context)!;
+    
+    final monthly = _toMonthly(subscription);
+    final yearly = monthly * 12;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        // Header row
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xs),
-          child: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  'Name',
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: colors.inkMuted,
+    return Container(
+      margin: const EdgeInsets.only(bottom: HoomiSpacing.sm),
+      decoration: BoxDecoration(
+        color: colors.surface,
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
+        border: Border.all(color: colors.hairlineSoft),
+        boxShadow: [
+          BoxShadow(
+            color: colors.ink.withValues(alpha: 0.02),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      padding: const EdgeInsets.all(HoomiSpacing.md),
+      child: Row(
+        children: [
+          Container(
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(
+              color: colors.accent.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+            ),
+            alignment: Alignment.center,
+            child: Text(
+              subscription.name.isNotEmpty ? subscription.name[0].toUpperCase() : '?',
+              style: theme.textTheme.titleMedium?.copyWith(
+                color: colors.accentDeep,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+          const SizedBox(width: HoomiSpacing.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  subscription.name,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontSize: 15,
+                    color: colors.ink,
+                    fontWeight: FontWeight.w600,
                   ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                if (subscription.provider.isNotEmpty) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    subscription.provider,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: colors.inkMuted,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ],
+            ),
+          ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text(
+                _formatAmount(monthly, subscription.currency),
+                style: typography.valueFigure.copyWith(
+                  fontSize: 15,
+                  fontWeight: FontWeight.bold,
+                  color: colors.ink,
                 ),
               ),
               Text(
-                'Monthly',
+                l10n.subTrackerCycleMonthly,
                 style: theme.textTheme.bodySmall?.copyWith(
+                  fontSize: 11,
                   color: colors.inkMuted,
                 ),
               ),
-              const SizedBox(width: HoomiSpacing.md),
+              const SizedBox(height: 6),
               Text(
-                'Annual',
+                _formatAmount(yearly, subscription.currency),
                 style: theme.textTheme.bodySmall?.copyWith(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
+                  color: colors.inkSoft,
+                ),
+              ),
+              Text(
+                l10n.subTrackerCycleYearly,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  fontSize: 10,
                   color: colors.inkMuted,
                 ),
               ),
             ],
           ),
-        ),
-        Divider(color: colors.hairline),
-        // Subscription rows
-        for (final sub in subscriptions) ...[
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xs),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    sub.name,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      fontSize: 13,
-                      color: colors.inkSoft,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-                Text(
-                  _formatAmount(_toMonthly(sub), sub.currency),
-                  style: typography.valueFigure.copyWith(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(width: HoomiSpacing.md),
-                Text(
-                  _formatAmount(_toMonthly(sub) * 12, sub.currency),
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    fontSize: 13,
-                    color: colors.inkMuted,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Divider(color: colors.hairlineSoft),
         ],
-      ],
+      ),
     );
   }
 }
+

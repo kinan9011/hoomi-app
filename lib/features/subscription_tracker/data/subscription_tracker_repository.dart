@@ -355,12 +355,24 @@ class SubscriptionTrackerRepository {
 
   Future<List<MonthlySpend>> fetchMonthlyHistory({
     int months = 12,
+    DateTime? from,
+    DateTime? to,
+    String? category,
+    bool? active,
     CancelToken? cancelToken,
   }) async {
+    final queryParams = <String, dynamic>{
+      'months': months.clamp(1, 24),
+    };
+    if (from != null) queryParams['from'] = from.toIso8601String();
+    if (to != null) queryParams['to'] = to.toIso8601String();
+    if (category != null) queryParams['category'] = category;
+    if (active != null) queryParams['active'] = active;
+
     final response = await _guard(
       () => _dio.get<List<dynamic>>(
         SubscriptionTrackerApiPaths.monthlyHistory,
-        queryParameters: {'months': months.clamp(1, 24)},
+        queryParameters: queryParams,
         cancelToken: cancelToken,
       ),
     );
@@ -570,7 +582,7 @@ class SubscriptionTrackerRepository {
     required List<TrackedSubscriptionCreate> rows,
     CancelToken? cancelToken,
   }) async {
-    if (rows.length < 1 || rows.length > _importRowCap) {
+    if (rows.isEmpty || rows.length > _importRowCap) {
       throw ImportBatchSizeException(rows.length, 1, _importRowCap);
     }
     final response = await _guard(

@@ -64,7 +64,7 @@ class _SubscriptionTrackerListScreenState
     setState(() {
       if (mode != null) {
         _viewMode = SubscriptionViewMode.values.firstWhere(
-          (e) => e.name == mode,
+              (e) => e.name == mode,
           orElse: () => SubscriptionViewMode.list,
         );
       }
@@ -72,12 +72,12 @@ class _SubscriptionTrackerListScreenState
         final parsed = cols
             .split(',')
             .map((s) {
-              try {
-                return SubscriptionTableColumn.values.byName(s);
-              } catch (_) {
-                return null;
-              }
-            })
+          try {
+            return SubscriptionTableColumn.values.byName(s);
+          } catch (_) {
+            return null;
+          }
+        })
             .whereType<SubscriptionTableColumn>()
             .toSet();
         if (parsed.isNotEmpty) {
@@ -133,7 +133,7 @@ class _SubscriptionTrackerListScreenState
         initialCategory: state.categoryFilter,
         initialActive: state.activeFilter,
         initialPausedOnly: state.pausedOnly,
-        onApply: ({category, active, pausedOnly}) {
+        onApply: ({category, active, pausedOnly, from, to}) {
           notifier.applyFilters(
             category: category,
             active: active,
@@ -262,8 +262,8 @@ class _SubscriptionTrackerListScreenState
         state.pausedOnly ||
         state.searchQuery.isNotEmpty;
 
-    if (state.status == SubscriptionTrackerListStatus.empty && 
-        state.allSubscriptions.isEmpty && 
+    if (state.status == SubscriptionTrackerListStatus.empty &&
+        state.allSubscriptions.isEmpty &&
         !hasActiveFilters) {
       return Scaffold(
         appBar: AppBar(
@@ -335,16 +335,16 @@ class _SubscriptionTrackerListScreenState
                                 prefixIcon: const Icon(Icons.search_outlined),
                                 suffixIcon: _searchFocusNode.hasFocus || _searchController.text.isNotEmpty
                                     ? IconButton(
-                                        icon: const Icon(Icons.clear),
-                                        onPressed: () {
-                                          if (_searchController.text.isNotEmpty) {
-                                            _searchController.clear();
-                                            _onSearchChanged('');
-                                          } else {
-                                            _searchFocusNode.unfocus();
-                                          }
-                                        },
-                                      )
+                                  icon: const Icon(Icons.clear),
+                                  onPressed: () {
+                                    if (_searchController.text.isNotEmpty) {
+                                      _searchController.clear();
+                                      _onSearchChanged('');
+                                    } else {
+                                      _searchFocusNode.unfocus();
+                                    }
+                                  },
+                                )
                                     : null,
                                 filled: true,
                                 fillColor: colors.surfaceAlt,
@@ -365,52 +365,52 @@ class _SubscriptionTrackerListScreenState
                             child: _searchFocusNode.hasFocus
                                 ? const SizedBox(width: 0)
                                 : SingleChildScrollView(
-                                    scrollDirection: Axis.horizontal,
-                                    physics: const NeverScrollableScrollPhysics(),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Stack(
-                                          alignment: Alignment.center,
-                                          children: [
-                                            IconButton(
-                                              icon: const Icon(Icons.tune_outlined),
-                                              tooltip: l10n.subTrackerFilterTooltip,
-                                              onPressed: () => _showFilterSheet(),
+                              scrollDirection: Axis.horizontal,
+                              physics: const NeverScrollableScrollPhysics(),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Stack(
+                                    alignment: Alignment.center,
+                                    children: [
+                                      IconButton(
+                                        icon: const Icon(Icons.tune_outlined),
+                                        tooltip: l10n.subTrackerFilterTooltip,
+                                        onPressed: () => _showFilterSheet(),
+                                      ),
+                                      if (activeFilterCount > 0)
+                                        Positioned(
+                                          top: 8,
+                                          right: 8,
+                                          child: Container(
+                                            width: 16,
+                                            height: 16,
+                                            decoration: BoxDecoration(
+                                              color: colors.accent,
+                                              shape: BoxShape.circle,
                                             ),
-                                            if (activeFilterCount > 0)
-                                              Positioned(
-                                                top: 8,
-                                                right: 8,
-                                                child: Container(
-                                                  width: 16,
-                                                  height: 16,
-                                                  decoration: BoxDecoration(
-                                                    color: colors.accent,
-                                                    shape: BoxShape.circle,
-                                                  ),
-                                                  child: Center(
-                                                    child: Text(
-                                                      '$activeFilterCount',
-                                                      style: TextStyle(
-                                                        fontSize: 10,
-                                                        fontWeight: FontWeight.w700,
-                                                        color: colors.accentInk,
-                                                      ),
-                                                    ),
-                                                  ),
+                                            child: Center(
+                                              child: Text(
+                                                '$activeFilterCount',
+                                                style: TextStyle(
+                                                  fontSize: 10,
+                                                  fontWeight: FontWeight.w700,
+                                                  color: colors.accentInk,
                                                 ),
                                               ),
-                                          ],
+                                            ),
+                                          ),
                                         ),
-                                        IconButton(
-                                          icon: const Icon(Icons.swap_vert),
-                                          tooltip: l10n.subTrackerSortBy,
-                                          onPressed: _showSortSheet,
-                                        ),
-                                      ],
-                                    ),
+                                    ],
                                   ),
+                                  IconButton(
+                                    icon: const Icon(Icons.swap_vert),
+                                    tooltip: l10n.subTrackerSortBy,
+                                    onPressed: _showSortSheet,
+                                  ),
+                                ],
+                              ),
+                            ),
                           ),
                         ],
                       ),
@@ -455,7 +455,7 @@ class _SubscriptionTrackerListScreenState
                           crossAxisSpacing: HoomiSpacing.sm,
                         ),
                         delegate: SliverChildBuilderDelegate(
-                          (context, index) => SubscriptionGridCard(
+                              (context, index) => SubscriptionGridCard(
                             subscription: sorted[index],
                             onTap: () => context.push(Routes.subscriptionTrackerDetail_(id: sorted[index].id)),
                           ),
@@ -464,26 +464,26 @@ class _SubscriptionTrackerListScreenState
                       ),
                     )
                   else if (_viewMode == SubscriptionViewMode.list)
-                    SliverPadding(
-                      padding: EdgeInsets.fromLTRB(hPad, HoomiSpacing.xs, hPad, 0),
-                      sliver: SliverList.separated(
-                        itemCount: sorted.length,
-                        separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.sm),
-                        itemBuilder: (context, index) => SubscriptionCard(
-                          subscription: sorted[index],
-                          density: density,
-                          onTap: () => context.push(Routes.subscriptionTrackerDetail_(id: sorted[index].id)),
+                      SliverPadding(
+                        padding: EdgeInsets.fromLTRB(hPad, HoomiSpacing.xs, hPad, 0),
+                        sliver: SliverList.separated(
+                          itemCount: sorted.length,
+                          separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.sm),
+                          itemBuilder: (context, index) => SubscriptionCard(
+                            subscription: sorted[index],
+                            density: density,
+                            onTap: () => context.push(Routes.subscriptionTrackerDetail_(id: sorted[index].id)),
+                          ),
+                        ),
+                      )
+                    else
+                      SliverToBoxAdapter(
+                        child: SubscriptionTableView(
+                          subscriptions: sorted,
+                          visibleColumns: _visibleColumns,
+                          onTap: (id) => context.push(Routes.subscriptionTrackerDetail_(id: id)),
                         ),
                       ),
-                    )
-                  else
-                    SliverToBoxAdapter(
-                      child: SubscriptionTableView(
-                        subscriptions: sorted,
-                        visibleColumns: _visibleColumns,
-                        onTap: (id) => context.push(Routes.subscriptionTrackerDetail_(id: id)),
-                      ),
-                    ),
                   const SliverPadding(
                     padding: EdgeInsets.only(bottom: HoomiSpacing.xl2 * 2), // Extra padding for FAB
                   ),
@@ -497,10 +497,10 @@ class _SubscriptionTrackerListScreenState
   }
 
   Widget _buildNoMatchesState(
-    BuildContext context,
-    AppLocalizations l10n,
-    HoomiColors colors,
-  ) {
+      BuildContext context,
+      AppLocalizations l10n,
+      HoomiColors colors,
+      ) {
     return EmptyStateView(
       icon: Icons.search_off_outlined,
       title: l10n.subTrackerNoMatchesTitle,
@@ -573,10 +573,10 @@ class _SubscriptionTrackerListScreenState
   }
 
   Widget _buildFab(
-    BuildContext context,
-    AppLocalizations l10n,
-    HoomiColors colors,
-  ) {
+      BuildContext context,
+      AppLocalizations l10n,
+      HoomiColors colors,
+      ) {
     return FloatingActionButton(
       tooltip: l10n.subTrackerAddSubscription,
       backgroundColor: colors.accent,

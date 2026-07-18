@@ -3488,5 +3488,19 @@
   "subTrackerContract3yr": "3 سنوات",
   "subTrackerGeneralInfo": "معلومات عامة",
   "subTrackerBillingDetails": "تفاصيل الفاتورة",
-  "subTrackerAdditionalInfo": "معلومات إضافية"
+  "subTrackerAdditionalInfo": "معلومات إضافية",
+  "subscriptionsTitle": "الاشتراكات",
+  "subscriptionsLoading": "جاري تحميل الاشتراكات...",
+  "subscriptionsErrorRefresh": "تعذر تحميل الاشتراكات. اسحب للتحديث.",
+  "subscriptionsEmptyTitle": "لا توجد اشتراكات بعد",
+  "subscriptionsEmptySubtitle": "تتبع مدفوعاتك المتكررة في مكان واحد.",
+  "subscriptionsAdd": "إضافة اشتراك",
+  "subscriptionsAll": "كل الاشتراكات",
+  "subscriptionsExpenses": "المصروفات",
+  "subscriptionsSpendByCategory": "الإنفاق حسب الفئة",
+  "subscriptionsUpcomingRenewals": "التجديدات القادمة",
+  "subscriptionStatusCancelled": "ملغى",
+  "subscriptionStatusPaused": "متوقف مؤقتا",
+  "subscriptionStatusActive": "نشط",
+  "subscriptionNextBilling": "التالي: {date}"
 }

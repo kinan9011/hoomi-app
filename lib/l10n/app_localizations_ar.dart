@@ -6388,6 +6388,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subTrackerLastMonthsChart => 'آخر 12 شهراً';
 
   @override
+  String get subTrackerPeriod6m => '6 Months';
+
+  @override
+  String get subTrackerPeriod1y => '1 Year';
+
+  @override
+  String get subTrackerPeriod2y => '2 Years';
+
+  @override
   String get subTrackerEditTooltip => 'تعديل';
 
   @override
@@ -11452,4 +11461,50 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get subTrackerAdditionalInfo => 'معلومات إضافية';
+
+  @override
+  String get subscriptionsTitle => 'الاشتراكات';
+
+  @override
+  String get subscriptionsLoading => 'جاري تحميل الاشتراكات...';
+
+  @override
+  String get subscriptionsErrorRefresh =>
+      'تعذر تحميل الاشتراكات. اسحب للتحديث.';
+
+  @override
+  String get subscriptionsEmptyTitle => 'لا توجد اشتراكات بعد';
+
+  @override
+  String get subscriptionsEmptySubtitle =>
+      'تتبع مدفوعاتك المتكررة في مكان واحد.';
+
+  @override
+  String get subscriptionsAdd => 'إضافة اشتراك';
+
+  @override
+  String get subscriptionsAll => 'كل الاشتراكات';
+
+  @override
+  String get subscriptionsExpenses => 'المصروفات';
+
+  @override
+  String get subscriptionsSpendByCategory => 'الإنفاق حسب الفئة';
+
+  @override
+  String get subscriptionsUpcomingRenewals => 'التجديدات القادمة';
+
+  @override
+  String get subscriptionStatusCancelled => 'ملغى';
+
+  @override
+  String get subscriptionStatusPaused => 'متوقف مؤقتا';
+
+  @override
+  String get subscriptionStatusActive => 'نشط';
+
+  @override
+  String subscriptionNextBilling(String date) {
+    return 'التالي: $date';
+  }
 }

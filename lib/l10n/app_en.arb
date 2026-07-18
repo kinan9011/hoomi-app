@@ -3334,6 +3334,11 @@
   "subTrackerEmptyBodyFiltered": "Try adjusting your filters.",
   "subTrackerEmptyExpensesTitle": "No expense data yet",
   "subTrackerEmptyExpensesBody": "Add active subscriptions to see your spending history.",
+  "subTrackerMonthlyTotal": "Monthly Total",
+  "subTrackerYearlyTotal": "Yearly Total",
+  "subTrackerNoSubscriptions": "No subscriptions found.",
+  "subTrackerCycleMonthly": "/mo",
+  "subTrackerCycleYearly": "/yr",
   "subTrackerErrorDashboard": "Could not load subscriptions. Pull to refresh.",
   "subTrackerErrorList": "Could not load subscriptions. Try again.",
   "subTrackerErrorExpenses": "Could not load expenses. Try again.",
@@ -3372,6 +3377,9 @@
   "subTrackerAnnualProjection": "Annual projection:",
   "subTrackerNextPaymentLabel": "Next:",
   "subTrackerLastMonthsChart": "Last 12 months",
+  "subTrackerPeriod6m": "6 Months",
+  "subTrackerPeriod1y": "1 Year",
+  "subTrackerPeriod2y": "2 Years",
   "subTrackerEditTooltip": "Edit",
   "subTrackerDeleteTooltip": "Delete",
   "subTrackerOpenTooltip": "Open",
@@ -7698,5 +7706,66 @@
   "subTrackerContract3yr": "3 Years",
   "subTrackerGeneralInfo": "General Information",
   "subTrackerBillingDetails": "Billing Details",
-  "subTrackerAdditionalInfo": "Additional Information"
+  "subTrackerAdditionalInfo": "Additional Information",
+  "subscriptionsTitle": "Subscriptions",
+  "@subscriptionsTitle": {
+    "description": "Subscriptions"
+  },
+  "subscriptionsLoading": "Loading subscriptions...",
+  "@subscriptionsLoading": {
+    "description": "Loading subscriptions..."
+  },
+  "subscriptionsErrorRefresh": "Could not load subscriptions. Pull to refresh.",
+  "@subscriptionsErrorRefresh": {
+    "description": "Could not load subscriptions. Pull to refresh."
+  },
+  "subscriptionsEmptyTitle": "No subscriptions yet",
+  "@subscriptionsEmptyTitle": {
+    "description": "No subscriptions yet"
+  },
+  "subscriptionsEmptySubtitle": "Track your recurring payments in one place.",
+  "@subscriptionsEmptySubtitle": {
+    "description": "Track your recurring payments in one place."
+  },
+  "subscriptionsAdd": "Add subscription",
+  "@subscriptionsAdd": {
+    "description": "Add subscription"
+  },
+  "subscriptionsAll": "All subscriptions",
+  "@subscriptionsAll": {
+    "description": "All subscriptions"
+  },
+  "subscriptionsExpenses": "Expenses",
+  "@subscriptionsExpenses": {
+    "description": "Expenses"
+  },
+  "subscriptionsSpendByCategory": "Spend by Category",
+  "@subscriptionsSpendByCategory": {
+    "description": "Spend by Category"
+  },
+  "subscriptionsUpcomingRenewals": "Upcoming Renewals",
+  "@subscriptionsUpcomingRenewals": {
+    "description": "Upcoming Renewals"
+  },
+  "subscriptionStatusCancelled": "cancelled",
+  "@subscriptionStatusCancelled": {
+    "description": "cancelled"
+  },
+  "subscriptionStatusPaused": "paused",
+  "@subscriptionStatusPaused": {
+    "description": "paused"
+  },
+  "subscriptionStatusActive": "active",
+  "@subscriptionStatusActive": {
+    "description": "active"
+  },
+  "subscriptionNextBilling": "Next: {date}",
+  "@subscriptionNextBilling": {
+    "description": "Next: {date}",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  }
 }

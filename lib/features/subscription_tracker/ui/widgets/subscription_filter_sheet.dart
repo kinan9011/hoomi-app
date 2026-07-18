@@ -9,16 +9,24 @@ class SubscriptionFilterSheet extends StatefulWidget {
     required this.initialCategory,
     required this.initialActive,
     required this.initialPausedOnly,
+    this.initialFrom,
+    this.initialTo,
+    this.showDateRange = false,
     required this.onApply,
   });
 
   final String? initialCategory;
   final bool? initialActive;
   final bool initialPausedOnly;
+  final DateTime? initialFrom;
+  final DateTime? initialTo;
+  final bool showDateRange;
   final void Function({
     String? category,
     bool? active,
     bool? pausedOnly,
+    DateTime? from,
+    DateTime? to,
   }) onApply;
 
   @override
@@ -31,6 +39,8 @@ class _SubscriptionFilterSheetState extends State<SubscriptionFilterSheet> {
   /// null = all, true = active, false = cancelled
   bool? _active;
   bool _pausedOnly = false;
+  DateTime? _from;
+  DateTime? _to;
 
   static const _categoryValues = [
     'streaming',
@@ -47,6 +57,8 @@ class _SubscriptionFilterSheetState extends State<SubscriptionFilterSheet> {
     _category = widget.initialCategory;
     _active = widget.initialActive;
     _pausedOnly = widget.initialPausedOnly;
+    _from = widget.initialFrom;
+    _to = widget.initialTo;
   }
 
   String _statusKey() {
@@ -121,12 +133,63 @@ class _SubscriptionFilterSheetState extends State<SubscriptionFilterSheet> {
                       _category = null;
                       _active = null;
                       _pausedOnly = false;
+                      _from = null;
+                      _to = null;
                     });
                   },
                   child: Text(l10n.subTrackerClearFilters),
                 ),
               ],
             ),
+            if (widget.showDateRange) ...[
+              const SizedBox(height: HoomiSpacing.md),
+              Text(
+                'Custom Date Range', // TODO: localize
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
+              const SizedBox(height: HoomiSpacing.sm),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: () async {
+                        final picked = await showDatePicker(
+                          context: context,
+                          initialDate: _from ?? DateTime.now(),
+                          firstDate: DateTime(2000),
+                          lastDate: DateTime(2100),
+                        );
+                        if (picked != null) {
+                          setState(() => _from = picked);
+                        }
+                      },
+                      child: Text(_from == null
+                          ? 'Select Start'
+                          : '${_from!.year}-${_from!.month.toString().padLeft(2, '0')}-${_from!.day.toString().padLeft(2, '0')}'),
+                    ),
+                  ),
+                  const SizedBox(width: HoomiSpacing.md),
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: () async {
+                        final picked = await showDatePicker(
+                          context: context,
+                          initialDate: _to ?? DateTime.now(),
+                          firstDate: DateTime(2000),
+                          lastDate: DateTime(2100),
+                        );
+                        if (picked != null) {
+                          setState(() => _to = picked);
+                        }
+                      },
+                      child: Text(_to == null
+                          ? 'Select End'
+                          : '${_to!.year}-${_to!.month.toString().padLeft(2, '0')}-${_to!.day.toString().padLeft(2, '0')}'),
+                    ),
+                  ),
+                ],
+              ),
+            ],
             const SizedBox(height: HoomiSpacing.md),
             Text(
               l10n.subTrackerFilterByStatus,
@@ -196,6 +259,8 @@ class _SubscriptionFilterSheetState extends State<SubscriptionFilterSheet> {
                   category: _category,
                   active: _active,
                   pausedOnly: _pausedOnly,
+                  from: _from,
+                  to: _to,
                 );
                 Navigator.pop(context);
               },

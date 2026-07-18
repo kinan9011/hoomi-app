@@ -400,5 +400,19 @@
   "subTrackerContract3yr": "3 Jahre",
   "subTrackerGeneralInfo": "Allgemeine Informationen",
   "subTrackerBillingDetails": "Rechnungsdetails",
-  "subTrackerAdditionalInfo": "Zusätzliche Informationen"
+  "subTrackerAdditionalInfo": "Zusätzliche Informationen",
+  "subscriptionsTitle": "Abonnements",
+  "subscriptionsLoading": "Abonnements werden geladen...",
+  "subscriptionsErrorRefresh": "Abonnements konnten nicht geladen werden. Zum Aktualisieren ziehen.",
+  "subscriptionsEmptyTitle": "Noch keine Abonnements",
+  "subscriptionsEmptySubtitle": "Verfolgen Sie Ihre wiederkehrenden Zahlungen an einem Ort.",
+  "subscriptionsAdd": "Abonnement hinzufügen",
+  "subscriptionsAll": "Alle Abonnements",
+  "subscriptionsExpenses": "Ausgaben",
+  "subscriptionsSpendByCategory": "Ausgaben nach Kategorie",
+  "subscriptionsUpcomingRenewals": "Anstehende Verlängerungen",
+  "subscriptionStatusCancelled": "storniert",
+  "subscriptionStatusPaused": "pausiert",
+  "subscriptionStatusActive": "aktiv",
+  "subscriptionNextBilling": "Nächste: {date}"
 }

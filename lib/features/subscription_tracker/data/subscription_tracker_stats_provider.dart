@@ -16,13 +16,53 @@ final subscriptionTrackerUpcomingProvider =
       return ref.watch(subscriptionTrackerRepositoryProvider).fetchUpcoming();
     });
 
-/// Last 12 months spend history.
-final subscriptionTrackerMonthlyHistoryProvider =
-    FutureProvider.autoDispose<List<MonthlySpend>>((ref) {
-      return ref
-          .watch(subscriptionTrackerRepositoryProvider)
-          .fetchMonthlyHistory();
-    });
+/// Query object for monthly history
+class SubscriptionHistoryQuery {
+  const SubscriptionHistoryQuery({
+    this.months = 12,
+    this.from,
+    this.to,
+    this.category,
+    this.active,
+  });
+
+  final int months;
+  final DateTime? from;
+  final DateTime? to;
+  final String? category;
+  final bool? active;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is SubscriptionHistoryQuery &&
+          runtimeType == other.runtimeType &&
+          months == other.months &&
+          from == other.from &&
+          to == other.to &&
+          category == other.category &&
+          active == other.active;
+
+  @override
+  int get hashCode =>
+      months.hashCode ^
+      from.hashCode ^
+      to.hashCode ^
+      category.hashCode ^
+      active.hashCode;
+}
+
+/// Variable months spend history.
+final subscriptionTrackerMonthlyHistoryProvider = FutureProvider.autoDispose
+    .family<List<MonthlySpend>, SubscriptionHistoryQuery>((ref, query) {
+  return ref.watch(subscriptionTrackerRepositoryProvider).fetchMonthlyHistory(
+        months: query.months,
+        from: query.from,
+        to: query.to,
+        category: query.category,
+        active: query.active,
+      );
+});
 
 /// Distinct subscription categories for filter UI.
 final subscriptionTrackerCategoriesProvider =

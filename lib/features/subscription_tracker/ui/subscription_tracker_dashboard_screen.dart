@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:hoomi_app/l10n/app_localizations.dart';
 
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
@@ -27,62 +28,67 @@ class SubscriptionTrackerDashboardScreen extends ConsumerWidget {
     final upcomingAsync = ref.watch(subscriptionTrackerUpcomingProvider);
     final density = ref.watch(appearanceNotifierProvider).density;
     final colors = Theme.of(context).extension<HoomiColors>()!;
+    final l10n = AppLocalizations.of(context)!;
+    final typography = Theme.of(context).extension<HoomiTypography>()!;
 
     Future<void> handleRefresh() async {
       ref.invalidate(subscriptionTrackerStatsProvider);
       ref.invalidate(subscriptionTrackerUpcomingProvider);
       ref.invalidate(subscriptionTrackerListControllerProvider);
-      // Wait for both futures to settle so the spinner dismisses on completion.
       await Future.wait([
         ref.read(subscriptionTrackerStatsProvider.future),
         ref.read(subscriptionTrackerUpcomingProvider.future),
       ]);
     }
 
-    // Loading state
-    if (statsAsync.isLoading || upcomingAsync.isLoading) {
+    Widget buildScaffold({required Widget body, List<Widget>? actions, Widget? floatingActionButton}) {
       return Scaffold(
+        backgroundColor: colors.bg,
         appBar: AppBar(
-          title: const Text('Subscriptions'),
-          backgroundColor: colors.bgRaised,
+          title: Text(l10n.subscriptionsTitle, style: Theme.of(context).textTheme.headlineMedium!.copyWith(color: colors.ink)),
+          backgroundColor: colors.surface,
+          elevation: 0,
+          scrolledUnderElevation: 1,
+          shadowColor: colors.hairline,
+          leading: IconButton(
+            icon: Icon(Icons.arrow_back, color: colors.ink),
+            onPressed: () => context.go(Routes.dashboard_),
+          ),
+          actions: actions,
         ),
+        floatingActionButton: floatingActionButton,
         body: SafeArea(
           child: RefreshIndicator(
+            color: colors.accent,
+            backgroundColor: colors.surface,
             onRefresh: handleRefresh,
-            child: SingleChildScrollView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              child: const SizedBox(
-                height: 400,
-                child: LoadingView(message: 'Loading subscriptions...'),
-              ),
-            ),
+            child: body,
           ),
         ),
       );
     }
 
-    // Error state
-    if (statsAsync.hasError || upcomingAsync.hasError) {
-      return Scaffold(
-        appBar: AppBar(
-          title: const Text('Subscriptions'),
-          backgroundColor: colors.bgRaised,
+    if (statsAsync.isLoading || upcomingAsync.isLoading) {
+      return buildScaffold(
+        body: SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          child: SizedBox(
+            height: MediaQuery.of(context).size.height * 0.7,
+            child: LoadingView(message: l10n.subscriptionsLoading),
+          ),
         ),
-        body: SafeArea(
-          child: RefreshIndicator(
-            onRefresh: handleRefresh,
-            child: SingleChildScrollView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              child: SizedBox(
-                height:
-                    MediaQuery.of(context).size.height -
-                    AppBar().preferredSize.height -
-                    MediaQuery.of(context).padding.top,
-                child: ErrorView(
-                  message: 'Could not load subscriptions. Pull to refresh.',
-                  onRetry: handleRefresh,
-                ),
-              ),
+      );
+    }
+
+    if (statsAsync.hasError || upcomingAsync.hasError) {
+      return buildScaffold(
+        body: SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          child: SizedBox(
+            height: MediaQuery.of(context).size.height * 0.7,
+            child: ErrorView(
+              message: l10n.subscriptionsErrorRefresh,
+              onRetry: handleRefresh,
             ),
           ),
         ),
@@ -92,40 +98,25 @@ class SubscriptionTrackerDashboardScreen extends ConsumerWidget {
     final stats = statsAsync.requireValue;
     final upcoming = upcomingAsync.requireValue;
 
-    // Empty state
-    if (stats.activeCount == 0 &&
-        stats.cancelledCount == 0 &&
-        upcoming.isEmpty) {
-      return Scaffold(
-        appBar: AppBar(
-          title: const Text('Subscriptions'),
-          leading: IconButton(
-            icon: const Icon(Icons.arrow_back),
-            onPressed: () => context.go(Routes.dashboard_),
-          ),
-          backgroundColor: colors.bgRaised,
-        ),
-        body: SafeArea(
-          child: RefreshIndicator(
-            onRefresh: handleRefresh,
-            child: SingleChildScrollView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              child: SizedBox(
-                height:
-                    MediaQuery.of(context).size.height -
-                    AppBar().preferredSize.height -
-                    MediaQuery.of(context).padding.top,
-                child: Center(
-                  child: EmptyStateView(
-                    icon: Icons.receipt_long_outlined,
-                    title: 'No subscriptions yet',
-                    subtitle: 'Track your recurring payments in one place.',
-                    action: FilledButton(
-                      onPressed: () =>
-                          context.push(Routes.subscriptionTrackerCreate_),
-                      child: const Text('Add subscription'),
-                    ),
+    if (stats.activeCount == 0 && stats.cancelledCount == 0 && upcoming.isEmpty) {
+      return buildScaffold(
+        body: SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          child: SizedBox(
+            height: MediaQuery.of(context).size.height * 0.7,
+            child: Center(
+              child: EmptyStateView(
+                icon: Icons.receipt_long_outlined,
+                title: l10n.subscriptionsEmptyTitle,
+                subtitle: l10n.subscriptionsEmptySubtitle,
+                action: FilledButton.icon(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: colors.accent,
+                    foregroundColor: colors.accentInk,
                   ),
+                  onPressed: () => context.push(Routes.subscriptionTrackerCreate_),
+                  icon: const Icon(Icons.add),
+                  label: Text(l10n.subscriptionsAdd),
                 ),
               ),
             ),
@@ -134,106 +125,116 @@ class SubscriptionTrackerDashboardScreen extends ConsumerWidget {
       );
     }
 
-    // Full data layout
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Subscriptions'),
-        backgroundColor: colors.bgRaised,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () => context.go(Routes.dashboard_),
+    return buildScaffold(
+      actions: [
+        IconButton(
+          icon: Icon(Icons.list_outlined, color: colors.inkSoft),
+          tooltip: l10n.subscriptionsAll,
+          onPressed: () => context.push(Routes.subscriptionTrackerAll_),
         ),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.list_outlined),
-            tooltip: 'All subscriptions',
-            onPressed: () => context.push(Routes.subscriptionTrackerAll_),
-          ),
-          IconButton(
-            icon: const Icon(Icons.bar_chart_outlined),
-            tooltip: 'Expenses',
-            onPressed: () => context.push(Routes.subscriptionTrackerExpenses_),
-          ),
-        ],
-      ),
+        IconButton(
+          icon: Icon(Icons.bar_chart_outlined, color: colors.inkSoft),
+          tooltip: l10n.subscriptionsExpenses,
+          onPressed: () => context.push(Routes.subscriptionTrackerExpenses_),
+        ),
+      ],
       floatingActionButton: FloatingActionButton(
-        tooltip: 'Add subscription',
+        tooltip: l10n.subscriptionsAdd,
+        backgroundColor: colors.accent,
+        foregroundColor: colors.accentInk,
+        elevation: 2,
         onPressed: () => context.push(Routes.subscriptionTrackerCreate_),
         child: const Icon(Icons.add),
       ),
-      body: SafeArea(
-        child: RefreshIndicator(
-          onRefresh: handleRefresh,
-          child: SingleChildScrollView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.all(HoomiSpacing.md),
+      body: SingleChildScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md, vertical: HoomiSpacing.lg),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 800),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SubscriptionTrackerStatsGrid(stats: stats, density: density),
 
-              // Multi-currency chips — only when more than one currency
-              if (stats.byCurrency.length > 1) ...[
-                SizedBox(height: density.gap),
-                Wrap(
-                  spacing: HoomiSpacing.sm,
-                  children: stats.byCurrency.map((c) {
-                    String label;
-                    try {
-                      label = NumberFormat.currency(
-                        symbol: c.currency,
-                        decimalDigits: 2,
-                      ).format(c.monthlyTotal);
-                    } catch (_) {
-                      label =
-                          '${c.currency} ${c.monthlyTotal.toStringAsFixed(2)}';
-                    }
-                    return Chip(
-                      label: Text(
-                        label,
-                        style: Theme.of(
-                          context,
-                        ).extension<HoomiTypography>()!.valueFigure,
-                      ),
-                      backgroundColor: colors.surfaceAlt,
-                    );
-                  }).toList(),
-                ),
-              ],
-
-              // Spend breakdown chart
-              if (stats.byCategory.isNotEmpty) ...[
-                SizedBox(height: density.gap),
-                const SectionHeader(label: 'Spend by Category'),
-                const SizedBox(height: HoomiSpacing.sm),
-                SpendBreakdownChart(breakdown: stats.byCategory),
-              ],
-
-              // Upcoming renewals
-              if (upcoming.isNotEmpty) ...[
-                SizedBox(height: density.gap),
-                const SectionHeader(label: 'Upcoming Renewals'),
-                const SizedBox(height: HoomiSpacing.sm),
-                ...upcoming
-                    .take(5)
-                    .map(
-                      (sub) => Padding(
-                        padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
-                        child: SubscriptionCard(
-                          subscription: sub,
-                          density: density,
-                          onTap: () => context.push(
-                            Routes.subscriptionTrackerDetail_(id: sub.id),
-                          ),
+                if (stats.byCurrency.length > 1) ...[
+                  SizedBox(height: density.gap),
+                  Wrap(
+                    spacing: HoomiSpacing.sm,
+                    runSpacing: HoomiSpacing.xs,
+                    children: stats.byCurrency.map((c) {
+                      String label;
+                      try {
+                        label = NumberFormat.currency(
+                          symbol: c.currency,
+                          decimalDigits: 2,
+                        ).format(c.monthlyTotal);
+                      } catch (_) {
+                        label = '\${c.currency} \${c.monthlyTotal.toStringAsFixed(2)}';
+                      }
+                      return Chip(
+                        label: Text(
+                          label,
+                          style: typography.valueFigure.copyWith(color: colors.ink),
                         ),
-                      ),
-                    ),
-              ],
+                        backgroundColor: colors.surfaceAlt,
+                        side: BorderSide(color: colors.hairlineSoft, width: 1),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(HoomiSpacing.md),
+                        ),
+                      );
+                    }).toList(),
+                  ),
+                ],
 
-              const SizedBox(height: HoomiSpacing.xl2),
-            ],
+                if (stats.byCategory.isNotEmpty) ...[
+                  SizedBox(height: density.gap * 1.5),
+                  SectionHeader(label: l10n.subscriptionsSpendByCategory),
+                  SizedBox(height: density.gap),
+                  Container(
+                    decoration: BoxDecoration(
+                      color: colors.surface,
+                      borderRadius: BorderRadius.circular(HoomiSpacing.lg),
+                      border: Border.all(color: colors.hairlineSoft, width: 1),
+                      boxShadow: [
+                        BoxShadow(
+                          color: colors.ink.withValues(alpha: 0.02),
+                          blurRadius: 8,
+                          offset: const Offset(0, 2),
+                        ),
+                      ],
+                    ),
+                    padding: const EdgeInsets.all(HoomiSpacing.md),
+                    child: SpendBreakdownChart(breakdown: stats.byCategory),
+                  ),
+                ],
+
+                if (upcoming.isNotEmpty) ...[
+                  SizedBox(height: density.gap * 1.5),
+                  SectionHeader(label: l10n.subscriptionsUpcomingRenewals),
+                  SizedBox(height: density.gap),
+                  ListView.separated(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: upcoming.length > 5 ? 5 : upcoming.length,
+                    separatorBuilder: (context, index) => SizedBox(height: density.gap),
+                    itemBuilder: (context, index) {
+                      final sub = upcoming[index];
+                      return SubscriptionCard(
+                        subscription: sub,
+                        density: density,
+                        onTap: () => context.push(
+                          Routes.subscriptionTrackerDetail_(id: sub.id),
+                        ),
+                      );
+                    },
+                  ),
+                ],
+
+                const SizedBox(height: HoomiSpacing.xl2 * 2), // Extra padding for FAB
+              ],
+            ),
           ),
-        ),
         ),
       ),
     );

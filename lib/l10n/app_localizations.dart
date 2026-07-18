@@ -11433,7 +11433,7 @@ abstract class AppLocalizations {
   /// No description provided for @subTrackerNoSubscriptions.
   ///
   /// In en, this message translates to:
-  /// **'No subscriptions yet'**
+  /// **'No subscriptions found.'**
   String get subTrackerNoSubscriptions;
 
   /// No description provided for @subTrackerNoResults.
@@ -11547,7 +11547,7 @@ abstract class AppLocalizations {
   /// No description provided for @subTrackerCycleMonthly.
   ///
   /// In en, this message translates to:
-  /// **'Monthly'**
+  /// **'/mo'**
   String get subTrackerCycleMonthly;
 
   /// No description provided for @subTrackerCycleQuarterly.
@@ -11559,7 +11559,7 @@ abstract class AppLocalizations {
   /// No description provided for @subTrackerCycleYearly.
   ///
   /// In en, this message translates to:
-  /// **'Yearly'**
+  /// **'/yr'**
   String get subTrackerCycleYearly;
 
   /// No description provided for @subTrackerCycleCustom.
@@ -11933,6 +11933,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Last 12 months'**
   String get subTrackerLastMonthsChart;
+
+  /// No description provided for @subTrackerPeriod6m.
+  ///
+  /// In en, this message translates to:
+  /// **'6 Months'**
+  String get subTrackerPeriod6m;
+
+  /// No description provided for @subTrackerPeriod1y.
+  ///
+  /// In en, this message translates to:
+  /// **'1 Year'**
+  String get subTrackerPeriod1y;
+
+  /// No description provided for @subTrackerPeriod2y.
+  ///
+  /// In en, this message translates to:
+  /// **'2 Years'**
+  String get subTrackerPeriod2y;
 
   /// No description provided for @subTrackerEditTooltip.
   ///
@@ -21187,6 +21205,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Additional Information'**
   String get subTrackerAdditionalInfo;
+
+  /// Subscriptions
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions'**
+  String get subscriptionsTitle;
+
+  /// Loading subscriptions...
+  ///
+  /// In en, this message translates to:
+  /// **'Loading subscriptions...'**
+  String get subscriptionsLoading;
+
+  /// Could not load subscriptions. Pull to refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load subscriptions. Pull to refresh.'**
+  String get subscriptionsErrorRefresh;
+
+  /// No subscriptions yet
+  ///
+  /// In en, this message translates to:
+  /// **'No subscriptions yet'**
+  String get subscriptionsEmptyTitle;
+
+  /// Track your recurring payments in one place.
+  ///
+  /// In en, this message translates to:
+  /// **'Track your recurring payments in one place.'**
+  String get subscriptionsEmptySubtitle;
+
+  /// Add subscription
+  ///
+  /// In en, this message translates to:
+  /// **'Add subscription'**
+  String get subscriptionsAdd;
+
+  /// All subscriptions
+  ///
+  /// In en, this message translates to:
+  /// **'All subscriptions'**
+  String get subscriptionsAll;
+
+  /// Expenses
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get subscriptionsExpenses;
+
+  /// Spend by Category
+  ///
+  /// In en, this message translates to:
+  /// **'Spend by Category'**
+  String get subscriptionsSpendByCategory;
+
+  /// Upcoming Renewals
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming Renewals'**
+  String get subscriptionsUpcomingRenewals;
+
+  /// cancelled
+  ///
+  /// In en, this message translates to:
+  /// **'cancelled'**
+  String get subscriptionStatusCancelled;
+
+  /// paused
+  ///
+  /// In en, this message translates to:
+  /// **'paused'**
+  String get subscriptionStatusPaused;
+
+  /// active
+  ///
+  /// In en, this message translates to:
+  /// **'active'**
+  String get subscriptionStatusActive;
+
+  /// Next: {date}
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {date}'**
+  String subscriptionNextBilling(String date);
 }
 
 class _AppLocalizationsDelegate

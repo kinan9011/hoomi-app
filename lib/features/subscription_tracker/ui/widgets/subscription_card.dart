@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:hoomi_app/l10n/app_localizations.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/theme/hoomi_typography.dart';
-import '../../../../core/widgets/hoomi_card.dart';
 import '../../models/subscription_tracker_models.dart';
 import 'billing_cycle_badge.dart';
 import 'category_badge.dart';
@@ -29,13 +29,14 @@ class SubscriptionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final typo = Theme.of(context).extension<HoomiTypography>()!;
+    final l10n = AppLocalizations.of(context)!;
 
     final isPaused = subscription.isPaused;
     final isCancelled = subscription.cancelledAt != null;
 
     final statusLabel = isCancelled
-        ? 'cancelled'
-        : (isPaused ? 'paused' : 'active');
+        ? l10n.subscriptionStatusCancelled
+        : (isPaused ? l10n.subscriptionStatusPaused : l10n.subscriptionStatusActive);
 
     // Currency-formatted amount with fallback for invalid currency codes.
     String formattedAmount;
@@ -50,9 +51,8 @@ class SubscriptionCard extends StatelessWidget {
     }
 
     // Next billing date string.
-    final nextBillingStr = DateFormat(
-      'MMM d, y',
-    ).format(subscription.nextBilling);
+    final nextBillingStr = DateFormat('MMM d, y').format(subscription.nextBilling);
+    final nextBillingLabel = l10n.subscriptionNextBilling(nextBillingStr);
 
     final semanticsLabel =
         '${subscription.name}, $statusLabel, $formattedAmount per ${subscription.billingCycle}';
@@ -64,7 +64,20 @@ class SubscriptionCard extends StatelessWidget {
         button: true,
         child: InkWell(
           onTap: onTap,
-          child: HoomiCard(
+          borderRadius: BorderRadius.circular(HoomiSpacing.lg),
+          child: Container(
+            decoration: BoxDecoration(
+              color: colors.surface,
+              borderRadius: BorderRadius.circular(HoomiSpacing.lg),
+              border: Border.all(color: colors.hairlineSoft, width: 1),
+              boxShadow: [
+                BoxShadow(
+                  color: colors.ink.withValues(alpha: 0.02),
+                  blurRadius: 8,
+                  offset: const Offset(0, 2),
+                ),
+              ],
+            ),
             padding: EdgeInsets.all(density.cardPad),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -79,16 +92,14 @@ class SubscriptionCard extends StatelessWidget {
                           Expanded(
                             child: Text(
                               subscription.name,
-                              style: Theme.of(context).textTheme.titleLarge
-                                  ?.copyWith(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w600,
-                                  ),
+                              style: Theme.of(context).textTheme.titleLarge!.copyWith(
+                                color: colors.ink,
+                              ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
-                          const SizedBox(width: HoomiSpacing.xs),
+                          const SizedBox(width: HoomiSpacing.sm),
                           CategoryBadge(category: subscription.category),
                         ],
                       ),
@@ -96,14 +107,11 @@ class SubscriptionCard extends StatelessWidget {
                       if (subscription.provider.isNotEmpty)
                         Text(
                           subscription.provider,
-                          style: Theme.of(context).textTheme.bodySmall
-                              ?.copyWith(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w400,
-                                color: colors.inkSoft,
-                              ),
+                          style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                            color: colors.inkSoft,
+                          ),
                         ),
-                      const SizedBox(height: HoomiSpacing.xs),
+                      const SizedBox(height: HoomiSpacing.sm),
                       Row(
                         children: [
                           BillingCycleBadge(
@@ -111,20 +119,18 @@ class SubscriptionCard extends StatelessWidget {
                           ),
                           const SizedBox(width: HoomiSpacing.sm),
                           Text(
-                            'Next: $nextBillingStr',
-                            style: Theme.of(context).textTheme.bodySmall
-                                ?.copyWith(
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w400,
-                                  color: colors.inkMuted,
-                                ),
+                            nextBillingLabel,
+                            style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                              color: colors.inkMuted,
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
                         ],
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(width: HoomiSpacing.sm),
+                const SizedBox(width: HoomiSpacing.md),
                 // Right: amount + chevron
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
@@ -133,11 +139,11 @@ class SubscriptionCard extends StatelessWidget {
                     Text(
                       formattedAmount,
                       style: typo.valueFigure.copyWith(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
+                        color: colors.ink,
                       ),
                     ),
-                    Icon(Icons.chevron_right, size: 16, color: colors.inkMuted),
+                    const SizedBox(height: HoomiSpacing.xs),
+                    Icon(Icons.chevron_right, size: 20, color: colors.inkMuted),
                   ],
                 ),
               ],

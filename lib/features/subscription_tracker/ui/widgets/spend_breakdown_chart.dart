@@ -36,48 +36,43 @@ class SpendBreakdownChart extends StatelessWidget {
     final maxAmount = sorted.first.monthlyTotal;
     if (maxAmount <= 0) return const SizedBox.shrink();
 
-    return Card(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            for (final entry in sorted) ...[
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  CategoryBadge(category: entry.category),
-                  Text(
-                    currencyFmt.format(entry.monthlyTotal),
-                    style: typo.valueFigure.copyWith(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: HoomiSpacing.xs),
-              Semantics(
-                label:
-                    '${entry.category}: ${currencyFmt.format(entry.monthlyTotal)}',
-                child: LinearProgressIndicator(
-                  // T-65-03: clamp value 0.0–1.0
-                  value: (entry.monthlyTotal / maxAmount).clamp(0.0, 1.0),
-                  minHeight: HoomiSpacing.xs,
-                  backgroundColor: colors.surfaceAlt,
-                  valueColor: AlwaysStoppedAnimation<Color>(
-                    _categoryColor(entry.category),
-                  ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (var i = 0; i < sorted.length; i++) ...[
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              CategoryBadge(category: sorted[i].category),
+              Text(
+                currencyFmt.format(sorted[i].monthlyTotal),
+                style: typo.valueFigure.copyWith(
+                  color: colors.ink,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
-              const SizedBox(height: HoomiSpacing.sm),
             ],
-          ],
-        ),
-      ),
+          ),
+          const SizedBox(height: HoomiSpacing.xs),
+          Semantics(
+            label: '${sorted[i].category}: ${currencyFmt.format(sorted[i].monthlyTotal)}',
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(HoomiSpacing.xs),
+              child: LinearProgressIndicator(
+                // T-65-03: clamp value 0.0–1.0
+                value: (sorted[i].monthlyTotal / maxAmount).clamp(0.0, 1.0),
+                minHeight: 6,
+                backgroundColor: colors.surfaceAlt,
+                valueColor: AlwaysStoppedAnimation<Color>(
+                  _categoryColor(sorted[i].category, colors),
+                ),
+              ),
+            ),
+          ),
+          if (i < sorted.length - 1)
+            const SizedBox(height: HoomiSpacing.md),
+        ],
+      ],
     );
   }
 }
@@ -85,13 +80,13 @@ class SpendBreakdownChart extends StatelessWidget {
 /// Returns the Material color for a given subscription category.
 ///
 /// Mirrors the D-01 map in [CategoryBadge._categoryColor].
-Color _categoryColor(String category) {
+Color _categoryColor(String category, HoomiColors colors) {
   return switch (category.toLowerCase()) {
-    'streaming' => Colors.purple,
-    'software' => Colors.blue,
-    'utilities' => Colors.green,
-    'insurance' => Colors.orange,
-    'fitness' => Colors.red,
-    _ => Colors.grey,
+    'streaming' => const Color(0xFF9C27B0), // Purple
+    'software' => const Color(0xFF2196F3),  // Blue
+    'utilities' => const Color(0xFF4CAF50), // Green
+    'insurance' => const Color(0xFFFF9800), // Orange
+    'fitness' => const Color(0xFFF44336),   // Red
+    _ => colors.inkMuted,
   };
 }
