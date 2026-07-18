@@ -6528,6 +6528,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subTrackerBudgetSet => 'Set Budget';
 
   @override
+  String get subTrackerBudgetExceeded => 'Budget exceeded';
+
+  @override
   String get subTrackerBudgetClearConfirm => 'Clear all budgets?';
 
   @override

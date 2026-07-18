@@ -20,6 +20,7 @@ import 'widgets/food_expiry_stats_chip.dart';
 import 'widgets/food_recent_items_section.dart';
 import 'widgets/food_stats_grid.dart';
 import 'widgets/food_warning_banner.dart';
+import '../../../core/widgets/quick_action_card.dart';
 
 class FoodDashboardScreen extends ConsumerWidget {
   const FoodDashboardScreen({super.key});
@@ -211,31 +212,31 @@ class FoodDashboardScreen extends ConsumerWidget {
       runSpacing: HoomiSpacing.md,
       alignment: WrapAlignment.center,
       children: [
-        _QuickActionCard(
+        QuickActionCard(
           icon: Icons.qr_code_scanner,
           label: 'Scan',
           color: colors.primary,
           onTap: () => context.push(Routes.foodBarcodeScan_),
         ),
-        _QuickActionCard(
+        QuickActionCard(
           icon: Icons.category_outlined,
           label: 'Categories',
           color: colors.success,
           onTap: () => context.push(Routes.pantryFoodCategories_),
         ),
-        _QuickActionCard(
+        QuickActionCard(
           icon: Icons.place_outlined,
           label: 'Locations',
           color: colors.warning,
           onTap: () => context.push(Routes.locations_),
         ),
-        _QuickActionCard(
+        QuickActionCard(
           icon: Icons.history,
           label: 'Audit Log',
           color: colors.info,
           onTap: () => context.push(Routes.pantryFoodAuditGlobal_),
         ),
-        _QuickActionCard(
+        QuickActionCard(
           icon: Icons.food_bank_outlined,
           label: 'Food',
           color: colors.info,
@@ -288,55 +289,5 @@ class FoodDashboardScreen extends ConsumerWidget {
             .toList(),
       );
     }
-  }
-}
-
-class _QuickActionCard extends StatelessWidget {
-  const _QuickActionCard({
-    required this.icon,
-    required this.label,
-    required this.color,
-    required this.onTap,
-  });
-
-  final IconData icon;
-  final String label;
-  final Color color;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(16),
-      child: Container(
-        width: 85,
-        padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
-        decoration: BoxDecoration(
-          color: color.withValues(alpha: 0.1),
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: color.withValues(alpha: 0.2)),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, color: color, size: 28),
-            const SizedBox(height: HoomiSpacing.sm),
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-                color: colors.ink,
-              ),
-              textAlign: TextAlign.center,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ],
-        ),
-      ),
-    );
   }
 }

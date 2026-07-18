@@ -408,6 +408,11 @@ class _SubscriptionTrackerListScreenState
                                     tooltip: l10n.subTrackerSortBy,
                                     onPressed: _showSortSheet,
                                   ),
+                                  IconButton(
+                                    icon: const Icon(Icons.import_contacts),
+                                    tooltip: l10n.subTrackerSortBy,
+                                    onPressed: () => context.push(Routes.subscriptionTrackerImport_),
+                                  ),
                                 ],
                               ),
                             ),

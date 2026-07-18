@@ -3469,6 +3469,7 @@
   "subTrackerBudgetSpent": "Spent",
   "subTrackerBudgetLimit": "Limit",
   "subTrackerBudgetSet": "Set Budget",
+  "subTrackerBudgetExceeded": "Budget exceeded",
   "subTrackerBudgetClearConfirm": "Clear all budgets?",
   "subTrackerCalendarTitle": "Renewal Calendar",
   "subTrackerCalendarEmpty": "No renewals this month",

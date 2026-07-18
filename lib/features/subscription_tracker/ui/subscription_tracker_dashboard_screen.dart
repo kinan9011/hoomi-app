@@ -18,6 +18,7 @@ import '../data/subscription_tracker_stats_provider.dart';
 import 'widgets/spend_breakdown_chart.dart';
 import 'widgets/subscription_card.dart';
 import 'widgets/subscription_tracker_stats_grid.dart';
+import '../../../core/widgets/quick_action_card.dart';
 
 class SubscriptionTrackerDashboardScreen extends ConsumerWidget {
   const SubscriptionTrackerDashboardScreen({super.key});
@@ -67,6 +68,7 @@ class SubscriptionTrackerDashboardScreen extends ConsumerWidget {
         ),
       );
     }
+
 
     if (statsAsync.isLoading || upcomingAsync.isLoading) {
       return buildScaffold(
@@ -156,6 +158,38 @@ class SubscriptionTrackerDashboardScreen extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SubscriptionTrackerStatsGrid(stats: stats, density: density),
+                SizedBox(height: density.gap),
+                Wrap(
+                  spacing: HoomiSpacing.md,
+                  runSpacing: HoomiSpacing.md,
+                  alignment: WrapAlignment.center,
+                  children: [
+                    QuickActionCard(
+                      icon: Icons.list_outlined,
+                      label: l10n.subscriptionsAll,
+                      color: colors.primary,
+                      onTap: () => context.push(Routes.subscriptionTrackerAll_),
+                    ),
+                    QuickActionCard(
+                      icon: Icons.bar_chart_outlined,
+                      label: l10n.subscriptionsExpenses,
+                      color: colors.info,
+                      onTap: () => context.push(Routes.subscriptionTrackerExpenses_),
+                    ),
+                    QuickActionCard(
+                      icon: Icons.savings,
+                      label: l10n.expensesBudgetTitle,
+                      color: colors.success,
+                      onTap: () => context.push(Routes.subscriptionTrackerBudgets_),
+                    ),
+                    QuickActionCard(
+                      icon: Icons.arrow_circle_up,
+                      label: l10n.expensesImportTitle,
+                      color: colors.success,
+                      onTap: () => context.push(Routes.subscriptionTrackerImport_),
+                    ),
+                  ],
+                ),
 
                 if (stats.byCurrency.length > 1) ...[
                   SizedBox(height: density.gap),

@@ -12174,6 +12174,12 @@ abstract class AppLocalizations {
   /// **'Set Budget'**
   String get subTrackerBudgetSet;
 
+  /// No description provided for @subTrackerBudgetExceeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget exceeded'**
+  String get subTrackerBudgetExceeded;
+
   /// No description provided for @subTrackerBudgetClearConfirm.
   ///
   /// In en, this message translates to:

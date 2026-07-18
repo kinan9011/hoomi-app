@@ -161,7 +161,6 @@ const _protectedPaths = <String>{
   Routes.subscriptionTrackerAll_,
   Routes.subscriptionTrackerCreate_,
   Routes.subscriptionTrackerExpenses_,
-  Routes.subscriptionTrackerCalendar_,
   Routes.subscriptionTrackerBudgets_,
   Routes.subscriptionTrackerImport_,
   Routes.subscriptionsLegacy_,
