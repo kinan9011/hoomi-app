@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../core/api/api_date.dart';
 import '../../../core/api/api_error_mapper.dart';
 import '../../../core/api/dio_provider.dart';
 import '../../../core/api/utilities_api_paths.dart';
@@ -300,8 +301,8 @@ class UtilitiesRepository {
           StatsGranularity.year => 'year',
         };
       }
-      if (q.from != null) params['from'] = q.from!.toIso8601String();
-      if (q.to != null) params['to'] = q.to!.toIso8601String();
+      if (q.from != null) params['from'] = apiDateWithMidnightUTC(q.from!);
+      if (q.to != null) params['to'] = apiDateWithMidnightUTC(q.to!);
       if (q.compare != null) params['compare'] = q.compare;
     }
     final response = await _guard(
@@ -487,8 +488,8 @@ class UtilitiesRepository {
     CancelToken? cancelToken,
   }) async {
     final params = <String, dynamic>{};
-    if (from != null) params['from'] = from.toIso8601String();
-    if (to != null) params['to'] = to.toIso8601String();
+    if (from != null) params['from'] = apiDateWithMidnightUTC(from);
+    if (to != null) params['to'] = apiDateWithMidnightUTC(to);
     final response = await _guard(
       () => _dio.get<List<int>>(
         UtilitiesApiPaths.readingsCsv(meterId),
