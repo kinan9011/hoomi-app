@@ -45,7 +45,9 @@ class PrintingExtraFieldDefsScreen extends ConsumerWidget {
         state.defs.isEmpty) {
       return Scaffold(
         appBar: AppBar(title: const Text('Extra Fields')),
-        body: const LoadingView(message: 'Loading extra fields...'),
+        body: const SafeArea(
+          child: LoadingView(message: 'Loading extra fields...'),
+        ),
       );
     }
 
@@ -53,10 +55,12 @@ class PrintingExtraFieldDefsScreen extends ConsumerWidget {
         state.defs.isEmpty) {
       return Scaffold(
         appBar: AppBar(title: const Text('Extra Fields')),
-        body: ErrorView(
-          message: 'Could not load extra fields.',
-          retryLabel: 'Retry',
-          onRetry: notifier.load,
+        body: SafeArea(
+          child: ErrorView(
+            message: 'Could not load extra fields.',
+            retryLabel: 'Retry',
+            onRetry: notifier.load,
+          ),
         ),
       );
     }
@@ -77,56 +81,58 @@ class PrintingExtraFieldDefsScreen extends ConsumerWidget {
         onPressed: () => _showCreate(context, state.entityType),
         child: const Icon(Icons.add),
       ),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              HoomiSpacing.md,
-              HoomiSpacing.sm,
-              HoomiSpacing.md,
-              HoomiSpacing.sm,
+      body: SafeArea(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                HoomiSpacing.md,
+                HoomiSpacing.sm,
+                HoomiSpacing.md,
+                HoomiSpacing.sm,
+              ),
+              child: SegmentedButton<String>(
+                key: const ValueKey('extraFieldSegmented'),
+                segments: [
+                  for (final e in _entityTypes)
+                    ButtonSegment<String>(value: e, label: Text(_label(e))),
+                ],
+                selected: {state.entityType},
+                onSelectionChanged: (s) {
+                  final next = s.first;
+                  if (next != state.entityType) {
+                    notifier.setEntityType(next);
+                  }
+                },
+              ),
             ),
-            child: SegmentedButton<String>(
-              key: const ValueKey('extraFieldSegmented'),
-              segments: [
-                for (final e in _entityTypes)
-                  ButtonSegment<String>(value: e, label: Text(_label(e))),
-              ],
-              selected: {state.entityType},
-              onSelectionChanged: (s) {
-                final next = s.first;
-                if (next != state.entityType) {
-                  notifier.setEntityType(next);
-                }
-              },
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
+              child: Row(
+                children: [
+                  Text(
+                    '${_label(state.entityType)} extra fields',
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
+                  const Spacer(),
+                  Text(
+                    'Showing ${state.defs.length}',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ],
+              ),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
-            child: Row(
-              children: [
-                Text(
-                  '${_label(state.entityType)} extra fields',
-                  style: Theme.of(context).textTheme.titleSmall,
-                ),
-                const Spacer(),
-                Text(
-                  'Showing ${state.defs.length}',
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-              ],
+            const SizedBox(height: HoomiSpacing.xs),
+            Expanded(
+              child: RefreshIndicator(
+                onRefresh: notifier.load,
+                child: state.defs.isEmpty
+                    ? _buildEmpty(context, state.entityType)
+                    : _buildList(context, ref, state.defs, notifier, density),
+              ),
             ),
-          ),
-          const SizedBox(height: HoomiSpacing.xs),
-          Expanded(
-            child: RefreshIndicator(
-              onRefresh: notifier.load,
-              child: state.defs.isEmpty
-                  ? _buildEmpty(context, state.entityType)
-                  : _buildList(context, ref, state.defs, notifier, density),
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

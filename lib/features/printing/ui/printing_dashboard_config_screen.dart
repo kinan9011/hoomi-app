@@ -45,7 +45,9 @@ class PrintingDashboardConfigScreen extends ConsumerWidget {
         state.widgets.isEmpty) {
       return Scaffold(
         appBar: AppBar(title: Text(l10n.printingDashboardConfigTitle)),
-        body: LoadingView(message: l10n.printingDashboardConfigLoading),
+        body: SafeArea(
+          child: LoadingView(message: l10n.printingDashboardConfigLoading),
+        ),
       );
     }
 
@@ -53,10 +55,12 @@ class PrintingDashboardConfigScreen extends ConsumerWidget {
         state.widgets.isEmpty) {
       return Scaffold(
         appBar: AppBar(title: Text(l10n.printingDashboardConfigTitle)),
-        body: ErrorView(
-          message: l10n.printingDashboardConfigError,
-          retryLabel: l10n.retry,
-          onRetry: notifier.refresh,
+        body: SafeArea(
+          child: ErrorView(
+            message: l10n.printingDashboardConfigError,
+            retryLabel: l10n.retry,
+            onRetry: notifier.refresh,
+          ),
         ),
       );
     }
@@ -64,7 +68,9 @@ class PrintingDashboardConfigScreen extends ConsumerWidget {
     if (state.widgets.isEmpty) {
       return Scaffold(
         appBar: AppBar(title: Text(l10n.printingDashboardConfigTitle)),
-        body: LoadingView(message: l10n.printingDashboardConfigLoading),
+        body: SafeArea(
+          child: LoadingView(message: l10n.printingDashboardConfigLoading),
+        ),
       );
     }
 

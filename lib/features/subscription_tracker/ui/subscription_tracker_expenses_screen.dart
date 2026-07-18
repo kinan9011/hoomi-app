@@ -60,51 +60,53 @@ class SubscriptionTrackerExpensesScreen extends ConsumerWidget {
           ),
         ],
       ),
-      body: expensesAsync.when(
-        loading: () => LoadingView(message: l10n.subTrackerLoadingExpenses),
-        error: (error, stack) => ErrorView(
-          message: l10n.subTrackerErrorExpenses,
-          onRetry: () =>
-              ref.invalidate(subscriptionTrackerMonthlyHistoryProvider),
-        ),
-        data: (monthlyData) {
-          final isEmpty =
-              monthlyData.isEmpty || monthlyData.every((e) => e.total == 0);
+      body: SafeArea(
+        child: expensesAsync.when(
+          loading: () => LoadingView(message: l10n.subTrackerLoadingExpenses),
+          error: (error, stack) => ErrorView(
+            message: l10n.subTrackerErrorExpenses,
+            onRetry: () =>
+                ref.invalidate(subscriptionTrackerMonthlyHistoryProvider),
+          ),
+          data: (monthlyData) {
+            final isEmpty =
+                monthlyData.isEmpty || monthlyData.every((e) => e.total == 0);
 
-          if (isEmpty) {
-            return Center(
-              child: EmptyStateView(
-                icon: Icons.bar_chart_outlined,
-                title: l10n.subTrackerEmptyExpensesTitle,
-                subtitle: l10n.subTrackerEmptyExpensesBody,
+            if (isEmpty) {
+              return Center(
+                child: EmptyStateView(
+                  icon: Icons.bar_chart_outlined,
+                  title: l10n.subTrackerEmptyExpensesTitle,
+                  subtitle: l10n.subTrackerEmptyExpensesBody,
+                ),
+              );
+            }
+
+            return RefreshIndicator(
+              onRefresh: () async =>
+                  ref.invalidate(subscriptionTrackerMonthlyHistoryProvider),
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(HoomiSpacing.md),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    SectionHeader(label: l10n.subTrackerMonthlyExpensesHeader),
+                    const SizedBox(height: HoomiSpacing.sm),
+                    MonthlyExpenseChart(expenses: monthlyData, density: density),
+                    SizedBox(height: density.gap),
+                    SectionHeader(label: l10n.subTrackerSubscriptionsHeader),
+                    const SizedBox(height: HoomiSpacing.sm),
+                    _ExpenseTable(
+                      subscriptions: listState.allSubscriptions,
+                      colors: colors,
+                    ),
+                    const SizedBox(height: HoomiSpacing.xl2),
+                  ],
+                ),
               ),
             );
-          }
-
-          return RefreshIndicator(
-            onRefresh: () async =>
-                ref.invalidate(subscriptionTrackerMonthlyHistoryProvider),
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(HoomiSpacing.md),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  SectionHeader(label: l10n.subTrackerMonthlyExpensesHeader),
-                  const SizedBox(height: HoomiSpacing.sm),
-                  MonthlyExpenseChart(expenses: monthlyData, density: density),
-                  SizedBox(height: density.gap),
-                  SectionHeader(label: l10n.subTrackerSubscriptionsHeader),
-                  const SizedBox(height: HoomiSpacing.sm),
-                  _ExpenseTable(
-                    subscriptions: listState.allSubscriptions,
-                    colors: colors,
-                  ),
-                  const SizedBox(height: HoomiSpacing.xl2),
-                ],
-              ),
-            ),
-          );
-        },
+          },
+        ),
       ),
     );
   }

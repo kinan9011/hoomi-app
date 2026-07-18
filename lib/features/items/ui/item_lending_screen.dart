@@ -78,35 +78,37 @@ class _ItemLendingScreenState extends ConsumerState<ItemLendingScreen> {
               label: Text(l10n.lendingLendAction),
             )
           : null,
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 960),
-          child: CustomScrollView(
-            slivers: [
-              SliverAppBar(
-                pinned: true,
-                backgroundColor: colors.surface,
-                surfaceTintColor: Colors.transparent,
-                elevation: 0,
-                title: Text(
-                  l10n.tabLending,
-                  style: TextStyle(
-                    fontSize: 28,
-                    fontWeight: FontWeight.w800,
-                    color: colors.ink,
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 960),
+            child: CustomScrollView(
+              slivers: [
+                SliverAppBar(
+                  pinned: true,
+                  backgroundColor: colors.surface,
+                  surfaceTintColor: Colors.transparent,
+                  elevation: 0,
+                  title: Text(
+                    l10n.tabLending,
+                    style: TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.w800,
+                      color: colors.ink,
+                    ),
                   ),
                 ),
-              ),
-              ..._buildBody(
-                context,
-                colors,
-                state,
-                controller,
-                l10n,
-                activeRecords,
-                historyRecords,
-              ),
-            ],
+                ..._buildBody(
+                  context,
+                  colors,
+                  state,
+                  controller,
+                  l10n,
+                  activeRecords,
+                  historyRecords,
+                ),
+              ],
+            ),
           ),
         ),
       ),

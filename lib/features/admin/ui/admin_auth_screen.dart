@@ -27,39 +27,41 @@ class AdminAuthScreen extends ConsumerWidget {
           builder: (_) => const AuthProviderDialog(),
         ),
       ),
-      body: Column(
-        children: [
-          if (state.sectionError != null)
-            AuthErrorBanner(message: state.sectionError!),
-          Expanded(
-            child: RefreshIndicator(
-              onRefresh: () async =>
-                  ref.read(authProvidersControllerProvider.notifier).load(),
-              child: state.providers.when(
-                loading: () => const LoadingView(),
-                error: (e, _) => ErrorView(message: l10n.adminAuthLoadError),
-                data: (providers) => providers.isEmpty
-                    ? EmptyStateView(
-                        icon: Icons.security_outlined,
-                        title: l10n.adminAuthEmptyHeading,
-                        subtitle: l10n.adminAuthEmptyBody,
-                      )
-                    : ListView.builder(
-                        physics: const AlwaysScrollableScrollPhysics(),
-                        itemCount: providers.length,
-                        itemBuilder: (_, i) => AuthProviderListTile(
-                          provider: providers[i],
-                          onEdit: () => showDialog<void>(
-                            context: context,
-                            builder: (_) =>
-                                AuthProviderDialog(existing: providers[i]),
+      body: SafeArea(
+        child: Column(
+          children: [
+            if (state.sectionError != null)
+              AuthErrorBanner(message: state.sectionError!),
+            Expanded(
+              child: RefreshIndicator(
+                onRefresh: () async =>
+                    ref.read(authProvidersControllerProvider.notifier).load(),
+                child: state.providers.when(
+                  loading: () => const LoadingView(),
+                  error: (e, _) => ErrorView(message: l10n.adminAuthLoadError),
+                  data: (providers) => providers.isEmpty
+                      ? EmptyStateView(
+                          icon: Icons.security_outlined,
+                          title: l10n.adminAuthEmptyHeading,
+                          subtitle: l10n.adminAuthEmptyBody,
+                        )
+                      : ListView.builder(
+                          physics: const AlwaysScrollableScrollPhysics(),
+                          itemCount: providers.length,
+                          itemBuilder: (_, i) => AuthProviderListTile(
+                            provider: providers[i],
+                            onEdit: () => showDialog<void>(
+                              context: context,
+                              builder: (_) =>
+                                  AuthProviderDialog(existing: providers[i]),
+                            ),
                           ),
                         ),
-                      ),
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

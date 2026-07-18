@@ -279,17 +279,18 @@ class _SubscriptionTrackerCreateScreenState
           ),
         ],
       ),
-      body: Form(
-        key: _formKey,
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(HoomiSpacing.md),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // Name
-              TextFormField(
-                controller: _nameController,
-                decoration: InputDecoration(labelText: l10n.subTrackerName),
+      body: SafeArea(
+        child: Form(
+          key: _formKey,
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(HoomiSpacing.md),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                // Name
+                TextFormField(
+                  controller: _nameController,
+                  decoration: InputDecoration(labelText: l10n.subTrackerName),
                 textInputAction: TextInputAction.next,
                 validator: (v) =>
                     (v == null || v.trim().isEmpty) ? 'Required' : null,
@@ -455,6 +456,7 @@ class _SubscriptionTrackerCreateScreenState
               const SizedBox(height: HoomiSpacing.xl),
             ],
           ),
+        ),
         ),
       ),
     );

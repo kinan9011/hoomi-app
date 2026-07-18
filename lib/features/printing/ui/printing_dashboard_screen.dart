@@ -243,9 +243,11 @@ class _PrintingDashboardScreenState
     if (spoolsState.status == PrintingSpoolsStatus.loading &&
         spoolsState.allSpools.isEmpty) {
       return Scaffold(
-        body: LoadingView(
-          message: l10n.printingLoadingSpools,
-          semanticsLabel: l10n.printingLoadingSpools,
+        body: SafeArea(
+          child: LoadingView(
+            message: l10n.printingLoadingSpools,
+            semanticsLabel: l10n.printingLoadingSpools,
+          ),
         ),
       );
     }
@@ -254,10 +256,12 @@ class _PrintingDashboardScreenState
     if (spoolsState.status == PrintingSpoolsStatus.failure &&
         spoolsState.allSpools.isEmpty) {
       return Scaffold(
-        body: ErrorView(
-          message: l10n.printingErrorState,
-          retryLabel: l10n.retry,
-          onRetry: controller.load,
+        body: SafeArea(
+          child: ErrorView(
+            message: l10n.printingErrorState,
+            retryLabel: l10n.retry,
+            onRetry: controller.load,
+          ),
         ),
       );
     }
@@ -272,13 +276,15 @@ class _PrintingDashboardScreenState
             onPressed: () => context.go(Routes.dashboard_),
           ),
         ),
-        body: EmptyStateView(
-          icon: Icons.print_outlined,
-          title: l10n.printingEmptyHeading,
-          subtitle: l10n.printingEmptyBody,
-          action: FilledButton(
-            onPressed: () => context.push(Routes.printingCreate_),
-            child: Text(l10n.printingEmptyCta),
+        body: SafeArea(
+          child: EmptyStateView(
+            icon: Icons.print_outlined,
+            title: l10n.printingEmptyHeading,
+            subtitle: l10n.printingEmptyBody,
+            action: FilledButton(
+              onPressed: () => context.push(Routes.printingCreate_),
+              child: Text(l10n.printingEmptyCta),
+            ),
           ),
         ),
         floatingActionButton: FloatingActionButton(

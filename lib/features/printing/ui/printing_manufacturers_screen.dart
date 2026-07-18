@@ -27,7 +27,9 @@ class PrintingManufacturersScreen extends ConsumerWidget {
         state.manufacturers.isEmpty) {
       return Scaffold(
         appBar: AppBar(title: const Text('Manufacturers')),
-        body: const LoadingView(message: 'Loading manufacturers...'),
+        body: const SafeArea(
+          child: LoadingView(message: 'Loading manufacturers...'),
+        ),
       );
     }
 
@@ -35,10 +37,12 @@ class PrintingManufacturersScreen extends ConsumerWidget {
         state.manufacturers.isEmpty) {
       return Scaffold(
         appBar: AppBar(title: const Text('Manufacturers')),
-        body: ErrorView(
-          message: 'Could not load manufacturers.',
-          retryLabel: 'Retry',
-          onRetry: notifier.load,
+        body: SafeArea(
+          child: ErrorView(
+            message: 'Could not load manufacturers.',
+            retryLabel: 'Retry',
+            onRetry: notifier.load,
+          ),
         ),
       );
     }
@@ -59,11 +63,13 @@ class PrintingManufacturersScreen extends ConsumerWidget {
         onPressed: () => _showCreate(context),
         child: const Icon(Icons.add),
       ),
-      body: RefreshIndicator(
-        onRefresh: notifier.load,
-        child: state.manufacturers.isEmpty
-            ? _buildEmpty(context)
-            : _buildList(context, ref, state.manufacturers, notifier, density),
+      body: SafeArea(
+        child: RefreshIndicator(
+          onRefresh: notifier.load,
+          child: state.manufacturers.isEmpty
+              ? _buildEmpty(context)
+              : _buildList(context, ref, state.manufacturers, notifier, density),
+        ),
       ),
     );
   }

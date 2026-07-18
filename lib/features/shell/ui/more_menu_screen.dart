@@ -26,17 +26,18 @@ class MoreMenuScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.more, style: typography.displayTitle)),
-      body: ListView(
-        children: [
-          _tile(
-            context,
-            colors,
-            Icons.person_outline,
-            l10n.profile,
-            () => context.push(Routes.profileRoot_),
-          ),
-          _tile(
-            context,
+      body: SafeArea(
+        child: ListView(
+          children: [
+            _tile(
+              context,
+              colors,
+              Icons.person_outline,
+              l10n.profile,
+              () => context.push(Routes.profileRoot_),
+            ),
+            _tile(
+              context,
             colors,
             Icons.palette_outlined,
             l10n.appearance,
@@ -98,7 +99,8 @@ class MoreMenuScreen extends ConsumerWidget {
             ),
             onTap: () => ref.read(authControllerProvider.notifier).logout(),
           ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -125,4 +127,5 @@ class MoreMenuScreen extends ConsumerWidget {
       onTap: onTap,
     );
   }
+
 }

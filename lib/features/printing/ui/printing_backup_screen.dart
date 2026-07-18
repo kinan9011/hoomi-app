@@ -36,13 +36,15 @@ class _PrintingBackupScreenState extends ConsumerState<PrintingBackupScreen> {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.printingBackupTitle)),
-      body: ListView(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        children: [
-          _ExportCard(state: state),
-          const SizedBox(height: HoomiSpacing.lg),
-          _ImportCard(state: state),
-        ],
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.all(HoomiSpacing.md),
+          children: [
+            _ExportCard(state: state),
+            const SizedBox(height: HoomiSpacing.lg),
+            _ImportCard(state: state),
+          ],
+        ),
       ),
     );
   }

@@ -95,27 +95,28 @@ class _SubscriptionTrackerImportScreenState
     final colors = Theme.of(context).extension<HoomiColors>()!;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.subTrackerImportTitle)),
-      body: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            ElevatedButton.icon(
-              icon: const Icon(Icons.upload_file),
-              onPressed: _pick,
-              label: Text(l10n.subTrackerImportPickFile),
-            ),
-            if (_filePath != null)
-              Padding(
-                padding: const EdgeInsets.only(top: HoomiSpacing.sm),
-                child: Text(
-                  _filePath!.split('/').last,
-                  style: TextStyle(color: colors.inkMuted),
-                ),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(HoomiSpacing.md),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              ElevatedButton.icon(
+                icon: const Icon(Icons.upload_file),
+                onPressed: _pick,
+                label: Text(l10n.subTrackerImportPickFile),
               ),
-            const SizedBox(height: HoomiSpacing.sm),
-            ElevatedButton(
-              onPressed: _filePath == null ? null : _previewNow,
+              if (_filePath != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: HoomiSpacing.sm),
+                  child: Text(
+                    _filePath!.split('/').last,
+                    style: TextStyle(color: colors.inkMuted),
+                  ),
+                ),
+              const SizedBox(height: HoomiSpacing.sm),
+              ElevatedButton(
+                onPressed: _filePath == null ? null : _previewNow,
               child: Text(l10n.subTrackerImportPreview),
             ),
             const SizedBox(height: HoomiSpacing.md),
@@ -129,6 +130,7 @@ class _SubscriptionTrackerImportScreenState
                 child: Text(l10n.subTrackerImportCommit),
               ),
           ],
+        ),
         ),
       ),
     );

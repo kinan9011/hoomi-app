@@ -186,7 +186,7 @@ class UtilitiesStatsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.utilitiesStatsTitle)),
-      body: _StatsBody(meterId: meterId),
+      body: SafeArea(child: _StatsBody(meterId: meterId)),
     );
   }
 }

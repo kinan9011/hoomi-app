@@ -64,18 +64,20 @@ class NotificationLogScreen extends ConsumerWidget {
           ),
         ],
       ),
-      body: Column(
-        children: [
-          _FilterBar(state: state, colors: colors, theme: theme, ref: ref),
-          Expanded(
-            child: _AsyncContent(
-              state: state,
-              colors: colors,
-              theme: theme,
-              ref: ref,
+      body: SafeArea(
+        child: Column(
+          children: [
+            _FilterBar(state: state, colors: colors, theme: theme, ref: ref),
+            Expanded(
+              child: _AsyncContent(
+                state: state,
+                colors: colors,
+                theme: theme,
+                ref: ref,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

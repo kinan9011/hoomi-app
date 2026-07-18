@@ -148,9 +148,11 @@ class _UtilitiesDashboardScreenState
         metersState.meters.isEmpty) {
       return Scaffold(
         appBar: AppBar(title: Text(l10n.utilitiesTitle)),
-        body: RefreshIndicator(
-          onRefresh: controller.refresh,
-          child: _buildScrollableSingle(_buildLoadingSkeleton(context, colors)),
+        body: SafeArea(
+          child: RefreshIndicator(
+            onRefresh: controller.refresh,
+            child: _buildScrollableSingle(_buildLoadingSkeleton(context, colors)),
+          ),
         ),
       );
     }
@@ -159,13 +161,15 @@ class _UtilitiesDashboardScreenState
         metersState.meters.isEmpty) {
       return Scaffold(
         appBar: AppBar(title: Text(l10n.utilitiesTitle)),
-        body: RefreshIndicator(
-          onRefresh: controller.refresh,
-          child: _buildScrollableSingle(
-            ErrorView(
-              message: l10n.utilitiesErrorState,
-              retryLabel: l10n.retry,
-              onRetry: controller.load,
+        body: SafeArea(
+          child: RefreshIndicator(
+            onRefresh: controller.refresh,
+            child: _buildScrollableSingle(
+              ErrorView(
+                message: l10n.utilitiesErrorState,
+                retryLabel: l10n.retry,
+                onRetry: controller.load,
+              ),
             ),
           ),
         ),
@@ -181,16 +185,18 @@ class _UtilitiesDashboardScreenState
             onPressed: () => context.go(Routes.dashboard_),
           ),
         ),
-        body: RefreshIndicator(
-          onRefresh: controller.refresh,
-          child: _buildScrollableSingle(
-            EmptyStateView(
-              icon: Icons.electrical_services_outlined,
-              title: l10n.utilitiesEmptyHeading,
-              subtitle: l10n.utilitiesEmptyBody,
-              action: FilledButton(
-                onPressed: () => context.push(Routes.metersCreate_),
-                child: Text(l10n.utilitiesEmptyCta),
+        body: SafeArea(
+          child: RefreshIndicator(
+            onRefresh: controller.refresh,
+            child: _buildScrollableSingle(
+              EmptyStateView(
+                icon: Icons.electrical_services_outlined,
+                title: l10n.utilitiesEmptyHeading,
+                subtitle: l10n.utilitiesEmptyBody,
+                action: FilledButton(
+                  onPressed: () => context.push(Routes.metersCreate_),
+                  child: Text(l10n.utilitiesEmptyCta),
+                ),
               ),
             ),
           ),

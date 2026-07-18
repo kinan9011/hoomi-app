@@ -115,14 +115,16 @@ class TemplateDetailScreen extends ConsumerWidget {
                   TemplateLocationPickerSheet.show(context, templateId),
             )
           : null,
-      body: CustomScrollView(
-        slivers: _buildSlivers(
-          context,
-          state,
-          controller,
-          theme,
-          colors,
-          textTheme,
+      body: SafeArea(
+        child: CustomScrollView(
+          slivers: _buildSlivers(
+            context,
+            state,
+            controller,
+            theme,
+            colors,
+            textTheme,
+          ),
         ),
       ),
     );

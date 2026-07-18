@@ -288,7 +288,7 @@ class _ShoppingTripScreenState extends ConsumerState<ShoppingTripScreen> {
           TextButton(onPressed: () => context.pop(), child: const Text('Done')),
         ],
       ),
-      body: _body(detailState, storesState),
+      body: SafeArea(child: _body(detailState, storesState)),
       bottomNavigationBar: _activeStoreId == null ? null : _footer(detailState),
       floatingActionButton: _activeStoreId == null
           ? null

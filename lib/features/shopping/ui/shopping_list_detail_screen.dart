@@ -453,20 +453,28 @@ class _ShoppingListDetailScreenState
     final storesState = ref.watch(shoppingStoresControllerProvider);
 
     if (state.status == ShoppingDetailStatus.loading && state.items.isEmpty) {
-      return Scaffold(body: LoadingView(message: l10n.shoppingLoadingList));
+      return Scaffold(
+        body: SafeArea(
+          child: LoadingView(message: l10n.shoppingLoadingList),
+        ),
+      );
     }
     if (state.status == ShoppingDetailStatus.notFound) {
       return Scaffold(
         appBar: AppBar(leading: const BackButton()),
-        body: ErrorView(message: l10n.shoppingListNotFound),
+        body: SafeArea(
+          child: ErrorView(message: l10n.shoppingListNotFound),
+        ),
       );
     }
     if (state.status == ShoppingDetailStatus.failure && state.items.isEmpty) {
       return Scaffold(
-        body: ErrorView(
-          message: l10n.shoppingLoadFailure,
-          onRetry: controller.retry,
-          retryLabel: 'Retry',
+        body: SafeArea(
+          child: ErrorView(
+            message: l10n.shoppingLoadFailure,
+            onRetry: controller.retry,
+            retryLabel: 'Retry',
+          ),
         ),
       );
     }
@@ -585,47 +593,49 @@ class _ShoppingListDetailScreenState
               child: const Icon(Icons.add),
             )
           : null,
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 800),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (state.list != null) ShoppingBudgetBar(list: state.list!),
-              _HeaderStrip(state: state),
-              const _SeasonalBanner(),
-              _ShopAtStoreButtons(
-                listId: widget.listId,
-                stores: storesState.stores,
-              ),
-              _FilterStrip(
-                category: _categoryFilter,
-                store: _storeFilter,
-                sort: _sort,
-                stores: storesState.stores,
-                categories: () {
-                  final set = <String>{};
-                  for (final i in state.items) {
-                    set.add(i.category);
-                  }
-                  final list = set.toList()..sort();
-                  return list;
-                }(),
-                onCategory: (v) => setState(() => _categoryFilter = v),
-                onStore: (v) => setState(() => _storeFilter = v),
-                onSort: (s) {
-                  setState(() {
-                    _sort = s;
-                    _sortChanged = true;
-                  });
-                  _saveSortPreference(s);
-                },
-              ),
-              if (isActive) _InlineAddRow(listId: widget.listId),
-              Expanded(
-                child: _buildItemList(context, visibleItems, colors, controller, state),
-              ),
-            ],
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 800),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (state.list != null) ShoppingBudgetBar(list: state.list!),
+                _HeaderStrip(state: state),
+                const _SeasonalBanner(),
+                _ShopAtStoreButtons(
+                  listId: widget.listId,
+                  stores: storesState.stores,
+                ),
+                _FilterStrip(
+                  category: _categoryFilter,
+                  store: _storeFilter,
+                  sort: _sort,
+                  stores: storesState.stores,
+                  categories: () {
+                    final set = <String>{};
+                    for (final i in state.items) {
+                      set.add(i.category);
+                    }
+                    final list = set.toList()..sort();
+                    return list;
+                  }(),
+                  onCategory: (v) => setState(() => _categoryFilter = v),
+                  onStore: (v) => setState(() => _storeFilter = v),
+                  onSort: (s) {
+                    setState(() {
+                      _sort = s;
+                      _sortChanged = true;
+                    });
+                    _saveSortPreference(s);
+                  },
+                ),
+                if (isActive) _InlineAddRow(listId: widget.listId),
+                Expanded(
+                  child: _buildItemList(context, visibleItems, colors, controller, state),
+                ),
+              ],
+            ),
           ),
         ),
       ),

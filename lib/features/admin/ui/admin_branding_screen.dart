@@ -56,19 +56,21 @@ class _AdminBrandingScreenState extends ConsumerState<AdminBrandingScreen> {
     });
 
     return Scaffold(
-      body: Column(
-        children: [
-          if (state.sectionError != null)
-            AuthErrorBanner(message: state.sectionError!),
-          Expanded(
-            child: state.branding.when(
-              loading: () => const LoadingView(),
-              error: (e, _) =>
-                  Center(child: AuthErrorBanner(message: e.toString())),
-              data: (settings) => _buildForm(context, state, settings),
+      body: SafeArea(
+        child: Column(
+          children: [
+            if (state.sectionError != null)
+              AuthErrorBanner(message: state.sectionError!),
+            Expanded(
+              child: state.branding.when(
+                loading: () => const LoadingView(),
+                error: (e, _) =>
+                    Center(child: AuthErrorBanner(message: e.toString())),
+                data: (settings) => _buildForm(context, state, settings),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

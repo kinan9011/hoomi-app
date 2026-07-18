@@ -137,19 +137,23 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
     // Early Returns with AnimatedSwitchers for smooth full-page transitions
     if (state.status == ItemsStatus.loading && state.items.isEmpty) {
       return Scaffold(
-        body: LoadingView(
-          message: l10n.itemsLoading,
-          semanticsLabel: l10n.itemsLoading,
+        body: SafeArea(
+          child: LoadingView(
+            message: l10n.itemsLoading,
+            semanticsLabel: l10n.itemsLoading,
+          ),
         ),
       );
     }
 
     if (state.status == ItemsStatus.failure && state.items.isEmpty) {
       return Scaffold(
-        body: ErrorView(
-          message: l10n.itemsError,
-          retryLabel: l10n.itemsRetry,
-          onRetry: controller.retry,
+        body: SafeArea(
+          child: ErrorView(
+            message: l10n.itemsError,
+            retryLabel: l10n.itemsRetry,
+            onRetry: controller.retry,
+          ),
         ),
       );
     }

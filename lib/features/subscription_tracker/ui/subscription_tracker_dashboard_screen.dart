@@ -46,13 +46,15 @@ class SubscriptionTrackerDashboardScreen extends ConsumerWidget {
           title: const Text('Subscriptions'),
           backgroundColor: colors.bgRaised,
         ),
-        body: RefreshIndicator(
-          onRefresh: handleRefresh,
-          child: SingleChildScrollView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            child: const SizedBox(
-              height: 400,
-              child: LoadingView(message: 'Loading subscriptions...'),
+        body: SafeArea(
+          child: RefreshIndicator(
+            onRefresh: handleRefresh,
+            child: SingleChildScrollView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              child: const SizedBox(
+                height: 400,
+                child: LoadingView(message: 'Loading subscriptions...'),
+              ),
             ),
           ),
         ),
@@ -66,18 +68,20 @@ class SubscriptionTrackerDashboardScreen extends ConsumerWidget {
           title: const Text('Subscriptions'),
           backgroundColor: colors.bgRaised,
         ),
-        body: RefreshIndicator(
-          onRefresh: handleRefresh,
-          child: SingleChildScrollView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            child: SizedBox(
-              height:
-                  MediaQuery.of(context).size.height -
-                  AppBar().preferredSize.height -
-                  MediaQuery.of(context).padding.top,
-              child: ErrorView(
-                message: 'Could not load subscriptions. Pull to refresh.',
-                onRetry: handleRefresh,
+        body: SafeArea(
+          child: RefreshIndicator(
+            onRefresh: handleRefresh,
+            child: SingleChildScrollView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              child: SizedBox(
+                height:
+                    MediaQuery.of(context).size.height -
+                    AppBar().preferredSize.height -
+                    MediaQuery.of(context).padding.top,
+                child: ErrorView(
+                  message: 'Could not load subscriptions. Pull to refresh.',
+                  onRetry: handleRefresh,
+                ),
               ),
             ),
           ),
@@ -101,24 +105,26 @@ class SubscriptionTrackerDashboardScreen extends ConsumerWidget {
           ),
           backgroundColor: colors.bgRaised,
         ),
-        body: RefreshIndicator(
-          onRefresh: handleRefresh,
-          child: SingleChildScrollView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            child: SizedBox(
-              height:
-                  MediaQuery.of(context).size.height -
-                  AppBar().preferredSize.height -
-                  MediaQuery.of(context).padding.top,
-              child: Center(
-                child: EmptyStateView(
-                  icon: Icons.receipt_long_outlined,
-                  title: 'No subscriptions yet',
-                  subtitle: 'Track your recurring payments in one place.',
-                  action: FilledButton(
-                    onPressed: () =>
-                        context.push(Routes.subscriptionTrackerCreate_),
-                    child: const Text('Add subscription'),
+        body: SafeArea(
+          child: RefreshIndicator(
+            onRefresh: handleRefresh,
+            child: SingleChildScrollView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              child: SizedBox(
+                height:
+                    MediaQuery.of(context).size.height -
+                    AppBar().preferredSize.height -
+                    MediaQuery.of(context).padding.top,
+                child: Center(
+                  child: EmptyStateView(
+                    icon: Icons.receipt_long_outlined,
+                    title: 'No subscriptions yet',
+                    subtitle: 'Track your recurring payments in one place.',
+                    action: FilledButton(
+                      onPressed: () =>
+                          context.push(Routes.subscriptionTrackerCreate_),
+                      child: const Text('Add subscription'),
+                    ),
                   ),
                 ),
               ),
@@ -155,15 +161,16 @@ class SubscriptionTrackerDashboardScreen extends ConsumerWidget {
         onPressed: () => context.push(Routes.subscriptionTrackerCreate_),
         child: const Icon(Icons.add),
       ),
-      body: RefreshIndicator(
-        onRefresh: handleRefresh,
-        child: SingleChildScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.all(HoomiSpacing.md),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SubscriptionTrackerStatsGrid(stats: stats, density: density),
+      body: SafeArea(
+        child: RefreshIndicator(
+          onRefresh: handleRefresh,
+          child: SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: const EdgeInsets.all(HoomiSpacing.md),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SubscriptionTrackerStatsGrid(stats: stats, density: density),
 
               // Multi-currency chips — only when more than one currency
               if (stats.byCurrency.length > 1) ...[
@@ -226,6 +233,7 @@ class SubscriptionTrackerDashboardScreen extends ConsumerWidget {
               const SizedBox(height: HoomiSpacing.xl2),
             ],
           ),
+        ),
         ),
       ),
     );

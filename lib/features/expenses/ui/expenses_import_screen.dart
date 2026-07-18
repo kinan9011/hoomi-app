@@ -589,10 +589,12 @@ class _RulesTab extends ConsumerWidget {
         }
     }
     return Scaffold(
-      body: RefreshIndicator(
-        onRefresh: () =>
-            ref.read(importRulesListControllerProvider.notifier).load(),
-        child: body,
+      body: SafeArea(
+        child: RefreshIndicator(
+          onRefresh: () =>
+              ref.read(importRulesListControllerProvider.notifier).load(),
+          child: body,
+        ),
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => _editRule(context, ref),

@@ -223,7 +223,9 @@ class _ExpensesExplorerFormScreenState
     if (_loadingExisting) {
       return Scaffold(
         appBar: AppBar(title: Text(l10n.expensesExplorerFormEditTitle)),
-        body: const Center(child: CircularProgressIndicator()),
+        body: const SafeArea(
+          child: Center(child: CircularProgressIndicator()),
+        ),
       );
     }
 

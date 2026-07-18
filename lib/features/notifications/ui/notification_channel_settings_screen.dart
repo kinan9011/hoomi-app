@@ -144,16 +144,17 @@ class _NotificationChannelSettingsScreenState
           ),
         ],
       ),
-      body: _isLoading
-          ? const LoadingView()
-          : _loadError != null
-          ? Column(
-              children: [
-                AuthErrorBanner(message: _loadError!),
-                Padding(
-                  padding: const EdgeInsets.all(HoomiSpacing.md),
-                  child: FilledButton(
-                    onPressed: _load,
+      body: SafeArea(
+        child: _isLoading
+            ? const LoadingView()
+            : _loadError != null
+            ? Column(
+                children: [
+                  AuthErrorBanner(message: _loadError!),
+                  Padding(
+                    padding: const EdgeInsets.all(HoomiSpacing.md),
+                    child: FilledButton(
+                      onPressed: _load,
                     child: const Text('Retry'),
                   ),
                 ),
@@ -217,6 +218,7 @@ class _NotificationChannelSettingsScreenState
                 ),
               ],
             ),
+      ),
     );
   }
 }

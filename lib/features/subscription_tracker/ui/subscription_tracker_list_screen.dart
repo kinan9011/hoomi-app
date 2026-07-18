@@ -166,22 +166,23 @@ class _SubscriptionTrackerListScreenState
           ),
         ],
       ),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          // Search field
-          Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: HoomiSpacing.md,
-              vertical: HoomiSpacing.sm,
-            ),
-            child: ListenableBuilder(
-              listenable: _searchController,
-              builder: (context, _) {
-                return TextField(
-                  controller: _searchController,
-                  decoration: InputDecoration(
-                    hintText: l10n.subTrackerSearchHint,
+      body: SafeArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // Search field
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: HoomiSpacing.md,
+                vertical: HoomiSpacing.sm,
+              ),
+              child: ListenableBuilder(
+                listenable: _searchController,
+                builder: (context, _) {
+                  return TextField(
+                    controller: _searchController,
+                    decoration: InputDecoration(
+                      hintText: l10n.subTrackerSearchHint,
                     prefixIcon: const Icon(Icons.search_outlined),
                     suffixIcon: _searchController.text.isNotEmpty
                         ? IconButton(
@@ -237,6 +238,7 @@ class _SubscriptionTrackerListScreenState
             ),
           ),
         ],
+        ),
       ),
     );
   }

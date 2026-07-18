@@ -211,27 +211,29 @@ class _AdminBackupScreenState extends ConsumerState<AdminBackupScreen>
               label: Text(l10n.adminBackupAddSchedule),
             )
           : null,
-      body: Column(
-        children: [
-          if (state.sectionError != null)
-            AuthErrorBanner(message: state.sectionError!),
-          TabBar(
-            controller: _tabController,
-            tabs: [
-              Tab(text: l10n.adminBackupFilesTab),
-              Tab(text: l10n.adminBackupSchedulesTab),
-            ],
-          ),
-          Expanded(
-            child: TabBarView(
+      body: SafeArea(
+        child: Column(
+          children: [
+            if (state.sectionError != null)
+              AuthErrorBanner(message: state.sectionError!),
+            TabBar(
               controller: _tabController,
-              children: [
-                _buildFilesTab(context, state),
-                _buildSchedulesTab(context, state),
+              tabs: [
+                Tab(text: l10n.adminBackupFilesTab),
+                Tab(text: l10n.adminBackupSchedulesTab),
               ],
             ),
-          ),
-        ],
+            Expanded(
+              child: TabBarView(
+                controller: _tabController,
+                children: [
+                  _buildFilesTab(context, state),
+                  _buildSchedulesTab(context, state),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -19,38 +19,40 @@ class AdminModulesScreen extends ConsumerWidget {
     final state = ref.watch(modulesControllerProvider);
 
     return Scaffold(
-      body: Column(
-        children: [
-          if (state.sectionError != null)
-            AuthErrorBanner(message: state.sectionError!),
-          Expanded(
-            child: RefreshIndicator(
-              onRefresh: () async =>
-                  ref.read(modulesControllerProvider.notifier).load(),
-              child: state.modules.when(
-                loading: () => const LoadingView(),
-                error: (e, _) => ErrorView(message: l10n.adminModulesLoadError),
-                data: (modules) {
-                  if (modules.isEmpty) {
-                    return EmptyStateView(
-                      icon: Icons.view_module_outlined,
-                      title: l10n.adminModulesEmptyHeading,
-                      subtitle: l10n.adminModulesEmptyBody,
+      body: SafeArea(
+        child: Column(
+          children: [
+            if (state.sectionError != null)
+              AuthErrorBanner(message: state.sectionError!),
+            Expanded(
+              child: RefreshIndicator(
+                onRefresh: () async =>
+                    ref.read(modulesControllerProvider.notifier).load(),
+                child: state.modules.when(
+                  loading: () => const LoadingView(),
+                  error: (e, _) => ErrorView(message: l10n.adminModulesLoadError),
+                  data: (modules) {
+                    if (modules.isEmpty) {
+                      return EmptyStateView(
+                        icon: Icons.view_module_outlined,
+                        title: l10n.adminModulesEmptyHeading,
+                        subtitle: l10n.adminModulesEmptyBody,
+                      );
+                    }
+                    return ListView.builder(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      padding: const EdgeInsets.symmetric(
+                        vertical: HoomiSpacing.sm,
+                      ),
+                      itemCount: modules.length,
+                      itemBuilder: (_, i) => _ModuleTile(module: modules[i]),
                     );
-                  }
-                  return ListView.builder(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    padding: const EdgeInsets.symmetric(
-                      vertical: HoomiSpacing.sm,
-                    ),
-                    itemCount: modules.length,
-                    itemBuilder: (_, i) => _ModuleTile(module: modules[i]),
-                  );
-                },
+                  },
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

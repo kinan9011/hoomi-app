@@ -33,33 +33,35 @@ class InvitesScreen extends ConsumerWidget {
               child: const Icon(Icons.add),
             )
           : null,
-      body: Column(
-        children: [
-          if (state.sectionError != null)
-            AuthErrorBanner(message: state.sectionError!),
-          Expanded(
-            child: RefreshIndicator(
-              onRefresh: () async => notifier.load(),
-              child: state.invitations.when(
-                loading: () => const Center(child: CircularProgressIndicator()),
-                error: (e, _) =>
-                    Center(child: AuthErrorBanner(message: e.toString())),
-                data: (invitations) {
-                  if (invitations.isEmpty) {
-                    return _buildEmpty(context, theme, colorScheme);
-                  }
-                  return ListView.builder(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    padding: const EdgeInsets.only(bottom: 80),
-                    itemCount: invitations.length,
-                    itemBuilder: (_, i) =>
-                        InvitationListTile(invitation: invitations[i]),
-                  );
-                },
+      body: SafeArea(
+        child: Column(
+          children: [
+            if (state.sectionError != null)
+              AuthErrorBanner(message: state.sectionError!),
+            Expanded(
+              child: RefreshIndicator(
+                onRefresh: () async => notifier.load(),
+                child: state.invitations.when(
+                  loading: () => const Center(child: CircularProgressIndicator()),
+                  error: (e, _) =>
+                      Center(child: AuthErrorBanner(message: e.toString())),
+                  data: (invitations) {
+                    if (invitations.isEmpty) {
+                      return _buildEmpty(context, theme, colorScheme);
+                    }
+                    return ListView.builder(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      padding: const EdgeInsets.only(bottom: 80),
+                      itemCount: invitations.length,
+                      itemBuilder: (_, i) =>
+                          InvitationListTile(invitation: invitations[i]),
+                    );
+                  },
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

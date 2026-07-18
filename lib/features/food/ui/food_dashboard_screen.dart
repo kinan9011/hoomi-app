@@ -36,9 +36,11 @@ class FoodDashboardScreen extends ConsumerWidget {
     // State guard 1: initial loading with no cached items
     if (state.status == FoodStatus.loading && state.items.isEmpty) {
       return Scaffold(
-        body: LoadingView(
-          message: l10n.foodDashboardLoading,
-          semanticsLabel: l10n.foodDashboardLoading,
+        body: SafeArea(
+          child: LoadingView(
+            message: l10n.foodDashboardLoading,
+            semanticsLabel: l10n.foodDashboardLoading,
+          ),
         ),
       );
     }
@@ -46,10 +48,12 @@ class FoodDashboardScreen extends ConsumerWidget {
     // State guard 2: total failure with no cached items
     if (state.status == FoodStatus.failure && state.items.isEmpty) {
       return Scaffold(
-        body: ErrorView(
-          message: l10n.foodDashboardError,
-          retryLabel: l10n.retry,
-          onRetry: controller.retry,
+        body: SafeArea(
+          child: ErrorView(
+            message: l10n.foodDashboardError,
+            retryLabel: l10n.retry,
+            onRetry: controller.retry,
+          ),
         ),
       );
     }
@@ -64,13 +68,15 @@ class FoodDashboardScreen extends ConsumerWidget {
             onPressed: () => context.go(Routes.dashboard_),
           ),
         ),
-        body: EmptyStateView(
-          icon: Icons.set_meal_outlined,
-          title: l10n.foodDashboardEmpty,
-          subtitle: l10n.foodDashboardEmptyBody,
-          action: FilledButton(
-            onPressed: () => context.push(Routes.pantryFoodNew_),
-            child: Text(l10n.foodDashboardEmptyCta),
+        body: SafeArea(
+          child: EmptyStateView(
+            icon: Icons.set_meal_outlined,
+            title: l10n.foodDashboardEmpty,
+            subtitle: l10n.foodDashboardEmptyBody,
+            action: FilledButton(
+              onPressed: () => context.push(Routes.pantryFoodNew_),
+              child: Text(l10n.foodDashboardEmptyCta),
+            ),
           ),
         ),
         floatingActionButton: FloatingActionButton.extended(

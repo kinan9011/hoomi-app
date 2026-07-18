@@ -20,36 +20,38 @@ class ReportsScreen extends ConsumerWidget {
     final colors = Theme.of(context).extension<HoomiColors>()!;
 
     return Scaffold(
-      body: CustomScrollView(
-        slivers: [
-          SliverAppBar(
-            pinned: true,
-            backgroundColor: colors.surface,
-            surfaceTintColor: Colors.transparent,
-            elevation: 0,
-            title: Text(
-              l10n.reportsTitle,
-              style: TextStyle(
-                fontSize: 28,
-                fontWeight: FontWeight.w800,
-                color: colors.ink,
+      body: SafeArea(
+        child: CustomScrollView(
+          slivers: [
+            SliverAppBar(
+              pinned: true,
+              backgroundColor: colors.surface,
+              surfaceTintColor: Colors.transparent,
+              elevation: 0,
+              title: Text(
+                l10n.reportsTitle,
+                style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.w800,
+                  color: colors.ink,
+                ),
               ),
             ),
-          ),
-          SliverPadding(
-            padding: const EdgeInsets.all(HoomiSpacing.md),
-            sliver: SliverList(
-              delegate: SliverChildListDelegate([
-                const BomReportCard(),
-                const SizedBox(height: HoomiSpacing.md),
-                const InsuranceReportCard(),
-                const SizedBox(height: HoomiSpacing.md),
-                const LabelSheetCard(),
-                const SizedBox(height: HoomiSpacing.xl),
-              ]),
+            SliverPadding(
+              padding: const EdgeInsets.all(HoomiSpacing.md),
+              sliver: SliverList(
+                delegate: SliverChildListDelegate([
+                  const BomReportCard(),
+                  const SizedBox(height: HoomiSpacing.md),
+                  const InsuranceReportCard(),
+                  const SizedBox(height: HoomiSpacing.md),
+                  const LabelSheetCard(),
+                  const SizedBox(height: HoomiSpacing.xl),
+                ]),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

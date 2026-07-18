@@ -163,9 +163,10 @@ class _PrintingSpoolCreateScreenState
           onPressed: () => context.pop(),
         ),
       ),
-      body: Form(
-        key: _formKey,
-        child: SingleChildScrollView(
+      body: SafeArea(
+        child: Form(
+          key: _formKey,
+          child: SingleChildScrollView(
           padding: const EdgeInsets.all(HoomiSpacing.md),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -312,20 +313,23 @@ class _PrintingSpoolCreateScreenState
             ],
           ),
         ),
+        ),
       ),
-      bottomNavigationBar: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: SizedBox(
-          height: 64,
-          child: FilledButton(
-            onPressed: _submitting ? null : _doSubmit,
-            child: _submitting
-                ? const SizedBox(
-                    width: 20,
-                    height: 20,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : Text(l10n.printingSaveSpoolAction),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(HoomiSpacing.md),
+          child: SizedBox(
+            height: 64,
+            child: FilledButton(
+              onPressed: _submitting ? null : _doSubmit,
+              child: _submitting
+                  ? const SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : Text(l10n.printingSaveSpoolAction),
+            ),
           ),
         ),
       ),

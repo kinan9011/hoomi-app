@@ -28,39 +28,41 @@ class NotifiersScreen extends ConsumerWidget {
         foregroundColor: colorScheme.onPrimary,
         child: const Icon(Icons.add),
       ),
-      body: Column(
-        children: [
-          if (state.sectionError != null)
-            AuthErrorBanner(message: state.sectionError!),
-          Expanded(
-            child: RefreshIndicator(
-              onRefresh: () async => controller.load(),
-              child: state.notifiers.when(
-                loading: () => const Center(child: CircularProgressIndicator()),
-                error: (e, _) =>
-                    Center(child: AuthErrorBanner(message: e.toString())),
-                data: (notifiers) {
-                  if (notifiers.isEmpty) {
-                    return _buildEmpty(context, theme, colorScheme);
-                  }
-                  return ListView.builder(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    padding: const EdgeInsets.only(bottom: 80),
-                    itemCount: notifiers.length,
-                    itemBuilder: (_, i) => NotifierListTile(
-                      notifier: notifiers[i],
-                      onEdit: () => _showNotifierDialog(
-                        context,
-                        ref,
-                        existing: notifiers[i],
+      body: SafeArea(
+        child: Column(
+          children: [
+            if (state.sectionError != null)
+              AuthErrorBanner(message: state.sectionError!),
+            Expanded(
+              child: RefreshIndicator(
+                onRefresh: () async => controller.load(),
+                child: state.notifiers.when(
+                  loading: () => const Center(child: CircularProgressIndicator()),
+                  error: (e, _) =>
+                      Center(child: AuthErrorBanner(message: e.toString())),
+                  data: (notifiers) {
+                    if (notifiers.isEmpty) {
+                      return _buildEmpty(context, theme, colorScheme);
+                    }
+                    return ListView.builder(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      padding: const EdgeInsets.only(bottom: 80),
+                      itemCount: notifiers.length,
+                      itemBuilder: (_, i) => NotifierListTile(
+                        notifier: notifiers[i],
+                        onEdit: () => _showNotifierDialog(
+                          context,
+                          ref,
+                          existing: notifiers[i],
+                        ),
                       ),
-                    ),
-                  );
-                },
+                    );
+                  },
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

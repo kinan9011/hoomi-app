@@ -108,79 +108,81 @@ class _AdminMcpConfigScreenState extends ConsumerState<AdminMcpConfigScreen> {
           ),
         ],
       ),
-      body: _isLoading
-          ? const LoadingView()
-          : _loadError != null || cfg == null
-          ? Column(
-              children: [
-                if (_loadError != null) AuthErrorBanner(message: _loadError!),
-                Padding(
-                  padding: const EdgeInsets.all(HoomiSpacing.md),
-                  child: FilledButton(
-                    onPressed: _load,
-                    child: const Text('Retry'),
-                  ),
-                ),
-              ],
-            )
-          : ListView(
-              padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
-              children: [
-                SwitchListTile(
-                  title: Text(l10n.mcpConfigEnabled),
-                  value: cfg.enabled,
-                  onChanged: (v) =>
-                      setState(() => _config = cfg.copyWith(enabled: v)),
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: HoomiSpacing.md,
-                    vertical: HoomiSpacing.sm,
-                  ),
-                  child: Text(
-                    l10n.mcpConfigAccessLevel,
-                    style: Theme.of(context).textTheme.titleSmall,
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: HoomiSpacing.md,
-                  ),
-                  child: DropdownButtonFormField<String>(
-                    value: cfg.accessLevel,
-                    decoration: const InputDecoration(
-                      border: OutlineInputBorder(),
+      body: SafeArea(
+        child: _isLoading
+            ? const LoadingView()
+            : _loadError != null || cfg == null
+            ? Column(
+                children: [
+                  if (_loadError != null) AuthErrorBanner(message: _loadError!),
+                  Padding(
+                    padding: const EdgeInsets.all(HoomiSpacing.md),
+                    child: FilledButton(
+                      onPressed: _load,
+                      child: const Text('Retry'),
                     ),
-                    items:
-                        const [
-                              {'value': 'read', 'key': 'accessRead'},
-                              {'value': 'write', 'key': 'accessWrite'},
-                              {'value': 'admin', 'key': 'accessAdmin'},
-                            ]
-                            .map(
-                              (e) => DropdownMenuItem<String>(
-                                value: e['value'],
-                                child: Text(_accessLabel(e['value']!, l10n)),
-                              ),
-                            )
-                            .toList(),
-                    onChanged: (v) {
-                      if (v == null) return;
-                      setState(() => _config = cfg.copyWith(accessLevel: v));
-                    },
                   ),
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                SwitchListTile(
-                  title: Text(l10n.mcpConfigAdminOperations),
-                  value: cfg.adminOperations,
-                  onChanged: (v) => setState(
-                    () => _config = cfg.copyWith(adminOperations: v),
+                ],
+              )
+            : ListView(
+                padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
+                children: [
+                  SwitchListTile(
+                    title: Text(l10n.mcpConfigEnabled),
+                    value: cfg.enabled,
+                    onChanged: (v) =>
+                        setState(() => _config = cfg.copyWith(enabled: v)),
                   ),
-                ),
-              ],
-            ),
+                  const SizedBox(height: HoomiSpacing.md),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: HoomiSpacing.md,
+                      vertical: HoomiSpacing.sm,
+                    ),
+                    child: Text(
+                      l10n.mcpConfigAccessLevel,
+                      style: Theme.of(context).textTheme.titleSmall,
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: HoomiSpacing.md,
+                    ),
+                    child: DropdownButtonFormField<String>(
+                      value: cfg.accessLevel,
+                      decoration: const InputDecoration(
+                        border: OutlineInputBorder(),
+                      ),
+                      items:
+                          const [
+                                {'value': 'read', 'key': 'accessRead'},
+                                {'value': 'write', 'key': 'accessWrite'},
+                                {'value': 'admin', 'key': 'accessAdmin'},
+                              ]
+                              .map(
+                                (e) => DropdownMenuItem<String>(
+                                  value: e['value'],
+                                  child: Text(_accessLabel(e['value']!, l10n)),
+                                ),
+                              )
+                              .toList(),
+                      onChanged: (v) {
+                        if (v == null) return;
+                        setState(() => _config = cfg.copyWith(accessLevel: v));
+                      },
+                    ),
+                  ),
+                  const SizedBox(height: HoomiSpacing.md),
+                  SwitchListTile(
+                    title: Text(l10n.mcpConfigAdminOperations),
+                    value: cfg.adminOperations,
+                    onChanged: (v) => setState(
+                      () => _config = cfg.copyWith(adminOperations: v),
+                    ),
+                  ),
+                ],
+              ),
+      ),
     );
   }
 }

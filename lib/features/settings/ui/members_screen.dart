@@ -42,49 +42,51 @@ class _MembersScreenState extends ConsumerState<MembersScreen> {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.membersTitle)),
-      body: Column(
-        children: [
-          if (state.sectionError != null)
-            AuthErrorBanner(message: state.sectionError!),
-          Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: HoomiSpacing.md,
-              vertical: HoomiSpacing.sm,
-            ),
-            child: TextField(
-              onChanged: notifier.setSearchQuery,
-              decoration: InputDecoration(
-                hintText: l10n.membersSearchHint,
-                prefixIcon: Icon(Icons.search),
-                border: OutlineInputBorder(),
+      body: SafeArea(
+        child: Column(
+          children: [
+            if (state.sectionError != null)
+              AuthErrorBanner(message: state.sectionError!),
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: HoomiSpacing.md,
+                vertical: HoomiSpacing.sm,
+              ),
+              child: TextField(
+                onChanged: notifier.setSearchQuery,
+                decoration: InputDecoration(
+                  hintText: l10n.membersSearchHint,
+                  prefixIcon: Icon(Icons.search),
+                  border: OutlineInputBorder(),
+                ),
               ),
             ),
-          ),
-          Expanded(
-            child: RefreshIndicator(
-              onRefresh: () async => notifier.load(),
-              child: state.members.when(
-                loading: () => const Center(child: CircularProgressIndicator()),
-                error: (e, _) => AuthErrorBanner(message: e.toString()),
-                data: (_) {
-                  final members = notifier.filteredMembers;
-                  if (members.isEmpty) {
-                    return _buildEmpty(context, theme, colorScheme);
-                  }
-                  return ListView.builder(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    padding: const EdgeInsets.only(bottom: HoomiSpacing.md),
-                    itemCount: members.length,
-                    itemBuilder: (_, i) => MemberListTile(
-                      member: members[i],
-                      canManage: canManage,
-                    ),
-                  );
-                },
+            Expanded(
+              child: RefreshIndicator(
+                onRefresh: () async => notifier.load(),
+                child: state.members.when(
+                  loading: () => const Center(child: CircularProgressIndicator()),
+                  error: (e, _) => AuthErrorBanner(message: e.toString()),
+                  data: (_) {
+                    final members = notifier.filteredMembers;
+                    if (members.isEmpty) {
+                      return _buildEmpty(context, theme, colorScheme);
+                    }
+                    return ListView.builder(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      padding: const EdgeInsets.only(bottom: HoomiSpacing.md),
+                      itemCount: members.length,
+                      itemBuilder: (_, i) => MemberListTile(
+                        member: members[i],
+                        canManage: canManage,
+                      ),
+                    );
+                  },
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

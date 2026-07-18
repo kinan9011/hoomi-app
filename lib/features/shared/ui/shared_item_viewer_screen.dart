@@ -47,11 +47,13 @@ class _SharedItemViewerScreenState
           ),
         ],
       ),
-      body: asyncState.when(
-        loading: () =>
-            Center(child: CircularProgressIndicator(color: colors.primary)),
-        error: (error, _) => _buildError(context, error, colors),
-        data: (items) => _buildList(context, items, colors, textTheme),
+      body: SafeArea(
+        child: asyncState.when(
+          loading: () =>
+              Center(child: CircularProgressIndicator(color: colors.primary)),
+          error: (error, _) => _buildError(context, error, colors),
+          data: (items) => _buildList(context, items, colors, textTheme),
+        ),
       ),
     );
   }

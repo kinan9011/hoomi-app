@@ -31,29 +31,33 @@ class ExpensesTransactionDetailScreen extends ConsumerWidget {
     return asyncTx.when(
       loading: () => Scaffold(
         appBar: AppBar(title: Text(l10n.expensesTransactionDetailTitle)),
-        body: const Center(child: CircularProgressIndicator()),
+        body: const SafeArea(
+          child: Center(child: CircularProgressIndicator()),
+        ),
       ),
       error: (e, st) => Scaffold(
         appBar: AppBar(title: Text(l10n.expensesTransactionDetailTitle)),
-        body: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(Icons.error_outline, size: 48),
-              const SizedBox(height: HoomiSpacing.md),
-              Text(l10n.expensesTransactionLoadError),
-              const SizedBox(height: HoomiSpacing.md),
-              TextButton(
-                onPressed: () => ref
-                    .read(
-                      transactionDetailControllerProvider(
-                        transactionId,
-                      ).notifier,
-                    )
-                    .reload(),
-                child: const Text('Retry'),
-              ),
-            ],
+        body: SafeArea(
+          child: Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.error_outline, size: 48),
+                const SizedBox(height: HoomiSpacing.md),
+                Text(l10n.expensesTransactionLoadError),
+                const SizedBox(height: HoomiSpacing.md),
+                TextButton(
+                  onPressed: () => ref
+                      .read(
+                        transactionDetailControllerProvider(
+                          transactionId,
+                        ).notifier,
+                      )
+                      .reload(),
+                  child: const Text('Retry'),
+                ),
+              ],
+            ),
           ),
         ),
       ),

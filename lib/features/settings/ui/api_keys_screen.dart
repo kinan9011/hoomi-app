@@ -42,55 +42,57 @@ class _ApiKeysScreenState extends ConsumerState<ApiKeysScreen> {
                   : () => _showCreateDialog(context),
             )
           : null,
-      body: state.apiKeys.when(
-        loading: () =>
-            const Center(child: CircularProgressIndicator.adaptive()),
-        error: (e, _) => Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(l10n.apiKeyLoadError),
-              TextButton(
-                onPressed: () =>
-                    ref.read(apiKeysControllerProvider.notifier).load(),
-                child: const Text('Retry'),
-              ),
-            ],
+      body: SafeArea(
+        child: state.apiKeys.when(
+          loading: () =>
+              const Center(child: CircularProgressIndicator.adaptive()),
+          error: (e, _) => Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(l10n.apiKeyLoadError),
+                TextButton(
+                  onPressed: () =>
+                      ref.read(apiKeysControllerProvider.notifier).load(),
+                  child: const Text('Retry'),
+                ),
+              ],
+            ),
           ),
-        ),
-        data: (keys) => keys.isEmpty
-            ? Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(HoomiSpacing.lg),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(Icons.key_off_outlined, size: 48),
-                      const SizedBox(height: HoomiSpacing.md),
-                      Text(
-                        l10n.apiKeyEmptyTitle,
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                      const SizedBox(height: HoomiSpacing.sm),
-                      Text(
-                        l10n.apiKeyEmptyBody,
-                        style: Theme.of(context).textTheme.bodySmall,
-                        textAlign: TextAlign.center,
-                      ),
-                    ],
+          data: (keys) => keys.isEmpty
+              ? Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(HoomiSpacing.lg),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(Icons.key_off_outlined, size: 48),
+                        const SizedBox(height: HoomiSpacing.md),
+                        Text(
+                          l10n.apiKeyEmptyTitle,
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                        const SizedBox(height: HoomiSpacing.sm),
+                        Text(
+                          l10n.apiKeyEmptyBody,
+                          style: Theme.of(context).textTheme.bodySmall,
+                          textAlign: TextAlign.center,
+                        ),
+                      ],
+                    ),
+                  ),
+                )
+              : ListView.builder(
+                  itemCount: keys.length,
+                  itemBuilder: (context, i) => _ApiKeyTile(
+                    apiKey: keys[i],
+                    isDeleting: state.deletingId == keys[i].id,
+                    onDelete: canWrite
+                        ? () => _confirmDelete(context, keys[i])
+                        : null,
                   ),
                 ),
-              )
-            : ListView.builder(
-                itemCount: keys.length,
-                itemBuilder: (context, i) => _ApiKeyTile(
-                  apiKey: keys[i],
-                  isDeleting: state.deletingId == keys[i].id,
-                  onDelete: canWrite
-                      ? () => _confirmDelete(context, keys[i])
-                      : null,
-                ),
-              ),
+        ),
       ),
     );
   }

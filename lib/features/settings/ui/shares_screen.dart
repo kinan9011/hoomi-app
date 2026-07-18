@@ -27,32 +27,34 @@ class SharesScreen extends ConsumerWidget {
         foregroundColor: colorScheme.onPrimary,
         child: const Icon(Icons.add),
       ),
-      body: Column(
-        children: [
-          if (state.sectionError != null)
-            AuthErrorBanner(message: state.sectionError!),
-          Expanded(
-            child: RefreshIndicator(
-              onRefresh: () async => notifier.load(),
-              child: state.shares.when(
-                loading: () => const Center(child: CircularProgressIndicator()),
-                error: (e, _) =>
-                    Center(child: AuthErrorBanner(message: e.toString())),
-                data: (shares) {
-                  if (shares.isEmpty) {
-                    return _buildEmpty(context, theme, colorScheme);
-                  }
-                  return ListView.builder(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    padding: const EdgeInsets.only(bottom: 80),
-                    itemCount: shares.length,
-                    itemBuilder: (_, i) => ShareListTile(share: shares[i]),
-                  );
-                },
+      body: SafeArea(
+        child: Column(
+          children: [
+            if (state.sectionError != null)
+              AuthErrorBanner(message: state.sectionError!),
+            Expanded(
+              child: RefreshIndicator(
+                onRefresh: () async => notifier.load(),
+                child: state.shares.when(
+                  loading: () => const Center(child: CircularProgressIndicator()),
+                  error: (e, _) =>
+                      Center(child: AuthErrorBanner(message: e.toString())),
+                  data: (shares) {
+                    if (shares.isEmpty) {
+                      return _buildEmpty(context, theme, colorScheme);
+                    }
+                    return ListView.builder(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      padding: const EdgeInsets.only(bottom: 80),
+                      itemCount: shares.length,
+                      itemBuilder: (_, i) => ShareListTile(share: shares[i]),
+                    );
+                  },
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

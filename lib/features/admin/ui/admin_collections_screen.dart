@@ -20,39 +20,41 @@ class AdminCollectionsScreen extends ConsumerWidget {
     final notifier = ref.read(collectionsControllerProvider.notifier);
 
     return Scaffold(
-      body: Column(
-        children: [
-          if (state.sectionError != null)
-            AuthErrorBanner(message: state.sectionError!),
-          Expanded(
-            child: RefreshIndicator(
-              onRefresh: () async => notifier.load(),
-              child: state.collections.when(
-                loading: () => const LoadingView(),
-                error: (e, _) =>
-                    const ErrorView(message: 'Failed to load collections.'),
-                data: (collections) {
-                  if (collections.isEmpty) {
-                    return EmptyStateView(
-                      icon: Icons.folder_open_outlined,
-                      title: l10n.adminCollectionsEmptyHeading,
-                      subtitle: l10n.adminCollectionsEmptyBody,
+      body: SafeArea(
+        child: Column(
+          children: [
+            if (state.sectionError != null)
+              AuthErrorBanner(message: state.sectionError!),
+            Expanded(
+              child: RefreshIndicator(
+                onRefresh: () async => notifier.load(),
+                child: state.collections.when(
+                  loading: () => const LoadingView(),
+                  error: (e, _) =>
+                      const ErrorView(message: 'Failed to load collections.'),
+                  data: (collections) {
+                    if (collections.isEmpty) {
+                      return EmptyStateView(
+                        icon: Icons.folder_open_outlined,
+                        title: l10n.adminCollectionsEmptyHeading,
+                        subtitle: l10n.adminCollectionsEmptyBody,
+                      );
+                    }
+                    return ListView.builder(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      padding: const EdgeInsets.all(HoomiSpacing.md),
+                      itemCount: collections.length,
+                      itemBuilder: (_, i) => Padding(
+                        padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
+                        child: CollectionListTile(collection: collections[i]),
+                      ),
                     );
-                  }
-                  return ListView.builder(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    padding: const EdgeInsets.all(HoomiSpacing.md),
-                    itemCount: collections.length,
-                    itemBuilder: (_, i) => Padding(
-                      padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
-                      child: CollectionListTile(collection: collections[i]),
-                    ),
-                  );
-                },
+                  },
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

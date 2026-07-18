@@ -40,20 +40,24 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
     if (state.status == PrintingSpoolDetailStatus.loading &&
         state.spool == null) {
       return Scaffold(
-        body: LoadingView(
-          message: l10n.printingLoadingSpool,
-          semanticsLabel: l10n.printingLoadingSpool,
+        body: SafeArea(
+          child: LoadingView(
+            message: l10n.printingLoadingSpool,
+            semanticsLabel: l10n.printingLoadingSpool,
+          ),
         ),
       );
     }
 
     if (state.status == PrintingSpoolDetailStatus.notFound) {
       return Scaffold(
-        body: Center(
-          child: ErrorView(
-            message: l10n.printingSpoolNotFound,
-            retryLabel: l10n.printingSpoolNotFoundAction,
-            onRetry: () => Navigator.of(context).maybePop(),
+        body: SafeArea(
+          child: Center(
+            child: ErrorView(
+              message: l10n.printingSpoolNotFound,
+              retryLabel: l10n.printingSpoolNotFoundAction,
+              onRetry: () => Navigator.of(context).maybePop(),
+            ),
           ),
         ),
       );
@@ -62,10 +66,12 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
     if (state.status == PrintingSpoolDetailStatus.failure &&
         state.spool == null) {
       return Scaffold(
-        body: ErrorView(
-          message: l10n.printingSpoolNotFound,
-          retryLabel: l10n.printingSpoolNotFoundAction,
-          onRetry: () => Navigator.of(context).maybePop(),
+        body: SafeArea(
+          child: ErrorView(
+            message: l10n.printingSpoolNotFound,
+            retryLabel: l10n.printingSpoolNotFoundAction,
+            onRetry: () => Navigator.of(context).maybePop(),
+          ),
         ),
       );
     }
@@ -142,14 +148,15 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
           ),
         ],
       ),
-      body: RefreshIndicator(
-        onRefresh: ref
-            .read(printingSpoolDetailControllerProvider(spoolId).notifier)
-            .refresh,
-        child: CustomScrollView(
-          slivers: [
-            // Spool header with color swatch, weight gauge, detail grid
-            SliverToBoxAdapter(child: _SpoolHeaderSection(spool: spool)),
+      body: SafeArea(
+        child: RefreshIndicator(
+          onRefresh: ref
+              .read(printingSpoolDetailControllerProvider(spoolId).notifier)
+              .refresh,
+          child: CustomScrollView(
+            slivers: [
+              // Spool header with color swatch, weight gauge, detail grid
+              SliverToBoxAdapter(child: _SpoolHeaderSection(spool: spool)),
 
             // Print jobs section header with add button
             SliverToBoxAdapter(
@@ -210,6 +217,7 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
             const SliverToBoxAdapter(child: SizedBox(height: HoomiSpacing.xl2)),
           ],
         ),
+      ),
       ),
     );
   }

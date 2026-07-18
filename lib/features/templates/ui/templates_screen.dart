@@ -67,19 +67,21 @@ class _TemplatesScreenState extends ConsumerState<TemplatesScreen> {
     final state = ref.watch(templatesControllerProvider);
 
     return Scaffold(
-      body: NotificationListener<ScrollNotification>(
-        onNotification: (notification) {
-          if (notification is ScrollEndNotification &&
-              notification.metrics.pixels >=
-                  notification.metrics.maxScrollExtent - 200) {
-            ref.read(templatesControllerProvider.notifier).loadMore();
-          }
-          return false;
-        },
-        child: RefreshIndicator(
-          onRefresh: () async =>
-              ref.read(templatesControllerProvider.notifier).refresh(),
-          child: _buildBody(context, state, l10n, colors),
+      body: SafeArea(
+        child: NotificationListener<ScrollNotification>(
+          onNotification: (notification) {
+            if (notification is ScrollEndNotification &&
+                notification.metrics.pixels >=
+                    notification.metrics.maxScrollExtent - 200) {
+              ref.read(templatesControllerProvider.notifier).loadMore();
+            }
+            return false;
+          },
+          child: RefreshIndicator(
+            onRefresh: () async =>
+                ref.read(templatesControllerProvider.notifier).refresh(),
+            child: _buildBody(context, state, l10n, colors),
+          ),
         ),
       ),
       floatingActionButton:

@@ -34,7 +34,9 @@ class PrintingMaterialsScreen extends ConsumerWidget {
         state.filaments.isEmpty) {
       return Scaffold(
         appBar: AppBar(title: Text(l10n.printingMaterialsTitle)),
-        body: LoadingView(message: l10n.printingLoadingMaterials),
+        body: SafeArea(
+          child: LoadingView(message: l10n.printingLoadingMaterials),
+        ),
       );
     }
 
@@ -43,10 +45,12 @@ class PrintingMaterialsScreen extends ConsumerWidget {
         state.filaments.isEmpty) {
       return Scaffold(
         appBar: AppBar(title: Text(l10n.printingMaterialsTitle)),
-        body: ErrorView(
-          message: l10n.printingMaterialsErrorState,
-          retryLabel: l10n.retry,
-          onRetry: notifier.refresh,
+        body: SafeArea(
+          child: ErrorView(
+            message: l10n.printingMaterialsErrorState,
+            retryLabel: l10n.retry,
+            onRetry: notifier.refresh,
+          ),
         ),
       );
     }
@@ -72,18 +76,20 @@ class PrintingMaterialsScreen extends ConsumerWidget {
         onPressed: () => _showCreateDialog(context),
         child: const Icon(Icons.add),
       ),
-      body: RefreshIndicator(
-        onRefresh: notifier.refresh,
-        child: state.filaments.isEmpty
-            ? _buildEmptyState(context, l10n)
-            : _buildList(
-                context,
-                ref,
-                l10n,
-                state.filaments,
-                notifier,
-                density,
-              ),
+      body: SafeArea(
+        child: RefreshIndicator(
+          onRefresh: notifier.refresh,
+          child: state.filaments.isEmpty
+              ? _buildEmptyState(context, l10n)
+              : _buildList(
+                  context,
+                  ref,
+                  l10n,
+                  state.filaments,
+                  notifier,
+                  density,
+                ),
+        ),
       ),
     );
   }

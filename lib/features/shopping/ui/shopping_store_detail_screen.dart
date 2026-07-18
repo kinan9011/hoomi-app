@@ -47,10 +47,12 @@ class _ShoppingStoreDetailScreenState
     if (state.status == ShoppingStoresStatus.loading && store == null) {
       return Scaffold(
         appBar: AppBar(title: Text(l10n.shoppingStoreTitle)),
-        body: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 600),
-            child: LoadingView(message: l10n.shoppingLoadingStore),
+        body: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 600),
+              child: LoadingView(message: l10n.shoppingLoadingStore),
+            ),
           ),
         ),
       );
@@ -59,13 +61,15 @@ class _ShoppingStoreDetailScreenState
     if (store == null) {
       return Scaffold(
         appBar: AppBar(title: Text(l10n.shoppingStoreTitle)),
-        body: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 600),
-            child: ErrorView(
-              message: l10n.shoppingStoreNotFound,
-              onRetry: () => Navigator.of(context).pop(),
-              retryLabel: l10n.shoppingGoBack,
+        body: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 600),
+              child: ErrorView(
+                message: l10n.shoppingStoreNotFound,
+                onRetry: () => Navigator.of(context).pop(),
+                retryLabel: l10n.shoppingGoBack,
+              ),
             ),
           ),
         ),
@@ -88,83 +92,85 @@ class _ShoppingStoreDetailScreenState
           ),
         ],
       ),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 600),
-          child: RefreshIndicator(
-            onRefresh: () async {
-              await ref
-                  .read(shoppingStoresControllerProvider.notifier)
-                  .loadStoreDetail(widget.storeId);
-            },
-            child: CustomScrollView(
-              slivers: [
-                SliverToBoxAdapter(
-                  child: Padding(
-                    padding: const EdgeInsets.all(HoomiSpacing.md),
-                    child: ShoppingStoreHeaderCard(store: store),
-                  ),
-                ),
-                SliverToBoxAdapter(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: HoomiSpacing.md,
-                      vertical: HoomiSpacing.sm,
-                    ),
-                    child: SectionHeader(label: l10n.shoppingAislesTitle),
-                  ),
-                ),
-                if (store.aisles.isEmpty)
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 600),
+            child: RefreshIndicator(
+              onRefresh: () async {
+                await ref
+                    .read(shoppingStoresControllerProvider.notifier)
+                    .loadStoreDetail(widget.storeId);
+              },
+              child: CustomScrollView(
+                slivers: [
                   SliverToBoxAdapter(
                     child: Padding(
                       padding: const EdgeInsets.all(HoomiSpacing.md),
-                      child: Text(
-                        l10n.shoppingNoAislesMessage,
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: Theme.of(context).extension<HoomiColors>()!.inkMuted,
+                      child: ShoppingStoreHeaderCard(store: store),
+                    ),
+                  ),
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: HoomiSpacing.md,
+                        vertical: HoomiSpacing.sm,
+                      ),
+                      child: SectionHeader(label: l10n.shoppingAislesTitle),
+                    ),
+                  ),
+                  if (store.aisles.isEmpty)
+                    SliverToBoxAdapter(
+                      child: Padding(
+                        padding: const EdgeInsets.all(HoomiSpacing.md),
+                        child: Text(
+                          l10n.shoppingNoAislesMessage,
+                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: Theme.of(context).extension<HoomiColors>()!.inkMuted,
+                          ),
                         ),
                       ),
+                    )
+                  else
+                    SliverReorderableList(
+                      itemCount: store.aisles.length,
+                      itemBuilder: (context, i) {
+                        final aisle = store.aisles[i];
+                        return ShoppingAisleRow(
+                          key: ValueKey(aisle.id ?? aisle.name),
+                          aisle: aisle,
+                          onDelete: () => _deleteAisle(store, i),
+                        );
+                      },
+                      onReorder: (oldIndex, newIndex) {
+                        if (oldIndex < newIndex) {
+                          newIndex -= 1;
+                        }
+                        _moveAisle(store, oldIndex, newIndex - oldIndex);
+                      },
                     ),
-                  )
-                else
-                  SliverReorderableList(
-                    itemCount: store.aisles.length,
-                    itemBuilder: (context, i) {
-                      final aisle = store.aisles[i];
-                      return ShoppingAisleRow(
-                        key: ValueKey(aisle.id ?? aisle.name),
-                        aisle: aisle,
-                        onDelete: () => _deleteAisle(store, i),
-                      );
-                    },
-                    onReorder: (oldIndex, newIndex) {
-                      if (oldIndex < newIndex) {
-                        newIndex -= 1;
-                      }
-                      _moveAisle(store, oldIndex, newIndex - oldIndex);
-                    },
+                  const SliverToBoxAdapter(child: SizedBox(height: HoomiSpacing.xl2)),
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: HoomiSpacing.md,
+                        vertical: HoomiSpacing.sm,
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: SectionHeader(label: l10n.shoppingAisleMappingTitle),
+                          ),
+                          TextButton(
+                            onPressed: () => _openMappingEditor(context, store),
+                            child: Text(l10n.shoppingEdit),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
-                const SliverToBoxAdapter(child: SizedBox(height: HoomiSpacing.xl2)),
-                SliverToBoxAdapter(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: HoomiSpacing.md,
-                      vertical: HoomiSpacing.sm,
-                    ),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: SectionHeader(label: l10n.shoppingAisleMappingTitle),
-                        ),
-                        TextButton(
-                          onPressed: () => _openMappingEditor(context, store),
-                          child: Text(l10n.shoppingEdit),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

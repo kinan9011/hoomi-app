@@ -47,7 +47,9 @@ class _PrintingSettingsScreenState
         state.settings == null) {
       return Scaffold(
         appBar: AppBar(title: Text(l10n.printingSettingsTitle)),
-        body: LoadingView(message: l10n.printingSettingsLoading),
+        body: SafeArea(
+          child: LoadingView(message: l10n.printingSettingsLoading),
+        ),
       );
     }
 
@@ -55,10 +57,12 @@ class _PrintingSettingsScreenState
         state.settings == null) {
       return Scaffold(
         appBar: AppBar(title: Text(l10n.printingSettingsTitle)),
-        body: ErrorView(
-          message: l10n.printingSettingsError,
-          retryLabel: l10n.retry,
-          onRetry: notifier.refresh,
+        body: SafeArea(
+          child: ErrorView(
+            message: l10n.printingSettingsError,
+            retryLabel: l10n.retry,
+            onRetry: notifier.refresh,
+          ),
         ),
       );
     }

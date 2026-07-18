@@ -79,15 +79,16 @@ class _MaintenanceScreenState extends ConsumerState<MaintenanceScreen>
         onPressed: () => _showItemPicker(context),
         child: const Icon(Icons.add),
       ),
-      body: CustomScrollView(
-        slivers: [
-          SliverAppBar(
-            pinned: true,
-            backgroundColor: colors.surface,
-            surfaceTintColor: Colors.transparent,
-            elevation: 0,
-            title: Text(
-              l10n.maintenanceModule,
+      body: SafeArea(
+        child: CustomScrollView(
+          slivers: [
+            SliverAppBar(
+              pinned: true,
+              backgroundColor: colors.surface,
+              surfaceTintColor: Colors.transparent,
+              elevation: 0,
+              title: Text(
+                l10n.maintenanceModule,
               style: TextStyle(
                 fontSize: 28,
                 fontWeight: FontWeight.w800,
@@ -123,6 +124,7 @@ class _MaintenanceScreenState extends ConsumerState<MaintenanceScreen>
             ),
           ),
         ],
+      ),
       ),
     );
   }

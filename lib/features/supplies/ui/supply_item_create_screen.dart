@@ -121,12 +121,13 @@ class _SupplyItemCreateScreenState
           onPressed: () => context.pop(),
         ),
       ),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 800),
-          child: Form(
-            key: _formKey,
-            child: SingleChildScrollView(
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 800),
+            child: Form(
+              key: _formKey,
+              child: SingleChildScrollView(
               padding: EdgeInsets.fromLTRB(
                 HoomiSpacing.md,
                 HoomiSpacing.md,
@@ -318,6 +319,7 @@ class _SupplyItemCreateScreenState
               ),
             ),
           ),
+        ),
         ),
       ),
       bottomNavigationBar: SafeArea(

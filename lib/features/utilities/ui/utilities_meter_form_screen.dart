@@ -450,7 +450,7 @@ class _UtilitiesMeterFormScreenState
         ],
       ),
       body: _showOnboarding && createdMeterId != null
-          ? _buildOnboarding(createdMeterId)
+          ? SafeArea(child: _buildOnboarding(createdMeterId))
           : SafeArea(
               child: SingleChildScrollView(
                 child: Padding(

@@ -148,18 +148,19 @@ class _AdminInstanceSettingsScreenState
 
     return Scaffold(
       appBar: AppBar(title: const Text('Instance Settings')),
-      body: BiometricGate(
-        child: Column(
-          children: [
-            if (_error != null) AuthErrorBanner(message: _error!),
-            Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: HoomiSpacing.md,
-                  vertical: HoomiSpacing.lg,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+      body: SafeArea(
+        child: BiometricGate(
+          child: Column(
+            children: [
+              if (_error != null) AuthErrorBanner(message: _error!),
+              Expanded(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: HoomiSpacing.md,
+                    vertical: HoomiSpacing.lg,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     // Group 1: Registration
                     Text('Registration', style: theme.textTheme.titleMedium),
@@ -296,13 +297,16 @@ class _AdminInstanceSettingsScreenState
                             : const Text('Save Changes'),
                       ),
                     ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
-      ),
+        ),
     );
   }
 }
+
+

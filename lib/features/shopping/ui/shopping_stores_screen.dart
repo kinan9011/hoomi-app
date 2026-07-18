@@ -27,18 +27,22 @@ class ShoppingStoresScreen extends ConsumerWidget {
     if (state.status == ShoppingStoresStatus.loading && state.stores.isEmpty) {
       return Scaffold(
         appBar: AppBar(title: Text(l10n.shoppingStoresTitle)),
-        body: LoadingView(message: l10n.shoppingLoadingStores),
+        body: SafeArea(
+          child: LoadingView(message: l10n.shoppingLoadingStores),
+        ),
       );
     }
 
     if (state.status == ShoppingStoresStatus.failure && state.stores.isEmpty) {
       return Scaffold(
         appBar: AppBar(title: Text(l10n.shoppingStoresTitle)),
-        body: ErrorView(
-          message: l10n.shoppingStoresLoadFailure,
-          onRetry: () =>
-              ref.read(shoppingStoresControllerProvider.notifier).retry(),
-          retryLabel: l10n.shoppingRetry,
+        body: SafeArea(
+          child: ErrorView(
+            message: l10n.shoppingStoresLoadFailure,
+            onRetry: () =>
+                ref.read(shoppingStoresControllerProvider.notifier).retry(),
+            retryLabel: l10n.shoppingRetry,
+          ),
         ),
       );
     }
@@ -52,37 +56,50 @@ class ShoppingStoresScreen extends ConsumerWidget {
         onPressed: () => _showCreateStoreSheet(context, ref),
         child: const Icon(Icons.add),
       ),
-      body: RefreshIndicator(
-        onRefresh: () async {
-          state;
-        },
-        child: state.stores.isEmpty
-          ? Center(
-              child: EmptyStateView(
-                icon: Icons.store_outlined,
-                title: l10n.shoppingNoStoresTitle,
-                subtitle: l10n.shoppingNoStoresSubtitle,
-                action: FilledButton.icon(
-                  onPressed: () => _showCreateStoreSheet(context, ref),
-                  icon: const Icon(Icons.add),
-                  label: Text(l10n.shoppingAddStore),
+      body: SafeArea(
+        child: RefreshIndicator(
+          onRefresh: () async {
+            state;
+          },
+          child: state.stores.isEmpty
+            ? Center(
+                child: EmptyStateView(
+                  icon: Icons.store_outlined,
+                  title: l10n.shoppingNoStoresTitle,
+                  subtitle: l10n.shoppingNoStoresSubtitle,
+                  action: FilledButton.icon(
+                    onPressed: () => _showCreateStoreSheet(context, ref),
+                    icon: const Icon(Icons.add),
+                    label: Text(l10n.shoppingAddStore),
+                  ),
                 ),
-              ),
-            )
-          : LayoutBuilder(
-              builder: (context, constraints) {
-                final isDesktop = constraints.maxWidth >= 768;
+              )
+            : LayoutBuilder(
+                builder: (context, constraints) {
+                  final isDesktop = constraints.maxWidth >= 768;
 
-                if (isDesktop) {
-                  return GridView.builder(
-                    padding: const EdgeInsets.all(HoomiSpacing.md),
-                    gridDelegate:
-                        const SliverGridDelegateWithMaxCrossAxisExtent(
-                          maxCrossAxisExtent: 400,
-                          mainAxisExtent: 80,
-                          crossAxisSpacing: HoomiSpacing.md,
-                          mainAxisSpacing: HoomiSpacing.md,
+                  if (isDesktop) {
+                    return GridView.builder(
+                      padding: const EdgeInsets.all(HoomiSpacing.md),
+                      gridDelegate:
+                          const SliverGridDelegateWithMaxCrossAxisExtent(
+                            maxCrossAxisExtent: 400,
+                            mainAxisExtent: 80,
+                            crossAxisSpacing: HoomiSpacing.md,
+                            mainAxisSpacing: HoomiSpacing.md,
+                          ),
+                      itemCount: state.stores.length,
+                      itemBuilder: (_, i) => ShoppingStoreCard(
+                        store: state.stores[i],
+                        onTap: () => context.push(
+                          Routes.shoppingStoreDetail_(id: state.stores[i].id),
                         ),
+                      ),
+                    );
+                  }
+
+                  return ListView.separated(
+                    padding: const EdgeInsets.all(HoomiSpacing.md),
                     itemCount: state.stores.length,
                     itemBuilder: (_, i) => ShoppingStoreCard(
                       store: state.stores[i],
@@ -90,23 +107,12 @@ class ShoppingStoresScreen extends ConsumerWidget {
                         Routes.shoppingStoreDetail_(id: state.stores[i].id),
                       ),
                     ),
+                    separatorBuilder: (_, _) =>
+                        const SizedBox(height: HoomiSpacing.sm),
                   );
-                }
-
-                return ListView.separated(
-                  padding: const EdgeInsets.all(HoomiSpacing.md),
-                  itemCount: state.stores.length,
-                  itemBuilder: (_, i) => ShoppingStoreCard(
-                    store: state.stores[i],
-                    onTap: () => context.push(
-                      Routes.shoppingStoreDetail_(id: state.stores[i].id),
-                    ),
-                  ),
-                  separatorBuilder: (_, _) =>
-                      const SizedBox(height: HoomiSpacing.sm),
-                );
-              },
-            ),
+                },
+              ),
+        ),
       ));
   }
 

@@ -28,9 +28,11 @@ class SuppliesBatchesScreen extends ConsumerWidget {
     if (state.status == SuppliesBatchesStatus.loading &&
         state.batches.isEmpty) {
       return Scaffold(
-        body: LoadingView(
-          message: l10n.pantryBatchesLoading,
-          semanticsLabel: l10n.pantryBatchesLoading,
+        body: SafeArea(
+          child: LoadingView(
+            message: l10n.pantryBatchesLoading,
+            semanticsLabel: l10n.pantryBatchesLoading,
+          ),
         ),
       );
     }
@@ -38,10 +40,12 @@ class SuppliesBatchesScreen extends ConsumerWidget {
     if (state.status == SuppliesBatchesStatus.failure &&
         state.batches.isEmpty) {
       return Scaffold(
-        body: ErrorView(
-          message: l10n.pantryBatchesError,
-          retryLabel: l10n.retry,
-          onRetry: controller.load,
+        body: SafeArea(
+          child: ErrorView(
+            message: l10n.pantryBatchesError,
+            retryLabel: l10n.retry,
+            onRetry: controller.load,
+          ),
         ),
       );
     }
@@ -51,52 +55,54 @@ class SuppliesBatchesScreen extends ConsumerWidget {
     }
 
     return Scaffold(
-      body: RefreshIndicator(
-        onRefresh: controller.refresh,
-        child: CustomScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          slivers: [
-            SliverAppBar.large(
-              title: Text(
-                l10n.pantryBatchesTitle,
-                style: TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.w800,
-                  color: colors.ink,
+      body: SafeArea(
+        child: RefreshIndicator(
+          onRefresh: controller.refresh,
+          child: CustomScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            slivers: [
+              SliverAppBar.large(
+                title: Text(
+                  l10n.pantryBatchesTitle,
+                  style: TextStyle(
+                    fontSize: 28,
+                    fontWeight: FontWeight.w800,
+                    color: colors.ink,
+                  ),
+                ),
+                pinned: true,
+                actions: [
+                  IconButton(
+                    icon: const Icon(Icons.add),
+                    tooltip: l10n.pantryBatchesEmptyCta,
+                    onPressed: () => _openAddSheet(context, controller),
+                  ),
+                ],
+              ),
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(
+                  HoomiSpacing.lg,
+                  HoomiSpacing.md,
+                  HoomiSpacing.lg,
+                  HoomiSpacing.xl,
+                ),
+                sliver: SliverList.separated(
+                  itemCount: state.batches.length,
+                  separatorBuilder: (context, index) =>
+                      const SizedBox(height: HoomiSpacing.md),
+                  itemBuilder: (context, index) {
+                    final batch = state.batches[index];
+                    return PantryBatchCard(
+                      batch: batch,
+                      unitName: '',
+                      onEdit: () => _openEditSheet(context, controller, batch),
+                      onDelete: () => _confirmDelete(context, controller, batch),
+                    );
+                  },
                 ),
               ),
-              pinned: true,
-              actions: [
-                IconButton(
-                  icon: const Icon(Icons.add),
-                  tooltip: l10n.pantryBatchesEmptyCta,
-                  onPressed: () => _openAddSheet(context, controller),
-                ),
-              ],
-            ),
-            SliverPadding(
-              padding: const EdgeInsets.fromLTRB(
-                HoomiSpacing.lg,
-                HoomiSpacing.md,
-                HoomiSpacing.lg,
-                HoomiSpacing.xl,
-              ),
-              sliver: SliverList.separated(
-                itemCount: state.batches.length,
-                separatorBuilder: (context, index) =>
-                    const SizedBox(height: HoomiSpacing.md),
-                itemBuilder: (context, index) {
-                  final batch = state.batches[index];
-                  return PantryBatchCard(
-                    batch: batch,
-                    unitName: '',
-                    onEdit: () => _openEditSheet(context, controller, batch),
-                    onDelete: () => _confirmDelete(context, controller, batch),
-                  );
-                },
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -109,37 +115,39 @@ class SuppliesBatchesScreen extends ConsumerWidget {
     SuppliesBatchesController controller,
   ) {
     return Scaffold(
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(HoomiSpacing.lg),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                Icons.inventory_2_outlined,
-                size: 64,
-                color: colors.inkMuted,
-              ),
-              const SizedBox(height: HoomiSpacing.md),
-              Text(
-                l10n.pantryBatchesEmptyTitle,
-                style: Theme.of(context).textTheme.titleLarge,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              Text(
-                l10n.pantryBatchesEmptyBody,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: HoomiSpacing.lg),
-              FilledButton(
-                onPressed: () => _openAddSheet(context, controller),
-                child: Text(l10n.pantryBatchesEmptyCta),
-              ),
-            ],
+      body: SafeArea(
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(HoomiSpacing.lg),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.inventory_2_outlined,
+                  size: 64,
+                  color: colors.inkMuted,
+                ),
+                const SizedBox(height: HoomiSpacing.md),
+                Text(
+                  l10n.pantryBatchesEmptyTitle,
+                  style: Theme.of(context).textTheme.titleLarge,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: HoomiSpacing.sm),
+                Text(
+                  l10n.pantryBatchesEmptyBody,
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: HoomiSpacing.lg),
+                FilledButton(
+                  onPressed: () => _openAddSheet(context, controller),
+                  child: Text(l10n.pantryBatchesEmptyCta),
+                ),
+              ],
+            ),
           ),
         ),
       ),

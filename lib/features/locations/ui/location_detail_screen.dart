@@ -89,7 +89,9 @@ class _LocationDetailScreenState extends ConsumerState<LocationDetailScreen> {
       return Scaffold(
         backgroundColor: colors.bg,
         appBar: AppBar(backgroundColor: colors.bg),
-        body: const Center(child: CircularProgressIndicator()),
+        body: const SafeArea(
+          child: Center(child: CircularProgressIndicator()),
+        ),
       );
     }
 
@@ -97,13 +99,15 @@ class _LocationDetailScreenState extends ConsumerState<LocationDetailScreen> {
       return Scaffold(
         backgroundColor: colors.bg,
         appBar: AppBar(backgroundColor: colors.bg),
-        body: Center(
-          child: EmptyStateView(
-            icon: Icons.location_off_outlined,
-            title: l10n.couldNotLoadLocation,
-            action: FilledButton(
-              onPressed: () => Navigator.of(context).maybePop(),
-              child: const Text('Go back'),
+        body: SafeArea(
+          child: Center(
+            child: EmptyStateView(
+              icon: Icons.location_off_outlined,
+              title: l10n.couldNotLoadLocation,
+              action: FilledButton(
+                onPressed: () => Navigator.of(context).maybePop(),
+                child: const Text('Go back'),
+              ),
             ),
           ),
         ),
@@ -115,10 +119,12 @@ class _LocationDetailScreenState extends ConsumerState<LocationDetailScreen> {
       return Scaffold(
         backgroundColor: colors.bg,
         appBar: AppBar(backgroundColor: colors.bg),
-        body: ErrorView(
-          message: l10n.couldNotLoadLocation,
-          onRetry: controller.reload,
-          retryLabel: l10n.itemsRetry,
+        body: SafeArea(
+          child: ErrorView(
+            message: l10n.couldNotLoadLocation,
+            onRetry: controller.reload,
+            retryLabel: l10n.itemsRetry,
+          ),
         ),
       );
     }

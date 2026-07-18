@@ -76,9 +76,11 @@ class SupplyItemDetailScreen extends ConsumerWidget {
     // State guard cascade
     if (state.status == SuppliesDetailStatus.loading && state.detail == null) {
       return Scaffold(
-        body: LoadingView(
-          message: l10n.pantrySuppliesDetailLoading,
-          semanticsLabel: l10n.pantrySuppliesDetailLoading,
+        body: SafeArea(
+          child: LoadingView(
+            message: l10n.pantrySuppliesDetailLoading,
+            semanticsLabel: l10n.pantrySuppliesDetailLoading,
+          ),
         ),
       );
     }

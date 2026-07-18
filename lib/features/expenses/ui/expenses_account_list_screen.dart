@@ -46,8 +46,10 @@ class ExpensesAccountListScreen extends ConsumerWidget {
           onPressed: () => context.push(Routes.expensesWalletCreate_),
           child: const Icon(Icons.add),
         ),
-        body: const TabBarView(
-          children: [_ActiveAccountList(), _ArchivedAccountList()],
+        body: const SafeArea(
+          child: TabBarView(
+            children: [_ActiveAccountList(), _ArchivedAccountList()],
+          ),
         ),
       ),
     );

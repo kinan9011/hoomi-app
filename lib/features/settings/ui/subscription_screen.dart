@@ -21,14 +21,16 @@ class SubscriptionScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.subscriptionTitle)),
-      body: Column(
-        children: [
-          if (state.sectionError != null)
-            AuthErrorBanner(message: state.sectionError!),
-          Expanded(
-            child: _buildBody(context, ref, state, l10n, theme, colorScheme),
-          ),
-        ],
+      body: SafeArea(
+        child: Column(
+          children: [
+            if (state.sectionError != null)
+              AuthErrorBanner(message: state.sectionError!),
+            Expanded(
+              child: _buildBody(context, ref, state, l10n, theme, colorScheme),
+            ),
+          ],
+        ),
       ),
     );
   }

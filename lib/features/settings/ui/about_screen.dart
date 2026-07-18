@@ -37,40 +37,42 @@ class _AboutScreenState extends State<AboutScreen> {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.aboutTitle)),
-      body: ListView(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        children: [
-          ListTile(
-            title: Text(l10n.appVersionLabel),
-            trailing: Text(
-              _appVersion.isEmpty ? '...' : _appVersion,
-              style: theme.textTheme.bodyMedium,
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.all(HoomiSpacing.md),
+          children: [
+            ListTile(
+              title: Text(l10n.appVersionLabel),
+              trailing: Text(
+                _appVersion.isEmpty ? '...' : _appVersion,
+                style: theme.textTheme.bodyMedium,
+              ),
             ),
-          ),
-          ListTile(
-            title: Text(l10n.openSourceLicensesLabel),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => showLicensePage(
-              context: context,
-              applicationName: Env.appName,
-              applicationVersion: _appVersion,
+            ListTile(
+              title: Text(l10n.openSourceLicensesLabel),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => showLicensePage(
+                context: context,
+                applicationName: Env.appName,
+                applicationVersion: _appVersion,
+              ),
             ),
-          ),
-          ListTile(
-            title: Text(l10n.privacyPolicyLabel),
-            trailing: const Icon(Icons.open_in_new),
-            onTap: () {
-              // Phase 8 stub — url_launcher integration deferred; no-op for now
-            },
-          ),
-          ListTile(
-            title: Text(l10n.termsOfServiceLabel),
-            trailing: const Icon(Icons.open_in_new),
-            onTap: () {
-              // stub
-            },
-          ),
-        ],
+            ListTile(
+              title: Text(l10n.privacyPolicyLabel),
+              trailing: const Icon(Icons.open_in_new),
+              onTap: () {
+                // Phase 8 stub — url_launcher integration deferred; no-op for now
+              },
+            ),
+            ListTile(
+              title: Text(l10n.termsOfServiceLabel),
+              trailing: const Icon(Icons.open_in_new),
+              onTap: () {
+                // stub
+              },
+            ),
+          ],
+        ),
       ),
     );
   }

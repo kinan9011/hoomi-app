@@ -38,17 +38,18 @@ class SubscriptionTrackerBudgetsScreen extends ConsumerWidget {
         onPressed: () => _editBudget(context, ref, null),
         child: const Icon(Icons.add),
       ),
-      body: async.when(
-        data: (status) {
-          if (status.budgets.isEmpty) {
-            return Center(
-              child: Text(
-                l10n.subTrackerBudgetsEmpty,
-                style: TextStyle(
-                  color: Theme.of(context).extension<HoomiColors>()!.inkMuted,
+      body: SafeArea(
+        child: async.when(
+          data: (status) {
+            if (status.budgets.isEmpty) {
+              return Center(
+                child: Text(
+                  l10n.subTrackerBudgetsEmpty,
+                  style: TextStyle(
+                    color: Theme.of(context).extension<HoomiColors>()!.inkMuted,
+                  ),
                 ),
-              ),
-            );
+              );
           }
           return ListView.builder(
             itemCount: status.budgets.length,
@@ -67,6 +68,7 @@ class SubscriptionTrackerBudgetsScreen extends ConsumerWidget {
           retryLabel: 'Retry',
           onRetry: () => ref.invalidate(subscriptionTrackerBudgetsProvider),
         ),
+      ),
       ),
     );
   }

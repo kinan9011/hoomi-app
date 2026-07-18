@@ -86,7 +86,9 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
           title: Text(l10n.scanTitle),
           leading: BackButton(onPressed: () => context.pop()),
         ),
-        body: DesktopScannerFallback(onLookup: _handleManualLookup),
+        body: SafeArea(
+          child: DesktopScannerFallback(onLookup: _handleManualLookup),
+        ),
       );
     }
 

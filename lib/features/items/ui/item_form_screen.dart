@@ -33,9 +33,11 @@ class ItemFormScreen extends ConsumerWidget {
 
     if (state.status == ItemFormStatus.loading) {
       return Scaffold(
-        body: LoadingView(
-          message: l10n.itemFormLoading,
-          semanticsLabel: l10n.itemFormLoading,
+        body: SafeArea(
+          child: LoadingView(
+            message: l10n.itemFormLoading,
+            semanticsLabel: l10n.itemFormLoading,
+          ),
         ),
       );
     }
@@ -44,10 +46,12 @@ class ItemFormScreen extends ConsumerWidget {
         state.isEditMode &&
         state.itemId == null) {
       return Scaffold(
-        body: ErrorView(
-          message: l10n.itemFormLoadError,
-          retryLabel: l10n.retry,
-          onRetry: controller.load,
+        body: SafeArea(
+          child: ErrorView(
+            message: l10n.itemFormLoadError,
+            retryLabel: l10n.retry,
+            onRetry: controller.load,
+          ),
         ),
       );
     }

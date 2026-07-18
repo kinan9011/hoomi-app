@@ -95,21 +95,23 @@ class _ShoppingListsScreenState extends ConsumerState<ShoppingListsScreen>
           ),
         ],
       ),
-      body: TabBarView(
-        controller: _tabController,
-        children: [
-          _ActiveTab(onCreateList: _showCreateSheet),
-          _FilteredTab(
-            status: ShoppingListStatus.completed,
-            emptyHeading: l10n.shoppingNoCompletedListsTitle,
-            emptyBody: l10n.shoppingNoCompletedListsSubtitle,
-          ),
-          _FilteredTab(
-            status: ShoppingListStatus.archived,
-            emptyHeading: l10n.shoppingNoArchivedListsTitle,
-            emptyBody: l10n.shoppingNoArchivedListsSubtitle,
-          ),
-        ],
+      body: SafeArea(
+        child: TabBarView(
+          controller: _tabController,
+          children: [
+            _ActiveTab(onCreateList: _showCreateSheet),
+            _FilteredTab(
+              status: ShoppingListStatus.completed,
+              emptyHeading: l10n.shoppingNoCompletedListsTitle,
+              emptyBody: l10n.shoppingNoCompletedListsSubtitle,
+            ),
+            _FilteredTab(
+              status: ShoppingListStatus.archived,
+              emptyHeading: l10n.shoppingNoArchivedListsTitle,
+              emptyBody: l10n.shoppingNoArchivedListsSubtitle,
+            ),
+          ],
+        ),
       ),
       floatingActionButton: FloatingActionButton(
         tooltip: l10n.shoppingCreateListTooltip,

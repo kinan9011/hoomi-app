@@ -75,11 +75,12 @@ class SettingsScreen extends ConsumerWidget {
           onPressed: () => context.go(Routes.dashboard_),
         ),
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        children: [
-          // ── Account ──────────────────────────────────────────────────
-          sectionHeader(l10n.settingsSectionAccount),
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.all(HoomiSpacing.md),
+          children: [
+            // ── Account ──────────────────────────────────────────────────
+            sectionHeader(l10n.settingsSectionAccount),
           sectionCard([
             ListTile(
               leading: iconContainer(Icons.lock_outline),
@@ -259,7 +260,8 @@ class SettingsScreen extends ConsumerWidget {
               onTap: () => context.push(Routes.settingsAbout_),
             ),
           ]),
-        ],
+          ],
+        ),
       ),
     );
   }

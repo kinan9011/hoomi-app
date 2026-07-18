@@ -53,10 +53,12 @@ class LocationsScreen extends ConsumerWidget {
 
     if (showFullScreenLoading) {
       return const Scaffold(
-        body: LoadingView(
-          // TODO(l10n): Move to AppLocalizations
-          message: 'Loading locations...',
-          semanticsLabel: 'Loading locations...',
+        body: SafeArea(
+          child: LoadingView(
+            // TODO(l10n): Move to AppLocalizations
+            message: 'Loading locations...',
+            semanticsLabel: 'Loading locations...',
+          ),
         ),
       );
     }
@@ -67,12 +69,14 @@ class LocationsScreen extends ConsumerWidget {
 
     if (showFullScreenError) {
       return Scaffold(
-        body: ErrorView(
-          // TODO(l10n): Move to AppLocalizations
-          message:
-              'Hoomi could not load locations. Check the connection and try again.',
-          retryLabel: 'Reload Locations',
-          onRetry: controller.load,
+        body: SafeArea(
+          child: ErrorView(
+            // TODO(l10n): Move to AppLocalizations
+            message:
+                'Hoomi could not load locations. Check the connection and try again.',
+            retryLabel: 'Reload Locations',
+            onRetry: controller.load,
+          ),
         ),
       );
     }

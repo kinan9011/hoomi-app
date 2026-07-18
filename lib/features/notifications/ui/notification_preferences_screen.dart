@@ -40,17 +40,19 @@ class NotificationPreferencesScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.notifPreferencesTitle)),
-      body: state.preferences.when(
-        loading: () =>
-            const Center(child: CircularProgressIndicator.adaptive()),
-        error: (e, _) => Center(child: Text(l10n.notifLoadError)),
-        data: (prefs) => _buildBody(
-          context,
-          prefs,
-          state.notifiers,
-          state.triggers,
-          state.isSubmitting,
-          controller,
+      body: SafeArea(
+        child: state.preferences.when(
+          loading: () =>
+              const Center(child: CircularProgressIndicator.adaptive()),
+          error: (e, _) => Center(child: Text(l10n.notifLoadError)),
+          data: (prefs) => _buildBody(
+            context,
+            prefs,
+            state.notifiers,
+            state.triggers,
+            state.isSubmitting,
+            controller,
+          ),
         ),
       ),
     );

@@ -52,18 +52,20 @@ class _AdminAiScreenState extends ConsumerState<AdminAiScreen> {
     });
 
     return Scaffold(
-      body: Column(
-        children: [
-          if (state.sectionError != null)
-            AuthErrorBanner(message: state.sectionError!),
-          Expanded(
-            child: state.config.when(
-              loading: () => const LoadingView(),
-              error: (e, _) => ErrorView(message: l10n.adminAiLoadError),
-              data: (config) => _buildForm(context, state, config),
+      body: SafeArea(
+        child: Column(
+          children: [
+            if (state.sectionError != null)
+              AuthErrorBanner(message: state.sectionError!),
+            Expanded(
+              child: state.config.when(
+                loading: () => const LoadingView(),
+                error: (e, _) => ErrorView(message: l10n.adminAiLoadError),
+                data: (config) => _buildForm(context, state, config),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

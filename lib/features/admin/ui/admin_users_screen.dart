@@ -64,56 +64,58 @@ class _AdminUsersScreenState extends ConsumerState<AdminUsersScreen> {
     final state = ref.watch(usersControllerProvider);
 
     return Scaffold(
-      body: Column(
-        children: [
-          if (state.sectionError != null)
-            AuthErrorBanner(message: state.sectionError!),
-          Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: HoomiSpacing.md,
-              vertical: HoomiSpacing.sm,
-            ),
-            child: TextField(
-              controller: _searchController,
-              decoration: InputDecoration(
-                prefixIcon: const Icon(Icons.search),
-                hintText: l10n.adminUsersSearch,
-                border: const OutlineInputBorder(),
+      body: SafeArea(
+        child: Column(
+          children: [
+            if (state.sectionError != null)
+              AuthErrorBanner(message: state.sectionError!),
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: HoomiSpacing.md,
+                vertical: HoomiSpacing.sm,
               ),
-              onChanged: _onSearchChanged,
+              child: TextField(
+                controller: _searchController,
+                decoration: InputDecoration(
+                  prefixIcon: const Icon(Icons.search),
+                  hintText: l10n.adminUsersSearch,
+                  border: const OutlineInputBorder(),
+                ),
+                onChanged: _onSearchChanged,
+              ),
             ),
-          ),
-          Expanded(
-            child: state.users.when(
-              loading: () => const LoadingView(),
-              error: (e, _) => ErrorView(message: l10n.adminUsersLoadError),
-              data: (users) {
-                if (users.isEmpty) {
-                  return EmptyStateView(
-                    icon: Icons.people_outline,
-                    title: l10n.adminUsersEmptyHeading,
-                    subtitle: l10n.adminUsersEmptyBody,
+            Expanded(
+              child: state.users.when(
+                loading: () => const LoadingView(),
+                error: (e, _) => ErrorView(message: l10n.adminUsersLoadError),
+                data: (users) {
+                  if (users.isEmpty) {
+                    return EmptyStateView(
+                      icon: Icons.people_outline,
+                      title: l10n.adminUsersEmptyHeading,
+                      subtitle: l10n.adminUsersEmptyBody,
+                    );
+                  }
+                  return ListView.builder(
+                    controller: _scrollController,
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    padding: const EdgeInsets.only(bottom: 80),
+                    itemCount: users.length + (state.isLoadingMore ? 1 : 0),
+                    itemBuilder: (_, i) {
+                      if (i == users.length) {
+                        return const SizedBox(
+                          height: 56,
+                          child: Center(child: CircularProgressIndicator()),
+                        );
+                      }
+                      return UserListTile(user: users[i]);
+                    },
                   );
-                }
-                return ListView.builder(
-                  controller: _scrollController,
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  padding: const EdgeInsets.only(bottom: 80),
-                  itemCount: users.length + (state.isLoadingMore ? 1 : 0),
-                  itemBuilder: (_, i) {
-                    if (i == users.length) {
-                      return const SizedBox(
-                        height: 56,
-                        child: Center(child: CircularProgressIndicator()),
-                      );
-                    }
-                    return UserListTile(user: users[i]);
-                  },
-                );
-              },
+                },
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

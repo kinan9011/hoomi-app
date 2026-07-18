@@ -20,38 +20,40 @@ class AdminUnblockScreen extends ConsumerWidget {
     final notifier = ref.read(unblockRequestsControllerProvider.notifier);
 
     return Scaffold(
-      body: Column(
-        children: [
-          if (state.sectionError != null)
-            AuthErrorBanner(message: state.sectionError!),
-          Expanded(
-            child: RefreshIndicator(
-              onRefresh: () async => notifier.load(),
-              child: state.requests.when(
-                loading: () => const LoadingView(),
-                error: (e, _) => ErrorView(message: l10n.adminUnblockLoadError),
-                data: (requests) {
-                  if (requests.isEmpty) {
-                    return EmptyStateView(
-                      icon: Icons.inbox_outlined,
-                      title: l10n.adminUnblockEmptyHeading,
-                      subtitle: l10n.adminUnblockEmptyBody,
+      body: SafeArea(
+        child: Column(
+          children: [
+            if (state.sectionError != null)
+              AuthErrorBanner(message: state.sectionError!),
+            Expanded(
+              child: RefreshIndicator(
+                onRefresh: () async => notifier.load(),
+                child: state.requests.when(
+                  loading: () => const LoadingView(),
+                  error: (e, _) => ErrorView(message: l10n.adminUnblockLoadError),
+                  data: (requests) {
+                    if (requests.isEmpty) {
+                      return EmptyStateView(
+                        icon: Icons.inbox_outlined,
+                        title: l10n.adminUnblockEmptyHeading,
+                        subtitle: l10n.adminUnblockEmptyBody,
+                      );
+                    }
+                    return ListView.builder(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      padding: const EdgeInsets.all(HoomiSpacing.md),
+                      itemCount: requests.length,
+                      itemBuilder: (_, i) => Padding(
+                        padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
+                        child: UnblockRequestCard(request: requests[i]),
+                      ),
                     );
-                  }
-                  return ListView.builder(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    padding: const EdgeInsets.all(HoomiSpacing.md),
-                    itemCount: requests.length,
-                    itemBuilder: (_, i) => Padding(
-                      padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
-                      child: UnblockRequestCard(request: requests[i]),
-                    ),
-                  );
-                },
+                  },
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

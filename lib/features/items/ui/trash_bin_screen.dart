@@ -19,42 +19,44 @@ class TrashBinScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.trashTitle)),
-      body: Column(
-        children: [
-          if (state.sectionError != null)
-            AuthErrorBanner(message: state.sectionError!),
-          Expanded(
-            child: RefreshIndicator(
-              onRefresh: () async => notifier.load(),
-              child: state.data.when(
-                loading: () => const Center(child: CircularProgressIndicator()),
-                error: (e, _) => Center(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      AuthErrorBanner(message: e.toString()),
-                      TextButton(
-                        onPressed: () => notifier.load(),
-                        child: Text(l10n.trashRetry),
-                      ),
-                    ],
+      body: SafeArea(
+        child: Column(
+          children: [
+            if (state.sectionError != null)
+              AuthErrorBanner(message: state.sectionError!),
+            Expanded(
+              child: RefreshIndicator(
+                onRefresh: () async => notifier.load(),
+                child: state.data.when(
+                  loading: () => const Center(child: CircularProgressIndicator()),
+                  error: (e, _) => Center(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        AuthErrorBanner(message: e.toString()),
+                        TextButton(
+                          onPressed: () => notifier.load(),
+                          child: Text(l10n.trashRetry),
+                        ),
+                      ],
+                    ),
                   ),
+                  data: (items) => items.isEmpty
+                      ? _buildEmptyState(context, theme, colorScheme, l10n)
+                      : _buildList(
+                          context,
+                          ref,
+                          theme,
+                          colorScheme,
+                          l10n,
+                          items,
+                          state.isSubmitting,
+                        ),
                 ),
-                data: (items) => items.isEmpty
-                    ? _buildEmptyState(context, theme, colorScheme, l10n)
-                    : _buildList(
-                        context,
-                        ref,
-                        theme,
-                        colorScheme,
-                        l10n,
-                        items,
-                        state.isSubmitting,
-                      ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

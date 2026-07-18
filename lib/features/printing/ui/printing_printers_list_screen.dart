@@ -73,7 +73,9 @@ class _PrintingPrintersListScreenState
         state.printers.isEmpty) {
       return Scaffold(
         appBar: AppBar(title: Text(l10n.printingPrintersTitle)),
-        body: LoadingView(message: l10n.printingPrintersLoading),
+        body: SafeArea(
+          child: LoadingView(message: l10n.printingPrintersLoading),
+        ),
       );
     }
 
@@ -81,10 +83,12 @@ class _PrintingPrintersListScreenState
         state.printers.isEmpty) {
       return Scaffold(
         appBar: AppBar(title: Text(l10n.printingPrintersTitle)),
-        body: ErrorView(
-          message: l10n.printingPrinterErrorState,
-          retryLabel: l10n.retry,
-          onRetry: notifier.refresh,
+        body: SafeArea(
+          child: ErrorView(
+            message: l10n.printingPrinterErrorState,
+            retryLabel: l10n.retry,
+            onRetry: notifier.refresh,
+          ),
         ),
       );
     }
@@ -100,11 +104,13 @@ class _PrintingPrintersListScreenState
           ),
         ],
       ),
-      body: RefreshIndicator(
-        onRefresh: notifier.refresh,
-        child: state.printers.isEmpty
-            ? _buildEmptyState(context, l10n)
-            : _buildList(context, ref, l10n, state.printers, notifier, density),
+      body: SafeArea(
+        child: RefreshIndicator(
+          onRefresh: notifier.refresh,
+          child: state.printers.isEmpty
+              ? _buildEmptyState(context, l10n)
+              : _buildList(context, ref, l10n, state.printers, notifier, density),
+        ),
       ),
     );
   }

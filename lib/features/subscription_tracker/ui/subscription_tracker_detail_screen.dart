@@ -215,7 +215,9 @@ class SubscriptionTrackerDetailScreen extends ConsumerWidget {
         state.detail == null) {
       return Scaffold(
         appBar: AppBar(),
-        body: LoadingView(message: l10n.subTrackerLoadingDetail),
+        body: SafeArea(
+          child: LoadingView(message: l10n.subTrackerLoadingDetail),
+        ),
       );
     }
 
@@ -223,17 +225,22 @@ class SubscriptionTrackerDetailScreen extends ConsumerWidget {
         state.detail == null) {
       return Scaffold(
         appBar: AppBar(),
-        body: ErrorView(
-          message: l10n.subTrackerErrorDetail,
-          onRetry: () => ref.invalidate(
-            subscriptionTrackerDetailControllerProvider(subscriptionId),
+        body: SafeArea(
+          child: ErrorView(
+            message: l10n.subTrackerErrorDetail,
+            onRetry: () => ref.invalidate(
+              subscriptionTrackerDetailControllerProvider(subscriptionId),
+            ),
           ),
         ),
       );
     }
 
     if (state.detail == null) {
-      return Scaffold(appBar: AppBar(), body: const SizedBox.shrink());
+      return Scaffold(
+        appBar: AppBar(),
+        body: SafeArea(child: const SizedBox.shrink()),
+      );
     }
 
     final sub = state.detail!;
@@ -274,12 +281,13 @@ class SubscriptionTrackerDetailScreen extends ConsumerWidget {
             ),
         ],
       ),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.zero,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // ─── Status banner ────────────────────────────────────────────────
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: EdgeInsets.zero,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // ─── Status banner ────────────────────────────────────────────────
             Semantics(
               label: 'Status: $statusLabel',
               child: Container(
@@ -477,6 +485,7 @@ class SubscriptionTrackerDetailScreen extends ConsumerWidget {
               ),
             ),
           ],
+        ),
         ),
       ),
     );

@@ -97,9 +97,11 @@ class _AdminSubscriptionsScreenState
               child: const Icon(Icons.add),
             )
           : null,
-      body: TabBarView(
-        controller: _tabController,
-        children: [_buildTiersTab(context), _buildUsersTab(context)],
+      body: SafeArea(
+        child: TabBarView(
+          controller: _tabController,
+          children: [_buildTiersTab(context), _buildUsersTab(context)],
+        ),
       ),
     );
   }

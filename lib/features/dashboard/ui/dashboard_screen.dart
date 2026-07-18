@@ -54,24 +54,30 @@ class DashboardScreen extends ConsumerWidget {
 
     // SCR-03: When fetch fails (e.g. user has no group / 404), show NoCollectionsScreen (D-10).
     if (collectionState.groupInfo is AsyncError) {
-      return const Scaffold(body: Center(child: NoCollectionsScreen()));
+      return const Scaffold(
+        body: SafeArea(child: Center(child: NoCollectionsScreen())),
+      );
     }
 
     if (state.isInitialLoading) {
       return Scaffold(
-        body: LoadingView(
-          message: l10n.dashboardLoading,
-          semanticsLabel: l10n.dashboardLoading,
+        body: SafeArea(
+          child: LoadingView(
+            message: l10n.dashboardLoading,
+            semanticsLabel: l10n.dashboardLoading,
+          ),
         ),
       );
     }
 
     if (state.hasTotalFailure) {
       return Scaffold(
-        body: ErrorView(
-          message: l10n.dashboardError,
-          retryLabel: l10n.dashboardRetry,
-          onRetry: controller.load,
+        body: SafeArea(
+          child: ErrorView(
+            message: l10n.dashboardError,
+            retryLabel: l10n.dashboardRetry,
+            onRetry: controller.load,
+          ),
         ),
       );
     }

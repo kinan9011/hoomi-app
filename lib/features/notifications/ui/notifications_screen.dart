@@ -141,91 +141,93 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
           ),
         ],
       ),
-      body: RefreshIndicator(
-        onRefresh: () =>
-            ref.read(notificationsControllerProvider.notifier).load(),
-        child: AnimatedSwitcher(
-          duration: const Duration(milliseconds: 300),
-          child: state.notifications.when(
-            loading: () => const Center(
-              key: ValueKey('loading'),
-              child: CircularProgressIndicator.adaptive(),
-            ),
-            error: (e, stackTrace) {
-              printLog('[NotificationsScreen] Load error: $e\n$stackTrace');
-              return Center(
-                key: const ValueKey('error'),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(l10n.notifLoadError),
-                    const SizedBox(height: HoomiSpacing.sm),
-                    TextButton(
-                      onPressed: () => ref
-                          .read(notificationsControllerProvider.notifier)
-                          .load(),
-                      child: const Text('Retry'),
-                    ),
-                  ],
-                ),
-              );
-            },
-            data: (notifications) {
-              // Apply client-side type filter (D-13).
-              final filtered = state.typeFilter == null
-                  ? notifications
-                  : notifications
-                        .where((n) => n.type == state.typeFilter)
-                        .toList();
-
-              if (filtered.isEmpty) {
-                return EmptyStateView(
-                  key: const ValueKey('empty'),
-                  icon: Icons.notifications_none,
-                  title: l10n.notifEmptyTitle,
-                  subtitle: l10n.notifEmptyBody,
-                );
-              }
-
-              return ListView.builder(
-                key: const ValueKey('list'),
-                controller: _scrollController,
-                itemCount: filtered.length + (state.isLoadingMore ? 1 : 0),
-                itemBuilder: (context, i) {
-                  if (i == filtered.length) {
-                    return const LinearProgressIndicator(minHeight: 2);
-                  }
-                  final notification = filtered[i];
-                  return Dismissible(
-                    key: ValueKey(notification.id),
-                    direction: DismissDirection.endToStart,
-                    background: Container(
-                      alignment: Alignment.centerRight,
-                      color: colorScheme.error,
-                      padding: const EdgeInsets.only(right: HoomiSpacing.md),
-                      child: const Icon(Icons.delete, color: Colors.white),
-                    ),
-                    onDismissed: (_) async {
-                      try {
-                        await ref
+      body: SafeArea(
+        child: RefreshIndicator(
+          onRefresh: () =>
+              ref.read(notificationsControllerProvider.notifier).load(),
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 300),
+            child: state.notifications.when(
+              loading: () => const Center(
+                key: ValueKey('loading'),
+                child: CircularProgressIndicator.adaptive(),
+              ),
+              error: (e, stackTrace) {
+                printLog('[NotificationsScreen] Load error: $e\n$stackTrace');
+                return Center(
+                  key: const ValueKey('error'),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(l10n.notifLoadError),
+                      const SizedBox(height: HoomiSpacing.sm),
+                      TextButton(
+                        onPressed: () => ref
                             .read(notificationsControllerProvider.notifier)
-                            .deleteNotification(notification.id);
-                      } catch (e, stackTrace) {
-                        printLog(
-                          '[NotificationsScreen] deleteNotification failed: $e\n$stackTrace',
-                        );
-                        if (mounted) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text(l10n.notifDeleteError)),
-                          );
-                        }
-                      }
-                    },
-                    child: NotificationTile(notification: notification),
+                            .load(),
+                        child: const Text('Retry'),
+                      ),
+                    ],
+                  ),
+                );
+              },
+              data: (notifications) {
+                // Apply client-side type filter (D-13).
+                final filtered = state.typeFilter == null
+                    ? notifications
+                    : notifications
+                          .where((n) => n.type == state.typeFilter)
+                          .toList();
+
+                if (filtered.isEmpty) {
+                  return EmptyStateView(
+                    key: const ValueKey('empty'),
+                    icon: Icons.notifications_none,
+                    title: l10n.notifEmptyTitle,
+                    subtitle: l10n.notifEmptyBody,
                   );
-                },
-              );
-            },
+                }
+
+                return ListView.builder(
+                  key: const ValueKey('list'),
+                  controller: _scrollController,
+                  itemCount: filtered.length + (state.isLoadingMore ? 1 : 0),
+                  itemBuilder: (context, i) {
+                    if (i == filtered.length) {
+                      return const LinearProgressIndicator(minHeight: 2);
+                    }
+                    final notification = filtered[i];
+                    return Dismissible(
+                      key: ValueKey(notification.id),
+                      direction: DismissDirection.endToStart,
+                      background: Container(
+                        alignment: Alignment.centerRight,
+                        color: colorScheme.error,
+                        padding: const EdgeInsets.only(right: HoomiSpacing.md),
+                        child: const Icon(Icons.delete, color: Colors.white),
+                      ),
+                      onDismissed: (_) async {
+                        try {
+                          await ref
+                              .read(notificationsControllerProvider.notifier)
+                              .deleteNotification(notification.id);
+                        } catch (e, stackTrace) {
+                          printLog(
+                            '[NotificationsScreen] deleteNotification failed: $e\n$stackTrace',
+                          );
+                          if (mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(content: Text(l10n.notifDeleteError)),
+                            );
+                          }
+                        }
+                      },
+                      child: NotificationTile(notification: notification),
+                    );
+                  },
+                );
+              },
+            ),
           ),
         ),
       ),

@@ -27,14 +27,16 @@ class TagDetailScreen extends ConsumerWidget {
       return Scaffold(
         backgroundColor: colors.bg,
         appBar: AppBar(title: const Text('')),
-        body: CustomScrollView(
-          slivers: [
-            SliverFillRemaining(
-              child: Center(
-                child: CircularProgressIndicator(color: colors.accent),
+        body: SafeArea(
+          child: CustomScrollView(
+            slivers: [
+              SliverFillRemaining(
+                child: Center(
+                  child: CircularProgressIndicator(color: colors.accent),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       );
     }
@@ -46,19 +48,21 @@ class TagDetailScreen extends ConsumerWidget {
         appBar: AppBar(
           title: Text(state.tag?.name ?? '', style: textTheme.titleLarge),
         ),
-        body: CustomScrollView(
-          slivers: [
-            SliverFillRemaining(
-              child: EmptyStateView(
-                icon: Icons.label_off_outlined,
-                title: 'Couldn\'t load tag items.',
-                action: TextButton(
-                  onPressed: controller.load,
-                  child: const Text('Try again'),
+        body: SafeArea(
+          child: CustomScrollView(
+            slivers: [
+              SliverFillRemaining(
+                child: EmptyStateView(
+                  icon: Icons.label_off_outlined,
+                  title: 'Couldn\'t load tag items.',
+                  action: TextButton(
+                    onPressed: controller.load,
+                    child: const Text('Try again'),
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       );
     }
@@ -95,43 +99,44 @@ class TagDetailScreen extends ConsumerWidget {
           ),
         ],
       ),
-      body: CustomScrollView(
-        slivers: [
-          // Tag header card
-          SliverToBoxAdapter(
-            child: Card(
-              margin: const EdgeInsets.fromLTRB(
-                HoomiSpacing.md,
-                HoomiSpacing.md,
-                HoomiSpacing.md,
-                0,
-              ),
-              color: colors.surfaceAlt,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(HoomiSpacing.md),
-                child: Row(
-                  children: [
-                    // Color swatch
-                    Container(
-                      width: 40,
-                      height: 40,
-                      decoration: BoxDecoration(
-                        color: _parseTagColor(state.tag?.color ?? '', colors),
-                        borderRadius: BorderRadius.circular(
-                          HoomiSpacing.radiusMd,
+      body: SafeArea(
+        child: CustomScrollView(
+          slivers: [
+            // Tag header card
+            SliverToBoxAdapter(
+              child: Card(
+                margin: const EdgeInsets.fromLTRB(
+                  HoomiSpacing.md,
+                  HoomiSpacing.md,
+                  HoomiSpacing.md,
+                  0,
+                ),
+                color: colors.surfaceAlt,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(HoomiSpacing.md),
+                  child: Row(
+                    children: [
+                      // Color swatch
+                      Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: _parseTagColor(state.tag?.color ?? '', colors),
+                          borderRadius: BorderRadius.circular(
+                            HoomiSpacing.radiusMd,
+                          ),
                         ),
                       ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            state.tag?.name ?? '',
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              state.tag?.name ?? '',
                             style: textTheme.headlineMedium?.copyWith(
                               color: colors.ink,
                             ),
@@ -261,6 +266,7 @@ class TagDetailScreen extends ConsumerWidget {
               ),
           ],
         ],
+      ),
       ),
     );
   }

@@ -76,41 +76,43 @@ class _ShoppingAnalyticsScreenState
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.shoppingAnalyticsTitle)),
-      body: initialLoading
-          ? LoadingView(message: l10n.dashboardLoading)
-          : RefreshIndicator(
-              onRefresh: () async => _reload(),
-              child: SingleChildScrollView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                padding: const EdgeInsets.all(HoomiSpacing.md),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _PeriodSelector(
-                      value: _period,
-                      options: _periods,
-                      onChanged: _setPeriod,
-                    ),
-                    const SizedBox(height: HoomiSpacing.md),
-                    _SpendingSection(
-                      asyncSpending: spendingAsync,
-                      onRetry: reloadSpending,
-                    ),
-                    const SizedBox(height: HoomiSpacing.md),
-                    _FrequencySection(
-                      asyncFrequency: frequencyAsync,
-                      onRetry: reloadFrequency,
-                    ),
-                    const SizedBox(height: HoomiSpacing.md),
-                    _SeasonalSection(
-                      asyncSeasonal: seasonalAsync,
-                      onRetry: reloadSeasonal,
-                    ),
-                    const SizedBox(height: HoomiSpacing.xl2),
-                  ],
+      body: SafeArea(
+        child: initialLoading
+            ? LoadingView(message: l10n.dashboardLoading)
+            : RefreshIndicator(
+                onRefresh: () async => _reload(),
+                child: SingleChildScrollView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  padding: const EdgeInsets.all(HoomiSpacing.md),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _PeriodSelector(
+                        value: _period,
+                        options: _periods,
+                        onChanged: _setPeriod,
+                      ),
+                      const SizedBox(height: HoomiSpacing.md),
+                      _SpendingSection(
+                        asyncSpending: spendingAsync,
+                        onRetry: reloadSpending,
+                      ),
+                      const SizedBox(height: HoomiSpacing.md),
+                      _FrequencySection(
+                        asyncFrequency: frequencyAsync,
+                        onRetry: reloadFrequency,
+                      ),
+                      const SizedBox(height: HoomiSpacing.md),
+                      _SeasonalSection(
+                        asyncSeasonal: seasonalAsync,
+                        onRetry: reloadSeasonal,
+                      ),
+                      const SizedBox(height: HoomiSpacing.xl2),
+                    ],
+                  ),
                 ),
               ),
-            ),
+      ),
     );
   }
 }

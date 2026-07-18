@@ -33,22 +33,23 @@ class TagsListScreen extends ConsumerWidget {
         onPressed: () => _openEditor(context, ref, tag: null),
         child: const Icon(Icons.add),
       ),
-      body: tagsAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text(l10n.couldNotLoadTags)),
-        data: (tags) => ListView.separated(
-          itemCount: tags.length,
-          separatorBuilder: (_, i) => const Divider(height: 1),
-          itemBuilder: (context, index) {
-            final tag = tags[index];
-            final tagColor = _parseTagColor(tag.color);
-            return ListTile(
-              leading: CircleAvatar(backgroundColor: tagColor, radius: 12),
-              title: Text(tag.name, style: theme.textTheme.bodyLarge),
-              subtitle: Text('${tag.itemCount ?? 0} items'),
-              trailing: PopupMenuButton<_TagAction>(
-                tooltip: '',
-                icon: Icon(Icons.more_vert, color: colors.inkSoft),
+      body: SafeArea(
+        child: tagsAsync.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (e, _) => Center(child: Text(l10n.couldNotLoadTags)),
+          data: (tags) => ListView.separated(
+            itemCount: tags.length,
+            separatorBuilder: (_, i) => const Divider(height: 1),
+            itemBuilder: (context, index) {
+              final tag = tags[index];
+              final tagColor = _parseTagColor(tag.color);
+              return ListTile(
+                leading: CircleAvatar(backgroundColor: tagColor, radius: 12),
+                title: Text(tag.name, style: theme.textTheme.bodyLarge),
+                subtitle: Text('${tag.itemCount ?? 0} items'),
+                trailing: PopupMenuButton<_TagAction>(
+                  tooltip: '',
+                  icon: Icon(Icons.more_vert, color: colors.inkSoft),
                 onSelected: (action) =>
                     _handleAction(context, ref, action, tag),
                 itemBuilder: (_) => [
@@ -79,6 +80,7 @@ class TagsListScreen extends ConsumerWidget {
             );
           },
         ),
+      ),
       ),
     );
   }

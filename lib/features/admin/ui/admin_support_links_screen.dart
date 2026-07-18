@@ -108,16 +108,18 @@ class _AdminSupportLinksScreenState
     final colorScheme = theme.colorScheme;
 
     return Scaffold(
-      body: Column(
-        children: [
-          if (state.sectionError != null)
-            AuthErrorBanner(message: state.sectionError!),
-          Expanded(
-            child: state.isLoading
-                ? const LoadingView()
-                : _buildForm(context, state, controller, theme, colorScheme),
-          ),
-        ],
+      body: SafeArea(
+        child: Column(
+          children: [
+            if (state.sectionError != null)
+              AuthErrorBanner(message: state.sectionError!),
+            Expanded(
+              child: state.isLoading
+                  ? const LoadingView()
+                  : _buildForm(context, state, controller, theme, colorScheme),
+            ),
+          ],
+        ),
       ),
     );
   }

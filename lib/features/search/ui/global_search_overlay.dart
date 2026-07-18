@@ -259,7 +259,7 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
           ),
         ),
       ),
-      body: _buildBody(l10n, theme),
+      body: SafeArea(child: _buildBody(l10n, theme)),
     );
   }
 

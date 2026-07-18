@@ -84,20 +84,22 @@ class _FoodBarcodeScanScreenState extends ConsumerState<FoodBarcodeScanScreen>
           onPressed: () => context.pop(),
         ),
       ),
-      body: Stack(
-        children: [
-          MobileScanner(controller: _mobileController),
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: Padding(
-              padding: const EdgeInsets.all(HoomiSpacing.lg),
-              child: Text(
-                l10n.foodBarcodeScanning,
-                style: const TextStyle(color: Colors.white, fontSize: 16),
+      body: SafeArea(
+        child: Stack(
+          children: [
+            MobileScanner(controller: _mobileController),
+            Align(
+              alignment: Alignment.bottomCenter,
+              child: Padding(
+                padding: const EdgeInsets.all(HoomiSpacing.lg),
+                child: Text(
+                  l10n.foodBarcodeScanning,
+                  style: const TextStyle(color: Colors.white, fontSize: 16),
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

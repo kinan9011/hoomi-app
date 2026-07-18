@@ -31,7 +31,9 @@ class PrintingWeightHistoryScreen extends ConsumerWidget {
         state.entries.isEmpty) {
       return Scaffold(
         appBar: AppBar(title: Text(l10n.printingWeightHistoryTitle)),
-        body: LoadingView(message: l10n.printingWeightHistoryLoading),
+        body: SafeArea(
+          child: LoadingView(message: l10n.printingWeightHistoryLoading),
+        ),
       );
     }
 
@@ -39,10 +41,12 @@ class PrintingWeightHistoryScreen extends ConsumerWidget {
         state.entries.isEmpty) {
       return Scaffold(
         appBar: AppBar(title: Text(l10n.printingWeightHistoryTitle)),
-        body: ErrorView(
-          message: l10n.printingWeightHistoryError,
-          retryLabel: l10n.retry,
-          onRetry: notifier.refresh,
+        body: SafeArea(
+          child: ErrorView(
+            message: l10n.printingWeightHistoryError,
+            retryLabel: l10n.retry,
+            onRetry: notifier.refresh,
+          ),
         ),
       );
     }

@@ -19,12 +19,13 @@ class ToolsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Tools')),
-      body: ListView(
-        children: [
-          if (state.sectionError != null)
-            AuthErrorBanner(message: state.sectionError!),
-          // Section: CSV Import / Export
-          const _SectionHeader(title: 'CSV Import / Export'),
+      body: SafeArea(
+        child: ListView(
+          children: [
+            if (state.sectionError != null)
+              AuthErrorBanner(message: state.sectionError!),
+            // Section: CSV Import / Export
+            const _SectionHeader(title: 'CSV Import / Export'),
           ListTile(
             leading: const Icon(Icons.upload_file_outlined),
             title: const Text('Export as CSV'),
@@ -132,7 +133,8 @@ class ToolsScreen extends ConsumerWidget {
               padding: EdgeInsets.all(16),
               child: Center(child: CircularProgressIndicator()),
             ),
-        ],
+          ],
+        ),
       ),
     );
   }

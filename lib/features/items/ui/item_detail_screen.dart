@@ -96,23 +96,27 @@ class ItemDetailScreen extends ConsumerWidget {
 
     if (state.status == ItemDetailStatus.loading && state.detail == null) {
       return Scaffold(
-        body: LoadingView(
-          message: l10n.itemDetailLoading,
-          semanticsLabel: l10n.itemDetailLoading,
+        body: SafeArea(
+          child: LoadingView(
+            message: l10n.itemDetailLoading,
+            semanticsLabel: l10n.itemDetailLoading,
+          ),
         ),
       );
     }
 
     if (state.status == ItemDetailStatus.notFound && state.detail == null) {
       return Scaffold(
-        body: Center(
-          child: EmptyStateView(
-            icon: Icons.search_off_outlined,
-            title: l10n.itemDetailNotFoundTitle,
-            subtitle: l10n.itemDetailNotFoundBody,
-            action: FilledButton(
-              onPressed: () => Navigator.of(context).maybePop(),
-              child: Text(l10n.itemBackToInventory),
+        body: SafeArea(
+          child: Center(
+            child: EmptyStateView(
+              icon: Icons.search_off_outlined,
+              title: l10n.itemDetailNotFoundTitle,
+              subtitle: l10n.itemDetailNotFoundBody,
+              action: FilledButton(
+                onPressed: () => Navigator.of(context).maybePop(),
+                child: Text(l10n.itemBackToInventory),
+              ),
             ),
           ),
         ),
@@ -121,10 +125,12 @@ class ItemDetailScreen extends ConsumerWidget {
 
     if (state.status == ItemDetailStatus.failure && state.detail == null) {
       return Scaffold(
-        body: ErrorView(
-          message: l10n.itemDetailLoadError,
-          retryLabel: l10n.itemDetailRetry,
-          onRetry: controller.retry,
+        body: SafeArea(
+          child: ErrorView(
+            message: l10n.itemDetailLoadError,
+            retryLabel: l10n.itemDetailRetry,
+            onRetry: controller.retry,
+          ),
         ),
       );
     }
@@ -349,10 +355,11 @@ class ItemDetailScreen extends ConsumerWidget {
                   ),
               ],
             ),
-            body: LayoutBuilder(
-              builder: (context, constraints) {
-                // Determine if we are on a wide screen (desktop/tablet landscape)
-                final isWideScreen = constraints.maxWidth >= 800;
+            body: SafeArea(
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  // Determine if we are on a wide screen (desktop/tablet landscape)
+                  final isWideScreen = constraints.maxWidth >= 800;
 
                 final tabViews = [
                   DetailsTabView(
@@ -507,7 +514,8 @@ class ItemDetailScreen extends ConsumerWidget {
                     children: tabViews,
                   ),
                 );
-              },
+                },
+            ),
             ),
           );
         },

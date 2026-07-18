@@ -119,19 +119,23 @@ class _UtilitiesReadingHistoryScreenState
     // State guard 1: loading with no data yet
     if (state.status == ReadingHistoryStatus.loading &&
         state.readings.isEmpty) {
-      return const Scaffold(body: LoadingView());
+      return const Scaffold(
+        body: SafeArea(child: LoadingView()),
+      );
     }
 
     // State guard 2: failure with no data
     if (state.status == ReadingHistoryStatus.failure &&
         state.readings.isEmpty) {
       return Scaffold(
-        body: ErrorView(
-          message: l10n.utilitiesReadingsLoadError,
-          retryLabel: l10n.retry,
-          onRetry: () => ref
-              .read(readingHistoryControllerProvider(widget.meterId).notifier)
-              .load(),
+        body: SafeArea(
+          child: ErrorView(
+            message: l10n.utilitiesReadingsLoadError,
+            retryLabel: l10n.retry,
+            onRetry: () => ref
+                .read(readingHistoryControllerProvider(widget.meterId).notifier)
+                .load(),
+          ),
         ),
       );
     }
@@ -147,31 +151,33 @@ class _UtilitiesReadingHistoryScreenState
           onPressed: () => _showReadingSheet(context),
           child: const Icon(Icons.add),
         ),
-        body: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(Icons.history_outlined, size: 64, color: colors.inkMuted),
-              const SizedBox(height: HoomiSpacing.lg),
-              Text(
-                l10n.utilitiesReadingsEmpty,
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w600,
-                  color: colors.ink,
+        body: SafeArea(
+          child: Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.history_outlined, size: 64, color: colors.inkMuted),
+                const SizedBox(height: HoomiSpacing.lg),
+                Text(
+                  l10n.utilitiesReadingsEmpty,
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w600,
+                    color: colors.ink,
+                  ),
                 ),
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              Text(
-                l10n.utilitiesReadingsEmptyBody,
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w400,
-                  color: colors.inkMuted,
+                const SizedBox(height: HoomiSpacing.sm),
+                Text(
+                  l10n.utilitiesReadingsEmptyBody,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w400,
+                    color: colors.inkMuted,
+                  ),
+                  textAlign: TextAlign.center,
                 ),
-                textAlign: TextAlign.center,
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       );
@@ -202,7 +208,8 @@ class _UtilitiesReadingHistoryScreenState
         onPressed: () => _showReadingSheet(context),
         child: const Icon(Icons.add),
       ),
-      body: ListView.builder(
+      body: SafeArea(
+        child: ListView.builder(
         controller: _scrollController,
         itemCount: state.readings.length + (state.hasMore ? 1 : 0),
         itemBuilder: (ctx, i) {
@@ -223,6 +230,7 @@ class _UtilitiesReadingHistoryScreenState
             colors: colors,
           );
         },
+      ),
       ),
     );
   }

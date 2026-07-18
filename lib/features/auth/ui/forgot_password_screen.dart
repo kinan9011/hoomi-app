@@ -219,17 +219,19 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
         elevation: 0,
         leading: const BackButton(),
       ),
-      body: AuthFormShell(
-        title: l10n.forgotPasswordHeading,
-        subtitle: l10n.forgotPasswordBody,
-        // 5. Added AnimatedSwitcher for a premium, non-jarring state transition
-        child: AnimatedSwitcher(
-          duration: const Duration(milliseconds: 300),
-          switchInCurve: Curves.easeOut,
-          switchOutCurve: Curves.easeIn,
-          child: _success
-              ? _buildSuccess(l10n, colors)
-              : _buildForm(l10n, colors),
+      body: SafeArea(
+        child: AuthFormShell(
+          title: l10n.forgotPasswordHeading,
+          subtitle: l10n.forgotPasswordBody,
+          // 5. Added AnimatedSwitcher for a premium, non-jarring state transition
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 300),
+            switchInCurve: Curves.easeOut,
+            switchOutCurve: Curves.easeIn,
+            child: _success
+                ? _buildSuccess(l10n, colors)
+                : _buildForm(l10n, colors),
+          ),
         ),
       ),
     );

@@ -27,13 +27,15 @@ class SubscriptionTrackerCalendarScreen extends ConsumerWidget {
     final async = ref.watch(subscriptionTrackerCalendarProvider);
     return Scaffold(
       appBar: AppBar(title: Text(l10n.subTrackerCalendarTitle)),
-      body: async.when(
-        data: (cal) => _MonthGrid(days: cal.days),
-        loading: () => const LoadingView(),
-        error: (e, _) => ErrorView(
-          message: e.toString(),
-          retryLabel: 'Retry',
-          onRetry: () => ref.invalidate(subscriptionTrackerCalendarProvider),
+      body: SafeArea(
+        child: async.when(
+          data: (cal) => _MonthGrid(days: cal.days),
+          loading: () => const LoadingView(),
+          error: (e, _) => ErrorView(
+            message: e.toString(),
+            retryLabel: 'Retry',
+            onRetry: () => ref.invalidate(subscriptionTrackerCalendarProvider),
+          ),
         ),
       ),
     );

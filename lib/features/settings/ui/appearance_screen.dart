@@ -23,85 +23,87 @@ class AppearanceScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.appearance)),
-      body: ListView(
-        padding: const EdgeInsets.symmetric(vertical: 8),
-        children: [
-          // Section A: Theme mode
-          const ThemeSelectorTile(),
-          const Divider(height: 1),
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          children: [
+            // Section A: Theme mode
+            const ThemeSelectorTile(),
+            const Divider(height: 1),
 
-          // Section B: Accent Color
-          _sectionHeader(l10n.appearanceAccentPalette, hoomiColors),
-          ...HoomiAccentPalette.values.map(
-            (palette) => _AccentSwatchTile(palette: palette),
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          _CustomAccentTile(state: ref.watch(appearanceNotifierProvider)),
-          const Divider(height: 1),
+            // Section B: Accent Color
+            _sectionHeader(l10n.appearanceAccentPalette, hoomiColors),
+            ...HoomiAccentPalette.values.map(
+              (palette) => _AccentSwatchTile(palette: palette),
+            ),
+            const SizedBox(height: HoomiSpacing.sm),
+            _CustomAccentTile(state: ref.watch(appearanceNotifierProvider)),
+            const Divider(height: 1),
 
-          // Section C: Card Style
-          _sectionHeader(l10n.appearanceCardStyle, hoomiColors),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            child: SizedBox(
-              width: double.infinity,
-              child: SegmentedButton<HoomiCardStyle>(
-                segments: [
-                  ButtonSegment(
-                    value: HoomiCardStyle.flat,
-                    label: Text(l10n.appearanceCardFlat),
-                  ),
-                  ButtonSegment(
-                    value: HoomiCardStyle.outlined,
-                    label: Text(l10n.appearanceCardOutlined),
-                  ),
-                  ButtonSegment(
-                    value: HoomiCardStyle.elevated,
-                    label: Text(l10n.appearanceCardElevated),
-                  ),
-                ],
-                selected: {ref.watch(appearanceNotifierProvider).cardStyle},
-                onSelectionChanged: (s) => ref
-                    .read(appearanceNotifierProvider.notifier)
-                    .setCardStyle(s.first),
+            // Section C: Card Style
+            _sectionHeader(l10n.appearanceCardStyle, hoomiColors),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              child: SizedBox(
+                width: double.infinity,
+                child: SegmentedButton<HoomiCardStyle>(
+                  segments: [
+                    ButtonSegment(
+                      value: HoomiCardStyle.flat,
+                      label: Text(l10n.appearanceCardFlat),
+                    ),
+                    ButtonSegment(
+                      value: HoomiCardStyle.outlined,
+                      label: Text(l10n.appearanceCardOutlined),
+                    ),
+                    ButtonSegment(
+                      value: HoomiCardStyle.elevated,
+                      label: Text(l10n.appearanceCardElevated),
+                    ),
+                  ],
+                  selected: {ref.watch(appearanceNotifierProvider).cardStyle},
+                  onSelectionChanged: (s) => ref
+                      .read(appearanceNotifierProvider.notifier)
+                      .setCardStyle(s.first),
+                ),
               ),
             ),
-          ),
-          const Divider(height: 1),
+            const Divider(height: 1),
 
-          // Section D: Density
-          _sectionHeader(l10n.appearanceDensity, hoomiColors),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            child: SizedBox(
-              width: double.infinity,
-              child: SegmentedButton<HoomiDensity>(
-                segments: [
-                  ButtonSegment(
-                    value: HoomiDensity.compact,
-                    label: Text(l10n.appearanceDensityCompact),
-                  ),
-                  ButtonSegment(
-                    value: HoomiDensity.comfortable,
-                    label: Text(l10n.appearanceDensityComfortable),
-                  ),
-                  ButtonSegment(
-                    value: HoomiDensity.cozy,
-                    label: Text(l10n.appearanceDensityCozy),
-                  ),
-                ],
-                selected: {ref.watch(appearanceNotifierProvider).density},
-                onSelectionChanged: (s) => ref
-                    .read(appearanceNotifierProvider.notifier)
-                    .setDensity(s.first),
+            // Section D: Density
+            _sectionHeader(l10n.appearanceDensity, hoomiColors),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              child: SizedBox(
+                width: double.infinity,
+                child: SegmentedButton<HoomiDensity>(
+                  segments: [
+                    ButtonSegment(
+                      value: HoomiDensity.compact,
+                      label: Text(l10n.appearanceDensityCompact),
+                    ),
+                    ButtonSegment(
+                      value: HoomiDensity.comfortable,
+                      label: Text(l10n.appearanceDensityComfortable),
+                    ),
+                    ButtonSegment(
+                      value: HoomiDensity.cozy,
+                      label: Text(l10n.appearanceDensityCozy),
+                    ),
+                  ],
+                  selected: {ref.watch(appearanceNotifierProvider).density},
+                  onSelectionChanged: (s) => ref
+                      .read(appearanceNotifierProvider.notifier)
+                      .setDensity(s.first),
+                ),
               ),
             ),
-          ),
-          const Divider(height: 1),
+            const Divider(height: 1),
 
-          // Section E: Language
-          const LanguageSelectorTile(),
-        ],
+            // Section E: Language
+            const LanguageSelectorTile(),
+          ],
+        ),
       ),
     );
   }

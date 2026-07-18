@@ -36,16 +36,22 @@ class PrintingPrinterDetailScreen extends ConsumerWidget {
 
     if (state.status == PrintingPrinterDetailStatus.loading &&
         state.printer == null) {
-      return Scaffold(body: LoadingView(message: l10n.printingPrinterLoading));
+      return Scaffold(
+        body: SafeArea(
+          child: LoadingView(message: l10n.printingPrinterLoading),
+        ),
+      );
     }
 
     if (state.status == PrintingPrinterDetailStatus.notFound) {
       return Scaffold(
-        body: Center(
-          child: ErrorView(
-            message: l10n.printingPrinterNotFound,
-            retryLabel: l10n.printingPrinterNotFoundAction,
-            onRetry: () => Navigator.of(context).maybePop(),
+        body: SafeArea(
+          child: Center(
+            child: ErrorView(
+              message: l10n.printingPrinterNotFound,
+              retryLabel: l10n.printingPrinterNotFoundAction,
+              onRetry: () => Navigator.of(context).maybePop(),
+            ),
           ),
         ),
       );
@@ -54,11 +60,13 @@ class PrintingPrinterDetailScreen extends ConsumerWidget {
     if (state.status == PrintingPrinterDetailStatus.failure &&
         state.printer == null) {
       return Scaffold(
-        body: Center(
-          child: ErrorView(
-            message: l10n.printingPrinterNotFound,
-            retryLabel: l10n.printingPrinterNotFoundAction,
-            onRetry: () => Navigator.of(context).maybePop(),
+        body: SafeArea(
+          child: Center(
+            child: ErrorView(
+              message: l10n.printingPrinterNotFound,
+              retryLabel: l10n.printingPrinterNotFoundAction,
+              onRetry: () => Navigator.of(context).maybePop(),
+            ),
           ),
         ),
       );
@@ -108,21 +116,22 @@ class PrintingPrinterDetailScreen extends ConsumerWidget {
           ),
         ],
       ),
-      body: RefreshIndicator(
-        onRefresh: notifier.refresh,
-        child: CustomScrollView(
-          slivers: [
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  HoomiSpacing.md,
-                  HoomiSpacing.md,
-                  HoomiSpacing.md,
-                  0,
+      body: SafeArea(
+        child: RefreshIndicator(
+          onRefresh: notifier.refresh,
+          child: CustomScrollView(
+            slivers: [
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    HoomiSpacing.md,
+                    HoomiSpacing.md,
+                    HoomiSpacing.md,
+                    0,
+                  ),
+                  child: PrintingPrinterCard(printer: printer),
                 ),
-                child: PrintingPrinterCard(printer: printer),
               ),
-            ),
 
             // Connection section
             SliverToBoxAdapter(
@@ -270,6 +279,7 @@ class PrintingPrinterDetailScreen extends ConsumerWidget {
             const SliverToBoxAdapter(child: SizedBox(height: HoomiSpacing.xl2)),
           ],
         ),
+      ),
       ),
     );
   }

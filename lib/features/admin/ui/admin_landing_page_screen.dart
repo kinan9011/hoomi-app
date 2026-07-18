@@ -81,18 +81,20 @@ class _AdminLandingPageScreenState
         if (confirmed == true && context.mounted) Navigator.pop(context);
       },
       child: Scaffold(
-        body: Column(
-          children: [
-            if (state.sectionError != null)
-              AuthErrorBanner(message: state.sectionError!),
-            Expanded(
-              child: state.content.when(
-                loading: () => const LoadingView(),
-                error: (e, _) => ErrorView(message: e.toString()),
-                data: (content) => _buildForm(context, state, content),
+        body: SafeArea(
+          child: Column(
+            children: [
+              if (state.sectionError != null)
+                AuthErrorBanner(message: state.sectionError!),
+              Expanded(
+                child: state.content.when(
+                  loading: () => const LoadingView(),
+                  error: (e, _) => ErrorView(message: e.toString()),
+                  data: (content) => _buildForm(context, state, content),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

@@ -24,9 +24,10 @@ class FoodAuditScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(itemId != null ? 'Item audit log' : 'Food audit log'),
       ),
-      body: RefreshIndicator(
-        onRefresh: controller.refresh,
-        child: Builder(
+      body: SafeArea(
+        child: RefreshIndicator(
+          onRefresh: controller.refresh,
+          child: Builder(
           builder: (_) {
             if (state.isLoading && state.entries.isEmpty) {
               return const LoadingView(message: 'Loading audit log...');
@@ -91,6 +92,7 @@ class FoodAuditScreen extends ConsumerWidget {
             );
           },
         ),
+      ),
       ),
     );
   }

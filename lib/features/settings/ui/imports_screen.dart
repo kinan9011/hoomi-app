@@ -27,40 +27,42 @@ class _ImportsScreenState extends ConsumerState<ImportsScreen> {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.importsTitle)),
-      body: AbsorbPointer(
-        absorbing: _busy,
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            _SectionCard(
-              icon: Icons.download_outlined,
-              title: l10n.importsExportTitle,
-              description: l10n.importsExportDescription,
-              actionLabel: l10n.importsExportAction,
-              actionIcon: Icons.download_outlined,
-              onPressed: _onExport,
-            ),
-            const SizedBox(height: 12),
-            _SectionCard(
-              icon: Icons.upload_file_outlined,
-              title: l10n.importsImportTitle,
-              description: l10n.importsImportDescription,
-              actionLabel: l10n.importsImportAction,
-              actionIcon: Icons.upload_outlined,
-              onPressed: _onImport,
-            ),
-            if (_busy) ...[
-              const SizedBox(height: 24),
-              const Center(child: CircularProgressIndicator()),
-            ],
-            const SizedBox(height: 12),
-            Text(
-              l10n.importsHint,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
+      body: SafeArea(
+        child: AbsorbPointer(
+          absorbing: _busy,
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              _SectionCard(
+                icon: Icons.download_outlined,
+                title: l10n.importsExportTitle,
+                description: l10n.importsExportDescription,
+                actionLabel: l10n.importsExportAction,
+                actionIcon: Icons.download_outlined,
+                onPressed: _onExport,
               ),
-            ),
-          ],
+              const SizedBox(height: 12),
+              _SectionCard(
+                icon: Icons.upload_file_outlined,
+                title: l10n.importsImportTitle,
+                description: l10n.importsImportDescription,
+                actionLabel: l10n.importsImportAction,
+                actionIcon: Icons.upload_outlined,
+                onPressed: _onImport,
+              ),
+              if (_busy) ...[
+                const SizedBox(height: 24),
+                const Center(child: CircularProgressIndicator()),
+              ],
+              const SizedBox(height: 12),
+              Text(
+                l10n.importsHint,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

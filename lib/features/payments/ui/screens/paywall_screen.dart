@@ -48,17 +48,21 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
 
     return statusAsync.when(
       loading: () => Scaffold(
-        body: LoadingView(
-          message: l10n.payPaywallLoading,
-          semanticsLabel: l10n.payPaywallLoading,
+        body: SafeArea(
+          child: LoadingView(
+            message: l10n.payPaywallLoading,
+            semanticsLabel: l10n.payPaywallLoading,
+          ),
         ),
       ),
       error: (error, stackTrace) => Scaffold(
-        body: ErrorView(
-          message: l10n.payPaywallError,
-          retryLabel: l10n.payPaywallRetry,
-          onRetry: () =>
-              ref.read(subscriptionStatusNotifierProvider.notifier).refresh(),
+        body: SafeArea(
+          child: ErrorView(
+            message: l10n.payPaywallError,
+            retryLabel: l10n.payPaywallRetry,
+            onRetry: () =>
+                ref.read(subscriptionStatusNotifierProvider.notifier).refresh(),
+          ),
         ),
       ),
       data: (status) => Scaffold(

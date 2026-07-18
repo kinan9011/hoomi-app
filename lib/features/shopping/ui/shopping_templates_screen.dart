@@ -103,69 +103,75 @@ class _ShoppingTemplatesScreenState
     if (state.status == ShoppingListsStatus.loading && state.items.isEmpty) {
       return Scaffold(
         appBar: AppBar(title: Text(l10n.shoppingTemplatesTitle)),
-        body: const LoadingView(message: 'Loading templates...'),
+        body: const SafeArea(
+          child: LoadingView(message: 'Loading templates...'),
+        ),
       );
     }
 
     if (state.status == ShoppingListsStatus.failure && state.items.isEmpty) {
       return Scaffold(
         appBar: AppBar(title: Text(l10n.shoppingTemplatesTitle)),
-        body: ErrorView(
-          message:
-              'Could not load templates. Check your connection and try again.',
-          retryLabel: 'Retry',
-          onRetry: controller.retry,
+        body: SafeArea(
+          child: ErrorView(
+            message:
+                'Could not load templates. Check your connection and try again.',
+            retryLabel: 'Retry',
+            onRetry: controller.retry,
+          ),
         ),
       );
     }
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.shoppingTemplatesTitle)),
-      body: templates.isEmpty
-          ? Center(
-              child: EmptyStateView(
-                icon: Icons.dashboard_customize_outlined,
-                title: 'No templates yet',
-                subtitle:
-                    'Open any shopping list and tap "Save as template" '
-                    'to create reusable starter lists.',
-              ),
-            )
-          : RefreshIndicator(
-              onRefresh: controller.refresh,
-              child: ListView.separated(
-                padding: EdgeInsets.all(density.cardPad),
-                itemCount: templates.length,
-                separatorBuilder: (_, _) =>
-                    Divider(height: 1, color: colors.hairlineSoft),
-                itemBuilder: (_, i) {
-                  final t = templates[i];
-                  return Dismissible(
-                    key: ValueKey('template-${t.id}'),
-                    direction: DismissDirection.endToStart,
-                    background: Container(
-                      alignment: Alignment.centerRight,
-                      padding: EdgeInsets.symmetric(
-                        horizontal: density.cardPad,
+      body: SafeArea(
+        child: templates.isEmpty
+            ? Center(
+                child: EmptyStateView(
+                  icon: Icons.dashboard_customize_outlined,
+                  title: 'No templates yet',
+                  subtitle:
+                      'Open any shopping list and tap "Save as template" '
+                      'to create reusable starter lists.',
+                ),
+              )
+            : RefreshIndicator(
+                onRefresh: controller.refresh,
+                child: ListView.separated(
+                  padding: EdgeInsets.all(density.cardPad),
+                  itemCount: templates.length,
+                  separatorBuilder: (_, _) =>
+                      Divider(height: 1, color: colors.hairlineSoft),
+                  itemBuilder: (_, i) {
+                    final t = templates[i];
+                    return Dismissible(
+                      key: ValueKey('template-${t.id}'),
+                      direction: DismissDirection.endToStart,
+                      background: Container(
+                        alignment: Alignment.centerRight,
+                        padding: EdgeInsets.symmetric(
+                          horizontal: density.cardPad,
+                        ),
+                        color: colors.danger,
+                        child: const Icon(
+                          Icons.delete_outline,
+                          color: Colors.white,
+                        ),
                       ),
-                      color: colors.danger,
-                      child: const Icon(
-                        Icons.delete_outline,
-                        color: Colors.white,
+                      confirmDismiss: (_) async {
+                        await _confirmDelete(t);
+                        return false;
+                      },
+                      child: ShoppingListCard(
+                        list: t,
+                        onTap: () => _useTemplate(t),
                       ),
-                    ),
-                    confirmDismiss: (_) async {
-                      await _confirmDelete(t);
-                      return false;
-                    },
-                    child: ShoppingListCard(
-                      list: t,
-                      onTap: () => _useTemplate(t),
-                    ),
-                  );
-                },
+                    );
+                  },
+                ),
               ),
-            ),
+      ),
     );
   }
 }

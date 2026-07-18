@@ -180,9 +180,10 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
           onPressed: () => context.pop(),
         ),
       ),
-      body: Form(
-        key: _formKey,
-        child: SingleChildScrollView(
+      body: SafeArea(
+        child: Form(
+          key: _formKey,
+          child: SingleChildScrollView(
           padding: const EdgeInsets.all(HoomiSpacing.md),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -285,10 +286,13 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
             ],
           ),
         ),
+        ),
       ),
-      bottomNavigationBar: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: SizedBox(height: 64, child: _buildSubmitButton(l10n)),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(HoomiSpacing.md),
+          child: SizedBox(height: 64, child: _buildSubmitButton(l10n)),
+        ),
       ),
     );
   }
