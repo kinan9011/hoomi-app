@@ -3408,6 +3408,7 @@
   },
   "subTrackerInsightsHeader": "Insights",
   "subTrackerActivityHeader": "Activity",
+  "subTrackerInsightsLabel": "Insights",
   "subTrackerActivityEmpty": "No activity yet.",
   "subTrackerDocumentsCount": "{count, plural, =1 {1 document} other {{count} documents}}",
   "@subTrackerDocumentsCount": {

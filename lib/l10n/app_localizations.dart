@@ -12024,6 +12024,12 @@ abstract class AppLocalizations {
   /// **'Activity'**
   String get subTrackerActivityHeader;
 
+  /// No description provided for @subTrackerInsightsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Insights'**
+  String get subTrackerInsightsLabel;
+
   /// No description provided for @subTrackerActivityEmpty.
   ///
   /// In en, this message translates to:

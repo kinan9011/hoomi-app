@@ -6439,6 +6439,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subTrackerActivityHeader => 'Activity';
 
   @override
+  String get subTrackerInsightsLabel => 'Insights';
+
+  @override
   String get subTrackerActivityEmpty => 'No activity yet.';
 
   @override

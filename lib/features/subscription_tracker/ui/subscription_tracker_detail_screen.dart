@@ -9,7 +9,6 @@ import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
-import '../../../core/widgets/section_header.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/subscription_tracker_detail_controller.dart';
 import '../models/subscription_tracker_models.dart';
@@ -209,12 +208,10 @@ class SubscriptionTrackerDetailScreen extends ConsumerWidget {
         state.mutationStatus ==
         SubscriptionTrackerDetailMutationStatus.submitting;
 
-    // ─── State guards ─────────────────────────────────────────────────────────
-
     if (state.status == SubscriptionTrackerDetailStatus.loading &&
         state.detail == null) {
       return Scaffold(
-        appBar: AppBar(),
+        appBar: AppBar(backgroundColor: Colors.transparent, elevation: 0),
         body: SafeArea(
           child: LoadingView(message: l10n.subTrackerLoadingDetail),
         ),
@@ -224,7 +221,7 @@ class SubscriptionTrackerDetailScreen extends ConsumerWidget {
     if (state.status == SubscriptionTrackerDetailStatus.failure &&
         state.detail == null) {
       return Scaffold(
-        appBar: AppBar(),
+        appBar: AppBar(backgroundColor: Colors.transparent, elevation: 0),
         body: SafeArea(
           child: ErrorView(
             message: l10n.subTrackerErrorDetail,
@@ -238,7 +235,7 @@ class SubscriptionTrackerDetailScreen extends ConsumerWidget {
 
     if (state.detail == null) {
       return Scaffold(
-        appBar: AppBar(),
+        appBar: AppBar(backgroundColor: Colors.transparent, elevation: 0),
         body: const SafeArea(child: SizedBox.shrink()),
       );
     }
@@ -258,261 +255,423 @@ class SubscriptionTrackerDetailScreen extends ConsumerWidget {
       decimalDigits: 2,
     ).format(sub.amount);
 
-    // ─── Component builders ───────────────────────────────────────────────────
-
-    final statusBanner = Semantics(
-      label: 'Status: $statusLabel',
-      child: Container(
+    Widget buildHeaderCard() {
+      return Container(
         width: double.infinity,
-        padding: const EdgeInsets.symmetric(
+        margin: const EdgeInsets.symmetric(
           horizontal: HoomiSpacing.md,
           vertical: HoomiSpacing.sm,
         ),
-        color: bannerColor,
-        child: Row(
-          children: [
-            Icon(statusIcon, color: bannerTextColor, size: 18),
-            const SizedBox(width: HoomiSpacing.sm),
-            Text(
-              statusLabel,
-              style: TextStyle(
-                color: bannerTextColor,
-                fontWeight: FontWeight.w600,
-                fontSize: 14,
-              ),
+        padding: const EdgeInsets.all(HoomiSpacing.xl),
+        decoration: BoxDecoration(
+          color: colors.bgRaised,
+          borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
+          border: Border.all(color: colors.primary.withValues(alpha: 0.15)),
+          boxShadow: [
+            BoxShadow(
+              color: colors.primary.withValues(alpha: 0.05),
+              blurRadius: 24,
+              offset: const Offset(0, 8),
             ),
           ],
         ),
-      ),
-    );
-
-    final insightsBundle = state.insights != null
-        ? Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              RenewalForecastHeader(forecast: state.insights!.renewalForecast),
-              CancelReminderBanner(deadline: state.insights!.cancelReminder),
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: HoomiSpacing.md,
-                  vertical: HoomiSpacing.xs,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        sub.name,
+                        style: Theme.of(context).textTheme.headlineMedium
+                            ?.copyWith(
+                              color: colors.ink,
+                              fontWeight: FontWeight.bold,
+                            ),
+                      ),
+                      if (sub.provider.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 4.0),
+                          child: Text(
+                            sub.provider,
+                            style: Theme.of(context).textTheme.titleMedium
+                                ?.copyWith(color: colors.inkMuted),
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
-                child: Row(
-                  children: [
-                    Text(
-                      l10n.subTrackerPaymentHealthHeader,
-                      style: Theme.of(context).textTheme.labelLarge,
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
+                  decoration: BoxDecoration(
+                    color: bannerColor,
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(statusIcon, color: bannerTextColor, size: 16),
+                      const SizedBox(width: 4),
+                      Text(
+                        statusLabel,
+                        style: TextStyle(
+                          color: bannerTextColor,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: HoomiSpacing.xl),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text(
+                  amountFormatted,
+                  style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                    color: colors.primary,
+                    fontWeight: FontWeight.w800,
+                    height: 1.0,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 4.0),
+                  child: Text(
+                    '/ ${_cycleLabel(sub.billingCycle, l10n)}',
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      color: colors.inkMuted,
+                      fontWeight: FontWeight.w600,
                     ),
-                    const SizedBox(width: HoomiSpacing.sm),
-                    PaymentHealthPill(health: state.insights!.paymentHealth),
-                  ],
-                ),
-              ),
-              TagsChipRow(tags: sub.tags),
-              DocumentsSummaryTile(
-                summary: state.insights!.documents,
-                onTap: () => showModalBottomSheet<void>(
-                  context: context,
-                  isScrollControlled: true,
-                  builder: (_) => SubscriptionDocumentsSheet(
-                    subscriptionId: subscriptionId,
                   ),
                 ),
-              ),
-              if (state.insights!.priceHistory.isNotEmpty) ...[
-                const SizedBox(height: HoomiSpacing.sm),
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: HoomiSpacing.md,
-                  ),
-                  child: Text(
-                    l10n.subTrackerPriceHistoryHeader,
-                    style: Theme.of(context).textTheme.titleSmall,
-                  ),
-                ),
-                PriceHistoryList(events: state.insights!.priceHistory),
               ],
-              if (state.insights!.activity.isNotEmpty) ...[
-                const SizedBox(height: HoomiSpacing.md),
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: HoomiSpacing.md,
-                  ),
-                  child: Text(
-                    l10n.subTrackerActivityHeader,
-                    style: Theme.of(context).textTheme.titleSmall,
-                  ),
-                ),
-                ActivityTimeline(events: state.insights!.activity),
-              ],
-              const SizedBox(height: HoomiSpacing.md),
-            ],
-          )
-        : const SizedBox.shrink();
-
-    final infoSection = Padding(
-      padding: const EdgeInsets.all(HoomiSpacing.md),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SectionHeader(label: l10n.subTrackerModule),
-          _InfoRow(label: l10n.subTrackerAmount, value: amountFormatted),
-          _InfoRow(
-            label: l10n.subTrackerBillingCycle,
-            value: _cycleLabel(sub.billingCycle, l10n),
-          ),
-          _InfoRow(label: l10n.subTrackerCategory, value: sub.category),
-          if (sub.provider.isNotEmpty)
-            _InfoRow(label: l10n.subTrackerProvider, value: sub.provider),
-          _InfoRow(
-            label: l10n.subTrackerNextBilling,
-            value: fmtDate(sub.nextBilling),
-          ),
-          _InfoRow(
-            label: l10n.subTrackerStartedAt,
-            value: fmtDate(sub.startedAt),
-          ),
-          _InfoRow(
-            label: l10n.subTrackerAutoRenew,
-            value: sub.autoRenew ? 'Yes' : 'No',
-          ),
-          if (sub.paymentMethod != null && sub.paymentMethod!.isNotEmpty)
-            _InfoRow(
-              label: l10n.subTrackerPaymentMethod,
-              value: sub.paymentMethod!,
-            ),
-          if (sub.contractDuration.isNotEmpty)
-            _InfoRow(
-              label: l10n.subTrackerContractDuration,
-              value: sub.contractDuration,
-            ),
-          if (sub.cancelBy != null)
-            _InfoRow(
-              label: l10n.subTrackerCancelBy,
-              value: fmtDate(sub.cancelBy),
-            ),
-          if (sub.notes.isNotEmpty)
-            _InfoRow(label: l10n.subTrackerNotes, value: sub.notes),
-
-          const SizedBox(height: HoomiSpacing.lg),
-
-          // ─── Lifecycle actions (D-02) ─────────────────────────────
-          if (isOwner) ...[
-            SectionHeader(label: l10n.subTrackerActionsHeader),
-            const SizedBox(height: HoomiSpacing.sm),
-            _LifecycleActions(
-              status: status,
-              isSubmitting: isSubmitting,
-              onPause: () => _showPauseSheet(context),
-              onResume: () {
-                ref
-                    .read(
-                      subscriptionTrackerDetailControllerProvider(
-                        subscriptionId,
-                      ).notifier,
-                    )
-                    .resume()
-                    .then((_) {
-                      if (context.mounted) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(l10n.subTrackerResumedSuccess),
-                          ),
-                        );
-                      }
-                    });
-              },
-              onCancel: () => _showCancelSheet(context, ref, l10n, sub),
-              onReactivate: () {
-                ref
-                    .read(
-                      subscriptionTrackerDetailControllerProvider(
-                        subscriptionId,
-                      ).notifier,
-                    )
-                    .reactivate()
-                    .then((_) {
-                      if (context.mounted) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(l10n.subTrackerReactivatedSuccess),
-                          ),
-                        );
-                      }
-                    });
-              },
             ),
           ],
+        ),
+      );
+    }
 
-          const SizedBox(height: HoomiSpacing.xl2),
-        ],
-      ),
-    );
+    Widget buildQuickStatCard(IconData icon, String label, String value) {
+      return Expanded(
+        child: Container(
+          padding: const EdgeInsets.all(HoomiSpacing.md),
+          decoration: BoxDecoration(
+            color: colors.bgRaised,
+            borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
+            border: Border.all(color: colors.ink.withValues(alpha: 0.05)),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: colors.primary.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Icon(icon, color: colors.primary, size: 20),
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+              Text(
+                label,
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                value,
+                style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                  color: colors.ink,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    Widget buildDetailsList() {
+      return Container(
+        margin: const EdgeInsets.symmetric(
+          horizontal: HoomiSpacing.md,
+          vertical: HoomiSpacing.sm,
+        ),
+        padding: const EdgeInsets.all(HoomiSpacing.lg),
+        decoration: BoxDecoration(
+          color: colors.bgRaised,
+          borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
+          border: Border.all(color: colors.ink.withValues(alpha: 0.05)),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(bottom: HoomiSpacing.md),
+              child: Text(
+                l10n.subTrackerModule,
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: colors.ink,
+                ),
+              ),
+            ),
+            _InfoRow(label: l10n.subTrackerCategory, value: sub.category),
+            _InfoRow(
+              label: l10n.subTrackerStartedAt,
+              value: fmtDate(sub.startedAt),
+            ),
+            if (sub.paymentMethod != null && sub.paymentMethod!.isNotEmpty)
+              _InfoRow(
+                label: l10n.subTrackerPaymentMethod,
+                value: sub.paymentMethod!,
+              ),
+            if (sub.contractDuration.isNotEmpty)
+              _InfoRow(
+                label: l10n.subTrackerContractDuration,
+                value: sub.contractDuration,
+              ),
+            if (sub.cancelBy != null)
+              _InfoRow(
+                label: l10n.subTrackerCancelBy,
+                value: fmtDate(sub.cancelBy),
+              ),
+            if (sub.notes.isNotEmpty)
+              _InfoRow(label: l10n.subTrackerNotes, value: sub.notes),
+          ],
+        ),
+      );
+    }
+
+    Widget buildInsightsBundle() {
+      if (state.insights == null) return const SizedBox.shrink();
+
+      return Container(
+        margin: const EdgeInsets.symmetric(
+          horizontal: HoomiSpacing.md,
+          vertical: HoomiSpacing.sm,
+        ),
+        padding: const EdgeInsets.all(HoomiSpacing.lg),
+        decoration: BoxDecoration(
+          color: colors.bgRaised,
+          borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
+          border: Border.all(color: colors.ink.withValues(alpha: 0.05)),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(bottom: HoomiSpacing.md),
+              child: Text(
+                l10n.subTrackerInsightsLabel,
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: colors.ink,
+                ),
+              ),
+            ),
+            RenewalForecastHeader(forecast: state.insights!.renewalForecast),
+            const SizedBox(height: HoomiSpacing.sm),
+            CancelReminderBanner(deadline: state.insights!.cancelReminder),
+            const SizedBox(height: HoomiSpacing.md),
+            Row(
+              children: [
+                Text(
+                  l10n.subTrackerPaymentHealthHeader,
+                  style: Theme.of(
+                    context,
+                  ).textTheme.labelLarge?.copyWith(color: colors.inkMuted),
+                ),
+                const SizedBox(width: HoomiSpacing.sm),
+                PaymentHealthPill(health: state.insights!.paymentHealth),
+              ],
+            ),
+            const SizedBox(height: HoomiSpacing.md),
+            if (sub.tags.isNotEmpty) ...[
+              TagsChipRow(tags: sub.tags),
+              const SizedBox(height: HoomiSpacing.md),
+            ],
+            DocumentsSummaryTile(
+              summary: state.insights!.documents,
+              onTap: () => showModalBottomSheet<void>(
+                context: context,
+                isScrollControlled: true,
+                builder: (_) =>
+                    SubscriptionDocumentsSheet(subscriptionId: subscriptionId),
+              ),
+            ),
+            if (state.insights!.priceHistory.isNotEmpty) ...[
+              const SizedBox(height: HoomiSpacing.lg),
+              Text(
+                l10n.subTrackerPriceHistoryHeader,
+                style: Theme.of(
+                  context,
+                ).textTheme.titleSmall?.copyWith(color: colors.inkMuted),
+              ),
+              const SizedBox(height: HoomiSpacing.sm),
+              PriceHistoryList(events: state.insights!.priceHistory),
+            ],
+            if (state.insights!.activity.isNotEmpty) ...[
+              const SizedBox(height: HoomiSpacing.lg),
+              Text(
+                l10n.subTrackerActivityHeader,
+                style: Theme.of(
+                  context,
+                ).textTheme.titleSmall?.copyWith(color: colors.inkMuted),
+              ),
+              const SizedBox(height: HoomiSpacing.sm),
+              ActivityTimeline(events: state.insights!.activity),
+            ],
+          ],
+        ),
+      );
+    }
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(sub.name, maxLines: 1, overflow: TextOverflow.ellipsis),
-        backgroundColor: colors.bgRaised,
+        title: Text(
+          sub.name,
+          style: const TextStyle(fontWeight: FontWeight.w600),
+        ),
+        centerTitle: true,
+        backgroundColor: Colors.transparent,
+        elevation: 0,
         actions: [
-          if (isOwner)
-            IconButton(
-              icon: const Icon(Icons.edit_outlined),
-              tooltip: l10n.subTrackerEditTooltip,
-              onPressed: () => context.push(
-                Routes.subscriptionTrackerEdit_(id: subscriptionId),
-              ),
+          IconButton(
+            icon: const Icon(Icons.edit_rounded),
+            tooltip: l10n.subTrackerEditTooltip,
+            onPressed: () => context.push(
+              Routes.subscriptionTrackerEdit_(id: subscriptionId),
             ),
-          if (isOwner)
-            IconButton(
-              icon: const Icon(Icons.delete_outline),
-              tooltip: l10n.subTrackerDeleteTooltip,
-              onPressed: isSubmitting
-                  ? null
-                  : () => _showDeleteSheet(context, ref, l10n, sub),
-            ),
+          ),
+          IconButton(
+            icon: const Icon(Icons.delete_outline_rounded),
+            tooltip: l10n.subTrackerDeleteTooltip,
+            onPressed: isSubmitting
+                ? null
+                : () => _showDeleteSheet(context, ref, l10n, sub),
+          ),
+          const SizedBox(width: HoomiSpacing.xs),
         ],
       ),
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
-            if (constraints.maxWidth > 800) {
-              return Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 1000),
-                  child: SingleChildScrollView(
-                    child: Column(
-                      children: [
-                        statusBanner,
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: HoomiSpacing.md,
-                          ),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Expanded(flex: 3, child: infoSection),
-                              const SizedBox(width: HoomiSpacing.xl2),
-                              Expanded(flex: 2, child: insightsBundle),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
+            final isDesktop = constraints.maxWidth > 800;
+
+            final content = Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                buildHeaderCard(),
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: HoomiSpacing.md,
+                    vertical: HoomiSpacing.sm,
+                  ),
+                  child: Row(
+                    children: [
+                      buildQuickStatCard(
+                        Icons.event_rounded,
+                        l10n.subTrackerNextBilling,
+                        fmtDate(sub.nextBilling),
+                      ),
+                      const SizedBox(width: HoomiSpacing.md),
+                      buildQuickStatCard(
+                        Icons.autorenew_rounded,
+                        l10n.subTrackerAutoRenew,
+                        sub.autoRenew ? 'Yes' : 'No',
+                      ),
+                    ],
                   ),
                 ),
-              );
-            }
+                if (isDesktop)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: HoomiSpacing.sm,
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(flex: 3, child: buildDetailsList()),
+                        Expanded(flex: 2, child: buildInsightsBundle()),
+                      ],
+                    ),
+                  )
+                else ...[
+                  buildDetailsList(),
+                  buildInsightsBundle(),
+                ],
+                if (isOwner)
+                  Padding(
+                    padding: const EdgeInsets.all(HoomiSpacing.md),
+                    child: _LifecycleActions(
+                      status: status,
+                      isSubmitting: isSubmitting,
+                      onPause: () => _showPauseSheet(context),
+                      onResume: () {
+                        ref
+                            .read(
+                              subscriptionTrackerDetailControllerProvider(
+                                subscriptionId,
+                              ).notifier,
+                            )
+                            .resume()
+                            .then((_) {
+                              if (context.mounted) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      l10n.subTrackerResumedSuccess,
+                                    ),
+                                  ),
+                                );
+                              }
+                            });
+                      },
+                      onCancel: () => _showCancelSheet(context, ref, l10n, sub),
+                      onReactivate: () {
+                        ref
+                            .read(
+                              subscriptionTrackerDetailControllerProvider(
+                                subscriptionId,
+                              ).notifier,
+                            )
+                            .reactivate()
+                            .then((_) {
+                              if (context.mounted) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      l10n.subTrackerReactivatedSuccess,
+                                    ),
+                                  ),
+                                );
+                              }
+                            });
+                      },
+                    ),
+                  ),
+                const SizedBox(height: HoomiSpacing.xl2),
+              ],
+            );
 
             return Center(
               child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 600),
-                child: SingleChildScrollView(
-                  padding: EdgeInsets.zero,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [statusBanner, insightsBundle, infoSection],
-                  ),
-                ),
+                constraints: const BoxConstraints(maxWidth: 1000),
+                child: SingleChildScrollView(child: content),
               ),
             );
           },
@@ -521,8 +680,6 @@ class SubscriptionTrackerDetailScreen extends ConsumerWidget {
     );
   }
 }
-
-// ─── Info row ──────────────────────────────────────────────────────────────────
 
 class _InfoRow extends StatelessWidget {
   const _InfoRow({required this.label, required this.value});
@@ -536,21 +693,29 @@ class _InfoRow extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
 
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xs),
+      padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          SizedBox(
-            width: 140,
+          Expanded(
+            flex: 2,
             child: Text(
               label,
-              style: textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+              style: textTheme.bodyMedium?.copyWith(
+                color: colors.inkMuted,
+                fontWeight: FontWeight.w500,
+              ),
             ),
           ),
           Expanded(
+            flex: 3,
             child: Text(
               value,
-              style: textTheme.bodyMedium?.copyWith(color: colors.ink),
+              textAlign: TextAlign.right,
+              style: textTheme.titleSmall?.copyWith(
+                color: colors.ink,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ],
@@ -558,8 +723,6 @@ class _InfoRow extends StatelessWidget {
     );
   }
 }
-
-// ─── Lifecycle actions (D-02) ─────────────────────────────────────────────────
 
 class _LifecycleActions extends StatelessWidget {
   const _LifecycleActions({
@@ -582,27 +745,43 @@ class _LifecycleActions extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
-    const minSize = Size(double.infinity, 44);
+    const minSize = Size(double.infinity, 50);
 
     switch (status) {
       case _SubscriptionStatus.active:
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            OutlinedButton(
-              style: OutlinedButton.styleFrom(minimumSize: minSize),
+            FilledButton.tonal(
+              style: FilledButton.styleFrom(
+                minimumSize: minSize,
+                backgroundColor: colors.warning.withValues(alpha: 0.1),
+                foregroundColor: colors.warning,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
+                ),
+              ),
               onPressed: isSubmitting ? null : onPause,
-              child: Text(l10n.subTrackerPause),
+              child: Text(
+                l10n.subTrackerPause,
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
             ),
-            const SizedBox(height: HoomiSpacing.sm),
+            const SizedBox(height: HoomiSpacing.md),
             OutlinedButton(
               style: OutlinedButton.styleFrom(
                 minimumSize: minSize,
                 foregroundColor: colors.danger,
-                side: BorderSide(color: colors.danger),
+                side: BorderSide(color: colors.danger.withValues(alpha: 0.5)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
+                ),
               ),
               onPressed: isSubmitting ? null : onCancel,
-              child: Text(l10n.subTrackerCancel),
+              child: Text(
+                l10n.subTrackerCancel,
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
             ),
           ],
         );
@@ -612,28 +791,54 @@ class _LifecycleActions extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             FilledButton(
-              style: FilledButton.styleFrom(minimumSize: minSize),
+              style: FilledButton.styleFrom(
+                minimumSize: minSize,
+                backgroundColor: colors.primary,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
+                ),
+              ),
               onPressed: isSubmitting ? null : onResume,
-              child: Text(l10n.subTrackerResume),
+              child: Text(
+                l10n.subTrackerResume,
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
             ),
-            const SizedBox(height: HoomiSpacing.sm),
+            const SizedBox(height: HoomiSpacing.md),
             OutlinedButton(
               style: OutlinedButton.styleFrom(
                 minimumSize: minSize,
                 foregroundColor: colors.danger,
-                side: BorderSide(color: colors.danger),
+                side: BorderSide(color: colors.danger.withValues(alpha: 0.5)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
+                ),
               ),
               onPressed: isSubmitting ? null : onCancel,
-              child: Text(l10n.subTrackerCancel),
+              child: Text(
+                l10n.subTrackerCancel,
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
             ),
           ],
         );
 
       case _SubscriptionStatus.cancelled:
-        return FilledButton(
-          style: FilledButton.styleFrom(minimumSize: minSize),
+        return FilledButton.tonal(
+          style: FilledButton.styleFrom(
+            minimumSize: minSize,
+            backgroundColor: colors.primary.withValues(alpha: 0.1),
+            foregroundColor: colors.primary,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
+            ),
+          ),
           onPressed: isSubmitting ? null : onReactivate,
-          child: Text(l10n.subTrackerReactivate),
+          child: Text(
+            l10n.subTrackerReactivate,
+            style: const TextStyle(fontWeight: FontWeight.bold),
+          ),
         );
     }
   }
