@@ -68,7 +68,7 @@ class _UtilitiesReadingFormSheetState
             ),
           );
       if (!mounted) return;
-      Navigator.of(context).pop();
+      Navigator.of(context).pop(true);
     } catch (_) {
       if (!mounted) return;
       setState(() => _submitting = false);

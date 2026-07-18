@@ -8,7 +8,12 @@ import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
+import '../data/utilities_contract_list_controller.dart';
+import '../data/utilities_device_list_controller.dart';
 import '../data/utilities_meter_form_controller.dart';
+import '../data/utilities_payment_list_controller.dart';
+import '../data/utilities_prepayment_list_controller.dart';
+import '../data/utilities_reading_history_controller.dart';
 import '../data/utilities_repository.dart';
 import '../models/utilities_models.dart';
 import 'widgets/utilities_meter_edit_sheet.dart';
@@ -141,8 +146,8 @@ class _DetailScaffoldState extends ConsumerState<_DetailScaffold> {
     context.push(Routes.meterContractCreate_(id: widget.meterId));
   }
 
-  void _showReadingSheet() {
-    showModalBottomSheet<void>(
+  Future<void> _showReadingSheet() async {
+    final added = await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(
@@ -155,6 +160,10 @@ class _DetailScaffoldState extends ConsumerState<_DetailScaffold> {
         child: UtilitiesReadingFormSheet(meterId: widget.meterId),
       ),
     );
+    if (added == true) {
+      ref.invalidate(_meterDetailProvider(widget.meterId));
+      ref.invalidate(meterStatsProvider(widget.meterId));
+    }
   }
 
   void _showEditSheet(BuildContext context, AppLocalizations l10n) {
@@ -197,7 +206,19 @@ class _DetailScaffoldState extends ConsumerState<_DetailScaffold> {
         label: Text(l10n.utilitiesAddReadingTitle),
       ),
       body: SafeArea(
-        child: LayoutBuilder(
+        child: RefreshIndicator(
+          onRefresh: () async {
+            ref.invalidate(_meterDetailProvider(widget.meterId));
+            ref.invalidate(meterStatsProvider(widget.meterId));
+            ref.read(readingHistoryControllerProvider(widget.meterId).notifier).refresh();
+            ref.read(contractPaymentListControllerProvider(widget.meterId).notifier).refresh();
+            ref.read(contractListControllerProvider(widget.meterId).notifier).refresh();
+            ref.read(deviceListControllerProvider(widget.meterId).notifier).refresh();
+            try {
+              await ref.read(_meterDetailProvider(widget.meterId).future);
+            } catch (_) {}
+          },
+          child: LayoutBuilder(
           builder: (context, constraints) {
             if (constraints.maxWidth >= 800) {
               // Desktop/Tablet 2-column layout
@@ -207,6 +228,7 @@ class _DetailScaffoldState extends ConsumerState<_DetailScaffold> {
                   Expanded(
                     flex: 2,
                     child: ListView(
+                      physics: const AlwaysScrollableScrollPhysics(),
                       padding: const EdgeInsets.all(HoomiSpacing.md),
                       children: [
                         MeterDetailMeterHeader(meter: meter),
@@ -222,6 +244,7 @@ class _DetailScaffoldState extends ConsumerState<_DetailScaffold> {
                   Expanded(
                     flex: 3,
                     child: ListView(
+                      physics: const AlwaysScrollableScrollPhysics(),
                       padding: const EdgeInsets.only(
                         top: HoomiSpacing.md,
                         right: HoomiSpacing.md,
@@ -247,6 +270,7 @@ class _DetailScaffoldState extends ConsumerState<_DetailScaffold> {
 
             // Mobile Layout
             return ListView(
+              physics: const AlwaysScrollableScrollPhysics(),
               padding: const EdgeInsets.all(HoomiSpacing.md),
               children: [
                 MeterDetailMeterHeader(meter: meter),
@@ -270,6 +294,7 @@ class _DetailScaffoldState extends ConsumerState<_DetailScaffold> {
               ],
             );
           },
+        ),
         ),
       ),
     );
