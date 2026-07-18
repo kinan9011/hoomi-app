@@ -3470,5 +3470,22 @@
   "subTrackerCategoryUtilities": "Utilities (AR)",
   "subTrackerCategoryInsurance": "Insurance (AR)",
   "subTrackerCategoryFitness": "Fitness (AR)",
-  "subTrackerCategoryOther": "Other (AR)"
+  "subTrackerCategoryOther": "Other (AR)",
+  "subTrackerErrorRequired": "حقل مطلوب",
+  "subTrackerErrorInvalidNumber": "الرجاء إدخال رقم صحيح",
+  "subTrackerCurrencyUSD": "دولار أمريكي",
+  "subTrackerCurrencyEUR": "يورو",
+  "subTrackerCurrencyGBP": "جنيه إسترليني",
+  "subTrackerCurrencyAED": "درهم إماراتي",
+  "subTrackerCurrencySAR": "ريال سعودي",
+  "subTrackerCurrencyEGP": "جنيه مصري",
+  "subTrackerCurrencyTRY": "ليرة تركية",
+  "subTrackerCurrencyINR": "روبية هندية",
+  "subTrackerCurrencyCNY": "يوان صيني",
+  "subTrackerCurrencyJPY": "ين ياباني",
+  "subTrackerContract2yr": "سنتان",
+  "subTrackerContract3yr": "3 سنوات",
+  "subTrackerGeneralInfo": "معلومات عامة",
+  "subTrackerBillingDetails": "تفاصيل الفاتورة",
+  "subTrackerAdditionalInfo": "معلومات إضافية"
 }

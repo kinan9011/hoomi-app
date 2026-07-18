@@ -11398,4 +11398,55 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get subTrackerCategoryOther => 'Other (AR)';
+
+  @override
+  String get subTrackerErrorRequired => 'حقل مطلوب';
+
+  @override
+  String get subTrackerErrorInvalidNumber => 'الرجاء إدخال رقم صحيح';
+
+  @override
+  String get subTrackerCurrencyUSD => 'دولار أمريكي';
+
+  @override
+  String get subTrackerCurrencyEUR => 'يورو';
+
+  @override
+  String get subTrackerCurrencyGBP => 'جنيه إسترليني';
+
+  @override
+  String get subTrackerCurrencyAED => 'درهم إماراتي';
+
+  @override
+  String get subTrackerCurrencySAR => 'ريال سعودي';
+
+  @override
+  String get subTrackerCurrencyEGP => 'جنيه مصري';
+
+  @override
+  String get subTrackerCurrencyTRY => 'ليرة تركية';
+
+  @override
+  String get subTrackerCurrencyINR => 'روبية هندية';
+
+  @override
+  String get subTrackerCurrencyCNY => 'يوان صيني';
+
+  @override
+  String get subTrackerCurrencyJPY => 'ين ياباني';
+
+  @override
+  String get subTrackerContract2yr => 'سنتان';
+
+  @override
+  String get subTrackerContract3yr => '3 سنوات';
+
+  @override
+  String get subTrackerGeneralInfo => 'معلومات عامة';
+
+  @override
+  String get subTrackerBillingDetails => 'تفاصيل الفاتورة';
+
+  @override
+  String get subTrackerAdditionalInfo => 'معلومات إضافية';
 }

@@ -21079,6 +21079,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Other'**
   String get subTrackerCategoryOther;
+
+  /// No description provided for @subTrackerErrorRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Required field'**
+  String get subTrackerErrorRequired;
+
+  /// No description provided for @subTrackerErrorInvalidNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid number'**
+  String get subTrackerErrorInvalidNumber;
+
+  /// No description provided for @subTrackerCurrencyUSD.
+  ///
+  /// In en, this message translates to:
+  /// **'USD — US Dollar'**
+  String get subTrackerCurrencyUSD;
+
+  /// No description provided for @subTrackerCurrencyEUR.
+  ///
+  /// In en, this message translates to:
+  /// **'EUR — Euro'**
+  String get subTrackerCurrencyEUR;
+
+  /// No description provided for @subTrackerCurrencyGBP.
+  ///
+  /// In en, this message translates to:
+  /// **'GBP — British Pound'**
+  String get subTrackerCurrencyGBP;
+
+  /// No description provided for @subTrackerCurrencyAED.
+  ///
+  /// In en, this message translates to:
+  /// **'AED — UAE Dirham'**
+  String get subTrackerCurrencyAED;
+
+  /// No description provided for @subTrackerCurrencySAR.
+  ///
+  /// In en, this message translates to:
+  /// **'SAR — Saudi Riyal'**
+  String get subTrackerCurrencySAR;
+
+  /// No description provided for @subTrackerCurrencyEGP.
+  ///
+  /// In en, this message translates to:
+  /// **'EGP — Egyptian Pound'**
+  String get subTrackerCurrencyEGP;
+
+  /// No description provided for @subTrackerCurrencyTRY.
+  ///
+  /// In en, this message translates to:
+  /// **'TRY — Turkish Lira'**
+  String get subTrackerCurrencyTRY;
+
+  /// No description provided for @subTrackerCurrencyINR.
+  ///
+  /// In en, this message translates to:
+  /// **'INR — Indian Rupee'**
+  String get subTrackerCurrencyINR;
+
+  /// No description provided for @subTrackerCurrencyCNY.
+  ///
+  /// In en, this message translates to:
+  /// **'CNY — Chinese Yuan'**
+  String get subTrackerCurrencyCNY;
+
+  /// No description provided for @subTrackerCurrencyJPY.
+  ///
+  /// In en, this message translates to:
+  /// **'JPY — Japanese Yen'**
+  String get subTrackerCurrencyJPY;
+
+  /// No description provided for @subTrackerContract2yr.
+  ///
+  /// In en, this message translates to:
+  /// **'2 Years'**
+  String get subTrackerContract2yr;
+
+  /// No description provided for @subTrackerContract3yr.
+  ///
+  /// In en, this message translates to:
+  /// **'3 Years'**
+  String get subTrackerContract3yr;
+
+  /// No description provided for @subTrackerGeneralInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'General Information'**
+  String get subTrackerGeneralInfo;
+
+  /// No description provided for @subTrackerBillingDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Billing Details'**
+  String get subTrackerBillingDetails;
+
+  /// No description provided for @subTrackerAdditionalInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Additional Information'**
+  String get subTrackerAdditionalInfo;
 }
 
 class _AppLocalizationsDelegate

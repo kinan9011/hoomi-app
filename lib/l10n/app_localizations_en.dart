@@ -11430,4 +11430,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get subTrackerCategoryOther => 'Other';
+
+  @override
+  String get subTrackerErrorRequired => 'Required field';
+
+  @override
+  String get subTrackerErrorInvalidNumber => 'Please enter a valid number';
+
+  @override
+  String get subTrackerCurrencyUSD => 'USD — US Dollar';
+
+  @override
+  String get subTrackerCurrencyEUR => 'EUR — Euro';
+
+  @override
+  String get subTrackerCurrencyGBP => 'GBP — British Pound';
+
+  @override
+  String get subTrackerCurrencyAED => 'AED — UAE Dirham';
+
+  @override
+  String get subTrackerCurrencySAR => 'SAR — Saudi Riyal';
+
+  @override
+  String get subTrackerCurrencyEGP => 'EGP — Egyptian Pound';
+
+  @override
+  String get subTrackerCurrencyTRY => 'TRY — Turkish Lira';
+
+  @override
+  String get subTrackerCurrencyINR => 'INR — Indian Rupee';
+
+  @override
+  String get subTrackerCurrencyCNY => 'CNY — Chinese Yuan';
+
+  @override
+  String get subTrackerCurrencyJPY => 'JPY — Japanese Yen';
+
+  @override
+  String get subTrackerContract2yr => '2 Years';
+
+  @override
+  String get subTrackerContract3yr => '3 Years';
+
+  @override
+  String get subTrackerGeneralInfo => 'General Information';
+
+  @override
+  String get subTrackerBillingDetails => 'Billing Details';
+
+  @override
+  String get subTrackerAdditionalInfo => 'Additional Information';
 }

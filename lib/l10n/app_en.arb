@@ -7680,5 +7680,22 @@
   "subTrackerCategoryUtilities": "Utilities",
   "subTrackerCategoryInsurance": "Insurance",
   "subTrackerCategoryFitness": "Fitness",
-  "subTrackerCategoryOther": "Other"
+  "subTrackerCategoryOther": "Other",
+  "subTrackerErrorRequired": "Required field",
+  "subTrackerErrorInvalidNumber": "Please enter a valid number",
+  "subTrackerCurrencyUSD": "USD — US Dollar",
+  "subTrackerCurrencyEUR": "EUR — Euro",
+  "subTrackerCurrencyGBP": "GBP — British Pound",
+  "subTrackerCurrencyAED": "AED — UAE Dirham",
+  "subTrackerCurrencySAR": "SAR — Saudi Riyal",
+  "subTrackerCurrencyEGP": "EGP — Egyptian Pound",
+  "subTrackerCurrencyTRY": "TRY — Turkish Lira",
+  "subTrackerCurrencyINR": "INR — Indian Rupee",
+  "subTrackerCurrencyCNY": "CNY — Chinese Yuan",
+  "subTrackerCurrencyJPY": "JPY — Japanese Yen",
+  "subTrackerContract2yr": "2 Years",
+  "subTrackerContract3yr": "3 Years",
+  "subTrackerGeneralInfo": "General Information",
+  "subTrackerBillingDetails": "Billing Details",
+  "subTrackerAdditionalInfo": "Additional Information"
 }

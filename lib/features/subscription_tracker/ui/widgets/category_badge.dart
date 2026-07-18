@@ -17,25 +17,30 @@ class CategoryBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final typo = Theme.of(context).extension<HoomiTypography>()!;
     final l10n = AppLocalizations.of(context)!;
-    final color = _categoryColor(category);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final color = _categoryColor(category, isDark);
+    final labelText = _localizedLabel(category, l10n);
 
     return Semantics(
-      label: 'Category: $category',
+      label: labelText,
       child: Container(
         padding: const EdgeInsets.symmetric(
-          horizontal: HoomiSpacing.sm,
+          horizontal: HoomiSpacing.md,
           vertical: HoomiSpacing.xs,
         ),
         decoration: BoxDecoration(
-          // ignore: deprecated_member_use
-          color: color.withValues(alpha: 0.15),
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
+          color: color.withValues(alpha: isDark ? 0.25 : 0.15),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: color.withValues(alpha: isDark ? 0.4 : 0.2),
+            width: 1,
+          ),
         ),
         child: Text(
-          _localizedLabel(category, l10n),
+          labelText,
           style: typo.labelStrong.copyWith(
             fontSize: 13,
-            fontWeight: FontWeight.w600,
+            fontWeight: FontWeight.w700,
             color: color,
           ),
         ),
@@ -45,21 +50,31 @@ class CategoryBadge extends StatelessWidget {
 }
 
 /// Returns the Material color for a given subscription category.
-///
-/// D-01 map: streaming=purple, software=blue, utilities=green,
-/// insurance=orange, fitness=red, default=grey.
-Color _categoryColor(String category) {
-  return switch (category.toLowerCase()) {
-    'streaming' => Colors.purple,
-    'software' => Colors.blue,
-    'utilities' => Colors.green,
-    'insurance' => Colors.orange,
-    'fitness' => Colors.red,
-    _ => Colors.grey,
-  };
+Color _categoryColor(String category, bool isDark) {
+  switch (category.toLowerCase()) {
+    case 'streaming':
+      return isDark ? Colors.purpleAccent : Colors.purple;
+    case 'software':
+      return isDark ? Colors.blueAccent : Colors.blue;
+    case 'utilities':
+      return isDark ? Colors.greenAccent : Colors.green;
+    case 'insurance':
+      return isDark ? Colors.orangeAccent : Colors.orange;
+    case 'fitness':
+      return isDark ? Colors.redAccent : Colors.red;
+    default:
+      return isDark ? Colors.grey.shade400 : Colors.grey.shade700;
+  }
 }
 
 String _localizedLabel(String category, AppLocalizations l10n) {
-  if (category.isEmpty) return 'Other';
-  return '${category[0].toUpperCase()}${category.substring(1)}';
+  return switch (category.toLowerCase()) {
+    'streaming' => l10n.subTrackerCategoryStreaming,
+    'software' => l10n.subTrackerCategorySoftware,
+    'utilities' => l10n.subTrackerCategoryUtilities,
+    'insurance' => l10n.subTrackerCategoryInsurance,
+    'fitness' => l10n.subTrackerCategoryFitness,
+    'other' => l10n.subTrackerCategoryOther,
+    _ => l10n.subTrackerCategoryOther,
+  };
 }

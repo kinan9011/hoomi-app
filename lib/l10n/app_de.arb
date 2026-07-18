@@ -381,5 +381,22 @@
   "subTrackerCategoryUtilities": "Utilities (DE)",
   "subTrackerCategoryInsurance": "Insurance (DE)",
   "subTrackerCategoryFitness": "Fitness (DE)",
-  "subTrackerCategoryOther": "Other (DE)"
+  "subTrackerCategoryOther": "Other (DE)",
+  "subTrackerErrorRequired": "Pflichtfeld",
+  "subTrackerErrorInvalidNumber": "Bitte geben Sie eine gültige Zahl ein",
+  "subTrackerCurrencyUSD": "USD — US-Dollar",
+  "subTrackerCurrencyEUR": "EUR — Euro",
+  "subTrackerCurrencyGBP": "GBP — Britisches Pfund",
+  "subTrackerCurrencyAED": "AED — VAE-Dirham",
+  "subTrackerCurrencySAR": "SAR — Saudi-Riyal",
+  "subTrackerCurrencyEGP": "EGP — Ägyptisches Pfund",
+  "subTrackerCurrencyTRY": "TRY — Türkische Lira",
+  "subTrackerCurrencyINR": "INR — Indische Rupie",
+  "subTrackerCurrencyCNY": "CNY — Chinesischer Yuan",
+  "subTrackerCurrencyJPY": "JPY — Japanischer Yen",
+  "subTrackerContract2yr": "2 Jahre",
+  "subTrackerContract3yr": "3 Jahre",
+  "subTrackerGeneralInfo": "Allgemeine Informationen",
+  "subTrackerBillingDetails": "Rechnungsdetails",
+  "subTrackerAdditionalInfo": "Zusätzliche Informationen"
 }
