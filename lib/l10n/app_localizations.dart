@@ -20605,6 +20605,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel'**
   String get recipeGalleryCancel;
+
+  /// No description provided for @utilitiesFilterTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter Utilities'**
+  String get utilitiesFilterTooltip;
+
+  /// No description provided for @utilitiesSortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort Utilities'**
+  String get utilitiesSortBy;
+
+  /// No description provided for @utilitiesRefreshAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh Utilities'**
+  String get utilitiesRefreshAction;
+
+  /// No description provided for @error.
+  ///
+  /// In en, this message translates to:
+  /// **'Error'**
+  String get error;
 }
 
 class _AppLocalizationsDelegate

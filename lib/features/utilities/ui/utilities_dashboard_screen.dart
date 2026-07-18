@@ -28,6 +28,8 @@ const _allMeterTypes = <MeterType>{
 const _typeQueryParam = 'type';
 const _searchQueryParam = 'q';
 
+enum UtilitiesViewMode { list, grid, table }
+
 class UtilitiesDashboardScreen extends ConsumerStatefulWidget {
   const UtilitiesDashboardScreen({super.key});
 
@@ -39,15 +41,23 @@ class UtilitiesDashboardScreen extends ConsumerStatefulWidget {
 class _UtilitiesDashboardScreenState
     extends ConsumerState<UtilitiesDashboardScreen> {
   late final TextEditingController _searchController;
+  late final FocusNode _searchFocusNode;
   Timer? _searchDebounce;
   Set<MeterType> _selectedTypes = const <MeterType>{};
   String _searchQuery = '';
+  UtilitiesViewMode _viewMode = UtilitiesViewMode.grid;
 
   @override
   void initState() {
     super.initState();
     _searchController = TextEditingController();
+    _searchFocusNode = FocusNode();
+    _searchFocusNode.addListener(_onSearchFocusChanged);
     WidgetsBinding.instance.addPostFrameCallback((_) => _hydrateFromRoute());
+  }
+
+  void _onSearchFocusChanged() {
+    if (mounted) setState(() {});
   }
 
   @override
@@ -58,6 +68,8 @@ class _UtilitiesDashboardScreenState
 
   @override
   void dispose() {
+    _searchFocusNode.removeListener(_onSearchFocusChanged);
+    _searchFocusNode.dispose();
     _searchDebounce?.cancel();
     _searchController.dispose();
     super.dispose();
@@ -151,7 +163,9 @@ class _UtilitiesDashboardScreenState
         body: SafeArea(
           child: RefreshIndicator(
             onRefresh: controller.refresh,
-            child: _buildScrollableSingle(_buildLoadingSkeleton(context, colors)),
+            child: _buildScrollableSingle(
+              _buildLoadingSkeleton(context, colors),
+            ),
           ),
         ),
       );
@@ -247,9 +261,9 @@ class _UtilitiesDashboardScreenState
                     ),
                     actions: [
                       IconButton(
-                        icon: const Icon(Icons.add),
-                        tooltip: l10n.utilitiesAddMeterTooltip,
-                        onPressed: () => context.push(Routes.metersCreate_),
+                        tooltip: l10n.utilitiesRefreshAction,
+                        icon: const Icon(Icons.refresh),
+                        onPressed: controller.refresh,
                       ),
                     ],
                   ),
@@ -259,49 +273,112 @@ class _UtilitiesDashboardScreenState
                         hPad,
                         HoomiSpacing.sm,
                         hPad,
-                        HoomiSpacing.xs,
+                        0,
                       ),
-                      child: TextField(
-                        controller: _searchController,
-                        onChanged: _onSearchChanged,
-                        textInputAction: TextInputAction.search,
-                        decoration: InputDecoration(
-                          prefixIcon: const Icon(Icons.search),
-                          suffixIcon: _searchQuery.isEmpty
-                              ? null
-                              : IconButton(
-                                  tooltip: l10n.utilitiesClearSearchTooltip,
-                                  icon: const Icon(Icons.close),
-                                  onPressed: () {
-                                    _searchController.clear();
-                                    _onSearchChanged('');
-                                  },
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: TextField(
+                              controller: _searchController,
+                              focusNode: _searchFocusNode,
+                              onChanged: _onSearchChanged,
+                              textInputAction: TextInputAction.search,
+                              decoration: InputDecoration(
+                                hintText: l10n.utilitiesSearchHint,
+                                prefixIcon: const Icon(Icons.search_outlined),
+                                suffixIcon: _searchFocusNode.hasFocus || _searchQuery.isNotEmpty
+                                    ? IconButton(
+                                        icon: const Icon(Icons.clear),
+                                        onPressed: () {
+                                          if (_searchQuery.isNotEmpty) {
+                                            _searchController.clear();
+                                            _onSearchChanged('');
+                                          } else {
+                                            _searchFocusNode.unfocus();
+                                          }
+                                        },
+                                      )
+                                    : null,
+                                filled: true,
+                                fillColor: colors.surfaceAlt,
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                                  borderSide: BorderSide.none,
                                 ),
-                          hintText: l10n.utilitiesSearchHint,
-                          filled: true,
-                          fillColor: colors.surface,
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(
-                              HoomiSpacing.radiusMd,
+                                contentPadding: const EdgeInsets.symmetric(
+                                  horizontal: HoomiSpacing.sm,
+                                  vertical: HoomiSpacing.sm,
+                                ),
+                              ),
                             ),
-                            borderSide: BorderSide.none,
                           ),
-                          contentPadding: const EdgeInsets.symmetric(
-                            horizontal: HoomiSpacing.sm,
-                            vertical: HoomiSpacing.sm,
+                          AnimatedSize(
+                            duration: const Duration(milliseconds: 300),
+                            curve: Curves.easeOutCubic,
+                            child: _searchFocusNode.hasFocus
+                                ? const SizedBox(width: 0)
+                                : SingleChildScrollView(
+                                    scrollDirection: Axis.horizontal,
+                                    physics: const NeverScrollableScrollPhysics(),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Stack(
+                                          alignment: Alignment.center,
+                                          children: [
+                                            IconButton(
+                                              icon: const Icon(Icons.tune_outlined),
+                                              tooltip: l10n.utilitiesFilterTooltip,
+                                              onPressed: () => _showFilterSheet(context),
+                                            ),
+                                            if (_selectedTypes.isNotEmpty)
+                                              Positioned(
+                                                top: 8,
+                                                right: 8,
+                                                child: Container(
+                                                  width: 16,
+                                                  height: 16,
+                                                  decoration: BoxDecoration(
+                                                    color: colors.accent,
+                                                    shape: BoxShape.circle,
+                                                  ),
+                                                  child: Center(
+                                                    child: Text(
+                                                      '${_selectedTypes.length}',
+                                                      style: TextStyle(
+                                                        fontSize: 10,
+                                                        fontWeight: FontWeight.w700,
+                                                        color: colors.accentInk,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                          ],
+                                        ),
+                                        IconButton(
+                                          icon: const Icon(Icons.swap_vert),
+                                          tooltip: l10n.utilitiesSortBy,
+                                          onPressed: _showSortSheet,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
                           ),
-                        ),
+                        ],
                       ),
                     ),
                   ),
                   SliverToBoxAdapter(
-                    child: Semantics(
-                      label: l10n.utilitiesFilterByType,
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(
-                          vertical: HoomiSpacing.sm,
-                        ),
-                        child: _buildTypeFilterRow(context, l10n, colors, hPad),
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: hPad, vertical: HoomiSpacing.sm),
+                      child: Row(
+                        children: [
+                          _ViewToggle(
+                            viewMode: _viewMode,
+                            onChanged: (v) => setState(() => _viewMode = v),
+                          ),
+                        ],
                       ),
                     ),
                   ),
@@ -310,7 +387,7 @@ class _UtilitiesDashboardScreenState
                       hasScrollBody: false,
                       child: _buildNoMatchesState(context, l10n, colors),
                     )
-                  else
+                  else if (_viewMode == UtilitiesViewMode.grid)
                     SliverPadding(
                       padding: EdgeInsets.fromLTRB(
                         hPad,
@@ -318,20 +395,28 @@ class _UtilitiesDashboardScreenState
                         hPad,
                         0,
                       ),
-                      sliver: SliverList(
+                      sliver: SliverGrid(
+                        gridDelegate:
+                            const SliverGridDelegateWithMaxCrossAxisExtent(
+                              maxCrossAxisExtent: 400,
+                              mainAxisExtent: 130,
+                              mainAxisSpacing: HoomiSpacing.sm,
+                              crossAxisSpacing: HoomiSpacing.sm,
+                            ),
                         delegate: SliverChildBuilderDelegate(
-                          (context, index) => Padding(
-                            padding: const EdgeInsets.only(
-                              bottom: HoomiSpacing.sm,
-                            ),
-                            child: _buildCard(
-                              context,
-                              filtered[index],
-                              metersState,
-                            ),
-                          ),
+                          (context, index) =>
+                              _buildCard(context, filtered[index], metersState),
                           childCount: filtered.length,
                         ),
+                      ),
+                    )
+                  else
+                    SliverPadding(
+                      padding: EdgeInsets.fromLTRB(hPad, HoomiSpacing.xs, hPad, 0),
+                      sliver: SliverList.separated(
+                        itemCount: filtered.length,
+                        separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.sm),
+                        itemBuilder: (context, index) => _buildCard(context, filtered[index], metersState),
                       ),
                     ),
                   const SliverPadding(
@@ -362,48 +447,76 @@ class _UtilitiesDashboardScreenState
     );
   }
 
-  Widget _buildTypeFilterRow(
-    BuildContext context,
-    AppLocalizations l10n,
-    HoomiColors colors,
-    double hPad,
-  ) {
-    return SizedBox(
-      height: 40,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        padding: EdgeInsets.symmetric(horizontal: hPad),
-        itemCount: _allMeterTypes.length,
-        separatorBuilder: (_, _) => const SizedBox(width: HoomiSpacing.xs),
-        itemBuilder: (context, index) {
-          final type = _allMeterTypes.elementAt(index);
-          final selected = _selectedTypes.contains(type);
-          return FilterChip(
-            selected: selected,
-            showCheckmark: false,
-            avatar: Icon(
-              meterTypeIcon(type),
-              size: 16,
-              color: selected ? colors.accentInk : meterTypeColor(colors, type),
-            ),
-            label: Text(meterTypeLabel(l10n, type)),
-            onSelected: (_) => _toggleType(type),
-            selectedColor: colors.accent,
-            backgroundColor: colors.surface,
-            labelStyle: TextStyle(
-              color: selected ? colors.accentInk : colors.ink,
-              fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-            ),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
-              side: BorderSide(
-                color: selected ? colors.accent : colors.hairlineSoft,
-              ),
-            ),
-          );
-        },
+  Future<void> _showFilterSheet(BuildContext context) async {
+    final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    
+    await showModalBottomSheet<void>(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(HoomiSpacing.radiusXl)),
       ),
+      builder: (ctx) {
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(HoomiSpacing.lg),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.utilitiesFilterByType,
+                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                ),
+                const SizedBox(height: HoomiSpacing.md),
+                StatefulBuilder(
+                  builder: (context, setStateSheet) {
+                    return Wrap(
+                      spacing: HoomiSpacing.xs,
+                      runSpacing: HoomiSpacing.xs,
+                      children: _allMeterTypes.map((type) {
+                        final selected = _selectedTypes.contains(type);
+                        return FilterChip(
+                          selected: selected,
+                          showCheckmark: false,
+                          avatar: Icon(
+                            meterTypeIcon(type),
+                            size: 16,
+                            color: selected ? colors.accentInk : meterTypeColor(colors, type),
+                          ),
+                          label: Text(meterTypeLabel(l10n, type)),
+                          onSelected: (_) {
+                            _toggleType(type);
+                            setStateSheet(() {});
+                          },
+                          selectedColor: colors.accent,
+                          backgroundColor: colors.surface,
+                          labelStyle: TextStyle(
+                            color: selected ? colors.accentInk : colors.ink,
+                            fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
+                            side: BorderSide(
+                              color: selected ? colors.accent : colors.hairlineSoft,
+                            ),
+                          ),
+                        );
+                      }).toList(),
+                    );
+                  }
+                ),
+                const SizedBox(height: HoomiSpacing.xl),
+              ],
+            ),
+          ),
+        );
+      },
     );
+  }
+
+  Future<void> _showSortSheet() async {
+    // Basic sort placeholder
   }
 
   Widget _buildNoMatchesState(
@@ -436,10 +549,20 @@ class _UtilitiesDashboardScreenState
   }
 
   Widget _buildLoadingSkeleton(BuildContext context, HoomiColors colors) {
-    return ListView.builder(
+    return Padding(
       padding: const EdgeInsets.all(HoomiSpacing.md),
-      itemCount: 3,
-      itemBuilder: (context, _) => _CardSkeleton(colors: colors),
+      child: Wrap(
+        spacing: HoomiSpacing.sm,
+        runSpacing: HoomiSpacing.sm,
+        children: [
+          for (var i = 0; i < 3; i++)
+            SizedBox(
+              width: 380,
+              height: 120,
+              child: _CardSkeleton(colors: colors),
+            ),
+        ],
+      ),
     );
   }
 
@@ -471,6 +594,37 @@ class _UtilitiesDashboardScreenState
   }
 }
 
+class _ViewToggle extends StatelessWidget {
+  const _ViewToggle({required this.viewMode, required this.onChanged});
+
+  final UtilitiesViewMode viewMode;
+  final ValueChanged<UtilitiesViewMode> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return SegmentedButton<UtilitiesViewMode>(
+      segments: const [
+        ButtonSegment(
+          value: UtilitiesViewMode.list,
+          icon: Icon(Icons.format_list_bulleted),
+        ),
+        ButtonSegment(
+          value: UtilitiesViewMode.grid,
+          icon: Icon(Icons.grid_view_outlined),
+        ),
+        ButtonSegment(
+          value: UtilitiesViewMode.table,
+          icon: Icon(Icons.table_chart_outlined),
+        ),
+      ],
+      selected: {viewMode},
+      onSelectionChanged: (s) => onChanged(s.first),
+      showSelectedIcon: false,
+      style: const ButtonStyle(visualDensity: VisualDensity.compact),
+    );
+  }
+}
+
 class _CardSkeleton extends StatelessWidget {
   const _CardSkeleton({required this.colors});
   final HoomiColors colors;
@@ -479,8 +633,6 @@ class _CardSkeleton extends StatelessWidget {
   Widget build(BuildContext context) {
     final base = colors.hairlineSoft;
     return Container(
-      margin: const EdgeInsets.only(bottom: HoomiSpacing.sm),
-      height: 96,
       decoration: BoxDecoration(
         color: colors.surface,
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
@@ -504,7 +656,7 @@ class _CardSkeleton extends StatelessWidget {
                 const SizedBox(height: HoomiSpacing.sm),
                 Container(width: 90, height: 10, color: base),
                 const SizedBox(height: HoomiSpacing.xs),
-                Container(width: 200, height: 10, color: base),
+                Container(width: double.infinity, height: 10, color: base),
               ],
             ),
           ),

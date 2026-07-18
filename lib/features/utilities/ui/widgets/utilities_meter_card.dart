@@ -105,144 +105,149 @@ class UtilitiesMeterCard extends ConsumerWidget {
 
     return Semantics(
       label: l10n.utilitiesMeterCardSemantics(meter.name, typeStr, meter.unit),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-        child: Container(
-          decoration: BoxDecoration(
-            color: colors.surface,
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-            border: Border.all(color: colors.hairlineSoft, width: 1),
-          ),
-          padding: EdgeInsets.all(density.cardPad),
-          child: Row(
-            children: [
-              Semantics(
-                label: l10n.utilitiesTypeIconSemantics(typeStr),
-                excludeSemantics: true,
-                child: Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: typeColor.withValues(alpha: 0.12),
+      child: Material(
+        color: colors.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+          side: BorderSide(color: colors.hairlineSoft, width: 1),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: EdgeInsets.all(density.cardPad),
+            child: Row(
+              children: [
+                Semantics(
+                  label: l10n.utilitiesTypeIconSemantics(typeStr),
+                  excludeSemantics: true,
+                  child: Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: typeColor.withValues(alpha: 0.12),
+                    ),
+                    child: Icon(typeIcon, size: 20, color: typeColor),
                   ),
-                  child: Icon(typeIcon, size: 20, color: typeColor),
                 ),
-              ),
-              const SizedBox(width: HoomiSpacing.md),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      meter.name,
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                        color: colors.ink,
+                const SizedBox(width: HoomiSpacing.md),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        meter.name,
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                          color: colors.ink,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: HoomiSpacing.xs),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            typeStr,
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w500,
-                              color: colors.inkSoft,
+                      const SizedBox(height: HoomiSpacing.xs),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              typeStr,
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w500,
+                                color: colors.inkSoft,
+                              ),
                             ),
                           ),
-                        ),
-                        if (statsLoading)
-                          Text(
-                            l10n.utilitiesCardLoadingStats,
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: colors.inkMuted,
+                          if (statsLoading)
+                            Text(
+                              l10n.utilitiesCardLoadingStats,
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: colors.inkMuted,
+                              ),
+                            )
+                          else if (stats != null)
+                            Text(
+                              l10n.utilitiesCardConsumed(
+                                _formatConsumed(stats!.consumed),
+                                meter.unit,
+                              ),
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: colors.inkMuted,
+                              ),
                             ),
-                          )
-                        else if (stats != null)
-                          Text(
-                            l10n.utilitiesCardConsumed(
-                              _formatConsumed(stats!.consumed),
-                              meter.unit,
-                            ),
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: colors.inkMuted,
-                            ),
-                          ),
-                      ],
-                    ),
-                    const SizedBox(height: HoomiSpacing.xs),
-                    Row(
-                      children: [
-                        Container(
-                          width: 8,
-                          height: 8,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: statusColor,
-                          ),
-                        ),
-                        const SizedBox(width: HoomiSpacing.xs),
-                        Expanded(
-                          child: Text(
-                            stats == null
-                                ? statusLabel
-                                : l10n.utilitiesCardBalance(
-                                    signedAmount(stats!.balance),
-                                  ),
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w500,
-                              color: colors.ink,
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                        const SizedBox(width: HoomiSpacing.sm),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: HoomiSpacing.xs,
-                            vertical: 2,
-                          ),
-                          decoration: BoxDecoration(
-                            color: statusColor.withValues(alpha: 0.12),
-                            borderRadius: BorderRadius.circular(
-                              HoomiSpacing.radiusXs,
-                            ),
-                          ),
-                          child: Text(
-                            statusLabel,
-                            style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w600,
+                        ],
+                      ),
+                      const SizedBox(height: HoomiSpacing.xs),
+                      Row(
+                        children: [
+                          Container(
+                            width: 8,
+                            height: 8,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
                               color: statusColor,
                             ),
                           ),
+                          const SizedBox(width: HoomiSpacing.xs),
+                          Expanded(
+                            child: Text(
+                              stats == null
+                                  ? statusLabel
+                                  : l10n.utilitiesCardBalance(
+                                      signedAmount(stats!.balance),
+                                    ),
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w500,
+                                color: colors.ink,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          const SizedBox(width: HoomiSpacing.sm),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: HoomiSpacing.xs,
+                              vertical: 2,
+                            ),
+                            decoration: BoxDecoration(
+                              color: statusColor.withValues(alpha: 0.12),
+                              borderRadius: BorderRadius.circular(
+                                HoomiSpacing.radiusXs,
+                              ),
+                            ),
+                            child: Text(
+                              statusLabel,
+                              style: TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
+                                color: statusColor,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      if (stats != null) ...[
+                        const SizedBox(height: HoomiSpacing.xs),
+                        Text(
+                          l10n.utilitiesCardCostToDate(
+                            stats!.costToDate.total.toStringAsFixed(2),
+                          ),
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: colors.inkMuted,
+                          ),
                         ),
                       ],
-                    ),
-                    if (stats != null) ...[
-                      const SizedBox(height: HoomiSpacing.xs),
-                      Text(
-                        l10n.utilitiesCardCostToDate(
-                          stats!.costToDate.total.toStringAsFixed(2),
-                        ),
-                        style: TextStyle(fontSize: 11, color: colors.inkMuted),
-                      ),
                     ],
-                  ],
+                  ),
                 ),
-              ),
-              const SizedBox(width: HoomiSpacing.sm),
-              Icon(Icons.chevron_right, color: colors.inkMuted, size: 20),
-            ],
+                const SizedBox(width: HoomiSpacing.sm),
+                Icon(Icons.chevron_right, color: colors.inkMuted, size: 20),
+              ],
+            ),
           ),
         ),
       ),

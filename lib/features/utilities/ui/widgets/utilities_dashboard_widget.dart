@@ -31,7 +31,7 @@ class UtilitiesDashboardWidget extends ConsumerWidget {
     if (async.hasError) {
       return HoomiCard(
         child: Text(
-          '—',
+          l10n.error,
           style: theme.textTheme.bodySmall?.copyWith(color: colors.inkMuted),
         ),
       );
@@ -73,27 +73,26 @@ class UtilitiesDashboardWidget extends ConsumerWidget {
           ],
         ),
         const SizedBox(height: HoomiSpacing.sm),
-        Row(
+        Wrap(
+          spacing: HoomiSpacing.sm,
+          runSpacing: HoomiSpacing.sm,
           children: [
             _MetricChip(
               label: l10n.utilitiesCostEngineConsumed,
               value: data.meterStats.consumed.toStringAsFixed(1),
               colors: colors,
             ),
-            const SizedBox(width: HoomiSpacing.sm),
             _MetricChip(
               label: l10n.utilitiesCostEngineCost,
               value: data.meterStats.costToDate.total.toStringAsFixed(2),
               colors: colors,
             ),
-            if (data.meterStats.anomalies.isNotEmpty) ...[
-              const SizedBox(width: HoomiSpacing.sm),
+            if (data.meterStats.anomalies.isNotEmpty)
               _MetricChip(
                 label: l10n.utilitiesCostEnginePrepayBalance,
                 value: data.meterStats.anomalies.length.toString(),
                 colors: colors,
               ),
-            ],
           ],
         ),
       ],

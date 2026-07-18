@@ -119,9 +119,7 @@ class _UtilitiesReadingHistoryScreenState
     // State guard 1: loading with no data yet
     if (state.status == ReadingHistoryStatus.loading &&
         state.readings.isEmpty) {
-      return const Scaffold(
-        body: SafeArea(child: LoadingView()),
-      );
+      return const Scaffold(body: SafeArea(child: LoadingView()));
     }
 
     // State guard 2: failure with no data
@@ -210,27 +208,29 @@ class _UtilitiesReadingHistoryScreenState
       ),
       body: SafeArea(
         child: ListView.builder(
-        controller: _scrollController,
-        itemCount: state.readings.length + (state.hasMore ? 1 : 0),
-        itemBuilder: (ctx, i) {
-          if (i < state.readings.length) {
-            return _ReadingRow(
-              reading: state.readings[i],
-              colors: colors,
+          controller: _scrollController,
+          itemCount: state.readings.length + (state.hasMore ? 1 : 0),
+          itemBuilder: (ctx, i) {
+            if (i < state.readings.length) {
+              return _ReadingRow(
+                reading: state.readings[i],
+                colors: colors,
+                l10n: l10n,
+              );
+            }
+            return _LoadMoreFooter(
+              isLoading: state.isLoadingMore,
+              hasError: state.isLoadingMoreError,
+              onLoadMore: () => ref
+                  .read(
+                    readingHistoryControllerProvider(widget.meterId).notifier,
+                  )
+                  .loadMore(),
               l10n: l10n,
+              colors: colors,
             );
-          }
-          return _LoadMoreFooter(
-            isLoading: state.isLoadingMore,
-            hasError: state.isLoadingMoreError,
-            onLoadMore: () => ref
-                .read(readingHistoryControllerProvider(widget.meterId).notifier)
-                .loadMore(),
-            l10n: l10n,
-            colors: colors,
-          );
-        },
-      ),
+          },
+        ),
       ),
     );
   }

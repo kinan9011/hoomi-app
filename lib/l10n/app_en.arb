@@ -7562,4 +7562,8 @@
   "recipeCreateInstructionsRequired": "Instructions are required",
   "recipeGallerySave": "Save",
   "recipeGalleryCancel": "Cancel"
+  ,"utilitiesFilterTooltip": "Filter Utilities",
+  "utilitiesSortBy": "Sort Utilities",
+  "utilitiesRefreshAction": "Refresh Utilities",
+  "error": "Error"
 }

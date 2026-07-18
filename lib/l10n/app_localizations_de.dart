@@ -11170,4 +11170,16 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get recipeGalleryCancel => '[DE] Cancel';
+
+  @override
+  String get utilitiesFilterTooltip => 'Filter Utilities';
+
+  @override
+  String get utilitiesSortBy => 'Sort Utilities';
+
+  @override
+  String get utilitiesRefreshAction => 'Refresh Utilities';
+
+  @override
+  String get error => 'Error';
 }
