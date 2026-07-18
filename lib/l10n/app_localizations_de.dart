@@ -11356,4 +11356,62 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get utilitiesContractPrepaymentCycleHelp =>
       'How often your prepayment is made. Example: Monthly or Quarterly.';
+
+  @override
+  String get subTrackerFilterByCategory => 'Filter by Category (DE)';
+
+  @override
+  String get subTrackerFilterByStatus => 'Filter by Status (DE)';
+
+  @override
+  String get subTrackerClearFilters => 'Clear filters (DE)';
+
+  @override
+  String get subTrackerFilterTooltip => 'Filter subscriptions (DE)';
+
+  @override
+  String get subTrackerNoMatchesTitle => 'No subscriptions found (DE)';
+
+  @override
+  String get subTrackerNoMatchesBody =>
+      'Try adjusting your search or filters. (DE)';
+
+  @override
+  String get subTrackerViewMode => 'View Mode (DE)';
+
+  @override
+  String get subTrackerColumns => 'Columns (DE)';
+
+  @override
+  String get subTrackerColumnName => 'Name (DE)';
+
+  @override
+  String get subTrackerColumnCategory => 'Category (DE)';
+
+  @override
+  String get subTrackerColumnAmount => 'Amount (DE)';
+
+  @override
+  String get subTrackerColumnNextBilling => 'Next Billing (DE)';
+
+  @override
+  String get subTrackerColumnStatus => 'Status (DE)';
+
+  @override
+  String get subTrackerCategoryStreaming => 'Streaming (DE)';
+
+  @override
+  String get subTrackerCategorySoftware => 'Software (DE)';
+
+  @override
+  String get subTrackerCategoryUtilities => 'Utilities (DE)';
+
+  @override
+  String get subTrackerCategoryInsurance => 'Insurance (DE)';
+
+  @override
+  String get subTrackerCategoryFitness => 'Fitness (DE)';
+
+  @override
+  String get subTrackerCategoryOther => 'Other (DE)';
 }

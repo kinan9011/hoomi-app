@@ -11308,4 +11308,62 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get utilitiesContractPrepaymentCycleHelp =>
       'How often your prepayment is made. Example: Monthly or Quarterly.';
+
+  @override
+  String get subTrackerFilterByCategory => 'Filter by Category (AR)';
+
+  @override
+  String get subTrackerFilterByStatus => 'Filter by Status (AR)';
+
+  @override
+  String get subTrackerClearFilters => 'Clear filters (AR)';
+
+  @override
+  String get subTrackerFilterTooltip => 'Filter subscriptions (AR)';
+
+  @override
+  String get subTrackerNoMatchesTitle => 'No subscriptions found (AR)';
+
+  @override
+  String get subTrackerNoMatchesBody =>
+      'Try adjusting your search or filters. (AR)';
+
+  @override
+  String get subTrackerViewMode => 'View Mode (AR)';
+
+  @override
+  String get subTrackerColumns => 'Columns (AR)';
+
+  @override
+  String get subTrackerColumnName => 'Name (AR)';
+
+  @override
+  String get subTrackerColumnCategory => 'Category (AR)';
+
+  @override
+  String get subTrackerColumnAmount => 'Amount (AR)';
+
+  @override
+  String get subTrackerColumnNextBilling => 'Next Billing (AR)';
+
+  @override
+  String get subTrackerColumnStatus => 'Status (AR)';
+
+  @override
+  String get subTrackerCategoryStreaming => 'Streaming (AR)';
+
+  @override
+  String get subTrackerCategorySoftware => 'Software (AR)';
+
+  @override
+  String get subTrackerCategoryUtilities => 'Utilities (AR)';
+
+  @override
+  String get subTrackerCategoryInsurance => 'Insurance (AR)';
+
+  @override
+  String get subTrackerCategoryFitness => 'Fitness (AR)';
+
+  @override
+  String get subTrackerCategoryOther => 'Other (AR)';
 }

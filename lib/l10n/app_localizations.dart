@@ -20929,6 +20929,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'How often your prepayment is made. Example: Monthly or Quarterly.'**
   String get utilitiesContractPrepaymentCycleHelp;
+
+  /// No description provided for @subTrackerFilterByCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by Category'**
+  String get subTrackerFilterByCategory;
+
+  /// No description provided for @subTrackerFilterByStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by Status'**
+  String get subTrackerFilterByStatus;
+
+  /// No description provided for @subTrackerClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get subTrackerClearFilters;
+
+  /// No description provided for @subTrackerFilterTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter subscriptions'**
+  String get subTrackerFilterTooltip;
+
+  /// No description provided for @subTrackerNoMatchesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No subscriptions found'**
+  String get subTrackerNoMatchesTitle;
+
+  /// No description provided for @subTrackerNoMatchesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try adjusting your search or filters.'**
+  String get subTrackerNoMatchesBody;
+
+  /// No description provided for @subTrackerViewMode.
+  ///
+  /// In en, this message translates to:
+  /// **'View Mode'**
+  String get subTrackerViewMode;
+
+  /// No description provided for @subTrackerColumns.
+  ///
+  /// In en, this message translates to:
+  /// **'Columns'**
+  String get subTrackerColumns;
+
+  /// No description provided for @subTrackerColumnName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get subTrackerColumnName;
+
+  /// No description provided for @subTrackerColumnCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get subTrackerColumnCategory;
+
+  /// No description provided for @subTrackerColumnAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get subTrackerColumnAmount;
+
+  /// No description provided for @subTrackerColumnNextBilling.
+  ///
+  /// In en, this message translates to:
+  /// **'Next Billing'**
+  String get subTrackerColumnNextBilling;
+
+  /// No description provided for @subTrackerColumnStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get subTrackerColumnStatus;
+
+  /// No description provided for @subTrackerCategoryStreaming.
+  ///
+  /// In en, this message translates to:
+  /// **'Streaming'**
+  String get subTrackerCategoryStreaming;
+
+  /// No description provided for @subTrackerCategorySoftware.
+  ///
+  /// In en, this message translates to:
+  /// **'Software'**
+  String get subTrackerCategorySoftware;
+
+  /// No description provided for @subTrackerCategoryUtilities.
+  ///
+  /// In en, this message translates to:
+  /// **'Utilities'**
+  String get subTrackerCategoryUtilities;
+
+  /// No description provided for @subTrackerCategoryInsurance.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance'**
+  String get subTrackerCategoryInsurance;
+
+  /// No description provided for @subTrackerCategoryFitness.
+  ///
+  /// In en, this message translates to:
+  /// **'Fitness'**
+  String get subTrackerCategoryFitness;
+
+  /// No description provided for @subTrackerCategoryOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get subTrackerCategoryOther;
 }
 
 class _AppLocalizationsDelegate

@@ -1,18 +1,28 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../l10n/app_localizations.dart';
+import '../../../core/api/server_config_provider.dart';
+import '../../../core/env.dart';
 import '../../../core/routing/app_router.dart';
+import '../../../core/theme/breakpoints.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
-import '../../../core/widgets/loading_view.dart';
 import '../../../core/theme/appearance_notifier.dart';
 import '../data/subscription_tracker_list_controller.dart';
 import '../models/subscription_tracker_models.dart';
 import 'widgets/subscription_card.dart';
+import 'widgets/subscription_columns_sheet.dart';
+import 'widgets/subscription_filter_sheet.dart';
+import 'widgets/subscription_grid_card.dart';
+import 'widgets/subscription_list_enums.dart';
+import 'widgets/subscription_sort_sheet.dart';
+import 'widgets/subscription_table_view.dart';
 
 class SubscriptionTrackerListScreen extends ConsumerStatefulWidget {
   const SubscriptionTrackerListScreen({super.key});
@@ -25,288 +35,585 @@ class SubscriptionTrackerListScreen extends ConsumerStatefulWidget {
 class _SubscriptionTrackerListScreenState
     extends ConsumerState<SubscriptionTrackerListScreen> {
   late final TextEditingController _searchController;
+  late final FocusNode _searchFocusNode;
+  Timer? _searchDebounce;
 
-  /// null = all statuses; 'active', 'paused', 'cancelled'
-  String? _activeStatusFilter;
-
-  /// null = all categories
-  String? _activeCategoryFilter;
-
-  String _sortMode = 'name';
-
-  static const _statusValues = ['all', 'active', 'paused', 'cancelled'];
-  static const _categoryValues = [
-    'streaming',
-    'software',
-    'utilities',
-    'insurance',
-    'fitness',
-    'other',
-  ];
+  SubscriptionViewMode _viewMode = SubscriptionViewMode.list;
+  Set<SubscriptionTableColumn> _visibleColumns = SubscriptionTableColumn.values.toSet();
+  SubscriptionSortKey _sortKey = SubscriptionSortKey.nextBilling;
+  bool _sortAsc = true;
 
   @override
   void initState() {
     super.initState();
     _searchController = TextEditingController();
-    _searchController.addListener(() {
-      ref
-          .read(subscriptionTrackerListControllerProvider.notifier)
-          .setSearchQuery(_searchController.text);
+    _searchFocusNode = FocusNode();
+    _searchFocusNode.addListener(_onSearchFocusChanged);
+    _loadUiPrefs();
+  }
+
+  void _onSearchFocusChanged() {
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _loadUiPrefs() async {
+    final prefs = ref.read(serverPreferencesStoreProvider);
+    final mode = await prefs.getString(Env.keySubscriptionViewMode);
+    final cols = await prefs.getString(Env.keySubscriptionVisibleColumns);
+    if (!mounted) return;
+    setState(() {
+      if (mode != null) {
+        _viewMode = SubscriptionViewMode.values.firstWhere(
+          (e) => e.name == mode,
+          orElse: () => SubscriptionViewMode.list,
+        );
+      }
+      if (cols != null) {
+        final parsed = cols
+            .split(',')
+            .map((s) {
+              try {
+                return SubscriptionTableColumn.values.byName(s);
+              } catch (_) {
+                return null;
+              }
+            })
+            .whereType<SubscriptionTableColumn>()
+            .toSet();
+        if (parsed.isNotEmpty) {
+          _visibleColumns = parsed;
+        }
+      }
     });
+  }
+
+  Future<void> _saveViewMode(SubscriptionViewMode mode) async {
+    final prefs = ref.read(serverPreferencesStoreProvider);
+    await prefs.setString(Env.keySubscriptionViewMode, mode.name);
   }
 
   @override
   void dispose() {
+    _searchFocusNode.removeListener(_onSearchFocusChanged);
+    _searchFocusNode.dispose();
+    _searchDebounce?.cancel();
     _searchController.dispose();
     super.dispose();
   }
 
-  void _applyStatusFilter(String status) {
-    final bool? active = switch (status) {
-      'active' => true,
-      'paused' => null, // handled via setPausedOnly
-      'cancelled' => false,
-      _ => null, // 'all'
-    };
-    final bool pausedOnly = status == 'paused';
-
-    setState(() {
-      _activeStatusFilter = status == 'all' ? null : status;
+  void _onSearchChanged(String value) {
+    _searchDebounce?.cancel();
+    _searchDebounce = Timer(const Duration(milliseconds: 250), () {
+      if (!mounted) return;
+      ref.read(subscriptionTrackerListControllerProvider.notifier).setSearchQuery(value);
+      setState(() {});
     });
+  }
 
-    final notifier = ref.read(
-      subscriptionTrackerListControllerProvider.notifier,
+  void _clearFilters() {
+    _searchDebounce?.cancel();
+    _searchController.clear();
+    ref.read(subscriptionTrackerListControllerProvider.notifier)
+      ..setSearchQuery('')
+      ..applyFilters(category: null, active: null, pausedOnly: false);
+    setState(() {});
+  }
+
+  Future<void> _showFilterSheet() async {
+    final state = ref.read(subscriptionTrackerListControllerProvider);
+    final notifier = ref.read(subscriptionTrackerListControllerProvider.notifier);
+
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(HoomiSpacing.radiusXl)),
+      ),
+      builder: (_) => SubscriptionFilterSheet(
+        initialCategory: state.categoryFilter,
+        initialActive: state.activeFilter,
+        initialPausedOnly: state.pausedOnly,
+        onApply: ({category, active, pausedOnly}) {
+          notifier.applyFilters(
+            category: category,
+            active: active,
+            pausedOnly: pausedOnly,
+          );
+        },
+      ),
     );
-    notifier.setPausedOnly(pausedOnly);
-    notifier.applyFilters(active: active, category: _activeCategoryFilter);
   }
 
-  void _applyCategoryFilter(String? category) {
-    setState(() => _activeCategoryFilter = category);
-    ref
-        .read(subscriptionTrackerListControllerProvider.notifier)
-        .applyFilters(
-          active: _statusToActive(_activeStatusFilter),
-          category: category,
-        );
+  Future<void> _showSortSheet() async {
+    final picked = await showModalBottomSheet<({SubscriptionSortKey key, bool asc})>(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(HoomiSpacing.radiusXl)),
+      ),
+      builder: (_) => SubscriptionSortSheet(currentKey: _sortKey, currentAsc: _sortAsc),
+    );
+    if (picked != null) {
+      setState(() {
+        _sortKey = picked.key;
+        _sortAsc = picked.asc;
+      });
+    }
   }
 
-  bool? _statusToActive(String? status) => switch (status) {
-    'active' => true,
-    'cancelled' => false,
-    _ => null,
-  };
-
-  bool get _isFiltered =>
-      _searchController.text.isNotEmpty ||
-      _activeStatusFilter != null ||
-      _activeCategoryFilter != null;
+  Future<void> _showColumnsSheet() async {
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(HoomiSpacing.radiusXl)),
+      ),
+      builder: (_) => SubscriptionColumnsSheet(
+        initialColumns: _visibleColumns,
+        onApply: (newCols) async {
+          setState(() {
+            _visibleColumns = newCols;
+          });
+          final prefs = ref.read(serverPreferencesStoreProvider);
+          await prefs.setString(
+            Env.keySubscriptionVisibleColumns,
+            newCols.map((e) => e.name).join(','),
+          );
+        },
+      ),
+    );
+  }
 
   List<TrackedSubscriptionOut> _sorted(List<TrackedSubscriptionOut> items) {
     final list = List<TrackedSubscriptionOut>.from(items);
-    switch (_sortMode) {
-      case 'nextBilling':
-        list.sort((a, b) {
-          final aDate = a.nextBilling;
-          final bDate = b.nextBilling;
-          return aDate.compareTo(bDate);
-        });
-      case 'amount':
-        list.sort((a, b) => b.amount.compareTo(a.amount));
-      default: // 'name'
-        list.sort(
-          (a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()),
-        );
-    }
+    list.sort((a, b) {
+      int cmp;
+      switch (_sortKey) {
+        case SubscriptionSortKey.name:
+          cmp = a.name.toLowerCase().compareTo(b.name.toLowerCase());
+          break;
+        case SubscriptionSortKey.category:
+          cmp = a.category.compareTo(b.category);
+          break;
+        case SubscriptionSortKey.amount:
+          cmp = a.amount.compareTo(b.amount);
+          break;
+        case SubscriptionSortKey.nextBilling:
+          cmp = a.nextBilling.compareTo(b.nextBilling);
+          break;
+        case SubscriptionSortKey.status:
+          final aStatus = a.cancelledAt != null ? 2 : (a.isPaused ? 1 : 0);
+          final bStatus = b.cancelledAt != null ? 2 : (b.isPaused ? 1 : 0);
+          cmp = aStatus.compareTo(bStatus);
+          break;
+      }
+      return _sortAsc ? cmp : -cmp;
+    });
     return list;
   }
 
-  String _statusLabel(String status, AppLocalizations l10n) => switch (status) {
-    'all' => l10n.subTrackerFilterAll,
-    'active' => l10n.subTrackerFilterActive,
-    'paused' => l10n.subTrackerFilterPaused,
-    'cancelled' => l10n.subTrackerFilterCancelled,
-    _ => status,
-  };
-
   @override
   Widget build(BuildContext context) {
-    final state = ref.watch(subscriptionTrackerListControllerProvider);
-    final density = ref.watch(appearanceNotifierProvider).density;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final state = ref.watch(subscriptionTrackerListControllerProvider);
+    final controller = ref.read(subscriptionTrackerListControllerProvider.notifier);
+    final density = ref.watch(appearanceNotifierProvider).density;
+
+    if (state.status == SubscriptionTrackerListStatus.loading &&
+        state.allSubscriptions.isEmpty) {
+      return Scaffold(
+        appBar: AppBar(
+          title: Text(l10n.subTrackerAllSubscriptions),
+          backgroundColor: colors.bgRaised,
+        ),
+        body: SafeArea(
+          child: RefreshIndicator(
+            onRefresh: controller.refresh,
+            child: _buildScrollableSingle(_buildLoadingSkeleton(context, colors)),
+          ),
+        ),
+      );
+    }
+
+    if (state.status == SubscriptionTrackerListStatus.failure &&
+        state.allSubscriptions.isEmpty) {
+      return Scaffold(
+        appBar: AppBar(
+          title: Text(l10n.subTrackerAllSubscriptions),
+          backgroundColor: colors.bgRaised,
+        ),
+        body: SafeArea(
+          child: RefreshIndicator(
+            onRefresh: controller.refresh,
+            child: _buildScrollableSingle(
+              ErrorView(
+                message: l10n.subTrackerErrorList,
+                retryLabel: l10n.retry,
+                onRetry: controller.load,
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    final hasActiveFilters = state.categoryFilter != null ||
+        state.activeFilter != null ||
+        state.pausedOnly ||
+        state.searchQuery.isNotEmpty;
+
+    if (state.status == SubscriptionTrackerListStatus.empty && 
+        state.allSubscriptions.isEmpty && 
+        !hasActiveFilters) {
+      return Scaffold(
+        appBar: AppBar(
+          title: Text(l10n.subTrackerAllSubscriptions),
+          backgroundColor: colors.bgRaised,
+        ),
+        body: SafeArea(
+          child: RefreshIndicator(
+            onRefresh: controller.refresh,
+            child: _buildScrollableSingle(
+              EmptyStateView(
+                icon: Icons.receipt_long_outlined,
+                title: l10n.subTrackerNoSubscriptions,
+                subtitle: l10n.subTrackerEmptyBodyList,
+                action: FilledButton(
+                  onPressed: () => context.push(Routes.subscriptionTrackerCreate_),
+                  child: Text(l10n.subTrackerAddSubscription),
+                ),
+              ),
+            ),
+          ),
+        ),
+        floatingActionButton: _buildFab(context, l10n, colors),
+      );
+    }
+
+    final activeFilterCount = [
+      state.categoryFilter != null,
+      state.activeFilter != null,
+      state.pausedOnly,
+    ].where((v) => v).length;
+
+    final sorted = _sorted(state.filteredSubscriptions);
 
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.subTrackerAllSubscriptions),
         backgroundColor: colors.bgRaised,
-        actions: [
-          PopupMenuButton<String>(
-            icon: const Icon(Icons.sort_outlined),
-            onSelected: (v) => setState(() => _sortMode = v),
-            itemBuilder: (_) => [
-              PopupMenuItem(
-                value: 'name',
-                child: Text(l10n.subTrackerSortName),
-              ),
-              PopupMenuItem(
-                value: 'nextBilling',
-                child: Text(l10n.subTrackerSortNextBilling),
-              ),
-              PopupMenuItem(
-                value: 'amount',
-                child: Text(l10n.subTrackerSortAmount),
-              ),
-            ],
-          ),
-          IconButton(
-            icon: const Icon(Icons.add_outlined),
-            tooltip: l10n.subTrackerAddSubscription,
-            onPressed: () => context.push(Routes.subscriptionTrackerCreate_),
-          ),
-        ],
       ),
+      floatingActionButton: _buildFab(context, l10n, colors),
       body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // Search field
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: HoomiSpacing.md,
-                vertical: HoomiSpacing.sm,
-              ),
-              child: ListenableBuilder(
-                listenable: _searchController,
-                builder: (context, _) {
-                  return TextField(
-                    controller: _searchController,
-                    decoration: InputDecoration(
-                      hintText: l10n.subTrackerSearchHint,
-                    prefixIcon: const Icon(Icons.search_outlined),
-                    suffixIcon: _searchController.text.isNotEmpty
-                        ? IconButton(
-                            icon: const Icon(Icons.clear),
-                            onPressed: _searchController.clear,
-                          )
-                        : null,
-                  ),
-                );
-              },
-            ),
-          ),
-          // Filter chips
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: HoomiSpacing.md,
-                vertical: HoomiSpacing.sm,
-              ),
-              child: Row(
-                spacing: HoomiSpacing.sm,
-                children: [
-                  for (final status in _statusValues)
-                    FilterChip(
-                      label: Text(_statusLabel(status, l10n)),
-                      selected: status == 'all'
-                          ? _activeStatusFilter == null
-                          : _activeStatusFilter == status,
-                      onSelected: (_) => _applyStatusFilter(status),
-                    ),
-                  const VerticalDivider(width: 1),
-                  for (final cat in _categoryValues)
-                    FilterChip(
-                      label: Text(
-                        cat.substring(0, 1).toUpperCase() + cat.substring(1),
+        child: RefreshIndicator(
+          onRefresh: controller.refresh,
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final breakpoint = constraints.breakpoint;
+              final hPad = switch (breakpoint) {
+                LayoutBreakpoint.compact => HoomiSpacing.md,
+                LayoutBreakpoint.medium => HoomiSpacing.lg,
+                LayoutBreakpoint.expanded => HoomiSpacing.xl,
+              };
+
+              return CustomScrollView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                slivers: [
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: EdgeInsets.fromLTRB(hPad, HoomiSpacing.sm, hPad, 0),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: TextField(
+                              controller: _searchController,
+                              focusNode: _searchFocusNode,
+                              onChanged: _onSearchChanged,
+                              textInputAction: TextInputAction.search,
+                              decoration: InputDecoration(
+                                hintText: l10n.subTrackerSearchHint,
+                                prefixIcon: const Icon(Icons.search_outlined),
+                                suffixIcon: _searchFocusNode.hasFocus || _searchController.text.isNotEmpty
+                                    ? IconButton(
+                                        icon: const Icon(Icons.clear),
+                                        onPressed: () {
+                                          if (_searchController.text.isNotEmpty) {
+                                            _searchController.clear();
+                                            _onSearchChanged('');
+                                          } else {
+                                            _searchFocusNode.unfocus();
+                                          }
+                                        },
+                                      )
+                                    : null,
+                                filled: true,
+                                fillColor: colors.surfaceAlt,
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                                  borderSide: BorderSide.none,
+                                ),
+                                contentPadding: const EdgeInsets.symmetric(
+                                  horizontal: HoomiSpacing.sm,
+                                  vertical: HoomiSpacing.sm,
+                                ),
+                              ),
+                            ),
+                          ),
+                          AnimatedSize(
+                            duration: const Duration(milliseconds: 300),
+                            curve: Curves.easeOutCubic,
+                            child: _searchFocusNode.hasFocus
+                                ? const SizedBox(width: 0)
+                                : SingleChildScrollView(
+                                    scrollDirection: Axis.horizontal,
+                                    physics: const NeverScrollableScrollPhysics(),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Stack(
+                                          alignment: Alignment.center,
+                                          children: [
+                                            IconButton(
+                                              icon: const Icon(Icons.tune_outlined),
+                                              tooltip: l10n.subTrackerFilterTooltip,
+                                              onPressed: () => _showFilterSheet(),
+                                            ),
+                                            if (activeFilterCount > 0)
+                                              Positioned(
+                                                top: 8,
+                                                right: 8,
+                                                child: Container(
+                                                  width: 16,
+                                                  height: 16,
+                                                  decoration: BoxDecoration(
+                                                    color: colors.accent,
+                                                    shape: BoxShape.circle,
+                                                  ),
+                                                  child: Center(
+                                                    child: Text(
+                                                      '$activeFilterCount',
+                                                      style: TextStyle(
+                                                        fontSize: 10,
+                                                        fontWeight: FontWeight.w700,
+                                                        color: colors.accentInk,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                          ],
+                                        ),
+                                        IconButton(
+                                          icon: const Icon(Icons.swap_vert),
+                                          tooltip: l10n.subTrackerSortBy,
+                                          onPressed: _showSortSheet,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                          ),
+                        ],
                       ),
-                      selected: _activeCategoryFilter == cat,
-                      onSelected: (selected) =>
-                          _applyCategoryFilter(selected ? cat : null),
                     ),
+                  ),
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: hPad, vertical: HoomiSpacing.sm),
+                      child: Row(
+                        children: [
+                          _ViewToggle(
+                            viewMode: _viewMode,
+                            onChanged: (v) {
+                              setState(() => _viewMode = v);
+                              _saveViewMode(v);
+                            },
+                          ),
+                          const Spacer(),
+                          if (_viewMode == SubscriptionViewMode.table)
+                            ActionChip(
+                              onPressed: _showColumnsSheet,
+                              label: Text(l10n.subTrackerColumns),
+                              avatar: const Icon(Icons.view_column_outlined, size: 18),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  if (sorted.isEmpty)
+                    SliverFillRemaining(
+                      hasScrollBody: false,
+                      child: _buildNoMatchesState(context, l10n, colors),
+                    )
+                  else if (_viewMode == SubscriptionViewMode.grid)
+                    SliverPadding(
+                      padding: EdgeInsets.fromLTRB(hPad, HoomiSpacing.xs, hPad, 0),
+                      sliver: SliverGrid(
+                        gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                          maxCrossAxisExtent: 400,
+                          mainAxisExtent: 130,
+                          mainAxisSpacing: HoomiSpacing.sm,
+                          crossAxisSpacing: HoomiSpacing.sm,
+                        ),
+                        delegate: SliverChildBuilderDelegate(
+                          (context, index) => SubscriptionGridCard(
+                            subscription: sorted[index],
+                            onTap: () => context.push(Routes.subscriptionTrackerDetail_(id: sorted[index].id)),
+                          ),
+                          childCount: sorted.length,
+                        ),
+                      ),
+                    )
+                  else if (_viewMode == SubscriptionViewMode.list)
+                    SliverPadding(
+                      padding: EdgeInsets.fromLTRB(hPad, HoomiSpacing.xs, hPad, 0),
+                      sliver: SliverList.separated(
+                        itemCount: sorted.length,
+                        separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.sm),
+                        itemBuilder: (context, index) => SubscriptionCard(
+                          subscription: sorted[index],
+                          density: density,
+                          onTap: () => context.push(Routes.subscriptionTrackerDetail_(id: sorted[index].id)),
+                        ),
+                      ),
+                    )
+                  else
+                    SliverToBoxAdapter(
+                      child: SubscriptionTableView(
+                        subscriptions: sorted,
+                        visibleColumns: _visibleColumns,
+                        onTap: (id) => context.push(Routes.subscriptionTrackerDetail_(id: id)),
+                      ),
+                    ),
+                  const SliverPadding(
+                    padding: EdgeInsets.only(bottom: HoomiSpacing.xl2 * 2), // Extra padding for FAB
+                  ),
                 ],
-              ),
-            ),
+              );
+            },
           ),
-          Expanded(
-            child: _buildBody(
-              context: context,
-              state: state,
-              colors: colors,
-              l10n: l10n,
-              density: density,
-            ),
-          ),
-        ],
         ),
       ),
     );
   }
 
-  Widget _buildBody({
-    required BuildContext context,
-    required SubscriptionTrackerListState state,
-    required HoomiColors colors,
-    required AppLocalizations l10n,
-    required HoomiDensity density,
-  }) {
-    final isLoading =
-        state.status == SubscriptionTrackerListStatus.loading ||
-        state.status == SubscriptionTrackerListStatus.initial;
-    final hasError = state.error != null;
-    final items = state.filteredSubscriptions;
+  Widget _buildNoMatchesState(
+    BuildContext context,
+    AppLocalizations l10n,
+    HoomiColors colors,
+  ) {
+    return EmptyStateView(
+      icon: Icons.search_off_outlined,
+      title: l10n.subTrackerNoMatchesTitle,
+      subtitle: l10n.subTrackerNoMatchesBody,
+      action: OutlinedButton.icon(
+        onPressed: _clearFilters,
+        icon: const Icon(Icons.filter_alt_off_outlined),
+        label: Text(l10n.subTrackerClearFilters),
+      ),
+    );
+  }
 
-    if (isLoading && items.isEmpty) {
-      return LoadingView(message: l10n.subTrackerLoadingSubscriptions);
-    }
-
-    if (hasError && items.isEmpty) {
-      return ErrorView(
-        message: l10n.subTrackerErrorList,
-        onRetry: () => ref
-            .read(subscriptionTrackerListControllerProvider.notifier)
-            .refresh(),
-      );
-    }
-
-    if (items.isEmpty) {
-      if (_isFiltered) {
-        return Center(
-          child: EmptyStateView(
-            icon: Icons.search_off_outlined,
-            title: l10n.subTrackerNoResults,
-            subtitle: l10n.subTrackerEmptyBodyFiltered,
-          ),
-        );
-      }
-      return Center(
-        child: EmptyStateView(
-          icon: Icons.receipt_long_outlined,
-          title: l10n.subTrackerNoSubscriptions,
-          subtitle: l10n.subTrackerEmptyBodyList,
-          action: FilledButton(
-            onPressed: () => context.push(Routes.subscriptionTrackerCreate_),
-            child: Text(l10n.subTrackerAddSubscription),
-          ),
+  Widget _buildScrollableSingle(Widget child) {
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: constraints.maxHeight),
+          child: child,
         ),
-      );
-    }
+      ),
+    );
+  }
 
-    final sorted = _sorted(items);
-    return ListView.separated(
-      padding: const EdgeInsets.only(bottom: HoomiSpacing.xl2),
-      itemCount: sorted.length,
-      separatorBuilder: (context, index) =>
-          Divider(height: 1, color: colors.hairlineSoft),
-      itemBuilder: (context, index) {
-        final sub = sorted[index];
-        return SubscriptionCard(
-          subscription: sub,
-          density: density,
-          onTap: () =>
-              context.push(Routes.subscriptionTrackerDetail_(id: sub.id)),
-        );
-      },
+  Widget _buildLoadingSkeleton(BuildContext context, HoomiColors colors) {
+    final base = colors.hairlineSoft;
+    return Padding(
+      padding: const EdgeInsets.all(HoomiSpacing.md),
+      child: Wrap(
+        spacing: HoomiSpacing.sm,
+        runSpacing: HoomiSpacing.sm,
+        children: [
+          for (var i = 0; i < 4; i++)
+            Container(
+              width: 380,
+              height: 120,
+              decoration: BoxDecoration(
+                color: colors.surface,
+                borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                border: Border.all(color: colors.hairlineSoft, width: 1),
+              ),
+              padding: const EdgeInsets.all(HoomiSpacing.md),
+              child: Row(
+                children: [
+                  Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(shape: BoxShape.circle, color: base),
+                  ),
+                  const SizedBox(width: HoomiSpacing.md),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Container(width: 140, height: 12, color: base),
+                        const SizedBox(height: HoomiSpacing.sm),
+                        Container(width: 90, height: 10, color: base),
+                        const SizedBox(height: HoomiSpacing.xs),
+                        Container(width: double.infinity, height: 10, color: base),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildFab(
+    BuildContext context,
+    AppLocalizations l10n,
+    HoomiColors colors,
+  ) {
+    return FloatingActionButton(
+      tooltip: l10n.subTrackerAddSubscription,
+      backgroundColor: colors.accent,
+      foregroundColor: colors.accentInk,
+      onPressed: () => context.push(Routes.subscriptionTrackerCreate_),
+      child: const Icon(Icons.add),
+    );
+  }
+}
+
+class _ViewToggle extends StatelessWidget {
+  const _ViewToggle({required this.viewMode, required this.onChanged});
+
+  final SubscriptionViewMode viewMode;
+  final ValueChanged<SubscriptionViewMode> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return SegmentedButton<SubscriptionViewMode>(
+      segments: const [
+        ButtonSegment(
+          value: SubscriptionViewMode.list,
+          icon: Icon(Icons.format_list_bulleted),
+        ),
+        ButtonSegment(
+          value: SubscriptionViewMode.grid,
+          icon: Icon(Icons.grid_view_outlined),
+        ),
+        ButtonSegment(
+          value: SubscriptionViewMode.table,
+          icon: Icon(Icons.table_chart_outlined),
+        ),
+      ],
+      selected: {viewMode},
+      onSelectionChanged: (s) => onChanged(s.first),
+      showSelectedIcon: false,
+      style: const ButtonStyle(visualDensity: VisualDensity.compact),
     );
   }
 }
