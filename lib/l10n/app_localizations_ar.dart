@@ -464,7 +464,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعذر تحديث نتائج المخزون. لا تزال النتائج الحالية متاحة.';
 
   @override
-  String get itemsSearchHint => 'ابحث في العناصر والوسوم والمواقع';
+  String get actionSearch => 'بحث...';
+
+  @override
+  String get itemsSearchHint => 'البحث في العناصر، العلامات، المواقع';
 
   @override
   String get itemsClearSearch => 'مسح بحث العناصر';

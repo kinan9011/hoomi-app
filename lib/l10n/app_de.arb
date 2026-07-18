@@ -339,6 +339,8 @@
   "recipeGallerySave": "[DE] Save",
   "recipeGalleryCancel": "[DE] Cancel",
   "recipeGalleryEditCaption": "[DE] Edit caption",
+  "actionSearch": "Suchen...",
+  "itemsSearchHint": "Suche nach Elementen, Tags, Orten",
   "utilitiesContractSearchHint": "Nach Anbieter oder Nummer suchen...",
   "utilitiesContractSearchEmpty": "Keine Verträge entsprechen Ihrer Suche",
   "utilitiesContractSectionBasic": "Basic Information",

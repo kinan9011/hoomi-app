@@ -7,35 +7,14 @@ import '../../../core/theme/hoomi_spacing.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/subscription_tracker_detail_controller.dart';
 import '../data/subscription_tracker_list_controller.dart';
+import '../../_shared/currencies/currency_picker_field.dart';
 import '../data/subscription_tracker_stats_provider.dart';
 import '../models/subscription_tracker_models.dart';
 import 'widgets/category_badge.dart';
 
 // ─── Hardcoded data (keys) ────────────────────────────────────────────────────────
 
-const _currencies = [
-  'USD',
-  'EUR',
-  'GBP',
-  'AED',
-  'SAR',
-  'EGP',
-  'TRY',
-  'INR',
-  'CNY',
-  'JPY',
-];
-
 const _billingCycles = ['weekly', 'monthly', 'quarterly', 'yearly'];
-
-const _categories = [
-  'streaming',
-  'software',
-  'utilities',
-  'insurance',
-  'fitness',
-  'other',
-];
 
 const _contractDurations = [
   null,
@@ -67,9 +46,9 @@ class _SubscriptionTrackerCreateScreenState
   late final TextEditingController _amountController;
   late final TextEditingController _notesController;
 
-  String _currency = 'USD';
+  String? _currency;
   String _billingCycle = 'monthly';
-  String _category = 'streaming';
+  String? _category;
   String? _contractDuration;
   DateTime _nextBilling = DateTime.now().add(const Duration(days: 30));
   bool _isSubmitting = false;
@@ -158,22 +137,6 @@ class _SubscriptionTrackerCreateScreenState
     };
   }
 
-  String _currencyLabel(String currency, AppLocalizations l10n) {
-    return switch (currency) {
-      'USD' => l10n.subTrackerCurrencyUSD,
-      'EUR' => l10n.subTrackerCurrencyEUR,
-      'GBP' => l10n.subTrackerCurrencyGBP,
-      'AED' => l10n.subTrackerCurrencyAED,
-      'SAR' => l10n.subTrackerCurrencySAR,
-      'EGP' => l10n.subTrackerCurrencyEGP,
-      'TRY' => l10n.subTrackerCurrencyTRY,
-      'INR' => l10n.subTrackerCurrencyINR,
-      'CNY' => l10n.subTrackerCurrencyCNY,
-      'JPY' => l10n.subTrackerCurrencyJPY,
-      _ => currency,
-    };
-  }
-
   String _categoryLabel(String category, AppLocalizations l10n) {
     return switch (category) {
       'streaming' => l10n.subTrackerCategoryStreaming,
@@ -235,9 +198,9 @@ class _SubscriptionTrackerCreateScreenState
                 name: _nameController.text.trim(),
                 provider: _providerController.text.trim(),
                 amount: amountValue,
-                currency: _currency.toLowerCase(),
+                currency: (_currency ?? 'USD').toLowerCase(),
                 billingCycle: _billingCycle,
-                category: _category,
+                category: _category ?? 'other',
                 contractDuration: _contractDuration ?? '',
                 nextBilling: _nextBilling,
                 notes: _notesController.text.trim(),
@@ -258,9 +221,9 @@ class _SubscriptionTrackerCreateScreenState
                 name: _nameController.text.trim(),
                 provider: _providerController.text.trim(),
                 amount: amountValue,
-                currency: _currency.toLowerCase(),
+                currency: (_currency ?? 'USD').toLowerCase(),
                 billingCycle: _billingCycle,
-                category: _category,
+                category: _category ?? 'other',
                 contractDuration: _contractDuration ?? '',
                 nextBilling: _nextBilling,
                 startedAt: DateTime.now(),
@@ -356,6 +319,16 @@ class _SubscriptionTrackerCreateScreenState
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
 
+    final categoriesAsync = ref.watch(subscriptionTrackerManagedCategoriesProvider);
+    final categoryList = categoriesAsync.maybeWhen(
+      data: (data) => data.map((c) => c.name).toList(),
+      orElse: () => ['streaming', 'software', 'utilities', 'insurance', 'fitness', 'other'],
+    );
+
+    if (_category != null && !categoryList.contains(_category)) {
+      categoryList.add(_category!);
+    }
+
     return Scaffold(
       backgroundColor: theme.colorScheme.surface,
       appBar: AppBar(
@@ -406,21 +379,21 @@ class _SubscriptionTrackerCreateScreenState
                             Expanded(
                               flex: 2,
                               child: DropdownButtonFormField<String>(
-                                // ignore: deprecated_member_use
                                 value: _category,
                                 decoration: _buildInputDecoration(context, l10n.subTrackerCategory),
-                                items: _categories
+                                items: categoryList
                                     .map((c) => DropdownMenuItem(
                                           value: c,
                                           child: Text(_categoryLabel(c, l10n)),
                                         ))
                                     .toList(),
-                                onChanged: (v) => setState(() => _category = v!),
+                                onChanged: (v) => setState(() => _category = v),
+                                validator: (v) => v == null ? l10n.subTrackerErrorRequired : null,
                                 icon: const Icon(Icons.keyboard_arrow_down),
                               ),
                             ),
                             const SizedBox(width: HoomiSpacing.md),
-                            CategoryBadge(category: _category),
+                            if (_category != null) CategoryBadge(category: _category!),
                           ],
                         ),
                       ],
@@ -454,19 +427,11 @@ class _SubscriptionTrackerCreateScreenState
                             const SizedBox(width: HoomiSpacing.md),
                             Expanded(
                               flex: 3,
-                              child: DropdownButtonFormField<String>(
-                                // ignore: deprecated_member_use
+                              child: CurrencyPickerField(
                                 value: _currency,
                                 decoration: _buildInputDecoration(context, l10n.subTrackerCurrency),
-                                items: _currencies
-                                    .map((c) => DropdownMenuItem(
-                                          value: c,
-                                          child: Text(_currencyLabel(c, l10n), overflow: TextOverflow.ellipsis),
-                                        ))
-                                    .toList(),
-                                onChanged: (v) => setState(() => _currency = v!),
-                                icon: const Icon(Icons.keyboard_arrow_down),
-                                isExpanded: true,
+                                onChanged: (v) => setState(() => _currency = v),
+                                validator: (v) => v == null ? l10n.subTrackerErrorRequired : null,
                               ),
                             ),
                           ],

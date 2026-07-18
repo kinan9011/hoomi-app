@@ -958,6 +958,12 @@ abstract class AppLocalizations {
   /// **'Inventory results could not refresh. The current results are still available.'**
   String get itemsQueryError;
 
+  /// No description provided for @actionSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search...'**
+  String get actionSearch;
+
   /// No description provided for @itemsSearchHint.
   ///
   /// In en, this message translates to:

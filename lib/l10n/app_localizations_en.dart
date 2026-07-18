@@ -465,6 +465,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Inventory results could not refresh. The current results are still available.';
 
   @override
+  String get actionSearch => 'Search...';
+
+  @override
   String get itemsSearchHint => 'Search items, tags, locations';
 
   @override

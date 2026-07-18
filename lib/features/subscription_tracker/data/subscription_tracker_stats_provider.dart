@@ -29,3 +29,11 @@ final subscriptionTrackerCategoriesProvider =
     FutureProvider.autoDispose<List<String>>((ref) {
       return ref.watch(subscriptionTrackerRepositoryProvider).fetchCategories();
     });
+
+/// All managed categories (defaults + custom).
+final subscriptionTrackerManagedCategoriesProvider =
+    FutureProvider.autoDispose<List<ManagedCategory>>((ref) {
+      return ref
+          .watch(subscriptionTrackerRepositoryProvider)
+          .fetchManagedCategories();
+    });
