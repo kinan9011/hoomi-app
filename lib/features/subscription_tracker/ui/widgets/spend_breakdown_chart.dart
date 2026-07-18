@@ -10,10 +10,7 @@ import 'category_badge.dart';
 /// Per-category spend breakdown using [LinearProgressIndicator] rows.
 ///
 /// Renders each [CategoryTotal] as a label row + progress bar. Bars are
-/// proportional to the maximum category spend in [breakdown]. If [breakdown]
-/// is empty, renders [SizedBox.shrink()].
-///
-/// Note: intentionally does NOT use fl_chart per UI-SPEC D-01.
+/// proportional to the maximum category spend in [breakdown].
 class SpendBreakdownChart extends StatelessWidget {
   const SpendBreakdownChart({super.key, required this.breakdown});
 
@@ -21,23 +18,20 @@ class SpendBreakdownChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // T-65-03: guard empty list to avoid division-by-zero
     if (breakdown.isEmpty) return const SizedBox.shrink();
 
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final typo = Theme.of(context).extension<HoomiTypography>()!;
     final currencyFmt = NumberFormat.currency(symbol: '', decimalDigits: 2);
 
-    // Sort descending by monthlyTotal
     final sorted = [...breakdown]
       ..sort((a, b) => b.monthlyTotal.compareTo(a.monthlyTotal));
 
-    // T-65-03: guard zero maxAmount
     final maxAmount = sorted.first.monthlyTotal;
     if (maxAmount <= 0) return const SizedBox.shrink();
 
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (var i = 0; i < sorted.length; i++) ...[
           Row(
@@ -57,11 +51,10 @@ class SpendBreakdownChart extends StatelessWidget {
           Semantics(
             label: '${sorted[i].category}: ${currencyFmt.format(sorted[i].monthlyTotal)}',
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(HoomiSpacing.xs),
+              borderRadius: BorderRadius.circular(HoomiSpacing.xl),
               child: LinearProgressIndicator(
-                // T-65-03: clamp value 0.0–1.0
                 value: (sorted[i].monthlyTotal / maxAmount).clamp(0.0, 1.0),
-                minHeight: 6,
+                minHeight: 8, // A bit thicker for better appearance
                 backgroundColor: colors.surfaceAlt,
                 valueColor: AlwaysStoppedAnimation<Color>(
                   _categoryColor(sorted[i].category, colors),
@@ -78,8 +71,6 @@ class SpendBreakdownChart extends StatelessWidget {
 }
 
 /// Returns the Material color for a given subscription category.
-///
-/// Mirrors the D-01 map in [CategoryBadge._categoryColor].
 Color _categoryColor(String category, HoomiColors colors) {
   return switch (category.toLowerCase()) {
     'streaming' => const Color(0xFF9C27B0), // Purple
@@ -87,6 +78,6 @@ Color _categoryColor(String category, HoomiColors colors) {
     'utilities' => const Color(0xFF4CAF50), // Green
     'insurance' => const Color(0xFFFF9800), // Orange
     'fitness' => const Color(0xFFF44336),   // Red
-    _ => colors.inkMuted,
+    _ => colors.inkSoft,
   };
 }

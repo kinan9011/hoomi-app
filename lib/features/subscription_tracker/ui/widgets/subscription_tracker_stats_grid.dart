@@ -8,11 +8,10 @@ import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/theme/appearance_notifier.dart';
 import '../../models/subscription_tracker_models.dart';
 
-/// 2x2 KPI stat card grid for the Subscription Tracker dashboard.
+/// KPI stat card grid for the Subscription Tracker dashboard.
 ///
-/// Shows monthly total, yearly total, active count, and cancelled count
-/// from [stats]. Accepts an optional [density] override; if null, reads
-/// the current app density via [appearanceNotifierProvider].
+/// Shows monthly total, yearly total, active count, and cancelled count.
+/// The grid responds to the available width to show 2 or 4 columns.
 class SubscriptionTrackerStatsGrid extends ConsumerWidget {
   const SubscriptionTrackerStatsGrid({
     super.key,
@@ -21,16 +20,13 @@ class SubscriptionTrackerStatsGrid extends ConsumerWidget {
   });
 
   final SubscriptionTrackerStats stats;
-
-  /// Optional density override. If null, read from [appearanceNotifierProvider].
   final HoomiDensity? density;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final effectiveDensity =
-        density ?? ref.watch(appearanceNotifierProvider).density;
+    final effectiveDensity = density ?? ref.watch(appearanceNotifierProvider).density;
 
     final currencyFmt = NumberFormat.currency(symbol: '', decimalDigits: 2);
     final formattedMonthly = currencyFmt.format(stats.monthlyTotal);
@@ -74,7 +70,7 @@ class SubscriptionTrackerStatsGrid extends ConsumerWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
-                Icon(icon, size: 18, color: iconColor),
+                Icon(icon, size: 20, color: iconColor),
               ],
             ),
             const SizedBox(height: HoomiSpacing.sm),
@@ -85,6 +81,7 @@ class SubscriptionTrackerStatsGrid extends ConsumerWidget {
                 value,
                 style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                   color: colors.ink,
+                  fontWeight: FontWeight.bold,
                 ),
               ),
             ),
@@ -93,39 +90,48 @@ class SubscriptionTrackerStatsGrid extends ConsumerWidget {
       );
     }
 
-    return GridView.count(
-      crossAxisCount: 2,
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      mainAxisSpacing: effectiveDensity.gap,
-      crossAxisSpacing: effectiveDensity.gap,
-      childAspectRatio: 1.5,
-      children: [
-        statCard(
-          label: l10n.subTrackerMonthlyTotal,
-          value: formattedMonthly,
-          icon: Icons.payments_outlined,
-          iconColor: colors.accent,
-        ),
-        statCard(
-          label: l10n.subTrackerYearlyTotal,
-          value: formattedYearly,
-          icon: Icons.calendar_month_outlined,
-          iconColor: colors.accentSoft,
-        ),
-        statCard(
-          label: l10n.subTrackerActiveCount,
-          value: stats.activeCount.toString(),
-          icon: Icons.check_circle_outline,
-          iconColor: colors.success,
-        ),
-        statCard(
-          label: l10n.subTrackerCancelledCount,
-          value: stats.cancelledCount.toString(),
-          icon: Icons.cancel_outlined,
-          iconColor: colors.danger,
-        ),
-      ],
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // Mobile-first responsive logic
+        final isWide = constraints.maxWidth > 600;
+        final crossAxisCount = isWide ? 4 : 2;
+        final childAspectRatio = isWide ? 1.3 : 1.5;
+
+        return GridView.count(
+          crossAxisCount: crossAxisCount,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          mainAxisSpacing: effectiveDensity.gap,
+          crossAxisSpacing: effectiveDensity.gap,
+          childAspectRatio: childAspectRatio,
+          children: [
+            statCard(
+              label: l10n.subTrackerMonthlyTotal,
+              value: formattedMonthly,
+              icon: Icons.payments_rounded,
+              iconColor: colors.accent,
+            ),
+            statCard(
+              label: l10n.subTrackerYearlyTotal,
+              value: formattedYearly,
+              icon: Icons.calendar_month_rounded,
+              iconColor: colors.accentSoft,
+            ),
+            statCard(
+              label: l10n.subTrackerActiveCount,
+              value: stats.activeCount.toString(),
+              icon: Icons.check_circle_rounded,
+              iconColor: colors.success,
+            ),
+            statCard(
+              label: l10n.subTrackerCancelledCount,
+              value: stats.cancelledCount.toString(),
+              icon: Icons.cancel_rounded,
+              iconColor: colors.danger,
+            ),
+          ],
+        );
+      },
     );
   }
 }
