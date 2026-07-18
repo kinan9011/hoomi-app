@@ -162,9 +162,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
           ),
           SliverToBoxAdapter(
             child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 840),
-                child: _body(
+              child:  _body(
                   context,
                   ref,
                   recipe,
@@ -173,7 +171,6 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                   l10n,
                   controller,
                 ),
-              ),
             ),
           ),
         ],

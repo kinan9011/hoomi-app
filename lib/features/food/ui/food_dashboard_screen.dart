@@ -116,9 +116,7 @@ class FoodDashboardScreen extends ConsumerWidget {
               };
 
               return Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 800),
-                  child: CustomScrollView(
+                child: CustomScrollView(
                     physics: const AlwaysScrollableScrollPhysics(),
                     slivers: [
                       SliverPadding(
@@ -199,7 +197,6 @@ class FoodDashboardScreen extends ConsumerWidget {
                       ),
                     ],
                   ),
-                ),
               );
             },
           ),
