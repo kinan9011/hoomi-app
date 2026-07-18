@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/ui/auth_error_banner.dart';
@@ -32,27 +33,32 @@ class _SecurityScreenState extends ConsumerState<SecurityScreen> {
           await notifier.load();
         },
         child: SafeArea(
-          child: SingleChildScrollView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.all(HoomiSpacing.md),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (state.sectionError != null)
-                  AuthErrorBanner(message: state.sectionError!),
-                const SecurityTotpSection(),
-                const SizedBox(height: HoomiSpacing.lg),
-                const SecurityWebAuthnSection(),
-                const SizedBox(height: HoomiSpacing.lg),
-                const SecurityAuthLinksSection(),
-                const SizedBox(height: HoomiSpacing.lg),
-                _SessionsExpansionTile(notifier: notifier, state: state),
-                const SizedBox(height: HoomiSpacing.sm),
-                _SecurityEventsExpansionTile(notifier: notifier, state: state),
-                const SizedBox(height: HoomiSpacing.lg),
-                const SecurityDangerZone(),
-                const SizedBox(height: HoomiSpacing.xl),
-              ],
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 600),
+              child: SingleChildScrollView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: const EdgeInsets.all(HoomiSpacing.md),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (state.sectionError != null)
+                      AuthErrorBanner(message: state.sectionError!),
+                    const SecurityTotpSection(),
+                    const SizedBox(height: HoomiSpacing.lg),
+                    const SecurityWebAuthnSection(),
+                    const SizedBox(height: HoomiSpacing.lg),
+                    const SecurityAuthLinksSection(),
+                    const SizedBox(height: HoomiSpacing.lg),
+                    _SessionsExpansionTile(notifier: notifier, state: state),
+                    const SizedBox(height: HoomiSpacing.sm),
+                    _SecurityEventsExpansionTile(notifier: notifier, state: state),
+                    const SizedBox(height: HoomiSpacing.lg),
+                    const SecurityDangerZone(),
+                    const SizedBox(height: HoomiSpacing.xl),
+                  ],
+                ),
+              ),
             ),
           ),
         ),
@@ -86,11 +92,18 @@ class _SessionsExpansionTileState extends State<_SessionsExpansionTile> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final colors = theme.extension<HoomiColors>()!;
+    final l10n = AppLocalizations.of(context)!;
     return Card(
       margin: EdgeInsets.zero,
+      color: colors.surfaceAlt,
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+      ),
       child: ExpansionTile(
         leading: const Icon(Icons.devices_outlined),
-        title: const Text('Active Sessions'),
+        title: Text(l10n.securityActiveSessions),
         onExpansionChanged: _onExpand,
         children: [
           widget.state.sessions.when(
@@ -101,15 +114,15 @@ class _SessionsExpansionTileState extends State<_SessionsExpansionTile> {
             error: (e, _) => Padding(
               padding: const EdgeInsets.all(HoomiSpacing.md),
               child: Text(
-                'Failed to load sessions',
+                l10n.securityFailedToLoadSessions,
                 style: TextStyle(color: theme.colorScheme.error),
               ),
             ),
             data: (sessions) {
               if (sessions.isEmpty) {
-                return const Padding(
-                  padding: EdgeInsets.all(HoomiSpacing.md),
-                  child: Text('No active sessions found.'),
+                return Padding(
+                  padding: const EdgeInsets.all(HoomiSpacing.md),
+                  child: Text(l10n.securityNoActiveSessions),
                 );
               }
               return Column(
@@ -137,11 +150,12 @@ class _SessionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
     final label =
         (session.deviceLabel?.isNotEmpty == true
             ? session.deviceLabel!
             : null) ??
-        (session.userAgent.isNotEmpty ? session.userAgent : 'Unknown device');
+        (session.userAgent.isNotEmpty ? session.userAgent : l10n.securityUnknownDevice);
     return ListTile(
       leading: Icon(
         session.isCurrent ? Icons.phone_android : Icons.devices_other,
@@ -154,7 +168,7 @@ class _SessionTile extends StatelessWidget {
       subtitle: Text(
         [
           if (session.ipAddress.isNotEmpty) session.ipAddress,
-          if (session.isCurrent) 'This device',
+          if (session.isCurrent) l10n.securityThisDevice,
         ].join(' · '),
         style: theme.textTheme.bodySmall,
       ),
@@ -165,7 +179,7 @@ class _SessionTile extends StatelessWidget {
               style: TextButton.styleFrom(
                 foregroundColor: theme.colorScheme.error,
               ),
-              child: const Text('Revoke'),
+              child: Text(l10n.securityRevoke),
             ),
     );
   }
@@ -201,11 +215,18 @@ class _SecurityEventsExpansionTileState
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final colors = theme.extension<HoomiColors>()!;
+    final l10n = AppLocalizations.of(context)!;
     return Card(
       margin: EdgeInsets.zero,
+      color: colors.surfaceAlt,
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+      ),
       child: ExpansionTile(
         leading: const Icon(Icons.history_outlined),
-        title: const Text('Recent Security Events'),
+        title: Text(l10n.securityRecentEvents),
         onExpansionChanged: _onExpand,
         children: [
           widget.state.securityEvents.when(
@@ -216,15 +237,15 @@ class _SecurityEventsExpansionTileState
             error: (e, _) => Padding(
               padding: const EdgeInsets.all(HoomiSpacing.md),
               child: Text(
-                'Failed to load events',
+                l10n.securityFailedToLoadEvents,
                 style: TextStyle(color: theme.colorScheme.error),
               ),
             ),
             data: (events) {
               if (events.isEmpty) {
-                return const Padding(
-                  padding: EdgeInsets.all(HoomiSpacing.md),
-                  child: Text('No recent security events.'),
+                return Padding(
+                  padding: const EdgeInsets.all(HoomiSpacing.md),
+                  child: Text(l10n.securityNoRecentEvents),
                 );
               }
               return Column(
@@ -258,18 +279,18 @@ class _EventTile extends StatelessWidget {
       subtitle: Text(
         [
           if (event.ipAddress.isNotEmpty) event.ipAddress,
-          _formatDate(event.createdAt),
+          _formatDate(event.createdAt, AppLocalizations.of(context)!),
         ].join(' · '),
         style: theme.textTheme.bodySmall,
       ),
     );
   }
 
-  String _formatDate(DateTime dt) {
+  String _formatDate(DateTime dt, AppLocalizations l10n) {
     final now = DateTime.now();
     final diff = now.difference(dt);
-    if (diff.inDays > 0) return '${diff.inDays}d ago';
-    if (diff.inHours > 0) return '${diff.inHours}h ago';
-    return '${diff.inMinutes}m ago';
+    if (diff.inDays > 0) return l10n.securityDaysAgo(diff.inDays);
+    if (diff.inHours > 0) return l10n.securityHoursAgo(diff.inHours);
+    return l10n.securityMinutesAgo(diff.inMinutes);
   }
 }

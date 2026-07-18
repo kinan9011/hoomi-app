@@ -288,6 +288,7 @@ class _PrintingDashboardScreenState
           ),
         ),
         floatingActionButton: FloatingActionButton(
+          heroTag: null,
           tooltip: l10n.printingFabTooltip,
           onPressed: () => context.push(Routes.printingCreate_),
           child: const Icon(Icons.add),
@@ -318,6 +319,7 @@ class _PrintingDashboardScreenState
       floatingActionButton: _selecting
           ? null
           : FloatingActionButton(
+              heroTag: null,
               tooltip: l10n.printingFabTooltip,
               onPressed: () => context.push(Routes.printingCreate_),
               child: const Icon(Icons.add),

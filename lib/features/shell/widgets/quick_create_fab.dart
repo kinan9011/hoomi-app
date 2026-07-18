@@ -23,6 +23,7 @@ class QuickCreateFab extends ConsumerWidget {
     if (!_anyTrue(flags)) return const SizedBox.shrink();
 
     return FloatingActionButton(
+      heroTag: null,
       onPressed: () => _showQuickCreate(context, flags),
       child: const Icon(Icons.add),
     );

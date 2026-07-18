@@ -52,7 +52,8 @@ class _UtilitiesDashboardScreenState
   Set<MeterType> _selectedTypes = const <MeterType>{};
   String _searchQuery = '';
   UtilitiesViewMode _viewMode = UtilitiesViewMode.grid;
-  Set<UtilitiesTableColumn> _visibleColumns = UtilitiesTableColumn.values.toSet();
+  Set<UtilitiesTableColumn> _visibleColumns = UtilitiesTableColumn.values
+      .toSet();
   UtilitiesSortKey _sortKey = UtilitiesSortKey.name;
   bool _sortAsc = true;
 
@@ -345,7 +346,9 @@ class _UtilitiesDashboardScreenState
                               decoration: InputDecoration(
                                 hintText: l10n.utilitiesSearchHint,
                                 prefixIcon: const Icon(Icons.search_outlined),
-                                suffixIcon: _searchFocusNode.hasFocus || _searchQuery.isNotEmpty
+                                suffixIcon:
+                                    _searchFocusNode.hasFocus ||
+                                        _searchQuery.isNotEmpty
                                     ? IconButton(
                                         icon: const Icon(Icons.clear),
                                         onPressed: () {
@@ -361,7 +364,9 @@ class _UtilitiesDashboardScreenState
                                 filled: true,
                                 fillColor: colors.surfaceAlt,
                                 border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                                  borderRadius: BorderRadius.circular(
+                                    HoomiSpacing.radiusMd,
+                                  ),
                                   borderSide: BorderSide.none,
                                 ),
                                 contentPadding: const EdgeInsets.symmetric(
@@ -378,7 +383,8 @@ class _UtilitiesDashboardScreenState
                                 ? const SizedBox(width: 0)
                                 : SingleChildScrollView(
                                     scrollDirection: Axis.horizontal,
-                                    physics: const NeverScrollableScrollPhysics(),
+                                    physics:
+                                        const NeverScrollableScrollPhysics(),
                                     child: Row(
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
@@ -386,9 +392,13 @@ class _UtilitiesDashboardScreenState
                                           alignment: Alignment.center,
                                           children: [
                                             IconButton(
-                                              icon: const Icon(Icons.tune_outlined),
-                                              tooltip: l10n.utilitiesFilterTooltip,
-                                              onPressed: () => _showFilterSheet(context),
+                                              icon: const Icon(
+                                                Icons.tune_outlined,
+                                              ),
+                                              tooltip:
+                                                  l10n.utilitiesFilterTooltip,
+                                              onPressed: () =>
+                                                  _showFilterSheet(context),
                                             ),
                                             if (_selectedTypes.isNotEmpty)
                                               Positioned(
@@ -406,7 +416,8 @@ class _UtilitiesDashboardScreenState
                                                       '${_selectedTypes.length}',
                                                       style: TextStyle(
                                                         fontSize: 10,
-                                                        fontWeight: FontWeight.w700,
+                                                        fontWeight:
+                                                            FontWeight.w700,
                                                         color: colors.accentInk,
                                                       ),
                                                     ),
@@ -430,7 +441,10 @@ class _UtilitiesDashboardScreenState
                   ),
                   SliverToBoxAdapter(
                     child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: hPad, vertical: HoomiSpacing.sm),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: hPad,
+                        vertical: HoomiSpacing.sm,
+                      ),
                       child: Row(
                         children: [
                           _ViewToggle(
@@ -445,7 +459,10 @@ class _UtilitiesDashboardScreenState
                             ActionChip(
                               onPressed: _showColumnsSheet,
                               label: Text(l10n.columns),
-                              avatar: const Icon(Icons.view_column_outlined, size: 18),
+                              avatar: const Icon(
+                                Icons.view_column_outlined,
+                                size: 18,
+                              ),
                             ),
                         ],
                       ),
@@ -481,11 +498,18 @@ class _UtilitiesDashboardScreenState
                     )
                   else if (_viewMode == UtilitiesViewMode.list)
                     SliverPadding(
-                      padding: EdgeInsets.fromLTRB(hPad, HoomiSpacing.xs, hPad, 0),
+                      padding: EdgeInsets.fromLTRB(
+                        hPad,
+                        HoomiSpacing.xs,
+                        hPad,
+                        0,
+                      ),
                       sliver: SliverList.separated(
                         itemCount: filtered.length,
-                        separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.sm),
-                        itemBuilder: (context, index) => _buildCard(context, filtered[index], metersState),
+                        separatorBuilder: (_, _) =>
+                            const SizedBox(height: HoomiSpacing.sm),
+                        itemBuilder: (context, index) =>
+                            _buildCard(context, filtered[index], metersState),
                       ),
                     )
                   else
@@ -494,7 +518,8 @@ class _UtilitiesDashboardScreenState
                         meters: filtered,
                         state: metersState,
                         visibleColumns: _visibleColumns,
-                        onTap: (id) => context.push(Routes.meterDetail_(id: id)),
+                        onTap: (id) =>
+                            context.push(Routes.meterDetail_(id: id)),
                       ),
                     ),
                   const SliverPadding(
@@ -528,11 +553,13 @@ class _UtilitiesDashboardScreenState
   Future<void> _showFilterSheet(BuildContext context) async {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    
+
     await showModalBottomSheet<void>(
       context: context,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(HoomiSpacing.radiusXl)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(HoomiSpacing.radiusXl),
+        ),
       ),
       builder: (ctx) {
         return SafeArea(
@@ -544,7 +571,10 @@ class _UtilitiesDashboardScreenState
               children: [
                 Text(
                   l10n.utilitiesFilterByType,
-                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
                 const SizedBox(height: HoomiSpacing.md),
                 StatefulBuilder(
@@ -560,7 +590,9 @@ class _UtilitiesDashboardScreenState
                           avatar: Icon(
                             meterTypeIcon(type),
                             size: 16,
-                            color: selected ? colors.accentInk : meterTypeColor(colors, type),
+                            color: selected
+                                ? colors.accentInk
+                                : meterTypeColor(colors, type),
                           ),
                           label: Text(meterTypeLabel(l10n, type)),
                           onSelected: (_) {
@@ -571,18 +603,24 @@ class _UtilitiesDashboardScreenState
                           backgroundColor: colors.surface,
                           labelStyle: TextStyle(
                             color: selected ? colors.accentInk : colors.ink,
-                            fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+                            fontWeight: selected
+                                ? FontWeight.w600
+                                : FontWeight.w500,
                           ),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
+                            borderRadius: BorderRadius.circular(
+                              HoomiSpacing.radiusXl,
+                            ),
                             side: BorderSide(
-                              color: selected ? colors.accent : colors.hairlineSoft,
+                              color: selected
+                                  ? colors.accent
+                                  : colors.hairlineSoft,
                             ),
                           ),
                         );
                       }).toList(),
                     );
-                  }
+                  },
                 ),
                 const SizedBox(height: HoomiSpacing.xl),
               ],
@@ -594,15 +632,17 @@ class _UtilitiesDashboardScreenState
   }
 
   Future<void> _showSortSheet() async {
-    final picked = await showModalBottomSheet<({UtilitiesSortKey key, bool asc})>(
-      context: context,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusXl),
-        ),
-      ),
-      builder: (_) => UtilitiesSortSheet(currentKey: _sortKey, currentAsc: _sortAsc),
-    );
+    final picked =
+        await showModalBottomSheet<({UtilitiesSortKey key, bool asc})>(
+          context: context,
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(
+              top: Radius.circular(HoomiSpacing.radiusXl),
+            ),
+          ),
+          builder: (_) =>
+              UtilitiesSortSheet(currentKey: _sortKey, currentAsc: _sortAsc),
+        );
     if (picked != null) {
       setState(() {
         _sortKey = picked.key;
@@ -664,6 +704,7 @@ class _UtilitiesDashboardScreenState
     HoomiColors colors,
   ) {
     return FloatingActionButton(
+      heroTag: null,
       tooltip: l10n.utilitiesAddMeterTooltip,
       backgroundColor: colors.accent,
       foregroundColor: colors.accentInk,

@@ -129,7 +129,7 @@ class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
                 ),
                 const SizedBox(width: HoomiSpacing.md),
                 Text(
-                  'Authenticator App',
+                  l10n.securityAuthenticatorApp,
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
@@ -202,7 +202,7 @@ class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
                 ),
                 const SizedBox(width: HoomiSpacing.md),
                 Text(
-                  'Authenticator App',
+                  l10n.securityAuthenticatorApp,
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
@@ -258,7 +258,7 @@ class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
                     ref.read(securityControllerProvider.notifier).disableTotp(),
                 style: FilledButton.styleFrom(backgroundColor: colors.danger),
                 child: Text(
-                  'Remove Authenticator',
+                  l10n.securityRemoveAuthenticator,
                   style: TextStyle(color: colors.accentInk),
                 ),
               ),

@@ -62,7 +62,7 @@ class _ShoppingListsScreenState extends ConsumerState<ShoppingListsScreen>
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    
+
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.shoppingListsTitle),
@@ -114,6 +114,7 @@ class _ShoppingListsScreenState extends ConsumerState<ShoppingListsScreen>
         ),
       ),
       floatingActionButton: FloatingActionButton(
+        heroTag: null,
         tooltip: l10n.shoppingCreateListTooltip,
         onPressed: _showCreateSheet,
         child: const Icon(Icons.add),
@@ -128,8 +129,6 @@ class _ActiveTab extends ConsumerWidget {
   const _ActiveTab({required this.onCreateList});
 
   final VoidCallback onCreateList;
-
-
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

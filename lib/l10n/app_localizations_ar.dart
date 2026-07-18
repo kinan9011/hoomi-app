@@ -2838,6 +2838,93 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String securitySessionExpires(String date) {
+    return 'Expires $date';
+  }
+
+  @override
+  String get requiredEmailError => 'Enter an email address.';
+
+  @override
+  String get securityAuthenticatorApp => 'Authenticator App';
+
+  @override
+  String get securityRemoveAuthenticator => 'Remove Authenticator';
+
+  @override
+  String get securityPasskeyTitle => 'Passkey / WebAuthn';
+
+  @override
+  String securityPasskeysRegistered(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 's',
+      one: '',
+    );
+    return 'You have $count passkey$_temp0 registered.';
+  }
+
+  @override
+  String get securityNoPasskeys => 'No passkeys registered.';
+
+  @override
+  String get securityRegisterPasskey => 'Register passkey';
+
+  @override
+  String get securityRegisterPasskeyComingSoon =>
+      'Passkey registration requires device biometrics — full support coming in a future release.';
+
+  @override
+  String get securityManagePasskeys => 'Manage passkeys';
+
+  @override
+  String get securityManagePasskeysComingSoon =>
+      'Individual passkey management requires listing credentials — full support coming in a future release.';
+
+  @override
+  String securityDaysAgo(int days) {
+    return '${days}d ago';
+  }
+
+  @override
+  String securityHoursAgo(int hours) {
+    return '${hours}h ago';
+  }
+
+  @override
+  String securityMinutesAgo(int minutes) {
+    return '${minutes}m ago';
+  }
+
+  @override
+  String get securityActiveSessions => 'Active Sessions';
+
+  @override
+  String get securityFailedToLoadSessions => 'Failed to load sessions';
+
+  @override
+  String get securityNoActiveSessions => 'No active sessions found.';
+
+  @override
+  String get securityUnknownDevice => 'Unknown device';
+
+  @override
+  String get securityThisDevice => 'This device';
+
+  @override
+  String get securityRevoke => 'Revoke';
+
+  @override
+  String get securityRecentEvents => 'Recent Security Events';
+
+  @override
+  String get securityFailedToLoadEvents => 'Failed to load events';
+
+  @override
+  String get securityNoRecentEvents => 'No recent security events.';
+
+  @override
   String get calendarSwitchToWeekView => 'التبديل إلى عرض الأسبوع';
 
   @override
@@ -6079,12 +6166,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subTrackerDashboardTitle => 'الاشتراكات';
 
   @override
-  String get subTrackerMonthlyTotal => 'الإجمالي الشهري';
-
-  @override
-  String get subTrackerYearlyTotal => 'الإجمالي السنوي';
-
-  @override
   String get subTrackerLastMonthTotal => 'الشهر الماضي';
 
   @override
@@ -6128,9 +6209,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get subTrackerFilterPaused => 'متوقف';
-
-  @override
-  String get subTrackerNoSubscriptions => 'لا توجد اشتراكات بعد';
 
   @override
   String get subTrackerNoResults => 'لا توجد اشتراكات مطابقة';
@@ -6269,6 +6347,15 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get subTrackerEmptyExpensesBody =>
       'أضف اشتراكات نشطة لعرض سجل إنفاقك.';
+
+  @override
+  String get subTrackerMonthlyTotal => 'الإجمالي الشهري';
+
+  @override
+  String get subTrackerYearlyTotal => 'الإجمالي السنوي';
+
+  @override
+  String get subTrackerNoSubscriptions => 'لا توجد اشتراكات بعد';
 
   @override
   String get subTrackerErrorDashboard =>

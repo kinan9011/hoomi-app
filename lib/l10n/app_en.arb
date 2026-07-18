@@ -1192,6 +1192,64 @@
       }
     }
   },
+  "securitySessionExpires": "Expires {date}",
+  "@securitySessionExpires": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "requiredEmailError": "Enter an email address.",
+  "securityAuthenticatorApp": "Authenticator App",
+  "securityRemoveAuthenticator": "Remove Authenticator",
+  "securityPasskeyTitle": "Passkey / WebAuthn",
+  "securityPasskeysRegistered": "You have {count} passkey{count, plural, =1 {} other {s}} registered.",
+  "@securityPasskeysRegistered": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "securityNoPasskeys": "No passkeys registered.",
+  "securityRegisterPasskey": "Register passkey",
+  "securityRegisterPasskeyComingSoon": "Passkey registration requires device biometrics — full support coming in a future release.",
+  "securityManagePasskeys": "Manage passkeys",
+  "securityManagePasskeysComingSoon": "Individual passkey management requires listing credentials — full support coming in a future release.",
+  "securityDaysAgo": "{days}d ago",
+  "@securityDaysAgo": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "securityHoursAgo": "{hours}h ago",
+  "@securityHoursAgo": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "securityMinutesAgo": "{minutes}m ago",
+  "@securityMinutesAgo": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "securityActiveSessions": "Active Sessions",
+  "securityFailedToLoadSessions": "Failed to load sessions",
+  "securityNoActiveSessions": "No active sessions found.",
+  "securityUnknownDevice": "Unknown device",
+  "securityThisDevice": "This device",
+  "securityRevoke": "Revoke",
+  "securityRecentEvents": "Recent Security Events",
+  "securityFailedToLoadEvents": "Failed to load events",
+  "securityNoRecentEvents": "No recent security events.",
   "calendarSwitchToWeekView": "Switch to week view",
   "calendarSwitchToMonthView": "Switch to month view",
   "calendarLoading": "Loading events",
@@ -3271,8 +3329,6 @@
   },
   "subTrackerModule": "Subscription Tracker",
   "subTrackerDashboardTitle": "Subscriptions",
-  "subTrackerMonthlyTotal": "Monthly Total",
-  "subTrackerYearlyTotal": "Yearly Total",
   "subTrackerLastMonthTotal": "Last Month",
   "subTrackerActiveCount": "Active",
   "subTrackerCancelledCount": "Cancelled",
@@ -3288,7 +3344,6 @@
   "subTrackerFilterActive": "Active",
   "subTrackerFilterCancelled": "Cancelled",
   "subTrackerFilterPaused": "Paused",
-  "subTrackerNoSubscriptions": "No subscriptions yet",
   "subTrackerNoResults": "No matching subscriptions",
   "subTrackerCreateTitle": "Add Subscription",
   "subTrackerEditTitle": "Edit Subscription",
@@ -3337,8 +3392,6 @@
   "subTrackerMonthlyTotal": "Monthly Total",
   "subTrackerYearlyTotal": "Yearly Total",
   "subTrackerNoSubscriptions": "No subscriptions found.",
-  "subTrackerCycleMonthly": "/mo",
-  "subTrackerCycleYearly": "/yr",
   "subTrackerErrorDashboard": "Could not load subscriptions. Pull to refresh.",
   "subTrackerErrorList": "Could not load subscriptions. Try again.",
   "subTrackerErrorExpenses": "Could not load expenses. Try again.",

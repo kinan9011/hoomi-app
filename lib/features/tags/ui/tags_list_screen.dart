@@ -27,6 +27,7 @@ class TagsListScreen extends ConsumerWidget {
       backgroundColor: colors.bg,
       appBar: AppBar(title: const Text('Tags'), backgroundColor: colors.bg),
       floatingActionButton: FloatingActionButton(
+        heroTag: null,
         tooltip: l10n.tagsNewTag,
         backgroundColor: colors.accent,
         foregroundColor: colors.bg,
@@ -50,37 +51,40 @@ class TagsListScreen extends ConsumerWidget {
                 trailing: PopupMenuButton<_TagAction>(
                   tooltip: '',
                   icon: Icon(Icons.more_vert, color: colors.inkSoft),
-                onSelected: (action) =>
-                    _handleAction(context, ref, action, tag),
-                itemBuilder: (_) => [
-                  PopupMenuItem(
-                    value: _TagAction.edit,
-                    child: ListTile(
-                      leading: const Icon(Icons.edit_outlined),
-                      title: Text(l10n.tagsMenuEdit),
-                      contentPadding: EdgeInsets.zero,
-                      dense: true,
-                    ),
-                  ),
-                  PopupMenuItem(
-                    value: _TagAction.delete,
-                    child: ListTile(
-                      leading: Icon(Icons.delete_outline, color: colors.danger),
-                      title: Text(
-                        l10n.tagsMenuDelete,
-                        style: TextStyle(color: colors.danger),
+                  onSelected: (action) =>
+                      _handleAction(context, ref, action, tag),
+                  itemBuilder: (_) => [
+                    PopupMenuItem(
+                      value: _TagAction.edit,
+                      child: ListTile(
+                        leading: const Icon(Icons.edit_outlined),
+                        title: Text(l10n.tagsMenuEdit),
+                        contentPadding: EdgeInsets.zero,
+                        dense: true,
                       ),
-                      contentPadding: EdgeInsets.zero,
-                      dense: true,
                     ),
-                  ),
-                ],
-              ),
-              onTap: () => context.push('/tags/${tag.id}'),
-            );
-          },
+                    PopupMenuItem(
+                      value: _TagAction.delete,
+                      child: ListTile(
+                        leading: Icon(
+                          Icons.delete_outline,
+                          color: colors.danger,
+                        ),
+                        title: Text(
+                          l10n.tagsMenuDelete,
+                          style: TextStyle(color: colors.danger),
+                        ),
+                        contentPadding: EdgeInsets.zero,
+                        dense: true,
+                      ),
+                    ),
+                  ],
+                ),
+                onTap: () => context.push('/tags/${tag.id}'),
+              );
+            },
+          ),
         ),
-      ),
       ),
     );
   }

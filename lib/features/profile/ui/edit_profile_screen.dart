@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
+import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/models/auth_models.dart';
 import '../data/profile_controller.dart';
+import 'widgets/profile_avatar.dart';
 
 class EditProfileScreen extends ConsumerStatefulWidget {
   const EditProfileScreen({super.key});
@@ -26,8 +28,6 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
     super.initState();
     _nameController = TextEditingController();
     _emailController = TextEditingController();
-    // ref.listen only fires on changes — seed immediately if provider already has data
-    // (happens on 2nd+ visit when the non-autoDispose provider is still alive).
     final user = ref.read(profileControllerProvider).valueOrNull;
     if (user != null) {
       _nameController.text = user.name;
@@ -75,9 +75,8 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
 
-    // Seed the form once via ref.listen (correct Riverpod pattern for side effects
-    // during build — avoids mutating TextEditingController inside build body).
     ref.listen<AsyncValue<AuthUser>>(profileControllerProvider, (_, next) {
       next.whenData((user) {
         if (!_didSeedForm) {
@@ -87,6 +86,8 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
         }
       });
     });
+    
+    final user = ref.read(profileControllerProvider).valueOrNull;
 
     return Scaffold(
       appBar: AppBar(
@@ -108,41 +109,67 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
         ],
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(HoomiSpacing.md),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                TextFormField(
-                  controller: _nameController,
-                  decoration: InputDecoration(labelText: l10n.displayNameLabel),
-                  textInputAction: TextInputAction.done,
-                  validator: (v) {
-                    if (v == null || v.trim().isEmpty) {
-                      return l10n.requiredDisplayNameError;
-                    }
-                    return null;
-                  },
-                  onFieldSubmitted: (_) => _submit(),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 600),
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(HoomiSpacing.md),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const SizedBox(height: HoomiSpacing.md),
+                    if (user != null)
+                      Center(
+                        child: ProfileAvatar(user: user, size: 80),
+                      ),
+                    if (user != null)
+                      const SizedBox(height: HoomiSpacing.xl),
+                    Text(
+                      l10n.settingsSectionAccount,
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: colors.inkMuted,
+                        letterSpacing: 1.2,
+                      ),
+                    ),
+                    const SizedBox(height: HoomiSpacing.sm),
+                    TextFormField(
+                      controller: _nameController,
+                      decoration: InputDecoration(
+                        labelText: l10n.displayNameLabel,
+                        prefixIcon: Icon(Icons.person_outline, color: colors.inkMuted),
+                      ),
+                      textInputAction: TextInputAction.done,
+                      validator: (v) {
+                        if (v == null || v.trim().isEmpty) {
+                          return l10n.requiredDisplayNameError;
+                        }
+                        return null;
+                      },
+                      onFieldSubmitted: (_) => _submit(),
+                    ),
+                    const SizedBox(height: HoomiSpacing.md),
+                    TextFormField(
+                      controller: _emailController,
+                      decoration: InputDecoration(
+                        labelText: l10n.emailAddressLabel,
+                        prefixIcon: Icon(Icons.email_outlined, color: colors.inkMuted),
+                      ),
+                      keyboardType: TextInputType.emailAddress,
+                      textInputAction: TextInputAction.done,
+                      validator: (v) {
+                        if (v == null || v.trim().isEmpty) {
+                          return l10n.requiredEmailError;
+                        }
+                        return null;
+                      },
+                    ),
+                  ],
                 ),
-                const SizedBox(height: HoomiSpacing.md),
-                TextFormField(
-                  controller: _emailController,
-                  decoration: InputDecoration(
-                    labelText: l10n.emailAddressLabel,
-                  ),
-                  keyboardType: TextInputType.emailAddress,
-                  textInputAction: TextInputAction.done,
-                  validator: (v) {
-                    if (v == null || v.trim().isEmpty) {
-                      return 'Email is required';
-                    }
-                    return null;
-                  },
-                ),
-              ],
+              ),
             ),
           ),
         ),

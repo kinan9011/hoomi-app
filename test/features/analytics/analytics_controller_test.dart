@@ -13,26 +13,27 @@ import 'package:mocktail/mocktail.dart';
 class MockAnalyticsRepository extends Mock implements AnalyticsRepository {}
 
 void _stubAllMethods(MockAnalyticsRepository mock) {
-  when(() => mock.fetchTagStats()).thenAnswer((_) async => <TagStat>[]);
+  when(() => mock.fetchTagStats(cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => <TagStat>[]);
   when(
-    () => mock.fetchLocationStats(),
+    () => mock.fetchLocationStats(cancelToken: any(named: 'cancelToken')),
   ).thenAnswer((_) async => <LocationStat>[]);
   when(
-    () => mock.fetchMostExpensive(),
+    () => mock.fetchMostExpensive(cancelToken: any(named: 'cancelToken')),
   ).thenAnswer((_) async => <ItemSummary>[]);
   when(
-    () => mock.fetchWarrantyExpiring(),
+    () => mock.fetchWarrantyExpiring(cancelToken: any(named: 'cancelToken')),
   ).thenAnswer((_) async => <ItemSummary>[]);
   when(
     () => mock.fetchActiveLending(cancelToken: any(named: 'cancelToken')),
   ).thenAnswer((_) async => const ActiveLendingResponse(count: 0, items: []));
   when(
-    () => mock.fetchMaintenanceCosts(),
+    () => mock.fetchMaintenanceCosts(cancelToken: any(named: 'cancelToken')),
   ).thenAnswer((_) async => <MaintenanceCostByPeriod>[]);
   when(
     () => mock.fetchPurchasePrice(
       start: any(named: 'start'),
       end: any(named: 'end'),
+      cancelToken: any(named: 'cancelToken'),
     ),
   ).thenAnswer(
     (_) async => const ValueOverTime(

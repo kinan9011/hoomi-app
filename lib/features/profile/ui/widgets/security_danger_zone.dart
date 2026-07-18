@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/settings_card.dart';
+import '../../../../core/widgets/settings_tile.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/profile_controller.dart';
 import '../../data/security_controller.dart';
@@ -41,22 +43,18 @@ class _SecurityDangerZoneState extends ConsumerState<SecurityDangerZone> {
           ),
         ),
         const SizedBox(height: HoomiSpacing.sm),
-        Card(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-            side: BorderSide(color: theme.colorScheme.error),
-          ),
-          child: ListTile(
-            leading: Icon(Icons.delete_forever, color: theme.colorScheme.error),
-            title: Text(
-              l10n.securityDeleteAccount,
-              style: TextStyle(color: theme.colorScheme.error),
+        SettingsCard(
+          children: [
+            SettingsTile(
+              icon: Icons.delete_forever,
+              title: l10n.securityDeleteAccount,
+              subtitle: l10n.securityDeleteAccountBody,
+              isDestructive: true,
+              onTap: securityState.isDeleting
+                  ? null
+                  : () => _showDeleteDialog(context, l10n, theme, userEmail),
             ),
-            subtitle: Text(l10n.securityDeleteAccountBody),
-            onTap: securityState.isDeleting
-                ? null
-                : () => _showDeleteDialog(context, l10n, theme, userEmail),
-          ),
+          ],
         ),
       ],
     );

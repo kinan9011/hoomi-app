@@ -5302,6 +5302,144 @@ abstract class AppLocalizations {
   /// **'No maintenance on {date}'**
   String calendarNoDayEvents(String date);
 
+  /// No description provided for @securitySessionExpires.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires {date}'**
+  String securitySessionExpires(String date);
+
+  /// No description provided for @requiredEmailError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an email address.'**
+  String get requiredEmailError;
+
+  /// No description provided for @securityAuthenticatorApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Authenticator App'**
+  String get securityAuthenticatorApp;
+
+  /// No description provided for @securityRemoveAuthenticator.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove Authenticator'**
+  String get securityRemoveAuthenticator;
+
+  /// No description provided for @securityPasskeyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Passkey / WebAuthn'**
+  String get securityPasskeyTitle;
+
+  /// No description provided for @securityPasskeysRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'You have {count} passkey{count, plural, =1 {} other {s}} registered.'**
+  String securityPasskeysRegistered(int count);
+
+  /// No description provided for @securityNoPasskeys.
+  ///
+  /// In en, this message translates to:
+  /// **'No passkeys registered.'**
+  String get securityNoPasskeys;
+
+  /// No description provided for @securityRegisterPasskey.
+  ///
+  /// In en, this message translates to:
+  /// **'Register passkey'**
+  String get securityRegisterPasskey;
+
+  /// No description provided for @securityRegisterPasskeyComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Passkey registration requires device biometrics — full support coming in a future release.'**
+  String get securityRegisterPasskeyComingSoon;
+
+  /// No description provided for @securityManagePasskeys.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage passkeys'**
+  String get securityManagePasskeys;
+
+  /// No description provided for @securityManagePasskeysComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Individual passkey management requires listing credentials — full support coming in a future release.'**
+  String get securityManagePasskeysComingSoon;
+
+  /// No description provided for @securityDaysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{days}d ago'**
+  String securityDaysAgo(int days);
+
+  /// No description provided for @securityHoursAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours}h ago'**
+  String securityHoursAgo(int hours);
+
+  /// No description provided for @securityMinutesAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes}m ago'**
+  String securityMinutesAgo(int minutes);
+
+  /// No description provided for @securityActiveSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Active Sessions'**
+  String get securityActiveSessions;
+
+  /// No description provided for @securityFailedToLoadSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load sessions'**
+  String get securityFailedToLoadSessions;
+
+  /// No description provided for @securityNoActiveSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'No active sessions found.'**
+  String get securityNoActiveSessions;
+
+  /// No description provided for @securityUnknownDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown device'**
+  String get securityUnknownDevice;
+
+  /// No description provided for @securityThisDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'This device'**
+  String get securityThisDevice;
+
+  /// No description provided for @securityRevoke.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke'**
+  String get securityRevoke;
+
+  /// No description provided for @securityRecentEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Security Events'**
+  String get securityRecentEvents;
+
+  /// No description provided for @securityFailedToLoadEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load events'**
+  String get securityFailedToLoadEvents;
+
+  /// No description provided for @securityNoRecentEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'No recent security events.'**
+  String get securityNoRecentEvents;
+
   /// No description provided for @calendarSwitchToWeekView.
   ///
   /// In en, this message translates to:
@@ -11328,18 +11466,6 @@ abstract class AppLocalizations {
   /// **'Subscriptions'**
   String get subTrackerDashboardTitle;
 
-  /// No description provided for @subTrackerMonthlyTotal.
-  ///
-  /// In en, this message translates to:
-  /// **'Monthly Total'**
-  String get subTrackerMonthlyTotal;
-
-  /// No description provided for @subTrackerYearlyTotal.
-  ///
-  /// In en, this message translates to:
-  /// **'Yearly Total'**
-  String get subTrackerYearlyTotal;
-
   /// No description provided for @subTrackerLastMonthTotal.
   ///
   /// In en, this message translates to:
@@ -11429,12 +11555,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Paused'**
   String get subTrackerFilterPaused;
-
-  /// No description provided for @subTrackerNoSubscriptions.
-  ///
-  /// In en, this message translates to:
-  /// **'No subscriptions found.'**
-  String get subTrackerNoSubscriptions;
 
   /// No description provided for @subTrackerNoResults.
   ///
@@ -11547,7 +11667,7 @@ abstract class AppLocalizations {
   /// No description provided for @subTrackerCycleMonthly.
   ///
   /// In en, this message translates to:
-  /// **'/mo'**
+  /// **'Monthly'**
   String get subTrackerCycleMonthly;
 
   /// No description provided for @subTrackerCycleQuarterly.
@@ -11559,7 +11679,7 @@ abstract class AppLocalizations {
   /// No description provided for @subTrackerCycleYearly.
   ///
   /// In en, this message translates to:
-  /// **'/yr'**
+  /// **'Yearly'**
   String get subTrackerCycleYearly;
 
   /// No description provided for @subTrackerCycleCustom.
@@ -11705,6 +11825,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add active subscriptions to see your spending history.'**
   String get subTrackerEmptyExpensesBody;
+
+  /// No description provided for @subTrackerMonthlyTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Total'**
+  String get subTrackerMonthlyTotal;
+
+  /// No description provided for @subTrackerYearlyTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly Total'**
+  String get subTrackerYearlyTotal;
+
+  /// No description provided for @subTrackerNoSubscriptions.
+  ///
+  /// In en, this message translates to:
+  /// **'No subscriptions found.'**
+  String get subTrackerNoSubscriptions;
 
   /// No description provided for @subTrackerErrorDashboard.
   ///

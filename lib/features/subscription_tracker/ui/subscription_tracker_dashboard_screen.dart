@@ -44,7 +44,12 @@ class SubscriptionTrackerDashboardScreen extends ConsumerWidget {
 
     Widget buildAppBar({List<Widget>? actions}) {
       return SliverAppBar(
-        title: Text(l10n.subscriptionsTitle, style: Theme.of(context).textTheme.headlineMedium!.copyWith(color: colors.ink)),
+        title: Text(
+          l10n.subscriptionsTitle,
+          style: Theme.of(
+            context,
+          ).textTheme.headlineMedium!.copyWith(color: colors.ink),
+        ),
         backgroundColor: colors.surface,
         elevation: 0,
         pinned: true,
@@ -58,7 +63,11 @@ class SubscriptionTrackerDashboardScreen extends ConsumerWidget {
       );
     }
 
-    Widget buildScaffold({required Widget body, List<Widget>? actions, Widget? floatingActionButton}) {
+    Widget buildScaffold({
+      required Widget body,
+      List<Widget>? actions,
+      Widget? floatingActionButton,
+    }) {
       return Scaffold(
         backgroundColor: colors.bg,
         floatingActionButton: floatingActionButton,
@@ -103,7 +112,9 @@ class SubscriptionTrackerDashboardScreen extends ConsumerWidget {
     final stats = statsAsync.requireValue;
     final upcoming = upcomingAsync.requireValue;
 
-    if (stats.activeCount == 0 && stats.cancelledCount == 0 && upcoming.isEmpty) {
+    if (stats.activeCount == 0 &&
+        stats.cancelledCount == 0 &&
+        upcoming.isEmpty) {
       return buildScaffold(
         body: SliverFillRemaining(
           hasScrollBody: false,
@@ -117,7 +128,8 @@ class SubscriptionTrackerDashboardScreen extends ConsumerWidget {
                   backgroundColor: colors.accent,
                   foregroundColor: colors.accentInk,
                 ),
-                onPressed: () => context.push(Routes.subscriptionTrackerCreate_),
+                onPressed: () =>
+                    context.push(Routes.subscriptionTrackerCreate_),
                 icon: const Icon(Icons.add),
                 label: Text(l10n.subscriptionsAdd),
               ),
@@ -141,6 +153,7 @@ class SubscriptionTrackerDashboardScreen extends ConsumerWidget {
         ),
       ],
       floatingActionButton: FloatingActionButton(
+        heroTag: null,
         tooltip: l10n.subscriptionsAdd,
         backgroundColor: colors.accent,
         foregroundColor: colors.accentInk,
@@ -154,13 +167,16 @@ class SubscriptionTrackerDashboardScreen extends ConsumerWidget {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 800),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md, vertical: HoomiSpacing.lg),
+              padding: const EdgeInsets.symmetric(
+                horizontal: HoomiSpacing.md,
+                vertical: HoomiSpacing.lg,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SubscriptionTrackerStatsGrid(stats: stats, density: density),
                   SizedBox(height: density.gap),
-                  
+
                   // Responsive Quick Actions
                   LayoutBuilder(
                     builder: (context, constraints) {
@@ -168,17 +184,53 @@ class SubscriptionTrackerDashboardScreen extends ConsumerWidget {
                       if (isWide) {
                         return Row(
                           children: [
-                            Expanded(child: QuickActionCard(icon: Icons.list_outlined, label: l10n.subscriptionsAll, color: colors.primary, onTap: () => context.push(Routes.subscriptionTrackerAll_))),
+                            Expanded(
+                              child: QuickActionCard(
+                                icon: Icons.list_outlined,
+                                label: l10n.subscriptionsAll,
+                                color: colors.primary,
+                                onTap: () => context.push(
+                                  Routes.subscriptionTrackerAll_,
+                                ),
+                              ),
+                            ),
                             const SizedBox(width: HoomiSpacing.md),
-                            Expanded(child: QuickActionCard(icon: Icons.bar_chart_outlined, label: l10n.subscriptionsExpenses, color: colors.info, onTap: () => context.push(Routes.subscriptionTrackerExpenses_))),
+                            Expanded(
+                              child: QuickActionCard(
+                                icon: Icons.bar_chart_outlined,
+                                label: l10n.subscriptionsExpenses,
+                                color: colors.info,
+                                onTap: () => context.push(
+                                  Routes.subscriptionTrackerExpenses_,
+                                ),
+                              ),
+                            ),
                             const SizedBox(width: HoomiSpacing.md),
-                            Expanded(child: QuickActionCard(icon: Icons.savings, label: l10n.expensesBudgetTitle, color: colors.success, onTap: () => context.push(Routes.subscriptionTrackerBudgets_))),
+                            Expanded(
+                              child: QuickActionCard(
+                                icon: Icons.savings,
+                                label: l10n.expensesBudgetTitle,
+                                color: colors.success,
+                                onTap: () => context.push(
+                                  Routes.subscriptionTrackerBudgets_,
+                                ),
+                              ),
+                            ),
                             const SizedBox(width: HoomiSpacing.md),
-                            Expanded(child: QuickActionCard(icon: Icons.arrow_circle_up, label: l10n.expensesImportTitle, color: colors.success, onTap: () => context.push(Routes.subscriptionTrackerImport_))),
+                            Expanded(
+                              child: QuickActionCard(
+                                icon: Icons.arrow_circle_up,
+                                label: l10n.expensesImportTitle,
+                                color: colors.success,
+                                onTap: () => context.push(
+                                  Routes.subscriptionTrackerImport_,
+                                ),
+                              ),
+                            ),
                           ],
                         );
                       }
-                      
+
                       return GridView.count(
                         crossAxisCount: 2,
                         shrinkWrap: true,
@@ -187,10 +239,36 @@ class SubscriptionTrackerDashboardScreen extends ConsumerWidget {
                         crossAxisSpacing: HoomiSpacing.md,
                         childAspectRatio: 2.5,
                         children: [
-                          QuickActionCard(icon: Icons.list_outlined, label: l10n.subscriptionsAll, color: colors.primary, onTap: () => context.push(Routes.subscriptionTrackerAll_)),
-                          QuickActionCard(icon: Icons.bar_chart_outlined, label: l10n.subscriptionsExpenses, color: colors.info, onTap: () => context.push(Routes.subscriptionTrackerExpenses_)),
-                          QuickActionCard(icon: Icons.savings, label: l10n.expensesBudgetTitle, color: colors.success, onTap: () => context.push(Routes.subscriptionTrackerBudgets_)),
-                          QuickActionCard(icon: Icons.arrow_circle_up, label: l10n.expensesImportTitle, color: colors.success, onTap: () => context.push(Routes.subscriptionTrackerImport_)),
+                          QuickActionCard(
+                            icon: Icons.list_outlined,
+                            label: l10n.subscriptionsAll,
+                            color: colors.primary,
+                            onTap: () =>
+                                context.push(Routes.subscriptionTrackerAll_),
+                          ),
+                          QuickActionCard(
+                            icon: Icons.bar_chart_outlined,
+                            label: l10n.subscriptionsExpenses,
+                            color: colors.info,
+                            onTap: () => context.push(
+                              Routes.subscriptionTrackerExpenses_,
+                            ),
+                          ),
+                          QuickActionCard(
+                            icon: Icons.savings,
+                            label: l10n.expensesBudgetTitle,
+                            color: colors.success,
+                            onTap: () => context.push(
+                              Routes.subscriptionTrackerBudgets_,
+                            ),
+                          ),
+                          QuickActionCard(
+                            icon: Icons.arrow_circle_up,
+                            label: l10n.expensesImportTitle,
+                            color: colors.success,
+                            onTap: () =>
+                                context.push(Routes.subscriptionTrackerImport_),
+                          ),
                         ],
                       );
                     },
@@ -209,17 +287,25 @@ class SubscriptionTrackerDashboardScreen extends ConsumerWidget {
                             decimalDigits: 2,
                           ).format(c.monthlyTotal);
                         } catch (_) {
-                          label = '\${c.currency} \${c.monthlyTotal.toStringAsFixed(2)}';
+                          label =
+                              '\${c.currency} \${c.monthlyTotal.toStringAsFixed(2)}';
                         }
                         return Chip(
                           label: Text(
                             label,
-                            style: typography.valueFigure.copyWith(color: colors.ink),
+                            style: typography.valueFigure.copyWith(
+                              color: colors.ink,
+                            ),
                           ),
                           backgroundColor: colors.surfaceAlt,
-                          side: BorderSide(color: colors.hairlineSoft, width: 1),
+                          side: BorderSide(
+                            color: colors.hairlineSoft,
+                            width: 1,
+                          ),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(HoomiSpacing.md),
+                            borderRadius: BorderRadius.circular(
+                              HoomiSpacing.md,
+                            ),
                           ),
                         );
                       }).toList(),
@@ -234,7 +320,10 @@ class SubscriptionTrackerDashboardScreen extends ConsumerWidget {
                       decoration: BoxDecoration(
                         color: colors.surface,
                         borderRadius: BorderRadius.circular(HoomiSpacing.lg),
-                        border: Border.all(color: colors.hairlineSoft, width: 1),
+                        border: Border.all(
+                          color: colors.hairlineSoft,
+                          width: 1,
+                        ),
                         boxShadow: [
                           BoxShadow(
                             color: colors.ink.withValues(alpha: 0.02),
@@ -256,7 +345,8 @@ class SubscriptionTrackerDashboardScreen extends ConsumerWidget {
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemCount: upcoming.length > 5 ? 5 : upcoming.length,
-                      separatorBuilder: (context, index) => SizedBox(height: density.gap),
+                      separatorBuilder: (context, index) =>
+                          SizedBox(height: density.gap),
                       itemBuilder: (context, index) {
                         final sub = upcoming[index];
                         return SubscriptionCard(
@@ -270,7 +360,9 @@ class SubscriptionTrackerDashboardScreen extends ConsumerWidget {
                     ),
                   ],
 
-                  const SizedBox(height: HoomiSpacing.xl2 * 3), // Extra padding for FAB
+                  const SizedBox(
+                    height: HoomiSpacing.xl2 * 3,
+                  ), // Extra padding for FAB
                 ],
               ),
             ),

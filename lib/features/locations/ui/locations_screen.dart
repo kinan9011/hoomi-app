@@ -85,6 +85,7 @@ class LocationsScreen extends ConsumerWidget {
       backgroundColor: colors.surface,
       // Added a FAB for better discoverability of the primary action
       floatingActionButton: FloatingActionButton(
+        heroTag: null,
         onPressed: () => _showLocationSheet(context),
         tooltip: 'Add Location', // TODO(l10n): Move to AppLocalizations
         child: const Icon(Icons.add),

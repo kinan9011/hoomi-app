@@ -29,6 +29,7 @@ class SecurityWebAuthnSection extends ConsumerWidget {
     dynamic status,
   ) {
     final webauthnCount = status.webauthnCount as int;
+    final l10n = AppLocalizations.of(context)!;
 
     return Card(
       color: colors.surfaceAlt,
@@ -59,7 +60,7 @@ class SecurityWebAuthnSection extends ConsumerWidget {
                 ),
                 const SizedBox(width: HoomiSpacing.md),
                 Text(
-                  'Passkey / WebAuthn',
+                  l10n.securityPasskeyTitle,
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
@@ -71,8 +72,8 @@ class SecurityWebAuthnSection extends ConsumerWidget {
             const SizedBox(height: HoomiSpacing.sm),
             Text(
               webauthnCount > 0
-                  ? 'You have $webauthnCount passkey${webauthnCount == 1 ? '' : 's'} registered.'
-                  : 'No passkeys registered.',
+                  ? l10n.securityPasskeysRegistered(webauthnCount)
+                  : l10n.securityNoPasskeys,
               style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w400,
@@ -86,15 +87,14 @@ class SecurityWebAuthnSection extends ConsumerWidget {
                 child: OutlinedButton(
                   onPressed: () {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
+                      SnackBar(
                         content: Text(
-                          'Passkey registration requires device biometrics'
-                          ' — full support coming in a future release.',
+                          l10n.securityRegisterPasskeyComingSoon,
                         ),
                       ),
                     );
                   },
-                  child: const Text('Register passkey'),
+                  child: Text(l10n.securityRegisterPasskey),
                 ),
               ),
             ] else ...[
@@ -103,15 +103,14 @@ class SecurityWebAuthnSection extends ConsumerWidget {
                 child: TextButton(
                   onPressed: () {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
+                      SnackBar(
                         content: Text(
-                          'Individual passkey management requires listing credentials'
-                          ' — full support coming in a future release.',
+                          l10n.securityManagePasskeysComingSoon,
                         ),
                       ),
                     );
                   },
-                  child: const Text('Manage passkeys'),
+                  child: Text(l10n.securityManagePasskeys),
                 ),
               ),
             ],

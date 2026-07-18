@@ -81,6 +81,7 @@ class FoodDashboardScreen extends ConsumerWidget {
           ),
         ),
         floatingActionButton: FloatingActionButton.extended(
+          heroTag: null,
           tooltip: l10n.addFoodItemTooltip,
           onPressed: () => context.push(Routes.pantryFoodNew_),
           icon: const Icon(Icons.add),
@@ -99,6 +100,7 @@ class FoodDashboardScreen extends ConsumerWidget {
 
     return Scaffold(
       floatingActionButton: FloatingActionButton(
+        heroTag: null,
         tooltip: l10n.addFoodItemTooltip,
         onPressed: () => context.push(Routes.pantryFoodNew_),
         child: const Icon(Icons.add),
@@ -118,86 +120,83 @@ class FoodDashboardScreen extends ConsumerWidget {
 
               return Center(
                 child: CustomScrollView(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    slivers: [
-                      SliverPadding(
-                        padding: EdgeInsets.fromLTRB(
-                          horizontalPadding,
-                          HoomiSpacing.md,
-                          horizontalPadding,
-                          HoomiSpacing.xl,
-                        ),
-                        sliver: SliverList(
-                          delegate: SliverChildListDelegate([
-                            // Quick Actions Grid
-                            _buildQuickActions(context, colors),
-                            const SizedBox(height: HoomiSpacing.xl),
-
-                            // Stats grid
-                            FoodStatsGrid(statsAsync: statsAsync),
-                            SizedBox(height: density.gap),
-                            const FoodExpiryStatsChip(),
-                            SizedBox(height: density.gap),
-
-                            // Expiring soon section
-                            SectionHeader(
-                              label: l10n.foodExpiringSoon,
-                              actionLabel: l10n.foodSeeAll,
-                              onAction: () => context.push(Routes.pantryFood_),
-                            ),
-                            if (topExpiryItems.isNotEmpty) ...[
-                              const SizedBox(height: HoomiSpacing.sm),
-                              _buildExpiryItems(
-                                topExpiryItems,
-                                breakpoint,
-                                context,
-                              ),
-                            ],
-                            SizedBox(height: density.gap),
-
-                            // Safety warnings (conditional)
-                            if (allWarnings.isNotEmpty) ...[
-                              FoodWarningBanner(
-                                warnings: allWarnings,
-                                onRefresh: () async {
-                                  ref.invalidate(foodWarningsRefreshProvider);
-                                  try {
-                                    await ref.read(
-                                      foodWarningsRefreshProvider.future,
-                                    );
-                                    ref.invalidate(foodControllerProvider);
-                                  } catch (_) {
-                                    if (context.mounted) {
-                                      ScaffoldMessenger.of(
-                                        context,
-                                      ).showSnackBar(
-                                        const SnackBar(
-                                          content: Text(
-                                            'Could not refresh warnings.',
-                                          ),
-                                        ),
-                                      );
-                                    }
-                                  }
-                                },
-                              ),
-                              SizedBox(height: density.gap),
-                            ],
-                            FoodRecentItemsSection(
-                              items: state.items,
-                              onSeeAll: () => context.push(Routes.pantryFood_),
-                              onOpenItem: (id) => context.push(
-                                Routes.pantryFoodDetail_(id: id),
-                              ),
-                            ),
-                            const SizedBox(
-                              height: HoomiSpacing.xl2 * 3,
-                            ), // Bottom padding for FAB
-                          ]),
-                        ),
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  slivers: [
+                    SliverPadding(
+                      padding: EdgeInsets.fromLTRB(
+                        horizontalPadding,
+                        HoomiSpacing.md,
+                        horizontalPadding,
+                        HoomiSpacing.xl,
                       ),
-                    ],
-                  ),
+                      sliver: SliverList(
+                        delegate: SliverChildListDelegate([
+                          // Quick Actions Grid
+                          _buildQuickActions(context, colors),
+                          const SizedBox(height: HoomiSpacing.xl),
+
+                          // Stats grid
+                          FoodStatsGrid(statsAsync: statsAsync),
+                          SizedBox(height: density.gap),
+                          const FoodExpiryStatsChip(),
+                          SizedBox(height: density.gap),
+
+                          // Expiring soon section
+                          SectionHeader(
+                            label: l10n.foodExpiringSoon,
+                            actionLabel: l10n.foodSeeAll,
+                            onAction: () => context.push(Routes.pantryFood_),
+                          ),
+                          if (topExpiryItems.isNotEmpty) ...[
+                            const SizedBox(height: HoomiSpacing.sm),
+                            _buildExpiryItems(
+                              topExpiryItems,
+                              breakpoint,
+                              context,
+                            ),
+                          ],
+                          SizedBox(height: density.gap),
+
+                          // Safety warnings (conditional)
+                          if (allWarnings.isNotEmpty) ...[
+                            FoodWarningBanner(
+                              warnings: allWarnings,
+                              onRefresh: () async {
+                                ref.invalidate(foodWarningsRefreshProvider);
+                                try {
+                                  await ref.read(
+                                    foodWarningsRefreshProvider.future,
+                                  );
+                                  ref.invalidate(foodControllerProvider);
+                                } catch (_) {
+                                  if (context.mounted) {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      const SnackBar(
+                                        content: Text(
+                                          'Could not refresh warnings.',
+                                        ),
+                                      ),
+                                    );
+                                  }
+                                }
+                              },
+                            ),
+                            SizedBox(height: density.gap),
+                          ],
+                          FoodRecentItemsSection(
+                            items: state.items,
+                            onSeeAll: () => context.push(Routes.pantryFood_),
+                            onOpenItem: (id) =>
+                                context.push(Routes.pantryFoodDetail_(id: id)),
+                          ),
+                          const SizedBox(
+                            height: HoomiSpacing.xl2 * 3,
+                          ), // Bottom padding for FAB
+                        ]),
+                      ),
+                    ),
+                  ],
+                ),
               );
             },
           ),

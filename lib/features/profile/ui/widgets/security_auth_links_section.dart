@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/settings_card.dart';
+import '../../../../core/widgets/settings_tile.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/security_controller.dart';
 
@@ -25,36 +27,28 @@ class SecurityAuthLinksSection extends ConsumerWidget {
         state.authLinks.when(
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (e, _) => Text(l10n.securityLoadError),
-          data: (links) => Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+          data: (links) => SettingsCard(
             children: [
               if (links.isEmpty)
-                ListTile(title: Text(l10n.securityLinkedAccountsNone))
+                SettingsTile(
+                  icon: Icons.link_off,
+                  title: l10n.securityLinkedAccountsNone,
+                )
               else
-                ListView.builder(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemCount: links.length,
-                  itemBuilder: (context, index) {
-                    final link = links[index];
-                    return ListTile(
-                      leading: const Icon(Icons.link),
-                      title: Text(link.providerSlug),
-                      subtitle: Text(link.providerEmail),
-                      trailing: IconButton(
-                        icon: const Icon(Icons.link_off),
-                        tooltip: l10n.securityLinkedAccountsUnlink,
-                        onPressed: () =>
-                            _confirmUnlink(context, ref, l10n, link.id),
-                      ),
-                    );
-                  },
-                ),
-              const SizedBox(height: HoomiSpacing.sm),
-              OutlinedButton.icon(
-                icon: const Icon(Icons.add_link),
-                label: Text(l10n.securityLinkedAccountsAdd),
-                onPressed: () => _showComingSoon(context),
+                ...links.map((link) => SettingsTile(
+                  icon: Icons.link,
+                  title: link.providerSlug,
+                  subtitle: link.providerEmail,
+                  trailing: IconButton(
+                    icon: const Icon(Icons.link_off),
+                    tooltip: l10n.securityLinkedAccountsUnlink,
+                    onPressed: () => _confirmUnlink(context, ref, l10n, link.id),
+                  ),
+                )),
+              SettingsTile(
+                icon: Icons.add_link,
+                title: l10n.securityLinkedAccountsAdd,
+                onTap: () => _showComingSoon(context),
               ),
             ],
           ),
