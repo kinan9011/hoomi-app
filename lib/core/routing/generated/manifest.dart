@@ -267,12 +267,6 @@ class Routes {
   );
   static const String subscriptionTrackerExpenses_ =
       '/subscription-tracker/expenses';
-  static const subscriptionTrackerCalendar = RouteRef(
-    '/subscription-tracker/calendar',
-    [],
-  );
-  static const String subscriptionTrackerCalendar_ =
-      '/subscription-tracker/calendar';
   static const subscriptionTrackerBudgets = RouteRef(
     '/subscription-tracker/budgets',
     [],
@@ -1662,8 +1656,8 @@ final routeManifest = <RouteSpec>[
     path: '/subscription-tracker/all',
     module: 'subscriptionTracker',
     screenFactory: (c, s) => screenFactories['subscriptionTrackerAll']!(c, s),
-    showInDrawer: true,
-    showDrawer: true,
+    showInDrawer: false,
+    showDrawer: false,
     showBackButton: false,
     primary: false,
     premium: false,
@@ -1692,23 +1686,8 @@ final routeManifest = <RouteSpec>[
     module: 'subscriptionTracker',
     screenFactory: (c, s) =>
         screenFactories['subscriptionTrackerExpenses']!(c, s),
-    showInDrawer: true,
-    showDrawer: true,
-    showBackButton: false,
-    primary: false,
-    premium: false,
-    parent: 'subscriptionTrackerRoot',
-    params: [],
-    redirectTo: null,
-  ),
-  RouteSpec(
-    id: 'subscriptionTrackerCalendar',
-    path: '/subscription-tracker/calendar',
-    module: 'subscriptionTracker',
-    screenFactory: (c, s) =>
-        screenFactories['subscriptionTrackerCalendar']!(c, s),
-    showInDrawer: true,
-    showDrawer: true,
+    showInDrawer: false,
+    showDrawer: false,
     showBackButton: false,
     primary: false,
     premium: false,
