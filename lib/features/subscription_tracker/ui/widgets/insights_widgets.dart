@@ -34,7 +34,7 @@ class RenewalForecastHeader extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  '$money / month',
+                  l10n.subTrackerRenewalAmount(money),
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
               ],
@@ -92,7 +92,7 @@ class ActivityTimeline extends StatelessWidget {
           vertical: HoomiSpacing.sm,
         ),
         child: Text(
-          'No activity yet.',
+          AppLocalizations.of(context)!.subTrackerActivityEmpty,
           style: TextStyle(color: colors.inkMuted),
         ),
       );
@@ -166,7 +166,11 @@ class PriceHistoryList extends StatelessWidget {
             (e) => ListTile(
               dense: true,
               title: Text(money.format(e.amount)),
-              subtitle: Text('${e.billingCycle} • ${e.currency}'),
+              subtitle: Text(
+                AppLocalizations.of(
+                  context,
+                )!.subTrackerPriceHistoryCurrency(e.billingCycle, e.currency),
+              ),
               trailing: Text(
                 e.createdAt != null ? fmt.format(e.createdAt!) : '',
               ),
@@ -190,9 +194,10 @@ class DocumentsSummaryTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
+    final l10n = AppLocalizations.of(context)!;
     return ListTile(
       leading: Icon(Icons.description_outlined, color: colors.primary),
-      title: Text('${summary.count} document(s)'),
+      title: Text(l10n.subTrackerDocumentsCount(summary.count)),
       subtitle: summary.latest != null ? Text(summary.latest!.title) : null,
       trailing: const Icon(Icons.chevron_right),
       onTap: onTap,
@@ -225,7 +230,13 @@ class CancelReminderBanner extends StatelessWidget {
         children: [
           Icon(Icons.alarm, color: colors.warning),
           const SizedBox(width: HoomiSpacing.sm),
-          Expanded(child: Text('Cancel by ${fmt.format(deadline!)}')),
+          Expanded(
+            child: Text(
+              AppLocalizations.of(
+                context,
+              )!.subTrackerCancelReminder(fmt.format(deadline!)),
+            ),
+          ),
         ],
       ),
     );

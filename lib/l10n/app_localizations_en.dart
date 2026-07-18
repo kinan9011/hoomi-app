@@ -6450,6 +6450,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subTrackerActivityHeader => 'Activity';
 
   @override
+  String get subTrackerActivityEmpty => 'No activity yet.';
+
+  @override
+  String subTrackerDocumentsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count documents',
+      one: '1 document',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String subTrackerCancelReminder(String date) {
+    return 'Cancel by $date';
+  }
+
+  @override
+  String subTrackerRenewalAmount(String amount) {
+    return '$amount / month';
+  }
+
+  @override
+  String subTrackerPriceHistoryCurrency(String cycle, String currency) {
+    return '$cycle • $currency';
+  }
+
+  @override
   String get subTrackerPriceHistoryHeader => 'Price History';
 
   @override

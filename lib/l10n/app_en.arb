@@ -3408,6 +3408,42 @@
   },
   "subTrackerInsightsHeader": "Insights",
   "subTrackerActivityHeader": "Activity",
+  "subTrackerActivityEmpty": "No activity yet.",
+  "subTrackerDocumentsCount": "{count, plural, =1 {1 document} other {{count} documents}}",
+  "@subTrackerDocumentsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "subTrackerCancelReminder": "Cancel by {date}",
+  "@subTrackerCancelReminder": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "subTrackerRenewalAmount": "{amount} / month",
+  "@subTrackerRenewalAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "subTrackerPriceHistoryCurrency": "{cycle} • {currency}",
+  "@subTrackerPriceHistoryCurrency": {
+    "placeholders": {
+      "cycle": {
+        "type": "String"
+      },
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
   "subTrackerPriceHistoryHeader": "Price History",
   "subTrackerDocumentsHeader": "Documents",
   "subTrackerPaymentHealthHeader": "Payment Health",

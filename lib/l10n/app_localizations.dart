@@ -12024,6 +12024,36 @@ abstract class AppLocalizations {
   /// **'Activity'**
   String get subTrackerActivityHeader;
 
+  /// No description provided for @subTrackerActivityEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No activity yet.'**
+  String get subTrackerActivityEmpty;
+
+  /// No description provided for @subTrackerDocumentsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {1 document} other {{count} documents}}'**
+  String subTrackerDocumentsCount(int count);
+
+  /// No description provided for @subTrackerCancelReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel by {date}'**
+  String subTrackerCancelReminder(String date);
+
+  /// No description provided for @subTrackerRenewalAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} / month'**
+  String subTrackerRenewalAmount(String amount);
+
+  /// No description provided for @subTrackerPriceHistoryCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'{cycle} • {currency}'**
+  String subTrackerPriceHistoryCurrency(String cycle, String currency);
+
   /// No description provided for @subTrackerPriceHistoryHeader.
   ///
   /// In en, this message translates to:
