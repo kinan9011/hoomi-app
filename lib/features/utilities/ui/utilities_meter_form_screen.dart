@@ -1,3 +1,5 @@
+import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
+import 'package:flex_color_picker/flex_color_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -10,21 +12,7 @@ import '../data/utilities_meter_form_controller.dart';
 import '../data/utilities_repository.dart';
 import '../models/utilities_models.dart';
 import 'widgets/utilities_meter_card.dart';
-
-const _iconPool = <String, IconData>{
-  'bolt': Icons.bolt,
-  'fire': Icons.local_fire_department,
-  'water': Icons.water_drop,
-  'thermostat': Icons.thermostat,
-  'devices': Icons.devices_other,
-  'electric_meter': Icons.electric_meter,
-  'gas_meter': Icons.gas_meter,
-  'heat_pump': Icons.heat_pump,
-  'solar': Icons.solar_power,
-  'wind': Icons.wind_power,
-  'battery': Icons.battery_charging_full,
-  'power': Icons.power,
-};
+import 'widgets/meter_icon_utils.dart';
 
 const _defaultIconKey = 'bolt';
 
@@ -63,12 +51,13 @@ class _UtilitiesMeterFormScreenState
   final _unitController = TextEditingController();
   final _meterNumberController = TextEditingController();
   final _notesController = TextEditingController();
-  final _iconController = TextEditingController();
   final _nameFocus = FocusNode();
   final _unitFocus = FocusNode();
 
   MeterType? _selectedType;
   String _selectedIconKey = _defaultIconKey;
+  Color? _selectedColor;
+  
   String? _nameError;
   String? _unitError;
   String? _meterNumberError;
@@ -81,8 +70,8 @@ class _UtilitiesMeterFormScreenState
   bool get _isEdit => widget.meterId != null;
 
   String get _iconValue {
-    final override = _iconController.text.trim();
-    return override.isEmpty ? _selectedIconKey : override;
+    final hex = _selectedColor != null ? '#${_selectedColor!.toARGB32().toRadixString(16).padLeft(8, '0')}' : null;
+    return MeterIconData(_selectedIconKey, hex).encode();
   }
 
   String? get _meterNumberValue {
@@ -135,13 +124,11 @@ class _UtilitiesMeterFormScreenState
         _meterNumberController.text = meter.meterNumber ?? '';
         _notesController.text = meter.notes;
         _selectedType = meter.type;
-        _selectedIconKey = _iconPool.containsKey(meter.icon)
-            ? meter.icon!
-            : _iconKeyForType(meter.type);
-        _iconController.text =
-            meter.icon != null && !_iconPool.containsKey(meter.icon)
-            ? meter.icon!
-            : '';
+        
+        final iconData = MeterIconData.parse(meter.icon);
+        _selectedIconKey = iconData.iconKey.isNotEmpty ? iconData.iconKey : _iconKeyForType(meter.type);
+        _selectedColor = iconData.getColor();
+        
         _unitManuallyEdited = true;
       });
     } catch (_) {
@@ -160,7 +147,6 @@ class _UtilitiesMeterFormScreenState
     _unitController.dispose();
     _meterNumberController.dispose();
     _notesController.dispose();
-    _iconController.dispose();
     _nameFocus.dispose();
     _unitFocus.dispose();
     super.dispose();
@@ -197,7 +183,7 @@ class _UtilitiesMeterFormScreenState
         ? l10n.utilitiesMeterUnitRequired
         : null;
     final meterNumberErr = _meterNumberController.text.trim().length > 64
-        ? 'Meter number must be 64 characters or less'
+        ? l10n.utilitiesMeterNumberErrorLength
         : null;
     final typeErr = _selectedType == null
         ? l10n.utilitiesMeterTypeRequired
@@ -254,8 +240,9 @@ class _UtilitiesMeterFormScreenState
           _unitController.clear();
           _meterNumberController.clear();
           _notesController.clear();
-          _iconController.clear();
           setState(() {
+            _selectedColor = null;
+            _selectedIconKey = _defaultIconKey;
             _nameError = null;
             _unitError = null;
             _meterNumberError = null;
@@ -312,10 +299,9 @@ class _UtilitiesMeterFormScreenState
     }
   }
 
-  void _showDeleteSheet(MeterOut? meter) {
+  void _showDeleteSheet(String meterName) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final meterName = meter?.name ?? _nameController.text.trim();
 
     showModalBottomSheet<void>(
       context: context,
@@ -382,48 +368,145 @@ class _UtilitiesMeterFormScreenState
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final detailRoute = Routes.meterDetail_(id: meterId);
     return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.lg),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const Spacer(),
-            Icon(Icons.check_circle_outline, size: 56, color: colors.success),
-            const SizedBox(height: HoomiSpacing.md),
-            Text(
-              'Meter created',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.w700,
-                color: colors.ink,
-              ),
+      child: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(HoomiSpacing.lg),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Spacer(),
+                Icon(Icons.check_circle_outline, size: 56, color: colors.success),
+                const SizedBox(height: HoomiSpacing.md),
+                Text(
+                  'Meter created',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w700,
+                    color: colors.ink,
+                  ),
+                ),
+                const SizedBox(height: HoomiSpacing.sm),
+                Text(
+                  'Add a first reading or contract to continue setup.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 14, color: colors.inkMuted),
+                ),
+                const SizedBox(height: HoomiSpacing.xl),
+                FilledButton(
+                  onPressed: () => context.go('$detailRoute?openReading=1'),
+                  child: const Text('Add first reading'),
+                ),
+                const SizedBox(height: HoomiSpacing.sm),
+                OutlinedButton(
+                  onPressed: () => context.go('$detailRoute?openContract=1'),
+                  child: const Text('Add first contract'),
+                ),
+                const SizedBox(height: HoomiSpacing.sm),
+                TextButton(
+                  onPressed: () => context.go(detailRoute),
+                  child: const Text('Skip'),
+                ),
+                const Spacer(),
+              ],
             ),
-            const SizedBox(height: HoomiSpacing.sm),
-            Text(
-              'Add a first reading or contract to continue setup.',
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 14, color: colors.inkMuted),
-            ),
-            const SizedBox(height: HoomiSpacing.xl),
-            FilledButton(
-              onPressed: () => context.go('$detailRoute?openReading=1'),
-              child: const Text('Add first reading'),
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            OutlinedButton(
-              onPressed: () => context.go('$detailRoute?openContract=1'),
-              child: const Text('Add first contract'),
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            TextButton(
-              onPressed: () => context.go(detailRoute),
-              child: const Text('Skip'),
-            ),
-            const Spacer(),
-          ],
-        ),
+          ),
       ),
+    );
+  }
+
+  Future<void> _pickColor() async {
+    final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final defaultColor = _selectedType != null ? meterTypeDefaultColor(colors, _selectedType!) : colors.warning;
+    final initialColor = _selectedColor ?? defaultColor;
+    final color = await showColorPickerDialog(
+      context,
+      initialColor,
+      title: Text(l10n.utilitiesColorPickerTitle, style: TextStyle(color: colors.ink)),
+      width: 40,
+      height: 40,
+      spacing: 0,
+      runSpacing: 0,
+      borderRadius: 4,
+      wheelDiameter: 165,
+      enableOpacity: true,
+      showColorCode: true,
+      colorCodeHasColor: true,
+      pickersEnabled: const <ColorPickerType, bool>{
+        ColorPickerType.both: false,
+        ColorPickerType.primary: true,
+        ColorPickerType.accent: true,
+        ColorPickerType.bw: false,
+        ColorPickerType.custom: true,
+        ColorPickerType.wheel: true,
+      },
+    );
+    setState(() => _selectedColor = color);
+  }
+
+  void _showIconPicker() {
+    final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: colors.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(HoomiSpacing.radiusLg)),
+      ),
+      builder: (ctx) {
+        return SizedBox(
+          height: MediaQuery.of(ctx).size.height * 0.65,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(HoomiSpacing.md),
+                child: Text(
+                  l10n.utilitiesMeterSelectIcon,
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: colors.ink),
+                  textAlign: TextAlign.center,
+                ),
+              ),
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
+                child: Wrap(
+                  spacing: HoomiSpacing.sm,
+                  children: meterIconPool.entries.map((e) {
+                    final isSelected = _selectedIconKey == e.key;
+                    return InkWell(
+                      onTap: () {
+                        setState(() => _selectedIconKey = e.key);
+                        Navigator.pop(ctx);
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.all(HoomiSpacing.sm),
+                        decoration: BoxDecoration(
+                          color: isSelected ? colors.accentSoft : colors.surfaceAlt,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(e.value, color: isSelected ? colors.accent : colors.inkSoft, size: 28),
+                      ),
+                    );
+                  }).toList(),
+                ),
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+              Expanded(
+                child: EmojiPicker(
+                  onEmojiSelected: (category, emoji) {
+                    setState(() => _selectedIconKey = emoji.emoji);
+                    Navigator.pop(ctx);
+                  },
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 
@@ -436,6 +519,7 @@ class _UtilitiesMeterFormScreenState
     final createdMeterId = _createdMeterId;
 
     return Scaffold(
+      backgroundColor: colors.surface,
       appBar: AppBar(
         title: Text(
           _isEdit ? l10n.utilitiesEditMeterTitle : l10n.utilitiesAddMeterTitle,
@@ -445,133 +529,172 @@ class _UtilitiesMeterFormScreenState
             IconButton(
               icon: Icon(Icons.delete_outline, color: colors.danger),
               tooltip: l10n.utilitiesDeleteMeterTooltip,
-              onPressed: () => _showDeleteSheet(null),
+              onPressed: () => _showDeleteSheet(_nameController.text.trim()),
             ),
         ],
       ),
       body: _showOnboarding && createdMeterId != null
           ? SafeArea(child: _buildOnboarding(createdMeterId))
           : SafeArea(
-              child: SingleChildScrollView(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: HoomiSpacing.md,
-                  ).copyWith(top: HoomiSpacing.lg),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _TypeChipRow(
-                        selectedType: _selectedType,
-                        typeError: _typeError,
-                        onTypeSelected: _selectType,
-                      ),
-                      const SizedBox(height: HoomiSpacing.md),
-                      TextField(
-                        controller: _nameController,
-                        focusNode: _nameFocus,
-                        maxLength: 255,
-                        enabled: !submitting,
-                        decoration: InputDecoration(
-                          labelText: l10n.utilitiesMeterNameLabel,
-                          hintText: l10n.utilitiesMeterNameHint,
-                          errorText: _nameError,
-                        ),
-                      ),
-                      const SizedBox(height: HoomiSpacing.md),
-                      TextField(
-                        controller: _unitController,
-                        focusNode: _unitFocus,
-                        enabled: !submitting,
-                        onChanged: (_) {
-                          if (!_unitManuallyEdited) {
-                            setState(() => _unitManuallyEdited = true);
-                          }
-                        },
-                        decoration: InputDecoration(
-                          labelText: l10n.utilitiesMeterUnitLabel,
-                          hintText: l10n.utilitiesMeterUnitHint,
-                          errorText: _unitError,
-                        ),
-                      ),
-                      const SizedBox(height: HoomiSpacing.md),
-                      TextField(
-                        controller: _meterNumberController,
-                        maxLength: 64,
-                        enabled: !submitting,
-                        decoration: InputDecoration(
-                          labelText: 'Meter number',
-                          hintText: 'e.g. E-123456',
-                          errorText: _meterNumberError,
-                        ),
-                      ),
-                      const SizedBox(height: HoomiSpacing.md),
-                      _IconPickerGrid(
-                        selectedIconKey: _selectedIconKey,
-                        onIconSelected: (iconKey) => setState(() {
-                          _selectedIconKey = iconKey;
-                          _iconController.clear();
-                        }),
-                      ),
-                      const SizedBox(height: HoomiSpacing.md),
-                      TextField(
-                        controller: _iconController,
-                        enabled: !submitting,
-                        decoration: const InputDecoration(
-                          labelText: 'Icon override',
-                          hintText: 'Emoji or icon key',
-                        ),
-                      ),
-                      const SizedBox(height: HoomiSpacing.md),
-                      TextField(
-                        controller: _notesController,
-                        maxLines: 3,
-                        maxLength: 500,
-                        enabled: !submitting,
-                        decoration: InputDecoration(
-                          labelText: l10n.utilitiesMeterNotesLabel,
-                          hintText: l10n.utilitiesMeterNotesHint,
-                        ),
-                      ),
-                      const SizedBox(height: HoomiSpacing.xl),
-                      SizedBox(
-                        width: double.infinity,
-                        child: FilledButton(
-                          onPressed: submitting ? null : () => _submit(),
-                          onLongPress: submitting || _isEdit
-                              ? null
-                              : () => _submit(addAnother: true),
-                          child: submitting
-                              ? SizedBox(
-                                  width: 20,
-                                  height: 20,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    color: colors.accentInk,
-                                  ),
-                                )
-                              : Text(
-                                  _isEdit
-                                      ? l10n.utilitiesSaveChanges
-                                      : l10n.utilitiesSaveMeter,
-                                ),
-                        ),
-                      ),
-                      if (!_isEdit) ...[
-                        const SizedBox(height: HoomiSpacing.sm),
-                        SizedBox(
-                          width: double.infinity,
-                          child: OutlinedButton(
-                            onPressed: submitting
-                                ? null
-                                : () => _submit(addAnother: true),
-                            child: const Text('Create and add another'),
+              child: Center(
+                  child: SingleChildScrollView(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: HoomiSpacing.md,
+                      ).copyWith(top: HoomiSpacing.lg),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _TypeChipRow(
+                            selectedType: _selectedType,
+                            typeError: _typeError,
+                            onTypeSelected: _selectType,
                           ),
-                        ),
-                      ],
-                      const SizedBox(height: HoomiSpacing.xl2),
-                    ],
+                          const SizedBox(height: HoomiSpacing.md),
+                          TextField(
+                            controller: _nameController,
+                            focusNode: _nameFocus,
+                            maxLength: 255,
+                            enabled: !submitting,
+                            decoration: InputDecoration(
+                              labelText: l10n.utilitiesMeterNameLabel,
+                              hintText: l10n.utilitiesMeterNameHint,
+                              errorText: _nameError,
+                            ),
+                          ),
+                          const SizedBox(height: HoomiSpacing.md),
+                          TextField(
+                            controller: _unitController,
+                            focusNode: _unitFocus,
+                            enabled: !submitting,
+                            onChanged: (_) {
+                              if (!_unitManuallyEdited) {
+                                setState(() => _unitManuallyEdited = true);
+                              }
+                            },
+                            decoration: InputDecoration(
+                              labelText: l10n.utilitiesMeterUnitLabel,
+                              hintText: l10n.utilitiesMeterUnitHint,
+                              errorText: _unitError,
+                            ),
+                          ),
+                          const SizedBox(height: HoomiSpacing.md),
+                          TextField(
+                            controller: _meterNumberController,
+                            maxLength: 64,
+                            enabled: !submitting,
+                            decoration: InputDecoration(
+                              labelText: l10n.utilitiesMeterNumberLabel,
+                              hintText: l10n.utilitiesMeterNumberHint,
+                              errorText: _meterNumberError,
+                            ),
+                          ),
+                          const SizedBox(height: HoomiSpacing.md),
+                          
+                          // Custom Icon & Color Picker Row
+                          Card(
+                            color: colors.surfaceAlt,
+                            elevation: 0,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                              side: BorderSide(color: colors.hairline),
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.all(HoomiSpacing.md),
+                              child: Row(
+                                children: [
+                                  Container(
+                                    width: 48,
+                                    height: 48,
+                                    alignment: Alignment.center,
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      color: (_selectedColor ?? (_selectedType != null ? meterTypeDefaultColor(colors, _selectedType!) : colors.warning)).withValues(alpha: 0.2),
+                                    ),
+                                    child: buildMeterIconWidget(
+                                      _selectedIconKey,
+                                      size: 24,
+                                      color: _selectedColor ?? (_selectedType != null ? meterTypeDefaultColor(colors, _selectedType!) : colors.warning),
+                                    ),
+                                  ),
+                                  const SizedBox(width: HoomiSpacing.md),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(l10n.utilitiesIconOverrideLabel, style: TextStyle(fontWeight: FontWeight.w600, color: colors.ink)),
+                                        const SizedBox(height: 4),
+                                        Text(l10n.utilitiesMeterIconHelp, style: TextStyle(fontSize: 12, color: colors.inkSoft)),
+                                      ],
+                                    ),
+                                  ),
+                                  IconButton(
+                                    icon: Icon(Icons.palette_outlined, color: colors.accent),
+                                    onPressed: _pickColor,
+                                    tooltip: l10n.utilitiesMeterSelectColor,
+                                  ),
+                                  IconButton(
+                                    icon: Icon(Icons.emoji_emotions_outlined, color: colors.accent),
+                                    onPressed: _showIconPicker,
+                                    tooltip: l10n.utilitiesMeterSelectIcon,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+
+                          const SizedBox(height: HoomiSpacing.md),
+                          TextField(
+                            controller: _notesController,
+                            maxLines: 3,
+                            maxLength: 500,
+                            enabled: !submitting,
+                            decoration: InputDecoration(
+                              labelText: l10n.utilitiesMeterNotesLabel,
+                              hintText: l10n.utilitiesMeterNotesHint,
+                            ),
+                          ),
+                          const SizedBox(height: HoomiSpacing.xl),
+                          SizedBox(
+                            width: double.infinity,
+                            child: FilledButton(
+                              onPressed: submitting ? null : () => _submit(),
+                              onLongPress: submitting || _isEdit
+                                  ? null
+                                  : () => _submit(addAnother: true),
+                              child: submitting
+                                  ? SizedBox(
+                                      width: 20,
+                                      height: 20,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                        color: colors.accentInk,
+                                      ),
+                                    )
+                                  : Text(
+                                      _isEdit
+                                          ? l10n.utilitiesSaveChanges
+                                          : l10n.utilitiesSaveMeter,
+                                    ),
+                            ),
+                          ),
+                          if (!_isEdit) ...[
+                            const SizedBox(height: HoomiSpacing.sm),
+                            SizedBox(
+                              width: double.infinity,
+                              child: OutlinedButton(
+                                onPressed: submitting
+                                    ? null
+                                    : () => _submit(addAnother: true),
+                                child: Text(l10n.utilitiesCreateAddAnother),
+                              ),
+                            ),
+                          ],
+                          const SizedBox(height: HoomiSpacing.xl2),
+                        ],
+                      ),
+                    ),
                   ),
-                ),
               ),
             ),
     );
@@ -597,6 +720,8 @@ class _TypeChipRow extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        Text(l10n.utilitiesTypeLabel, style: TextStyle(fontWeight: FontWeight.w600, color: colors.ink)),
+        const SizedBox(height: HoomiSpacing.sm),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(
@@ -632,52 +757,6 @@ class _TypeChipRow extends StatelessWidget {
             ),
           ),
       ],
-    );
-  }
-}
-
-class _IconPickerGrid extends StatelessWidget {
-  const _IconPickerGrid({
-    required this.selectedIconKey,
-    required this.onIconSelected,
-  });
-
-  final String selectedIconKey;
-  final void Function(String) onIconSelected;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: Wrap(
-        spacing: HoomiSpacing.sm,
-        runSpacing: HoomiSpacing.sm,
-        children: _iconPool.entries.map((entry) {
-          final selected = selectedIconKey == entry.key;
-          return GestureDetector(
-            onTap: () => onIconSelected(entry.key),
-            child: Container(
-              width: 48,
-              height: 48,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
-                color: selected ? colors.accentSoft : colors.surfaceAlt,
-                border: Border.all(
-                  color: selected ? colors.accent : colors.hairlineSoft,
-                  width: selected ? 2 : 1,
-                ),
-              ),
-              child: Icon(
-                entry.value,
-                size: 24,
-                color: selected ? colors.accent : colors.inkSoft,
-              ),
-            ),
-          );
-        }).toList(),
-      ),
     );
   }
 }

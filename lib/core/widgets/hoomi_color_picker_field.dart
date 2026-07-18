@@ -52,13 +52,13 @@ class HoomiColorPickerField extends StatelessWidget {
     final picked = await showColorPickerDialog(
       context,
       initial,
-      enableOpacity: false,
+      enableOpacity: true,
       pickersEnabled: const <ColorPickerType, bool>{
         ColorPickerType.both: false,
         ColorPickerType.primary: true,
         ColorPickerType.accent: true,
         ColorPickerType.bw: true,
-        ColorPickerType.custom: false,
+        ColorPickerType.custom: true,
         ColorPickerType.wheel: true,
       },
     );

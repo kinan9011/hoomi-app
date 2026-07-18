@@ -199,13 +199,13 @@ class _CustomAccentTile extends ConsumerWidget {
         final picked = await showColorPickerDialog(
           context,
           selected,
-          enableOpacity: false,
+          enableOpacity: true,
           pickersEnabled: const <ColorPickerType, bool>{
             ColorPickerType.both: false,
             ColorPickerType.primary: true,
             ColorPickerType.accent: true,
             ColorPickerType.bw: false,
-            ColorPickerType.custom: false,
+            ColorPickerType.custom: true,
             ColorPickerType.wheel: true,
           },
         );

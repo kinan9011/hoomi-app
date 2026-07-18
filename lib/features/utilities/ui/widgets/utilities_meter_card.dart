@@ -6,6 +6,7 @@ import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/theme/appearance_notifier.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/utilities_models.dart';
+import 'meter_icon_utils.dart';
 
 /// Returns the icon for a [MeterType].
 IconData meterTypeIcon(MeterType type) => switch (type) {
@@ -19,15 +20,7 @@ IconData meterTypeIcon(MeterType type) => switch (type) {
 };
 
 /// Returns the semantic color for a [MeterType].
-Color meterTypeColor(HoomiColors colors, MeterType type) => switch (type) {
-  MeterType.electricity => colors.warning,
-  MeterType.gas => colors.danger,
-  MeterType.water => colors.info,
-  MeterType.heating => colors.warning,
-  MeterType.heat => colors.warning,
-  MeterType.solar => colors.success,
-  MeterType.other => colors.inkMuted,
-};
+Color meterTypeColor(HoomiColors colors, MeterType type) => meterTypeDefaultColor(colors, type);
 
 /// Returns the localized label for a [MeterType].
 String meterTypeLabel(AppLocalizations l10n, MeterType type) => switch (type) {
@@ -95,13 +88,17 @@ class UtilitiesMeterCard extends ConsumerWidget {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final density = ref.watch(appearanceNotifierProvider).density;
 
-    final typeIcon = meterTypeIcon(meter.type);
-    final typeColor = meterTypeColor(colors, meter.type);
     final typeStr = meterTypeLabel(l10n, meter.type);
 
     final status = balanceStatusFor(stats);
     final statusColor = balanceStatusColor(colors, status);
     final statusLabel = balanceStatusLabel(l10n, status);
+
+    // Resolve icon and color
+    final iconData = MeterIconData.parse(meter.icon);
+    final isCustomIcon = iconData.iconKey.isNotEmpty;
+    final displayIcon = isCustomIcon ? buildMeterIconWidget(iconData.iconKey, size: 20, color: iconData.getColor() ?? meterTypeColor(colors, meter.type)) : Icon(meterTypeIcon(meter.type), size: 20, color: meterTypeColor(colors, meter.type));
+    final displayColor = iconData.getColor() ?? meterTypeColor(colors, meter.type);
 
     return Semantics(
       label: l10n.utilitiesMeterCardSemantics(meter.name, typeStr, meter.unit),
@@ -124,11 +121,12 @@ class UtilitiesMeterCard extends ConsumerWidget {
                   child: Container(
                     width: 40,
                     height: 40,
+                    alignment: Alignment.center,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: typeColor.withValues(alpha: 0.12),
+                      color: displayColor.withValues(alpha: 0.12),
                     ),
-                    child: Icon(typeIcon, size: 20, color: typeColor),
+                    child: displayIcon,
                   ),
                 ),
                 const SizedBox(width: HoomiSpacing.md),
@@ -260,3 +258,4 @@ class UtilitiesMeterCard extends ConsumerWidget {
     return value.toStringAsFixed(2);
   }
 }
+

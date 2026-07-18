@@ -20653,6 +20653,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Error'**
   String get error;
+
+  /// No description provided for @utilitiesMeterNumberLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Meter Number'**
+  String get utilitiesMeterNumberLabel;
+
+  /// No description provided for @utilitiesMeterNumberHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. E-123456'**
+  String get utilitiesMeterNumberHint;
+
+  /// No description provided for @utilitiesMeterNumberErrorLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Meter number must be 64 characters or less'**
+  String get utilitiesMeterNumberErrorLength;
+
+  /// No description provided for @utilitiesIconOverrideLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon Override'**
+  String get utilitiesIconOverrideLabel;
+
+  /// No description provided for @utilitiesIconOverrideHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Emoji or icon key'**
+  String get utilitiesIconOverrideHint;
+
+  /// No description provided for @utilitiesCreateAddAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Create and Add Another'**
+  String get utilitiesCreateAddAnother;
+
+  /// No description provided for @utilitiesMeterColorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Meter Color'**
+  String get utilitiesMeterColorLabel;
+
+  /// No description provided for @utilitiesMeterSelectColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Color'**
+  String get utilitiesMeterSelectColor;
+
+  /// No description provided for @utilitiesMeterSelectIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Icon'**
+  String get utilitiesMeterSelectIcon;
+
+  /// No description provided for @utilitiesMeterEmojiPickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an Emoji'**
+  String get utilitiesMeterEmojiPickerTitle;
+
+  /// No description provided for @utilitiesTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get utilitiesTypeLabel;
+
+  /// No description provided for @utilitiesColorPickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a Color'**
+  String get utilitiesColorPickerTitle;
+
+  /// No description provided for @utilitiesMeterIconHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an icon or emoji for this meter'**
+  String get utilitiesMeterIconHelp;
 }
 
 class _AppLocalizationsDelegate

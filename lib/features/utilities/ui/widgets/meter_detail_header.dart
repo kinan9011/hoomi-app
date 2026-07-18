@@ -1,34 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
-import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
-import '../../../../core/widgets/error_view.dart';
-import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../data/utilities_contract_list_controller.dart';
-import '../../data/utilities_device_list_controller.dart';
-import '../../data/utilities_meter_form_controller.dart';
-import '../../data/utilities_payment_list_controller.dart';
-import '../../data/utilities_prepayment_list_controller.dart';
-import '../../data/utilities_reading_edit_controller.dart';
-import '../../data/utilities_reading_history_controller.dart';
-import '../../data/utilities_repository.dart';
 import '../../models/utilities_models.dart';
-import '../utilities_csv_import_sheet.dart';
-import '../utilities_meter_detail_screen.dart';
 import 'utilities_meter_card.dart';
-import 'utilities_meter_edit_sheet.dart';
-import 'utilities_reading_form_sheet.dart';
-import 'meter_detail_section_card.dart';
-import 'meter_detail_usage_section.dart';
-import 'meter_detail_contracts_section.dart';
-import 'meter_detail_header.dart';
 
 class MeterDetailMeterHeader extends StatelessWidget {
-  const MeterDetailMeterHeader({required this.meter});
+  const MeterDetailMeterHeader({super.key, required this.meter});
 
   final MeterOut meter;
 

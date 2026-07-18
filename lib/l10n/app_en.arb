@@ -7561,8 +7561,8 @@
   "recipeIngredientEditSupplies": "Supplies",
   "recipeCreateInstructionsRequired": "Instructions are required",
   "recipeGallerySave": "Save",
-  "recipeGalleryCancel": "Cancel"
-  ,"utilitiesFilterTooltip": "Filter Utilities",
+  "recipeGalleryCancel": "Cancel",
+  "utilitiesFilterTooltip": "Filter Utilities",
   "utilitiesSortAscending": "Ascending",
   "@utilitiesSortAscending": {
     "description": "Label for ascending sort toggle in utilities"
@@ -7572,5 +7572,18 @@
   "utilitiesTableConsumed": "Consumed",
   "utilitiesTableCost": "Cost",
   "utilitiesTableBalance": "Balance",
-  "error": "Error"
+  "error": "Error",
+  "utilitiesMeterNumberLabel": "Meter Number",
+  "utilitiesMeterNumberHint": "e.g. E-123456",
+  "utilitiesMeterNumberErrorLength": "Meter number must be 64 characters or less",
+  "utilitiesIconOverrideLabel": "Icon Override",
+  "utilitiesIconOverrideHint": "Emoji or icon key",
+  "utilitiesCreateAddAnother": "Create and Add Another",
+  "utilitiesMeterColorLabel": "Meter Color",
+  "utilitiesMeterSelectColor": "Select Color",
+  "utilitiesMeterSelectIcon": "Select Icon",
+  "utilitiesMeterEmojiPickerTitle": "Pick an Emoji",
+  "utilitiesTypeLabel": "Type",
+  "utilitiesColorPickerTitle": "Pick a Color",
+  "utilitiesMeterIconHelp": "Choose an icon or emoji for this meter"
 }

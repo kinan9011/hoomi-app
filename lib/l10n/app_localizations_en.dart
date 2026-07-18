@@ -11181,4 +11181,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get error => 'Error';
+
+  @override
+  String get utilitiesMeterNumberLabel => 'Meter Number';
+
+  @override
+  String get utilitiesMeterNumberHint => 'e.g. E-123456';
+
+  @override
+  String get utilitiesMeterNumberErrorLength =>
+      'Meter number must be 64 characters or less';
+
+  @override
+  String get utilitiesIconOverrideLabel => 'Icon Override';
+
+  @override
+  String get utilitiesIconOverrideHint => 'Emoji or icon key';
+
+  @override
+  String get utilitiesCreateAddAnother => 'Create and Add Another';
+
+  @override
+  String get utilitiesMeterColorLabel => 'Meter Color';
+
+  @override
+  String get utilitiesMeterSelectColor => 'Select Color';
+
+  @override
+  String get utilitiesMeterSelectIcon => 'Select Icon';
+
+  @override
+  String get utilitiesMeterEmojiPickerTitle => 'Pick an Emoji';
+
+  @override
+  String get utilitiesTypeLabel => 'Type';
+
+  @override
+  String get utilitiesColorPickerTitle => 'Pick a Color';
+
+  @override
+  String get utilitiesMeterIconHelp => 'Choose an icon or emoji for this meter';
 }
