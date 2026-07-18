@@ -627,7 +627,7 @@ mixin _$TrackedSubscriptionUpdate {
   String? get paymentMethod => throw _privateConstructorUsedError;
   bool? get clearPaymentMethod => throw _privateConstructorUsedError;
   String? get contractDuration => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get cancelBy => throw _privateConstructorUsedError;
   bool? get clearCancelBy => throw _privateConstructorUsedError;
   String? get notes => throw _privateConstructorUsedError;
@@ -671,7 +671,7 @@ abstract class $TrackedSubscriptionUpdateCopyWith<$Res> {
     String? paymentMethod,
     bool? clearPaymentMethod,
     String? contractDuration,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? cancelBy,
     bool? clearCancelBy,
     String? notes,
@@ -851,7 +851,7 @@ abstract class _$$TrackedSubscriptionUpdateImplCopyWith<$Res>
     String? paymentMethod,
     bool? clearPaymentMethod,
     String? contractDuration,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? cancelBy,
     bool? clearCancelBy,
     String? notes,
@@ -1024,7 +1024,7 @@ class _$TrackedSubscriptionUpdateImpl implements _TrackedSubscriptionUpdate {
     this.paymentMethod,
     this.clearPaymentMethod,
     this.contractDuration,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.cancelBy,
     this.clearCancelBy,
     this.notes,
@@ -1073,7 +1073,7 @@ class _$TrackedSubscriptionUpdateImpl implements _TrackedSubscriptionUpdate {
   @override
   final String? contractDuration;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? cancelBy;
   @override
   final bool? clearCancelBy;
@@ -1211,7 +1211,7 @@ abstract class _TrackedSubscriptionUpdate implements TrackedSubscriptionUpdate {
     final String? paymentMethod,
     final bool? clearPaymentMethod,
     final String? contractDuration,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? cancelBy,
     final bool? clearCancelBy,
     final String? notes,
@@ -1260,7 +1260,7 @@ abstract class _TrackedSubscriptionUpdate implements TrackedSubscriptionUpdate {
   @override
   String? get contractDuration;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get cancelBy;
   @override
   bool? get clearCancelBy;

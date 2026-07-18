@@ -157,11 +157,11 @@ class MeterContractCreate with _$MeterContractCreate {
     String? contractNumber,
     @Default('EUR') String currency,
     required PeriodKind periodKind,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     required DateTime periodStart,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     required DateTime validFrom,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateWithMidnightUTCOrNull)
     DateTime? validUntil,
     @Default(false) bool autoRenew,
     @Default(0.0) double basePrice,
@@ -187,11 +187,11 @@ class MeterContractUpdate with _$MeterContractUpdate {
     String? contractNumber,
     String? currency,
     PeriodKind? periodKind,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateWithMidnightUTCOrNull)
     DateTime? periodStart,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateWithMidnightUTCOrNull)
     DateTime? validFrom,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateWithMidnightUTCOrNull)
     DateTime? validUntil,
     bool? autoRenew,
     double? basePrice,
@@ -220,11 +220,11 @@ class MeterContractOut with _$MeterContractOut {
     String? contractNumber,
     required String currency,
     required PeriodKind periodKind,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     required DateTime periodStart,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     required DateTime validFrom,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateWithMidnightUTCOrNull)
     DateTime? validUntil,
     required bool autoRenew,
     @Default(0.0) double basePrice,
@@ -252,7 +252,7 @@ class MeterContractOut with _$MeterContractOut {
 class PrepaymentAdjustmentCreate with _$PrepaymentAdjustmentCreate {
   const factory PrepaymentAdjustmentCreate({
     @Default(0.0) double amount,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     required DateTime effectiveFrom,
     @Default('') String note,
   }) = _PrepaymentAdjustmentCreate;
@@ -265,7 +265,7 @@ class PrepaymentAdjustmentCreate with _$PrepaymentAdjustmentCreate {
 class PrepaymentAdjustmentUpdate with _$PrepaymentAdjustmentUpdate {
   const factory PrepaymentAdjustmentUpdate({
     double? amount,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateWithMidnightUTCOrNull)
     DateTime? effectiveFrom,
     String? note,
   }) = _PrepaymentAdjustmentUpdate;
@@ -281,7 +281,7 @@ class PrepaymentAdjustmentOut with _$PrepaymentAdjustmentOut {
     required String groupId,
     required String contractId,
     required double amount,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     required DateTime effectiveFrom,
     @Default('') String note,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -627,9 +627,9 @@ class AnomalyOut with _$AnomalyOut {
 class MeterStatsOut with _$MeterStatsOut {
   const factory MeterStatsOut({
     required String meterId,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     required DateTime periodStart,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     required DateTime periodEnd,
     @Default(0.0) double consumed,
     @Default(CostResult()) CostResult costToDate,

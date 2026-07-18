@@ -131,9 +131,9 @@ Map<String, dynamic> _$$MeterContractCreateImplToJson(
   'contractNumber': instance.contractNumber,
   'currency': instance.currency,
   'periodKind': _$PeriodKindEnumMap[instance.periodKind]!,
-  'periodStart': apiDateOnly(instance.periodStart),
-  'validFrom': apiDateOnly(instance.validFrom),
-  'validUntil': apiDateOnlyOrNull(instance.validUntil),
+  'periodStart': apiDateWithMidnightUTC(instance.periodStart),
+  'validFrom': apiDateWithMidnightUTC(instance.validFrom),
+  'validUntil': apiDateWithMidnightUTCOrNull(instance.validUntil),
   'autoRenew': instance.autoRenew,
   'basePrice': instance.basePrice,
   'includedUnits': instance.includedUnits,
@@ -212,9 +212,9 @@ Map<String, dynamic> _$$MeterContractUpdateImplToJson(
   'contractNumber': instance.contractNumber,
   'currency': instance.currency,
   'periodKind': _$PeriodKindEnumMap[instance.periodKind],
-  'periodStart': apiDateOnlyOrNull(instance.periodStart),
-  'validFrom': apiDateOnlyOrNull(instance.validFrom),
-  'validUntil': apiDateOnlyOrNull(instance.validUntil),
+  'periodStart': apiDateWithMidnightUTCOrNull(instance.periodStart),
+  'validFrom': apiDateWithMidnightUTCOrNull(instance.validFrom),
+  'validUntil': apiDateWithMidnightUTCOrNull(instance.validUntil),
   'autoRenew': instance.autoRenew,
   'basePrice': instance.basePrice,
   'includedUnits': instance.includedUnits,
@@ -275,9 +275,9 @@ Map<String, dynamic> _$$MeterContractOutImplToJson(
   'contractNumber': instance.contractNumber,
   'currency': instance.currency,
   'periodKind': _$PeriodKindEnumMap[instance.periodKind]!,
-  'periodStart': apiDateOnly(instance.periodStart),
-  'validFrom': apiDateOnly(instance.validFrom),
-  'validUntil': apiDateOnlyOrNull(instance.validUntil),
+  'periodStart': apiDateWithMidnightUTC(instance.periodStart),
+  'validFrom': apiDateWithMidnightUTC(instance.validFrom),
+  'validUntil': apiDateWithMidnightUTCOrNull(instance.validUntil),
   'autoRenew': instance.autoRenew,
   'basePrice': instance.basePrice,
   'includedUnits': instance.includedUnits,
@@ -305,7 +305,7 @@ Map<String, dynamic> _$$PrepaymentAdjustmentCreateImplToJson(
   _$PrepaymentAdjustmentCreateImpl instance,
 ) => <String, dynamic>{
   'amount': instance.amount,
-  'effectiveFrom': apiDateOnly(instance.effectiveFrom),
+  'effectiveFrom': apiDateWithMidnightUTC(instance.effectiveFrom),
   'note': instance.note,
 };
 
@@ -321,7 +321,7 @@ Map<String, dynamic> _$$PrepaymentAdjustmentUpdateImplToJson(
   _$PrepaymentAdjustmentUpdateImpl instance,
 ) => <String, dynamic>{
   'amount': instance.amount,
-  'effectiveFrom': apiDateOnlyOrNull(instance.effectiveFrom),
+  'effectiveFrom': apiDateWithMidnightUTCOrNull(instance.effectiveFrom),
   'note': instance.note,
 };
 
@@ -345,7 +345,7 @@ Map<String, dynamic> _$$PrepaymentAdjustmentOutImplToJson(
   'groupId': instance.groupId,
   'contractId': instance.contractId,
   'amount': instance.amount,
-  'effectiveFrom': apiDateOnly(instance.effectiveFrom),
+  'effectiveFrom': apiDateWithMidnightUTC(instance.effectiveFrom),
   'note': instance.note,
   'createdAt': apiDateTimeOrNull(instance.createdAt),
   'updatedAt': apiDateTimeOrNull(instance.updatedAt),
@@ -789,8 +789,8 @@ _$MeterStatsOutImpl _$$MeterStatsOutImplFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$$MeterStatsOutImplToJson(_$MeterStatsOutImpl instance) =>
     <String, dynamic>{
       'meterId': instance.meterId,
-      'periodStart': apiDateOnly(instance.periodStart),
-      'periodEnd': apiDateOnly(instance.periodEnd),
+      'periodStart': apiDateWithMidnightUTC(instance.periodStart),
+      'periodEnd': apiDateWithMidnightUTC(instance.periodEnd),
       'consumed': instance.consumed,
       'costToDate': instance.costToDate,
       'prepaidToDate': instance.prepaidToDate,

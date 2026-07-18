@@ -1037,11 +1037,14 @@ mixin _$MeterContractCreate {
   String? get contractNumber => throw _privateConstructorUsedError;
   String get currency => throw _privateConstructorUsedError;
   PeriodKind get periodKind => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
   DateTime get periodStart => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
   DateTime get validFrom => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: apiDateWithMidnightUTCOrNull,
+  )
   DateTime? get validUntil => throw _privateConstructorUsedError;
   bool get autoRenew => throw _privateConstructorUsedError;
   double get basePrice => throw _privateConstructorUsedError;
@@ -1078,11 +1081,14 @@ abstract class $MeterContractCreateCopyWith<$Res> {
     String? contractNumber,
     String currency,
     PeriodKind periodKind,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     DateTime periodStart,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     DateTime validFrom,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     DateTime? validUntil,
     bool autoRenew,
     double basePrice,
@@ -1226,11 +1232,14 @@ abstract class _$$MeterContractCreateImplCopyWith<$Res>
     String? contractNumber,
     String currency,
     PeriodKind periodKind,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     DateTime periodStart,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     DateTime validFrom,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     DateTime? validUntil,
     bool autoRenew,
     double basePrice,
@@ -1366,11 +1375,14 @@ class _$MeterContractCreateImpl implements _MeterContractCreate {
     this.contractNumber,
     this.currency = 'EUR',
     required this.periodKind,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     required this.periodStart,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     required this.validFrom,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     this.validUntil,
     this.autoRenew = false,
     this.basePrice = 0.0,
@@ -1400,13 +1412,16 @@ class _$MeterContractCreateImpl implements _MeterContractCreate {
   @override
   final PeriodKind periodKind;
   @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
   final DateTime periodStart;
   @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
   final DateTime validFrom;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: apiDateWithMidnightUTCOrNull,
+  )
   final DateTime? validUntil;
   @override
   @JsonKey()
@@ -1534,11 +1549,14 @@ abstract class _MeterContractCreate implements MeterContractCreate {
     final String? contractNumber,
     final String currency,
     required final PeriodKind periodKind,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     required final DateTime periodStart,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     required final DateTime validFrom,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     final DateTime? validUntil,
     final bool autoRenew,
     final double basePrice,
@@ -1566,13 +1584,16 @@ abstract class _MeterContractCreate implements MeterContractCreate {
   @override
   PeriodKind get periodKind;
   @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
   DateTime get periodStart;
   @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
   DateTime get validFrom;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: apiDateWithMidnightUTCOrNull,
+  )
   DateTime? get validUntil;
   @override
   bool get autoRenew;
@@ -1614,11 +1635,20 @@ mixin _$MeterContractUpdate {
   String? get contractNumber => throw _privateConstructorUsedError;
   String? get currency => throw _privateConstructorUsedError;
   PeriodKind? get periodKind => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: apiDateWithMidnightUTCOrNull,
+  )
   DateTime? get periodStart => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: apiDateWithMidnightUTCOrNull,
+  )
   DateTime? get validFrom => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: apiDateWithMidnightUTCOrNull,
+  )
   DateTime? get validUntil => throw _privateConstructorUsedError;
   bool? get autoRenew => throw _privateConstructorUsedError;
   double? get basePrice => throw _privateConstructorUsedError;
@@ -1655,11 +1685,20 @@ abstract class $MeterContractUpdateCopyWith<$Res> {
     String? contractNumber,
     String? currency,
     PeriodKind? periodKind,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     DateTime? periodStart,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     DateTime? validFrom,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     DateTime? validUntil,
     bool? autoRenew,
     double? basePrice,
@@ -1803,11 +1842,20 @@ abstract class _$$MeterContractUpdateImplCopyWith<$Res>
     String? contractNumber,
     String? currency,
     PeriodKind? periodKind,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     DateTime? periodStart,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     DateTime? validFrom,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     DateTime? validUntil,
     bool? autoRenew,
     double? basePrice,
@@ -1943,11 +1991,20 @@ class _$MeterContractUpdateImpl implements _MeterContractUpdate {
     this.contractNumber,
     this.currency,
     this.periodKind,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     this.periodStart,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     this.validFrom,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     this.validUntil,
     this.autoRenew,
     this.basePrice,
@@ -1975,13 +2032,22 @@ class _$MeterContractUpdateImpl implements _MeterContractUpdate {
   @override
   final PeriodKind? periodKind;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: apiDateWithMidnightUTCOrNull,
+  )
   final DateTime? periodStart;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: apiDateWithMidnightUTCOrNull,
+  )
   final DateTime? validFrom;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: apiDateWithMidnightUTCOrNull,
+  )
   final DateTime? validUntil;
   @override
   final bool? autoRenew;
@@ -2099,11 +2165,20 @@ abstract class _MeterContractUpdate implements MeterContractUpdate {
     final String? contractNumber,
     final String? currency,
     final PeriodKind? periodKind,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     final DateTime? periodStart,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     final DateTime? validFrom,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     final DateTime? validUntil,
     final bool? autoRenew,
     final double? basePrice,
@@ -2131,13 +2206,22 @@ abstract class _MeterContractUpdate implements MeterContractUpdate {
   @override
   PeriodKind? get periodKind;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: apiDateWithMidnightUTCOrNull,
+  )
   DateTime? get periodStart;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: apiDateWithMidnightUTCOrNull,
+  )
   DateTime? get validFrom;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: apiDateWithMidnightUTCOrNull,
+  )
   DateTime? get validUntil;
   @override
   bool? get autoRenew;
@@ -2182,11 +2266,14 @@ mixin _$MeterContractOut {
   String? get contractNumber => throw _privateConstructorUsedError;
   String get currency => throw _privateConstructorUsedError;
   PeriodKind get periodKind => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
   DateTime get periodStart => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
   DateTime get validFrom => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: apiDateWithMidnightUTCOrNull,
+  )
   DateTime? get validUntil => throw _privateConstructorUsedError;
   bool get autoRenew => throw _privateConstructorUsedError;
   double get basePrice => throw _privateConstructorUsedError;
@@ -2230,11 +2317,14 @@ abstract class $MeterContractOutCopyWith<$Res> {
     String? contractNumber,
     String currency,
     PeriodKind periodKind,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     DateTime periodStart,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     DateTime validFrom,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     DateTime? validUntil,
     bool autoRenew,
     double basePrice,
@@ -2410,11 +2500,14 @@ abstract class _$$MeterContractOutImplCopyWith<$Res>
     String? contractNumber,
     String currency,
     PeriodKind periodKind,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     DateTime periodStart,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     DateTime validFrom,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     DateTime? validUntil,
     bool autoRenew,
     double basePrice,
@@ -2582,11 +2675,14 @@ class _$MeterContractOutImpl implements _MeterContractOut {
     this.contractNumber,
     required this.currency,
     required this.periodKind,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     required this.periodStart,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     required this.validFrom,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     this.validUntil,
     required this.autoRenew,
     this.basePrice = 0.0,
@@ -2624,13 +2720,16 @@ class _$MeterContractOutImpl implements _MeterContractOut {
   @override
   final PeriodKind periodKind;
   @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
   final DateTime periodStart;
   @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
   final DateTime validFrom;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: apiDateWithMidnightUTCOrNull,
+  )
   final DateTime? validUntil;
   @override
   final bool autoRenew;
@@ -2778,11 +2877,14 @@ abstract class _MeterContractOut implements MeterContractOut {
     final String? contractNumber,
     required final String currency,
     required final PeriodKind periodKind,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     required final DateTime periodStart,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     required final DateTime validFrom,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     final DateTime? validUntil,
     required final bool autoRenew,
     final double basePrice,
@@ -2820,13 +2922,16 @@ abstract class _MeterContractOut implements MeterContractOut {
   @override
   PeriodKind get periodKind;
   @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
   DateTime get periodStart;
   @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
   DateTime get validFrom;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: apiDateWithMidnightUTCOrNull,
+  )
   DateTime? get validUntil;
   @override
   bool get autoRenew;
@@ -2872,7 +2977,7 @@ PrepaymentAdjustmentCreate _$PrepaymentAdjustmentCreateFromJson(
 /// @nodoc
 mixin _$PrepaymentAdjustmentCreate {
   double get amount => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
   DateTime get effectiveFrom => throw _privateConstructorUsedError;
   String get note => throw _privateConstructorUsedError;
 
@@ -2899,7 +3004,7 @@ abstract class $PrepaymentAdjustmentCreateCopyWith<$Res> {
   @useResult
   $Res call({
     double amount,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     DateTime effectiveFrom,
     String note,
   });
@@ -2958,7 +3063,7 @@ abstract class _$$PrepaymentAdjustmentCreateImplCopyWith<$Res>
   @useResult
   $Res call({
     double amount,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     DateTime effectiveFrom,
     String note,
   });
@@ -3010,7 +3115,7 @@ class __$$PrepaymentAdjustmentCreateImplCopyWithImpl<$Res>
 class _$PrepaymentAdjustmentCreateImpl implements _PrepaymentAdjustmentCreate {
   const _$PrepaymentAdjustmentCreateImpl({
     this.amount = 0.0,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     required this.effectiveFrom,
     this.note = '',
   });
@@ -3023,7 +3128,7 @@ class _$PrepaymentAdjustmentCreateImpl implements _PrepaymentAdjustmentCreate {
   @JsonKey()
   final double amount;
   @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
   final DateTime effectiveFrom;
   @override
   @JsonKey()
@@ -3070,7 +3175,7 @@ abstract class _PrepaymentAdjustmentCreate
     implements PrepaymentAdjustmentCreate {
   const factory _PrepaymentAdjustmentCreate({
     final double amount,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     required final DateTime effectiveFrom,
     final String note,
   }) = _$PrepaymentAdjustmentCreateImpl;
@@ -3081,7 +3186,7 @@ abstract class _PrepaymentAdjustmentCreate
   @override
   double get amount;
   @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
   DateTime get effectiveFrom;
   @override
   String get note;
@@ -3103,7 +3208,10 @@ PrepaymentAdjustmentUpdate _$PrepaymentAdjustmentUpdateFromJson(
 /// @nodoc
 mixin _$PrepaymentAdjustmentUpdate {
   double? get amount => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: apiDateWithMidnightUTCOrNull,
+  )
   DateTime? get effectiveFrom => throw _privateConstructorUsedError;
   String? get note => throw _privateConstructorUsedError;
 
@@ -3130,7 +3238,10 @@ abstract class $PrepaymentAdjustmentUpdateCopyWith<$Res> {
   @useResult
   $Res call({
     double? amount,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     DateTime? effectiveFrom,
     String? note,
   });
@@ -3189,7 +3300,10 @@ abstract class _$$PrepaymentAdjustmentUpdateImplCopyWith<$Res>
   @useResult
   $Res call({
     double? amount,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     DateTime? effectiveFrom,
     String? note,
   });
@@ -3241,7 +3355,10 @@ class __$$PrepaymentAdjustmentUpdateImplCopyWithImpl<$Res>
 class _$PrepaymentAdjustmentUpdateImpl implements _PrepaymentAdjustmentUpdate {
   const _$PrepaymentAdjustmentUpdateImpl({
     this.amount,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     this.effectiveFrom,
     this.note,
   });
@@ -3253,7 +3370,10 @@ class _$PrepaymentAdjustmentUpdateImpl implements _PrepaymentAdjustmentUpdate {
   @override
   final double? amount;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: apiDateWithMidnightUTCOrNull,
+  )
   final DateTime? effectiveFrom;
   @override
   final String? note;
@@ -3299,7 +3419,10 @@ abstract class _PrepaymentAdjustmentUpdate
     implements PrepaymentAdjustmentUpdate {
   const factory _PrepaymentAdjustmentUpdate({
     final double? amount,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     final DateTime? effectiveFrom,
     final String? note,
   }) = _$PrepaymentAdjustmentUpdateImpl;
@@ -3310,7 +3433,10 @@ abstract class _PrepaymentAdjustmentUpdate
   @override
   double? get amount;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateOnlyOrNull)
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: apiDateWithMidnightUTCOrNull,
+  )
   DateTime? get effectiveFrom;
   @override
   String? get note;
@@ -3335,7 +3461,7 @@ mixin _$PrepaymentAdjustmentOut {
   String get groupId => throw _privateConstructorUsedError;
   String get contractId => throw _privateConstructorUsedError;
   double get amount => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
   DateTime get effectiveFrom => throw _privateConstructorUsedError;
   String get note => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -3365,7 +3491,7 @@ abstract class $PrepaymentAdjustmentOutCopyWith<$Res> {
     String groupId,
     String contractId,
     double amount,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     DateTime effectiveFrom,
     String note,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -3456,7 +3582,7 @@ abstract class _$$PrepaymentAdjustmentOutImplCopyWith<$Res>
     String groupId,
     String contractId,
     double amount,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     DateTime effectiveFrom,
     String note,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -3540,7 +3666,7 @@ class _$PrepaymentAdjustmentOutImpl implements _PrepaymentAdjustmentOut {
     required this.groupId,
     required this.contractId,
     required this.amount,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     required this.effectiveFrom,
     this.note = '',
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -3561,7 +3687,7 @@ class _$PrepaymentAdjustmentOutImpl implements _PrepaymentAdjustmentOut {
   @override
   final double amount;
   @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
   final DateTime effectiveFrom;
   @override
   @JsonKey()
@@ -3634,7 +3760,7 @@ abstract class _PrepaymentAdjustmentOut implements PrepaymentAdjustmentOut {
     required final String groupId,
     required final String contractId,
     required final double amount,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     required final DateTime effectiveFrom,
     final String note,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -3655,7 +3781,7 @@ abstract class _PrepaymentAdjustmentOut implements PrepaymentAdjustmentOut {
   @override
   double get amount;
   @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
   DateTime get effectiveFrom;
   @override
   String get note;
@@ -8642,9 +8768,9 @@ MeterStatsOut _$MeterStatsOutFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$MeterStatsOut {
   String get meterId => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
   DateTime get periodStart => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
   DateTime get periodEnd => throw _privateConstructorUsedError;
   double get consumed => throw _privateConstructorUsedError;
   CostResult get costToDate => throw _privateConstructorUsedError;
@@ -8676,9 +8802,9 @@ abstract class $MeterStatsOutCopyWith<$Res> {
   @useResult
   $Res call({
     String meterId,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     DateTime periodStart,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     DateTime periodEnd,
     double consumed,
     CostResult costToDate,
@@ -8825,9 +8951,9 @@ abstract class _$$MeterStatsOutImplCopyWith<$Res>
   @useResult
   $Res call({
     String meterId,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     DateTime periodStart,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     DateTime periodEnd,
     double consumed,
     CostResult costToDate,
@@ -8935,9 +9061,9 @@ class __$$MeterStatsOutImplCopyWithImpl<$Res>
 class _$MeterStatsOutImpl implements _MeterStatsOut {
   const _$MeterStatsOutImpl({
     required this.meterId,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     required this.periodStart,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     required this.periodEnd,
     this.consumed = 0.0,
     this.costToDate = const CostResult(),
@@ -8958,10 +9084,10 @@ class _$MeterStatsOutImpl implements _MeterStatsOut {
   @override
   final String meterId;
   @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
   final DateTime periodStart;
   @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
   final DateTime periodEnd;
   @override
   @JsonKey()
@@ -9083,9 +9209,9 @@ class _$MeterStatsOutImpl implements _MeterStatsOut {
 abstract class _MeterStatsOut implements MeterStatsOut {
   const factory _MeterStatsOut({
     required final String meterId,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     required final DateTime periodStart,
-    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     required final DateTime periodEnd,
     final double consumed,
     final CostResult costToDate,
@@ -9104,10 +9230,10 @@ abstract class _MeterStatsOut implements MeterStatsOut {
   @override
   String get meterId;
   @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
   DateTime get periodStart;
   @override
-  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateOnly)
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
   DateTime get periodEnd;
   @override
   double get consumed;
