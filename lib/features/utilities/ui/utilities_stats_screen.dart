@@ -8,6 +8,7 @@ import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/utilities_repository.dart';
+import '../data/utilities_stats_preferences.dart';
 import '../models/utilities_models.dart';
 
 // ─── Period / Range ───────────────────────────────────────────────────────────
@@ -175,42 +176,33 @@ final _comparisonStatsProvider = FutureProvider.autoDispose
 
 // ─── Screen ───────────────────────────────────────────────────────────────────
 
-class UtilitiesStatsScreen extends ConsumerWidget {
+class UtilitiesStatsScreen extends ConsumerStatefulWidget {
   const UtilitiesStatsScreen({super.key, required this.meterId});
 
   final String meterId;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context)!;
-
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.utilitiesStatsTitle)),
-      body: SafeArea(child: _StatsBody(meterId: meterId)),
-    );
-  }
+  ConsumerState<UtilitiesStatsScreen> createState() => _UtilitiesStatsScreenState();
 }
 
-class _StatsBody extends ConsumerStatefulWidget {
-  const _StatsBody({required this.meterId});
-
-  final String meterId;
-
-  @override
-  ConsumerState<_StatsBody> createState() => _StatsBodyState();
-}
-
-class _StatsBodyState extends ConsumerState<_StatsBody> {
-  StatsPeriod _period = StatsPeriod.sevenDays;
-  bool _showCost = false;
-  bool _comparePrior = false;
+class _UtilitiesStatsScreenState extends ConsumerState<UtilitiesStatsScreen> {
+  late StatsPeriod _period;
+  late bool _showCost;
+  late bool _comparePrior;
+  late bool _isCumulative;
   DateTime? _customFrom;
   DateTime? _customTo;
-  StatsGranularity? _granularityOverride;
+  late StatsGranularity? _granularityOverride;
 
   @override
   void initState() {
     super.initState();
+    final prefs = ref.read(utilitiesStatsPreferencesProvider);
+    _period = prefs.period;
+    _showCost = prefs.showCost;
+    _comparePrior = prefs.comparePrior;
+    _isCumulative = prefs.isCumulative;
+    _granularityOverride = prefs.granularity;
     WidgetsBinding.instance.addPostFrameCallback((_) => _syncQuery());
   }
 
@@ -271,6 +263,8 @@ class _StatsBodyState extends ConsumerState<_StatsBody> {
       _period = StatsPeriod.custom;
       _granularityOverride = null;
     });
+    ref.read(utilitiesStatsPreferencesProvider).setPeriod(StatsPeriod.custom);
+    ref.read(utilitiesStatsPreferencesProvider).setGranularity(null);
     _syncQuery();
   }
 
@@ -283,47 +277,313 @@ class _StatsBodyState extends ConsumerState<_StatsBody> {
       _period = period;
       _granularityOverride = null;
     });
+    ref.read(utilitiesStatsPreferencesProvider).setPeriod(period);
+    ref.read(utilitiesStatsPreferencesProvider).setGranularity(null);
     _syncQuery();
   }
 
   void _toggleCompare(bool value) {
     setState(() => _comparePrior = value);
+    ref.read(utilitiesStatsPreferencesProvider).setComparePrior(value);
     _syncQuery();
   }
 
   void _setGranularity(StatsGranularity? value) {
     setState(() => _granularityOverride = value);
+    ref.read(utilitiesStatsPreferencesProvider).setGranularity(value);
     _syncQuery();
   }
 
   void _toggleShowCost(bool value) {
     setState(() => _showCost = value);
+    ref.read(utilitiesStatsPreferencesProvider).setShowCost(value);
+  }
+
+  void _toggleCumulative(bool value) {
+    setState(() => _isCumulative = value);
+    ref.read(utilitiesStatsPreferencesProvider).setIsCumulative(value);
+  }
+
+  void _showFilterSheet() {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      builder: (context) => _FilterSheet(
+        showCost: _showCost,
+        comparePrior: _comparePrior,
+        isCumulative: _isCumulative,
+        granularityOverride: _granularityOverride,
+        period: _period,
+        onShowCostChanged: _toggleShowCost,
+        onCompareChanged: _toggleCompare,
+        onCumulativeChanged: _toggleCumulative,
+        onGranularityChanged: _setGranularity,
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final statsAsync = ref.watch(_meterStatsProvider(widget.meterId));
     final comparisonAsync = ref.watch(_comparisonStatsProvider(widget.meterId));
-    final l10n = AppLocalizations.of(context)!;
 
-    return statsAsync.when(
-      loading: () => const Center(child: CircularProgressIndicator()),
-      error: (_, _) => ErrorView(
-        message: l10n.utilitiesStatsLoadError,
-        retryLabel: l10n.retry,
-        onRetry: () => ref.refresh(_meterStatsProvider(widget.meterId)),
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(l10n.utilitiesStatsTitle),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.tune),
+            tooltip: l10n.utilitiesStatsFilterTitle,
+            onPressed: _showFilterSheet,
+          ),
+        ],
       ),
-      data: (stats) => _StatsView(
-        stats: stats,
-        comparisonAsync: comparisonAsync,
-        period: _period,
-        showCost: _showCost,
-        comparePrior: _comparePrior,
-        granularityOverride: _granularityOverride,
-        onPeriodSelected: _setPeriod,
-        onShowCostChanged: _toggleShowCost,
-        onCompareChanged: _toggleCompare,
-        onGranularityChanged: _setGranularity,
+      body: SafeArea(
+        child: statsAsync.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (_, _) => ErrorView(
+            message: l10n.utilitiesStatsLoadError,
+            retryLabel: l10n.retry,
+            onRetry: () => ref.refresh(_meterStatsProvider(widget.meterId)),
+          ),
+          data: (stats) => _StatsView(
+            stats: stats,
+            comparisonAsync: comparisonAsync,
+            period: _period,
+            showCost: _showCost,
+            comparePrior: _comparePrior,
+            isCumulative: _isCumulative,
+            granularityOverride: _granularityOverride,
+            onPeriodSelected: _setPeriod,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ─── Filter Sheet ─────────────────────────────────────────────────────────────
+
+class _FilterSheet extends StatefulWidget {
+  const _FilterSheet({
+    required this.showCost,
+    required this.comparePrior,
+    required this.isCumulative,
+    required this.granularityOverride,
+    required this.period,
+    required this.onShowCostChanged,
+    required this.onCompareChanged,
+    required this.onCumulativeChanged,
+    required this.onGranularityChanged,
+  });
+
+  final bool showCost;
+  final bool comparePrior;
+  final bool isCumulative;
+  final StatsGranularity? granularityOverride;
+  final StatsPeriod period;
+  final ValueChanged<bool> onShowCostChanged;
+  final ValueChanged<bool> onCompareChanged;
+  final ValueChanged<bool> onCumulativeChanged;
+  final ValueChanged<StatsGranularity?> onGranularityChanged;
+
+  @override
+  State<_FilterSheet> createState() => _FilterSheetState();
+}
+
+class _FilterSheetState extends State<_FilterSheet> {
+  late bool _showCost;
+  late bool _comparePrior;
+  late bool _isCumulative;
+  late StatsGranularity? _granularityOverride;
+
+  @override
+  void initState() {
+    super.initState();
+    _showCost = widget.showCost;
+    _comparePrior = widget.comparePrior;
+    _isCumulative = widget.isCumulative;
+    _granularityOverride = widget.granularityOverride;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+
+    final actualGranularity = _granularityOverride ?? _rangeGranularity(widget.period);
+    
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: HoomiSpacing.md,
+          vertical: HoomiSpacing.lg,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              l10n.utilitiesStatsFilterTitle,
+              style: theme.textTheme.titleLarge,
+            ),
+            const SizedBox(height: HoomiSpacing.lg),
+            
+            // Granularity Setting
+            _FilterSection(
+              title: l10n.utilitiesStatsGranularityLabel(
+                _granularityLabel(actualGranularity, l10n),
+              ),
+              instruction: l10n.utilitiesStatsInstructionGranularity,
+              child: _GranularitySelector(
+                granularity: _granularityOverride,
+                onChanged: (val) {
+                  setState(() => _granularityOverride = val);
+                  widget.onGranularityChanged(val);
+                },
+              ),
+            ),
+            const Divider(),
+            
+            // Compare Prior Setting
+            _FilterSection(
+              title: l10n.utilitiesStatsComparePrior,
+              instruction: l10n.utilitiesStatsInstructionCompare,
+              trailing: Switch(
+                value: _comparePrior,
+                onChanged: (val) {
+                  setState(() => _comparePrior = val);
+                  widget.onCompareChanged(val);
+                },
+              ),
+            ),
+            const Divider(),
+            
+            // Cumulative Setting
+            _FilterSection(
+              title: l10n.utilitiesStatsIsCumulative,
+              instruction: l10n.utilitiesStatsInstructionCumulative,
+              trailing: Switch(
+                value: _isCumulative,
+                onChanged: (val) {
+                  setState(() => _isCumulative = val);
+                  widget.onCumulativeChanged(val);
+                },
+              ),
+            ),
+            const Divider(),
+            
+            // Show Cost Setting
+            _FilterSection(
+              title: l10n.utilitiesStatsShowCost,
+              instruction: l10n.utilitiesStatsInstructionCost,
+              trailing: Switch(
+                value: _showCost,
+                onChanged: (val) {
+                  setState(() => _showCost = val);
+                  widget.onShowCostChanged(val);
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  StatsGranularity _rangeGranularity(StatsPeriod p) {
+    if (p == StatsPeriod.custom) return StatsGranularity.day;
+    final r = _rangeFor(p, DateTime.now());
+    return r.granularity;
+  }
+}
+
+class _FilterSection extends StatelessWidget {
+  const _FilterSection({
+    required this.title,
+    required this.instruction,
+    this.trailing,
+    this.child,
+  });
+
+  final String title;
+  final String instruction;
+  final Widget? trailing;
+  final Widget? child;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.extension<HoomiColors>()!;
+    
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  title,
+                  style: theme.textTheme.titleMedium,
+                ),
+              ),
+              ? trailing,
+            ],
+          ),
+          const SizedBox(height: HoomiSpacing.xs),
+          Text(
+            instruction,
+            style: theme.textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+          ),
+          if (child != null) ...[
+            const SizedBox(height: HoomiSpacing.sm),
+            child!,
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _GranularitySelector extends StatelessWidget {
+  const _GranularitySelector({required this.granularity, required this.onChanged});
+
+  final StatsGranularity? granularity;
+  final ValueChanged<StatsGranularity?> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final options = <StatsGranularity>[
+      StatsGranularity.day,
+      StatsGranularity.week,
+      StatsGranularity.month,
+      StatsGranularity.quarter,
+      StatsGranularity.year,
+    ];
+
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          ChoiceChip(
+            label: Text(l10n.utilitiesStatsGranularityAuto),
+            selected: granularity == null,
+            onSelected: (_) => onChanged(null),
+          ),
+          const SizedBox(width: HoomiSpacing.xs),
+          for (final g in options) ...[
+            ChoiceChip(
+              label: Text(_granularityLabel(g, l10n)),
+              selected: g == granularity,
+              onSelected: (_) => onChanged(g),
+            ),
+            const SizedBox(width: HoomiSpacing.xs),
+          ],
+        ],
       ),
     );
   }
@@ -338,11 +598,9 @@ class _StatsView extends StatelessWidget {
     required this.period,
     required this.showCost,
     required this.comparePrior,
+    required this.isCumulative,
     required this.granularityOverride,
     required this.onPeriodSelected,
-    required this.onShowCostChanged,
-    required this.onCompareChanged,
-    required this.onGranularityChanged,
   });
 
   final MeterStatsOut stats;
@@ -350,11 +608,9 @@ class _StatsView extends StatelessWidget {
   final StatsPeriod period;
   final bool showCost;
   final bool comparePrior;
+  final bool isCumulative;
   final StatsGranularity? granularityOverride;
   final ValueChanged<StatsPeriod> onPeriodSelected;
-  final ValueChanged<bool> onShowCostChanged;
-  final ValueChanged<bool> onCompareChanged;
-  final ValueChanged<StatsGranularity?> onGranularityChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -363,67 +619,79 @@ class _StatsView extends StatelessWidget {
     final theme = Theme.of(context);
 
     final series = stats.timeSeries;
+    
+    StatsGranularity actualGranularity;
+    if (period == StatsPeriod.custom) {
+      actualGranularity = granularityOverride ?? StatsGranularity.day;
+    } else {
+      actualGranularity = granularityOverride ?? _rangeFor(period, DateTime.now()).granularity;
+    }
 
     return SingleChildScrollView(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _PeriodTabs(current: period, onSelected: onPeriodSelected),
-          _GranularityRow(
-            granularity: granularityOverride ?? _rangeGranularity(period),
-            onChanged: onGranularityChanged,
-          ),
-          _StatsHeader(
-            showCost: showCost,
-            comparePrior: comparePrior,
-            onShowCostChanged: onShowCostChanged,
-            onCompareChanged: onCompareChanged,
-          ),
-          if (comparePrior)
-            comparisonAsync.maybeWhen(
-              data: (prior) => prior == null
-                  ? const SizedBox.shrink()
-                  : _DeltaStrip(current: stats, prior: prior),
-              orElse: () => const SizedBox.shrink(),
-            ),
-          if (series.isEmpty)
-            Padding(
-              padding: const EdgeInsets.all(HoomiSpacing.xl),
-              child: Center(
-                child: Text(
-                  l10n.utilitiesStatsEmpty,
-                  style: TextStyle(color: colors.inkMuted),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final isDesktop = constraints.maxWidth > 800;
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _PeriodTabs(current: period, onSelected: onPeriodSelected),
+              if (comparePrior)
+                comparisonAsync.maybeWhen(
+                  data: (prior) => prior == null
+                      ? const SizedBox.shrink()
+                      : _DeltaStrip(current: stats, prior: prior),
+                  orElse: () => const SizedBox.shrink(),
                 ),
-              ),
-            )
-          else ...[
-            _TilesRow(stats: stats),
-            _ChartCard(series: series, showCost: showCost),
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: HoomiSpacing.md,
-                vertical: HoomiSpacing.xs,
-              ),
-              child: Text(
-                l10n.utilitiesStatsBucketCount(series.length),
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: colors.inkMuted,
+              if (series.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.all(HoomiSpacing.xl),
+                  child: Center(
+                    child: Text(
+                      l10n.utilitiesStatsEmpty,
+                      style: TextStyle(color: colors.inkMuted),
+                    ),
+                  ),
+                )
+              else ...[
+                _TilesRow(stats: stats),
+                _ChartCard(
+                  series: series,
+                  showCost: showCost,
+                  isCumulative: isCumulative,
+                  granularity: actualGranularity,
                 ),
-              ),
-            ),
-          ],
-          _DeviceBreakdown(items: stats.deviceBreakdown),
-          _AnomaliesSection(anomalies: stats.anomalies),
-          const SizedBox(height: HoomiSpacing.lg),
-        ],
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: HoomiSpacing.md,
+                    vertical: HoomiSpacing.xs,
+                  ),
+                  child: Text(
+                    l10n.utilitiesStatsBucketCount(series.length),
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: colors.inkMuted,
+                    ),
+                  ),
+                ),
+              ],
+              
+              if (isDesktop)
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(child: _DeviceBreakdown(items: stats.deviceBreakdown)),
+                    Expanded(child: _AnomaliesSection(anomalies: stats.anomalies)),
+                  ],
+                )
+              else ...[
+                _DeviceBreakdown(items: stats.deviceBreakdown),
+                _AnomaliesSection(anomalies: stats.anomalies),
+              ],
+              const SizedBox(height: HoomiSpacing.lg),
+            ],
+          );
+        }
       ),
     );
-  }
-
-  StatsGranularity _rangeGranularity(StatsPeriod period) {
-    if (period == StatsPeriod.custom) return StatsGranularity.day;
-    final r = _rangeFor(period, DateTime.now());
-    return r.granularity;
   }
 }
 
@@ -482,118 +750,6 @@ class _PeriodTabs extends StatelessWidget {
   }
 }
 
-// ─── Granularity Row ──────────────────────────────────────────────────────────
-
-class _GranularityRow extends StatelessWidget {
-  const _GranularityRow({required this.granularity, required this.onChanged});
-
-  final StatsGranularity granularity;
-  final ValueChanged<StatsGranularity?> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final options = <StatsGranularity>[
-      StatsGranularity.day,
-      StatsGranularity.week,
-      StatsGranularity.month,
-      StatsGranularity.quarter,
-      StatsGranularity.year,
-    ];
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: HoomiSpacing.md,
-        vertical: HoomiSpacing.xs,
-      ),
-      child: Row(
-        children: [
-          Text(
-            l10n.utilitiesStatsGranularityLabel(
-              _granularityLabel(granularity, l10n),
-            ),
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
-          const SizedBox(width: HoomiSpacing.sm),
-          Expanded(
-            child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                children: [
-                  ChoiceChip(
-                    label: const Text('Auto'),
-                    selected: false,
-                    onSelected: (_) => onChanged(null),
-                  ),
-                  const SizedBox(width: HoomiSpacing.xs),
-                  for (final g in options) ...[
-                    ChoiceChip(
-                      label: Text(_granularityLabel(g, l10n)),
-                      selected: g == granularity,
-                      onSelected: (_) => onChanged(g),
-                    ),
-                    const SizedBox(width: HoomiSpacing.xs),
-                  ],
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-// ─── Stats Header (Show Cost / Compare) ───────────────────────────────────────
-
-class _StatsHeader extends StatelessWidget {
-  const _StatsHeader({
-    required this.showCost,
-    required this.comparePrior,
-    required this.onShowCostChanged,
-    required this.onCompareChanged,
-  });
-
-  final bool showCost;
-  final bool comparePrior;
-  final ValueChanged<bool> onShowCostChanged;
-  final ValueChanged<bool> onCompareChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: HoomiSpacing.md,
-        vertical: HoomiSpacing.xs,
-      ),
-      child: Wrap(
-        spacing: HoomiSpacing.md,
-        runSpacing: HoomiSpacing.xs,
-        children: [
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Switch(value: showCost, onChanged: onShowCostChanged),
-              Text(l10n.utilitiesStatsShowCost),
-            ],
-          ),
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Checkbox(
-                value: comparePrior,
-                onChanged: (v) => onCompareChanged(v ?? false),
-              ),
-              Text(l10n.utilitiesStatsComparePrior),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 // ─── Tiles Row ────────────────────────────────────────────────────────────────
 
 class _TilesRow extends StatelessWidget {
@@ -618,36 +774,44 @@ class _TilesRow extends StatelessWidget {
         horizontal: HoomiSpacing.md,
         vertical: HoomiSpacing.xs,
       ),
-      child: Row(
-        children: [
-          Expanded(
-            child: _Tile(
-              label: l10n.utilitiesStatsTotalUsage,
-              value: stats.consumed.toStringAsFixed(2),
-            ),
-          ),
-          const SizedBox(width: HoomiSpacing.sm),
-          Expanded(
-            child: _Tile(
-              label: l10n.utilitiesStatsAverageBucket,
-              value: avg.toStringAsFixed(2),
-            ),
-          ),
-          const SizedBox(width: HoomiSpacing.sm),
-          Expanded(
-            child: _Tile(
-              label: l10n.utilitiesStatsPeakUsage,
-              value: peak == null ? '—' : peak.consumption.toStringAsFixed(2),
-              semanticsLabel: peak == null
-                  ? l10n.utilitiesStatsPeakUsage
-                  : l10n.utilitiesStatsPeakOn(
-                      peak.consumption.toStringAsFixed(2),
-                      DateFormat('dd MMM yyyy').format(peak.at),
-                    ),
-              color: colors.warning,
-            ),
-          ),
-        ],
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final isSmall = constraints.maxWidth < 600;
+          return Wrap(
+            spacing: HoomiSpacing.sm,
+            runSpacing: HoomiSpacing.sm,
+            children: [
+              SizedBox(
+                width: isSmall ? constraints.maxWidth : (constraints.maxWidth / 3) - HoomiSpacing.sm,
+                child: _Tile(
+                  label: l10n.utilitiesStatsTotalUsage,
+                  value: stats.consumed.toStringAsFixed(2),
+                ),
+              ),
+              SizedBox(
+                width: isSmall ? (constraints.maxWidth / 2) - (HoomiSpacing.sm / 2) : (constraints.maxWidth / 3) - HoomiSpacing.sm,
+                child: _Tile(
+                  label: l10n.utilitiesStatsAverageBucket,
+                  value: avg.toStringAsFixed(2),
+                ),
+              ),
+              SizedBox(
+                width: isSmall ? (constraints.maxWidth / 2) - (HoomiSpacing.sm / 2) : (constraints.maxWidth / 3) - HoomiSpacing.sm,
+                child: _Tile(
+                  label: l10n.utilitiesStatsPeakUsage,
+                  value: peak == null ? '—' : peak.consumption.toStringAsFixed(2),
+                  semanticsLabel: peak == null
+                      ? l10n.utilitiesStatsPeakUsage
+                      : l10n.utilitiesStatsPeakOn(
+                          peak.consumption.toStringAsFixed(2),
+                          DateFormat('dd MMM yyyy').format(peak.at),
+                        ),
+                  color: colors.warning,
+                ),
+              ),
+            ],
+          );
+        }
       ),
     );
   }
@@ -679,25 +843,40 @@ class _Tile extends StatelessWidget {
       label: semanticsLabel ?? '$label: $value',
       excludeSemantics: true,
       child: Container(
-        padding: const EdgeInsets.all(HoomiSpacing.sm),
+        padding: const EdgeInsets.all(HoomiSpacing.md),
         decoration: BoxDecoration(
           color: colors.surface,
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(12),
           border: Border.all(color: colors.hairline),
+          boxShadow: [
+            BoxShadow(
+              color: colors.ink.withValues(alpha: 0.05),
+              blurRadius: 10,
+              offset: const Offset(0, 4),
+            ),
+          ],
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
           children: [
             Text(
               label,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: colors.inkMuted,
+                fontWeight: FontWeight.w500,
               ),
             ),
             const SizedBox(height: HoomiSpacing.xs),
-            Text(
-              value,
-              style: theme.textTheme.titleMedium?.copyWith(color: color),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                value,
+                style: theme.textTheme.headlineSmall?.copyWith(
+                  color: color ?? colors.ink,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
             ),
           ],
         ),
@@ -709,10 +888,17 @@ class _Tile extends StatelessWidget {
 // ─── Chart ────────────────────────────────────────────────────────────────────
 
 class _ChartCard extends StatelessWidget {
-  const _ChartCard({required this.series, required this.showCost});
+  const _ChartCard({
+    required this.series,
+    required this.showCost,
+    required this.isCumulative,
+    required this.granularity,
+  });
 
   final List<TimeSeriesBucket> series;
   final bool showCost;
+  final bool isCumulative;
+  final StatsGranularity granularity;
 
   @override
   Widget build(BuildContext context) {
@@ -721,30 +907,38 @@ class _ChartCard extends StatelessWidget {
     final colors = theme.extension<HoomiColors>()!;
     final locale = Localizations.localeOf(context).toString();
 
-    final consumptionSpots = series
-        .map(
-          (b) => FlSpot(b.at.millisecondsSinceEpoch.toDouble(), b.consumption),
-        )
-        .toList();
-    final costSpots = series
-        .where((b) => b.cost != null)
-        .map((b) => FlSpot(b.at.millisecondsSinceEpoch.toDouble(), b.cost!))
-        .toList();
+    double runningConsumption = 0;
+    final consumptionSpots = series.map((b) {
+      if (isCumulative) runningConsumption += b.consumption;
+      return FlSpot(
+        b.at.millisecondsSinceEpoch.toDouble(),
+        isCumulative ? runningConsumption : b.consumption,
+      );
+    }).toList();
+    
+    double runningCost = 0;
+    final costSpots = series.where((b) => b.cost != null).map((b) {
+      if (isCumulative) runningCost += b.cost!;
+      return FlSpot(
+        b.at.millisecondsSinceEpoch.toDouble(),
+        isCumulative ? runningCost : b.cost!,
+      );
+    }).toList();
 
     final bars = <LineChartBarData>[
       LineChartBarData(
         spots: consumptionSpots,
         isCurved: true,
         color: colors.accent,
-        barWidth: 2,
-        dotData: const FlDotData(show: false),
+        barWidth: 3,
+        dotData: const FlDotData(show: true),
         belowBarData: BarAreaData(
           show: true,
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              colors.accent.withValues(alpha: 0.3),
+              colors.accent.withValues(alpha: 0.4),
               colors.accent.withValues(alpha: 0.0),
             ],
           ),
@@ -759,8 +953,8 @@ class _ChartCard extends StatelessWidget {
           isCurved: false,
           color: colors.warning,
           barWidth: 2,
-          dashArray: const [4, 4],
-          dotData: const FlDotData(show: false),
+          dashArray: const [6, 4],
+          dotData: const FlDotData(show: true),
         ),
       );
     }
@@ -775,8 +969,21 @@ class _ChartCard extends StatelessWidget {
       child: Semantics(
         label: semanticsLabel,
         excludeSemantics: true,
-        child: SizedBox(
-          height: 240,
+        child: Container(
+          height: 300,
+          padding: const EdgeInsets.all(HoomiSpacing.md),
+          decoration: BoxDecoration(
+            color: colors.surface,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: colors.hairline),
+            boxShadow: [
+              BoxShadow(
+                color: colors.ink.withValues(alpha: 0.03),
+                blurRadius: 12,
+                offset: const Offset(0, 6),
+              ),
+            ],
+          ),
           child: LineChart(
             LineChartData(
               lineBarsData: bars,
@@ -784,16 +991,31 @@ class _ChartCard extends StatelessWidget {
                 bottomTitles: AxisTitles(
                   sideTitles: SideTitles(
                     showTitles: true,
-                    reservedSize: 28,
+                    reservedSize: 32,
                     getTitlesWidget: (value, meta) {
                       final date = DateTime.fromMillisecondsSinceEpoch(
                         value.toInt(),
                       );
+                      String text;
+                      switch (granularity) {
+                        case StatsGranularity.day:
+                        case StatsGranularity.week:
+                          text = DateFormat('MMM d').format(date);
+                          break;
+                        case StatsGranularity.month:
+                        case StatsGranularity.quarter:
+                          text = DateFormat('MMM yyyy').format(date);
+                          break;
+                        case StatsGranularity.year:
+                          text = DateFormat('yyyy').format(date);
+                          break;
+                      }
+
                       return SideTitleWidget(
                         meta: meta,
                         child: Text(
-                          DateFormat('MMM d').format(date),
-                          style: theme.textTheme.bodySmall,
+                          text,
+                          style: theme.textTheme.bodySmall?.copyWith(color: colors.inkMuted),
                         ),
                       );
                     },
@@ -806,7 +1028,7 @@ class _ChartCard extends StatelessWidget {
                     ? AxisTitles(
                         sideTitles: SideTitles(
                           showTitles: true,
-                          reservedSize: 48,
+                          reservedSize: 56,
                           getTitlesWidget: (value, meta) {
                             return SideTitleWidget(
                               meta: meta,
@@ -814,7 +1036,7 @@ class _ChartCard extends StatelessWidget {
                                 NumberFormat.compact(
                                   locale: locale,
                                 ).format(value),
-                                style: theme.textTheme.bodySmall,
+                                style: theme.textTheme.bodySmall?.copyWith(color: colors.warning),
                               ),
                             );
                           },
@@ -832,19 +1054,42 @@ class _ChartCard extends StatelessWidget {
                         meta: meta,
                         child: Text(
                           NumberFormat.compact(locale: locale).format(value),
-                          style: theme.textTheme.bodySmall,
+                          style: theme.textTheme.bodySmall?.copyWith(color: colors.inkMuted),
                         ),
                       );
                     },
                   ),
                 ),
               ),
-              gridData: const FlGridData(
+              gridData: FlGridData(
                 show: true,
                 drawHorizontalLine: true,
                 drawVerticalLine: false,
+                getDrawingHorizontalLine: (value) => FlLine(
+                  color: colors.hairline,
+                  strokeWidth: 1,
+                  dashArray: [4, 4],
+                ),
               ),
               borderData: FlBorderData(show: false),
+              lineTouchData: LineTouchData(
+                touchTooltipData: LineTouchTooltipData(
+                  getTooltipColor: (_) => colors.surface,
+                  tooltipRoundedRadius: 8,
+                  getTooltipItems: (touchedSpots) {
+                    return touchedSpots.map((spot) {
+                      final isCost = spot.barIndex == 1;
+                      return LineTooltipItem(
+                        spot.y.toStringAsFixed(2),
+                        TextStyle(
+                          color: isCost ? colors.warning : colors.accent,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      );
+                    }).toList();
+                  },
+                ),
+              ),
             ),
           ),
         ),
@@ -880,26 +1125,34 @@ class _DeltaStrip extends StatelessWidget {
         horizontal: HoomiSpacing.md,
         vertical: HoomiSpacing.xs,
       ),
-      child: Row(
-        children: [
-          Expanded(
-            child: _DeltaChip(
-              label: l10n.utilitiesStatsDeltaConsumption,
-              pct: consumptionPct,
-              positiveColor: colors.danger,
-              negativeColor: colors.success,
-            ),
-          ),
-          const SizedBox(width: HoomiSpacing.sm),
-          Expanded(
-            child: _DeltaChip(
-              label: l10n.utilitiesStatsDeltaCost,
-              pct: costPct,
-              positiveColor: colors.danger,
-              negativeColor: colors.success,
-            ),
-          ),
-        ],
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final isSmall = constraints.maxWidth < 400;
+          return Wrap(
+            spacing: HoomiSpacing.sm,
+            runSpacing: HoomiSpacing.sm,
+            children: [
+              SizedBox(
+                width: isSmall ? constraints.maxWidth : (constraints.maxWidth / 2) - (HoomiSpacing.sm / 2),
+                child: _DeltaChip(
+                  label: l10n.utilitiesStatsDeltaConsumption,
+                  pct: consumptionPct,
+                  positiveColor: colors.danger,
+                  negativeColor: colors.success,
+                ),
+              ),
+              SizedBox(
+                width: isSmall ? constraints.maxWidth : (constraints.maxWidth / 2) - (HoomiSpacing.sm / 2),
+                child: _DeltaChip(
+                  label: l10n.utilitiesStatsDeltaCost,
+                  pct: costPct,
+                  positiveColor: colors.danger,
+                  negativeColor: colors.success,
+                ),
+              ),
+            ],
+          );
+        }
       ),
     );
   }
@@ -931,24 +1184,40 @@ class _DeltaChip extends StatelessWidget {
         : value >= 0
         ? positiveColor
         : negativeColor;
+        
+    final icon = value == null 
+        ? Icons.remove
+        : value >= 0 
+        ? Icons.trending_up
+        : Icons.trending_down;
+
     return Container(
-      padding: const EdgeInsets.all(HoomiSpacing.sm),
+      padding: const EdgeInsets.all(HoomiSpacing.md),
       decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: colors.hairline),
+        color: color == colors.inkMuted ? colors.surface : color.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: color == colors.inkMuted ? colors.hairline : color.withValues(alpha: 0.3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             label,
-            style: theme.textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+            style: theme.textTheme.bodySmall?.copyWith(color: colors.inkMuted, fontWeight: FontWeight.w500),
           ),
           const SizedBox(height: HoomiSpacing.xs),
-          Text(
-            text,
-            style: theme.textTheme.titleMedium?.copyWith(color: color),
+          Row(
+            children: [
+              Icon(icon, color: color, size: 20),
+              const SizedBox(width: 4),
+              Text(
+                text,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  color: color,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
           ),
         ],
       ),
@@ -978,28 +1247,39 @@ class _DeviceBreakdown extends StatelessWidget {
         HoomiSpacing.md,
         0,
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            l10n.utilitiesStatsDeviceBreakdown,
-            style: theme.textTheme.titleMedium,
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          if (items.isEmpty)
+      child: Container(
+        padding: const EdgeInsets.all(HoomiSpacing.md),
+        decoration: BoxDecoration(
+          color: colors.surface,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: colors.hairline),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
             Text(
-              l10n.utilitiesStatsNoDevices,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: colors.inkMuted,
-              ),
-            )
-          else
-            for (final item in items)
+              l10n.utilitiesStatsDeviceBreakdown,
+              style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: HoomiSpacing.md),
+            if (items.isEmpty)
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xs),
-                child: _DeviceRow(item: item, total: total),
-              ),
-        ],
+                padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
+                child: Text(
+                  l10n.utilitiesStatsNoDevices,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: colors.inkMuted,
+                  ),
+                ),
+              )
+            else
+              for (final item in items)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xs),
+                  child: _DeviceRow(item: item, total: total),
+                ),
+          ],
+        ),
       ),
     );
   }
@@ -1023,24 +1303,33 @@ class _DeviceRow extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Expanded(
-              child: Text(item.deviceName, style: theme.textTheme.bodyMedium),
+              child: Text(
+                item.deviceName,
+                style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
             Text(
               item.consumed.toStringAsFixed(2),
-              style: theme.textTheme.bodyMedium,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: colors.inkMuted,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ],
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: 6),
         ClipRRect(
           borderRadius: BorderRadius.circular(4),
           child: LinearProgressIndicator(
             value: pct,
-            minHeight: 6,
+            minHeight: 8,
             backgroundColor: colors.hairline,
             valueColor: AlwaysStoppedAnimation<Color>(colors.accent),
           ),
         ),
+        const SizedBox(height: HoomiSpacing.xs),
       ],
     );
   }
@@ -1066,49 +1355,64 @@ class _AnomaliesSection extends StatelessWidget {
         HoomiSpacing.md,
         0,
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Text(
-                l10n.utilitiesStatsAnomaliesHeading,
-                style: theme.textTheme.titleMedium,
-              ),
-              const SizedBox(width: HoomiSpacing.xs),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                decoration: BoxDecoration(
-                  color: colors.warning.withValues(alpha: 0.18),
-                  borderRadius: BorderRadius.circular(12),
+      child: Container(
+        padding: const EdgeInsets.all(HoomiSpacing.md),
+        decoration: BoxDecoration(
+          color: colors.surface,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: colors.hairline),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Text(
+                  l10n.utilitiesStatsAnomaliesHeading,
+                  style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
                 ),
-                child: Text(
-                  l10n.utilitiesStatsAnomaliesBadge(anomalies.length),
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: colors.warning,
+                const SizedBox(width: HoomiSpacing.sm),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: colors.warning.withValues(alpha: 0.15),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    l10n.utilitiesStatsAnomaliesBadge(anomalies.length),
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: colors.warning,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
-              ),
-            ],
-          ),
-          if (anomalies.isEmpty)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
-              child: Text(
-                l10n.utilitiesStatsNoAnomalies,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: colors.inkMuted,
+              ],
+            ),
+            const SizedBox(height: HoomiSpacing.md),
+            if (anomalies.isEmpty)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
+                child: Text(
+                  l10n.utilitiesStatsNoAnomalies,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: colors.inkMuted,
+                  ),
+                ),
+              )
+            else
+              ...anomalies.map(
+                (a) => Container(
+                  margin: const EdgeInsets.only(bottom: HoomiSpacing.sm),
+                  decoration: BoxDecoration(
+                    color: colors.warning.withValues(alpha: 0.05),
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: colors.warning.withValues(alpha: 0.2)),
+                  ),
+                  child: _AnomalyRow(anomaly: a),
                 ),
               ),
-            )
-          else
-            ...anomalies.map(
-              (a) => Container(
-                color: colors.warning.withValues(alpha: 0.12),
-                child: _AnomalyRow(anomaly: a),
-              ),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -1121,16 +1425,26 @@ class _AnomalyRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final colors = theme.extension<HoomiColors>()!;
+
     return ListTile(
+      contentPadding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md, vertical: 4),
       dense: true,
-      title: Text(anomaly.value.toStringAsFixed(2)),
+      leading: Icon(Icons.warning_amber_rounded, color: colors.warning),
+      title: Text(
+        anomaly.value.toStringAsFixed(2),
+        style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+      ),
       subtitle: Text(
-        '${anomaly.mean.toStringAsFixed(2)} ± ${anomaly.stdDev.toStringAsFixed(2)} '
-        '(${anomaly.deviation.toStringAsFixed(2)}σ)',
+        '${anomaly.mean.toStringAsFixed(2)} ${l10n.utilitiesStatsAnomalyPlusMinus} ${anomaly.stdDev.toStringAsFixed(2)} '
+        '(${anomaly.deviation.toStringAsFixed(2)}${l10n.utilitiesStatsAnomalySigma})',
+        style: theme.textTheme.bodySmall?.copyWith(color: colors.inkMuted),
       ),
       trailing: Text(
         DateFormat('dd MMM yyyy').format(anomaly.readingAt),
-        style: Theme.of(context).textTheme.bodySmall,
+        style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w500),
       ),
     );
   }

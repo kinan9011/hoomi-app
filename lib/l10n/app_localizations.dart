@@ -1300,6 +1300,60 @@ abstract class AppLocalizations {
   /// **'Custom field'**
   String get itemsCustomFieldName;
 
+  /// No description provided for @utilitiesStatsGranularityAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get utilitiesStatsGranularityAuto;
+
+  /// No description provided for @utilitiesStatsAnomalyPlusMinus.
+  ///
+  /// In en, this message translates to:
+  /// **'±'**
+  String get utilitiesStatsAnomalyPlusMinus;
+
+  /// No description provided for @utilitiesStatsAnomalySigma.
+  ///
+  /// In en, this message translates to:
+  /// **'σ'**
+  String get utilitiesStatsAnomalySigma;
+
+  /// No description provided for @utilitiesStatsInstructionGranularity.
+  ///
+  /// In en, this message translates to:
+  /// **'Configure your chart\'s period and data grouping (granularity). Adjusting granularity changes how the data is grouped (e.g. daily vs monthly bars).'**
+  String get utilitiesStatsInstructionGranularity;
+
+  /// No description provided for @utilitiesStatsInstructionCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable \'Compare to prior period\' to see how your current consumption and costs stack up against the preceding date range.'**
+  String get utilitiesStatsInstructionCompare;
+
+  /// No description provided for @utilitiesStatsInstructionCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable \'Show cost\' to display your estimated monetary cost alongside your consumption usage.'**
+  String get utilitiesStatsInstructionCost;
+
+  /// No description provided for @utilitiesStatsFilterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Chart Settings'**
+  String get utilitiesStatsFilterTitle;
+
+  /// No description provided for @utilitiesStatsIsCumulative.
+  ///
+  /// In en, this message translates to:
+  /// **'Cumulative Chart'**
+  String get utilitiesStatsIsCumulative;
+
+  /// No description provided for @utilitiesStatsInstructionCumulative.
+  ///
+  /// In en, this message translates to:
+  /// **'Show a running total that always goes up, instead of delta spikes.'**
+  String get utilitiesStatsInstructionCumulative;
+
   /// No description provided for @itemsCustomFieldValue.
   ///
   /// In en, this message translates to:

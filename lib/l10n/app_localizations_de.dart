@@ -672,6 +672,37 @@ class AppLocalizationsDe extends AppLocalizations {
   String get itemsCustomFieldName => 'Custom field';
 
   @override
+  String get utilitiesStatsGranularityAuto => 'Auto';
+
+  @override
+  String get utilitiesStatsAnomalyPlusMinus => '±';
+
+  @override
+  String get utilitiesStatsAnomalySigma => 'σ';
+
+  @override
+  String get utilitiesStatsInstructionGranularity =>
+      'Configure your chart\'s period and data grouping (granularity). Adjusting granularity changes how the data is grouped (e.g. daily vs monthly bars).';
+
+  @override
+  String get utilitiesStatsInstructionCompare =>
+      'Enable \'Compare to prior period\' to see how your current consumption and costs stack up against the preceding date range.';
+
+  @override
+  String get utilitiesStatsInstructionCost =>
+      'Enable \'Show cost\' to display your estimated monetary cost alongside your consumption usage.';
+
+  @override
+  String get utilitiesStatsFilterTitle => 'Chart Settings';
+
+  @override
+  String get utilitiesStatsIsCumulative => 'Cumulative Chart';
+
+  @override
+  String get utilitiesStatsInstructionCumulative =>
+      'Show a running total that always goes up, instead of delta spikes.';
+
+  @override
   String get itemsCustomFieldValue => 'Value';
 
   @override

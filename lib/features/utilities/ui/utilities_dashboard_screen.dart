@@ -314,25 +314,18 @@ class _UtilitiesDashboardScreenState
               return CustomScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
                 slivers: [
-                  SliverAppBar(
-                    pinned: true,
-                    backgroundColor: colors.bgRaised,
-                    title: Text(
-                      l10n.utilitiesTitle,
-                      style: TextStyle(
-                        fontSize: 28,
-                        fontWeight: FontWeight.w600,
-                        color: colors.ink,
-                      ),
-                    ),
-                    actions: [
-                      IconButton(
-                        tooltip: l10n.utilitiesRefreshAction,
-                        icon: const Icon(Icons.refresh),
-                        onPressed: controller.refresh,
-                      ),
-                    ],
-                  ),
+                  // SliverAppBar(
+                  //   pinned: true,
+                  //   backgroundColor: colors.bgRaised,
+                  //   title: Text(
+                  //     l10n.utilitiesTitle,
+                  //     style: TextStyle(
+                  //       fontSize: 28,
+                  //       fontWeight: FontWeight.w600,
+                  //       color: colors.ink,
+                  //     ),
+                  //   ),
+                  // ),
                   SliverToBoxAdapter(
                     child: Padding(
                       padding: EdgeInsets.fromLTRB(
