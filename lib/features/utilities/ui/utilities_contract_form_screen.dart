@@ -311,337 +311,421 @@ class _UtilitiesContractFormScreenState
         ],
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: HoomiSpacing.md,
-            ).copyWith(top: HoomiSpacing.lg),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _SectionLabel(
-                  text: l10n.utilitiesContractBillingModel,
-                  errorText: _billingModelError,
-                ),
-                const SizedBox(height: HoomiSpacing.sm),
-                _BillingModelRadioCards(
-                  value: _billingModel,
-                  enabled: !_submitting,
-                  onChanged: (v) => setState(() {
-                    _billingModel = v;
-                    _billingModelError = null;
-                  }),
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                _LabeledField(
-                  label: l10n.utilitiesContractProvider,
-                  errorText: _providerError,
-                  child: TextField(
-                    controller: _providerController,
-                    enabled: !_submitting,
-                    decoration: const InputDecoration(
-                      border: OutlineInputBorder(),
-                    ),
-                    onChanged: (_) {
-                      if (_providerError != null) {
-                        setState(() => _providerError = null);
-                      }
-                    },
-                  ),
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                _LabeledField(
-                  label: l10n.utilitiesContractNumber,
-                  errorText: _contractNumberError,
-                  child: TextField(
-                    controller: _contractNumberController,
-                    enabled: !_submitting,
-                    maxLength: 64,
-                    inputFormatters: [LengthLimitingTextInputFormatter(64)],
-                    decoration: const InputDecoration(
-                      border: OutlineInputBorder(),
-                      counterText: '',
-                    ),
-                  ),
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                _CurrencyPicker(
-                  presetValue: _currencyPreset,
-                  customController: _customCurrencyController,
-                  isCustom: _isCustomCurrency,
-                  enabled: !_submitting,
-                  errorText: _currencyError,
-                  onPresetChanged: (v) {
-                    setState(() {
-                      if (v == _currencyCustomSentinel) {
-                        _isCustomCurrency = true;
-                        _currencyPreset = _currencyCustomSentinel;
-                        _currencyController.text =
-                            _customCurrencyController.text;
-                      } else {
-                        _isCustomCurrency = false;
-                        _currencyPreset = v;
-                        _currencyController.text = v;
-                      }
-                      _currencyError = null;
-                    });
-                  },
-                  onCustomChanged: (v) {
-                    _currencyController.text = v;
-                    if (_currencyError != null) {
-                      setState(() => _currencyError = null);
-                    }
-                  },
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                _LabeledField(
-                  label: l10n.utilitiesContractPeriodKind,
-                  errorText: _periodKindError,
-                  child: DropdownButtonFormField<PeriodKind>(
-                    initialValue: _periodKind,
-                    decoration: const InputDecoration(
-                      border: OutlineInputBorder(),
-                    ),
-                    items: PeriodKind.values
-                        .map(
-                          (p) => DropdownMenuItem(
-                            value: p,
-                            child: Text(periodKindLabel(l10n, p)),
+        child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(HoomiSpacing.md),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _SectionCard(
+                    title:
+                        (l10n as dynamic).utilitiesContractSectionBasic ??
+                        'Basic Information',
+                    children: [
+                      _LabeledField(
+                        label: l10n.utilitiesContractProvider,
+                        helpText:
+                            (l10n as dynamic).utilitiesContractProviderHelp,
+                        errorText: _providerError,
+                        child: TextField(
+                          controller: _providerController,
+                          enabled: !_submitting,
+                          decoration: const InputDecoration(
+                            border: OutlineInputBorder(),
                           ),
-                        )
-                        .toList(),
-                    onChanged: _submitting
-                        ? null
-                        : (val) => setState(() {
-                            _periodKind = val;
-                            _periodKindError = null;
+                          onChanged: (_) {
+                            if (_providerError != null) {
+                              setState(() => _providerError = null);
+                            }
+                          },
+                        ),
+                      ),
+                      const SizedBox(height: HoomiSpacing.md),
+                      _LabeledField(
+                        label: l10n.utilitiesContractNumber,
+                        helpText: (l10n as dynamic).utilitiesContractNumberHelp,
+                        errorText: _contractNumberError,
+                        child: TextField(
+                          controller: _contractNumberController,
+                          enabled: !_submitting,
+                          maxLength: 64,
+                          inputFormatters: [
+                            LengthLimitingTextInputFormatter(64),
+                          ],
+                          decoration: const InputDecoration(
+                            border: OutlineInputBorder(),
+                            counterText: '',
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: HoomiSpacing.md),
+
+                  _SectionCard(
+                    title: l10n.utilitiesContractBillingModel,
+                    children: [
+                      _LabeledField(
+                        label: l10n.utilitiesContractBillingModel,
+                        errorText: _billingModelError,
+                        child: _BillingModelRadioCards(
+                          value: _billingModel,
+                          enabled: !_submitting,
+                          onChanged: (v) => setState(() {
+                            _billingModel = v;
+                            _billingModelError = null;
                           }),
-                  ),
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                _DatePickerField(
-                  label: l10n.utilitiesContractPeriodStart,
-                  value: _periodStart,
-                  enabled: !_submitting,
-                  errorText: _periodStartError,
-                  firstDate: DateTime(2000),
-                  lastDate: DateTime.now(),
-                  onChanged: (d) => setState(() {
-                    _periodStart = d;
-                    _periodStartError = null;
-                  }),
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                _DatePickerField(
-                  label: l10n.utilitiesContractValidFrom,
-                  value: _validFrom,
-                  enabled: !_submitting,
-                  errorText: _validFromError,
-                  firstDate: DateTime(2000),
-                  lastDate: DateTime.now(),
-                  onChanged: (d) => setState(() {
-                    _validFrom = d;
-                    _validFromError = null;
-                  }),
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                _DatePickerField(
-                  label: l10n.utilitiesContractValidUntil,
-                  value: _validUntil,
-                  enabled: !_submitting,
-                  errorText: _validUntilError,
-                  showClear: true,
-                  firstDate: _validFrom ?? DateTime(2000),
-                  lastDate: DateTime(2100),
-                  onChanged: (d) => setState(() => _validUntil = d),
-                  onClear: () => setState(() => _validUntil = null),
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                SwitchListTile(
-                  value: _autoRenew,
-                  onChanged: _submitting
-                      ? null
-                      : (v) => setState(() => _autoRenew = v),
-                  title: Text(l10n.utilitiesContractAutoRenew),
-                  contentPadding: EdgeInsets.zero,
-                ),
-                if (_billingModel == BillingModel.allowance ||
-                    _billingModel == BillingModel.flatRate) ...[
-                  const SizedBox(height: HoomiSpacing.sm),
-                  _LabeledField(
-                    label: l10n.utilitiesContractBasePrice,
-                    helper: l10n.utilitiesContractBasePriceDesc,
-                    child: TextField(
-                      controller: _basePriceController,
-                      enabled: !_submitting,
-                      keyboardType: const TextInputType.numberWithOptions(
-                        decimal: true,
+                        ),
                       ),
-                      decoration: const InputDecoration(
-                        border: OutlineInputBorder(),
+                      const SizedBox(height: HoomiSpacing.md),
+                      _CurrencyPicker(
+                        presetValue: _currencyPreset,
+                        customController: _customCurrencyController,
+                        isCustom: _isCustomCurrency,
+                        enabled: !_submitting,
+                        errorText: _currencyError,
+                        helpText:
+                            (l10n as dynamic).utilitiesContractCurrencyHelp,
+                        onPresetChanged: (v) {
+                          setState(() {
+                            if (v == _currencyCustomSentinel) {
+                              _isCustomCurrency = true;
+                              _currencyPreset = _currencyCustomSentinel;
+                              _currencyController.text =
+                                  _customCurrencyController.text;
+                            } else {
+                              _isCustomCurrency = false;
+                              _currencyPreset = v;
+                              _currencyController.text = v;
+                            }
+                            _currencyError = null;
+                          });
+                        },
+                        onCustomChanged: (v) {
+                          _currencyController.text = v;
+                          if (_currencyError != null) {
+                            setState(() => _currencyError = null);
+                          }
+                        },
                       ),
-                    ),
-                  ),
-                ],
-                if (_billingModel == BillingModel.allowance) ...[
-                  const SizedBox(height: HoomiSpacing.md),
-                  _LabeledField(
-                    label: l10n.utilitiesContractIncludedUnits,
-                    helper: l10n.utilitiesContractIncludedUnitsDesc,
-                    child: TextField(
-                      controller: _includedUnitsController,
-                      enabled: !_submitting,
-                      keyboardType: const TextInputType.numberWithOptions(
-                        decimal: true,
-                      ),
-                      decoration: const InputDecoration(
-                        border: OutlineInputBorder(),
-                      ),
-                    ),
-                  ),
-                ],
-                const SizedBox(height: HoomiSpacing.md),
-                _LabeledField(
-                  label: _billingModel == BillingModel.allowance
-                      ? l10n.utilitiesContractOverageRate
-                      : l10n.utilitiesContractUnitRate,
-                  helper: l10n.utilitiesContractUnitRateDesc,
-                  child: TextField(
-                    controller: _unitRateController,
-                    enabled: !_submitting,
-                    keyboardType: const TextInputType.numberWithOptions(
-                      decimal: true,
-                    ),
-                    decoration: const InputDecoration(
-                      border: OutlineInputBorder(),
-                    ),
-                  ),
-                ),
-                if (_billingModel != BillingModel.flatRate) ...[
-                  const SizedBox(height: HoomiSpacing.md),
-                  _LabeledField(
-                    label: l10n.utilitiesContractStandingCharge,
-                    helper: l10n.utilitiesContractStandingChargeDesc,
-                    child: TextField(
-                      controller: _standingChargeController,
-                      enabled: !_submitting,
-                      keyboardType: const TextInputType.numberWithOptions(
-                        decimal: true,
-                      ),
-                      decoration: const InputDecoration(
-                        border: OutlineInputBorder(),
-                      ),
-                    ),
+                    ],
                   ),
                   const SizedBox(height: HoomiSpacing.md),
-                  _LabeledField(
-                    label: l10n.utilitiesContractStandingChargeCycle,
-                    child: DropdownButtonFormField<StandingChargeCycle>(
-                      initialValue: _standingChargeCycle,
-                      decoration: const InputDecoration(
-                        border: OutlineInputBorder(),
-                      ),
-                      items: StandingChargeCycle.values
-                          .map(
-                            (c) => DropdownMenuItem(
-                              value: c,
-                              child: Text(standingChargeCycleLabel(l10n, c)),
-                            ),
-                          )
-                          .toList(),
-                      onChanged: _submitting
-                          ? null
-                          : (val) =>
-                                setState(() => _standingChargeCycle = val!),
-                    ),
-                  ),
-                ],
-                const SizedBox(height: HoomiSpacing.md),
-                _LabeledField(
-                  label: l10n.utilitiesContractPrepayment,
-                  helper: l10n.utilitiesContractPrepaymentDesc,
-                  child: TextField(
-                    controller: _prepaymentController,
-                    enabled: !_submitting,
-                    keyboardType: const TextInputType.numberWithOptions(
-                      decimal: true,
-                    ),
-                    decoration: const InputDecoration(
-                      border: OutlineInputBorder(),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                _LabeledField(
-                  label: l10n.utilitiesContractPrepaymentCycle,
-                  child: DropdownButtonFormField<PrepaymentCycle>(
-                    initialValue: _prepaymentCycle,
-                    decoration: const InputDecoration(
-                      border: OutlineInputBorder(),
-                    ),
-                    items: PrepaymentCycle.values
-                        .map(
-                          (c) => DropdownMenuItem(
-                            value: c,
-                            child: Text(prepaymentCycleLabel(l10n, c)),
+
+                  _SectionCard(
+                    title:
+                        (l10n as dynamic).utilitiesContractSectionDates ??
+                        'Billing & Dates',
+                    children: [
+                      _LabeledField(
+                        label: l10n.utilitiesContractPeriodKind,
+                        helpText:
+                            (l10n as dynamic).utilitiesContractPeriodKindHelp,
+                        errorText: _periodKindError,
+                        child: DropdownButtonFormField<PeriodKind>(
+                          initialValue: _periodKind,
+                          decoration: const InputDecoration(
+                            border: OutlineInputBorder(),
                           ),
-                        )
-                        .toList(),
-                    onChanged: _submitting
-                        ? null
-                        : (val) => setState(() => _prepaymentCycle = val!),
+                          items: PeriodKind.values
+                              .map(
+                                (p) => DropdownMenuItem(
+                                  value: p,
+                                  child: Text(periodKindLabel(l10n, p)),
+                                ),
+                              )
+                              .toList(),
+                          onChanged: _submitting
+                              ? null
+                              : (val) => setState(() {
+                                  _periodKind = val;
+                                  _periodKindError = null;
+                                }),
+                        ),
+                      ),
+                      const SizedBox(height: HoomiSpacing.md),
+                      _DatePickerField(
+                        label: l10n.utilitiesContractPeriodStart,
+                        helpText:
+                            (l10n as dynamic).utilitiesContractPeriodStartHelp,
+                        value: _periodStart,
+                        enabled: !_submitting,
+                        errorText: _periodStartError,
+                        firstDate: DateTime(2000),
+                        lastDate: DateTime.now(),
+                        onChanged: (d) => setState(() {
+                          _periodStart = d;
+                          _periodStartError = null;
+                        }),
+                      ),
+                      const SizedBox(height: HoomiSpacing.md),
+                      _DatePickerField(
+                        label: l10n.utilitiesContractValidFrom,
+                        helpText:
+                            (l10n as dynamic).utilitiesContractValidFromHelp,
+                        value: _validFrom,
+                        enabled: !_submitting,
+                        errorText: _validFromError,
+                        firstDate: DateTime(2000),
+                        lastDate: DateTime.now(),
+                        onChanged: (d) => setState(() {
+                          _validFrom = d;
+                          _validFromError = null;
+                        }),
+                      ),
+                      const SizedBox(height: HoomiSpacing.md),
+                      _DatePickerField(
+                        label: l10n.utilitiesContractValidUntil,
+                        helpText:
+                            (l10n as dynamic).utilitiesContractValidUntilHelp,
+                        value: _validUntil,
+                        enabled: !_submitting,
+                        errorText: _validUntilError,
+                        showClear: true,
+                        firstDate: _validFrom ?? DateTime(2000),
+                        lastDate: DateTime(2100),
+                        onChanged: (d) => setState(() => _validUntil = d),
+                        onClear: () => setState(() => _validUntil = null),
+                      ),
+                      const SizedBox(height: HoomiSpacing.md),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: _SectionLabel(
+                              text: l10n.utilitiesContractAutoRenew,
+                              helpText: (l10n as dynamic)
+                                  .utilitiesContractAutoRenewHelp,
+                            ),
+                          ),
+                          Switch(
+                            value: _autoRenew,
+                            onChanged: _submitting
+                                ? null
+                                : (v) => setState(() => _autoRenew = v),
+                          ),
+                        ],
+                      ),
+                    ],
                   ),
-                ),
-                if (_billingModel == BillingModel.allowance) ...[
                   const SizedBox(height: HoomiSpacing.md),
-                  _AllowanceWarnSlider(
-                    value: _allowanceWarnPercent,
-                    enabled: !_submitting,
-                    onChanged: (v) => setState(() => _allowanceWarnPercent = v),
+
+                  if (_billingModel != null)
+                    _SectionCard(
+                      title:
+                          (l10n as dynamic).utilitiesContractSectionRates ??
+                          'Rates & Allowances',
+                      children: [
+                        if (_billingModel == BillingModel.allowance ||
+                            _billingModel == BillingModel.flatRate) ...[
+                          _LabeledField(
+                            label: l10n.utilitiesContractBasePrice,
+                            helper: l10n.utilitiesContractBasePriceDesc,
+                            helpText: (l10n as dynamic).utilitiesContractBasePriceHelp,
+                            child: TextField(
+                              controller: _basePriceController,
+                              enabled: !_submitting,
+                              keyboardType:
+                                  const TextInputType.numberWithOptions(
+                                    decimal: true,
+                                  ),
+                              decoration: const InputDecoration(
+                                border: OutlineInputBorder(),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: HoomiSpacing.md),
+                        ],
+                        if (_billingModel == BillingModel.allowance) ...[
+                          _LabeledField(
+                            label: l10n.utilitiesContractIncludedUnits,
+                            helper: l10n.utilitiesContractIncludedUnitsDesc,
+                            helpText: (l10n as dynamic).utilitiesContractIncludedUnitsHelp,
+                            child: TextField(
+                              controller: _includedUnitsController,
+                              enabled: !_submitting,
+                              keyboardType:
+                                  const TextInputType.numberWithOptions(
+                                    decimal: true,
+                                  ),
+                              decoration: const InputDecoration(
+                                border: OutlineInputBorder(),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: HoomiSpacing.md),
+                        ],
+                        _LabeledField(
+                          label: _billingModel == BillingModel.allowance
+                              ? l10n.utilitiesContractOverageRate
+                              : l10n.utilitiesContractUnitRate,
+                          helper: l10n.utilitiesContractUnitRateDesc,
+                          helpText: _billingModel == BillingModel.allowance
+                              ? (l10n as dynamic).utilitiesContractOverageRateHelp
+                              : (l10n as dynamic).utilitiesContractUnitRateHelp,
+                          child: TextField(
+                            controller: _unitRateController,
+                            enabled: !_submitting,
+                            keyboardType: const TextInputType.numberWithOptions(
+                              decimal: true,
+                            ),
+                            decoration: const InputDecoration(
+                              border: OutlineInputBorder(),
+                            ),
+                          ),
+                        ),
+                        if (_billingModel != BillingModel.flatRate) ...[
+                          const SizedBox(height: HoomiSpacing.md),
+                          _LabeledField(
+                            label: l10n.utilitiesContractStandingCharge,
+                            helper: l10n.utilitiesContractStandingChargeDesc,
+                            helpText: (l10n as dynamic).utilitiesContractStandingChargeHelp,
+                            child: TextField(
+                              controller: _standingChargeController,
+                              enabled: !_submitting,
+                              keyboardType:
+                                  const TextInputType.numberWithOptions(
+                                    decimal: true,
+                                  ),
+                              decoration: const InputDecoration(
+                                border: OutlineInputBorder(),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: HoomiSpacing.md),
+                          _LabeledField(
+                            label: l10n.utilitiesContractStandingChargeCycle,
+                            helpText: (l10n as dynamic).utilitiesContractStandingChargeCycleHelp,
+                            child: DropdownButtonFormField<StandingChargeCycle>(
+                              initialValue: _standingChargeCycle,
+                              decoration: const InputDecoration(
+                                border: OutlineInputBorder(),
+                              ),
+                              items: StandingChargeCycle.values
+                                  .map(
+                                    (c) => DropdownMenuItem(
+                                      value: c,
+                                      child: Text(
+                                        standingChargeCycleLabel(l10n, c),
+                                      ),
+                                    ),
+                                  )
+                                  .toList(),
+                              onChanged: _submitting
+                                  ? null
+                                  : (val) => setState(
+                                      () => _standingChargeCycle = val!,
+                                    ),
+                            ),
+                          ),
+                        ],
+                        const SizedBox(height: HoomiSpacing.md),
+                        _LabeledField(
+                          label: l10n.utilitiesContractPrepayment,
+                          helper: l10n.utilitiesContractPrepaymentDesc,
+                          helpText: (l10n as dynamic).utilitiesContractPrepaymentHelp,
+                          child: TextField(
+                            controller: _prepaymentController,
+                            enabled: !_submitting,
+                            keyboardType: const TextInputType.numberWithOptions(
+                              decimal: true,
+                            ),
+                            decoration: const InputDecoration(
+                              border: OutlineInputBorder(),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: HoomiSpacing.md),
+                        _LabeledField(
+                          label: l10n.utilitiesContractPrepaymentCycle,
+                          helpText: (l10n as dynamic).utilitiesContractPrepaymentCycleHelp,
+                          child: DropdownButtonFormField<PrepaymentCycle>(
+                            initialValue: _prepaymentCycle,
+                            decoration: const InputDecoration(
+                              border: OutlineInputBorder(),
+                            ),
+                            items: PrepaymentCycle.values
+                                .map(
+                                  (c) => DropdownMenuItem(
+                                    value: c,
+                                    child: Text(prepaymentCycleLabel(l10n, c)),
+                                  ),
+                                )
+                                .toList(),
+                            onChanged: _submitting
+                                ? null
+                                : (val) =>
+                                      setState(() => _prepaymentCycle = val!),
+                          ),
+                        ),
+                        if (_billingModel == BillingModel.allowance) ...[
+                          const SizedBox(height: HoomiSpacing.md),
+                          _AllowanceWarnSlider(
+                            value: _allowanceWarnPercent,
+                            enabled: !_submitting,
+                            onChanged: (v) =>
+                                setState(() => _allowanceWarnPercent = v),
+                          ),
+                        ],
+                      ],
+                    ),
+                  if (_billingModel != null)
+                    const SizedBox(height: HoomiSpacing.md),
+
+                  _SectionCard(
+                    title:
+                        (l10n as dynamic).utilitiesContractSectionOther ??
+                        'Other',
+                    children: [
+                      _LabeledField(
+                        label: l10n.utilitiesContractNotes,
+                        helpText: (l10n as dynamic).utilitiesContractNotesHelp,
+                        errorText: _notesError,
+                        child: TextField(
+                          controller: _notesController,
+                          enabled: !_submitting,
+                          maxLines: 4,
+                          maxLength: 500,
+                          inputFormatters: [
+                            LengthLimitingTextInputFormatter(500),
+                          ],
+                          decoration: const InputDecoration(
+                            border: OutlineInputBorder(),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                ],
-                const SizedBox(height: HoomiSpacing.md),
-                _LabeledField(
-                  label: l10n.utilitiesContractNotes,
-                  errorText: _notesError,
-                  child: TextField(
-                    controller: _notesController,
-                    enabled: !_submitting,
-                    maxLines: 4,
-                    maxLength: 500,
-                    inputFormatters: [LengthLimitingTextInputFormatter(500)],
-                    decoration: const InputDecoration(
-                      border: OutlineInputBorder(),
+                  const SizedBox(height: HoomiSpacing.xl),
+                  SizedBox(
+                    height: 56,
+                    child: FilledButton(
+                      onPressed: _submitting ? null : _submit,
+                      child: _submitting
+                          ? SizedBox(
+                              width: 24,
+                              height: 24,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: colors.accentInk,
+                              ),
+                            )
+                          : Text(
+                              _submitting
+                                  ? l10n.utilitiesContractSaving
+                                  : (_isEdit
+                                        ? l10n.utilitiesContractSaveChanges
+                                        : l10n.utilitiesContractSave),
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
                     ),
                   ),
-                ),
-                const SizedBox(height: HoomiSpacing.xl),
-                SizedBox(
-                  width: double.infinity,
-                  child: FilledButton(
-                    onPressed: _submitting ? null : _submit,
-                    child: _submitting
-                        ? SizedBox(
-                            width: 20,
-                            height: 20,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: colors.accentInk,
-                            ),
-                          )
-                        : Text(
-                            _submitting
-                                ? l10n.utilitiesContractSaving
-                                : (_isEdit
-                                      ? l10n.utilitiesContractSaveChanges
-                                      : l10n.utilitiesContractSave),
-                          ),
-                  ),
-                ),
-                const SizedBox(height: HoomiSpacing.xl2),
-              ],
+                  const SizedBox(height: HoomiSpacing.xl2),
+                ],
+              ),
             ),
-          ),
         ),
       ),
     );
@@ -653,13 +737,109 @@ String _formatNumber(double v) {
   return v.toStringAsFixed(2);
 }
 
+// ─── Help Dialog Helper ────────────────────────────────────────────────────────
+
+void _showHelpDialog(BuildContext context, String title, String content) {
+  final l10n = AppLocalizations.of(context)!;
+  final titleText = (l10n as dynamic).utilitiesContractFieldHelpTitle ?? 'Help';
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+    ),
+    builder: (ctx) => SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.all(HoomiSpacing.lg),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const Icon(Icons.info_outline, size: 28),
+                const SizedBox(width: HoomiSpacing.md),
+                Expanded(
+                  child: Text(
+                    titleText,
+                    style: Theme.of(ctx).textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.close),
+                  onPressed: () => Navigator.of(ctx).pop(),
+                ),
+              ],
+            ),
+            const SizedBox(height: HoomiSpacing.md),
+            Text(
+              title,
+              style: Theme.of(
+                ctx,
+              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+            ),
+            const SizedBox(height: HoomiSpacing.sm),
+            Text(content, style: Theme.of(ctx).textTheme.bodyLarge),
+            const SizedBox(height: HoomiSpacing.lg),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+// ─── Section Card ────────────────────────────────────────────────────────────
+
+class _SectionCard extends StatelessWidget {
+  const _SectionCard({required this.title, required this.children});
+
+  final String title;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.extension<HoomiColors>()!;
+
+    return Card(
+      elevation: 0,
+      margin: EdgeInsets.zero,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
+        side: BorderSide(color: colors.hairline, width: 1),
+      ),
+      color: theme.colorScheme.surface,
+      child: Padding(
+        padding: const EdgeInsets.all(HoomiSpacing.lg),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              title,
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+                color: colors.ink,
+              ),
+            ),
+            const SizedBox(height: HoomiSpacing.lg),
+            ...children,
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 // ─── Section Label ────────────────────────────────────────────────────────────
 
 class _SectionLabel extends StatelessWidget {
-  const _SectionLabel({required this.text, this.errorText});
+  const _SectionLabel({required this.text, this.errorText, this.helpText});
 
   final String text;
   final String? errorText;
+  final String? helpText;
 
   @override
   Widget build(BuildContext context) {
@@ -667,7 +847,27 @@ class _SectionLabel extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(text, style: theme.textTheme.titleSmall),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(child: Text(text, style: theme.textTheme.titleSmall)),
+            if (helpText != null) ...[
+              const SizedBox(width: 4),
+              InkWell(
+                onTap: () => _showHelpDialog(context, text, helpText!),
+                borderRadius: BorderRadius.circular(16),
+                child: Padding(
+                  padding: const EdgeInsets.all(4.0),
+                  child: Icon(
+                    Icons.info_outline,
+                    size: 16,
+                    color: theme.colorScheme.primary,
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
         if (errorText != null) ...[
           const SizedBox(height: 2),
           Text(
@@ -690,12 +890,14 @@ class _LabeledField extends StatelessWidget {
     required this.child,
     this.errorText,
     this.helper,
+    this.helpText,
   });
 
   final String label;
   final Widget child;
   final String? errorText;
   final String? helper;
+  final String? helpText;
 
   @override
   Widget build(BuildContext context) {
@@ -704,14 +906,39 @@ class _LabeledField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label,
-          style: theme.textTheme.titleSmall?.copyWith(color: colors.ink),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(
+              child: Text(
+                label,
+                style: theme.textTheme.titleSmall?.copyWith(
+                  color: colors.ink,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+            if (helpText != null) ...[
+              const SizedBox(width: 4),
+              InkWell(
+                onTap: () => _showHelpDialog(context, label, helpText!),
+                borderRadius: BorderRadius.circular(16),
+                child: Padding(
+                  padding: const EdgeInsets.all(4.0),
+                  child: Icon(
+                    Icons.info_outline,
+                    size: 18,
+                    color: theme.colorScheme.primary,
+                  ),
+                ),
+              ),
+            ],
+          ],
         ),
         const SizedBox(height: HoomiSpacing.xs),
         child,
         if (errorText != null) ...[
-          const SizedBox(height: 2),
+          const SizedBox(height: 4),
           Text(
             errorText!,
             style: theme.textTheme.bodySmall?.copyWith(
@@ -719,7 +946,7 @@ class _LabeledField extends StatelessWidget {
             ),
           ),
         ] else if (helper != null) ...[
-          const SizedBox(height: 2),
+          const SizedBox(height: 4),
           Text(
             helper!,
             style: theme.textTheme.bodySmall?.copyWith(color: colors.inkMuted),
@@ -778,61 +1005,61 @@ class _BillingModelRadioCards extends StatelessWidget {
       }
     }
 
-    return RadioGroup<BillingModel>(
-      groupValue: value,
-      onChanged: handleChanged,
-      child: Column(
-        children: [
-          for (final (opt, model) in options)
-            Padding(
-              padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
-              child: InkWell(
-                borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                onTap: enabled ? () => onChanged(model) : null,
-                child: Container(
-                  padding: const EdgeInsets.all(HoomiSpacing.md),
-                  decoration: BoxDecoration(
-                    border: Border.all(
-                      color: value == model ? colors.accent : colors.hairline,
-                      width: value == model ? 2 : 1,
+    return Column(
+      children: [
+        for (final (opt, model) in options)
+          Padding(
+            padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+              onTap: enabled ? () => onChanged(model) : null,
+              child: Container(
+                padding: const EdgeInsets.all(HoomiSpacing.md),
+                decoration: BoxDecoration(
+                  border: Border.all(
+                    color: value == model ? colors.accent : colors.hairline,
+                    width: value == model ? 2 : 1,
+                  ),
+                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                  color: value == model
+                      ? colors.accent.withValues(alpha: 0.06)
+                      : Colors.transparent,
+                ),
+                child: Row(
+                  children: [
+                    Radio<BillingModel>(
+                      value: model,
+                      groupValue: value,
+                      onChanged: enabled ? handleChanged : null,
                     ),
-                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                    color: value == model
-                        ? colors.accent.withValues(alpha: 0.06)
-                        : Colors.transparent,
-                  ),
-                  child: Row(
-                    children: [
-                      Radio<BillingModel>(value: model),
-                      const SizedBox(width: HoomiSpacing.sm),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              opt.label,
-                              style: theme.textTheme.bodyLarge?.copyWith(
-                                fontWeight: FontWeight.w600,
-                                color: colors.ink,
-                              ),
+                    const SizedBox(width: HoomiSpacing.sm),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            opt.label,
+                            style: theme.textTheme.bodyLarge?.copyWith(
+                              fontWeight: FontWeight.w600,
+                              color: colors.ink,
                             ),
-                            const SizedBox(height: 2),
-                            Text(
-                              opt.description,
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: colors.inkMuted,
-                              ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            opt.description,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: colors.inkMuted,
                             ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             ),
-        ],
-      ),
+          ),
+      ],
     );
   }
 }
@@ -852,6 +1079,7 @@ class _CurrencyPicker extends StatelessWidget {
     required this.isCustom,
     required this.enabled,
     required this.errorText,
+    this.helpText,
     required this.onPresetChanged,
     required this.onCustomChanged,
   });
@@ -861,64 +1089,60 @@ class _CurrencyPicker extends StatelessWidget {
   final bool isCustom;
   final bool enabled;
   final String? errorText;
+  final String? helpText;
   final ValueChanged<String> onPresetChanged;
   final ValueChanged<String> onCustomChanged;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          l10n.utilitiesContractCurrency,
-          style: theme.textTheme.titleSmall?.copyWith(color: colors.ink),
-        ),
-        const SizedBox(height: HoomiSpacing.xs),
-        DropdownButtonFormField<String>(
-          initialValue: presetValue,
-          decoration: InputDecoration(
-            border: const OutlineInputBorder(),
-            errorText: errorText,
-          ),
-          items: [
-            for (final code in _currencyPresets)
+    return _LabeledField(
+      label: l10n.utilitiesContractCurrency,
+      helpText: helpText,
+      errorText: errorText,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          DropdownButtonFormField<String>(
+            initialValue: presetValue,
+            decoration: const InputDecoration(border: OutlineInputBorder()),
+            items: [
+              for (final code in _currencyPresets)
+                DropdownMenuItem(
+                  value: code,
+                  child: Text(_currencyLabel(l10n, code)),
+                ),
               DropdownMenuItem(
-                value: code,
-                child: Text(_currencyLabel(l10n, code)),
+                value: _currencyCustomSentinel,
+                child: Text(l10n.utilitiesContractCurrencyCustom),
               ),
-            DropdownMenuItem(
-              value: _currencyCustomSentinel,
-              child: Text(l10n.utilitiesContractCurrencyCustom),
+            ],
+            onChanged: enabled
+                ? (v) => v == null ? null : onPresetChanged(v)
+                : null,
+          ),
+          if (isCustom) ...[
+            const SizedBox(height: HoomiSpacing.sm),
+            TextField(
+              controller: customController,
+              enabled: enabled,
+              maxLength: 3,
+              textCapitalization: TextCapitalization.characters,
+              inputFormatters: [
+                FilteringTextInputFormatter.allow(RegExp(r'[A-Za-z]')),
+                LengthLimitingTextInputFormatter(3),
+              ],
+              decoration: const InputDecoration(
+                border: OutlineInputBorder(),
+                hintText: 'EUR',
+                counterText: '',
+              ),
+              onChanged: onCustomChanged,
             ),
           ],
-          onChanged: enabled
-              ? (v) => v == null ? null : onPresetChanged(v)
-              : null,
-        ),
-        if (isCustom) ...[
-          const SizedBox(height: HoomiSpacing.sm),
-          TextField(
-            controller: customController,
-            enabled: enabled,
-            maxLength: 3,
-            textCapitalization: TextCapitalization.characters,
-            inputFormatters: [
-              FilteringTextInputFormatter.allow(RegExp(r'[A-Za-z]')),
-              LengthLimitingTextInputFormatter(3),
-            ],
-            decoration: const InputDecoration(
-              border: OutlineInputBorder(),
-              hintText: 'EUR',
-              counterText: '',
-            ),
-            onChanged: onCustomChanged,
-          ),
         ],
-      ],
+      ),
     );
   }
 
@@ -949,6 +1173,7 @@ class _DatePickerField extends StatelessWidget {
     required this.firstDate,
     required this.lastDate,
     this.errorText,
+    this.helpText,
     this.showClear = false,
     this.onClear,
   });
@@ -958,6 +1183,7 @@ class _DatePickerField extends StatelessWidget {
   final bool enabled;
   final void Function(DateTime?) onChanged;
   final String? errorText;
+  final String? helpText;
   final bool showClear;
   final VoidCallback? onClear;
   final DateTime firstDate;
@@ -966,53 +1192,46 @@ class _DatePickerField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final theme = Theme.of(context);
     final formatted = value != null
         ? DateFormat('d MMM yyyy').format(value!)
         : null;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: theme.textTheme.titleSmall?.copyWith(color: colors.ink),
-        ),
-        const SizedBox(height: HoomiSpacing.xs),
-        InkWell(
-          onTap: enabled
-              ? () async {
-                  final picked = await showDatePicker(
-                    context: context,
-                    initialDate: value ?? DateTime.now(),
-                    firstDate: firstDate,
-                    lastDate: lastDate,
-                  );
-                  if (picked != null) onChanged(picked);
-                }
-              : null,
-          child: InputDecorator(
-            decoration: InputDecoration(
-              border: const OutlineInputBorder(),
-              errorText: errorText,
-              suffixIcon: showClear && value != null
-                  ? IconButton(
-                      icon: Icon(Icons.clear, size: 18, color: colors.inkMuted),
-                      onPressed: enabled ? onClear : null,
-                    )
-                  : const Icon(Icons.calendar_today_outlined, size: 18),
-            ),
-            isEmpty: value == null,
-            child: Text(
-              formatted ?? '',
-              style: TextStyle(
-                fontSize: 16,
-                color: value != null ? colors.ink : colors.inkMuted,
-              ),
+    return _LabeledField(
+      label: label,
+      errorText: errorText,
+      helpText: helpText,
+      child: InkWell(
+        onTap: enabled
+            ? () async {
+                final picked = await showDatePicker(
+                  context: context,
+                  initialDate: value ?? DateTime.now(),
+                  firstDate: firstDate,
+                  lastDate: lastDate,
+                );
+                if (picked != null) onChanged(picked);
+              }
+            : null,
+        child: InputDecorator(
+          decoration: InputDecoration(
+            border: const OutlineInputBorder(),
+            suffixIcon: showClear && value != null
+                ? IconButton(
+                    icon: Icon(Icons.clear, size: 18, color: colors.inkMuted),
+                    onPressed: enabled ? onClear : null,
+                  )
+                : const Icon(Icons.calendar_today_outlined, size: 18),
+          ),
+          isEmpty: value == null,
+          child: Text(
+            formatted ?? '',
+            style: TextStyle(
+              fontSize: 16,
+              color: value != null ? colors.ink : colors.inkMuted,
             ),
           ),
         ),
-      ],
+      ),
     );
   }
 }
@@ -1044,17 +1263,28 @@ class _AllowanceWarnSlider extends StatelessWidget {
           children: [
             Text(
               l10n.utilitiesContractAllowanceWarnPercent,
-              style: theme.textTheme.titleSmall?.copyWith(color: colors.ink),
-            ),
-            Text(
-              '$percent%',
               style: theme.textTheme.titleSmall?.copyWith(
-                color: colors.accent,
-                fontWeight: FontWeight.w700,
+                color: colors.ink,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: colors.accent.withValues(alpha: 0.1),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text(
+                '$percent%',
+                style: theme.textTheme.titleSmall?.copyWith(
+                  color: colors.accent,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
           ],
         ),
+        const SizedBox(height: 8),
         Slider(
           value: value.clamp(50, 100),
           min: 50,

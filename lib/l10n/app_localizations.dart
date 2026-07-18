@@ -20743,6 +20743,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No contracts match your search'**
   String get utilitiesContractSearchEmpty;
+
+  /// No description provided for @utilitiesContractSectionBasic.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic Information'**
+  String get utilitiesContractSectionBasic;
+
+  /// No description provided for @utilitiesContractSectionDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Billing & Dates'**
+  String get utilitiesContractSectionDates;
+
+  /// No description provided for @utilitiesContractSectionRates.
+  ///
+  /// In en, this message translates to:
+  /// **'Rates & Allowances'**
+  String get utilitiesContractSectionRates;
+
+  /// No description provided for @utilitiesContractSectionOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get utilitiesContractSectionOther;
+
+  /// No description provided for @utilitiesContractProviderHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The name of the company supplying this utility. Example: \'Pacific Gas & Electric\' or \'Vodafone\'.'**
+  String get utilitiesContractProviderHelp;
+
+  /// No description provided for @utilitiesContractNumberHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account or contract number for this utility. Example: \'ACC-123456789\'.'**
+  String get utilitiesContractNumberHelp;
+
+  /// No description provided for @utilitiesContractCurrencyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The currency used for billing. Example: \'USD\' or \'EUR\'.'**
+  String get utilitiesContractCurrencyHelp;
+
+  /// No description provided for @utilitiesContractPeriodKindHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'How often you are billed. Example: Monthly, Quarterly, or Annually.'**
+  String get utilitiesContractPeriodKindHelp;
+
+  /// No description provided for @utilitiesContractPeriodStartHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The date when this billing cycle starts. Example: If you are billed on the 15th of every month, pick the 15th.'**
+  String get utilitiesContractPeriodStartHelp;
+
+  /// No description provided for @utilitiesContractValidFromHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The date this contract becomes active. Example: The day your service was installed.'**
+  String get utilitiesContractValidFromHelp;
+
+  /// No description provided for @utilitiesContractValidUntilHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The date this contract expires. Example: Dec 31st, 2026. Leave empty if indefinite.'**
+  String get utilitiesContractValidUntilHelp;
+
+  /// No description provided for @utilitiesContractAutoRenewHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Whether this contract renews automatically when it expires. Example: Check if it automatically extends for another year.'**
+  String get utilitiesContractAutoRenewHelp;
+
+  /// No description provided for @utilitiesContractNotesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Any additional information or reminders regarding this contract. Example: \'Call support before renewal to get a discount\'.'**
+  String get utilitiesContractNotesHelp;
+
+  /// No description provided for @utilitiesContractFieldHelpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get utilitiesContractFieldHelpTitle;
+
+  /// No description provided for @utilitiesContractBasePriceHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The fixed basic cost applied for the billing cycle regardless of usage. Example: A fixed 10 USD per month base fee.'**
+  String get utilitiesContractBasePriceHelp;
+
+  /// No description provided for @utilitiesContractIncludedUnitsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The amount of usage already included in the base price for each billing cycle. Example: If your billing period is Annually, this might be 1000 kWh per year. If Monthly, 100 kWh per month.'**
+  String get utilitiesContractIncludedUnitsHelp;
+
+  /// No description provided for @utilitiesContractUnitRateHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The cost per single unit of usage. Example: 0.15 per kWh.'**
+  String get utilitiesContractUnitRateHelp;
+
+  /// No description provided for @utilitiesContractOverageRateHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The cost per unit applied only after you exceed the included units. Example: 0.20 per kWh after the first 100 kWh.'**
+  String get utilitiesContractOverageRateHelp;
+
+  /// No description provided for @utilitiesContractStandingChargeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A fixed fee you pay just to have the service active, regardless of how much you actually use. It\'s like a basic subscription or connection fee for the meter. Example: A fixed charge of 0.50 per day or 15 per month.'**
+  String get utilitiesContractStandingChargeHelp;
+
+  /// No description provided for @utilitiesContractStandingChargeCycleHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'How often the standing charge is calculated. Example: Daily or Monthly.'**
+  String get utilitiesContractStandingChargeCycleHelp;
+
+  /// No description provided for @utilitiesContractPrepaymentHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The estimated amount you pay in advance each cycle. Example: 50 USD paid every month.'**
+  String get utilitiesContractPrepaymentHelp;
+
+  /// No description provided for @utilitiesContractPrepaymentCycleHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'How often your prepayment is made. Example: Monthly or Quarterly.'**
+  String get utilitiesContractPrepaymentCycleHelp;
 }
 
 class _AppLocalizationsDelegate

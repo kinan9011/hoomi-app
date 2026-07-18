@@ -7593,5 +7593,27 @@
   "utilitiesContractSearchEmpty": "No contracts match your search",
   "@utilitiesContractSearchEmpty": {
     "description": ""
-  }
+  },
+  "utilitiesContractSectionBasic": "Basic Information",
+  "utilitiesContractSectionDates": "Billing & Dates",
+  "utilitiesContractSectionRates": "Rates & Allowances",
+  "utilitiesContractSectionOther": "Other",
+  "utilitiesContractProviderHelp": "The name of the company supplying this utility. Example: 'Pacific Gas & Electric' or 'Vodafone'.",
+  "utilitiesContractNumberHelp": "Your account or contract number for this utility. Example: 'ACC-123456789'.",
+  "utilitiesContractCurrencyHelp": "The currency used for billing. Example: 'USD' or 'EUR'.",
+  "utilitiesContractPeriodKindHelp": "How often you are billed. Example: Monthly, Quarterly, or Annually.",
+  "utilitiesContractPeriodStartHelp": "The date when this billing cycle starts. Example: If you are billed on the 15th of every month, pick the 15th.",
+  "utilitiesContractValidFromHelp": "The date this contract becomes active. Example: The day your service was installed.",
+  "utilitiesContractValidUntilHelp": "The date this contract expires. Example: Dec 31st, 2026. Leave empty if indefinite.",
+  "utilitiesContractAutoRenewHelp": "Whether this contract renews automatically when it expires. Example: Check if it automatically extends for another year.",
+  "utilitiesContractNotesHelp": "Any additional information or reminders regarding this contract. Example: 'Call support before renewal to get a discount'.",
+  "utilitiesContractFieldHelpTitle": "Help",
+  "utilitiesContractBasePriceHelp": "The fixed basic cost applied for the billing cycle regardless of usage. Example: A fixed 10 USD per month base fee.",
+  "utilitiesContractIncludedUnitsHelp": "The amount of usage already included in the base price for each billing cycle. Example: If your billing period is Annually, this might be 1000 kWh per year. If Monthly, 100 kWh per month.",
+  "utilitiesContractUnitRateHelp": "The cost per single unit of usage. Example: 0.15 per kWh.",
+  "utilitiesContractOverageRateHelp": "The cost per unit applied only after you exceed the included units. Example: 0.20 per kWh after the first 100 kWh.",
+  "utilitiesContractStandingChargeHelp": "A fixed fee you pay just to have the service active, regardless of how much you actually use. It's like a basic subscription or connection fee for the meter. Example: A fixed charge of 0.50 per day or 15 per month.",
+  "utilitiesContractStandingChargeCycleHelp": "How often the standing charge is calculated. Example: Daily or Monthly.",
+  "utilitiesContractPrepaymentHelp": "The estimated amount you pay in advance each cycle. Example: 50 USD paid every month.",
+  "utilitiesContractPrepaymentCycleHelp": "How often your prepayment is made. Example: Monthly or Quarterly."
 }

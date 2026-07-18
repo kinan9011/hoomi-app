@@ -11242,4 +11242,87 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get utilitiesContractSearchEmpty =>
       'Keine Verträge entsprechen Ihrer Suche';
+
+  @override
+  String get utilitiesContractSectionBasic => 'Basic Information';
+
+  @override
+  String get utilitiesContractSectionDates => 'Billing & Dates';
+
+  @override
+  String get utilitiesContractSectionRates => 'Rates & Allowances';
+
+  @override
+  String get utilitiesContractSectionOther => 'Other';
+
+  @override
+  String get utilitiesContractProviderHelp =>
+      'The name of the company supplying this utility. Example: \'Pacific Gas & Electric\' or \'Vodafone\'.';
+
+  @override
+  String get utilitiesContractNumberHelp =>
+      'Your account or contract number for this utility. Example: \'ACC-123456789\'.';
+
+  @override
+  String get utilitiesContractCurrencyHelp =>
+      'The currency used for billing. Example: \'USD\' or \'EUR\'.';
+
+  @override
+  String get utilitiesContractPeriodKindHelp =>
+      'How often you are billed. Example: Monthly, Quarterly, or Annually.';
+
+  @override
+  String get utilitiesContractPeriodStartHelp =>
+      'The date when this billing cycle starts. Example: If you are billed on the 15th of every month, pick the 15th.';
+
+  @override
+  String get utilitiesContractValidFromHelp =>
+      'The date this contract becomes active. Example: The day your service was installed.';
+
+  @override
+  String get utilitiesContractValidUntilHelp =>
+      'The date this contract expires. Example: Dec 31st, 2026. Leave empty if indefinite.';
+
+  @override
+  String get utilitiesContractAutoRenewHelp =>
+      'Whether this contract renews automatically when it expires. Example: Check if it automatically extends for another year.';
+
+  @override
+  String get utilitiesContractNotesHelp =>
+      'Any additional information or reminders regarding this contract. Example: \'Call support before renewal to get a discount\'.';
+
+  @override
+  String get utilitiesContractFieldHelpTitle => 'Help';
+
+  @override
+  String get utilitiesContractBasePriceHelp =>
+      'The fixed basic cost applied for the billing cycle regardless of usage. Example: A fixed 10 USD per month base fee.';
+
+  @override
+  String get utilitiesContractIncludedUnitsHelp =>
+      'The amount of usage already included in the base price for each billing cycle. Example: If your billing period is Annually, this might be 1000 kWh per year. If Monthly, 100 kWh per month.';
+
+  @override
+  String get utilitiesContractUnitRateHelp =>
+      'The cost per single unit of usage. Example: 0.15 per kWh.';
+
+  @override
+  String get utilitiesContractOverageRateHelp =>
+      'The cost per unit applied only after you exceed the included units. Example: 0.20 per kWh after the first 100 kWh.';
+
+  @override
+  String get utilitiesContractStandingChargeHelp =>
+      'A fixed fee you pay just to have the service active, regardless of how much you actually use. It\'s like a basic subscription or connection fee for the meter. Example: A fixed charge of 0.50 per day or 15 per month.';
+
+  @override
+  String get utilitiesContractStandingChargeCycleHelp =>
+      'How often the standing charge is calculated. Example: Daily or Monthly.';
+
+  @override
+  String get utilitiesContractPrepaymentHelp =>
+      'The estimated amount you pay in advance each cycle. Example: 50 USD paid every month.';
+
+  @override
+  String get utilitiesContractPrepaymentCycleHelp =>
+      'How often your prepayment is made. Example: Monthly or Quarterly.';
 }
