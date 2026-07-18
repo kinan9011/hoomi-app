@@ -20731,6 +20731,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose an icon or emoji for this meter'**
   String get utilitiesMeterIconHelp;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Search by provider or number...'**
+  String get utilitiesContractSearchHint;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'No contracts match your search'**
+  String get utilitiesContractSearchEmpty;
 }
 
 class _AppLocalizationsDelegate

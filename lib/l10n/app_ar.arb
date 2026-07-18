@@ -3427,5 +3427,7 @@
   "recipeIngredientEditSupplies": "[AR] Supplies",
   "recipeCreateInstructionsRequired": "[AR] Instructions are required",
   "recipeGallerySave": "[AR] Save",
-  "recipeGalleryCancel": "[AR] Cancel"
+  "recipeGalleryCancel": "[AR] Cancel",
+  "utilitiesContractSearchHint": "البحث عن طريق المزود أو الرقم...",
+  "utilitiesContractSearchEmpty": "لا توجد عقود تطابق بحثك"
 }

@@ -338,5 +338,7 @@
   "recipeCreateInstructionsRequired": "[DE] Instructions are required",
   "recipeGallerySave": "[DE] Save",
   "recipeGalleryCancel": "[DE] Cancel",
-  "recipeGalleryEditCaption": "[DE] Edit caption"
+  "recipeGalleryEditCaption": "[DE] Edit caption",
+  "utilitiesContractSearchHint": "Nach Anbieter oder Nummer suchen...",
+  "utilitiesContractSearchEmpty": "Keine Verträge entsprechen Ihrer Suche"
 }

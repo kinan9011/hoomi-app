@@ -7585,5 +7585,13 @@
   "utilitiesMeterEmojiPickerTitle": "Pick an Emoji",
   "utilitiesTypeLabel": "Type",
   "utilitiesColorPickerTitle": "Pick a Color",
-  "utilitiesMeterIconHelp": "Choose an icon or emoji for this meter"
+  "utilitiesMeterIconHelp": "Choose an icon or emoji for this meter",
+  "utilitiesContractSearchHint": "Search by provider or number...",
+  "@utilitiesContractSearchHint": {
+    "description": ""
+  },
+  "utilitiesContractSearchEmpty": "No contracts match your search",
+  "@utilitiesContractSearchEmpty": {
+    "description": ""
+  }
 }

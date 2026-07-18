@@ -11234,4 +11234,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get utilitiesMeterIconHelp => 'Choose an icon or emoji for this meter';
+
+  @override
+  String get utilitiesContractSearchHint =>
+      'Nach Anbieter oder Nummer suchen...';
+
+  @override
+  String get utilitiesContractSearchEmpty =>
+      'Keine Verträge entsprechen Ihrer Suche';
 }

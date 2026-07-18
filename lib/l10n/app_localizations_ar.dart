@@ -11188,4 +11188,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get utilitiesMeterIconHelp => 'Choose an icon or emoji for this meter';
+
+  @override
+  String get utilitiesContractSearchHint => 'البحث عن طريق المزود أو الرقم...';
+
+  @override
+  String get utilitiesContractSearchEmpty => 'لا توجد عقود تطابق بحثك';
 }
