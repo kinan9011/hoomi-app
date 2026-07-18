@@ -50,51 +50,80 @@ class UtilitiesContractListScreen extends ConsumerWidget {
             ref.read(contractListControllerProvider(meterId).notifier).load(),
       );
     } else if (state.contracts.isEmpty) {
-      body = Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.description_outlined, size: 64, color: colors.inkMuted),
-            const SizedBox(height: HoomiSpacing.lg),
-            Text(
-              l10n.utilitiesContractsEmpty,
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w600,
-                color: colors.ink,
+      body = LayoutBuilder(
+        builder: (context, constraints) => RefreshIndicator(
+          onRefresh: () => ref
+              .read(contractListControllerProvider(meterId).notifier)
+              .refresh(),
+          child: SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: constraints.maxHeight),
+              child: Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.description_outlined,
+                        size: 64, color: colors.inkMuted),
+                    const SizedBox(height: HoomiSpacing.lg),
+                    Text(
+                      l10n.utilitiesContractsEmpty,
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
+                        color: colors.ink,
+                      ),
+                    ),
+                    const SizedBox(height: HoomiSpacing.sm),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: HoomiSpacing.xl),
+                      child: Text(
+                        l10n.utilitiesContractsEmptyBody,
+                        style: TextStyle(fontSize: 14, color: colors.inkMuted),
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                    const SizedBox(height: HoomiSpacing.xl),
+                    FilledButton(
+                      onPressed: () async {
+                        await context
+                            .push(Routes.meterContractCreate_(id: meterId));
+                        if (context.mounted) {
+                          ref
+                              .read(contractListControllerProvider(meterId)
+                                  .notifier)
+                              .refresh();
+                        }
+                      },
+                      child: Text(l10n.utilitiesAddContractCta),
+                    ),
+                  ],
+                ),
               ),
             ),
-            const SizedBox(height: HoomiSpacing.sm),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.xl),
-              child: Text(
-                l10n.utilitiesContractsEmptyBody,
-                style: TextStyle(fontSize: 14, color: colors.inkMuted),
-                textAlign: TextAlign.center,
-              ),
-            ),
-            const SizedBox(height: HoomiSpacing.xl),
-            FilledButton(
-              onPressed: () =>
-                  context.push(Routes.meterContractCreate_(id: meterId)),
-              child: Text(l10n.utilitiesAddContractCta),
-            ),
-          ],
+          ),
         ),
       );
     } else {
-      body = ListView.separated(
-        itemCount: state.contracts.length,
-        separatorBuilder: (context2, index) =>
-            Divider(color: colors.hairlineSoft, height: 1),
-        itemBuilder: (ctx, i) => _ContractCard(
-          contract: state.contracts[i],
-          meterId: meterId,
-          l10n: l10n,
-          colors: colors,
-          onDelete: () => ref
-              .read(contractListControllerProvider(meterId).notifier)
-              .delete(state.contracts[i].id),
+      body = RefreshIndicator(
+        onRefresh: () => ref
+            .read(contractListControllerProvider(meterId).notifier)
+            .refresh(),
+        child: ListView.separated(
+          physics: const AlwaysScrollableScrollPhysics(),
+          itemCount: state.contracts.length,
+          separatorBuilder: (context2, index) =>
+              Divider(color: colors.hairlineSoft, height: 1),
+          itemBuilder: (ctx, i) => _ContractCard(
+            contract: state.contracts[i],
+            meterId: meterId,
+            l10n: l10n,
+            colors: colors,
+            onDelete: () => ref
+                .read(contractListControllerProvider(meterId).notifier)
+                .delete(state.contracts[i].id),
+          ),
         ),
       );
     }
@@ -105,7 +134,12 @@ class UtilitiesContractListScreen extends ConsumerWidget {
         tooltip: l10n.utilitiesAddContractCta,
         backgroundColor: colors.accent,
         foregroundColor: colors.accentInk,
-        onPressed: () => context.push(Routes.meterContractCreate_(id: meterId)),
+        onPressed: () async {
+          await context.push(Routes.meterContractCreate_(id: meterId));
+          if (context.mounted) {
+            ref.read(contractListControllerProvider(meterId).notifier).refresh();
+          }
+        },
         child: const Icon(Icons.add),
       ),
       body: SafeArea(child: body),
@@ -128,7 +162,7 @@ String _formatCurrency(double amount, String currencyCode) {
   }
 }
 
-class _ContractCard extends StatelessWidget {
+class _ContractCard extends ConsumerWidget {
   const _ContractCard({
     required this.contract,
     required this.meterId,
@@ -188,7 +222,7 @@ class _ContractCard extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final active = _isContractActive(contract, DateTime.now());
     final billingLabel = _billingLabel();
     final cycleLabel = _cycleLabel();
@@ -220,9 +254,14 @@ class _ContractCard extends StatelessWidget {
         label: semanticsLabel,
         button: true,
         child: InkWell(
-          onTap: () => context.push(
-            Routes.meterContractEdit_(id: meterId, cid: contract.id),
-          ),
+          onTap: () async {
+            await context.push(
+              Routes.meterContractEdit_(id: meterId, cid: contract.id),
+            );
+            if (context.mounted) {
+              ref.read(contractListControllerProvider(meterId).notifier).refresh();
+            }
+          },
           child: Padding(
             padding: const EdgeInsets.symmetric(
               horizontal: HoomiSpacing.md,
