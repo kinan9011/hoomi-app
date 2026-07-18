@@ -276,8 +276,8 @@ final Map<String, ScreenFactory> screenFactories = {
       const SubscriptionTrackerCreateScreen(),
   'subscriptionTrackerExpenses': (c, s) =>
       const SubscriptionTrackerExpensesScreen(),
-  'subscriptionTrackerCalendar': (c, s) =>
-      const SubscriptionTrackerCalendarScreen(),
+  // 'subscriptionTrackerCalendar': (c, s) =>
+  //     const SubscriptionTrackerCalendarScreen(),
   'subscriptionTrackerBudgets': (c, s) =>
       const SubscriptionTrackerBudgetsScreen(),
   'subscriptionTrackerImport': (c, s) =>

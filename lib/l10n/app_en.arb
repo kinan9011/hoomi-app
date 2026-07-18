@@ -3472,6 +3472,16 @@
   "subTrackerBudgetClearConfirm": "Clear all budgets?",
   "subTrackerCalendarTitle": "Renewal Calendar",
   "subTrackerCalendarEmpty": "No renewals this month",
+  "subTrackerCalendarPrev": "Previous Month",
+  "subTrackerCalendarNext": "Next Month",
+  "subTrackerCalendarItems": "{count, plural, =1 {1 item} other {{count} items}}",
+  "@subTrackerCalendarItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "subTrackerSavedViewsTitle": "Saved Views",
   "subTrackerSavedViewsSaveAs": "Save current as…",
   "subTrackerSavedViewsApply": "Apply",

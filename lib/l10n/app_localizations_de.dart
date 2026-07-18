@@ -6555,6 +6555,23 @@ class AppLocalizationsDe extends AppLocalizations {
   String get subTrackerCalendarEmpty => 'No renewals this month';
 
   @override
+  String get subTrackerCalendarPrev => 'Previous Month';
+
+  @override
+  String get subTrackerCalendarNext => 'Next Month';
+
+  @override
+  String subTrackerCalendarItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get subTrackerSavedViewsTitle => 'Saved Views';
 
   @override

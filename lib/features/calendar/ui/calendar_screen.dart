@@ -11,8 +11,8 @@ import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
-import '../../items/models/item_models.dart';
 import '../data/calendar_controller.dart';
+import '../models/calendar_event.dart';
 import 'widgets/calendar_event_card.dart';
 
 class CalendarScreen extends ConsumerStatefulWidget {
@@ -64,72 +64,107 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
               elevation: 0,
               title: Text(
                 'Calendar',
-              style: TextStyle(
-                fontSize: 28,
-                fontWeight: FontWeight.w800,
-                color: colors.ink,
+                style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.w800,
+                  color: colors.ink,
+                ),
               ),
+              actions: [_buildFormatToggle(context, colors)],
             ),
-            actions: [_buildFormatToggle(context, colors)],
-          ),
-          if (isInitialLoad)
-            const SliverFillRemaining(
-              child: LoadingView(semanticsLabel: 'Loading events'),
-            )
-          else if (calState.status == CalendarLoadStatus.failure &&
-              calState.eventsByDay.isEmpty)
-            SliverFillRemaining(
-              child: ErrorView(
-                message: AppLocalizations.of(
-                  context,
-                )!.couldNotLoadCalendarEvents,
-                retryLabel: 'Try again',
-                onRetry: () => ref
-                    .read(calendarControllerProvider.notifier)
-                    .loadMonth(_focusedDay),
-              ),
-            )
-          else if (_isListMode) ...[
-            if (isMonthLoading)
-              const SliverToBoxAdapter(
-                child: LinearProgressIndicator(minHeight: 2),
-              ),
-            SliverFillRemaining(
-              child: _buildMonthEventList(context, calState, colors, textTheme),
-            ),
-          ] else ...[
             SliverToBoxAdapter(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  if (isMonthLoading)
-                    LinearProgressIndicator(
-                      minHeight: 2,
-                      color: colors.primary,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: HoomiSpacing.md,
+                  vertical: HoomiSpacing.sm,
+                ),
+                child: SegmentedButton<CalendarFilter>(
+                  segments: const [
+                    ButtonSegment(
+                      value: CalendarFilter.all,
+                      label: Text('All'),
                     ),
-                  _buildCalendar(context, calState, colors, textTheme),
-                  Divider(
-                    indent: HoomiSpacing.md,
-                    endIndent: HoomiSpacing.md,
-                    color: colors.outlineVariant,
+                    ButtonSegment(
+                      value: CalendarFilter.maintenance,
+                      label: Text('Maintenance'),
+                    ),
+                    ButtonSegment(
+                      value: CalendarFilter.subscriptions,
+                      label: Text('Subscriptions'),
+                    ),
+                  ],
+                  selected: {calState.filter},
+                  onSelectionChanged: (set) {
+                    ref
+                        .read(calendarControllerProvider.notifier)
+                        .setFilter(set.first);
+                  },
+                  style: SegmentedButton.styleFrom(
+                    backgroundColor: colors.surfaceAlt,
+                    selectedBackgroundColor: colors.primary.withOpacity(0.15),
+                    selectedForegroundColor: colors.primary,
                   ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: HoomiSpacing.md,
-                      vertical: HoomiSpacing.sm,
-                    ),
-                    child: Text(
-                      'Events for ${DateFormat('MMMM d, y').format(_selectedDay)}',
-                      style: textTheme.labelLarge,
-                    ),
-                  ),
-                ],
+                ),
               ),
             ),
-            _buildDayEventList(context, calState, colors, textTheme),
+            if (isInitialLoad)
+              const SliverFillRemaining(
+                child: LoadingView(semanticsLabel: 'Loading events'),
+              )
+            else if (calState.status == CalendarLoadStatus.failure &&
+                calState.eventsByDay.isEmpty)
+              SliverFillRemaining(
+                child: ErrorView(
+                  message: AppLocalizations.of(
+                    context,
+                  )!.couldNotLoadCalendarEvents,
+                  retryLabel: 'Try again',
+                  onRetry: () => ref
+                      .read(calendarControllerProvider.notifier)
+                      .loadMonth(_focusedDay),
+                ),
+              )
+            else if (_isListMode) ...[
+              if (isMonthLoading)
+                const SliverToBoxAdapter(
+                  child: LinearProgressIndicator(minHeight: 2),
+                ),
+              SliverFillRemaining(
+                child: _buildMonthEventList(context, calState, colors, textTheme),
+              ),
+            ] else ...[
+              SliverToBoxAdapter(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (isMonthLoading)
+                      LinearProgressIndicator(
+                        minHeight: 2,
+                        color: colors.primary,
+                      ),
+                    _buildCalendar(context, calState, colors, textTheme),
+                    Divider(
+                      indent: HoomiSpacing.md,
+                      endIndent: HoomiSpacing.md,
+                      color: colors.outlineVariant,
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: HoomiSpacing.md,
+                        vertical: HoomiSpacing.sm,
+                      ),
+                      child: Text(
+                        'Events for ${DateFormat('MMMM d, y').format(_selectedDay)}',
+                        style: textTheme.labelLarge,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              _buildDayEventList(context, calState, colors, textTheme),
+            ],
           ],
-        ],
-      ),
+        ),
       ),
     );
   }
@@ -155,7 +190,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     HoomiColors colors,
     TextTheme textTheme,
   ) {
-    return TableCalendar<MaintenanceEntrySummary>(
+    return TableCalendar<CalendarEvent>(
       firstDay: DateTime.utc(2020, 1, 1),
       lastDay: DateTime.utc(2030, 12, 31),
       focusedDay: _focusedDay,
@@ -165,7 +200,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
       onFormatChanged: null,
       onPageChanged: _onPageChanged,
       eventLoader: _eventLoader,
-      calendarBuilders: CalendarBuilders<MaintenanceEntrySummary>(
+      calendarBuilders: CalendarBuilders<CalendarEvent>(
         markerBuilder: _markerBuilder,
       ),
       headerStyle: HeaderStyle(
@@ -178,13 +213,13 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
       ),
       calendarStyle: CalendarStyle(
         outsideDaysVisible: false,
-        markersMaxCount: 2,
+        markersMaxCount: 3,
         todayDecoration: BoxDecoration(
           color: colors.primary,
           shape: BoxShape.circle,
         ),
         selectedDecoration: BoxDecoration(
-          color: colors.primary.withValues(alpha: 0.85),
+          color: colors.primary.withOpacity(0.85),
           shape: BoxShape.circle,
         ),
       ),
@@ -207,30 +242,48 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     ref.read(calendarControllerProvider.notifier).loadMonth(focusedDay);
   }
 
-  List<MaintenanceEntrySummary> _eventLoader(DateTime day) {
-    final key = DateTime.utc(day.year, day.month, day.day);
-    return ref.read(calendarControllerProvider).eventsByDay[key] ?? const [];
+  List<CalendarEvent> _eventLoader(DateTime day) {
+    return ref.read(calendarControllerProvider.notifier).getEventsForDay(day);
   }
 
   Widget? _markerBuilder(
     BuildContext context,
     DateTime day,
-    List<MaintenanceEntrySummary> events,
+    List<CalendarEvent> events,
   ) {
     if (events.isEmpty) return null;
     final colors =
         Theme.of(context).extension<HoomiColors>() ?? HoomiColors.light;
-    final hasScheduled = events.any((e) => e.completedDate == null);
-    final hasCompleted = events.any((e) => e.completedDate != null);
+        
+    bool hasScheduled = false;
+    bool hasCompleted = false;
+    bool hasSubscription = false;
+
+    for (final e in events) {
+      if (e is CalendarEventMaintenance) {
+        if (e.entry.completedDate != null) {
+          hasCompleted = true;
+        } else {
+          hasScheduled = true;
+        }
+      } else if (e is CalendarEventSubscription) {
+        hasSubscription = true;
+      }
+    }
+
+    final List<Widget> dots = [];
+    if (hasScheduled) dots.add(_dot(colors.accent));
+    if (hasCompleted) dots.add(_dot(colors.success));
+    if (hasSubscription) dots.add(_dot(colors.primary));
+
+    if (dots.isEmpty) return null;
+
     return Row(
       mainAxisSize: MainAxisSize.min,
-      children: [
-        if (hasScheduled) ...[
-          _dot(colors.primary),
-          if (hasCompleted) const SizedBox(width: HoomiSpacing.xs),
-        ],
-        if (hasCompleted) _dot(colors.success),
-      ],
+      children: dots
+          .expand((w) => [w, const SizedBox(width: HoomiSpacing.xs)])
+          .toList()
+        ..removeLast(),
     );
   }
 
@@ -248,12 +301,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     HoomiColors colors,
     TextTheme textTheme,
   ) {
-    final dayKey = DateTime.utc(
-      _selectedDay.year,
-      _selectedDay.month,
-      _selectedDay.day,
-    );
-    final events = calState.eventsByDay[dayKey] ?? const [];
+    final events = calState.eventsForDay(_selectedDay);
 
     // Whole month empty (loaded, no events anywhere).
     if (events.isEmpty && calState.eventsByDay.isEmpty) {
@@ -261,7 +309,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
         child: EmptyStateView(
           icon: Icons.calendar_today_outlined,
           title: 'Nothing scheduled',
-          subtitle: 'No maintenance events are scheduled for this month',
+          subtitle: 'No events are scheduled for this month',
         ),
       );
     }
@@ -276,7 +324,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
           ),
           child: Center(
             child: Text(
-              'No maintenance on ${DateFormat('MMMM d, y').format(_selectedDay)}',
+              'No events on ${DateFormat('MMMM d, y').format(_selectedDay)}',
               style: textTheme.bodySmall?.copyWith(
                 color: colors.onSurfaceVariant,
               ),
@@ -295,12 +343,18 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
       ),
       sliver: SliverList(
         delegate: SliverChildBuilderDelegate((context, index) {
-          final entry = events[index];
+          final event = events[index];
           return Padding(
             padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
             child: CalendarEventCard(
-              entry: entry,
-              onTap: () => context.go('/items/${entry.itemId}'),
+              event: event,
+              onTap: () {
+                if (event is CalendarEventMaintenance) {
+                  context.go('/items/${event.entry.itemId}');
+                } else if (event is CalendarEventSubscription) {
+                  context.go('/subscriptions/${event.subscription.id}');
+                }
+              },
             ),
           );
         }, childCount: events.length),
@@ -315,28 +369,16 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     TextTheme textTheme,
   ) {
     // Filter to only the focused month, sorted by day ascending.
-    final monthEntries =
-        calState.eventsByDay.entries
-            .where(
-              (e) =>
-                  e.key.year == _focusedDay.year &&
-                  e.key.month == _focusedDay.month,
-            )
-            .toList()
-          ..sort((a, b) => a.key.compareTo(b.key));
+    final allDays = calState.eventsByDay.keys
+        .where((d) => d.year == _focusedDay.year && d.month == _focusedDay.month)
+        .toList()
+      ..sort((a, b) => a.compareTo(b));
 
-    if (monthEntries.isEmpty) {
-      return const EmptyStateView(
-        icon: Icons.calendar_today_outlined,
-        title: 'No events this month',
-        subtitle: 'No maintenance events are scheduled for this month',
-      );
-    }
-
-    // Build flat list: date header + event cards per day.
     final items = <Widget>[];
-    for (final dayEntry in monthEntries) {
-      if (dayEntry.value.isEmpty) continue;
+    for (final day in allDays) {
+      final events = calState.eventsForDay(day);
+      if (events.isEmpty) continue;
+
       // Date group header.
       items.add(
         Padding(
@@ -347,15 +389,16 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
             bottom: HoomiSpacing.xs,
           ),
           child: Text(
-            DateFormat('EEEE, d MMMM').format(dayEntry.key),
+            DateFormat('EEEE, d MMMM').format(day),
             style: textTheme.titleSmall?.copyWith(
               color: colors.onSurfaceVariant,
             ),
           ),
         ),
       );
+
       // Event cards for this day.
-      for (final entry in dayEntry.value) {
+      for (final event in events) {
         items.add(
           Padding(
             padding: const EdgeInsets.symmetric(
@@ -363,8 +406,14 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
               vertical: HoomiSpacing.xs,
             ),
             child: CalendarEventCard(
-              entry: entry,
-              onTap: () => context.go('/items/${entry.itemId}'),
+              event: event,
+              onTap: () {
+                if (event is CalendarEventMaintenance) {
+                  context.go('/items/${event.entry.itemId}');
+                } else if (event is CalendarEventSubscription) {
+                  context.go('/subscriptions/${event.subscription.id}');
+                }
+              },
             ),
           ),
         );
@@ -375,7 +424,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
       return const EmptyStateView(
         icon: Icons.calendar_today_outlined,
         title: 'No events this month',
-        subtitle: 'No maintenance events are scheduled for this month',
+        subtitle: 'No events are scheduled for this month',
       );
     }
 

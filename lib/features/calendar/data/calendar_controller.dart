@@ -4,16 +4,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/logging/logs.dart';
 import '../../../core/websocket/websocket_event.dart';
 import '../../../core/websocket/websocket_provider.dart';
-import '../../items/models/item_models.dart';
+import '../models/calendar_event.dart';
 import 'calendar_repository.dart';
 
 enum CalendarLoadStatus { initial, loading, loaded, failure }
+
+enum CalendarFilter { all, maintenance, subscriptions }
 
 class CalendarState {
   const CalendarState({
     required this.status,
     required this.eventsByDay,
     required this.loadedMonths,
+    this.filter = CalendarFilter.all,
     this.error,
   });
 
@@ -21,13 +24,15 @@ class CalendarState {
     : status = CalendarLoadStatus.initial,
       eventsByDay = const {},
       loadedMonths = const {},
+      filter = CalendarFilter.all,
       error = null;
 
   final CalendarLoadStatus status;
+  final CalendarFilter filter;
 
   /// All loaded events keyed by UTC date (time stripped: DateTime.utc(y, m, d)).
   /// Merged across all cached months.
-  final Map<DateTime, List<MaintenanceEntrySummary>> eventsByDay;
+  final Map<DateTime, List<CalendarEvent>> eventsByDay;
 
   /// Cached month keys — each is DateTime.utc(year, month) with day=1 implicit.
   final Set<DateTime> loadedMonths;
@@ -36,8 +41,9 @@ class CalendarState {
 
   CalendarState copyWith({
     CalendarLoadStatus? status,
-    Map<DateTime, List<MaintenanceEntrySummary>>? eventsByDay,
+    Map<DateTime, List<CalendarEvent>>? eventsByDay,
     Set<DateTime>? loadedMonths,
+    CalendarFilter? filter,
     Object? error,
     bool clearError = false,
   }) {
@@ -45,16 +51,20 @@ class CalendarState {
       status: status ?? this.status,
       eventsByDay: eventsByDay ?? this.eventsByDay,
       loadedMonths: loadedMonths ?? this.loadedMonths,
+      filter: filter ?? this.filter,
       error: clearError ? null : (error ?? this.error),
     );
   }
 
-  /// Synchronous lookup for events on a given day.
-  ///
-  /// Normalizes [day] to UTC date so it matches the keys in [eventsByDay].
-  List<MaintenanceEntrySummary> eventsForDay(DateTime day) {
+  /// Returns events for a given day, honoring the current filter.
+  List<CalendarEvent> eventsForDay(DateTime day) {
     final key = DateTime.utc(day.year, day.month, day.day);
-    return eventsByDay[key] ?? const [];
+    final events = eventsByDay[key] ?? const [];
+    return events.where((e) {
+      if (filter == CalendarFilter.maintenance && e is! CalendarEventMaintenance) return false;
+      if (filter == CalendarFilter.subscriptions && e is! CalendarEventSubscription) return false;
+      return true;
+    }).toList();
   }
 }
 
@@ -112,7 +122,7 @@ class CalendarController extends StateNotifier<CalendarState> {
       );
 
       // Merge new events into existing eventsByDay map.
-      final merged = Map<DateTime, List<MaintenanceEntrySummary>>.from(
+      final merged = Map<DateTime, List<CalendarEvent>>.from(
         state.eventsByDay,
       )..addAll(newEvents);
 
@@ -131,11 +141,12 @@ class CalendarController extends StateNotifier<CalendarState> {
     }
   }
 
-  /// Synchronous helper — returns events for [day] from cached state.
-  ///
-  /// Normalizes [day] to UTC date to match [CalendarState.eventsByDay] keys.
-  List<MaintenanceEntrySummary> getEventsForDay(DateTime day) {
-    final key = DateTime.utc(day.year, day.month, day.day);
-    return state.eventsByDay[key] ?? const [];
+  void setFilter(CalendarFilter filter) {
+    state = state.copyWith(filter: filter);
+  }
+
+  /// Synchronous helper — returns filtered events for [day] from cached state.
+  List<CalendarEvent> getEventsForDay(DateTime day) {
+    return state.eventsForDay(day);
   }
 }

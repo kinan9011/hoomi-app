@@ -12192,6 +12192,24 @@ abstract class AppLocalizations {
   /// **'No renewals this month'**
   String get subTrackerCalendarEmpty;
 
+  /// No description provided for @subTrackerCalendarPrev.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous Month'**
+  String get subTrackerCalendarPrev;
+
+  /// No description provided for @subTrackerCalendarNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next Month'**
+  String get subTrackerCalendarNext;
+
+  /// No description provided for @subTrackerCalendarItems.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {1 item} other {{count} items}}'**
+  String subTrackerCalendarItems(int count);
+
   /// No description provided for @subTrackerSavedViewsTitle.
   ///
   /// In en, this message translates to:
