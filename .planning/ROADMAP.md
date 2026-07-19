@@ -10,7 +10,7 @@
 - [x] **v3.0 Complete Web Frontend Parity** — Phases 41-48 (shipped 2026-05-21) — [archive](.planning/milestones/v3.0-ROADMAP.md)
 - [x] **v4.0 Pantry Module** — Phases 49-61 (shipped 2026-05-21)
 - [x] **v5.0 Extended Modules** — Phases 62-65 (shipped 2026-05-22)
-- [x] **v6.0 Production Hardening** — Phases 66-77 (shipped 2026-06-14) — [archive](.planning/milestones/v6.0-ROADMAP.md)
+- [x] **v6.0 Production Hardening** — Phases 66-77 (shipped 2026-06-14) — [archive](.planning/milestones/v6.6-ROADMAP.md)
 - [x] **v7.0 Module Expansion** — Phases 78-87 (shipped 2026-07-11)
 - [x] **v7.1 Printing Expansion** — Phases 88-92 (shipped 2026-07-06) — [archive](.planning/milestones/v7.1-ROADMAP.md)
 - [x] **v7.2 Utilities Parity** — Phase 85 (shipped 2026-07-11) — [archive](.planning/milestones/v7.2-ROADMAP.md)
@@ -19,110 +19,223 @@
 - [x] **v7.5 Stability & UX Audit** — Phases 121-128 (shipped 2026-07-12) — [archive](.planning/milestones/v7.5-ROADMAP.md)
 - [x] **v7.5.1 Onboarding & Module Personalization** — Phases 129-138 (shipped 2026-07-13) — [archive](.planning/milestones/v7.5.1-ROADMAP.md)
 - [x] **v7.6 App Correctness & Real Testing** — Phases 140-144 (shipped-with-known-debt 2026-07-13) — [archive](.planning/milestones/v7.6-ROADMAP.md)
-- [x] **v7.7 Test Infrastructure Modernization** — Phases 145-148 (executed 2026-07-13) — partial: 1523 tests pass (94.5%); 91 runtime failures remain (HTTP/network mocks + label drift + auth platform channel). Ship gate blocked per SC-2. — [archive](.planning/milestones/v7.7-ROADMAP.md)
+- [x] **v7.7 Test Infrastructure Modernization** — Phases 145-148 (executed-with-known-debt 2026-07-13) — [archive](.planning/milestones/v7.7-ROADMAP.md)
 - [ ] **v7.7.1 Test Mocks Completion** — Recommended follow-up to address 91 remaining runtime failures (~1-2 days)
-
-## Phases
+- [ ] **v7.8 Printing v1.3 Frontend** — Phases 149-155 (initialized 2026-07-18) — match backend v1.3 contract across Filament/Manufacturer metadata, atomic consumption, auto-archive, external catalog, label presets, WS events + QR rendering
 
 <details>
-<summary>✅ v7.6 App Correctness & Real Testing (Phases 140-144) — SHIPPED-WITH-KNOWN-DEBT 2026-07-13</summary>
+<summary>📋 v7.8 Printing v1.3 Frontend (Phases 149-155) — INITIALIZED 2026-07-18</summary>
 
-- [x] Phase 140: Navigation Chrome Fix (1/1 plans) — completed 2026-07-13
-- [x] Phase 141: Central Date Serialization (1/1 plans) — completed 2026-07-13
-- [x] Phase 142: API Correctness Sweep (1/1 plans) — completed 2026-07-13
-- [x] Phase 143: Real Testing Harness (1/1 plans) — completed 2026-07-13
-- [x] Phase 144: Ship Gate (1/0 plans) — **blocked** on pre-existing test infrastructure failures (81 failing tests in 54 files unrelated to v7.6 scope)
+**Source contracts:**
+- `~/Other/Develope/Hoomi-Modules/printing/docs/flutter-handoff-v1.3.md`
+- `~/Other/Develope/Hoomi-Modules/printing/docs/spoolman-printing-gap-report.md`
 
-Full detail: `.planning/milestones/v7.6-ROADMAP.md`
-**Verdict:** v7.6 source code is clean; ship gate blocked on 81 pre-existing test failures. Reopened as v7.7.
+**Goal:** Implement the Flutter side of the backend's v1.3 printing contract across all six backend phases (19–24). Six functional phases + one ship-gate = 7 phases.
 
 </details>
 
-### v7.7 Test Infrastructure Modernization (Phases 145-148)
+## Phases
 
-- [x] **Phase 145: Controller Test Stub Migration** ✅ — 17 test files updated; `dart analyze test/` 0 errors; cancelToken/viewMode/wasPrimary/dio/super() all fixed
-- [x] **Phase 146: Flutter 3.41 Widget & Storage Mocks** ✅ — Storage mocks consistent (`_InMemorySecureStorage` pattern in 5 files); `NavigationBar` → `InkWell` finder migration
-- [x] **Phase 147: Symbol & API Renames** ✅ (partial) — 70+ mock signatures migrated via class-aware script; `feature_placeholder_view_test` fixed; bulk-fixes to make mocks match production cancelToken args
-- [x] **Phase 148: Ship Gate** 🟡 blocked — analyzer 166 baseline held; live integration tests skip cleanly; **91 runtime test failures remain** (HTTP/network mocks in shell tests, repo Dio mocks, auth platform channel, label drift, RenderFlex overflow)
+### v7.8 Printing v1.3 Frontend (Phases 149-155)
+
+- [ ] **Phase 149: Filament/Manufacturer Metadata (A)** — backend v1.3 phase 19
+- [ ] **Phase 150: Atomic Consumption Primitive (B)** — backend v1.3 phase 20
+- [ ] **Phase 151: Auto-Archive & Weight Cascade (C)** — backend v1.3 phase 21
+- [ ] **Phase 152: External Catalog Browse/Import + QR Scanner (D)** — backend v1.3 phase 22
+- [ ] **Phase 153: Label Presets CRUD (E)** — backend v1.3 phase 23
+- [ ] **Phase 154: WS Events + QR Rendering (F)** — backend v1.3 phase 24
+- [ ] **Phase 155: Ship Gate** — verification + analyze + integration tests
 
 ---
 
 ## Phase Details
 
-### Phase 145: Controller Test Stub Migration
+### Phase 149 (A): Filament/Manufacturer Metadata
 
-**Goal:** Every controller test stub (`test/features/**/*_controller_test.dart` and `*_screen_test.dart`) compiles against the current production controllers by providing all required named constructor parameters; mocktail `when()`/`verify()` calls match the current method signatures.
+**Goal:** Flutter's Filament and Manufacturer Freezed models gain the v1.3 metadata fields (`multiColorDirection`, `finish`, `pattern`, `translucent?`, `glow?`, `externalId` on both, plus `externalId` on Manufacturer). Filament create/edit form exposes the new fields with cross-field validation (`multiColorDirection` requires ≥2 colors) and `externalId` normalization (trim, blank→null, 255-char max, in-group uniqueness). Embedded `manufacturer` JSON object always present on Filament responses.
 
-**Depends on:** Nothing (first v7.7 phase)
+**Depends on:** Nothing (first v7.8 phase)
 
-**Requirements:** TINF-01
+**Requirements:** META-01, META-02, META-03, META-04, META-05, META-06, META-07, META-08, META-09, LOC-01
+
+**Backend contract:** `flutter-handoff-v1.3.md` § Phase 19
 
 **Success Criteria** (what must be TRUE):
 
-  1. The 65 `Required named parameter 'cancelToken'` errors are gone — every controller instantiation in tests passes `cancelToken: cancelToken` (where `cancelToken` is a `CancelToken()` or `mockCancelToken` from `setUp`)
-  2. The 7 `Required named parameter 'viewMode'` errors in `test/features/items/items_list_screen_test.dart` are gone — `ItemsState` constructions include the new required `viewMode`
-  3. The 4 `Required named parameter 'name'` mocktail errors in `test/features/maintenance/` are gone — `when(() => repository.markComplete(any()))` and similar calls include `name: '<method>'` (or the underlying mocktail API change is satisfied)
-  4. The 1 `Required named parameter 'wasPrimary'` error in `test/core/widgets/image_actions_test.dart` and the 1 `Required named parameter 'dio'` error in `test/core/api/dio_provider_test.dart` are gone
-  5. Every `_Fake*Repository` subclass that currently triggers `_instance@... has not been initialized` initializes its `_instance` field in the constructor
-  6. `flutter test test/features/<each-fixed-feature>/` returns 0 failures for every feature whose only failures were TINF-01 patterns
+  1. `Filament` model extended with `multiColorDirection?`, `finish?`, `pattern?`, `translucent?`, `glow?`, `externalId?` — all nullable; `translucent`/`glow` preserve tri-state (null/false/true)
+  2. `Manufacturer` model extended with `externalId?`
+  3. `FilamentCreate` / `FilamentUpdate` accept all 6 new fields; PUT remains full-replacement (omitting a field → server returns stored value or clears if null sent)
+  4. Three new enums registered in `printing_models.dart`: `MultiColorDirection` (`coaxial`/`longitudinal`), `Finish` (`matte`/`glossy`), `Pattern` (`marble`/`sparkle`) — exact lowercase JSON encoding
+  5. `Filament.manufacturer` always non-null-or-explicit-null in JSON (no omission); Flutter decoder tolerates both
+  6. `FilamentFormDialog` shows segmented control for `multiColorDirection` enabled only when `colors.length > 1`, disabled with tooltip otherwise; backend 422 surfaces as inline error
+  7. `Manufacturer` form has `externalId` text field with client-side trim, length validation (≤255), and 422 error mapping for in-group duplicates
+  8. New `app_en.arb` / `app_ar.arb` / `app_de.arb` keys for: `printingMultiColorDirection*`, `printingFinish*`, `printingPattern*`, `printingExternalId*` (~18 keys)
+  9. `flutter analyze lib` returns 0 new errors (166 baseline held); filament + manufacturer widget tests still pass
 
 **Plans:** TBD
 
-### Phase 146: Flutter 3.41 Widget & Storage Mocks
+---
 
-**Goal:** Tests that mock secure storage, find deprecated Flutter widgets, or match widget-tree text expectations are updated to compile and pass under Flutter 3.41.5.
+### Phase 150 (B): Atomic Consumption Primitive
 
-**Depends on:** Phase 145
+**Goal:** Flutter's weight-adjust sheet gains two new modes (By length, From scale) on top of the legacy By-weight (absolute-setpoint, now refactored). New repo methods `useSpool({weight|length})` and `measureSpool(grossGrams)`. `adjustSpoolWeight` (PATCH) routes through the same atomic primitive (no parallel code path). `firstUsedAt`/`lastUsedAt` timestamps rendered on spool detail. Optimistic-concurrency 409 surfaces as inline retry button.
 
-**Requirements:** TINF-02
+**Depends on:** Phase 149 (consumes the new metadata fields for `density`/`diameter` in length→weight conversion)
+
+**Requirements:** CONS-01, CONS-02, CONS-03, CONS-04, CONS-05, CONS-06, CONS-07, CONS-08, CONS-09, CONS-10
+
+**Backend contract:** `flutter-handoff-v1.3.md` § Phase 20
 
 **Success Criteria** (what must be TRUE):
 
-  1. The 5 `_MemoryStorage can't be assigned to FlutterSecureStorage` errors in `test/features/auth/*_test.dart` and `test/features/dashboard/dashboard_screen_test.dart` are gone — tests mock `FlutterSecureStorage` directly (e.g., via `MockFlutterSecureStorage` from `flutter_secure_storage_platform_interface`, or by making the `_FakeTokenStore` extend `FlutterSecureStorage` with `_MemoryStorage`-equivalent in-memory backing)
-  2. The 7 `NavigationBar` / `Dashboard` text runtime failures in `test/core/routing/adaptive_shell_test.dart` are gone — widget finders and text expectations match Flutter 3.41's widget tree (the post-3.32 `NavigationBar` removal is reflected in test expectations, OR tests find a different widget like `BottomNavigationBar` / `NavigationDestinations`)
-  3. Any test-side use of deprecated Material 3 APIs (`Radio.groupValue`, `onChanged` post-3.32, `value` on form fields) is migrated to the 3.41 replacements (e.g., `RadioGroup`)
-  4. `flutter test test/features/auth/ test/features/dashboard/ test/core/routing/adaptive_shell_test.dart` returns 0 failures
+  1. New `useSpool(id, {useWeightG?, useLengthMm?})` and `measureSpool(id, {grossWeightG})` repo methods — request DTOs match backend shapes exactly; 422 surfaced as inline field-level errors
+  2. Sending both weight+length OR neither returns 422 — sheet shows `"Choose one of: weight or length"` inline error
+  3. Negative values rejected with 422 — sheet shows inline error
+  4. `PrintingWeightAdjustSheet` rebuilt with 3 tabs: "By weight (used)", "By length", "From scale" — current "advanced delta" mode deprecated; absolute-setpoint refactored to call the atomic primitive
+  5. Length→weight conversion delegates to backend (no client-side math); client validates input format only
+  6. Scale tab validates `grossWeightG > emptySpoolWeight`; otherwise 422 inline error
+  7. Optimistic-concurrency exhaustion surfaces as 409 + retry button on sheet
+  8. Spool detail screen shows `firstUsedAt` and `lastUsedAt` in the metadata section; both timestamps update on next `/use` or `/measure` response
+  9. `adjustSpoolWeight` (PATCH) marked internal — calls `/use` with computed delta when going from current→new; legacy absolute-setpoint behavior preserved if value matches current
+  10. New `app_en.arb` keys: `printingWeightAdjustMode*` (3 keys), `printingWeightAdjustMeasure*` (5 keys), `printingConsumptionFirstUsed`/`printingConsumptionLastUsed`
+  11. Spool repository mock tests for `/use` (weight and length paths), `/measure`, optimistic-concurrency 409
 
 **Plans:** TBD
 
-### Phase 147: Symbol & API Renames
+---
 
-**Goal:** Tests no longer reference symbols, files, or APIs that have been removed or renamed in production code; tests are rewritten where the underlying functionality was removed (rather than just renaming along).
+### Phase 151 (C): Auto-Archive & Weight Cascade
 
-**Depends on:** Phase 146
+**Goal:** Settings UI exposes `autoArchiveEmpty` toggle. Spool card visually distinguishes auto-archived from user-archived. Empty-spool-weight cascade (callers omit → filament.spoolWeight → filament.manufacturer.emptySpoolWeight → 0) and spool-weight cascade (filament.spoolWeight ← manufacturer.emptySpoolWeight) wire through the existing create forms — no client cascade math, all server-enforced. Snackbars surface auto-archive transitions triggered by WS events.
 
-**Requirements:** TINF-03
+**Depends on:** Phase 150 (race-safe atomic primitive is the chokepoint for archive/unarchive)
+
+**Requirements:** ARCH-01, ARCH-02, ARCH-03, ARCH-04, ARCH-05, ARCH-06, ARCH-07, ARCH-08
+
+**Backend contract:** `flutter-handoff-v1.3.md` § Phase 21
 
 **Success Criteria** (what must be TRUE):
 
-  1. `test/core/websocket/websocket_provider_test.dart` no longer references `wsEventListenerProvider` — either the symbol is restored in production code or the test is rewritten to use whatever the current websocket provider exports
-  2. `test/core/websocket/websocket_service_test.dart` no longer references the bare `environment` map — uses whatever the current env-accessor exposes (`Env.X`, `AppEnv.X`, etc.)
-  3. `test/features/auth/auth_app_flow_test.dart` no longer imports `package:hoomi_app/core/app.dart` or calls `HoomiApp()` — updated to whatever the current top-level app widget is
-  4. `test/core/routing/app_router_test.dart`'s `_FakeServerPreferencesStore()` super call gets the now-required positional args
-  5. `test/features/locations/taxonomy_controller_test.dart`'s `showItems` / `toggleShowItems` references are removed or rewritten — if the production toggle was removed, the test is deleted; if it was renamed, the test follows
-  6. `test/features/admin/admin_repository_28_test.dart`'s `LandingPageContent.content` getter reference and `test/features/admin/admin_controllers_28_test.dart`'s `LandingPageContent(content: ...)` ctor call align with the current `LandingPageContent` definition
-  7. `test/features/admin/collections_controller_test.dart`'s `AdminCollection(ownerEmail: ...)` aligns with the current model
-  8. `test/features/scanner/data/scanner_controller_test.dart` passes the now-required positional arg to `ScannerController`
-  9. `test/features/shell/quick_create_fab_test.dart`'s `repository:` parameter aligns with the current `QuickCreateFab`
-  10. `flutter test test/features/admin/ test/features/locations/ test/features/scanner/ test/features/shell/ test/core/websocket/ test/core/routing/app_router_test.dart` returns 0 failures
+  1. `Settings` model gains `autoArchiveEmpty: bool` (default true) — surfaced in `PrintingSettingsScreen`
+  2. Toggle change persists via existing `PUT /printing/settings`; `flutter_secure_storage`-backed settings cache invalidated
+  3. Spool card shows badge/icon when `autoArchived=true` vs `archived=true && autoArchived=false` — different labels (auto vs manual)
+  4. Spool create form omits `emptySpoolWeight` field optionally; when omitted, server cascades; form sends `null`/`empty` rather than guessing the cascade
+  5. Filament create form omits `spoolWeight` field optionally; server cascade enforced
+  6. Update forms (PUT) explicitly send current values back — no silent cascade risk
+  7. WS event listener (`printing_spool_event_listener.dart`) handles `printing.spool.updated` payload including `autoArchiveEmpty` evaluation — auto-archive snackbar shown when a previously-active spool flips to `autoArchived=true`
+  8. Manual archive (long-press / popup menu) and auto-archive visually distinct — UI never overrides manual archive (server-side invariant, but client doesn't offer a "auto-unarchive" button for manual-archived spools)
+  9. Settings screen toggle persistence tested via widget test (`printing_settings_screen_test`)
+  10. New `app_en.arb` keys: `printingAutoArchiveEmpty`, `printingAutoArchiveExplanation`, `printingSpoolCardAutoArchived`, `printingSpoolCardUserArchived`, `printingExternalCatalogEnabled` (~5 keys)
 
 **Plans:** TBD
 
-### Phase 148: Ship Gate
+---
 
-**Goal:** The full offline test suite is green; live integration continues to skip cleanly; verification report records the new zero-failure state and the milestone audit passes.
+### Phase 152 (D): External Catalog Browse/Import + QR Scanner
 
-**Depends on:** Phase 147
+**Goal:** Dedicated catalog browse screen with search + pagination, one-click import with optional overrides, manufacturer match-or-create. QR scanner screen (frontend-only) decodes `WEB+HOOMI:S-{id}` and `{baseUrl}/printing/spools/{id}` URIs and navigates to spool detail. Setting `externalCatalogEnabled` exposed; browse endpoint reads cache regardless.
 
-**Requirements:** TINF-04
+**Depends on:** Phase 149 (uses filament `externalId` for import); Phase 151 (uses `externalCatalogEnabled` setting)
+
+**Requirements:** CAT-01, CAT-02, CAT-03, CAT-04, CAT-05, CAT-06, CAT-07, CAT-08, CAT-09, CAT-10, CAT-11, QR-05
+
+**Backend contract:** `flutter-handoff-v1.3.md` § Phase 22
 
 **Success Criteria** (what must be TRUE):
 
-  1. `flutter analyze lib --no-fatal-infos` reports 0 errors (baseline of 166 info/warnings held)
-  2. `flutter test --no-pub` reports 0 failures (full offline suite, ~1300+ tests)
-  3. `flutter test test/integration/live_round_trip_test.dart` reports 0 failures with 3 skipped (env vars absent)
-  4. A verification report records the analyzer delta (should be 0), the test failure count delta (81 → 0), and the routing test chrome coverage from v7.6 Phase 140 still holds (Phase 144 SC-3 contract preserved)
-  5. Milestone audit passes (verifies Phases 145-147 collectively delivered TINF-01..03 and Phase 148 verified TINF-04)
+  1. New `ExternalFilament` and `ExternalFilamentImportRequest` Freezed models in `printing_models.dart`
+  2. New `PrintingRepository.browseCatalog({q?, page, limit})` and `importCatalogEntry(externalId, {overrides?})` methods
+  3. New `printing_api_paths.dart` constants: `externalFilaments`, `externalMaterials`, `importExternalFilament(id)` builder
+  4. `PrintingCatalogScreen` route registered in GoRouter + manifest (`/printing/catalog`) with search bar, paginated list (page+limit query), pull-to-refresh
+  5. Tap on catalog row opens `PrintingCatalogImportSheet` (preview + override fields: name, material, density, diameter, colors) → POST import → success snackbar + navigate to filament detail
+  6. "Import from catalog" button added to `PrintingFilamentFormDialog` opening the browse sheet
+  7. 422 on duplicate-import (per-group externalId uniqueness) surfaces as inline error
+  8. 404 on stale catalog entry surfaces as inline error with "Sync catalog" CTA
+  9. New `PrintingQRScanScreen` with `mobile_scanner` (formats: `qr_code`, `data_matrix`, `aztec`, `pdf417`) — decodes both URI forms and pushes SpoolDetailScreen
+  10. QR scanner FAB on `PrintingDashboardScreen` and in scanner fallback menu
+  11. Deep-link handler in `adaptive_shell.dart` matches `WEB+HOOMI:S-*` URI scheme (custom scheme, opens app directly), routes to `PrintingSpoolDetailScreen`
+  12. New `app_en.arb` keys: `printingCatalog*` (search/noResults/import/etc, ~10 keys), `printingQRScanner*` (3 keys)
+  13. Repository mock tests for browse (paginated) + import (success, 422 duplicate, 404 stale)
+
+**Plans:** TBD
+
+---
+
+### Phase 153 (E): Label Presets CRUD
+
+**Goal:** Five new endpoints wired through repo, three Freezed model trios (`LabelPreset`, `LabelPresetCreate`, `LabelPresetUpdate`), full CRUD UI (list, create, edit, delete) with all 15 fields including `paperSize=custom` validation requiring `widthMm`/`heightMm`, `qrDisplayMode` 4-option selector, `template` ≤50 chars. Group-scoped; one group cannot read another's presets.
+
+**Depends on:** Phase 154 (consumes `qrDisplayMode` mapping for label rendering)
+
+**Requirements:** LBL-01, LBL-02, LBL-03, LBL-04, LBL-05, LBL-06, LBL-07, LBL-08, LBL-09, LBL-10
+
+**Backend contract:** `flutter-handoff-v1.3.md` § Phase 23
+
+**Success Criteria** (what must be TRUE):
+
+  1. Three new Freezed models in `printing_models.dart`: `LabelPreset`, `LabelPresetCreate` (omit `id`/`createdAt`/`updatedAt`), `LabelPresetUpdate` (full-replacement; `widthMm`/`heightMm` nullable to allow clearing)
+  2. `PaperSize` enum: `A4`, `Letter`, `62mm`, `custom`
+  3. `QRDisplayMode` enum: `url`, `webscheme`, `both`, `none`
+  4. `PrintingRepository.getLabelPresets/getLabelPreset/createLabelPreset/updateLabelPreset/deleteLabelPreset` — 5 new methods
+  5. `printing_api_paths.dart`: `labelPresets`, `labelPresetById(id)` constants
+  6. `PrintingLabelPresetsScreen` route (`/printing/label-presets`) — list with FAB + popup menu (delete); tap row opens edit form
+  7. `PrintingLabelPresetFormDialog` — name field, paperSize 4-option segmented control, conditional width/height rows enabled only when `custom`, columns/rows numeric inputs, 4× margin numeric inputs, perItemCopies numeric, template text input (≤50 chars), qrDisplayMode 4-option segmented control
+  8. Client-side validation: name required; `paperSize=custom` → both widthMm+heightMm required; margins ≥ 0
+  9. Delete confirm dialog with "Delete preset" CTA — destructive style
+  10. Settings → "Label presets" navigation tile OR standalone module entry — choose the path with least duplicate navigation
+  11. New `app_en.arb` keys: `printingLabelPreset*` (~25 keys covering all fields and CRUD states)
+  12. Repository mock tests for list/create/update/delete (including 422 paperSize=custom missing dims, 422 duplicate name)
+
+**Plans:** TBD
+
+---
+
+### Phase 154 (F): WS Events + QR Rendering
+
+**Goal:** All 16 new durable WS topics wired through `WebSocketEvent` union and `printing_spool_event_listener.dart` refetch handlers. QR rendering mode mapping documented (`webscheme` → `WEB+HOOMI:S-{id}` only; `url` → `{baseUrl}/printing/spools/{id}` only; `both` → two QRs; `none` → no QR). `Locations` integration: spool create form picks from `/locations`, persists `locationId`.
+
+**Depends on:** Phases 149-153 (consumes all prior layer changes)
+
+**Requirements:** EVT-01, EVT-02, EVT-03, EVT-04, EVT-05, EVT-06, EVT-07, EVT-08, EVT-09, EVT-10, EVT-11, EVT-12, EVT-13, QR-01, QR-02, QR-03, QR-04, QR-05, QR-06, LOC-01, LOC-02
+
+**Backend contract:** `flutter-handoff-v1.3.md` § Phase 24 + § QR Label URI scheme
+
+**Success Criteria** (what must be TRUE):
+
+  1. `WebSocketEvent` union in `core/websocket/websocket_event.dart` extended with 16 new event variants: `printingFilamentCreated/Updated/Deleted`, `printingManufacturer{…}`, `printingSpool{Created,Updated,Deleted,Batch}`, `printingPrinter{…}`, `printingSettingsUpdated`, `printingLabelPreset{…}` (each marked `durable: true`)
+  2. `printing_spool_event_listener.dart` event-handler map extended — each handler invalidates the correct Riverpod provider (filaments, manufacturers, spools, printers, settings, label-presets) or refetches by id
+  3. `printing.spool.batch` payload `{action, ids}` triggers one aggregate invalidation covering all listed ids
+  4. Existing events `printing.spool.low` and `printing.spool.empty` continue working unchanged (regression-tested)
+  5. `QRDisplayMode` mapping table implemented in printing repo / model: `webscheme` → emit only `WEB+HOOMI:S-{id}`; `url` → emit only `{baseUrl}/printing/spools/{id}`; `both` → emit both as two QRs; `none` → omit
+  6. `baseUrl` resolves from app settings (server URL config); fallback if unset shows "Configure server URL in Settings" inline message instead of crashing
+  7. Spool create/edit form lists host locations via `GET /locations` (host-owned endpoint); populates `locationId` on submit
+  8. Spool detail screens show `location.name` (resolved via cached locations lookup) with tap-to-location-detail navigation
+  9. New `app_en.arb` keys: `printingWS*` (3-5 keys for snackbar messages), `printingQRMode*` (already added in Phase 153 — verify), `printingLocation*` (3 keys)
+  10. Widget tests for event-driven refetch (mock WebSocket fire → providers invalidated); integration smoke test covering full CRUD round trip
+
+**Plans:** TBD
+
+---
+
+### Phase 155: Ship Gate
+
+**Goal:** The v7.8 implementation is integration-tested against the live backend (or recorded fixtures), `flutter analyze` holds the 166 baseline, all 65 v1 requirements verified, and a milestone audit + verification report record the v1.3 printing frontend delivery.
+
+**Depends on:** Phase 154
+
+**Requirements:** All v1 requirements (META, CONS, ARCH, CAT, LBL, EVT, QR, LOC)
+
+**Success Criteria** (what must be TRUE):
+
+  1. `flutter analyze lib --no-fatal-infos` returns 0 errors (166 baseline info/warnings held)
+  2. `flutter analyze test` returns 0 errors
+  3. All new repository methods have mock tests with at least one success + 422/409/404 path per method (~30 new tests across Phases 149-154)
+  4. New screens have widget tests with mocktail-stubbed repos (catalog browse, label-preset form, QR scanner, settings autoArchiveEmpty toggle, weight-adjust 3-mode sheet)
+  5. `PrintingSpoolEventListener` has tests covering all 16 new event topics + the 2 existing (`printing.spool.low` / `.empty`)
+  6. Live integration round-trip: filament CRUD, spool `/use`+`/measure`, auto-archive toggle via Settings, external catalog browse+import (requires backend seeded catalog), label-preset CRUD — all reachable end-to-end without 5xx
+  7. Deep-link round-trip: scan `WEB+HOOMI:S-{id}` mock QR → app opens to spool detail
+  8. Milestone audit passes (verifies Phases 149-154 collectively delivered all v1.3 requirements)
+  9. BACKLOG SCAN: pending `resolves_phase` todos from previous milestones re-evaluated; either assigned to a v7.8 phase or left for v7.7.1 (test mocks completion)
 
 **Plans:** TBD
 
@@ -132,22 +245,30 @@ Full detail: `.planning/milestones/v7.6-ROADMAP.md`
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 145. Controller Test Stub Migration | 0/TBD | Not started | — |
-| 146. Flutter 3.41 Widget & Storage Mocks | 0/TBD | Not started | — |
-| 147. Symbol & API Renames | 0/TBD | Not started | — |
-| 148. Ship Gate | 0/TBD | Not started | — |
+| 149. Filament/Manufacturer Metadata (A) | 0/TBD | Not started | — |
+| 150. Atomic Consumption Primitive (B) | 0/TBD | Not started | — |
+| 151. Auto-Archive & Weight Cascade (C) | 0/TBD | Not started | — |
+| 152. External Catalog Browse/Import + QR Scanner (D) | 0/TBD | Not started | — |
+| 153. Label Presets CRUD (E) | 0/TBD | Not started | — |
+| 154. WS Events + QR Rendering (F) | 0/TBD | Not started | — |
+| 155. Ship Gate | 0/TBD | Not started | — |
 
-## Coverage: v7.7 Requirements
+## Coverage: v7.8 Requirements
 
-**Total:** 4 requirements mapped to 4 phases — 0 unmapped
+**Total:** 65 v1 requirements mapped to 7 phases — 0 unmapped
 
 | Phase | Requirements | Count |
 |-------|---------------|-------|
-| 145 | TINF-01 | 1 |
-| 146 | TINF-02 | 1 |
-| 147 | TINF-03 | 1 |
-| 148 | TINF-04 | 1 |
+| 149 (A) | META-01..09 + LOC-01 | 10 |
+| 150 (B) | CONS-01..10 | 10 |
+| 151 (C) | ARCH-01..08 | 8 |
+| 152 (D) | CAT-01..11 + QR-05 | 12 |
+| 153 (E) | LBL-01..10 | 10 |
+| 154 (F) | EVT-01..13 + QR-01..06 + LOC-01..02 | 20 |
+| 155 | All | (verification gate) |
+
+> Note: LOC-01 is mapped to both 149 (existence check) and 154 (consumption in spool form). Verifier should treat it as 154 ownership to avoid double-counting.
 
 ---
 
-*Roadmap updated: 2026-07-13 (v7.7 added; v7.6 status changed to shipped-with-known-debt)*
+*Roadmap updated: 2026-07-18 (v7.8 Printing v1.3 Frontend initialized — 7 phases 149-155; 65 v1 REQ-IDs mapped)*
