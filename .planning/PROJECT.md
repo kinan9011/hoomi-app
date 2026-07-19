@@ -18,15 +18,21 @@ Users can reliably find, manage, and update their home inventory across devices 
 **Architecture:** Feature-first clean architecture with `core/` for shared infrastructure (including EventBus, AnalyticsService, BackgroundTaskService) and `features/` for 24+ product modules. All family providers use `.autoDispose`. Router uses RouterNotifier pattern. EventBus decouples WebSocket from feature controllers.  
 **Production status:** Crash reporting (Sentry), analytics (Firebase), push notifications (FCM), CI/CD (GitHub Actions), build flavors (dev/staging/prod), accessibility (WCAG Semantics + text scaling), session security (inactivity timeout + biometric gate).
 
-## Current Milestone: v7.6 App Correctness & Real Testing
+## Current Milestone: v7.8 Printing v1.3 Frontend
 
-**Goal:** Fix confirmed live bugs in navigation chrome (back button + drawer resolution), unify date serialization to match the backend's actual schema, sweep and fix broken API calls, and add real testing (widget + unit + live integration) so regressions are caught going forward.
+**Goal:** Match the backend's v1.3 printing contract end-to-end on the Flutter side — metadata fields, atomic consumption primitive, auto-archive hook, external catalog browse+import, label preset CRUD, WS event refetching, QR deep-link scanner, and settings toggles.
 
-**Target features:**
-- **Nav chrome fix:** `adaptive_shell.dart`'s `routeChrome()`/`isFullscreen()` resolve most-specific route (not first-prefix-match) and handle parameterized (`:id`) segments; reconcile `fullscreen`/`show_drawer`/`show_back_button` manifest flags so primary screens keep their drawer and detail screens get a back button
-- **Central date serialization:** new `lib/core/api/api_date.dart` (`apiDateOnly` / `apiDateTime`), field choice driven by the live backend OpenAPI schema (`/openapi.json`), replacing 5 divergent ad-hoc per-model date serializers
-- **API correctness sweep:** diff every repository call against the OpenAPI schema; fix confirmed breakages (subscription-status 404, onboarding pre-auth 401 legacy path) plus any newly surfaced
-- **Real testing harness:** widget tests for nav chrome per route class, unit tests for date serialization, live create/read/update integration round-trips per module against the real backend
+**Source contracts:**
+- `~/Other/Develope/Hoomi-Modules/printing/docs/flutter-handoff-v1.3.md` — endpoint catalog, Dart model deltas, QR scheme, WS events
+- `~/Other/Develope/Hoomi-Modules/printing/docs/spoolman-printing-gap-report.md` — gap analysis that drove the backend v1.3 scope
+
+**Target features (mapped to backend phases 19–24, executed as frontend Phases A–F):**
+- **Phase A (← backend 19):** Filament + Manufacturer metadata fields (`multiColorDirection`, `finish`, `pattern`, `translucent?`, `glow?`, `externalId`). Embedded manufacturer on Filament responses. Cross-field 422 rule. PUT full-replacement semantics. `externalId` trim/blank/null/255-char/unique-in-group normalization. New enums: multiColorDirection (coaxial/longitudinal), finish (matte/glossy), pattern (marble/sparkle).
+- **Phase B (← backend 20):** Atomic consumption primitive in repo + weight-adjust sheet. `useSpool({weight|length})` (mutually exclusive, 422 on both/neither), `measureSpool(grossGrams)` (tare + used subtraction, clamped delta). `firstUsedAt`/`lastUsedAt` semantic timestamps returned on every SpoolOut response. `adjustSpoolWeight` (PATCH) now routes through the same primitive (3-retry optimistic concurrency → 409 on exhaustion).
+- **Phase C (← backend 21):** Auto-archive-on-empty + auto-unarchive hook (server-driven, atomic with weight write inside applyDeltaOnce). Settings toggle `autoArchiveEmpty: bool`. `autoArchived` flag distinguishes user-archive from auto. Empty-spool-weight cascade on `POST /spools` and `POST /spools/batch`: explicit caller → filament.spoolWeight → filament.manufacturer.emptySpoolWeight → 0. Spool-weight cascade on `POST /filaments`: manufacturer.emptySpoolWeight → spoolWeight. Update endpoints do not cascade.
+- **Phase D (← backend 22):** External catalog browse + import. `GET /external/filaments?q&page&limit` (paginated, not tenant-scoped, includes cached `ExternalFilament` rows with manufacturerExternalId/Name, material, density, diameter, colorHex, fetchedAt). `GET /external/materials` alias. `POST /external/filaments/{externalId}/import` with optional overrides (name/material/density/diameter/colors) → returns new FilamentOut. Manufacturer match-or-create by `externalId`. Per-group externalId uniqueness enforces 422 on repeat imports. Setting `externalCatalogEnabled: bool` toggles the sync goroutine; browse endpoint reads cache regardless. QR scanner (frontend-only, no backend) decodes `WEB+HOOMI:S-{id}` and `{baseUrl}/printing/spools/{id}` URIs, navigates to spool detail.
+- **Phase E (← backend 23):** Label preset CRUD (group-scoped). 15 fields including paperSize (A4/Letter/62mm/custom with widthMm/heightMm required for custom), columns/rows, per-side margins, perItemCopies, template (≤50 chars, free-form), qrDisplayMode (url/webscheme/both/none). New `LabelPreset`/`LabelPresetCreate`/`LabelPresetUpdate` model trios + 5 repo methods + path constants. Batch/PDF render remains deferred (depends on host labelmaker module's `POST /labelmaker/spool/batch`).
+- **Phase F (← backend 24):** Wire 16 new durable WS events (`printing.filament.created/updated/deleted`, `printing.manufacturer.{created,updated,deleted}`, `printing.spool.{created,updated,deleted,batch}`, `printing.printer.{created,updated,deleted}`, `printing.settings.updated`, `printing.label_preset.{created,updated,deleted}`). Event handlers refetch by id (consumer invalidates affected Riverpod providers). QR rendering mode mapping `qrDisplayMode` → `WEB+HOOMI:S-{id}` only / `{baseUrl}/printing/spools/{id}` only / both (two QRs on label) / none. `Locations` — host-owned endpoint consumption, no printing-owned `Location` model (out of scope, deferred).
 
 ## Requirements
 
@@ -57,6 +63,9 @@ Users can reliably find, manage, and update their home inventory across devices 
 - ✓ Verify each phase with code generation, `flutter analyze --no-fatal-infos`, and a Linux smoke run when feasible — v1.0
 - ✓ Stability + UX audit pass: manifest-driven nav, API repair, tests, perf, a11y, crash hardening — v7.5 (nav-chrome flags verified passing at ship time; a 2026-07-13 code audit found the shell's route-matching logic still resolves the wrong chrome for parameterized/child routes — re-fix scoped as v7.6 Phase 1)
 - ✓ Onboarding wizard (5 steps) + per-user module gating (drawer/router/settings/dashboard), local-first draft persistence with post-login flush — v7.5.1
+- ✓ Nav chrome flags (show_drawer/show_back_button/fullscreen) manifest-driven across 170 routes — v7.5 (re-fix scoped to v7.6 Phase 1)
+- ✓ App correctness re-fix: most-specific route matching in `adaptive_shell.dart`, central date serialization `lib/core/api/api_date.dart`, OpenAPI-driven API endpoint sweep, real testing harness — v7.6 (shipped-with-known-debt: 81 pre-existing test failures rolled into v7.7)
+- ✓ Test infrastructure modernization: controller stub migration, Flutter 3.41 widget/storage mocks, symbol + API renames across 70+ mock signatures — v7.7 (executed-with-known-debt: compilation 0 errors, 94.5% tests pass, **91 runtime failures** remain — see `v7.7-MILESTONE-AUDIT.md`)
 
 ### Active
 
@@ -65,6 +74,7 @@ Users can reliably find, manage, and update their home inventory across devices 
 - [ ] Expenses module Flutter frontend (compliance): accounts (rename from wallets), tags, templates, exchange rates, import, receipts, statistics, explorers, MCP, format preferences — v7.4 ✅ COMPLETE
 - [ ] Expenses module Flutter frontend (initial): wallets, categories, transactions, budgets, recurring rules, debts, events, CSV, bills, dashboard widget — v7.0 ⚠️ partial; path + endpoint divergences + invented endpoints must be remediated in v7.4
 - [ ] App correctness re-fix: nav chrome (back button + drawer resolution bugs), central date serialization, full API endpoint sweep, real testing harness (widget + unit + live integration) — v7.6 ACTIVE
+- [ ] Printing v1.3 Flutter frontend: filament/manufacturer metadata (multiColorDirection, finish, pattern, translucent, glow, externalId), atomic /use + /measure primitive with firstUsedAt/lastUsedAt, auto-archive-on-empty + weight cascade, external catalog browse+import with QR scanner, LabelPreset CRUD with qrDisplayMode mapping, 16 new WS event handlers — v7.8 ACTIVE
 
 ### Out of Scope
 
@@ -126,4 +136,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state.
 
 ---
-*Last updated: 2026-07-13 — v7.5.1 milestone complete (v7.5 retroactively archived alongside it); v7.6 not yet defined*
+*Last updated: 2026-07-18 — v7.8 Printing v1.3 Frontend milestone initialized; backend v1.3 contract handoff received*
