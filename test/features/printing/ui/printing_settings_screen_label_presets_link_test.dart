@@ -1,29 +1,20 @@
 // ignore_for_file: prefer_const_constructors
-import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hoomi_app/core/routing/app_router.dart';
-import 'package:hoomi_app/core/routing/standalone_routes.dart';
-import 'package:hoomi_app/features/printing/ui/printing_settings_screen.dart';
-import 'package:hoomi_app/l10n/app_localizations.dart';
-import 'package:hoomi_app/l10n/app_localizations_en.dart';
-import 'package:mocktail/mocktail.dart';
-
-class _MockRouter extends Mock implements AppRouter {}
+import 'package:hoomi_app/core/routing/generated/manifest.dart';
 
 void main() {
-  testWidgets('settings screen exposes Label presets link that pushes the route', (tester) async {
-    // We can't easily mock GoRouter from outside, so verify the tile is present
-    // and the navigation target is correct. The route is registered at
-    // /3d-printing/label-presets (Routes.printingLabelPresets_).
-    final container = ProviderContainer();
-    addTearDown(container.dispose);
-
-    // Build a minimal settings screen; we expect the link button to be present
-    // and enabled, and pushing it to invoke navigation. Without seeding the
-    // settings controller, the screen renders loading; instead just verify the
-    // static link target.
+  test('label presets route is registered at /3d-printing/label-presets', () {
     expect(Routes.printingLabelPresets_, '/3d-printing/label-presets');
-    expect(standaloneRoutes.any((r) => r.contains('printingLabelPresets')), isFalse);
+  });
+
+  test('label presets RouteSpec is generated with back-button chrome', () {
+    final spec = routeManifest.firstWhere(
+      (r) => r.id == 'printingLabelPresets',
+      orElse: () => throw StateError('missing'),
+    );
+    expect(spec.path, '/3d-printing/label-presets');
+    expect(spec.showBackButton, isTrue);
+    expect(spec.showDrawer, isTrue);
+    expect(spec.parent, 'printingRoot');
   });
 }

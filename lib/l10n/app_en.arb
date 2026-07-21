@@ -8195,5 +8195,157 @@
   "printingScanSpoolFallbackAction": "Look up a Hoomi spool",
   "@printingScanSpoolFallbackAction": {
     "description": "Secondary action label that opens the printing scanner from the generic scanner/manual lookup surfaces"
+  },
+  "printingLabelPresetsTitle": "Label presets",
+  "@printingLabelPresetsTitle": {
+    "description": "Title of the label presets list screen and the printing settings link"
+  },
+  "printingLabelPresetsSettingsLink": "Label presets",
+  "printingLabelPresetsNew": "New preset",
+  "printingLabelPresetsListEmpty": "No presets yet — create one to get started.",
+  "printingLabelPresetsListError": "Couldn't load label presets.",
+  "printingLabelPresetEdit": "Edit preset",
+  "printingLabelPresetNameLabel": "Name",
+  "printingLabelPresetNameRequired": "Name is required.",
+  "printingLabelPresetPaperSizeLabel": "Paper size",
+  "printingLabelPresetPaperSizeA4": "A4",
+  "printingLabelPresetPaperSizeLetter": "Letter",
+  "printingLabelPresetPaperSize62mm": "62 mm",
+  "printingLabelPresetPaperSizeCustom": "Custom",
+  "printingLabelPresetWidthMm": "Width (mm)",
+  "printingLabelPresetHeightMm": "Height (mm)",
+  "printingLabelPresetCustomDimsRequired": "Both width and height are required for custom paper size.",
+  "printingLabelPresetColumns": "Columns",
+  "printingLabelPresetRows": "Rows",
+  "printingLabelPresetMarginTop": "Top margin (mm)",
+  "printingLabelPresetMarginRight": "Right margin (mm)",
+  "printingLabelPresetMarginBottom": "Bottom margin (mm)",
+  "printingLabelPresetMarginLeft": "Left margin (mm)",
+  "printingLabelPresetMarginRequired": "Margin must be ≥ 0.",
+  "printingLabelPresetPerItemCopies": "Copies per item",
+  "printingLabelPresetTemplate": "Template",
+  "printingLabelPresetTemplateTooLong": "Template must be 50 characters or fewer.",
+  "printingLabelPresetQrModeLabel": "QR display mode",
+  "printingLabelPresetQrModeUrl": "URL",
+  "printingLabelPresetQrModeWebscheme": "Web scheme",
+  "printingLabelPresetQrModeBoth": "Both",
+  "printingLabelPresetQrModeNone": "None",
+  "printingLabelPresetDeleteTitle": "Delete preset?",
+  "printingLabelPresetDeleteBody": "This preset will be removed for everyone in this group. This can't be undone.",
+  "printingLabelPresetDeleteCta": "Delete preset",
+  "printingLabelPresetSaveError": "Couldn't save preset.",
+  "printingLabelPresetsCreated": "Preset created.",
+  "printingLabelPresetsUpdated": "Preset updated.",
+  "printingLabelPresetsDeleted": "Preset deleted.",
+  "@printingLabelPresetsSettingsLink": {
+    "description": "Settings screen navigation tile label for the label presets list"
+  },
+  "@printingLabelPresetsNew": {
+    "description": "FAB + empty-state CTA label for creating a new label preset"
+  },
+  "@printingLabelPresetsListEmpty": {
+    "description": "Empty-state message shown when no presets exist for the group"
+  },
+  "@printingLabelPresetsListError": {
+    "description": "Error-state message when fetching the label presets list fails"
+  },
+  "@printingLabelPresetEdit": {
+    "description": "Dialog title when editing an existing label preset"
+  },
+  "@printingLabelPresetNameLabel": {
+    "description": "Form label for the preset name field"
+  },
+  "@printingLabelPresetNameRequired": {
+    "description": "Validator message when the preset name is empty"
+  },
+  "@printingLabelPresetPaperSizeLabel": {
+    "description": "Form section label for the paper-size segmented control"
+  },
+  "@printingLabelPresetPaperSizeA4": {
+    "description": "Segment label for A4 paper size"
+  },
+  "@printingLabelPresetPaperSizeLetter": {
+    "description": "Segment label for Letter paper size"
+  },
+  "@printingLabelPresetPaperSize62mm": {
+    "description": "Segment label for 62mm thermal paper size"
+  },
+  "@printingLabelPresetPaperSizeCustom": {
+    "description": "Segment label for custom paper size"
+  },
+  "@printingLabelPresetWidthMm": {
+    "description": "Form label for the custom paper width (mm)"
+  },
+  "@printingLabelPresetHeightMm": {
+    "description": "Form label for the custom paper height (mm)"
+  },
+  "@printingLabelPresetCustomDimsRequired": {
+    "description": "Validator message when paperSize=custom and width or height is empty"
+  },
+  "@printingLabelPresetColumns": {
+    "description": "Form label for the column count"
+  },
+  "@printingLabelPresetRows": {
+    "description": "Form label for the row count"
+  },
+  "@printingLabelPresetMarginTop": {
+    "description": "Form label for the top margin (mm)"
+  },
+  "@printingLabelPresetMarginRight": {
+    "description": "Form label for the right margin (mm)"
+  },
+  "@printingLabelPresetMarginBottom": {
+    "description": "Form label for the bottom margin (mm)"
+  },
+  "@printingLabelPresetMarginLeft": {
+    "description": "Form label for the left margin (mm)"
+  },
+  "@printingLabelPresetMarginRequired": {
+    "description": "Validator message when a margin field is empty or negative"
+  },
+  "@printingLabelPresetPerItemCopies": {
+    "description": "Form label for the per-item copy count"
+  },
+  "@printingLabelPresetTemplate": {
+    "description": "Form label for the template name field"
+  },
+  "@printingLabelPresetTemplateTooLong": {
+    "description": "Validator message when the template name exceeds 50 characters"
+  },
+  "@printingLabelPresetQrModeLabel": {
+    "description": "Form section label for the QR display-mode segmented control"
+  },
+  "@printingLabelPresetQrModeUrl": {
+    "description": "Segment label for QR display mode URL"
+  },
+  "@printingLabelPresetQrModeWebscheme": {
+    "description": "Segment label for QR display mode webscheme"
+  },
+  "@printingLabelPresetQrModeBoth": {
+    "description": "Segment label for QR display mode both"
+  },
+  "@printingLabelPresetQrModeNone": {
+    "description": "Segment label for QR display mode none"
+  },
+  "@printingLabelPresetDeleteTitle": {
+    "description": "Delete confirm dialog title"
+  },
+  "@printingLabelPresetDeleteBody": {
+    "description": "Delete confirm dialog body explaining the destructive nature"
+  },
+  "@printingLabelPresetDeleteCta": {
+    "description": "Destructive CTA label in the delete confirm dialog"
+  },
+  "@printingLabelPresetSaveError": {
+    "description": "Snackbar message when saving a preset fails"
+  },
+  "@printingLabelPresetsCreated": {
+    "description": "Snackbar message after a successful preset creation"
+  },
+  "@printingLabelPresetsUpdated": {
+    "description": "Snackbar message after a successful preset update"
+  },
+  "@printingLabelPresetsDeleted": {
+    "description": "Snackbar message after a successful preset delete"
   }
 }

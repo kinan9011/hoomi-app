@@ -12027,4 +12027,124 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get printingScanSpoolFallbackAction => 'Hoomi-Spule nachschlagen';
+
+  @override
+  String get printingLabelPresetsTitle => 'Etikettvorlagen';
+
+  @override
+  String get printingLabelPresetsSettingsLink => 'Etikettvorlagen';
+
+  @override
+  String get printingLabelPresetsNew => 'Neue Vorlage';
+
+  @override
+  String get printingLabelPresetsListEmpty =>
+      'Noch keine Vorlagen — erstelle eine, um zu beginnen.';
+
+  @override
+  String get printingLabelPresetsListError =>
+      'Etikettvorlagen konnten nicht geladen werden.';
+
+  @override
+  String get printingLabelPresetEdit => 'Vorlage bearbeiten';
+
+  @override
+  String get printingLabelPresetNameLabel => 'Name';
+
+  @override
+  String get printingLabelPresetNameRequired => 'Name ist erforderlich.';
+
+  @override
+  String get printingLabelPresetPaperSizeLabel => 'Papierformat';
+
+  @override
+  String get printingLabelPresetPaperSizeA4 => 'A4';
+
+  @override
+  String get printingLabelPresetPaperSizeLetter => 'Letter';
+
+  @override
+  String get printingLabelPresetPaperSize62mm => '62 mm';
+
+  @override
+  String get printingLabelPresetPaperSizeCustom => 'Eigenes';
+
+  @override
+  String get printingLabelPresetWidthMm => 'Breite (mm)';
+
+  @override
+  String get printingLabelPresetHeightMm => 'Höhe (mm)';
+
+  @override
+  String get printingLabelPresetCustomDimsRequired =>
+      'Für ein eigenes Papierformat sind Breite und Höhe erforderlich.';
+
+  @override
+  String get printingLabelPresetColumns => 'Spalten';
+
+  @override
+  String get printingLabelPresetRows => 'Zeilen';
+
+  @override
+  String get printingLabelPresetMarginTop => 'Rand oben (mm)';
+
+  @override
+  String get printingLabelPresetMarginRight => 'Rand rechts (mm)';
+
+  @override
+  String get printingLabelPresetMarginBottom => 'Rand unten (mm)';
+
+  @override
+  String get printingLabelPresetMarginLeft => 'Rand links (mm)';
+
+  @override
+  String get printingLabelPresetMarginRequired => 'Rand muss ≥ 0 sein.';
+
+  @override
+  String get printingLabelPresetPerItemCopies => 'Kopien pro Element';
+
+  @override
+  String get printingLabelPresetTemplate => 'Vorlage';
+
+  @override
+  String get printingLabelPresetTemplateTooLong =>
+      'Vorlage darf höchstens 50 Zeichen lang sein.';
+
+  @override
+  String get printingLabelPresetQrModeLabel => 'QR-Anzeigemodus';
+
+  @override
+  String get printingLabelPresetQrModeUrl => 'URL';
+
+  @override
+  String get printingLabelPresetQrModeWebscheme => 'Web-Schema';
+
+  @override
+  String get printingLabelPresetQrModeBoth => 'Beides';
+
+  @override
+  String get printingLabelPresetQrModeNone => 'Kein';
+
+  @override
+  String get printingLabelPresetDeleteTitle => 'Vorlage löschen?';
+
+  @override
+  String get printingLabelPresetDeleteBody =>
+      'Diese Vorlage wird für alle in dieser Gruppe entfernt. Dies kann nicht rückgängig gemacht werden.';
+
+  @override
+  String get printingLabelPresetDeleteCta => 'Vorlage löschen';
+
+  @override
+  String get printingLabelPresetSaveError =>
+      'Vorlage konnte nicht gespeichert werden.';
+
+  @override
+  String get printingLabelPresetsCreated => 'Vorlage erstellt.';
+
+  @override
+  String get printingLabelPresetsUpdated => 'Vorlage aktualisiert.';
+
+  @override
+  String get printingLabelPresetsDeleted => 'Vorlage gelöscht.';
 }

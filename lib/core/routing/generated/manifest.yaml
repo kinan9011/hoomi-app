@@ -575,6 +575,14 @@ routes:
     show_drawer: false
     show_back_button: true
     premium: true
+  - id: printingLabelPresets
+    path: /3d-printing/label-presets
+    module: threeDPrinting
+    parent: printingRoot
+    screen: PrintingLabelPresetsScreen
+    show_in_drawer: false
+    show_drawer: true
+    show_back_button: true
   - id: printingSpoolDetail
     path: /3d-printing/:id
     module: threeDPrinting
