@@ -10590,6 +10590,126 @@ abstract class AppLocalizations {
   /// **'Maximum remaining weight is {max} g'**
   String printingWeightAdjustOverCapSnackbar(String max);
 
+  /// Tab label for weight-based consumption
+  ///
+  /// In en, this message translates to:
+  /// **'By weight (used)'**
+  String get printingWeightAdjustModeByWeight;
+
+  /// Tab label for length-based consumption
+  ///
+  /// In en, this message translates to:
+  /// **'By length'**
+  String get printingWeightAdjustModeByLength;
+
+  /// Tab label for gross scale reading
+  ///
+  /// In en, this message translates to:
+  /// **'From scale'**
+  String get printingWeightAdjustModeFromScale;
+
+  /// Label for the weight-used field in by-weight tab
+  ///
+  /// In en, this message translates to:
+  /// **'Weight used (g)'**
+  String get printingWeightAdjustFieldWeightUsed;
+
+  /// Label for the length-used field in by-length tab
+  ///
+  /// In en, this message translates to:
+  /// **'Length used (mm)'**
+  String get printingWeightAdjustFieldLengthUsed;
+
+  /// Label for the gross weight field in from-scale tab
+  ///
+  /// In en, this message translates to:
+  /// **'Gross weight (g)'**
+  String get printingWeightAdjustFieldGrossWeight;
+
+  /// Submit button label for by-weight and by-length tabs
+  ///
+  /// In en, this message translates to:
+  /// **'Use {mode}'**
+  String printingWeightAdjustSubmitUse(String mode);
+
+  /// Submit button label for from-scale tab
+  ///
+  /// In en, this message translates to:
+  /// **'Record measurement'**
+  String get printingWeightAdjustSubmitRecord;
+
+  /// Helper text shown under the length tab showing filament density and diameter used by the backend for length-to-weight conversion
+  ///
+  /// In en, this message translates to:
+  /// **'Filament density: {density} g/cm³, diameter: {diameter} mm'**
+  String printingWeightAdjustHelperDensity(String density, String diameter);
+
+  /// Helper text shown under the scale tab showing the empty-spool tare weight
+  ///
+  /// In en, this message translates to:
+  /// **'Empty spool tare: {tare} g'**
+  String printingWeightAdjustHelperTare(String tare);
+
+  /// Inline error when both weight and length fields are supplied
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one of: weight or length'**
+  String get printingWeightAdjustErrorChooseOne;
+
+  /// Inline error when a numeric field is negative
+  ///
+  /// In en, this message translates to:
+  /// **'Value must be non-negative'**
+  String get printingWeightAdjustErrorNegative;
+
+  /// Inline error when scale tab gross weight is at or below the empty-spool tare
+  ///
+  /// In en, this message translates to:
+  /// **'Gross weight must exceed empty spool weight'**
+  String get printingWeightAdjustErrorBelowTare;
+
+  /// Generic inline error for unexpected 422 responses
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid value. Check the input and try again.'**
+  String get printingWeightAdjustErrorGeneric;
+
+  /// Inline error surfaced when the server returns HTTP 409 (optimistic-concurrency retry exhaustion). Retry button rendered next to the message.
+  ///
+  /// In en, this message translates to:
+  /// **'Spool was modified by another operation. Retry?'**
+  String get printingWeightAdjustErrorConflict;
+
+  /// Label for the retry button shown on a 409 conflict
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get printingWeightAdjustRetry;
+
+  /// Message shown after a 409 retry attempt also fails. Close button replaces the retry button.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not apply change. Close the sheet and try again.'**
+  String get printingWeightAdjustErrorConflictFinal;
+
+  /// Label for the firstUsedAt timestamp on spool detail screen
+  ///
+  /// In en, this message translates to:
+  /// **'First used'**
+  String get printingConsumptionFirstUsed;
+
+  /// Label for the lastUsedAt timestamp on spool detail screen
+  ///
+  /// In en, this message translates to:
+  /// **'Last used'**
+  String get printingConsumptionLastUsed;
+
+  /// Fallback value when firstUsedAt / lastUsedAt timestamps are null on a spool
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet used'**
+  String get printingConsumptionNotYetUsed;
+
   /// Sheet title for job form (create mode)
   ///
   /// In en, this message translates to:

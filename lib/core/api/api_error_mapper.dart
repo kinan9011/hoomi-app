@@ -80,6 +80,10 @@ class ApiErrorMapper {
       return NotFoundException(message: message, code: code, details: details);
     }
 
+    if (statusCode == 409) {
+      return ConflictException(message: message, code: code, details: details);
+    }
+
     if (statusCode >= 500) {
       return ServerException(message: message, code: code, details: details);
     }
