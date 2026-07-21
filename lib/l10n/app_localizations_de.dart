@@ -12162,7 +12162,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get printingLocationPickerClear => 'Standort entfernen';
 
   @override
-  String get printingCatalogSelectedCount => 'Ausgewählt: {count}';
+  String printingCatalogSelectedCount(int count) => 'Ausgewählt: $count';
 
   @override
   String get printingCatalogBulkImport => 'Auswahl importieren';

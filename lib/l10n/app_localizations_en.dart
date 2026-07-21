@@ -12141,7 +12141,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get printingLocationPickerClear => 'Clear location';
 
   @override
-  String get printingCatalogSelectedCount => 'Selected: {count}';
+  String printingCatalogSelectedCount(int count) => 'Selected: $count';
 
   @override
   String get printingCatalogBulkImport => 'Import selected';

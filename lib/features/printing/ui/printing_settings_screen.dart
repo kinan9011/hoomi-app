@@ -8,6 +8,8 @@ import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
+import '../data/printing_catalog_controller.dart';
+import '../data/printing_repository.dart';
 import '../data/printing_settings_controller.dart';
 import '../models/printing_models.dart';
 
@@ -202,6 +204,23 @@ class _PrintingSettingsScreenState
     final retention = _retentionMonths ?? 12;
     final autoArchive = _autoArchiveEmpty ?? true;
     final externalCatalogEnabled = _externalCatalogEnabled ?? false;
+    final previouslyLoaded = ref.read(printingSettingsControllerProvider).settings;
+    final previouslyEnabled = previouslyLoaded?.externalCatalogEnabled ?? false;
+
+    // Opt-in: turning external catalog ON walks the user through a
+    // confirmation dialog before saving. The dialog explains the network
+    // implication and offers a Cancel that keeps the toggle OFF.
+    if (!previouslyEnabled && externalCatalogEnabled) {
+      final accepted = await _showOptInConfirm(l10n);
+      if (accepted == null) {
+        setState(() => _externalCatalogEnabled = false);
+        return;
+      }
+      if (!accepted) {
+        setState(() => _externalCatalogEnabled = false);
+        return;
+      }
+    }
 
     setState(() => _submitting = true);
     try {
@@ -222,6 +241,11 @@ class _PrintingSettingsScreenState
         ..showSnackBar(
           SnackBar(content: Text(l10n.printingSettingsSavedSnackbar)),
         );
+      // After a successful opt-in, kick off the sync and navigate to the
+      // catalog so the user lands on populated rows without a 24h wait.
+      if (!previouslyEnabled && externalCatalogEnabled) {
+        await _triggerOptInSync(l10n);
+      }
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(
@@ -229,6 +253,54 @@ class _PrintingSettingsScreenState
       ).showSnackBar(SnackBar(content: Text(l10n.printingSettingsSaveError)));
     } finally {
       if (mounted) setState(() => _submitting = false);
+    }
+  }
+
+  /// Returns `true` if confirmed, `false` if rejected, `null` if dismissed
+  /// by tapping outside the dialog.
+  Future<bool?> _showOptInConfirm(AppLocalizations l10n) {
+    return showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.printingCatalogOptInTitle),
+        content: Text(l10n.printingCatalogOptInBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l10n.printingCatalogOptInCancel),
+          ),
+          FilledButton(
+            key: const ValueKey('optInConfirm'),
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(l10n.printingCatalogOptInEnable),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _triggerOptInSync(AppLocalizations l10n) async {
+    try {
+      await ref.read(printingRepositoryProvider).syncExternalCatalog();
+      if (!mounted) return;
+      // Bust the catalog provider cache so the next read picks up fresh
+      // rows — controller chain `..load()` covers the actual GET.
+      ref.invalidate(printingCatalogControllerProvider);
+      if (!mounted) return;
+      context.go(Routes.printingCatalog_);
+    } catch (error) {
+      if (!mounted) return;
+      // Per the contract: setting is saved, sync failure is surfaced but
+      // does not roll back. User can retry by re-opening the catalog.
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(
+          SnackBar(
+            content: Text(
+              l10n.printingCatalogOptInSyncFailed(error.toString()),
+            ),
+          ),
+        );
     }
   }
 

@@ -3669,6 +3669,9 @@
   "printingLocationPickerEmpty": "[ar] No locations yet",
   "printingLocationPickerClear": "[ar] Clear location",
   "printingCatalogSelectedCount": "المحدد: {count}",
+  "@printingCatalogSelectedCount": {
+    "description": "Footer label on the catalog screen showing how many rows are currently selected"
+  },
   "printingCatalogBulkImport": "استيراد المحدد",
   "printingCatalogBulkResults": "نتائج الاستيراد الجماعي",
   "printingCatalogJsonPreview": "استيراد رابط JSON",

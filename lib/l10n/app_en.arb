@@ -8365,6 +8365,9 @@
     "description": "Entry in the location picker that sets the selected location to null"
   },
   "printingCatalogSelectedCount": "Selected: {count}",
+  "@printingCatalogSelectedCount": {
+    "description": "Footer label on the catalog screen showing how many rows are currently selected"
+  },
   "printingCatalogBulkImport": "Import selected",
   "printingCatalogBulkResults": "Bulk import results",
   "printingCatalogJsonPreview": "Import JSON URL",

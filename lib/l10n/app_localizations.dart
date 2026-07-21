@@ -22354,7 +22354,7 @@ abstract class AppLocalizations {
 
   /// In en, this message translates to:
   /// **'Selected: {count}'**
-  String get printingCatalogSelectedCount;
+  String printingCatalogSelectedCount(int count);
 
   /// In en, this message translates to:
   /// **'Import selected'**

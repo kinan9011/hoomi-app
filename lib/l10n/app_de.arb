@@ -582,6 +582,9 @@
   "printingLocationPickerEmpty": "Noch keine Standorte",
   "printingLocationPickerClear": "Standort entfernen",
   "printingCatalogSelectedCount": "Ausgewählt: {count}",
+  "@printingCatalogSelectedCount": {
+    "description": "Footer label on the catalog screen showing how many rows are currently selected"
+  },
   "printingCatalogBulkImport": "Auswahl importieren",
   "printingCatalogBulkResults": "Ergebnisse des Sammelimports",
   "printingCatalogJsonPreview": "JSON-URL importieren",

@@ -12111,7 +12111,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingLocationPickerClear => '[ar] Clear location';
 
   @override
-  String get printingCatalogSelectedCount => 'المحدد: {count}';
+  String printingCatalogSelectedCount(int count) => 'المحدد: $count';
 
   @override
   String get printingCatalogBulkImport => 'استيراد المحدد';
