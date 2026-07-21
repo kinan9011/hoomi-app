@@ -12100,4 +12100,13 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get printingQrMissingBaseUrl =>
       '[ar] Configure server URL in Settings to render this QR.';
+
+  @override
+  String get printingLocationPickerTitle => '[ar] Pick a location';
+
+  @override
+  String get printingLocationPickerEmpty => '[ar] No locations yet';
+
+  @override
+  String get printingLocationPickerClear => '[ar] Clear location';
 }

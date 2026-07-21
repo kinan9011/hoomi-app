@@ -12151,4 +12151,13 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get printingQrMissingBaseUrl =>
       'Konfiguriere die Server-URL in den Einstellungen, um diesen QR-Code zu erzeugen.';
+
+  @override
+  String get printingLocationPickerTitle => 'Standort auswählen';
+
+  @override
+  String get printingLocationPickerEmpty => 'Noch keine Standorte';
+
+  @override
+  String get printingLocationPickerClear => 'Standort entfernen';
 }

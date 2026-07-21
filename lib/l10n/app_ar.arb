@@ -3664,5 +3664,8 @@
   "printingLabelPresetsCreated": "[ar] Preset created.",
   "printingLabelPresetsUpdated": "[ar] Preset updated.",
   "printingLabelPresetsDeleted": "[ar] Preset deleted.",
-  "printingQrMissingBaseUrl": "[ar] Configure server URL in Settings to render this QR."
+  "printingQrMissingBaseUrl": "[ar] Configure server URL in Settings to render this QR.",
+  "printingLocationPickerTitle": "[ar] Pick a location",
+  "printingLocationPickerEmpty": "[ar] No locations yet",
+  "printingLocationPickerClear": "[ar] Clear location"
 }

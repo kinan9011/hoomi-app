@@ -577,5 +577,8 @@
   "printingLabelPresetsCreated": "Vorlage erstellt.",
   "printingLabelPresetsUpdated": "Vorlage aktualisiert.",
   "printingLabelPresetsDeleted": "Vorlage gelöscht.",
-  "printingQrMissingBaseUrl": "Konfiguriere die Server-URL in den Einstellungen, um diesen QR-Code zu erzeugen."
+  "printingQrMissingBaseUrl": "Konfiguriere die Server-URL in den Einstellungen, um diesen QR-Code zu erzeugen.",
+  "printingLocationPickerTitle": "Standort auswählen",
+  "printingLocationPickerEmpty": "Noch keine Standorte",
+  "printingLocationPickerClear": "Standort entfernen"
 }
