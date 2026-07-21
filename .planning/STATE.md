@@ -4,9 +4,9 @@ milestone: v7.8
 milestone_name: Printing v1.3 Frontend
 current_phase: 151
 current_phase_name: C
-status: in_progress
+status: executing
 stopped_at: Phase 152 UI-SPEC approved
-last_updated: "2026-07-21T16:01:44.865Z"
+last_updated: "2026-07-21T17:16:31.373Z"
 last_activity: 2026-07-21
 last_activity_desc: Phase 151 complete (merge 32a9da2e)
 progress:
@@ -30,7 +30,7 @@ See: `.planning/PROJECT.md` (updated 2026-07-18)
 
 Phase: Phase 151 (C) complete
 Plan: All 4 plans done
-Status: Phase 151 complete; ready for Phase 152 (D)
+Status: Ready to execute
 Last activity: 2026-07-21 — Phase 151 complete (merge 32a9da2e)
 
 ## v7.8 scope

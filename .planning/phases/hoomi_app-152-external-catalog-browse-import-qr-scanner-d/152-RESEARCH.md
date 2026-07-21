@@ -737,22 +737,19 @@ SwitchListTile(
 | A7 | Android `<intent-filter>` scheme attribute accepts `+` without escape | Platform Manifest Patches | If XML parser rejects, use `%2B` in test adb invocations but keep `web+hoomi` literal in manifest |
 | A8 | `mobile_scanner` 6.x BarcodeFormat enum constants are `qrCode`, `dataMatrix`, `aztec`, `pdf417` | Risks | If different (e.g., `qr_code` with underscore), scanner controller init changes |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
-1. **Catalog search debounce backend behavior**
-   - What we know: D-03 says debounce 400ms via `Env.searchDebounceMsec`.
-   - What's unclear: Does backend support `?q=` partial match (ILIKE) or exact? Backend docs (handoff-v1.3) likely clarify; planner should re-check.
-   - Recommendation: Use the existing 400ms convention regardless; backend semantics don't affect client.
+1. **Catalog search semantics — RESOLVED**
+   - Client sends non-empty search text as `q` query parameter.
+   - Backend performs server-side substring matching; client does not filter returned items locally.
 
-2. **Pagination initial page**
-   - What we know: D-03 says page size 20. Backend returns `page`, `pageSize`, `totalPages`.
-   - What's unclear: Is the initial page 0 or 1? The Dart code sends `page: 1` by default; if backend is 0-indexed, change to 0.
-   - Recommendation: Send `page: 1` (D-03 wording "page 1" is consistent); if a unit test against the live backend fails, flip to 0.
+2. **Pagination initial page — RESOLVED**
+   - API uses 1-based page indexing; client starts with `page: 1` and sends it on every browse request.
+   - If an integration/backend response indicates another base, flip at repository boundary only; current contract is explicitly 1-based.
 
-3. **`externalCatalogEnabled` PUT response shape**
-   - What we know: PUT returns full `SettingsOut`.
-   - What's unclear: Does backend treat omitted `externalCatalogEnabled` as "keep" or "drop"? D-11 says partial-update with includeIfNull=false.
-   - Recommendation: Use `@JsonKey(includeIfNull: false)` on `SettingsUpdate.externalCatalogEnabled` to match `autoArchiveEmpty` precedent.
+3. **`externalCatalogEnabled` PUT response shape — RESOLVED**
+   - Every save sends full `SettingsUpdate` payload, including current values for existing settings and `externalCatalogEnabled`, matching the `autoArchiveEmpty` precedent.
+   - `SettingsUpdate.externalCatalogEnabled` retains `includeIfNull: false` for serialization compatibility, but screen save path always supplies current boolean value.
 
 ## Environment Availability
 
