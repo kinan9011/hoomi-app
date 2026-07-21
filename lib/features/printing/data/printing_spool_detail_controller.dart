@@ -186,6 +186,96 @@ class PrintingSpoolDetailController
     }
   }
 
+  /// Atomic consumption by weight OR length. Routes through
+  /// `POST /v1/printing/spools/{id}/use`. On 409 (optimistic-concurrency
+  /// retry exhaustion) the [ConflictException] surfaces in [state.error]
+  /// and the sheet shows the retry UI.
+  Future<void> useSpool(SpoolUseRequest request) async {
+    state = state.copyWith(
+      mutationStatus: PrintingMutationStatus.submitting,
+      clearError: true,
+    );
+    try {
+      final updated = await _repository.useSpool(
+        state.spoolId,
+        request,
+        cancelToken: _cancelToken,
+      );
+      if (!mounted) return;
+      state = state.copyWith(
+        spool: updated,
+        mutationStatus: PrintingMutationStatus.success,
+      );
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(
+        error,
+        null,
+        '[PrintingSpoolDetailController] useSpool failed',
+      );
+      state = state.copyWith(
+        mutationStatus: PrintingMutationStatus.failure,
+        error: error,
+      );
+    } catch (error) {
+      if (!mounted) return;
+      printError(
+        error,
+        null,
+        '[PrintingSpoolDetailController] useSpool failed',
+      );
+      state = state.copyWith(
+        mutationStatus: PrintingMutationStatus.failure,
+        error: error,
+      );
+    }
+  }
+
+  /// Record a gross scale reading. Routes through
+  /// `PUT /v1/printing/spools/{id}/measure`.
+  Future<void> measureSpool(SpoolMeasureRequest request) async {
+    state = state.copyWith(
+      mutationStatus: PrintingMutationStatus.submitting,
+      clearError: true,
+    );
+    try {
+      final updated = await _repository.measureSpool(
+        state.spoolId,
+        request,
+        cancelToken: _cancelToken,
+      );
+      if (!mounted) return;
+      state = state.copyWith(
+        spool: updated,
+        mutationStatus: PrintingMutationStatus.success,
+      );
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(
+        error,
+        null,
+        '[PrintingSpoolDetailController] measureSpool failed',
+      );
+      state = state.copyWith(
+        mutationStatus: PrintingMutationStatus.failure,
+        error: error,
+      );
+    } catch (error) {
+      if (!mounted) return;
+      printError(
+        error,
+        null,
+        '[PrintingSpoolDetailController] measureSpool failed',
+      );
+      state = state.copyWith(
+        mutationStatus: PrintingMutationStatus.failure,
+        error: error,
+      );
+    }
+  }
+
   // ─── Spool Update ──────────────────────────────────────────────────────────
 
   Future<void> updateSpool(SpoolUpdate request) async {

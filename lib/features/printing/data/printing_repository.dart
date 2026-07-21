@@ -289,6 +289,44 @@ class PrintingRepository {
     return SpoolOut.fromJson(response.data ?? const {});
   }
 
+  /// POST /v1/printing/spools/{id}/use — atomic consumption by weight OR length.
+  /// The DTO uses `includeIfNull: false` so the wire body contains only the
+  /// supplied field (`{"useWeightG": X}` or `{"useLengthMm": X}`). The
+  /// backend enforces "exactly one" via 422; surfaces as
+  /// [ValidationException] from the ApiErrorMapper.
+  Future<SpoolOut> useSpool(
+    String id,
+    SpoolUseRequest request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        PrintingApiPaths.spoolUse(id),
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return SpoolOut.fromJson(response.data ?? const {});
+  }
+
+  /// PUT /v1/printing/spools/{id}/measure — record a single gross scale
+  /// reading. Server derives consumption from
+  /// `(weightTotal - (gross - tare)) - weightUsed` and clamps ≥ 0.
+  Future<SpoolOut> measureSpool(
+    String id,
+    SpoolMeasureRequest request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.put<Map<String, dynamic>>(
+        PrintingApiPaths.spoolMeasure(id),
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return SpoolOut.fromJson(response.data ?? const {});
+  }
+
   // ─── Print Jobs ─────────────────────────────────────────────────────────────
 
   /// List jobs for a spool. Defaults to 100 so the round-trip stays bounded
