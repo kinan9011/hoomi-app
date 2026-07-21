@@ -169,6 +169,13 @@ class _PrintingSettingsScreenState
                   label: const Text('Extra field definitions'),
                   onPressed: () => context.push(Routes.printingExtraFieldDefs_),
                 ),
+                const SizedBox(height: HoomiSpacing.md),
+                OutlinedButton.icon(
+                  key: const ValueKey('printingLabelPresetsLink'),
+                  icon: const Icon(Icons.label_outline),
+                  label: Text(l10n.printingLabelPresetsSettingsLink),
+                  onPressed: () => context.push(Routes.printingLabelPresets_),
+                ),
               ],
             ),
           ),

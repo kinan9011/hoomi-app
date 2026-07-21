@@ -47,6 +47,7 @@ import '../../features/printing/ui/printing_dashboard_config_screen.dart';
 import '../../features/printing/ui/printing_catalog_screen.dart';
 import '../../features/printing/ui/printing_dashboard_screen.dart';
 import '../../features/printing/ui/printing_extra_field_defs_screen.dart';
+import '../../features/printing/ui/printing_label_presets_screen.dart';
 import '../../features/printing/ui/printing_manufacturers_screen.dart';
 import '../../features/printing/ui/printing_materials_screen.dart';
 import '../../features/printing/ui/printing_printer_detail_screen.dart';
@@ -216,6 +217,7 @@ final Map<String, ScreenFactory> screenFactories = {
   'printingCreate': (c, s) => const PrintingSpoolCreateScreen(),
   'printingMaterials': (c, s) => const PrintingMaterialsScreen(),
   'printingCatalog': (c, s) => const PrintingCatalogScreen(),
+  'printingLabelPresets': (c, s) => const PrintingLabelPresetsScreen(),
   'printingScanPrinting': (c, s) => const PrintingQRScanScreen(),
   'printingManufacturers': (c, s) => const PrintingManufacturersScreen(),
   'printingPrinters': (c, s) => const PrintingPrintersListScreen(),

@@ -22099,6 +22099,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Look up a Hoomi spool'**
   String get printingScanSpoolFallbackAction;
+
+  /// Title of the label presets list screen and the printing settings link
+  ///
+  /// In en, this message translates to:
+  /// **'Label presets'**
+  String get printingLabelPresetsTitle;
+
+  /// Settings screen navigation tile label for the label presets list
+  ///
+  /// In en, this message translates to:
+  /// **'Label presets'**
+  String get printingLabelPresetsSettingsLink;
+
+  /// FAB + empty-state CTA label for creating a new label preset
+  ///
+  /// In en, this message translates to:
+  /// **'New preset'**
+  String get printingLabelPresetsNew;
+
+  /// Empty-state message shown when no presets exist for the group
+  ///
+  /// In en, this message translates to:
+  /// **'No presets yet — create one to get started.'**
+  String get printingLabelPresetsListEmpty;
+
+  /// Error-state message when fetching the label presets list fails
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load label presets.'**
+  String get printingLabelPresetsListError;
+
+  /// Dialog title when editing an existing label preset
+  ///
+  /// In en, this message translates to:
+  /// **'Edit preset'**
+  String get printingLabelPresetEdit;
+
+  /// Form label for the preset name field
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get printingLabelPresetNameLabel;
+
+  /// Validator message when the preset name is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Name is required.'**
+  String get printingLabelPresetNameRequired;
+
+  /// Form section label for the paper-size segmented control
+  ///
+  /// In en, this message translates to:
+  /// **'Paper size'**
+  String get printingLabelPresetPaperSizeLabel;
+
+  /// Segment label for A4 paper size
+  ///
+  /// In en, this message translates to:
+  /// **'A4'**
+  String get printingLabelPresetPaperSizeA4;
+
+  /// Segment label for Letter paper size
+  ///
+  /// In en, this message translates to:
+  /// **'Letter'**
+  String get printingLabelPresetPaperSizeLetter;
+
+  /// Segment label for 62mm thermal paper size
+  ///
+  /// In en, this message translates to:
+  /// **'62 mm'**
+  String get printingLabelPresetPaperSize62mm;
+
+  /// Segment label for custom paper size
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get printingLabelPresetPaperSizeCustom;
+
+  /// Form label for the custom paper width (mm)
+  ///
+  /// In en, this message translates to:
+  /// **'Width (mm)'**
+  String get printingLabelPresetWidthMm;
+
+  /// Form label for the custom paper height (mm)
+  ///
+  /// In en, this message translates to:
+  /// **'Height (mm)'**
+  String get printingLabelPresetHeightMm;
+
+  /// Validator message when paperSize=custom and width or height is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Both width and height are required for custom paper size.'**
+  String get printingLabelPresetCustomDimsRequired;
+
+  /// Form label for the column count
+  ///
+  /// In en, this message translates to:
+  /// **'Columns'**
+  String get printingLabelPresetColumns;
+
+  /// Form label for the row count
+  ///
+  /// In en, this message translates to:
+  /// **'Rows'**
+  String get printingLabelPresetRows;
+
+  /// Form label for the top margin (mm)
+  ///
+  /// In en, this message translates to:
+  /// **'Top margin (mm)'**
+  String get printingLabelPresetMarginTop;
+
+  /// Form label for the right margin (mm)
+  ///
+  /// In en, this message translates to:
+  /// **'Right margin (mm)'**
+  String get printingLabelPresetMarginRight;
+
+  /// Form label for the bottom margin (mm)
+  ///
+  /// In en, this message translates to:
+  /// **'Bottom margin (mm)'**
+  String get printingLabelPresetMarginBottom;
+
+  /// Form label for the left margin (mm)
+  ///
+  /// In en, this message translates to:
+  /// **'Left margin (mm)'**
+  String get printingLabelPresetMarginLeft;
+
+  /// Validator message when a margin field is empty or negative
+  ///
+  /// In en, this message translates to:
+  /// **'Margin must be ≥ 0.'**
+  String get printingLabelPresetMarginRequired;
+
+  /// Form label for the per-item copy count
+  ///
+  /// In en, this message translates to:
+  /// **'Copies per item'**
+  String get printingLabelPresetPerItemCopies;
+
+  /// Form label for the template name field
+  ///
+  /// In en, this message translates to:
+  /// **'Template'**
+  String get printingLabelPresetTemplate;
+
+  /// Validator message when the template name exceeds 50 characters
+  ///
+  /// In en, this message translates to:
+  /// **'Template must be 50 characters or fewer.'**
+  String get printingLabelPresetTemplateTooLong;
+
+  /// Form section label for the QR display-mode segmented control
+  ///
+  /// In en, this message translates to:
+  /// **'QR display mode'**
+  String get printingLabelPresetQrModeLabel;
+
+  /// Segment label for QR display mode URL
+  ///
+  /// In en, this message translates to:
+  /// **'URL'**
+  String get printingLabelPresetQrModeUrl;
+
+  /// Segment label for QR display mode webscheme
+  ///
+  /// In en, this message translates to:
+  /// **'Web scheme'**
+  String get printingLabelPresetQrModeWebscheme;
+
+  /// Segment label for QR display mode both
+  ///
+  /// In en, this message translates to:
+  /// **'Both'**
+  String get printingLabelPresetQrModeBoth;
+
+  /// Segment label for QR display mode none
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get printingLabelPresetQrModeNone;
+
+  /// Delete confirm dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Delete preset?'**
+  String get printingLabelPresetDeleteTitle;
+
+  /// Delete confirm dialog body explaining the destructive nature
+  ///
+  /// In en, this message translates to:
+  /// **'This preset will be removed for everyone in this group. This can\'t be undone.'**
+  String get printingLabelPresetDeleteBody;
+
+  /// Destructive CTA label in the delete confirm dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Delete preset'**
+  String get printingLabelPresetDeleteCta;
+
+  /// Snackbar message when saving a preset fails
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save preset.'**
+  String get printingLabelPresetSaveError;
+
+  /// Snackbar message after a successful preset creation
+  ///
+  /// In en, this message translates to:
+  /// **'Preset created.'**
+  String get printingLabelPresetsCreated;
+
+  /// Snackbar message after a successful preset update
+  ///
+  /// In en, this message translates to:
+  /// **'Preset updated.'**
+  String get printingLabelPresetsUpdated;
+
+  /// Snackbar message after a successful preset delete
+  ///
+  /// In en, this message translates to:
+  /// **'Preset deleted.'**
+  String get printingLabelPresetsDeleted;
 }
 
 class _AppLocalizationsDelegate

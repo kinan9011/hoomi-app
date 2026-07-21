@@ -11977,4 +11977,123 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get printingScanSpoolFallbackAction => '[ar] Look up a Hoomi spool';
+
+  @override
+  String get printingLabelPresetsTitle => '[ar] Label presets';
+
+  @override
+  String get printingLabelPresetsSettingsLink => '[ar] Label presets';
+
+  @override
+  String get printingLabelPresetsNew => '[ar] New preset';
+
+  @override
+  String get printingLabelPresetsListEmpty =>
+      '[ar] No presets yet — create one to get started.';
+
+  @override
+  String get printingLabelPresetsListError =>
+      '[ar] Couldn\'t load label presets.';
+
+  @override
+  String get printingLabelPresetEdit => '[ar] Edit preset';
+
+  @override
+  String get printingLabelPresetNameLabel => '[ar] Name';
+
+  @override
+  String get printingLabelPresetNameRequired => '[ar] Name is required.';
+
+  @override
+  String get printingLabelPresetPaperSizeLabel => '[ar] Paper size';
+
+  @override
+  String get printingLabelPresetPaperSizeA4 => '[ar] A4';
+
+  @override
+  String get printingLabelPresetPaperSizeLetter => '[ar] Letter';
+
+  @override
+  String get printingLabelPresetPaperSize62mm => '[ar] 62 mm';
+
+  @override
+  String get printingLabelPresetPaperSizeCustom => '[ar] Custom';
+
+  @override
+  String get printingLabelPresetWidthMm => '[ar] Width (mm)';
+
+  @override
+  String get printingLabelPresetHeightMm => '[ar] Height (mm)';
+
+  @override
+  String get printingLabelPresetCustomDimsRequired =>
+      '[ar] Both width and height are required for custom paper size.';
+
+  @override
+  String get printingLabelPresetColumns => '[ar] Columns';
+
+  @override
+  String get printingLabelPresetRows => '[ar] Rows';
+
+  @override
+  String get printingLabelPresetMarginTop => '[ar] Top margin (mm)';
+
+  @override
+  String get printingLabelPresetMarginRight => '[ar] Right margin (mm)';
+
+  @override
+  String get printingLabelPresetMarginBottom => '[ar] Bottom margin (mm)';
+
+  @override
+  String get printingLabelPresetMarginLeft => '[ar] Left margin (mm)';
+
+  @override
+  String get printingLabelPresetMarginRequired => '[ar] Margin must be ≥ 0.';
+
+  @override
+  String get printingLabelPresetPerItemCopies => '[ar] Copies per item';
+
+  @override
+  String get printingLabelPresetTemplate => '[ar] Template';
+
+  @override
+  String get printingLabelPresetTemplateTooLong =>
+      '[ar] Template must be 50 characters or fewer.';
+
+  @override
+  String get printingLabelPresetQrModeLabel => '[ar] QR display mode';
+
+  @override
+  String get printingLabelPresetQrModeUrl => '[ar] URL';
+
+  @override
+  String get printingLabelPresetQrModeWebscheme => '[ar] Web scheme';
+
+  @override
+  String get printingLabelPresetQrModeBoth => '[ar] Both';
+
+  @override
+  String get printingLabelPresetQrModeNone => '[ar] None';
+
+  @override
+  String get printingLabelPresetDeleteTitle => '[ar] Delete preset?';
+
+  @override
+  String get printingLabelPresetDeleteBody =>
+      '[ar] This preset will be removed for everyone in this group. This can\'t be undone.';
+
+  @override
+  String get printingLabelPresetDeleteCta => '[ar] Delete preset';
+
+  @override
+  String get printingLabelPresetSaveError => '[ar] Couldn\'t save preset.';
+
+  @override
+  String get printingLabelPresetsCreated => '[ar] Preset created.';
+
+  @override
+  String get printingLabelPresetsUpdated => '[ar] Preset updated.';
+
+  @override
+  String get printingLabelPresetsDeleted => '[ar] Preset deleted.';
 }
