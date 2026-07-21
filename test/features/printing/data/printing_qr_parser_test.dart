@@ -5,27 +5,21 @@ void main() {
   group('extractSpoolUuid — accepted forms', () {
     test('web+hoomi lower-case', () {
       expect(
-        extractSpoolUuid(
-          'web+hoomi:s-12345678-1234-1234-1234-123456789abc',
-        ),
+        extractSpoolUuid('web+hoomi:s-12345678-1234-1234-1234-123456789abc'),
         equals('12345678-1234-1234-1234-123456789abc'),
       );
     });
 
     test('WEB+HOOMI upper-case + upper UUID → lower-cased UUID', () {
       expect(
-        extractSpoolUuid(
-          'WEB+HOOMI:S-12345678-1234-1234-1234-123456789ABC',
-        ),
+        extractSpoolUuid('WEB+HOOMI:S-12345678-1234-1234-1234-123456789ABC'),
         equals('12345678-1234-1234-1234-123456789abc'),
       );
     });
 
     test('Mixed case + trailing whitespace tolerated', () {
       expect(
-        extractSpoolUuid(
-          'Web+Hoomi:S-12345678-1234-1234-1234-123456789AbC  ',
-        ),
+        extractSpoolUuid('Web+Hoomi:S-12345678-1234-1234-1234-123456789AbC  '),
         equals('12345678-1234-1234-1234-123456789abc'),
       );
     });
@@ -79,9 +73,7 @@ void main() {
 
     test('S- with no dashes (UUID missing separators)', () {
       expect(
-        extractSpoolUuid(
-          'WEB+HOOMI:S-12345678123412341234123456789abc',
-        ),
+        extractSpoolUuid('WEB+HOOMI:S-12345678123412341234123456789abc'),
         isNull,
       );
     });
@@ -108,11 +100,37 @@ void main() {
 
     test('Trailing junk after UUID', () {
       expect(
-        extractSpoolUuid(
-          'WEB+HOOMI:S-12345678-1234-1234-1234-123456789abc<script>',
-        ),
+        extractSpoolUuid('WEB+HOOMI:S-12345678-1234-1234-123456789abc<script>'),
         isNull,
       );
+    });
+  });
+
+  group('extractSpoolUuid — deep-link-shaped web+hoomi inputs', () {
+    const uuid = '12345678-1234-1234-1234-123456789abc';
+
+    test('raw uppercase URI', () {
+      expect(extractSpoolUuid('WEB+HOOMI:S-$uuid'.toUpperCase()), uuid);
+    });
+
+    test('Uri.parse reconstructed URI', () {
+      final uri = Uri.parse('web+hoomi:S-$uuid');
+      expect(extractSpoolUuid(uri.toString()), uuid);
+    });
+
+    test('case-variant scheme reconstructed as string', () {
+      expect(extractSpoolUuid('WEB+HOOMI:S-$uuid'), uuid);
+    });
+
+    test('missing S- prefix returns null', () {
+      expect(
+        extractSpoolUuid(Uri.parse('web+hoomi:notaspool').toString()),
+        isNull,
+      );
+    });
+
+    test('empty payload returns null', () {
+      expect(extractSpoolUuid(Uri.parse('web+hoomi:').toString()), isNull);
     });
   });
 }
