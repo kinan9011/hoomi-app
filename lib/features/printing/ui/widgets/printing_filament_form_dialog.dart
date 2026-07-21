@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_color_picker_field.dart';
 import '../../data/printing_filaments_controller.dart';
@@ -197,7 +199,11 @@ class _PrintingFilamentFormDialogState
     final rawExternalId = _externalIdController.text.trim();
     final externalId = rawExternalId.isEmpty ? null : rawExternalId;
     if (externalId != null && externalId.length > 255) {
-      setState(() => _externalIdError = AppLocalizations.of(context)!.printingExternalIdTooLong);
+      setState(
+        () => _externalIdError = AppLocalizations.of(
+          context,
+        )!.printingExternalIdTooLong,
+      );
       return;
     }
 
@@ -380,6 +386,20 @@ class _PrintingFilamentFormDialogState
                   ),
                 ),
                 const SizedBox(height: HoomiSpacing.md),
+                if (!_isEditing)
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: TextButton.icon(
+                      icon: const Icon(Icons.download_outlined),
+                      label: Text(l10n.printingImportFromCatalog),
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                        // Catalog route owns review/import lifecycle.
+                        // Parent materials screen remains the return target.
+                        GoRouter.of(context).push(Routes.printingCatalog_);
+                      },
+                    ),
+                  ),
                 _section('Basics'),
                 TextFormField(
                   controller: _nameCtrl,
@@ -454,7 +474,9 @@ class _PrintingFilamentFormDialogState
 
                 // multiColorDirection — disabled when colors < 2
                 Tooltip(
-                  message: _colors.length < 2 ? l10n.printingMultiColorDirectionTooltip : '',
+                  message: _colors.length < 2
+                      ? l10n.printingMultiColorDirectionTooltip
+                      : '',
                   child: IgnorePointer(
                     ignoring: _colors.length < 2,
                     child: Opacity(
@@ -462,24 +484,33 @@ class _PrintingFilamentFormDialogState
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(l10n.printingMultiColorDirection,
-                              style: textTheme.bodyMedium),
+                          Text(
+                            l10n.printingMultiColorDirection,
+                            style: textTheme.bodyMedium,
+                          ),
                           const SizedBox(height: 4),
                           SegmentedButton<MultiColorDirection?>(
                             segments: [
                               ButtonSegment(
                                 value: MultiColorDirection.coaxial,
-                                label: Text(l10n.printingMultiColorDirectionCoaxial),
+                                label: Text(
+                                  l10n.printingMultiColorDirectionCoaxial,
+                                ),
                               ),
                               ButtonSegment(
                                 value: MultiColorDirection.longitudinal,
-                                label: Text(l10n.printingMultiColorDirectionLongitudinal),
+                                label: Text(
+                                  l10n.printingMultiColorDirectionLongitudinal,
+                                ),
                               ),
                             ],
                             selected: {_multiColorDirection},
                             emptySelectionAllowed: true,
-                            onSelectionChanged: (s) => setState(() =>
-                                _multiColorDirection = s.isEmpty ? null : s.first),
+                            onSelectionChanged: (s) => setState(
+                              () => _multiColorDirection = s.isEmpty
+                                  ? null
+                                  : s.first,
+                            ),
                           ),
                         ],
                       ),
@@ -545,12 +576,23 @@ class _PrintingFilamentFormDialogState
 
                 // translucent (tri-state dropdown)
                 DropdownButtonFormField<bool?>(
-                  decoration: InputDecoration(labelText: l10n.printingTranslucent),
+                  decoration: InputDecoration(
+                    labelText: l10n.printingTranslucent,
+                  ),
                   value: _translucent,
                   items: [
-                    DropdownMenuItem<bool?>(value: null, child: Text(l10n.printingTriStateNotSet)),
-                    DropdownMenuItem<bool?>(value: false, child: const Text('No')),
-                    DropdownMenuItem<bool?>(value: true, child: const Text('Yes')),
+                    DropdownMenuItem<bool?>(
+                      value: null,
+                      child: Text(l10n.printingTriStateNotSet),
+                    ),
+                    DropdownMenuItem<bool?>(
+                      value: false,
+                      child: const Text('No'),
+                    ),
+                    DropdownMenuItem<bool?>(
+                      value: true,
+                      child: const Text('Yes'),
+                    ),
                   ],
                   onChanged: (v) => setState(() => _translucent = v),
                 ),
@@ -562,9 +604,18 @@ class _PrintingFilamentFormDialogState
                   decoration: InputDecoration(labelText: l10n.printingGlow),
                   value: _glow,
                   items: [
-                    DropdownMenuItem<bool?>(value: null, child: Text(l10n.printingTriStateNotSet)),
-                    DropdownMenuItem<bool?>(value: false, child: const Text('No')),
-                    DropdownMenuItem<bool?>(value: true, child: const Text('Yes')),
+                    DropdownMenuItem<bool?>(
+                      value: null,
+                      child: Text(l10n.printingTriStateNotSet),
+                    ),
+                    DropdownMenuItem<bool?>(
+                      value: false,
+                      child: const Text('No'),
+                    ),
+                    DropdownMenuItem<bool?>(
+                      value: true,
+                      child: const Text('Yes'),
+                    ),
                   ],
                   onChanged: (v) => setState(() => _glow = v),
                 ),

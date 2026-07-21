@@ -44,6 +44,7 @@ import '../../features/payments/ui/screens/paywall_screen.dart';
 import '../../features/payments/ui/screens/self_host_purchase_screen.dart';
 import '../../features/printing/ui/printing_backup_screen.dart';
 import '../../features/printing/ui/printing_dashboard_config_screen.dart';
+import '../../features/printing/ui/printing_catalog_screen.dart';
 import '../../features/printing/ui/printing_dashboard_screen.dart';
 import '../../features/printing/ui/printing_extra_field_defs_screen.dart';
 import '../../features/printing/ui/printing_manufacturers_screen.dart';
@@ -213,6 +214,7 @@ final Map<String, ScreenFactory> screenFactories = {
   'printingRoot': (c, s) => const PrintingDashboardScreen(),
   'printingCreate': (c, s) => const PrintingSpoolCreateScreen(),
   'printingMaterials': (c, s) => const PrintingMaterialsScreen(),
+  'printingCatalog': (c, s) => const PrintingCatalogScreen(),
   'printingManufacturers': (c, s) => const PrintingManufacturersScreen(),
   'printingPrinters': (c, s) => const PrintingPrintersListScreen(),
   'printingPrintersCreate': (c, s) => const PrintingPrintersListScreen(),

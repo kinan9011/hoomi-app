@@ -34,6 +34,7 @@ class _PrintingSettingsScreenState
   int? _analyticsMonths;
   int? _retentionMonths;
   bool? _autoArchiveEmpty;
+  bool? _externalCatalogEnabled;
   bool _seeded = false;
   bool _submitting = false;
 
@@ -78,6 +79,7 @@ class _PrintingSettingsScreenState
       _analyticsMonths = settings.analyticsWindowMonths;
       _retentionMonths = settings.historyRetentionMonths;
       _autoArchiveEmpty = settings.autoArchiveEmpty;
+      _externalCatalogEnabled = settings.externalCatalogEnabled;
       _seeded = true;
     }
 
@@ -85,7 +87,8 @@ class _PrintingSettingsScreenState
         _threshold != settings.lowStockThreshold ||
         _analyticsMonths != settings.analyticsWindowMonths ||
         _retentionMonths != settings.historyRetentionMonths ||
-        _autoArchiveEmpty != settings.autoArchiveEmpty;
+        _autoArchiveEmpty != settings.autoArchiveEmpty ||
+        _externalCatalogEnabled != settings.externalCatalogEnabled;
 
     return Scaffold(
       appBar: AppBar(
@@ -143,6 +146,14 @@ class _PrintingSettingsScreenState
                   onChanged: (v) => setState(() => _autoArchiveEmpty = v),
                 ),
                 const SizedBox(height: HoomiSpacing.lg),
+                _ExternalCatalogToggle(
+                  value: _externalCatalogEnabled ?? false,
+                  label: l10n.printingSettingsCatalogToggleLabel,
+                  explanation: l10n.printingSettingsCatalogToggleHelper,
+                  enabled: !_submitting,
+                  onChanged: (v) => setState(() => _externalCatalogEnabled = v),
+                ),
+                const SizedBox(height: HoomiSpacing.lg),
                 Center(
                   child: Text(
                     _footerSummary(colors, l10n, settings),
@@ -183,6 +194,7 @@ class _PrintingSettingsScreenState
     final analytics = _analyticsMonths ?? 3;
     final retention = _retentionMonths ?? 12;
     final autoArchive = _autoArchiveEmpty ?? true;
+    final externalCatalogEnabled = _externalCatalogEnabled ?? false;
 
     setState(() => _submitting = true);
     try {
@@ -194,6 +206,7 @@ class _PrintingSettingsScreenState
               analyticsWindowMonths: analytics,
               historyRetentionMonths: retention,
               autoArchiveEmpty: autoArchive,
+              externalCatalogEnabled: externalCatalogEnabled,
             ),
           );
       if (!mounted) return;
@@ -317,6 +330,36 @@ class _MonthsField extends StatelessWidget {
         final parsed = int.tryParse(v.trim());
         if (parsed != null) onChanged(parsed);
       },
+    );
+  }
+}
+
+class _ExternalCatalogToggle extends _AutoArchiveToggle {
+  const _ExternalCatalogToggle({
+    required super.value,
+    required super.label,
+    required super.explanation,
+    required super.enabled,
+    required super.onChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final textTheme = Theme.of(context).textTheme;
+    return SwitchListTile(
+      title: Text(
+        label,
+        style: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+      ),
+      subtitle: Text(
+        explanation,
+        style: textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+      ),
+      value: value,
+      onChanged: enabled ? onChanged : null,
+      secondary: Icon(Icons.cloud_sync_outlined, color: colors.inkMuted),
+      contentPadding: EdgeInsets.zero,
     );
   }
 }
