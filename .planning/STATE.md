@@ -2,16 +2,18 @@
 gsd_state_version: 1.0
 milestone: v7.8
 milestone_name: Printing v1.3 Frontend
-current_phase: 152
+current_phase: 151
+current_phase_name: C
 status: in_progress
-last_updated: "2026-07-21T16:00:00.000Z"
+stopped_at: Phase 152 context gathered
+last_updated: "2026-07-21T15:31:47.190Z"
 last_activity: 2026-07-21
-last_activity_desc: Phase 151 (C) complete — auto-archive toggle, spool card chips, WS event handler, cascade wiring
+last_activity_desc: Phase 151 complete (merge 32a9da2e)
 progress:
   total_phases: 8
   completed_phases: 3
-  total_plans: 11
-  completed_plans: 11
+  total_plans: 3
+  completed_plans: 3
   percent: 38
 ---
 
@@ -36,10 +38,12 @@ Last activity: 2026-07-21 — Phase 151 complete (merge 32a9da2e)
 Implement Flutter frontend parity with backend v1.3 contract for the printing module.
 
 **Source contracts:**
+
 - `~/Other/Develope/Hoomi-Modules/printing/docs/flutter-handoff-v1.3.md`
 - `~/Other/Develope/Hoomi-Modules/printing/docs/spoolman-printing-gap-report.md`
 
 **Phases:**
+
 - [x] A (149) — Filament/Manufacturer metadata (multiColorDirection, finish, pattern, translucent, glow, externalId) [backend 19] — COMPLETE
 - [x] B (150) — Atomic /use + /measure primitive, firstUsedAt/lastUsedAt, adjust-weight routed through primitive [backend 20] — COMPLETE
 - [x] C (151) — Auto-archive-on-empty + weight cascade (spool/filament create) [backend 21] — COMPLETE
@@ -63,3 +67,9 @@ Run `/gsd-discuss-phase 152` to begin Phase D (External catalog browse + import;
 ## Scope extension log
 
 **2026-07-21:** Backend team shipped an "Approved Design — External Catalog JSON + Bulk Import" amendment to phase 22 (`flutter-handoff-v1.3.md` lines 768–1162), superseding the single-import-only assumptions in the original Phase D scope. Added new **Phase 155 (G)** before the ship gate; ship gate renumbered **155 → 156**. Added **BULK-01..14** to `REQUIREMENTS.md` (65 → 79 v1 requirements). Updated `ROADMAP.md` (7 → 8 phases) and `PROJECT.md` (Phases A–F → A–G). No code changed — planning docs only; Phase G still needs `/gsd-discuss-phase` + `/gsd-plan-phase` before execution.
+
+## Session
+
+**Last session:** 2026-07-21T15:31:47.185Z
+**Stopped at:** Phase 152 context gathered
+**Resume file:** .planning/phases/hoomi_app-152-external-catalog-browse-import-qr-scanner-d/152-CONTEXT.md
