@@ -152,7 +152,16 @@ abstract final class PrintingApiPaths {
   static String importExternalFilament(String id) =>
       '/api/v1/printing/external/filaments/$id/import';
 
-  // --- Label Presets (Phase 153) ---
+  /// POST official SpoolmanDB synchronization.
+  static const String externalSync = '/api/v1/printing/external/sync';
+
+  /// POST one-time arbitrary public JSON preview.
+  static const String externalJsonPreview =
+      '/api/v1/printing/external/json/preview';
+
+  /// POST normalized candidates for partial-success bulk import.
+  static const String externalBulkImport =
+      '/api/v1/printing/external/filaments/bulk-import';
 
   /// List / create label presets for the current group.
   static const String labelPresets = '/api/v1/printing/label-presets';

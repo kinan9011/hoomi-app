@@ -11438,6 +11438,1811 @@ abstract class _SettingsOut implements SettingsOut {
       throw _privateConstructorUsedError;
 }
 
+CatalogCandidate _$CatalogCandidateFromJson(Map<String, dynamic> json) {
+  return _CatalogCandidate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$CatalogCandidate {
+  String get externalId => throw _privateConstructorUsedError;
+  String get manufacturerExternalId => throw _privateConstructorUsedError;
+  String get manufacturerName => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  String get material => throw _privateConstructorUsedError;
+  double get density => throw _privateConstructorUsedError;
+  double get diameter => throw _privateConstructorUsedError;
+  String get colorName => throw _privateConstructorUsedError;
+  List<String> get colors => throw _privateConstructorUsedError;
+  double? get netWeight => throw _privateConstructorUsedError;
+  double? get spoolWeight => throw _privateConstructorUsedError;
+  String? get spoolType => throw _privateConstructorUsedError;
+  int? get printTempMin => throw _privateConstructorUsedError;
+  int? get printTempMax => throw _privateConstructorUsedError;
+  int? get bedTempMin => throw _privateConstructorUsedError;
+  int? get bedTempMax => throw _privateConstructorUsedError;
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  Finish? get finish => throw _privateConstructorUsedError;
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  MultiColorDirection? get multiColorDirection =>
+      throw _privateConstructorUsedError;
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  Pattern? get pattern => throw _privateConstructorUsedError;
+  bool get translucent => throw _privateConstructorUsedError;
+  bool get glow => throw _privateConstructorUsedError;
+
+  /// Serializes this CatalogCandidate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of CatalogCandidate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $CatalogCandidateCopyWith<CatalogCandidate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $CatalogCandidateCopyWith<$Res> {
+  factory $CatalogCandidateCopyWith(
+    CatalogCandidate value,
+    $Res Function(CatalogCandidate) then,
+  ) = _$CatalogCandidateCopyWithImpl<$Res, CatalogCandidate>;
+  @useResult
+  $Res call({
+    String externalId,
+    String manufacturerExternalId,
+    String manufacturerName,
+    String name,
+    String material,
+    double density,
+    double diameter,
+    String colorName,
+    List<String> colors,
+    double? netWeight,
+    double? spoolWeight,
+    String? spoolType,
+    int? printTempMin,
+    int? printTempMax,
+    int? bedTempMin,
+    int? bedTempMax,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    Finish? finish,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    MultiColorDirection? multiColorDirection,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    Pattern? pattern,
+    bool translucent,
+    bool glow,
+  });
+}
+
+/// @nodoc
+class _$CatalogCandidateCopyWithImpl<$Res, $Val extends CatalogCandidate>
+    implements $CatalogCandidateCopyWith<$Res> {
+  _$CatalogCandidateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of CatalogCandidate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? externalId = null,
+    Object? manufacturerExternalId = null,
+    Object? manufacturerName = null,
+    Object? name = null,
+    Object? material = null,
+    Object? density = null,
+    Object? diameter = null,
+    Object? colorName = null,
+    Object? colors = null,
+    Object? netWeight = freezed,
+    Object? spoolWeight = freezed,
+    Object? spoolType = freezed,
+    Object? printTempMin = freezed,
+    Object? printTempMax = freezed,
+    Object? bedTempMin = freezed,
+    Object? bedTempMax = freezed,
+    Object? finish = freezed,
+    Object? multiColorDirection = freezed,
+    Object? pattern = freezed,
+    Object? translucent = null,
+    Object? glow = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            externalId: null == externalId
+                ? _value.externalId
+                : externalId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            manufacturerExternalId: null == manufacturerExternalId
+                ? _value.manufacturerExternalId
+                : manufacturerExternalId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            manufacturerName: null == manufacturerName
+                ? _value.manufacturerName
+                : manufacturerName // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            material: null == material
+                ? _value.material
+                : material // ignore: cast_nullable_to_non_nullable
+                      as String,
+            density: null == density
+                ? _value.density
+                : density // ignore: cast_nullable_to_non_nullable
+                      as double,
+            diameter: null == diameter
+                ? _value.diameter
+                : diameter // ignore: cast_nullable_to_non_nullable
+                      as double,
+            colorName: null == colorName
+                ? _value.colorName
+                : colorName // ignore: cast_nullable_to_non_nullable
+                      as String,
+            colors: null == colors
+                ? _value.colors
+                : colors // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+            netWeight: freezed == netWeight
+                ? _value.netWeight
+                : netWeight // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            spoolWeight: freezed == spoolWeight
+                ? _value.spoolWeight
+                : spoolWeight // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            spoolType: freezed == spoolType
+                ? _value.spoolType
+                : spoolType // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            printTempMin: freezed == printTempMin
+                ? _value.printTempMin
+                : printTempMin // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            printTempMax: freezed == printTempMax
+                ? _value.printTempMax
+                : printTempMax // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            bedTempMin: freezed == bedTempMin
+                ? _value.bedTempMin
+                : bedTempMin // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            bedTempMax: freezed == bedTempMax
+                ? _value.bedTempMax
+                : bedTempMax // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            finish: freezed == finish
+                ? _value.finish
+                : finish // ignore: cast_nullable_to_non_nullable
+                      as Finish?,
+            multiColorDirection: freezed == multiColorDirection
+                ? _value.multiColorDirection
+                : multiColorDirection // ignore: cast_nullable_to_non_nullable
+                      as MultiColorDirection?,
+            pattern: freezed == pattern
+                ? _value.pattern
+                : pattern // ignore: cast_nullable_to_non_nullable
+                      as Pattern?,
+            translucent: null == translucent
+                ? _value.translucent
+                : translucent // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            glow: null == glow
+                ? _value.glow
+                : glow // ignore: cast_nullable_to_non_nullable
+                      as bool,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$CatalogCandidateImplCopyWith<$Res>
+    implements $CatalogCandidateCopyWith<$Res> {
+  factory _$$CatalogCandidateImplCopyWith(
+    _$CatalogCandidateImpl value,
+    $Res Function(_$CatalogCandidateImpl) then,
+  ) = __$$CatalogCandidateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String externalId,
+    String manufacturerExternalId,
+    String manufacturerName,
+    String name,
+    String material,
+    double density,
+    double diameter,
+    String colorName,
+    List<String> colors,
+    double? netWeight,
+    double? spoolWeight,
+    String? spoolType,
+    int? printTempMin,
+    int? printTempMax,
+    int? bedTempMin,
+    int? bedTempMax,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    Finish? finish,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    MultiColorDirection? multiColorDirection,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    Pattern? pattern,
+    bool translucent,
+    bool glow,
+  });
+}
+
+/// @nodoc
+class __$$CatalogCandidateImplCopyWithImpl<$Res>
+    extends _$CatalogCandidateCopyWithImpl<$Res, _$CatalogCandidateImpl>
+    implements _$$CatalogCandidateImplCopyWith<$Res> {
+  __$$CatalogCandidateImplCopyWithImpl(
+    _$CatalogCandidateImpl _value,
+    $Res Function(_$CatalogCandidateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of CatalogCandidate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? externalId = null,
+    Object? manufacturerExternalId = null,
+    Object? manufacturerName = null,
+    Object? name = null,
+    Object? material = null,
+    Object? density = null,
+    Object? diameter = null,
+    Object? colorName = null,
+    Object? colors = null,
+    Object? netWeight = freezed,
+    Object? spoolWeight = freezed,
+    Object? spoolType = freezed,
+    Object? printTempMin = freezed,
+    Object? printTempMax = freezed,
+    Object? bedTempMin = freezed,
+    Object? bedTempMax = freezed,
+    Object? finish = freezed,
+    Object? multiColorDirection = freezed,
+    Object? pattern = freezed,
+    Object? translucent = null,
+    Object? glow = null,
+  }) {
+    return _then(
+      _$CatalogCandidateImpl(
+        externalId: null == externalId
+            ? _value.externalId
+            : externalId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        manufacturerExternalId: null == manufacturerExternalId
+            ? _value.manufacturerExternalId
+            : manufacturerExternalId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        manufacturerName: null == manufacturerName
+            ? _value.manufacturerName
+            : manufacturerName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        material: null == material
+            ? _value.material
+            : material // ignore: cast_nullable_to_non_nullable
+                  as String,
+        density: null == density
+            ? _value.density
+            : density // ignore: cast_nullable_to_non_nullable
+                  as double,
+        diameter: null == diameter
+            ? _value.diameter
+            : diameter // ignore: cast_nullable_to_non_nullable
+                  as double,
+        colorName: null == colorName
+            ? _value.colorName
+            : colorName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        colors: null == colors
+            ? _value._colors
+            : colors // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        netWeight: freezed == netWeight
+            ? _value.netWeight
+            : netWeight // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        spoolWeight: freezed == spoolWeight
+            ? _value.spoolWeight
+            : spoolWeight // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        spoolType: freezed == spoolType
+            ? _value.spoolType
+            : spoolType // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        printTempMin: freezed == printTempMin
+            ? _value.printTempMin
+            : printTempMin // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        printTempMax: freezed == printTempMax
+            ? _value.printTempMax
+            : printTempMax // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        bedTempMin: freezed == bedTempMin
+            ? _value.bedTempMin
+            : bedTempMin // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        bedTempMax: freezed == bedTempMax
+            ? _value.bedTempMax
+            : bedTempMax // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        finish: freezed == finish
+            ? _value.finish
+            : finish // ignore: cast_nullable_to_non_nullable
+                  as Finish?,
+        multiColorDirection: freezed == multiColorDirection
+            ? _value.multiColorDirection
+            : multiColorDirection // ignore: cast_nullable_to_non_nullable
+                  as MultiColorDirection?,
+        pattern: freezed == pattern
+            ? _value.pattern
+            : pattern // ignore: cast_nullable_to_non_nullable
+                  as Pattern?,
+        translucent: null == translucent
+            ? _value.translucent
+            : translucent // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        glow: null == glow
+            ? _value.glow
+            : glow // ignore: cast_nullable_to_non_nullable
+                  as bool,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$CatalogCandidateImpl implements _CatalogCandidate {
+  const _$CatalogCandidateImpl({
+    required this.externalId,
+    required this.manufacturerExternalId,
+    required this.manufacturerName,
+    required this.name,
+    required this.material,
+    required this.density,
+    required this.diameter,
+    required this.colorName,
+    final List<String> colors = const <String>[],
+    this.netWeight,
+    this.spoolWeight,
+    this.spoolType,
+    this.printTempMin,
+    this.printTempMax,
+    this.bedTempMin,
+    this.bedTempMax,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) this.finish,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    this.multiColorDirection,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) this.pattern,
+    this.translucent = false,
+    this.glow = false,
+  }) : _colors = colors;
+
+  factory _$CatalogCandidateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$CatalogCandidateImplFromJson(json);
+
+  @override
+  final String externalId;
+  @override
+  final String manufacturerExternalId;
+  @override
+  final String manufacturerName;
+  @override
+  final String name;
+  @override
+  final String material;
+  @override
+  final double density;
+  @override
+  final double diameter;
+  @override
+  final String colorName;
+  final List<String> _colors;
+  @override
+  @JsonKey()
+  List<String> get colors {
+    if (_colors is EqualUnmodifiableListView) return _colors;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_colors);
+  }
+
+  @override
+  final double? netWeight;
+  @override
+  final double? spoolWeight;
+  @override
+  final String? spoolType;
+  @override
+  final int? printTempMin;
+  @override
+  final int? printTempMax;
+  @override
+  final int? bedTempMin;
+  @override
+  final int? bedTempMax;
+  @override
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  final Finish? finish;
+  @override
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  final MultiColorDirection? multiColorDirection;
+  @override
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  final Pattern? pattern;
+  @override
+  @JsonKey()
+  final bool translucent;
+  @override
+  @JsonKey()
+  final bool glow;
+
+  @override
+  String toString() {
+    return 'CatalogCandidate(externalId: $externalId, manufacturerExternalId: $manufacturerExternalId, manufacturerName: $manufacturerName, name: $name, material: $material, density: $density, diameter: $diameter, colorName: $colorName, colors: $colors, netWeight: $netWeight, spoolWeight: $spoolWeight, spoolType: $spoolType, printTempMin: $printTempMin, printTempMax: $printTempMax, bedTempMin: $bedTempMin, bedTempMax: $bedTempMax, finish: $finish, multiColorDirection: $multiColorDirection, pattern: $pattern, translucent: $translucent, glow: $glow)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$CatalogCandidateImpl &&
+            (identical(other.externalId, externalId) ||
+                other.externalId == externalId) &&
+            (identical(other.manufacturerExternalId, manufacturerExternalId) ||
+                other.manufacturerExternalId == manufacturerExternalId) &&
+            (identical(other.manufacturerName, manufacturerName) ||
+                other.manufacturerName == manufacturerName) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.material, material) ||
+                other.material == material) &&
+            (identical(other.density, density) || other.density == density) &&
+            (identical(other.diameter, diameter) ||
+                other.diameter == diameter) &&
+            (identical(other.colorName, colorName) ||
+                other.colorName == colorName) &&
+            const DeepCollectionEquality().equals(other._colors, _colors) &&
+            (identical(other.netWeight, netWeight) ||
+                other.netWeight == netWeight) &&
+            (identical(other.spoolWeight, spoolWeight) ||
+                other.spoolWeight == spoolWeight) &&
+            (identical(other.spoolType, spoolType) ||
+                other.spoolType == spoolType) &&
+            (identical(other.printTempMin, printTempMin) ||
+                other.printTempMin == printTempMin) &&
+            (identical(other.printTempMax, printTempMax) ||
+                other.printTempMax == printTempMax) &&
+            (identical(other.bedTempMin, bedTempMin) ||
+                other.bedTempMin == bedTempMin) &&
+            (identical(other.bedTempMax, bedTempMax) ||
+                other.bedTempMax == bedTempMax) &&
+            (identical(other.finish, finish) || other.finish == finish) &&
+            (identical(other.multiColorDirection, multiColorDirection) ||
+                other.multiColorDirection == multiColorDirection) &&
+            (identical(other.pattern, pattern) || other.pattern == pattern) &&
+            (identical(other.translucent, translucent) ||
+                other.translucent == translucent) &&
+            (identical(other.glow, glow) || other.glow == glow));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hashAll([
+    runtimeType,
+    externalId,
+    manufacturerExternalId,
+    manufacturerName,
+    name,
+    material,
+    density,
+    diameter,
+    colorName,
+    const DeepCollectionEquality().hash(_colors),
+    netWeight,
+    spoolWeight,
+    spoolType,
+    printTempMin,
+    printTempMax,
+    bedTempMin,
+    bedTempMax,
+    finish,
+    multiColorDirection,
+    pattern,
+    translucent,
+    glow,
+  ]);
+
+  /// Create a copy of CatalogCandidate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$CatalogCandidateImplCopyWith<_$CatalogCandidateImpl> get copyWith =>
+      __$$CatalogCandidateImplCopyWithImpl<_$CatalogCandidateImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$CatalogCandidateImplToJson(this);
+  }
+}
+
+abstract class _CatalogCandidate implements CatalogCandidate {
+  const factory _CatalogCandidate({
+    required final String externalId,
+    required final String manufacturerExternalId,
+    required final String manufacturerName,
+    required final String name,
+    required final String material,
+    required final double density,
+    required final double diameter,
+    required final String colorName,
+    final List<String> colors,
+    final double? netWeight,
+    final double? spoolWeight,
+    final String? spoolType,
+    final int? printTempMin,
+    final int? printTempMax,
+    final int? bedTempMin,
+    final int? bedTempMax,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    final Finish? finish,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    final MultiColorDirection? multiColorDirection,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    final Pattern? pattern,
+    final bool translucent,
+    final bool glow,
+  }) = _$CatalogCandidateImpl;
+
+  factory _CatalogCandidate.fromJson(Map<String, dynamic> json) =
+      _$CatalogCandidateImpl.fromJson;
+
+  @override
+  String get externalId;
+  @override
+  String get manufacturerExternalId;
+  @override
+  String get manufacturerName;
+  @override
+  String get name;
+  @override
+  String get material;
+  @override
+  double get density;
+  @override
+  double get diameter;
+  @override
+  String get colorName;
+  @override
+  List<String> get colors;
+  @override
+  double? get netWeight;
+  @override
+  double? get spoolWeight;
+  @override
+  String? get spoolType;
+  @override
+  int? get printTempMin;
+  @override
+  int? get printTempMax;
+  @override
+  int? get bedTempMin;
+  @override
+  int? get bedTempMax;
+  @override
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  Finish? get finish;
+  @override
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  MultiColorDirection? get multiColorDirection;
+  @override
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  Pattern? get pattern;
+  @override
+  bool get translucent;
+  @override
+  bool get glow;
+
+  /// Create a copy of CatalogCandidate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$CatalogCandidateImplCopyWith<_$CatalogCandidateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+CatalogPreview _$CatalogPreviewFromJson(Map<String, dynamic> json) {
+  return _CatalogPreview.fromJson(json);
+}
+
+/// @nodoc
+mixin _$CatalogPreview {
+  String get sourceFormat => throw _privateConstructorUsedError;
+  List<CatalogCandidate> get items => throw _privateConstructorUsedError;
+  int get total => throw _privateConstructorUsedError;
+
+  /// Serializes this CatalogPreview to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of CatalogPreview
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $CatalogPreviewCopyWith<CatalogPreview> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $CatalogPreviewCopyWith<$Res> {
+  factory $CatalogPreviewCopyWith(
+    CatalogPreview value,
+    $Res Function(CatalogPreview) then,
+  ) = _$CatalogPreviewCopyWithImpl<$Res, CatalogPreview>;
+  @useResult
+  $Res call({String sourceFormat, List<CatalogCandidate> items, int total});
+}
+
+/// @nodoc
+class _$CatalogPreviewCopyWithImpl<$Res, $Val extends CatalogPreview>
+    implements $CatalogPreviewCopyWith<$Res> {
+  _$CatalogPreviewCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of CatalogPreview
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? sourceFormat = null,
+    Object? items = null,
+    Object? total = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            sourceFormat: null == sourceFormat
+                ? _value.sourceFormat
+                : sourceFormat // ignore: cast_nullable_to_non_nullable
+                      as String,
+            items: null == items
+                ? _value.items
+                : items // ignore: cast_nullable_to_non_nullable
+                      as List<CatalogCandidate>,
+            total: null == total
+                ? _value.total
+                : total // ignore: cast_nullable_to_non_nullable
+                      as int,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$CatalogPreviewImplCopyWith<$Res>
+    implements $CatalogPreviewCopyWith<$Res> {
+  factory _$$CatalogPreviewImplCopyWith(
+    _$CatalogPreviewImpl value,
+    $Res Function(_$CatalogPreviewImpl) then,
+  ) = __$$CatalogPreviewImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String sourceFormat, List<CatalogCandidate> items, int total});
+}
+
+/// @nodoc
+class __$$CatalogPreviewImplCopyWithImpl<$Res>
+    extends _$CatalogPreviewCopyWithImpl<$Res, _$CatalogPreviewImpl>
+    implements _$$CatalogPreviewImplCopyWith<$Res> {
+  __$$CatalogPreviewImplCopyWithImpl(
+    _$CatalogPreviewImpl _value,
+    $Res Function(_$CatalogPreviewImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of CatalogPreview
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? sourceFormat = null,
+    Object? items = null,
+    Object? total = null,
+  }) {
+    return _then(
+      _$CatalogPreviewImpl(
+        sourceFormat: null == sourceFormat
+            ? _value.sourceFormat
+            : sourceFormat // ignore: cast_nullable_to_non_nullable
+                  as String,
+        items: null == items
+            ? _value._items
+            : items // ignore: cast_nullable_to_non_nullable
+                  as List<CatalogCandidate>,
+        total: null == total
+            ? _value.total
+            : total // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$CatalogPreviewImpl implements _CatalogPreview {
+  const _$CatalogPreviewImpl({
+    required this.sourceFormat,
+    final List<CatalogCandidate> items = const <CatalogCandidate>[],
+    this.total = 0,
+  }) : _items = items;
+
+  factory _$CatalogPreviewImpl.fromJson(Map<String, dynamic> json) =>
+      _$$CatalogPreviewImplFromJson(json);
+
+  @override
+  final String sourceFormat;
+  final List<CatalogCandidate> _items;
+  @override
+  @JsonKey()
+  List<CatalogCandidate> get items {
+    if (_items is EqualUnmodifiableListView) return _items;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_items);
+  }
+
+  @override
+  @JsonKey()
+  final int total;
+
+  @override
+  String toString() {
+    return 'CatalogPreview(sourceFormat: $sourceFormat, items: $items, total: $total)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$CatalogPreviewImpl &&
+            (identical(other.sourceFormat, sourceFormat) ||
+                other.sourceFormat == sourceFormat) &&
+            const DeepCollectionEquality().equals(other._items, _items) &&
+            (identical(other.total, total) || other.total == total));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    sourceFormat,
+    const DeepCollectionEquality().hash(_items),
+    total,
+  );
+
+  /// Create a copy of CatalogPreview
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$CatalogPreviewImplCopyWith<_$CatalogPreviewImpl> get copyWith =>
+      __$$CatalogPreviewImplCopyWithImpl<_$CatalogPreviewImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$CatalogPreviewImplToJson(this);
+  }
+}
+
+abstract class _CatalogPreview implements CatalogPreview {
+  const factory _CatalogPreview({
+    required final String sourceFormat,
+    final List<CatalogCandidate> items,
+    final int total,
+  }) = _$CatalogPreviewImpl;
+
+  factory _CatalogPreview.fromJson(Map<String, dynamic> json) =
+      _$CatalogPreviewImpl.fromJson;
+
+  @override
+  String get sourceFormat;
+  @override
+  List<CatalogCandidate> get items;
+  @override
+  int get total;
+
+  /// Create a copy of CatalogPreview
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$CatalogPreviewImplCopyWith<_$CatalogPreviewImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+CatalogImportSuccess _$CatalogImportSuccessFromJson(Map<String, dynamic> json) {
+  return _CatalogImportSuccess.fromJson(json);
+}
+
+/// @nodoc
+mixin _$CatalogImportSuccess {
+  String get externalId => throw _privateConstructorUsedError;
+  String get id => throw _privateConstructorUsedError;
+
+  /// Serializes this CatalogImportSuccess to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of CatalogImportSuccess
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $CatalogImportSuccessCopyWith<CatalogImportSuccess> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $CatalogImportSuccessCopyWith<$Res> {
+  factory $CatalogImportSuccessCopyWith(
+    CatalogImportSuccess value,
+    $Res Function(CatalogImportSuccess) then,
+  ) = _$CatalogImportSuccessCopyWithImpl<$Res, CatalogImportSuccess>;
+  @useResult
+  $Res call({String externalId, String id});
+}
+
+/// @nodoc
+class _$CatalogImportSuccessCopyWithImpl<
+  $Res,
+  $Val extends CatalogImportSuccess
+>
+    implements $CatalogImportSuccessCopyWith<$Res> {
+  _$CatalogImportSuccessCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of CatalogImportSuccess
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? externalId = null, Object? id = null}) {
+    return _then(
+      _value.copyWith(
+            externalId: null == externalId
+                ? _value.externalId
+                : externalId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$CatalogImportSuccessImplCopyWith<$Res>
+    implements $CatalogImportSuccessCopyWith<$Res> {
+  factory _$$CatalogImportSuccessImplCopyWith(
+    _$CatalogImportSuccessImpl value,
+    $Res Function(_$CatalogImportSuccessImpl) then,
+  ) = __$$CatalogImportSuccessImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String externalId, String id});
+}
+
+/// @nodoc
+class __$$CatalogImportSuccessImplCopyWithImpl<$Res>
+    extends _$CatalogImportSuccessCopyWithImpl<$Res, _$CatalogImportSuccessImpl>
+    implements _$$CatalogImportSuccessImplCopyWith<$Res> {
+  __$$CatalogImportSuccessImplCopyWithImpl(
+    _$CatalogImportSuccessImpl _value,
+    $Res Function(_$CatalogImportSuccessImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of CatalogImportSuccess
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? externalId = null, Object? id = null}) {
+    return _then(
+      _$CatalogImportSuccessImpl(
+        externalId: null == externalId
+            ? _value.externalId
+            : externalId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$CatalogImportSuccessImpl implements _CatalogImportSuccess {
+  const _$CatalogImportSuccessImpl({
+    required this.externalId,
+    required this.id,
+  });
+
+  factory _$CatalogImportSuccessImpl.fromJson(Map<String, dynamic> json) =>
+      _$$CatalogImportSuccessImplFromJson(json);
+
+  @override
+  final String externalId;
+  @override
+  final String id;
+
+  @override
+  String toString() {
+    return 'CatalogImportSuccess(externalId: $externalId, id: $id)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$CatalogImportSuccessImpl &&
+            (identical(other.externalId, externalId) ||
+                other.externalId == externalId) &&
+            (identical(other.id, id) || other.id == id));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, externalId, id);
+
+  /// Create a copy of CatalogImportSuccess
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$CatalogImportSuccessImplCopyWith<_$CatalogImportSuccessImpl>
+  get copyWith =>
+      __$$CatalogImportSuccessImplCopyWithImpl<_$CatalogImportSuccessImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$CatalogImportSuccessImplToJson(this);
+  }
+}
+
+abstract class _CatalogImportSuccess implements CatalogImportSuccess {
+  const factory _CatalogImportSuccess({
+    required final String externalId,
+    required final String id,
+  }) = _$CatalogImportSuccessImpl;
+
+  factory _CatalogImportSuccess.fromJson(Map<String, dynamic> json) =
+      _$CatalogImportSuccessImpl.fromJson;
+
+  @override
+  String get externalId;
+  @override
+  String get id;
+
+  /// Create a copy of CatalogImportSuccess
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$CatalogImportSuccessImplCopyWith<_$CatalogImportSuccessImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+CatalogImportSkip _$CatalogImportSkipFromJson(Map<String, dynamic> json) {
+  return _CatalogImportSkip.fromJson(json);
+}
+
+/// @nodoc
+mixin _$CatalogImportSkip {
+  String get externalId => throw _privateConstructorUsedError;
+  String get reason => throw _privateConstructorUsedError;
+
+  /// Serializes this CatalogImportSkip to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of CatalogImportSkip
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $CatalogImportSkipCopyWith<CatalogImportSkip> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $CatalogImportSkipCopyWith<$Res> {
+  factory $CatalogImportSkipCopyWith(
+    CatalogImportSkip value,
+    $Res Function(CatalogImportSkip) then,
+  ) = _$CatalogImportSkipCopyWithImpl<$Res, CatalogImportSkip>;
+  @useResult
+  $Res call({String externalId, String reason});
+}
+
+/// @nodoc
+class _$CatalogImportSkipCopyWithImpl<$Res, $Val extends CatalogImportSkip>
+    implements $CatalogImportSkipCopyWith<$Res> {
+  _$CatalogImportSkipCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of CatalogImportSkip
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? externalId = null, Object? reason = null}) {
+    return _then(
+      _value.copyWith(
+            externalId: null == externalId
+                ? _value.externalId
+                : externalId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            reason: null == reason
+                ? _value.reason
+                : reason // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$CatalogImportSkipImplCopyWith<$Res>
+    implements $CatalogImportSkipCopyWith<$Res> {
+  factory _$$CatalogImportSkipImplCopyWith(
+    _$CatalogImportSkipImpl value,
+    $Res Function(_$CatalogImportSkipImpl) then,
+  ) = __$$CatalogImportSkipImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String externalId, String reason});
+}
+
+/// @nodoc
+class __$$CatalogImportSkipImplCopyWithImpl<$Res>
+    extends _$CatalogImportSkipCopyWithImpl<$Res, _$CatalogImportSkipImpl>
+    implements _$$CatalogImportSkipImplCopyWith<$Res> {
+  __$$CatalogImportSkipImplCopyWithImpl(
+    _$CatalogImportSkipImpl _value,
+    $Res Function(_$CatalogImportSkipImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of CatalogImportSkip
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? externalId = null, Object? reason = null}) {
+    return _then(
+      _$CatalogImportSkipImpl(
+        externalId: null == externalId
+            ? _value.externalId
+            : externalId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        reason: null == reason
+            ? _value.reason
+            : reason // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$CatalogImportSkipImpl implements _CatalogImportSkip {
+  const _$CatalogImportSkipImpl({
+    required this.externalId,
+    required this.reason,
+  });
+
+  factory _$CatalogImportSkipImpl.fromJson(Map<String, dynamic> json) =>
+      _$$CatalogImportSkipImplFromJson(json);
+
+  @override
+  final String externalId;
+  @override
+  final String reason;
+
+  @override
+  String toString() {
+    return 'CatalogImportSkip(externalId: $externalId, reason: $reason)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$CatalogImportSkipImpl &&
+            (identical(other.externalId, externalId) ||
+                other.externalId == externalId) &&
+            (identical(other.reason, reason) || other.reason == reason));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, externalId, reason);
+
+  /// Create a copy of CatalogImportSkip
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$CatalogImportSkipImplCopyWith<_$CatalogImportSkipImpl> get copyWith =>
+      __$$CatalogImportSkipImplCopyWithImpl<_$CatalogImportSkipImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$CatalogImportSkipImplToJson(this);
+  }
+}
+
+abstract class _CatalogImportSkip implements CatalogImportSkip {
+  const factory _CatalogImportSkip({
+    required final String externalId,
+    required final String reason,
+  }) = _$CatalogImportSkipImpl;
+
+  factory _CatalogImportSkip.fromJson(Map<String, dynamic> json) =
+      _$CatalogImportSkipImpl.fromJson;
+
+  @override
+  String get externalId;
+  @override
+  String get reason;
+
+  /// Create a copy of CatalogImportSkip
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$CatalogImportSkipImplCopyWith<_$CatalogImportSkipImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+CatalogImportError _$CatalogImportErrorFromJson(Map<String, dynamic> json) {
+  return _CatalogImportError.fromJson(json);
+}
+
+/// @nodoc
+mixin _$CatalogImportError {
+  String get externalId => throw _privateConstructorUsedError;
+  String get error => throw _privateConstructorUsedError;
+
+  /// Serializes this CatalogImportError to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of CatalogImportError
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $CatalogImportErrorCopyWith<CatalogImportError> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $CatalogImportErrorCopyWith<$Res> {
+  factory $CatalogImportErrorCopyWith(
+    CatalogImportError value,
+    $Res Function(CatalogImportError) then,
+  ) = _$CatalogImportErrorCopyWithImpl<$Res, CatalogImportError>;
+  @useResult
+  $Res call({String externalId, String error});
+}
+
+/// @nodoc
+class _$CatalogImportErrorCopyWithImpl<$Res, $Val extends CatalogImportError>
+    implements $CatalogImportErrorCopyWith<$Res> {
+  _$CatalogImportErrorCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of CatalogImportError
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? externalId = null, Object? error = null}) {
+    return _then(
+      _value.copyWith(
+            externalId: null == externalId
+                ? _value.externalId
+                : externalId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            error: null == error
+                ? _value.error
+                : error // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$CatalogImportErrorImplCopyWith<$Res>
+    implements $CatalogImportErrorCopyWith<$Res> {
+  factory _$$CatalogImportErrorImplCopyWith(
+    _$CatalogImportErrorImpl value,
+    $Res Function(_$CatalogImportErrorImpl) then,
+  ) = __$$CatalogImportErrorImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String externalId, String error});
+}
+
+/// @nodoc
+class __$$CatalogImportErrorImplCopyWithImpl<$Res>
+    extends _$CatalogImportErrorCopyWithImpl<$Res, _$CatalogImportErrorImpl>
+    implements _$$CatalogImportErrorImplCopyWith<$Res> {
+  __$$CatalogImportErrorImplCopyWithImpl(
+    _$CatalogImportErrorImpl _value,
+    $Res Function(_$CatalogImportErrorImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of CatalogImportError
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? externalId = null, Object? error = null}) {
+    return _then(
+      _$CatalogImportErrorImpl(
+        externalId: null == externalId
+            ? _value.externalId
+            : externalId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        error: null == error
+            ? _value.error
+            : error // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$CatalogImportErrorImpl implements _CatalogImportError {
+  const _$CatalogImportErrorImpl({
+    required this.externalId,
+    required this.error,
+  });
+
+  factory _$CatalogImportErrorImpl.fromJson(Map<String, dynamic> json) =>
+      _$$CatalogImportErrorImplFromJson(json);
+
+  @override
+  final String externalId;
+  @override
+  final String error;
+
+  @override
+  String toString() {
+    return 'CatalogImportError(externalId: $externalId, error: $error)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$CatalogImportErrorImpl &&
+            (identical(other.externalId, externalId) ||
+                other.externalId == externalId) &&
+            (identical(other.error, error) || other.error == error));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, externalId, error);
+
+  /// Create a copy of CatalogImportError
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$CatalogImportErrorImplCopyWith<_$CatalogImportErrorImpl> get copyWith =>
+      __$$CatalogImportErrorImplCopyWithImpl<_$CatalogImportErrorImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$CatalogImportErrorImplToJson(this);
+  }
+}
+
+abstract class _CatalogImportError implements CatalogImportError {
+  const factory _CatalogImportError({
+    required final String externalId,
+    required final String error,
+  }) = _$CatalogImportErrorImpl;
+
+  factory _CatalogImportError.fromJson(Map<String, dynamic> json) =
+      _$CatalogImportErrorImpl.fromJson;
+
+  @override
+  String get externalId;
+  @override
+  String get error;
+
+  /// Create a copy of CatalogImportError
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$CatalogImportErrorImplCopyWith<_$CatalogImportErrorImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+CatalogBulkImportResult _$CatalogBulkImportResultFromJson(
+  Map<String, dynamic> json,
+) {
+  return _CatalogBulkImportResult.fromJson(json);
+}
+
+/// @nodoc
+mixin _$CatalogBulkImportResult {
+  List<CatalogImportSuccess> get imported => throw _privateConstructorUsedError;
+  List<CatalogImportSkip> get skipped => throw _privateConstructorUsedError;
+  List<CatalogImportError> get errors => throw _privateConstructorUsedError;
+
+  /// Serializes this CatalogBulkImportResult to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of CatalogBulkImportResult
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $CatalogBulkImportResultCopyWith<CatalogBulkImportResult> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $CatalogBulkImportResultCopyWith<$Res> {
+  factory $CatalogBulkImportResultCopyWith(
+    CatalogBulkImportResult value,
+    $Res Function(CatalogBulkImportResult) then,
+  ) = _$CatalogBulkImportResultCopyWithImpl<$Res, CatalogBulkImportResult>;
+  @useResult
+  $Res call({
+    List<CatalogImportSuccess> imported,
+    List<CatalogImportSkip> skipped,
+    List<CatalogImportError> errors,
+  });
+}
+
+/// @nodoc
+class _$CatalogBulkImportResultCopyWithImpl<
+  $Res,
+  $Val extends CatalogBulkImportResult
+>
+    implements $CatalogBulkImportResultCopyWith<$Res> {
+  _$CatalogBulkImportResultCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of CatalogBulkImportResult
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? imported = null,
+    Object? skipped = null,
+    Object? errors = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            imported: null == imported
+                ? _value.imported
+                : imported // ignore: cast_nullable_to_non_nullable
+                      as List<CatalogImportSuccess>,
+            skipped: null == skipped
+                ? _value.skipped
+                : skipped // ignore: cast_nullable_to_non_nullable
+                      as List<CatalogImportSkip>,
+            errors: null == errors
+                ? _value.errors
+                : errors // ignore: cast_nullable_to_non_nullable
+                      as List<CatalogImportError>,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$CatalogBulkImportResultImplCopyWith<$Res>
+    implements $CatalogBulkImportResultCopyWith<$Res> {
+  factory _$$CatalogBulkImportResultImplCopyWith(
+    _$CatalogBulkImportResultImpl value,
+    $Res Function(_$CatalogBulkImportResultImpl) then,
+  ) = __$$CatalogBulkImportResultImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    List<CatalogImportSuccess> imported,
+    List<CatalogImportSkip> skipped,
+    List<CatalogImportError> errors,
+  });
+}
+
+/// @nodoc
+class __$$CatalogBulkImportResultImplCopyWithImpl<$Res>
+    extends
+        _$CatalogBulkImportResultCopyWithImpl<
+          $Res,
+          _$CatalogBulkImportResultImpl
+        >
+    implements _$$CatalogBulkImportResultImplCopyWith<$Res> {
+  __$$CatalogBulkImportResultImplCopyWithImpl(
+    _$CatalogBulkImportResultImpl _value,
+    $Res Function(_$CatalogBulkImportResultImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of CatalogBulkImportResult
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? imported = null,
+    Object? skipped = null,
+    Object? errors = null,
+  }) {
+    return _then(
+      _$CatalogBulkImportResultImpl(
+        imported: null == imported
+            ? _value._imported
+            : imported // ignore: cast_nullable_to_non_nullable
+                  as List<CatalogImportSuccess>,
+        skipped: null == skipped
+            ? _value._skipped
+            : skipped // ignore: cast_nullable_to_non_nullable
+                  as List<CatalogImportSkip>,
+        errors: null == errors
+            ? _value._errors
+            : errors // ignore: cast_nullable_to_non_nullable
+                  as List<CatalogImportError>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$CatalogBulkImportResultImpl implements _CatalogBulkImportResult {
+  const _$CatalogBulkImportResultImpl({
+    final List<CatalogImportSuccess> imported = const <CatalogImportSuccess>[],
+    final List<CatalogImportSkip> skipped = const <CatalogImportSkip>[],
+    final List<CatalogImportError> errors = const <CatalogImportError>[],
+  }) : _imported = imported,
+       _skipped = skipped,
+       _errors = errors;
+
+  factory _$CatalogBulkImportResultImpl.fromJson(Map<String, dynamic> json) =>
+      _$$CatalogBulkImportResultImplFromJson(json);
+
+  final List<CatalogImportSuccess> _imported;
+  @override
+  @JsonKey()
+  List<CatalogImportSuccess> get imported {
+    if (_imported is EqualUnmodifiableListView) return _imported;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_imported);
+  }
+
+  final List<CatalogImportSkip> _skipped;
+  @override
+  @JsonKey()
+  List<CatalogImportSkip> get skipped {
+    if (_skipped is EqualUnmodifiableListView) return _skipped;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_skipped);
+  }
+
+  final List<CatalogImportError> _errors;
+  @override
+  @JsonKey()
+  List<CatalogImportError> get errors {
+    if (_errors is EqualUnmodifiableListView) return _errors;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_errors);
+  }
+
+  @override
+  String toString() {
+    return 'CatalogBulkImportResult(imported: $imported, skipped: $skipped, errors: $errors)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$CatalogBulkImportResultImpl &&
+            const DeepCollectionEquality().equals(other._imported, _imported) &&
+            const DeepCollectionEquality().equals(other._skipped, _skipped) &&
+            const DeepCollectionEquality().equals(other._errors, _errors));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    const DeepCollectionEquality().hash(_imported),
+    const DeepCollectionEquality().hash(_skipped),
+    const DeepCollectionEquality().hash(_errors),
+  );
+
+  /// Create a copy of CatalogBulkImportResult
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$CatalogBulkImportResultImplCopyWith<_$CatalogBulkImportResultImpl>
+  get copyWith =>
+      __$$CatalogBulkImportResultImplCopyWithImpl<
+        _$CatalogBulkImportResultImpl
+      >(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$CatalogBulkImportResultImplToJson(this);
+  }
+}
+
+abstract class _CatalogBulkImportResult implements CatalogBulkImportResult {
+  const factory _CatalogBulkImportResult({
+    final List<CatalogImportSuccess> imported,
+    final List<CatalogImportSkip> skipped,
+    final List<CatalogImportError> errors,
+  }) = _$CatalogBulkImportResultImpl;
+
+  factory _CatalogBulkImportResult.fromJson(Map<String, dynamic> json) =
+      _$CatalogBulkImportResultImpl.fromJson;
+
+  @override
+  List<CatalogImportSuccess> get imported;
+  @override
+  List<CatalogImportSkip> get skipped;
+  @override
+  List<CatalogImportError> get errors;
+
+  /// Create a copy of CatalogBulkImportResult
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$CatalogBulkImportResultImplCopyWith<_$CatalogBulkImportResultImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+CatalogSyncResult _$CatalogSyncResultFromJson(Map<String, dynamic> json) {
+  return _CatalogSyncResult.fromJson(json);
+}
+
+/// @nodoc
+mixin _$CatalogSyncResult {
+  int get synced => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTimeOrNull)
+  DateTime get fetchedAt => throw _privateConstructorUsedError;
+
+  /// Serializes this CatalogSyncResult to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of CatalogSyncResult
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $CatalogSyncResultCopyWith<CatalogSyncResult> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $CatalogSyncResultCopyWith<$Res> {
+  factory $CatalogSyncResultCopyWith(
+    CatalogSyncResult value,
+    $Res Function(CatalogSyncResult) then,
+  ) = _$CatalogSyncResultCopyWithImpl<$Res, CatalogSyncResult>;
+  @useResult
+  $Res call({
+    int synced,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTimeOrNull)
+    DateTime fetchedAt,
+  });
+}
+
+/// @nodoc
+class _$CatalogSyncResultCopyWithImpl<$Res, $Val extends CatalogSyncResult>
+    implements $CatalogSyncResultCopyWith<$Res> {
+  _$CatalogSyncResultCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of CatalogSyncResult
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? synced = null, Object? fetchedAt = null}) {
+    return _then(
+      _value.copyWith(
+            synced: null == synced
+                ? _value.synced
+                : synced // ignore: cast_nullable_to_non_nullable
+                      as int,
+            fetchedAt: null == fetchedAt
+                ? _value.fetchedAt
+                : fetchedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$CatalogSyncResultImplCopyWith<$Res>
+    implements $CatalogSyncResultCopyWith<$Res> {
+  factory _$$CatalogSyncResultImplCopyWith(
+    _$CatalogSyncResultImpl value,
+    $Res Function(_$CatalogSyncResultImpl) then,
+  ) = __$$CatalogSyncResultImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    int synced,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTimeOrNull)
+    DateTime fetchedAt,
+  });
+}
+
+/// @nodoc
+class __$$CatalogSyncResultImplCopyWithImpl<$Res>
+    extends _$CatalogSyncResultCopyWithImpl<$Res, _$CatalogSyncResultImpl>
+    implements _$$CatalogSyncResultImplCopyWith<$Res> {
+  __$$CatalogSyncResultImplCopyWithImpl(
+    _$CatalogSyncResultImpl _value,
+    $Res Function(_$CatalogSyncResultImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of CatalogSyncResult
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? synced = null, Object? fetchedAt = null}) {
+    return _then(
+      _$CatalogSyncResultImpl(
+        synced: null == synced
+            ? _value.synced
+            : synced // ignore: cast_nullable_to_non_nullable
+                  as int,
+        fetchedAt: null == fetchedAt
+            ? _value.fetchedAt
+            : fetchedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$CatalogSyncResultImpl implements _CatalogSyncResult {
+  const _$CatalogSyncResultImpl({
+    this.synced = 0,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTimeOrNull)
+    required this.fetchedAt,
+  });
+
+  factory _$CatalogSyncResultImpl.fromJson(Map<String, dynamic> json) =>
+      _$$CatalogSyncResultImplFromJson(json);
+
+  @override
+  @JsonKey()
+  final int synced;
+  @override
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTimeOrNull)
+  final DateTime fetchedAt;
+
+  @override
+  String toString() {
+    return 'CatalogSyncResult(synced: $synced, fetchedAt: $fetchedAt)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$CatalogSyncResultImpl &&
+            (identical(other.synced, synced) || other.synced == synced) &&
+            (identical(other.fetchedAt, fetchedAt) ||
+                other.fetchedAt == fetchedAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, synced, fetchedAt);
+
+  /// Create a copy of CatalogSyncResult
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$CatalogSyncResultImplCopyWith<_$CatalogSyncResultImpl> get copyWith =>
+      __$$CatalogSyncResultImplCopyWithImpl<_$CatalogSyncResultImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$CatalogSyncResultImplToJson(this);
+  }
+}
+
+abstract class _CatalogSyncResult implements CatalogSyncResult {
+  const factory _CatalogSyncResult({
+    final int synced,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTimeOrNull)
+    required final DateTime fetchedAt,
+  }) = _$CatalogSyncResultImpl;
+
+  factory _CatalogSyncResult.fromJson(Map<String, dynamic> json) =
+      _$CatalogSyncResultImpl.fromJson;
+
+  @override
+  int get synced;
+  @override
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTimeOrNull)
+  DateTime get fetchedAt;
+
+  /// Create a copy of CatalogSyncResult
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$CatalogSyncResultImplCopyWith<_$CatalogSyncResultImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
 ExternalFilament _$ExternalFilamentFromJson(Map<String, dynamic> json) {
   return _ExternalFilament.fromJson(json);
 }

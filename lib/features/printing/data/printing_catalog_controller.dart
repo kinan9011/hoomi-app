@@ -27,6 +27,7 @@ class PrintingCatalogState {
     required this.items,
     required this.isRefreshing,
     this.error,
+    this.selected = const <String, ExternalFilament>{},
   });
 
   const PrintingCatalogState.initial()
@@ -38,7 +39,8 @@ class PrintingCatalogState {
       totalPages = 0,
       items = const <ExternalFilament>[],
       isRefreshing = false,
-      error = null;
+      error = null,
+      selected = const <String, ExternalFilament>{};
 
   final PrintingCatalogStatus status;
   final String query;
@@ -49,6 +51,10 @@ class PrintingCatalogState {
   final List<ExternalFilament> items;
   final bool isRefreshing;
   final Object? error;
+  final Map<String, ExternalFilament> selected;
+
+  int get selectedCount => selected.length;
+  bool isSelected(String id) => selected.containsKey(id);
 
   PrintingCatalogState copyWith({
     PrintingCatalogStatus? status,
@@ -61,6 +67,7 @@ class PrintingCatalogState {
     bool? isRefreshing,
     Object? error,
     bool clearError = false,
+    Map<String, ExternalFilament>? selected,
   }) => PrintingCatalogState(
     status: status ?? this.status,
     query: query ?? this.query,
@@ -70,6 +77,7 @@ class PrintingCatalogState {
     totalPages: totalPages ?? this.totalPages,
     items: items ?? this.items,
     isRefreshing: isRefreshing ?? this.isRefreshing,
+    selected: selected ?? this.selected,
     error: clearError ? null : (error ?? this.error),
   );
 }
@@ -99,6 +107,35 @@ class PrintingCatalogController extends StateNotifier<PrintingCatalogState> {
   Timer? _searchDebounce;
   int _generation = 0;
 
+  void toggleSelection(ExternalFilament item) {
+    final next = Map<String, ExternalFilament>.from(state.selected);
+    if (next.remove(item.id) == null) {
+      if (next.length >= 100) {
+        state = state.copyWith(error: StateError('Select at most 100 items'));
+        return;
+      }
+      next[item.id] = item;
+    }
+    state = state.copyWith(selected: next, clearError: true);
+  }
+
+  void toggleVisibleSelection() {
+    final allSelected = state.items.every((item) => state.isSelected(item.id));
+    if (allSelected) {
+      final next = Map<String, ExternalFilament>.from(state.selected)
+        ..removeWhere((id, _) => state.items.any((item) => item.id == id));
+      state = state.copyWith(selected: next);
+      return;
+    }
+    final next = Map<String, ExternalFilament>.from(state.selected);
+    for (final item in state.items) {
+      if (next.length >= 100) break;
+      next[item.id] = item;
+    }
+    state = state.copyWith(selected: next, clearError: true);
+  }
+
+  void clearSelection() => state = state.copyWith(selected: const {});
   @override
   void dispose() {
     _searchDebounce?.cancel();

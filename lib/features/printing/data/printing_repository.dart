@@ -819,7 +819,53 @@ class PrintingRepository {
     return FilamentOut.fromJson(response.data ?? const {});
   }
 
-  // ─── Label Presets (Phase 153) ────────────────────────────────────────────
+  Future<CatalogSyncResult> syncExternalCatalog({
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        PrintingApiPaths.externalSync,
+        cancelToken: cancelToken,
+      ),
+    );
+    return CatalogSyncResult.fromJson(response.data ?? const {});
+  }
+
+  Future<CatalogPreview> previewExternalJson(
+    String url, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        PrintingApiPaths.externalJsonPreview,
+        data: {'url': url},
+        cancelToken: cancelToken,
+      ),
+    );
+    return CatalogPreview.fromJson(response.data ?? const {});
+  }
+
+  Future<CatalogBulkImportResult> bulkImportCatalog(
+    List<CatalogCandidate> items, {
+    CancelToken? cancelToken,
+  }) async {
+    if (items.isEmpty || items.length > 100) {
+      throw ArgumentError.value(
+        items.length,
+        'items',
+        'must contain 1 to 100 items',
+      );
+    }
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        PrintingApiPaths.externalBulkImport,
+        data: {'items': items.map((item) => item.toJson()).toList()},
+        cancelToken: cancelToken,
+      ),
+    );
+    return CatalogBulkImportResult.fromJson(response.data ?? const {});
+  }
+
   // docs/api/label-presets.md (flutter-handoff-v1.3.md § Phase 23). All five
   // methods route through `_guard` so 422 surfaces as ValidationException and
   // 404 as NotFoundException via ApiErrorMapper. Group-scoped authorization
@@ -839,7 +885,10 @@ class PrintingRepository {
         cancelToken: cancelToken,
       ),
     );
-    return _parseListOrEnvelope<LabelPreset>(response.data, LabelPreset.fromJson);
+    return _parseListOrEnvelope<LabelPreset>(
+      response.data,
+      LabelPreset.fromJson,
+    );
   }
 
   /// GET /label-presets/{id}.
@@ -890,10 +939,7 @@ class PrintingRepository {
   }
 
   /// DELETE /label-presets/{id}.
-  Future<void> deleteLabelPreset(
-    String id, {
-    CancelToken? cancelToken,
-  }) async {
+  Future<void> deleteLabelPreset(String id, {CancelToken? cancelToken}) async {
     await _guard<void>(
       () => _dio.delete<void>(
         PrintingApiPaths.labelPresetById(id),

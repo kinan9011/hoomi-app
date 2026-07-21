@@ -9,18 +9,24 @@ part 'printing_models.g.dart';
 // ─── Filament Metadata Enums (Phase 149 / backend 19) ───────────────────────
 
 enum MultiColorDirection {
-  @JsonValue('coaxial') coaxial,
-  @JsonValue('longitudinal') longitudinal,
+  @JsonValue('coaxial')
+  coaxial,
+  @JsonValue('longitudinal')
+  longitudinal,
 }
 
 enum Finish {
-  @JsonValue('matte') matte,
-  @JsonValue('glossy') glossy,
+  @JsonValue('matte')
+  matte,
+  @JsonValue('glossy')
+  glossy,
 }
 
 enum Pattern {
-  @JsonValue('marble') marble,
-  @JsonValue('sparkle') sparkle,
+  @JsonValue('marble')
+  marble,
+  @JsonValue('sparkle')
+  sparkle,
 }
 
 // ─── Filament Models ─────────────────────────────────────────────────────────
@@ -792,7 +798,110 @@ class SettingsOut with _$SettingsOut {
       _$SettingsOutFromJson(json);
 }
 
-// ─── External Catalog Models (Phase 152) ─────────────────────────────────────
+// ─── External Catalog Models (Phases 152, 155) ────────────────────────────────
+
+@freezed
+class CatalogCandidate with _$CatalogCandidate {
+  const factory CatalogCandidate({
+    required String externalId,
+    required String manufacturerExternalId,
+    required String manufacturerName,
+    required String name,
+    required String material,
+    required double density,
+    required double diameter,
+    required String colorName,
+    @Default(<String>[]) List<String> colors,
+    double? netWeight,
+    double? spoolWeight,
+    String? spoolType,
+    int? printTempMin,
+    int? printTempMax,
+    int? bedTempMin,
+    int? bedTempMax,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    Finish? finish,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    MultiColorDirection? multiColorDirection,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    Pattern? pattern,
+    @Default(false) bool translucent,
+    @Default(false) bool glow,
+  }) = _CatalogCandidate;
+
+  factory CatalogCandidate.fromJson(Map<String, dynamic> json) =>
+      _$CatalogCandidateFromJson(json);
+}
+
+@freezed
+class CatalogPreview with _$CatalogPreview {
+  const factory CatalogPreview({
+    required String sourceFormat,
+    @Default(<CatalogCandidate>[]) List<CatalogCandidate> items,
+    @Default(0) int total,
+  }) = _CatalogPreview;
+
+  factory CatalogPreview.fromJson(Map<String, dynamic> json) =>
+      _$CatalogPreviewFromJson(json);
+}
+
+@freezed
+class CatalogImportSuccess with _$CatalogImportSuccess {
+  const factory CatalogImportSuccess({
+    required String externalId,
+    required String id,
+  }) = _CatalogImportSuccess;
+
+  factory CatalogImportSuccess.fromJson(Map<String, dynamic> json) =>
+      _$CatalogImportSuccessFromJson(json);
+}
+
+@freezed
+class CatalogImportSkip with _$CatalogImportSkip {
+  const factory CatalogImportSkip({
+    required String externalId,
+    required String reason,
+  }) = _CatalogImportSkip;
+
+  factory CatalogImportSkip.fromJson(Map<String, dynamic> json) =>
+      _$CatalogImportSkipFromJson(json);
+}
+
+@freezed
+class CatalogImportError with _$CatalogImportError {
+  const factory CatalogImportError({
+    required String externalId,
+    required String error,
+  }) = _CatalogImportError;
+
+  factory CatalogImportError.fromJson(Map<String, dynamic> json) =>
+      _$CatalogImportErrorFromJson(json);
+}
+
+@freezed
+class CatalogBulkImportResult with _$CatalogBulkImportResult {
+  const factory CatalogBulkImportResult({
+    @Default(<CatalogImportSuccess>[]) List<CatalogImportSuccess> imported,
+    @Default(<CatalogImportSkip>[]) List<CatalogImportSkip> skipped,
+    @Default(<CatalogImportError>[]) List<CatalogImportError> errors,
+  }) = _CatalogBulkImportResult;
+
+  factory CatalogBulkImportResult.fromJson(Map<String, dynamic> json) =>
+      _$CatalogBulkImportResultFromJson(json);
+}
+
+@freezed
+class CatalogSyncResult with _$CatalogSyncResult {
+  const factory CatalogSyncResult({
+    @Default(0) int synced,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTimeOrNull)
+    required DateTime fetchedAt,
+  }) = _CatalogSyncResult;
+
+  factory CatalogSyncResult.fromJson(Map<String, dynamic> json) =>
+      _$CatalogSyncResultFromJson(json);
+}
+
 // Backend authoritative source: `flutter-handoff-v1.3.md § Phase 22`. Wire
 // envelope from the cached, global filament catalog: `{items, total, page,
 // pageSize, totalPages}`. The first screen uses the `/external/filaments`
@@ -1205,25 +1314,15 @@ class ExtraFieldDefOut with _$ExtraFieldDefOut {
 
 // ─── Private Serialization Helpers ───────────────────────────────────────────
 
-DateTime? _nullableDateTimeFromJson(Object? value) {
-  if (value == null) {
-    return null;
-  }
+DateTime _dateTimeFromJson(Object? value) => DateTime.parse(value as String);
 
+DateTime? _nullableDateTimeFromJson(Object? value) {
+  if (value == null) return null;
   if (value is String) {
     final trimmed = value.trim();
-    if (trimmed.isEmpty ||
-        trimmed == '0001-01-01T00:00:00Z' ||
-        trimmed == '0001-01-01T00:00:00.000Z' ||
-        trimmed == '0001-01-01T00:00:00+00:00' ||
-        trimmed == '0001-01-01T00:00:00.000+00:00' ||
-        trimmed == '0001-01-01') {
-      return null;
-    }
-
+    if (trimmed.isEmpty || trimmed.startsWith('0001-01-01')) return null;
     return DateTime.parse(trimmed);
   }
-
   return null;
 }
 
@@ -1397,17 +1496,25 @@ Map<String, dynamic> externalFilamentImportToJson(
 // values defined below (consumed by Phase 154 for label rendering).
 
 enum PaperSize {
-  @JsonValue('A4') a4,
-  @JsonValue('Letter') letter,
-  @JsonValue('62mm') mm62,
-  @JsonValue('custom') custom,
+  @JsonValue('A4')
+  a4,
+  @JsonValue('Letter')
+  letter,
+  @JsonValue('62mm')
+  mm62,
+  @JsonValue('custom')
+  custom,
 }
 
 enum QRDisplayMode {
-  @JsonValue('url') url,
-  @JsonValue('webscheme') webscheme,
-  @JsonValue('both') both,
-  @JsonValue('none') none,
+  @JsonValue('url')
+  url,
+  @JsonValue('webscheme')
+  webscheme,
+  @JsonValue('both')
+  both,
+  @JsonValue('none')
+  none,
 }
 
 @freezed
