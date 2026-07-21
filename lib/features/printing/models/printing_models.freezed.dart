@@ -10888,6 +10888,7 @@ mixin _$SettingsUpdate {
   double? get lowStockThreshold => throw _privateConstructorUsedError;
   int? get analyticsWindowMonths => throw _privateConstructorUsedError;
   int? get historyRetentionMonths => throw _privateConstructorUsedError;
+  @JsonKey(includeIfNull: false)
   bool? get autoArchiveEmpty => throw _privateConstructorUsedError;
 
   /// Serializes this SettingsUpdate to a JSON map.
@@ -10912,7 +10913,7 @@ abstract class $SettingsUpdateCopyWith<$Res> {
     double? lowStockThreshold,
     int? analyticsWindowMonths,
     int? historyRetentionMonths,
-    bool? autoArchiveEmpty,
+    @JsonKey(includeIfNull: false) bool? autoArchiveEmpty,
   });
 }
 
@@ -10974,7 +10975,7 @@ abstract class _$$SettingsUpdateImplCopyWith<$Res>
     double? lowStockThreshold,
     int? analyticsWindowMonths,
     int? historyRetentionMonths,
-    bool? autoArchiveEmpty,
+    @JsonKey(includeIfNull: false) bool? autoArchiveEmpty,
   });
 }
 
@@ -11028,7 +11029,7 @@ class _$SettingsUpdateImpl implements _SettingsUpdate {
     this.lowStockThreshold,
     this.analyticsWindowMonths,
     this.historyRetentionMonths,
-    this.autoArchiveEmpty,
+    @JsonKey(includeIfNull: false) this.autoArchiveEmpty,
   });
 
   factory _$SettingsUpdateImpl.fromJson(Map<String, dynamic> json) =>
@@ -11042,6 +11043,7 @@ class _$SettingsUpdateImpl implements _SettingsUpdate {
   @override
   final int? historyRetentionMonths;
   @override
+  @JsonKey(includeIfNull: false)
   final bool? autoArchiveEmpty;
 
   @override
@@ -11097,7 +11099,7 @@ abstract class _SettingsUpdate implements SettingsUpdate {
     final double? lowStockThreshold,
     final int? analyticsWindowMonths,
     final int? historyRetentionMonths,
-    final bool? autoArchiveEmpty,
+    @JsonKey(includeIfNull: false) final bool? autoArchiveEmpty,
   }) = _$SettingsUpdateImpl;
 
   factory _SettingsUpdate.fromJson(Map<String, dynamic> json) =
@@ -11111,6 +11113,7 @@ abstract class _SettingsUpdate implements SettingsUpdate {
   @override
   int? get historyRetentionMonths;
   @override
+  @JsonKey(includeIfNull: false)
   bool? get autoArchiveEmpty;
 
   /// Create a copy of SettingsUpdate

@@ -944,7 +944,7 @@ Map<String, dynamic> _$$SettingsUpdateImplToJson(
   'lowStockThreshold': _nullableDoubleToJson(instance.lowStockThreshold),
   'analyticsWindowMonths': instance.analyticsWindowMonths,
   'historyRetentionMonths': instance.historyRetentionMonths,
-  'autoArchiveEmpty': instance.autoArchiveEmpty,
+  if (instance.autoArchiveEmpty case final value?) 'autoArchiveEmpty': value,
 };
 
 _$SettingsOutImpl _$$SettingsOutImplFromJson(Map<String, dynamic> json) =>

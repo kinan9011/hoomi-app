@@ -767,7 +767,7 @@ class SettingsUpdate with _$SettingsUpdate {
     double? lowStockThreshold,
     int? analyticsWindowMonths,
     int? historyRetentionMonths,
-    bool? autoArchiveEmpty,
+    @JsonKey(includeIfNull: false) bool? autoArchiveEmpty,
   }) = _SettingsUpdate;
 
   factory SettingsUpdate.fromJson(Map<String, dynamic> json) =>

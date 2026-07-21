@@ -29,6 +29,7 @@ class _FakeRepo implements PrintingRepository {
           request.analyticsWindowMonths ?? result.analyticsWindowMonths,
       historyRetentionMonths:
           request.historyRetentionMonths ?? result.historyRetentionMonths,
+      autoArchiveEmpty: request.autoArchiveEmpty ?? result.autoArchiveEmpty,
     );
   }
 
@@ -78,6 +79,21 @@ void main() {
 
     expect(repo.updateCalls, 1);
     expect(controller.state.settings?.lowStockThreshold, 0.20);
+    expect(
+      controller.state.mutationStatus,
+      PrintingSettingsMutationStatus.success,
+    );
+  });
+
+  test('save() persists autoArchiveEmpty toggle', () async {
+    final repo = _FakeRepo()
+      ..result = const SettingsOut(autoArchiveEmpty: true);
+    final controller = _controller(repo);
+    await controller.load();
+    await controller.save(const SettingsUpdate(autoArchiveEmpty: false));
+
+    expect(repo.updateCalls, 1);
+    expect(controller.state.settings?.autoArchiveEmpty, false);
     expect(
       controller.state.mutationStatus,
       PrintingSettingsMutationStatus.success,
