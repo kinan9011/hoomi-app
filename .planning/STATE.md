@@ -2,17 +2,17 @@
 gsd_state_version: 1.0
 milestone: v7.8
 milestone_name: Printing v1.3 Frontend
-current_phase: 149
+current_phase: 151
 status: in_progress
-last_updated: "2026-07-21T14:00:00.000Z"
+last_updated: "2026-07-21T15:00:00.000Z"
 last_activity: 2026-07-21
-last_activity_desc: Phase 149 (A) complete — filament/manufacturer metadata (multiColorDirection, finish, pattern, translucent, glow, externalId)
+last_activity_desc: Phase 150 (B) complete — atomic consumption primitive (useSpool, measureSpool, firstUsedAt/lastUsedAt, adjustSpoolWeight routed through primitive)
 progress:
   total_phases: 8
-  completed_phases: 1
-  total_plans: 3
-  completed_plans: 3
-  percent: 13
+  completed_phases: 2
+  total_plans: 7
+  completed_plans: 7
+  percent: 25
 ---
 
 # Project State: Hoomi Flutter App
@@ -26,10 +26,10 @@ See: `.planning/PROJECT.md` (updated 2026-07-18)
 
 ## Current Position
 
-Phase: Phase 149 (A) complete
-Plan: All 3 plans done
-Status: Phase 149 complete; ready for Phase 150 (B)
-Last activity: 2026-07-21 — Phase 149 complete (commit 2c2c3273)
+Phase: Phase 150 (B) complete
+Plan: All 4 plans done
+Status: Phase 150 complete; ready for Phase 151 (C)
+Last activity: 2026-07-21 — Phase 150 complete (merge e7d21fea)
 
 ## v7.8 scope
 
@@ -41,7 +41,7 @@ Implement Flutter frontend parity with backend v1.3 contract for the printing mo
 
 **Phases:**
 - [x] A (149) — Filament/Manufacturer metadata (multiColorDirection, finish, pattern, translucent, glow, externalId) [backend 19] — COMPLETE
-- [ ] B (150) — Atomic /use + /measure primitive, firstUsedAt/lastUsedAt, adjust-weight routed through primitive [backend 20]
+- [x] B (150) — Atomic /use + /measure primitive, firstUsedAt/lastUsedAt, adjust-weight routed through primitive [backend 20] — COMPLETE
 - [ ] C (151) — Auto-archive-on-empty + weight cascade (spool/filament create) [backend 21]
 - [ ] D (152) — External catalog browse + import; QR deep-link scanner [backend 22]
 - [ ] E (153) — LabelPreset CRUD (15 fields, group-scoped, qrDisplayMode) [backend 23]
@@ -57,7 +57,7 @@ v7.7.1 cleanup is **separate scope** — outside v7.8.
 
 ## Next Action
 
-Run `/gsd-discuss-phase 150` to begin Phase B (Atomic /use + /measure primitive).
+Run `/gsd-discuss-phase 151` to begin Phase C (Auto-archive + weight cascade).
 
 ## Scope extension log
 
