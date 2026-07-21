@@ -3249,6 +3249,29 @@
   "@printingSettingsSavedSnackbar": {
     "description": "Success snackbar after saving Printing settings"
   },
+  "printingAutoArchiveEmpty": "Auto-archive empty spools",
+  "@printingAutoArchiveEmpty": {
+    "description": "Toggle label on the Printing settings screen for auto-archive behavior"
+  },
+  "printingAutoArchiveExplanation": "When a spool runs out, it is archived automatically. You can still unarchive manually.",
+  "@printingAutoArchiveExplanation": {
+    "description": "Helper text below the auto-archive toggle"
+  },
+  "printingSpoolCardAutoArchived": "Auto-archived",
+  "@printingSpoolCardAutoArchived": {
+    "description": "Chip label on a spool card when autoArchived is true and archived is false"
+  },
+  "printingSpoolCardUserArchived": "Archived",
+  "@printingSpoolCardUserArchived": {
+    "description": "Chip label on a spool card when archived is true (user action)"
+  },
+  "printingSpoolAutoArchivedSnackbar": "Spool \"{name}\" auto-archived (empty)",
+  "@printingSpoolAutoArchivedSnackbar": {
+    "description": "Snackbar surfaced when a spool flips to autoArchived",
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
   "printingSettingsSaveError": "Could not save settings. Try again.",
   "@printingSettingsSaveError": {
     "description": "Error snackbar when Printing settings save fails"

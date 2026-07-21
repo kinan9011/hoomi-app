@@ -484,5 +484,15 @@
   "printingWeightAdjustErrorConflictFinal": "[de] Could not apply change. Close the sheet and try again.",
   "printingConsumptionFirstUsed": "[de] First used",
   "printingConsumptionLastUsed": "[de] Last used",
-  "printingConsumptionNotYetUsed": "[de] Not yet used"
+  "printingConsumptionNotYetUsed": "[de] Not yet used",
+  "printingAutoArchiveEmpty": "Leere Spulen automatisch archivieren",
+  "printingAutoArchiveExplanation": "Wenn eine Spule leer ist, wird sie automatisch archiviert. Du kannst sie weiterhin manuell zurückholen.",
+  "printingSpoolCardAutoArchived": "Auto-archiviert",
+  "printingSpoolCardUserArchived": "Archiviert",
+  "printingSpoolAutoArchivedSnackbar": "Spule \"{name}\" automatisch archiviert (leer)",
+  "@printingSpoolAutoArchivedSnackbar": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  }
 }

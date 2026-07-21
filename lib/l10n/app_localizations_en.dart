@@ -6155,6 +6155,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get printingSettingsSavedSnackbar => 'Settings saved';
 
   @override
+  String get printingAutoArchiveEmpty => 'Auto-archive empty spools';
+
+  @override
+  String get printingAutoArchiveExplanation =>
+      'When a spool runs out, it is archived automatically. You can still unarchive manually.';
+
+  @override
+  String get printingSpoolCardAutoArchived => 'Auto-archived';
+
+  @override
+  String get printingSpoolCardUserArchived => 'Archived';
+
+  @override
+  String printingSpoolAutoArchivedSnackbar(String name) {
+    return 'Spool \"$name\" auto-archived (empty)';
+  }
+
+  @override
   String get printingSettingsSaveError => 'Could not save settings. Try again.';
 
   @override

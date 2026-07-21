@@ -6146,6 +6146,24 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingSettingsSavedSnackbar => 'تم حفظ الإعدادات';
 
   @override
+  String get printingAutoArchiveEmpty => 'أرشفة الملفات الفارغة تلقائياً';
+
+  @override
+  String get printingAutoArchiveExplanation =>
+      'عند نفاد الملف، يتم أرشفته تلقائياً. يمكنك إلغاء الأرشفة يدوياً.';
+
+  @override
+  String get printingSpoolCardAutoArchived => 'مؤرشف تلقائياً';
+
+  @override
+  String get printingSpoolCardUserArchived => 'مؤرشف';
+
+  @override
+  String printingSpoolAutoArchivedSnackbar(String name) {
+    return 'الملف \"$name\" مؤرشف تلقائياً (فارغ)';
+  }
+
+  @override
   String get printingSettingsSaveError => 'تعذّر حفظ الإعدادات. حاول مجدداً.';
 
   @override

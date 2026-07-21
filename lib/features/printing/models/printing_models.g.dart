@@ -480,6 +480,7 @@ _$SpoolOutImpl _$$SpoolOutImplFromJson(Map<String, dynamic> json) =>
       purchaseDate: _nullableDateTimeFromJson(json['purchaseDate']),
       openedAt: _nullableDateTimeFromJson(json['openedAt']),
       archived: json['archived'] as bool? ?? false,
+      autoArchived: json['autoArchived'] as bool? ?? false,
       lotNumber: json['lotNumber'] as String?,
       notes: json['notes'] as String? ?? '',
       visibility: json['visibility'] as String? ?? 'home',
@@ -511,6 +512,7 @@ Map<String, dynamic> _$$SpoolOutImplToJson(_$SpoolOutImpl instance) =>
       'purchaseDate': apiDateOnlyOrNull(instance.purchaseDate),
       'openedAt': apiDateTimeOrNull(instance.openedAt),
       'archived': instance.archived,
+      'autoArchived': instance.autoArchived,
       'lotNumber': instance.lotNumber,
       'notes': instance.notes,
       'visibility': instance.visibility,
@@ -916,6 +918,7 @@ _$SettingsCreateImpl _$$SettingsCreateImplFromJson(Map<String, dynamic> json) =>
           (json['analyticsWindowMonths'] as num?)?.toInt() ?? 3,
       historyRetentionMonths:
           (json['historyRetentionMonths'] as num?)?.toInt() ?? 12,
+      autoArchiveEmpty: json['autoArchiveEmpty'] as bool? ?? true,
     );
 
 Map<String, dynamic> _$$SettingsCreateImplToJson(
@@ -924,6 +927,7 @@ Map<String, dynamic> _$$SettingsCreateImplToJson(
   'lowStockThreshold': _doubleToJson(instance.lowStockThreshold),
   'analyticsWindowMonths': instance.analyticsWindowMonths,
   'historyRetentionMonths': instance.historyRetentionMonths,
+  'autoArchiveEmpty': instance.autoArchiveEmpty,
 };
 
 _$SettingsUpdateImpl _$$SettingsUpdateImplFromJson(Map<String, dynamic> json) =>
@@ -931,6 +935,7 @@ _$SettingsUpdateImpl _$$SettingsUpdateImplFromJson(Map<String, dynamic> json) =>
       lowStockThreshold: _nullableDoubleFromJson(json['lowStockThreshold']),
       analyticsWindowMonths: (json['analyticsWindowMonths'] as num?)?.toInt(),
       historyRetentionMonths: (json['historyRetentionMonths'] as num?)?.toInt(),
+      autoArchiveEmpty: json['autoArchiveEmpty'] as bool?,
     );
 
 Map<String, dynamic> _$$SettingsUpdateImplToJson(
@@ -939,6 +944,7 @@ Map<String, dynamic> _$$SettingsUpdateImplToJson(
   'lowStockThreshold': _nullableDoubleToJson(instance.lowStockThreshold),
   'analyticsWindowMonths': instance.analyticsWindowMonths,
   'historyRetentionMonths': instance.historyRetentionMonths,
+  if (instance.autoArchiveEmpty case final value?) 'autoArchiveEmpty': value,
 };
 
 _$SettingsOutImpl _$$SettingsOutImplFromJson(Map<String, dynamic> json) =>
@@ -950,6 +956,7 @@ _$SettingsOutImpl _$$SettingsOutImplFromJson(Map<String, dynamic> json) =>
           (json['analyticsWindowMonths'] as num?)?.toInt() ?? 3,
       historyRetentionMonths:
           (json['historyRetentionMonths'] as num?)?.toInt() ?? 12,
+      autoArchiveEmpty: json['autoArchiveEmpty'] as bool? ?? true,
     );
 
 Map<String, dynamic> _$$SettingsOutImplToJson(_$SettingsOutImpl instance) =>
@@ -957,6 +964,7 @@ Map<String, dynamic> _$$SettingsOutImplToJson(_$SettingsOutImpl instance) =>
       'lowStockThreshold': _doubleToJson(instance.lowStockThreshold),
       'analyticsWindowMonths': instance.analyticsWindowMonths,
       'historyRetentionMonths': instance.historyRetentionMonths,
+      'autoArchiveEmpty': instance.autoArchiveEmpty,
     };
 
 _$WidgetConfigImpl _$$WidgetConfigImplFromJson(Map<String, dynamic> json) =>

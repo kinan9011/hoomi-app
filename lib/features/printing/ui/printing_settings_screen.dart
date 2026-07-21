@@ -33,6 +33,7 @@ class _PrintingSettingsScreenState
   double? _threshold;
   int? _analyticsMonths;
   int? _retentionMonths;
+  bool? _autoArchiveEmpty;
   bool _seeded = false;
   bool _submitting = false;
 
@@ -76,13 +77,15 @@ class _PrintingSettingsScreenState
       _threshold = settings.lowStockThreshold;
       _analyticsMonths = settings.analyticsWindowMonths;
       _retentionMonths = settings.historyRetentionMonths;
+      _autoArchiveEmpty = settings.autoArchiveEmpty;
       _seeded = true;
     }
 
     final dirty =
         _threshold != settings.lowStockThreshold ||
         _analyticsMonths != settings.analyticsWindowMonths ||
-        _retentionMonths != settings.historyRetentionMonths;
+        _retentionMonths != settings.historyRetentionMonths ||
+        _autoArchiveEmpty != settings.autoArchiveEmpty;
 
     return Scaffold(
       appBar: AppBar(
@@ -132,6 +135,14 @@ class _PrintingSettingsScreenState
                   validator: _validateMonths,
                 ),
                 const SizedBox(height: HoomiSpacing.lg),
+                _AutoArchiveToggle(
+                  value: _autoArchiveEmpty ?? true,
+                  label: l10n.printingAutoArchiveEmpty,
+                  explanation: l10n.printingAutoArchiveExplanation,
+                  enabled: !_submitting,
+                  onChanged: (v) => setState(() => _autoArchiveEmpty = v),
+                ),
+                const SizedBox(height: HoomiSpacing.lg),
                 Center(
                   child: Text(
                     _footerSummary(colors, l10n, settings),
@@ -171,6 +182,7 @@ class _PrintingSettingsScreenState
     final threshold = _threshold ?? 0.10;
     final analytics = _analyticsMonths ?? 3;
     final retention = _retentionMonths ?? 12;
+    final autoArchive = _autoArchiveEmpty ?? true;
 
     setState(() => _submitting = true);
     try {
@@ -181,6 +193,7 @@ class _PrintingSettingsScreenState
               lowStockThreshold: threshold,
               analyticsWindowMonths: analytics,
               historyRetentionMonths: retention,
+              autoArchiveEmpty: autoArchive,
             ),
           );
       if (!mounted) return;
@@ -304,6 +317,42 @@ class _MonthsField extends StatelessWidget {
         final parsed = int.tryParse(v.trim());
         if (parsed != null) onChanged(parsed);
       },
+    );
+  }
+}
+
+class _AutoArchiveToggle extends StatelessWidget {
+  const _AutoArchiveToggle({
+    required this.value,
+    required this.label,
+    required this.explanation,
+    required this.enabled,
+    required this.onChanged,
+  });
+
+  final bool value;
+  final String label;
+  final String explanation;
+  final bool enabled;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final textTheme = Theme.of(context).textTheme;
+    return SwitchListTile(
+      title: Text(
+        label,
+        style: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+      ),
+      subtitle: Text(
+        explanation,
+        style: textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+      ),
+      value: value,
+      onChanged: enabled ? onChanged : null,
+      secondary: Icon(Icons.archive_outlined, color: colors.inkMuted),
+      contentPadding: EdgeInsets.zero,
     );
   }
 }

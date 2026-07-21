@@ -11442,6 +11442,36 @@ abstract class AppLocalizations {
   /// **'Settings saved'**
   String get printingSettingsSavedSnackbar;
 
+  /// Toggle label on the Printing settings screen for auto-archive behavior
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-archive empty spools'**
+  String get printingAutoArchiveEmpty;
+
+  /// Helper text below the auto-archive toggle
+  ///
+  /// In en, this message translates to:
+  /// **'When a spool runs out, it is archived automatically. You can still unarchive manually.'**
+  String get printingAutoArchiveExplanation;
+
+  /// Chip label on a spool card when autoArchived is true and archived is false
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-archived'**
+  String get printingSpoolCardAutoArchived;
+
+  /// Chip label on a spool card when archived is true (user action)
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get printingSpoolCardUserArchived;
+
+  /// Snackbar surfaced when a spool flips to autoArchived
+  ///
+  /// In en, this message translates to:
+  /// **'Spool \"{name}\" auto-archived (empty)'**
+  String printingSpoolAutoArchivedSnackbar(String name);
+
   /// Error snackbar when Printing settings save fails
   ///
   /// In en, this message translates to:
