@@ -1407,3 +1407,141 @@ Map<String, dynamic> _$$ExtraFieldDefOutImplToJson(
   'createdAt': instance.createdAt.toIso8601String(),
   'updatedAt': instance.updatedAt.toIso8601String(),
 };
+
+_$LabelPresetCreateImpl _$$LabelPresetCreateImplFromJson(
+  Map<String, dynamic> json,
+) => _$LabelPresetCreateImpl(
+  name: json['name'] as String,
+  paperSize:
+      $enumDecodeNullable(_$PaperSizeEnumMap, json['paperSize']) ??
+      PaperSize.a4,
+  widthMm: (json['widthMm'] as num?)?.toDouble(),
+  heightMm: (json['heightMm'] as num?)?.toDouble(),
+  columns: (json['columns'] as num?)?.toInt() ?? 1,
+  rows: (json['rows'] as num?)?.toInt() ?? 8,
+  marginTopMm: (json['marginTopMm'] as num?)?.toDouble() ?? 5.0,
+  marginRightMm: (json['marginRightMm'] as num?)?.toDouble() ?? 5.0,
+  marginBottomMm: (json['marginBottomMm'] as num?)?.toDouble() ?? 5.0,
+  marginLeftMm: (json['marginLeftMm'] as num?)?.toDouble() ?? 5.0,
+  perItemCopies: (json['perItemCopies'] as num?)?.toInt() ?? 1,
+  template: json['template'] as String? ?? 'default',
+  qrDisplayMode:
+      $enumDecodeNullable(_$QRDisplayModeEnumMap, json['qrDisplayMode']) ??
+      QRDisplayMode.both,
+);
+
+Map<String, dynamic> _$$LabelPresetCreateImplToJson(
+  _$LabelPresetCreateImpl instance,
+) => <String, dynamic>{
+  'name': instance.name,
+  'paperSize': _$PaperSizeEnumMap[instance.paperSize]!,
+  'widthMm': instance.widthMm,
+  'heightMm': instance.heightMm,
+  'columns': instance.columns,
+  'rows': instance.rows,
+  'marginTopMm': instance.marginTopMm,
+  'marginRightMm': instance.marginRightMm,
+  'marginBottomMm': instance.marginBottomMm,
+  'marginLeftMm': instance.marginLeftMm,
+  'perItemCopies': instance.perItemCopies,
+  'template': instance.template,
+  'qrDisplayMode': _$QRDisplayModeEnumMap[instance.qrDisplayMode]!,
+};
+
+const _$PaperSizeEnumMap = {
+  PaperSize.a4: 'A4',
+  PaperSize.letter: 'Letter',
+  PaperSize.mm62: '62mm',
+  PaperSize.custom: 'custom',
+};
+
+const _$QRDisplayModeEnumMap = {
+  QRDisplayMode.url: 'url',
+  QRDisplayMode.webscheme: 'webscheme',
+  QRDisplayMode.both: 'both',
+  QRDisplayMode.none: 'none',
+};
+
+_$LabelPresetUpdateImpl _$$LabelPresetUpdateImplFromJson(
+  Map<String, dynamic> json,
+) => _$LabelPresetUpdateImpl(
+  name: json['name'] as String,
+  paperSize:
+      $enumDecodeNullable(_$PaperSizeEnumMap, json['paperSize']) ??
+      PaperSize.a4,
+  widthMm: (json['widthMm'] as num?)?.toDouble(),
+  heightMm: (json['heightMm'] as num?)?.toDouble(),
+  columns: (json['columns'] as num?)?.toInt() ?? 1,
+  rows: (json['rows'] as num?)?.toInt() ?? 8,
+  marginTopMm: (json['marginTopMm'] as num?)?.toDouble() ?? 5.0,
+  marginRightMm: (json['marginRightMm'] as num?)?.toDouble() ?? 5.0,
+  marginBottomMm: (json['marginBottomMm'] as num?)?.toDouble() ?? 5.0,
+  marginLeftMm: (json['marginLeftMm'] as num?)?.toDouble() ?? 5.0,
+  perItemCopies: (json['perItemCopies'] as num?)?.toInt() ?? 1,
+  template: json['template'] as String? ?? 'default',
+  qrDisplayMode:
+      $enumDecodeNullable(_$QRDisplayModeEnumMap, json['qrDisplayMode']) ??
+      QRDisplayMode.both,
+);
+
+Map<String, dynamic> _$$LabelPresetUpdateImplToJson(
+  _$LabelPresetUpdateImpl instance,
+) => <String, dynamic>{
+  'name': instance.name,
+  'paperSize': _$PaperSizeEnumMap[instance.paperSize]!,
+  'widthMm': instance.widthMm,
+  'heightMm': instance.heightMm,
+  'columns': instance.columns,
+  'rows': instance.rows,
+  'marginTopMm': instance.marginTopMm,
+  'marginRightMm': instance.marginRightMm,
+  'marginBottomMm': instance.marginBottomMm,
+  'marginLeftMm': instance.marginLeftMm,
+  'perItemCopies': instance.perItemCopies,
+  'template': instance.template,
+  'qrDisplayMode': _$QRDisplayModeEnumMap[instance.qrDisplayMode]!,
+};
+
+_$LabelPresetImpl _$$LabelPresetImplFromJson(Map<String, dynamic> json) =>
+    _$LabelPresetImpl(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      paperSize:
+          $enumDecodeNullable(_$PaperSizeEnumMap, json['paperSize']) ??
+          PaperSize.a4,
+      widthMm: (json['widthMm'] as num?)?.toDouble(),
+      heightMm: (json['heightMm'] as num?)?.toDouble(),
+      columns: (json['columns'] as num?)?.toInt() ?? 1,
+      rows: (json['rows'] as num?)?.toInt() ?? 8,
+      marginTopMm: (json['marginTopMm'] as num?)?.toDouble() ?? 5.0,
+      marginRightMm: (json['marginRightMm'] as num?)?.toDouble() ?? 5.0,
+      marginBottomMm: (json['marginBottomMm'] as num?)?.toDouble() ?? 5.0,
+      marginLeftMm: (json['marginLeftMm'] as num?)?.toDouble() ?? 5.0,
+      perItemCopies: (json['perItemCopies'] as num?)?.toInt() ?? 1,
+      template: json['template'] as String? ?? 'default',
+      qrDisplayMode:
+          $enumDecodeNullable(_$QRDisplayModeEnumMap, json['qrDisplayMode']) ??
+          QRDisplayMode.both,
+      createdAt: DateTime.parse(json['createdAt'] as String),
+      updatedAt: DateTime.parse(json['updatedAt'] as String),
+    );
+
+Map<String, dynamic> _$$LabelPresetImplToJson(_$LabelPresetImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'name': instance.name,
+      'paperSize': _$PaperSizeEnumMap[instance.paperSize]!,
+      'widthMm': instance.widthMm,
+      'heightMm': instance.heightMm,
+      'columns': instance.columns,
+      'rows': instance.rows,
+      'marginTopMm': instance.marginTopMm,
+      'marginRightMm': instance.marginRightMm,
+      'marginBottomMm': instance.marginBottomMm,
+      'marginLeftMm': instance.marginLeftMm,
+      'perItemCopies': instance.perItemCopies,
+      'template': instance.template,
+      'qrDisplayMode': _$QRDisplayModeEnumMap[instance.qrDisplayMode]!,
+      'createdAt': instance.createdAt.toIso8601String(),
+      'updatedAt': instance.updatedAt.toIso8601String(),
+    };

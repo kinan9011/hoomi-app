@@ -819,6 +819,89 @@ class PrintingRepository {
     return FilamentOut.fromJson(response.data ?? const {});
   }
 
+  // ─── Label Presets (Phase 153) ────────────────────────────────────────────
+  // docs/api/label-presets.md (flutter-handoff-v1.3.md § Phase 23). All five
+  // methods route through `_guard` so 422 surfaces as ValidationException and
+  // 404 as NotFoundException via ApiErrorMapper. Group-scoped authorization
+  // is enforced server-side; the client does not send a groupId.
+
+  /// GET /label-presets?page=&limit=. Defensive against both bare list and
+  /// `{items:[...]}` envelope shapes via `_parseListOrEnvelope`.
+  Future<List<LabelPreset>> fetchLabelPresets({
+    int page = 1,
+    int limit = 50,
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<dynamic>(
+        PrintingApiPaths.labelPresets,
+        queryParameters: <String, dynamic>{'page': page, 'limit': limit},
+        cancelToken: cancelToken,
+      ),
+    );
+    return _parseListOrEnvelope<LabelPreset>(response.data, LabelPreset.fromJson);
+  }
+
+  /// GET /label-presets/{id}.
+  Future<LabelPreset> fetchLabelPreset(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        PrintingApiPaths.labelPresetById(id),
+        cancelToken: cancelToken,
+      ),
+    );
+    return LabelPreset.fromJson(response.data ?? const {});
+  }
+
+  /// POST /label-presets. Width/height are emitted only when the caller
+  /// supplied them — backend rejects `paperSize=custom` without dims (422).
+  Future<LabelPreset> createLabelPreset(
+    LabelPresetCreate request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        PrintingApiPaths.labelPresets,
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return LabelPreset.fromJson(response.data ?? const {});
+  }
+
+  /// PUT /label-presets/{id}. Full-replacement semantics; `widthMm` /
+  /// `heightMm` are nullable to allow clearing.
+  Future<LabelPreset> updateLabelPreset(
+    String id,
+    LabelPresetUpdate request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.put<Map<String, dynamic>>(
+        PrintingApiPaths.labelPresetById(id),
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return LabelPreset.fromJson(response.data ?? const {});
+  }
+
+  /// DELETE /label-presets/{id}.
+  Future<void> deleteLabelPreset(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
+    await _guard<void>(
+      () => _dio.delete<void>(
+        PrintingApiPaths.labelPresetById(id),
+        cancelToken: cancelToken,
+      ),
+    );
+  }
+
   // ─── Settings + Dashboard-config (Phase 90) ───────────────────────────────
   // docs/api/settings.md + docs/api/dashboard-config.md. PUT body uses the
   // auto-generated freezed serializer; null fields are emitted as JSON null,

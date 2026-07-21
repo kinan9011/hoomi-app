@@ -151,4 +151,13 @@ abstract final class PrintingApiPaths {
   /// POST to import one catalog entry into the current group.
   static String importExternalFilament(String id) =>
       '/api/v1/printing/external/filaments/$id/import';
+
+  // --- Label Presets (Phase 153) ---
+
+  /// List / create label presets for the current group.
+  static const String labelPresets = '/api/v1/printing/label-presets';
+
+  /// GET / PUT / DELETE a single label preset.
+  static String labelPresetById(String id) =>
+      '/api/v1/printing/label-presets/$id';
 }

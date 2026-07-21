@@ -392,7 +392,7 @@ routes:
     path: /recipes
     module: recipes
     screen: RecipesScreen
-    primary: falseHi
+    primary: false
     show_in_drawer: true
     premium: true
     show_drawer: true

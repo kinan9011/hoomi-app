@@ -16943,3 +16943,1385 @@ abstract class _ExtraFieldDefOut implements ExtraFieldDefOut {
   _$$ExtraFieldDefOutImplCopyWith<_$ExtraFieldDefOutImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
+
+LabelPresetCreate _$LabelPresetCreateFromJson(Map<String, dynamic> json) {
+  return _LabelPresetCreate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$LabelPresetCreate {
+  String get name => throw _privateConstructorUsedError;
+  PaperSize get paperSize => throw _privateConstructorUsedError;
+  double? get widthMm => throw _privateConstructorUsedError;
+  double? get heightMm => throw _privateConstructorUsedError;
+  int get columns => throw _privateConstructorUsedError;
+  int get rows => throw _privateConstructorUsedError;
+  double get marginTopMm => throw _privateConstructorUsedError;
+  double get marginRightMm => throw _privateConstructorUsedError;
+  double get marginBottomMm => throw _privateConstructorUsedError;
+  double get marginLeftMm => throw _privateConstructorUsedError;
+  int get perItemCopies => throw _privateConstructorUsedError;
+  String get template => throw _privateConstructorUsedError;
+  QRDisplayMode get qrDisplayMode => throw _privateConstructorUsedError;
+
+  /// Serializes this LabelPresetCreate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of LabelPresetCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $LabelPresetCreateCopyWith<LabelPresetCreate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $LabelPresetCreateCopyWith<$Res> {
+  factory $LabelPresetCreateCopyWith(
+    LabelPresetCreate value,
+    $Res Function(LabelPresetCreate) then,
+  ) = _$LabelPresetCreateCopyWithImpl<$Res, LabelPresetCreate>;
+  @useResult
+  $Res call({
+    String name,
+    PaperSize paperSize,
+    double? widthMm,
+    double? heightMm,
+    int columns,
+    int rows,
+    double marginTopMm,
+    double marginRightMm,
+    double marginBottomMm,
+    double marginLeftMm,
+    int perItemCopies,
+    String template,
+    QRDisplayMode qrDisplayMode,
+  });
+}
+
+/// @nodoc
+class _$LabelPresetCreateCopyWithImpl<$Res, $Val extends LabelPresetCreate>
+    implements $LabelPresetCreateCopyWith<$Res> {
+  _$LabelPresetCreateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of LabelPresetCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? paperSize = null,
+    Object? widthMm = freezed,
+    Object? heightMm = freezed,
+    Object? columns = null,
+    Object? rows = null,
+    Object? marginTopMm = null,
+    Object? marginRightMm = null,
+    Object? marginBottomMm = null,
+    Object? marginLeftMm = null,
+    Object? perItemCopies = null,
+    Object? template = null,
+    Object? qrDisplayMode = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            paperSize: null == paperSize
+                ? _value.paperSize
+                : paperSize // ignore: cast_nullable_to_non_nullable
+                      as PaperSize,
+            widthMm: freezed == widthMm
+                ? _value.widthMm
+                : widthMm // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            heightMm: freezed == heightMm
+                ? _value.heightMm
+                : heightMm // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            columns: null == columns
+                ? _value.columns
+                : columns // ignore: cast_nullable_to_non_nullable
+                      as int,
+            rows: null == rows
+                ? _value.rows
+                : rows // ignore: cast_nullable_to_non_nullable
+                      as int,
+            marginTopMm: null == marginTopMm
+                ? _value.marginTopMm
+                : marginTopMm // ignore: cast_nullable_to_non_nullable
+                      as double,
+            marginRightMm: null == marginRightMm
+                ? _value.marginRightMm
+                : marginRightMm // ignore: cast_nullable_to_non_nullable
+                      as double,
+            marginBottomMm: null == marginBottomMm
+                ? _value.marginBottomMm
+                : marginBottomMm // ignore: cast_nullable_to_non_nullable
+                      as double,
+            marginLeftMm: null == marginLeftMm
+                ? _value.marginLeftMm
+                : marginLeftMm // ignore: cast_nullable_to_non_nullable
+                      as double,
+            perItemCopies: null == perItemCopies
+                ? _value.perItemCopies
+                : perItemCopies // ignore: cast_nullable_to_non_nullable
+                      as int,
+            template: null == template
+                ? _value.template
+                : template // ignore: cast_nullable_to_non_nullable
+                      as String,
+            qrDisplayMode: null == qrDisplayMode
+                ? _value.qrDisplayMode
+                : qrDisplayMode // ignore: cast_nullable_to_non_nullable
+                      as QRDisplayMode,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$LabelPresetCreateImplCopyWith<$Res>
+    implements $LabelPresetCreateCopyWith<$Res> {
+  factory _$$LabelPresetCreateImplCopyWith(
+    _$LabelPresetCreateImpl value,
+    $Res Function(_$LabelPresetCreateImpl) then,
+  ) = __$$LabelPresetCreateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String name,
+    PaperSize paperSize,
+    double? widthMm,
+    double? heightMm,
+    int columns,
+    int rows,
+    double marginTopMm,
+    double marginRightMm,
+    double marginBottomMm,
+    double marginLeftMm,
+    int perItemCopies,
+    String template,
+    QRDisplayMode qrDisplayMode,
+  });
+}
+
+/// @nodoc
+class __$$LabelPresetCreateImplCopyWithImpl<$Res>
+    extends _$LabelPresetCreateCopyWithImpl<$Res, _$LabelPresetCreateImpl>
+    implements _$$LabelPresetCreateImplCopyWith<$Res> {
+  __$$LabelPresetCreateImplCopyWithImpl(
+    _$LabelPresetCreateImpl _value,
+    $Res Function(_$LabelPresetCreateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of LabelPresetCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? paperSize = null,
+    Object? widthMm = freezed,
+    Object? heightMm = freezed,
+    Object? columns = null,
+    Object? rows = null,
+    Object? marginTopMm = null,
+    Object? marginRightMm = null,
+    Object? marginBottomMm = null,
+    Object? marginLeftMm = null,
+    Object? perItemCopies = null,
+    Object? template = null,
+    Object? qrDisplayMode = null,
+  }) {
+    return _then(
+      _$LabelPresetCreateImpl(
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        paperSize: null == paperSize
+            ? _value.paperSize
+            : paperSize // ignore: cast_nullable_to_non_nullable
+                  as PaperSize,
+        widthMm: freezed == widthMm
+            ? _value.widthMm
+            : widthMm // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        heightMm: freezed == heightMm
+            ? _value.heightMm
+            : heightMm // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        columns: null == columns
+            ? _value.columns
+            : columns // ignore: cast_nullable_to_non_nullable
+                  as int,
+        rows: null == rows
+            ? _value.rows
+            : rows // ignore: cast_nullable_to_non_nullable
+                  as int,
+        marginTopMm: null == marginTopMm
+            ? _value.marginTopMm
+            : marginTopMm // ignore: cast_nullable_to_non_nullable
+                  as double,
+        marginRightMm: null == marginRightMm
+            ? _value.marginRightMm
+            : marginRightMm // ignore: cast_nullable_to_non_nullable
+                  as double,
+        marginBottomMm: null == marginBottomMm
+            ? _value.marginBottomMm
+            : marginBottomMm // ignore: cast_nullable_to_non_nullable
+                  as double,
+        marginLeftMm: null == marginLeftMm
+            ? _value.marginLeftMm
+            : marginLeftMm // ignore: cast_nullable_to_non_nullable
+                  as double,
+        perItemCopies: null == perItemCopies
+            ? _value.perItemCopies
+            : perItemCopies // ignore: cast_nullable_to_non_nullable
+                  as int,
+        template: null == template
+            ? _value.template
+            : template // ignore: cast_nullable_to_non_nullable
+                  as String,
+        qrDisplayMode: null == qrDisplayMode
+            ? _value.qrDisplayMode
+            : qrDisplayMode // ignore: cast_nullable_to_non_nullable
+                  as QRDisplayMode,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$LabelPresetCreateImpl implements _LabelPresetCreate {
+  const _$LabelPresetCreateImpl({
+    required this.name,
+    this.paperSize = PaperSize.a4,
+    this.widthMm,
+    this.heightMm,
+    this.columns = 1,
+    this.rows = 8,
+    this.marginTopMm = 5.0,
+    this.marginRightMm = 5.0,
+    this.marginBottomMm = 5.0,
+    this.marginLeftMm = 5.0,
+    this.perItemCopies = 1,
+    this.template = 'default',
+    this.qrDisplayMode = QRDisplayMode.both,
+  });
+
+  factory _$LabelPresetCreateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$LabelPresetCreateImplFromJson(json);
+
+  @override
+  final String name;
+  @override
+  @JsonKey()
+  final PaperSize paperSize;
+  @override
+  final double? widthMm;
+  @override
+  final double? heightMm;
+  @override
+  @JsonKey()
+  final int columns;
+  @override
+  @JsonKey()
+  final int rows;
+  @override
+  @JsonKey()
+  final double marginTopMm;
+  @override
+  @JsonKey()
+  final double marginRightMm;
+  @override
+  @JsonKey()
+  final double marginBottomMm;
+  @override
+  @JsonKey()
+  final double marginLeftMm;
+  @override
+  @JsonKey()
+  final int perItemCopies;
+  @override
+  @JsonKey()
+  final String template;
+  @override
+  @JsonKey()
+  final QRDisplayMode qrDisplayMode;
+
+  @override
+  String toString() {
+    return 'LabelPresetCreate(name: $name, paperSize: $paperSize, widthMm: $widthMm, heightMm: $heightMm, columns: $columns, rows: $rows, marginTopMm: $marginTopMm, marginRightMm: $marginRightMm, marginBottomMm: $marginBottomMm, marginLeftMm: $marginLeftMm, perItemCopies: $perItemCopies, template: $template, qrDisplayMode: $qrDisplayMode)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$LabelPresetCreateImpl &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.paperSize, paperSize) ||
+                other.paperSize == paperSize) &&
+            (identical(other.widthMm, widthMm) || other.widthMm == widthMm) &&
+            (identical(other.heightMm, heightMm) ||
+                other.heightMm == heightMm) &&
+            (identical(other.columns, columns) || other.columns == columns) &&
+            (identical(other.rows, rows) || other.rows == rows) &&
+            (identical(other.marginTopMm, marginTopMm) ||
+                other.marginTopMm == marginTopMm) &&
+            (identical(other.marginRightMm, marginRightMm) ||
+                other.marginRightMm == marginRightMm) &&
+            (identical(other.marginBottomMm, marginBottomMm) ||
+                other.marginBottomMm == marginBottomMm) &&
+            (identical(other.marginLeftMm, marginLeftMm) ||
+                other.marginLeftMm == marginLeftMm) &&
+            (identical(other.perItemCopies, perItemCopies) ||
+                other.perItemCopies == perItemCopies) &&
+            (identical(other.template, template) ||
+                other.template == template) &&
+            (identical(other.qrDisplayMode, qrDisplayMode) ||
+                other.qrDisplayMode == qrDisplayMode));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    name,
+    paperSize,
+    widthMm,
+    heightMm,
+    columns,
+    rows,
+    marginTopMm,
+    marginRightMm,
+    marginBottomMm,
+    marginLeftMm,
+    perItemCopies,
+    template,
+    qrDisplayMode,
+  );
+
+  /// Create a copy of LabelPresetCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$LabelPresetCreateImplCopyWith<_$LabelPresetCreateImpl> get copyWith =>
+      __$$LabelPresetCreateImplCopyWithImpl<_$LabelPresetCreateImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$LabelPresetCreateImplToJson(this);
+  }
+}
+
+abstract class _LabelPresetCreate implements LabelPresetCreate {
+  const factory _LabelPresetCreate({
+    required final String name,
+    final PaperSize paperSize,
+    final double? widthMm,
+    final double? heightMm,
+    final int columns,
+    final int rows,
+    final double marginTopMm,
+    final double marginRightMm,
+    final double marginBottomMm,
+    final double marginLeftMm,
+    final int perItemCopies,
+    final String template,
+    final QRDisplayMode qrDisplayMode,
+  }) = _$LabelPresetCreateImpl;
+
+  factory _LabelPresetCreate.fromJson(Map<String, dynamic> json) =
+      _$LabelPresetCreateImpl.fromJson;
+
+  @override
+  String get name;
+  @override
+  PaperSize get paperSize;
+  @override
+  double? get widthMm;
+  @override
+  double? get heightMm;
+  @override
+  int get columns;
+  @override
+  int get rows;
+  @override
+  double get marginTopMm;
+  @override
+  double get marginRightMm;
+  @override
+  double get marginBottomMm;
+  @override
+  double get marginLeftMm;
+  @override
+  int get perItemCopies;
+  @override
+  String get template;
+  @override
+  QRDisplayMode get qrDisplayMode;
+
+  /// Create a copy of LabelPresetCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$LabelPresetCreateImplCopyWith<_$LabelPresetCreateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+LabelPresetUpdate _$LabelPresetUpdateFromJson(Map<String, dynamic> json) {
+  return _LabelPresetUpdate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$LabelPresetUpdate {
+  String get name => throw _privateConstructorUsedError;
+  PaperSize get paperSize => throw _privateConstructorUsedError;
+  double? get widthMm => throw _privateConstructorUsedError;
+  double? get heightMm => throw _privateConstructorUsedError;
+  int get columns => throw _privateConstructorUsedError;
+  int get rows => throw _privateConstructorUsedError;
+  double get marginTopMm => throw _privateConstructorUsedError;
+  double get marginRightMm => throw _privateConstructorUsedError;
+  double get marginBottomMm => throw _privateConstructorUsedError;
+  double get marginLeftMm => throw _privateConstructorUsedError;
+  int get perItemCopies => throw _privateConstructorUsedError;
+  String get template => throw _privateConstructorUsedError;
+  QRDisplayMode get qrDisplayMode => throw _privateConstructorUsedError;
+
+  /// Serializes this LabelPresetUpdate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of LabelPresetUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $LabelPresetUpdateCopyWith<LabelPresetUpdate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $LabelPresetUpdateCopyWith<$Res> {
+  factory $LabelPresetUpdateCopyWith(
+    LabelPresetUpdate value,
+    $Res Function(LabelPresetUpdate) then,
+  ) = _$LabelPresetUpdateCopyWithImpl<$Res, LabelPresetUpdate>;
+  @useResult
+  $Res call({
+    String name,
+    PaperSize paperSize,
+    double? widthMm,
+    double? heightMm,
+    int columns,
+    int rows,
+    double marginTopMm,
+    double marginRightMm,
+    double marginBottomMm,
+    double marginLeftMm,
+    int perItemCopies,
+    String template,
+    QRDisplayMode qrDisplayMode,
+  });
+}
+
+/// @nodoc
+class _$LabelPresetUpdateCopyWithImpl<$Res, $Val extends LabelPresetUpdate>
+    implements $LabelPresetUpdateCopyWith<$Res> {
+  _$LabelPresetUpdateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of LabelPresetUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? paperSize = null,
+    Object? widthMm = freezed,
+    Object? heightMm = freezed,
+    Object? columns = null,
+    Object? rows = null,
+    Object? marginTopMm = null,
+    Object? marginRightMm = null,
+    Object? marginBottomMm = null,
+    Object? marginLeftMm = null,
+    Object? perItemCopies = null,
+    Object? template = null,
+    Object? qrDisplayMode = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            paperSize: null == paperSize
+                ? _value.paperSize
+                : paperSize // ignore: cast_nullable_to_non_nullable
+                      as PaperSize,
+            widthMm: freezed == widthMm
+                ? _value.widthMm
+                : widthMm // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            heightMm: freezed == heightMm
+                ? _value.heightMm
+                : heightMm // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            columns: null == columns
+                ? _value.columns
+                : columns // ignore: cast_nullable_to_non_nullable
+                      as int,
+            rows: null == rows
+                ? _value.rows
+                : rows // ignore: cast_nullable_to_non_nullable
+                      as int,
+            marginTopMm: null == marginTopMm
+                ? _value.marginTopMm
+                : marginTopMm // ignore: cast_nullable_to_non_nullable
+                      as double,
+            marginRightMm: null == marginRightMm
+                ? _value.marginRightMm
+                : marginRightMm // ignore: cast_nullable_to_non_nullable
+                      as double,
+            marginBottomMm: null == marginBottomMm
+                ? _value.marginBottomMm
+                : marginBottomMm // ignore: cast_nullable_to_non_nullable
+                      as double,
+            marginLeftMm: null == marginLeftMm
+                ? _value.marginLeftMm
+                : marginLeftMm // ignore: cast_nullable_to_non_nullable
+                      as double,
+            perItemCopies: null == perItemCopies
+                ? _value.perItemCopies
+                : perItemCopies // ignore: cast_nullable_to_non_nullable
+                      as int,
+            template: null == template
+                ? _value.template
+                : template // ignore: cast_nullable_to_non_nullable
+                      as String,
+            qrDisplayMode: null == qrDisplayMode
+                ? _value.qrDisplayMode
+                : qrDisplayMode // ignore: cast_nullable_to_non_nullable
+                      as QRDisplayMode,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$LabelPresetUpdateImplCopyWith<$Res>
+    implements $LabelPresetUpdateCopyWith<$Res> {
+  factory _$$LabelPresetUpdateImplCopyWith(
+    _$LabelPresetUpdateImpl value,
+    $Res Function(_$LabelPresetUpdateImpl) then,
+  ) = __$$LabelPresetUpdateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String name,
+    PaperSize paperSize,
+    double? widthMm,
+    double? heightMm,
+    int columns,
+    int rows,
+    double marginTopMm,
+    double marginRightMm,
+    double marginBottomMm,
+    double marginLeftMm,
+    int perItemCopies,
+    String template,
+    QRDisplayMode qrDisplayMode,
+  });
+}
+
+/// @nodoc
+class __$$LabelPresetUpdateImplCopyWithImpl<$Res>
+    extends _$LabelPresetUpdateCopyWithImpl<$Res, _$LabelPresetUpdateImpl>
+    implements _$$LabelPresetUpdateImplCopyWith<$Res> {
+  __$$LabelPresetUpdateImplCopyWithImpl(
+    _$LabelPresetUpdateImpl _value,
+    $Res Function(_$LabelPresetUpdateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of LabelPresetUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? paperSize = null,
+    Object? widthMm = freezed,
+    Object? heightMm = freezed,
+    Object? columns = null,
+    Object? rows = null,
+    Object? marginTopMm = null,
+    Object? marginRightMm = null,
+    Object? marginBottomMm = null,
+    Object? marginLeftMm = null,
+    Object? perItemCopies = null,
+    Object? template = null,
+    Object? qrDisplayMode = null,
+  }) {
+    return _then(
+      _$LabelPresetUpdateImpl(
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        paperSize: null == paperSize
+            ? _value.paperSize
+            : paperSize // ignore: cast_nullable_to_non_nullable
+                  as PaperSize,
+        widthMm: freezed == widthMm
+            ? _value.widthMm
+            : widthMm // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        heightMm: freezed == heightMm
+            ? _value.heightMm
+            : heightMm // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        columns: null == columns
+            ? _value.columns
+            : columns // ignore: cast_nullable_to_non_nullable
+                  as int,
+        rows: null == rows
+            ? _value.rows
+            : rows // ignore: cast_nullable_to_non_nullable
+                  as int,
+        marginTopMm: null == marginTopMm
+            ? _value.marginTopMm
+            : marginTopMm // ignore: cast_nullable_to_non_nullable
+                  as double,
+        marginRightMm: null == marginRightMm
+            ? _value.marginRightMm
+            : marginRightMm // ignore: cast_nullable_to_non_nullable
+                  as double,
+        marginBottomMm: null == marginBottomMm
+            ? _value.marginBottomMm
+            : marginBottomMm // ignore: cast_nullable_to_non_nullable
+                  as double,
+        marginLeftMm: null == marginLeftMm
+            ? _value.marginLeftMm
+            : marginLeftMm // ignore: cast_nullable_to_non_nullable
+                  as double,
+        perItemCopies: null == perItemCopies
+            ? _value.perItemCopies
+            : perItemCopies // ignore: cast_nullable_to_non_nullable
+                  as int,
+        template: null == template
+            ? _value.template
+            : template // ignore: cast_nullable_to_non_nullable
+                  as String,
+        qrDisplayMode: null == qrDisplayMode
+            ? _value.qrDisplayMode
+            : qrDisplayMode // ignore: cast_nullable_to_non_nullable
+                  as QRDisplayMode,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$LabelPresetUpdateImpl implements _LabelPresetUpdate {
+  const _$LabelPresetUpdateImpl({
+    required this.name,
+    this.paperSize = PaperSize.a4,
+    this.widthMm,
+    this.heightMm,
+    this.columns = 1,
+    this.rows = 8,
+    this.marginTopMm = 5.0,
+    this.marginRightMm = 5.0,
+    this.marginBottomMm = 5.0,
+    this.marginLeftMm = 5.0,
+    this.perItemCopies = 1,
+    this.template = 'default',
+    this.qrDisplayMode = QRDisplayMode.both,
+  });
+
+  factory _$LabelPresetUpdateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$LabelPresetUpdateImplFromJson(json);
+
+  @override
+  final String name;
+  @override
+  @JsonKey()
+  final PaperSize paperSize;
+  @override
+  final double? widthMm;
+  @override
+  final double? heightMm;
+  @override
+  @JsonKey()
+  final int columns;
+  @override
+  @JsonKey()
+  final int rows;
+  @override
+  @JsonKey()
+  final double marginTopMm;
+  @override
+  @JsonKey()
+  final double marginRightMm;
+  @override
+  @JsonKey()
+  final double marginBottomMm;
+  @override
+  @JsonKey()
+  final double marginLeftMm;
+  @override
+  @JsonKey()
+  final int perItemCopies;
+  @override
+  @JsonKey()
+  final String template;
+  @override
+  @JsonKey()
+  final QRDisplayMode qrDisplayMode;
+
+  @override
+  String toString() {
+    return 'LabelPresetUpdate(name: $name, paperSize: $paperSize, widthMm: $widthMm, heightMm: $heightMm, columns: $columns, rows: $rows, marginTopMm: $marginTopMm, marginRightMm: $marginRightMm, marginBottomMm: $marginBottomMm, marginLeftMm: $marginLeftMm, perItemCopies: $perItemCopies, template: $template, qrDisplayMode: $qrDisplayMode)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$LabelPresetUpdateImpl &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.paperSize, paperSize) ||
+                other.paperSize == paperSize) &&
+            (identical(other.widthMm, widthMm) || other.widthMm == widthMm) &&
+            (identical(other.heightMm, heightMm) ||
+                other.heightMm == heightMm) &&
+            (identical(other.columns, columns) || other.columns == columns) &&
+            (identical(other.rows, rows) || other.rows == rows) &&
+            (identical(other.marginTopMm, marginTopMm) ||
+                other.marginTopMm == marginTopMm) &&
+            (identical(other.marginRightMm, marginRightMm) ||
+                other.marginRightMm == marginRightMm) &&
+            (identical(other.marginBottomMm, marginBottomMm) ||
+                other.marginBottomMm == marginBottomMm) &&
+            (identical(other.marginLeftMm, marginLeftMm) ||
+                other.marginLeftMm == marginLeftMm) &&
+            (identical(other.perItemCopies, perItemCopies) ||
+                other.perItemCopies == perItemCopies) &&
+            (identical(other.template, template) ||
+                other.template == template) &&
+            (identical(other.qrDisplayMode, qrDisplayMode) ||
+                other.qrDisplayMode == qrDisplayMode));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    name,
+    paperSize,
+    widthMm,
+    heightMm,
+    columns,
+    rows,
+    marginTopMm,
+    marginRightMm,
+    marginBottomMm,
+    marginLeftMm,
+    perItemCopies,
+    template,
+    qrDisplayMode,
+  );
+
+  /// Create a copy of LabelPresetUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$LabelPresetUpdateImplCopyWith<_$LabelPresetUpdateImpl> get copyWith =>
+      __$$LabelPresetUpdateImplCopyWithImpl<_$LabelPresetUpdateImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$LabelPresetUpdateImplToJson(this);
+  }
+}
+
+abstract class _LabelPresetUpdate implements LabelPresetUpdate {
+  const factory _LabelPresetUpdate({
+    required final String name,
+    final PaperSize paperSize,
+    final double? widthMm,
+    final double? heightMm,
+    final int columns,
+    final int rows,
+    final double marginTopMm,
+    final double marginRightMm,
+    final double marginBottomMm,
+    final double marginLeftMm,
+    final int perItemCopies,
+    final String template,
+    final QRDisplayMode qrDisplayMode,
+  }) = _$LabelPresetUpdateImpl;
+
+  factory _LabelPresetUpdate.fromJson(Map<String, dynamic> json) =
+      _$LabelPresetUpdateImpl.fromJson;
+
+  @override
+  String get name;
+  @override
+  PaperSize get paperSize;
+  @override
+  double? get widthMm;
+  @override
+  double? get heightMm;
+  @override
+  int get columns;
+  @override
+  int get rows;
+  @override
+  double get marginTopMm;
+  @override
+  double get marginRightMm;
+  @override
+  double get marginBottomMm;
+  @override
+  double get marginLeftMm;
+  @override
+  int get perItemCopies;
+  @override
+  String get template;
+  @override
+  QRDisplayMode get qrDisplayMode;
+
+  /// Create a copy of LabelPresetUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$LabelPresetUpdateImplCopyWith<_$LabelPresetUpdateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+LabelPreset _$LabelPresetFromJson(Map<String, dynamic> json) {
+  return _LabelPreset.fromJson(json);
+}
+
+/// @nodoc
+mixin _$LabelPreset {
+  String get id => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  PaperSize get paperSize => throw _privateConstructorUsedError;
+  double? get widthMm => throw _privateConstructorUsedError;
+  double? get heightMm => throw _privateConstructorUsedError;
+  int get columns => throw _privateConstructorUsedError;
+  int get rows => throw _privateConstructorUsedError;
+  double get marginTopMm => throw _privateConstructorUsedError;
+  double get marginRightMm => throw _privateConstructorUsedError;
+  double get marginBottomMm => throw _privateConstructorUsedError;
+  double get marginLeftMm => throw _privateConstructorUsedError;
+  int get perItemCopies => throw _privateConstructorUsedError;
+  String get template => throw _privateConstructorUsedError;
+  QRDisplayMode get qrDisplayMode => throw _privateConstructorUsedError;
+  DateTime get createdAt => throw _privateConstructorUsedError;
+  DateTime get updatedAt => throw _privateConstructorUsedError;
+
+  /// Serializes this LabelPreset to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of LabelPreset
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $LabelPresetCopyWith<LabelPreset> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $LabelPresetCopyWith<$Res> {
+  factory $LabelPresetCopyWith(
+    LabelPreset value,
+    $Res Function(LabelPreset) then,
+  ) = _$LabelPresetCopyWithImpl<$Res, LabelPreset>;
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    PaperSize paperSize,
+    double? widthMm,
+    double? heightMm,
+    int columns,
+    int rows,
+    double marginTopMm,
+    double marginRightMm,
+    double marginBottomMm,
+    double marginLeftMm,
+    int perItemCopies,
+    String template,
+    QRDisplayMode qrDisplayMode,
+    DateTime createdAt,
+    DateTime updatedAt,
+  });
+}
+
+/// @nodoc
+class _$LabelPresetCopyWithImpl<$Res, $Val extends LabelPreset>
+    implements $LabelPresetCopyWith<$Res> {
+  _$LabelPresetCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of LabelPreset
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? paperSize = null,
+    Object? widthMm = freezed,
+    Object? heightMm = freezed,
+    Object? columns = null,
+    Object? rows = null,
+    Object? marginTopMm = null,
+    Object? marginRightMm = null,
+    Object? marginBottomMm = null,
+    Object? marginLeftMm = null,
+    Object? perItemCopies = null,
+    Object? template = null,
+    Object? qrDisplayMode = null,
+    Object? createdAt = null,
+    Object? updatedAt = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            paperSize: null == paperSize
+                ? _value.paperSize
+                : paperSize // ignore: cast_nullable_to_non_nullable
+                      as PaperSize,
+            widthMm: freezed == widthMm
+                ? _value.widthMm
+                : widthMm // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            heightMm: freezed == heightMm
+                ? _value.heightMm
+                : heightMm // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            columns: null == columns
+                ? _value.columns
+                : columns // ignore: cast_nullable_to_non_nullable
+                      as int,
+            rows: null == rows
+                ? _value.rows
+                : rows // ignore: cast_nullable_to_non_nullable
+                      as int,
+            marginTopMm: null == marginTopMm
+                ? _value.marginTopMm
+                : marginTopMm // ignore: cast_nullable_to_non_nullable
+                      as double,
+            marginRightMm: null == marginRightMm
+                ? _value.marginRightMm
+                : marginRightMm // ignore: cast_nullable_to_non_nullable
+                      as double,
+            marginBottomMm: null == marginBottomMm
+                ? _value.marginBottomMm
+                : marginBottomMm // ignore: cast_nullable_to_non_nullable
+                      as double,
+            marginLeftMm: null == marginLeftMm
+                ? _value.marginLeftMm
+                : marginLeftMm // ignore: cast_nullable_to_non_nullable
+                      as double,
+            perItemCopies: null == perItemCopies
+                ? _value.perItemCopies
+                : perItemCopies // ignore: cast_nullable_to_non_nullable
+                      as int,
+            template: null == template
+                ? _value.template
+                : template // ignore: cast_nullable_to_non_nullable
+                      as String,
+            qrDisplayMode: null == qrDisplayMode
+                ? _value.qrDisplayMode
+                : qrDisplayMode // ignore: cast_nullable_to_non_nullable
+                      as QRDisplayMode,
+            createdAt: null == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+            updatedAt: null == updatedAt
+                ? _value.updatedAt
+                : updatedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$LabelPresetImplCopyWith<$Res>
+    implements $LabelPresetCopyWith<$Res> {
+  factory _$$LabelPresetImplCopyWith(
+    _$LabelPresetImpl value,
+    $Res Function(_$LabelPresetImpl) then,
+  ) = __$$LabelPresetImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    PaperSize paperSize,
+    double? widthMm,
+    double? heightMm,
+    int columns,
+    int rows,
+    double marginTopMm,
+    double marginRightMm,
+    double marginBottomMm,
+    double marginLeftMm,
+    int perItemCopies,
+    String template,
+    QRDisplayMode qrDisplayMode,
+    DateTime createdAt,
+    DateTime updatedAt,
+  });
+}
+
+/// @nodoc
+class __$$LabelPresetImplCopyWithImpl<$Res>
+    extends _$LabelPresetCopyWithImpl<$Res, _$LabelPresetImpl>
+    implements _$$LabelPresetImplCopyWith<$Res> {
+  __$$LabelPresetImplCopyWithImpl(
+    _$LabelPresetImpl _value,
+    $Res Function(_$LabelPresetImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of LabelPreset
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? paperSize = null,
+    Object? widthMm = freezed,
+    Object? heightMm = freezed,
+    Object? columns = null,
+    Object? rows = null,
+    Object? marginTopMm = null,
+    Object? marginRightMm = null,
+    Object? marginBottomMm = null,
+    Object? marginLeftMm = null,
+    Object? perItemCopies = null,
+    Object? template = null,
+    Object? qrDisplayMode = null,
+    Object? createdAt = null,
+    Object? updatedAt = null,
+  }) {
+    return _then(
+      _$LabelPresetImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        paperSize: null == paperSize
+            ? _value.paperSize
+            : paperSize // ignore: cast_nullable_to_non_nullable
+                  as PaperSize,
+        widthMm: freezed == widthMm
+            ? _value.widthMm
+            : widthMm // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        heightMm: freezed == heightMm
+            ? _value.heightMm
+            : heightMm // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        columns: null == columns
+            ? _value.columns
+            : columns // ignore: cast_nullable_to_non_nullable
+                  as int,
+        rows: null == rows
+            ? _value.rows
+            : rows // ignore: cast_nullable_to_non_nullable
+                  as int,
+        marginTopMm: null == marginTopMm
+            ? _value.marginTopMm
+            : marginTopMm // ignore: cast_nullable_to_non_nullable
+                  as double,
+        marginRightMm: null == marginRightMm
+            ? _value.marginRightMm
+            : marginRightMm // ignore: cast_nullable_to_non_nullable
+                  as double,
+        marginBottomMm: null == marginBottomMm
+            ? _value.marginBottomMm
+            : marginBottomMm // ignore: cast_nullable_to_non_nullable
+                  as double,
+        marginLeftMm: null == marginLeftMm
+            ? _value.marginLeftMm
+            : marginLeftMm // ignore: cast_nullable_to_non_nullable
+                  as double,
+        perItemCopies: null == perItemCopies
+            ? _value.perItemCopies
+            : perItemCopies // ignore: cast_nullable_to_non_nullable
+                  as int,
+        template: null == template
+            ? _value.template
+            : template // ignore: cast_nullable_to_non_nullable
+                  as String,
+        qrDisplayMode: null == qrDisplayMode
+            ? _value.qrDisplayMode
+            : qrDisplayMode // ignore: cast_nullable_to_non_nullable
+                  as QRDisplayMode,
+        createdAt: null == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        updatedAt: null == updatedAt
+            ? _value.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$LabelPresetImpl implements _LabelPreset {
+  const _$LabelPresetImpl({
+    required this.id,
+    required this.name,
+    this.paperSize = PaperSize.a4,
+    this.widthMm,
+    this.heightMm,
+    this.columns = 1,
+    this.rows = 8,
+    this.marginTopMm = 5.0,
+    this.marginRightMm = 5.0,
+    this.marginBottomMm = 5.0,
+    this.marginLeftMm = 5.0,
+    this.perItemCopies = 1,
+    this.template = 'default',
+    this.qrDisplayMode = QRDisplayMode.both,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+
+  factory _$LabelPresetImpl.fromJson(Map<String, dynamic> json) =>
+      _$$LabelPresetImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String name;
+  @override
+  @JsonKey()
+  final PaperSize paperSize;
+  @override
+  final double? widthMm;
+  @override
+  final double? heightMm;
+  @override
+  @JsonKey()
+  final int columns;
+  @override
+  @JsonKey()
+  final int rows;
+  @override
+  @JsonKey()
+  final double marginTopMm;
+  @override
+  @JsonKey()
+  final double marginRightMm;
+  @override
+  @JsonKey()
+  final double marginBottomMm;
+  @override
+  @JsonKey()
+  final double marginLeftMm;
+  @override
+  @JsonKey()
+  final int perItemCopies;
+  @override
+  @JsonKey()
+  final String template;
+  @override
+  @JsonKey()
+  final QRDisplayMode qrDisplayMode;
+  @override
+  final DateTime createdAt;
+  @override
+  final DateTime updatedAt;
+
+  @override
+  String toString() {
+    return 'LabelPreset(id: $id, name: $name, paperSize: $paperSize, widthMm: $widthMm, heightMm: $heightMm, columns: $columns, rows: $rows, marginTopMm: $marginTopMm, marginRightMm: $marginRightMm, marginBottomMm: $marginBottomMm, marginLeftMm: $marginLeftMm, perItemCopies: $perItemCopies, template: $template, qrDisplayMode: $qrDisplayMode, createdAt: $createdAt, updatedAt: $updatedAt)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$LabelPresetImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.paperSize, paperSize) ||
+                other.paperSize == paperSize) &&
+            (identical(other.widthMm, widthMm) || other.widthMm == widthMm) &&
+            (identical(other.heightMm, heightMm) ||
+                other.heightMm == heightMm) &&
+            (identical(other.columns, columns) || other.columns == columns) &&
+            (identical(other.rows, rows) || other.rows == rows) &&
+            (identical(other.marginTopMm, marginTopMm) ||
+                other.marginTopMm == marginTopMm) &&
+            (identical(other.marginRightMm, marginRightMm) ||
+                other.marginRightMm == marginRightMm) &&
+            (identical(other.marginBottomMm, marginBottomMm) ||
+                other.marginBottomMm == marginBottomMm) &&
+            (identical(other.marginLeftMm, marginLeftMm) ||
+                other.marginLeftMm == marginLeftMm) &&
+            (identical(other.perItemCopies, perItemCopies) ||
+                other.perItemCopies == perItemCopies) &&
+            (identical(other.template, template) ||
+                other.template == template) &&
+            (identical(other.qrDisplayMode, qrDisplayMode) ||
+                other.qrDisplayMode == qrDisplayMode) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    name,
+    paperSize,
+    widthMm,
+    heightMm,
+    columns,
+    rows,
+    marginTopMm,
+    marginRightMm,
+    marginBottomMm,
+    marginLeftMm,
+    perItemCopies,
+    template,
+    qrDisplayMode,
+    createdAt,
+    updatedAt,
+  );
+
+  /// Create a copy of LabelPreset
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$LabelPresetImplCopyWith<_$LabelPresetImpl> get copyWith =>
+      __$$LabelPresetImplCopyWithImpl<_$LabelPresetImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$LabelPresetImplToJson(this);
+  }
+}
+
+abstract class _LabelPreset implements LabelPreset {
+  const factory _LabelPreset({
+    required final String id,
+    required final String name,
+    final PaperSize paperSize,
+    final double? widthMm,
+    final double? heightMm,
+    final int columns,
+    final int rows,
+    final double marginTopMm,
+    final double marginRightMm,
+    final double marginBottomMm,
+    final double marginLeftMm,
+    final int perItemCopies,
+    final String template,
+    final QRDisplayMode qrDisplayMode,
+    required final DateTime createdAt,
+    required final DateTime updatedAt,
+  }) = _$LabelPresetImpl;
+
+  factory _LabelPreset.fromJson(Map<String, dynamic> json) =
+      _$LabelPresetImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get name;
+  @override
+  PaperSize get paperSize;
+  @override
+  double? get widthMm;
+  @override
+  double? get heightMm;
+  @override
+  int get columns;
+  @override
+  int get rows;
+  @override
+  double get marginTopMm;
+  @override
+  double get marginRightMm;
+  @override
+  double get marginBottomMm;
+  @override
+  double get marginLeftMm;
+  @override
+  int get perItemCopies;
+  @override
+  String get template;
+  @override
+  QRDisplayMode get qrDisplayMode;
+  @override
+  DateTime get createdAt;
+  @override
+  DateTime get updatedAt;
+
+  /// Create a copy of LabelPreset
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$LabelPresetImplCopyWith<_$LabelPresetImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}

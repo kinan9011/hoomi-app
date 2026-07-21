@@ -1386,3 +1386,95 @@ Map<String, dynamic> externalFilamentImportToJson(
   if (r.colors.isNotEmpty) json['colors'] = r.colors;
   return json;
 }
+
+// ─── Label Presets (Phase 153 / backend 23) ──────────────────────────────────
+// docs/api/label-presets.md (flutter-handoff-v1.3.md § Phase 23). Group-scoped:
+// one group cannot read or modify another's presets. Same (group, name)
+// uniqueness — duplicate name returns 422 with
+// "label preset name already exists in this group". `paperSize=custom`
+// requires `widthMm` + `heightMm` on create + PUT; omitted → 422. `template`
+// is a free-form string ≤ 50 chars. `qrDisplayMode` is one of the four
+// values defined below (consumed by Phase 154 for label rendering).
+
+enum PaperSize {
+  @JsonValue('A4') a4,
+  @JsonValue('Letter') letter,
+  @JsonValue('62mm') mm62,
+  @JsonValue('custom') custom,
+}
+
+enum QRDisplayMode {
+  @JsonValue('url') url,
+  @JsonValue('webscheme') webscheme,
+  @JsonValue('both') both,
+  @JsonValue('none') none,
+}
+
+@freezed
+class LabelPresetCreate with _$LabelPresetCreate {
+  const factory LabelPresetCreate({
+    required String name,
+    @Default(PaperSize.a4) PaperSize paperSize,
+    double? widthMm,
+    double? heightMm,
+    @Default(1) int columns,
+    @Default(8) int rows,
+    @Default(5.0) double marginTopMm,
+    @Default(5.0) double marginRightMm,
+    @Default(5.0) double marginBottomMm,
+    @Default(5.0) double marginLeftMm,
+    @Default(1) int perItemCopies,
+    @Default('default') String template,
+    @Default(QRDisplayMode.both) QRDisplayMode qrDisplayMode,
+  }) = _LabelPresetCreate;
+
+  factory LabelPresetCreate.fromJson(Map<String, dynamic> json) =>
+      _$LabelPresetCreateFromJson(json);
+}
+
+@freezed
+class LabelPresetUpdate with _$LabelPresetUpdate {
+  const factory LabelPresetUpdate({
+    required String name,
+    @Default(PaperSize.a4) PaperSize paperSize,
+    double? widthMm,
+    double? heightMm,
+    @Default(1) int columns,
+    @Default(8) int rows,
+    @Default(5.0) double marginTopMm,
+    @Default(5.0) double marginRightMm,
+    @Default(5.0) double marginBottomMm,
+    @Default(5.0) double marginLeftMm,
+    @Default(1) int perItemCopies,
+    @Default('default') String template,
+    @Default(QRDisplayMode.both) QRDisplayMode qrDisplayMode,
+  }) = _LabelPresetUpdate;
+
+  factory LabelPresetUpdate.fromJson(Map<String, dynamic> json) =>
+      _$LabelPresetUpdateFromJson(json);
+}
+
+@freezed
+class LabelPreset with _$LabelPreset {
+  const factory LabelPreset({
+    required String id,
+    required String name,
+    @Default(PaperSize.a4) PaperSize paperSize,
+    double? widthMm,
+    double? heightMm,
+    @Default(1) int columns,
+    @Default(8) int rows,
+    @Default(5.0) double marginTopMm,
+    @Default(5.0) double marginRightMm,
+    @Default(5.0) double marginBottomMm,
+    @Default(5.0) double marginLeftMm,
+    @Default(1) int perItemCopies,
+    @Default('default') String template,
+    @Default(QRDisplayMode.both) QRDisplayMode qrDisplayMode,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+  }) = _LabelPreset;
+
+  factory LabelPreset.fromJson(Map<String, dynamic> json) =>
+      _$LabelPresetFromJson(json);
+}
