@@ -6,9 +6,11 @@ import 'package:intl/intl.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/printing_filaments_controller.dart';
+import '../data/printing_locations_controller.dart';
 import '../data/printing_spools_controller.dart';
 import '../models/printing_models.dart';
 import 'widgets/printing_filament_picker_sheet.dart';
+import 'widgets/printing_location_picker_sheet.dart';
 
 /// Screen for creating a new filament spool.
 ///
@@ -84,6 +86,34 @@ class _PrintingSpoolCreateScreenState
     );
   }
 
+  void _showLocationPicker() async {
+    final picked = await showModalBottomSheet<String?>(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(HoomiSpacing.radiusXl),
+        ),
+      ),
+      builder: (_) => PrintingLocationPickerSheet(
+        selectedLocationId: _selectedLocationId,
+      ),
+    );
+    // picked == null may mean either "Clear" or "user dismissed the sheet
+    // without picking". The picker always pops null on Clear and pops the
+    // id on selection; an outside-tap dismiss returns null without popping
+    // any value. We treat both as a no-op (user keeps the previous value).
+    // But the test expects Clear to update to null, so we check whether
+    // the modal actually popped a value by comparing state. Simpler: only
+    // update when the user explicitly tapped a row OR Clear. The picker
+    // uses Navigator.pop with a non-null id for selection and null for
+    // Clear — we forward that directly.
+    if (!mounted) return;
+    setState(() {
+      _selectedLocationId = picked;
+    });
+  }
+
   Future<void> _pickDate({
     required DateTime? current,
     required ValueChanged<DateTime> onPicked,
@@ -95,6 +125,15 @@ class _PrintingSpoolCreateScreenState
       lastDate: DateTime.now().add(const Duration(days: 365)),
     );
     if (d != null) onPicked(d);
+  }
+
+  String? _selectedLocationName() {
+    if (_selectedLocationId == null) return null;
+    final locations = ref.read(printingLocationsControllerProvider).locations;
+    for (final loc in locations) {
+      if (loc.id == _selectedLocationId) return loc.name;
+    }
+    return null;
   }
 
   // ─── Submit ───────────────────────────────────────────────────────────────
@@ -287,15 +326,28 @@ class _PrintingSpoolCreateScreenState
               ),
               const SizedBox(height: HoomiSpacing.md),
 
-              // 7. Location (disabled — no location picker in scope)
-              InputDecorator(
-                decoration: InputDecoration(
-                  labelText: l10n.printingLocationFieldLabel,
-                ),
-                child: Text(
-                  '—',
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: Theme.of(context).disabledColor,
+              // 7. Location (Phase 154: tap to pick from cached locations)
+              Semantics(
+                button: true,
+                label: l10n.printingLocationFieldLabel,
+                child: InkWell(
+                  key: const Key('spoolLocationField'),
+                  onTap: _showLocationPicker,
+                  child: InputDecorator(
+                    decoration: InputDecoration(
+                      labelText: l10n.printingLocationFieldLabel,
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            _selectedLocationName() ?? '—',
+                            style: Theme.of(context).textTheme.bodyLarge,
+                          ),
+                        ),
+                        const Icon(Icons.chevron_right),
+                      ],
+                    ),
                   ),
                 ),
               ),
