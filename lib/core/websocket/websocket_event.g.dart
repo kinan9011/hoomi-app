@@ -147,3 +147,25 @@ Map<String, dynamic> _$$WsEventPrintingSpoolEmptyImplToJson(
   'filamentName': instance.filamentName,
   'runtimeType': instance.$type,
 };
+
+_$WsEventPrintingSpoolUpdatedImpl _$$WsEventPrintingSpoolUpdatedImplFromJson(
+  Map<String, dynamic> json,
+) => _$WsEventPrintingSpoolUpdatedImpl(
+  spoolId: json['spoolId'] as String,
+  filamentName: json['filamentName'] as String,
+  previousAutoArchived: json['previousAutoArchived'] as bool? ?? false,
+  autoArchived: json['autoArchived'] as bool? ?? false,
+  autoArchiveEmpty: json['autoArchiveEmpty'] as bool? ?? true,
+  $type: json['runtimeType'] as String?,
+);
+
+Map<String, dynamic> _$$WsEventPrintingSpoolUpdatedImplToJson(
+  _$WsEventPrintingSpoolUpdatedImpl instance,
+) => <String, dynamic>{
+  'spoolId': instance.spoolId,
+  'filamentName': instance.filamentName,
+  'previousAutoArchived': instance.previousAutoArchived,
+  'autoArchived': instance.autoArchived,
+  'autoArchiveEmpty': instance.autoArchiveEmpty,
+  'runtimeType': instance.$type,
+};
