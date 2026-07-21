@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -60,6 +62,13 @@ class _DesktopScannerFallbackState extends State<DesktopScannerFallback> {
                         await widget.onLookup(_controller.text.trim());
                       },
                       child: Text(l10n.desktopLookupButton),
+                    ),
+                    const SizedBox(height: HoomiSpacing.sm),
+                    OutlinedButton.icon(
+                      onPressed: () =>
+                          context.push(Routes.printingScanPrinting_),
+                      icon: const Icon(Icons.qr_code_scanner),
+                      label: Text(l10n.printingScanSpoolFallbackAction),
                     ),
                   ],
                 ),

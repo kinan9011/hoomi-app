@@ -60,6 +60,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
       ...standaloneTopLevelRoutes,
       scanRoute,
       foodBarcodeRoute,
+      printingQRScanRoute,
       appearanceRoute,
       adminShellRoute,
       sharedViewRoute,

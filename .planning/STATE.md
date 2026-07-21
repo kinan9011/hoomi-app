@@ -2,17 +2,19 @@
 gsd_state_version: 1.0
 milestone: v7.8
 milestone_name: Printing v1.3 Frontend
-current_phase: 0
-status: planning
-last_updated: "2026-07-21T13:16:00.000Z"
+current_phase: 152
+current_phase_name: D
+status: complete
+stopped_at: Phase 152 Plan 03 complete
+last_updated: "2026-07-21T18:30:00Z"
 last_activity: 2026-07-21
-last_activity_desc: v7.8 scope extended — Phase 155 (G) SpoolmanDB Sync + JSON Preview + Bulk Import added before ship gate (renumbered 155→156); BULK-01..14 added to REQUIREMENTS.md
+last_activity_desc: Phase 152 complete (plans 01a, 01b, 02, 03)
 progress:
-  total_phases: 0
-  completed_phases: 0
-  total_plans: 0
-  completed_plans: 0
-  percent: 0
+  total_phases: 8
+  completed_phases: 4
+  total_plans: 3
+  completed_plans: 3
+  percent: 50
 ---
 
 # Project State: Hoomi Flutter App
@@ -26,27 +28,31 @@ See: `.planning/PROJECT.md` (updated 2026-07-18)
 
 ## Current Position
 
-Phase: Not started (defining requirements)
-Plan: —
-Status: Defining requirements
-Last activity: 2026-07-21 — Milestone v7.8 scope extended with Phase G
+Phase: Phase 152 (D) complete
+Plan: All 3 plans done
+Status: Complete
+Last activity: 2026-07-21 — Phase 152 Plan 03 complete
 
 ## v7.8 scope
 
 Implement Flutter frontend parity with backend v1.3 contract for the printing module.
 
 **Source contracts:**
+
 - `~/Other/Develope/Hoomi-Modules/printing/docs/flutter-handoff-v1.3.md`
 - `~/Other/Develope/Hoomi-Modules/printing/docs/spoolman-printing-gap-report.md`
 
 **Phases:**
-- A — Filament/Manufacturer metadata (multiColorDirection, finish, pattern, translucent, glow, externalId) [backend 19]
-- B — Atomic /use + /measure primitive, firstUsedAt/lastUsedAt, adjust-weight routed through primitive [backend 20]
-- C — Auto-archive-on-empty + weight cascade (spool/filament create) [backend 21]
-- D — External catalog browse + import; QR deep-link scanner [backend 22]
-- E — LabelPreset CRUD (15 fields, group-scoped, qrDisplayMode) [backend 23]
-- F — WS event refetch across 16 new topics; QR rendering mode mapping [backend 24]
-- G — SpoolmanDB on-demand sync, arbitrary-URL JSON preview, multi-select bulk import (1-100, partial success) [backend 22 amendment, added 2026-07-21]
+
+- [x] A (149) — Filament/Manufacturer metadata (multiColorDirection, finish, pattern, translucent, glow, externalId) [backend 19] — COMPLETE
+- [x] B (150) — Atomic /use + /measure primitive, firstUsedAt/lastUsedAt, adjust-weight routed through primitive [backend 20] — COMPLETE
+- [x] C (151) — Auto-archive-on-empty + weight cascade (spool/filament create) [backend 21] — COMPLETE
+- [ ] D (152) — External catalog browse + import; QR deep-link scanner [backend 22]
+- [ ] D (152) — External catalog browse + import; QR deep-link scanner [backend 22]
+- [ ] E (153) — LabelPreset CRUD (15 fields, group-scoped, qrDisplayMode) [backend 23]
+- [ ] F (154) — WS event refetch across 16 new topics; QR rendering mode mapping [backend 24]
+- [ ] G (155) — SpoolmanDB on-demand sync, arbitrary-URL JSON preview, multi-select bulk import (1-100, partial success) [backend 22 amendment]
+- [ ] Ship Gate (156) — flutter test --no-pub → 0 failures
 
 ## v7.7 verdict (predecessor — known debt)
 
@@ -56,8 +62,14 @@ v7.7.1 cleanup is **separate scope** — outside v7.8.
 
 ## Next Action
 
-Run `/gsd-discuss-phase 1` to begin Phase A (Filament/Manufacturer metadata).
+Run `/gsd-discuss-phase 153` to begin Phase E (Label Presets CRUD).
 
 ## Scope extension log
 
 **2026-07-21:** Backend team shipped an "Approved Design — External Catalog JSON + Bulk Import" amendment to phase 22 (`flutter-handoff-v1.3.md` lines 768–1162), superseding the single-import-only assumptions in the original Phase D scope. Added new **Phase 155 (G)** before the ship gate; ship gate renumbered **155 → 156**. Added **BULK-01..14** to `REQUIREMENTS.md` (65 → 79 v1 requirements). Updated `ROADMAP.md` (7 → 8 phases) and `PROJECT.md` (Phases A–F → A–G). No code changed — planning docs only; Phase G still needs `/gsd-discuss-phase` + `/gsd-plan-phase` before execution.
+
+## Session
+
+**Last session:** 2026-07-21T16:01:44.860Z
+**Stopped at:** Phase 152 UI-SPEC approved
+**Resume file:** .planning/phases/hoomi_app-152-external-catalog-browse-import-qr-scanner-d/152-UI-SPEC.md

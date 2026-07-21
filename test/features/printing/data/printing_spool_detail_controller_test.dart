@@ -11,6 +11,8 @@ class _FakeDetailRepo implements PrintingRepository {
   DioException? spoolError;
   NotFoundException? notFoundError;
   SpoolOut? adjustResult;
+  SpoolOut? useResult;
+  SpoolOut? measureResult;
   SpoolOut? updateResult;
   PrintJobOut? addJobResult;
   PrintJobOut? updateJobResult;
@@ -18,6 +20,8 @@ class _FakeDetailRepo implements PrintingRepository {
   int fetchSpoolCalls = 0;
   int fetchSpoolJobsCalls = 0;
   int adjustCalls = 0;
+  int useCalls = 0;
+  int measureCalls = 0;
   int updateSpoolCalls = 0;
   int addJobCalls = 0;
   int deleteJobCalls = 0;
@@ -58,6 +62,26 @@ class _FakeDetailRepo implements PrintingRepository {
   }) async {
     adjustCalls += 1;
     return adjustResult ?? spoolResult;
+  }
+
+  @override
+  Future<SpoolOut> useSpool(
+    String id,
+    SpoolUseRequest request, {
+    CancelToken? cancelToken,
+  }) async {
+    useCalls += 1;
+    return useResult ?? spoolResult;
+  }
+
+  @override
+  Future<SpoolOut> measureSpool(
+    String id,
+    SpoolMeasureRequest request, {
+    CancelToken? cancelToken,
+  }) async {
+    measureCalls += 1;
+    return measureResult ?? spoolResult;
   }
 
   @override
@@ -169,21 +193,66 @@ void main() {
     },
   );
 
-  test('adjustWeight updates spool and sets mutationStatus success', () async {
+  test('adjustWeight routes through useSpool with computed delta', () async {
     final repo = _FakeDetailRepo()
-      ..adjustResult = SpoolOut(
+      ..spoolResult = SpoolOut(
         id: 'spool-1',
         weightTotal: 1000,
-        weightRemaining: 200,
-        percentRemaining: 20,
+        weightUsed: 500,
+        weightRemaining: 500,
+        percentRemaining: 50,
+      )
+      ..useResult = SpoolOut(
+        id: 'spool-1',
+        weightTotal: 1000,
+        weightUsed: 600,
+        weightRemaining: 400,
+        percentRemaining: 40,
       );
     final controller = _controller(repo);
     await controller.load();
-    await controller.adjustWeight(const WeightAdjustment(weightUsed: 100));
+    // Loaded spool weightUsed=500. Adjust to weightUsed=600 → delta=+100.
+    await controller.adjustWeight(const WeightAdjustment(weightUsed: 600));
 
-    expect(repo.adjustCalls, 1);
+    expect(repo.useCalls, 1);
+    expect(repo.adjustCalls, 0);
     expect(controller.state.mutationStatus, PrintingMutationStatus.success);
-    expect(controller.state.spool?.weightRemaining, 200);
+    expect(controller.state.spool?.weightUsed, 600);
+  });
+
+  test('adjustWeight no-op when value matches current', () async {
+    final repo = _FakeDetailRepo()
+      ..spoolResult = SpoolOut(
+        id: 'spool-1',
+        weightTotal: 1000,
+        weightUsed: 500,
+        weightRemaining: 500,
+        percentRemaining: 50,
+      );
+    final controller = _controller(repo);
+    await controller.load();
+    await controller.adjustWeight(const WeightAdjustment(weightUsed: 500));
+
+    expect(repo.useCalls, 0);
+    expect(repo.adjustCalls, 0);
+  });
+
+  test('adjustWeight rejects negative delta (restoration)', () async {
+    final repo = _FakeDetailRepo()
+      ..spoolResult = SpoolOut(
+        id: 'spool-1',
+        weightTotal: 1000,
+        weightUsed: 500,
+        weightRemaining: 500,
+        percentRemaining: 50,
+      );
+    final controller = _controller(repo);
+    await controller.load();
+    // Try to restore from 500 to 400 → delta=-100. Rejected.
+    await controller.adjustWeight(const WeightAdjustment(weightUsed: 400));
+
+    expect(repo.useCalls, 0);
+    expect(controller.state.mutationStatus, PrintingMutationStatus.failure);
   });
 
   test('addJob prepends new job and sets mutationStatus success', () async {

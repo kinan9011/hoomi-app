@@ -32,6 +32,7 @@
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>hoomi</string>
+				<string>web+hoomi</string>
 			</array>
 		</dict>
 	</array>

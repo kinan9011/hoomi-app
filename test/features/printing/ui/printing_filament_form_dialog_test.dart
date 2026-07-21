@@ -205,6 +205,97 @@ void main() {
       expect(find.widgetWithText(TextFormField, 'Bed temp max'), findsNothing);
     });
 
+    testWidgets('Phase 149: multiColorDirection segment is disabled when colors < 2', (tester) async {
+      final filaments = _StubFilaments(
+        repository: _repo(),
+        cancelToken: CancelToken(),
+      );
+      await tester.pumpWidget(_wrap(filaments: filaments));
+      await tester.pumpAndSettle();
+
+      // With 0 colors, the nearest IgnorePointer wrapping multiColorDirection must be ignoring.
+      final ignorePointer = tester.widget<IgnorePointer>(
+        find.ancestor(
+          of: find.text('Coaxial'),
+          matching: find.byType(IgnorePointer),
+        ).first,
+      );
+      expect(ignorePointer.ignoring, isTrue);
+    });
+
+    testWidgets('Phase 149: externalId > 255 chars shows inline error and does not submit', (tester) async {
+      final filaments = _StubFilaments(
+        repository: _repo(),
+        cancelToken: CancelToken(),
+      );
+      await tester.pumpWidget(_wrap(filaments: filaments));
+      await tester.pumpAndSettle();
+
+      // Fill required fields so form validation passes.
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Material name'),
+        'PLA Pro',
+      );
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Material type'),
+        'PLA',
+      );
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Density'),
+        '1.24',
+      );
+
+      // Enter an externalId that is too long.
+      final longId = 'x' * 256;
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'External ID'),
+        longId,
+      );
+      await tester.pumpAndSettle();
+
+      await tester.ensureVisible(find.widgetWithText(FilledButton, 'Create Material'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Create Material'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Max 255 characters'), findsOneWidget);
+      expect(filaments.lastCreate, isNull);
+    });
+
+    testWidgets('Phase 149: blank externalId is normalized to null on submit', (tester) async {
+      final filaments = _StubFilaments(
+        repository: _repo(),
+        cancelToken: CancelToken(),
+      );
+      await tester.pumpWidget(_wrap(filaments: filaments));
+      await tester.pumpAndSettle();
+
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Material name'),
+        'PLA Pro',
+      );
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Material type'),
+        'PLA',
+      );
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Density'),
+        '1.24',
+      );
+      // Enter whitespace-only externalId.
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'External ID'),
+        '   ',
+      );
+      await tester.pumpAndSettle();
+
+      await tester.ensureVisible(find.widgetWithText(FilledButton, 'Create Material'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Create Material'));
+      await tester.pumpAndSettle();
+
+      expect(filaments.lastCreate, isNotNull);
+      expect(filaments.lastCreate!.externalId, isNull);
+    });
+
     testWidgets('colors[] capped at 5', (tester) async {
       final filaments = _StubFilaments(
         repository: _repo(),

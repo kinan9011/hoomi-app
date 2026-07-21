@@ -60,6 +60,11 @@ class PrintingMaterialsScreen extends ConsumerWidget {
         title: Text(l10n.printingMaterialsTitle),
         actions: [
           IconButton(
+            icon: const Icon(Icons.inventory_2_outlined),
+            tooltip: l10n.printingCatalogBrowseSemantic,
+            onPressed: () => context.push(Routes.printingCatalog_),
+          ),
+          IconButton(
             icon: const Icon(Icons.business_outlined),
             tooltip: 'Manufacturers',
             onPressed: () => context.push(Routes.printingManufacturers_),

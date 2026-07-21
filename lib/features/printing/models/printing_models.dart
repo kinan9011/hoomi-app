@@ -6,6 +6,23 @@ import 'package:hoomi_app/core/api/api_date.dart';
 part 'printing_models.freezed.dart';
 part 'printing_models.g.dart';
 
+// ─── Filament Metadata Enums (Phase 149 / backend 19) ───────────────────────
+
+enum MultiColorDirection {
+  @JsonValue('coaxial') coaxial,
+  @JsonValue('longitudinal') longitudinal,
+}
+
+enum Finish {
+  @JsonValue('matte') matte,
+  @JsonValue('glossy') glossy,
+}
+
+enum Pattern {
+  @JsonValue('marble') marble,
+  @JsonValue('sparkle') sparkle,
+}
+
 // ─── Filament Models ─────────────────────────────────────────────────────────
 // Backend authoritative source: `repo_filament.go`. Wire format uses
 // `manufacturerId: uuid`, `colors: [hex]` (max 5 entries, each hex-validated),
@@ -39,6 +56,15 @@ class FilamentCreate with _$FilamentCreate {
     String? articleNumber,
     @Default('') String comment,
     @Default(<String, dynamic>{}) Map<String, dynamic> extraFields,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    MultiColorDirection? multiColorDirection,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    Finish? finish,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    Pattern? pattern,
+    bool? translucent,
+    bool? glow,
+    String? externalId,
   }) = _FilamentCreate;
 
   factory FilamentCreate.fromJson(Map<String, dynamic> json) =>
@@ -71,6 +97,15 @@ class FilamentUpdate with _$FilamentUpdate {
     String? articleNumber,
     @Default('') String comment,
     @Default(<String, dynamic>{}) Map<String, dynamic> extraFields,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    MultiColorDirection? multiColorDirection,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    Finish? finish,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    Pattern? pattern,
+    bool? translucent,
+    bool? glow,
+    String? externalId,
   }) = _FilamentUpdate;
 
   factory FilamentUpdate.fromJson(Map<String, dynamic> json) =>
@@ -111,6 +146,15 @@ class FilamentOut with _$FilamentOut {
     String? articleNumber,
     @Default('') String comment,
     @Default(<String, dynamic>{}) Map<String, dynamic> extraFields,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    MultiColorDirection? multiColorDirection,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    Finish? finish,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    Pattern? pattern,
+    bool? translucent,
+    bool? glow,
+    String? externalId,
   }) = _FilamentOut;
 
   factory FilamentOut.fromJson(Map<String, dynamic> json) =>
@@ -129,6 +173,7 @@ class ManufacturerCreate with _$ManufacturerCreate {
     @Default('') String comment,
     double? emptySpoolWeight,
     @Default(<String, dynamic>{}) Map<String, dynamic> extraFields,
+    String? externalId,
   }) = _ManufacturerCreate;
 
   factory ManufacturerCreate.fromJson(Map<String, dynamic> json) =>
@@ -151,6 +196,7 @@ class ManufacturerUpdate with _$ManufacturerUpdate {
     @Default(false) bool clearEmptySpoolWeight,
     Map<String, dynamic>? extraFields,
     @Default(false) bool clearExtraFields,
+    String? externalId,
   }) = _ManufacturerUpdate;
 
   factory ManufacturerUpdate.fromJson(Map<String, dynamic> json) =>
@@ -169,6 +215,7 @@ class ManufacturerOut with _$ManufacturerOut {
     @Default('') String comment,
     double? emptySpoolWeight,
     @Default(<String, dynamic>{}) Map<String, dynamic> extraFields,
+    String? externalId,
   }) = _ManufacturerOut;
 
   factory ManufacturerOut.fromJson(Map<String, dynamic> json) =>
@@ -333,6 +380,7 @@ class SpoolOut with _$SpoolOut {
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? openedAt,
     @Default(false) bool archived,
+    @Default(false) bool autoArchived,
     String? lotNumber,
     @Default('') String notes,
     @Default('home') String visibility,
@@ -346,6 +394,8 @@ class SpoolOut with _$SpoolOut {
     double? volumeRemaining,
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     double? emptySpoolWeight,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    DateTime? firstUsedAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? lastUsedAt,
     @Default(<String, dynamic>{}) Map<String, dynamic> extraFields,
@@ -384,6 +434,53 @@ class WeightAdjustment with _$WeightAdjustment {
 
   factory WeightAdjustment.fromJson(Map<String, dynamic> json) =>
       _$WeightAdjustmentFromJson(json);
+}
+
+/// Atomic consumption: supply EITHER `useWeightG` OR `useLengthMm`.
+///
+/// Both `includeIfNull: false` so the wire body contains only the supplied
+/// field — never `{"useWeightG": null, "useLengthMm": null}`. The backend
+/// enforces "exactly one" via 422; the sheet's validation layer also
+/// prevents both being non-null at submit time.
+@freezed
+class SpoolUseRequest with _$SpoolUseRequest {
+  const factory SpoolUseRequest({
+    @JsonKey(
+      name: 'useWeightG',
+      includeIfNull: false,
+      fromJson: _doubleFromJson,
+      toJson: _nullableDoubleToJson,
+    )
+    double? useWeightG,
+    @JsonKey(
+      name: 'useLengthMm',
+      includeIfNull: false,
+      fromJson: _doubleFromJson,
+      toJson: _nullableDoubleToJson,
+    )
+    double? useLengthMm,
+  }) = _SpoolUseRequest;
+
+  factory SpoolUseRequest.fromJson(Map<String, dynamic> json) =>
+      _$SpoolUseRequestFromJson(json);
+}
+
+/// Atomic scale reading: record the gross weight on a scale. Backend
+/// derives the consumption delta from `(weightTotal - (gross - tare)) -
+/// weightUsed` and clamps to ≥0.
+@freezed
+class SpoolMeasureRequest with _$SpoolMeasureRequest {
+  const factory SpoolMeasureRequest({
+    @JsonKey(
+      name: 'grossWeightG',
+      fromJson: _doubleFromJson,
+      toJson: _doubleToJson,
+    )
+    required double grossWeightG,
+  }) = _SpoolMeasureRequest;
+
+  factory SpoolMeasureRequest.fromJson(Map<String, dynamic> json) =>
+      _$SpoolMeasureRequestFromJson(json);
 }
 
 // ─── Print Job Models ────────────────────────────────────────────────────────
@@ -656,6 +753,8 @@ class SettingsCreate with _$SettingsCreate {
     double lowStockThreshold,
     @Default(3) int analyticsWindowMonths,
     @Default(12) int historyRetentionMonths,
+    @Default(true) bool autoArchiveEmpty,
+    @Default(false) bool externalCatalogEnabled,
   }) = _SettingsCreate;
 
   factory SettingsCreate.fromJson(Map<String, dynamic> json) =>
@@ -669,6 +768,8 @@ class SettingsUpdate with _$SettingsUpdate {
     double? lowStockThreshold,
     int? analyticsWindowMonths,
     int? historyRetentionMonths,
+    @JsonKey(includeIfNull: false) bool? autoArchiveEmpty,
+    @JsonKey(includeIfNull: false) bool? externalCatalogEnabled,
   }) = _SettingsUpdate;
 
   factory SettingsUpdate.fromJson(Map<String, dynamic> json) =>
@@ -683,10 +784,97 @@ class SettingsOut with _$SettingsOut {
     double lowStockThreshold,
     @Default(3) int analyticsWindowMonths,
     @Default(12) int historyRetentionMonths,
+    @Default(true) bool autoArchiveEmpty,
+    @Default(false) bool externalCatalogEnabled,
   }) = _SettingsOut;
 
   factory SettingsOut.fromJson(Map<String, dynamic> json) =>
       _$SettingsOutFromJson(json);
+}
+
+// ─── External Catalog Models (Phase 152) ─────────────────────────────────────
+// Backend authoritative source: `flutter-handoff-v1.3.md § Phase 22`. Wire
+// envelope from the cached, global filament catalog: `{items, total, page,
+// pageSize, totalPages}`. The first screen uses the `/external/filaments`
+// path; `/external/materials` is the per-spec alias path that future phases
+// may route through. `manufacturer` is already resolved server-side (string,
+// not a nested Manufacturer). DTOs preserve backend field names and the
+// nullable behavior on `colorHex`/`density`/`diameter` (D-01).
+
+@freezed
+class ExternalFilament with _$ExternalFilament {
+  @JsonSerializable(explicitToJson: true)
+  const factory ExternalFilament({
+    required String id,
+    required String name,
+    required String manufacturer,
+    required String material,
+    double? density,
+    double? diameter,
+    @Default(<String>[]) List<String> colors,
+    String? colorHex,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    DateTime? fetchedAt,
+  }) = _ExternalFilament;
+
+  factory ExternalFilament.fromJson(Map<String, dynamic> json) =>
+      _$ExternalFilamentFromJson(json);
+}
+
+/// Phase-local page envelope. Uses `items` as the canonical list key so the
+/// repository helpers (`_parseListOrEnvelope`) round-trip cleanly, and adds
+/// `totalPages` for explicit pagination chrome (D-03).
+@freezed
+class ExternalFilamentPage with _$ExternalFilamentPage {
+  const factory ExternalFilamentPage({
+    @Default(<ExternalFilament>[]) List<ExternalFilament> items,
+    @Default(0) int total,
+    @Default(1) int page,
+    @Default(20) int pageSize,
+    @Default(0) int totalPages,
+  }) = _ExternalFilamentPage;
+
+  factory ExternalFilamentPage.fromJson(Map<String, dynamic> json) =>
+      _$ExternalFilamentPageFromJson(json);
+}
+
+/// Catalog-import request body. Built by the import sheet from a
+/// [CatalogImportOverrides] value object; the repository helper
+/// [externalFilamentImportToJson] omits fields that the user did not touch so
+/// the backend keeps its catalog defaults. Colors are always emitted as a
+/// list (replace, never a single `colorHex` prefill) per D-08.
+@freezed
+class ExternalFilamentImportRequest with _$ExternalFilamentImportRequest {
+  const factory ExternalFilamentImportRequest({
+    String? name,
+    String? material,
+    double? density,
+    double? diameter,
+    @Default(<String>[]) List<String> colors,
+  }) = _ExternalFilamentImportRequest;
+
+  factory ExternalFilamentImportRequest.fromJson(Map<String, dynamic> json) =>
+      _$ExternalFilamentImportRequestFromJson(json);
+}
+
+/// In-memory value object that the import sheet edits before producing an
+/// [ExternalFilamentImportRequest]. `null`/empty fields mean "use catalog
+/// default" — they are omitted from the wire body, never serialized as
+/// explicit clears (D-08).
+class CatalogImportOverrides {
+  const CatalogImportOverrides({
+    this.name,
+    this.material,
+    this.density,
+    this.diameter,
+    this.colors = const <String>[],
+  });
+
+  final String? name;
+  final String? material;
+  final double? density;
+  final double? diameter;
+  final List<String> colors;
 }
 
 // ─── Dashboard Config Models ─────────────────────────────────────────────────
@@ -1085,6 +1273,8 @@ Map<String, dynamic> manufacturerUpdateToJson(ManufacturerUpdate u) {
     json['extraFields'] = u.extraFields;
   }
 
+  json['externalId'] = u.externalId;
+
   return json;
 }
 
@@ -1176,4 +1366,115 @@ Map<String, dynamic> printerUpdateToJson(PrinterUpdate u) {
   if (u.enabled != null) json['enabled'] = u.enabled;
 
   return json;
+}
+
+// ─── External Catalog Helpers (Phase 152) ───────────────────────────────────
+
+/// Serializes an [ExternalFilamentImportRequest] for the wire. Mirrors the
+/// omit-if-null discipline used by [manufacturerUpdateToJson] — null fields
+/// are omitted, an empty `colors` list is omitted (so the backend keeps the
+/// catalog's color set when the user did not edit colors). Use this instead
+/// of the auto-generated `request.toJson()` for import POSTs.
+Map<String, dynamic> externalFilamentImportToJson(
+  ExternalFilamentImportRequest r,
+) {
+  final json = <String, dynamic>{};
+  if (r.name != null) json['name'] = r.name;
+  if (r.material != null) json['material'] = r.material;
+  if (r.density != null) json['density'] = r.density;
+  if (r.diameter != null) json['diameter'] = r.diameter;
+  if (r.colors.isNotEmpty) json['colors'] = r.colors;
+  return json;
+}
+
+// ─── Label Presets (Phase 153 / backend 23) ──────────────────────────────────
+// docs/api/label-presets.md (flutter-handoff-v1.3.md § Phase 23). Group-scoped:
+// one group cannot read or modify another's presets. Same (group, name)
+// uniqueness — duplicate name returns 422 with
+// "label preset name already exists in this group". `paperSize=custom`
+// requires `widthMm` + `heightMm` on create + PUT; omitted → 422. `template`
+// is a free-form string ≤ 50 chars. `qrDisplayMode` is one of the four
+// values defined below (consumed by Phase 154 for label rendering).
+
+enum PaperSize {
+  @JsonValue('A4') a4,
+  @JsonValue('Letter') letter,
+  @JsonValue('62mm') mm62,
+  @JsonValue('custom') custom,
+}
+
+enum QRDisplayMode {
+  @JsonValue('url') url,
+  @JsonValue('webscheme') webscheme,
+  @JsonValue('both') both,
+  @JsonValue('none') none,
+}
+
+@freezed
+class LabelPresetCreate with _$LabelPresetCreate {
+  const factory LabelPresetCreate({
+    required String name,
+    @Default(PaperSize.a4) PaperSize paperSize,
+    double? widthMm,
+    double? heightMm,
+    @Default(1) int columns,
+    @Default(8) int rows,
+    @Default(5.0) double marginTopMm,
+    @Default(5.0) double marginRightMm,
+    @Default(5.0) double marginBottomMm,
+    @Default(5.0) double marginLeftMm,
+    @Default(1) int perItemCopies,
+    @Default('default') String template,
+    @Default(QRDisplayMode.both) QRDisplayMode qrDisplayMode,
+  }) = _LabelPresetCreate;
+
+  factory LabelPresetCreate.fromJson(Map<String, dynamic> json) =>
+      _$LabelPresetCreateFromJson(json);
+}
+
+@freezed
+class LabelPresetUpdate with _$LabelPresetUpdate {
+  const factory LabelPresetUpdate({
+    required String name,
+    @Default(PaperSize.a4) PaperSize paperSize,
+    double? widthMm,
+    double? heightMm,
+    @Default(1) int columns,
+    @Default(8) int rows,
+    @Default(5.0) double marginTopMm,
+    @Default(5.0) double marginRightMm,
+    @Default(5.0) double marginBottomMm,
+    @Default(5.0) double marginLeftMm,
+    @Default(1) int perItemCopies,
+    @Default('default') String template,
+    @Default(QRDisplayMode.both) QRDisplayMode qrDisplayMode,
+  }) = _LabelPresetUpdate;
+
+  factory LabelPresetUpdate.fromJson(Map<String, dynamic> json) =>
+      _$LabelPresetUpdateFromJson(json);
+}
+
+@freezed
+class LabelPreset with _$LabelPreset {
+  const factory LabelPreset({
+    required String id,
+    required String name,
+    @Default(PaperSize.a4) PaperSize paperSize,
+    double? widthMm,
+    double? heightMm,
+    @Default(1) int columns,
+    @Default(8) int rows,
+    @Default(5.0) double marginTopMm,
+    @Default(5.0) double marginRightMm,
+    @Default(5.0) double marginBottomMm,
+    @Default(5.0) double marginLeftMm,
+    @Default(1) int perItemCopies,
+    @Default('default') String template,
+    @Default(QRDisplayMode.both) QRDisplayMode qrDisplayMode,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+  }) = _LabelPreset;
+
+  factory LabelPreset.fromJson(Map<String, dynamic> json) =>
+      _$LabelPresetFromJson(json);
 }

@@ -1112,6 +1112,60 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingWavelength => 'الطول الموجي (نم)';
 
   @override
+  String get printingMetadataSection => 'Metadata';
+
+  @override
+  String get printingMultiColorDirection => 'Multi-Color Direction';
+
+  @override
+  String get printingMultiColorDirectionCoaxial => 'Coaxial';
+
+  @override
+  String get printingMultiColorDirectionLongitudinal => 'Longitudinal';
+
+  @override
+  String get printingMultiColorDirectionTooltip => 'Requires ≥ 2 colors';
+
+  @override
+  String get printingFinish => 'Finish';
+
+  @override
+  String get printingFinishMatte => 'Matte';
+
+  @override
+  String get printingFinishGlossy => 'Glossy';
+
+  @override
+  String get printingPattern => 'Pattern';
+
+  @override
+  String get printingPatternMarble => 'Marble';
+
+  @override
+  String get printingPatternSparkle => 'Sparkle';
+
+  @override
+  String get printingTranslucent => 'Translucent';
+
+  @override
+  String get printingGlow => 'Glow';
+
+  @override
+  String get printingTriStateNotSet => 'Not specified';
+
+  @override
+  String get printingExternalId => 'External ID';
+
+  @override
+  String get printingExternalIdHint => 'Catalog reference (optional)';
+
+  @override
+  String get printingExternalIdTooLong => 'Max 255 characters';
+
+  @override
+  String get printingExternalIdDuplicate => 'Already used in this group';
+
+  @override
   String get subscriptionsModule => 'الاشتراكات';
 
   @override
@@ -5634,6 +5688,78 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get printingWeightAdjustModeByWeight => 'بالوزن (مستخدم)';
+
+  @override
+  String get printingWeightAdjustModeByLength => 'بالطول';
+
+  @override
+  String get printingWeightAdjustModeFromScale => 'من الميزان';
+
+  @override
+  String get printingWeightAdjustFieldWeightUsed => 'الوزن المستخدم (غ)';
+
+  @override
+  String get printingWeightAdjustFieldLengthUsed => 'الطول المستخدم (مم)';
+
+  @override
+  String get printingWeightAdjustFieldGrossWeight => 'الوزن الإجمالي (غ)';
+
+  @override
+  String printingWeightAdjustSubmitUse(String mode) {
+    return 'استخدم $mode';
+  }
+
+  @override
+  String get printingWeightAdjustSubmitRecord => 'تسجيل القراءة';
+
+  @override
+  String printingWeightAdjustHelperDensity(String density, String diameter) {
+    return 'كثافة الفيلامنت: $density غ/سم³، القطر: $diameter مم';
+  }
+
+  @override
+  String printingWeightAdjustHelperTare(String tare) {
+    return 'وزن الملف الفارغ: $tare غ';
+  }
+
+  @override
+  String get printingWeightAdjustErrorChooseOne =>
+      'اختر واحدًا من: الوزن أو الطول';
+
+  @override
+  String get printingWeightAdjustErrorNegative =>
+      'يجب أن تكون القيمة غير سالبة';
+
+  @override
+  String get printingWeightAdjustErrorBelowTare =>
+      'يجب أن يتجاوز الوزن الإجمالي وزن الملف الفارغ';
+
+  @override
+  String get printingWeightAdjustErrorGeneric =>
+      'قيمة غير صالحة. تحقق من الإدخال وحاول مرة أخرى.';
+
+  @override
+  String get printingWeightAdjustErrorConflict =>
+      'تم تعديل الملف من قبل عملية أخرى. إعادة المحاولة؟';
+
+  @override
+  String get printingWeightAdjustRetry => 'إعادة المحاولة';
+
+  @override
+  String get printingWeightAdjustErrorConflictFinal =>
+      'تعذر تطبيق التغيير. أغلق الورقة وحاول مرة أخرى.';
+
+  @override
+  String get printingConsumptionFirstUsed => 'أول استخدام';
+
+  @override
+  String get printingConsumptionLastUsed => 'آخر استخدام';
+
+  @override
+  String get printingConsumptionNotYetUsed => 'لم يُستخدم بعد';
+
+  @override
   String get printingJobFormTitleCreate => 'مهمة طباعة جديدة';
 
   @override
@@ -6018,6 +6144,24 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get printingSettingsSavedSnackbar => 'تم حفظ الإعدادات';
+
+  @override
+  String get printingAutoArchiveEmpty => 'أرشفة الملفات الفارغة تلقائياً';
+
+  @override
+  String get printingAutoArchiveExplanation =>
+      'عند نفاد الملف، يتم أرشفته تلقائياً. يمكنك إلغاء الأرشفة يدوياً.';
+
+  @override
+  String get printingSpoolCardAutoArchived => 'مؤرشف تلقائياً';
+
+  @override
+  String get printingSpoolCardUserArchived => 'مؤرشف';
+
+  @override
+  String printingSpoolAutoArchivedSnackbar(String name) {
+    return 'الملف \"$name\" مؤرشف تلقائياً (فارغ)';
+  }
 
   @override
   String get printingSettingsSaveError => 'تعذّر حفظ الإعدادات. حاول مجدداً.';
@@ -11679,4 +11823,158 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get toolsWipeFailed => '[ar] Wipe failed.';
+
+  @override
+  String get printingCatalogTitle => '[ar] External catalog';
+
+  @override
+  String get printingCatalogSearchHint => '[ar] Search filaments or material';
+
+  @override
+  String get printingCatalogSearchClear => '[ar] Clear search';
+
+  @override
+  String get printingCatalogEmptyInitialTitle => '[ar] No catalog entries yet';
+
+  @override
+  String get printingCatalogEmptyInitialBody =>
+      '[ar] The cached external catalog is empty. Pull to refresh, then check back.';
+
+  @override
+  String get printingCatalogEmptyFilterTitle => '[ar] No matches';
+
+  @override
+  String printingCatalogEmptyFilterBody(String q) {
+    return '[ar] $q returned no catalog entries.';
+  }
+
+  @override
+  String get printingCatalogLoading => '[ar] Loading catalog…';
+
+  @override
+  String get printingCatalogError =>
+      '[ar] Couldn\'t load catalog. Pull to refresh or retry.';
+
+  @override
+  String get printingCatalogRefreshSemantic => '[ar] Refresh catalog';
+
+  @override
+  String get printingCatalogPaginationPrev => '[ar] Previous page';
+
+  @override
+  String get printingCatalogPaginationNext => '[ar] Next page';
+
+  @override
+  String printingCatalogPageIndicator(int page, int totalPages) {
+    return '[ar] Page $page of $totalPages';
+  }
+
+  @override
+  String get printingCatalogBrowseSemantic => '[ar] Browse catalog';
+
+  @override
+  String get printingImportFromCatalog => '[ar] Import from catalog';
+
+  @override
+  String get printingImportSheetTitle => '[ar] Import filament';
+
+  @override
+  String printingImportSheetSubtitle(String manufacturer, String material) {
+    return '[ar] From $manufacturer · $material';
+  }
+
+  @override
+  String get printingImportSheetPreviewLabel => '[ar] Catalog preview';
+
+  @override
+  String get printingImportSheetOverrideHeader => '[ar] Override defaults';
+
+  @override
+  String get printingImportSheetOverrideHelper =>
+      '[ar] Leave fields empty to keep catalog values';
+
+  @override
+  String get printingImportSheetColorHelper =>
+      '[ar] Replace the catalog color — leave empty to keep it';
+
+  @override
+  String get printingImportSheetSubmit => '[ar] Import filament';
+
+  @override
+  String get printingImportSheetSubmitting => '[ar] Importing filament…';
+
+  @override
+  String get printingImportSheetCancel => '[ar] Discard import';
+
+  @override
+  String printingImportSuccessSnackbar(String name) {
+    return '[ar] Imported $name';
+  }
+
+  @override
+  String get printingImportDuplicateProblem =>
+      '[ar] This catalog entry is already linked to a filament';
+
+  @override
+  String get printingImportDuplicateSolution =>
+      '[ar] Open the existing material or choose another catalog entry.';
+
+  @override
+  String get printingImportDuplicateCta => '[ar] View existing material';
+
+  @override
+  String get printingImportStaleProblem =>
+      '[ar] This catalog entry is no longer available';
+
+  @override
+  String get printingImportStaleSolution =>
+      '[ar] Refresh the catalog and pick the entry again before importing.';
+
+  @override
+  String get printingImportStaleCta => '[ar] Refresh catalog';
+
+  @override
+  String get printingSettingsCatalogToggleLabel =>
+      '[ar] External catalog synchronization';
+
+  @override
+  String get printingSettingsCatalogToggleHelper =>
+      '[ar] When on, the backend may refresh the cached catalog. Browsing and importing still work when off.';
+
+  @override
+  String get printingScanSpoolFabTooltip => '[ar] Scan spool';
+
+  @override
+  String get printingScanSpoolTitle => '[ar] Scan spool QR';
+
+  @override
+  String get printingScanSpoolInstruction =>
+      '[ar] Point your camera at a Hoomi spool label';
+
+  @override
+  String get printingScanSpoolCloseSemantic => '[ar] Close scanner';
+
+  @override
+  String get printingScanSpoolManualHint => '[ar] Or paste a spool link';
+
+  @override
+  String get printingScanSpoolManualSubmit => '[ar] Look up spool';
+
+  @override
+  String get printingScanSpoolInvalidCode =>
+      '[ar] This code doesn\'t point to a Hoomi spool';
+
+  @override
+  String get printingScanSpoolInvalidCta => '[ar] Scan another spool';
+
+  @override
+  String get printingScanSpoolDesktopTitle => '[ar] Manual spool lookup';
+
+  @override
+  String printingScanSpoolDesktopHelper(Object id) {
+    return '[ar] Paste a Hoomi spool QR payload — `WEB+HOOMI:S-$id` or a /printing/spools/$id URL';
+  }
+
+  @override
+  String get printingScanSpoolFallbackAction => '[ar] Look up a Hoomi spool';
 }

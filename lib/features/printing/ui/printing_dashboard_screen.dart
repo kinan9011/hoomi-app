@@ -16,6 +16,7 @@ import '../../../core/theme/appearance_notifier.dart';
 import '../data/printing_analytics_controller.dart';
 import '../data/printing_dashboard_config_controller.dart';
 import '../data/printing_spools_controller.dart';
+import '../data/printing_spool_event_listener.dart';
 import '../models/printing_models.dart';
 import 'widgets/printing_batch_spool_form_sheet.dart';
 import 'widgets/printing_consumption_chart.dart';
@@ -51,6 +52,37 @@ class _PrintingDashboardScreenState
   final Set<String> _selectedIds = <String>{};
   bool _selecting = false;
   bool _bulkBusy = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // Phase 151: wire the printing spool event listener's auto-archive
+    // snackbar handler so the dashboard can localize the message via
+    // its own AppLocalizations + ScaffoldMessenger context.
+    printingAutoArchiveSnackbarHandler = _showAutoArchiveSnackbar;
+  }
+
+  @override
+  void dispose() {
+    if (printingAutoArchiveSnackbarHandler == _showAutoArchiveSnackbar) {
+      printingAutoArchiveSnackbarHandler = null;
+    }
+    super.dispose();
+  }
+
+  void _showAutoArchiveSnackbar(String spoolName) {
+    if (!mounted) return;
+    final l10n = AppLocalizations.of(context)!;
+    ScaffoldMessenger.of(context)
+      ..clearSnackBars()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(l10n.printingSpoolAutoArchivedSnackbar(spoolName)),
+          behavior: SnackBarBehavior.floating,
+          duration: const Duration(seconds: 4),
+        ),
+      );
+  }
 
   void _enterSelection(String id) {
     setState(() {
@@ -318,12 +350,14 @@ class _PrintingDashboardScreenState
     return Scaffold(
       floatingActionButton: _selecting
           ? null
-          : FloatingActionButton(
+          : FloatingActionButton.extended(
               heroTag: null,
-              tooltip: l10n.printingFabTooltip,
-              onPressed: () => context.push(Routes.printingCreate_),
-              child: const Icon(Icons.add),
+              tooltip: l10n.printingScanSpoolFabTooltip,
+              icon: const Icon(Icons.qr_code_scanner),
+              label: Text(l10n.printingScanSpoolFabTooltip),
+              onPressed: () => context.push(Routes.printingScanPrinting_),
             ),
+
       body: SafeArea(
         child: RefreshIndicator(
           semanticsLabel: l10n.dashboardRefreshing,

@@ -64,6 +64,18 @@ class WsEvent with _$WsEvent {
     required String filamentName,
   }) = WsEventPrintingSpoolEmpty;
 
+  /// A printing spool was updated (server topic `printing.spool.updated`).
+  /// Phase 151: clients use the previous/current autoArchived flags plus
+  /// the group's `autoArchiveEmpty` setting to decide whether to surface
+  /// an "auto-archived" snackbar.
+  const factory WsEvent.printingSpoolUpdated({
+    required String spoolId,
+    required String filamentName,
+    @Default(false) bool previousAutoArchived,
+    @Default(false) bool autoArchived,
+    @Default(true) bool autoArchiveEmpty,
+  }) = WsEventPrintingSpoolUpdated;
+
   factory WsEvent.fromJson(Map<String, dynamic> json) =>
       _$WsEventFromJson(json);
 }

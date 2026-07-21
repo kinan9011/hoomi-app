@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/api/app_exception.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -9,12 +10,15 @@ import '../../data/printing_spool_detail_controller.dart';
 import '../../models/printing_models.dart';
 import 'printing_weight_gauge.dart';
 
-/// Modal bottom sheet for adjusting the current weight of a spool.
+/// Modal bottom sheet for recording spool consumption.
 ///
-/// Absolute-setpoint UX: the user enters the *new* `weightRemaining` (0..
-/// `weightTotal`). The sheet derives `weightUsed = weightTotal - newRemaining`
-/// for the backend's PATCH (which expects an absolute value, not a delta —
-/// divergence #3).
+/// 3 tabs (Phase 20 backend contract):
+///   - By weight (used) — POST /use with useWeightG (delta)
+///   - By length — POST /use with useLengthMm (delta)
+///   - From scale — PUT /measure with grossWeightG (scale reading)
+///
+/// Each tab is independent. The backend enforces "exactly one" via 422;
+/// the sheet also does a client-side check before submit.
 class PrintingWeightAdjustSheet extends ConsumerStatefulWidget {
   const PrintingWeightAdjustSheet({
     super.key,
@@ -31,118 +35,195 @@ class PrintingWeightAdjustSheet extends ConsumerStatefulWidget {
 }
 
 class _PrintingWeightAdjustSheetState
-    extends ConsumerState<PrintingWeightAdjustSheet> {
-  final _formKey = GlobalKey<FormState>();
-  late final TextEditingController _weightCtrl;
-  late final TextEditingController _deltaCtrl;
-  late final TextEditingController _notesCtrl;
-  double _previewWeight = 0;
-  double _sliderValue = 0;
+    extends ConsumerState<PrintingWeightAdjustSheet>
+    with SingleTickerProviderStateMixin {
+  late final TabController _tabController;
+  final _weightCtrl = TextEditingController();
+  final _lengthCtrl = TextEditingController();
+  final _grossCtrl = TextEditingController();
+
+  String? _weightError;
+  String? _lengthError;
+  String? _grossError;
+  String? _conflictMessage;
   bool _submitting = false;
-  bool _showAdvanced = false;
-  bool _primaryValid = false;
+  bool _retryAttempted = false;
 
   @override
   void initState() {
     super.initState();
-    final spoolState = ref.read(
-      printingSpoolDetailControllerProvider(widget.spoolId),
-    );
-    final spool = spoolState.spool;
-    final initial = spool != null
-        ? spool.weightRemaining
-        : widget.currentWeight;
-    _previewWeight = initial;
-    _sliderValue = initial.clamp(0.0, spool?.weightTotal ?? initial);
-    _weightCtrl = TextEditingController(text: initial.toStringAsFixed(0));
-    _deltaCtrl = TextEditingController();
-    _notesCtrl = TextEditingController();
-    _primaryValid = true; // initial value is valid
-    _weightCtrl.addListener(_onWeightChanged);
-  }
-
-  void _onWeightChanged() {
-    final spoolState = ref.read(
-      printingSpoolDetailControllerProvider(widget.spoolId),
-    );
-    final s = spoolState.spool;
-    final weightTotal = s?.weightTotal ?? widget.currentWeight;
-    final parsed = double.tryParse(_weightCtrl.text.trim());
-    final valid = parsed != null && parsed >= 0 && parsed <= weightTotal;
-    if (valid) {
-      setState(() {
-        _previewWeight = parsed;
-        _sliderValue = parsed;
-        _primaryValid = true;
-      });
-    } else {
-      setState(() => _primaryValid = false);
-    }
+    _tabController = TabController(length: 3, vsync: this);
   }
 
   @override
   void dispose() {
-    _weightCtrl
-      ..removeListener(_onWeightChanged)
-      ..dispose();
-    _deltaCtrl.dispose();
-    _notesCtrl.dispose();
+    _tabController.dispose();
+    _weightCtrl.dispose();
+    _lengthCtrl.dispose();
+    _grossCtrl.dispose();
     super.dispose();
   }
 
-  Future<void> _doSubmit() async {
-    if (!_formKey.currentState!.validate()) return;
-
-    final spoolState = ref.read(
-      printingSpoolDetailControllerProvider(widget.spoolId),
-    );
-    final s = spoolState.spool;
-    final weightTotal = s?.weightTotal ?? widget.currentWeight;
-    final currentRemaining = s?.weightRemaining ?? widget.currentWeight;
-
-    // Base newRemaining from the primary input.
-    var newRemaining = double.parse(_weightCtrl.text.trim());
-
-    // Optional advanced delta overrides: delta = newRemaining - currentRemaining
-    // (typed value is the change in remaining; negative = consumed more).
-    if (_showAdvanced) {
-      final deltaText = _deltaCtrl.text.trim();
-      if (deltaText.isNotEmpty) {
-        final delta = double.tryParse(deltaText);
-        if (delta != null) {
-          newRemaining = currentRemaining + delta;
-        }
-      }
-    }
-
-    newRemaining = newRemaining.clamp(0.0, weightTotal);
-    final weightUsed = (weightTotal - newRemaining).clamp(0.0, weightTotal);
-
-    setState(() => _submitting = true);
-
-    await ref
-        .read(printingSpoolDetailControllerProvider(widget.spoolId).notifier)
-        .adjustWeight(WeightAdjustment(weightUsed: weightUsed));
-
-    if (!mounted) {
-      setState(() => _submitting = false);
+  Future<void> _submitByWeight() async {
+    final text = _weightCtrl.text.trim();
+    final value = double.tryParse(text);
+    final l10n = AppLocalizations.of(context)!;
+    if (value == null || value < 0) {
+      setState(() => _weightError = l10n.printingWeightAdjustErrorNegative);
       return;
     }
-
-    final state = ref.read(
-      printingSpoolDetailControllerProvider(widget.spoolId),
-    );
+    if (value == 0) {
+      // No-op close
+      Navigator.of(context).pop();
+      return;
+    }
+    setState(() {
+      _weightError = null;
+      _submitting = true;
+      _conflictMessage = null;
+    });
+    await ref
+        .read(printingSpoolDetailControllerProvider(widget.spoolId).notifier)
+        .useSpool(SpoolUseRequest(useWeightG: value));
+    if (!mounted) return;
     setState(() => _submitting = false);
+    await _handleResult(_TabKind.byWeight);
+  }
 
-    if (state.mutationStatus == PrintingMutationStatus.failure) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Failed to adjust weight. Try again.')),
-      );
-    } else {
+  Future<void> _submitByLength() async {
+    final text = _lengthCtrl.text.trim();
+    final value = double.tryParse(text);
+    final l10n = AppLocalizations.of(context)!;
+    if (value == null || value < 0) {
+      setState(() => _lengthError = l10n.printingWeightAdjustErrorNegative);
+      return;
+    }
+    if (value == 0) {
+      Navigator.of(context).pop();
+      return;
+    }
+    setState(() {
+      _lengthError = null;
+      _submitting = true;
+      _conflictMessage = null;
+    });
+    await ref
+        .read(printingSpoolDetailControllerProvider(widget.spoolId).notifier)
+        .useSpool(SpoolUseRequest(useLengthMm: value));
+    if (!mounted) return;
+    setState(() => _submitting = false);
+    await _handleResult(_TabKind.byLength);
+  }
+
+  Future<void> _submitByScale() async {
+    final text = _grossCtrl.text.trim();
+    final value = double.tryParse(text);
+    final l10n = AppLocalizations.of(context)!;
+    final spool = ref
+        .read(printingSpoolDetailControllerProvider(widget.spoolId))
+        .spool;
+    final tare = spool?.emptySpoolWeight;
+    if (value == null || value < 0) {
+      setState(() => _grossError = l10n.printingWeightAdjustErrorNegative);
+      return;
+    }
+    if (tare != null && value <= tare) {
+      setState(() =>
+          _grossError = l10n.printingWeightAdjustErrorBelowTare);
+      return;
+    }
+    setState(() {
+      _grossError = null;
+      _submitting = true;
+      _conflictMessage = null;
+    });
+    await ref
+        .read(printingSpoolDetailControllerProvider(widget.spoolId).notifier)
+        .measureSpool(SpoolMeasureRequest(grossWeightG: value));
+    if (!mounted) return;
+    setState(() => _submitting = false);
+    await _handleResult(_TabKind.byScale);
+  }
+
+  Future<void> _handleResult(_TabKind kind) async {
+    if (!mounted) return;
+    final l10n = AppLocalizations.of(context)!;
+    final state =
+        ref.read(printingSpoolDetailControllerProvider(widget.spoolId));
+    if (state.mutationStatus == PrintingMutationStatus.success) {
       Navigator.of(context).pop();
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Weight updated successfully.')),
       );
+      return;
+    }
+    final err = state.error;
+    if (err is ConflictException) {
+      if (!_retryAttempted) {
+        setState(() {
+          _conflictMessage = l10n.printingWeightAdjustErrorConflict;
+          _retryAttempted = true;
+        });
+        await ref
+            .read(printingSpoolDetailControllerProvider(widget.spoolId).notifier)
+            .refresh();
+        if (!mounted) return;
+        // Auto re-submit after refresh
+        switch (kind) {
+          case _TabKind.byWeight:
+            await _submitByWeight();
+            break;
+          case _TabKind.byLength:
+            await _submitByLength();
+            break;
+          case _TabKind.byScale:
+            await _submitByScale();
+            break;
+        }
+      } else {
+        setState(() =>
+            _conflictMessage = l10n.printingWeightAdjustErrorConflictFinal);
+      }
+      return;
+    }
+    if (err is ValidationException) {
+      final msg = l10n.printingWeightAdjustErrorGeneric;
+      setState(() {
+        switch (kind) {
+          case _TabKind.byWeight:
+            _weightError = msg;
+            break;
+          case _TabKind.byLength:
+            _lengthError = msg;
+            break;
+          case _TabKind.byScale:
+            _grossError = msg;
+            break;
+        }
+      });
+      return;
+    }
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Failed to adjust weight. Try again.')),
+    );
+  }
+
+  Future<void> _onRetryPressed() async {
+    setState(() {
+      _conflictMessage = null;
+      _retryAttempted = false;
+    });
+    switch (_tabController.index) {
+      case 0:
+        await _submitByWeight();
+        break;
+      case 1:
+        await _submitByLength();
+        break;
+      case 2:
+        await _submitByScale();
+        break;
     }
   }
 
@@ -157,7 +238,6 @@ class _PrintingWeightAdjustSheetState
     final s = spoolState.spool;
     final weightTotal = s?.weightTotal ?? widget.currentWeight;
     final weightUsed = s?.weightUsed ?? 0.0;
-    final maxValue = weightTotal;
     final totalStr = weightTotal.toStringAsFixed(0);
     final usedStr = weightUsed.toStringAsFixed(0);
 
@@ -169,154 +249,321 @@ class _PrintingWeightAdjustSheetState
           top: HoomiSpacing.lg,
           bottom: MediaQuery.viewInsetsOf(context).bottom + HoomiSpacing.md,
         ),
-        child: Form(
-          key: _formKey,
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Center(
-                  child: Container(
-                    width: 32,
-                    height: 4,
-                    decoration: BoxDecoration(
-                      color: colors.surfaceAlt,
-                      borderRadius: BorderRadius.circular(
-                        HoomiSpacing.radiusFull,
-                      ),
-                    ),
-                  ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+              child: Container(
+                width: 32,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: colors.surfaceAlt,
+                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
                 ),
-                const SizedBox(height: HoomiSpacing.md),
-                Text(
-                  'Adjust Weight',
-                  style: textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(height: HoomiSpacing.xs),
-                Text(
-                  'Spool total: $totalStr g  (used: $usedStr g)',
-                  style: textTheme.bodySmall?.copyWith(color: colors.inkMuted),
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                PrintingWeightGauge(
-                  remaining: _previewWeight.clamp(0.0, weightTotal),
-                  initial: weightTotal,
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                Slider(
-                  value: _sliderValue.clamp(0.0, maxValue),
-                  min: 0.0,
-                  max: maxValue > 0 ? maxValue : 1.0,
-                  divisions: maxValue > 0 ? maxValue.toInt() : null,
-                  label: '${_sliderValue.toStringAsFixed(0)} g',
-                  onChanged: (v) {
-                    setState(() {
-                      _sliderValue = v;
-                      _previewWeight = v;
-                      _weightCtrl.text = v.toStringAsFixed(0);
-                      _weightCtrl.selection = TextSelection.collapsed(
-                        offset: _weightCtrl.text.length,
-                      );
-                    });
-                  },
-                ),
-                const SizedBox(height: HoomiSpacing.xs),
-                TextFormField(
-                  controller: _weightCtrl,
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
-                  ),
-                  inputFormatters: [
-                    FilteringTextInputFormatter.allow(
-                      RegExp(r'^\d*\.?\d{0,1}'),
-                    ),
-                  ],
-                  decoration: const InputDecoration(
-                    labelText: 'New weight remaining (g)',
-                  ),
-                  validator: (v) {
-                    if (v == null || v.trim().isEmpty) {
-                      return l10n.printingWeightAdjustValidationRequired;
-                    }
-                    final parsed = double.tryParse(v.trim());
-                    if (parsed == null || parsed < 0) {
-                      return l10n.printingWeightAdjustValidationPositive;
-                    }
-                    if (parsed > weightTotal) {
-                      return l10n.printingWeightAdjustValidationCap(
-                        totalStr,
-                        usedStr,
-                        totalStr,
-                      );
-                    }
-                    return null;
-                  },
-                ),
-                const SizedBox(height: HoomiSpacing.sm),
-                TextButton.icon(
-                  onPressed: () =>
-                      setState(() => _showAdvanced = !_showAdvanced),
-                  icon: Icon(
-                    _showAdvanced ? Icons.expand_less : Icons.expand_more,
-                  ),
-                  label: const Text('Advanced'),
-                ),
-                if (_showAdvanced) ...[
-                  const SizedBox(height: HoomiSpacing.xs),
-                  TextFormField(
-                    controller: _deltaCtrl,
-                    keyboardType: const TextInputType.numberWithOptions(
-                      decimal: true,
-                      signed: true,
-                    ),
-                    decoration: const InputDecoration(
-                      labelText: 'Delta from current (g)',
-                      helperText:
-                          'Negative = consumed more since last weigh-in',
-                    ),
-                  ),
-                ],
-                const SizedBox(height: HoomiSpacing.sm),
-                TextFormField(
-                  controller: _notesCtrl,
-                  maxLines: 2,
-                  decoration: const InputDecoration(
-                    labelText: 'Notes (optional)',
-                  ),
-                ),
-                const SizedBox(height: HoomiSpacing.lg),
-                Row(
-                  children: [
-                    OutlinedButton(
-                      onPressed: () => Navigator.of(context).pop(),
-                      child: const Text('Dismiss'),
-                    ),
-                    const SizedBox(width: HoomiSpacing.sm),
-                    Expanded(
-                      child: FilledButton(
-                        onPressed: (_submitting || !_primaryValid)
-                            ? null
-                            : _doSubmit,
-                        child: _submitting
-                            ? const SizedBox(
-                                width: 20,
-                                height: 20,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                ),
-                              )
-                            : const Text('Save weight'),
-                      ),
-                    ),
-                  ],
-                ),
+              ),
+            ),
+            const SizedBox(height: HoomiSpacing.md),
+            Text(
+              l10n.printingWeightAdjustTitle,
+              style: textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: HoomiSpacing.xs),
+            Text(
+              'Spool total: $totalStr g  (used: $usedStr g)',
+              style: textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+            ),
+            const SizedBox(height: HoomiSpacing.md),
+            PrintingWeightGauge(
+              remaining:
+                  (weightTotal - weightUsed).clamp(0.0, weightTotal),
+              initial: weightTotal,
+            ),
+            const SizedBox(height: HoomiSpacing.md),
+            TabBar(
+              controller: _tabController,
+              labelStyle: textTheme.titleSmall
+                  ?.copyWith(fontWeight: FontWeight.w600),
+              unselectedLabelStyle: textTheme.titleSmall,
+              tabs: [
+                Tab(text: l10n.printingWeightAdjustModeByWeight),
+                Tab(text: l10n.printingWeightAdjustModeByLength),
+                Tab(text: l10n.printingWeightAdjustModeFromScale),
               ],
             ),
-          ),
+            const SizedBox(height: HoomiSpacing.md),
+            SizedBox(
+              height: 220,
+              child: TabBarView(
+                controller: _tabController,
+                children: [
+                  _ByWeightTab(
+                    controller: _weightCtrl,
+                    errorText: _weightError,
+                    submitting: _submitting,
+                    onSubmit: _submitByWeight,
+                  ),
+                  _ByLengthTab(
+                    controller: _lengthCtrl,
+                    errorText: _lengthError,
+                    submitting: _submitting,
+                    spool: s,
+                    onSubmit: _submitByLength,
+                  ),
+                  _FromScaleTab(
+                    controller: _grossCtrl,
+                    errorText: _grossError,
+                    submitting: _submitting,
+                    spool: s,
+                    onSubmit: _submitByScale,
+                  ),
+                ],
+              ),
+            ),
+            if (_conflictMessage != null) ...[
+              const SizedBox(height: HoomiSpacing.sm),
+              _InlineErrorChip(
+                message: _conflictMessage!,
+                onRetry: _retryAttempted ? null : _onRetryPressed,
+                retryLabel: l10n.printingWeightAdjustRetry,
+              ),
+            ],
+            const SizedBox(height: HoomiSpacing.sm),
+            OutlinedButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(l10n.printingWeightAdjustDismiss),
+            ),
+          ],
         ),
+      ),
+    );
+  }
+}
+
+enum _TabKind { byWeight, byLength, byScale }
+
+class _ByWeightTab extends StatelessWidget {
+  const _ByWeightTab({
+    required this.controller,
+    required this.errorText,
+    required this.submitting,
+    required this.onSubmit,
+  });
+
+  final TextEditingController controller;
+  final String? errorText;
+  final bool submitting;
+  final VoidCallback onSubmit;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final textTheme = Theme.of(context).textTheme;
+    return SingleChildScrollView(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TextField(
+            controller: controller,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            inputFormatters: [
+              FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}')),
+            ],
+            decoration: InputDecoration(
+              labelText: l10n.printingWeightAdjustFieldWeightUsed,
+              errorText: errorText,
+            ),
+            style: textTheme.bodyLarge,
+          ),
+          const SizedBox(height: HoomiSpacing.md),
+          FilledButton(
+            onPressed: submitting ? null : onSubmit,
+            child: submitting
+                ? const SizedBox(
+                    width: 18,
+                    height: 18,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : Text(l10n.printingWeightAdjustSubmitUse(l10n.printingWeightAdjustModeByWeight)),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ByLengthTab extends StatelessWidget {
+  const _ByLengthTab({
+    required this.controller,
+    required this.errorText,
+    required this.submitting,
+    required this.spool,
+    required this.onSubmit,
+  });
+
+  final TextEditingController controller;
+  final String? errorText;
+  final bool submitting;
+  final SpoolOut? spool;
+  final VoidCallback onSubmit;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final textTheme = Theme.of(context).textTheme;
+    final filament = spool?.filament;
+    final density = filament?.density;
+    final diameter = filament?.diameter;
+    final hasHelper = density != null && diameter != null;
+    return SingleChildScrollView(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TextField(
+            controller: controller,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            inputFormatters: [
+              FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}')),
+            ],
+            decoration: InputDecoration(
+              labelText: l10n.printingWeightAdjustFieldLengthUsed,
+              errorText: errorText,
+            ),
+            style: textTheme.bodyLarge,
+          ),
+          if (hasHelper) ...[
+            const SizedBox(height: HoomiSpacing.xs),
+            Text(
+              l10n.printingWeightAdjustHelperDensity(
+                density.toStringAsFixed(2),
+                diameter.toStringAsFixed(2),
+              ),
+              style: textTheme.bodySmall,
+            ),
+          ],
+          const SizedBox(height: HoomiSpacing.md),
+          FilledButton(
+            onPressed: submitting ? null : onSubmit,
+            child: submitting
+                ? const SizedBox(
+                    width: 18,
+                    height: 18,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : Text(l10n.printingWeightAdjustSubmitUse(l10n.printingWeightAdjustModeByLength)),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _FromScaleTab extends StatelessWidget {
+  const _FromScaleTab({
+    required this.controller,
+    required this.errorText,
+    required this.submitting,
+    required this.spool,
+    required this.onSubmit,
+  });
+
+  final TextEditingController controller;
+  final String? errorText;
+  final bool submitting;
+  final SpoolOut? spool;
+  final VoidCallback onSubmit;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final textTheme = Theme.of(context).textTheme;
+    final tare = spool?.emptySpoolWeight;
+    return SingleChildScrollView(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TextField(
+            controller: controller,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            inputFormatters: [
+              FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}')),
+            ],
+            decoration: InputDecoration(
+              labelText: l10n.printingWeightAdjustFieldGrossWeight,
+              errorText: errorText,
+            ),
+            style: textTheme.bodyLarge,
+          ),
+          if (tare != null) ...[
+            const SizedBox(height: HoomiSpacing.xs),
+            Text(
+              l10n.printingWeightAdjustHelperTare(tare.toStringAsFixed(0)),
+              style: textTheme.bodySmall,
+            ),
+          ],
+          const SizedBox(height: HoomiSpacing.md),
+          FilledButton(
+            onPressed: submitting ? null : onSubmit,
+            child: submitting
+                ? const SizedBox(
+                    width: 18,
+                    height: 18,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : Text(l10n.printingWeightAdjustSubmitRecord),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _InlineErrorChip extends StatelessWidget {
+  const _InlineErrorChip({
+    required this.message,
+    required this.retryLabel,
+    this.onRetry,
+  });
+
+  final String message;
+  final String retryLabel;
+  final VoidCallback? onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final textTheme = Theme.of(context).textTheme;
+    return Container(
+      decoration: BoxDecoration(
+        color: colors.error.withValues(alpha: 0.10),
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+      ),
+      padding: const EdgeInsets.symmetric(
+        horizontal: HoomiSpacing.md,
+        vertical: HoomiSpacing.sm,
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.error_outline, size: 18, color: colors.error),
+          const SizedBox(width: HoomiSpacing.xs),
+          Expanded(
+            child: Text(
+              message,
+              style: textTheme.bodySmall?.copyWith(
+                color: colors.error,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+          if (onRetry != null)
+            TextButton(
+              onPressed: onRetry,
+              style: TextButton.styleFrom(foregroundColor: colors.error),
+              child: Text(retryLabel),
+            ),
+        ],
       ),
     );
   }

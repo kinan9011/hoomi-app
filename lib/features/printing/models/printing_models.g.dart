@@ -34,6 +34,24 @@ _$FilamentCreateImpl _$$FilamentCreateImplFromJson(
   comment: json['comment'] as String? ?? '',
   extraFields:
       json['extraFields'] as Map<String, dynamic>? ?? const <String, dynamic>{},
+  multiColorDirection: $enumDecodeNullable(
+    _$MultiColorDirectionEnumMap,
+    json['multiColorDirection'],
+    unknownValue: JsonKey.nullForUndefinedEnumValue,
+  ),
+  finish: $enumDecodeNullable(
+    _$FinishEnumMap,
+    json['finish'],
+    unknownValue: JsonKey.nullForUndefinedEnumValue,
+  ),
+  pattern: $enumDecodeNullable(
+    _$PatternEnumMap,
+    json['pattern'],
+    unknownValue: JsonKey.nullForUndefinedEnumValue,
+  ),
+  translucent: json['translucent'] as bool?,
+  glow: json['glow'] as bool?,
+  externalId: json['externalId'] as String?,
 );
 
 Map<String, dynamic> _$$FilamentCreateImplToJson(
@@ -61,7 +79,23 @@ Map<String, dynamic> _$$FilamentCreateImplToJson(
   'articleNumber': instance.articleNumber,
   'comment': instance.comment,
   'extraFields': instance.extraFields,
+  'multiColorDirection':
+      _$MultiColorDirectionEnumMap[instance.multiColorDirection],
+  'finish': _$FinishEnumMap[instance.finish],
+  'pattern': _$PatternEnumMap[instance.pattern],
+  'translucent': instance.translucent,
+  'glow': instance.glow,
+  'externalId': instance.externalId,
 };
+
+const _$MultiColorDirectionEnumMap = {
+  MultiColorDirection.coaxial: 'coaxial',
+  MultiColorDirection.longitudinal: 'longitudinal',
+};
+
+const _$FinishEnumMap = {Finish.matte: 'matte', Finish.glossy: 'glossy'};
+
+const _$PatternEnumMap = {Pattern.marble: 'marble', Pattern.sparkle: 'sparkle'};
 
 _$FilamentUpdateImpl _$$FilamentUpdateImplFromJson(
   Map<String, dynamic> json,
@@ -91,6 +125,24 @@ _$FilamentUpdateImpl _$$FilamentUpdateImplFromJson(
   comment: json['comment'] as String? ?? '',
   extraFields:
       json['extraFields'] as Map<String, dynamic>? ?? const <String, dynamic>{},
+  multiColorDirection: $enumDecodeNullable(
+    _$MultiColorDirectionEnumMap,
+    json['multiColorDirection'],
+    unknownValue: JsonKey.nullForUndefinedEnumValue,
+  ),
+  finish: $enumDecodeNullable(
+    _$FinishEnumMap,
+    json['finish'],
+    unknownValue: JsonKey.nullForUndefinedEnumValue,
+  ),
+  pattern: $enumDecodeNullable(
+    _$PatternEnumMap,
+    json['pattern'],
+    unknownValue: JsonKey.nullForUndefinedEnumValue,
+  ),
+  translucent: json['translucent'] as bool?,
+  glow: json['glow'] as bool?,
+  externalId: json['externalId'] as String?,
 );
 
 Map<String, dynamic> _$$FilamentUpdateImplToJson(
@@ -118,6 +170,13 @@ Map<String, dynamic> _$$FilamentUpdateImplToJson(
   'articleNumber': instance.articleNumber,
   'comment': instance.comment,
   'extraFields': instance.extraFields,
+  'multiColorDirection':
+      _$MultiColorDirectionEnumMap[instance.multiColorDirection],
+  'finish': _$FinishEnumMap[instance.finish],
+  'pattern': _$PatternEnumMap[instance.pattern],
+  'translucent': instance.translucent,
+  'glow': instance.glow,
+  'externalId': instance.externalId,
 };
 
 _$FilamentOutImpl _$$FilamentOutImplFromJson(
@@ -154,6 +213,24 @@ _$FilamentOutImpl _$$FilamentOutImplFromJson(
   comment: json['comment'] as String? ?? '',
   extraFields:
       json['extraFields'] as Map<String, dynamic>? ?? const <String, dynamic>{},
+  multiColorDirection: $enumDecodeNullable(
+    _$MultiColorDirectionEnumMap,
+    json['multiColorDirection'],
+    unknownValue: JsonKey.nullForUndefinedEnumValue,
+  ),
+  finish: $enumDecodeNullable(
+    _$FinishEnumMap,
+    json['finish'],
+    unknownValue: JsonKey.nullForUndefinedEnumValue,
+  ),
+  pattern: $enumDecodeNullable(
+    _$PatternEnumMap,
+    json['pattern'],
+    unknownValue: JsonKey.nullForUndefinedEnumValue,
+  ),
+  translucent: json['translucent'] as bool?,
+  glow: json['glow'] as bool?,
+  externalId: json['externalId'] as String?,
 );
 
 Map<String, dynamic> _$$FilamentOutImplToJson(_$FilamentOutImpl instance) =>
@@ -184,6 +261,13 @@ Map<String, dynamic> _$$FilamentOutImplToJson(_$FilamentOutImpl instance) =>
       'articleNumber': instance.articleNumber,
       'comment': instance.comment,
       'extraFields': instance.extraFields,
+      'multiColorDirection':
+          _$MultiColorDirectionEnumMap[instance.multiColorDirection],
+      'finish': _$FinishEnumMap[instance.finish],
+      'pattern': _$PatternEnumMap[instance.pattern],
+      'translucent': instance.translucent,
+      'glow': instance.glow,
+      'externalId': instance.externalId,
     };
 
 _$ManufacturerCreateImpl _$$ManufacturerCreateImplFromJson(
@@ -194,6 +278,7 @@ _$ManufacturerCreateImpl _$$ManufacturerCreateImplFromJson(
   emptySpoolWeight: (json['emptySpoolWeight'] as num?)?.toDouble(),
   extraFields:
       json['extraFields'] as Map<String, dynamic>? ?? const <String, dynamic>{},
+  externalId: json['externalId'] as String?,
 );
 
 Map<String, dynamic> _$$ManufacturerCreateImplToJson(
@@ -203,6 +288,7 @@ Map<String, dynamic> _$$ManufacturerCreateImplToJson(
   'comment': instance.comment,
   'emptySpoolWeight': instance.emptySpoolWeight,
   'extraFields': instance.extraFields,
+  'externalId': instance.externalId,
 };
 
 _$ManufacturerUpdateImpl _$$ManufacturerUpdateImplFromJson(
@@ -214,6 +300,7 @@ _$ManufacturerUpdateImpl _$$ManufacturerUpdateImplFromJson(
   clearEmptySpoolWeight: json['clearEmptySpoolWeight'] as bool? ?? false,
   extraFields: json['extraFields'] as Map<String, dynamic>?,
   clearExtraFields: json['clearExtraFields'] as bool? ?? false,
+  externalId: json['externalId'] as String?,
 );
 
 Map<String, dynamic> _$$ManufacturerUpdateImplToJson(
@@ -225,6 +312,7 @@ Map<String, dynamic> _$$ManufacturerUpdateImplToJson(
   'clearEmptySpoolWeight': instance.clearEmptySpoolWeight,
   'extraFields': instance.extraFields,
   'clearExtraFields': instance.clearExtraFields,
+  'externalId': instance.externalId,
 };
 
 _$ManufacturerOutImpl _$$ManufacturerOutImplFromJson(
@@ -238,6 +326,7 @@ _$ManufacturerOutImpl _$$ManufacturerOutImplFromJson(
   emptySpoolWeight: (json['emptySpoolWeight'] as num?)?.toDouble(),
   extraFields:
       json['extraFields'] as Map<String, dynamic>? ?? const <String, dynamic>{},
+  externalId: json['externalId'] as String?,
 );
 
 Map<String, dynamic> _$$ManufacturerOutImplToJson(
@@ -250,6 +339,7 @@ Map<String, dynamic> _$$ManufacturerOutImplToJson(
   'comment': instance.comment,
   'emptySpoolWeight': instance.emptySpoolWeight,
   'extraFields': instance.extraFields,
+  'externalId': instance.externalId,
 };
 
 _$SpoolCreateImpl _$$SpoolCreateImplFromJson(Map<String, dynamic> json) =>
@@ -390,6 +480,7 @@ _$SpoolOutImpl _$$SpoolOutImplFromJson(Map<String, dynamic> json) =>
       purchaseDate: _nullableDateTimeFromJson(json['purchaseDate']),
       openedAt: _nullableDateTimeFromJson(json['openedAt']),
       archived: json['archived'] as bool? ?? false,
+      autoArchived: json['autoArchived'] as bool? ?? false,
       lotNumber: json['lotNumber'] as String?,
       notes: json['notes'] as String? ?? '',
       visibility: json['visibility'] as String? ?? 'home',
@@ -401,6 +492,7 @@ _$SpoolOutImpl _$$SpoolOutImplFromJson(Map<String, dynamic> json) =>
       volumeUsed: _nullableDoubleFromJson(json['volumeUsed']),
       volumeRemaining: _nullableDoubleFromJson(json['volumeRemaining']),
       emptySpoolWeight: _nullableDoubleFromJson(json['emptySpoolWeight']),
+      firstUsedAt: _nullableDateTimeFromJson(json['firstUsedAt']),
       lastUsedAt: _nullableDateTimeFromJson(json['lastUsedAt']),
       extraFields:
           json['extraFields'] as Map<String, dynamic>? ??
@@ -420,6 +512,7 @@ Map<String, dynamic> _$$SpoolOutImplToJson(_$SpoolOutImpl instance) =>
       'purchaseDate': apiDateOnlyOrNull(instance.purchaseDate),
       'openedAt': apiDateTimeOrNull(instance.openedAt),
       'archived': instance.archived,
+      'autoArchived': instance.autoArchived,
       'lotNumber': instance.lotNumber,
       'notes': instance.notes,
       'visibility': instance.visibility,
@@ -429,6 +522,7 @@ Map<String, dynamic> _$$SpoolOutImplToJson(_$SpoolOutImpl instance) =>
       'volumeUsed': _nullableDoubleToJson(instance.volumeUsed),
       'volumeRemaining': _nullableDoubleToJson(instance.volumeRemaining),
       'emptySpoolWeight': _nullableDoubleToJson(instance.emptySpoolWeight),
+      'firstUsedAt': apiDateTimeOrNull(instance.firstUsedAt),
       'lastUsedAt': apiDateTimeOrNull(instance.lastUsedAt),
       'extraFields': instance.extraFields,
       'createdAt': apiDateTimeOrNull(instance.createdAt),
@@ -448,6 +542,32 @@ _$WeightAdjustmentImpl _$$WeightAdjustmentImplFromJson(
 Map<String, dynamic> _$$WeightAdjustmentImplToJson(
   _$WeightAdjustmentImpl instance,
 ) => <String, dynamic>{'weightUsed': _doubleToJson(instance.weightUsed)};
+
+_$SpoolUseRequestImpl _$$SpoolUseRequestImplFromJson(
+  Map<String, dynamic> json,
+) => _$SpoolUseRequestImpl(
+  useWeightG: _doubleFromJson(json['useWeightG']),
+  useLengthMm: _doubleFromJson(json['useLengthMm']),
+);
+
+Map<String, dynamic> _$$SpoolUseRequestImplToJson(
+  _$SpoolUseRequestImpl instance,
+) => <String, dynamic>{
+  if (_nullableDoubleToJson(instance.useWeightG) case final value?)
+    'useWeightG': value,
+  if (_nullableDoubleToJson(instance.useLengthMm) case final value?)
+    'useLengthMm': value,
+};
+
+_$SpoolMeasureRequestImpl _$$SpoolMeasureRequestImplFromJson(
+  Map<String, dynamic> json,
+) => _$SpoolMeasureRequestImpl(
+  grossWeightG: _doubleFromJson(json['grossWeightG']),
+);
+
+Map<String, dynamic> _$$SpoolMeasureRequestImplToJson(
+  _$SpoolMeasureRequestImpl instance,
+) => <String, dynamic>{'grossWeightG': _doubleToJson(instance.grossWeightG)};
 
 _$PrintJobCreateImpl _$$PrintJobCreateImplFromJson(Map<String, dynamic> json) =>
     _$PrintJobCreateImpl(
@@ -798,6 +918,8 @@ _$SettingsCreateImpl _$$SettingsCreateImplFromJson(Map<String, dynamic> json) =>
           (json['analyticsWindowMonths'] as num?)?.toInt() ?? 3,
       historyRetentionMonths:
           (json['historyRetentionMonths'] as num?)?.toInt() ?? 12,
+      autoArchiveEmpty: json['autoArchiveEmpty'] as bool? ?? true,
+      externalCatalogEnabled: json['externalCatalogEnabled'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$$SettingsCreateImplToJson(
@@ -806,6 +928,8 @@ Map<String, dynamic> _$$SettingsCreateImplToJson(
   'lowStockThreshold': _doubleToJson(instance.lowStockThreshold),
   'analyticsWindowMonths': instance.analyticsWindowMonths,
   'historyRetentionMonths': instance.historyRetentionMonths,
+  'autoArchiveEmpty': instance.autoArchiveEmpty,
+  'externalCatalogEnabled': instance.externalCatalogEnabled,
 };
 
 _$SettingsUpdateImpl _$$SettingsUpdateImplFromJson(Map<String, dynamic> json) =>
@@ -813,6 +937,8 @@ _$SettingsUpdateImpl _$$SettingsUpdateImplFromJson(Map<String, dynamic> json) =>
       lowStockThreshold: _nullableDoubleFromJson(json['lowStockThreshold']),
       analyticsWindowMonths: (json['analyticsWindowMonths'] as num?)?.toInt(),
       historyRetentionMonths: (json['historyRetentionMonths'] as num?)?.toInt(),
+      autoArchiveEmpty: json['autoArchiveEmpty'] as bool?,
+      externalCatalogEnabled: json['externalCatalogEnabled'] as bool?,
     );
 
 Map<String, dynamic> _$$SettingsUpdateImplToJson(
@@ -821,6 +947,9 @@ Map<String, dynamic> _$$SettingsUpdateImplToJson(
   'lowStockThreshold': _nullableDoubleToJson(instance.lowStockThreshold),
   'analyticsWindowMonths': instance.analyticsWindowMonths,
   'historyRetentionMonths': instance.historyRetentionMonths,
+  if (instance.autoArchiveEmpty case final value?) 'autoArchiveEmpty': value,
+  if (instance.externalCatalogEnabled case final value?)
+    'externalCatalogEnabled': value,
 };
 
 _$SettingsOutImpl _$$SettingsOutImplFromJson(Map<String, dynamic> json) =>
@@ -832,6 +961,8 @@ _$SettingsOutImpl _$$SettingsOutImplFromJson(Map<String, dynamic> json) =>
           (json['analyticsWindowMonths'] as num?)?.toInt() ?? 3,
       historyRetentionMonths:
           (json['historyRetentionMonths'] as num?)?.toInt() ?? 12,
+      autoArchiveEmpty: json['autoArchiveEmpty'] as bool? ?? true,
+      externalCatalogEnabled: json['externalCatalogEnabled'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$$SettingsOutImplToJson(_$SettingsOutImpl instance) =>
@@ -839,7 +970,87 @@ Map<String, dynamic> _$$SettingsOutImplToJson(_$SettingsOutImpl instance) =>
       'lowStockThreshold': _doubleToJson(instance.lowStockThreshold),
       'analyticsWindowMonths': instance.analyticsWindowMonths,
       'historyRetentionMonths': instance.historyRetentionMonths,
+      'autoArchiveEmpty': instance.autoArchiveEmpty,
+      'externalCatalogEnabled': instance.externalCatalogEnabled,
     };
+
+_$ExternalFilamentImpl _$$ExternalFilamentImplFromJson(
+  Map<String, dynamic> json,
+) => _$ExternalFilamentImpl(
+  id: json['id'] as String,
+  name: json['name'] as String,
+  manufacturer: json['manufacturer'] as String,
+  material: json['material'] as String,
+  density: (json['density'] as num?)?.toDouble(),
+  diameter: (json['diameter'] as num?)?.toDouble(),
+  colors:
+      (json['colors'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const <String>[],
+  colorHex: json['colorHex'] as String?,
+  fetchedAt: _nullableDateTimeFromJson(json['fetchedAt']),
+);
+
+Map<String, dynamic> _$$ExternalFilamentImplToJson(
+  _$ExternalFilamentImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'name': instance.name,
+  'manufacturer': instance.manufacturer,
+  'material': instance.material,
+  'density': instance.density,
+  'diameter': instance.diameter,
+  'colors': instance.colors,
+  'colorHex': instance.colorHex,
+  'fetchedAt': apiDateTimeOrNull(instance.fetchedAt),
+};
+
+_$ExternalFilamentPageImpl _$$ExternalFilamentPageImplFromJson(
+  Map<String, dynamic> json,
+) => _$ExternalFilamentPageImpl(
+  items:
+      (json['items'] as List<dynamic>?)
+          ?.map((e) => ExternalFilament.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <ExternalFilament>[],
+  total: (json['total'] as num?)?.toInt() ?? 0,
+  page: (json['page'] as num?)?.toInt() ?? 1,
+  pageSize: (json['pageSize'] as num?)?.toInt() ?? 20,
+  totalPages: (json['totalPages'] as num?)?.toInt() ?? 0,
+);
+
+Map<String, dynamic> _$$ExternalFilamentPageImplToJson(
+  _$ExternalFilamentPageImpl instance,
+) => <String, dynamic>{
+  'items': instance.items,
+  'total': instance.total,
+  'page': instance.page,
+  'pageSize': instance.pageSize,
+  'totalPages': instance.totalPages,
+};
+
+_$ExternalFilamentImportRequestImpl
+_$$ExternalFilamentImportRequestImplFromJson(Map<String, dynamic> json) =>
+    _$ExternalFilamentImportRequestImpl(
+      name: json['name'] as String?,
+      material: json['material'] as String?,
+      density: (json['density'] as num?)?.toDouble(),
+      diameter: (json['diameter'] as num?)?.toDouble(),
+      colors:
+          (json['colors'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const <String>[],
+    );
+
+Map<String, dynamic> _$$ExternalFilamentImportRequestImplToJson(
+  _$ExternalFilamentImportRequestImpl instance,
+) => <String, dynamic>{
+  'name': instance.name,
+  'material': instance.material,
+  'density': instance.density,
+  'diameter': instance.diameter,
+  'colors': instance.colors,
+};
 
 _$WidgetConfigImpl _$$WidgetConfigImplFromJson(Map<String, dynamic> json) =>
     _$WidgetConfigImpl(
@@ -1196,3 +1407,141 @@ Map<String, dynamic> _$$ExtraFieldDefOutImplToJson(
   'createdAt': instance.createdAt.toIso8601String(),
   'updatedAt': instance.updatedAt.toIso8601String(),
 };
+
+_$LabelPresetCreateImpl _$$LabelPresetCreateImplFromJson(
+  Map<String, dynamic> json,
+) => _$LabelPresetCreateImpl(
+  name: json['name'] as String,
+  paperSize:
+      $enumDecodeNullable(_$PaperSizeEnumMap, json['paperSize']) ??
+      PaperSize.a4,
+  widthMm: (json['widthMm'] as num?)?.toDouble(),
+  heightMm: (json['heightMm'] as num?)?.toDouble(),
+  columns: (json['columns'] as num?)?.toInt() ?? 1,
+  rows: (json['rows'] as num?)?.toInt() ?? 8,
+  marginTopMm: (json['marginTopMm'] as num?)?.toDouble() ?? 5.0,
+  marginRightMm: (json['marginRightMm'] as num?)?.toDouble() ?? 5.0,
+  marginBottomMm: (json['marginBottomMm'] as num?)?.toDouble() ?? 5.0,
+  marginLeftMm: (json['marginLeftMm'] as num?)?.toDouble() ?? 5.0,
+  perItemCopies: (json['perItemCopies'] as num?)?.toInt() ?? 1,
+  template: json['template'] as String? ?? 'default',
+  qrDisplayMode:
+      $enumDecodeNullable(_$QRDisplayModeEnumMap, json['qrDisplayMode']) ??
+      QRDisplayMode.both,
+);
+
+Map<String, dynamic> _$$LabelPresetCreateImplToJson(
+  _$LabelPresetCreateImpl instance,
+) => <String, dynamic>{
+  'name': instance.name,
+  'paperSize': _$PaperSizeEnumMap[instance.paperSize]!,
+  'widthMm': instance.widthMm,
+  'heightMm': instance.heightMm,
+  'columns': instance.columns,
+  'rows': instance.rows,
+  'marginTopMm': instance.marginTopMm,
+  'marginRightMm': instance.marginRightMm,
+  'marginBottomMm': instance.marginBottomMm,
+  'marginLeftMm': instance.marginLeftMm,
+  'perItemCopies': instance.perItemCopies,
+  'template': instance.template,
+  'qrDisplayMode': _$QRDisplayModeEnumMap[instance.qrDisplayMode]!,
+};
+
+const _$PaperSizeEnumMap = {
+  PaperSize.a4: 'A4',
+  PaperSize.letter: 'Letter',
+  PaperSize.mm62: '62mm',
+  PaperSize.custom: 'custom',
+};
+
+const _$QRDisplayModeEnumMap = {
+  QRDisplayMode.url: 'url',
+  QRDisplayMode.webscheme: 'webscheme',
+  QRDisplayMode.both: 'both',
+  QRDisplayMode.none: 'none',
+};
+
+_$LabelPresetUpdateImpl _$$LabelPresetUpdateImplFromJson(
+  Map<String, dynamic> json,
+) => _$LabelPresetUpdateImpl(
+  name: json['name'] as String,
+  paperSize:
+      $enumDecodeNullable(_$PaperSizeEnumMap, json['paperSize']) ??
+      PaperSize.a4,
+  widthMm: (json['widthMm'] as num?)?.toDouble(),
+  heightMm: (json['heightMm'] as num?)?.toDouble(),
+  columns: (json['columns'] as num?)?.toInt() ?? 1,
+  rows: (json['rows'] as num?)?.toInt() ?? 8,
+  marginTopMm: (json['marginTopMm'] as num?)?.toDouble() ?? 5.0,
+  marginRightMm: (json['marginRightMm'] as num?)?.toDouble() ?? 5.0,
+  marginBottomMm: (json['marginBottomMm'] as num?)?.toDouble() ?? 5.0,
+  marginLeftMm: (json['marginLeftMm'] as num?)?.toDouble() ?? 5.0,
+  perItemCopies: (json['perItemCopies'] as num?)?.toInt() ?? 1,
+  template: json['template'] as String? ?? 'default',
+  qrDisplayMode:
+      $enumDecodeNullable(_$QRDisplayModeEnumMap, json['qrDisplayMode']) ??
+      QRDisplayMode.both,
+);
+
+Map<String, dynamic> _$$LabelPresetUpdateImplToJson(
+  _$LabelPresetUpdateImpl instance,
+) => <String, dynamic>{
+  'name': instance.name,
+  'paperSize': _$PaperSizeEnumMap[instance.paperSize]!,
+  'widthMm': instance.widthMm,
+  'heightMm': instance.heightMm,
+  'columns': instance.columns,
+  'rows': instance.rows,
+  'marginTopMm': instance.marginTopMm,
+  'marginRightMm': instance.marginRightMm,
+  'marginBottomMm': instance.marginBottomMm,
+  'marginLeftMm': instance.marginLeftMm,
+  'perItemCopies': instance.perItemCopies,
+  'template': instance.template,
+  'qrDisplayMode': _$QRDisplayModeEnumMap[instance.qrDisplayMode]!,
+};
+
+_$LabelPresetImpl _$$LabelPresetImplFromJson(Map<String, dynamic> json) =>
+    _$LabelPresetImpl(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      paperSize:
+          $enumDecodeNullable(_$PaperSizeEnumMap, json['paperSize']) ??
+          PaperSize.a4,
+      widthMm: (json['widthMm'] as num?)?.toDouble(),
+      heightMm: (json['heightMm'] as num?)?.toDouble(),
+      columns: (json['columns'] as num?)?.toInt() ?? 1,
+      rows: (json['rows'] as num?)?.toInt() ?? 8,
+      marginTopMm: (json['marginTopMm'] as num?)?.toDouble() ?? 5.0,
+      marginRightMm: (json['marginRightMm'] as num?)?.toDouble() ?? 5.0,
+      marginBottomMm: (json['marginBottomMm'] as num?)?.toDouble() ?? 5.0,
+      marginLeftMm: (json['marginLeftMm'] as num?)?.toDouble() ?? 5.0,
+      perItemCopies: (json['perItemCopies'] as num?)?.toInt() ?? 1,
+      template: json['template'] as String? ?? 'default',
+      qrDisplayMode:
+          $enumDecodeNullable(_$QRDisplayModeEnumMap, json['qrDisplayMode']) ??
+          QRDisplayMode.both,
+      createdAt: DateTime.parse(json['createdAt'] as String),
+      updatedAt: DateTime.parse(json['updatedAt'] as String),
+    );
+
+Map<String, dynamic> _$$LabelPresetImplToJson(_$LabelPresetImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'name': instance.name,
+      'paperSize': _$PaperSizeEnumMap[instance.paperSize]!,
+      'widthMm': instance.widthMm,
+      'heightMm': instance.heightMm,
+      'columns': instance.columns,
+      'rows': instance.rows,
+      'marginTopMm': instance.marginTopMm,
+      'marginRightMm': instance.marginRightMm,
+      'marginBottomMm': instance.marginBottomMm,
+      'marginLeftMm': instance.marginLeftMm,
+      'perItemCopies': instance.perItemCopies,
+      'template': instance.template,
+      'qrDisplayMode': _$QRDisplayModeEnumMap[instance.qrDisplayMode]!,
+      'createdAt': instance.createdAt.toIso8601String(),
+      'updatedAt': instance.updatedAt.toIso8601String(),
+    };

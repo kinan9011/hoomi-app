@@ -18,10 +18,27 @@ import '../../../core/websocket/websocket_provider.dart';
 /// to resolve localized strings from. The server's `filamentName` is
 /// the spool's display name as the user entered it (divergences.md:
 /// computed once per event, stable for the spool's lifetime).
+///
+/// Phase 151: also handles `printing.spool.updated` events. When the
+/// server signals that a spool flipped to `autoArchived=true` while the
+/// group's `autoArchiveEmpty` setting is true, the event payload is
+/// forwarded to a registered snackbar handler so the UI can surface a
+/// localized confirmation. The handler is registered by the printing
+/// dashboard screen via [printingAutoArchiveSnackbarHandler] — we
+/// dispatch through a top-level function pointer to keep this listener
+/// free of widget dependencies (no BuildContext available here).
 class PrintingSpoolEventState {
   const PrintingSpoolEventState({this.initialized = false});
   final bool initialized;
 }
+
+/// Top-level handler invoked when an auto-archive transition is detected.
+/// Set by the printing dashboard when it builds (it owns the
+/// ScaffoldMessenger). The handler receives the spool name so it can
+/// localize the snackbar text via `AppLocalizations`.
+typedef AutoArchiveSnackbarHandler = void Function(String spoolName);
+
+AutoArchiveSnackbarHandler? printingAutoArchiveSnackbarHandler;
 
 class PrintingSpoolEventListener
     extends StateNotifier<PrintingSpoolEventState> {
@@ -74,6 +91,7 @@ class PrintingSpoolEventListener
     event.mapOrNull(
       printingSpoolLow: _onSpoolLow,
       printingSpoolEmpty: _onSpoolEmpty,
+      printingSpoolUpdated: _onSpoolUpdated,
     );
   }
 
@@ -92,6 +110,18 @@ class PrintingSpoolEventListener
       title: 'Spool empty',
       body: '${e.filamentName} is empty',
     );
+  }
+
+  /// Phase 151: detect auto-archive transition and forward to the snackbar
+  /// handler if one is registered. Fires only when:
+  ///   previousAutoArchived=false AND autoArchived=true AND autoArchiveEmpty=true
+  void _onSpoolUpdated(WsEventPrintingSpoolUpdated e) {
+    if (e.previousAutoArchived || !e.autoArchived || !e.autoArchiveEmpty) {
+      return;
+    }
+    final handler = printingAutoArchiveSnackbarHandler;
+    if (handler == null) return;
+    handler(e.filamentName);
   }
 
   int _idFor(String spoolId, {required int kind}) {

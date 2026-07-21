@@ -2134,6 +2134,114 @@ abstract class AppLocalizations {
   /// **'Wavelength (nm)'**
   String get printingWavelength;
 
+  /// No description provided for @printingMetadataSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Metadata'**
+  String get printingMetadataSection;
+
+  /// No description provided for @printingMultiColorDirection.
+  ///
+  /// In en, this message translates to:
+  /// **'Multi-Color Direction'**
+  String get printingMultiColorDirection;
+
+  /// No description provided for @printingMultiColorDirectionCoaxial.
+  ///
+  /// In en, this message translates to:
+  /// **'Coaxial'**
+  String get printingMultiColorDirectionCoaxial;
+
+  /// No description provided for @printingMultiColorDirectionLongitudinal.
+  ///
+  /// In en, this message translates to:
+  /// **'Longitudinal'**
+  String get printingMultiColorDirectionLongitudinal;
+
+  /// No description provided for @printingMultiColorDirectionTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Requires ≥ 2 colors'**
+  String get printingMultiColorDirectionTooltip;
+
+  /// No description provided for @printingFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get printingFinish;
+
+  /// No description provided for @printingFinishMatte.
+  ///
+  /// In en, this message translates to:
+  /// **'Matte'**
+  String get printingFinishMatte;
+
+  /// No description provided for @printingFinishGlossy.
+  ///
+  /// In en, this message translates to:
+  /// **'Glossy'**
+  String get printingFinishGlossy;
+
+  /// No description provided for @printingPattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Pattern'**
+  String get printingPattern;
+
+  /// No description provided for @printingPatternMarble.
+  ///
+  /// In en, this message translates to:
+  /// **'Marble'**
+  String get printingPatternMarble;
+
+  /// No description provided for @printingPatternSparkle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sparkle'**
+  String get printingPatternSparkle;
+
+  /// No description provided for @printingTranslucent.
+  ///
+  /// In en, this message translates to:
+  /// **'Translucent'**
+  String get printingTranslucent;
+
+  /// No description provided for @printingGlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Glow'**
+  String get printingGlow;
+
+  /// No description provided for @printingTriStateNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not specified'**
+  String get printingTriStateNotSet;
+
+  /// No description provided for @printingExternalId.
+  ///
+  /// In en, this message translates to:
+  /// **'External ID'**
+  String get printingExternalId;
+
+  /// No description provided for @printingExternalIdHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Catalog reference (optional)'**
+  String get printingExternalIdHint;
+
+  /// No description provided for @printingExternalIdTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Max 255 characters'**
+  String get printingExternalIdTooLong;
+
+  /// No description provided for @printingExternalIdDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Already used in this group'**
+  String get printingExternalIdDuplicate;
+
   /// No description provided for @subscriptionsModule.
   ///
   /// In en, this message translates to:
@@ -10482,6 +10590,126 @@ abstract class AppLocalizations {
   /// **'Maximum remaining weight is {max} g'**
   String printingWeightAdjustOverCapSnackbar(String max);
 
+  /// Tab label for weight-based consumption
+  ///
+  /// In en, this message translates to:
+  /// **'By weight (used)'**
+  String get printingWeightAdjustModeByWeight;
+
+  /// Tab label for length-based consumption
+  ///
+  /// In en, this message translates to:
+  /// **'By length'**
+  String get printingWeightAdjustModeByLength;
+
+  /// Tab label for gross scale reading
+  ///
+  /// In en, this message translates to:
+  /// **'From scale'**
+  String get printingWeightAdjustModeFromScale;
+
+  /// Label for the weight-used field in by-weight tab
+  ///
+  /// In en, this message translates to:
+  /// **'Weight used (g)'**
+  String get printingWeightAdjustFieldWeightUsed;
+
+  /// Label for the length-used field in by-length tab
+  ///
+  /// In en, this message translates to:
+  /// **'Length used (mm)'**
+  String get printingWeightAdjustFieldLengthUsed;
+
+  /// Label for the gross weight field in from-scale tab
+  ///
+  /// In en, this message translates to:
+  /// **'Gross weight (g)'**
+  String get printingWeightAdjustFieldGrossWeight;
+
+  /// Submit button label for by-weight and by-length tabs
+  ///
+  /// In en, this message translates to:
+  /// **'Use {mode}'**
+  String printingWeightAdjustSubmitUse(String mode);
+
+  /// Submit button label for from-scale tab
+  ///
+  /// In en, this message translates to:
+  /// **'Record measurement'**
+  String get printingWeightAdjustSubmitRecord;
+
+  /// Helper text shown under the length tab showing filament density and diameter used by the backend for length-to-weight conversion
+  ///
+  /// In en, this message translates to:
+  /// **'Filament density: {density} g/cm³, diameter: {diameter} mm'**
+  String printingWeightAdjustHelperDensity(String density, String diameter);
+
+  /// Helper text shown under the scale tab showing the empty-spool tare weight
+  ///
+  /// In en, this message translates to:
+  /// **'Empty spool tare: {tare} g'**
+  String printingWeightAdjustHelperTare(String tare);
+
+  /// Inline error when both weight and length fields are supplied
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one of: weight or length'**
+  String get printingWeightAdjustErrorChooseOne;
+
+  /// Inline error when a numeric field is negative
+  ///
+  /// In en, this message translates to:
+  /// **'Value must be non-negative'**
+  String get printingWeightAdjustErrorNegative;
+
+  /// Inline error when scale tab gross weight is at or below the empty-spool tare
+  ///
+  /// In en, this message translates to:
+  /// **'Gross weight must exceed empty spool weight'**
+  String get printingWeightAdjustErrorBelowTare;
+
+  /// Generic inline error for unexpected 422 responses
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid value. Check the input and try again.'**
+  String get printingWeightAdjustErrorGeneric;
+
+  /// Inline error surfaced when the server returns HTTP 409 (optimistic-concurrency retry exhaustion). Retry button rendered next to the message.
+  ///
+  /// In en, this message translates to:
+  /// **'Spool was modified by another operation. Retry?'**
+  String get printingWeightAdjustErrorConflict;
+
+  /// Label for the retry button shown on a 409 conflict
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get printingWeightAdjustRetry;
+
+  /// Message shown after a 409 retry attempt also fails. Close button replaces the retry button.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not apply change. Close the sheet and try again.'**
+  String get printingWeightAdjustErrorConflictFinal;
+
+  /// Label for the firstUsedAt timestamp on spool detail screen
+  ///
+  /// In en, this message translates to:
+  /// **'First used'**
+  String get printingConsumptionFirstUsed;
+
+  /// Label for the lastUsedAt timestamp on spool detail screen
+  ///
+  /// In en, this message translates to:
+  /// **'Last used'**
+  String get printingConsumptionLastUsed;
+
+  /// Fallback value when firstUsedAt / lastUsedAt timestamps are null on a spool
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet used'**
+  String get printingConsumptionNotYetUsed;
+
   /// Sheet title for job form (create mode)
   ///
   /// In en, this message translates to:
@@ -11213,6 +11441,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings saved'**
   String get printingSettingsSavedSnackbar;
+
+  /// Toggle label on the Printing settings screen for auto-archive behavior
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-archive empty spools'**
+  String get printingAutoArchiveEmpty;
+
+  /// Helper text below the auto-archive toggle
+  ///
+  /// In en, this message translates to:
+  /// **'When a spool runs out, it is archived automatically. You can still unarchive manually.'**
+  String get printingAutoArchiveExplanation;
+
+  /// Chip label on a spool card when autoArchived is true and archived is false
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-archived'**
+  String get printingSpoolCardAutoArchived;
+
+  /// Chip label on a spool card when archived is true (user action)
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get printingSpoolCardUserArchived;
+
+  /// Snackbar surfaced when a spool flips to autoArchived
+  ///
+  /// In en, this message translates to:
+  /// **'Spool \"{name}\" auto-archived (empty)'**
+  String printingSpoolAutoArchivedSnackbar(String name);
 
   /// Error snackbar when Printing settings save fails
   ///
@@ -21577,6 +21835,270 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Wipe failed.'**
   String get toolsWipeFailed;
+
+  /// Title of the external-catalog browse screen
+  ///
+  /// In en, this message translates to:
+  /// **'External catalog'**
+  String get printingCatalogTitle;
+
+  /// Hint text for the catalog search field
+  ///
+  /// In en, this message translates to:
+  /// **'Search filaments or material'**
+  String get printingCatalogSearchHint;
+
+  /// Accessibility label for the catalog search clear button
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get printingCatalogSearchClear;
+
+  /// Empty-state title when the catalog is empty on first load
+  ///
+  /// In en, this message translates to:
+  /// **'No catalog entries yet'**
+  String get printingCatalogEmptyInitialTitle;
+
+  /// Empty-state body when the catalog is empty on first load
+  ///
+  /// In en, this message translates to:
+  /// **'The cached external catalog is empty. Pull to refresh, then check back.'**
+  String get printingCatalogEmptyInitialBody;
+
+  /// Empty-state title when a search query yields no matches
+  ///
+  /// In en, this message translates to:
+  /// **'No matches'**
+  String get printingCatalogEmptyFilterTitle;
+
+  /// Empty-state body when a search query yields no matches
+  ///
+  /// In en, this message translates to:
+  /// **'{q} returned no catalog entries.'**
+  String printingCatalogEmptyFilterBody(String q);
+
+  /// Loading-state message for the catalog screen
+  ///
+  /// In en, this message translates to:
+  /// **'Loading catalog…'**
+  String get printingCatalogLoading;
+
+  /// Error-state message for the catalog screen
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load catalog. Pull to refresh or retry.'**
+  String get printingCatalogError;
+
+  /// Accessibility label for the catalog refresh action
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh catalog'**
+  String get printingCatalogRefreshSemantic;
+
+  /// Pagination footer label for the previous-page button
+  ///
+  /// In en, this message translates to:
+  /// **'Previous page'**
+  String get printingCatalogPaginationPrev;
+
+  /// Pagination footer label for the next-page button
+  ///
+  /// In en, this message translates to:
+  /// **'Next page'**
+  String get printingCatalogPaginationNext;
+
+  /// Pagination page indicator
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {totalPages}'**
+  String printingCatalogPageIndicator(int page, int totalPages);
+
+  /// Accessibility label for the catalog browse action
+  ///
+  /// In en, this message translates to:
+  /// **'Browse catalog'**
+  String get printingCatalogBrowseSemantic;
+
+  /// Label for the import-from-catalog action in the filament form
+  ///
+  /// In en, this message translates to:
+  /// **'Import from catalog'**
+  String get printingImportFromCatalog;
+
+  /// Title of the catalog import review sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Import filament'**
+  String get printingImportSheetTitle;
+
+  /// Subtitle of the catalog import review sheet
+  ///
+  /// In en, this message translates to:
+  /// **'From {manufacturer} · {material}'**
+  String printingImportSheetSubtitle(String manufacturer, String material);
+
+  /// Label for the read-only catalog preview section in the import sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Catalog preview'**
+  String get printingImportSheetPreviewLabel;
+
+  /// Section header for the optional override fields in the import sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Override defaults'**
+  String get printingImportSheetOverrideHeader;
+
+  /// Helper text below the override section header
+  ///
+  /// In en, this message translates to:
+  /// **'Leave fields empty to keep catalog values'**
+  String get printingImportSheetOverrideHelper;
+
+  /// Helper text below the color override picker
+  ///
+  /// In en, this message translates to:
+  /// **'Replace the catalog color — leave empty to keep it'**
+  String get printingImportSheetColorHelper;
+
+  /// Primary CTA label for the catalog import sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Import filament'**
+  String get printingImportSheetSubmit;
+
+  /// Primary CTA label while the import is in flight
+  ///
+  /// In en, this message translates to:
+  /// **'Importing filament…'**
+  String get printingImportSheetSubmitting;
+
+  /// Cancel/CTA label for the catalog import sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Discard import'**
+  String get printingImportSheetCancel;
+
+  /// Snackbar shown after a successful catalog import
+  ///
+  /// In en, this message translates to:
+  /// **'Imported {name}'**
+  String printingImportSuccessSnackbar(String name);
+
+  /// Inline banner title when an import is rejected as duplicate (422)
+  ///
+  /// In en, this message translates to:
+  /// **'This catalog entry is already linked to a filament'**
+  String get printingImportDuplicateProblem;
+
+  /// Inline banner solution path for the duplicate-import case
+  ///
+  /// In en, this message translates to:
+  /// **'Open the existing material or choose another catalog entry.'**
+  String get printingImportDuplicateSolution;
+
+  /// Inline banner CTA for the duplicate-import case
+  ///
+  /// In en, this message translates to:
+  /// **'View existing material'**
+  String get printingImportDuplicateCta;
+
+  /// Inline banner title when the imported catalog entry is no longer available (404)
+  ///
+  /// In en, this message translates to:
+  /// **'This catalog entry is no longer available'**
+  String get printingImportStaleProblem;
+
+  /// Inline banner solution path for the stale-import case
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh the catalog and pick the entry again before importing.'**
+  String get printingImportStaleSolution;
+
+  /// Inline banner CTA for the stale-import case
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh catalog'**
+  String get printingImportStaleCta;
+
+  /// Toggle label on the Printing settings screen for external-catalog sync
+  ///
+  /// In en, this message translates to:
+  /// **'External catalog synchronization'**
+  String get printingSettingsCatalogToggleLabel;
+
+  /// Helper text below the external-catalog toggle
+  ///
+  /// In en, this message translates to:
+  /// **'When on, the backend may refresh the cached catalog. Browsing and importing still work when off.'**
+  String get printingSettingsCatalogToggleHelper;
+
+  /// Tooltip for the printing-dashboard scan-spool FAB
+  ///
+  /// In en, this message translates to:
+  /// **'Scan spool'**
+  String get printingScanSpoolFabTooltip;
+
+  /// Title of the printing QR scanner screen
+  ///
+  /// In en, this message translates to:
+  /// **'Scan spool QR'**
+  String get printingScanSpoolTitle;
+
+  /// Bottom-strip instruction text on the printing QR scanner screen
+  ///
+  /// In en, this message translates to:
+  /// **'Point your camera at a Hoomi spool label'**
+  String get printingScanSpoolInstruction;
+
+  /// Accessibility label for the scanner close button
+  ///
+  /// In en, this message translates to:
+  /// **'Close scanner'**
+  String get printingScanSpoolCloseSemantic;
+
+  /// Hint text for the manual spool-lookup field
+  ///
+  /// In en, this message translates to:
+  /// **'Or paste a spool link'**
+  String get printingScanSpoolManualHint;
+
+  /// Manual spool-lookup submit button label
+  ///
+  /// In en, this message translates to:
+  /// **'Look up spool'**
+  String get printingScanSpoolManualSubmit;
+
+  /// Snackbar message when a scanned code does not match the Hoomi spool URI forms
+  ///
+  /// In en, this message translates to:
+  /// **'This code doesn\'t point to a Hoomi spool'**
+  String get printingScanSpoolInvalidCode;
+
+  /// CTA on the invalid-code sheet to resume scanning
+  ///
+  /// In en, this message translates to:
+  /// **'Scan another spool'**
+  String get printingScanSpoolInvalidCta;
+
+  /// Title of the desktop manual spool lookup view
+  ///
+  /// In en, this message translates to:
+  /// **'Manual spool lookup'**
+  String get printingScanSpoolDesktopTitle;
+
+  /// Helper text shown on the desktop manual spool lookup view
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a Hoomi spool QR payload — `WEB+HOOMI:S-{id}` or a /printing/spools/{id} URL'**
+  String printingScanSpoolDesktopHelper(Object id);
+
+  /// Secondary action label that opens the printing scanner from the generic scanner/manual lookup surfaces
+  ///
+  /// In en, this message translates to:
+  /// **'Look up a Hoomi spool'**
+  String get printingScanSpoolFallbackAction;
 }
 
 class _AppLocalizationsDelegate

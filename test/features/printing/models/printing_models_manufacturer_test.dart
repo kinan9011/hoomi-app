@@ -63,6 +63,26 @@ void main() {
     });
   });
 
+  group('ManufacturerUpdate externalId (Phase 149)', () {
+    test('manufacturerUpdateToJson emits externalId when set', () {
+      final u = ManufacturerUpdate(name: 'Brand', externalId: 'ext-1');
+      final json = manufacturerUpdateToJson(u);
+      expect(json['externalId'], 'ext-1');
+    });
+
+    test('manufacturerUpdateToJson emits null externalId when null (clear)', () {
+      final u = ManufacturerUpdate(name: 'Brand');
+      final json = manufacturerUpdateToJson(u);
+      expect(json.containsKey('externalId'), isTrue);
+      expect(json['externalId'], isNull);
+    });
+
+    test('ManufacturerOut round-trips externalId', () {
+      final json = {'id': '1', 'name': 'B', 'externalId': 'ext-xyz'};
+      expect(ManufacturerOut.fromJson(json).externalId, 'ext-xyz');
+    });
+  });
+
   group('ManufacturerOut', () {
     test('parses full payload', () {
       final json = <String, dynamic>{

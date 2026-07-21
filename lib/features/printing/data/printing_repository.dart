@@ -289,6 +289,44 @@ class PrintingRepository {
     return SpoolOut.fromJson(response.data ?? const {});
   }
 
+  /// POST /v1/printing/spools/{id}/use — atomic consumption by weight OR length.
+  /// The DTO uses `includeIfNull: false` so the wire body contains only the
+  /// supplied field (`{"useWeightG": X}` or `{"useLengthMm": X}`). The
+  /// backend enforces "exactly one" via 422; surfaces as
+  /// [ValidationException] from the ApiErrorMapper.
+  Future<SpoolOut> useSpool(
+    String id,
+    SpoolUseRequest request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        PrintingApiPaths.spoolUse(id),
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return SpoolOut.fromJson(response.data ?? const {});
+  }
+
+  /// PUT /v1/printing/spools/{id}/measure — record a single gross scale
+  /// reading. Server derives consumption from
+  /// `(weightTotal - (gross - tare)) - weightUsed` and clamps ≥ 0.
+  Future<SpoolOut> measureSpool(
+    String id,
+    SpoolMeasureRequest request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.put<Map<String, dynamic>>(
+        PrintingApiPaths.spoolMeasure(id),
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return SpoolOut.fromJson(response.data ?? const {});
+  }
+
   // ─── Print Jobs ─────────────────────────────────────────────────────────────
 
   /// List jobs for a spool. Defaults to 100 so the round-trip stays bounded
@@ -712,6 +750,156 @@ class PrintingRepository {
       ),
     );
     return PrinterOut.fromJson(response.data ?? const {});
+  }
+
+  // ─── External Catalog (Phase 152) ──────────────────────────────────────────
+  // docs/api/external-catalog.md (flutter-handoff-v1.3.md § Phase 22). The
+  // browse endpoint returns the standard `{items, total, page, pageSize,
+  // totalPages}` envelope; the import endpoint accepts `{externalId, ...}`
+  // with optional name/material/density/diameter/colors overrides (D-08:
+  // omitted when equal to catalog defaults). Both go through `_guard`, so
+  // 422 surfaces as `ValidationException` and 404 as `NotFoundException` via
+  // `ApiErrorMapper`.
+
+  /// GET /external/filaments?q=&page=&limit=. [q] is only sent when non-empty
+  /// to keep the wire tidy; defaults to page 1, limit 20 (D-03). Accepts both
+  /// the standard envelope and a bare list (defensive against older backends).
+  Future<ExternalFilamentPage> browseCatalog({
+    String? q,
+    int page = 1,
+    int limit = 20,
+    CancelToken? cancelToken,
+  }) async {
+    final query = <String, dynamic>{'page': page, 'limit': limit};
+    if (q != null && q.isNotEmpty) query['q'] = q;
+    final response = await _guard(
+      () => _dio.get<dynamic>(
+        PrintingApiPaths.externalFilaments,
+        queryParameters: query,
+        cancelToken: cancelToken,
+      ),
+    );
+    final raw = response.data;
+    if (raw is Map<String, dynamic>) {
+      return ExternalFilamentPage.fromJson(raw);
+    }
+    final items = _parseListOrEnvelope<ExternalFilament>(
+      raw,
+      ExternalFilament.fromJson,
+    );
+    return ExternalFilamentPage(
+      items: items,
+      total: items.length,
+      page: page,
+      pageSize: limit,
+      totalPages: items.isEmpty ? 0 : 1,
+    );
+  }
+
+  /// POST /external/filaments/{externalId}/import with the merged
+  /// `{externalId, ...overrides}` body. Overrides omit fields that match the
+  /// catalog defaults (D-08). Returns the freshly-imported [FilamentOut] so
+  /// the import sheet can open the existing edit surface.
+  Future<FilamentOut> importCatalogEntry(
+    String externalId,
+    ExternalFilamentImportRequest overrides, {
+    CancelToken? cancelToken,
+  }) async {
+    final body = <String, dynamic>{
+      'externalId': externalId,
+      ...externalFilamentImportToJson(overrides),
+    };
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        PrintingApiPaths.importExternalFilament(externalId),
+        data: body,
+        cancelToken: cancelToken,
+      ),
+    );
+    return FilamentOut.fromJson(response.data ?? const {});
+  }
+
+  // ─── Label Presets (Phase 153) ────────────────────────────────────────────
+  // docs/api/label-presets.md (flutter-handoff-v1.3.md § Phase 23). All five
+  // methods route through `_guard` so 422 surfaces as ValidationException and
+  // 404 as NotFoundException via ApiErrorMapper. Group-scoped authorization
+  // is enforced server-side; the client does not send a groupId.
+
+  /// GET /label-presets?page=&limit=. Defensive against both bare list and
+  /// `{items:[...]}` envelope shapes via `_parseListOrEnvelope`.
+  Future<List<LabelPreset>> fetchLabelPresets({
+    int page = 1,
+    int limit = 50,
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<dynamic>(
+        PrintingApiPaths.labelPresets,
+        queryParameters: <String, dynamic>{'page': page, 'limit': limit},
+        cancelToken: cancelToken,
+      ),
+    );
+    return _parseListOrEnvelope<LabelPreset>(response.data, LabelPreset.fromJson);
+  }
+
+  /// GET /label-presets/{id}.
+  Future<LabelPreset> fetchLabelPreset(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        PrintingApiPaths.labelPresetById(id),
+        cancelToken: cancelToken,
+      ),
+    );
+    return LabelPreset.fromJson(response.data ?? const {});
+  }
+
+  /// POST /label-presets. Width/height are emitted only when the caller
+  /// supplied them — backend rejects `paperSize=custom` without dims (422).
+  Future<LabelPreset> createLabelPreset(
+    LabelPresetCreate request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        PrintingApiPaths.labelPresets,
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return LabelPreset.fromJson(response.data ?? const {});
+  }
+
+  /// PUT /label-presets/{id}. Full-replacement semantics; `widthMm` /
+  /// `heightMm` are nullable to allow clearing.
+  Future<LabelPreset> updateLabelPreset(
+    String id,
+    LabelPresetUpdate request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.put<Map<String, dynamic>>(
+        PrintingApiPaths.labelPresetById(id),
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return LabelPreset.fromJson(response.data ?? const {});
+  }
+
+  /// DELETE /label-presets/{id}.
+  Future<void> deleteLabelPreset(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
+    await _guard<void>(
+      () => _dio.delete<void>(
+        PrintingApiPaths.labelPresetById(id),
+        cancelToken: cancelToken,
+      ),
+    );
   }
 
   // ─── Settings + Dashboard-config (Phase 90) ───────────────────────────────

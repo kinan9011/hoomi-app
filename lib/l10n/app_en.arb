@@ -401,6 +401,24 @@
   "printingTotalSpend": "Total Spend",
   "printingViscosity": "Viscosity",
   "printingWavelength": "Wavelength (nm)",
+  "printingMetadataSection": "Metadata",
+  "printingMultiColorDirection": "Multi-Color Direction",
+  "printingMultiColorDirectionCoaxial": "Coaxial",
+  "printingMultiColorDirectionLongitudinal": "Longitudinal",
+  "printingMultiColorDirectionTooltip": "Requires ≥ 2 colors",
+  "printingFinish": "Finish",
+  "printingFinishMatte": "Matte",
+  "printingFinishGlossy": "Glossy",
+  "printingPattern": "Pattern",
+  "printingPatternMarble": "Marble",
+  "printingPatternSparkle": "Sparkle",
+  "printingTranslucent": "Translucent",
+  "printingGlow": "Glow",
+  "printingTriStateNotSet": "Not specified",
+  "printingExternalId": "External ID",
+  "printingExternalIdHint": "Catalog reference (optional)",
+  "printingExternalIdTooLong": "Max 255 characters",
+  "printingExternalIdDuplicate": "Already used in this group",
   "subscriptionsModule": "Subscriptions",
   "expensesModule": "Expenses",
   "choresModule": "Chores",
@@ -2626,6 +2644,108 @@
       }
     }
   },
+  "printingWeightAdjustModeByWeight": "By weight (used)",
+  "@printingWeightAdjustModeByWeight": {
+    "description": "Tab label for weight-based consumption"
+  },
+  "printingWeightAdjustModeByLength": "By length",
+  "@printingWeightAdjustModeByLength": {
+    "description": "Tab label for length-based consumption"
+  },
+  "printingWeightAdjustModeFromScale": "From scale",
+  "@printingWeightAdjustModeFromScale": {
+    "description": "Tab label for gross scale reading"
+  },
+  "printingWeightAdjustFieldWeightUsed": "Weight used (g)",
+  "@printingWeightAdjustFieldWeightUsed": {
+    "description": "Label for the weight-used field in by-weight tab"
+  },
+  "printingWeightAdjustFieldLengthUsed": "Length used (mm)",
+  "@printingWeightAdjustFieldLengthUsed": {
+    "description": "Label for the length-used field in by-length tab"
+  },
+  "printingWeightAdjustFieldGrossWeight": "Gross weight (g)",
+  "@printingWeightAdjustFieldGrossWeight": {
+    "description": "Label for the gross weight field in from-scale tab"
+  },
+  "printingWeightAdjustSubmitUse": "Use {mode}",
+  "@printingWeightAdjustSubmitUse": {
+    "description": "Submit button label for by-weight and by-length tabs",
+    "placeholders": {
+      "mode": {
+        "type": "String",
+        "example": "weight"
+      }
+    }
+  },
+  "printingWeightAdjustSubmitRecord": "Record measurement",
+  "@printingWeightAdjustSubmitRecord": {
+    "description": "Submit button label for from-scale tab"
+  },
+  "printingWeightAdjustHelperDensity": "Filament density: {density} g/cm³, diameter: {diameter} mm",
+  "@printingWeightAdjustHelperDensity": {
+    "description": "Helper text shown under the length tab showing filament density and diameter used by the backend for length-to-weight conversion",
+    "placeholders": {
+      "density": {
+        "type": "String",
+        "example": "1.24"
+      },
+      "diameter": {
+        "type": "String",
+        "example": "1.75"
+      }
+    }
+  },
+  "printingWeightAdjustHelperTare": "Empty spool tare: {tare} g",
+  "@printingWeightAdjustHelperTare": {
+    "description": "Helper text shown under the scale tab showing the empty-spool tare weight",
+    "placeholders": {
+      "tare": {
+        "type": "String",
+        "example": "230"
+      }
+    }
+  },
+  "printingWeightAdjustErrorChooseOne": "Choose one of: weight or length",
+  "@printingWeightAdjustErrorChooseOne": {
+    "description": "Inline error when both weight and length fields are supplied"
+  },
+  "printingWeightAdjustErrorNegative": "Value must be non-negative",
+  "@printingWeightAdjustErrorNegative": {
+    "description": "Inline error when a numeric field is negative"
+  },
+  "printingWeightAdjustErrorBelowTare": "Gross weight must exceed empty spool weight",
+  "@printingWeightAdjustErrorBelowTare": {
+    "description": "Inline error when scale tab gross weight is at or below the empty-spool tare"
+  },
+  "printingWeightAdjustErrorGeneric": "Invalid value. Check the input and try again.",
+  "@printingWeightAdjustErrorGeneric": {
+    "description": "Generic inline error for unexpected 422 responses"
+  },
+  "printingWeightAdjustErrorConflict": "Spool was modified by another operation. Retry?",
+  "@printingWeightAdjustErrorConflict": {
+    "description": "Inline error surfaced when the server returns HTTP 409 (optimistic-concurrency retry exhaustion). Retry button rendered next to the message."
+  },
+  "printingWeightAdjustRetry": "Retry",
+  "@printingWeightAdjustRetry": {
+    "description": "Label for the retry button shown on a 409 conflict"
+  },
+  "printingWeightAdjustErrorConflictFinal": "Could not apply change. Close the sheet and try again.",
+  "@printingWeightAdjustErrorConflictFinal": {
+    "description": "Message shown after a 409 retry attempt also fails. Close button replaces the retry button."
+  },
+  "printingConsumptionFirstUsed": "First used",
+  "@printingConsumptionFirstUsed": {
+    "description": "Label for the firstUsedAt timestamp on spool detail screen"
+  },
+  "printingConsumptionLastUsed": "Last used",
+  "@printingConsumptionLastUsed": {
+    "description": "Label for the lastUsedAt timestamp on spool detail screen"
+  },
+  "printingConsumptionNotYetUsed": "Not yet used",
+  "@printingConsumptionNotYetUsed": {
+    "description": "Fallback value when firstUsedAt / lastUsedAt timestamps are null on a spool"
+  },
   "printingJobFormTitleCreate": "New Print Job",
   "@printingJobFormTitleCreate": {
     "description": "Sheet title for job form (create mode)"
@@ -3128,6 +3248,29 @@
   "printingSettingsSavedSnackbar": "Settings saved",
   "@printingSettingsSavedSnackbar": {
     "description": "Success snackbar after saving Printing settings"
+  },
+  "printingAutoArchiveEmpty": "Auto-archive empty spools",
+  "@printingAutoArchiveEmpty": {
+    "description": "Toggle label on the Printing settings screen for auto-archive behavior"
+  },
+  "printingAutoArchiveExplanation": "When a spool runs out, it is archived automatically. You can still unarchive manually.",
+  "@printingAutoArchiveExplanation": {
+    "description": "Helper text below the auto-archive toggle"
+  },
+  "printingSpoolCardAutoArchived": "Auto-archived",
+  "@printingSpoolCardAutoArchived": {
+    "description": "Chip label on a spool card when autoArchived is true and archived is false"
+  },
+  "printingSpoolCardUserArchived": "Archived",
+  "@printingSpoolCardUserArchived": {
+    "description": "Chip label on a spool card when archived is true (user action)"
+  },
+  "printingSpoolAutoArchivedSnackbar": "Spool \"{name}\" auto-archived (empty)",
+  "@printingSpoolAutoArchivedSnackbar": {
+    "description": "Snackbar surfaced when a spool flips to autoArchived",
+    "placeholders": {
+      "name": {"type": "String"}
+    }
   },
   "printingSettingsSaveError": "Could not save settings. Try again.",
   "@printingSettingsSaveError": {
@@ -7862,5 +8005,195 @@
   "toolsOperationDone": "Done.",
   "toolsOperationFailed": "Operation failed.",
   "toolsWipeInventory": "Inventory wiped.",
-  "toolsWipeFailed": "Wipe failed."
+  "toolsWipeFailed": "Wipe failed.",
+  "printingCatalogTitle": "External catalog",
+  "@printingCatalogTitle": {
+    "description": "Title of the external-catalog browse screen"
+  },
+  "printingCatalogSearchHint": "Search filaments or material",
+  "@printingCatalogSearchHint": {
+    "description": "Hint text for the catalog search field"
+  },
+  "printingCatalogSearchClear": "Clear search",
+  "@printingCatalogSearchClear": {
+    "description": "Accessibility label for the catalog search clear button"
+  },
+  "printingCatalogEmptyInitialTitle": "No catalog entries yet",
+  "@printingCatalogEmptyInitialTitle": {
+    "description": "Empty-state title when the catalog is empty on first load"
+  },
+  "printingCatalogEmptyInitialBody": "The cached external catalog is empty. Pull to refresh, then check back.",
+  "@printingCatalogEmptyInitialBody": {
+    "description": "Empty-state body when the catalog is empty on first load"
+  },
+  "printingCatalogEmptyFilterTitle": "No matches",
+  "@printingCatalogEmptyFilterTitle": {
+    "description": "Empty-state title when a search query yields no matches"
+  },
+  "printingCatalogEmptyFilterBody": "{q} returned no catalog entries.",
+  "@printingCatalogEmptyFilterBody": {
+    "description": "Empty-state body when a search query yields no matches",
+    "placeholders": {
+      "q": {"type": "String"}
+    }
+  },
+  "printingCatalogLoading": "Loading catalog…",
+  "@printingCatalogLoading": {
+    "description": "Loading-state message for the catalog screen"
+  },
+  "printingCatalogError": "Couldn't load catalog. Pull to refresh or retry.",
+  "@printingCatalogError": {
+    "description": "Error-state message for the catalog screen"
+  },
+  "printingCatalogRefreshSemantic": "Refresh catalog",
+  "@printingCatalogRefreshSemantic": {
+    "description": "Accessibility label for the catalog refresh action"
+  },
+  "printingCatalogPaginationPrev": "Previous page",
+  "@printingCatalogPaginationPrev": {
+    "description": "Pagination footer label for the previous-page button"
+  },
+  "printingCatalogPaginationNext": "Next page",
+  "@printingCatalogPaginationNext": {
+    "description": "Pagination footer label for the next-page button"
+  },
+  "printingCatalogPageIndicator": "Page {page} of {totalPages}",
+  "@printingCatalogPageIndicator": {
+    "description": "Pagination page indicator",
+    "placeholders": {
+      "page": {"type": "int"},
+      "totalPages": {"type": "int"}
+    }
+  },
+  "printingCatalogBrowseSemantic": "Browse catalog",
+  "@printingCatalogBrowseSemantic": {
+    "description": "Accessibility label for the catalog browse action"
+  },
+  "printingImportFromCatalog": "Import from catalog",
+  "@printingImportFromCatalog": {
+    "description": "Label for the import-from-catalog action in the filament form"
+  },
+  "printingImportSheetTitle": "Import filament",
+  "@printingImportSheetTitle": {
+    "description": "Title of the catalog import review sheet"
+  },
+  "printingImportSheetSubtitle": "From {manufacturer} · {material}",
+  "@printingImportSheetSubtitle": {
+    "description": "Subtitle of the catalog import review sheet",
+    "placeholders": {
+      "manufacturer": {"type": "String"},
+      "material": {"type": "String"}
+    }
+  },
+  "printingImportSheetPreviewLabel": "Catalog preview",
+  "@printingImportSheetPreviewLabel": {
+    "description": "Label for the read-only catalog preview section in the import sheet"
+  },
+  "printingImportSheetOverrideHeader": "Override defaults",
+  "@printingImportSheetOverrideHeader": {
+    "description": "Section header for the optional override fields in the import sheet"
+  },
+  "printingImportSheetOverrideHelper": "Leave fields empty to keep catalog values",
+  "@printingImportSheetOverrideHelper": {
+    "description": "Helper text below the override section header"
+  },
+  "printingImportSheetColorHelper": "Replace the catalog color — leave empty to keep it",
+  "@printingImportSheetColorHelper": {
+    "description": "Helper text below the color override picker"
+  },
+  "printingImportSheetSubmit": "Import filament",
+  "@printingImportSheetSubmit": {
+    "description": "Primary CTA label for the catalog import sheet"
+  },
+  "printingImportSheetSubmitting": "Importing filament…",
+  "@printingImportSheetSubmitting": {
+    "description": "Primary CTA label while the import is in flight"
+  },
+  "printingImportSheetCancel": "Discard import",
+  "@printingImportSheetCancel": {
+    "description": "Cancel/CTA label for the catalog import sheet"
+  },
+  "printingImportSuccessSnackbar": "Imported {name}",
+  "@printingImportSuccessSnackbar": {
+    "description": "Snackbar shown after a successful catalog import",
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "printingImportDuplicateProblem": "This catalog entry is already linked to a filament",
+  "@printingImportDuplicateProblem": {
+    "description": "Inline banner title when an import is rejected as duplicate (422)"
+  },
+  "printingImportDuplicateSolution": "Open the existing material or choose another catalog entry.",
+  "@printingImportDuplicateSolution": {
+    "description": "Inline banner solution path for the duplicate-import case"
+  },
+  "printingImportDuplicateCta": "View existing material",
+  "@printingImportDuplicateCta": {
+    "description": "Inline banner CTA for the duplicate-import case"
+  },
+  "printingImportStaleProblem": "This catalog entry is no longer available",
+  "@printingImportStaleProblem": {
+    "description": "Inline banner title when the imported catalog entry is no longer available (404)"
+  },
+  "printingImportStaleSolution": "Refresh the catalog and pick the entry again before importing.",
+  "@printingImportStaleSolution": {
+    "description": "Inline banner solution path for the stale-import case"
+  },
+  "printingImportStaleCta": "Refresh catalog",
+  "@printingImportStaleCta": {
+    "description": "Inline banner CTA for the stale-import case"
+  },
+  "printingSettingsCatalogToggleLabel": "External catalog synchronization",
+  "@printingSettingsCatalogToggleLabel": {
+    "description": "Toggle label on the Printing settings screen for external-catalog sync"
+  },
+  "printingSettingsCatalogToggleHelper": "When on, the backend may refresh the cached catalog. Browsing and importing still work when off.",
+  "@printingSettingsCatalogToggleHelper": {
+    "description": "Helper text below the external-catalog toggle"
+  },
+  "printingScanSpoolFabTooltip": "Scan spool",
+  "@printingScanSpoolFabTooltip": {
+    "description": "Tooltip for the printing-dashboard scan-spool FAB"
+  },
+  "printingScanSpoolTitle": "Scan spool QR",
+  "@printingScanSpoolTitle": {
+    "description": "Title of the printing QR scanner screen"
+  },
+  "printingScanSpoolInstruction": "Point your camera at a Hoomi spool label",
+  "@printingScanSpoolInstruction": {
+    "description": "Bottom-strip instruction text on the printing QR scanner screen"
+  },
+  "printingScanSpoolCloseSemantic": "Close scanner",
+  "@printingScanSpoolCloseSemantic": {
+    "description": "Accessibility label for the scanner close button"
+  },
+  "printingScanSpoolManualHint": "Or paste a spool link",
+  "@printingScanSpoolManualHint": {
+    "description": "Hint text for the manual spool-lookup field"
+  },
+  "printingScanSpoolManualSubmit": "Look up spool",
+  "@printingScanSpoolManualSubmit": {
+    "description": "Manual spool-lookup submit button label"
+  },
+  "printingScanSpoolInvalidCode": "This code doesn't point to a Hoomi spool",
+  "@printingScanSpoolInvalidCode": {
+    "description": "Snackbar message when a scanned code does not match the Hoomi spool URI forms"
+  },
+  "printingScanSpoolInvalidCta": "Scan another spool",
+  "@printingScanSpoolInvalidCta": {
+    "description": "CTA on the invalid-code sheet to resume scanning"
+  },
+  "printingScanSpoolDesktopTitle": "Manual spool lookup",
+  "@printingScanSpoolDesktopTitle": {
+    "description": "Title of the desktop manual spool lookup view"
+  },
+  "printingScanSpoolDesktopHelper": "Paste a Hoomi spool QR payload — `WEB+HOOMI:S-{id}` or a /printing/spools/{id} URL",
+  "@printingScanSpoolDesktopHelper": {
+    "description": "Helper text shown on the desktop manual spool lookup view"
+  },
+  "printingScanSpoolFallbackAction": "Look up a Hoomi spool",
+  "@printingScanSpoolFallbackAction": {
+    "description": "Secondary action label that opens the printing scanner from the generic scanner/manual lookup surfaces"
+  }
 }

@@ -145,12 +145,84 @@ class PrintingSpoolDetailController
   // ─── Weight Adjustment ──────────────────────────────────────────────────────
 
   Future<void> adjustWeight(WeightAdjustment request) async {
+    final current = state.spool;
+    if (current == null) {
+      // No spool loaded — fall back to legacy endpoint.
+      state = state.copyWith(
+        mutationStatus: PrintingMutationStatus.submitting,
+        clearError: true,
+      );
+      try {
+        final updated = await _repository.adjustSpoolWeight(
+          state.spoolId,
+          request,
+          cancelToken: _cancelToken,
+        );
+        if (!mounted) return;
+        state = state.copyWith(
+          spool: updated,
+          mutationStatus: PrintingMutationStatus.success,
+        );
+      } on DioException catch (error) {
+        if (error.type == DioExceptionType.cancel) return;
+        if (!mounted) return;
+        printError(
+          error,
+          null,
+          '[PrintingSpoolDetailController] adjustWeight failed',
+        );
+        state = state.copyWith(
+          mutationStatus: PrintingMutationStatus.failure,
+          error: error,
+        );
+      } catch (error) {
+        if (!mounted) return;
+        printError(
+          error,
+          null,
+          '[PrintingSpoolDetailController] adjustWeight failed',
+        );
+        state = state.copyWith(
+          mutationStatus: PrintingMutationStatus.failure,
+          error: error,
+        );
+      }
+      return;
+    }
+
+    // No-op if value matches current.
+    if ((request.weightUsed - current.weightUsed).abs() < 0.001) {
+      return;
+    }
+
+    // Route through the atomic primitive with computed delta. Restoration
+    // (negative delta) is rejected — the legacy absolute-setpoint PATCH
+    // accepted new weight < current; the atomic primitive does not.
+    final delta = request.weightUsed - current.weightUsed;
+    if (delta < 0) {
+      state = state.copyWith(
+        mutationStatus: PrintingMutationStatus.failure,
+        error: Exception(
+          'Cannot restore weight via consumption endpoint.',
+        ),
+      );
+      return;
+    }
+
+    await useSpool(SpoolUseRequest(useWeightG: delta));
+  }
+
+  /// Atomic consumption by weight OR length. Routes through
+  /// `POST /v1/printing/spools/{id}/use`. On 409 (optimistic-concurrency
+  /// retry exhaustion) the [ConflictException] surfaces in [state.error]
+  /// and the sheet shows the retry UI.
+  Future<void> useSpool(SpoolUseRequest request) async {
     state = state.copyWith(
       mutationStatus: PrintingMutationStatus.submitting,
       clearError: true,
     );
     try {
-      final updated = await _repository.adjustSpoolWeight(
+      final updated = await _repository.useSpool(
         state.spoolId,
         request,
         cancelToken: _cancelToken,
@@ -166,7 +238,7 @@ class PrintingSpoolDetailController
       printError(
         error,
         null,
-        '[PrintingSpoolDetailController] adjustWeight failed',
+        '[PrintingSpoolDetailController] useSpool failed',
       );
       state = state.copyWith(
         mutationStatus: PrintingMutationStatus.failure,
@@ -177,7 +249,51 @@ class PrintingSpoolDetailController
       printError(
         error,
         null,
-        '[PrintingSpoolDetailController] adjustWeight failed',
+        '[PrintingSpoolDetailController] useSpool failed',
+      );
+      state = state.copyWith(
+        mutationStatus: PrintingMutationStatus.failure,
+        error: error,
+      );
+    }
+  }
+
+  /// Record a gross scale reading. Routes through
+  /// `PUT /v1/printing/spools/{id}/measure`.
+  Future<void> measureSpool(SpoolMeasureRequest request) async {
+    state = state.copyWith(
+      mutationStatus: PrintingMutationStatus.submitting,
+      clearError: true,
+    );
+    try {
+      final updated = await _repository.measureSpool(
+        state.spoolId,
+        request,
+        cancelToken: _cancelToken,
+      );
+      if (!mounted) return;
+      state = state.copyWith(
+        spool: updated,
+        mutationStatus: PrintingMutationStatus.success,
+      );
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(
+        error,
+        null,
+        '[PrintingSpoolDetailController] measureSpool failed',
+      );
+      state = state.copyWith(
+        mutationStatus: PrintingMutationStatus.failure,
+        error: error,
+      );
+    } catch (error) {
+      if (!mounted) return;
+      printError(
+        error,
+        null,
+        '[PrintingSpoolDetailController] measureSpool failed',
       );
       state = state.copyWith(
         mutationStatus: PrintingMutationStatus.failure,

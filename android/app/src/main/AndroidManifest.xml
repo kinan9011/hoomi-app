@@ -56,6 +56,12 @@
                 <category android:name="android.intent.category.BROWSABLE"/>
                 <data android:scheme="hoomi" android:host="shared"/>
             </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="web+hoomi"/>
+            </intent-filter>
         </activity>
         <!-- FCM default notification channel for Android 8.0+ -->
         <meta-data

@@ -28,6 +28,13 @@ abstract final class PrintingApiPaths {
   static String spoolAdjustWeight(String id) =>
       '/api/v1/printing/spools/$id/adjust-weight';
 
+  /// POST atomic consumption by weight OR length.
+  static String spoolUse(String id) => '/api/v1/printing/spools/$id/use';
+
+  /// PUT record gross scale reading.
+  static String spoolMeasure(String id) =>
+      '/api/v1/printing/spools/$id/measure';
+
   // --- Print Jobs ---
 
   /// List / create print jobs for a spool.
@@ -131,4 +138,26 @@ abstract final class PrintingApiPaths {
 
   static String spoolWeightHistory(String id) =>
       '/api/v1/printing/spools/$id/weight-history';
+
+  // --- External Catalog (Phase 152) ---
+
+  /// Browse the cached, global external filament catalog.
+  static const String externalFilaments = '/api/v1/printing/external/filaments';
+
+  /// Alias path for the same cached catalog (per D-02; the first screen uses
+  /// `externalFilaments`; reserved for future routing).
+  static const String externalMaterials = '/api/v1/printing/external/materials';
+
+  /// POST to import one catalog entry into the current group.
+  static String importExternalFilament(String id) =>
+      '/api/v1/printing/external/filaments/$id/import';
+
+  // --- Label Presets (Phase 153) ---
+
+  /// List / create label presets for the current group.
+  static const String labelPresets = '/api/v1/printing/label-presets';
+
+  /// GET / PUT / DELETE a single label preset.
+  static String labelPresetById(String id) =>
+      '/api/v1/printing/label-presets/$id';
 }

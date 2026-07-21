@@ -107,6 +107,57 @@ void main() {
     });
   });
 
+  group('FilamentOut new metadata fields (Phase 149)', () {
+    test('round-trips multiColorDirection coaxial', () {
+      final json = {
+        'id': '1', 'name': 'F', 'material': 'PLA',
+        'multiColorDirection': 'coaxial',
+      };
+      final f = FilamentOut.fromJson(json);
+      expect(f.multiColorDirection, MultiColorDirection.coaxial);
+      expect(f.toJson()['multiColorDirection'], 'coaxial');
+    });
+
+    test('unknown multiColorDirection decodes as null', () {
+      final json = {
+        'id': '1', 'name': 'F', 'material': 'PLA',
+        'multiColorDirection': 'diagonal',
+      };
+      final f = FilamentOut.fromJson(json);
+      expect(f.multiColorDirection, isNull);
+    });
+
+    test('translucent null is distinct from false on wire', () {
+      final withNull = FilamentOut(id: '1', name: 'F', material: 'PLA').toJson();
+      final withFalse = FilamentOut(id: '1', name: 'F', material: 'PLA', translucent: false).toJson();
+      final withTrue  = FilamentOut(id: '1', name: 'F', material: 'PLA', translucent: true).toJson();
+      expect(withNull['translucent'], isNull);
+      expect(withFalse['translucent'], false);
+      expect(withTrue['translucent'], true);
+      expect(withNull['translucent'] == withFalse['translucent'], isFalse);
+    });
+
+    test('glow null is distinct from false on wire', () {
+      final withNull = FilamentOut(id: '1', name: 'F', material: 'PLA').toJson();
+      final withFalse = FilamentOut(id: '1', name: 'F', material: 'PLA', glow: false).toJson();
+      expect(withNull['glow'], isNull);
+      expect(withFalse['glow'], false);
+      expect(withNull['glow'] == withFalse['glow'], isFalse);
+    });
+
+    test('externalId round-trips', () {
+      final json = {'id': '1', 'name': 'F', 'material': 'PLA', 'externalId': 'abc-123'};
+      expect(FilamentOut.fromJson(json).externalId, 'abc-123');
+    });
+
+    test('Finish and Pattern enums encode to lowercase', () {
+      final f = FilamentOut(id: '1', name: 'F', material: 'PLA',
+          finish: Finish.glossy, pattern: Pattern.sparkle);
+      expect(f.toJson()['finish'], 'glossy');
+      expect(f.toJson()['pattern'], 'sparkle');
+    });
+  });
+
   group('FilamentOut round-trip', () {
     test('parses full backend payload incl. nested manufacturer', () {
       final json = <String, dynamic>{
