@@ -51,7 +51,7 @@
 
 ## Phase Details
 
-### Phase 149 (A): Filament/Manufacturer Metadata
+### Phase 149: Filament/Manufacturer Metadata (A)
 
 **Goal:** Flutter's Filament and Manufacturer Freezed models gain the v1.3 metadata fields (`multiColorDirection`, `finish`, `pattern`, `translucent?`, `glow?`, `externalId` on both, plus `externalId` on Manufacturer). Filament create/edit form exposes the new fields with cross-field validation (`multiColorDirection` requires ≥2 colors) and `externalId` normalization (trim, blank→null, 255-char max, in-group uniqueness). Embedded `manufacturer` JSON object always present on Filament responses.
 
@@ -77,7 +77,7 @@
 
 ---
 
-### Phase 150 (B): Atomic Consumption Primitive
+### Phase 150: Atomic Consumption Primitive (B)
 
 **Goal:** Flutter's weight-adjust sheet gains two new modes (By length, From scale) on top of the legacy By-weight (absolute-setpoint, now refactored). New repo methods `useSpool({weight|length})` and `measureSpool(grossGrams)`. `adjustSpoolWeight` (PATCH) routes through the same atomic primitive (no parallel code path). `firstUsedAt`/`lastUsedAt` timestamps rendered on spool detail. Optimistic-concurrency 409 surfaces as inline retry button.
 
@@ -105,7 +105,7 @@
 
 ---
 
-### Phase 151 (C): Auto-Archive & Weight Cascade
+### Phase 151: Auto-Archive & Weight Cascade (C)
 
 **Goal:** Settings UI exposes `autoArchiveEmpty` toggle. Spool card visually distinguishes auto-archived from user-archived. Empty-spool-weight cascade (callers omit → filament.spoolWeight → filament.manufacturer.emptySpoolWeight → 0) and spool-weight cascade (filament.spoolWeight ← manufacturer.emptySpoolWeight) wire through the existing create forms — no client cascade math, all server-enforced. Snackbars surface auto-archive transitions triggered by WS events.
 
@@ -132,7 +132,7 @@
 
 ---
 
-### Phase 152 (D): External Catalog Browse/Import + QR Scanner
+### Phase 152: External Catalog Browse/Import + QR Scanner (D)
 
 **Goal:** Dedicated catalog browse screen with search + pagination, one-click import with optional overrides, manufacturer match-or-create. QR scanner screen (frontend-only) decodes `WEB+HOOMI:S-{id}` and `{baseUrl}/printing/spools/{id}` URIs and navigates to spool detail. Setting `externalCatalogEnabled` exposed; browse endpoint reads cache regardless.
 
@@ -162,7 +162,7 @@
 
 ---
 
-### Phase 153 (E): Label Presets CRUD
+### Phase 153: Label Presets CRUD (E)
 
 **Goal:** Five new endpoints wired through repo, three Freezed model trios (`LabelPreset`, `LabelPresetCreate`, `LabelPresetUpdate`), full CRUD UI (list, create, edit, delete) with all 15 fields including `paperSize=custom` validation requiring `widthMm`/`heightMm`, `qrDisplayMode` 4-option selector, `template` ≤50 chars. Group-scoped; one group cannot read another's presets.
 
@@ -191,7 +191,7 @@
 
 ---
 
-### Phase 154 (F): WS Events + QR Rendering
+### Phase 154: WS Events + QR Rendering (F)
 
 **Goal:** All 16 new durable WS topics wired through `WebSocketEvent` union and `printing_spool_event_listener.dart` refetch handlers. QR rendering mode mapping documented (`webscheme` → `WEB+HOOMI:S-{id}` only; `url` → `{baseUrl}/printing/spools/{id}` only; `both` → two QRs; `none` → no QR). `Locations` integration: spool create form picks from `/locations`, persists `locationId`.
 
@@ -218,7 +218,7 @@
 
 ---
 
-### Phase 155 (G): SpoolmanDB Sync + JSON Preview + Bulk Import
+### Phase 155: SpoolmanDB Sync + JSON Preview + Bulk Import (G)
 
 **Goal:** Materials screen gets a full SpoolmanDB catalog workflow beyond single-entry import: opt-in `externalCatalogEnabled` toggle drives an on-demand sync (`POST /external/sync`), multi-select checkboxes with cross-page persistence and a 100-item cap feed a partial-success bulk import (`POST /external/filaments/bulk-import`), and an "Import JSON URL" form previews candidates from any public HTTPS URL (`POST /external/json/preview`, SSRF-guarded, URL never persisted) in the same selectable table. Supersedes conflicting single-import-only assumptions from Phase 152/D for the materials screen's catalog entry point.
 
