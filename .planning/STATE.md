@@ -2,19 +2,19 @@
 gsd_state_version: 1.0
 milestone: v7.8
 milestone_name: Printing v1.3 Frontend
-current_phase: 152
-current_phase_name: D
+current_phase: 153
+current_phase_name: E
 status: complete
-stopped_at: Phase 152 Plan 03 complete
-last_updated: "2026-07-21T18:30:00Z"
+stopped_at: Phase 153 Plan 03 complete
+last_updated: "2026-07-21T23:00:00Z"
 last_activity: 2026-07-21
-last_activity_desc: Phase 152 complete (plans 01a, 01b, 02, 03)
+last_activity_desc: Phase 153 complete (plans 01, 02, 03)
 progress:
   total_phases: 8
-  completed_phases: 4
+  completed_phases: 5
   total_plans: 3
   completed_plans: 3
-  percent: 50
+  percent: 62
 ---
 
 # Project State: Hoomi Flutter App
@@ -47,9 +47,8 @@ Implement Flutter frontend parity with backend v1.3 contract for the printing mo
 - [x] A (149) — Filament/Manufacturer metadata (multiColorDirection, finish, pattern, translucent, glow, externalId) [backend 19] — COMPLETE
 - [x] B (150) — Atomic /use + /measure primitive, firstUsedAt/lastUsedAt, adjust-weight routed through primitive [backend 20] — COMPLETE
 - [x] C (151) — Auto-archive-on-empty + weight cascade (spool/filament create) [backend 21] — COMPLETE
-- [ ] D (152) — External catalog browse + import; QR deep-link scanner [backend 22]
-- [ ] D (152) — External catalog browse + import; QR deep-link scanner [backend 22]
-- [ ] E (153) — LabelPreset CRUD (15 fields, group-scoped, qrDisplayMode) [backend 23]
+- [x] D (152) — External catalog browse + import; QR deep-link scanner [backend 22] — COMPLETE
+- [x] E (153) — LabelPreset CRUD (15 fields, group-scoped, qrDisplayMode) [backend 23] — COMPLETE
 - [ ] F (154) — WS event refetch across 16 new topics; QR rendering mode mapping [backend 24]
 - [ ] G (155) — SpoolmanDB on-demand sync, arbitrary-URL JSON preview, multi-select bulk import (1-100, partial success) [backend 22 amendment]
 - [ ] Ship Gate (156) — flutter test --no-pub → 0 failures
