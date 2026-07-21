@@ -5031,6 +5031,7 @@ mixin _$SpoolOut {
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get openedAt => throw _privateConstructorUsedError;
   bool get archived => throw _privateConstructorUsedError;
+  bool get autoArchived => throw _privateConstructorUsedError;
   String? get lotNumber => throw _privateConstructorUsedError;
   String get notes => throw _privateConstructorUsedError;
   String get visibility => throw _privateConstructorUsedError;
@@ -5085,6 +5086,7 @@ abstract class $SpoolOutCopyWith<$Res> {
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? openedAt,
     bool archived,
+    bool autoArchived,
     String? lotNumber,
     String notes,
     String visibility,
@@ -5136,6 +5138,7 @@ class _$SpoolOutCopyWithImpl<$Res, $Val extends SpoolOut>
     Object? purchaseDate = freezed,
     Object? openedAt = freezed,
     Object? archived = null,
+    Object? autoArchived = null,
     Object? lotNumber = freezed,
     Object? notes = null,
     Object? visibility = null,
@@ -5188,6 +5191,10 @@ class _$SpoolOutCopyWithImpl<$Res, $Val extends SpoolOut>
             archived: null == archived
                 ? _value.archived
                 : archived // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            autoArchived: null == autoArchived
+                ? _value.autoArchived
+                : autoArchived // ignore: cast_nullable_to_non_nullable
                       as bool,
             lotNumber: freezed == lotNumber
                 ? _value.lotNumber
@@ -5290,6 +5297,7 @@ abstract class _$$SpoolOutImplCopyWith<$Res>
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? openedAt,
     bool archived,
+    bool autoArchived,
     String? lotNumber,
     String notes,
     String visibility,
@@ -5341,6 +5349,7 @@ class __$$SpoolOutImplCopyWithImpl<$Res>
     Object? purchaseDate = freezed,
     Object? openedAt = freezed,
     Object? archived = null,
+    Object? autoArchived = null,
     Object? lotNumber = freezed,
     Object? notes = null,
     Object? visibility = null,
@@ -5393,6 +5402,10 @@ class __$$SpoolOutImplCopyWithImpl<$Res>
         archived: null == archived
             ? _value.archived
             : archived // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        autoArchived: null == autoArchived
+            ? _value.autoArchived
+            : autoArchived // ignore: cast_nullable_to_non_nullable
                   as bool,
         lotNumber: freezed == lotNumber
             ? _value.lotNumber
@@ -5475,6 +5488,7 @@ class _$SpoolOutImpl implements _SpoolOut {
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.openedAt,
     this.archived = false,
+    this.autoArchived = false,
     this.lotNumber,
     this.notes = '',
     this.visibility = 'home',
@@ -5529,6 +5543,9 @@ class _$SpoolOutImpl implements _SpoolOut {
   @JsonKey()
   final bool archived;
   @override
+  @JsonKey()
+  final bool autoArchived;
+  @override
   final String? lotNumber;
   @override
   @JsonKey()
@@ -5576,7 +5593,7 @@ class _$SpoolOutImpl implements _SpoolOut {
 
   @override
   String toString() {
-    return 'SpoolOut(id: $id, weightTotal: $weightTotal, weightUsed: $weightUsed, weightRemaining: $weightRemaining, percentRemaining: $percentRemaining, price: $price, purchaseDate: $purchaseDate, openedAt: $openedAt, archived: $archived, lotNumber: $lotNumber, notes: $notes, visibility: $visibility, filament: $filament, locationId: $locationId, volumeTotal: $volumeTotal, volumeUsed: $volumeUsed, volumeRemaining: $volumeRemaining, emptySpoolWeight: $emptySpoolWeight, firstUsedAt: $firstUsedAt, lastUsedAt: $lastUsedAt, extraFields: $extraFields, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'SpoolOut(id: $id, weightTotal: $weightTotal, weightUsed: $weightUsed, weightRemaining: $weightRemaining, percentRemaining: $percentRemaining, price: $price, purchaseDate: $purchaseDate, openedAt: $openedAt, archived: $archived, autoArchived: $autoArchived, lotNumber: $lotNumber, notes: $notes, visibility: $visibility, filament: $filament, locationId: $locationId, volumeTotal: $volumeTotal, volumeUsed: $volumeUsed, volumeRemaining: $volumeRemaining, emptySpoolWeight: $emptySpoolWeight, firstUsedAt: $firstUsedAt, lastUsedAt: $lastUsedAt, extraFields: $extraFields, createdAt: $createdAt, updatedAt: $updatedAt)';
   }
 
   @override
@@ -5600,6 +5617,8 @@ class _$SpoolOutImpl implements _SpoolOut {
                 other.openedAt == openedAt) &&
             (identical(other.archived, archived) ||
                 other.archived == archived) &&
+            (identical(other.autoArchived, autoArchived) ||
+                other.autoArchived == autoArchived) &&
             (identical(other.lotNumber, lotNumber) ||
                 other.lotNumber == lotNumber) &&
             (identical(other.notes, notes) || other.notes == notes) &&
@@ -5644,6 +5663,7 @@ class _$SpoolOutImpl implements _SpoolOut {
     purchaseDate,
     openedAt,
     archived,
+    autoArchived,
     lotNumber,
     notes,
     visibility,
@@ -5692,6 +5712,7 @@ abstract class _SpoolOut implements SpoolOut {
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? openedAt,
     final bool archived,
+    final bool autoArchived,
     final String? lotNumber,
     final String notes,
     final String visibility,
@@ -5744,6 +5765,8 @@ abstract class _SpoolOut implements SpoolOut {
   DateTime? get openedAt;
   @override
   bool get archived;
+  @override
+  bool get autoArchived;
   @override
   String? get lotNumber;
   @override
@@ -10619,6 +10642,7 @@ mixin _$SettingsCreate {
   double get lowStockThreshold => throw _privateConstructorUsedError;
   int get analyticsWindowMonths => throw _privateConstructorUsedError;
   int get historyRetentionMonths => throw _privateConstructorUsedError;
+  bool get autoArchiveEmpty => throw _privateConstructorUsedError;
 
   /// Serializes this SettingsCreate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -10642,6 +10666,7 @@ abstract class $SettingsCreateCopyWith<$Res> {
     double lowStockThreshold,
     int analyticsWindowMonths,
     int historyRetentionMonths,
+    bool autoArchiveEmpty,
   });
 }
 
@@ -10663,6 +10688,7 @@ class _$SettingsCreateCopyWithImpl<$Res, $Val extends SettingsCreate>
     Object? lowStockThreshold = null,
     Object? analyticsWindowMonths = null,
     Object? historyRetentionMonths = null,
+    Object? autoArchiveEmpty = null,
   }) {
     return _then(
       _value.copyWith(
@@ -10678,6 +10704,10 @@ class _$SettingsCreateCopyWithImpl<$Res, $Val extends SettingsCreate>
                 ? _value.historyRetentionMonths
                 : historyRetentionMonths // ignore: cast_nullable_to_non_nullable
                       as int,
+            autoArchiveEmpty: null == autoArchiveEmpty
+                ? _value.autoArchiveEmpty
+                : autoArchiveEmpty // ignore: cast_nullable_to_non_nullable
+                      as bool,
           )
           as $Val,
     );
@@ -10698,6 +10728,7 @@ abstract class _$$SettingsCreateImplCopyWith<$Res>
     double lowStockThreshold,
     int analyticsWindowMonths,
     int historyRetentionMonths,
+    bool autoArchiveEmpty,
   });
 }
 
@@ -10718,6 +10749,7 @@ class __$$SettingsCreateImplCopyWithImpl<$Res>
     Object? lowStockThreshold = null,
     Object? analyticsWindowMonths = null,
     Object? historyRetentionMonths = null,
+    Object? autoArchiveEmpty = null,
   }) {
     return _then(
       _$SettingsCreateImpl(
@@ -10733,6 +10765,10 @@ class __$$SettingsCreateImplCopyWithImpl<$Res>
             ? _value.historyRetentionMonths
             : historyRetentionMonths // ignore: cast_nullable_to_non_nullable
                   as int,
+        autoArchiveEmpty: null == autoArchiveEmpty
+            ? _value.autoArchiveEmpty
+            : autoArchiveEmpty // ignore: cast_nullable_to_non_nullable
+                  as bool,
       ),
     );
   }
@@ -10746,6 +10782,7 @@ class _$SettingsCreateImpl implements _SettingsCreate {
     this.lowStockThreshold = 0.10,
     this.analyticsWindowMonths = 3,
     this.historyRetentionMonths = 12,
+    this.autoArchiveEmpty = true,
   });
 
   factory _$SettingsCreateImpl.fromJson(Map<String, dynamic> json) =>
@@ -10760,10 +10797,13 @@ class _$SettingsCreateImpl implements _SettingsCreate {
   @override
   @JsonKey()
   final int historyRetentionMonths;
+  @override
+  @JsonKey()
+  final bool autoArchiveEmpty;
 
   @override
   String toString() {
-    return 'SettingsCreate(lowStockThreshold: $lowStockThreshold, analyticsWindowMonths: $analyticsWindowMonths, historyRetentionMonths: $historyRetentionMonths)';
+    return 'SettingsCreate(lowStockThreshold: $lowStockThreshold, analyticsWindowMonths: $analyticsWindowMonths, historyRetentionMonths: $historyRetentionMonths, autoArchiveEmpty: $autoArchiveEmpty)';
   }
 
   @override
@@ -10776,7 +10816,9 @@ class _$SettingsCreateImpl implements _SettingsCreate {
             (identical(other.analyticsWindowMonths, analyticsWindowMonths) ||
                 other.analyticsWindowMonths == analyticsWindowMonths) &&
             (identical(other.historyRetentionMonths, historyRetentionMonths) ||
-                other.historyRetentionMonths == historyRetentionMonths));
+                other.historyRetentionMonths == historyRetentionMonths) &&
+            (identical(other.autoArchiveEmpty, autoArchiveEmpty) ||
+                other.autoArchiveEmpty == autoArchiveEmpty));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -10786,6 +10828,7 @@ class _$SettingsCreateImpl implements _SettingsCreate {
     lowStockThreshold,
     analyticsWindowMonths,
     historyRetentionMonths,
+    autoArchiveEmpty,
   );
 
   /// Create a copy of SettingsCreate
@@ -10811,6 +10854,7 @@ abstract class _SettingsCreate implements SettingsCreate {
     final double lowStockThreshold,
     final int analyticsWindowMonths,
     final int historyRetentionMonths,
+    final bool autoArchiveEmpty,
   }) = _$SettingsCreateImpl;
 
   factory _SettingsCreate.fromJson(Map<String, dynamic> json) =
@@ -10823,6 +10867,8 @@ abstract class _SettingsCreate implements SettingsCreate {
   int get analyticsWindowMonths;
   @override
   int get historyRetentionMonths;
+  @override
+  bool get autoArchiveEmpty;
 
   /// Create a copy of SettingsCreate
   /// with the given fields replaced by the non-null parameter values.
@@ -10842,6 +10888,7 @@ mixin _$SettingsUpdate {
   double? get lowStockThreshold => throw _privateConstructorUsedError;
   int? get analyticsWindowMonths => throw _privateConstructorUsedError;
   int? get historyRetentionMonths => throw _privateConstructorUsedError;
+  bool? get autoArchiveEmpty => throw _privateConstructorUsedError;
 
   /// Serializes this SettingsUpdate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -10865,6 +10912,7 @@ abstract class $SettingsUpdateCopyWith<$Res> {
     double? lowStockThreshold,
     int? analyticsWindowMonths,
     int? historyRetentionMonths,
+    bool? autoArchiveEmpty,
   });
 }
 
@@ -10886,6 +10934,7 @@ class _$SettingsUpdateCopyWithImpl<$Res, $Val extends SettingsUpdate>
     Object? lowStockThreshold = freezed,
     Object? analyticsWindowMonths = freezed,
     Object? historyRetentionMonths = freezed,
+    Object? autoArchiveEmpty = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -10901,6 +10950,10 @@ class _$SettingsUpdateCopyWithImpl<$Res, $Val extends SettingsUpdate>
                 ? _value.historyRetentionMonths
                 : historyRetentionMonths // ignore: cast_nullable_to_non_nullable
                       as int?,
+            autoArchiveEmpty: freezed == autoArchiveEmpty
+                ? _value.autoArchiveEmpty
+                : autoArchiveEmpty // ignore: cast_nullable_to_non_nullable
+                      as bool?,
           )
           as $Val,
     );
@@ -10921,6 +10974,7 @@ abstract class _$$SettingsUpdateImplCopyWith<$Res>
     double? lowStockThreshold,
     int? analyticsWindowMonths,
     int? historyRetentionMonths,
+    bool? autoArchiveEmpty,
   });
 }
 
@@ -10941,6 +10995,7 @@ class __$$SettingsUpdateImplCopyWithImpl<$Res>
     Object? lowStockThreshold = freezed,
     Object? analyticsWindowMonths = freezed,
     Object? historyRetentionMonths = freezed,
+    Object? autoArchiveEmpty = freezed,
   }) {
     return _then(
       _$SettingsUpdateImpl(
@@ -10956,6 +11011,10 @@ class __$$SettingsUpdateImplCopyWithImpl<$Res>
             ? _value.historyRetentionMonths
             : historyRetentionMonths // ignore: cast_nullable_to_non_nullable
                   as int?,
+        autoArchiveEmpty: freezed == autoArchiveEmpty
+            ? _value.autoArchiveEmpty
+            : autoArchiveEmpty // ignore: cast_nullable_to_non_nullable
+                  as bool?,
       ),
     );
   }
@@ -10969,6 +11028,7 @@ class _$SettingsUpdateImpl implements _SettingsUpdate {
     this.lowStockThreshold,
     this.analyticsWindowMonths,
     this.historyRetentionMonths,
+    this.autoArchiveEmpty,
   });
 
   factory _$SettingsUpdateImpl.fromJson(Map<String, dynamic> json) =>
@@ -10981,10 +11041,12 @@ class _$SettingsUpdateImpl implements _SettingsUpdate {
   final int? analyticsWindowMonths;
   @override
   final int? historyRetentionMonths;
+  @override
+  final bool? autoArchiveEmpty;
 
   @override
   String toString() {
-    return 'SettingsUpdate(lowStockThreshold: $lowStockThreshold, analyticsWindowMonths: $analyticsWindowMonths, historyRetentionMonths: $historyRetentionMonths)';
+    return 'SettingsUpdate(lowStockThreshold: $lowStockThreshold, analyticsWindowMonths: $analyticsWindowMonths, historyRetentionMonths: $historyRetentionMonths, autoArchiveEmpty: $autoArchiveEmpty)';
   }
 
   @override
@@ -10997,7 +11059,9 @@ class _$SettingsUpdateImpl implements _SettingsUpdate {
             (identical(other.analyticsWindowMonths, analyticsWindowMonths) ||
                 other.analyticsWindowMonths == analyticsWindowMonths) &&
             (identical(other.historyRetentionMonths, historyRetentionMonths) ||
-                other.historyRetentionMonths == historyRetentionMonths));
+                other.historyRetentionMonths == historyRetentionMonths) &&
+            (identical(other.autoArchiveEmpty, autoArchiveEmpty) ||
+                other.autoArchiveEmpty == autoArchiveEmpty));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -11007,6 +11071,7 @@ class _$SettingsUpdateImpl implements _SettingsUpdate {
     lowStockThreshold,
     analyticsWindowMonths,
     historyRetentionMonths,
+    autoArchiveEmpty,
   );
 
   /// Create a copy of SettingsUpdate
@@ -11032,6 +11097,7 @@ abstract class _SettingsUpdate implements SettingsUpdate {
     final double? lowStockThreshold,
     final int? analyticsWindowMonths,
     final int? historyRetentionMonths,
+    final bool? autoArchiveEmpty,
   }) = _$SettingsUpdateImpl;
 
   factory _SettingsUpdate.fromJson(Map<String, dynamic> json) =
@@ -11044,6 +11110,8 @@ abstract class _SettingsUpdate implements SettingsUpdate {
   int? get analyticsWindowMonths;
   @override
   int? get historyRetentionMonths;
+  @override
+  bool? get autoArchiveEmpty;
 
   /// Create a copy of SettingsUpdate
   /// with the given fields replaced by the non-null parameter values.
@@ -11063,6 +11131,7 @@ mixin _$SettingsOut {
   double get lowStockThreshold => throw _privateConstructorUsedError;
   int get analyticsWindowMonths => throw _privateConstructorUsedError;
   int get historyRetentionMonths => throw _privateConstructorUsedError;
+  bool get autoArchiveEmpty => throw _privateConstructorUsedError;
 
   /// Serializes this SettingsOut to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -11086,6 +11155,7 @@ abstract class $SettingsOutCopyWith<$Res> {
     double lowStockThreshold,
     int analyticsWindowMonths,
     int historyRetentionMonths,
+    bool autoArchiveEmpty,
   });
 }
 
@@ -11107,6 +11177,7 @@ class _$SettingsOutCopyWithImpl<$Res, $Val extends SettingsOut>
     Object? lowStockThreshold = null,
     Object? analyticsWindowMonths = null,
     Object? historyRetentionMonths = null,
+    Object? autoArchiveEmpty = null,
   }) {
     return _then(
       _value.copyWith(
@@ -11122,6 +11193,10 @@ class _$SettingsOutCopyWithImpl<$Res, $Val extends SettingsOut>
                 ? _value.historyRetentionMonths
                 : historyRetentionMonths // ignore: cast_nullable_to_non_nullable
                       as int,
+            autoArchiveEmpty: null == autoArchiveEmpty
+                ? _value.autoArchiveEmpty
+                : autoArchiveEmpty // ignore: cast_nullable_to_non_nullable
+                      as bool,
           )
           as $Val,
     );
@@ -11142,6 +11217,7 @@ abstract class _$$SettingsOutImplCopyWith<$Res>
     double lowStockThreshold,
     int analyticsWindowMonths,
     int historyRetentionMonths,
+    bool autoArchiveEmpty,
   });
 }
 
@@ -11162,6 +11238,7 @@ class __$$SettingsOutImplCopyWithImpl<$Res>
     Object? lowStockThreshold = null,
     Object? analyticsWindowMonths = null,
     Object? historyRetentionMonths = null,
+    Object? autoArchiveEmpty = null,
   }) {
     return _then(
       _$SettingsOutImpl(
@@ -11177,6 +11254,10 @@ class __$$SettingsOutImplCopyWithImpl<$Res>
             ? _value.historyRetentionMonths
             : historyRetentionMonths // ignore: cast_nullable_to_non_nullable
                   as int,
+        autoArchiveEmpty: null == autoArchiveEmpty
+            ? _value.autoArchiveEmpty
+            : autoArchiveEmpty // ignore: cast_nullable_to_non_nullable
+                  as bool,
       ),
     );
   }
@@ -11190,6 +11271,7 @@ class _$SettingsOutImpl implements _SettingsOut {
     this.lowStockThreshold = 0.10,
     this.analyticsWindowMonths = 3,
     this.historyRetentionMonths = 12,
+    this.autoArchiveEmpty = true,
   });
 
   factory _$SettingsOutImpl.fromJson(Map<String, dynamic> json) =>
@@ -11204,10 +11286,13 @@ class _$SettingsOutImpl implements _SettingsOut {
   @override
   @JsonKey()
   final int historyRetentionMonths;
+  @override
+  @JsonKey()
+  final bool autoArchiveEmpty;
 
   @override
   String toString() {
-    return 'SettingsOut(lowStockThreshold: $lowStockThreshold, analyticsWindowMonths: $analyticsWindowMonths, historyRetentionMonths: $historyRetentionMonths)';
+    return 'SettingsOut(lowStockThreshold: $lowStockThreshold, analyticsWindowMonths: $analyticsWindowMonths, historyRetentionMonths: $historyRetentionMonths, autoArchiveEmpty: $autoArchiveEmpty)';
   }
 
   @override
@@ -11220,7 +11305,9 @@ class _$SettingsOutImpl implements _SettingsOut {
             (identical(other.analyticsWindowMonths, analyticsWindowMonths) ||
                 other.analyticsWindowMonths == analyticsWindowMonths) &&
             (identical(other.historyRetentionMonths, historyRetentionMonths) ||
-                other.historyRetentionMonths == historyRetentionMonths));
+                other.historyRetentionMonths == historyRetentionMonths) &&
+            (identical(other.autoArchiveEmpty, autoArchiveEmpty) ||
+                other.autoArchiveEmpty == autoArchiveEmpty));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -11230,6 +11317,7 @@ class _$SettingsOutImpl implements _SettingsOut {
     lowStockThreshold,
     analyticsWindowMonths,
     historyRetentionMonths,
+    autoArchiveEmpty,
   );
 
   /// Create a copy of SettingsOut
@@ -11252,6 +11340,7 @@ abstract class _SettingsOut implements SettingsOut {
     final double lowStockThreshold,
     final int analyticsWindowMonths,
     final int historyRetentionMonths,
+    final bool autoArchiveEmpty,
   }) = _$SettingsOutImpl;
 
   factory _SettingsOut.fromJson(Map<String, dynamic> json) =
@@ -11264,6 +11353,8 @@ abstract class _SettingsOut implements SettingsOut {
   int get analyticsWindowMonths;
   @override
   int get historyRetentionMonths;
+  @override
+  bool get autoArchiveEmpty;
 
   /// Create a copy of SettingsOut
   /// with the given fields replaced by the non-null parameter values.

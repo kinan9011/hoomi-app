@@ -6164,6 +6164,24 @@ class AppLocalizationsDe extends AppLocalizations {
   String get printingSettingsSavedSnackbar => 'Settings saved';
 
   @override
+  String get printingAutoArchiveEmpty => 'Leere Spulen automatisch archivieren';
+
+  @override
+  String get printingAutoArchiveExplanation =>
+      'Wenn eine Spule leer ist, wird sie automatisch archiviert. Du kannst sie weiterhin manuell zurückholen.';
+
+  @override
+  String get printingSpoolCardAutoArchived => 'Auto-archiviert';
+
+  @override
+  String get printingSpoolCardUserArchived => 'Archiviert';
+
+  @override
+  String printingSpoolAutoArchivedSnackbar(String name) {
+    return 'Spule \"$name\" automatisch archiviert (leer)';
+  }
+
+  @override
   String get printingSettingsSaveError => 'Could not save settings. Try again.';
 
   @override

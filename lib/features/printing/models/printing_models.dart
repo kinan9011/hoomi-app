@@ -380,6 +380,7 @@ class SpoolOut with _$SpoolOut {
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? openedAt,
     @Default(false) bool archived,
+    @Default(false) bool autoArchived,
     String? lotNumber,
     @Default('') String notes,
     @Default('home') String visibility,
@@ -752,6 +753,7 @@ class SettingsCreate with _$SettingsCreate {
     double lowStockThreshold,
     @Default(3) int analyticsWindowMonths,
     @Default(12) int historyRetentionMonths,
+    @Default(true) bool autoArchiveEmpty,
   }) = _SettingsCreate;
 
   factory SettingsCreate.fromJson(Map<String, dynamic> json) =>
@@ -765,6 +767,7 @@ class SettingsUpdate with _$SettingsUpdate {
     double? lowStockThreshold,
     int? analyticsWindowMonths,
     int? historyRetentionMonths,
+    bool? autoArchiveEmpty,
   }) = _SettingsUpdate;
 
   factory SettingsUpdate.fromJson(Map<String, dynamic> json) =>
@@ -779,6 +782,7 @@ class SettingsOut with _$SettingsOut {
     double lowStockThreshold,
     @Default(3) int analyticsWindowMonths,
     @Default(12) int historyRetentionMonths,
+    @Default(true) bool autoArchiveEmpty,
   }) = _SettingsOut;
 
   factory SettingsOut.fromJson(Map<String, dynamic> json) =>

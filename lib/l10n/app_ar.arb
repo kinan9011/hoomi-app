@@ -1936,6 +1936,16 @@
   "printingSettingsSave": "حفظ",
   "printingSettingsSavedSnackbar": "تم حفظ الإعدادات",
   "printingSettingsSaveError": "تعذّر حفظ الإعدادات. حاول مجدداً.",
+  "printingAutoArchiveEmpty": "أرشفة الملفات الفارغة تلقائياً",
+  "printingAutoArchiveExplanation": "عند نفاد الملف، يتم أرشفته تلقائياً. يمكنك إلغاء الأرشفة يدوياً.",
+  "printingSpoolCardAutoArchived": "مؤرشف تلقائياً",
+  "printingSpoolCardUserArchived": "مؤرشف",
+  "printingSpoolAutoArchivedSnackbar": "الملف \"{name}\" مؤرشف تلقائياً (فارغ)",
+  "@printingSpoolAutoArchivedSnackbar": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
   "printingDashboardConfigTitle": "عناصر لوحة المعلومات",
   "printingDashboardConfigLoading": "جارٍ تحميل التخطيط…",
   "printingDashboardConfigError": "تعذّر تحميل التخطيط. حاول مجدداً.",
