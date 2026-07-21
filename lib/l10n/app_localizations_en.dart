@@ -11854,4 +11854,158 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get toolsWipeFailed => 'Wipe failed.';
+
+  @override
+  String get printingCatalogTitle => 'External catalog';
+
+  @override
+  String get printingCatalogSearchHint => 'Search filaments or material';
+
+  @override
+  String get printingCatalogSearchClear => 'Clear search';
+
+  @override
+  String get printingCatalogEmptyInitialTitle => 'No catalog entries yet';
+
+  @override
+  String get printingCatalogEmptyInitialBody =>
+      'The cached external catalog is empty. Pull to refresh, then check back.';
+
+  @override
+  String get printingCatalogEmptyFilterTitle => 'No matches';
+
+  @override
+  String printingCatalogEmptyFilterBody(String q) {
+    return '$q returned no catalog entries.';
+  }
+
+  @override
+  String get printingCatalogLoading => 'Loading catalog…';
+
+  @override
+  String get printingCatalogError =>
+      'Couldn\'t load catalog. Pull to refresh or retry.';
+
+  @override
+  String get printingCatalogRefreshSemantic => 'Refresh catalog';
+
+  @override
+  String get printingCatalogPaginationPrev => 'Previous page';
+
+  @override
+  String get printingCatalogPaginationNext => 'Next page';
+
+  @override
+  String printingCatalogPageIndicator(int page, int totalPages) {
+    return 'Page $page of $totalPages';
+  }
+
+  @override
+  String get printingCatalogBrowseSemantic => 'Browse catalog';
+
+  @override
+  String get printingImportFromCatalog => 'Import from catalog';
+
+  @override
+  String get printingImportSheetTitle => 'Import filament';
+
+  @override
+  String printingImportSheetSubtitle(String manufacturer, String material) {
+    return 'From $manufacturer · $material';
+  }
+
+  @override
+  String get printingImportSheetPreviewLabel => 'Catalog preview';
+
+  @override
+  String get printingImportSheetOverrideHeader => 'Override defaults';
+
+  @override
+  String get printingImportSheetOverrideHelper =>
+      'Leave fields empty to keep catalog values';
+
+  @override
+  String get printingImportSheetColorHelper =>
+      'Replace the catalog color — leave empty to keep it';
+
+  @override
+  String get printingImportSheetSubmit => 'Import filament';
+
+  @override
+  String get printingImportSheetSubmitting => 'Importing filament…';
+
+  @override
+  String get printingImportSheetCancel => 'Discard import';
+
+  @override
+  String printingImportSuccessSnackbar(String name) {
+    return 'Imported $name';
+  }
+
+  @override
+  String get printingImportDuplicateProblem =>
+      'This catalog entry is already linked to a filament';
+
+  @override
+  String get printingImportDuplicateSolution =>
+      'Open the existing material or choose another catalog entry.';
+
+  @override
+  String get printingImportDuplicateCta => 'View existing material';
+
+  @override
+  String get printingImportStaleProblem =>
+      'This catalog entry is no longer available';
+
+  @override
+  String get printingImportStaleSolution =>
+      'Refresh the catalog and pick the entry again before importing.';
+
+  @override
+  String get printingImportStaleCta => 'Refresh catalog';
+
+  @override
+  String get printingSettingsCatalogToggleLabel =>
+      'External catalog synchronization';
+
+  @override
+  String get printingSettingsCatalogToggleHelper =>
+      'When on, the backend may refresh the cached catalog. Browsing and importing still work when off.';
+
+  @override
+  String get printingScanSpoolFabTooltip => 'Scan spool';
+
+  @override
+  String get printingScanSpoolTitle => 'Scan spool QR';
+
+  @override
+  String get printingScanSpoolInstruction =>
+      'Point your camera at a Hoomi spool label';
+
+  @override
+  String get printingScanSpoolCloseSemantic => 'Close scanner';
+
+  @override
+  String get printingScanSpoolManualHint => 'Or paste a spool link';
+
+  @override
+  String get printingScanSpoolManualSubmit => 'Look up spool';
+
+  @override
+  String get printingScanSpoolInvalidCode =>
+      'This code doesn\'t point to a Hoomi spool';
+
+  @override
+  String get printingScanSpoolInvalidCta => 'Scan another spool';
+
+  @override
+  String get printingScanSpoolDesktopTitle => 'Manual spool lookup';
+
+  @override
+  String printingScanSpoolDesktopHelper(Object id) {
+    return 'Paste a Hoomi spool QR payload — `WEB+HOOMI:S-$id` or a /printing/spools/$id URL';
+  }
+
+  @override
+  String get printingScanSpoolFallbackAction => 'Look up a Hoomi spool';
 }

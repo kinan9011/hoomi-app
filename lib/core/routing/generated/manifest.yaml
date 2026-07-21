@@ -234,6 +234,15 @@ routes:
     show_in_drawer: false
     show_drawer: false
     show_back_button: true
+  - id: printingScanPrinting
+    # ponytail: same reasoning as foodBarcodeScan — fullscreen camera at root
+    # navigator so it cannot collide with /3d-printing/:id dynamic route.
+    path: /scan/printing
+    module: threeDPrinting
+    screen: PrintingQRScanScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: true
   - id: pantrySupplies
     path: /pantry/supplies
     module: pantry
@@ -557,6 +566,15 @@ routes:
     show_in_drawer: false
     show_drawer: false
     show_back_button: true
+  - id: printingCatalog
+    path: /3d-printing/catalog
+    module: threeDPrinting
+    parent: printingRoot
+    screen: PrintingCatalogScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: true
+    premium: true
   - id: printingSpoolDetail
     path: /3d-printing/:id
     module: threeDPrinting

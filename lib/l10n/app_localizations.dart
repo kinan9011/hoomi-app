@@ -21835,6 +21835,270 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Wipe failed.'**
   String get toolsWipeFailed;
+
+  /// Title of the external-catalog browse screen
+  ///
+  /// In en, this message translates to:
+  /// **'External catalog'**
+  String get printingCatalogTitle;
+
+  /// Hint text for the catalog search field
+  ///
+  /// In en, this message translates to:
+  /// **'Search filaments or material'**
+  String get printingCatalogSearchHint;
+
+  /// Accessibility label for the catalog search clear button
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get printingCatalogSearchClear;
+
+  /// Empty-state title when the catalog is empty on first load
+  ///
+  /// In en, this message translates to:
+  /// **'No catalog entries yet'**
+  String get printingCatalogEmptyInitialTitle;
+
+  /// Empty-state body when the catalog is empty on first load
+  ///
+  /// In en, this message translates to:
+  /// **'The cached external catalog is empty. Pull to refresh, then check back.'**
+  String get printingCatalogEmptyInitialBody;
+
+  /// Empty-state title when a search query yields no matches
+  ///
+  /// In en, this message translates to:
+  /// **'No matches'**
+  String get printingCatalogEmptyFilterTitle;
+
+  /// Empty-state body when a search query yields no matches
+  ///
+  /// In en, this message translates to:
+  /// **'{q} returned no catalog entries.'**
+  String printingCatalogEmptyFilterBody(String q);
+
+  /// Loading-state message for the catalog screen
+  ///
+  /// In en, this message translates to:
+  /// **'Loading catalog…'**
+  String get printingCatalogLoading;
+
+  /// Error-state message for the catalog screen
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load catalog. Pull to refresh or retry.'**
+  String get printingCatalogError;
+
+  /// Accessibility label for the catalog refresh action
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh catalog'**
+  String get printingCatalogRefreshSemantic;
+
+  /// Pagination footer label for the previous-page button
+  ///
+  /// In en, this message translates to:
+  /// **'Previous page'**
+  String get printingCatalogPaginationPrev;
+
+  /// Pagination footer label for the next-page button
+  ///
+  /// In en, this message translates to:
+  /// **'Next page'**
+  String get printingCatalogPaginationNext;
+
+  /// Pagination page indicator
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {totalPages}'**
+  String printingCatalogPageIndicator(int page, int totalPages);
+
+  /// Accessibility label for the catalog browse action
+  ///
+  /// In en, this message translates to:
+  /// **'Browse catalog'**
+  String get printingCatalogBrowseSemantic;
+
+  /// Label for the import-from-catalog action in the filament form
+  ///
+  /// In en, this message translates to:
+  /// **'Import from catalog'**
+  String get printingImportFromCatalog;
+
+  /// Title of the catalog import review sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Import filament'**
+  String get printingImportSheetTitle;
+
+  /// Subtitle of the catalog import review sheet
+  ///
+  /// In en, this message translates to:
+  /// **'From {manufacturer} · {material}'**
+  String printingImportSheetSubtitle(String manufacturer, String material);
+
+  /// Label for the read-only catalog preview section in the import sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Catalog preview'**
+  String get printingImportSheetPreviewLabel;
+
+  /// Section header for the optional override fields in the import sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Override defaults'**
+  String get printingImportSheetOverrideHeader;
+
+  /// Helper text below the override section header
+  ///
+  /// In en, this message translates to:
+  /// **'Leave fields empty to keep catalog values'**
+  String get printingImportSheetOverrideHelper;
+
+  /// Helper text below the color override picker
+  ///
+  /// In en, this message translates to:
+  /// **'Replace the catalog color — leave empty to keep it'**
+  String get printingImportSheetColorHelper;
+
+  /// Primary CTA label for the catalog import sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Import filament'**
+  String get printingImportSheetSubmit;
+
+  /// Primary CTA label while the import is in flight
+  ///
+  /// In en, this message translates to:
+  /// **'Importing filament…'**
+  String get printingImportSheetSubmitting;
+
+  /// Cancel/CTA label for the catalog import sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Discard import'**
+  String get printingImportSheetCancel;
+
+  /// Snackbar shown after a successful catalog import
+  ///
+  /// In en, this message translates to:
+  /// **'Imported {name}'**
+  String printingImportSuccessSnackbar(String name);
+
+  /// Inline banner title when an import is rejected as duplicate (422)
+  ///
+  /// In en, this message translates to:
+  /// **'This catalog entry is already linked to a filament'**
+  String get printingImportDuplicateProblem;
+
+  /// Inline banner solution path for the duplicate-import case
+  ///
+  /// In en, this message translates to:
+  /// **'Open the existing material or choose another catalog entry.'**
+  String get printingImportDuplicateSolution;
+
+  /// Inline banner CTA for the duplicate-import case
+  ///
+  /// In en, this message translates to:
+  /// **'View existing material'**
+  String get printingImportDuplicateCta;
+
+  /// Inline banner title when the imported catalog entry is no longer available (404)
+  ///
+  /// In en, this message translates to:
+  /// **'This catalog entry is no longer available'**
+  String get printingImportStaleProblem;
+
+  /// Inline banner solution path for the stale-import case
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh the catalog and pick the entry again before importing.'**
+  String get printingImportStaleSolution;
+
+  /// Inline banner CTA for the stale-import case
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh catalog'**
+  String get printingImportStaleCta;
+
+  /// Toggle label on the Printing settings screen for external-catalog sync
+  ///
+  /// In en, this message translates to:
+  /// **'External catalog synchronization'**
+  String get printingSettingsCatalogToggleLabel;
+
+  /// Helper text below the external-catalog toggle
+  ///
+  /// In en, this message translates to:
+  /// **'When on, the backend may refresh the cached catalog. Browsing and importing still work when off.'**
+  String get printingSettingsCatalogToggleHelper;
+
+  /// Tooltip for the printing-dashboard scan-spool FAB
+  ///
+  /// In en, this message translates to:
+  /// **'Scan spool'**
+  String get printingScanSpoolFabTooltip;
+
+  /// Title of the printing QR scanner screen
+  ///
+  /// In en, this message translates to:
+  /// **'Scan spool QR'**
+  String get printingScanSpoolTitle;
+
+  /// Bottom-strip instruction text on the printing QR scanner screen
+  ///
+  /// In en, this message translates to:
+  /// **'Point your camera at a Hoomi spool label'**
+  String get printingScanSpoolInstruction;
+
+  /// Accessibility label for the scanner close button
+  ///
+  /// In en, this message translates to:
+  /// **'Close scanner'**
+  String get printingScanSpoolCloseSemantic;
+
+  /// Hint text for the manual spool-lookup field
+  ///
+  /// In en, this message translates to:
+  /// **'Or paste a spool link'**
+  String get printingScanSpoolManualHint;
+
+  /// Manual spool-lookup submit button label
+  ///
+  /// In en, this message translates to:
+  /// **'Look up spool'**
+  String get printingScanSpoolManualSubmit;
+
+  /// Snackbar message when a scanned code does not match the Hoomi spool URI forms
+  ///
+  /// In en, this message translates to:
+  /// **'This code doesn\'t point to a Hoomi spool'**
+  String get printingScanSpoolInvalidCode;
+
+  /// CTA on the invalid-code sheet to resume scanning
+  ///
+  /// In en, this message translates to:
+  /// **'Scan another spool'**
+  String get printingScanSpoolInvalidCta;
+
+  /// Title of the desktop manual spool lookup view
+  ///
+  /// In en, this message translates to:
+  /// **'Manual spool lookup'**
+  String get printingScanSpoolDesktopTitle;
+
+  /// Helper text shown on the desktop manual spool lookup view
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a Hoomi spool QR payload — `WEB+HOOMI:S-{id}` or a /printing/spools/{id} URL'**
+  String printingScanSpoolDesktopHelper(Object id);
+
+  /// Secondary action label that opens the printing scanner from the generic scanner/manual lookup surfaces
+  ///
+  /// In en, this message translates to:
+  /// **'Look up a Hoomi spool'**
+  String get printingScanSpoolFallbackAction;
 }
 
 class _AppLocalizationsDelegate

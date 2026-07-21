@@ -79,6 +79,8 @@ class Routes {
       '/pantry/food/$id/audit';
   static const foodBarcodeScan = RouteRef('/scan/food', []);
   static const String foodBarcodeScan_ = '/scan/food';
+  static const printingScanPrinting = RouteRef('/scan/printing', []);
+  static const String printingScanPrinting_ = '/scan/printing';
   static const pantrySupplies = RouteRef('/pantry/supplies', []);
   static const String pantrySupplies_ = '/pantry/supplies';
   static const pantrySuppliesNew = RouteRef('/pantry/supplies/new', []);
@@ -191,6 +193,8 @@ class Routes {
   static const String printingInventory_ = '/3d-printing/inventory';
   static const printingLocations = RouteRef('/3d-printing/locations', []);
   static const String printingLocations_ = '/3d-printing/locations';
+  static const printingCatalog = RouteRef('/3d-printing/catalog', []);
+  static const String printingCatalog_ = '/3d-printing/catalog';
   static const printingSpoolDetail = RouteRef('/3d-printing/:id', <String>[
     'id',
   ]);
@@ -945,6 +949,20 @@ final routeManifest = <RouteSpec>[
     redirectTo: null,
   ),
   RouteSpec(
+    id: 'printingScanPrinting',
+    path: '/scan/printing',
+    module: 'threeDPrinting',
+    screenFactory: (c, s) => screenFactories['printingScanPrinting']!(c, s),
+    showInDrawer: false,
+    showDrawer: false,
+    showBackButton: true,
+    primary: false,
+    premium: false,
+    parent: null,
+    params: [],
+    redirectTo: null,
+  ),
+  RouteSpec(
     id: 'pantrySupplies',
     path: '/pantry/supplies',
     module: 'pantry',
@@ -1450,6 +1468,20 @@ final routeManifest = <RouteSpec>[
     showBackButton: false,
     primary: false,
     premium: false,
+    parent: 'printingRoot',
+    params: [],
+    redirectTo: null,
+  ),
+  RouteSpec(
+    id: 'printingCatalog',
+    path: '/3d-printing/catalog',
+    module: 'threeDPrinting',
+    screenFactory: (c, s) => screenFactories['printingCatalog']!(c, s),
+    showInDrawer: false,
+    showDrawer: false,
+    showBackButton: true,
+    primary: false,
+    premium: true,
     parent: 'printingRoot',
     params: [],
     redirectTo: null,

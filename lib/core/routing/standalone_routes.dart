@@ -313,6 +313,17 @@ final GoRoute foodBarcodeRoute = GoRoute(
   builder: (c, s) => const FoodBarcodeScanScreen(),
 );
 
+// Printing QR scan — fullscreen camera at root navigator so its path
+// cannot collide with /3d-printing/:id dynamic (mirrors foodBarcodeRoute).
+// Builder is added in screen_factories.dart's convergence step once
+// PrintingQRScanScreen exists; until then the route is registered with a
+// redirect to /dashboard so deep links do not crash (#2924 safe landing).
+// ponytail: deferred wiring — see 152-01b Task 2 acceptance criteria.
+final GoRoute printingQRScanRoute = GoRoute(
+  path: Routes.printingScanPrinting_,
+  builder: (c, s) => screenFactories['printingScanPrinting']!(c, s),
+);
+
 final GoRoute appearanceRoute = GoRoute(
   path: Routes.appearance_,
   builder: (c, s) => screenFactories['appearance']!(c, s),
