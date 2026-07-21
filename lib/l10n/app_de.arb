@@ -576,5 +576,6 @@
   "printingLabelPresetSaveError": "Vorlage konnte nicht gespeichert werden.",
   "printingLabelPresetsCreated": "Vorlage erstellt.",
   "printingLabelPresetsUpdated": "Vorlage aktualisiert.",
-  "printingLabelPresetsDeleted": "Vorlage gelöscht."
+  "printingLabelPresetsDeleted": "Vorlage gelöscht.",
+  "printingQrMissingBaseUrl": "Konfiguriere die Server-URL in den Einstellungen, um diesen QR-Code zu erzeugen."
 }

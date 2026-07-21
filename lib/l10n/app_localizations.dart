@@ -22327,6 +22327,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Preset deleted.'**
   String get printingLabelPresetsDeleted;
+
+  /// Inline fallback when a QR mode requires baseUrl but none is configured
+  ///
+  /// In en, this message translates to:
+  /// **'Configure server URL in Settings to render this QR.'**
+  String get printingQrMissingBaseUrl;
 }
 
 class _AppLocalizationsDelegate

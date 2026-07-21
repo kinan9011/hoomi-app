@@ -12147,4 +12147,8 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get printingLabelPresetsDeleted => 'Vorlage gelöscht.';
+
+  @override
+  String get printingQrMissingBaseUrl =>
+      'Konfiguriere die Server-URL in den Einstellungen, um diesen QR-Code zu erzeugen.';
 }
