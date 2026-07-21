@@ -2,17 +2,17 @@
 gsd_state_version: 1.0
 milestone: v7.8
 milestone_name: Printing v1.3 Frontend
-current_phase: 151
+current_phase: 152
 status: in_progress
-last_updated: "2026-07-21T15:00:00.000Z"
+last_updated: "2026-07-21T16:00:00.000Z"
 last_activity: 2026-07-21
-last_activity_desc: Phase 150 (B) complete — atomic consumption primitive (useSpool, measureSpool, firstUsedAt/lastUsedAt, adjustSpoolWeight routed through primitive)
+last_activity_desc: Phase 151 (C) complete — auto-archive toggle, spool card chips, WS event handler, cascade wiring
 progress:
   total_phases: 8
-  completed_phases: 2
-  total_plans: 7
-  completed_plans: 7
-  percent: 25
+  completed_phases: 3
+  total_plans: 11
+  completed_plans: 11
+  percent: 38
 ---
 
 # Project State: Hoomi Flutter App
@@ -26,10 +26,10 @@ See: `.planning/PROJECT.md` (updated 2026-07-18)
 
 ## Current Position
 
-Phase: Phase 150 (B) complete
+Phase: Phase 151 (C) complete
 Plan: All 4 plans done
-Status: Phase 150 complete; ready for Phase 151 (C)
-Last activity: 2026-07-21 — Phase 150 complete (merge e7d21fea)
+Status: Phase 151 complete; ready for Phase 152 (D)
+Last activity: 2026-07-21 — Phase 151 complete (merge 32a9da2e)
 
 ## v7.8 scope
 
@@ -42,7 +42,8 @@ Implement Flutter frontend parity with backend v1.3 contract for the printing mo
 **Phases:**
 - [x] A (149) — Filament/Manufacturer metadata (multiColorDirection, finish, pattern, translucent, glow, externalId) [backend 19] — COMPLETE
 - [x] B (150) — Atomic /use + /measure primitive, firstUsedAt/lastUsedAt, adjust-weight routed through primitive [backend 20] — COMPLETE
-- [ ] C (151) — Auto-archive-on-empty + weight cascade (spool/filament create) [backend 21]
+- [x] C (151) — Auto-archive-on-empty + weight cascade (spool/filament create) [backend 21] — COMPLETE
+- [ ] D (152) — External catalog browse + import; QR deep-link scanner [backend 22]
 - [ ] D (152) — External catalog browse + import; QR deep-link scanner [backend 22]
 - [ ] E (153) — LabelPreset CRUD (15 fields, group-scoped, qrDisplayMode) [backend 23]
 - [ ] F (154) — WS event refetch across 16 new topics; QR rendering mode mapping [backend 24]
@@ -57,7 +58,7 @@ v7.7.1 cleanup is **separate scope** — outside v7.8.
 
 ## Next Action
 
-Run `/gsd-discuss-phase 151` to begin Phase C (Auto-archive + weight cascade).
+Run `/gsd-discuss-phase 152` to begin Phase D (External catalog browse + import; QR deep-link scanner).
 
 ## Scope extension log
 
