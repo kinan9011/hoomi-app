@@ -3663,5 +3663,6 @@
   "printingLabelPresetSaveError": "[ar] Couldn't save preset.",
   "printingLabelPresetsCreated": "[ar] Preset created.",
   "printingLabelPresetsUpdated": "[ar] Preset updated.",
-  "printingLabelPresetsDeleted": "[ar] Preset deleted."
+  "printingLabelPresetsDeleted": "[ar] Preset deleted.",
+  "printingQrMissingBaseUrl": "[ar] Configure server URL in Settings to render this QR."
 }

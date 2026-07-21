@@ -12126,4 +12126,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get printingLabelPresetsDeleted => 'Preset deleted.';
+
+  @override
+  String get printingQrMissingBaseUrl =>
+      'Configure server URL in Settings to render this QR.';
 }

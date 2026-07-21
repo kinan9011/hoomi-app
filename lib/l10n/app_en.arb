@@ -8347,5 +8347,9 @@
   },
   "@printingLabelPresetsDeleted": {
     "description": "Snackbar message after a successful preset delete"
+  },
+  "printingQrMissingBaseUrl": "Configure server URL in Settings to render this QR.",
+  "@printingQrMissingBaseUrl": {
+    "description": "Inline fallback when a QR mode requires baseUrl but none is configured"
   }
 }
