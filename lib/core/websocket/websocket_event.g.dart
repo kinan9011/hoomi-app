@@ -169,3 +169,220 @@ Map<String, dynamic> _$$WsEventPrintingSpoolUpdatedImplToJson(
   'autoArchiveEmpty': instance.autoArchiveEmpty,
   'runtimeType': instance.$type,
 };
+
+_$WsEventPrintingFilamentCreatedImpl
+_$$WsEventPrintingFilamentCreatedImplFromJson(Map<String, dynamic> json) =>
+    _$WsEventPrintingFilamentCreatedImpl(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      material: json['material'] as String,
+      manufacturerId: json['manufacturerId'] as String?,
+      $type: json['runtimeType'] as String?,
+    );
+
+Map<String, dynamic> _$$WsEventPrintingFilamentCreatedImplToJson(
+  _$WsEventPrintingFilamentCreatedImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'name': instance.name,
+  'material': instance.material,
+  'manufacturerId': instance.manufacturerId,
+  'runtimeType': instance.$type,
+};
+
+_$WsEventPrintingFilamentUpdatedImpl
+_$$WsEventPrintingFilamentUpdatedImplFromJson(Map<String, dynamic> json) =>
+    _$WsEventPrintingFilamentUpdatedImpl(
+      id: json['id'] as String,
+      $type: json['runtimeType'] as String?,
+    );
+
+Map<String, dynamic> _$$WsEventPrintingFilamentUpdatedImplToJson(
+  _$WsEventPrintingFilamentUpdatedImpl instance,
+) => <String, dynamic>{'id': instance.id, 'runtimeType': instance.$type};
+
+_$WsEventPrintingFilamentDeletedImpl
+_$$WsEventPrintingFilamentDeletedImplFromJson(Map<String, dynamic> json) =>
+    _$WsEventPrintingFilamentDeletedImpl(
+      id: json['id'] as String,
+      $type: json['runtimeType'] as String?,
+    );
+
+Map<String, dynamic> _$$WsEventPrintingFilamentDeletedImplToJson(
+  _$WsEventPrintingFilamentDeletedImpl instance,
+) => <String, dynamic>{'id': instance.id, 'runtimeType': instance.$type};
+
+_$WsEventPrintingManufacturerCreatedImpl
+_$$WsEventPrintingManufacturerCreatedImplFromJson(Map<String, dynamic> json) =>
+    _$WsEventPrintingManufacturerCreatedImpl(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      $type: json['runtimeType'] as String?,
+    );
+
+Map<String, dynamic> _$$WsEventPrintingManufacturerCreatedImplToJson(
+  _$WsEventPrintingManufacturerCreatedImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'name': instance.name,
+  'runtimeType': instance.$type,
+};
+
+_$WsEventPrintingManufacturerUpdatedImpl
+_$$WsEventPrintingManufacturerUpdatedImplFromJson(Map<String, dynamic> json) =>
+    _$WsEventPrintingManufacturerUpdatedImpl(
+      id: json['id'] as String,
+      $type: json['runtimeType'] as String?,
+    );
+
+Map<String, dynamic> _$$WsEventPrintingManufacturerUpdatedImplToJson(
+  _$WsEventPrintingManufacturerUpdatedImpl instance,
+) => <String, dynamic>{'id': instance.id, 'runtimeType': instance.$type};
+
+_$WsEventPrintingManufacturerDeletedImpl
+_$$WsEventPrintingManufacturerDeletedImplFromJson(Map<String, dynamic> json) =>
+    _$WsEventPrintingManufacturerDeletedImpl(
+      id: json['id'] as String,
+      $type: json['runtimeType'] as String?,
+    );
+
+Map<String, dynamic> _$$WsEventPrintingManufacturerDeletedImplToJson(
+  _$WsEventPrintingManufacturerDeletedImpl instance,
+) => <String, dynamic>{'id': instance.id, 'runtimeType': instance.$type};
+
+_$WsEventPrintingSpoolCreatedImpl _$$WsEventPrintingSpoolCreatedImplFromJson(
+  Map<String, dynamic> json,
+) => _$WsEventPrintingSpoolCreatedImpl(
+  id: json['id'] as String,
+  filamentId: json['filamentId'] as String,
+  weightTotal: (json['weightTotal'] as num).toDouble(),
+  $type: json['runtimeType'] as String?,
+);
+
+Map<String, dynamic> _$$WsEventPrintingSpoolCreatedImplToJson(
+  _$WsEventPrintingSpoolCreatedImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'filamentId': instance.filamentId,
+  'weightTotal': instance.weightTotal,
+  'runtimeType': instance.$type,
+};
+
+_$WsEventPrintingSpoolDeletedImpl _$$WsEventPrintingSpoolDeletedImplFromJson(
+  Map<String, dynamic> json,
+) => _$WsEventPrintingSpoolDeletedImpl(
+  id: json['id'] as String,
+  $type: json['runtimeType'] as String?,
+);
+
+Map<String, dynamic> _$$WsEventPrintingSpoolDeletedImplToJson(
+  _$WsEventPrintingSpoolDeletedImpl instance,
+) => <String, dynamic>{'id': instance.id, 'runtimeType': instance.$type};
+
+_$WsEventPrintingSpoolBatchImpl _$$WsEventPrintingSpoolBatchImplFromJson(
+  Map<String, dynamic> json,
+) => _$WsEventPrintingSpoolBatchImpl(
+  action: json['action'] as String,
+  ids: (json['ids'] as List<dynamic>).map((e) => e as String).toList(),
+  $type: json['runtimeType'] as String?,
+);
+
+Map<String, dynamic> _$$WsEventPrintingSpoolBatchImplToJson(
+  _$WsEventPrintingSpoolBatchImpl instance,
+) => <String, dynamic>{
+  'action': instance.action,
+  'ids': instance.ids,
+  'runtimeType': instance.$type,
+};
+
+_$WsEventPrintingPrinterCreatedImpl
+_$$WsEventPrintingPrinterCreatedImplFromJson(Map<String, dynamic> json) =>
+    _$WsEventPrintingPrinterCreatedImpl(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      moonrakerUrl: json['moonrakerUrl'] as String?,
+      $type: json['runtimeType'] as String?,
+    );
+
+Map<String, dynamic> _$$WsEventPrintingPrinterCreatedImplToJson(
+  _$WsEventPrintingPrinterCreatedImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'name': instance.name,
+  'moonrakerUrl': instance.moonrakerUrl,
+  'runtimeType': instance.$type,
+};
+
+_$WsEventPrintingPrinterUpdatedImpl
+_$$WsEventPrintingPrinterUpdatedImplFromJson(Map<String, dynamic> json) =>
+    _$WsEventPrintingPrinterUpdatedImpl(
+      id: json['id'] as String,
+      $type: json['runtimeType'] as String?,
+    );
+
+Map<String, dynamic> _$$WsEventPrintingPrinterUpdatedImplToJson(
+  _$WsEventPrintingPrinterUpdatedImpl instance,
+) => <String, dynamic>{'id': instance.id, 'runtimeType': instance.$type};
+
+_$WsEventPrintingPrinterDeletedImpl
+_$$WsEventPrintingPrinterDeletedImplFromJson(Map<String, dynamic> json) =>
+    _$WsEventPrintingPrinterDeletedImpl(
+      id: json['id'] as String,
+      $type: json['runtimeType'] as String?,
+    );
+
+Map<String, dynamic> _$$WsEventPrintingPrinterDeletedImplToJson(
+  _$WsEventPrintingPrinterDeletedImpl instance,
+) => <String, dynamic>{'id': instance.id, 'runtimeType': instance.$type};
+
+_$WsEventPrintingSettingsUpdatedImpl
+_$$WsEventPrintingSettingsUpdatedImplFromJson(Map<String, dynamic> json) =>
+    _$WsEventPrintingSettingsUpdatedImpl(
+      groupId: json['groupId'] as String,
+      $type: json['runtimeType'] as String?,
+    );
+
+Map<String, dynamic> _$$WsEventPrintingSettingsUpdatedImplToJson(
+  _$WsEventPrintingSettingsUpdatedImpl instance,
+) => <String, dynamic>{
+  'groupId': instance.groupId,
+  'runtimeType': instance.$type,
+};
+
+_$WsEventPrintingLabelPresetCreatedImpl
+_$$WsEventPrintingLabelPresetCreatedImplFromJson(Map<String, dynamic> json) =>
+    _$WsEventPrintingLabelPresetCreatedImpl(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      $type: json['runtimeType'] as String?,
+    );
+
+Map<String, dynamic> _$$WsEventPrintingLabelPresetCreatedImplToJson(
+  _$WsEventPrintingLabelPresetCreatedImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'name': instance.name,
+  'runtimeType': instance.$type,
+};
+
+_$WsEventPrintingLabelPresetUpdatedImpl
+_$$WsEventPrintingLabelPresetUpdatedImplFromJson(Map<String, dynamic> json) =>
+    _$WsEventPrintingLabelPresetUpdatedImpl(
+      id: json['id'] as String,
+      $type: json['runtimeType'] as String?,
+    );
+
+Map<String, dynamic> _$$WsEventPrintingLabelPresetUpdatedImplToJson(
+  _$WsEventPrintingLabelPresetUpdatedImpl instance,
+) => <String, dynamic>{'id': instance.id, 'runtimeType': instance.$type};
+
+_$WsEventPrintingLabelPresetDeletedImpl
+_$$WsEventPrintingLabelPresetDeletedImplFromJson(Map<String, dynamic> json) =>
+    _$WsEventPrintingLabelPresetDeletedImpl(
+      id: json['id'] as String,
+      $type: json['runtimeType'] as String?,
+    );
+
+Map<String, dynamic> _$$WsEventPrintingLabelPresetDeletedImplToJson(
+  _$WsEventPrintingLabelPresetDeletedImpl instance,
+) => <String, dynamic>{'id': instance.id, 'runtimeType': instance.$type};
