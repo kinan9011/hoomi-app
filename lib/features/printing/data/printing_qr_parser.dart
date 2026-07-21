@@ -11,6 +11,7 @@
 /// - `web+hoomi:s-12345678-1234-1234-1234-123456789abc` (trailing space ok)
 final RegExp _webPlusHoomi = RegExp(
   r'^web\+hoomi:s-([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})\s*$',
+  caseSensitive: false,
 );
 
 /// Case-insensitive match for the HTTPS fallback URL. Trailing slash is
@@ -18,6 +19,7 @@ final RegExp _webPlusHoomi = RegExp(
 /// must never trust arbitrary scanned hosts).
 final RegExp _httpsSpool = RegExp(
   r'^https?://[^/]+/printing/spools/([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})/?\s*$',
+  caseSensitive: false,
 );
 
 /// Extracts the spool UUID from a scanned payload or deep-link URI, or
