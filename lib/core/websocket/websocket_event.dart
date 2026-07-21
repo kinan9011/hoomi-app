@@ -76,6 +76,83 @@ class WsEvent with _$WsEvent {
     @Default(true) bool autoArchiveEmpty,
   }) = WsEventPrintingSpoolUpdated;
 
+  // ─── Phase 154: 16 new durable WS topics from backend v1.3 § DOC-02 ───────
+  // The runtimeType discriminator is the camelCase Dart factory name. The
+  // backend emits the same strings as JSON `runtimeType`. Wire payload
+  // fields are emitted by the generated `.g.dart` using the Dart field
+  // names verbatim (no snake_case transform unless `@JsonKey(name: ...)`
+  // is used) — the existing variants and DOC-02 payloads already agree on
+  // camelCase.
+
+  const factory WsEvent.printingFilamentCreated({
+    required String id,
+    required String name,
+    required String material,
+    String? manufacturerId,
+  }) = WsEventPrintingFilamentCreated;
+
+  const factory WsEvent.printingFilamentUpdated({required String id}) =
+      WsEventPrintingFilamentUpdated;
+
+  const factory WsEvent.printingFilamentDeleted({required String id}) =
+      WsEventPrintingFilamentDeleted;
+
+  const factory WsEvent.printingManufacturerCreated({
+    required String id,
+    required String name,
+  }) = WsEventPrintingManufacturerCreated;
+
+  const factory WsEvent.printingManufacturerUpdated({required String id}) =
+      WsEventPrintingManufacturerUpdated;
+
+  const factory WsEvent.printingManufacturerDeleted({required String id}) =
+      WsEventPrintingManufacturerDeleted;
+
+  const factory WsEvent.printingSpoolCreated({
+    required String id,
+    required String filamentId,
+    required double weightTotal,
+  }) = WsEventPrintingSpoolCreated;
+
+  const factory WsEvent.printingSpoolDeleted({required String id}) =
+      WsEventPrintingSpoolDeleted;
+
+  /// Aggregate event covering N spool ids with a single `action`. Phase 154
+  /// triggers one list invalidation + N detail-family invalidations
+  /// regardless of action — action-aware patching would require re-fetching
+  /// the affected rows and diffing the local cache; a full refetch is
+  /// simpler and the list provider's auto-load covers it.
+  const factory WsEvent.printingSpoolBatch({
+    required String action,
+    required List<String> ids,
+  }) = WsEventPrintingSpoolBatch;
+
+  const factory WsEvent.printingPrinterCreated({
+    required String id,
+    required String name,
+    String? moonrakerUrl,
+  }) = WsEventPrintingPrinterCreated;
+
+  const factory WsEvent.printingPrinterUpdated({required String id}) =
+      WsEventPrintingPrinterUpdated;
+
+  const factory WsEvent.printingPrinterDeleted({required String id}) =
+      WsEventPrintingPrinterDeleted;
+
+  const factory WsEvent.printingSettingsUpdated({required String groupId}) =
+      WsEventPrintingSettingsUpdated;
+
+  const factory WsEvent.printingLabelPresetCreated({
+    required String id,
+    required String name,
+  }) = WsEventPrintingLabelPresetCreated;
+
+  const factory WsEvent.printingLabelPresetUpdated({required String id}) =
+      WsEventPrintingLabelPresetUpdated;
+
+  const factory WsEvent.printingLabelPresetDeleted({required String id}) =
+      WsEventPrintingLabelPresetDeleted;
+
   factory WsEvent.fromJson(Map<String, dynamic> json) =>
       _$WsEventFromJson(json);
 }
