@@ -55,7 +55,7 @@ class ApiErrorMapper {
     final code = _extractCode(data);
     final details = data ?? response.data;
 
-    if (statusCode == 400) {
+    if (statusCode == 400 || statusCode == 422) {
       return ValidationException(
         message: message,
         code: code,
