@@ -1112,6 +1112,60 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingWavelength => 'الطول الموجي (نم)';
 
   @override
+  String get printingMetadataSection => 'Metadata';
+
+  @override
+  String get printingMultiColorDirection => 'Multi-Color Direction';
+
+  @override
+  String get printingMultiColorDirectionCoaxial => 'Coaxial';
+
+  @override
+  String get printingMultiColorDirectionLongitudinal => 'Longitudinal';
+
+  @override
+  String get printingMultiColorDirectionTooltip => 'Requires ≥ 2 colors';
+
+  @override
+  String get printingFinish => 'Finish';
+
+  @override
+  String get printingFinishMatte => 'Matte';
+
+  @override
+  String get printingFinishGlossy => 'Glossy';
+
+  @override
+  String get printingPattern => 'Pattern';
+
+  @override
+  String get printingPatternMarble => 'Marble';
+
+  @override
+  String get printingPatternSparkle => 'Sparkle';
+
+  @override
+  String get printingTranslucent => 'Translucent';
+
+  @override
+  String get printingGlow => 'Glow';
+
+  @override
+  String get printingTriStateNotSet => 'Not specified';
+
+  @override
+  String get printingExternalId => 'External ID';
+
+  @override
+  String get printingExternalIdHint => 'Catalog reference (optional)';
+
+  @override
+  String get printingExternalIdTooLong => 'Max 255 characters';
+
+  @override
+  String get printingExternalIdDuplicate => 'Already used in this group';
+
+  @override
   String get subscriptionsModule => 'الاشتراكات';
 
   @override

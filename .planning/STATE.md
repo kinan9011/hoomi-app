@@ -1,63 +1,94 @@
 ---
 gsd_state_version: 1.0
-milestone: v7.8
-milestone_name: Printing v1.3 Frontend
-current_phase: 0
-status: planning
-last_updated: "2026-07-21T13:16:00.000Z"
-last_activity: 2026-07-21
-last_activity_desc: v7.8 scope extended — Phase 155 (G) SpoolmanDB Sync + JSON Preview + Bulk Import added before ship gate (renumbered 155→156); BULK-01..14 added to REQUIREMENTS.md
+milestone: v3.0
+milestone_name: Complete Web Frontend Parity
+status: completed
+last_updated: "2026-05-20T07:39:05Z"
+last_activity: 2026-05-20 — Phase 42 Plan 05 complete (ITEM-03–07, ITEM-10–13 satisfied)
 progress:
-  total_phases: 0
-  completed_phases: 0
-  total_plans: 0
-  completed_plans: 0
-  percent: 0
+  total_phases: 16
+  completed_phases: 6
+  total_plans: 52
+  completed_plans: 49
+  percent: 42
 ---
 
 # Project State: Hoomi Flutter App
 
 ## Project Reference
 
-See: `.planning/PROJECT.md` (updated 2026-07-18)
+See: .planning/PROJECT.md (updated 2026-05-20)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** v7.8 Printing v1.3 Frontend — match backend v1.3 contract across 7 phases (metadata, atomic primitive, auto-archive, external catalog, label presets, WS events + QR, SpoolmanDB bulk import).
+**Current focus:** Milestone v3.0 — Complete Web Frontend Parity (Phases 41-48)
 
 ## Current Position
 
-Phase: Not started (defining requirements)
-Plan: —
-Status: Defining requirements
-Last activity: 2026-07-21 — Milestone v7.8 scope extended with Phase G
+Phase: Phase 42 (Item Detail Completeness) — Wave 3 complete (all 5 plans done)
+Plan: 42-05 (last plan, complete)
+Status: Phase 42 complete — all ITEM-01–ITEM-13 satisfied
+Last activity: 2026-05-20 — Phase 42 Plan 05 complete (ITEM-03–07, ITEM-10–13 satisfied)
 
-## v7.8 scope
+## Milestone v2.0 — COMPLETE
 
-Implement Flutter frontend parity with backend v1.3 contract for the printing module.
+- **Shipped:** 2026-05-20
+- **Phases:** 8 (Phases 33–40, all complete)
+- **Plans:** 42 (all complete)
 
-**Source contracts:**
-- `~/Other/Develope/Hoomi-Modules/printing/docs/flutter-handoff-v1.3.md`
-- `~/Other/Develope/Hoomi-Modules/printing/docs/spoolman-printing-gap-report.md`
+## Milestone v1.0 — SHIPPED
 
-**Phases:**
-- A — Filament/Manufacturer metadata (multiColorDirection, finish, pattern, translucent, glow, externalId) [backend 19]
-- B — Atomic /use + /measure primitive, firstUsedAt/lastUsedAt, adjust-weight routed through primitive [backend 20]
-- C — Auto-archive-on-empty + weight cascade (spool/filament create) [backend 21]
-- D — External catalog browse + import; QR deep-link scanner [backend 22]
-- E — LabelPreset CRUD (15 fields, group-scoped, qrDisplayMode) [backend 23]
-- F — WS event refetch across 16 new topics; QR rendering mode mapping [backend 24]
-- G — SpoolmanDB on-demand sync, arbitrary-URL JSON preview, multi-select bulk import (1-100, partial success) [backend 22 amendment, added 2026-07-21]
+- **Shipped:** 2026-05-17
+- **Phases:** 31 (all complete)
+- **Plans:** 186 (all complete)
+- **Archive:** `.planning/milestones/`
 
-## v7.7 verdict (predecessor — known debt)
+## Post-v1.0 QA (Complete)
 
-**Ship gate: BLOCKED.** SC-2 requires `flutter test --no-pub` → 0 failures. v7.7 final: 1523 passed / 49 skipped / 91 failed.
-Failure categories: HTTP/network mocks (~50), repo real-Dio (~20), auth platform channel (~10), label drift (~5), RenderFlex overflow (~3).
-v7.7.1 cleanup is **separate scope** — outside v7.8.
+### Phase 32: UI Completeness Audit Against Design Handoff
 
-## Next Action
+- **Status:** Complete (all 8 sections audited)
+- **Plans:** 9 (8 parallel audits + 1 consolidation)
+- **Key Finding:** 63% overall UI coverage (325/518 items)
+- **Gaps:** 34 Critical, 54 Major, 58 Minor (146 total)
+- **Report:** `.planning/phases/32-ui-completeness-audit/32-AUDIT-REPORT.md`
 
-Run `/gsd-discuss-phase 1` to begin Phase A (Filament/Manufacturer metadata).
+## Milestone v3.0 — IN PROGRESS
 
-## Scope extension log
+### Phase Structure
 
-**2026-07-21:** Backend team shipped an "Approved Design — External Catalog JSON + Bulk Import" amendment to phase 22 (`flutter-handoff-v1.3.md` lines 768–1162), superseding the single-import-only assumptions in the original Phase D scope. Added new **Phase 155 (G)** before the ship gate; ship gate renumbered **155 → 156**. Added **BULK-01..14** to `REQUIREMENTS.md` (65 → 79 v1 requirements). Updated `ROADMAP.md` (7 → 8 phases) and `PROJECT.md` (Phases A–F → A–G). No code changed — planning docs only; Phase G still needs `/gsd-discuss-phase` + `/gsd-plan-phase` before execution.
+| Phase | Name | Requirements | Status |
+|-------|------|-------------|--------|
+| 41 | Auth & Public Flows | AUTH-01–AUTH-04 (4) | Not started |
+| 42 | Item Detail Completeness | ITEM-01–ITEM-13 (13) | Complete |
+| 43 | Items List Completeness | ITEMS-01–ITEMS-10 (10) | Not started |
+| 44 | Locations, Tags & Templates | LOC-01–LOC-03, TMPL-01–TMPL-03 (6) | Not started |
+| 45 | Reports, Tools & Shared Links | RPT-01–RPT-04, SHARE-01–SHARE-02 (6) | Not started |
+| 46 | Settings & Account | SET-01–SET-03, ACCT-01–ACCT-03 (6) | Not started |
+| 47 | Admin & Notifications | ADMIN-01–ADMIN-02, NOTIF-01–NOTIF-02 (4) | Not started |
+| 48 | Calendar, Maintenance & Analytics | CAL-01, MAINT-01, ANA-01 (3) | Not started |
+
+**Total v3.0:** 52 requirements, 8 phases, 0% complete
+
+### Dependency Order
+
+Phase 41 must complete first (auth is foundational). Phases 42-48 are independent and can execute in parallel.
+
+## Decisions
+
+- HoomiTypography accessed via ThemeExtension instance (no static tokens) — use Theme.of(context).extension<HoomiTypography>()!.displayTitle for largeTitle (28/w700)
+- HoomiSpacing.radiusMd (8dp) is the correct constant for icon container radius — radiusSm does not exist
+- Partial items counted as 0.5 in coverage scoring (Phase 32 audit)
+- 3-tier severity: Critical (route/screen missing), Major (feature missing), Minor (UI detail missing)
+- Platform adaptations (route renames, UX pattern changes) are NOT counted as gaps
+- v2.0 design source: `docs/design/project/Hoomi Mobile App.html` (37 screens)
+- OKLCH colors in design prototype → convert to sRGB hex for Flutter Color class
+- Multi-accent palette switching: full 5-palette implementation (terracotta/forest/indigo/graphite/tan)
+- Navigation: 4-tab structure (home/items/analytics/more), /scan top-level GoRoute, Profile tab removed (routes in dashboard branch)
+- Dashboard tab label: l10n.home (not dashboard); icon: Icons.home_outlined
+- Phase numbering: v3.0 starts at Phase 41 (continuing from Phase 40)
+- v3.0 is a parity milestone — each phase = audit domain against web frontend + implement all gaps found
+- Web source: `/home/kinan/Other/Develope/Hoomi-Test/hoomi/frontend` (Nuxt/Vue app)
+
+## Next Command
+
+`/gsd:plan-phase 43` — plan Items List Completeness phase (ITEMS-01–ITEMS-10).

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../data/printing_manufacturers_controller.dart';
 import '../../models/printing_models.dart';
+import '../../../../l10n/app_localizations.dart';
 
 /// AlertDialog for creating or editing a manufacturer.
 class PrintingManufacturerFormDialog extends ConsumerStatefulWidget {
@@ -23,6 +24,8 @@ class _PrintingManufacturerFormDialogState
   late final TextEditingController _nameCtrl;
   late final TextEditingController _commentCtrl;
   late final TextEditingController _emptySpoolWeightCtrl;
+  final TextEditingController _externalIdController = TextEditingController();
+  String? _externalIdError;
   bool _submitting = false;
 
   bool get _isEditing => widget.existing != null;
@@ -36,6 +39,7 @@ class _PrintingManufacturerFormDialogState
     _emptySpoolWeightCtrl = TextEditingController(
       text: e?.emptySpoolWeight?.toString() ?? '',
     );
+    _externalIdController.text = e?.externalId ?? '';
   }
 
   @override
@@ -43,11 +47,21 @@ class _PrintingManufacturerFormDialogState
     _nameCtrl.dispose();
     _commentCtrl.dispose();
     _emptySpoolWeightCtrl.dispose();
+    _externalIdController.dispose();
     super.dispose();
   }
 
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
+
+    // externalId normalization (Decision 2 from CONTEXT.md)
+    final rawExternalId = _externalIdController.text.trim();
+    final externalId = rawExternalId.isEmpty ? null : rawExternalId;
+    if (externalId != null && externalId.length > 255) {
+      setState(() => _externalIdError = AppLocalizations.of(context)!.printingExternalIdTooLong);
+      return;
+    }
+
     setState(() => _submitting = true);
 
     final name = _nameCtrl.text.trim();
@@ -72,6 +86,7 @@ class _PrintingManufacturerFormDialogState
             comment: comment,
             emptySpoolWeight: emptySpoolWeight,
             clearEmptySpoolWeight: hadWeight && emptySpoolWeight == null,
+            externalId: externalId,
           ),
         );
       } else {
@@ -80,6 +95,7 @@ class _PrintingManufacturerFormDialogState
             name: name,
             comment: comment,
             emptySpoolWeight: emptySpoolWeight,
+            externalId: externalId,
           ),
         );
       }
@@ -161,6 +177,17 @@ class _PrintingManufacturerFormDialogState
                   decoration: const InputDecoration(
                     labelText: 'Empty spool weight (g, optional)',
                   ),
+                ),
+                const SizedBox(height: HoomiSpacing.sm),
+                TextFormField(
+                  key: const ValueKey('manufacturerExternalId'),
+                  controller: _externalIdController,
+                  decoration: InputDecoration(
+                    labelText: AppLocalizations.of(context)!.printingExternalId,
+                    hintText: AppLocalizations.of(context)!.printingExternalIdHint,
+                    errorText: _externalIdError,
+                  ),
+                  onChanged: (_) => setState(() => _externalIdError = null),
                 ),
               ],
             ),

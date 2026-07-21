@@ -1108,6 +1108,61 @@ class AppLocalizationsDe extends AppLocalizations {
   String get printingWavelength => 'Wavelength (nm)';
 
   @override
+  String get printingMetadataSection => 'Metadaten';
+
+  @override
+  String get printingMultiColorDirection => 'Mehrfarb-Richtung';
+
+  @override
+  String get printingMultiColorDirectionCoaxial => 'Koaxial';
+
+  @override
+  String get printingMultiColorDirectionLongitudinal => 'Längsachse';
+
+  @override
+  String get printingMultiColorDirectionTooltip => 'Benötigt ≥ 2 Farben';
+
+  @override
+  String get printingFinish => 'Oberfläche';
+
+  @override
+  String get printingFinishMatte => 'Matt';
+
+  @override
+  String get printingFinishGlossy => 'Glänzend';
+
+  @override
+  String get printingPattern => 'Muster';
+
+  @override
+  String get printingPatternMarble => 'Marmor';
+
+  @override
+  String get printingPatternSparkle => 'Glitzer';
+
+  @override
+  String get printingTranslucent => 'Transluzent';
+
+  @override
+  String get printingGlow => 'Leuchtend';
+
+  @override
+  String get printingTriStateNotSet => 'Nicht angegeben';
+
+  @override
+  String get printingExternalId => 'Externe ID';
+
+  @override
+  String get printingExternalIdHint => 'Katalogreferenz (optional)';
+
+  @override
+  String get printingExternalIdTooLong => 'Max. 255 Zeichen';
+
+  @override
+  String get printingExternalIdDuplicate =>
+      'Bereits in dieser Gruppe verwendet';
+
+  @override
   String get subscriptionsModule => 'Abonnements';
 
   @override

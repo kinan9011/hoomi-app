@@ -195,6 +195,23 @@ void main() {
     expect(controller.lastDeleteId, anyOf('mfr-1', 'mfr-2'));
   });
 
+  testWidgets('Phase 149: ManufacturerFormDialog shows externalId field', (tester) async {
+    final controller = _StubManufacturers(
+      repository: _repo(),
+      cancelToken: CancelToken(),
+      seed: const [],
+    );
+
+    await tester.pumpWidget(_wrap(controller: controller));
+    await tester.pumpAndSettle();
+
+    // Open add dialog.
+    await tester.tap(find.byIcon(Icons.add).first);
+    await tester.pumpAndSettle();
+
+    expect(find.text('External ID'), findsOneWidget);
+  });
+
   testWidgets('empty state shown when no manufacturers', (tester) async {
     final controller = _StubManufacturers(
       repository: _repo(),

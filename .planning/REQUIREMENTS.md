@@ -1,163 +1,174 @@
-# Requirements: Hoomi Flutter App v7.8 Printing v1.3 Frontend
+# Requirements: Hoomi Flutter App — v3.0 Complete Web Frontend Parity
 
-**Defined:** 2026-07-18
+**Defined:** 2026-05-20
 **Core Value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Milestone:** v7.8 — implement Flutter side of backend v1.3 printing contract.
+**Web source:** `/home/kinan/Other/Develope/Hoomi-Test/hoomi/frontend`
+**Reference:** `UI_FUNCTIONALITY_DESIGN_HANDOFF.md`
 
-**Source contracts:**
-- `~/Other/Develope/Hoomi-Modules/printing/docs/flutter-handoff-v1.3.md`
-- `~/Other/Develope/Hoomi-Modules/printing/docs/spoolman-printing-gap-report.md`
+---
 
-## v1 Requirements
+## v2.0 Requirements — All Validated ✓
 
-### Filament/Manufacturer Metadata (Phase A)
+*(Archived to traceability table below — all 47 requirements delivered across Phases 33–40)*
 
-- [ ] **META-01**: User can view filament `multiColorDirection` ("coaxial"/"longitudinal") on filament list and detail
-- [ ] **META-02**: User can view filament `finish` ("matte"/"glossy"), `pattern` ("marble"/"sparkle"), `translucent` (bool?), `glow` (bool?) on filament list and detail
-- [ ] **META-03**: User can view manufacturer `externalId` on manufacturer list and detail
-- [ ] **META-04**: User can edit `multiColorDirection`, `finish`, `pattern`, `translucent`, `glow`, `externalId` on filament create/edit form
-- [ ] **META-05**: User can edit manufacturer `externalId` on manufacturer create/edit form
-- [ ] **META-06**: Setting `externalId` empty/whitespace-only normalizes to null on save (rejected as 422 if over 255 chars or duplicates per-group)
-- [ ] **META-07**: Filament form shows "Pattern: coaxial/longitudinal" segmented control enabled only when `colors.length > 1`; disabled with informative tooltip otherwise
-- [ ] **META-08**: Embedded `manufacturer` JSON object always present on Filament responses (object if linked, explicit `null` if not) — Flutter tolerates both
-- [ ] **META-09**: New enums: MultiColorDirection, Finish, Pattern — exact lowercase strings; case mismatch → 422 surfaced as inline error
+---
 
-### Atomic Consumption Primitive (Phase B)
+## v3.0 Requirements
 
-- [ ] **CONS-01**: User can record filament consumption by weight via `POST /spools/{id}/use {useWeightG}` from weight-adjust sheet
-- [ ] **CONS-02**: User can record filament consumption by length via `POST /spools/{id}/use {useLengthMm}` (server converts via density × diameter)
-- [ ] **CONS-03**: Sending both `useWeightG` AND `useLengthMm` (or neither) shows 422 error inline
-- [ ] **CONS-04**: Negative values rejected with 422 error inline
-- [ ] **CONS-05**: User can record scale gross weight via `PUT /spools/{id}/measure {grossWeightG}`; server computes delta, clamps to ≥0
-- [ ] **CONS-06**: `grossWeightG < emptySpoolWeight` returns 422 — sheet shows inline error
-- [ ] **CONS-07**: Optimistic-concurrency retry exhaustion (3 retries) returns 409 — sheet shows retry button
-- [ ] **CONS-08**: Spool detail shows `firstUsedAt` timestamp (set on first positive delta; never advanced on subsequent consumption)
-- [ ] **CONS-09**: Spool detail shows `lastUsedAt` timestamp (advanced on every positive-delta consumption; NOT advanced on negative deltas clamped to 0)
-- [ ] **CONS-10**: `PATCH /spools/{id}/adjust-weight` (legacy absolute-setpoint) routes through atomic primitive — no separate code path; race-safe
+Requirements derived from systematic comparison of every web frontend page, component, and behavior against the current Flutter app. Each requirement = a verifiable user-facing capability gap or incomplete port.
 
-### Auto-Archive & Weight Cascade (Phase C)
+### AUTH — Authentication & Public Flows
 
-- [ ] **ARCH-01**: When `autoArchiveEmpty=true` and `weightUsed` reaches `weightTotal`, spool flips `archived=true` + new `autoArchived=true` flag; server emits WS event
-- [ ] **ARCH-02**: When previously-auto-archived spool's `weightUsed` drops below `weightTotal` (e.g. manual correction), it auto-unarchives (`archived=false`, `autoArchived=false`)
-- [ ] **ARCH-03**: User-archived spools (`autoArchived=false`, `archived=true`) stay archived even if weight restored — manual archive wins over auto
-- [ ] **ARCH-04**: Setting `autoArchiveEmpty: bool` exposed in Settings UI; default-on toggle
-- [ ] **ARCH-05**: Creating a spool without `emptySpoolWeight` cascades: explicit caller value → filament.spoolWeight → filament.manufacturer.emptySpoolWeight → 0 — atomic inside create transaction
-- [ ] **ARCH-06**: Creating a filament without `spoolWeight` cascades from linked manufacturer's `emptySpoolWeight` — atomic inside create transaction
-- [ ] **ARCH-07**: Update endpoints do NOT cascade (PUT preserves existing `emptySpoolWeight`/`spoolWeight` unless user sends new value)
-- [ ] **ARCH-08**: Spool card visually distinguishes auto-archived from user-archived (badge/icon)
+- [ ] **AUTH-01**: User sees correct validation feedback and error messages for all auth form fields (login, register, forgot-password, 2FA) matching web field-level rules
+- [ ] **AUTH-02**: User can complete the full registration flow with all web form fields and validation (name, email, password, confirm-password, terms acceptance)
+- [ ] **AUTH-03**: User sees blocked-account screen with all web options (unblock request action, contact info display)
+- [ ] **AUTH-04**: User can complete subscribe/paywall flow matching web `/subscribe` and `/subscribe/success` states
 
-### External Catalog Browse + Import + QR Scanner (Phase D)
+### ITEM — Item Detail Screen
 
-- [ ] **CAT-01**: User can browse global SpoolmanDB catalog via `GET /printing/external/filaments?q&page&limit` in dedicated screen
-- [ ] **CAT-02**: Catalog browse supports search by name OR manufacturer (case-insensitive substring) + pagination (default limit=20, max 200)
-- [ ] **CAT-03**: Browse screen is NOT tenant-scoped — every authenticated group sees the same catalog cache
-- [ ] **CAT-04**: User can one-click import a catalog entry via `POST /printing/external/filaments/{externalId}/import` with optional overrides (name/material/density/diameter/colors)
-- [ ] **CAT-05**: Imported filament inherits `externalId=<path param>` permanently; repeat import of same catalog entry by same group returns 422
-- [ ] **CAT-06**: Import auto-creates-or-links Manufacturer by `manufacturerExternalId` (group-scoped — cross-tenant isolation holds)
-- [ ] **CAT-07**: `externalCatalogEnabled: bool` setting in Settings UI; default `false` (fresh installs make no surprise network calls); browse endpoint reads cache regardless
-- [ ] **CAT-08**: "Import from catalog" button on `PrintingFilamentFormDialog` opens CAT-01 browse sheet
-- [ ] **CAT-09**: QR scanner screen (mobile_scanner) decodes `WEB+HOOMI:S-{id}` URI and navigates to spool detail
-- [ ] **CAT-10**: QR scanner screen decodes `{baseUrl}/printing/spools/{id}` HTTP URL and navigates to spool detail
-- [ ] **CAT-11**: QR scanner `FAB` available from printing module home + scanner fallback
+- [ ] **ITEM-01**: User can view Move History tab in item detail showing location-change timeline (old→new location with timestamps, load-more pagination) — web: `/item/:id/moves`
+- [ ] **ITEM-02**: User can view and navigate to subitems (child items) list from item detail Details tab
+- [x] **ITEM-03**: User can view attachments grouped by type (manuals, attachments, warranty files, receipts) in item detail
+- [x] **ITEM-04**: User can view purchase details section (price, purchased-from, purchased-at date, lifetime-warranty flag)
+- [x] **ITEM-05**: User can view warranty details section (warranty-expires date, warranty notes)
+- [x] **ITEM-06**: User can view insurance details section when item is marked as insured
+- [x] **ITEM-07**: User can view sold/disposed details section when item is sold
+- [ ] **ITEM-08**: User can view QR/asset-ID card with print action when item has an asset ID assigned
+- [ ] **ITEM-09**: User can inline-increment and inline-decrement item quantity from Details tab without opening edit form
+- [x] **ITEM-10**: User can duplicate an item with configurable options (copy maintenance records, attachments, custom fields, child items; name-suffix and quantity behavior)
+- [x] **ITEM-11**: User can save an item as a template from item detail actions menu
+- [x] **ITEM-12**: User can create a sub-item directly from item detail header action
+- [x] **ITEM-13**: User can toggle show/hide empty fields in item Details tab
 
-### External Catalog Bulk Import (Phase G)
+### ITEMS — Items List Screen
 
-- [ ] **BULK-01**: `Settings` model gains `externalCatalogEnabled` (bool, default `false`); read on `GET /printing/settings`, flipped via `PUT /printing/settings`
-- [ ] **BULK-02**: "Import from catalog" entry point beside "Add Material" on the materials screen
-- [ ] **BULK-03**: Opt-in flow — when `externalCatalogEnabled=false`, show confirmation dialog; on accept, save setting then `POST /printing/external/sync` before showing catalog; skip forced sync if cache already populated
-- [ ] **BULK-04**: On-demand sync via `POST /printing/external/sync` with loading state + success (`{synced, fetchedAt}`) and error mapping (409 not-enabled, 502/504 upstream, 422 shape, 503 syncer unavailable)
-- [ ] **BULK-05**: Catalog rows gain multi-select checkboxes; select-visible-page; selection persists across pagination; visible selection count
-- [ ] **BULK-06**: "Import selected" action capped at 100 items; blocked/disabled when 0 or >100 selected
-- [ ] **BULK-07**: Bulk import via `POST /printing/external/filaments/bulk-import {items: CatalogCandidate[]}` (1–100 items); partial-success handling — valid rows import even if siblings fail
-- [ ] **BULK-08**: Result dialog after bulk import shows imported/skipped(reason)/errors(error) counts + per-item details; user stays on the catalog page
-- [ ] **BULK-09**: "Import JSON URL" form — arbitrary public HTTPS URL → `POST /printing/external/json/preview {url}`; renders normalized candidates in the same selectable table; URL never persisted
-- [ ] **BULK-10**: Preview error mapping: 400 (missing/invalid URL), 403 (blocked scheme/credential/host/private-address/redirect), 413 (>25 MiB), 422 (malformed JSON/unsupported shape/invalid fields/>5000 candidates), 502 (DNS/conn/TLS/non-2xx), 504 (15s timeout)
-- [ ] **BULK-11**: Source indicator distinguishes URL-preview results from the official cache + "Back to official catalog" control
-- [ ] **BULK-12**: New `@freezed` models in `printing_models.dart`: `CatalogCandidate`, `CatalogPreview`, `CatalogBulkImportResult` (+ `CatalogImportSuccess`/`CatalogImportSkip`/`CatalogImportError`), `CatalogSyncResult`
-- [ ] **BULK-13**: New path constants in `printing_api_paths.dart` (`externalSync`, `externalJsonPreview`, `externalBulkImport`) + repo methods in `printing_repository.dart` (`syncExternalCatalog`, `previewExternalJson`, `bulkImportCatalog`)
-- [ ] **BULK-14**: WS event `printing.filament.created` triggers materials/filaments provider refetch after a bulk import
+- [ ] **ITEMS-01**: User can search items using `#assetId` syntax with asset-ID parsing feedback in search bar
+- [ ] **ITEMS-02**: User can add custom-field filters (select field + select field value, add/remove multiple filter rows)
+- [ ] **ITEMS-03**: User can enable "negate tags" filter option to exclude items with selected tags
+- [ ] **ITEMS-04**: User can filter by "only without photo" or "only with photo" options
+- [ ] **ITEMS-05**: User can sort items by name, created date, or updated date from options
+- [ ] **ITEMS-06**: User can reset all active search/filter state via a single reset action
+- [ ] **ITEMS-07**: User can export selected table-view rows as CSV or JSON file
+- [ ] **ITEMS-08**: User can save an item as template from per-item action dropdown in list
+- [ ] **ITEMS-09**: User can duplicate an item with options from per-item action dropdown in list
+- [ ] **ITEMS-10**: User can see query-syntax tips (popover or help dialog) from items list screen
 
-### Label Presets (Phase E)
+### LOC — Locations & Tags
 
-- [ ] **LBL-01**: User can list label presets via `GET /printing/label-presets?page&limit`
-- [ ] **LBL-02**: User can create label preset via `POST /printing/label-presets` (full 15 fields: name, paperSize, widthMm, heightMm, columns, rows, 4× margins, perItemCopies, template, qrDisplayMode)
-- [ ] **LBL-03**: User can update label preset via `PUT /printing/label-presets/{id}` — full-replacement semantics
-- [ ] **LBL-04**: User can delete label preset via `DELETE /printing/label-presets/{id}` — 204 on success, 404 with retry option
-- [ ] **LBL-05**: User can fetch single preset via `GET /printing/label-presets/{id}` for edit form prefill
-- [ ] **LBL-06**: Form validates `paperSize=custom` requires widthMm + heightMm; missing → 422 inline error
-- [ ] **LBL-07**: Duplicate preset name within same group returns 422 with descriptive error
-- [ ] **LBL-08**: `qrDisplayMode` enum: `url` | `webscheme` | `both` | `none` — surfaced as 4-option selector in form
-- [ ] **LBL-09**: `template` field accepts free-form string ≤50 chars; client-side length validation
-- [ ] **LBL-10**: Label presets are group-scoped — one group cannot read/modify another's presets (enforced server-side; Flutter UI ignores cross-group entries)
+- [ ] **LOC-01**: User can view complete location detail matching web `/location/:id` — items at this location list, sub-locations list, metadata, all CRUD actions
+- [ ] **LOC-02**: User can view complete tag detail matching web `/tag/:id` — items with this tag (paginated), tag color/metadata, edit and delete actions
+- [ ] **LOC-03**: User can access, view, and interact with floor plan from location detail (view image, upload/replace plan image, pin items to floor plan)
 
-### WS Event Refetch + QR Rendering (Phase F)
+### TMPL — Templates
 
-- [ ] **EVT-01**: WebSocket event `printing.filament.created` invalidates filaments list provider
-- [ ] **EVT-02**: WebSocket event `printing.filament.updated` refetches filament by id (payload `{id}`)
-- [ ] **EVT-03**: WebSocket event `printing.filament.deleted` removes filament from local cache by id
-- [ ] **EVT-04**: WebSocket events `printing.manufacturer.{created,updated,deleted}` invalidate manufacturers providers and refetch/remove by id
-- [ ] **EVT-05**: WebSocket event `printing.spool.created` invalidates spools list provider
-- [ ] **EVT-06**: WebSocket event `printing.spool.updated` refetches spool by id (covers /use, /measure, /adjust-weight, moonraker auto-track, auto-archive hook)
-- [ ] **EVT-07**: WebSocket event `printing.spool.deleted` removes spool from local cache
-- [ ] **EVT-08**: WebSocket event `printing.spool.batch` (action: "create"/"archive"/"unarchive"/"delete", ids:[]) refetches by all ids in one aggregate invalidation
-- [ ] **EVT-09**: WebSocket events `printing.printer.{created,updated,deleted}` invalidate printers providers
-- [ ] **EVT-10**: WebSocket event `printing.settings.updated` invalidates settings provider + downstream (autoArchiveEmpty-driven UI gating)
-- [ ] **EVT-11**: WebSocket events `printing.label_preset.{created,updated,deleted}` invalidate label-presets providers
-- [ ] **EVT-12**: All 16 new WS events are `Durable: true` — consumers refetch by `id` on update/delete
-- [ ] **EVT-13**: Existing events `printing.spool.low` and `printing.spool.empty` continue to work unchanged
+- [ ] **TMPL-01**: User can view an individual template detail screen showing all template fields and metadata — web: `/template/:id`
+- [ ] **TMPL-02**: User can create a new item from a specific template via the template detail screen
+- [ ] **TMPL-03**: User can edit a template's fields and metadata from the template detail screen
 
-### QR Label URI Scheme
+### RPT — Reports & Tools
 
-- [ ] **QR-01**: QR rendering mode `webscheme` encodes only `WEB+HOOMI:S-{id}`
-- [ ] **QR-02**: QR rendering mode `url` encodes only `{baseUrl}/printing/spools/{id}`
-- [ ] **QR-03**: QR rendering mode `both` produces two QR codes per label (one per URI)
-- [ ] **QR-04**: QR rendering mode `none` omits QR from label
-- [ ] **QR-05**: Deep-link handler in `adaptive_shell.dart` matches `WEB+HOOMI:S-*` URI scheme and routes to spool detail
-- [ ] **QR-06**: `baseUrl` for QR HTTP mode resolves from existing app settings (server URL config) — fallback if unset
+- [ ] **RPT-01**: User can configure and generate printable asset label sheets with all web options (sheet dimensions, rows/columns/margins, QR code sizing, start position/count, replace-Hoomi behavior mode, custom replacement text)
+- [ ] **RPT-02**: User can download a Bill of Materials report (CSV/printable) for the current collection
+- [ ] **RPT-03**: User can generate and view/download an insurance report for the current collection
+- [ ] **RPT-04**: User can run all data-action tools from Settings → Tools: ensure asset IDs, ensure import references, zero/repair datetime fields, set primary photo, create missing thumbnails
 
-### Locations (Host-Owned)
+### SHARE — Shared Links
 
-- [ ] **LOC-01**: Spool create/edit form can pick a host location from `GET /locations` and persist `spool.locationId`
-- [ ] **LOC-02**: QR scan navigation reads `spool.locationId` after resolving spool and can navigate to location detail (no QR format change)
+- [ ] **SHARE-01**: User can view a shared item via public token URL (`/shared/:token`) without authentication, seeing the item details as configured by the sharer
+- [ ] **SHARE-02**: User can create, view, copy link, and delete share links from Settings → Shares, matching web `/settings/shares` options (expiry, permissions)
 
-## v2 Requirements (Deferred)
+### SET — Collection Settings
 
-- **LBL-11**: Batch/PDF label rendering UI — depends on host labelmaker module's `POST /labelmaker/spool/batch` (shipped separately)
-- **LBL-12**: "Refresh from catalog" action for previously-imported filaments — refreshes from upstream catalog on change (flagged in Phase 22 out-of-scope)
-- **LOC-03**: Drag-drop locations board (`PrintingLocationsPlaceholder` route replacement + DnD package) — large UI scope, separate milestone
-- **LOC-04**: Per-location spool ordering persistence — separate from CRUD
-- **WS-14**: Real-time WS event when external catalog cache refreshes (Phase 24 defers; surface in v3.x)
-- **WS-15**: Per-resource WS topic subscription (e.g. `WS /api/v1/printing/spools/{id}`) — firehose sufficient for v1.3
+- [ ] **SET-01**: User can view notification history log (list of past sent notifications with type, target, timestamp, status) from collection settings
+- [ ] **SET-02**: User can manage all notifier types matching web — create/edit/delete/test notifiers for Discord, Slack, Telegram, Gotify, Generic Webhook, and other supported types
+- [ ] **SET-03**: User can manage collection subscription from settings with all web options (current plan display, upgrade/downgrade action, billing cycle, payment info link)
+
+### ACCT — Account & Profile
+
+- [ ] **ACCT-01**: User can edit all profile fields matching web `/account/profile` — display name, email, avatar upload/remove, language, currency, date/time format preferences
+- [ ] **ACCT-02**: User can manage security settings matching web `/account/security` — change password, view active sessions list, revoke individual sessions or all sessions
+- [ ] **ACCT-03**: User can create, view, copy, and delete personal API keys matching web `/account/api-keys` — shows key name, created date, last-used, and scopes
+
+### ADMIN — Admin Panel
+
+- [ ] **ADMIN-01**: Superuser can manage support links (create, edit, delete, reorder) from admin panel matching web `/admin/support-links`
+- [ ] **ADMIN-02**: All existing admin screens are verified complete against web — users, subscriptions, collections, branding, auth providers, AI access, backup schedule/config, unblock requests, modules, landing-page editor
+
+### NOTIF — Notifications
+
+- [ ] **NOTIF-01**: User can view notification list with all web actions: mark single as read, mark all as read, delete notification, filter/group by type
+- [ ] **NOTIF-02**: User can configure notification preferences for all notification event types matching web `/account/notifications` behavior
+
+### CAL — Calendar
+
+- [ ] **CAL-01**: User can use calendar with all web features: month and list/agenda views, maintenance events displayed, click-through to item detail, date-range navigation, event color coding by type
+
+### MAINT — Maintenance
+
+- [ ] **MAINT-01**: User can manage maintenance tasks with all web features: create, edit, mark complete, snooze, filter by status (scheduled/overdue/completed) and due-date range, navigate to linked item
+
+### ANA — Analytics
+
+- [ ] **ANA-01**: User can view all analytics chart types and their filter/drill-down options matching web — location breakdown, tag breakdown, value over time, maintenance cost, condition distribution, label stats, purchase date histogram
+
+---
+
+## Future Requirements (deferred)
+
+- Animated onboarding illustrations (Lottie or Rive)
+- Custom accent color picker beyond 5 presets
+- RTL layout for all v3.0 new screens
+- Web platform support
+- `/assets/:id`, `/a/:id` deep-link handling (mobile uses QR scanner instead)
+- Landing page (`/`) — not applicable for mobile app
 
 ## Out of Scope
 
 | Feature | Reason |
 |---------|--------|
-| Backend implementation changes | Hoomi Go backend is owned by backend team; v1.3 already shipped |
-| OIDC / 2FA UI for printing module | No printing module authentication scheme beyond group auth |
-| Reordering columns inside label preset grid editor | LBL-04 (batch/PDF render) is deferred — host labelmaker owns rendering |
-| Bulk auto-archive sweep across many spools | Not in v1.3; re-evaluate if traffic warrants |
-| Auto-archive on configurable threshold (not just empty) | Out of scope — server is binary at-empty |
+| Backend API changes | All gaps are Flutter-only; backend API already supports these features |
+| New features not in web | Parity milestone only — nothing beyond what web frontend offers |
+| Platform-native UX divergence | Mobile bottom sheets vs web modals are intentional differences, not gaps |
+| Admin panel restyling | Visual polish is v2.0 scope; v3.0 is about functional completeness |
+
+---
 
 ## Traceability
 
+### v2.0 Requirements (all validated)
+
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| META-01..09 | A | Pending |
-| CONS-01..10 | B | Pending |
-| ARCH-01..08 | C | Pending |
-| CAT-01..11 | D | Pending |
-| LBL-01..10 | E | Pending |
-| EVT-01..13 | F | Pending |
-| QR-01..06 | F | Pending |
-| LOC-01..02 | A or C (depending on cascade rules) | Pending |
-| BULK-01..14 | G | Pending |
+| DSYS-01 – DSYS-07 | Phase 33 | ✓ Complete |
+| NAV-01 – NAV-04, SCR-07 | Phase 34 | ✓ Complete |
+| SCR-01 – SCR-06 | Phase 35 | ✓ Complete |
+| AUTHU-01 – AUTHU-04 | Phase 36 | ✓ Complete |
+| DASH-01 – DASH-03, INV-01 – INV-06 | Phase 37 | ✓ Complete |
+| ORG-01 – ORG-03, WORK-01 – WORK-03 | Phase 38 | ✓ Complete |
+| SET-01 – SET-05 | Phase 39 | ✓ Complete |
+| MOD-01 – MOD-05 | Phase 40 | ✓ Complete |
 
-**Coverage:**
-- v1 requirements: 79 total (66 functional + 13 metadata WS)
-- Mapped to phases: 79
-- Unmapped: 0 ✓
+### v3.0 Requirements
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| AUTH-01 – AUTH-04 | Phase 41 | Pending |
+| ITEM-01 – ITEM-13 | Phase 42 | ITEM-03–07, ITEM-10–13 complete; ITEM-01, ITEM-02, ITEM-08, ITEM-09 pending |
+| ITEMS-01 – ITEMS-10 | Phase 43 | Pending |
+| LOC-01 – LOC-03 | Phase 44 | Pending |
+| TMPL-01 – TMPL-03 | Phase 44 | Pending |
+| RPT-01 – RPT-04 | Phase 45 | Pending |
+| SHARE-01 – SHARE-02 | Phase 45 | Pending |
+| SET-01 – SET-03 | Phase 46 | Pending |
+| ACCT-01 – ACCT-03 | Phase 46 | Pending |
+| ADMIN-01 – ADMIN-02 | Phase 47 | Pending |
+| NOTIF-01 – NOTIF-02 | Phase 47 | Pending |
+| CAL-01 | Phase 48 | Pending |
+| MAINT-01 | Phase 48 | Pending |
+| ANA-01 | Phase 48 | Pending |
+
+**v3.0 coverage:** 52 requirements across 13 categories | 52/52 mapped to Phases 41-48
 
 ---
-*Requirements defined: 2026-07-18 — derived from `flutter-handoff-v1.3.md` v1.3 Consolidated contract*
-*Last updated: 2026-07-21 — added BULK-01..14 (Phase G: SpoolmanDB sync + JSON preview + bulk import)*
+*Requirements defined: 2026-05-20*
+*Last updated: 2026-05-20 — traceability updated after roadmap creation*

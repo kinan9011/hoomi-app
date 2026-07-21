@@ -2134,6 +2134,114 @@ abstract class AppLocalizations {
   /// **'Wavelength (nm)'**
   String get printingWavelength;
 
+  /// No description provided for @printingMetadataSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Metadata'**
+  String get printingMetadataSection;
+
+  /// No description provided for @printingMultiColorDirection.
+  ///
+  /// In en, this message translates to:
+  /// **'Multi-Color Direction'**
+  String get printingMultiColorDirection;
+
+  /// No description provided for @printingMultiColorDirectionCoaxial.
+  ///
+  /// In en, this message translates to:
+  /// **'Coaxial'**
+  String get printingMultiColorDirectionCoaxial;
+
+  /// No description provided for @printingMultiColorDirectionLongitudinal.
+  ///
+  /// In en, this message translates to:
+  /// **'Longitudinal'**
+  String get printingMultiColorDirectionLongitudinal;
+
+  /// No description provided for @printingMultiColorDirectionTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Requires ≥ 2 colors'**
+  String get printingMultiColorDirectionTooltip;
+
+  /// No description provided for @printingFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get printingFinish;
+
+  /// No description provided for @printingFinishMatte.
+  ///
+  /// In en, this message translates to:
+  /// **'Matte'**
+  String get printingFinishMatte;
+
+  /// No description provided for @printingFinishGlossy.
+  ///
+  /// In en, this message translates to:
+  /// **'Glossy'**
+  String get printingFinishGlossy;
+
+  /// No description provided for @printingPattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Pattern'**
+  String get printingPattern;
+
+  /// No description provided for @printingPatternMarble.
+  ///
+  /// In en, this message translates to:
+  /// **'Marble'**
+  String get printingPatternMarble;
+
+  /// No description provided for @printingPatternSparkle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sparkle'**
+  String get printingPatternSparkle;
+
+  /// No description provided for @printingTranslucent.
+  ///
+  /// In en, this message translates to:
+  /// **'Translucent'**
+  String get printingTranslucent;
+
+  /// No description provided for @printingGlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Glow'**
+  String get printingGlow;
+
+  /// No description provided for @printingTriStateNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not specified'**
+  String get printingTriStateNotSet;
+
+  /// No description provided for @printingExternalId.
+  ///
+  /// In en, this message translates to:
+  /// **'External ID'**
+  String get printingExternalId;
+
+  /// No description provided for @printingExternalIdHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Catalog reference (optional)'**
+  String get printingExternalIdHint;
+
+  /// No description provided for @printingExternalIdTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Max 255 characters'**
+  String get printingExternalIdTooLong;
+
+  /// No description provided for @printingExternalIdDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Already used in this group'**
+  String get printingExternalIdDuplicate;
+
   /// No description provided for @subscriptionsModule.
   ///
   /// In en, this message translates to:

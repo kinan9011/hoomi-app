@@ -6,6 +6,7 @@ import '../../../../core/widgets/hoomi_color_picker_field.dart';
 import '../../data/printing_filaments_controller.dart';
 import '../../data/printing_manufacturers_controller.dart';
 import '../../models/printing_models.dart';
+import '../../../../l10n/app_localizations.dart';
 
 /// AlertDialog for creating or editing a filament/material entry.
 /// Includes a [SegmentedButton] to toggle between filament and resin types.
@@ -57,6 +58,15 @@ class _PrintingFilamentFormDialogState
 
   // Notes
   late final TextEditingController _commentCtrl;
+
+  // Metadata (Phase 149)
+  MultiColorDirection? _multiColorDirection;
+  Finish? _finish;
+  Pattern? _pattern;
+  bool? _translucent;
+  bool? _glow;
+  final TextEditingController _externalIdController = TextEditingController();
+  String? _externalIdError;
 
   bool _submitting = false;
 
@@ -116,6 +126,14 @@ class _PrintingFilamentFormDialogState
     );
     _articleNumberCtrl = TextEditingController(text: e?.articleNumber ?? '');
     _commentCtrl = TextEditingController(text: e?.comment ?? '');
+
+    // Metadata (Phase 149)
+    _multiColorDirection = e?.multiColorDirection;
+    _finish = e?.finish;
+    _pattern = e?.pattern;
+    _translucent = e?.translucent;
+    _glow = e?.glow;
+    _externalIdController.text = e?.externalId ?? '';
   }
 
   @override
@@ -138,6 +156,7 @@ class _PrintingFilamentFormDialogState
     _spoolWeightCtrl.dispose();
     _articleNumberCtrl.dispose();
     _commentCtrl.dispose();
+    _externalIdController.dispose();
     super.dispose();
   }
 
@@ -153,21 +172,35 @@ class _PrintingFilamentFormDialogState
     return int.tryParse(t);
   }
 
+  void _onColorsChanged(List<String> newColors) {
+    setState(() {
+      _colors = newColors;
+      if (newColors.length < 2) _multiColorDirection = null;
+    });
+  }
+
   void _addColor(String hex) {
     final clean = hex.trim();
     if (clean.isEmpty) return;
     if (_colors.length >= 5) return;
-    setState(() {
-      _colors = [..._colors, clean];
-    });
+    _onColorsChanged([..._colors, clean]);
   }
 
   void _removeColor(int index) {
-    setState(() => _colors = [..._colors]..removeAt(index));
+    _onColorsChanged([..._colors]..removeAt(index));
   }
 
   Future<void> _doSubmit() async {
     if (!_formKey.currentState!.validate()) return;
+
+    // externalId normalization (Decision 2 from CONTEXT.md)
+    final rawExternalId = _externalIdController.text.trim();
+    final externalId = rawExternalId.isEmpty ? null : rawExternalId;
+    if (externalId != null && externalId.length > 255) {
+      setState(() => _externalIdError = AppLocalizations.of(context)!.printingExternalIdTooLong);
+      return;
+    }
+
     setState(() => _submitting = true);
 
     final name = _nameCtrl.text.trim();
@@ -210,6 +243,12 @@ class _PrintingFilamentFormDialogState
                 ? null
                 : _articleNumberCtrl.text.trim(),
             comment: comment,
+            multiColorDirection: _multiColorDirection,
+            finish: _finish,
+            pattern: _pattern,
+            translucent: _translucent,
+            glow: _glow,
+            externalId: externalId,
           ),
         );
       } else {
@@ -238,6 +277,12 @@ class _PrintingFilamentFormDialogState
                 ? null
                 : _articleNumberCtrl.text.trim(),
             comment: comment,
+            multiColorDirection: _multiColorDirection,
+            finish: _finish,
+            pattern: _pattern,
+            translucent: _translucent,
+            glow: _glow,
+            externalId: externalId,
           ),
         );
       }
@@ -283,6 +328,7 @@ class _PrintingFilamentFormDialogState
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final textTheme = Theme.of(context).textTheme;
     final manufacturers = ref
         .watch(printingManufacturersControllerProvider)
@@ -402,6 +448,142 @@ class _PrintingFilamentFormDialogState
                     child: Text('Maximum 5 colors', style: textTheme.bodySmall),
                   ),
                 const SizedBox(height: HoomiSpacing.md),
+
+                // ── Metadata section ───────────────────────────────────────
+                _section(l10n.printingMetadataSection),
+
+                // multiColorDirection — disabled when colors < 2
+                Tooltip(
+                  message: _colors.length < 2 ? l10n.printingMultiColorDirectionTooltip : '',
+                  child: IgnorePointer(
+                    ignoring: _colors.length < 2,
+                    child: Opacity(
+                      opacity: _colors.length < 2 ? 0.5 : 1.0,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(l10n.printingMultiColorDirection,
+                              style: textTheme.bodyMedium),
+                          const SizedBox(height: 4),
+                          SegmentedButton<MultiColorDirection?>(
+                            segments: [
+                              ButtonSegment(
+                                value: MultiColorDirection.coaxial,
+                                label: Text(l10n.printingMultiColorDirectionCoaxial),
+                              ),
+                              ButtonSegment(
+                                value: MultiColorDirection.longitudinal,
+                                label: Text(l10n.printingMultiColorDirectionLongitudinal),
+                              ),
+                            ],
+                            selected: {_multiColorDirection},
+                            emptySelectionAllowed: true,
+                            onSelectionChanged: (s) => setState(() =>
+                                _multiColorDirection = s.isEmpty ? null : s.first),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: HoomiSpacing.sm),
+
+                // finish
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l10n.printingFinish, style: textTheme.bodyMedium),
+                    const SizedBox(height: 4),
+                    SegmentedButton<Finish?>(
+                      segments: [
+                        ButtonSegment(
+                          value: Finish.matte,
+                          label: Text(l10n.printingFinishMatte),
+                        ),
+                        ButtonSegment(
+                          value: Finish.glossy,
+                          label: Text(l10n.printingFinishGlossy),
+                        ),
+                      ],
+                      selected: {_finish},
+                      emptySelectionAllowed: true,
+                      onSelectionChanged: (s) =>
+                          setState(() => _finish = s.isEmpty ? null : s.first),
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: HoomiSpacing.sm),
+
+                // pattern
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l10n.printingPattern, style: textTheme.bodyMedium),
+                    const SizedBox(height: 4),
+                    SegmentedButton<Pattern?>(
+                      segments: [
+                        ButtonSegment(
+                          value: Pattern.marble,
+                          label: Text(l10n.printingPatternMarble),
+                        ),
+                        ButtonSegment(
+                          value: Pattern.sparkle,
+                          label: Text(l10n.printingPatternSparkle),
+                        ),
+                      ],
+                      selected: {_pattern},
+                      emptySelectionAllowed: true,
+                      onSelectionChanged: (s) =>
+                          setState(() => _pattern = s.isEmpty ? null : s.first),
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: HoomiSpacing.sm),
+
+                // translucent (tri-state dropdown)
+                DropdownButtonFormField<bool?>(
+                  decoration: InputDecoration(labelText: l10n.printingTranslucent),
+                  value: _translucent,
+                  items: [
+                    DropdownMenuItem<bool?>(value: null, child: Text(l10n.printingTriStateNotSet)),
+                    DropdownMenuItem<bool?>(value: false, child: const Text('No')),
+                    DropdownMenuItem<bool?>(value: true, child: const Text('Yes')),
+                  ],
+                  onChanged: (v) => setState(() => _translucent = v),
+                ),
+
+                const SizedBox(height: HoomiSpacing.sm),
+
+                // glow (tri-state dropdown)
+                DropdownButtonFormField<bool?>(
+                  decoration: InputDecoration(labelText: l10n.printingGlow),
+                  value: _glow,
+                  items: [
+                    DropdownMenuItem<bool?>(value: null, child: Text(l10n.printingTriStateNotSet)),
+                    DropdownMenuItem<bool?>(value: false, child: const Text('No')),
+                    DropdownMenuItem<bool?>(value: true, child: const Text('Yes')),
+                  ],
+                  onChanged: (v) => setState(() => _glow = v),
+                ),
+
+                const SizedBox(height: HoomiSpacing.sm),
+
+                // externalId text field
+                TextFormField(
+                  controller: _externalIdController,
+                  decoration: InputDecoration(
+                    labelText: l10n.printingExternalId,
+                    hintText: l10n.printingExternalIdHint,
+                    errorText: _externalIdError,
+                  ),
+                  onChanged: (_) => setState(() => _externalIdError = null),
+                ),
+
+                const SizedBox(height: HoomiSpacing.md),
+
                 if (!_isResin) ...[
                   _section('Filament temperatures'),
                   TextFormField(

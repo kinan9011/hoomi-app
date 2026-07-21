@@ -6,6 +6,23 @@ import 'package:hoomi_app/core/api/api_date.dart';
 part 'printing_models.freezed.dart';
 part 'printing_models.g.dart';
 
+// ─── Filament Metadata Enums (Phase 149 / backend 19) ───────────────────────
+
+enum MultiColorDirection {
+  @JsonValue('coaxial') coaxial,
+  @JsonValue('longitudinal') longitudinal,
+}
+
+enum Finish {
+  @JsonValue('matte') matte,
+  @JsonValue('glossy') glossy,
+}
+
+enum Pattern {
+  @JsonValue('marble') marble,
+  @JsonValue('sparkle') sparkle,
+}
+
 // ─── Filament Models ─────────────────────────────────────────────────────────
 // Backend authoritative source: `repo_filament.go`. Wire format uses
 // `manufacturerId: uuid`, `colors: [hex]` (max 5 entries, each hex-validated),
@@ -39,6 +56,15 @@ class FilamentCreate with _$FilamentCreate {
     String? articleNumber,
     @Default('') String comment,
     @Default(<String, dynamic>{}) Map<String, dynamic> extraFields,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    MultiColorDirection? multiColorDirection,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    Finish? finish,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    Pattern? pattern,
+    bool? translucent,
+    bool? glow,
+    String? externalId,
   }) = _FilamentCreate;
 
   factory FilamentCreate.fromJson(Map<String, dynamic> json) =>
@@ -71,6 +97,15 @@ class FilamentUpdate with _$FilamentUpdate {
     String? articleNumber,
     @Default('') String comment,
     @Default(<String, dynamic>{}) Map<String, dynamic> extraFields,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    MultiColorDirection? multiColorDirection,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    Finish? finish,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    Pattern? pattern,
+    bool? translucent,
+    bool? glow,
+    String? externalId,
   }) = _FilamentUpdate;
 
   factory FilamentUpdate.fromJson(Map<String, dynamic> json) =>
@@ -111,6 +146,15 @@ class FilamentOut with _$FilamentOut {
     String? articleNumber,
     @Default('') String comment,
     @Default(<String, dynamic>{}) Map<String, dynamic> extraFields,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    MultiColorDirection? multiColorDirection,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    Finish? finish,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    Pattern? pattern,
+    bool? translucent,
+    bool? glow,
+    String? externalId,
   }) = _FilamentOut;
 
   factory FilamentOut.fromJson(Map<String, dynamic> json) =>
@@ -129,6 +173,7 @@ class ManufacturerCreate with _$ManufacturerCreate {
     @Default('') String comment,
     double? emptySpoolWeight,
     @Default(<String, dynamic>{}) Map<String, dynamic> extraFields,
+    String? externalId,
   }) = _ManufacturerCreate;
 
   factory ManufacturerCreate.fromJson(Map<String, dynamic> json) =>
@@ -151,6 +196,7 @@ class ManufacturerUpdate with _$ManufacturerUpdate {
     @Default(false) bool clearEmptySpoolWeight,
     Map<String, dynamic>? extraFields,
     @Default(false) bool clearExtraFields,
+    String? externalId,
   }) = _ManufacturerUpdate;
 
   factory ManufacturerUpdate.fromJson(Map<String, dynamic> json) =>
@@ -169,6 +215,7 @@ class ManufacturerOut with _$ManufacturerOut {
     @Default('') String comment,
     double? emptySpoolWeight,
     @Default(<String, dynamic>{}) Map<String, dynamic> extraFields,
+    String? externalId,
   }) = _ManufacturerOut;
 
   factory ManufacturerOut.fromJson(Map<String, dynamic> json) =>
@@ -1084,6 +1131,8 @@ Map<String, dynamic> manufacturerUpdateToJson(ManufacturerUpdate u) {
   } else if (u.extraFields != null) {
     json['extraFields'] = u.extraFields;
   }
+
+  json['externalId'] = u.externalId;
 
   return json;
 }

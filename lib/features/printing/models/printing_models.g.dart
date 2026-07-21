@@ -34,6 +34,24 @@ _$FilamentCreateImpl _$$FilamentCreateImplFromJson(
   comment: json['comment'] as String? ?? '',
   extraFields:
       json['extraFields'] as Map<String, dynamic>? ?? const <String, dynamic>{},
+  multiColorDirection: $enumDecodeNullable(
+    _$MultiColorDirectionEnumMap,
+    json['multiColorDirection'],
+    unknownValue: JsonKey.nullForUndefinedEnumValue,
+  ),
+  finish: $enumDecodeNullable(
+    _$FinishEnumMap,
+    json['finish'],
+    unknownValue: JsonKey.nullForUndefinedEnumValue,
+  ),
+  pattern: $enumDecodeNullable(
+    _$PatternEnumMap,
+    json['pattern'],
+    unknownValue: JsonKey.nullForUndefinedEnumValue,
+  ),
+  translucent: json['translucent'] as bool?,
+  glow: json['glow'] as bool?,
+  externalId: json['externalId'] as String?,
 );
 
 Map<String, dynamic> _$$FilamentCreateImplToJson(
@@ -61,7 +79,23 @@ Map<String, dynamic> _$$FilamentCreateImplToJson(
   'articleNumber': instance.articleNumber,
   'comment': instance.comment,
   'extraFields': instance.extraFields,
+  'multiColorDirection':
+      _$MultiColorDirectionEnumMap[instance.multiColorDirection],
+  'finish': _$FinishEnumMap[instance.finish],
+  'pattern': _$PatternEnumMap[instance.pattern],
+  'translucent': instance.translucent,
+  'glow': instance.glow,
+  'externalId': instance.externalId,
 };
+
+const _$MultiColorDirectionEnumMap = {
+  MultiColorDirection.coaxial: 'coaxial',
+  MultiColorDirection.longitudinal: 'longitudinal',
+};
+
+const _$FinishEnumMap = {Finish.matte: 'matte', Finish.glossy: 'glossy'};
+
+const _$PatternEnumMap = {Pattern.marble: 'marble', Pattern.sparkle: 'sparkle'};
 
 _$FilamentUpdateImpl _$$FilamentUpdateImplFromJson(
   Map<String, dynamic> json,
@@ -91,6 +125,24 @@ _$FilamentUpdateImpl _$$FilamentUpdateImplFromJson(
   comment: json['comment'] as String? ?? '',
   extraFields:
       json['extraFields'] as Map<String, dynamic>? ?? const <String, dynamic>{},
+  multiColorDirection: $enumDecodeNullable(
+    _$MultiColorDirectionEnumMap,
+    json['multiColorDirection'],
+    unknownValue: JsonKey.nullForUndefinedEnumValue,
+  ),
+  finish: $enumDecodeNullable(
+    _$FinishEnumMap,
+    json['finish'],
+    unknownValue: JsonKey.nullForUndefinedEnumValue,
+  ),
+  pattern: $enumDecodeNullable(
+    _$PatternEnumMap,
+    json['pattern'],
+    unknownValue: JsonKey.nullForUndefinedEnumValue,
+  ),
+  translucent: json['translucent'] as bool?,
+  glow: json['glow'] as bool?,
+  externalId: json['externalId'] as String?,
 );
 
 Map<String, dynamic> _$$FilamentUpdateImplToJson(
@@ -118,6 +170,13 @@ Map<String, dynamic> _$$FilamentUpdateImplToJson(
   'articleNumber': instance.articleNumber,
   'comment': instance.comment,
   'extraFields': instance.extraFields,
+  'multiColorDirection':
+      _$MultiColorDirectionEnumMap[instance.multiColorDirection],
+  'finish': _$FinishEnumMap[instance.finish],
+  'pattern': _$PatternEnumMap[instance.pattern],
+  'translucent': instance.translucent,
+  'glow': instance.glow,
+  'externalId': instance.externalId,
 };
 
 _$FilamentOutImpl _$$FilamentOutImplFromJson(
@@ -154,6 +213,24 @@ _$FilamentOutImpl _$$FilamentOutImplFromJson(
   comment: json['comment'] as String? ?? '',
   extraFields:
       json['extraFields'] as Map<String, dynamic>? ?? const <String, dynamic>{},
+  multiColorDirection: $enumDecodeNullable(
+    _$MultiColorDirectionEnumMap,
+    json['multiColorDirection'],
+    unknownValue: JsonKey.nullForUndefinedEnumValue,
+  ),
+  finish: $enumDecodeNullable(
+    _$FinishEnumMap,
+    json['finish'],
+    unknownValue: JsonKey.nullForUndefinedEnumValue,
+  ),
+  pattern: $enumDecodeNullable(
+    _$PatternEnumMap,
+    json['pattern'],
+    unknownValue: JsonKey.nullForUndefinedEnumValue,
+  ),
+  translucent: json['translucent'] as bool?,
+  glow: json['glow'] as bool?,
+  externalId: json['externalId'] as String?,
 );
 
 Map<String, dynamic> _$$FilamentOutImplToJson(_$FilamentOutImpl instance) =>
@@ -184,6 +261,13 @@ Map<String, dynamic> _$$FilamentOutImplToJson(_$FilamentOutImpl instance) =>
       'articleNumber': instance.articleNumber,
       'comment': instance.comment,
       'extraFields': instance.extraFields,
+      'multiColorDirection':
+          _$MultiColorDirectionEnumMap[instance.multiColorDirection],
+      'finish': _$FinishEnumMap[instance.finish],
+      'pattern': _$PatternEnumMap[instance.pattern],
+      'translucent': instance.translucent,
+      'glow': instance.glow,
+      'externalId': instance.externalId,
     };
 
 _$ManufacturerCreateImpl _$$ManufacturerCreateImplFromJson(
@@ -194,6 +278,7 @@ _$ManufacturerCreateImpl _$$ManufacturerCreateImplFromJson(
   emptySpoolWeight: (json['emptySpoolWeight'] as num?)?.toDouble(),
   extraFields:
       json['extraFields'] as Map<String, dynamic>? ?? const <String, dynamic>{},
+  externalId: json['externalId'] as String?,
 );
 
 Map<String, dynamic> _$$ManufacturerCreateImplToJson(
@@ -203,6 +288,7 @@ Map<String, dynamic> _$$ManufacturerCreateImplToJson(
   'comment': instance.comment,
   'emptySpoolWeight': instance.emptySpoolWeight,
   'extraFields': instance.extraFields,
+  'externalId': instance.externalId,
 };
 
 _$ManufacturerUpdateImpl _$$ManufacturerUpdateImplFromJson(
@@ -214,6 +300,7 @@ _$ManufacturerUpdateImpl _$$ManufacturerUpdateImplFromJson(
   clearEmptySpoolWeight: json['clearEmptySpoolWeight'] as bool? ?? false,
   extraFields: json['extraFields'] as Map<String, dynamic>?,
   clearExtraFields: json['clearExtraFields'] as bool? ?? false,
+  externalId: json['externalId'] as String?,
 );
 
 Map<String, dynamic> _$$ManufacturerUpdateImplToJson(
@@ -225,6 +312,7 @@ Map<String, dynamic> _$$ManufacturerUpdateImplToJson(
   'clearEmptySpoolWeight': instance.clearEmptySpoolWeight,
   'extraFields': instance.extraFields,
   'clearExtraFields': instance.clearExtraFields,
+  'externalId': instance.externalId,
 };
 
 _$ManufacturerOutImpl _$$ManufacturerOutImplFromJson(
@@ -238,6 +326,7 @@ _$ManufacturerOutImpl _$$ManufacturerOutImplFromJson(
   emptySpoolWeight: (json['emptySpoolWeight'] as num?)?.toDouble(),
   extraFields:
       json['extraFields'] as Map<String, dynamic>? ?? const <String, dynamic>{},
+  externalId: json['externalId'] as String?,
 );
 
 Map<String, dynamic> _$$ManufacturerOutImplToJson(
@@ -250,6 +339,7 @@ Map<String, dynamic> _$$ManufacturerOutImplToJson(
   'comment': instance.comment,
   'emptySpoolWeight': instance.emptySpoolWeight,
   'extraFields': instance.extraFields,
+  'externalId': instance.externalId,
 };
 
 _$SpoolCreateImpl _$$SpoolCreateImplFromJson(Map<String, dynamic> json) =>

@@ -44,6 +44,16 @@ mixin _$FilamentCreate {
   String? get articleNumber => throw _privateConstructorUsedError;
   String get comment => throw _privateConstructorUsedError;
   Map<String, dynamic> get extraFields => throw _privateConstructorUsedError;
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  MultiColorDirection? get multiColorDirection =>
+      throw _privateConstructorUsedError;
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  Finish? get finish => throw _privateConstructorUsedError;
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  Pattern? get pattern => throw _privateConstructorUsedError;
+  bool? get translucent => throw _privateConstructorUsedError;
+  bool? get glow => throw _privateConstructorUsedError;
+  String? get externalId => throw _privateConstructorUsedError;
 
   /// Serializes this FilamentCreate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -85,6 +95,15 @@ abstract class $FilamentCreateCopyWith<$Res> {
     String? articleNumber,
     String comment,
     Map<String, dynamic> extraFields,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    MultiColorDirection? multiColorDirection,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    Finish? finish,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    Pattern? pattern,
+    bool? translucent,
+    bool? glow,
+    String? externalId,
   });
 }
 
@@ -125,6 +144,12 @@ class _$FilamentCreateCopyWithImpl<$Res, $Val extends FilamentCreate>
     Object? articleNumber = freezed,
     Object? comment = null,
     Object? extraFields = null,
+    Object? multiColorDirection = freezed,
+    Object? finish = freezed,
+    Object? pattern = freezed,
+    Object? translucent = freezed,
+    Object? glow = freezed,
+    Object? externalId = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -216,6 +241,30 @@ class _$FilamentCreateCopyWithImpl<$Res, $Val extends FilamentCreate>
                 ? _value.extraFields
                 : extraFields // ignore: cast_nullable_to_non_nullable
                       as Map<String, dynamic>,
+            multiColorDirection: freezed == multiColorDirection
+                ? _value.multiColorDirection
+                : multiColorDirection // ignore: cast_nullable_to_non_nullable
+                      as MultiColorDirection?,
+            finish: freezed == finish
+                ? _value.finish
+                : finish // ignore: cast_nullable_to_non_nullable
+                      as Finish?,
+            pattern: freezed == pattern
+                ? _value.pattern
+                : pattern // ignore: cast_nullable_to_non_nullable
+                      as Pattern?,
+            translucent: freezed == translucent
+                ? _value.translucent
+                : translucent // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+            glow: freezed == glow
+                ? _value.glow
+                : glow // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+            externalId: freezed == externalId
+                ? _value.externalId
+                : externalId // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -254,6 +303,15 @@ abstract class _$$FilamentCreateImplCopyWith<$Res>
     String? articleNumber,
     String comment,
     Map<String, dynamic> extraFields,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    MultiColorDirection? multiColorDirection,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    Finish? finish,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    Pattern? pattern,
+    bool? translucent,
+    bool? glow,
+    String? externalId,
   });
 }
 
@@ -293,6 +351,12 @@ class __$$FilamentCreateImplCopyWithImpl<$Res>
     Object? articleNumber = freezed,
     Object? comment = null,
     Object? extraFields = null,
+    Object? multiColorDirection = freezed,
+    Object? finish = freezed,
+    Object? pattern = freezed,
+    Object? translucent = freezed,
+    Object? glow = freezed,
+    Object? externalId = freezed,
   }) {
     return _then(
       _$FilamentCreateImpl(
@@ -384,6 +448,30 @@ class __$$FilamentCreateImplCopyWithImpl<$Res>
             ? _value._extraFields
             : extraFields // ignore: cast_nullable_to_non_nullable
                   as Map<String, dynamic>,
+        multiColorDirection: freezed == multiColorDirection
+            ? _value.multiColorDirection
+            : multiColorDirection // ignore: cast_nullable_to_non_nullable
+                  as MultiColorDirection?,
+        finish: freezed == finish
+            ? _value.finish
+            : finish // ignore: cast_nullable_to_non_nullable
+                  as Finish?,
+        pattern: freezed == pattern
+            ? _value.pattern
+            : pattern // ignore: cast_nullable_to_non_nullable
+                  as Pattern?,
+        translucent: freezed == translucent
+            ? _value.translucent
+            : translucent // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+        glow: freezed == glow
+            ? _value.glow
+            : glow // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+        externalId: freezed == externalId
+            ? _value.externalId
+            : externalId // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -416,6 +504,13 @@ class _$FilamentCreateImpl implements _FilamentCreate {
     this.articleNumber,
     this.comment = '',
     final Map<String, dynamic> extraFields = const <String, dynamic>{},
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    this.multiColorDirection,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) this.finish,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) this.pattern,
+    this.translucent,
+    this.glow,
+    this.externalId,
   }) : _colors = colors,
        _extraFields = extraFields;
 
@@ -485,8 +580,24 @@ class _$FilamentCreateImpl implements _FilamentCreate {
   }
 
   @override
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  final MultiColorDirection? multiColorDirection;
+  @override
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  final Finish? finish;
+  @override
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  final Pattern? pattern;
+  @override
+  final bool? translucent;
+  @override
+  final bool? glow;
+  @override
+  final String? externalId;
+
+  @override
   String toString() {
-    return 'FilamentCreate(name: $name, material: $material, manufacturerId: $manufacturerId, colorName: $colorName, colors: $colors, diameter: $diameter, printTempMin: $printTempMin, printTempMax: $printTempMax, bedTempMin: $bedTempMin, bedTempMax: $bedTempMax, density: $density, type: $type, wavelength: $wavelength, exposureTime: $exposureTime, bottomExposureTime: $bottomExposureTime, viscosity: $viscosity, price: $price, netWeight: $netWeight, spoolWeight: $spoolWeight, articleNumber: $articleNumber, comment: $comment, extraFields: $extraFields)';
+    return 'FilamentCreate(name: $name, material: $material, manufacturerId: $manufacturerId, colorName: $colorName, colors: $colors, diameter: $diameter, printTempMin: $printTempMin, printTempMax: $printTempMax, bedTempMin: $bedTempMin, bedTempMax: $bedTempMax, density: $density, type: $type, wavelength: $wavelength, exposureTime: $exposureTime, bottomExposureTime: $bottomExposureTime, viscosity: $viscosity, price: $price, netWeight: $netWeight, spoolWeight: $spoolWeight, articleNumber: $articleNumber, comment: $comment, extraFields: $extraFields, multiColorDirection: $multiColorDirection, finish: $finish, pattern: $pattern, translucent: $translucent, glow: $glow, externalId: $externalId)';
   }
 
   @override
@@ -533,7 +644,16 @@ class _$FilamentCreateImpl implements _FilamentCreate {
             const DeepCollectionEquality().equals(
               other._extraFields,
               _extraFields,
-            ));
+            ) &&
+            (identical(other.multiColorDirection, multiColorDirection) ||
+                other.multiColorDirection == multiColorDirection) &&
+            (identical(other.finish, finish) || other.finish == finish) &&
+            (identical(other.pattern, pattern) || other.pattern == pattern) &&
+            (identical(other.translucent, translucent) ||
+                other.translucent == translucent) &&
+            (identical(other.glow, glow) || other.glow == glow) &&
+            (identical(other.externalId, externalId) ||
+                other.externalId == externalId));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -562,6 +682,12 @@ class _$FilamentCreateImpl implements _FilamentCreate {
     articleNumber,
     comment,
     const DeepCollectionEquality().hash(_extraFields),
+    multiColorDirection,
+    finish,
+    pattern,
+    translucent,
+    glow,
+    externalId,
   ]);
 
   /// Create a copy of FilamentCreate
@@ -606,6 +732,15 @@ abstract class _FilamentCreate implements FilamentCreate {
     final String? articleNumber,
     final String comment,
     final Map<String, dynamic> extraFields,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    final MultiColorDirection? multiColorDirection,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    final Finish? finish,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    final Pattern? pattern,
+    final bool? translucent,
+    final bool? glow,
+    final String? externalId,
   }) = _$FilamentCreateImpl;
 
   factory _FilamentCreate.fromJson(Map<String, dynamic> json) =
@@ -656,6 +791,21 @@ abstract class _FilamentCreate implements FilamentCreate {
   String get comment;
   @override
   Map<String, dynamic> get extraFields;
+  @override
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  MultiColorDirection? get multiColorDirection;
+  @override
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  Finish? get finish;
+  @override
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  Pattern? get pattern;
+  @override
+  bool? get translucent;
+  @override
+  bool? get glow;
+  @override
+  String? get externalId;
 
   /// Create a copy of FilamentCreate
   /// with the given fields replaced by the non-null parameter values.
@@ -694,6 +844,16 @@ mixin _$FilamentUpdate {
   String? get articleNumber => throw _privateConstructorUsedError;
   String get comment => throw _privateConstructorUsedError;
   Map<String, dynamic> get extraFields => throw _privateConstructorUsedError;
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  MultiColorDirection? get multiColorDirection =>
+      throw _privateConstructorUsedError;
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  Finish? get finish => throw _privateConstructorUsedError;
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  Pattern? get pattern => throw _privateConstructorUsedError;
+  bool? get translucent => throw _privateConstructorUsedError;
+  bool? get glow => throw _privateConstructorUsedError;
+  String? get externalId => throw _privateConstructorUsedError;
 
   /// Serializes this FilamentUpdate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -736,6 +896,15 @@ abstract class $FilamentUpdateCopyWith<$Res> {
     String? articleNumber,
     String comment,
     Map<String, dynamic> extraFields,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    MultiColorDirection? multiColorDirection,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    Finish? finish,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    Pattern? pattern,
+    bool? translucent,
+    bool? glow,
+    String? externalId,
   });
 }
 
@@ -776,6 +945,12 @@ class _$FilamentUpdateCopyWithImpl<$Res, $Val extends FilamentUpdate>
     Object? articleNumber = freezed,
     Object? comment = null,
     Object? extraFields = null,
+    Object? multiColorDirection = freezed,
+    Object? finish = freezed,
+    Object? pattern = freezed,
+    Object? translucent = freezed,
+    Object? glow = freezed,
+    Object? externalId = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -867,6 +1042,30 @@ class _$FilamentUpdateCopyWithImpl<$Res, $Val extends FilamentUpdate>
                 ? _value.extraFields
                 : extraFields // ignore: cast_nullable_to_non_nullable
                       as Map<String, dynamic>,
+            multiColorDirection: freezed == multiColorDirection
+                ? _value.multiColorDirection
+                : multiColorDirection // ignore: cast_nullable_to_non_nullable
+                      as MultiColorDirection?,
+            finish: freezed == finish
+                ? _value.finish
+                : finish // ignore: cast_nullable_to_non_nullable
+                      as Finish?,
+            pattern: freezed == pattern
+                ? _value.pattern
+                : pattern // ignore: cast_nullable_to_non_nullable
+                      as Pattern?,
+            translucent: freezed == translucent
+                ? _value.translucent
+                : translucent // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+            glow: freezed == glow
+                ? _value.glow
+                : glow // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+            externalId: freezed == externalId
+                ? _value.externalId
+                : externalId // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -906,6 +1105,15 @@ abstract class _$$FilamentUpdateImplCopyWith<$Res>
     String? articleNumber,
     String comment,
     Map<String, dynamic> extraFields,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    MultiColorDirection? multiColorDirection,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    Finish? finish,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    Pattern? pattern,
+    bool? translucent,
+    bool? glow,
+    String? externalId,
   });
 }
 
@@ -945,6 +1153,12 @@ class __$$FilamentUpdateImplCopyWithImpl<$Res>
     Object? articleNumber = freezed,
     Object? comment = null,
     Object? extraFields = null,
+    Object? multiColorDirection = freezed,
+    Object? finish = freezed,
+    Object? pattern = freezed,
+    Object? translucent = freezed,
+    Object? glow = freezed,
+    Object? externalId = freezed,
   }) {
     return _then(
       _$FilamentUpdateImpl(
@@ -1036,6 +1250,30 @@ class __$$FilamentUpdateImplCopyWithImpl<$Res>
             ? _value._extraFields
             : extraFields // ignore: cast_nullable_to_non_nullable
                   as Map<String, dynamic>,
+        multiColorDirection: freezed == multiColorDirection
+            ? _value.multiColorDirection
+            : multiColorDirection // ignore: cast_nullable_to_non_nullable
+                  as MultiColorDirection?,
+        finish: freezed == finish
+            ? _value.finish
+            : finish // ignore: cast_nullable_to_non_nullable
+                  as Finish?,
+        pattern: freezed == pattern
+            ? _value.pattern
+            : pattern // ignore: cast_nullable_to_non_nullable
+                  as Pattern?,
+        translucent: freezed == translucent
+            ? _value.translucent
+            : translucent // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+        glow: freezed == glow
+            ? _value.glow
+            : glow // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+        externalId: freezed == externalId
+            ? _value.externalId
+            : externalId // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -1068,6 +1306,13 @@ class _$FilamentUpdateImpl implements _FilamentUpdate {
     this.articleNumber,
     this.comment = '',
     final Map<String, dynamic> extraFields = const <String, dynamic>{},
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    this.multiColorDirection,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) this.finish,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) this.pattern,
+    this.translucent,
+    this.glow,
+    this.externalId,
   }) : _colors = colors,
        _extraFields = extraFields;
 
@@ -1137,8 +1382,24 @@ class _$FilamentUpdateImpl implements _FilamentUpdate {
   }
 
   @override
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  final MultiColorDirection? multiColorDirection;
+  @override
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  final Finish? finish;
+  @override
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  final Pattern? pattern;
+  @override
+  final bool? translucent;
+  @override
+  final bool? glow;
+  @override
+  final String? externalId;
+
+  @override
   String toString() {
-    return 'FilamentUpdate(name: $name, material: $material, manufacturerId: $manufacturerId, colorName: $colorName, colors: $colors, diameter: $diameter, printTempMin: $printTempMin, printTempMax: $printTempMax, bedTempMin: $bedTempMin, bedTempMax: $bedTempMax, density: $density, type: $type, wavelength: $wavelength, exposureTime: $exposureTime, bottomExposureTime: $bottomExposureTime, viscosity: $viscosity, price: $price, netWeight: $netWeight, spoolWeight: $spoolWeight, articleNumber: $articleNumber, comment: $comment, extraFields: $extraFields)';
+    return 'FilamentUpdate(name: $name, material: $material, manufacturerId: $manufacturerId, colorName: $colorName, colors: $colors, diameter: $diameter, printTempMin: $printTempMin, printTempMax: $printTempMax, bedTempMin: $bedTempMin, bedTempMax: $bedTempMax, density: $density, type: $type, wavelength: $wavelength, exposureTime: $exposureTime, bottomExposureTime: $bottomExposureTime, viscosity: $viscosity, price: $price, netWeight: $netWeight, spoolWeight: $spoolWeight, articleNumber: $articleNumber, comment: $comment, extraFields: $extraFields, multiColorDirection: $multiColorDirection, finish: $finish, pattern: $pattern, translucent: $translucent, glow: $glow, externalId: $externalId)';
   }
 
   @override
@@ -1185,7 +1446,16 @@ class _$FilamentUpdateImpl implements _FilamentUpdate {
             const DeepCollectionEquality().equals(
               other._extraFields,
               _extraFields,
-            ));
+            ) &&
+            (identical(other.multiColorDirection, multiColorDirection) ||
+                other.multiColorDirection == multiColorDirection) &&
+            (identical(other.finish, finish) || other.finish == finish) &&
+            (identical(other.pattern, pattern) || other.pattern == pattern) &&
+            (identical(other.translucent, translucent) ||
+                other.translucent == translucent) &&
+            (identical(other.glow, glow) || other.glow == glow) &&
+            (identical(other.externalId, externalId) ||
+                other.externalId == externalId));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1214,6 +1484,12 @@ class _$FilamentUpdateImpl implements _FilamentUpdate {
     articleNumber,
     comment,
     const DeepCollectionEquality().hash(_extraFields),
+    multiColorDirection,
+    finish,
+    pattern,
+    translucent,
+    glow,
+    externalId,
   ]);
 
   /// Create a copy of FilamentUpdate
@@ -1258,6 +1534,15 @@ abstract class _FilamentUpdate implements FilamentUpdate {
     final String? articleNumber,
     final String comment,
     final Map<String, dynamic> extraFields,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    final MultiColorDirection? multiColorDirection,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    final Finish? finish,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    final Pattern? pattern,
+    final bool? translucent,
+    final bool? glow,
+    final String? externalId,
   }) = _$FilamentUpdateImpl;
 
   factory _FilamentUpdate.fromJson(Map<String, dynamic> json) =
@@ -1308,6 +1593,21 @@ abstract class _FilamentUpdate implements FilamentUpdate {
   String get comment;
   @override
   Map<String, dynamic> get extraFields;
+  @override
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  MultiColorDirection? get multiColorDirection;
+  @override
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  Finish? get finish;
+  @override
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  Pattern? get pattern;
+  @override
+  bool? get translucent;
+  @override
+  bool? get glow;
+  @override
+  String? get externalId;
 
   /// Create a copy of FilamentUpdate
   /// with the given fields replaced by the non-null parameter values.
@@ -1352,6 +1652,16 @@ mixin _$FilamentOut {
   String? get articleNumber => throw _privateConstructorUsedError;
   String get comment => throw _privateConstructorUsedError;
   Map<String, dynamic> get extraFields => throw _privateConstructorUsedError;
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  MultiColorDirection? get multiColorDirection =>
+      throw _privateConstructorUsedError;
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  Finish? get finish => throw _privateConstructorUsedError;
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  Pattern? get pattern => throw _privateConstructorUsedError;
+  bool? get translucent => throw _privateConstructorUsedError;
+  bool? get glow => throw _privateConstructorUsedError;
+  String? get externalId => throw _privateConstructorUsedError;
 
   /// Serializes this FilamentOut to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -1399,6 +1709,15 @@ abstract class $FilamentOutCopyWith<$Res> {
     String? articleNumber,
     String comment,
     Map<String, dynamic> extraFields,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    MultiColorDirection? multiColorDirection,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    Finish? finish,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    Pattern? pattern,
+    bool? translucent,
+    bool? glow,
+    String? externalId,
   });
 
   $ManufacturerOutCopyWith<$Res>? get manufacturer;
@@ -1445,6 +1764,12 @@ class _$FilamentOutCopyWithImpl<$Res, $Val extends FilamentOut>
     Object? articleNumber = freezed,
     Object? comment = null,
     Object? extraFields = null,
+    Object? multiColorDirection = freezed,
+    Object? finish = freezed,
+    Object? pattern = freezed,
+    Object? translucent = freezed,
+    Object? glow = freezed,
+    Object? externalId = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -1552,6 +1877,30 @@ class _$FilamentOutCopyWithImpl<$Res, $Val extends FilamentOut>
                 ? _value.extraFields
                 : extraFields // ignore: cast_nullable_to_non_nullable
                       as Map<String, dynamic>,
+            multiColorDirection: freezed == multiColorDirection
+                ? _value.multiColorDirection
+                : multiColorDirection // ignore: cast_nullable_to_non_nullable
+                      as MultiColorDirection?,
+            finish: freezed == finish
+                ? _value.finish
+                : finish // ignore: cast_nullable_to_non_nullable
+                      as Finish?,
+            pattern: freezed == pattern
+                ? _value.pattern
+                : pattern // ignore: cast_nullable_to_non_nullable
+                      as Pattern?,
+            translucent: freezed == translucent
+                ? _value.translucent
+                : translucent // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+            glow: freezed == glow
+                ? _value.glow
+                : glow // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+            externalId: freezed == externalId
+                ? _value.externalId
+                : externalId // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -1610,6 +1959,15 @@ abstract class _$$FilamentOutImplCopyWith<$Res>
     String? articleNumber,
     String comment,
     Map<String, dynamic> extraFields,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    MultiColorDirection? multiColorDirection,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    Finish? finish,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    Pattern? pattern,
+    bool? translucent,
+    bool? glow,
+    String? externalId,
   });
 
   @override
@@ -1656,6 +2014,12 @@ class __$$FilamentOutImplCopyWithImpl<$Res>
     Object? articleNumber = freezed,
     Object? comment = null,
     Object? extraFields = null,
+    Object? multiColorDirection = freezed,
+    Object? finish = freezed,
+    Object? pattern = freezed,
+    Object? translucent = freezed,
+    Object? glow = freezed,
+    Object? externalId = freezed,
   }) {
     return _then(
       _$FilamentOutImpl(
@@ -1763,6 +2127,30 @@ class __$$FilamentOutImplCopyWithImpl<$Res>
             ? _value._extraFields
             : extraFields // ignore: cast_nullable_to_non_nullable
                   as Map<String, dynamic>,
+        multiColorDirection: freezed == multiColorDirection
+            ? _value.multiColorDirection
+            : multiColorDirection // ignore: cast_nullable_to_non_nullable
+                  as MultiColorDirection?,
+        finish: freezed == finish
+            ? _value.finish
+            : finish // ignore: cast_nullable_to_non_nullable
+                  as Finish?,
+        pattern: freezed == pattern
+            ? _value.pattern
+            : pattern // ignore: cast_nullable_to_non_nullable
+                  as Pattern?,
+        translucent: freezed == translucent
+            ? _value.translucent
+            : translucent // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+        glow: freezed == glow
+            ? _value.glow
+            : glow // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+        externalId: freezed == externalId
+            ? _value.externalId
+            : externalId // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -1802,6 +2190,13 @@ class _$FilamentOutImpl implements _FilamentOut {
     this.articleNumber,
     this.comment = '',
     final Map<String, dynamic> extraFields = const <String, dynamic>{},
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    this.multiColorDirection,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) this.finish,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) this.pattern,
+    this.translucent,
+    this.glow,
+    this.externalId,
   }) : _colors = colors,
        _extraFields = extraFields;
 
@@ -1881,8 +2276,24 @@ class _$FilamentOutImpl implements _FilamentOut {
   }
 
   @override
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  final MultiColorDirection? multiColorDirection;
+  @override
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  final Finish? finish;
+  @override
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  final Pattern? pattern;
+  @override
+  final bool? translucent;
+  @override
+  final bool? glow;
+  @override
+  final String? externalId;
+
+  @override
   String toString() {
-    return 'FilamentOut(id: $id, createdAt: $createdAt, updatedAt: $updatedAt, name: $name, material: $material, manufacturerId: $manufacturerId, manufacturer: $manufacturer, colorName: $colorName, colors: $colors, diameter: $diameter, printTempMin: $printTempMin, printTempMax: $printTempMax, bedTempMin: $bedTempMin, bedTempMax: $bedTempMax, density: $density, type: $type, wavelength: $wavelength, exposureTime: $exposureTime, bottomExposureTime: $bottomExposureTime, viscosity: $viscosity, price: $price, netWeight: $netWeight, spoolWeight: $spoolWeight, articleNumber: $articleNumber, comment: $comment, extraFields: $extraFields)';
+    return 'FilamentOut(id: $id, createdAt: $createdAt, updatedAt: $updatedAt, name: $name, material: $material, manufacturerId: $manufacturerId, manufacturer: $manufacturer, colorName: $colorName, colors: $colors, diameter: $diameter, printTempMin: $printTempMin, printTempMax: $printTempMax, bedTempMin: $bedTempMin, bedTempMax: $bedTempMax, density: $density, type: $type, wavelength: $wavelength, exposureTime: $exposureTime, bottomExposureTime: $bottomExposureTime, viscosity: $viscosity, price: $price, netWeight: $netWeight, spoolWeight: $spoolWeight, articleNumber: $articleNumber, comment: $comment, extraFields: $extraFields, multiColorDirection: $multiColorDirection, finish: $finish, pattern: $pattern, translucent: $translucent, glow: $glow, externalId: $externalId)';
   }
 
   @override
@@ -1936,7 +2347,16 @@ class _$FilamentOutImpl implements _FilamentOut {
             const DeepCollectionEquality().equals(
               other._extraFields,
               _extraFields,
-            ));
+            ) &&
+            (identical(other.multiColorDirection, multiColorDirection) ||
+                other.multiColorDirection == multiColorDirection) &&
+            (identical(other.finish, finish) || other.finish == finish) &&
+            (identical(other.pattern, pattern) || other.pattern == pattern) &&
+            (identical(other.translucent, translucent) ||
+                other.translucent == translucent) &&
+            (identical(other.glow, glow) || other.glow == glow) &&
+            (identical(other.externalId, externalId) ||
+                other.externalId == externalId));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1969,6 +2389,12 @@ class _$FilamentOutImpl implements _FilamentOut {
     articleNumber,
     comment,
     const DeepCollectionEquality().hash(_extraFields),
+    multiColorDirection,
+    finish,
+    pattern,
+    translucent,
+    glow,
+    externalId,
   ]);
 
   /// Create a copy of FilamentOut
@@ -2016,6 +2442,15 @@ abstract class _FilamentOut implements FilamentOut {
     final String? articleNumber,
     final String comment,
     final Map<String, dynamic> extraFields,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    final MultiColorDirection? multiColorDirection,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    final Finish? finish,
+    @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+    final Pattern? pattern,
+    final bool? translucent,
+    final bool? glow,
+    final String? externalId,
   }) = _$FilamentOutImpl;
 
   factory _FilamentOut.fromJson(Map<String, dynamic> json) =
@@ -2076,6 +2511,21 @@ abstract class _FilamentOut implements FilamentOut {
   String get comment;
   @override
   Map<String, dynamic> get extraFields;
+  @override
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  MultiColorDirection? get multiColorDirection;
+  @override
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  Finish? get finish;
+  @override
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  Pattern? get pattern;
+  @override
+  bool? get translucent;
+  @override
+  bool? get glow;
+  @override
+  String? get externalId;
 
   /// Create a copy of FilamentOut
   /// with the given fields replaced by the non-null parameter values.
@@ -2095,6 +2545,7 @@ mixin _$ManufacturerCreate {
   String get comment => throw _privateConstructorUsedError;
   double? get emptySpoolWeight => throw _privateConstructorUsedError;
   Map<String, dynamic> get extraFields => throw _privateConstructorUsedError;
+  String? get externalId => throw _privateConstructorUsedError;
 
   /// Serializes this ManufacturerCreate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -2118,6 +2569,7 @@ abstract class $ManufacturerCreateCopyWith<$Res> {
     String comment,
     double? emptySpoolWeight,
     Map<String, dynamic> extraFields,
+    String? externalId,
   });
 }
 
@@ -2140,6 +2592,7 @@ class _$ManufacturerCreateCopyWithImpl<$Res, $Val extends ManufacturerCreate>
     Object? comment = null,
     Object? emptySpoolWeight = freezed,
     Object? extraFields = null,
+    Object? externalId = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -2159,6 +2612,10 @@ class _$ManufacturerCreateCopyWithImpl<$Res, $Val extends ManufacturerCreate>
                 ? _value.extraFields
                 : extraFields // ignore: cast_nullable_to_non_nullable
                       as Map<String, dynamic>,
+            externalId: freezed == externalId
+                ? _value.externalId
+                : externalId // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -2179,6 +2636,7 @@ abstract class _$$ManufacturerCreateImplCopyWith<$Res>
     String comment,
     double? emptySpoolWeight,
     Map<String, dynamic> extraFields,
+    String? externalId,
   });
 }
 
@@ -2200,6 +2658,7 @@ class __$$ManufacturerCreateImplCopyWithImpl<$Res>
     Object? comment = null,
     Object? emptySpoolWeight = freezed,
     Object? extraFields = null,
+    Object? externalId = freezed,
   }) {
     return _then(
       _$ManufacturerCreateImpl(
@@ -2219,6 +2678,10 @@ class __$$ManufacturerCreateImplCopyWithImpl<$Res>
             ? _value._extraFields
             : extraFields // ignore: cast_nullable_to_non_nullable
                   as Map<String, dynamic>,
+        externalId: freezed == externalId
+            ? _value.externalId
+            : externalId // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -2232,6 +2695,7 @@ class _$ManufacturerCreateImpl implements _ManufacturerCreate {
     this.comment = '',
     this.emptySpoolWeight,
     final Map<String, dynamic> extraFields = const <String, dynamic>{},
+    this.externalId,
   }) : _extraFields = extraFields;
 
   factory _$ManufacturerCreateImpl.fromJson(Map<String, dynamic> json) =>
@@ -2254,8 +2718,11 @@ class _$ManufacturerCreateImpl implements _ManufacturerCreate {
   }
 
   @override
+  final String? externalId;
+
+  @override
   String toString() {
-    return 'ManufacturerCreate(name: $name, comment: $comment, emptySpoolWeight: $emptySpoolWeight, extraFields: $extraFields)';
+    return 'ManufacturerCreate(name: $name, comment: $comment, emptySpoolWeight: $emptySpoolWeight, extraFields: $extraFields, externalId: $externalId)';
   }
 
   @override
@@ -2270,7 +2737,9 @@ class _$ManufacturerCreateImpl implements _ManufacturerCreate {
             const DeepCollectionEquality().equals(
               other._extraFields,
               _extraFields,
-            ));
+            ) &&
+            (identical(other.externalId, externalId) ||
+                other.externalId == externalId));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -2281,6 +2750,7 @@ class _$ManufacturerCreateImpl implements _ManufacturerCreate {
     comment,
     emptySpoolWeight,
     const DeepCollectionEquality().hash(_extraFields),
+    externalId,
   );
 
   /// Create a copy of ManufacturerCreate
@@ -2306,6 +2776,7 @@ abstract class _ManufacturerCreate implements ManufacturerCreate {
     final String comment,
     final double? emptySpoolWeight,
     final Map<String, dynamic> extraFields,
+    final String? externalId,
   }) = _$ManufacturerCreateImpl;
 
   factory _ManufacturerCreate.fromJson(Map<String, dynamic> json) =
@@ -2319,6 +2790,8 @@ abstract class _ManufacturerCreate implements ManufacturerCreate {
   double? get emptySpoolWeight;
   @override
   Map<String, dynamic> get extraFields;
+  @override
+  String? get externalId;
 
   /// Create a copy of ManufacturerCreate
   /// with the given fields replaced by the non-null parameter values.
@@ -2345,6 +2818,7 @@ mixin _$ManufacturerUpdate {
   bool get clearEmptySpoolWeight => throw _privateConstructorUsedError;
   Map<String, dynamic>? get extraFields => throw _privateConstructorUsedError;
   bool get clearExtraFields => throw _privateConstructorUsedError;
+  String? get externalId => throw _privateConstructorUsedError;
 
   /// Serializes this ManufacturerUpdate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -2370,6 +2844,7 @@ abstract class $ManufacturerUpdateCopyWith<$Res> {
     bool clearEmptySpoolWeight,
     Map<String, dynamic>? extraFields,
     bool clearExtraFields,
+    String? externalId,
   });
 }
 
@@ -2394,6 +2869,7 @@ class _$ManufacturerUpdateCopyWithImpl<$Res, $Val extends ManufacturerUpdate>
     Object? clearEmptySpoolWeight = null,
     Object? extraFields = freezed,
     Object? clearExtraFields = null,
+    Object? externalId = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -2421,6 +2897,10 @@ class _$ManufacturerUpdateCopyWithImpl<$Res, $Val extends ManufacturerUpdate>
                 ? _value.clearExtraFields
                 : clearExtraFields // ignore: cast_nullable_to_non_nullable
                       as bool,
+            externalId: freezed == externalId
+                ? _value.externalId
+                : externalId // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -2443,6 +2923,7 @@ abstract class _$$ManufacturerUpdateImplCopyWith<$Res>
     bool clearEmptySpoolWeight,
     Map<String, dynamic>? extraFields,
     bool clearExtraFields,
+    String? externalId,
   });
 }
 
@@ -2466,6 +2947,7 @@ class __$$ManufacturerUpdateImplCopyWithImpl<$Res>
     Object? clearEmptySpoolWeight = null,
     Object? extraFields = freezed,
     Object? clearExtraFields = null,
+    Object? externalId = freezed,
   }) {
     return _then(
       _$ManufacturerUpdateImpl(
@@ -2493,6 +2975,10 @@ class __$$ManufacturerUpdateImplCopyWithImpl<$Res>
             ? _value.clearExtraFields
             : clearExtraFields // ignore: cast_nullable_to_non_nullable
                   as bool,
+        externalId: freezed == externalId
+            ? _value.externalId
+            : externalId // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -2508,6 +2994,7 @@ class _$ManufacturerUpdateImpl extends _ManufacturerUpdate {
     this.clearEmptySpoolWeight = false,
     final Map<String, dynamic>? extraFields,
     this.clearExtraFields = false,
+    this.externalId,
   }) : _extraFields = extraFields,
        super._();
 
@@ -2542,10 +3029,12 @@ class _$ManufacturerUpdateImpl extends _ManufacturerUpdate {
   @override
   @JsonKey()
   final bool clearExtraFields;
+  @override
+  final String? externalId;
 
   @override
   String toString() {
-    return 'ManufacturerUpdate(name: $name, comment: $comment, emptySpoolWeight: $emptySpoolWeight, clearEmptySpoolWeight: $clearEmptySpoolWeight, extraFields: $extraFields, clearExtraFields: $clearExtraFields)';
+    return 'ManufacturerUpdate(name: $name, comment: $comment, emptySpoolWeight: $emptySpoolWeight, clearEmptySpoolWeight: $clearEmptySpoolWeight, extraFields: $extraFields, clearExtraFields: $clearExtraFields, externalId: $externalId)';
   }
 
   @override
@@ -2564,7 +3053,9 @@ class _$ManufacturerUpdateImpl extends _ManufacturerUpdate {
               _extraFields,
             ) &&
             (identical(other.clearExtraFields, clearExtraFields) ||
-                other.clearExtraFields == clearExtraFields));
+                other.clearExtraFields == clearExtraFields) &&
+            (identical(other.externalId, externalId) ||
+                other.externalId == externalId));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -2577,6 +3068,7 @@ class _$ManufacturerUpdateImpl extends _ManufacturerUpdate {
     clearEmptySpoolWeight,
     const DeepCollectionEquality().hash(_extraFields),
     clearExtraFields,
+    externalId,
   );
 
   /// Create a copy of ManufacturerUpdate
@@ -2604,6 +3096,7 @@ abstract class _ManufacturerUpdate extends ManufacturerUpdate {
     final bool clearEmptySpoolWeight,
     final Map<String, dynamic>? extraFields,
     final bool clearExtraFields,
+    final String? externalId,
   }) = _$ManufacturerUpdateImpl;
   const _ManufacturerUpdate._() : super._();
 
@@ -2627,6 +3120,8 @@ abstract class _ManufacturerUpdate extends ManufacturerUpdate {
   Map<String, dynamic>? get extraFields;
   @override
   bool get clearExtraFields;
+  @override
+  String? get externalId;
 
   /// Create a copy of ManufacturerUpdate
   /// with the given fields replaced by the non-null parameter values.
@@ -2651,6 +3146,7 @@ mixin _$ManufacturerOut {
   String get comment => throw _privateConstructorUsedError;
   double? get emptySpoolWeight => throw _privateConstructorUsedError;
   Map<String, dynamic> get extraFields => throw _privateConstructorUsedError;
+  String? get externalId => throw _privateConstructorUsedError;
 
   /// Serializes this ManufacturerOut to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -2679,6 +3175,7 @@ abstract class $ManufacturerOutCopyWith<$Res> {
     String comment,
     double? emptySpoolWeight,
     Map<String, dynamic> extraFields,
+    String? externalId,
   });
 }
 
@@ -2704,6 +3201,7 @@ class _$ManufacturerOutCopyWithImpl<$Res, $Val extends ManufacturerOut>
     Object? comment = null,
     Object? emptySpoolWeight = freezed,
     Object? extraFields = null,
+    Object? externalId = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -2735,6 +3233,10 @@ class _$ManufacturerOutCopyWithImpl<$Res, $Val extends ManufacturerOut>
                 ? _value.extraFields
                 : extraFields // ignore: cast_nullable_to_non_nullable
                       as Map<String, dynamic>,
+            externalId: freezed == externalId
+                ? _value.externalId
+                : externalId // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -2760,6 +3262,7 @@ abstract class _$$ManufacturerOutImplCopyWith<$Res>
     String comment,
     double? emptySpoolWeight,
     Map<String, dynamic> extraFields,
+    String? externalId,
   });
 }
 
@@ -2784,6 +3287,7 @@ class __$$ManufacturerOutImplCopyWithImpl<$Res>
     Object? comment = null,
     Object? emptySpoolWeight = freezed,
     Object? extraFields = null,
+    Object? externalId = freezed,
   }) {
     return _then(
       _$ManufacturerOutImpl(
@@ -2815,6 +3319,10 @@ class __$$ManufacturerOutImplCopyWithImpl<$Res>
             ? _value._extraFields
             : extraFields // ignore: cast_nullable_to_non_nullable
                   as Map<String, dynamic>,
+        externalId: freezed == externalId
+            ? _value.externalId
+            : externalId // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -2833,6 +3341,7 @@ class _$ManufacturerOutImpl implements _ManufacturerOut {
     this.comment = '',
     this.emptySpoolWeight,
     final Map<String, dynamic> extraFields = const <String, dynamic>{},
+    this.externalId,
   }) : _extraFields = extraFields;
 
   factory _$ManufacturerOutImpl.fromJson(Map<String, dynamic> json) =>
@@ -2863,8 +3372,11 @@ class _$ManufacturerOutImpl implements _ManufacturerOut {
   }
 
   @override
+  final String? externalId;
+
+  @override
   String toString() {
-    return 'ManufacturerOut(id: $id, createdAt: $createdAt, updatedAt: $updatedAt, name: $name, comment: $comment, emptySpoolWeight: $emptySpoolWeight, extraFields: $extraFields)';
+    return 'ManufacturerOut(id: $id, createdAt: $createdAt, updatedAt: $updatedAt, name: $name, comment: $comment, emptySpoolWeight: $emptySpoolWeight, extraFields: $extraFields, externalId: $externalId)';
   }
 
   @override
@@ -2884,7 +3396,9 @@ class _$ManufacturerOutImpl implements _ManufacturerOut {
             const DeepCollectionEquality().equals(
               other._extraFields,
               _extraFields,
-            ));
+            ) &&
+            (identical(other.externalId, externalId) ||
+                other.externalId == externalId));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -2898,6 +3412,7 @@ class _$ManufacturerOutImpl implements _ManufacturerOut {
     comment,
     emptySpoolWeight,
     const DeepCollectionEquality().hash(_extraFields),
+    externalId,
   );
 
   /// Create a copy of ManufacturerOut
@@ -2928,6 +3443,7 @@ abstract class _ManufacturerOut implements ManufacturerOut {
     final String comment,
     final double? emptySpoolWeight,
     final Map<String, dynamic> extraFields,
+    final String? externalId,
   }) = _$ManufacturerOutImpl;
 
   factory _ManufacturerOut.fromJson(Map<String, dynamic> json) =
@@ -2949,6 +3465,8 @@ abstract class _ManufacturerOut implements ManufacturerOut {
   double? get emptySpoolWeight;
   @override
   Map<String, dynamic> get extraFields;
+  @override
+  String? get externalId;
 
   /// Create a copy of ManufacturerOut
   /// with the given fields replaced by the non-null parameter values.
