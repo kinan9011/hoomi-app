@@ -8,6 +8,7 @@ import 'package:flutter_quill/flutter_quill.dart';
 
 import 'features/payments/data/payment_repository.dart';
 import 'features/payments/data/subscription_status_notifier.dart';
+import 'features/payments/models/subscription_models.dart';
 import 'features/printing/data/printing_qr_parser.dart';
 import 'core/logging/logs.dart';
 import 'core/routing/app_router.dart';
