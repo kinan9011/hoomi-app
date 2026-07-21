@@ -2,19 +2,19 @@
 gsd_state_version: 1.0
 milestone: v7.8
 milestone_name: Printing v1.3 Frontend
-current_phase: 151
-current_phase_name: C
-status: executing
-stopped_at: Phase 152 UI-SPEC approved
-last_updated: "2026-07-21T17:16:31.373Z"
+current_phase: 152
+current_phase_name: D
+status: complete
+stopped_at: Phase 152 Plan 03 complete
+last_updated: "2026-07-21T18:30:00Z"
 last_activity: 2026-07-21
-last_activity_desc: Phase 151 complete (merge 32a9da2e)
+last_activity_desc: Phase 152 complete (plans 01a, 01b, 02, 03)
 progress:
   total_phases: 8
-  completed_phases: 3
+  completed_phases: 4
   total_plans: 3
   completed_plans: 3
-  percent: 38
+  percent: 50
 ---
 
 # Project State: Hoomi Flutter App
@@ -28,10 +28,10 @@ See: `.planning/PROJECT.md` (updated 2026-07-18)
 
 ## Current Position
 
-Phase: Phase 151 (C) complete
-Plan: All 4 plans done
-Status: Ready to execute
-Last activity: 2026-07-21 — Phase 151 complete (merge 32a9da2e)
+Phase: Phase 152 (D) complete
+Plan: All 3 plans done
+Status: Complete
+Last activity: 2026-07-21 — Phase 152 Plan 03 complete
 
 ## v7.8 scope
 
@@ -62,7 +62,7 @@ v7.7.1 cleanup is **separate scope** — outside v7.8.
 
 ## Next Action
 
-Run `/gsd-discuss-phase 152` to begin Phase D (External catalog browse + import; QR deep-link scanner).
+Run `/gsd-discuss-phase 153` to begin Phase E (Label Presets CRUD).
 
 ## Scope extension log
 

@@ -41,7 +41,7 @@
 - [ ] **Phase 149: Filament/Manufacturer Metadata (A)** — backend v1.3 phase 19
 - [ ] **Phase 150: Atomic Consumption Primitive (B)** — backend v1.3 phase 20
 - [ ] **Phase 151: Auto-Archive & Weight Cascade (C)** — backend v1.3 phase 21
-- [ ] **Phase 152: External Catalog Browse/Import + QR Scanner (D)** — backend v1.3 phase 22
+- [x] **Phase 152: External Catalog Browse/Import + QR Scanner (D)** — backend v1.3 phase 22
 - [ ] **Phase 153: Label Presets CRUD (E)** — backend v1.3 phase 23
 - [ ] **Phase 154: WS Events + QR Rendering (F)** — backend v1.3 phase 24
 - [ ] **Phase 155: SpoolmanDB Sync + JSON Preview + Bulk Import (G)** — backend v1.3 phase 22 (bulk-import amendment)
@@ -279,7 +279,7 @@
 | 149. Filament/Manufacturer Metadata (A) | 0/TBD | Not started | — |
 | 150. Atomic Consumption Primitive (B) | 0/TBD | Not started | — |
 | 151. Auto-Archive & Weight Cascade (C) | 0/TBD | Not started | — |
-| 152. External Catalog Browse/Import + QR Scanner (D) | 0/TBD | Not started | — |
+| 152. External Catalog Browse/Import + QR Scanner (D) | 3/3 | Complete | 2026-07-21 |
 | 153. Label Presets CRUD (E) | 0/TBD | Not started | — |
 | 154. WS Events + QR Rendering (F) | 0/TBD | Not started | — |
 | 155. SpoolmanDB Bulk Import (G) | 0/TBD | Not started | — |
