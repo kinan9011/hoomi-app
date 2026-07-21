@@ -5688,6 +5688,78 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get printingWeightAdjustModeByWeight => 'بالوزن (مستخدم)';
+
+  @override
+  String get printingWeightAdjustModeByLength => 'بالطول';
+
+  @override
+  String get printingWeightAdjustModeFromScale => 'من الميزان';
+
+  @override
+  String get printingWeightAdjustFieldWeightUsed => 'الوزن المستخدم (غ)';
+
+  @override
+  String get printingWeightAdjustFieldLengthUsed => 'الطول المستخدم (مم)';
+
+  @override
+  String get printingWeightAdjustFieldGrossWeight => 'الوزن الإجمالي (غ)';
+
+  @override
+  String printingWeightAdjustSubmitUse(String mode) {
+    return 'استخدم $mode';
+  }
+
+  @override
+  String get printingWeightAdjustSubmitRecord => 'تسجيل القراءة';
+
+  @override
+  String printingWeightAdjustHelperDensity(String density, String diameter) {
+    return 'كثافة الفيلامنت: $density غ/سم³، القطر: $diameter مم';
+  }
+
+  @override
+  String printingWeightAdjustHelperTare(String tare) {
+    return 'وزن الملف الفارغ: $tare غ';
+  }
+
+  @override
+  String get printingWeightAdjustErrorChooseOne =>
+      'اختر واحدًا من: الوزن أو الطول';
+
+  @override
+  String get printingWeightAdjustErrorNegative =>
+      'يجب أن تكون القيمة غير سالبة';
+
+  @override
+  String get printingWeightAdjustErrorBelowTare =>
+      'يجب أن يتجاوز الوزن الإجمالي وزن الملف الفارغ';
+
+  @override
+  String get printingWeightAdjustErrorGeneric =>
+      'قيمة غير صالحة. تحقق من الإدخال وحاول مرة أخرى.';
+
+  @override
+  String get printingWeightAdjustErrorConflict =>
+      'تم تعديل الملف من قبل عملية أخرى. إعادة المحاولة؟';
+
+  @override
+  String get printingWeightAdjustRetry => 'إعادة المحاولة';
+
+  @override
+  String get printingWeightAdjustErrorConflictFinal =>
+      'تعذر تطبيق التغيير. أغلق الورقة وحاول مرة أخرى.';
+
+  @override
+  String get printingConsumptionFirstUsed => 'أول استخدام';
+
+  @override
+  String get printingConsumptionLastUsed => 'آخر استخدام';
+
+  @override
+  String get printingConsumptionNotYetUsed => 'لم يُستخدم بعد';
+
+  @override
   String get printingJobFormTitleCreate => 'مهمة طباعة جديدة';
 
   @override

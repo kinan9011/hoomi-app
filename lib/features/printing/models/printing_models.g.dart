@@ -491,6 +491,7 @@ _$SpoolOutImpl _$$SpoolOutImplFromJson(Map<String, dynamic> json) =>
       volumeUsed: _nullableDoubleFromJson(json['volumeUsed']),
       volumeRemaining: _nullableDoubleFromJson(json['volumeRemaining']),
       emptySpoolWeight: _nullableDoubleFromJson(json['emptySpoolWeight']),
+      firstUsedAt: _nullableDateTimeFromJson(json['firstUsedAt']),
       lastUsedAt: _nullableDateTimeFromJson(json['lastUsedAt']),
       extraFields:
           json['extraFields'] as Map<String, dynamic>? ??
@@ -519,6 +520,7 @@ Map<String, dynamic> _$$SpoolOutImplToJson(_$SpoolOutImpl instance) =>
       'volumeUsed': _nullableDoubleToJson(instance.volumeUsed),
       'volumeRemaining': _nullableDoubleToJson(instance.volumeRemaining),
       'emptySpoolWeight': _nullableDoubleToJson(instance.emptySpoolWeight),
+      'firstUsedAt': apiDateTimeOrNull(instance.firstUsedAt),
       'lastUsedAt': apiDateTimeOrNull(instance.lastUsedAt),
       'extraFields': instance.extraFields,
       'createdAt': apiDateTimeOrNull(instance.createdAt),
@@ -538,6 +540,32 @@ _$WeightAdjustmentImpl _$$WeightAdjustmentImplFromJson(
 Map<String, dynamic> _$$WeightAdjustmentImplToJson(
   _$WeightAdjustmentImpl instance,
 ) => <String, dynamic>{'weightUsed': _doubleToJson(instance.weightUsed)};
+
+_$SpoolUseRequestImpl _$$SpoolUseRequestImplFromJson(
+  Map<String, dynamic> json,
+) => _$SpoolUseRequestImpl(
+  useWeightG: _doubleFromJson(json['useWeightG']),
+  useLengthMm: _doubleFromJson(json['useLengthMm']),
+);
+
+Map<String, dynamic> _$$SpoolUseRequestImplToJson(
+  _$SpoolUseRequestImpl instance,
+) => <String, dynamic>{
+  if (_nullableDoubleToJson(instance.useWeightG) case final value?)
+    'useWeightG': value,
+  if (_nullableDoubleToJson(instance.useLengthMm) case final value?)
+    'useLengthMm': value,
+};
+
+_$SpoolMeasureRequestImpl _$$SpoolMeasureRequestImplFromJson(
+  Map<String, dynamic> json,
+) => _$SpoolMeasureRequestImpl(
+  grossWeightG: _doubleFromJson(json['grossWeightG']),
+);
+
+Map<String, dynamic> _$$SpoolMeasureRequestImplToJson(
+  _$SpoolMeasureRequestImpl instance,
+) => <String, dynamic>{'grossWeightG': _doubleToJson(instance.grossWeightG)};
 
 _$PrintJobCreateImpl _$$PrintJobCreateImplFromJson(Map<String, dynamic> json) =>
     _$PrintJobCreateImpl(

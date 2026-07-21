@@ -5707,6 +5707,78 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get printingWeightAdjustModeByWeight => '[de] By weight (used)';
+
+  @override
+  String get printingWeightAdjustModeByLength => '[de] By length';
+
+  @override
+  String get printingWeightAdjustModeFromScale => '[de] From scale';
+
+  @override
+  String get printingWeightAdjustFieldWeightUsed => '[de] Weight used (g)';
+
+  @override
+  String get printingWeightAdjustFieldLengthUsed => '[de] Length used (mm)';
+
+  @override
+  String get printingWeightAdjustFieldGrossWeight => '[de] Gross weight (g)';
+
+  @override
+  String printingWeightAdjustSubmitUse(String mode) {
+    return '[de] Use $mode';
+  }
+
+  @override
+  String get printingWeightAdjustSubmitRecord => '[de] Record measurement';
+
+  @override
+  String printingWeightAdjustHelperDensity(String density, String diameter) {
+    return '[de] Filament density: $density g/cm³, diameter: $diameter mm';
+  }
+
+  @override
+  String printingWeightAdjustHelperTare(String tare) {
+    return '[de] Empty spool tare: $tare g';
+  }
+
+  @override
+  String get printingWeightAdjustErrorChooseOne =>
+      '[de] Choose one of: weight or length';
+
+  @override
+  String get printingWeightAdjustErrorNegative =>
+      '[de] Value must be non-negative';
+
+  @override
+  String get printingWeightAdjustErrorBelowTare =>
+      '[de] Gross weight must exceed empty spool weight';
+
+  @override
+  String get printingWeightAdjustErrorGeneric =>
+      '[de] Invalid value. Check the input and try again.';
+
+  @override
+  String get printingWeightAdjustErrorConflict =>
+      '[de] Spool was modified by another operation. Retry?';
+
+  @override
+  String get printingWeightAdjustRetry => '[de] Retry';
+
+  @override
+  String get printingWeightAdjustErrorConflictFinal =>
+      '[de] Could not apply change. Close the sheet and try again.';
+
+  @override
+  String get printingConsumptionFirstUsed => '[de] First used';
+
+  @override
+  String get printingConsumptionLastUsed => '[de] Last used';
+
+  @override
+  String get printingConsumptionNotYetUsed => '[de] Not yet used';
+
+  @override
   String get printingJobFormTitleCreate => 'New Print Job';
 
   @override

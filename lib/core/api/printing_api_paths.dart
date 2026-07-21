@@ -28,6 +28,13 @@ abstract final class PrintingApiPaths {
   static String spoolAdjustWeight(String id) =>
       '/api/v1/printing/spools/$id/adjust-weight';
 
+  /// POST atomic consumption by weight OR length.
+  static String spoolUse(String id) => '/api/v1/printing/spools/$id/use';
+
+  /// PUT record gross scale reading.
+  static String spoolMeasure(String id) =>
+      '/api/v1/printing/spools/$id/measure';
+
   // --- Print Jobs ---
 
   /// List / create print jobs for a spool.

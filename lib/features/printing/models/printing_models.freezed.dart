@@ -5045,6 +5045,8 @@ mixin _$SpoolOut {
   @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
   double? get emptySpoolWeight => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  DateTime? get firstUsedAt => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get lastUsedAt => throw _privateConstructorUsedError;
   Map<String, dynamic> get extraFields => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -5097,6 +5099,8 @@ abstract class $SpoolOutCopyWith<$Res> {
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     double? emptySpoolWeight,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    DateTime? firstUsedAt,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? lastUsedAt,
     Map<String, dynamic> extraFields,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -5141,6 +5145,7 @@ class _$SpoolOutCopyWithImpl<$Res, $Val extends SpoolOut>
     Object? volumeUsed = freezed,
     Object? volumeRemaining = freezed,
     Object? emptySpoolWeight = freezed,
+    Object? firstUsedAt = freezed,
     Object? lastUsedAt = freezed,
     Object? extraFields = null,
     Object? createdAt = freezed,
@@ -5220,6 +5225,10 @@ class _$SpoolOutCopyWithImpl<$Res, $Val extends SpoolOut>
                 ? _value.emptySpoolWeight
                 : emptySpoolWeight // ignore: cast_nullable_to_non_nullable
                       as double?,
+            firstUsedAt: freezed == firstUsedAt
+                ? _value.firstUsedAt
+                : firstUsedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
             lastUsedAt: freezed == lastUsedAt
                 ? _value.lastUsedAt
                 : lastUsedAt // ignore: cast_nullable_to_non_nullable
@@ -5295,6 +5304,8 @@ abstract class _$$SpoolOutImplCopyWith<$Res>
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     double? emptySpoolWeight,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    DateTime? firstUsedAt,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? lastUsedAt,
     Map<String, dynamic> extraFields,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -5339,6 +5350,7 @@ class __$$SpoolOutImplCopyWithImpl<$Res>
     Object? volumeUsed = freezed,
     Object? volumeRemaining = freezed,
     Object? emptySpoolWeight = freezed,
+    Object? firstUsedAt = freezed,
     Object? lastUsedAt = freezed,
     Object? extraFields = null,
     Object? createdAt = freezed,
@@ -5418,6 +5430,10 @@ class __$$SpoolOutImplCopyWithImpl<$Res>
             ? _value.emptySpoolWeight
             : emptySpoolWeight // ignore: cast_nullable_to_non_nullable
                   as double?,
+        firstUsedAt: freezed == firstUsedAt
+            ? _value.firstUsedAt
+            : firstUsedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
         lastUsedAt: freezed == lastUsedAt
             ? _value.lastUsedAt
             : lastUsedAt // ignore: cast_nullable_to_non_nullable
@@ -5472,6 +5488,8 @@ class _$SpoolOutImpl implements _SpoolOut {
     this.volumeRemaining,
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     this.emptySpoolWeight,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    this.firstUsedAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.lastUsedAt,
     final Map<String, dynamic> extraFields = const <String, dynamic>{},
@@ -5536,6 +5554,9 @@ class _$SpoolOutImpl implements _SpoolOut {
   final double? emptySpoolWeight;
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  final DateTime? firstUsedAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? lastUsedAt;
   final Map<String, dynamic> _extraFields;
   @override
@@ -5555,7 +5576,7 @@ class _$SpoolOutImpl implements _SpoolOut {
 
   @override
   String toString() {
-    return 'SpoolOut(id: $id, weightTotal: $weightTotal, weightUsed: $weightUsed, weightRemaining: $weightRemaining, percentRemaining: $percentRemaining, price: $price, purchaseDate: $purchaseDate, openedAt: $openedAt, archived: $archived, lotNumber: $lotNumber, notes: $notes, visibility: $visibility, filament: $filament, locationId: $locationId, volumeTotal: $volumeTotal, volumeUsed: $volumeUsed, volumeRemaining: $volumeRemaining, emptySpoolWeight: $emptySpoolWeight, lastUsedAt: $lastUsedAt, extraFields: $extraFields, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'SpoolOut(id: $id, weightTotal: $weightTotal, weightUsed: $weightUsed, weightRemaining: $weightRemaining, percentRemaining: $percentRemaining, price: $price, purchaseDate: $purchaseDate, openedAt: $openedAt, archived: $archived, lotNumber: $lotNumber, notes: $notes, visibility: $visibility, filament: $filament, locationId: $locationId, volumeTotal: $volumeTotal, volumeUsed: $volumeUsed, volumeRemaining: $volumeRemaining, emptySpoolWeight: $emptySpoolWeight, firstUsedAt: $firstUsedAt, lastUsedAt: $lastUsedAt, extraFields: $extraFields, createdAt: $createdAt, updatedAt: $updatedAt)';
   }
 
   @override
@@ -5596,6 +5617,8 @@ class _$SpoolOutImpl implements _SpoolOut {
                 other.volumeRemaining == volumeRemaining) &&
             (identical(other.emptySpoolWeight, emptySpoolWeight) ||
                 other.emptySpoolWeight == emptySpoolWeight) &&
+            (identical(other.firstUsedAt, firstUsedAt) ||
+                other.firstUsedAt == firstUsedAt) &&
             (identical(other.lastUsedAt, lastUsedAt) ||
                 other.lastUsedAt == lastUsedAt) &&
             const DeepCollectionEquality().equals(
@@ -5630,6 +5653,7 @@ class _$SpoolOutImpl implements _SpoolOut {
     volumeUsed,
     volumeRemaining,
     emptySpoolWeight,
+    firstUsedAt,
     lastUsedAt,
     const DeepCollectionEquality().hash(_extraFields),
     createdAt,
@@ -5681,6 +5705,8 @@ abstract class _SpoolOut implements SpoolOut {
     final double? volumeRemaining,
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     final double? emptySpoolWeight,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    final DateTime? firstUsedAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? lastUsedAt,
     final Map<String, dynamic> extraFields,
@@ -5740,6 +5766,9 @@ abstract class _SpoolOut implements SpoolOut {
   @override
   @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
   double? get emptySpoolWeight;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  DateTime? get firstUsedAt;
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get lastUsedAt;
@@ -6080,6 +6109,470 @@ abstract class _WeightAdjustment implements WeightAdjustment {
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$WeightAdjustmentImplCopyWith<_$WeightAdjustmentImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+SpoolUseRequest _$SpoolUseRequestFromJson(Map<String, dynamic> json) {
+  return _SpoolUseRequest.fromJson(json);
+}
+
+/// @nodoc
+mixin _$SpoolUseRequest {
+  @JsonKey(
+    name: 'useWeightG',
+    includeIfNull: false,
+    fromJson: _doubleFromJson,
+    toJson: _nullableDoubleToJson,
+  )
+  double? get useWeightG => throw _privateConstructorUsedError;
+  @JsonKey(
+    name: 'useLengthMm',
+    includeIfNull: false,
+    fromJson: _doubleFromJson,
+    toJson: _nullableDoubleToJson,
+  )
+  double? get useLengthMm => throw _privateConstructorUsedError;
+
+  /// Serializes this SpoolUseRequest to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of SpoolUseRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $SpoolUseRequestCopyWith<SpoolUseRequest> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $SpoolUseRequestCopyWith<$Res> {
+  factory $SpoolUseRequestCopyWith(
+    SpoolUseRequest value,
+    $Res Function(SpoolUseRequest) then,
+  ) = _$SpoolUseRequestCopyWithImpl<$Res, SpoolUseRequest>;
+  @useResult
+  $Res call({
+    @JsonKey(
+      name: 'useWeightG',
+      includeIfNull: false,
+      fromJson: _doubleFromJson,
+      toJson: _nullableDoubleToJson,
+    )
+    double? useWeightG,
+    @JsonKey(
+      name: 'useLengthMm',
+      includeIfNull: false,
+      fromJson: _doubleFromJson,
+      toJson: _nullableDoubleToJson,
+    )
+    double? useLengthMm,
+  });
+}
+
+/// @nodoc
+class _$SpoolUseRequestCopyWithImpl<$Res, $Val extends SpoolUseRequest>
+    implements $SpoolUseRequestCopyWith<$Res> {
+  _$SpoolUseRequestCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of SpoolUseRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? useWeightG = freezed, Object? useLengthMm = freezed}) {
+    return _then(
+      _value.copyWith(
+            useWeightG: freezed == useWeightG
+                ? _value.useWeightG
+                : useWeightG // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            useLengthMm: freezed == useLengthMm
+                ? _value.useLengthMm
+                : useLengthMm // ignore: cast_nullable_to_non_nullable
+                      as double?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$SpoolUseRequestImplCopyWith<$Res>
+    implements $SpoolUseRequestCopyWith<$Res> {
+  factory _$$SpoolUseRequestImplCopyWith(
+    _$SpoolUseRequestImpl value,
+    $Res Function(_$SpoolUseRequestImpl) then,
+  ) = __$$SpoolUseRequestImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(
+      name: 'useWeightG',
+      includeIfNull: false,
+      fromJson: _doubleFromJson,
+      toJson: _nullableDoubleToJson,
+    )
+    double? useWeightG,
+    @JsonKey(
+      name: 'useLengthMm',
+      includeIfNull: false,
+      fromJson: _doubleFromJson,
+      toJson: _nullableDoubleToJson,
+    )
+    double? useLengthMm,
+  });
+}
+
+/// @nodoc
+class __$$SpoolUseRequestImplCopyWithImpl<$Res>
+    extends _$SpoolUseRequestCopyWithImpl<$Res, _$SpoolUseRequestImpl>
+    implements _$$SpoolUseRequestImplCopyWith<$Res> {
+  __$$SpoolUseRequestImplCopyWithImpl(
+    _$SpoolUseRequestImpl _value,
+    $Res Function(_$SpoolUseRequestImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of SpoolUseRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? useWeightG = freezed, Object? useLengthMm = freezed}) {
+    return _then(
+      _$SpoolUseRequestImpl(
+        useWeightG: freezed == useWeightG
+            ? _value.useWeightG
+            : useWeightG // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        useLengthMm: freezed == useLengthMm
+            ? _value.useLengthMm
+            : useLengthMm // ignore: cast_nullable_to_non_nullable
+                  as double?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$SpoolUseRequestImpl implements _SpoolUseRequest {
+  const _$SpoolUseRequestImpl({
+    @JsonKey(
+      name: 'useWeightG',
+      includeIfNull: false,
+      fromJson: _doubleFromJson,
+      toJson: _nullableDoubleToJson,
+    )
+    this.useWeightG,
+    @JsonKey(
+      name: 'useLengthMm',
+      includeIfNull: false,
+      fromJson: _doubleFromJson,
+      toJson: _nullableDoubleToJson,
+    )
+    this.useLengthMm,
+  });
+
+  factory _$SpoolUseRequestImpl.fromJson(Map<String, dynamic> json) =>
+      _$$SpoolUseRequestImplFromJson(json);
+
+  @override
+  @JsonKey(
+    name: 'useWeightG',
+    includeIfNull: false,
+    fromJson: _doubleFromJson,
+    toJson: _nullableDoubleToJson,
+  )
+  final double? useWeightG;
+  @override
+  @JsonKey(
+    name: 'useLengthMm',
+    includeIfNull: false,
+    fromJson: _doubleFromJson,
+    toJson: _nullableDoubleToJson,
+  )
+  final double? useLengthMm;
+
+  @override
+  String toString() {
+    return 'SpoolUseRequest(useWeightG: $useWeightG, useLengthMm: $useLengthMm)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$SpoolUseRequestImpl &&
+            (identical(other.useWeightG, useWeightG) ||
+                other.useWeightG == useWeightG) &&
+            (identical(other.useLengthMm, useLengthMm) ||
+                other.useLengthMm == useLengthMm));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, useWeightG, useLengthMm);
+
+  /// Create a copy of SpoolUseRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$SpoolUseRequestImplCopyWith<_$SpoolUseRequestImpl> get copyWith =>
+      __$$SpoolUseRequestImplCopyWithImpl<_$SpoolUseRequestImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$SpoolUseRequestImplToJson(this);
+  }
+}
+
+abstract class _SpoolUseRequest implements SpoolUseRequest {
+  const factory _SpoolUseRequest({
+    @JsonKey(
+      name: 'useWeightG',
+      includeIfNull: false,
+      fromJson: _doubleFromJson,
+      toJson: _nullableDoubleToJson,
+    )
+    final double? useWeightG,
+    @JsonKey(
+      name: 'useLengthMm',
+      includeIfNull: false,
+      fromJson: _doubleFromJson,
+      toJson: _nullableDoubleToJson,
+    )
+    final double? useLengthMm,
+  }) = _$SpoolUseRequestImpl;
+
+  factory _SpoolUseRequest.fromJson(Map<String, dynamic> json) =
+      _$SpoolUseRequestImpl.fromJson;
+
+  @override
+  @JsonKey(
+    name: 'useWeightG',
+    includeIfNull: false,
+    fromJson: _doubleFromJson,
+    toJson: _nullableDoubleToJson,
+  )
+  double? get useWeightG;
+  @override
+  @JsonKey(
+    name: 'useLengthMm',
+    includeIfNull: false,
+    fromJson: _doubleFromJson,
+    toJson: _nullableDoubleToJson,
+  )
+  double? get useLengthMm;
+
+  /// Create a copy of SpoolUseRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$SpoolUseRequestImplCopyWith<_$SpoolUseRequestImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+SpoolMeasureRequest _$SpoolMeasureRequestFromJson(Map<String, dynamic> json) {
+  return _SpoolMeasureRequest.fromJson(json);
+}
+
+/// @nodoc
+mixin _$SpoolMeasureRequest {
+  @JsonKey(
+    name: 'grossWeightG',
+    fromJson: _doubleFromJson,
+    toJson: _doubleToJson,
+  )
+  double get grossWeightG => throw _privateConstructorUsedError;
+
+  /// Serializes this SpoolMeasureRequest to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of SpoolMeasureRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $SpoolMeasureRequestCopyWith<SpoolMeasureRequest> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $SpoolMeasureRequestCopyWith<$Res> {
+  factory $SpoolMeasureRequestCopyWith(
+    SpoolMeasureRequest value,
+    $Res Function(SpoolMeasureRequest) then,
+  ) = _$SpoolMeasureRequestCopyWithImpl<$Res, SpoolMeasureRequest>;
+  @useResult
+  $Res call({
+    @JsonKey(
+      name: 'grossWeightG',
+      fromJson: _doubleFromJson,
+      toJson: _doubleToJson,
+    )
+    double grossWeightG,
+  });
+}
+
+/// @nodoc
+class _$SpoolMeasureRequestCopyWithImpl<$Res, $Val extends SpoolMeasureRequest>
+    implements $SpoolMeasureRequestCopyWith<$Res> {
+  _$SpoolMeasureRequestCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of SpoolMeasureRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? grossWeightG = null}) {
+    return _then(
+      _value.copyWith(
+            grossWeightG: null == grossWeightG
+                ? _value.grossWeightG
+                : grossWeightG // ignore: cast_nullable_to_non_nullable
+                      as double,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$SpoolMeasureRequestImplCopyWith<$Res>
+    implements $SpoolMeasureRequestCopyWith<$Res> {
+  factory _$$SpoolMeasureRequestImplCopyWith(
+    _$SpoolMeasureRequestImpl value,
+    $Res Function(_$SpoolMeasureRequestImpl) then,
+  ) = __$$SpoolMeasureRequestImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(
+      name: 'grossWeightG',
+      fromJson: _doubleFromJson,
+      toJson: _doubleToJson,
+    )
+    double grossWeightG,
+  });
+}
+
+/// @nodoc
+class __$$SpoolMeasureRequestImplCopyWithImpl<$Res>
+    extends _$SpoolMeasureRequestCopyWithImpl<$Res, _$SpoolMeasureRequestImpl>
+    implements _$$SpoolMeasureRequestImplCopyWith<$Res> {
+  __$$SpoolMeasureRequestImplCopyWithImpl(
+    _$SpoolMeasureRequestImpl _value,
+    $Res Function(_$SpoolMeasureRequestImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of SpoolMeasureRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? grossWeightG = null}) {
+    return _then(
+      _$SpoolMeasureRequestImpl(
+        grossWeightG: null == grossWeightG
+            ? _value.grossWeightG
+            : grossWeightG // ignore: cast_nullable_to_non_nullable
+                  as double,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$SpoolMeasureRequestImpl implements _SpoolMeasureRequest {
+  const _$SpoolMeasureRequestImpl({
+    @JsonKey(
+      name: 'grossWeightG',
+      fromJson: _doubleFromJson,
+      toJson: _doubleToJson,
+    )
+    required this.grossWeightG,
+  });
+
+  factory _$SpoolMeasureRequestImpl.fromJson(Map<String, dynamic> json) =>
+      _$$SpoolMeasureRequestImplFromJson(json);
+
+  @override
+  @JsonKey(
+    name: 'grossWeightG',
+    fromJson: _doubleFromJson,
+    toJson: _doubleToJson,
+  )
+  final double grossWeightG;
+
+  @override
+  String toString() {
+    return 'SpoolMeasureRequest(grossWeightG: $grossWeightG)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$SpoolMeasureRequestImpl &&
+            (identical(other.grossWeightG, grossWeightG) ||
+                other.grossWeightG == grossWeightG));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, grossWeightG);
+
+  /// Create a copy of SpoolMeasureRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$SpoolMeasureRequestImplCopyWith<_$SpoolMeasureRequestImpl> get copyWith =>
+      __$$SpoolMeasureRequestImplCopyWithImpl<_$SpoolMeasureRequestImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$SpoolMeasureRequestImplToJson(this);
+  }
+}
+
+abstract class _SpoolMeasureRequest implements SpoolMeasureRequest {
+  const factory _SpoolMeasureRequest({
+    @JsonKey(
+      name: 'grossWeightG',
+      fromJson: _doubleFromJson,
+      toJson: _doubleToJson,
+    )
+    required final double grossWeightG,
+  }) = _$SpoolMeasureRequestImpl;
+
+  factory _SpoolMeasureRequest.fromJson(Map<String, dynamic> json) =
+      _$SpoolMeasureRequestImpl.fromJson;
+
+  @override
+  @JsonKey(
+    name: 'grossWeightG',
+    fromJson: _doubleFromJson,
+    toJson: _doubleToJson,
+  )
+  double get grossWeightG;
+
+  /// Create a copy of SpoolMeasureRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$SpoolMeasureRequestImplCopyWith<_$SpoolMeasureRequestImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 

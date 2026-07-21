@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/api/dio_provider.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/features/printing/data/printing_repository.dart';
@@ -45,6 +46,8 @@ class _StubController extends PrintingSpoolDetailController {
     required super.repository,
     required super.cancelToken,
     required SpoolOut spool,
+    SpoolOut? updatedSpool,
+    bool throwConflict = false,
   }) : super(spoolId: spoolId) {
     state = PrintingSpoolDetailState(
       spoolId: spoolId,
@@ -53,18 +56,56 @@ class _StubController extends PrintingSpoolDetailController {
       jobs: const [],
       mutationStatus: PrintingMutationStatus.idle,
     );
+    _updatedSpool = updatedSpool ?? spool;
+    _throwConflict = throwConflict;
   }
 
-  WeightAdjustment? lastAdjustment;
+  SpoolUseRequest? lastUseRequest;
+  SpoolMeasureRequest? lastMeasureRequest;
+  int useSpoolCalls = 0;
+  int measureSpoolCalls = 0;
+  late SpoolOut _updatedSpool;
+  int refreshCalls = 0;
+  late bool _throwConflict;
 
   @override
-  Future<void> adjustWeight(WeightAdjustment request) async {
-    lastAdjustment = request;
-    state = state.copyWith(mutationStatus: PrintingMutationStatus.success);
+  Future<void> useSpool(SpoolUseRequest request) async {
+    lastUseRequest = request;
+    useSpoolCalls++;
+    if (_throwConflict) {
+      state = state.copyWith(
+        mutationStatus: PrintingMutationStatus.failure,
+        error: const ConflictException(message: 'conflict'),
+      );
+    } else {
+      state = state.copyWith(
+        spool: _updatedSpool,
+        mutationStatus: PrintingMutationStatus.success,
+      );
+    }
+  }
+
+  @override
+  Future<void> measureSpool(SpoolMeasureRequest request) async {
+    lastMeasureRequest = request;
+    measureSpoolCalls++;
+    state = state.copyWith(
+      spool: _updatedSpool,
+      mutationStatus: PrintingMutationStatus.success,
+    );
+  }
+
+  @override
+  Future<void> refresh() async {
+    refreshCalls++;
   }
 }
 
-SpoolOut _spool({double weightTotal = 1000.0, double weightUsed = 250.0}) =>
+SpoolOut _spool({
+  double weightTotal = 1000.0,
+  double weightUsed = 250.0,
+  double? emptySpoolWeight,
+}) =>
     SpoolOut(
       id: 'spool-1',
       weightTotal: weightTotal,
@@ -75,111 +116,185 @@ SpoolOut _spool({double weightTotal = 1000.0, double weightUsed = 250.0}) =>
       notes: '',
       visibility: 'home',
       archived: false,
+      emptySpoolWeight: emptySpoolWeight,
     );
 
 void main() {
-  group('weight-adjust sheet — absolute weightRemaining setter', () {
-    testWidgets('submit sends weightUsed = weightTotal - newRemaining', (
+  group('weight-adjust sheet — 3 tabs', () {
+    testWidgets('renders all three tab labels', (tester) async {
+      final controller = _StubController(
+        spoolId: 'spool-1',
+        repository: PrintingRepository(_MockDio()),
+        cancelToken: CancelToken(),
+        spool: _spool(),
+      );
+
+      await tester.pumpWidget(_wrap(controller: controller));
+      await tester.pumpAndSettle();
+
+      expect(find.text('By weight (used)'), findsOneWidget);
+      expect(find.text('By length'), findsOneWidget);
+      expect(find.text('From scale'), findsOneWidget);
+    });
+
+    testWidgets('by-weight tab: enter value calls useSpool with useWeightG', (
       tester,
     ) async {
       final controller = _StubController(
         spoolId: 'spool-1',
         repository: PrintingRepository(_MockDio()),
         cancelToken: CancelToken(),
-        spool: _spool(weightTotal: 1000.0, weightUsed: 250.0),
+        spool: _spool(),
       );
 
       await tester.pumpWidget(_wrap(controller: controller));
       await tester.pumpAndSettle();
 
-      // Enter newRemaining = 600. weightUsed should compute to 1000 - 600 = 400.
-      await tester.enterText(find.byType(TextFormField).first, '600');
+      await tester.enterText(find.byType(TextField).first, '15.5');
       await tester.pumpAndSettle();
 
-      await tester.tap(find.widgetWithText(FilledButton, 'Save weight'));
+      // The default tab is "By weight (used)" — the submit button reads
+      // l10n.printingWeightAdjustSubmitUse(mode) which interpolates the
+      // tab label string. Tap the FilledButton.
+      await tester.tap(find.byType(FilledButton));
       await tester.pumpAndSettle();
 
-      expect(controller.lastAdjustment, isNotNull);
-      expect(controller.lastAdjustment!.weightUsed, 400.0);
+      expect(controller.useSpoolCalls, 1);
+      expect(controller.lastUseRequest?.useWeightG, 15.5);
+      expect(controller.lastUseRequest?.useLengthMm, null);
     });
 
-    testWidgets('slider clamps within 0..weightTotal range', (tester) async {
-      final controller = _StubController(
-        spoolId: 'spool-1',
-        repository: PrintingRepository(_MockDio()),
-        cancelToken: CancelToken(),
-        spool: _spool(weightTotal: 1000.0, weightUsed: 100.0),
-      );
-
-      await tester.pumpWidget(_wrap(controller: controller));
-      await tester.pumpAndSettle();
-
-      // Find the Slider — its min must be 0, max must be 1000.
-      final slider = tester.widget<Slider>(find.byType(Slider));
-      expect(slider.min, 0.0);
-      expect(slider.max, 1000.0);
-    });
-
-    testWidgets('out-of-range input shows error and disables Save', (
+    testWidgets('by-length tab: enter value calls useSpool with useLengthMm', (
       tester,
     ) async {
       final controller = _StubController(
         spoolId: 'spool-1',
         repository: PrintingRepository(_MockDio()),
         cancelToken: CancelToken(),
-        spool: _spool(weightTotal: 1000.0, weightUsed: 250.0),
+        spool: _spool(),
       );
 
       await tester.pumpWidget(_wrap(controller: controller));
       await tester.pumpAndSettle();
 
-      // Enter a value greater than weightTotal.
-      await tester.enterText(find.byType(TextFormField).first, '1500');
+      await tester.tap(find.text('By length'));
       await tester.pumpAndSettle();
 
-      // Save button must be disabled.
-      final saveButton = tester.widget<FilledButton>(
-        find.widgetWithText(FilledButton, 'Save weight'),
-      );
-      expect(saveButton.onPressed, isNull);
+      await tester.enterText(find.byType(TextField).first, '1500');
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byType(FilledButton));
+      await tester.pumpAndSettle();
+
+      expect(controller.useSpoolCalls, 1);
+      expect(controller.lastUseRequest?.useLengthMm, 1500);
+      expect(controller.lastUseRequest?.useWeightG, null);
     });
 
-    testWidgets('advanced delta helper still derives absolute weightUsed', (
+    testWidgets('from-scale tab: calls measureSpool with grossWeightG', (
       tester,
     ) async {
       final controller = _StubController(
         spoolId: 'spool-1',
         repository: PrintingRepository(_MockDio()),
         cancelToken: CancelToken(),
-        spool: _spool(weightTotal: 1000.0, weightUsed: 100.0),
+        spool: _spool(emptySpoolWeight: 230),
       );
 
       await tester.pumpWidget(_wrap(controller: controller));
       await tester.pumpAndSettle();
 
-      // Tap "Advanced" toggle to expose the delta helper.
-      await tester.tap(find.widgetWithText(TextButton, 'Advanced'));
+      await tester.tap(find.text('From scale'));
       await tester.pumpAndSettle();
 
-      // The advanced field appears. Enter a delta of -50 (consumed 50g more).
-      // newRemaining = currentRemaining(900) - 50 = 850 → weightUsed = 1000 - 850 = 150.
-      final advancedFields = find.byType(TextFormField);
-      await tester.enterText(advancedFields.at(1), '-50');
+      await tester.enterText(find.byType(TextField).first, '850');
       await tester.pumpAndSettle();
 
-      await tester.tap(find.widgetWithText(FilledButton, 'Save weight'));
+      await tester.tap(find.byType(FilledButton));
       await tester.pumpAndSettle();
 
-      expect(controller.lastAdjustment, isNotNull);
-      expect(controller.lastAdjustment!.weightUsed, 150.0);
+      expect(controller.measureSpoolCalls, 1);
+      expect(controller.lastMeasureRequest?.grossWeightG, 850);
     });
 
-    testWidgets('WeightAdjustment wire shape matches backend expectation', (
+    testWidgets('from-scale tab: grossWeightG <= tare shows inline error', (
       tester,
     ) async {
-      // Mirror the wire shape the sheet sends.
-      final body = WeightAdjustment(weightUsed: 400.0).toJson();
-      expect(body, <String, dynamic>{'weightUsed': 400.0});
+      final controller = _StubController(
+        spoolId: 'spool-1',
+        repository: PrintingRepository(_MockDio()),
+        cancelToken: CancelToken(),
+        spool: _spool(emptySpoolWeight: 230),
+      );
+
+      await tester.pumpWidget(_wrap(controller: controller));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('From scale'));
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byType(TextField).first, '100');
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byType(FilledButton));
+      await tester.pumpAndSettle();
+
+      expect(controller.measureSpoolCalls, 0);
+      expect(find.text('Gross weight must exceed empty spool weight'),
+          findsOneWidget);
+    });
+
+    testWidgets('409 conflict shows retry chip with Retry button', (
+      tester,
+    ) async {
+      final controller = _StubController(
+        spoolId: 'spool-1',
+        repository: PrintingRepository(_MockDio()),
+        cancelToken: CancelToken(),
+        spool: _spool(),
+        throwConflict: true,
+      );
+
+      await tester.pumpWidget(_wrap(controller: controller));
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byType(TextField).first, '5');
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byType(FilledButton));
+      await tester.pumpAndSettle();
+
+      // The flow auto-retries once after the first 409, then shows the
+      // final-state message. Either the retry prompt or the final
+      // message is acceptable evidence that the conflict UI fired.
+      final hasRetryPrompt = find
+          .text('Spool was modified by another operation. Retry?')
+          .evaluate()
+          .isNotEmpty;
+      final hasFinalMessage = find
+          .text('Could not apply change. Close the sheet and try again.')
+          .evaluate()
+          .isNotEmpty;
+      expect(hasRetryPrompt || hasFinalMessage, true);
+      // The auto-retry must have called refresh() once.
+      expect(controller.refreshCalls, 1);
+      // Two useSpool calls: initial + auto-retry
+      expect(controller.useSpoolCalls, 2);
+    });
+
+    test('Wire shape — SpoolUseRequest with useWeightG only', () {
+      final body = SpoolUseRequest(useWeightG: 10.5).toJson();
+      expect(body, <String, dynamic>{'useWeightG': 10.5});
+    });
+
+    test('Wire shape — SpoolUseRequest with useLengthMm only', () {
+      final body = SpoolUseRequest(useLengthMm: 1500).toJson();
+      expect(body, <String, dynamic>{'useLengthMm': 1500});
+    });
+
+    test('Wire shape — SpoolMeasureRequest with grossWeightG', () {
+      final body = SpoolMeasureRequest(grossWeightG: 850).toJson();
+      expect(body, <String, dynamic>{'grossWeightG': 850});
     });
   });
 }

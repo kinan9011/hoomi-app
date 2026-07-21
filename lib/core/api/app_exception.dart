@@ -73,3 +73,14 @@ class FilamentHasSpoolsException extends AppException {
     super.details,
   });
 }
+
+/// HTTP 409 — optimistic-concurrency retry exhaustion on spool weight write
+/// (`/use`, `/measure`, `/adjust-weight`). Caller should refetch the spool
+/// and offer the user a single manual retry.
+class ConflictException extends AppException {
+  const ConflictException({
+    required super.message,
+    super.code,
+    super.details,
+  });
+}

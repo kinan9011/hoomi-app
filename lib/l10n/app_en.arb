@@ -2644,6 +2644,108 @@
       }
     }
   },
+  "printingWeightAdjustModeByWeight": "By weight (used)",
+  "@printingWeightAdjustModeByWeight": {
+    "description": "Tab label for weight-based consumption"
+  },
+  "printingWeightAdjustModeByLength": "By length",
+  "@printingWeightAdjustModeByLength": {
+    "description": "Tab label for length-based consumption"
+  },
+  "printingWeightAdjustModeFromScale": "From scale",
+  "@printingWeightAdjustModeFromScale": {
+    "description": "Tab label for gross scale reading"
+  },
+  "printingWeightAdjustFieldWeightUsed": "Weight used (g)",
+  "@printingWeightAdjustFieldWeightUsed": {
+    "description": "Label for the weight-used field in by-weight tab"
+  },
+  "printingWeightAdjustFieldLengthUsed": "Length used (mm)",
+  "@printingWeightAdjustFieldLengthUsed": {
+    "description": "Label for the length-used field in by-length tab"
+  },
+  "printingWeightAdjustFieldGrossWeight": "Gross weight (g)",
+  "@printingWeightAdjustFieldGrossWeight": {
+    "description": "Label for the gross weight field in from-scale tab"
+  },
+  "printingWeightAdjustSubmitUse": "Use {mode}",
+  "@printingWeightAdjustSubmitUse": {
+    "description": "Submit button label for by-weight and by-length tabs",
+    "placeholders": {
+      "mode": {
+        "type": "String",
+        "example": "weight"
+      }
+    }
+  },
+  "printingWeightAdjustSubmitRecord": "Record measurement",
+  "@printingWeightAdjustSubmitRecord": {
+    "description": "Submit button label for from-scale tab"
+  },
+  "printingWeightAdjustHelperDensity": "Filament density: {density} g/cm³, diameter: {diameter} mm",
+  "@printingWeightAdjustHelperDensity": {
+    "description": "Helper text shown under the length tab showing filament density and diameter used by the backend for length-to-weight conversion",
+    "placeholders": {
+      "density": {
+        "type": "String",
+        "example": "1.24"
+      },
+      "diameter": {
+        "type": "String",
+        "example": "1.75"
+      }
+    }
+  },
+  "printingWeightAdjustHelperTare": "Empty spool tare: {tare} g",
+  "@printingWeightAdjustHelperTare": {
+    "description": "Helper text shown under the scale tab showing the empty-spool tare weight",
+    "placeholders": {
+      "tare": {
+        "type": "String",
+        "example": "230"
+      }
+    }
+  },
+  "printingWeightAdjustErrorChooseOne": "Choose one of: weight or length",
+  "@printingWeightAdjustErrorChooseOne": {
+    "description": "Inline error when both weight and length fields are supplied"
+  },
+  "printingWeightAdjustErrorNegative": "Value must be non-negative",
+  "@printingWeightAdjustErrorNegative": {
+    "description": "Inline error when a numeric field is negative"
+  },
+  "printingWeightAdjustErrorBelowTare": "Gross weight must exceed empty spool weight",
+  "@printingWeightAdjustErrorBelowTare": {
+    "description": "Inline error when scale tab gross weight is at or below the empty-spool tare"
+  },
+  "printingWeightAdjustErrorGeneric": "Invalid value. Check the input and try again.",
+  "@printingWeightAdjustErrorGeneric": {
+    "description": "Generic inline error for unexpected 422 responses"
+  },
+  "printingWeightAdjustErrorConflict": "Spool was modified by another operation. Retry?",
+  "@printingWeightAdjustErrorConflict": {
+    "description": "Inline error surfaced when the server returns HTTP 409 (optimistic-concurrency retry exhaustion). Retry button rendered next to the message."
+  },
+  "printingWeightAdjustRetry": "Retry",
+  "@printingWeightAdjustRetry": {
+    "description": "Label for the retry button shown on a 409 conflict"
+  },
+  "printingWeightAdjustErrorConflictFinal": "Could not apply change. Close the sheet and try again.",
+  "@printingWeightAdjustErrorConflictFinal": {
+    "description": "Message shown after a 409 retry attempt also fails. Close button replaces the retry button."
+  },
+  "printingConsumptionFirstUsed": "First used",
+  "@printingConsumptionFirstUsed": {
+    "description": "Label for the firstUsedAt timestamp on spool detail screen"
+  },
+  "printingConsumptionLastUsed": "Last used",
+  "@printingConsumptionLastUsed": {
+    "description": "Label for the lastUsedAt timestamp on spool detail screen"
+  },
+  "printingConsumptionNotYetUsed": "Not yet used",
+  "@printingConsumptionNotYetUsed": {
+    "description": "Fallback value when firstUsedAt / lastUsedAt timestamps are null on a spool"
+  },
   "printingJobFormTitleCreate": "New Print Job",
   "@printingJobFormTitleCreate": {
     "description": "Sheet title for job form (create mode)"

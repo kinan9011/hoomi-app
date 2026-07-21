@@ -5699,6 +5699,77 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get printingWeightAdjustModeByWeight => 'By weight (used)';
+
+  @override
+  String get printingWeightAdjustModeByLength => 'By length';
+
+  @override
+  String get printingWeightAdjustModeFromScale => 'From scale';
+
+  @override
+  String get printingWeightAdjustFieldWeightUsed => 'Weight used (g)';
+
+  @override
+  String get printingWeightAdjustFieldLengthUsed => 'Length used (mm)';
+
+  @override
+  String get printingWeightAdjustFieldGrossWeight => 'Gross weight (g)';
+
+  @override
+  String printingWeightAdjustSubmitUse(String mode) {
+    return 'Use $mode';
+  }
+
+  @override
+  String get printingWeightAdjustSubmitRecord => 'Record measurement';
+
+  @override
+  String printingWeightAdjustHelperDensity(String density, String diameter) {
+    return 'Filament density: $density g/cm³, diameter: $diameter mm';
+  }
+
+  @override
+  String printingWeightAdjustHelperTare(String tare) {
+    return 'Empty spool tare: $tare g';
+  }
+
+  @override
+  String get printingWeightAdjustErrorChooseOne =>
+      'Choose one of: weight or length';
+
+  @override
+  String get printingWeightAdjustErrorNegative => 'Value must be non-negative';
+
+  @override
+  String get printingWeightAdjustErrorBelowTare =>
+      'Gross weight must exceed empty spool weight';
+
+  @override
+  String get printingWeightAdjustErrorGeneric =>
+      'Invalid value. Check the input and try again.';
+
+  @override
+  String get printingWeightAdjustErrorConflict =>
+      'Spool was modified by another operation. Retry?';
+
+  @override
+  String get printingWeightAdjustRetry => 'Retry';
+
+  @override
+  String get printingWeightAdjustErrorConflictFinal =>
+      'Could not apply change. Close the sheet and try again.';
+
+  @override
+  String get printingConsumptionFirstUsed => 'First used';
+
+  @override
+  String get printingConsumptionLastUsed => 'Last used';
+
+  @override
+  String get printingConsumptionNotYetUsed => 'Not yet used';
+
+  @override
   String get printingJobFormTitleCreate => 'New Print Job';
 
   @override

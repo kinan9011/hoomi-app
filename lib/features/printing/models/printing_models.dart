@@ -394,6 +394,8 @@ class SpoolOut with _$SpoolOut {
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     double? emptySpoolWeight,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    DateTime? firstUsedAt,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? lastUsedAt,
     @Default(<String, dynamic>{}) Map<String, dynamic> extraFields,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -431,6 +433,53 @@ class WeightAdjustment with _$WeightAdjustment {
 
   factory WeightAdjustment.fromJson(Map<String, dynamic> json) =>
       _$WeightAdjustmentFromJson(json);
+}
+
+/// Atomic consumption: supply EITHER `useWeightG` OR `useLengthMm`.
+///
+/// Both `includeIfNull: false` so the wire body contains only the supplied
+/// field — never `{"useWeightG": null, "useLengthMm": null}`. The backend
+/// enforces "exactly one" via 422; the sheet's validation layer also
+/// prevents both being non-null at submit time.
+@freezed
+class SpoolUseRequest with _$SpoolUseRequest {
+  const factory SpoolUseRequest({
+    @JsonKey(
+      name: 'useWeightG',
+      includeIfNull: false,
+      fromJson: _doubleFromJson,
+      toJson: _nullableDoubleToJson,
+    )
+    double? useWeightG,
+    @JsonKey(
+      name: 'useLengthMm',
+      includeIfNull: false,
+      fromJson: _doubleFromJson,
+      toJson: _nullableDoubleToJson,
+    )
+    double? useLengthMm,
+  }) = _SpoolUseRequest;
+
+  factory SpoolUseRequest.fromJson(Map<String, dynamic> json) =>
+      _$SpoolUseRequestFromJson(json);
+}
+
+/// Atomic scale reading: record the gross weight on a scale. Backend
+/// derives the consumption delta from `(weightTotal - (gross - tare)) -
+/// weightUsed` and clamps to ≥0.
+@freezed
+class SpoolMeasureRequest with _$SpoolMeasureRequest {
+  const factory SpoolMeasureRequest({
+    @JsonKey(
+      name: 'grossWeightG',
+      fromJson: _doubleFromJson,
+      toJson: _doubleToJson,
+    )
+    required double grossWeightG,
+  }) = _SpoolMeasureRequest;
+
+  factory SpoolMeasureRequest.fromJson(Map<String, dynamic> json) =>
+      _$SpoolMeasureRequestFromJson(json);
 }
 
 // ─── Print Job Models ────────────────────────────────────────────────────────
