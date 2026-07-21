@@ -5,8 +5,8 @@ milestone_name: Printing v1.3 Frontend
 current_phase: 151
 current_phase_name: C
 status: in_progress
-stopped_at: Phase 152 context gathered
-last_updated: "2026-07-21T15:31:47.190Z"
+stopped_at: Phase 152 UI-SPEC approved
+last_updated: "2026-07-21T16:01:44.865Z"
 last_activity: 2026-07-21
 last_activity_desc: Phase 151 complete (merge 32a9da2e)
 progress:
@@ -70,6 +70,6 @@ Run `/gsd-discuss-phase 152` to begin Phase D (External catalog browse + import;
 
 ## Session
 
-**Last session:** 2026-07-21T15:31:47.185Z
-**Stopped at:** Phase 152 context gathered
-**Resume file:** .planning/phases/hoomi_app-152-external-catalog-browse-import-qr-scanner-d/152-CONTEXT.md
+**Last session:** 2026-07-21T16:01:44.860Z
+**Stopped at:** Phase 152 UI-SPEC approved
+**Resume file:** .planning/phases/hoomi_app-152-external-catalog-browse-import-qr-scanner-d/152-UI-SPEC.md
