@@ -6,6 +6,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/logging/logs.dart';
 import '../../../core/websocket/websocket_event.dart';
 import '../../../core/websocket/websocket_provider.dart';
+import 'printing_filaments_controller.dart';
+import 'printing_label_presets_controller.dart';
+import 'printing_manufacturers_controller.dart';
+import 'printing_printers_controller.dart';
+import 'printing_settings_controller.dart';
+import 'printing_spool_detail_controller.dart';
+import 'printing_spools_controller.dart';
 
 /// Phase 92: surfaces server-pushed `printing.spool.low` and
 /// `printing.spool.empty` events as local notifications.
@@ -27,6 +34,14 @@ import '../../../core/websocket/websocket_provider.dart';
 /// dashboard screen via [printingAutoArchiveSnackbarHandler] — we
 /// dispatch through a top-level function pointer to keep this listener
 /// free of widget dependencies (no BuildContext available here).
+///
+/// Phase 154: extends the handler map to cover all 16 new durable
+/// printing.* topics from backend v1.3 § DOC-02 (filament, manufacturer,
+/// spool, printer, settings, label-preset CRUD). The class name
+/// historically named "spool" but it is now the printing-feature WS
+/// listener; the public provider name is unchanged to avoid churn.
+/// Each new topic invalidates the matching Riverpod list/detail
+/// provider — controllers' own auto-load covers the refetch.
 class PrintingSpoolEventState {
   const PrintingSpoolEventState({this.initialized = false});
   final bool initialized;
@@ -92,7 +107,53 @@ class PrintingSpoolEventListener
       printingSpoolLow: _onSpoolLow,
       printingSpoolEmpty: _onSpoolEmpty,
       printingSpoolUpdated: _onSpoolUpdated,
+      // Phase 154: 16 new durable topics invalidate their matching
+      // Riverpod providers. Controllers handle the actual refetch via
+      // their auto-load factories (printing_*_controller.dart providers
+      // chain `..load()` / `..refresh()` on construction).
+      printingFilamentCreated: (_) =>
+          _ref.invalidate(printingFilamentsControllerProvider),
+      printingFilamentUpdated: (_) =>
+          _ref.invalidate(printingFilamentsControllerProvider),
+      printingFilamentDeleted: (_) =>
+          _ref.invalidate(printingFilamentsControllerProvider),
+      printingManufacturerCreated: (_) =>
+          _ref.invalidate(printingManufacturersControllerProvider),
+      printingManufacturerUpdated: (_) =>
+          _ref.invalidate(printingManufacturersControllerProvider),
+      printingManufacturerDeleted: (_) =>
+          _ref.invalidate(printingManufacturersControllerProvider),
+      printingSpoolCreated: (_) =>
+          _ref.invalidate(printingSpoolsControllerProvider),
+      printingSpoolDeleted: (_) =>
+          _ref.invalidate(printingSpoolsControllerProvider),
+      printingSpoolBatch: _onSpoolBatch,
+      printingPrinterCreated: (_) =>
+          _ref.invalidate(printingPrintersControllerProvider),
+      printingPrinterUpdated: (_) =>
+          _ref.invalidate(printingPrintersControllerProvider),
+      printingPrinterDeleted: (_) =>
+          _ref.invalidate(printingPrintersControllerProvider),
+      printingSettingsUpdated: (_) =>
+          _ref.invalidate(printingSettingsControllerProvider),
+      printingLabelPresetCreated: (_) =>
+          _ref.invalidate(printingLabelPresetsControllerProvider),
+      printingLabelPresetUpdated: (_) =>
+          _ref.invalidate(printingLabelPresetsControllerProvider),
+      printingLabelPresetDeleted: (_) =>
+          _ref.invalidate(printingLabelPresetsControllerProvider),
     );
+  }
+
+  /// Aggregate handler for `printing.spool.batch`. One list invalidation +
+  /// one invalidation per detail-family id, regardless of `action`. The
+  /// action field is server-tagged for traceability; the local cache diff
+  /// is reconstructed on next read by the controller's auto-load.
+  void _onSpoolBatch(WsEventPrintingSpoolBatch e) {
+    _ref.invalidate(printingSpoolsControllerProvider);
+    for (final id in e.ids) {
+      _ref.invalidate(printingSpoolDetailControllerProvider(id));
+    }
   }
 
   Future<void> _onSpoolLow(WsEventPrintingSpoolLow e) async {
