@@ -507,6 +507,18 @@ class _DetailGrid extends StatelessWidget {
             ? DateFormat('MMM d, y').format(spool.openedAt!)
             : '—',
       ),
+      _GridRow(
+        label: l10n.printingConsumptionFirstUsed,
+        value: spool.firstUsedAt != null
+            ? DateFormat.yMMMd().add_Hm().format(spool.firstUsedAt!)
+            : l10n.printingConsumptionNotYetUsed,
+      ),
+      _GridRow(
+        label: l10n.printingConsumptionLastUsed,
+        value: spool.lastUsedAt != null
+            ? DateFormat.yMMMd().add_Hm().format(spool.lastUsedAt!)
+            : l10n.printingConsumptionNotYetUsed,
+      ),
     ];
 
     return Column(
