@@ -28,6 +28,9 @@ class PrintingCatalogState {
     required this.isRefreshing,
     this.error,
     this.selected = const <String, ExternalFilament>{},
+    this.previewItems = const <ExternalFilament>[],
+    this.previewSourceFormat = '',
+    this.isPreviewActive = false,
   });
 
   const PrintingCatalogState.initial()
@@ -40,7 +43,10 @@ class PrintingCatalogState {
       items = const <ExternalFilament>[],
       isRefreshing = false,
       error = null,
-      selected = const <String, ExternalFilament>{};
+      selected = const <String, ExternalFilament>{},
+      previewItems = const <ExternalFilament>[],
+      previewSourceFormat = '',
+      isPreviewActive = false;
 
   final PrintingCatalogStatus status;
   final String query;
@@ -53,8 +59,17 @@ class PrintingCatalogState {
   final Object? error;
   final Map<String, ExternalFilament> selected;
 
+  /// When [isPreviewActive] is true, the table renders [previewItems] in
+  /// place of the cached official catalog with a "Preview" source chip.
+  /// The URL is intentionally not stored per task spec (one-time, never
+  /// persisted).
+  final List<ExternalFilament> previewItems;
+  final String previewSourceFormat;
+  final bool isPreviewActive;
+
   int get selectedCount => selected.length;
   bool isSelected(String id) => selected.containsKey(id);
+  bool get isOverSelectionCap => selected.length > 100;
 
   PrintingCatalogState copyWith({
     PrintingCatalogStatus? status,
@@ -68,6 +83,9 @@ class PrintingCatalogState {
     Object? error,
     bool clearError = false,
     Map<String, ExternalFilament>? selected,
+    List<ExternalFilament>? previewItems,
+    String? previewSourceFormat,
+    bool? isPreviewActive,
   }) => PrintingCatalogState(
     status: status ?? this.status,
     query: query ?? this.query,
@@ -78,6 +96,9 @@ class PrintingCatalogState {
     items: items ?? this.items,
     isRefreshing: isRefreshing ?? this.isRefreshing,
     selected: selected ?? this.selected,
+    previewItems: previewItems ?? this.previewItems,
+    previewSourceFormat: previewSourceFormat ?? this.previewSourceFormat,
+    isPreviewActive: isPreviewActive ?? this.isPreviewActive,
     error: clearError ? null : (error ?? this.error),
   );
 }
@@ -136,6 +157,53 @@ class PrintingCatalogController extends StateNotifier<PrintingCatalogState> {
   }
 
   void clearSelection() => state = state.copyWith(selected: const {});
+
+  /// Drops successfully-imported externalIds from the selection so the user
+  /// can retry just the failures/skips from a mixed result.
+  void pruneSelection(Iterable<String> externalIds) {
+    if (externalIds.isEmpty) {
+      clearSelection();
+      return;
+    }
+    final keep = state.selected.keys.toSet()..removeAll(externalIds);
+    final next = <String, ExternalFilament>{
+      for (final id in keep)
+        if (state.selected.containsKey(id)) id: state.selected[id]!,
+    };
+    state = state.copyWith(selected: next, clearError: true);
+  }
+
+  /// Swaps the visible table to a one-time preview source. Caller passes
+  /// already-normalized [ExternalFilament]s (built from the JSON preview
+  /// response) so the existing row layout + checkbox machinery work
+  /// unchanged.
+  void setPreviewItems(List<ExternalFilament> items, {String sourceFormat = ''}) {
+    state = state.copyWith(
+      previewItems: items,
+      previewSourceFormat: sourceFormat,
+      isPreviewActive: true,
+      // Drop accumulated selection when switching sources so users don't
+      // accidentally import a mix of cached + preview rows.
+      selected: const <String, ExternalFilament>{},
+      clearError: true,
+    );
+  }
+
+  /// Returns the table to the cached official catalog and clears the
+  /// preview selection.
+  void resetPreview() {
+    state = state.copyWith(
+      previewItems: const <ExternalFilament>[],
+      previewSourceFormat: '',
+      isPreviewActive: false,
+      selected: const <String, ExternalFilament>{},
+      clearError: true,
+    );
+  }
+
+  /// Read-only accessor for the latest state. UI can also watch the
+  /// `printingCatalogControllerProvider` directly when reactivity is wanted.
+  PrintingCatalogState get current => state;
   @override
   void dispose() {
     _searchDebounce?.cancel();

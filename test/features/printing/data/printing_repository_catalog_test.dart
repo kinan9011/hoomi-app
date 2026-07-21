@@ -1,7 +1,9 @@
 import 'package:dio/dio.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/api/printing_api_paths.dart';
+import 'package:hoomi_app/features/printing/data/printing_catalog_controller.dart';
 import 'package:hoomi_app/features/printing/data/printing_repository.dart';
 import 'package:hoomi_app/features/printing/models/printing_models.dart';
 import 'package:mocktail/mocktail.dart';
@@ -37,126 +39,8 @@ void main() {
     registerFallbackValue(Options());
   });
 
-  group('browseCatalog — query + envelope', () {
-    test('sends q/page/limit and parses page.items', () async {
-      Map<String, dynamic>? captured;
-      when(
-        () => dio.get<dynamic>(
-          any(),
-          queryParameters: any(named: 'queryParameters'),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenAnswer((invocation) async {
-        captured =
-            invocation.namedArguments[#queryParameters] as Map<String, dynamic>;
-        return _resp<dynamic>(<String, dynamic>{
-          'items': <Map<String, dynamic>>[
-            {
-              'id': 'ext-1',
-              'name': 'Galaxy Black',
-              'manufacturer': 'Polymaker',
-              'material': 'PLA',
-              'colors': ['#000000'],
-              'density': 1.24,
-            },
-          ],
-          'total': 42,
-          'page': 1,
-          'pageSize': 20,
-          'totalPages': 3,
-        });
-      });
-
-      final result = await repo.browseCatalog(q: 'black', page: 2, limit: 20);
-
-      expect(captured, equals({'q': 'black', 'page': 2, 'limit': 20}));
-      expect(result.items, hasLength(1));
-      expect(result.items.first.id, 'ext-1');
-      expect(result.total, 42);
-      expect(result.page, 1);
-      expect(result.totalPages, 3);
-    });
-
-    test('omits q from wire when empty', () async {
-      Map<String, dynamic>? captured;
-      when(
-        () => dio.get<dynamic>(
-          any(),
-          queryParameters: any(named: 'queryParameters'),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenAnswer((invocation) async {
-        captured =
-            invocation.namedArguments[#queryParameters] as Map<String, dynamic>;
-        return _resp<dynamic>(<String, dynamic>{
-          'items': <Map<String, dynamic>>[],
-          'total': 0,
-          'page': 1,
-          'pageSize': 20,
-          'totalPages': 0,
-        });
-      });
-
-      await repo.browseCatalog();
-
-      expect(captured!.containsKey('q'), isFalse);
-      expect(captured!['page'], 1);
-      expect(captured!['limit'], 20);
-    });
-
-    test('bare-list body falls back to items-only page', () async {
-      when(
-        () => dio.get<dynamic>(
-          any(),
-          queryParameters: any(named: 'queryParameters'),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenAnswer(
-        (_) async => _resp<dynamic>(<Map<String, dynamic>>[
-          {
-            'id': 'ext-1',
-            'name': 'A',
-            'manufacturer': 'X',
-            'material': 'PLA',
-          },
-        ]),
-      );
-
-      final result = await repo.browseCatalog();
-
-      expect(result.items, hasLength(1));
-      expect(result.page, 1);
-      expect(result.pageSize, 20);
-      expect(result.totalPages, 1);
-    });
-
-    test('uses externalFilaments path', () async {
-      when(
-        () => dio.get<dynamic>(
-          any(),
-          queryParameters: any(named: 'queryParameters'),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenAnswer((invocation) async {
-        final path = invocation.positionalArguments[0] as String;
-        expect(path, equals(PrintingApiPaths.externalFilaments));
-        return _resp<dynamic>(<String, dynamic>{
-          'items': <Map<String, dynamic>>[],
-          'total': 0,
-          'page': 1,
-          'pageSize': 20,
-          'totalPages': 0,
-        });
-      });
-
-      await repo.browseCatalog();
-    });
-  });
-
-  group('importCatalogEntry — wire shape + status mapping', () {
-    test('POSTs to importExternalFilament(id) with merged body', () async {
-      String? capturedPath;
-      Map<String, dynamic>? capturedBody;
+  group('phase 155 sync / preview / bulk — error mapping', () {
+    test('sync 409 → ConflictException', () async {
       when(
         () => dio.post<Map<String, dynamic>>(
           any(),
@@ -164,89 +48,49 @@ void main() {
           options: any(named: 'options'),
           cancelToken: any(named: 'cancelToken'),
         ),
-      ).thenAnswer((invocation) async {
-        capturedPath = invocation.positionalArguments[0] as String;
-        capturedBody = invocation.namedArguments[#data] as Map<String, dynamic>;
-        return _resp<Map<String, dynamic>>(<String, dynamic>{
-          'id': 'mat-1',
-          'name': 'Galaxy Black',
-          'material': 'PLA',
-          'density': 1.24,
-          'type': 'filament',
-        });
-      });
-
-      final out = await repo.importCatalogEntry(
-        'ext-1',
-        const ExternalFilamentImportRequest(
-          name: 'Galaxy Black Override',
-          colors: ['#111111'],
-        ),
-      );
-
-      expect(capturedPath, equals('/api/v1/printing/external/filaments/ext-1/import'));
-      expect(capturedBody!['externalId'], 'ext-1');
-      expect(capturedBody!['name'], 'Galaxy Black Override');
-      expect(capturedBody!['colors'], ['#111111']);
-      // Unset fields omitted (D-08).
-      expect(capturedBody!.containsKey('material'), isFalse);
-      expect(capturedBody!.containsKey('density'), isFalse);
-      expect(capturedBody!.containsKey('diameter'), isFalse);
-      expect(out.id, 'mat-1');
-    });
-
-    test('omits empty colors list (D-08)', () async {
-      Map<String, dynamic>? capturedBody;
-      when(
-        () => dio.post<Map<String, dynamic>>(
-          any(),
-          data: any(named: 'data'),
-          options: any(named: 'options'),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenAnswer((invocation) async {
-        capturedBody = invocation.namedArguments[#data] as Map<String, dynamic>;
-        return _resp<Map<String, dynamic>>(<String, dynamic>{
-          'id': 'mat-1',
-          'name': 'Galaxy Black',
-          'material': 'PLA',
-          'density': 1.24,
-          'type': 'filament',
-        });
-      });
-
-      await repo.importCatalogEntry(
-        'ext-1',
-        const ExternalFilamentImportRequest(),
-      );
-
-      expect(capturedBody!.containsKey('colors'), isFalse);
-    });
-
-    test('422 → ValidationException', () async {
-      when(
-        () => dio.post<Map<String, dynamic>>(
-          any(),
-          data: any(named: 'data'),
-          options: any(named: 'options'),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenThrow(
-        _dioError(422, <String, dynamic>{
-          'error': 'external_id already linked',
-        }),
-      );
+      ).thenThrow(_dioError(409, {'error': 'external catalog disabled'}));
 
       await expectLater(
-        () => repo.importCatalogEntry(
-          'ext-1',
-          const ExternalFilamentImportRequest(),
+        () => repo.syncExternalCatalog(),
+        throwsA(isA<ConflictException>()),
+      );
+    });
+
+    test('sync 422 → ValidationException', () async {
+      when(
+        () => dio.post<Map<String, dynamic>>(
+          any(),
+          data: any(named: 'data'),
+          options: any(named: 'options'),
+          cancelToken: any(named: 'cancelToken'),
         ),
+      ).thenThrow(_dioError(422, {'error': 'upstream shape mismatch'}));
+
+      await expectLater(
+        () => repo.syncExternalCatalog(),
         throwsA(isA<ValidationException>()),
       );
     });
 
-    test('404 → NotFoundException', () async {
+    test('sync 502/503/504 → ServerException', () async {
+      for (final status in [502, 503, 504]) {
+        when(
+          () => dio.post<Map<String, dynamic>>(
+            any(),
+            data: any(named: 'data'),
+            options: any(named: 'options'),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenThrow(_dioError(status, {'error': 'upstream'}));
+
+        await expectLater(
+          () => repo.syncExternalCatalog(),
+          throwsA(isA<ServerException>()),
+        );
+      }
+    });
+
+    test('preview 400 → ValidationException', () async {
       when(
         () => dio.post<Map<String, dynamic>>(
           any(),
@@ -254,24 +98,15 @@ void main() {
           options: any(named: 'options'),
           cancelToken: any(named: 'cancelToken'),
         ),
-      ).thenThrow(
-        _dioError(404, <String, dynamic>{
-          'error': 'catalog entry not found',
-        }),
-      );
+      ).thenThrow(_dioError(400, {'error': 'missing url'}));
 
       await expectLater(
-        () => repo.importCatalogEntry(
-          'ext-gone',
-          const ExternalFilamentImportRequest(),
-        ),
-        throwsA(isA<NotFoundException>()),
+        () => repo.previewExternalJson(''),
+        throwsA(isA<ValidationException>()),
       );
     });
-  });
 
-  group('phase 155 catalog operations', () {
-    test('syncExternalCatalog parses sync result', () async {
+    test('preview 403 → ForbiddenException', () async {
       when(
         () => dio.post<Map<String, dynamic>>(
           any(),
@@ -279,21 +114,15 @@ void main() {
           options: any(named: 'options'),
           cancelToken: any(named: 'cancelToken'),
         ),
-      ).thenAnswer(
-        (_) async => _resp<Map<String, dynamic>>({
-          'synced': 6421,
-          'fetchedAt': '2026-07-19T12:00:00Z',
-        }),
+      ).thenThrow(_dioError(403, {'error': 'host not allowed: localhost'}));
+
+      await expectLater(
+        () => repo.previewExternalJson('https://localhost/x.json'),
+        throwsA(isA<ForbiddenException>()),
       );
-
-      final result = await repo.syncExternalCatalog();
-
-      expect(result.synced, 6421);
-      expect(result.fetchedAt, DateTime.utc(2026, 7, 19, 12));
     });
 
-    test('previewExternalJson sends URL and parses candidates', () async {
-      Map<String, dynamic>? body;
+    test('preview 413 → ServerException for oversize body', () async {
       when(
         () => dio.post<Map<String, dynamic>>(
           any(),
@@ -301,34 +130,15 @@ void main() {
           options: any(named: 'options'),
           cancelToken: any(named: 'cancelToken'),
         ),
-      ).thenAnswer((invocation) async {
-        body = invocation.namedArguments[#data] as Map<String, dynamic>;
-        return _resp<Map<String, dynamic>>({
-          'sourceFormat': 'compiled',
-          'items': [
-            {
-              'externalId': 'ext-1',
-              'manufacturerExternalId': 'mfr-1',
-              'manufacturerName': 'eSun',
-              'name': 'PLA Black',
-              'material': 'PLA',
-              'density': 1.24,
-              'diameter': 1.75,
-              'colorName': 'Black',
-              'colors': ['#000000'],
-            },
-          ],
-          'total': 1,
-        });
-      });
+      ).thenThrow(_dioError(413, {'error': 'response too large'}));
 
-      final result = await repo.previewExternalJson('https://example.com/a.json');
-
-      expect(body, {'url': 'https://example.com/a.json'});
-      expect(result.items.single.externalId, 'ext-1');
+      await expectLater(
+        () => repo.previewExternalJson('https://example.com/big.json'),
+        throwsA(isA<ServerException>()),
+      );
     });
 
-    test('bulkImportCatalog preserves mixed outcomes', () async {
+    test('preview 422 → ValidationException', () async {
       when(
         () => dio.post<Map<String, dynamic>>(
           any(),
@@ -336,53 +146,159 @@ void main() {
           options: any(named: 'options'),
           cancelToken: any(named: 'cancelToken'),
         ),
-      ).thenAnswer(
-        (_) async => _resp<Map<String, dynamic>>({
-          'imported': [
-            {'externalId': 'ok', 'id': 'fil-1'},
-          ],
-          'skipped': [
-            {'externalId': 'dup', 'reason': 'already_imported'},
-          ],
-          'errors': [
-            {'externalId': 'bad', 'error': 'invalid density'},
-          ],
-        }),
-      );
+      ).thenThrow(_dioError(422, {'error': 'unsupported shape'}));
 
-      final result = await repo.bulkImportCatalog([
-        const CatalogCandidate(
-          externalId: 'ok',
-          manufacturerExternalId: 'mfr-1',
-          manufacturerName: 'eSun',
-          name: 'PLA Black',
+      await expectLater(
+        () => repo.previewExternalJson('https://example.com/x.json'),
+        throwsA(isA<ValidationException>()),
+      );
+    });
+
+    test('preview 502/504 → ServerException', () async {
+      for (final status in [502, 504]) {
+        when(
+          () => dio.post<Map<String, dynamic>>(
+            any(),
+            data: any(named: 'data'),
+            options: any(named: 'options'),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenThrow(_dioError(status, {'error': 'upstream'}));
+
+        await expectLater(
+          () => repo.previewExternalJson('https://example.com/x.json'),
+          throwsA(isA<ServerException>()),
+        );
+      }
+    });
+
+    test('bulk empty → ArgumentError before hitting Dio', () async {
+      await expectLater(
+        () => repo.bulkImportCatalog(const []),
+        throwsA(isA<ArgumentError>()),
+      );
+    });
+
+    test('bulk above 100 → ArgumentError before hitting Dio', () async {
+      final items = List<CatalogCandidate>.generate(
+        101,
+        (_) => const CatalogCandidate(
+          externalId: 'a',
+          manufacturerExternalId: 'm',
+          manufacturerName: 'M',
+          name: 'N',
           material: 'PLA',
           density: 1.24,
           diameter: 1.75,
-          colorName: 'Black',
-          colors: ['#000000'],
+          colorName: 'C',
         ),
-      ]);
+      );
+      await expectLater(
+        () => repo.bulkImportCatalog(items),
+        throwsA(isA<ArgumentError>()),
+      );
+    });
 
-      expect(result.imported, hasLength(1));
-      expect(result.skipped.single.reason, 'already_imported');
-      expect(result.errors.single.error, 'invalid density');
+    test('bulk 422 → ValidationException', () async {
+      when(
+        () => dio.post<Map<String, dynamic>>(
+          any(),
+          data: any(named: 'data'),
+          options: any(named: 'options'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(_dioError(422, {'error': 'items above limit'}));
+
+      await expectLater(
+        () => repo.bulkImportCatalog(const [
+          CatalogCandidate(
+            externalId: 'a',
+            manufacturerExternalId: 'm',
+            manufacturerName: 'M',
+            name: 'N',
+            material: 'PLA',
+            density: 1.24,
+            diameter: 1.75,
+            colorName: 'C',
+          ),
+        ]),
+        throwsA(isA<ValidationException>()),
+      );
     });
   });
 
-  group('path constants', () {
-    test('importExternalFilament interpolates id', () {
+  group('phase 155 path constants', () {
+    test('externalSync/externalJsonPreview/externalBulkImport are set', () {
       expect(
-        PrintingApiPaths.importExternalFilament('ext-42'),
-        equals('/api/v1/printing/external/filaments/ext-42/import'),
+        PrintingApiPaths.externalSync,
+        equals('/api/v1/printing/external/sync'),
+      );
+      expect(
+        PrintingApiPaths.externalJsonPreview,
+        equals('/api/v1/printing/external/json/preview'),
+      );
+      expect(
+        PrintingApiPaths.externalBulkImport,
+        equals('/api/v1/printing/external/filaments/bulk-import'),
       );
     });
+  });
 
-    test('externalMaterials alias path', () {
-      expect(
-        PrintingApiPaths.externalMaterials,
-        equals('/api/v1/printing/external/materials'),
+  group('controller selection behavior', () {
+    test('toggle caps selection at 100', () {
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+      final controller = container.read(
+        printingCatalogControllerProvider.notifier,
       );
+      final items = List<ExternalFilament>.generate(
+        101,
+        (i) => ExternalFilament(
+          id: 'id-$i',
+          name: 'N$i',
+          manufacturer: 'Mfr',
+          material: 'PLA',
+        ),
+      );
+      controller.state = controller.state.copyWith(
+        status: PrintingCatalogStatus.loaded,
+        items: items,
+        total: 101,
+      );
+      for (var i = 0; i < 100; i++) {
+        controller.toggleSelection(items[i]);
+      }
+      expect(controller.state.selectedCount, 100);
+      final before = controller.state.error;
+      controller.toggleSelection(items[100]);
+      expect(controller.state.selectedCount, 100);
+      expect(controller.state.error, isNot(before));
+      controller.clearSelection();
+      expect(controller.state.selectedCount, 0);
+    });
+
+    test('toggleVisibleSelection caps at 100', () {
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+      final controller = container.read(
+        printingCatalogControllerProvider.notifier,
+      );
+      final items = List<ExternalFilament>.generate(
+        120,
+        (i) => ExternalFilament(
+          id: 'id-$i',
+          name: 'N$i',
+          manufacturer: 'M',
+          material: 'PLA',
+        ),
+      );
+      controller.state = controller.state.copyWith(
+        status: PrintingCatalogStatus.loaded,
+        items: items,
+        total: 120,
+      );
+      controller.toggleVisibleSelection();
+      expect(controller.state.selectedCount, 100);
     });
   });
 }

@@ -12160,4 +12160,81 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get printingLocationPickerClear => 'Standort entfernen';
+
+  @override
+  String printingCatalogSelectedCount(int count) => 'Ausgewählt: $count';
+
+  @override
+  String get printingCatalogBulkImport => 'Auswahl importieren';
+
+  @override
+  String get printingCatalogBulkResults => 'Ergebnisse des Sammelimports';
+
+  @override
+  String get printingCatalogJsonPreview => 'JSON-URL importieren';
+
+  @override
+  String get printingCatalogDisabledTitle => 'Externer Katalog deaktiviert';
+
+  @override
+  String get printingCatalogDisabledBody =>
+      'SpoolmanDB durchsuchen und Kandidaten importieren, sobald dies in den Druckeinstellungen aktiviert ist.';
+
+  @override
+  String get printingCatalogDisabledEnable => 'Druckeinstellungen öffnen';
+
+  @override
+  String get printingCatalogOptInTitle => 'Externen Katalog aktivieren?';
+
+  @override
+  String get printingCatalogOptInBody =>
+      'Dadurch wird der SpoolmanDB-Cache für diese Gruppe synchronisiert. Das Durchsuchen und Importieren aus dem öffentlichen Katalog erfordert Netzwerkzugriff.';
+
+  @override
+  String get printingCatalogOptInEnable => 'Aktivieren und synchronisieren';
+
+  @override
+  String get printingCatalogOptInCancel => 'Abbrechen';
+
+  @override
+  String printingCatalogOptInSyncFailed(String message) =>
+      'Synchronisierung fehlgeschlagen: $message. Einstellung ist aktiviert — später erneut versuchen.';
+
+  @override
+  String get printingCatalogJsonPreviewTitle => 'JSON-URL importieren';
+
+  @override
+  String get printingCatalogJsonPreviewUrlLabel => 'Öffentliche JSON-URL';
+
+  @override
+  String get printingCatalogJsonPreviewSubmit => 'Kandidaten vorschauen';
+
+  @override
+  String get printingCatalogJsonPreviewBack => 'Zurück zum offiziellen Katalog';
+
+  @override
+  String get printingCatalogJsonPreviewSource => 'Vorschau';
+
+  @override
+  String get printingCatalogJsonPreviewInvalidUrl =>
+      'HTTPS-URL eingeben (keine Anmeldedaten, keine privaten Hosts).';
+
+  @override
+  String printingCatalogJsonPreviewLoadFailed(String message) =>
+      'Vorschau fehlgeschlagen: $message';
+
+  @override
+  String get printingCatalogBulkResultImported => 'Importiert';
+
+  @override
+  String get printingCatalogBulkResultSkipped => 'Übersprungen';
+
+  @override
+  String get printingCatalogBulkResultErrors => 'Fehler';
+
+  @override
+  String printingCatalogBulkResultTruncate(int count) => 'Alle anzeigen ($count)';
+
+  @override
+  String get printingCatalogBulkResultClose => 'Fertig';
 }

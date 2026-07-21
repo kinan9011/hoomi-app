@@ -22351,6 +22351,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear location'**
   String get printingLocationPickerClear;
+
+  /// In en, this message translates to:
+  /// **'Selected: {count}'**
+  String printingCatalogSelectedCount(int count);
+
+  /// In en, this message translates to:
+  /// **'Import selected'**
+  String get printingCatalogBulkImport;
+
+  /// In en, this message translates to:
+  /// **'Bulk import results'**
+  String get printingCatalogBulkResults;
+
+  /// In en, this message translates to:
+  /// **'Import JSON URL'**
+  String get printingCatalogJsonPreview;
+
+  /// In en, this message translates to:
+  /// **'External catalog disabled'**
+  String get printingCatalogDisabledTitle;
+
+  /// In en, this message translates to:
+  /// **'Browse SpoolmanDB and import candidate filaments after enabling this in Printing settings.'**
+  String get printingCatalogDisabledBody;
+
+  /// In en, this message translates to:
+  /// **'Open Printing settings'**
+  String get printingCatalogDisabledEnable;
+
+  /// In en, this message translates to:
+  /// **'Enable external catalog?'**
+  String get printingCatalogOptInTitle;
+
+  /// In en, this message translates to:
+  /// **'This syncs the SpoolmanDB cache for this group. Browsing and importing from the public catalog requires network access.'**
+  String get printingCatalogOptInBody;
+
+  /// In en, this message translates to:
+  /// **'Enable and sync'**
+  String get printingCatalogOptInEnable;
+
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get printingCatalogOptInCancel;
+
+  /// In en, this message translates to:
+  /// **'Sync failed: {message}. Setting is enabled — try syncing again later.'**
+  String printingCatalogOptInSyncFailed(String message);
+
+  /// In en, this message translates to:
+  /// **'Import JSON URL'**
+  String get printingCatalogJsonPreviewTitle;
+
+  /// In en, this message translates to:
+  /// **'Public JSON URL'**
+  String get printingCatalogJsonPreviewUrlLabel;
+
+  /// In en, this message translates to:
+  /// **'Preview candidates'**
+  String get printingCatalogJsonPreviewSubmit;
+
+  /// In en, this message translates to:
+  /// **'Back to official catalog'**
+  String get printingCatalogJsonPreviewBack;
+
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get printingCatalogJsonPreviewSource;
+
+  /// In en, this message translates to:
+  /// **'Enter an HTTPS URL (no credentials, no private hosts).'**
+  String get printingCatalogJsonPreviewInvalidUrl;
+
+  /// In en, this message translates to:
+  /// **'Preview failed: {message}'**
+  String printingCatalogJsonPreviewLoadFailed(String message);
+
+  /// In en, this message translates to:
+  /// **'Imported'**
+  String get printingCatalogBulkResultImported;
+
+  /// In en, this message translates to:
+  /// **'Skipped'**
+  String get printingCatalogBulkResultSkipped;
+
+  /// In en, this message translates to:
+  /// **'Errors'**
+  String get printingCatalogBulkResultErrors;
+
+  /// In en, this message translates to:
+  /// **'Show all ({count})'**
+  String printingCatalogBulkResultTruncate(int count);
+
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get printingCatalogBulkResultClose;
 }
 
 class _AppLocalizationsDelegate

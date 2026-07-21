@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/api/app_exception.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
@@ -11,10 +12,13 @@ import '../../../core/widgets/hoomi_card.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/printing_catalog_controller.dart';
-import '../data/printing_repository.dart';
 import '../data/printing_filaments_controller.dart';
+import '../data/printing_repository.dart';
+import '../data/printing_settings_controller.dart';
 import '../models/printing_models.dart';
+import 'widgets/printing_catalog_bulk_result_dialog.dart';
 import 'widgets/printing_catalog_import_sheet.dart';
+import 'widgets/printing_catalog_json_preview_sheet.dart';
 import 'widgets/printing_filament_form_dialog.dart';
 
 class PrintingCatalogScreen extends ConsumerStatefulWidget {
@@ -50,7 +54,14 @@ class _PrintingCatalogScreenState extends ConsumerState<PrintingCatalogScreen> {
           IconButton(
             tooltip: l10n.printingCatalogRefreshSemantic,
             icon: const Icon(Icons.refresh),
-            onPressed: controller.refresh,
+            onPressed: state.isPreviewActive
+                ? controller.resetPreview
+                : controller.refresh,
+          ),
+          IconButton(
+            tooltip: l10n.printingCatalogJsonPreview,
+            icon: const Icon(Icons.cloud_download_outlined),
+            onPressed: () => _openJsonPreviewSheet(context),
           ),
         ],
         bottom: PreferredSize(
@@ -64,9 +75,12 @@ class _PrintingCatalogScreenState extends ConsumerState<PrintingCatalogScreen> {
             ),
             child: TextField(
               controller: _searchController,
+              enabled: !state.isPreviewActive,
               onChanged: controller.setSearchQuery,
               decoration: InputDecoration(
-                hintText: l10n.printingCatalogSearchHint,
+                hintText: state.isPreviewActive
+                    ? l10n.printingCatalogJsonPreviewSource
+                    : l10n.printingCatalogSearchHint,
                 prefixIcon: const Icon(Icons.search),
                 suffixIcon: _searchController.text.isEmpty
                     ? null
@@ -86,7 +100,9 @@ class _PrintingCatalogScreenState extends ConsumerState<PrintingCatalogScreen> {
         ),
       ),
       body: RefreshIndicator(
-        onRefresh: controller.refresh,
+        onRefresh: state.isPreviewActive
+            ? Future.value
+            : controller.refresh,
         child: _body(context, l10n, state, controller),
       ),
       bottomNavigationBar: state.totalPages > 1
@@ -106,6 +122,52 @@ class _PrintingCatalogScreenState extends ConsumerState<PrintingCatalogScreen> {
     PrintingCatalogState state,
     PrintingCatalogController controller,
   ) {
+    final settings = ref.watch(printingSettingsControllerProvider).settings;
+    final externalEnabled = settings?.externalCatalogEnabled ?? false;
+    if (!externalEnabled && !state.isPreviewActive) {
+      return ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        children: [
+          EmptyStateView(
+            icon: Icons.cloud_off_outlined,
+            title: l10n.printingCatalogDisabledTitle,
+            subtitle: l10n.printingCatalogDisabledBody,
+            action: FilledButton.icon(
+              key: const ValueKey('catalogEnableInSettings'),
+              icon: const Icon(Icons.settings_outlined),
+              label: Text(l10n.printingCatalogDisabledEnable),
+              onPressed: () => context.push(Routes.printingSettings_),
+            ),
+          ),
+        ],
+      );
+    }
+    if (state.isPreviewActive) {
+      return Column(
+        children: [
+          _PreviewSourceBanner(
+            l10n: l10n,
+            sourceFormat: state.previewSourceFormat,
+            onBack: controller.resetPreview,
+          ),
+          Expanded(
+            child: ListView.separated(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: const EdgeInsets.all(HoomiSpacing.md),
+              itemCount: state.previewItems.length,
+              separatorBuilder: (_, __) => const SizedBox(height: HoomiSpacing.sm),
+              itemBuilder: (context, index) => _CatalogRow(
+                item: state.previewItems[index],
+                selected: state.isSelected(state.previewItems[index].id),
+                onSelected: () =>
+                    controller.toggleSelection(state.previewItems[index]),
+                onTap: () => _openImport(context, state.previewItems[index]),
+              ),
+            ),
+          ),
+        ],
+      );
+    }
     if (state.status == PrintingCatalogStatus.loading && state.items.isEmpty) {
       return LoadingView(message: l10n.printingCatalogLoading);
     }
@@ -151,8 +213,73 @@ class _PrintingCatalogScreenState extends ConsumerState<PrintingCatalogScreen> {
     );
   }
 
+  Future<void> _openJsonPreviewSheet(BuildContext context) async {
+    final l10n = AppLocalizations.of(context)!;
+    final controller = ref.read(printingCatalogControllerProvider.notifier);
+    final repo = ref.read(printingRepositoryProvider);
+    bool busy = false;
+    Object? lastError;
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      showDragHandle: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(HoomiSpacing.radiusLg),
+        ),
+      ),
+      builder: (sheetContext) => StatefulBuilder(
+        builder: (sheetContext, setSheet) => PrintingCatalogJsonPreviewSheet(
+          isSubmitting: busy,
+          error: lastError,
+          onSubmit: (url) async {
+            setSheet(() {
+              busy = true;
+              lastError = null;
+            });
+            try {
+              final preview = await repo.previewExternalJson(url);
+              final mapped = <ExternalFilament>[];
+              for (final c in preview.items) {
+                mapped.add(
+                  ExternalFilament(
+                    id: c.externalId,
+                    name: c.name,
+                    manufacturer: c.manufacturerName,
+                    material: c.material,
+                    density: c.density,
+                    diameter: c.diameter,
+                    colors: c.colors,
+                  ),
+                );
+              }
+              controller.setPreviewItems(mapped, sourceFormat: preview.sourceFormat);
+              if (sheetContext.mounted) Navigator.of(sheetContext).pop();
+              if (mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(l10n.printingCatalogJsonPreviewSource)),
+                );
+              }
+            } on AppException catch (e) {
+              setSheet(() {
+                busy = false;
+                lastError = e.message;
+              });
+            } catch (e) {
+              setSheet(() {
+                busy = false;
+                lastError = e.toString();
+              });
+            }
+          },
+        ),
+      ),
+    );
+  }
+
   Future<void> _bulkImport(PrintingCatalogController controller) async {
-    final selected = controller.state.selected.values.toList();
+    final selected = controller.current.selected.values.toList();
     if (selected.isEmpty || selected.length > 100) return;
     try {
       final result = await ref
@@ -179,22 +306,23 @@ class _PrintingCatalogScreenState extends ConsumerState<PrintingCatalogScreen> {
       if (!mounted) return;
       await showDialog<void>(
         context: context,
-        builder: (_) => AlertDialog(
-          title: const Text('Bulk import results'),
-          content: Text(
-            'Imported: ${result.imported.length}\n'
-            'Skipped: ${result.skipped.length}\n'
-            'Errors: ${result.errors.length}',
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Close'),
-            ),
-          ],
-        ),
+        builder: (_) => PrintingCatalogBulkResultDialog(result: result),
       );
-      controller.clearSelection();
+      // Drop only the successfully-imported IDs from selection so the user
+      // can retry skipped/error rows immediately; remove preview when the
+      // bulk was triggered from a JSON preview.
+      final importedIds = result.imported.map((e) => e.externalId).toList();
+      if (importedIds.isNotEmpty) {
+        controller.pruneSelection(importedIds);
+      } else {
+        controller.clearSelection();
+      }
+      // Force a refresh of the cache / filament library so the dashboard
+      // shows the freshly imported materials without a manual pull.
+      await ref.read(printingFilamentsControllerProvider.notifier).refresh();
+      if (controller.current.isPreviewActive) {
+        controller.resetPreview();
+      }
     } catch (error) {
       if (!mounted) return;
       ScaffoldMessenger.of(
@@ -221,6 +349,54 @@ class _PrintingCatalogScreenState extends ConsumerState<PrintingCatalogScreen> {
         );
       }
     });
+  }
+}
+
+class _PreviewSourceBanner extends StatelessWidget {
+  const _PreviewSourceBanner({
+    required this.l10n,
+    required this.sourceFormat,
+    required this.onBack,
+  });
+  final AppLocalizations l10n;
+  final String sourceFormat;
+  final VoidCallback onBack;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    return Container(
+      margin: const EdgeInsets.fromLTRB(
+        HoomiSpacing.md,
+        HoomiSpacing.md,
+        HoomiSpacing.md,
+        0,
+      ),
+      padding: const EdgeInsets.all(HoomiSpacing.sm),
+      decoration: BoxDecoration(
+        color: colors.surfaceAlt,
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.cloud_outlined, size: 18, color: colors.inkMuted),
+          const SizedBox(width: HoomiSpacing.xs),
+          Expanded(
+            child: Text(
+              '${l10n.printingCatalogJsonPreviewSource}'
+              '${sourceFormat.isNotEmpty ? ' · $sourceFormat' : ''}',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ),
+          TextButton.icon(
+            key: const ValueKey('catalogPreviewBack'),
+            onPressed: onBack,
+            icon: const Icon(Icons.arrow_back, size: 16),
+            label: Text(l10n.printingCatalogJsonPreviewBack),
+          ),
+        ],
+      ),
+    );
   }
 }
 
@@ -303,13 +479,13 @@ class _PaginationFooter extends StatelessWidget {
     child: Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Text('Selected: ${state.selectedCount}'),
+        Text(l10n.printingCatalogSelectedCount(state.selectedCount)),
         const SizedBox(width: HoomiSpacing.sm),
         FilledButton(
-          onPressed: state.selectedCount == 0 || state.selectedCount > 100
+          onPressed: state.selectedCount == 0 || state.isOverSelectionCap
               ? null
               : onBulkImport,
-          child: const Text('Import selected'),
+          child: Text(l10n.printingCatalogBulkImport),
         ),
         const SizedBox(width: HoomiSpacing.sm),
         IconButton(

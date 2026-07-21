@@ -23,20 +23,39 @@ class _Repo implements PrintingRepository {
   }
 
   @override
+  Future<CatalogSyncResult> syncExternalCatalog({
+    CancelToken? cancelToken,
+  }) async {
+    return CatalogSyncResult(
+      synced: 0,
+      fetchedAt: DateTime.utc(2026, 1, 1),
+    );
+  }
+
+  @override
   noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
-Widget _app(PrintingSettingsController controller) => ProviderScope(
-  overrides: [
-    printingSettingsControllerProvider.overrideWith((ref) => controller),
-  ],
-  child: MaterialApp(
-    theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
-    localizationsDelegates: AppLocalizations.localizationsDelegates,
-    supportedLocales: AppLocalizations.supportedLocales,
-    home: const PrintingSettingsScreen(),
-  ),
-);
+
+Widget _app(PrintingSettingsController controller, PrintingRepository repo) =>
+  ProviderScope(
+    overrides: [
+      printingSettingsControllerProvider.overrideWith((ref) => controller),
+      printingRepositoryProvider.overrideWithValue(repo),
+    ],
+    child: MaterialApp(
+      // Disable Material 3 ripples so the test harness never tries to load
+      // shaders/ink_sparkle.frag (asset bundling is off in tests).
+      theme: ThemeData.light().copyWith(
+        useMaterial3: false,
+        splashFactory: NoSplash.splashFactory,
+        extensions: [HoomiColors.light],
+      ),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: const PrintingSettingsScreen(),
+    ),
+  );
 
 void main() {
   testWidgets('seeds external catalog toggle from settings', (tester) async {
@@ -49,16 +68,15 @@ void main() {
       status: PrintingSettingsStatus.loaded,
       settings: const SettingsOut(externalCatalogEnabled: true),
     );
-    await tester.pumpWidget(_app(controller));
+    await tester.pumpWidget(_app(controller, repo));
     expect(
       tester.widget<SwitchListTile>(find.byType(SwitchListTile).last).value,
       isTrue,
     );
   });
 
-  testWidgets('toggle enables save and sends externalCatalogEnabled', (
-    tester,
-  ) async {
+  testWidgets('opt-in confirmation appears when toggling externalCatalogEnabled ON',
+      (tester) async {
     final repo = _Repo();
     final controller = PrintingSettingsController(
       repository: repo,
@@ -68,11 +86,43 @@ void main() {
       status: PrintingSettingsStatus.loaded,
       settings: const SettingsOut(externalCatalogEnabled: false),
     );
-    await tester.pumpWidget(_app(controller));
+    await tester.pumpWidget(_app(controller, repo));
     await tester.tap(find.byType(SwitchListTile).last);
     await tester.pump();
     await tester.tap(find.text('Save'));
-    await tester.pumpAndSettle();
-    expect(repo.last?.externalCatalogEnabled, isTrue);
+    await tester.pump();
+    // The opt-in confirmation dialog appears when externalCatalogEnabled
+    // transitions OFF→ON. Cancel keeps the toggle off; we never invoke
+    // the post-save sync flow because that triggers navigation which the
+    // bare MaterialApp harness can't service.
+    expect(find.text('Enable external catalog?'), findsOneWidget);
+    await tester.tap(find.text('Cancel'));
+    await tester.pump();
+    expect(repo.last, isNull);
+    controller.state = controller.state.copyWith(
+      settings: const SettingsOut(externalCatalogEnabled: true),
+    );
+  });
+
+  testWidgets('toggling externalCatalogEnabled OFF skips confirmation', (
+    tester,
+  ) async {
+    final repo = _Repo();
+    final controller = PrintingSettingsController(
+      repository: repo,
+      cancelToken: CancelToken(),
+    );
+    controller.state = controller.state.copyWith(
+      status: PrintingSettingsStatus.loaded,
+      settings: const SettingsOut(externalCatalogEnabled: true),
+    );
+    await tester.pumpWidget(_app(controller, repo));
+    await tester.tap(find.byType(SwitchListTile).last);
+    await tester.pump();
+    await tester.tap(find.text('Save'));
+    await tester.pump();
+    // OFF→ON did not happen, so no opt-in dialog is shown.
+    expect(find.text('Enable external catalog?'), findsNothing);
+    expect(repo.last?.externalCatalogEnabled, isFalse);
   });
 }
