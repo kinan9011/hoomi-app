@@ -12,6 +12,7 @@ import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../l10n/app_localizations.dart';
+import '../data/printing_locations_controller.dart';
 import '../data/printing_spool_detail_controller.dart';
 import '../data/printing_spools_controller.dart';
 import '../models/printing_models.dart';
@@ -467,53 +468,61 @@ class _SpoolHeaderSection extends StatelessWidget {
 
 // ─── Detail Grid ──────────────────────────────────────────────────────────────
 
-class _DetailGrid extends StatelessWidget {
+class _DetailGrid extends ConsumerWidget {
   const _DetailGrid({required this.spool});
 
   final SpoolOut spool;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final textTheme = Theme.of(context).textTheme;
     final colors = Theme.of(context).extension<HoomiColors>()!;
+    final locations = ref.watch(printingLocationsControllerProvider).locations;
+    final resolvedName = spool.locationId == null
+        ? null
+        : locations
+              .where((loc) => loc.id == spool.locationId)
+              .map((loc) => loc.name)
+              .firstOrNull;
 
-    final rows = [
-      _GridRow(
+    final rows = <_DetailRow>[
+      _DetailRow(
         label: l10n.printingSpoolWeight,
         value: '${spool.weightTotal.toStringAsFixed(0)}g',
       ),
-      _GridRow(
+      _DetailRow(
         label: l10n.printingSpoolWeightRemaining,
         value: '${spool.weightRemaining.toStringAsFixed(0)}g',
       ),
-      _GridRow(
+      _DetailRow(
         label: l10n.printingSpoolPrice,
         value: spool.price > 0 ? spool.price.toStringAsFixed(2) : '—',
       ),
-      _GridRow(
+      _DetailRow(
         label: l10n.printingSpoolLocation,
-        value: spool.locationId ?? '—',
+        value: resolvedName ?? spool.locationId ?? '—',
+        locationId: spool.locationId,
       ),
-      _GridRow(
+      _DetailRow(
         label: l10n.printingSpoolPurchaseDate,
         value: spool.purchaseDate != null
             ? DateFormat('MMM d, y').format(spool.purchaseDate!)
             : '—',
       ),
-      _GridRow(
+      _DetailRow(
         label: l10n.printingSpoolOpenedAt,
         value: spool.openedAt != null
             ? DateFormat('MMM d, y').format(spool.openedAt!)
             : '—',
       ),
-      _GridRow(
+      _DetailRow(
         label: l10n.printingConsumptionFirstUsed,
         value: spool.firstUsedAt != null
             ? DateFormat.yMMMd().add_Hm().format(spool.firstUsedAt!)
             : l10n.printingConsumptionNotYetUsed,
       ),
-      _GridRow(
+      _DetailRow(
         label: l10n.printingConsumptionLastUsed,
         value: spool.lastUsedAt != null
             ? DateFormat.yMMMd().add_Hm().format(spool.lastUsedAt!)
@@ -524,29 +533,67 @@ class _DetailGrid extends StatelessWidget {
     return Column(
       children: rows
           .map(
-            (r) => Padding(
-              padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xs),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    r.label,
-                    style: textTheme.bodySmall?.copyWith(
-                      color: colors.inkMuted,
-                    ),
-                  ),
-                  Text(r.value, style: textTheme.bodySmall),
-                ],
-              ),
-            ),
+            (r) => _renderRow(context, textTheme, colors, r),
           )
           .toList(),
     );
   }
+
+  Widget _renderRow(
+    BuildContext context,
+    TextTheme textTheme,
+    HoomiColors colors,
+    _DetailRow r,
+  ) {
+    Widget valueWidget;
+    if (r.locationId != null) {
+      valueWidget = Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(r.value, style: textTheme.bodySmall),
+          const SizedBox(width: 4),
+          Icon(Icons.chevron_right, size: 16, color: colors.inkMuted),
+        ],
+      );
+    } else {
+      valueWidget = Text(r.value, style: textTheme.bodySmall);
+    }
+
+    final body = Padding(
+      padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xs),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            r.label,
+            style: textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+          ),
+          valueWidget,
+        ],
+      ),
+    );
+
+    if (r.locationId == null) return body;
+    return Semantics(
+      button: true,
+      label: 'Open location ${r.value}',
+      child: InkWell(
+        key: const Key('spoolDetailLocationCell'),
+        onTap: () =>
+            context.push(Routes.locationDetail_(id: r.locationId!)),
+        child: body,
+      ),
+    );
+  }
 }
 
-class _GridRow {
-  const _GridRow({required this.label, required this.value});
+class _DetailRow {
+  const _DetailRow({
+    required this.label,
+    required this.value,
+    this.locationId,
+  });
   final String label;
   final String value;
+  final String? locationId;
 }
