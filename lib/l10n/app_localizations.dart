@@ -22333,6 +22333,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Configure server URL in Settings to render this QR.'**
   String get printingQrMissingBaseUrl;
+
+  /// Title of the location picker bottom sheet on the spool form
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a location'**
+  String get printingLocationPickerTitle;
+
+  /// Empty-state copy in the location picker when /locations returns 0 rows
+  ///
+  /// In en, this message translates to:
+  /// **'No locations yet'**
+  String get printingLocationPickerEmpty;
+
+  /// Entry in the location picker that sets the selected location to null
+  ///
+  /// In en, this message translates to:
+  /// **'Clear location'**
+  String get printingLocationPickerClear;
 }
 
 class _AppLocalizationsDelegate
