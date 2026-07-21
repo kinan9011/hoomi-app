@@ -2,7 +2,7 @@
 phase: hoomi_app-152-external-catalog-browse-import-qr-scanner-d
 plan: 02
 subsystem: printing-ui
- tags: [flutter, riverpod, catalog, import, pagination, settings]
+tags: [flutter, riverpod, catalog, import, pagination, settings]
 requires:
   - phase: 152-01a
     provides: catalog DTOs, repository browse/import methods, settings field, QR parser
