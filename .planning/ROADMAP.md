@@ -38,14 +38,16 @@
 
 ### v7.8 Printing v1.3 Frontend (Phases 149-156)
 
-- [ ] **Phase 149: Filament/Manufacturer Metadata (A)** — backend v1.3 phase 19
-- [ ] **Phase 150: Atomic Consumption Primitive (B)** — backend v1.3 phase 20
-- [ ] **Phase 151: Auto-Archive & Weight Cascade (C)** — backend v1.3 phase 21
-- [x] **Phase 152: External Catalog Browse/Import + QR Scanner (D)** — backend v1.3 phase 22
-- [ ] **Phase 153: Label Presets CRUD (E)** — backend v1.3 phase 23
-- [ ] **Phase 154: WS Events + QR Rendering (F)** — backend v1.3 phase 24
-- [ ] **Phase 155: SpoolmanDB Sync + JSON Preview + Bulk Import (G)** — backend v1.3 phase 22 (bulk-import amendment)
-- [ ] **Phase 156: Ship Gate** — verification + analyze + integration tests
+- [x] **Phase 149: Filament/Manufacturer Metadata (A)** — backend v1.3 phase 19 — COMPLETE
+- [x] **Phase 150: Atomic Consumption Primitive (B)** — backend v1.3 phase 20 — COMPLETE
+- [x] **Phase 151: Auto-Archive & Weight Cascade (C)** — backend v1.3 phase 21 — COMPLETE
+- [x] **Phase 152: External Catalog Browse/Import + QR Scanner (D)** — backend v1.3 phase 22 — COMPLETE
+- [x] **Phase 153: Label Presets CRUD (E)** — backend v1.3 phase 23 — COMPLETE
+- [x] **Phase 154: WS Events + QR Rendering (F)** — backend v1.3 phase 24 — COMPLETE
+- [x] **Phase 155: SpoolmanDB Sync + JSON Preview + Bulk Import (G)** — backend v1.3 phase 22 (bulk-import amendment) — COMPLETE
+- [ ] **Phase 156: Ship Gate** — verification + analyze + integration tests — GAPS FOUND
+
+> Phase 156 verification (`.planning/phases/hoomi_app-156-ship-gate/156-VERIFICATION.md`) recorded `gaps_found` on 2026-07-22. Functional phases 149–155 are complete; milestone remains open until test, coverage, live-integration, deep-link, and audit blockers close.
 
 ---
 
@@ -276,14 +278,14 @@
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 149. Filament/Manufacturer Metadata (A) | 0/TBD | Not started | — |
-| 150. Atomic Consumption Primitive (B) | 0/TBD | Not started | — |
-| 151. Auto-Archive & Weight Cascade (C) | 0/TBD | Not started | — |
-| 152. External Catalog Browse/Import + QR Scanner (D) | 3/3 | Complete | 2026-07-21 |
-| 153. Label Presets CRUD (E) | 0/TBD | Not started | — |
-| 154. WS Events + QR Rendering (F) | 0/TBD | Not started | — |
-| 155. SpoolmanDB Bulk Import (G) | 0/TBD | Not started | — |
-| 156. Ship Gate | 0/TBD | Not started | — |
+| 149. Filament/Manufacturer Metadata (A) | 1/1 | Complete | 2026-07-21 |
+| 150. Atomic Consumption Primitive (B) | 1/1 | Complete | 2026-07-21 |
+| 151. Auto-Archive & Weight Cascade (C) | 1/1 | Complete | 2026-07-21 |
+| 152. External Catalog Browse/Import + QR Scanner (D) | 4/4 | Complete | 2026-07-21 |
+| 153. Label Presets CRUD (E) | 3/3 | Complete | 2026-07-21 |
+| 154. WS Events + QR Rendering (F) | 4/4 | Complete | 2026-07-21 |
+| 155. SpoolmanDB Bulk Import (G) | 5/5 | Complete | 2026-07-22 |
+| 156. Ship Gate | 0/TBD | Gaps found | 2026-07-22 |
 
 ## Coverage: v7.8 Requirements
 
@@ -304,4 +306,4 @@
 
 ---
 
-*Roadmap updated: 2026-07-21 (added Phase 155 (G) SpoolmanDB Sync + JSON Preview + Bulk Import; ship gate renumbered 155→156; 8 phases 149-156; 79 v1 REQ-IDs mapped)*
+*Roadmap updated: 2026-07-22 (Phase 156 ship-gate verification recorded gaps_found; functional phases 149–155 marked complete; 8 phases 149-156; 79 v1 REQ-IDs mapped)*

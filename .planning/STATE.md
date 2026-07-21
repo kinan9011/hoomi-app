@@ -2,19 +2,19 @@
 gsd_state_version: 1.0
 milestone: v7.8
 milestone_name: Printing v1.3 Frontend
-current_phase: 153
-current_phase_name: E
-status: complete
-stopped_at: Phase 153 Plan 03 complete
-last_updated: "2026-07-21T23:00:00Z"
-last_activity: 2026-07-21
-last_activity_desc: Phase 153 complete (plans 01, 02, 03)
+current_phase: 156
+current_phase_name: Ship Gate
+status: gaps_found
+stopped_at: Phase 156 ship gate verification
+last_updated: "2026-07-22T01:06:20+02:00"
+last_activity: 2026-07-22
+last_activity_desc: Phase 156 ship gate verification recorded gaps_found
 progress:
   total_phases: 8
-  completed_phases: 5
-  total_plans: 3
-  completed_plans: 3
-  percent: 62
+  completed_phases: 7
+  total_plans: 19
+  completed_plans: 19
+  percent: 88
 ---
 
 # Project State: Hoomi Flutter App
@@ -28,10 +28,10 @@ See: `.planning/PROJECT.md` (updated 2026-07-18)
 
 ## Current Position
 
-Phase: Phase 152 (D) complete
-Plan: All 3 plans done
-Status: Complete
-Last activity: 2026-07-21 — Phase 152 Plan 03 complete
+Phase: Phase 156 Ship Gate
+Plan: Verification complete with gaps_found
+Status: Blocked
+Last activity: 2026-07-22 — full ship-gate verification; 2 v7.8 widget failures and 8 additional criteria gaps recorded
 
 ## v7.8 scope
 
@@ -49,9 +49,9 @@ Implement Flutter frontend parity with backend v1.3 contract for the printing mo
 - [x] C (151) — Auto-archive-on-empty + weight cascade (spool/filament create) [backend 21] — COMPLETE
 - [x] D (152) — External catalog browse + import; QR deep-link scanner [backend 22] — COMPLETE
 - [x] E (153) — LabelPreset CRUD (15 fields, group-scoped, qrDisplayMode) [backend 23] — COMPLETE
-- [ ] F (154) — WS event refetch across 16 new topics; QR rendering mode mapping [backend 24]
-- [ ] G (155) — SpoolmanDB on-demand sync, arbitrary-URL JSON preview, multi-select bulk import (1-100, partial success) [backend 22 amendment]
-- [ ] Ship Gate (156) — flutter test --no-pub → 0 failures
+- [x] F (154) — WS event refetch across 16 new topics; QR rendering mode mapping [backend 24] — COMPLETE
+- [x] G (155) — SpoolmanDB on-demand sync, arbitrary-URL JSON preview, multi-select bulk import (1-100, partial success) [backend 22 amendment] — COMPLETE
+- [ ] Ship Gate (156) — verification + analyze + integration tests — GAPS FOUND
 
 ## v7.7 verdict (predecessor — known debt)
 
@@ -61,14 +61,14 @@ v7.7.1 cleanup is **separate scope** — outside v7.8.
 
 ## Next Action
 
-Run `/gsd-discuss-phase 153` to begin Phase E (Label Presets CRUD).
+Close Phase 156 gaps: restore catalog repository success/error mocks, complete listener and auto-archive widget coverage, fix analyzer/test debt, then rerun ship gate.
 
 ## Scope extension log
 
-**2026-07-21:** Backend team shipped an "Approved Design — External Catalog JSON + Bulk Import" amendment to phase 22 (`flutter-handoff-v1.3.md` lines 768–1162), superseding the single-import-only assumptions in the original Phase D scope. Added new **Phase 155 (G)** before the ship gate; ship gate renumbered **155 → 156**. Added **BULK-01..14** to `REQUIREMENTS.md` (65 → 79 v1 requirements). Updated `ROADMAP.md` (7 → 8 phases) and `PROJECT.md` (Phases A–F → A–G). No code changed — planning docs only; Phase G still needs `/gsd-discuss-phase` + `/gsd-plan-phase` before execution.
+**2026-07-22:** Phase 156 ship-gate verification recorded `gaps_found`; v7.8 functional phases 149–155 are delivered, but release gate remains open pending test, coverage, live-integration, deep-link, and milestone-audit closure.
 
 ## Session
 
-**Last session:** 2026-07-21T16:01:44.860Z
-**Stopped at:** Phase 152 UI-SPEC approved
-**Resume file:** .planning/phases/hoomi_app-152-external-catalog-browse-import-qr-scanner-d/152-UI-SPEC.md
+**Last session:** 2026-07-22T01:06:20+02:00
+**Stopped at:** Phase 156 ship-gate verification
+**Resume file:** .planning/phases/hoomi_app-156-ship-gate/156-VERIFICATION.md
