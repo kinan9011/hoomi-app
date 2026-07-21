@@ -46,7 +46,11 @@ Widget _app(
     printingSettingsControllerProvider.overrideWith((ref) => settings),
   ],
   child: MaterialApp(
-    theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
+    theme: ThemeData.light().copyWith(
+      useMaterial3: false,
+      splashFactory: NoSplash.splashFactory,
+      extensions: [HoomiColors.light],
+    ),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: const PrintingCatalogScreen(),
