@@ -350,12 +350,14 @@ class _PrintingDashboardScreenState
     return Scaffold(
       floatingActionButton: _selecting
           ? null
-          : FloatingActionButton(
+          : FloatingActionButton.extended(
               heroTag: null,
-              tooltip: l10n.printingFabTooltip,
-              onPressed: () => context.push(Routes.printingCreate_),
-              child: const Icon(Icons.add),
+              tooltip: l10n.printingScanSpoolFabTooltip,
+              icon: const Icon(Icons.qr_code_scanner),
+              label: Text(l10n.printingScanSpoolFabTooltip),
+              onPressed: () => context.push(Routes.printingScanPrinting_),
             ),
+
       body: SafeArea(
         child: RefreshIndicator(
           semanticsLabel: l10n.dashboardRefreshing,

@@ -58,6 +58,7 @@ import '../../features/printing/ui/printing_weight_history_screen.dart';
 import '../../features/profile/ui/edit_profile_screen.dart';
 import '../../features/profile/ui/profile_screen.dart';
 import '../../features/profile/ui/security_screen.dart';
+import '../../features/scanner/ui/printing_qr_scan_screen.dart';
 import '../../features/recipes/ui/meal_plan_calendar_screen.dart';
 import '../../features/recipes/ui/recipe_create_screen.dart';
 import '../../features/recipes/ui/recipe_detail_screen.dart';
@@ -215,6 +216,7 @@ final Map<String, ScreenFactory> screenFactories = {
   'printingCreate': (c, s) => const PrintingSpoolCreateScreen(),
   'printingMaterials': (c, s) => const PrintingMaterialsScreen(),
   'printingCatalog': (c, s) => const PrintingCatalogScreen(),
+  'printingScanPrinting': (c, s) => const PrintingQRScanScreen(),
   'printingManufacturers': (c, s) => const PrintingManufacturersScreen(),
   'printingPrinters': (c, s) => const PrintingPrintersListScreen(),
   'printingPrintersCreate': (c, s) => const PrintingPrintersListScreen(),

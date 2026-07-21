@@ -189,6 +189,13 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
                           onPressed: _submitManual,
                           child: Text(l10n.scannerManualEntrySubmit),
                         ),
+                        const SizedBox(width: HoomiSpacing.sm),
+                        OutlinedButton.icon(
+                          onPressed: () =>
+                              context.push(Routes.printingScanPrinting_),
+                          icon: const Icon(Icons.qr_code_scanner),
+                          label: Text(l10n.printingScanSpoolFallbackAction),
+                        ),
                       ],
                     ),
                   ),

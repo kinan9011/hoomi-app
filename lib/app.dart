@@ -8,7 +8,7 @@ import 'package:flutter_quill/flutter_quill.dart';
 
 import 'features/payments/data/payment_repository.dart';
 import 'features/payments/data/subscription_status_notifier.dart';
-import 'features/payments/models/subscription_models.dart';
+import 'features/printing/data/printing_qr_parser.dart';
 import 'core/logging/logs.dart';
 import 'core/routing/app_router.dart';
 import 'features/settings/data/locale_notifier.dart';
@@ -62,6 +62,16 @@ class _HoomiAppState extends ConsumerState<HoomiApp> {
 
   Future<void> _handleDeepLink(Uri uri) async {
     printLog('[App] deep link: $uri');
+    if (uri.scheme.toLowerCase() == 'web+hoomi') {
+      final id = extractSpoolUuid(uri.toString());
+      if (id == null) {
+        printLog('[App] unhandled web+hoomi payload: $uri');
+        return;
+      }
+      if (!mounted) return;
+      ref.read(goRouterProvider).go(Routes.printingSpoolDetail_(id: id));
+      return;
+    }
     if (!mounted || uri.scheme != 'hoomi') {
       return;
     }
