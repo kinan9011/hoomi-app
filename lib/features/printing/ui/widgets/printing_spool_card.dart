@@ -6,6 +6,7 @@ import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_card.dart';
 import '../../../../core/theme/appearance_notifier.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../models/printing_models.dart';
 import 'printing_weight_gauge.dart';
 
@@ -94,6 +95,17 @@ class PrintingSpoolCard extends ConsumerWidget {
                     remaining: spool.weightRemaining,
                     initial: spool.weightTotal,
                   ),
+                  if (spool.archived || spool.autoArchived) ...[
+                    const SizedBox(height: HoomiSpacing.xs),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: _ArchiveChip(
+                        isAuto: spool.autoArchived && !spool.archived,
+                        autoLabel: AppLocalizations.of(context)!.printingSpoolCardAutoArchived,
+                        manualLabel: AppLocalizations.of(context)!.printingSpoolCardUserArchived,
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -105,6 +117,62 @@ class PrintingSpoolCard extends ConsumerWidget {
               )
             else
               Icon(Icons.chevron_right, color: colors.inkMuted),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ArchiveChip extends StatelessWidget {
+  const _ArchiveChip({
+    required this.isAuto,
+    required this.autoLabel,
+    required this.manualLabel,
+  });
+
+  final bool isAuto;
+  final String autoLabel;
+  final String manualLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final textTheme = Theme.of(context).textTheme;
+    final label = isAuto ? autoLabel : manualLabel;
+    final bg = isAuto
+        ? colors.info.withValues(alpha: 0.08)
+        : colors.error.withValues(alpha: 0.12);
+    final fg = isAuto ? colors.info : colors.error;
+    final icon = isAuto ? Icons.archive_outlined : Icons.archive;
+    return Tooltip(
+      message: isAuto
+          ? 'Spool was archived automatically when empty'
+          : 'Spool was archived manually',
+      child: Container(
+        padding: const EdgeInsets.symmetric(
+          horizontal: HoomiSpacing.sm,
+          vertical: HoomiSpacing.xs,
+        ),
+        decoration: BoxDecoration(
+          color: bg,
+          borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
+          border: isAuto
+              ? Border.all(color: fg.withValues(alpha: 0.4), width: 1)
+              : null,
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 14, color: fg),
+            const SizedBox(width: HoomiSpacing.xs),
+            Text(
+              label,
+              style: textTheme.labelSmall?.copyWith(
+                color: fg,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
           ],
         ),
       ),
