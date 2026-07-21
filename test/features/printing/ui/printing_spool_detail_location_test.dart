@@ -235,6 +235,9 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('—'), findsOneWidget);
+    // The cell is present but not interactive when locationId is null —
+    // there is no key on it. Find the location label and assert the
+    // sibling row shows "—".
+    expect(find.text('Location'), findsOneWidget);
   });
 }

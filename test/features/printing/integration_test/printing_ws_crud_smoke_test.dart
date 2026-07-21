@@ -67,7 +67,7 @@ void main() {
           webSocketServiceProvider.overrideWithValue(ws),
           printingRepositoryProvider.overrideWithValue(repo),
           printingFilamentsControllerProvider.overrideWith(
-            (_) => _CountingFilamentsController(repository: repo),
+            (_) => _CountingFilamentsController(repository: repo)..load(),
           ),
         ],
       );
