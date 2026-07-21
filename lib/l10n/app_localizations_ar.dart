@@ -12109,4 +12109,81 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get printingLocationPickerClear => '[ar] Clear location';
+
+  @override
+  String get printingCatalogSelectedCount => 'المحدد: {count}';
+
+  @override
+  String get printingCatalogBulkImport => 'استيراد المحدد';
+
+  @override
+  String get printingCatalogBulkResults => 'نتائج الاستيراد الجماعي';
+
+  @override
+  String get printingCatalogJsonPreview => 'استيراد رابط JSON';
+
+  @override
+  String get printingCatalogDisabledTitle => 'كتالوج خارجي معطل';
+
+  @override
+  String get printingCatalogDisabledBody =>
+      'تصفّح SpoolmanDB واستورد المرشحين بعد تفعيل هذا من إعدادات الطباعة.';
+
+  @override
+  String get printingCatalogDisabledEnable => 'افتح إعدادات الطباعة';
+
+  @override
+  String get printingCatalogOptInTitle => 'تفعيل الكتالوج الخارجي؟';
+
+  @override
+  String get printingCatalogOptInBody =>
+      'هذا يزامن ذاكرة SpoolmanDB لهذه المجموعة. التصفح والاستيراد من الكتالوج العام يحتاجان اتصالاً بالشبكة.';
+
+  @override
+  String get printingCatalogOptInEnable => 'تفعيل ومزامنة';
+
+  @override
+  String get printingCatalogOptInCancel => 'إلغاء';
+
+  @override
+  String printingCatalogOptInSyncFailed(String message) =>
+      'فشل المزامنة: $message. الإعداد مفعّل — أعد المحاولة لاحقاً.';
+
+  @override
+  String get printingCatalogJsonPreviewTitle => 'استيراد رابط JSON';
+
+  @override
+  String get printingCatalogJsonPreviewUrlLabel => 'رابط JSON عام';
+
+  @override
+  String get printingCatalogJsonPreviewSubmit => 'معاينة المرشحين';
+
+  @override
+  String get printingCatalogJsonPreviewBack => 'العودة إلى الكتالوج الرسمي';
+
+  @override
+  String get printingCatalogJsonPreviewSource => 'معاينة';
+
+  @override
+  String get printingCatalogJsonPreviewInvalidUrl =>
+      'أدخل رابط HTTPS (بدون بيانات اعتماد وبدون مضيفي شبكات خاصة).';
+
+  @override
+  String printingCatalogJsonPreviewLoadFailed(String message) =>
+      'فشل المعاينة: $message';
+
+  @override
+  String get printingCatalogBulkResultImported => 'تم الاستيراد';
+
+  @override
+  String get printingCatalogBulkResultSkipped => 'تم التجاوز';
+
+  @override
+  String get printingCatalogBulkResultErrors => 'أخطاء';
+
+  @override
+  String printingCatalogBulkResultTruncate(int count) => 'عرض الكل ($count)';
+
+  @override
+  String get printingCatalogBulkResultClose => 'تم';
 }

@@ -12139,4 +12139,82 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get printingLocationPickerClear => 'Clear location';
+
+  @override
+  String get printingCatalogSelectedCount => 'Selected: {count}';
+
+  @override
+  String get printingCatalogBulkImport => 'Import selected';
+
+  @override
+  String get printingCatalogBulkResults => 'Bulk import results';
+
+  @override
+  String get printingCatalogJsonPreview => 'Import JSON URL';
+
+  @override
+  String get printingCatalogDisabledTitle => 'External catalog disabled';
+
+  @override
+  String get printingCatalogDisabledBody =>
+      'Browse SpoolmanDB and import candidate filaments after enabling this in Printing settings.';
+
+  @override
+  String get printingCatalogDisabledEnable => 'Open Printing settings';
+
+  @override
+  String get printingCatalogOptInTitle => 'Enable external catalog?';
+
+  @override
+  String get printingCatalogOptInBody =>
+      'This syncs the SpoolmanDB cache for this group. Browsing and importing from the public catalog requires network access.';
+
+  @override
+  String get printingCatalogOptInEnable => 'Enable and sync';
+
+  @override
+  String get printingCatalogOptInCancel => 'Cancel';
+
+  @override
+  String printingCatalogOptInSyncFailed(String message) =>
+      'Sync failed: $message. Setting is enabled — try syncing again later.';
+
+  @override
+  String get printingCatalogJsonPreviewTitle => 'Import JSON URL';
+
+  @override
+  String get printingCatalogJsonPreviewUrlLabel => 'Public JSON URL';
+
+  @override
+  String get printingCatalogJsonPreviewSubmit => 'Preview candidates';
+
+  @override
+  String get printingCatalogJsonPreviewBack => 'Back to official catalog';
+
+  @override
+  String get printingCatalogJsonPreviewSource => 'Preview';
+
+  @override
+  String get printingCatalogJsonPreviewInvalidUrl =>
+      'Enter an HTTPS URL (no credentials, no private hosts).';
+
+  @override
+  String printingCatalogJsonPreviewLoadFailed(String message) =>
+      'Preview failed: $message';
+
+  @override
+  String get printingCatalogBulkResultImported => 'Imported';
+
+  @override
+  String get printingCatalogBulkResultSkipped => 'Skipped';
+
+  @override
+  String get printingCatalogBulkResultErrors => 'Errors';
+
+  @override
+  String printingCatalogBulkResultTruncate(int count) =>
+      'Show all ($count)';
+
+  @override
+  String get printingCatalogBulkResultClose => 'Done';
 }
