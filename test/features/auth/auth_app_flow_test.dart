@@ -223,7 +223,11 @@ void main() {
     );
     await tester.pump();
 
-    expect(find.text('Checking your Hoomi session...'), findsOneWidget);
+    expect(find.text('hoomi'), findsOneWidget);
+    
+    // Fast-forward fake time to allow the splash timer to complete
+    // so the test runner doesn't hang at teardown.
+    await tester.pump(const Duration(milliseconds: 1500));
   });
 
   testWidgets(
@@ -358,10 +362,16 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Home Pulse'), findsOneWidget);
-    expect(find.text('Sign Out'), findsOneWidget);
 
+    // Navigate to Settings
+    await tester.tap(find.text('Settings'));
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 500));
+
+    expect(find.text('Sign Out'), findsOneWidget);
     await tester.tap(find.text('Sign Out'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 500));
 
     expect(controller.didLogout, isTrue);
     expect(find.text('Welcome back'), findsOneWidget);

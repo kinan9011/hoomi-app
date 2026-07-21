@@ -11646,4 +11646,69 @@ class AppLocalizationsEn extends AppLocalizations {
   String subscriptionNextBilling(String date) {
     return 'Next: $date';
   }
+
+  @override
+  String get settingsMenuNotificationLog => 'Notification Log';
+
+  @override
+  String get settingsMenuNotificationChannels => 'Notification Channels';
+
+  @override
+  String settingsStorageUsage(String used, String limit) {
+    return 'Storage: $used MB / $limit MB';
+  }
+
+  @override
+  String get appearanceCustomAccentTitle => 'Custom accent color';
+
+  @override
+  String get appearanceCustomAccentDefault => 'Default palette';
+
+  @override
+  String get appearanceCustomAccentReset => 'Reset';
+
+  @override
+  String get toolsBackupExportFailed => 'Backup export failed.';
+
+  @override
+  String get toolsSelectModules => 'Select Modules';
+
+  @override
+  String get toolsDeselectAll => 'Deselect All';
+
+  @override
+  String get toolsSelectAll => 'Select All';
+
+  @override
+  String get toolsExport => 'Export';
+
+  @override
+  String get toolsImportStrategy => 'Import Strategy';
+
+  @override
+  String get toolsImportStrategyMerge => 'Merge — add new, keep existing';
+
+  @override
+  String get toolsImportStrategyReplace => 'Replace — overwrite all data';
+
+  @override
+  String get toolsImportStrategySkip => 'Skip duplicates — only add new';
+
+  @override
+  String get toolsContinue => 'Continue';
+
+  @override
+  String get toolsImportFailed => 'Import failed.';
+
+  @override
+  String get toolsOperationDone => 'Done.';
+
+  @override
+  String get toolsOperationFailed => 'Operation failed.';
+
+  @override
+  String get toolsWipeInventory => 'Inventory wiped.';
+
+  @override
+  String get toolsWipeFailed => 'Wipe failed.';
 }

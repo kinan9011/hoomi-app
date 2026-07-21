@@ -60,6 +60,23 @@
 - [ ] **CAT-10**: QR scanner screen decodes `{baseUrl}/printing/spools/{id}` HTTP URL and navigates to spool detail
 - [ ] **CAT-11**: QR scanner `FAB` available from printing module home + scanner fallback
 
+### External Catalog Bulk Import (Phase G)
+
+- [ ] **BULK-01**: `Settings` model gains `externalCatalogEnabled` (bool, default `false`); read on `GET /printing/settings`, flipped via `PUT /printing/settings`
+- [ ] **BULK-02**: "Import from catalog" entry point beside "Add Material" on the materials screen
+- [ ] **BULK-03**: Opt-in flow — when `externalCatalogEnabled=false`, show confirmation dialog; on accept, save setting then `POST /printing/external/sync` before showing catalog; skip forced sync if cache already populated
+- [ ] **BULK-04**: On-demand sync via `POST /printing/external/sync` with loading state + success (`{synced, fetchedAt}`) and error mapping (409 not-enabled, 502/504 upstream, 422 shape, 503 syncer unavailable)
+- [ ] **BULK-05**: Catalog rows gain multi-select checkboxes; select-visible-page; selection persists across pagination; visible selection count
+- [ ] **BULK-06**: "Import selected" action capped at 100 items; blocked/disabled when 0 or >100 selected
+- [ ] **BULK-07**: Bulk import via `POST /printing/external/filaments/bulk-import {items: CatalogCandidate[]}` (1–100 items); partial-success handling — valid rows import even if siblings fail
+- [ ] **BULK-08**: Result dialog after bulk import shows imported/skipped(reason)/errors(error) counts + per-item details; user stays on the catalog page
+- [ ] **BULK-09**: "Import JSON URL" form — arbitrary public HTTPS URL → `POST /printing/external/json/preview {url}`; renders normalized candidates in the same selectable table; URL never persisted
+- [ ] **BULK-10**: Preview error mapping: 400 (missing/invalid URL), 403 (blocked scheme/credential/host/private-address/redirect), 413 (>25 MiB), 422 (malformed JSON/unsupported shape/invalid fields/>5000 candidates), 502 (DNS/conn/TLS/non-2xx), 504 (15s timeout)
+- [ ] **BULK-11**: Source indicator distinguishes URL-preview results from the official cache + "Back to official catalog" control
+- [ ] **BULK-12**: New `@freezed` models in `printing_models.dart`: `CatalogCandidate`, `CatalogPreview`, `CatalogBulkImportResult` (+ `CatalogImportSuccess`/`CatalogImportSkip`/`CatalogImportError`), `CatalogSyncResult`
+- [ ] **BULK-13**: New path constants in `printing_api_paths.dart` (`externalSync`, `externalJsonPreview`, `externalBulkImport`) + repo methods in `printing_repository.dart` (`syncExternalCatalog`, `previewExternalJson`, `bulkImportCatalog`)
+- [ ] **BULK-14**: WS event `printing.filament.created` triggers materials/filaments provider refetch after a bulk import
+
 ### Label Presets (Phase E)
 
 - [ ] **LBL-01**: User can list label presets via `GET /printing/label-presets?page&limit`
@@ -134,12 +151,13 @@
 | EVT-01..13 | F | Pending |
 | QR-01..06 | F | Pending |
 | LOC-01..02 | A or C (depending on cascade rules) | Pending |
+| BULK-01..14 | G | Pending |
 
 **Coverage:**
-- v1 requirements: 65 total (52 functional + 13 metadata WS)
-- Mapped to phases: 65
+- v1 requirements: 79 total (66 functional + 13 metadata WS)
+- Mapped to phases: 79
 - Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-07-18 — derived from `flutter-handoff-v1.3.md` v1.3 Consolidated contract*
-*Last updated: 2026-07-18 after initial definition*
+*Last updated: 2026-07-21 — added BULK-01..14 (Phase G: SpoolmanDB sync + JSON preview + bulk import)*

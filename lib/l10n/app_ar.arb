@@ -3502,5 +3502,36 @@
   "subscriptionStatusCancelled": "ملغى",
   "subscriptionStatusPaused": "متوقف مؤقتا",
   "subscriptionStatusActive": "نشط",
-  "subscriptionNextBilling": "التالي: {date}"
+  "subscriptionNextBilling": "التالي: {date}",
+  "settingsMenuNotificationLog": "[ar] Notification Log",
+  "settingsMenuNotificationChannels": "[ar] Notification Channels",
+  "settingsStorageUsage": "Storage: {used} MB / {limit} MB",
+  "@settingsStorageUsage": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "appearanceCustomAccentTitle": "[ar] Custom accent color",
+  "appearanceCustomAccentDefault": "[ar] Default palette",
+  "appearanceCustomAccentReset": "[ar] Reset",
+  "toolsBackupExportFailed": "[ar] Backup export failed.",
+  "toolsSelectModules": "[ar] Select Modules",
+  "toolsDeselectAll": "[ar] Deselect All",
+  "toolsSelectAll": "[ar] Select All",
+  "toolsExport": "[ar] Export",
+  "toolsImportStrategy": "[ar] Import Strategy",
+  "toolsImportStrategyMerge": "[ar] Merge — add new, keep existing",
+  "toolsImportStrategyReplace": "[ar] Replace — overwrite all data",
+  "toolsImportStrategySkip": "[ar] Skip duplicates — only add new",
+  "toolsContinue": "[ar] Continue",
+  "toolsImportFailed": "[ar] Import failed.",
+  "toolsOperationDone": "[ar] Done.",
+  "toolsOperationFailed": "[ar] Operation failed.",
+  "toolsWipeInventory": "[ar] Inventory wiped.",
+  "toolsWipeFailed": "[ar] Wipe failed."
 }

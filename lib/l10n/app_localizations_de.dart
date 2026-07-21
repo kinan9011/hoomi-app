@@ -3431,7 +3431,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get toolsBackupExportSuccess => 'Backup exported.';
 
   @override
-  String get toolsBackupImportSuccess => 'Backup imported.';
+  String get toolsBackupImportSuccess => '[de] Backup imported successfully.';
 
   @override
   String get toolsBackupExportError => 'Backup export failed. Try again.';
@@ -11663,4 +11663,69 @@ class AppLocalizationsDe extends AppLocalizations {
   String subscriptionNextBilling(String date) {
     return 'Nächste: $date';
   }
+
+  @override
+  String get settingsMenuNotificationLog => '[de] Notification Log';
+
+  @override
+  String get settingsMenuNotificationChannels => '[de] Notification Channels';
+
+  @override
+  String settingsStorageUsage(String used, String limit) {
+    return 'Storage: $used MB / $limit MB';
+  }
+
+  @override
+  String get appearanceCustomAccentTitle => '[de] Custom accent color';
+
+  @override
+  String get appearanceCustomAccentDefault => '[de] Default palette';
+
+  @override
+  String get appearanceCustomAccentReset => '[de] Reset';
+
+  @override
+  String get toolsBackupExportFailed => '[de] Backup export failed.';
+
+  @override
+  String get toolsSelectModules => '[de] Select Modules';
+
+  @override
+  String get toolsDeselectAll => '[de] Deselect All';
+
+  @override
+  String get toolsSelectAll => '[de] Select All';
+
+  @override
+  String get toolsExport => '[de] Export';
+
+  @override
+  String get toolsImportStrategy => '[de] Import Strategy';
+
+  @override
+  String get toolsImportStrategyMerge => '[de] Merge — add new, keep existing';
+
+  @override
+  String get toolsImportStrategyReplace => '[de] Replace — overwrite all data';
+
+  @override
+  String get toolsImportStrategySkip => '[de] Skip duplicates — only add new';
+
+  @override
+  String get toolsContinue => '[de] Continue';
+
+  @override
+  String get toolsImportFailed => '[de] Import failed.';
+
+  @override
+  String get toolsOperationDone => '[de] Done.';
+
+  @override
+  String get toolsOperationFailed => '[de] Operation failed.';
+
+  @override
+  String get toolsWipeInventory => '[de] Inventory wiped.';
+
+  @override
+  String get toolsWipeFailed => '[de] Wipe failed.';
 }

@@ -9,6 +9,7 @@ import '../../auth/ui/auth_error_banner.dart';
 import '../controllers/roles_controller.dart';
 import '../models/settings_models.dart';
 import 'widgets/role_list_tile.dart';
+import '../../../core/widgets/responsive_scaffold.dart';
 
 class RolesScreen extends ConsumerWidget {
   const RolesScreen({super.key});
@@ -23,7 +24,7 @@ class RolesScreen extends ConsumerWidget {
     final user = ref.watch(authControllerProvider).user;
     final canManageRoles = user?.can('roles:manage') ?? false;
 
-    return Scaffold(
+    return ResponsiveScaffold(
       appBar: AppBar(title: Text(l10n.rolesTitle)),
       floatingActionButton: canManageRoles
           ? FloatingActionButton(
@@ -34,72 +35,70 @@ class RolesScreen extends ConsumerWidget {
               child: const Icon(Icons.add),
             )
           : null,
-      body: SafeArea(
-        child: Column(
-          children: [
-            if (state.sectionError != null)
-              AuthErrorBanner(message: state.sectionError!),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                HoomiSpacing.md,
-                HoomiSpacing.sm,
-                HoomiSpacing.md,
-                0,
-              ),
-              child: Row(
-                children: [
-                  Icon(
-                    Icons.info_outline,
-                    size: 14,
-                    color: colorScheme.onSurfaceVariant,
-                  ),
-                  const SizedBox(width: HoomiSpacing.xs),
-                  Expanded(
-                    child: Text(
-                      canManageRoles
-                          ? 'System roles are read-only. Tap + to create a custom role.'
-                          : 'Only administrators can manage roles.',
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: colorScheme.onSurfaceVariant,
-                      ),
+      body: Column(
+        children: [
+          if (state.sectionError != null)
+            AuthErrorBanner(message: state.sectionError!),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              HoomiSpacing.md,
+              HoomiSpacing.sm,
+              HoomiSpacing.md,
+              0,
+            ),
+            child: Row(
+              children: [
+                Icon(
+                  Icons.info_outline,
+                  size: 14,
+                  color: colorScheme.onSurfaceVariant,
+                ),
+                const SizedBox(width: HoomiSpacing.xs),
+                Expanded(
+                  child: Text(
+                    canManageRoles
+                        ? 'System roles are read-only. Tap + to create a custom role.'
+                        : 'Only administrators can manage roles.',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: colorScheme.onSurfaceVariant,
                     ),
                   ),
-                ],
-              ),
-            ),
-            Expanded(
-              child: RefreshIndicator(
-                onRefresh: () async => notifier.load(),
-                child: state.roles.when(
-                  loading: () => const Center(child: CircularProgressIndicator()),
-                  error: (e, _) =>
-                      Center(child: AuthErrorBanner(message: e.toString())),
-                  data: (roles) {
-                    if (roles.isEmpty) {
-                      return _buildEmpty(context, theme, colorScheme);
-                    }
-                    return ListView.builder(
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      padding: const EdgeInsets.only(bottom: 80),
-                      itemCount: roles.length,
-                      itemBuilder: (_, i) => RoleListTile(
-                        role: roles[i],
-                        onEdit: canManageRoles
-                            ? () => _showRoleDialog(
-                                context,
-                                ref,
-                                existing: roles[i],
-                              )
-                            : null,
-                        canManage: canManageRoles,
-                      ),
-                    );
-                  },
                 ),
+              ],
+            ),
+          ),
+          Expanded(
+            child: RefreshIndicator(
+              onRefresh: () async => notifier.load(),
+              child: state.roles.when(
+                loading: () => const Center(child: CircularProgressIndicator()),
+                error: (e, _) =>
+                    Center(child: AuthErrorBanner(message: e.toString())),
+                data: (roles) {
+                  if (roles.isEmpty) {
+                    return _buildEmpty(context, theme, colorScheme);
+                  }
+                  return ListView.builder(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    padding: const EdgeInsets.only(bottom: 80),
+                    itemCount: roles.length,
+                    itemBuilder: (_, i) => RoleListTile(
+                      role: roles[i],
+                      onEdit: canManageRoles
+                          ? () => _showRoleDialog(
+                              context,
+                              ref,
+                              existing: roles[i],
+                            )
+                          : null,
+                      canManage: canManageRoles,
+                    ),
+                  );
+                },
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

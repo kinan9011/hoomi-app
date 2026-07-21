@@ -6,6 +6,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../_shared/module_card.dart';
 import '../../_shared/module_definitions.dart';
 import '../../_shared/providers.dart';
+import '../../../core/widgets/responsive_scaffold.dart';
 
 class ModulesScreen extends ConsumerWidget {
   const ModulesScreen({super.key});
@@ -21,47 +22,45 @@ class ModulesScreen extends ConsumerWidget {
         ? 5
         : 3;
 
-    return Scaffold(
+    return ResponsiveScaffold(
       appBar: AppBar(title: Text(l10n.settingsModulesTitle)),
-      body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(HoomiSpacing.md),
-              child: Text(l10n.settingsModulesSubtitle),
-            ),
-            Expanded(
-              child: GridView.builder(
-                padding: const EdgeInsets.fromLTRB(
-                  HoomiSpacing.md,
-                  0,
-                  HoomiSpacing.md,
-                  HoomiSpacing.md,
-                ),
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: columns,
-                  mainAxisSpacing: HoomiSpacing.sm,
-                  crossAxisSpacing: HoomiSpacing.sm,
-                  childAspectRatio: 1.1,
-                ),
-                itemCount: HoomiModule.values.length,
-                itemBuilder: (context, index) {
-                  final module = HoomiModule.values[index];
-                  return ModuleCard(
-                    key: ValueKey('settings.module.${module.id}'),
-                    module: module,
-                    enabled: module.isCore || enabledModules.contains(module.id),
-                    locked: module.isCore,
-                    onToggle: () => ref
-                        .read(enabledModulesControllerProvider.notifier)
-                        .toggle(module.id),
-                  );
-                },
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(HoomiSpacing.md),
+            child: Text(l10n.settingsModulesSubtitle),
+          ),
+          Expanded(
+            child: GridView.builder(
+              padding: const EdgeInsets.fromLTRB(
+                HoomiSpacing.md,
+                0,
+                HoomiSpacing.md,
+                HoomiSpacing.md,
               ),
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: columns,
+                mainAxisSpacing: HoomiSpacing.sm,
+                crossAxisSpacing: HoomiSpacing.sm,
+                childAspectRatio: 1.1,
+              ),
+              itemCount: HoomiModule.values.length,
+              itemBuilder: (context, index) {
+                final module = HoomiModule.values[index];
+                return ModuleCard(
+                  key: ValueKey('settings.module.${module.id}'),
+                  module: module,
+                  enabled: module.isCore || enabledModules.contains(module.id),
+                  locked: module.isCore,
+                  onToggle: () => ref
+                      .read(enabledModulesControllerProvider.notifier)
+                      .toggle(module.id),
+                );
+              },
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

@@ -6,11 +6,14 @@ import '../../../core/theme/appearance_notifier.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/hoomi_color_picker_field.dart';
+import '../../../core/widgets/responsive_scaffold.dart';
+import '../../../core/widgets/section_header.dart';
+import '../../../core/widgets/settings_card.dart';
 import '../../../l10n/app_localizations.dart';
 import 'widgets/language_selector_tile.dart';
 import 'widgets/theme_selector_tile.dart';
 
-/// Appearance settings screen (SCR-07).
+/// Appearance settings screen.
 /// Provides live-preview controls for theme mode, accent palette,
 /// card style, density, and language.
 class AppearanceScreen extends ConsumerWidget {
@@ -19,106 +22,112 @@ class AppearanceScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final hoomiColors = Theme.of(context).extension<HoomiColors>()!;
 
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.appearance)),
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          children: [
-            // Section A: Theme mode
-            const ThemeSelectorTile(),
-            const Divider(height: 1),
-
-            // Section B: Accent Color
-            _sectionHeader(l10n.appearanceAccentPalette, hoomiColors),
-            ...HoomiAccentPalette.values.map(
-              (palette) => _AccentSwatchTile(palette: palette),
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            _CustomAccentTile(state: ref.watch(appearanceNotifierProvider)),
-            const Divider(height: 1),
-
-            // Section C: Card Style
-            _sectionHeader(l10n.appearanceCardStyle, hoomiColors),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              child: SizedBox(
-                width: double.infinity,
-                child: SegmentedButton<HoomiCardStyle>(
-                  segments: [
-                    ButtonSegment(
-                      value: HoomiCardStyle.flat,
-                      label: Text(l10n.appearanceCardFlat),
-                    ),
-                    ButtonSegment(
-                      value: HoomiCardStyle.outlined,
-                      label: Text(l10n.appearanceCardOutlined),
-                    ),
-                    ButtonSegment(
-                      value: HoomiCardStyle.elevated,
-                      label: Text(l10n.appearanceCardElevated),
-                    ),
-                  ],
-                  selected: {ref.watch(appearanceNotifierProvider).cardStyle},
-                  onSelectionChanged: (s) => ref
-                      .read(appearanceNotifierProvider.notifier)
-                      .setCardStyle(s.first),
-                ),
-              ),
-            ),
-            const Divider(height: 1),
-
-            // Section D: Density
-            _sectionHeader(l10n.appearanceDensity, hoomiColors),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              child: SizedBox(
-                width: double.infinity,
-                child: SegmentedButton<HoomiDensity>(
-                  segments: [
-                    ButtonSegment(
-                      value: HoomiDensity.compact,
-                      label: Text(l10n.appearanceDensityCompact),
-                    ),
-                    ButtonSegment(
-                      value: HoomiDensity.comfortable,
-                      label: Text(l10n.appearanceDensityComfortable),
-                    ),
-                    ButtonSegment(
-                      value: HoomiDensity.cozy,
-                      label: Text(l10n.appearanceDensityCozy),
-                    ),
-                  ],
-                  selected: {ref.watch(appearanceNotifierProvider).density},
-                  onSelectionChanged: (s) => ref
-                      .read(appearanceNotifierProvider.notifier)
-                      .setDensity(s.first),
-                ),
-              ),
-            ),
-            const Divider(height: 1),
-
-            // Section E: Language
-            const LanguageSelectorTile(),
-          ],
-        ),
+    Widget sectionHeader(String label) => Padding(
+      padding: const EdgeInsets.fromLTRB(
+        HoomiSpacing.md,
+        HoomiSpacing.lg,
+        HoomiSpacing.md,
+        HoomiSpacing.sm,
       ),
+      child: SectionHeader(label: label),
     );
-  }
 
-  Widget _sectionHeader(String title, HoomiColors hoomiColors) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-      child: Text(
-        title.toUpperCase(),
-        style: TextStyle(
-          fontSize: 11,
-          fontWeight: FontWeight.w700,
-          color: hoomiColors.inkMuted,
-          letterSpacing: 0.6,
-        ),
+    return ResponsiveScaffold(
+      appBar: AppBar(title: Text(l10n.appearance)),
+      body: ListView(
+        padding: const EdgeInsets.all(HoomiSpacing.md),
+        children: [
+          // ── General Appearance ───────────────────────────────────────
+          sectionHeader('GENERAL'),
+          const SettingsCard(
+            children: [ThemeSelectorTile(), LanguageSelectorTile()],
+          ),
+
+          // ── Accent Color ─────────────────────────────────────────────
+          sectionHeader(l10n.appearanceAccentPalette),
+          SettingsCard(
+            children: [
+              ...HoomiAccentPalette.values.map(
+                (palette) => _AccentSwatchTile(palette: palette),
+              ),
+              _CustomAccentTile(
+                state: ref.watch(appearanceNotifierProvider),
+              ),
+            ],
+          ),
+
+          // ── Card Style ───────────────────────────────────────────────
+          sectionHeader(l10n.appearanceCardStyle),
+          SettingsCard(
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(HoomiSpacing.md),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: SegmentedButton<HoomiCardStyle>(
+                    segments: [
+                      ButtonSegment(
+                        value: HoomiCardStyle.flat,
+                        label: Text(l10n.appearanceCardFlat),
+                      ),
+                      ButtonSegment(
+                        value: HoomiCardStyle.outlined,
+                        label: Text(l10n.appearanceCardOutlined),
+                      ),
+                      ButtonSegment(
+                        value: HoomiCardStyle.elevated,
+                        label: Text(l10n.appearanceCardElevated),
+                      ),
+                    ],
+                    selected: {
+                      ref.watch(appearanceNotifierProvider).cardStyle,
+                    },
+                    onSelectionChanged: (s) => ref
+                        .read(appearanceNotifierProvider.notifier)
+                        .setCardStyle(s.first),
+                  ),
+                ),
+              ),
+            ],
+          ),
+
+          // ── Density ──────────────────────────────────────────────────
+          sectionHeader(l10n.appearanceDensity),
+          SettingsCard(
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(HoomiSpacing.md),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: SegmentedButton<HoomiDensity>(
+                    segments: [
+                      ButtonSegment(
+                        value: HoomiDensity.compact,
+                        label: Text(l10n.appearanceDensityCompact),
+                      ),
+                      ButtonSegment(
+                        value: HoomiDensity.comfortable,
+                        label: Text(l10n.appearanceDensityComfortable),
+                      ),
+                      ButtonSegment(
+                        value: HoomiDensity.cozy,
+                        label: Text(l10n.appearanceDensityCozy),
+                      ),
+                    ],
+                    selected: {
+                      ref.watch(appearanceNotifierProvider).density,
+                    },
+                    onSelectionChanged: (s) => ref
+                        .read(appearanceNotifierProvider.notifier)
+                        .setDensity(s.first),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: HoomiSpacing.xl),
+        ],
       ),
     );
   }
@@ -148,7 +157,7 @@ class _AccentSwatchTile extends ConsumerWidget {
 
     return ListTile(
       leading: CircleAvatar(backgroundColor: accentColor, radius: 16),
-      title: Text(displayName),
+      title: Text(displayName, style: TextStyle(color: hoomiColors.ink)),
       trailing: selected ? Icon(Icons.check, color: hoomiColors.accent) : null,
       onTap: () => ref
           .read(appearanceNotifierProvider.notifier)
@@ -166,6 +175,7 @@ class _CustomAccentTile extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final hoomiColors = Theme.of(context).extension<HoomiColors>()!;
+    final l10n = AppLocalizations.of(context)!;
     final isActive = state.hasCustomAccent;
     final selected = isActive
         ? Color(
@@ -173,20 +183,26 @@ class _CustomAccentTile extends ConsumerWidget {
                 0xFF000000,
           )
         : hoomiColors.accent;
+
     return ListTile(
       leading: CircleAvatar(backgroundColor: selected, radius: 16),
-      title: const Text('Custom accent color'),
+      title: Text(
+        l10n.appearanceCustomAccentTitle,
+        style: TextStyle(color: hoomiColors.ink),
+      ),
       subtitle: Text(
-        isActive ? state.customAccentHex! : 'Default palette',
-        style: Theme.of(context).textTheme.bodySmall,
+        isActive ? state.customAccentHex! : l10n.appearanceCustomAccentDefault,
+        style: Theme.of(
+          context,
+        ).textTheme.bodySmall?.copyWith(color: hoomiColors.inkMuted),
       ),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           if (isActive)
             IconButton(
-              icon: const Icon(Icons.clear),
-              tooltip: 'Reset',
+              icon: Icon(Icons.clear, color: hoomiColors.inkMuted),
+              tooltip: l10n.appearanceCustomAccentReset,
               onPressed: () => ref
                   .read(appearanceNotifierProvider.notifier)
                   .setCustomAccentHex(null),

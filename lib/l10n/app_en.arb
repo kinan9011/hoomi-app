@@ -7831,5 +7831,36 @@
         "type": "String"
       }
     }
-  }
+  },
+  "settingsMenuNotificationLog": "Notification Log",
+  "settingsMenuNotificationChannels": "Notification Channels",
+  "settingsStorageUsage": "Storage: {used} MB / {limit} MB",
+  "@settingsStorageUsage": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "appearanceCustomAccentTitle": "Custom accent color",
+  "appearanceCustomAccentDefault": "Default palette",
+  "appearanceCustomAccentReset": "Reset",
+  "toolsBackupExportFailed": "Backup export failed.",
+  "toolsSelectModules": "Select Modules",
+  "toolsDeselectAll": "Deselect All",
+  "toolsSelectAll": "Select All",
+  "toolsExport": "Export",
+  "toolsImportStrategy": "Import Strategy",
+  "toolsImportStrategyMerge": "Merge — add new, keep existing",
+  "toolsImportStrategyReplace": "Replace — overwrite all data",
+  "toolsImportStrategySkip": "Skip duplicates — only add new",
+  "toolsContinue": "Continue",
+  "toolsImportFailed": "Import failed.",
+  "toolsOperationDone": "Done.",
+  "toolsOperationFailed": "Operation failed.",
+  "toolsWipeInventory": "Inventory wiped.",
+  "toolsWipeFailed": "Wipe failed."
 }

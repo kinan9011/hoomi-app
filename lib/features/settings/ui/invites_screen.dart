@@ -8,6 +8,7 @@ import '../../auth/auth_controller.dart';
 import '../../auth/ui/auth_error_banner.dart';
 import '../controllers/invites_controller.dart';
 import 'widgets/invitation_list_tile.dart';
+import '../../../core/widgets/responsive_scaffold.dart';
 
 class InvitesScreen extends ConsumerWidget {
   const InvitesScreen({super.key});
@@ -22,7 +23,7 @@ class InvitesScreen extends ConsumerWidget {
     final user = ref.watch(authControllerProvider).user;
     final canManage = user?.can('members:manage') ?? false;
 
-    return Scaffold(
+    return ResponsiveScaffold(
       appBar: AppBar(title: const Text('Invitations')),
       floatingActionButton: canManage
           ? FloatingActionButton(
@@ -33,35 +34,33 @@ class InvitesScreen extends ConsumerWidget {
               child: const Icon(Icons.add),
             )
           : null,
-      body: SafeArea(
-        child: Column(
-          children: [
-            if (state.sectionError != null)
-              AuthErrorBanner(message: state.sectionError!),
-            Expanded(
-              child: RefreshIndicator(
-                onRefresh: () async => notifier.load(),
-                child: state.invitations.when(
-                  loading: () => const Center(child: CircularProgressIndicator()),
-                  error: (e, _) =>
-                      Center(child: AuthErrorBanner(message: e.toString())),
-                  data: (invitations) {
-                    if (invitations.isEmpty) {
-                      return _buildEmpty(context, theme, colorScheme);
-                    }
-                    return ListView.builder(
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      padding: const EdgeInsets.only(bottom: 80),
-                      itemCount: invitations.length,
-                      itemBuilder: (_, i) =>
-                          InvitationListTile(invitation: invitations[i]),
-                    );
-                  },
-                ),
+      body: Column(
+        children: [
+          if (state.sectionError != null)
+            AuthErrorBanner(message: state.sectionError!),
+          Expanded(
+            child: RefreshIndicator(
+              onRefresh: () async => notifier.load(),
+              child: state.invitations.when(
+                loading: () => const Center(child: CircularProgressIndicator()),
+                error: (e, _) =>
+                    Center(child: AuthErrorBanner(message: e.toString())),
+                data: (invitations) {
+                  if (invitations.isEmpty) {
+                    return _buildEmpty(context, theme, colorScheme);
+                  }
+                  return ListView.builder(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    padding: const EdgeInsets.only(bottom: 80),
+                    itemCount: invitations.length,
+                    itemBuilder: (_, i) =>
+                        InvitationListTile(invitation: invitations[i]),
+                  );
+                },
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

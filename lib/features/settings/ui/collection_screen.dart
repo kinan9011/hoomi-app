@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/responsive_scaffold.dart';
+import '../../../core/widgets/settings_card.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/ui/auth_error_banner.dart';
 import '../controllers/collection_controller.dart';
@@ -80,7 +82,7 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
       }
     });
 
-    return Scaffold(
+    return ResponsiveScaffold(
       appBar: AppBar(
         title: Text(l10n.collectionSettingsTitle),
         actions: [
@@ -103,22 +105,20 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
         onRefresh: () async {
           await ref.read(collectionControllerProvider.notifier).load();
         },
-        child: SafeArea(
-          child: SingleChildScrollView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.all(HoomiSpacing.md),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (state.sectionError != null)
-                  AuthErrorBanner(message: state.sectionError!),
-                state.groupInfo.when(
-                  loading: () => const LinearProgressIndicator(),
-                  error: (e, _) => AuthErrorBanner(message: e.toString()),
-                  data: (_) => _buildForm(),
-                ),
-              ],
-            ),
+        child: SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.all(HoomiSpacing.md),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (state.sectionError != null)
+                AuthErrorBanner(message: state.sectionError!),
+              state.groupInfo.when(
+                loading: () => const LinearProgressIndicator(),
+                error: (e, _) => AuthErrorBanner(message: e.toString()),
+                data: (_) => _buildForm(),
+              ),
+            ],
           ),
         ),
       ),
@@ -127,51 +127,63 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
 
   Widget _buildForm() {
     final l10n = AppLocalizations.of(context)!;
-    return Form(
-      key: _formKey,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          TextFormField(
-            controller: _nameController,
-            decoration: InputDecoration(labelText: l10n.collectionNameLabel),
-            textInputAction: TextInputAction.next,
-            validator: (v) =>
-                (v == null || v.trim().isEmpty) ? 'Name is required.' : null,
-          ),
-          const SizedBox(height: HoomiSpacing.md),
-          DropdownButtonFormField<String>(
-            key: ValueKey(_selectedCurrency),
-            initialValue: _selectedCurrency,
-            decoration: InputDecoration(
-              labelText: l10n.collectionCurrencyLabel,
+    return SettingsCard(
+      children: [
+        Padding(
+          padding: const EdgeInsets.all(HoomiSpacing.md),
+          child: Form(
+            key: _formKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                TextFormField(
+                  controller: _nameController,
+                  decoration: InputDecoration(
+                    labelText: l10n.collectionNameLabel,
+                    border: const OutlineInputBorder(),
+                  ),
+                  textInputAction: TextInputAction.next,
+                  validator: (v) =>
+                      (v == null || v.trim().isEmpty) ? 'Name is required.' : null,
+                ),
+                const SizedBox(height: HoomiSpacing.md),
+                DropdownButtonFormField<String>(
+                  key: ValueKey(_selectedCurrency),
+                  initialValue: _selectedCurrency,
+                  decoration: InputDecoration(
+                    labelText: l10n.collectionCurrencyLabel,
+                    border: const OutlineInputBorder(),
+                  ),
+                  items: _currencies
+                      .map((c) => DropdownMenuItem(value: c.$1, child: Text(c.$2)))
+                      .toList(),
+                  onChanged: (v) => setState(() => _selectedCurrency = v),
+                  validator: (v) => v == null ? 'Select a currency.' : null,
+                ),
+                const SizedBox(height: HoomiSpacing.md),
+                TextFormField(
+                  controller: _warrantyDaysController,
+                  decoration: InputDecoration(
+                    labelText: l10n.warrantyAlertDaysLabel,
+                    suffixText: l10n.days,
+                    border: const OutlineInputBorder(),
+                  ),
+                  keyboardType: TextInputType.number,
+                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                  textInputAction: TextInputAction.done,
+                  validator: (v) {
+                    final n = int.tryParse(v ?? '');
+                    if (n == null || n < 1 || n > 365) {
+                      return 'Enter a value between 1 and 365.';
+                    }
+                    return null;
+                  },
+                ),
+              ],
             ),
-            items: _currencies
-                .map((c) => DropdownMenuItem(value: c.$1, child: Text(c.$2)))
-                .toList(),
-            onChanged: (v) => setState(() => _selectedCurrency = v),
-            validator: (v) => v == null ? 'Select a currency.' : null,
           ),
-          const SizedBox(height: HoomiSpacing.md),
-          TextFormField(
-            controller: _warrantyDaysController,
-            decoration: InputDecoration(
-              labelText: l10n.warrantyAlertDaysLabel,
-              suffixText: l10n.days,
-            ),
-            keyboardType: TextInputType.number,
-            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-            textInputAction: TextInputAction.done,
-            validator: (v) {
-              final n = int.tryParse(v ?? '');
-              if (n == null || n < 1 || n > 365) {
-                return 'Enter a value between 1 and 365.';
-              }
-              return null;
-            },
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 

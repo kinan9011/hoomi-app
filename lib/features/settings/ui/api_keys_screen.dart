@@ -9,6 +9,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../auth/auth_controller.dart';
 import '../controllers/api_keys_controller.dart';
 import '../models/settings_models.dart';
+import '../../../core/widgets/responsive_scaffold.dart';
 
 class ApiKeysScreen extends ConsumerStatefulWidget {
   const ApiKeysScreen({super.key});
@@ -25,7 +26,7 @@ class _ApiKeysScreenState extends ConsumerState<ApiKeysScreen> {
     final user = ref.watch(authControllerProvider).user;
     final canWrite = user?.can('api-keys:write') ?? false;
 
-    return Scaffold(
+    return ResponsiveScaffold(
       appBar: AppBar(title: Text(l10n.apiKeyScreenTitle)),
       floatingActionButton: canWrite
           ? FloatingActionButton.extended(
@@ -42,57 +43,55 @@ class _ApiKeysScreenState extends ConsumerState<ApiKeysScreen> {
                   : () => _showCreateDialog(context),
             )
           : null,
-      body: SafeArea(
-        child: state.apiKeys.when(
-          loading: () =>
-              const Center(child: CircularProgressIndicator.adaptive()),
-          error: (e, _) => Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(l10n.apiKeyLoadError),
-                TextButton(
-                  onPressed: () =>
-                      ref.read(apiKeysControllerProvider.notifier).load(),
-                  child: const Text('Retry'),
-                ),
-              ],
-            ),
+      body: state.apiKeys.when(
+        loading: () =>
+            const Center(child: CircularProgressIndicator.adaptive()),
+        error: (e, _) => Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(l10n.apiKeyLoadError),
+              TextButton(
+                onPressed: () =>
+                    ref.read(apiKeysControllerProvider.notifier).load(),
+                child: const Text('Retry'),
+              ),
+            ],
           ),
-          data: (keys) => keys.isEmpty
-              ? Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(HoomiSpacing.lg),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const Icon(Icons.key_off_outlined, size: 48),
-                        const SizedBox(height: HoomiSpacing.md),
-                        Text(
-                          l10n.apiKeyEmptyTitle,
-                          style: Theme.of(context).textTheme.titleMedium,
-                        ),
-                        const SizedBox(height: HoomiSpacing.sm),
-                        Text(
-                          l10n.apiKeyEmptyBody,
-                          style: Theme.of(context).textTheme.bodySmall,
-                          textAlign: TextAlign.center,
-                        ),
-                      ],
-                    ),
-                  ),
-                )
-              : ListView.builder(
-                  itemCount: keys.length,
-                  itemBuilder: (context, i) => _ApiKeyTile(
-                    apiKey: keys[i],
-                    isDeleting: state.deletingId == keys[i].id,
-                    onDelete: canWrite
-                        ? () => _confirmDelete(context, keys[i])
-                        : null,
+        ),
+        data: (keys) => keys.isEmpty
+            ? Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(HoomiSpacing.lg),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Icon(Icons.key_off_outlined, size: 48),
+                      const SizedBox(height: HoomiSpacing.md),
+                      Text(
+                        l10n.apiKeyEmptyTitle,
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                      const SizedBox(height: HoomiSpacing.sm),
+                      Text(
+                        l10n.apiKeyEmptyBody,
+                        style: Theme.of(context).textTheme.bodySmall,
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
                   ),
                 ),
-        ),
+              )
+            : ListView.builder(
+                itemCount: keys.length,
+                itemBuilder: (context, i) => _ApiKeyTile(
+                  apiKey: keys[i],
+                  isDeleting: state.deletingId == keys[i].id,
+                  onDelete: canWrite
+                      ? () => _confirmDelete(context, keys[i])
+                      : null,
+                ),
+              ),
       ),
     );
   }
@@ -128,7 +127,7 @@ class _ApiKeysScreenState extends ConsumerState<ApiKeysScreen> {
       ),
     );
 
-    if (confirmed != true || !mounted) return;
+    if (confirmed != true || !context.mounted) return;
     final name = nameController.text.trim();
     if (name.isEmpty) {
       ScaffoldMessenger.of(
@@ -141,7 +140,7 @@ class _ApiKeysScreenState extends ConsumerState<ApiKeysScreen> {
         .read(apiKeysControllerProvider.notifier)
         .createKey(name);
 
-    if (!mounted) return;
+    if (!context.mounted) return;
 
     if (newKey == null) {
       ScaffoldMessenger.of(
@@ -184,7 +183,7 @@ class _ApiKeysScreenState extends ConsumerState<ApiKeysScreen> {
             onPressed: () {
               Clipboard.setData(ClipboardData(text: newKey.value!));
               Navigator.of(ctx).pop();
-              if (mounted) {
+              if (context.mounted) {
                 ScaffoldMessenger.of(
                   context,
                 ).showSnackBar(SnackBar(content: Text(l10n.apiKeyCopiedHint)));
@@ -219,12 +218,12 @@ class _ApiKeysScreenState extends ConsumerState<ApiKeysScreen> {
         ],
       ),
     );
-    if (confirmed != true || !mounted) return;
+    if (confirmed != true || !context.mounted) return;
     try {
       await ref.read(apiKeysControllerProvider.notifier).deleteKey(key.id);
     } catch (e) {
       printLog('[ApiKeysScreen] _confirmDelete: $e');
-      if (mounted) {
+      if (context.mounted) {
         ScaffoldMessenger.of(
           context,
         ).showSnackBar(SnackBar(content: Text(l10n.apiKeyDeleteError)));

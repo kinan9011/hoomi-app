@@ -8,6 +8,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../auth/ui/auth_error_banner.dart';
 import '../controllers/subscription_controller.dart';
 import '../models/settings_models.dart';
+import '../../../core/widgets/responsive_scaffold.dart';
 
 class SubscriptionScreen extends ConsumerWidget {
   const SubscriptionScreen({super.key});
@@ -19,18 +20,16 @@ class SubscriptionScreen extends ConsumerWidget {
     final colorScheme = theme.colorScheme;
     final state = ref.watch(subscriptionControllerProvider);
 
-    return Scaffold(
+    return ResponsiveScaffold(
       appBar: AppBar(title: Text(l10n.subscriptionTitle)),
-      body: SafeArea(
-        child: Column(
-          children: [
-            if (state.sectionError != null)
-              AuthErrorBanner(message: state.sectionError!),
-            Expanded(
-              child: _buildBody(context, ref, state, l10n, theme, colorScheme),
-            ),
-          ],
-        ),
+      body: Column(
+        children: [
+          if (state.sectionError != null)
+            AuthErrorBanner(message: state.sectionError!),
+          Expanded(
+            child: _buildBody(context, ref, state, l10n, theme, colorScheme),
+          ),
+        ],
       ),
     );
   }

@@ -21451,6 +21451,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next: {date}'**
   String subscriptionNextBilling(String date);
+
+  /// No description provided for @settingsMenuNotificationLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification Log'**
+  String get settingsMenuNotificationLog;
+
+  /// No description provided for @settingsMenuNotificationChannels.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification Channels'**
+  String get settingsMenuNotificationChannels;
+
+  /// No description provided for @settingsStorageUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage: {used} MB / {limit} MB'**
+  String settingsStorageUsage(String used, String limit);
+
+  /// No description provided for @appearanceCustomAccentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom accent color'**
+  String get appearanceCustomAccentTitle;
+
+  /// No description provided for @appearanceCustomAccentDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Default palette'**
+  String get appearanceCustomAccentDefault;
+
+  /// No description provided for @appearanceCustomAccentReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get appearanceCustomAccentReset;
+
+  /// No description provided for @toolsBackupExportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup export failed.'**
+  String get toolsBackupExportFailed;
+
+  /// No description provided for @toolsSelectModules.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Modules'**
+  String get toolsSelectModules;
+
+  /// No description provided for @toolsDeselectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Deselect All'**
+  String get toolsDeselectAll;
+
+  /// No description provided for @toolsSelectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select All'**
+  String get toolsSelectAll;
+
+  /// No description provided for @toolsExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get toolsExport;
+
+  /// No description provided for @toolsImportStrategy.
+  ///
+  /// In en, this message translates to:
+  /// **'Import Strategy'**
+  String get toolsImportStrategy;
+
+  /// No description provided for @toolsImportStrategyMerge.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge — add new, keep existing'**
+  String get toolsImportStrategyMerge;
+
+  /// No description provided for @toolsImportStrategyReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace — overwrite all data'**
+  String get toolsImportStrategyReplace;
+
+  /// No description provided for @toolsImportStrategySkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip duplicates — only add new'**
+  String get toolsImportStrategySkip;
+
+  /// No description provided for @toolsContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get toolsContinue;
+
+  /// No description provided for @toolsImportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Import failed.'**
+  String get toolsImportFailed;
+
+  /// No description provided for @toolsOperationDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done.'**
+  String get toolsOperationDone;
+
+  /// No description provided for @toolsOperationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Operation failed.'**
+  String get toolsOperationFailed;
+
+  /// No description provided for @toolsWipeInventory.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory wiped.'**
+  String get toolsWipeInventory;
+
+  /// No description provided for @toolsWipeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Wipe failed.'**
+  String get toolsWipeFailed;
 }
 
 class _AppLocalizationsDelegate

@@ -7,6 +7,7 @@ import '../../auth/ui/auth_error_banner.dart';
 import '../controllers/notifiers_controller.dart';
 import '../models/settings_models.dart';
 import 'widgets/notifier_list_tile.dart';
+import '../../../core/widgets/responsive_scaffold.dart';
 
 class NotifiersScreen extends ConsumerWidget {
   const NotifiersScreen({super.key});
@@ -19,7 +20,7 @@ class NotifiersScreen extends ConsumerWidget {
     final state = ref.watch(notifiersControllerProvider);
     final controller = ref.read(notifiersControllerProvider.notifier);
 
-    return Scaffold(
+    return ResponsiveScaffold(
       appBar: AppBar(title: Text(l10n.notifiersTitle)),
       floatingActionButton: FloatingActionButton(
         onPressed: () => _showNotifierDialog(context, ref),
@@ -28,41 +29,39 @@ class NotifiersScreen extends ConsumerWidget {
         foregroundColor: colorScheme.onPrimary,
         child: const Icon(Icons.add),
       ),
-      body: SafeArea(
-        child: Column(
-          children: [
-            if (state.sectionError != null)
-              AuthErrorBanner(message: state.sectionError!),
-            Expanded(
-              child: RefreshIndicator(
-                onRefresh: () async => controller.load(),
-                child: state.notifiers.when(
-                  loading: () => const Center(child: CircularProgressIndicator()),
-                  error: (e, _) =>
-                      Center(child: AuthErrorBanner(message: e.toString())),
-                  data: (notifiers) {
-                    if (notifiers.isEmpty) {
-                      return _buildEmpty(context, theme, colorScheme);
-                    }
-                    return ListView.builder(
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      padding: const EdgeInsets.only(bottom: 80),
-                      itemCount: notifiers.length,
-                      itemBuilder: (_, i) => NotifierListTile(
-                        notifier: notifiers[i],
-                        onEdit: () => _showNotifierDialog(
-                          context,
-                          ref,
-                          existing: notifiers[i],
-                        ),
+      body: Column(
+        children: [
+          if (state.sectionError != null)
+            AuthErrorBanner(message: state.sectionError!),
+          Expanded(
+            child: RefreshIndicator(
+              onRefresh: () async => controller.load(),
+              child: state.notifiers.when(
+                loading: () => const Center(child: CircularProgressIndicator()),
+                error: (e, _) =>
+                    Center(child: AuthErrorBanner(message: e.toString())),
+                data: (notifiers) {
+                  if (notifiers.isEmpty) {
+                    return _buildEmpty(context, theme, colorScheme);
+                  }
+                  return ListView.builder(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    padding: const EdgeInsets.only(bottom: 80),
+                    itemCount: notifiers.length,
+                    itemBuilder: (_, i) => NotifierListTile(
+                      notifier: notifiers[i],
+                      onEdit: () => _showNotifierDialog(
+                        context,
+                        ref,
+                        existing: notifiers[i],
                       ),
-                    );
-                  },
-                ),
+                    ),
+                  );
+                },
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

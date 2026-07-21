@@ -11614,4 +11614,69 @@ class AppLocalizationsAr extends AppLocalizations {
   String subscriptionNextBilling(String date) {
     return 'التالي: $date';
   }
+
+  @override
+  String get settingsMenuNotificationLog => '[ar] Notification Log';
+
+  @override
+  String get settingsMenuNotificationChannels => '[ar] Notification Channels';
+
+  @override
+  String settingsStorageUsage(String used, String limit) {
+    return 'Storage: $used MB / $limit MB';
+  }
+
+  @override
+  String get appearanceCustomAccentTitle => '[ar] Custom accent color';
+
+  @override
+  String get appearanceCustomAccentDefault => '[ar] Default palette';
+
+  @override
+  String get appearanceCustomAccentReset => '[ar] Reset';
+
+  @override
+  String get toolsBackupExportFailed => '[ar] Backup export failed.';
+
+  @override
+  String get toolsSelectModules => '[ar] Select Modules';
+
+  @override
+  String get toolsDeselectAll => '[ar] Deselect All';
+
+  @override
+  String get toolsSelectAll => '[ar] Select All';
+
+  @override
+  String get toolsExport => '[ar] Export';
+
+  @override
+  String get toolsImportStrategy => '[ar] Import Strategy';
+
+  @override
+  String get toolsImportStrategyMerge => '[ar] Merge — add new, keep existing';
+
+  @override
+  String get toolsImportStrategyReplace => '[ar] Replace — overwrite all data';
+
+  @override
+  String get toolsImportStrategySkip => '[ar] Skip duplicates — only add new';
+
+  @override
+  String get toolsContinue => '[ar] Continue';
+
+  @override
+  String get toolsImportFailed => '[ar] Import failed.';
+
+  @override
+  String get toolsOperationDone => '[ar] Done.';
+
+  @override
+  String get toolsOperationFailed => '[ar] Operation failed.';
+
+  @override
+  String get toolsWipeInventory => '[ar] Inventory wiped.';
+
+  @override
+  String get toolsWipeFailed => '[ar] Wipe failed.';
 }

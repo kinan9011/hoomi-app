@@ -14,6 +14,7 @@ import '../../auth/ui/auth_error_banner.dart';
 import '../../notifications/data/notifications_repository.dart';
 import '../controllers/notification_log_controller.dart';
 import '../models/settings_models.dart';
+import '../../../core/widgets/responsive_scaffold.dart';
 
 class NotificationLogScreen extends ConsumerWidget {
   const NotificationLogScreen({super.key});
@@ -36,7 +37,7 @@ class NotificationLogScreen extends ConsumerWidget {
     final colors = theme.extension<HoomiColors>()!;
     final state = ref.watch(notificationLogControllerProvider);
 
-    return Scaffold(
+    return ResponsiveScaffold(
       appBar: AppBar(
         title: Text('Notification Log', style: theme.textTheme.displayLarge),
         actions: [
@@ -64,20 +65,18 @@ class NotificationLogScreen extends ConsumerWidget {
           ),
         ],
       ),
-      body: SafeArea(
-        child: Column(
-          children: [
-            _FilterBar(state: state, colors: colors, theme: theme, ref: ref),
-            Expanded(
-              child: _AsyncContent(
-                state: state,
-                colors: colors,
-                theme: theme,
-                ref: ref,
-              ),
+      body: Column(
+        children: [
+          _FilterBar(state: state, colors: colors, theme: theme, ref: ref),
+          Expanded(
+            child: _AsyncContent(
+              state: state,
+              colors: colors,
+              theme: theme,
+              ref: ref,
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

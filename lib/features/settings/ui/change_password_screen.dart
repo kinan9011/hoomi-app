@@ -5,6 +5,7 @@ import '../../../core/logging/logs.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/settings_repository.dart';
+import '../../../core/widgets/responsive_scaffold.dart';
 
 /// Three-field change-password form with obscure toggles and mismatch validation.
 /// Calls [SettingsRepository.changePassword] on submit.
@@ -75,108 +76,102 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    return Scaffold(
+    return ResponsiveScaffold(
       appBar: AppBar(title: Text(l10n.changePasswordTitle)),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(HoomiSpacing.md),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                TextFormField(
-                  controller: _currentPasswordController,
-                  decoration: InputDecoration(
-                    labelText: l10n.currentPasswordLabel,
-                    suffixIcon: IconButton(
-                      icon: Icon(
-                        _obscureCurrent
-                            ? Icons.visibility_off
-                            : Icons.visibility,
-                      ),
-                      tooltip: _obscureCurrent
-                          ? l10n.showPassword
-                          : l10n.hidePassword,
-                      onPressed: () =>
-                          setState(() => _obscureCurrent = !_obscureCurrent),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(HoomiSpacing.md),
+        child: Form(
+          key: _formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              TextFormField(
+                controller: _currentPasswordController,
+                decoration: InputDecoration(
+                  labelText: l10n.currentPasswordLabel,
+                  suffixIcon: IconButton(
+                    icon: Icon(
+                      _obscureCurrent ? Icons.visibility_off : Icons.visibility,
                     ),
+                    tooltip: _obscureCurrent
+                        ? l10n.showPassword
+                        : l10n.hidePassword,
+                    onPressed: () =>
+                        setState(() => _obscureCurrent = !_obscureCurrent),
                   ),
-                  obscureText: _obscureCurrent,
-                  textInputAction: TextInputAction.next,
-                  validator: (v) => (v == null || v.isEmpty)
-                      ? l10n.requiredCurrentPasswordError
-                      : null,
                 ),
-                const SizedBox(height: HoomiSpacing.md),
-                TextFormField(
-                  controller: _newPasswordController,
-                  decoration: InputDecoration(
-                    labelText: l10n.newPasswordLabel,
-                    suffixIcon: IconButton(
-                      icon: Icon(
-                        _obscureNew ? Icons.visibility_off : Icons.visibility,
-                      ),
-                      tooltip: _obscureNew
-                          ? l10n.showPassword
-                          : l10n.hidePassword,
-                      onPressed: () =>
-                          setState(() => _obscureNew = !_obscureNew),
+                obscureText: _obscureCurrent,
+                textInputAction: TextInputAction.next,
+                validator: (v) => (v == null || v.isEmpty)
+                    ? l10n.requiredCurrentPasswordError
+                    : null,
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+              TextFormField(
+                controller: _newPasswordController,
+                decoration: InputDecoration(
+                  labelText: l10n.newPasswordLabel,
+                  suffixIcon: IconButton(
+                    icon: Icon(
+                      _obscureNew ? Icons.visibility_off : Icons.visibility,
                     ),
+                    tooltip: _obscureNew
+                        ? l10n.showPassword
+                        : l10n.hidePassword,
+                    onPressed: () => setState(() => _obscureNew = !_obscureNew),
                   ),
-                  obscureText: _obscureNew,
-                  textInputAction: TextInputAction.next,
-                  validator: (v) {
-                    if (v == null || v.isEmpty)
-                      return l10n.requiredNewPasswordError;
-                    if (v.length < 8) return l10n.passwordTooShort;
-                    return null;
-                  },
                 ),
-                const SizedBox(height: HoomiSpacing.md),
-                TextFormField(
-                  controller: _confirmPasswordController,
-                  decoration: InputDecoration(
-                    labelText: l10n.confirmNewPasswordLabel,
-                    suffixIcon: IconButton(
-                      icon: Icon(
-                        _obscureConfirm
-                            ? Icons.visibility_off
-                            : Icons.visibility,
-                      ),
-                      tooltip: _obscureConfirm
-                          ? l10n.showPassword
-                          : l10n.hidePassword,
-                      onPressed: () =>
-                          setState(() => _obscureConfirm = !_obscureConfirm),
+                obscureText: _obscureNew,
+                textInputAction: TextInputAction.next,
+                validator: (v) {
+                  if (v == null || v.isEmpty) {
+                    return l10n.requiredNewPasswordError;
+                  }
+                  if (v.length < 8) return l10n.passwordTooShort;
+                  return null;
+                },
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+              TextFormField(
+                controller: _confirmPasswordController,
+                decoration: InputDecoration(
+                  labelText: l10n.confirmNewPasswordLabel,
+                  suffixIcon: IconButton(
+                    icon: Icon(
+                      _obscureConfirm ? Icons.visibility_off : Icons.visibility,
                     ),
+                    tooltip: _obscureConfirm
+                        ? l10n.showPassword
+                        : l10n.hidePassword,
+                    onPressed: () =>
+                        setState(() => _obscureConfirm = !_obscureConfirm),
                   ),
-                  obscureText: _obscureConfirm,
-                  textInputAction: TextInputAction.done,
-                  onFieldSubmitted: (_) => _isSubmitting ? null : _submit(),
-                  validator: (v) {
-                    if (v == null || v.isEmpty) {
-                      return l10n.requiredConfirmPasswordError;
-                    }
-                    if (v != _newPasswordController.text) {
-                      return l10n.passwordMismatchError;
-                    }
-                    return null;
-                  },
                 ),
-                const SizedBox(height: HoomiSpacing.md),
-                FilledButton(
-                  onPressed: _isSubmitting ? null : _submit,
-                  child: _isSubmitting
-                      ? const SizedBox(
-                          width: 20,
-                          height: 20,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : Text(l10n.updatePassword),
-                ),
-              ],
-            ),
+                obscureText: _obscureConfirm,
+                textInputAction: TextInputAction.done,
+                onFieldSubmitted: (_) => _isSubmitting ? null : _submit(),
+                validator: (v) {
+                  if (v == null || v.isEmpty) {
+                    return l10n.requiredConfirmPasswordError;
+                  }
+                  if (v != _newPasswordController.text) {
+                    return l10n.passwordMismatchError;
+                  }
+                  return null;
+                },
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+              FilledButton(
+                onPressed: _isSubmitting ? null : _submit,
+                child: _isSubmitting
+                    ? const SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : Text(l10n.updatePassword),
+              ),
+            ],
           ),
         ),
       ),

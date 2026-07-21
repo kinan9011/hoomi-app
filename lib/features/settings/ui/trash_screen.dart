@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import '../../auth/ui/auth_error_banner.dart';
 import '../../../l10n/app_localizations.dart';
 import '../controllers/trash_controller.dart';
+import '../../../core/widgets/responsive_scaffold.dart';
 
 class TrashScreen extends ConsumerWidget {
   const TrashScreen({super.key});
@@ -17,7 +18,7 @@ class TrashScreen extends ConsumerWidget {
     final state = ref.watch(trashControllerProvider);
     final notifier = ref.read(trashControllerProvider.notifier);
 
-    return Scaffold(
+    return ResponsiveScaffold(
       appBar: AppBar(title: Text(l10n.trashTitle)),
       floatingActionButton: state.data.maybeWhen(
         data: (items) => items.isEmpty
@@ -31,44 +32,42 @@ class TrashScreen extends ConsumerWidget {
               ),
         orElse: () => null,
       ),
-      body: SafeArea(
-        child: Column(
-          children: [
-            if (state.sectionError != null)
-              AuthErrorBanner(message: state.sectionError!),
-            Expanded(
-              child: RefreshIndicator(
-                onRefresh: () async => notifier.load(),
-                child: state.data.when(
-                  loading: () => const Center(child: CircularProgressIndicator()),
-                  error: (e, _) => Center(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        AuthErrorBanner(message: e.toString()),
-                        TextButton(
-                          onPressed: () => notifier.load(),
-                          child: Text(l10n.trashRetry),
-                        ),
-                      ],
-                    ),
+      body: Column(
+        children: [
+          if (state.sectionError != null)
+            AuthErrorBanner(message: state.sectionError!),
+          Expanded(
+            child: RefreshIndicator(
+              onRefresh: () async => notifier.load(),
+              child: state.data.when(
+                loading: () => const Center(child: CircularProgressIndicator()),
+                error: (e, _) => Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      AuthErrorBanner(message: e.toString()),
+                      TextButton(
+                        onPressed: () => notifier.load(),
+                        child: Text(l10n.trashRetry),
+                      ),
+                    ],
                   ),
-                  data: (items) => items.isEmpty
-                      ? _buildEmptyState(context, theme, colorScheme, l10n)
-                      : _buildList(
-                          context,
-                          ref,
-                          theme,
-                          colorScheme,
-                          l10n,
-                          items,
-                          state.isSubmitting,
-                        ),
                 ),
+                data: (items) => items.isEmpty
+                    ? _buildEmptyState(context, theme, colorScheme, l10n)
+                    : _buildList(
+                        context,
+                        ref,
+                        theme,
+                        colorScheme,
+                        l10n,
+                        items,
+                        state.isSubmitting,
+                      ),
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

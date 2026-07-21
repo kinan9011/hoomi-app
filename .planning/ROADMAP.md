@@ -21,22 +21,22 @@
 - [x] **v7.6 App Correctness & Real Testing** — Phases 140-144 (shipped-with-known-debt 2026-07-13) — [archive](.planning/milestones/v7.6-ROADMAP.md)
 - [x] **v7.7 Test Infrastructure Modernization** — Phases 145-148 (executed-with-known-debt 2026-07-13) — [archive](.planning/milestones/v7.7-ROADMAP.md)
 - [ ] **v7.7.1 Test Mocks Completion** — Recommended follow-up to address 91 remaining runtime failures (~1-2 days)
-- [ ] **v7.8 Printing v1.3 Frontend** — Phases 149-155 (initialized 2026-07-18) — match backend v1.3 contract across Filament/Manufacturer metadata, atomic consumption, auto-archive, external catalog, label presets, WS events + QR rendering
+- [ ] **v7.8 Printing v1.3 Frontend** — Phases 149-156 (initialized 2026-07-18, extended 2026-07-21) — match backend v1.3 contract across Filament/Manufacturer metadata, atomic consumption, auto-archive, external catalog, label presets, WS events + QR rendering, SpoolmanDB bulk import
 
 <details>
-<summary>📋 v7.8 Printing v1.3 Frontend (Phases 149-155) — INITIALIZED 2026-07-18</summary>
+<summary>📋 v7.8 Printing v1.3 Frontend (Phases 149-156) — INITIALIZED 2026-07-18, EXTENDED 2026-07-21</summary>
 
 **Source contracts:**
 - `~/Other/Develope/Hoomi-Modules/printing/docs/flutter-handoff-v1.3.md`
 - `~/Other/Develope/Hoomi-Modules/printing/docs/spoolman-printing-gap-report.md`
 
-**Goal:** Implement the Flutter side of the backend's v1.3 printing contract across all six backend phases (19–24). Six functional phases + one ship-gate = 7 phases.
+**Goal:** Implement the Flutter side of the backend's v1.3 printing contract across all six backend phases (19–24), plus the "Approved Design — External Catalog JSON + Bulk Import" amendment to backend phase 22 (SpoolmanDB on-demand sync, arbitrary-URL preview, multi-select bulk import). Seven functional phases + one ship-gate = 8 phases.
 
 </details>
 
 ## Phases
 
-### v7.8 Printing v1.3 Frontend (Phases 149-155)
+### v7.8 Printing v1.3 Frontend (Phases 149-156)
 
 - [ ] **Phase 149: Filament/Manufacturer Metadata (A)** — backend v1.3 phase 19
 - [ ] **Phase 150: Atomic Consumption Primitive (B)** — backend v1.3 phase 20
@@ -44,7 +44,8 @@
 - [ ] **Phase 152: External Catalog Browse/Import + QR Scanner (D)** — backend v1.3 phase 22
 - [ ] **Phase 153: Label Presets CRUD (E)** — backend v1.3 phase 23
 - [ ] **Phase 154: WS Events + QR Rendering (F)** — backend v1.3 phase 24
-- [ ] **Phase 155: Ship Gate** — verification + analyze + integration tests
+- [ ] **Phase 155: SpoolmanDB Sync + JSON Preview + Bulk Import (G)** — backend v1.3 phase 22 (bulk-import amendment)
+- [ ] **Phase 156: Ship Gate** — verification + analyze + integration tests
 
 ---
 
@@ -217,24 +218,54 @@
 
 ---
 
-### Phase 155: Ship Gate
+### Phase 155 (G): SpoolmanDB Sync + JSON Preview + Bulk Import
 
-**Goal:** The v7.8 implementation is integration-tested against the live backend (or recorded fixtures), `flutter analyze` holds the 166 baseline, all 65 v1 requirements verified, and a milestone audit + verification report record the v1.3 printing frontend delivery.
+**Goal:** Materials screen gets a full SpoolmanDB catalog workflow beyond single-entry import: opt-in `externalCatalogEnabled` toggle drives an on-demand sync (`POST /external/sync`), multi-select checkboxes with cross-page persistence and a 100-item cap feed a partial-success bulk import (`POST /external/filaments/bulk-import`), and an "Import JSON URL" form previews candidates from any public HTTPS URL (`POST /external/json/preview`, SSRF-guarded, URL never persisted) in the same selectable table. Supersedes conflicting single-import-only assumptions from Phase 152/D for the materials screen's catalog entry point.
 
-**Depends on:** Phase 154
+**Depends on:** Phase 152 (browse screen + `ExternalFilament`/import plumbing this extends)
 
-**Requirements:** All v1 requirements (META, CONS, ARCH, CAT, LBL, EVT, QR, LOC)
+**Requirements:** BULK-01, BULK-02, BULK-03, BULK-04, BULK-05, BULK-06, BULK-07, BULK-08, BULK-09, BULK-10, BULK-11, BULK-12, BULK-13, BULK-14
+
+**Backend contract:** `flutter-handoff-v1.3.md` § "Approved Design — External Catalog JSON + Bulk Import" (lines 768–1162)
+
+**Success Criteria** (what must be TRUE):
+
+  1. New `@freezed` models in `printing_models.dart`: `CatalogCandidate`, `CatalogPreview`, `CatalogBulkImportResult` (+ `CatalogImportSuccess`/`CatalogImportSkip`/`CatalogImportError`), `CatalogSyncResult`
+  2. New `printing_api_paths.dart` constants: `externalSync`, `externalJsonPreview`, `externalBulkImport`
+  3. New `PrintingRepository` methods: `syncExternalCatalog()`, `previewExternalJson(url)`, `bulkImportCatalog(List<CatalogCandidate>)`
+  4. `Settings` model gains `externalCatalogEnabled: bool` (default false); opt-in confirmation dialog saves the setting then syncs before showing the catalog (skipped if cache already populated)
+  5. Materials screen catalog table gains multi-select checkboxes, select-visible-page, cross-page-persistent selection, and a visible selection count
+  6. "Import selected" is disabled at 0 selected and blocked above 100; submits via `bulkImportCatalog` with partial-success semantics (valid rows import even if siblings are duplicate/invalid)
+  7. Post-bulk-import result dialog shows imported/skipped(reason)/errors(error) counts and per-item detail; user remains on the catalog page
+  8. "Import JSON URL" form accepts an arbitrary HTTPS URL, calls `previewExternalJson`, and renders normalized candidates in the same selectable table with a source indicator + "Back to official catalog" control
+  9. Error mapping covers 400/403/413/422/502/504 (preview) and 409/502/504/422/503 (sync) with inline/snackbar messaging matching existing repo error-handling conventions
+  10. `printing.filament.created` WS handler refetches materials/filaments after a bulk import (reuses Phase 154's listener, no new topic)
+  11. New `app_en.arb` / `app_ar.arb` / `app_de.arb` keys for catalog sync, bulk-select, bulk-import result, and JSON-URL preview strings
+  12. Repository mock tests for `syncExternalCatalog`, `previewExternalJson`, `bulkImportCatalog` — success + each documented error path
+  13. `flutter analyze lib` returns 0 new errors (baseline held)
+
+**Plans:** TBD
+
+---
+
+### Phase 156: Ship Gate
+
+**Goal:** The v7.8 implementation is integration-tested against the live backend (or recorded fixtures), `flutter analyze` holds the 166 baseline, all 79 v1 requirements verified, and a milestone audit + verification report record the v1.3 printing frontend delivery.
+
+**Depends on:** Phase 155
+
+**Requirements:** All v1 requirements (META, CONS, ARCH, CAT, LBL, EVT, QR, LOC, BULK)
 
 **Success Criteria** (what must be TRUE):
 
   1. `flutter analyze lib --no-fatal-infos` returns 0 errors (166 baseline info/warnings held)
   2. `flutter analyze test` returns 0 errors
-  3. All new repository methods have mock tests with at least one success + 422/409/404 path per method (~30 new tests across Phases 149-154)
-  4. New screens have widget tests with mocktail-stubbed repos (catalog browse, label-preset form, QR scanner, settings autoArchiveEmpty toggle, weight-adjust 3-mode sheet)
+  3. All new repository methods have mock tests with at least one success + 422/409/404 path per method (~33 new tests across Phases 149-155)
+  4. New screens have widget tests with mocktail-stubbed repos (catalog browse, bulk-import selection + result dialog, JSON-URL preview, label-preset form, QR scanner, settings autoArchiveEmpty/externalCatalogEnabled toggles, weight-adjust 3-mode sheet)
   5. `PrintingSpoolEventListener` has tests covering all 16 new event topics + the 2 existing (`printing.spool.low` / `.empty`)
-  6. Live integration round-trip: filament CRUD, spool `/use`+`/measure`, auto-archive toggle via Settings, external catalog browse+import (requires backend seeded catalog), label-preset CRUD — all reachable end-to-end without 5xx
+  6. Live integration round-trip: filament CRUD, spool `/use`+`/measure`, auto-archive toggle via Settings, external catalog browse+import+sync+bulk-import+JSON-preview (requires backend seeded catalog), label-preset CRUD — all reachable end-to-end without 5xx
   7. Deep-link round-trip: scan `WEB+HOOMI:S-{id}` mock QR → app opens to spool detail
-  8. Milestone audit passes (verifies Phases 149-154 collectively delivered all v1.3 requirements)
+  8. Milestone audit passes (verifies Phases 149-155 collectively delivered all v1.3 requirements)
   9. BACKLOG SCAN: pending `resolves_phase` todos from previous milestones re-evaluated; either assigned to a v7.8 phase or left for v7.7.1 (test mocks completion)
 
 **Plans:** TBD
@@ -251,11 +282,12 @@
 | 152. External Catalog Browse/Import + QR Scanner (D) | 0/TBD | Not started | — |
 | 153. Label Presets CRUD (E) | 0/TBD | Not started | — |
 | 154. WS Events + QR Rendering (F) | 0/TBD | Not started | — |
-| 155. Ship Gate | 0/TBD | Not started | — |
+| 155. SpoolmanDB Bulk Import (G) | 0/TBD | Not started | — |
+| 156. Ship Gate | 0/TBD | Not started | — |
 
 ## Coverage: v7.8 Requirements
 
-**Total:** 65 v1 requirements mapped to 7 phases — 0 unmapped
+**Total:** 79 v1 requirements mapped to 8 phases — 0 unmapped
 
 | Phase | Requirements | Count |
 |-------|---------------|-------|
@@ -265,10 +297,11 @@
 | 152 (D) | CAT-01..11 + QR-05 | 12 |
 | 153 (E) | LBL-01..10 | 10 |
 | 154 (F) | EVT-01..13 + QR-01..06 + LOC-01..02 | 20 |
-| 155 | All | (verification gate) |
+| 155 (G) | BULK-01..14 | 14 |
+| 156 | All | (verification gate) |
 
 > Note: LOC-01 is mapped to both 149 (existence check) and 154 (consumption in spool form). Verifier should treat it as 154 ownership to avoid double-counting.
 
 ---
 
-*Roadmap updated: 2026-07-18 (v7.8 Printing v1.3 Frontend initialized — 7 phases 149-155; 65 v1 REQ-IDs mapped)*
+*Roadmap updated: 2026-07-21 (added Phase 155 (G) SpoolmanDB Sync + JSON Preview + Bulk Import; ship gate renumbered 155→156; 8 phases 149-156; 79 v1 REQ-IDs mapped)*

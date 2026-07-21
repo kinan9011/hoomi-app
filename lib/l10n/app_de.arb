@@ -414,5 +414,37 @@
   "subscriptionStatusCancelled": "storniert",
   "subscriptionStatusPaused": "pausiert",
   "subscriptionStatusActive": "aktiv",
-  "subscriptionNextBilling": "Nächste: {date}"
+  "subscriptionNextBilling": "Nächste: {date}",
+  "settingsMenuNotificationLog": "[de] Notification Log",
+  "settingsMenuNotificationChannels": "[de] Notification Channels",
+  "settingsStorageUsage": "Storage: {used} MB / {limit} MB",
+  "@settingsStorageUsage": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "appearanceCustomAccentTitle": "[de] Custom accent color",
+  "appearanceCustomAccentDefault": "[de] Default palette",
+  "appearanceCustomAccentReset": "[de] Reset",
+  "toolsBackupExportFailed": "[de] Backup export failed.",
+  "toolsSelectModules": "[de] Select Modules",
+  "toolsDeselectAll": "[de] Deselect All",
+  "toolsSelectAll": "[de] Select All",
+  "toolsExport": "[de] Export",
+  "toolsImportStrategy": "[de] Import Strategy",
+  "toolsImportStrategyMerge": "[de] Merge — add new, keep existing",
+  "toolsImportStrategyReplace": "[de] Replace — overwrite all data",
+  "toolsImportStrategySkip": "[de] Skip duplicates — only add new",
+  "toolsContinue": "[de] Continue",
+  "toolsBackupImportSuccess": "[de] Backup imported successfully.",
+  "toolsImportFailed": "[de] Import failed.",
+  "toolsOperationDone": "[de] Done.",
+  "toolsOperationFailed": "[de] Operation failed.",
+  "toolsWipeInventory": "[de] Inventory wiped.",
+  "toolsWipeFailed": "[de] Wipe failed."
 }

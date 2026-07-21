@@ -6,6 +6,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../auth/ui/auth_error_banner.dart';
 import '../controllers/shares_controller.dart';
 import 'widgets/share_list_tile.dart';
+import '../../../core/widgets/responsive_scaffold.dart';
 
 class SharesScreen extends ConsumerWidget {
   const SharesScreen({super.key});
@@ -18,7 +19,7 @@ class SharesScreen extends ConsumerWidget {
     final state = ref.watch(sharesControllerProvider);
     final notifier = ref.read(sharesControllerProvider.notifier);
 
-    return Scaffold(
+    return ResponsiveScaffold(
       appBar: AppBar(title: Text(l10n.sharesTitle)),
       floatingActionButton: FloatingActionButton(
         onPressed: () => _createShare(context, ref),
@@ -27,34 +28,32 @@ class SharesScreen extends ConsumerWidget {
         foregroundColor: colorScheme.onPrimary,
         child: const Icon(Icons.add),
       ),
-      body: SafeArea(
-        child: Column(
-          children: [
-            if (state.sectionError != null)
-              AuthErrorBanner(message: state.sectionError!),
-            Expanded(
-              child: RefreshIndicator(
-                onRefresh: () async => notifier.load(),
-                child: state.shares.when(
-                  loading: () => const Center(child: CircularProgressIndicator()),
-                  error: (e, _) =>
-                      Center(child: AuthErrorBanner(message: e.toString())),
-                  data: (shares) {
-                    if (shares.isEmpty) {
-                      return _buildEmpty(context, theme, colorScheme);
-                    }
-                    return ListView.builder(
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      padding: const EdgeInsets.only(bottom: 80),
-                      itemCount: shares.length,
-                      itemBuilder: (_, i) => ShareListTile(share: shares[i]),
-                    );
-                  },
-                ),
+      body: Column(
+        children: [
+          if (state.sectionError != null)
+            AuthErrorBanner(message: state.sectionError!),
+          Expanded(
+            child: RefreshIndicator(
+              onRefresh: () async => notifier.load(),
+              child: state.shares.when(
+                loading: () => const Center(child: CircularProgressIndicator()),
+                error: (e, _) =>
+                    Center(child: AuthErrorBanner(message: e.toString())),
+                data: (shares) {
+                  if (shares.isEmpty) {
+                    return _buildEmpty(context, theme, colorScheme);
+                  }
+                  return ListView.builder(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    padding: const EdgeInsets.only(bottom: 80),
+                    itemCount: shares.length,
+                    itemBuilder: (_, i) => ShareListTile(share: shares[i]),
+                  );
+                },
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

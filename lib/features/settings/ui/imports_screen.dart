@@ -9,6 +9,7 @@ import 'package:share_plus/share_plus.dart';
 import '../../../core/logging/logs.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../items/data/items_controller.dart';
+import '../../../core/widgets/responsive_scaffold.dart';
 
 class ImportsScreen extends ConsumerStatefulWidget {
   const ImportsScreen({super.key});
@@ -25,44 +26,42 @@ class _ImportsScreenState extends ConsumerState<ImportsScreen> {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
 
-    return Scaffold(
+    return ResponsiveScaffold(
       appBar: AppBar(title: Text(l10n.importsTitle)),
-      body: SafeArea(
-        child: AbsorbPointer(
-          absorbing: _busy,
-          child: ListView(
-            padding: const EdgeInsets.all(16),
-            children: [
-              _SectionCard(
-                icon: Icons.download_outlined,
-                title: l10n.importsExportTitle,
-                description: l10n.importsExportDescription,
-                actionLabel: l10n.importsExportAction,
-                actionIcon: Icons.download_outlined,
-                onPressed: _onExport,
-              ),
-              const SizedBox(height: 12),
-              _SectionCard(
-                icon: Icons.upload_file_outlined,
-                title: l10n.importsImportTitle,
-                description: l10n.importsImportDescription,
-                actionLabel: l10n.importsImportAction,
-                actionIcon: Icons.upload_outlined,
-                onPressed: _onImport,
-              ),
-              if (_busy) ...[
-                const SizedBox(height: 24),
-                const Center(child: CircularProgressIndicator()),
-              ],
-              const SizedBox(height: 12),
-              Text(
-                l10n.importsHint,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
+      body: AbsorbPointer(
+        absorbing: _busy,
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            _SectionCard(
+              icon: Icons.download_outlined,
+              title: l10n.importsExportTitle,
+              description: l10n.importsExportDescription,
+              actionLabel: l10n.importsExportAction,
+              actionIcon: Icons.download_outlined,
+              onPressed: _onExport,
+            ),
+            const SizedBox(height: 12),
+            _SectionCard(
+              icon: Icons.upload_file_outlined,
+              title: l10n.importsImportTitle,
+              description: l10n.importsImportDescription,
+              actionLabel: l10n.importsImportAction,
+              actionIcon: Icons.upload_outlined,
+              onPressed: _onImport,
+            ),
+            if (_busy) ...[
+              const SizedBox(height: 24),
+              const Center(child: CircularProgressIndicator()),
             ],
-          ),
+            const SizedBox(height: 12),
+            Text(
+              l10n.importsHint,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ],
         ),
       ),
     );
