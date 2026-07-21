@@ -754,6 +754,7 @@ class SettingsCreate with _$SettingsCreate {
     @Default(3) int analyticsWindowMonths,
     @Default(12) int historyRetentionMonths,
     @Default(true) bool autoArchiveEmpty,
+    @Default(false) bool externalCatalogEnabled,
   }) = _SettingsCreate;
 
   factory SettingsCreate.fromJson(Map<String, dynamic> json) =>
@@ -768,6 +769,7 @@ class SettingsUpdate with _$SettingsUpdate {
     int? analyticsWindowMonths,
     int? historyRetentionMonths,
     @JsonKey(includeIfNull: false) bool? autoArchiveEmpty,
+    @JsonKey(includeIfNull: false) bool? externalCatalogEnabled,
   }) = _SettingsUpdate;
 
   factory SettingsUpdate.fromJson(Map<String, dynamic> json) =>
@@ -783,10 +785,96 @@ class SettingsOut with _$SettingsOut {
     @Default(3) int analyticsWindowMonths,
     @Default(12) int historyRetentionMonths,
     @Default(true) bool autoArchiveEmpty,
+    @Default(false) bool externalCatalogEnabled,
   }) = _SettingsOut;
 
   factory SettingsOut.fromJson(Map<String, dynamic> json) =>
       _$SettingsOutFromJson(json);
+}
+
+// ─── External Catalog Models (Phase 152) ─────────────────────────────────────
+// Backend authoritative source: `flutter-handoff-v1.3.md § Phase 22`. Wire
+// envelope from the cached, global filament catalog: `{items, total, page,
+// pageSize, totalPages}`. The first screen uses the `/external/filaments`
+// path; `/external/materials` is the per-spec alias path that future phases
+// may route through. `manufacturer` is already resolved server-side (string,
+// not a nested Manufacturer). DTOs preserve backend field names and the
+// nullable behavior on `colorHex`/`density`/`diameter` (D-01).
+
+@freezed
+class ExternalFilament with _$ExternalFilament {
+  @JsonSerializable(explicitToJson: true)
+  const factory ExternalFilament({
+    required String id,
+    required String name,
+    required String manufacturer,
+    required String material,
+    double? density,
+    double? diameter,
+    @Default(<String>[]) List<String> colors,
+    String? colorHex,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    DateTime? fetchedAt,
+  }) = _ExternalFilament;
+
+  factory ExternalFilament.fromJson(Map<String, dynamic> json) =>
+      _$ExternalFilamentFromJson(json);
+}
+
+/// Phase-local page envelope. Uses `items` as the canonical list key so the
+/// repository helpers (`_parseListOrEnvelope`) round-trip cleanly, and adds
+/// `totalPages` for explicit pagination chrome (D-03).
+@freezed
+class ExternalFilamentPage with _$ExternalFilamentPage {
+  const factory ExternalFilamentPage({
+    @Default(<ExternalFilament>[]) List<ExternalFilament> items,
+    @Default(0) int total,
+    @Default(1) int page,
+    @Default(20) int pageSize,
+    @Default(0) int totalPages,
+  }) = _ExternalFilamentPage;
+
+  factory ExternalFilamentPage.fromJson(Map<String, dynamic> json) =>
+      _$ExternalFilamentPageFromJson(json);
+}
+
+/// Catalog-import request body. Built by the import sheet from a
+/// [CatalogImportOverrides] value object; the repository helper
+/// [externalFilamentImportToJson] omits fields that the user did not touch so
+/// the backend keeps its catalog defaults. Colors are always emitted as a
+/// list (replace, never a single `colorHex` prefill) per D-08.
+@freezed
+class ExternalFilamentImportRequest with _$ExternalFilamentImportRequest {
+  const factory ExternalFilamentImportRequest({
+    String? name,
+    String? material,
+    double? density,
+    double? diameter,
+    @Default(<String>[]) List<String> colors,
+  }) = _ExternalFilamentImportRequest;
+
+  factory ExternalFilamentImportRequest.fromJson(Map<String, dynamic> json) =>
+      _$ExternalFilamentImportRequestFromJson(json);
+}
+
+/// In-memory value object that the import sheet edits before producing an
+/// [ExternalFilamentImportRequest]. `null`/empty fields mean "use catalog
+/// default" — they are omitted from the wire body, never serialized as
+/// explicit clears (D-08).
+class CatalogImportOverrides {
+  const CatalogImportOverrides({
+    this.name,
+    this.material,
+    this.density,
+    this.diameter,
+    this.colors = const <String>[],
+  });
+
+  final String? name;
+  final String? material;
+  final double? density;
+  final double? diameter;
+  final List<String> colors;
 }
 
 // ─── Dashboard Config Models ─────────────────────────────────────────────────
@@ -1277,5 +1365,24 @@ Map<String, dynamic> printerUpdateToJson(PrinterUpdate u) {
 
   if (u.enabled != null) json['enabled'] = u.enabled;
 
+  return json;
+}
+
+// ─── External Catalog Helpers (Phase 152) ───────────────────────────────────
+
+/// Serializes an [ExternalFilamentImportRequest] for the wire. Mirrors the
+/// omit-if-null discipline used by [manufacturerUpdateToJson] — null fields
+/// are omitted, an empty `colors` list is omitted (so the backend keeps the
+/// catalog's color set when the user did not edit colors). Use this instead
+/// of the auto-generated `request.toJson()` for import POSTs.
+Map<String, dynamic> externalFilamentImportToJson(
+  ExternalFilamentImportRequest r,
+) {
+  final json = <String, dynamic>{};
+  if (r.name != null) json['name'] = r.name;
+  if (r.material != null) json['material'] = r.material;
+  if (r.density != null) json['density'] = r.density;
+  if (r.diameter != null) json['diameter'] = r.diameter;
+  if (r.colors.isNotEmpty) json['colors'] = r.colors;
   return json;
 }

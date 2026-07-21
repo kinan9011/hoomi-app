@@ -138,4 +138,17 @@ abstract final class PrintingApiPaths {
 
   static String spoolWeightHistory(String id) =>
       '/api/v1/printing/spools/$id/weight-history';
+
+  // --- External Catalog (Phase 152) ---
+
+  /// Browse the cached, global external filament catalog.
+  static const String externalFilaments = '/api/v1/printing/external/filaments';
+
+  /// Alias path for the same cached catalog (per D-02; the first screen uses
+  /// `externalFilaments`; reserved for future routing).
+  static const String externalMaterials = '/api/v1/printing/external/materials';
+
+  /// POST to import one catalog entry into the current group.
+  static String importExternalFilament(String id) =>
+      '/api/v1/printing/external/filaments/$id/import';
 }

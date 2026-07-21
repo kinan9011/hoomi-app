@@ -919,6 +919,7 @@ _$SettingsCreateImpl _$$SettingsCreateImplFromJson(Map<String, dynamic> json) =>
       historyRetentionMonths:
           (json['historyRetentionMonths'] as num?)?.toInt() ?? 12,
       autoArchiveEmpty: json['autoArchiveEmpty'] as bool? ?? true,
+      externalCatalogEnabled: json['externalCatalogEnabled'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$$SettingsCreateImplToJson(
@@ -928,6 +929,7 @@ Map<String, dynamic> _$$SettingsCreateImplToJson(
   'analyticsWindowMonths': instance.analyticsWindowMonths,
   'historyRetentionMonths': instance.historyRetentionMonths,
   'autoArchiveEmpty': instance.autoArchiveEmpty,
+  'externalCatalogEnabled': instance.externalCatalogEnabled,
 };
 
 _$SettingsUpdateImpl _$$SettingsUpdateImplFromJson(Map<String, dynamic> json) =>
@@ -936,6 +938,7 @@ _$SettingsUpdateImpl _$$SettingsUpdateImplFromJson(Map<String, dynamic> json) =>
       analyticsWindowMonths: (json['analyticsWindowMonths'] as num?)?.toInt(),
       historyRetentionMonths: (json['historyRetentionMonths'] as num?)?.toInt(),
       autoArchiveEmpty: json['autoArchiveEmpty'] as bool?,
+      externalCatalogEnabled: json['externalCatalogEnabled'] as bool?,
     );
 
 Map<String, dynamic> _$$SettingsUpdateImplToJson(
@@ -945,6 +948,8 @@ Map<String, dynamic> _$$SettingsUpdateImplToJson(
   'analyticsWindowMonths': instance.analyticsWindowMonths,
   'historyRetentionMonths': instance.historyRetentionMonths,
   if (instance.autoArchiveEmpty case final value?) 'autoArchiveEmpty': value,
+  if (instance.externalCatalogEnabled case final value?)
+    'externalCatalogEnabled': value,
 };
 
 _$SettingsOutImpl _$$SettingsOutImplFromJson(Map<String, dynamic> json) =>
@@ -957,6 +962,7 @@ _$SettingsOutImpl _$$SettingsOutImplFromJson(Map<String, dynamic> json) =>
       historyRetentionMonths:
           (json['historyRetentionMonths'] as num?)?.toInt() ?? 12,
       autoArchiveEmpty: json['autoArchiveEmpty'] as bool? ?? true,
+      externalCatalogEnabled: json['externalCatalogEnabled'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$$SettingsOutImplToJson(_$SettingsOutImpl instance) =>
@@ -965,7 +971,86 @@ Map<String, dynamic> _$$SettingsOutImplToJson(_$SettingsOutImpl instance) =>
       'analyticsWindowMonths': instance.analyticsWindowMonths,
       'historyRetentionMonths': instance.historyRetentionMonths,
       'autoArchiveEmpty': instance.autoArchiveEmpty,
+      'externalCatalogEnabled': instance.externalCatalogEnabled,
     };
+
+_$ExternalFilamentImpl _$$ExternalFilamentImplFromJson(
+  Map<String, dynamic> json,
+) => _$ExternalFilamentImpl(
+  id: json['id'] as String,
+  name: json['name'] as String,
+  manufacturer: json['manufacturer'] as String,
+  material: json['material'] as String,
+  density: (json['density'] as num?)?.toDouble(),
+  diameter: (json['diameter'] as num?)?.toDouble(),
+  colors:
+      (json['colors'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const <String>[],
+  colorHex: json['colorHex'] as String?,
+  fetchedAt: _nullableDateTimeFromJson(json['fetchedAt']),
+);
+
+Map<String, dynamic> _$$ExternalFilamentImplToJson(
+  _$ExternalFilamentImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'name': instance.name,
+  'manufacturer': instance.manufacturer,
+  'material': instance.material,
+  'density': instance.density,
+  'diameter': instance.diameter,
+  'colors': instance.colors,
+  'colorHex': instance.colorHex,
+  'fetchedAt': apiDateTimeOrNull(instance.fetchedAt),
+};
+
+_$ExternalFilamentPageImpl _$$ExternalFilamentPageImplFromJson(
+  Map<String, dynamic> json,
+) => _$ExternalFilamentPageImpl(
+  items:
+      (json['items'] as List<dynamic>?)
+          ?.map((e) => ExternalFilament.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <ExternalFilament>[],
+  total: (json['total'] as num?)?.toInt() ?? 0,
+  page: (json['page'] as num?)?.toInt() ?? 1,
+  pageSize: (json['pageSize'] as num?)?.toInt() ?? 20,
+  totalPages: (json['totalPages'] as num?)?.toInt() ?? 0,
+);
+
+Map<String, dynamic> _$$ExternalFilamentPageImplToJson(
+  _$ExternalFilamentPageImpl instance,
+) => <String, dynamic>{
+  'items': instance.items,
+  'total': instance.total,
+  'page': instance.page,
+  'pageSize': instance.pageSize,
+  'totalPages': instance.totalPages,
+};
+
+_$ExternalFilamentImportRequestImpl
+_$$ExternalFilamentImportRequestImplFromJson(Map<String, dynamic> json) =>
+    _$ExternalFilamentImportRequestImpl(
+      name: json['name'] as String?,
+      material: json['material'] as String?,
+      density: (json['density'] as num?)?.toDouble(),
+      diameter: (json['diameter'] as num?)?.toDouble(),
+      colors:
+          (json['colors'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const <String>[],
+    );
+
+Map<String, dynamic> _$$ExternalFilamentImportRequestImplToJson(
+  _$ExternalFilamentImportRequestImpl instance,
+) => <String, dynamic>{
+  'name': instance.name,
+  'material': instance.material,
+  'density': instance.density,
+  'diameter': instance.diameter,
+  'colors': instance.colors,
+};
 
 _$WidgetConfigImpl _$$WidgetConfigImplFromJson(Map<String, dynamic> json) =>
     _$WidgetConfigImpl(

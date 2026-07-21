@@ -10643,6 +10643,7 @@ mixin _$SettingsCreate {
   int get analyticsWindowMonths => throw _privateConstructorUsedError;
   int get historyRetentionMonths => throw _privateConstructorUsedError;
   bool get autoArchiveEmpty => throw _privateConstructorUsedError;
+  bool get externalCatalogEnabled => throw _privateConstructorUsedError;
 
   /// Serializes this SettingsCreate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -10667,6 +10668,7 @@ abstract class $SettingsCreateCopyWith<$Res> {
     int analyticsWindowMonths,
     int historyRetentionMonths,
     bool autoArchiveEmpty,
+    bool externalCatalogEnabled,
   });
 }
 
@@ -10689,6 +10691,7 @@ class _$SettingsCreateCopyWithImpl<$Res, $Val extends SettingsCreate>
     Object? analyticsWindowMonths = null,
     Object? historyRetentionMonths = null,
     Object? autoArchiveEmpty = null,
+    Object? externalCatalogEnabled = null,
   }) {
     return _then(
       _value.copyWith(
@@ -10707,6 +10710,10 @@ class _$SettingsCreateCopyWithImpl<$Res, $Val extends SettingsCreate>
             autoArchiveEmpty: null == autoArchiveEmpty
                 ? _value.autoArchiveEmpty
                 : autoArchiveEmpty // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            externalCatalogEnabled: null == externalCatalogEnabled
+                ? _value.externalCatalogEnabled
+                : externalCatalogEnabled // ignore: cast_nullable_to_non_nullable
                       as bool,
           )
           as $Val,
@@ -10729,6 +10736,7 @@ abstract class _$$SettingsCreateImplCopyWith<$Res>
     int analyticsWindowMonths,
     int historyRetentionMonths,
     bool autoArchiveEmpty,
+    bool externalCatalogEnabled,
   });
 }
 
@@ -10750,6 +10758,7 @@ class __$$SettingsCreateImplCopyWithImpl<$Res>
     Object? analyticsWindowMonths = null,
     Object? historyRetentionMonths = null,
     Object? autoArchiveEmpty = null,
+    Object? externalCatalogEnabled = null,
   }) {
     return _then(
       _$SettingsCreateImpl(
@@ -10769,6 +10778,10 @@ class __$$SettingsCreateImplCopyWithImpl<$Res>
             ? _value.autoArchiveEmpty
             : autoArchiveEmpty // ignore: cast_nullable_to_non_nullable
                   as bool,
+        externalCatalogEnabled: null == externalCatalogEnabled
+            ? _value.externalCatalogEnabled
+            : externalCatalogEnabled // ignore: cast_nullable_to_non_nullable
+                  as bool,
       ),
     );
   }
@@ -10783,6 +10796,7 @@ class _$SettingsCreateImpl implements _SettingsCreate {
     this.analyticsWindowMonths = 3,
     this.historyRetentionMonths = 12,
     this.autoArchiveEmpty = true,
+    this.externalCatalogEnabled = false,
   });
 
   factory _$SettingsCreateImpl.fromJson(Map<String, dynamic> json) =>
@@ -10800,10 +10814,13 @@ class _$SettingsCreateImpl implements _SettingsCreate {
   @override
   @JsonKey()
   final bool autoArchiveEmpty;
+  @override
+  @JsonKey()
+  final bool externalCatalogEnabled;
 
   @override
   String toString() {
-    return 'SettingsCreate(lowStockThreshold: $lowStockThreshold, analyticsWindowMonths: $analyticsWindowMonths, historyRetentionMonths: $historyRetentionMonths, autoArchiveEmpty: $autoArchiveEmpty)';
+    return 'SettingsCreate(lowStockThreshold: $lowStockThreshold, analyticsWindowMonths: $analyticsWindowMonths, historyRetentionMonths: $historyRetentionMonths, autoArchiveEmpty: $autoArchiveEmpty, externalCatalogEnabled: $externalCatalogEnabled)';
   }
 
   @override
@@ -10818,7 +10835,9 @@ class _$SettingsCreateImpl implements _SettingsCreate {
             (identical(other.historyRetentionMonths, historyRetentionMonths) ||
                 other.historyRetentionMonths == historyRetentionMonths) &&
             (identical(other.autoArchiveEmpty, autoArchiveEmpty) ||
-                other.autoArchiveEmpty == autoArchiveEmpty));
+                other.autoArchiveEmpty == autoArchiveEmpty) &&
+            (identical(other.externalCatalogEnabled, externalCatalogEnabled) ||
+                other.externalCatalogEnabled == externalCatalogEnabled));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -10829,6 +10848,7 @@ class _$SettingsCreateImpl implements _SettingsCreate {
     analyticsWindowMonths,
     historyRetentionMonths,
     autoArchiveEmpty,
+    externalCatalogEnabled,
   );
 
   /// Create a copy of SettingsCreate
@@ -10855,6 +10875,7 @@ abstract class _SettingsCreate implements SettingsCreate {
     final int analyticsWindowMonths,
     final int historyRetentionMonths,
     final bool autoArchiveEmpty,
+    final bool externalCatalogEnabled,
   }) = _$SettingsCreateImpl;
 
   factory _SettingsCreate.fromJson(Map<String, dynamic> json) =
@@ -10869,6 +10890,8 @@ abstract class _SettingsCreate implements SettingsCreate {
   int get historyRetentionMonths;
   @override
   bool get autoArchiveEmpty;
+  @override
+  bool get externalCatalogEnabled;
 
   /// Create a copy of SettingsCreate
   /// with the given fields replaced by the non-null parameter values.
@@ -10890,6 +10913,8 @@ mixin _$SettingsUpdate {
   int? get historyRetentionMonths => throw _privateConstructorUsedError;
   @JsonKey(includeIfNull: false)
   bool? get autoArchiveEmpty => throw _privateConstructorUsedError;
+  @JsonKey(includeIfNull: false)
+  bool? get externalCatalogEnabled => throw _privateConstructorUsedError;
 
   /// Serializes this SettingsUpdate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -10914,6 +10939,7 @@ abstract class $SettingsUpdateCopyWith<$Res> {
     int? analyticsWindowMonths,
     int? historyRetentionMonths,
     @JsonKey(includeIfNull: false) bool? autoArchiveEmpty,
+    @JsonKey(includeIfNull: false) bool? externalCatalogEnabled,
   });
 }
 
@@ -10936,6 +10962,7 @@ class _$SettingsUpdateCopyWithImpl<$Res, $Val extends SettingsUpdate>
     Object? analyticsWindowMonths = freezed,
     Object? historyRetentionMonths = freezed,
     Object? autoArchiveEmpty = freezed,
+    Object? externalCatalogEnabled = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -10954,6 +10981,10 @@ class _$SettingsUpdateCopyWithImpl<$Res, $Val extends SettingsUpdate>
             autoArchiveEmpty: freezed == autoArchiveEmpty
                 ? _value.autoArchiveEmpty
                 : autoArchiveEmpty // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+            externalCatalogEnabled: freezed == externalCatalogEnabled
+                ? _value.externalCatalogEnabled
+                : externalCatalogEnabled // ignore: cast_nullable_to_non_nullable
                       as bool?,
           )
           as $Val,
@@ -10976,6 +11007,7 @@ abstract class _$$SettingsUpdateImplCopyWith<$Res>
     int? analyticsWindowMonths,
     int? historyRetentionMonths,
     @JsonKey(includeIfNull: false) bool? autoArchiveEmpty,
+    @JsonKey(includeIfNull: false) bool? externalCatalogEnabled,
   });
 }
 
@@ -10997,6 +11029,7 @@ class __$$SettingsUpdateImplCopyWithImpl<$Res>
     Object? analyticsWindowMonths = freezed,
     Object? historyRetentionMonths = freezed,
     Object? autoArchiveEmpty = freezed,
+    Object? externalCatalogEnabled = freezed,
   }) {
     return _then(
       _$SettingsUpdateImpl(
@@ -11016,6 +11049,10 @@ class __$$SettingsUpdateImplCopyWithImpl<$Res>
             ? _value.autoArchiveEmpty
             : autoArchiveEmpty // ignore: cast_nullable_to_non_nullable
                   as bool?,
+        externalCatalogEnabled: freezed == externalCatalogEnabled
+            ? _value.externalCatalogEnabled
+            : externalCatalogEnabled // ignore: cast_nullable_to_non_nullable
+                  as bool?,
       ),
     );
   }
@@ -11030,6 +11067,7 @@ class _$SettingsUpdateImpl implements _SettingsUpdate {
     this.analyticsWindowMonths,
     this.historyRetentionMonths,
     @JsonKey(includeIfNull: false) this.autoArchiveEmpty,
+    @JsonKey(includeIfNull: false) this.externalCatalogEnabled,
   });
 
   factory _$SettingsUpdateImpl.fromJson(Map<String, dynamic> json) =>
@@ -11045,10 +11083,13 @@ class _$SettingsUpdateImpl implements _SettingsUpdate {
   @override
   @JsonKey(includeIfNull: false)
   final bool? autoArchiveEmpty;
+  @override
+  @JsonKey(includeIfNull: false)
+  final bool? externalCatalogEnabled;
 
   @override
   String toString() {
-    return 'SettingsUpdate(lowStockThreshold: $lowStockThreshold, analyticsWindowMonths: $analyticsWindowMonths, historyRetentionMonths: $historyRetentionMonths, autoArchiveEmpty: $autoArchiveEmpty)';
+    return 'SettingsUpdate(lowStockThreshold: $lowStockThreshold, analyticsWindowMonths: $analyticsWindowMonths, historyRetentionMonths: $historyRetentionMonths, autoArchiveEmpty: $autoArchiveEmpty, externalCatalogEnabled: $externalCatalogEnabled)';
   }
 
   @override
@@ -11063,7 +11104,9 @@ class _$SettingsUpdateImpl implements _SettingsUpdate {
             (identical(other.historyRetentionMonths, historyRetentionMonths) ||
                 other.historyRetentionMonths == historyRetentionMonths) &&
             (identical(other.autoArchiveEmpty, autoArchiveEmpty) ||
-                other.autoArchiveEmpty == autoArchiveEmpty));
+                other.autoArchiveEmpty == autoArchiveEmpty) &&
+            (identical(other.externalCatalogEnabled, externalCatalogEnabled) ||
+                other.externalCatalogEnabled == externalCatalogEnabled));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -11074,6 +11117,7 @@ class _$SettingsUpdateImpl implements _SettingsUpdate {
     analyticsWindowMonths,
     historyRetentionMonths,
     autoArchiveEmpty,
+    externalCatalogEnabled,
   );
 
   /// Create a copy of SettingsUpdate
@@ -11100,6 +11144,7 @@ abstract class _SettingsUpdate implements SettingsUpdate {
     final int? analyticsWindowMonths,
     final int? historyRetentionMonths,
     @JsonKey(includeIfNull: false) final bool? autoArchiveEmpty,
+    @JsonKey(includeIfNull: false) final bool? externalCatalogEnabled,
   }) = _$SettingsUpdateImpl;
 
   factory _SettingsUpdate.fromJson(Map<String, dynamic> json) =
@@ -11115,6 +11160,9 @@ abstract class _SettingsUpdate implements SettingsUpdate {
   @override
   @JsonKey(includeIfNull: false)
   bool? get autoArchiveEmpty;
+  @override
+  @JsonKey(includeIfNull: false)
+  bool? get externalCatalogEnabled;
 
   /// Create a copy of SettingsUpdate
   /// with the given fields replaced by the non-null parameter values.
@@ -11135,6 +11183,7 @@ mixin _$SettingsOut {
   int get analyticsWindowMonths => throw _privateConstructorUsedError;
   int get historyRetentionMonths => throw _privateConstructorUsedError;
   bool get autoArchiveEmpty => throw _privateConstructorUsedError;
+  bool get externalCatalogEnabled => throw _privateConstructorUsedError;
 
   /// Serializes this SettingsOut to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -11159,6 +11208,7 @@ abstract class $SettingsOutCopyWith<$Res> {
     int analyticsWindowMonths,
     int historyRetentionMonths,
     bool autoArchiveEmpty,
+    bool externalCatalogEnabled,
   });
 }
 
@@ -11181,6 +11231,7 @@ class _$SettingsOutCopyWithImpl<$Res, $Val extends SettingsOut>
     Object? analyticsWindowMonths = null,
     Object? historyRetentionMonths = null,
     Object? autoArchiveEmpty = null,
+    Object? externalCatalogEnabled = null,
   }) {
     return _then(
       _value.copyWith(
@@ -11199,6 +11250,10 @@ class _$SettingsOutCopyWithImpl<$Res, $Val extends SettingsOut>
             autoArchiveEmpty: null == autoArchiveEmpty
                 ? _value.autoArchiveEmpty
                 : autoArchiveEmpty // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            externalCatalogEnabled: null == externalCatalogEnabled
+                ? _value.externalCatalogEnabled
+                : externalCatalogEnabled // ignore: cast_nullable_to_non_nullable
                       as bool,
           )
           as $Val,
@@ -11221,6 +11276,7 @@ abstract class _$$SettingsOutImplCopyWith<$Res>
     int analyticsWindowMonths,
     int historyRetentionMonths,
     bool autoArchiveEmpty,
+    bool externalCatalogEnabled,
   });
 }
 
@@ -11242,6 +11298,7 @@ class __$$SettingsOutImplCopyWithImpl<$Res>
     Object? analyticsWindowMonths = null,
     Object? historyRetentionMonths = null,
     Object? autoArchiveEmpty = null,
+    Object? externalCatalogEnabled = null,
   }) {
     return _then(
       _$SettingsOutImpl(
@@ -11261,6 +11318,10 @@ class __$$SettingsOutImplCopyWithImpl<$Res>
             ? _value.autoArchiveEmpty
             : autoArchiveEmpty // ignore: cast_nullable_to_non_nullable
                   as bool,
+        externalCatalogEnabled: null == externalCatalogEnabled
+            ? _value.externalCatalogEnabled
+            : externalCatalogEnabled // ignore: cast_nullable_to_non_nullable
+                  as bool,
       ),
     );
   }
@@ -11275,6 +11336,7 @@ class _$SettingsOutImpl implements _SettingsOut {
     this.analyticsWindowMonths = 3,
     this.historyRetentionMonths = 12,
     this.autoArchiveEmpty = true,
+    this.externalCatalogEnabled = false,
   });
 
   factory _$SettingsOutImpl.fromJson(Map<String, dynamic> json) =>
@@ -11292,10 +11354,13 @@ class _$SettingsOutImpl implements _SettingsOut {
   @override
   @JsonKey()
   final bool autoArchiveEmpty;
+  @override
+  @JsonKey()
+  final bool externalCatalogEnabled;
 
   @override
   String toString() {
-    return 'SettingsOut(lowStockThreshold: $lowStockThreshold, analyticsWindowMonths: $analyticsWindowMonths, historyRetentionMonths: $historyRetentionMonths, autoArchiveEmpty: $autoArchiveEmpty)';
+    return 'SettingsOut(lowStockThreshold: $lowStockThreshold, analyticsWindowMonths: $analyticsWindowMonths, historyRetentionMonths: $historyRetentionMonths, autoArchiveEmpty: $autoArchiveEmpty, externalCatalogEnabled: $externalCatalogEnabled)';
   }
 
   @override
@@ -11310,7 +11375,9 @@ class _$SettingsOutImpl implements _SettingsOut {
             (identical(other.historyRetentionMonths, historyRetentionMonths) ||
                 other.historyRetentionMonths == historyRetentionMonths) &&
             (identical(other.autoArchiveEmpty, autoArchiveEmpty) ||
-                other.autoArchiveEmpty == autoArchiveEmpty));
+                other.autoArchiveEmpty == autoArchiveEmpty) &&
+            (identical(other.externalCatalogEnabled, externalCatalogEnabled) ||
+                other.externalCatalogEnabled == externalCatalogEnabled));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -11321,6 +11388,7 @@ class _$SettingsOutImpl implements _SettingsOut {
     analyticsWindowMonths,
     historyRetentionMonths,
     autoArchiveEmpty,
+    externalCatalogEnabled,
   );
 
   /// Create a copy of SettingsOut
@@ -11344,6 +11412,7 @@ abstract class _SettingsOut implements SettingsOut {
     final int analyticsWindowMonths,
     final int historyRetentionMonths,
     final bool autoArchiveEmpty,
+    final bool externalCatalogEnabled,
   }) = _$SettingsOutImpl;
 
   factory _SettingsOut.fromJson(Map<String, dynamic> json) =
@@ -11358,6 +11427,8 @@ abstract class _SettingsOut implements SettingsOut {
   int get historyRetentionMonths;
   @override
   bool get autoArchiveEmpty;
+  @override
+  bool get externalCatalogEnabled;
 
   /// Create a copy of SettingsOut
   /// with the given fields replaced by the non-null parameter values.
@@ -11365,6 +11436,914 @@ abstract class _SettingsOut implements SettingsOut {
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$SettingsOutImplCopyWith<_$SettingsOutImpl> get copyWith =>
       throw _privateConstructorUsedError;
+}
+
+ExternalFilament _$ExternalFilamentFromJson(Map<String, dynamic> json) {
+  return _ExternalFilament.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ExternalFilament {
+  String get id => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  String get manufacturer => throw _privateConstructorUsedError;
+  String get material => throw _privateConstructorUsedError;
+  double? get density => throw _privateConstructorUsedError;
+  double? get diameter => throw _privateConstructorUsedError;
+  List<String> get colors => throw _privateConstructorUsedError;
+  String? get colorHex => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  DateTime? get fetchedAt => throw _privateConstructorUsedError;
+
+  /// Serializes this ExternalFilament to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ExternalFilament
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ExternalFilamentCopyWith<ExternalFilament> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ExternalFilamentCopyWith<$Res> {
+  factory $ExternalFilamentCopyWith(
+    ExternalFilament value,
+    $Res Function(ExternalFilament) then,
+  ) = _$ExternalFilamentCopyWithImpl<$Res, ExternalFilament>;
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    String manufacturer,
+    String material,
+    double? density,
+    double? diameter,
+    List<String> colors,
+    String? colorHex,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    DateTime? fetchedAt,
+  });
+}
+
+/// @nodoc
+class _$ExternalFilamentCopyWithImpl<$Res, $Val extends ExternalFilament>
+    implements $ExternalFilamentCopyWith<$Res> {
+  _$ExternalFilamentCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ExternalFilament
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? manufacturer = null,
+    Object? material = null,
+    Object? density = freezed,
+    Object? diameter = freezed,
+    Object? colors = null,
+    Object? colorHex = freezed,
+    Object? fetchedAt = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            manufacturer: null == manufacturer
+                ? _value.manufacturer
+                : manufacturer // ignore: cast_nullable_to_non_nullable
+                      as String,
+            material: null == material
+                ? _value.material
+                : material // ignore: cast_nullable_to_non_nullable
+                      as String,
+            density: freezed == density
+                ? _value.density
+                : density // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            diameter: freezed == diameter
+                ? _value.diameter
+                : diameter // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            colors: null == colors
+                ? _value.colors
+                : colors // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+            colorHex: freezed == colorHex
+                ? _value.colorHex
+                : colorHex // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            fetchedAt: freezed == fetchedAt
+                ? _value.fetchedAt
+                : fetchedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ExternalFilamentImplCopyWith<$Res>
+    implements $ExternalFilamentCopyWith<$Res> {
+  factory _$$ExternalFilamentImplCopyWith(
+    _$ExternalFilamentImpl value,
+    $Res Function(_$ExternalFilamentImpl) then,
+  ) = __$$ExternalFilamentImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    String manufacturer,
+    String material,
+    double? density,
+    double? diameter,
+    List<String> colors,
+    String? colorHex,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    DateTime? fetchedAt,
+  });
+}
+
+/// @nodoc
+class __$$ExternalFilamentImplCopyWithImpl<$Res>
+    extends _$ExternalFilamentCopyWithImpl<$Res, _$ExternalFilamentImpl>
+    implements _$$ExternalFilamentImplCopyWith<$Res> {
+  __$$ExternalFilamentImplCopyWithImpl(
+    _$ExternalFilamentImpl _value,
+    $Res Function(_$ExternalFilamentImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ExternalFilament
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? manufacturer = null,
+    Object? material = null,
+    Object? density = freezed,
+    Object? diameter = freezed,
+    Object? colors = null,
+    Object? colorHex = freezed,
+    Object? fetchedAt = freezed,
+  }) {
+    return _then(
+      _$ExternalFilamentImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        manufacturer: null == manufacturer
+            ? _value.manufacturer
+            : manufacturer // ignore: cast_nullable_to_non_nullable
+                  as String,
+        material: null == material
+            ? _value.material
+            : material // ignore: cast_nullable_to_non_nullable
+                  as String,
+        density: freezed == density
+            ? _value.density
+            : density // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        diameter: freezed == diameter
+            ? _value.diameter
+            : diameter // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        colors: null == colors
+            ? _value._colors
+            : colors // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        colorHex: freezed == colorHex
+            ? _value.colorHex
+            : colorHex // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        fetchedAt: freezed == fetchedAt
+            ? _value.fetchedAt
+            : fetchedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+@JsonSerializable(explicitToJson: true)
+class _$ExternalFilamentImpl implements _ExternalFilament {
+  const _$ExternalFilamentImpl({
+    required this.id,
+    required this.name,
+    required this.manufacturer,
+    required this.material,
+    this.density,
+    this.diameter,
+    final List<String> colors = const <String>[],
+    this.colorHex,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    this.fetchedAt,
+  }) : _colors = colors;
+
+  factory _$ExternalFilamentImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ExternalFilamentImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String name;
+  @override
+  final String manufacturer;
+  @override
+  final String material;
+  @override
+  final double? density;
+  @override
+  final double? diameter;
+  final List<String> _colors;
+  @override
+  @JsonKey()
+  List<String> get colors {
+    if (_colors is EqualUnmodifiableListView) return _colors;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_colors);
+  }
+
+  @override
+  final String? colorHex;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  final DateTime? fetchedAt;
+
+  @override
+  String toString() {
+    return 'ExternalFilament(id: $id, name: $name, manufacturer: $manufacturer, material: $material, density: $density, diameter: $diameter, colors: $colors, colorHex: $colorHex, fetchedAt: $fetchedAt)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ExternalFilamentImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.manufacturer, manufacturer) ||
+                other.manufacturer == manufacturer) &&
+            (identical(other.material, material) ||
+                other.material == material) &&
+            (identical(other.density, density) || other.density == density) &&
+            (identical(other.diameter, diameter) ||
+                other.diameter == diameter) &&
+            const DeepCollectionEquality().equals(other._colors, _colors) &&
+            (identical(other.colorHex, colorHex) ||
+                other.colorHex == colorHex) &&
+            (identical(other.fetchedAt, fetchedAt) ||
+                other.fetchedAt == fetchedAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    name,
+    manufacturer,
+    material,
+    density,
+    diameter,
+    const DeepCollectionEquality().hash(_colors),
+    colorHex,
+    fetchedAt,
+  );
+
+  /// Create a copy of ExternalFilament
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ExternalFilamentImplCopyWith<_$ExternalFilamentImpl> get copyWith =>
+      __$$ExternalFilamentImplCopyWithImpl<_$ExternalFilamentImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ExternalFilamentImplToJson(this);
+  }
+}
+
+abstract class _ExternalFilament implements ExternalFilament {
+  const factory _ExternalFilament({
+    required final String id,
+    required final String name,
+    required final String manufacturer,
+    required final String material,
+    final double? density,
+    final double? diameter,
+    final List<String> colors,
+    final String? colorHex,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    final DateTime? fetchedAt,
+  }) = _$ExternalFilamentImpl;
+
+  factory _ExternalFilament.fromJson(Map<String, dynamic> json) =
+      _$ExternalFilamentImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get name;
+  @override
+  String get manufacturer;
+  @override
+  String get material;
+  @override
+  double? get density;
+  @override
+  double? get diameter;
+  @override
+  List<String> get colors;
+  @override
+  String? get colorHex;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  DateTime? get fetchedAt;
+
+  /// Create a copy of ExternalFilament
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ExternalFilamentImplCopyWith<_$ExternalFilamentImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ExternalFilamentPage _$ExternalFilamentPageFromJson(Map<String, dynamic> json) {
+  return _ExternalFilamentPage.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ExternalFilamentPage {
+  List<ExternalFilament> get items => throw _privateConstructorUsedError;
+  int get total => throw _privateConstructorUsedError;
+  int get page => throw _privateConstructorUsedError;
+  int get pageSize => throw _privateConstructorUsedError;
+  int get totalPages => throw _privateConstructorUsedError;
+
+  /// Serializes this ExternalFilamentPage to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ExternalFilamentPage
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ExternalFilamentPageCopyWith<ExternalFilamentPage> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ExternalFilamentPageCopyWith<$Res> {
+  factory $ExternalFilamentPageCopyWith(
+    ExternalFilamentPage value,
+    $Res Function(ExternalFilamentPage) then,
+  ) = _$ExternalFilamentPageCopyWithImpl<$Res, ExternalFilamentPage>;
+  @useResult
+  $Res call({
+    List<ExternalFilament> items,
+    int total,
+    int page,
+    int pageSize,
+    int totalPages,
+  });
+}
+
+/// @nodoc
+class _$ExternalFilamentPageCopyWithImpl<
+  $Res,
+  $Val extends ExternalFilamentPage
+>
+    implements $ExternalFilamentPageCopyWith<$Res> {
+  _$ExternalFilamentPageCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ExternalFilamentPage
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? items = null,
+    Object? total = null,
+    Object? page = null,
+    Object? pageSize = null,
+    Object? totalPages = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            items: null == items
+                ? _value.items
+                : items // ignore: cast_nullable_to_non_nullable
+                      as List<ExternalFilament>,
+            total: null == total
+                ? _value.total
+                : total // ignore: cast_nullable_to_non_nullable
+                      as int,
+            page: null == page
+                ? _value.page
+                : page // ignore: cast_nullable_to_non_nullable
+                      as int,
+            pageSize: null == pageSize
+                ? _value.pageSize
+                : pageSize // ignore: cast_nullable_to_non_nullable
+                      as int,
+            totalPages: null == totalPages
+                ? _value.totalPages
+                : totalPages // ignore: cast_nullable_to_non_nullable
+                      as int,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ExternalFilamentPageImplCopyWith<$Res>
+    implements $ExternalFilamentPageCopyWith<$Res> {
+  factory _$$ExternalFilamentPageImplCopyWith(
+    _$ExternalFilamentPageImpl value,
+    $Res Function(_$ExternalFilamentPageImpl) then,
+  ) = __$$ExternalFilamentPageImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    List<ExternalFilament> items,
+    int total,
+    int page,
+    int pageSize,
+    int totalPages,
+  });
+}
+
+/// @nodoc
+class __$$ExternalFilamentPageImplCopyWithImpl<$Res>
+    extends _$ExternalFilamentPageCopyWithImpl<$Res, _$ExternalFilamentPageImpl>
+    implements _$$ExternalFilamentPageImplCopyWith<$Res> {
+  __$$ExternalFilamentPageImplCopyWithImpl(
+    _$ExternalFilamentPageImpl _value,
+    $Res Function(_$ExternalFilamentPageImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ExternalFilamentPage
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? items = null,
+    Object? total = null,
+    Object? page = null,
+    Object? pageSize = null,
+    Object? totalPages = null,
+  }) {
+    return _then(
+      _$ExternalFilamentPageImpl(
+        items: null == items
+            ? _value._items
+            : items // ignore: cast_nullable_to_non_nullable
+                  as List<ExternalFilament>,
+        total: null == total
+            ? _value.total
+            : total // ignore: cast_nullable_to_non_nullable
+                  as int,
+        page: null == page
+            ? _value.page
+            : page // ignore: cast_nullable_to_non_nullable
+                  as int,
+        pageSize: null == pageSize
+            ? _value.pageSize
+            : pageSize // ignore: cast_nullable_to_non_nullable
+                  as int,
+        totalPages: null == totalPages
+            ? _value.totalPages
+            : totalPages // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ExternalFilamentPageImpl implements _ExternalFilamentPage {
+  const _$ExternalFilamentPageImpl({
+    final List<ExternalFilament> items = const <ExternalFilament>[],
+    this.total = 0,
+    this.page = 1,
+    this.pageSize = 20,
+    this.totalPages = 0,
+  }) : _items = items;
+
+  factory _$ExternalFilamentPageImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ExternalFilamentPageImplFromJson(json);
+
+  final List<ExternalFilament> _items;
+  @override
+  @JsonKey()
+  List<ExternalFilament> get items {
+    if (_items is EqualUnmodifiableListView) return _items;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_items);
+  }
+
+  @override
+  @JsonKey()
+  final int total;
+  @override
+  @JsonKey()
+  final int page;
+  @override
+  @JsonKey()
+  final int pageSize;
+  @override
+  @JsonKey()
+  final int totalPages;
+
+  @override
+  String toString() {
+    return 'ExternalFilamentPage(items: $items, total: $total, page: $page, pageSize: $pageSize, totalPages: $totalPages)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ExternalFilamentPageImpl &&
+            const DeepCollectionEquality().equals(other._items, _items) &&
+            (identical(other.total, total) || other.total == total) &&
+            (identical(other.page, page) || other.page == page) &&
+            (identical(other.pageSize, pageSize) ||
+                other.pageSize == pageSize) &&
+            (identical(other.totalPages, totalPages) ||
+                other.totalPages == totalPages));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    const DeepCollectionEquality().hash(_items),
+    total,
+    page,
+    pageSize,
+    totalPages,
+  );
+
+  /// Create a copy of ExternalFilamentPage
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ExternalFilamentPageImplCopyWith<_$ExternalFilamentPageImpl>
+  get copyWith =>
+      __$$ExternalFilamentPageImplCopyWithImpl<_$ExternalFilamentPageImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ExternalFilamentPageImplToJson(this);
+  }
+}
+
+abstract class _ExternalFilamentPage implements ExternalFilamentPage {
+  const factory _ExternalFilamentPage({
+    final List<ExternalFilament> items,
+    final int total,
+    final int page,
+    final int pageSize,
+    final int totalPages,
+  }) = _$ExternalFilamentPageImpl;
+
+  factory _ExternalFilamentPage.fromJson(Map<String, dynamic> json) =
+      _$ExternalFilamentPageImpl.fromJson;
+
+  @override
+  List<ExternalFilament> get items;
+  @override
+  int get total;
+  @override
+  int get page;
+  @override
+  int get pageSize;
+  @override
+  int get totalPages;
+
+  /// Create a copy of ExternalFilamentPage
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ExternalFilamentPageImplCopyWith<_$ExternalFilamentPageImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+ExternalFilamentImportRequest _$ExternalFilamentImportRequestFromJson(
+  Map<String, dynamic> json,
+) {
+  return _ExternalFilamentImportRequest.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ExternalFilamentImportRequest {
+  String? get name => throw _privateConstructorUsedError;
+  String? get material => throw _privateConstructorUsedError;
+  double? get density => throw _privateConstructorUsedError;
+  double? get diameter => throw _privateConstructorUsedError;
+  List<String> get colors => throw _privateConstructorUsedError;
+
+  /// Serializes this ExternalFilamentImportRequest to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ExternalFilamentImportRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ExternalFilamentImportRequestCopyWith<ExternalFilamentImportRequest>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ExternalFilamentImportRequestCopyWith<$Res> {
+  factory $ExternalFilamentImportRequestCopyWith(
+    ExternalFilamentImportRequest value,
+    $Res Function(ExternalFilamentImportRequest) then,
+  ) =
+      _$ExternalFilamentImportRequestCopyWithImpl<
+        $Res,
+        ExternalFilamentImportRequest
+      >;
+  @useResult
+  $Res call({
+    String? name,
+    String? material,
+    double? density,
+    double? diameter,
+    List<String> colors,
+  });
+}
+
+/// @nodoc
+class _$ExternalFilamentImportRequestCopyWithImpl<
+  $Res,
+  $Val extends ExternalFilamentImportRequest
+>
+    implements $ExternalFilamentImportRequestCopyWith<$Res> {
+  _$ExternalFilamentImportRequestCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ExternalFilamentImportRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = freezed,
+    Object? material = freezed,
+    Object? density = freezed,
+    Object? diameter = freezed,
+    Object? colors = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            name: freezed == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            material: freezed == material
+                ? _value.material
+                : material // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            density: freezed == density
+                ? _value.density
+                : density // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            diameter: freezed == diameter
+                ? _value.diameter
+                : diameter // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            colors: null == colors
+                ? _value.colors
+                : colors // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ExternalFilamentImportRequestImplCopyWith<$Res>
+    implements $ExternalFilamentImportRequestCopyWith<$Res> {
+  factory _$$ExternalFilamentImportRequestImplCopyWith(
+    _$ExternalFilamentImportRequestImpl value,
+    $Res Function(_$ExternalFilamentImportRequestImpl) then,
+  ) = __$$ExternalFilamentImportRequestImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String? name,
+    String? material,
+    double? density,
+    double? diameter,
+    List<String> colors,
+  });
+}
+
+/// @nodoc
+class __$$ExternalFilamentImportRequestImplCopyWithImpl<$Res>
+    extends
+        _$ExternalFilamentImportRequestCopyWithImpl<
+          $Res,
+          _$ExternalFilamentImportRequestImpl
+        >
+    implements _$$ExternalFilamentImportRequestImplCopyWith<$Res> {
+  __$$ExternalFilamentImportRequestImplCopyWithImpl(
+    _$ExternalFilamentImportRequestImpl _value,
+    $Res Function(_$ExternalFilamentImportRequestImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ExternalFilamentImportRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = freezed,
+    Object? material = freezed,
+    Object? density = freezed,
+    Object? diameter = freezed,
+    Object? colors = null,
+  }) {
+    return _then(
+      _$ExternalFilamentImportRequestImpl(
+        name: freezed == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        material: freezed == material
+            ? _value.material
+            : material // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        density: freezed == density
+            ? _value.density
+            : density // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        diameter: freezed == diameter
+            ? _value.diameter
+            : diameter // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        colors: null == colors
+            ? _value._colors
+            : colors // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ExternalFilamentImportRequestImpl
+    implements _ExternalFilamentImportRequest {
+  const _$ExternalFilamentImportRequestImpl({
+    this.name,
+    this.material,
+    this.density,
+    this.diameter,
+    final List<String> colors = const <String>[],
+  }) : _colors = colors;
+
+  factory _$ExternalFilamentImportRequestImpl.fromJson(
+    Map<String, dynamic> json,
+  ) => _$$ExternalFilamentImportRequestImplFromJson(json);
+
+  @override
+  final String? name;
+  @override
+  final String? material;
+  @override
+  final double? density;
+  @override
+  final double? diameter;
+  final List<String> _colors;
+  @override
+  @JsonKey()
+  List<String> get colors {
+    if (_colors is EqualUnmodifiableListView) return _colors;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_colors);
+  }
+
+  @override
+  String toString() {
+    return 'ExternalFilamentImportRequest(name: $name, material: $material, density: $density, diameter: $diameter, colors: $colors)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ExternalFilamentImportRequestImpl &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.material, material) ||
+                other.material == material) &&
+            (identical(other.density, density) || other.density == density) &&
+            (identical(other.diameter, diameter) ||
+                other.diameter == diameter) &&
+            const DeepCollectionEquality().equals(other._colors, _colors));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    name,
+    material,
+    density,
+    diameter,
+    const DeepCollectionEquality().hash(_colors),
+  );
+
+  /// Create a copy of ExternalFilamentImportRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ExternalFilamentImportRequestImplCopyWith<
+    _$ExternalFilamentImportRequestImpl
+  >
+  get copyWith =>
+      __$$ExternalFilamentImportRequestImplCopyWithImpl<
+        _$ExternalFilamentImportRequestImpl
+      >(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ExternalFilamentImportRequestImplToJson(this);
+  }
+}
+
+abstract class _ExternalFilamentImportRequest
+    implements ExternalFilamentImportRequest {
+  const factory _ExternalFilamentImportRequest({
+    final String? name,
+    final String? material,
+    final double? density,
+    final double? diameter,
+    final List<String> colors,
+  }) = _$ExternalFilamentImportRequestImpl;
+
+  factory _ExternalFilamentImportRequest.fromJson(Map<String, dynamic> json) =
+      _$ExternalFilamentImportRequestImpl.fromJson;
+
+  @override
+  String? get name;
+  @override
+  String? get material;
+  @override
+  double? get density;
+  @override
+  double? get diameter;
+  @override
+  List<String> get colors;
+
+  /// Create a copy of ExternalFilamentImportRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ExternalFilamentImportRequestImplCopyWith<
+    _$ExternalFilamentImportRequestImpl
+  >
+  get copyWith => throw _privateConstructorUsedError;
 }
 
 WidgetConfig _$WidgetConfigFromJson(Map<String, dynamic> json) {

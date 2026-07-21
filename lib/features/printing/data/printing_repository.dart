@@ -752,6 +752,73 @@ class PrintingRepository {
     return PrinterOut.fromJson(response.data ?? const {});
   }
 
+  // ─── External Catalog (Phase 152) ──────────────────────────────────────────
+  // docs/api/external-catalog.md (flutter-handoff-v1.3.md § Phase 22). The
+  // browse endpoint returns the standard `{items, total, page, pageSize,
+  // totalPages}` envelope; the import endpoint accepts `{externalId, ...}`
+  // with optional name/material/density/diameter/colors overrides (D-08:
+  // omitted when equal to catalog defaults). Both go through `_guard`, so
+  // 422 surfaces as `ValidationException` and 404 as `NotFoundException` via
+  // `ApiErrorMapper`.
+
+  /// GET /external/filaments?q=&page=&limit=. [q] is only sent when non-empty
+  /// to keep the wire tidy; defaults to page 1, limit 20 (D-03). Accepts both
+  /// the standard envelope and a bare list (defensive against older backends).
+  Future<ExternalFilamentPage> browseCatalog({
+    String? q,
+    int page = 1,
+    int limit = 20,
+    CancelToken? cancelToken,
+  }) async {
+    final query = <String, dynamic>{'page': page, 'limit': limit};
+    if (q != null && q.isNotEmpty) query['q'] = q;
+    final response = await _guard(
+      () => _dio.get<dynamic>(
+        PrintingApiPaths.externalFilaments,
+        queryParameters: query,
+        cancelToken: cancelToken,
+      ),
+    );
+    final raw = response.data;
+    if (raw is Map<String, dynamic>) {
+      return ExternalFilamentPage.fromJson(raw);
+    }
+    final items = _parseListOrEnvelope<ExternalFilament>(
+      raw,
+      ExternalFilament.fromJson,
+    );
+    return ExternalFilamentPage(
+      items: items,
+      total: items.length,
+      page: page,
+      pageSize: limit,
+      totalPages: items.isEmpty ? 0 : 1,
+    );
+  }
+
+  /// POST /external/filaments/{externalId}/import with the merged
+  /// `{externalId, ...overrides}` body. Overrides omit fields that match the
+  /// catalog defaults (D-08). Returns the freshly-imported [FilamentOut] so
+  /// the import sheet can open the existing edit surface.
+  Future<FilamentOut> importCatalogEntry(
+    String externalId,
+    ExternalFilamentImportRequest overrides, {
+    CancelToken? cancelToken,
+  }) async {
+    final body = <String, dynamic>{
+      'externalId': externalId,
+      ...externalFilamentImportToJson(overrides),
+    };
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        PrintingApiPaths.importExternalFilament(externalId),
+        data: body,
+        cancelToken: cancelToken,
+      ),
+    );
+    return FilamentOut.fromJson(response.data ?? const {});
+  }
+
   // ─── Settings + Dashboard-config (Phase 90) ───────────────────────────────
   // docs/api/settings.md + docs/api/dashboard-config.md. PUT body uses the
   // auto-generated freezed serializer; null fields are emitted as JSON null,
