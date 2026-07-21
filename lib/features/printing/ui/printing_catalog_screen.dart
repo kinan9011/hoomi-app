@@ -11,6 +11,7 @@ import '../../../core/widgets/hoomi_card.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/printing_catalog_controller.dart';
+import '../data/printing_repository.dart';
 import '../data/printing_filaments_controller.dart';
 import '../models/printing_models.dart';
 import 'widgets/printing_catalog_import_sheet.dart';
@@ -40,7 +41,11 @@ class _PrintingCatalogScreenState extends ConsumerState<PrintingCatalogScreen> {
     final controller = ref.read(printingCatalogControllerProvider.notifier);
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.printingCatalogTitle),
+        title: Text(
+          state.selectedCount == 0
+              ? l10n.printingCatalogTitle
+              : '${l10n.printingCatalogTitle} (${state.selectedCount})',
+        ),
         actions: [
           IconButton(
             tooltip: l10n.printingCatalogRefreshSemantic,
@@ -85,7 +90,12 @@ class _PrintingCatalogScreenState extends ConsumerState<PrintingCatalogScreen> {
         child: _body(context, l10n, state, controller),
       ),
       bottomNavigationBar: state.totalPages > 1
-          ? _PaginationFooter(state: state, controller: controller, l10n: l10n)
+          ? _PaginationFooter(
+              state: state,
+              controller: controller,
+              l10n: l10n,
+              onBulkImport: () => _bulkImport(controller),
+            )
           : null,
     );
   }
@@ -134,9 +144,63 @@ class _PrintingCatalogScreenState extends ConsumerState<PrintingCatalogScreen> {
       separatorBuilder: (_, __) => const SizedBox(height: HoomiSpacing.sm),
       itemBuilder: (context, index) => _CatalogRow(
         item: state.items[index],
+        selected: state.isSelected(state.items[index].id),
+        onSelected: () => controller.toggleSelection(state.items[index]),
         onTap: () => _openImport(context, state.items[index]),
       ),
     );
+  }
+
+  Future<void> _bulkImport(PrintingCatalogController controller) async {
+    final selected = controller.state.selected.values.toList();
+    if (selected.isEmpty || selected.length > 100) return;
+    try {
+      final result = await ref
+          .read(printingRepositoryProvider)
+          .bulkImportCatalog(
+            selected
+                .map(
+                  (item) => CatalogCandidate(
+                    externalId: item.id,
+                    manufacturerExternalId: item.manufacturer,
+                    manufacturerName: item.manufacturer,
+                    name: item.name,
+                    material: item.material,
+                    density: item.density ?? 1.24,
+                    diameter: item.diameter ?? 1.75,
+                    colorName: item.name,
+                    colors: item.colors.isEmpty
+                        ? (item.colorHex == null ? const [] : [item.colorHex!])
+                        : item.colors,
+                  ),
+                )
+                .toList(),
+          );
+      if (!mounted) return;
+      await showDialog<void>(
+        context: context,
+        builder: (_) => AlertDialog(
+          title: const Text('Bulk import results'),
+          content: Text(
+            'Imported: ${result.imported.length}\n'
+            'Skipped: ${result.skipped.length}\n'
+            'Errors: ${result.errors.length}',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: const Text('Close'),
+            ),
+          ],
+        ),
+      );
+      controller.clearSelection();
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Bulk import failed: $error')));
+    }
   }
 
   Future<void> _openImport(BuildContext context, ExternalFilament item) async {
@@ -161,9 +225,16 @@ class _PrintingCatalogScreenState extends ConsumerState<PrintingCatalogScreen> {
 }
 
 class _CatalogRow extends StatelessWidget {
-  const _CatalogRow({required this.item, required this.onTap});
+  const _CatalogRow({
+    required this.item,
+    required this.selected,
+    required this.onSelected,
+    required this.onTap,
+  });
 
   final ExternalFilament item;
+  final bool selected;
+  final VoidCallback onSelected;
   final VoidCallback onTap;
 
   @override
@@ -177,6 +248,7 @@ class _CatalogRow extends StatelessWidget {
       onTap: onTap,
       child: Row(
         children: [
+          Checkbox(value: selected, onChanged: (_) => onSelected()),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -219,16 +291,27 @@ class _PaginationFooter extends StatelessWidget {
     required this.state,
     required this.controller,
     required this.l10n,
+    required this.onBulkImport,
   });
   final PrintingCatalogState state;
   final PrintingCatalogController controller;
   final AppLocalizations l10n;
+  final VoidCallback onBulkImport;
 
   @override
   Widget build(BuildContext context) => BottomAppBar(
     child: Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
+        Text('Selected: ${state.selectedCount}'),
+        const SizedBox(width: HoomiSpacing.sm),
+        FilledButton(
+          onPressed: state.selectedCount == 0 || state.selectedCount > 100
+              ? null
+              : onBulkImport,
+          child: const Text('Import selected'),
+        ),
+        const SizedBox(width: HoomiSpacing.sm),
         IconButton(
           tooltip: l10n.printingCatalogPaginationPrev,
           onPressed: state.page <= 1

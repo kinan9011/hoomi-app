@@ -580,5 +580,9 @@
   "printingQrMissingBaseUrl": "Konfiguriere die Server-URL in den Einstellungen, um diesen QR-Code zu erzeugen.",
   "printingLocationPickerTitle": "Standort auswählen",
   "printingLocationPickerEmpty": "Noch keine Standorte",
-  "printingLocationPickerClear": "Standort entfernen"
+  "printingLocationPickerClear": "Standort entfernen",
+  "printingCatalogSelectedCount": "Ausgewählt: {count}",
+  "printingCatalogBulkImport": "Auswahl importieren",
+  "printingCatalogBulkResults": "Ergebnisse des Sammelimports",
+  "printingCatalogJsonPreview": "JSON-URL importieren"
 }

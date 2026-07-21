@@ -3667,5 +3667,9 @@
   "printingQrMissingBaseUrl": "[ar] Configure server URL in Settings to render this QR.",
   "printingLocationPickerTitle": "[ar] Pick a location",
   "printingLocationPickerEmpty": "[ar] No locations yet",
-  "printingLocationPickerClear": "[ar] Clear location"
+  "printingLocationPickerClear": "[ar] Clear location",
+  "printingCatalogSelectedCount": "المحدد: {count}",
+  "printingCatalogBulkImport": "استيراد المحدد",
+  "printingCatalogBulkResults": "نتائج الاستيراد الجماعي",
+  "printingCatalogJsonPreview": "استيراد رابط JSON"
 }

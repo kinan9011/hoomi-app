@@ -974,6 +974,173 @@ Map<String, dynamic> _$$SettingsOutImplToJson(_$SettingsOutImpl instance) =>
       'externalCatalogEnabled': instance.externalCatalogEnabled,
     };
 
+_$CatalogCandidateImpl _$$CatalogCandidateImplFromJson(
+  Map<String, dynamic> json,
+) => _$CatalogCandidateImpl(
+  externalId: json['externalId'] as String,
+  manufacturerExternalId: json['manufacturerExternalId'] as String,
+  manufacturerName: json['manufacturerName'] as String,
+  name: json['name'] as String,
+  material: json['material'] as String,
+  density: (json['density'] as num).toDouble(),
+  diameter: (json['diameter'] as num).toDouble(),
+  colorName: json['colorName'] as String,
+  colors:
+      (json['colors'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const <String>[],
+  netWeight: (json['netWeight'] as num?)?.toDouble(),
+  spoolWeight: (json['spoolWeight'] as num?)?.toDouble(),
+  spoolType: json['spoolType'] as String?,
+  printTempMin: (json['printTempMin'] as num?)?.toInt(),
+  printTempMax: (json['printTempMax'] as num?)?.toInt(),
+  bedTempMin: (json['bedTempMin'] as num?)?.toInt(),
+  bedTempMax: (json['bedTempMax'] as num?)?.toInt(),
+  finish: $enumDecodeNullable(
+    _$FinishEnumMap,
+    json['finish'],
+    unknownValue: JsonKey.nullForUndefinedEnumValue,
+  ),
+  multiColorDirection: $enumDecodeNullable(
+    _$MultiColorDirectionEnumMap,
+    json['multiColorDirection'],
+    unknownValue: JsonKey.nullForUndefinedEnumValue,
+  ),
+  pattern: $enumDecodeNullable(
+    _$PatternEnumMap,
+    json['pattern'],
+    unknownValue: JsonKey.nullForUndefinedEnumValue,
+  ),
+  translucent: json['translucent'] as bool? ?? false,
+  glow: json['glow'] as bool? ?? false,
+);
+
+Map<String, dynamic> _$$CatalogCandidateImplToJson(
+  _$CatalogCandidateImpl instance,
+) => <String, dynamic>{
+  'externalId': instance.externalId,
+  'manufacturerExternalId': instance.manufacturerExternalId,
+  'manufacturerName': instance.manufacturerName,
+  'name': instance.name,
+  'material': instance.material,
+  'density': instance.density,
+  'diameter': instance.diameter,
+  'colorName': instance.colorName,
+  'colors': instance.colors,
+  'netWeight': instance.netWeight,
+  'spoolWeight': instance.spoolWeight,
+  'spoolType': instance.spoolType,
+  'printTempMin': instance.printTempMin,
+  'printTempMax': instance.printTempMax,
+  'bedTempMin': instance.bedTempMin,
+  'bedTempMax': instance.bedTempMax,
+  'finish': _$FinishEnumMap[instance.finish],
+  'multiColorDirection':
+      _$MultiColorDirectionEnumMap[instance.multiColorDirection],
+  'pattern': _$PatternEnumMap[instance.pattern],
+  'translucent': instance.translucent,
+  'glow': instance.glow,
+};
+
+_$CatalogPreviewImpl _$$CatalogPreviewImplFromJson(Map<String, dynamic> json) =>
+    _$CatalogPreviewImpl(
+      sourceFormat: json['sourceFormat'] as String,
+      items:
+          (json['items'] as List<dynamic>?)
+              ?.map((e) => CatalogCandidate.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const <CatalogCandidate>[],
+      total: (json['total'] as num?)?.toInt() ?? 0,
+    );
+
+Map<String, dynamic> _$$CatalogPreviewImplToJson(
+  _$CatalogPreviewImpl instance,
+) => <String, dynamic>{
+  'sourceFormat': instance.sourceFormat,
+  'items': instance.items,
+  'total': instance.total,
+};
+
+_$CatalogImportSuccessImpl _$$CatalogImportSuccessImplFromJson(
+  Map<String, dynamic> json,
+) => _$CatalogImportSuccessImpl(
+  externalId: json['externalId'] as String,
+  id: json['id'] as String,
+);
+
+Map<String, dynamic> _$$CatalogImportSuccessImplToJson(
+  _$CatalogImportSuccessImpl instance,
+) => <String, dynamic>{'externalId': instance.externalId, 'id': instance.id};
+
+_$CatalogImportSkipImpl _$$CatalogImportSkipImplFromJson(
+  Map<String, dynamic> json,
+) => _$CatalogImportSkipImpl(
+  externalId: json['externalId'] as String,
+  reason: json['reason'] as String,
+);
+
+Map<String, dynamic> _$$CatalogImportSkipImplToJson(
+  _$CatalogImportSkipImpl instance,
+) => <String, dynamic>{
+  'externalId': instance.externalId,
+  'reason': instance.reason,
+};
+
+_$CatalogImportErrorImpl _$$CatalogImportErrorImplFromJson(
+  Map<String, dynamic> json,
+) => _$CatalogImportErrorImpl(
+  externalId: json['externalId'] as String,
+  error: json['error'] as String,
+);
+
+Map<String, dynamic> _$$CatalogImportErrorImplToJson(
+  _$CatalogImportErrorImpl instance,
+) => <String, dynamic>{
+  'externalId': instance.externalId,
+  'error': instance.error,
+};
+
+_$CatalogBulkImportResultImpl _$$CatalogBulkImportResultImplFromJson(
+  Map<String, dynamic> json,
+) => _$CatalogBulkImportResultImpl(
+  imported:
+      (json['imported'] as List<dynamic>?)
+          ?.map((e) => CatalogImportSuccess.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <CatalogImportSuccess>[],
+  skipped:
+      (json['skipped'] as List<dynamic>?)
+          ?.map((e) => CatalogImportSkip.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <CatalogImportSkip>[],
+  errors:
+      (json['errors'] as List<dynamic>?)
+          ?.map((e) => CatalogImportError.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <CatalogImportError>[],
+);
+
+Map<String, dynamic> _$$CatalogBulkImportResultImplToJson(
+  _$CatalogBulkImportResultImpl instance,
+) => <String, dynamic>{
+  'imported': instance.imported,
+  'skipped': instance.skipped,
+  'errors': instance.errors,
+};
+
+_$CatalogSyncResultImpl _$$CatalogSyncResultImplFromJson(
+  Map<String, dynamic> json,
+) => _$CatalogSyncResultImpl(
+  synced: (json['synced'] as num?)?.toInt() ?? 0,
+  fetchedAt: _dateTimeFromJson(json['fetchedAt']),
+);
+
+Map<String, dynamic> _$$CatalogSyncResultImplToJson(
+  _$CatalogSyncResultImpl instance,
+) => <String, dynamic>{
+  'synced': instance.synced,
+  'fetchedAt': apiDateTimeOrNull(instance.fetchedAt),
+};
+
 _$ExternalFilamentImpl _$$ExternalFilamentImplFromJson(
   Map<String, dynamic> json,
 ) => _$ExternalFilamentImpl(

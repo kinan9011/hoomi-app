@@ -8363,5 +8363,9 @@
   "printingLocationPickerClear": "Clear location",
   "@printingLocationPickerClear": {
     "description": "Entry in the location picker that sets the selected location to null"
-  }
+  },
+  "printingCatalogSelectedCount": "Selected: {count}",
+  "printingCatalogBulkImport": "Import selected",
+  "printingCatalogBulkResults": "Bulk import results",
+  "printingCatalogJsonPreview": "Import JSON URL"
 }

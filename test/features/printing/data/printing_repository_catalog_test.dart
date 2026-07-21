@@ -270,6 +270,106 @@ void main() {
     });
   });
 
+  group('phase 155 catalog operations', () {
+    test('syncExternalCatalog parses sync result', () async {
+      when(
+        () => dio.post<Map<String, dynamic>>(
+          any(),
+          data: any(named: 'data'),
+          options: any(named: 'options'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => _resp<Map<String, dynamic>>({
+          'synced': 6421,
+          'fetchedAt': '2026-07-19T12:00:00Z',
+        }),
+      );
+
+      final result = await repo.syncExternalCatalog();
+
+      expect(result.synced, 6421);
+      expect(result.fetchedAt, DateTime.utc(2026, 7, 19, 12));
+    });
+
+    test('previewExternalJson sends URL and parses candidates', () async {
+      Map<String, dynamic>? body;
+      when(
+        () => dio.post<Map<String, dynamic>>(
+          any(),
+          data: any(named: 'data'),
+          options: any(named: 'options'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((invocation) async {
+        body = invocation.namedArguments[#data] as Map<String, dynamic>;
+        return _resp<Map<String, dynamic>>({
+          'sourceFormat': 'compiled',
+          'items': [
+            {
+              'externalId': 'ext-1',
+              'manufacturerExternalId': 'mfr-1',
+              'manufacturerName': 'eSun',
+              'name': 'PLA Black',
+              'material': 'PLA',
+              'density': 1.24,
+              'diameter': 1.75,
+              'colorName': 'Black',
+              'colors': ['#000000'],
+            },
+          ],
+          'total': 1,
+        });
+      });
+
+      final result = await repo.previewExternalJson('https://example.com/a.json');
+
+      expect(body, {'url': 'https://example.com/a.json'});
+      expect(result.items.single.externalId, 'ext-1');
+    });
+
+    test('bulkImportCatalog preserves mixed outcomes', () async {
+      when(
+        () => dio.post<Map<String, dynamic>>(
+          any(),
+          data: any(named: 'data'),
+          options: any(named: 'options'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => _resp<Map<String, dynamic>>({
+          'imported': [
+            {'externalId': 'ok', 'id': 'fil-1'},
+          ],
+          'skipped': [
+            {'externalId': 'dup', 'reason': 'already_imported'},
+          ],
+          'errors': [
+            {'externalId': 'bad', 'error': 'invalid density'},
+          ],
+        }),
+      );
+
+      final result = await repo.bulkImportCatalog([
+        const CatalogCandidate(
+          externalId: 'ok',
+          manufacturerExternalId: 'mfr-1',
+          manufacturerName: 'eSun',
+          name: 'PLA Black',
+          material: 'PLA',
+          density: 1.24,
+          diameter: 1.75,
+          colorName: 'Black',
+          colors: ['#000000'],
+        ),
+      ]);
+
+      expect(result.imported, hasLength(1));
+      expect(result.skipped.single.reason, 'already_imported');
+      expect(result.errors.single.error, 'invalid density');
+    });
+  });
+
   group('path constants', () {
     test('importExternalFilament interpolates id', () {
       expect(
