@@ -22819,6 +22819,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'In Progress'**
   String get printingJobStatusInProgress;
+
+  /// No description provided for @printingSpoolUpdatedSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Spool updated'**
+  String get printingSpoolUpdatedSnackbar;
+
+  /// No description provided for @printingEditSpoolTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Spool'**
+  String get printingEditSpoolTitle;
 }
 
 class _AppLocalizationsDelegate

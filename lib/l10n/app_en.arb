@@ -8601,5 +8601,7 @@
   "dashboardMoreActions": "More actions",
   "printingSpoolEditMenu": "Edit Spool",
   "printingSpoolEditTooltip": "Edit this spool",
-  "printingJobStatusInProgress": "In Progress"
+  "printingJobStatusInProgress": "In Progress",
+  "printingSpoolUpdatedSnackbar": "Spool updated",
+  "printingEditSpoolTitle": "Edit Spool"
 }

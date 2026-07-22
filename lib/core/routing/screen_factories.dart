@@ -217,6 +217,7 @@ final Map<String, ScreenFactory> screenFactories = {
       RecipeCreateScreen(recipeId: s.pathParameters['id']!),
   'printingRoot': (c, s) => const PrintingDashboardScreen(),
   'printingCreate': (c, s) => const PrintingSpoolCreateScreen(),
+  'printingSpoolEdit': (c, s) => PrintingSpoolCreateScreen(spoolId: s.pathParameters['id']),
   'printingMaterials': (c, s) => const PrintingMaterialsScreen(),
   'printingCatalog': (c, s) => const PrintingCatalogScreen(),
   'printingLabelPresets': (c, s) => const PrintingLabelPresetsScreen(),

@@ -8,6 +8,8 @@ import '../../../l10n/app_localizations.dart';
 import '../data/printing_filaments_controller.dart';
 import '../data/printing_locations_controller.dart';
 import '../data/printing_spools_controller.dart';
+import '../data/printing_spool_detail_controller.dart';
+
 import '../models/printing_models.dart';
 import 'widgets/printing_filament_picker_sheet.dart';
 import 'widgets/printing_location_picker_sheet.dart';
@@ -16,7 +18,9 @@ import 'widgets/printing_location_picker_sheet.dart';
 ///
 /// Uses [SpoolCreate] to submit to the API via [PrintingSpoolsController].
 class PrintingSpoolCreateScreen extends ConsumerStatefulWidget {
-  const PrintingSpoolCreateScreen({super.key});
+  const PrintingSpoolCreateScreen({super.key, this.spoolId});
+
+  final String? spoolId;
 
   @override
   ConsumerState<PrintingSpoolCreateScreen> createState() =>
@@ -40,6 +44,9 @@ class _PrintingSpoolCreateScreenState
   bool _submitting = false;
   String? _filamentError;
 
+
+  bool get isEditMode => widget.spoolId != null;
+
   @override
   void initState() {
     super.initState();
@@ -47,7 +54,29 @@ class _PrintingSpoolCreateScreenState
     _remainingWeightCtrl = TextEditingController();
     _priceCtrl = TextEditingController();
     _notesCtrl = TextEditingController();
+
+    if (isEditMode) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final detail = ref
+            .read(printingSpoolDetailControllerProvider(widget.spoolId!))
+            .spool;
+        if (detail != null && mounted) {
+          setState(() {
+            _selectedFilamentId = detail.filament?.id;
+            _selectedFilamentName = detail.filament?.name;
+            _selectedLocationId = detail.locationId;
+            _initialWeightCtrl.text = detail.weightTotal > 0 ? detail.weightTotal.toString() : '';
+            _remainingWeightCtrl.text = detail.weightRemaining > 0 ? detail.weightRemaining.toString() : '';
+            _priceCtrl.text = detail.price > 0 ? detail.price.toString() : '';
+            _notesCtrl.text = detail.notes;
+            _purchasedAt = detail.purchaseDate;
+            _openedAt = detail.openedAt;
+          });
+        }
+      });
+    }
   }
+
 
   @override
   void dispose() {
@@ -151,40 +180,77 @@ class _PrintingSpoolCreateScreenState
 
     setState(() => _submitting = true);
 
-    final initialWeight =
+final initialWeight =
         double.tryParse(_initialWeightCtrl.text.trim()) ?? 0.0;
 
-    final request = SpoolCreate(
-      materialId: _selectedFilamentId!,
-      weightTotal: initialWeight,
-      price: double.tryParse(_priceCtrl.text.trim()) ?? 0.0,
-      purchaseDate: _purchasedAt,
-      notes: _notesCtrl.text.trim(),
-      locationId: _selectedLocationId,
-    );
+    if (isEditMode) {
+      final request = SpoolUpdate(
+        materialId: _selectedFilamentId,
+        weightTotal: initialWeight,
+        price: double.tryParse(_priceCtrl.text.trim()) ?? 0.0,
+        purchaseDate: _purchasedAt,
+        openedAt: _openedAt,
+        notes: _notesCtrl.text.trim(),
+        locationId: _selectedLocationId,
+        clearLocationId: _selectedLocationId == null,
+      );
 
-    try {
-      await ref
-          .read(printingSpoolsControllerProvider.notifier)
-          .createSpool(request);
+      try {
+        await ref
+            .read(printingSpoolDetailControllerProvider(widget.spoolId!).notifier)
+            .updateSpool(request);
 
-      if (!mounted) return;
+        if (!mounted) return;
 
-      setState(() => _submitting = false);
-      context.pop();
-      ScaffoldMessenger.of(context)
-        ..clearSnackBars()
-        ..showSnackBar(
-          SnackBar(content: Text(l10n.printingSpoolAddedSnackbar)),
-        );
-    } catch (_) {
-      if (!mounted) return;
-      setState(() => _submitting = false);
-      ScaffoldMessenger.of(context)
-        ..clearSnackBars()
-        ..showSnackBar(
-          SnackBar(content: Text(l10n.printingSpoolSaveErrorSnackbar)),
-        );
+        setState(() => _submitting = false);
+        context.pop();
+        ScaffoldMessenger.of(context)
+          ..clearSnackBars()
+          ..showSnackBar(
+            SnackBar(content: Text(l10n.printingSpoolUpdatedSnackbar)),
+          );
+      } catch (_) {
+        if (!mounted) return;
+        setState(() => _submitting = false);
+        ScaffoldMessenger.of(context)
+          ..clearSnackBars()
+          ..showSnackBar(
+            SnackBar(content: Text(l10n.printingSpoolSaveErrorSnackbar)),
+          );
+      }
+    } else {
+      final request = SpoolCreate(
+        materialId: _selectedFilamentId!,
+        weightTotal: initialWeight,
+        price: double.tryParse(_priceCtrl.text.trim()) ?? 0.0,
+        purchaseDate: _purchasedAt,
+        notes: _notesCtrl.text.trim(),
+        locationId: _selectedLocationId,
+      );
+
+      try {
+        await ref
+            .read(printingSpoolsControllerProvider.notifier)
+            .createSpool(request);
+
+        if (!mounted) return;
+
+        setState(() => _submitting = false);
+        context.pop();
+        ScaffoldMessenger.of(context)
+          ..clearSnackBars()
+          ..showSnackBar(
+            SnackBar(content: Text(l10n.printingSpoolAddedSnackbar)),
+          );
+      } catch (_) {
+        if (!mounted) return;
+        setState(() => _submitting = false);
+        ScaffoldMessenger.of(context)
+          ..clearSnackBars()
+          ..showSnackBar(
+            SnackBar(content: Text(l10n.printingSpoolSaveErrorSnackbar)),
+          );
+      }
     }
   }
 
@@ -196,7 +262,7 @@ class _PrintingSpoolCreateScreenState
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.printingNewSpoolTitle),
+        title: Text(isEditMode ? l10n.printingEditSpoolTitle : l10n.printingNewSpoolTitle),
         leading: IconButton(
           icon: const Icon(Icons.close),
           onPressed: () => context.pop(),

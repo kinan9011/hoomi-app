@@ -149,9 +149,8 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
             ],
             onSelected: (v) async {
               if (v == 'edit') {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Edit spool coming soon!')),
-                );
+                context.push("/3d-printing/${spoolId}/edit");
+
               } else if (v == 'label') {
                 showPrintingLabelSheet(context, ref, spoolId);
               } else if (v == 'delete') {

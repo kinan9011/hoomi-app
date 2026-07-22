@@ -569,6 +569,16 @@ routes:
     show_in_drawer: false
     show_drawer: false
     show_back_button: true
+  - id: printingSpoolEdit
+    path: /3d-printing/:id/edit
+    module: threeDPrinting
+    parent: printingSpoolDetail
+    screen: PrintingSpoolCreateScreen
+    params:
+      id: uuid
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: true
   - id: printingSpoolWeightHistory
     path: /3d-printing/:id/weight-history
     module: threeDPrinting

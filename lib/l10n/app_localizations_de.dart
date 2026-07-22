@@ -12445,4 +12445,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get printingJobStatusInProgress => 'In Progress';
+
+  @override
+  String get printingSpoolUpdatedSnackbar => 'Spool updated';
+
+  @override
+  String get printingEditSpoolTitle => 'Edit Spool';
 }

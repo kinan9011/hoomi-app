@@ -139,6 +139,8 @@ class Routes {
   static const String printingLabelPresets_ = '/3d-printing/label-presets';
   static const printingSpoolDetail = RouteRef('/3d-printing/:id', <String>['id']);
   static String printingSpoolDetail_({required String id}) => '/3d-printing/$id';
+  static const printingSpoolEdit = RouteRef('/3d-printing/:id/edit', <String>['id']);
+  static String printingSpoolEdit_({required String id}) => '/3d-printing/$id/edit';
   static const printingSpoolWeightHistory = RouteRef('/3d-printing/:id/weight-history', <String>['id']);
   static String printingSpoolWeightHistory_({required String id}) => '/3d-printing/$id/weight-history';
   static const utilitiesRoot = RouteRef('/utilities', []);
@@ -439,6 +441,7 @@ final routeManifest = <RouteSpec>[
   RouteSpec(id: 'printingCatalog', path: '/3d-printing/catalog', module: 'threeDPrinting', screenFactory: (c, s) => screenFactories['printingCatalog']!(c, s), showInDrawer: true, showDrawer: true, showBackButton: true, primary: false, premium: true, parent: 'printingRoot', params: [], redirectTo: null),
   RouteSpec(id: 'printingLabelPresets', path: '/3d-printing/label-presets', module: 'threeDPrinting', screenFactory: (c, s) => screenFactories['printingLabelPresets']!(c, s), showInDrawer: true, showDrawer: true, showBackButton: true, primary: false, premium: false, parent: 'printingRoot', params: [], redirectTo: null),
   RouteSpec(id: 'printingSpoolDetail', path: '/3d-printing/:id', module: 'threeDPrinting', screenFactory: (c, s) => screenFactories['printingSpoolDetail']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'printingRoot', params: <String>['id'], redirectTo: null),
+  RouteSpec(id: 'printingSpoolEdit', path: '/3d-printing/:id/edit', module: 'threeDPrinting', screenFactory: (c, s) => screenFactories['printingSpoolEdit']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'printingSpoolDetail', params: <String>['id'], redirectTo: null),
   RouteSpec(id: 'printingSpoolWeightHistory', path: '/3d-printing/:id/weight-history', module: 'threeDPrinting', screenFactory: (c, s) => screenFactories['printingSpoolWeightHistory']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'printingSpoolDetail', params: <String>['id'], redirectTo: null),
   RouteSpec(id: 'utilitiesRoot', path: '/utilities', module: 'utilities', screenFactory: (c, s) => screenFactories['utilitiesRoot']!(c, s), showInDrawer: true, showDrawer: true, showBackButton: false, primary: true, premium: true, parent: null, params: [], redirectTo: null),
   RouteSpec(id: 'metersCreate', path: '/utilities/meters/create', module: 'utilities', screenFactory: (c, s) => screenFactories['metersCreate']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'utilitiesRoot', params: [], redirectTo: null),
