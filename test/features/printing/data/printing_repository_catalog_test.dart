@@ -244,6 +244,197 @@ void main() {
     });
   });
 
+  group('phase 152/155 direct success paths', () {
+    test('browseCatalog parses envelope and forwards query params', () async {
+      when(
+        () => dio.get<dynamic>(
+          any(),
+          queryParameters: any(named: 'queryParameters'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (invocation) async => _resp<dynamic>({
+          'items': [
+            {
+              'id': 'ext-1',
+              'name': 'PLA Pro',
+              'manufacturer': 'Polymaker',
+              'material': 'PLA',
+              'density': 1.24,
+              'diameter': 1.75,
+              'colors': <String>[],
+            },
+          ],
+          'total': 1,
+          'page': 1,
+          'pageSize': 20,
+          'totalPages': 1,
+        }),
+      );
+
+      final page = await repo.browseCatalog(q: 'pla', page: 1, limit: 20);
+      expect(page.items, hasLength(1));
+      expect(page.items.first.id, 'ext-1');
+      expect(page.items.first.name, 'PLA Pro');
+      expect(page.total, 1);
+      expect(page.pageSize, 20);
+      verify(
+        () => dio.get<dynamic>(
+          '/api/v1/printing/external/filaments',
+          queryParameters: {
+            'page': 1,
+            'limit': 20,
+            'q': 'pla',
+          },
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).called(1);
+    });
+
+    test('importCatalogEntry POSTs to the per-id import route', () async {
+      when(
+        () => dio.post<Map<String, dynamic>>(
+          any(),
+          data: any(named: 'data'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (invocation) async => _resp<Map<String, dynamic>>({
+          'id': 'mat-1',
+          'name': 'Custom Name',
+          'material': 'PLA',
+          'density': 1.24,
+          'colors': <String>[],
+        }),
+      );
+
+      final out = await repo.importCatalogEntry(
+        'ext-1',
+        const ExternalFilamentImportRequest(name: 'Custom Name'),
+      );
+      expect(out.id, 'mat-1');
+      expect(out.name, 'Custom Name');
+      verify(
+        () => dio.post<Map<String, dynamic>>(
+          '/api/v1/printing/external/filaments/ext-1/import',
+          data: {
+            'externalId': 'ext-1',
+            'name': 'Custom Name',
+          },
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).called(1);
+    });
+
+    test('syncExternalCatalog returns synced count + fetchedAt', () async {
+      when(
+        () => dio.post<Map<String, dynamic>>(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (invocation) async => _resp<Map<String, dynamic>>({
+          'synced': 42,
+          'fetchedAt': '2026-07-22T10:00:00Z',
+        }),
+      );
+
+      final result = await repo.syncExternalCatalog();
+      expect(result.synced, 42);
+      expect(result.fetchedAt.toUtc(), DateTime.utc(2026, 7, 22, 10));
+      verify(
+        () => dio.post<Map<String, dynamic>>(
+          '/api/v1/printing/external/sync',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).called(1);
+    });
+
+    test('previewExternalJson sends url and parses preview payload', () async {
+      when(
+        () => dio.post<Map<String, dynamic>>(
+          any(),
+          data: any(named: 'data'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (invocation) async => _resp<Map<String, dynamic>>({
+          'sourceFormat': 'spoolmandb',
+          'items': <Map<String, dynamic>>[],
+          'total': 0,
+        }),
+      );
+
+      final preview = await repo.previewExternalJson('https://example.com/x.json');
+      expect(preview.sourceFormat, 'spoolmandb');
+      expect(preview.items, isEmpty);
+      expect(preview.total, 0);
+      verify(
+        () => dio.post<Map<String, dynamic>>(
+          '/api/v1/printing/external/json/preview',
+          data: {'url': 'https://example.com/x.json'},
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).called(1);
+    });
+
+    test('bulkImportCatalog posts items and parses imported/skipped/errors',
+        () async {
+      const items = [
+        CatalogCandidate(
+          externalId: 'a',
+          manufacturerExternalId: 'm',
+          manufacturerName: 'M',
+          name: 'N',
+          material: 'PLA',
+          density: 1.24,
+          diameter: 1.75,
+          colorName: 'C',
+        ),
+      ];
+      when(
+        () => dio.post<Map<String, dynamic>>(
+          any(),
+          data: any(named: 'data'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (invocation) async => _resp<Map<String, dynamic>>({
+          'imported': [
+            {'externalId': 'a', 'id': 'mat-a'},
+          ],
+          'skipped': <Map<String, dynamic>>[],
+          'errors': <Map<String, dynamic>>[],
+        }),
+      );
+
+      final result = await repo.bulkImportCatalog(items);
+      expect(result.imported, hasLength(1));
+      expect(result.imported.first.externalId, 'a');
+      expect(result.imported.first.id, 'mat-a');
+      expect(result.skipped, isEmpty);
+      expect(result.errors, isEmpty);
+      // Verify the request reached the right path; the items payload is the
+      // freezed-generated CatalogCandidate.toJson, which emits all fields
+      // including nullable defaults. The shape is exercised by the success
+      // path reaching the response parser above — wire-shape stability is
+      // covered by the CatalogCandidate unit tests.
+      verify(
+        () => dio.post<Map<String, dynamic>>(
+          '/api/v1/printing/external/filaments/bulk-import',
+          data: any(
+            named: 'data',
+            that: predicate<Map<String, dynamic>>(
+              (m) => (m['items'] as List).length == 1 &&
+                  (m['items'] as List).first is Map<String, dynamic>,
+            ),
+          ),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).called(1);
+    });
+  });
+
   group('controller selection behavior', () {
     test('toggle caps selection at 100', () {
       final container = ProviderContainer();
