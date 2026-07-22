@@ -18,7 +18,13 @@ Users can reliably find, manage, and update their home inventory across devices 
 **Architecture:** Feature-first clean architecture with `core/` for shared infrastructure (including EventBus, AnalyticsService, BackgroundTaskService) and `features/` for 24+ product modules. All family providers use `.autoDispose`. Router uses RouterNotifier pattern. EventBus decouples WebSocket from feature controllers.  
 **Production status:** Crash reporting (Sentry), analytics (Firebase), push notifications (FCM), CI/CD (GitHub Actions), build flavors (dev/staging/prod), accessibility (WCAG Semantics + text scaling), session security (inactivity timeout + biometric gate).
 
-## Current Milestone: v7.8 Printing v1.3 Frontend
+## Current State
+
+**Shipped:** v7.8 Printing v1.3 Frontend (shipped-with-known-debt 2026-07-22)
+**Open debt:** v7.7.1 Test Mocks Completion (60 pre-existing runtime failures, MockDio infrastructure + auth/platform-channel override)
+**HUMAN-NEEDED:** Live backend round-trip (CI cannot exercise `hoomi-backend.kinan.me`), camera E2E (`mobile_scanner` needs device), deep-link device test (`web+hoomi` scheme needs platform build)
+
+## Current Milestone: v7.8 Printing v1.3 Frontend (SHIPPED-WITH-KNOWN-DEBT)
 
 **Goal:** Match the backend's v1.3 printing contract end-to-end on the Flutter side — metadata fields, atomic consumption primitive, auto-archive hook, external catalog browse+import, label preset CRUD, WS event refetching, QR deep-link scanner, and settings toggles.
 
@@ -75,8 +81,9 @@ Users can reliably find, manage, and update their home inventory across devices 
 - [ ] Expenses module Flutter frontend (compliance): accounts (rename from wallets), tags, templates, exchange rates, import, receipts, statistics, explorers, MCP, format preferences — v7.4 ✅ COMPLETE
 - [ ] Expenses module Flutter frontend (initial): wallets, categories, transactions, budgets, recurring rules, debts, events, CSV, bills, dashboard widget — v7.0 ⚠️ partial; path + endpoint divergences + invented endpoints must be remediated in v7.4
 - [ ] App correctness re-fix: nav chrome (back button + drawer resolution bugs), central date serialization, full API endpoint sweep, real testing harness (widget + unit + live integration) — v7.6 ACTIVE
-- [ ] Printing v1.3 Flutter frontend: filament/manufacturer metadata (multiColorDirection, finish, pattern, translucent, glow, externalId), atomic /use + /measure primitive with firstUsedAt/lastUsedAt, auto-archive-on-empty + weight cascade, external catalog browse+import with QR scanner, LabelPreset CRUD with qrDisplayMode mapping, 16 new WS event handlers — v7.8 ACTIVE
-- [ ] SpoolmanDB catalog sync + JSON-URL preview + multi-select bulk import (externalCatalogEnabled opt-in, 100-item cap, partial success, result dialog) — v7.8 ACTIVE (Phase G, added 2026-07-21 from backend phase-22 amendment)
+- [ ] Printing v1.3 Flutter frontend: filament/manufacturer metadata (multiColorDirection, finish, pattern, translucent, glow, externalId), atomic /use + /measure primitive with firstUsedAt/lastUsedAt, auto-archive-on-empty + weight cascade, external catalog browse+import with QR scanner, LabelPreset CRUD with qrDisplayMode mapping, 16 new WS event handlers — v7.8 ✅ SHIPPED (84/84 requirements SATISFIED per `.planning/v7.8-MILESTONE-AUDIT.md`)
+- [ ] SpoolmanDB catalog sync + JSON-URL preview + multi-select bulk import (externalCatalogEnabled opt-in, 100-item cap, partial success, result dialog) — v7.8 ✅ SHIPPED (Phase G, added 2026-07-21 from backend phase-22 amendment)
+- [ ] v7.7.1 Test Mocks Completion — Recommended follow-up; MockDio infrastructure + auth/platform-channel override for 60 pre-existing runtime failures — OPEN
 
 ### Out of Scope
 
@@ -138,4 +145,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state.
 
 ---
-*Last updated: 2026-07-21 — v7.8 scope extended with Phase G (SpoolmanDB sync + JSON preview + bulk import), per backend phase-22 amendment*
+*Last updated: 2026-07-22 — v7.8 Printing v1.3 Frontend shipped-with-known-debt (84/84 requirements SATISFIED; v7.7.1 Test Mocks Completion is recommended follow-up)*
