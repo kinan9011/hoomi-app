@@ -492,7 +492,9 @@
   "printingSpoolAutoArchivedSnackbar": "Spule \"{name}\" automatisch archiviert (leer)",
   "@printingSpoolAutoArchivedSnackbar": {
     "placeholders": {
-      "name": {"type": "String"}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "printingCatalogTitle": "Externer Katalog",
@@ -607,5 +609,21 @@
   "printingCatalogBulkResultSkipped": "Übersprungen",
   "printingCatalogBulkResultErrors": "Fehler",
   "printingCatalogBulkResultTruncate": "Alle anzeigen ({count})",
-  "printingCatalogBulkResultClose": "Fertig"
+  "printingCatalogBulkResultClose": "Fertig",
+  "printingSettingsExtraFieldsLabel": "Benutzerdefinierte Felder",
+  "printingExtraFieldsNoDataTitle": "Keine benutzerdefinierten Felder",
+  "printingExtraFieldsNoDataSubtitle": "Fügen Sie Felder hinzu, die im Formular für {entity} angezeigt werden.",
+  "printingExtraFieldsAddAction": "Feld hinzufügen",
+  "printingExtraFieldsEntityManufacturer": "Hersteller",
+  "printingExtraFieldsEntityFilament": "Filamente",
+  "printingExtraFieldsEntitySpool": "Spulen",
+  "printingExtraFieldsCountLabel": "Zeige {count}",
+  "printingExtraFieldsEditAction": "Bearbeiten",
+  "printingExtraFieldsDeleteAction": "Löschen",
+  "printingExtraFieldsDeleteConfirmTitle": "Feld löschen",
+  "printingExtraFieldsDeleteConfirmBody": "'{name}' löschen? Bestehende Werte bleiben erhalten.",
+  "printingExtraFieldsDeleteSuccess": "Feld '{name}' gelöscht.",
+  "printingExtraFieldsDeleteFailed": "Löschen fehlgeschlagen.",
+  "printingExtraFieldsChoicesSuffix": "{count} Optionen",
+  "printingBackupSettingsSheetEntry": "Sicherung & Wiederherstellung"
 }

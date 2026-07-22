@@ -23,7 +23,7 @@ import 'widgets/printing_consumption_chart.dart';
 import 'widgets/printing_cost_by_material_chart.dart';
 import 'widgets/printing_low_stock_row.dart';
 import 'widgets/printing_material_donut.dart';
-import 'widgets/printing_settings_sheet.dart';
+
 import 'widgets/printing_spend_chart.dart';
 import 'widgets/printing_spool_card.dart';
 import 'widgets/printing_stats_grid.dart';
@@ -429,7 +429,7 @@ class _PrintingDashboardScreenState
                               icon: const Icon(Icons.tune),
                               tooltip: l10n.printingSettingsTooltip,
                               onPressed: () =>
-                                  showPrintingSettingsSheet(context),
+                                  context.push(Routes.printingSettings_),
                             ),
                             IconButton(
                               icon: const Icon(Icons.playlist_add),

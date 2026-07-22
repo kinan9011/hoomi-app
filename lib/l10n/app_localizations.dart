@@ -14740,10 +14740,10 @@ abstract class AppLocalizations {
   /// **'Settings included'**
   String get printingBackupPreviewSettings;
 
-  /// ListTile label in the printing settings sheet that navigates to the backup screen (Phase 92)
+  /// No description provided for @printingBackupSettingsSheetEntry.
   ///
   /// In en, this message translates to:
-  /// **'Backup'**
+  /// **'Backup & Restore'**
   String get printingBackupSettingsSheetEntry;
 
   /// Snackbar when the import network call fails
@@ -22352,101 +22352,239 @@ abstract class AppLocalizations {
   /// **'Clear location'**
   String get printingLocationPickerClear;
 
+  /// Footer label on the catalog screen showing how many rows are currently selected
+  ///
   /// In en, this message translates to:
   /// **'Selected: {count}'**
-  String printingCatalogSelectedCount(int count);
+  String printingCatalogSelectedCount(Object count);
 
+  /// No description provided for @printingCatalogBulkImport.
+  ///
   /// In en, this message translates to:
   /// **'Import selected'**
   String get printingCatalogBulkImport;
 
+  /// No description provided for @printingCatalogBulkResults.
+  ///
   /// In en, this message translates to:
   /// **'Bulk import results'**
   String get printingCatalogBulkResults;
 
+  /// No description provided for @printingCatalogJsonPreview.
+  ///
   /// In en, this message translates to:
   /// **'Import JSON URL'**
   String get printingCatalogJsonPreview;
 
+  /// No description provided for @printingCatalogDisabledTitle.
+  ///
   /// In en, this message translates to:
   /// **'External catalog disabled'**
   String get printingCatalogDisabledTitle;
 
+  /// No description provided for @printingCatalogDisabledBody.
+  ///
   /// In en, this message translates to:
   /// **'Browse SpoolmanDB and import candidate filaments after enabling this in Printing settings.'**
   String get printingCatalogDisabledBody;
 
+  /// No description provided for @printingCatalogDisabledEnable.
+  ///
   /// In en, this message translates to:
   /// **'Open Printing settings'**
   String get printingCatalogDisabledEnable;
 
+  /// No description provided for @printingCatalogOptInTitle.
+  ///
   /// In en, this message translates to:
   /// **'Enable external catalog?'**
   String get printingCatalogOptInTitle;
 
+  /// No description provided for @printingCatalogOptInBody.
+  ///
   /// In en, this message translates to:
   /// **'This syncs the SpoolmanDB cache for this group. Browsing and importing from the public catalog requires network access.'**
   String get printingCatalogOptInBody;
 
+  /// No description provided for @printingCatalogOptInEnable.
+  ///
   /// In en, this message translates to:
   /// **'Enable and sync'**
   String get printingCatalogOptInEnable;
 
+  /// No description provided for @printingCatalogOptInCancel.
+  ///
   /// In en, this message translates to:
   /// **'Cancel'**
   String get printingCatalogOptInCancel;
 
+  /// No description provided for @printingCatalogOptInSyncFailed.
+  ///
   /// In en, this message translates to:
   /// **'Sync failed: {message}. Setting is enabled — try syncing again later.'**
-  String printingCatalogOptInSyncFailed(String message);
+  String printingCatalogOptInSyncFailed(Object message);
 
+  /// No description provided for @printingCatalogJsonPreviewTitle.
+  ///
   /// In en, this message translates to:
   /// **'Import JSON URL'**
   String get printingCatalogJsonPreviewTitle;
 
+  /// No description provided for @printingCatalogJsonPreviewUrlLabel.
+  ///
   /// In en, this message translates to:
   /// **'Public JSON URL'**
   String get printingCatalogJsonPreviewUrlLabel;
 
+  /// No description provided for @printingCatalogJsonPreviewSubmit.
+  ///
   /// In en, this message translates to:
   /// **'Preview candidates'**
   String get printingCatalogJsonPreviewSubmit;
 
+  /// No description provided for @printingCatalogJsonPreviewBack.
+  ///
   /// In en, this message translates to:
   /// **'Back to official catalog'**
   String get printingCatalogJsonPreviewBack;
 
+  /// No description provided for @printingCatalogJsonPreviewSource.
+  ///
   /// In en, this message translates to:
   /// **'Preview'**
   String get printingCatalogJsonPreviewSource;
 
+  /// No description provided for @printingCatalogJsonPreviewInvalidUrl.
+  ///
   /// In en, this message translates to:
   /// **'Enter an HTTPS URL (no credentials, no private hosts).'**
   String get printingCatalogJsonPreviewInvalidUrl;
 
+  /// No description provided for @printingCatalogJsonPreviewLoadFailed.
+  ///
   /// In en, this message translates to:
   /// **'Preview failed: {message}'**
-  String printingCatalogJsonPreviewLoadFailed(String message);
+  String printingCatalogJsonPreviewLoadFailed(Object message);
 
+  /// No description provided for @printingCatalogBulkResultImported.
+  ///
   /// In en, this message translates to:
   /// **'Imported'**
   String get printingCatalogBulkResultImported;
 
+  /// No description provided for @printingCatalogBulkResultSkipped.
+  ///
   /// In en, this message translates to:
   /// **'Skipped'**
   String get printingCatalogBulkResultSkipped;
 
+  /// No description provided for @printingCatalogBulkResultErrors.
+  ///
   /// In en, this message translates to:
   /// **'Errors'**
   String get printingCatalogBulkResultErrors;
 
+  /// No description provided for @printingCatalogBulkResultTruncate.
+  ///
   /// In en, this message translates to:
   /// **'Show all ({count})'**
-  String printingCatalogBulkResultTruncate(int count);
+  String printingCatalogBulkResultTruncate(Object count);
 
+  /// No description provided for @printingCatalogBulkResultClose.
+  ///
   /// In en, this message translates to:
   /// **'Done'**
   String get printingCatalogBulkResultClose;
+
+  /// No description provided for @printingSettingsExtraFieldsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom Fields'**
+  String get printingSettingsExtraFieldsLabel;
+
+  /// No description provided for @printingExtraFieldsNoDataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No custom fields'**
+  String get printingExtraFieldsNoDataTitle;
+
+  /// No description provided for @printingExtraFieldsNoDataSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add custom fields that show up on the {entity} form.'**
+  String printingExtraFieldsNoDataSubtitle(String entity);
+
+  /// No description provided for @printingExtraFieldsAddAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add field'**
+  String get printingExtraFieldsAddAction;
+
+  /// No description provided for @printingExtraFieldsEntityManufacturer.
+  ///
+  /// In en, this message translates to:
+  /// **'Manufacturers'**
+  String get printingExtraFieldsEntityManufacturer;
+
+  /// No description provided for @printingExtraFieldsEntityFilament.
+  ///
+  /// In en, this message translates to:
+  /// **'Filaments'**
+  String get printingExtraFieldsEntityFilament;
+
+  /// No description provided for @printingExtraFieldsEntitySpool.
+  ///
+  /// In en, this message translates to:
+  /// **'Spools'**
+  String get printingExtraFieldsEntitySpool;
+
+  /// No description provided for @printingExtraFieldsCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing {count}'**
+  String printingExtraFieldsCountLabel(int count);
+
+  /// No description provided for @printingExtraFieldsEditAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get printingExtraFieldsEditAction;
+
+  /// No description provided for @printingExtraFieldsDeleteAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get printingExtraFieldsDeleteAction;
+
+  /// No description provided for @printingExtraFieldsDeleteConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete field'**
+  String get printingExtraFieldsDeleteConfirmTitle;
+
+  /// No description provided for @printingExtraFieldsDeleteConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \'{name}\'? Existing values will remain.'**
+  String printingExtraFieldsDeleteConfirmBody(String name);
+
+  /// No description provided for @printingExtraFieldsDeleteSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Field \'{name}\' deleted.'**
+  String printingExtraFieldsDeleteSuccess(String name);
+
+  /// No description provided for @printingExtraFieldsDeleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to delete field.'**
+  String get printingExtraFieldsDeleteFailed;
+
+  /// No description provided for @printingExtraFieldsChoicesSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} choices'**
+  String printingExtraFieldsChoicesSuffix(int count);
 }
 
 class _AppLocalizationsDelegate

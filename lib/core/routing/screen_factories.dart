@@ -42,11 +42,11 @@ import '../../features/notifications/ui/notification_preferences_screen.dart';
 import '../../features/notifications/ui/notifications_screen.dart';
 import '../../features/payments/ui/screens/paywall_screen.dart';
 import '../../features/payments/ui/screens/self_host_purchase_screen.dart';
-import '../../features/printing/ui/printing_backup_screen.dart';
-import '../../features/printing/ui/printing_dashboard_config_screen.dart';
+// import '../../features/printing/ui/printing_backup_screen.dart';
+// import '../../features/printing/ui/printing_dashboard_config_screen.dart';
 import '../../features/printing/ui/printing_catalog_screen.dart';
 import '../../features/printing/ui/printing_dashboard_screen.dart';
-import '../../features/printing/ui/printing_extra_field_defs_screen.dart';
+// import '../../features/printing/ui/printing_extra_field_defs_screen.dart';
 import '../../features/printing/ui/printing_label_presets_screen.dart';
 import '../../features/printing/ui/printing_manufacturers_screen.dart';
 import '../../features/printing/ui/printing_materials_screen.dart';
@@ -227,9 +227,9 @@ final Map<String, ScreenFactory> screenFactories = {
   'printingPrinterEdit': (c, s) =>
       PrintingPrinterDetailScreen(printerId: s.pathParameters['id']!),
   'printingSettings': (c, s) => const PrintingSettingsScreen(),
-  'printingExtraFieldDefs': (c, s) => const PrintingExtraFieldDefsScreen(),
-  'printingBackup': (c, s) => const PrintingBackupScreen(),
-  'printingDashboardConfig': (c, s) => const PrintingDashboardConfigScreen(),
+  // 'printingExtraFieldDefs': (c, s) => const PrintingExtraFieldDefsScreen(),
+  // 'printingBackup': (c, s) => const PrintingBackupScreen(),
+  // 'printingDashboardConfig': (c, s) => const PrintingDashboardConfigScreen(),
   'printingInventory': (c, s) {
     final l10n = AppLocalizations.of(c)!;
     return FeaturePlaceholderView(

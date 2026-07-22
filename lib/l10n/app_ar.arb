@@ -1943,7 +1943,9 @@
   "printingSpoolAutoArchivedSnackbar": "الملف \"{name}\" مؤرشف تلقائياً (فارغ)",
   "@printingSpoolAutoArchivedSnackbar": {
     "placeholders": {
-      "name": {"type": "String"}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "printingDashboardConfigTitle": "عناصر لوحة المعلومات",
@@ -2569,7 +2571,7 @@
   "printingBackupPreviewManufacturers": "المصنّعون: {count}",
   "printingBackupPreviewExtraFieldDefs": "حقول إضافية: {count}",
   "printingBackupPreviewSettings": "الإعدادات مضمّنة",
-  "printingBackupSettingsSheetEntry": "النسخ الاحتياطي",
+  "printingBackupSettingsSheetEntry": "النسخ الاحتياطي والاستعادة",
   "printingBackupImportFailed": "فشل استيراد النسخة الاحتياطية. حاول مجدداً.",
   "printingBackupExportFailed": "فشل تصدير النسخة الاحتياطية. حاول مجدداً.",
   "printingSpoolLabelMenu": "ملصق البكرة",
@@ -3694,5 +3696,20 @@
   "printingCatalogBulkResultSkipped": "تم التجاوز",
   "printingCatalogBulkResultErrors": "أخطاء",
   "printingCatalogBulkResultTruncate": "عرض الكل ({count})",
-  "printingCatalogBulkResultClose": "تم"
+  "printingCatalogBulkResultClose": "تم",
+  "printingSettingsExtraFieldsLabel": "حقول مخصصة",
+  "printingExtraFieldsNoDataTitle": "لا توجد حقول مخصصة",
+  "printingExtraFieldsNoDataSubtitle": "أضف حقولًا تظهر في نموذج {entity}.",
+  "printingExtraFieldsAddAction": "إضافة حقل",
+  "printingExtraFieldsEntityManufacturer": "الشركات المصنعة",
+  "printingExtraFieldsEntityFilament": "الخيوط",
+  "printingExtraFieldsEntitySpool": "البكرات",
+  "printingExtraFieldsCountLabel": "عرض {count}",
+  "printingExtraFieldsEditAction": "تعديل",
+  "printingExtraFieldsDeleteAction": "حذف",
+  "printingExtraFieldsDeleteConfirmTitle": "حذف الحقل",
+  "printingExtraFieldsDeleteConfirmBody": "هل تريد حذف '{name}'؟ ستبقى القيم الحالية.",
+  "printingExtraFieldsDeleteSuccess": "تم حذف الحقل '{name}'.",
+  "printingExtraFieldsDeleteFailed": "فشل في حذف الحقل.",
+  "printingExtraFieldsChoicesSuffix": "{count} خيارات"
 }

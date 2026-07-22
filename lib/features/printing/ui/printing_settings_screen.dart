@@ -1,37 +1,125 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../core/routing/app_router.dart';
+import '../../../core/theme/appearance_notifier.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/hoomi_card.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
+import '../data/printing_backup_controller.dart';
 import '../data/printing_catalog_controller.dart';
+import '../data/printing_dashboard_config_controller.dart';
+import '../data/printing_extra_field_defs_controller.dart';
 import '../data/printing_repository.dart';
 import '../data/printing_settings_controller.dart';
 import '../models/printing_models.dart';
+import 'widgets/printing_extra_field_def_form_dialog.dart';
 
-/// Per-group settings for the 3D Printing module.
-///
-/// Edits three values (low-stock threshold, analytics window, history
-/// retention). PUT is partial — omitted fields are kept by the backend — so
-/// the form always sends all three on save.
-class PrintingSettingsScreen extends ConsumerStatefulWidget {
+/// Unified Settings for the 3D Printing module.
+/// Includes General Settings, Dashboard Configuration, Extra Fields, and Backup/Restore.
+class PrintingSettingsScreen extends StatefulWidget {
   const PrintingSettingsScreen({super.key});
 
   @override
-  ConsumerState<PrintingSettingsScreen> createState() =>
-      _PrintingSettingsScreenState();
+  State<PrintingSettingsScreen> createState() => _PrintingSettingsScreenState();
 }
 
-class _PrintingSettingsScreenState
-    extends ConsumerState<PrintingSettingsScreen> {
+class _PrintingSettingsScreenState extends State<PrintingSettingsScreen> {
+  int _selectedIndex = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final isDesktop = MediaQuery.sizeOf(context).width >= 800;
+
+    final destinations = [
+      NavigationDestination(
+        icon: const Icon(Icons.tune),
+        label: l10n.printingSettingsSheetSettingsEntry,
+      ),
+      NavigationDestination(
+        icon: const Icon(Icons.dashboard_customize_outlined),
+        label: l10n.printingSettingsSheetDashboardEntry,
+      ),
+      NavigationDestination(
+        icon: const Icon(Icons.extension_outlined),
+        label: l10n.printingSettingsExtraFieldsLabel,
+      ),
+      NavigationDestination(
+        icon: const Icon(Icons.backup_outlined),
+        label: l10n.printingBackupSettingsSheetEntry,
+      ),
+    ];
+
+    Widget body = switch (_selectedIndex) {
+      0 => const _GeneralSettingsView(),
+      1 => const _DashboardConfigView(),
+      2 => const _ExtraFieldsView(),
+      3 => const _BackupView(),
+      _ => const SizedBox.shrink(),
+    };
+
+    if (isDesktop) {
+      return Scaffold(
+        appBar: AppBar(title: Text(l10n.printingSettingsTitle)),
+        body: Row(
+          children: [
+            NavigationRail(
+              selectedIndex: _selectedIndex,
+              onDestinationSelected: (idx) => setState(() => _selectedIndex = idx),
+              labelType: NavigationRailLabelType.all,
+              destinations: destinations
+                  .map((d) => NavigationRailDestination(
+                        icon: d.icon,
+                        label: Text(d.label),
+                      ))
+                  .toList(),
+            ),
+            const VerticalDivider(thickness: 1, width: 1),
+            Expanded(child: body),
+          ],
+        ),
+      );
+    }
+
+    return Scaffold(
+      appBar: AppBar(title: Text(destinations[_selectedIndex].label)),
+      body: body,
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _selectedIndex,
+        onDestinationSelected: (idx) => setState(() => _selectedIndex = idx),
+        destinations: destinations,
+      ),
+    );
+  }
+}
+
+// ─── General Settings View ───────────────────────────────────────────────────
+
+class _GeneralSettingsView extends ConsumerStatefulWidget {
+  const _GeneralSettingsView();
+
+  @override
+  ConsumerState<_GeneralSettingsView> createState() => _GeneralSettingsViewState();
+}
+
+class _GeneralSettingsViewState extends ConsumerState<_GeneralSettingsView> {
   final _formKey = GlobalKey<FormState>();
 
-  // Local form state. Seeded from the loaded settings on first build, then
-  // `dirty` is tracked against the loaded snapshot so the save button enables.
   double? _threshold;
   int? _analyticsMonths;
   int? _retentionMonths;
@@ -47,33 +135,21 @@ class _PrintingSettingsScreenState
     final notifier = ref.read(printingSettingsControllerProvider.notifier);
     final colors = Theme.of(context).extension<HoomiColors>()!;
 
-    if (state.status == PrintingSettingsStatus.loading &&
-        state.settings == null) {
-      return Scaffold(
-        appBar: AppBar(title: Text(l10n.printingSettingsTitle)),
-        body: SafeArea(
-          child: LoadingView(message: l10n.printingSettingsLoading),
-        ),
-      );
+    if (state.status == PrintingSettingsStatus.loading && state.settings == null) {
+      return LoadingView(message: l10n.printingSettingsLoading);
     }
 
-    if (state.status == PrintingSettingsStatus.failure &&
-        state.settings == null) {
-      return Scaffold(
-        appBar: AppBar(title: Text(l10n.printingSettingsTitle)),
-        body: SafeArea(
-          child: ErrorView(
-            message: l10n.printingSettingsError,
-            retryLabel: l10n.retry,
-            onRetry: notifier.refresh,
-          ),
-        ),
+    if (state.status == PrintingSettingsStatus.failure && state.settings == null) {
+      return ErrorView(
+        message: l10n.printingSettingsError,
+        retryLabel: l10n.retry,
+        onRetry: notifier.refresh,
       );
     }
 
     final settings = state.settings;
     if (settings == null) {
-      return const Scaffold(body: SizedBox.shrink());
+      return const SizedBox.shrink();
     }
 
     if (!_seeded) {
@@ -85,102 +161,88 @@ class _PrintingSettingsScreenState
       _seeded = true;
     }
 
-    final dirty =
-        _threshold != settings.lowStockThreshold ||
+    final dirty = _threshold != settings.lowStockThreshold ||
         _analyticsMonths != settings.analyticsWindowMonths ||
         _retentionMonths != settings.historyRetentionMonths ||
         _autoArchiveEmpty != settings.autoArchiveEmpty ||
         _externalCatalogEnabled != settings.externalCatalogEnabled;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.printingSettingsTitle),
-        actions: [
-          TextButton(
-            onPressed: (_submitting || !dirty) ? null : () => _onSubmit(l10n),
-            child: _submitting
-                ? const SizedBox(
-                    width: 16,
-                    height: 16,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : Text(l10n.printingSettingsSave),
-          ),
-        ],
-      ),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(HoomiSpacing.md),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                _ThresholdSlider(
-                  value: _threshold ?? 0.10,
-                  label: l10n.printingSettingsFieldLowStock,
-                  helper: l10n.printingSettingsLowStockHelper,
-                  enabled: !_submitting,
-                  onChanged: (v) => setState(() => _threshold = v),
-                ),
-                const SizedBox(height: HoomiSpacing.lg),
-                _MonthsField(
-                  value: _analyticsMonths ?? 3,
-                  label: l10n.printingSettingsFieldAnalyticsWindow,
-                  enabled: !_submitting,
-                  onChanged: (v) => setState(() => _analyticsMonths = v),
-                  validator: _validateMonths,
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                _MonthsField(
-                  value: _retentionMonths ?? 12,
-                  label: l10n.printingSettingsFieldRetention,
-                  enabled: !_submitting,
-                  onChanged: (v) => setState(() => _retentionMonths = v),
-                  validator: _validateMonths,
-                ),
-                const SizedBox(height: HoomiSpacing.lg),
-                _AutoArchiveToggle(
-                  value: _autoArchiveEmpty ?? true,
-                  label: l10n.printingAutoArchiveEmpty,
-                  explanation: l10n.printingAutoArchiveExplanation,
-                  enabled: !_submitting,
-                  onChanged: (v) => setState(() => _autoArchiveEmpty = v),
-                ),
-                const SizedBox(height: HoomiSpacing.lg),
-                _ExternalCatalogToggle(
-                  value: _externalCatalogEnabled ?? false,
-                  label: l10n.printingSettingsCatalogToggleLabel,
-                  explanation: l10n.printingSettingsCatalogToggleHelper,
-                  enabled: !_submitting,
-                  onChanged: (v) => setState(() => _externalCatalogEnabled = v),
-                ),
-                const SizedBox(height: HoomiSpacing.lg),
-                Center(
-                  child: Text(
-                    _footerSummary(colors, l10n, settings),
-                    style: Theme.of(
-                      context,
-                    ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
-                  ),
-                ),
-                const SizedBox(height: HoomiSpacing.lg),
-                OutlinedButton.icon(
-                  key: const ValueKey('extraFieldDefsLink'),
-                  icon: const Icon(Icons.extension_outlined),
-                  label: const Text('Extra field definitions'),
-                  onPressed: () => context.push(Routes.printingExtraFieldDefs_),
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                OutlinedButton.icon(
-                  key: const ValueKey('printingLabelPresetsLink'),
-                  icon: const Icon(Icons.label_outline),
-                  label: Text(l10n.printingLabelPresetsSettingsLink),
-                  onPressed: () => context.push(Routes.printingLabelPresets_),
-                ),
-              ],
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(HoomiSpacing.md),
+      child: Form(
+        key: _formKey,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Align(
+              alignment: Alignment.centerRight,
+              child: FilledButton.icon(
+                onPressed: (_submitting || !dirty) ? null : () => _onSubmit(l10n),
+                icon: _submitting
+                    ? const SizedBox(
+                        width: 16,
+                        height: 16,
+                        child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                      )
+                    : const Icon(Icons.save),
+                label: Text(l10n.printingSettingsSave),
+              ),
             ),
-          ),
+            const SizedBox(height: HoomiSpacing.md),
+            _ThresholdSlider(
+              value: _threshold ?? 0.10,
+              label: l10n.printingSettingsFieldLowStock,
+              helper: l10n.printingSettingsLowStockHelper,
+              enabled: !_submitting,
+              onChanged: (v) => setState(() => _threshold = v),
+            ),
+            const SizedBox(height: HoomiSpacing.lg),
+            _MonthsField(
+              value: _analyticsMonths ?? 3,
+              label: l10n.printingSettingsFieldAnalyticsWindow,
+              enabled: !_submitting,
+              onChanged: (v) => setState(() => _analyticsMonths = v),
+              validator: _validateMonths,
+            ),
+            const SizedBox(height: HoomiSpacing.md),
+            _MonthsField(
+              value: _retentionMonths ?? 12,
+              label: l10n.printingSettingsFieldRetention,
+              enabled: !_submitting,
+              onChanged: (v) => setState(() => _retentionMonths = v),
+              validator: _validateMonths,
+            ),
+            const SizedBox(height: HoomiSpacing.lg),
+            _AutoArchiveToggle(
+              value: _autoArchiveEmpty ?? true,
+              label: l10n.printingAutoArchiveEmpty,
+              explanation: l10n.printingAutoArchiveExplanation,
+              enabled: !_submitting,
+              onChanged: (v) => setState(() => _autoArchiveEmpty = v),
+            ),
+            const SizedBox(height: HoomiSpacing.lg),
+            _ExternalCatalogToggle(
+              value: _externalCatalogEnabled ?? false,
+              label: l10n.printingSettingsCatalogToggleLabel,
+              explanation: l10n.printingSettingsCatalogToggleHelper,
+              enabled: !_submitting,
+              onChanged: (v) => setState(() => _externalCatalogEnabled = v),
+            ),
+            const SizedBox(height: HoomiSpacing.lg),
+            Center(
+              child: Text(
+                _footerSummary(colors, l10n, settings),
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+              ),
+            ),
+            const SizedBox(height: HoomiSpacing.lg),
+            OutlinedButton.icon(
+              key: const ValueKey('printingLabelPresetsLink'),
+              icon: const Icon(Icons.label_outline),
+              label: Text(l10n.printingLabelPresetsSettingsLink),
+              onPressed: () => context.push(Routes.printingLabelPresets_),
+            ),
+          ],
         ),
       ),
     );
@@ -188,8 +250,7 @@ class _PrintingSettingsScreenState
 
   String? _validateMonths(String? v) {
     final l10n = AppLocalizations.of(context)!;
-    if (v == null || v.trim().isEmpty)
-      return l10n.printingSettingsMonthsRequired;
+    if (v == null || v.trim().isEmpty) return l10n.printingSettingsMonthsRequired;
     final parsed = int.tryParse(v.trim());
     if (parsed == null || parsed < 1 || parsed > 120) {
       return l10n.printingSettingsMonthsRange;
@@ -207,16 +268,9 @@ class _PrintingSettingsScreenState
     final previouslyLoaded = ref.read(printingSettingsControllerProvider).settings;
     final previouslyEnabled = previouslyLoaded?.externalCatalogEnabled ?? false;
 
-    // Opt-in: turning external catalog ON walks the user through a
-    // confirmation dialog before saving. The dialog explains the network
-    // implication and offers a Cancel that keeps the toggle OFF.
     if (!previouslyEnabled && externalCatalogEnabled) {
       final accepted = await _showOptInConfirm(l10n);
-      if (accepted == null) {
-        setState(() => _externalCatalogEnabled = false);
-        return;
-      }
-      if (!accepted) {
+      if (accepted == null || !accepted) {
         setState(() => _externalCatalogEnabled = false);
         return;
       }
@@ -224,9 +278,7 @@ class _PrintingSettingsScreenState
 
     setState(() => _submitting = true);
     try {
-      await ref
-          .read(printingSettingsControllerProvider.notifier)
-          .save(
+      await ref.read(printingSettingsControllerProvider.notifier).save(
             SettingsUpdate(
               lowStockThreshold: threshold,
               analyticsWindowMonths: analytics,
@@ -238,26 +290,18 @@ class _PrintingSettingsScreenState
       if (!mounted) return;
       ScaffoldMessenger.of(context)
         ..clearSnackBars()
-        ..showSnackBar(
-          SnackBar(content: Text(l10n.printingSettingsSavedSnackbar)),
-        );
-      // After a successful opt-in, kick off the sync and navigate to the
-      // catalog so the user lands on populated rows without a 24h wait.
+        ..showSnackBar(SnackBar(content: Text(l10n.printingSettingsSavedSnackbar)));
       if (!previouslyEnabled && externalCatalogEnabled) {
         await _triggerOptInSync(l10n);
       }
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.printingSettingsSaveError)));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.printingSettingsSaveError)));
     } finally {
       if (mounted) setState(() => _submitting = false);
     }
   }
 
-  /// Returns `true` if confirmed, `false` if rejected, `null` if dismissed
-  /// by tapping outside the dialog.
   Future<bool?> _showOptInConfirm(AppLocalizations l10n) {
     return showDialog<bool>(
       context: context,
@@ -283,40 +327,26 @@ class _PrintingSettingsScreenState
     try {
       await ref.read(printingRepositoryProvider).syncExternalCatalog();
       if (!mounted) return;
-      // Bust the catalog provider cache so the next read picks up fresh
-      // rows — controller chain `..load()` covers the actual GET.
       ref.invalidate(printingCatalogControllerProvider);
       if (!mounted) return;
       context.go(Routes.printingCatalog_);
     } catch (error) {
       if (!mounted) return;
-      // Per the contract: setting is saved, sync failure is surfaced but
-      // does not roll back. User can retry by re-opening the catalog.
       ScaffoldMessenger.of(context)
         ..clearSnackBars()
         ..showSnackBar(
-          SnackBar(
-            content: Text(
-              l10n.printingCatalogOptInSyncFailed(error.toString()),
-            ),
-          ),
+          SnackBar(content: Text(l10n.printingCatalogOptInSyncFailed(error.toString()))),
         );
     }
   }
 
-  String _footerSummary(
-    HoomiColors colors,
-    AppLocalizations l10n,
-    SettingsOut settings,
-  ) {
+  String _footerSummary(HoomiColors colors, AppLocalizations l10n, SettingsOut settings) {
     final pct = (settings.lowStockThreshold * 100).round();
     return '${l10n.printingSettingsFieldLowStock}: $pct% · '
         '${l10n.printingSettingsFieldAnalyticsWindow}: ${settings.analyticsWindowMonths} · '
         '${l10n.printingSettingsFieldRetention}: ${settings.historyRetentionMonths}';
   }
 }
-
-// ─── Threshold slider ─────────────────────────────────────────────────────────
 
 class _ThresholdSlider extends StatelessWidget {
   const _ThresholdSlider({
@@ -347,10 +377,7 @@ class _ThresholdSlider extends StatelessWidget {
             Text(label, style: theme.textTheme.titleSmall),
             Text(
               '$pct%',
-              style: theme.textTheme.titleSmall?.copyWith(
-                color: colors.accent,
-                fontWeight: FontWeight.w700,
-              ),
+              style: theme.textTheme.titleSmall?.copyWith(color: colors.accent, fontWeight: FontWeight.w700),
             ),
           ],
         ),
@@ -359,7 +386,7 @@ class _ThresholdSlider extends StatelessWidget {
           value: value,
           min: 0,
           max: 1,
-          divisions: 20, // 0.05 step
+          divisions: 20,
           label: '$pct%',
           onChanged: enabled ? onChanged : null,
         ),
@@ -371,8 +398,6 @@ class _ThresholdSlider extends StatelessWidget {
     );
   }
 }
-
-// ─── Months input ─────────────────────────────────────────────────────────────
 
 class _MonthsField extends StatelessWidget {
   const _MonthsField({
@@ -392,10 +417,6 @@ class _MonthsField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = TextEditingController(text: '$value');
-    // Keep the controller text in sync with the parent's value while the
-    // widget is mounted — for example after the slider mutates _threshold we
-    // don't rebuild this, but we DO rebuild on every onChanged. So updating
-    // the text inside the formatter below avoids clobbering user input.
     return TextFormField(
       controller: controller,
       enabled: enabled,
@@ -427,14 +448,8 @@ class _ExternalCatalogToggle extends _AutoArchiveToggle {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
     return SwitchListTile(
-      title: Text(
-        label,
-        style: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
-      ),
-      subtitle: Text(
-        explanation,
-        style: textTheme.bodySmall?.copyWith(color: colors.inkMuted),
-      ),
+      title: Text(label, style: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600)),
+      subtitle: Text(explanation, style: textTheme.bodySmall?.copyWith(color: colors.inkMuted)),
       value: value,
       onChanged: enabled ? onChanged : null,
       secondary: Icon(Icons.cloud_sync_outlined, color: colors.inkMuted),
@@ -463,18 +478,650 @@ class _AutoArchiveToggle extends StatelessWidget {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
     return SwitchListTile(
-      title: Text(
-        label,
-        style: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
-      ),
-      subtitle: Text(
-        explanation,
-        style: textTheme.bodySmall?.copyWith(color: colors.inkMuted),
-      ),
+      title: Text(label, style: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600)),
+      subtitle: Text(explanation, style: textTheme.bodySmall?.copyWith(color: colors.inkMuted)),
       value: value,
       onChanged: enabled ? onChanged : null,
       secondary: Icon(Icons.archive_outlined, color: colors.inkMuted),
       contentPadding: EdgeInsets.zero,
     );
+  }
+}
+
+// ─── Dashboard Config View ───────────────────────────────────────────────────
+
+class _DashboardConfigView extends ConsumerWidget {
+  const _DashboardConfigView();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final state = ref.watch(printingDashboardConfigControllerProvider);
+    final notifier = ref.read(printingDashboardConfigControllerProvider.notifier);
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+
+    ref.listen<PrintingDashboardConfigState>(
+      printingDashboardConfigControllerProvider,
+      (prev, next) {
+        final wasClean = prev?.error == null;
+        final nowDirty = next.error != null;
+        if (wasClean && nowDirty && context.mounted) {
+          ScaffoldMessenger.of(context)
+            ..clearSnackBars()
+            ..showSnackBar(SnackBar(content: Text(l10n.printingDashboardConfigSaveError)));
+        }
+      },
+    );
+
+    if (state.status == PrintingDashboardConfigStatus.loading && state.widgets.isEmpty) {
+      return LoadingView(message: l10n.printingDashboardConfigLoading);
+    }
+
+    if (state.status == PrintingDashboardConfigStatus.failure && state.widgets.isEmpty) {
+      return ErrorView(
+        message: l10n.printingDashboardConfigError,
+        retryLabel: l10n.retry,
+        onRetry: notifier.refresh,
+      );
+    }
+
+    if (state.widgets.isEmpty) {
+      return LoadingView(message: l10n.printingDashboardConfigLoading);
+    }
+
+    return ReorderableListView.builder(
+      padding: const EdgeInsets.all(HoomiSpacing.md),
+      buildDefaultDragHandles: false,
+      itemCount: state.widgets.length,
+      onReorder: notifier.reorder,
+      proxyDecorator: (child, index, animation) => Material(
+        color: Colors.transparent,
+        child: HoomiCard(child: child),
+      ),
+      itemBuilder: (context, index) {
+        final widget = state.widgets[index];
+        return _WidgetRow(
+          key: ValueKey(widget.id),
+          index: index,
+          widget: widget,
+          colors: colors,
+          title: widgetTitle(l10n, widget.id),
+          onToggle: (v) => notifier.setVisible(widget.id, v),
+        );
+      },
+    );
+  }
+
+  String widgetTitle(AppLocalizations l10n, String id) {
+    switch (id) {
+      case 'stat_cards': return l10n.printingWidgetStatCardsTitle;
+      case 'consumption_chart': return l10n.printingWidgetConsumptionTitle;
+      case 'spend_chart': return l10n.printingWidgetSpendTitle;
+      case 'usage_by_type': return l10n.printingWidgetUsageByTypeTitle;
+      case 'cost_by_material': return l10n.printingWidgetCostByMaterialTitle;
+      case 'time_by_material': return l10n.printingWidgetTimeByMaterialTitle;
+      case 'time_by_printer': return l10n.printingWidgetTimeByPrinterTitle;
+      default: return id;
+    }
+  }
+}
+
+class _WidgetRow extends StatelessWidget {
+  const _WidgetRow({
+    super.key,
+    required this.index,
+    required this.widget,
+    required this.colors,
+    required this.title,
+    required this.onToggle,
+  });
+
+  final int index;
+  final WidgetConfig widget;
+  final HoomiColors colors;
+  final String title;
+  final ValueChanged<bool> onToggle;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
+      child: HoomiCard(
+        child: Row(
+          children: [
+            ReorderableDragStartListener(
+              index: index,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.xs, vertical: HoomiSpacing.sm),
+                child: Icon(Icons.drag_handle, color: colors.inkMuted),
+              ),
+            ),
+            Expanded(
+              child: Text(
+                title,
+                style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      color: Theme.of(context).colorScheme.onSurface,
+                      fontWeight: FontWeight.w700,
+                    ),
+              ),
+            ),
+            Switch(value: widget.visible, onChanged: onToggle),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// ─── Extra Fields View ───────────────────────────────────────────────────────
+
+class _ExtraFieldsView extends ConsumerWidget {
+  const _ExtraFieldsView();
+
+  static const _entityTypes = <String>['manufacturer', 'filament', 'spool'];
+
+  String _label(AppLocalizations l10n, String entityType) {
+    switch (entityType) {
+      case 'manufacturer': return l10n.printingExtraFieldsEntityManufacturer;
+      case 'filament': return l10n.printingExtraFieldsEntityFilament;
+      case 'spool':
+      default: return l10n.printingExtraFieldsEntitySpool;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final state = ref.watch(printingExtraFieldDefsControllerProvider);
+    final notifier = ref.read(printingExtraFieldDefsControllerProvider.notifier);
+    final density = ref.watch(appearanceNotifierProvider).density;
+
+    if (state.status == PrintingExtraFieldDefsStatus.loading && state.defs.isEmpty) {
+      return const LoadingView(message: 'Loading...');
+    }
+
+    if (state.status == PrintingExtraFieldDefsStatus.failure && state.defs.isEmpty) {
+      return ErrorView(
+        message: 'Could not load extra fields.',
+        retryLabel: l10n.retry,
+        onRetry: notifier.load,
+      );
+    }
+
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.all(HoomiSpacing.md),
+          child: Row(
+            children: [
+              Expanded(
+                child: SegmentedButton<String>(
+                  key: const ValueKey('extraFieldSegmented'),
+                  segments: [
+                    for (final e in _entityTypes)
+                      ButtonSegment<String>(value: e, label: Text(_label(l10n, e), overflow: TextOverflow.ellipsis)),
+                  ],
+                  selected: {state.entityType},
+                  onSelectionChanged: (s) {
+                    if (s.first != state.entityType) {
+                      notifier.setEntityType(s.first);
+                    }
+                  },
+                ),
+              ),
+              const SizedBox(width: HoomiSpacing.sm),
+              FilledButton.icon(
+                icon: const Icon(Icons.add),
+                label: Text(l10n.printingExtraFieldsAddAction),
+                onPressed: () => _showCreate(context, state.entityType),
+              ),
+            ],
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
+          child: Row(
+            children: [
+              Text(
+                '${_label(l10n, state.entityType)} ${l10n.printingSettingsExtraFieldsLabel.toLowerCase()}',
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+              const Spacer(),
+              Text(
+                l10n.printingExtraFieldsCountLabel(state.defs.length),
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: HoomiSpacing.xs),
+        Expanded(
+          child: RefreshIndicator(
+            onRefresh: notifier.load,
+            child: state.defs.isEmpty
+                ? _buildEmpty(context, l10n, state.entityType)
+                : _buildList(context, l10n, ref, state.defs, notifier, density),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildEmpty(BuildContext context, AppLocalizations l10n, String entityType) {
+    return SingleChildScrollView(
+      physics: const AlwaysScrollableScrollPhysics(),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xl),
+        child: Center(
+          child: EmptyStateView(
+            icon: Icons.extension_outlined,
+            title: l10n.printingExtraFieldsNoDataTitle,
+            subtitle: l10n.printingExtraFieldsNoDataSubtitle(_label(l10n, entityType).toLowerCase()),
+            action: FilledButton(
+              onPressed: () => _showCreate(context, entityType),
+              child: Text(l10n.printingExtraFieldsAddAction),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildList(
+    BuildContext context,
+    AppLocalizations l10n,
+    WidgetRef ref,
+    List<ExtraFieldDefOut> defs,
+    PrintingExtraFieldDefsController notifier,
+    HoomiDensity density,
+  ) {
+    return ListView.separated(
+      physics: const AlwaysScrollableScrollPhysics(),
+      padding: const EdgeInsets.all(HoomiSpacing.md),
+      itemCount: defs.length,
+      separatorBuilder: (context, index) => SizedBox(height: density.gap),
+      itemBuilder: (context, index) {
+        final def = defs[index];
+        return _DefRow(
+          def: def,
+          l10n: l10n,
+          onEdit: () => _showEdit(context, def),
+          onDelete: () => _confirmDelete(context, l10n, ref, notifier, def),
+        );
+      },
+    );
+  }
+
+  void _showCreate(BuildContext context, String entityType) {
+    showDialog<void>(
+      context: context,
+      builder: (_) => PrintingExtraFieldDefFormDialog(entityType: entityType),
+    );
+  }
+
+  void _showEdit(BuildContext context, ExtraFieldDefOut def) {
+    showDialog<void>(
+      context: context,
+      builder: (_) => PrintingExtraFieldDefFormDialog(
+        entityType: def.entityType,
+        existing: def,
+      ),
+    );
+  }
+
+  Future<void> _confirmDelete(
+    BuildContext context,
+    AppLocalizations l10n,
+    WidgetRef ref,
+    PrintingExtraFieldDefsController notifier,
+    ExtraFieldDefOut def,
+  ) async {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.printingExtraFieldsDeleteConfirmTitle),
+        content: Text(l10n.printingExtraFieldsDeleteConfirmBody(def.name)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            style: FilledButton.styleFrom(backgroundColor: colors.danger),
+            child: Text(l10n.printingExtraFieldsDeleteAction),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed != true) return;
+    if (!context.mounted) return;
+    try {
+      await notifier.deleteExtraFieldDef(def.id);
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.printingExtraFieldsDeleteSuccess(def.name))),
+      );
+    } catch (_) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.printingExtraFieldsDeleteFailed)),
+      );
+    }
+  }
+}
+
+class _DefRow extends StatelessWidget {
+  const _DefRow({
+    required this.def,
+    required this.l10n,
+    required this.onEdit,
+    required this.onDelete,
+  });
+
+  final ExtraFieldDefOut def;
+  final AppLocalizations l10n;
+  final VoidCallback onEdit;
+  final VoidCallback onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final textTheme = Theme.of(context).textTheme;
+    final unitSuffix = def.unit != null && def.unit!.isNotEmpty ? ' (${def.unit})' : '';
+
+    return HoomiCard(
+      child: ListTile(
+        leading: CircleAvatar(
+          backgroundColor: colors.accent.withValues(alpha: 0.15),
+          child: Icon(Icons.extension_outlined, color: colors.accent),
+        ),
+        title: Text(
+          def.name,
+          style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+        ),
+        subtitle: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.surface,
+                border: Border.all(color: colors.hairline),
+                borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
+              ),
+              child: Text(
+                '${def.fieldType}$unitSuffix',
+                style: textTheme.labelSmall,
+              ),
+            ),
+            if (def.choices.isNotEmpty) ...[
+              const SizedBox(width: HoomiSpacing.xs),
+              Flexible(
+                child: Text(
+                  '· ${l10n.printingExtraFieldsChoicesSuffix(def.choices.length)}',
+                  style: textTheme.bodySmall,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          ],
+        ),
+        trailing: PopupMenuButton<_RowAction>(
+          icon: const Icon(Icons.more_vert),
+          onSelected: (a) {
+            switch (a) {
+              case _RowAction.edit:
+                onEdit();
+              case _RowAction.delete:
+                onDelete();
+            }
+          },
+          itemBuilder: (_) => [
+            PopupMenuItem(
+              value: _RowAction.edit,
+              child: Row(
+                children: [
+                  const Icon(Icons.edit_outlined),
+                  const SizedBox(width: HoomiSpacing.sm),
+                  Text(l10n.printingExtraFieldsEditAction),
+                ],
+              ),
+            ),
+            PopupMenuItem(
+              value: _RowAction.delete,
+              child: Row(
+                children: [
+                  Icon(Icons.delete_outline, color: colors.danger),
+                  const SizedBox(width: HoomiSpacing.sm),
+                  Text(l10n.printingExtraFieldsDeleteAction, style: TextStyle(color: colors.danger)),
+                ],
+              ),
+            ),
+          ],
+        ),
+        onTap: onEdit,
+      ),
+    );
+  }
+}
+
+enum _RowAction { edit, delete }
+
+// ─── Backup View ─────────────────────────────────────────────────────────────
+
+class _BackupView extends ConsumerStatefulWidget {
+  const _BackupView();
+  @override
+  ConsumerState<_BackupView> createState() => _BackupViewState();
+}
+
+class _BackupViewState extends ConsumerState<_BackupView> {
+  @override
+  Widget build(BuildContext context) {
+    final state = ref.watch(printingBackupControllerProvider);
+
+    return ListView(
+      padding: const EdgeInsets.all(HoomiSpacing.md),
+      children: [
+        _ExportCard(state: state),
+        const SizedBox(height: HoomiSpacing.lg),
+        _ImportCard(state: state),
+      ],
+    );
+  }
+}
+
+class _ExportCard extends ConsumerWidget {
+  const _ExportCard({required this.state});
+  final PrintingBackupState state;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+
+    return HoomiCard(
+      child: Padding(
+        padding: const EdgeInsets.all(HoomiSpacing.md),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              l10n.printingBackupExportSection,
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(height: HoomiSpacing.sm),
+            FilledButton.icon(
+              icon: const Icon(Icons.download_outlined),
+              label: Text(l10n.printingBackupExportButton),
+              onPressed: state.isExporting ? null : () => _onExport(context, ref),
+            ),
+            if (state.isExporting) ...[
+              const SizedBox(height: HoomiSpacing.md),
+              Row(
+                children: [
+                  const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)),
+                  const SizedBox(width: HoomiSpacing.sm),
+                  Text(l10n.printingBackupExporting),
+                ],
+              ),
+            ],
+            if (state.exportStatus == PrintingBackupExportStatus.failure) ...[
+              const SizedBox(height: HoomiSpacing.sm),
+              Text(l10n.printingBackupExportFailed, style: TextStyle(color: colors.danger)),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _onExport(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context)!;
+    final response = await ref.read(printingBackupControllerProvider.notifier).exportBackup();
+    if (!context.mounted || response == null) return;
+
+    final bytes = Uint8List.fromList(utf8.encode(jsonEncode(response.toJson())));
+    final filename = _defaultFilename();
+
+    try {
+      final isDesktop = !kIsWeb && (Platform.isMacOS || Platform.isWindows || Platform.isLinux);
+      if (isDesktop) {
+        final saved = await FilePicker.platform.saveFile(
+          dialogTitle: l10n.printingBackupExportButton,
+          fileName: filename,
+          bytes: bytes,
+        );
+        if (!context.mounted || saved == null) return;
+        ScaffoldMessenger.of(context)
+          ..clearSnackBars()
+          ..showSnackBar(SnackBar(content: Text(l10n.printingBackupExportSuccess)));
+      } else {
+        final dir = await getTemporaryDirectory();
+        final tempFile = File(p.join(dir.path, filename));
+        await tempFile.writeAsBytes(bytes, flush: true);
+        if (!context.mounted) return;
+        await Share.shareXFiles([XFile(tempFile.path)], subject: l10n.printingBackupExportSuccess);
+      }
+    } catch (_) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.printingBackupExportFailed)));
+    }
+  }
+
+  String _defaultFilename() {
+    final stamp = DateFormat('yyyy-MM-dd').format(DateTime.now());
+    return 'printing-export-$stamp.json';
+  }
+}
+
+class _ImportCard extends ConsumerWidget {
+  const _ImportCard({required this.state});
+  final PrintingBackupState state;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+
+    return HoomiCard(
+      child: Padding(
+        padding: const EdgeInsets.all(HoomiSpacing.md),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              l10n.printingBackupImportSection,
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(height: HoomiSpacing.sm),
+            FilledButton.icon(
+              icon: const Icon(Icons.upload_outlined),
+              label: Text(l10n.printingBackupImportButton),
+              onPressed: state.isImporting ? null : () => _onImport(context, ref),
+            ),
+            if (state.isImporting) ...[
+              const SizedBox(height: HoomiSpacing.md),
+              Row(
+                children: [
+                  const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)),
+                  const SizedBox(width: HoomiSpacing.sm),
+                  Text(l10n.printingBackupImporting),
+                ],
+              ),
+            ],
+            if (state.importStatus == PrintingBackupImportStatus.failure) ...[
+              const SizedBox(height: HoomiSpacing.sm),
+              Text(_failureMessage(context, l10n), style: TextStyle(color: colors.danger)),
+            ],
+            if (state.importStatus == PrintingBackupImportStatus.success && state.lastImport != null) ...[
+              const SizedBox(height: HoomiSpacing.sm),
+              Text(
+                l10n.printingBackupImportSuccess(state.lastImport!.imported),
+                style: TextStyle(color: colors.accent),
+              ),
+              if (state.lastImport!.skipped > 0)
+                Text(l10n.printingBackupImportSkipped(state.lastImport!.skipped)),
+              if (state.lastImport!.errors.isNotEmpty)
+                Text(l10n.printingBackupImportErrors(state.lastImport!.errors.length)),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  String _failureMessage(BuildContext context, AppLocalizations l10n) {
+    final err = state.importError;
+    if (err is StateError && err.message.contains('25 MiB')) {
+      return l10n.printingBackupFileTooLarge;
+    }
+    return l10n.printingBackupImportFailed;
+  }
+
+  Future<void> _onImport(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context)!;
+    final result = await FilePicker.platform.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: ['json'],
+    );
+    if (result == null || result.files.isEmpty || result.files.single.path == null) return;
+    final file = File(result.files.single.path!);
+    if (!context.mounted) return;
+
+    final preview = PrintingBackupController.previewFromBytes(await file.readAsBytes());
+
+    if (!context.mounted) return;
+
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.printingBackupImportConfirmTitle),
+        content: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(l10n.printingBackupImportConfirmBody(preview.total)),
+              const SizedBox(height: HoomiSpacing.md),
+              if (preview.filaments > 0) Text(l10n.printingBackupPreviewFilaments(preview.filaments)),
+              if (preview.spools > 0) Text(l10n.printingBackupPreviewSpools(preview.spools)),
+              if (preview.printJobs > 0) Text(l10n.printingBackupPreviewPrintJobs(preview.printJobs)),
+              if (preview.manufacturers > 0) Text(l10n.printingBackupPreviewManufacturers(preview.manufacturers)),
+              if (preview.extraFieldDefs > 0) Text(l10n.printingBackupPreviewExtraFieldDefs(preview.extraFieldDefs)),
+              if (preview.hasSettings) Text(l10n.printingBackupPreviewSettings),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l10n.cancel)),
+          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l10n.printingBackupImportCta)),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+    await ref.read(printingBackupControllerProvider.notifier).importBackup(file);
   }
 }

@@ -7948,7 +7948,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String get printingBackupPreviewSettings => 'Settings included';
 
   @override
-  String get printingBackupSettingsSheetEntry => 'Backup';
+  String get printingBackupSettingsSheetEntry =>
+      'Sicherung & Wiederherstellung';
 
   @override
   String get printingBackupImportFailed => 'Backup import failed. Try again.';
@@ -12162,7 +12163,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get printingLocationPickerClear => 'Standort entfernen';
 
   @override
-  String printingCatalogSelectedCount(int count) => 'Ausgewählt: $count';
+  String printingCatalogSelectedCount(Object count) {
+    return 'Ausgewählt: $count';
+  }
 
   @override
   String get printingCatalogBulkImport => 'Auswahl importieren';
@@ -12197,8 +12200,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get printingCatalogOptInCancel => 'Abbrechen';
 
   @override
-  String printingCatalogOptInSyncFailed(String message) =>
-      'Synchronisierung fehlgeschlagen: $message. Einstellung ist aktiviert — später erneut versuchen.';
+  String printingCatalogOptInSyncFailed(Object message) {
+    return 'Synchronisierung fehlgeschlagen: $message. Einstellung ist aktiviert — später erneut versuchen.';
+  }
 
   @override
   String get printingCatalogJsonPreviewTitle => 'JSON-URL importieren';
@@ -12220,8 +12224,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'HTTPS-URL eingeben (keine Anmeldedaten, keine privaten Hosts).';
 
   @override
-  String printingCatalogJsonPreviewLoadFailed(String message) =>
-      'Vorschau fehlgeschlagen: $message';
+  String printingCatalogJsonPreviewLoadFailed(Object message) {
+    return 'Vorschau fehlgeschlagen: $message';
+  }
 
   @override
   String get printingCatalogBulkResultImported => 'Importiert';
@@ -12233,8 +12238,66 @@ class AppLocalizationsDe extends AppLocalizations {
   String get printingCatalogBulkResultErrors => 'Fehler';
 
   @override
-  String printingCatalogBulkResultTruncate(int count) => 'Alle anzeigen ($count)';
+  String printingCatalogBulkResultTruncate(Object count) {
+    return 'Alle anzeigen ($count)';
+  }
 
   @override
   String get printingCatalogBulkResultClose => 'Fertig';
+
+  @override
+  String get printingSettingsExtraFieldsLabel => 'Benutzerdefinierte Felder';
+
+  @override
+  String get printingExtraFieldsNoDataTitle =>
+      'Keine benutzerdefinierten Felder';
+
+  @override
+  String printingExtraFieldsNoDataSubtitle(String entity) {
+    return 'Fügen Sie Felder hinzu, die im Formular für $entity angezeigt werden.';
+  }
+
+  @override
+  String get printingExtraFieldsAddAction => 'Feld hinzufügen';
+
+  @override
+  String get printingExtraFieldsEntityManufacturer => 'Hersteller';
+
+  @override
+  String get printingExtraFieldsEntityFilament => 'Filamente';
+
+  @override
+  String get printingExtraFieldsEntitySpool => 'Spulen';
+
+  @override
+  String printingExtraFieldsCountLabel(int count) {
+    return 'Zeige $count';
+  }
+
+  @override
+  String get printingExtraFieldsEditAction => 'Bearbeiten';
+
+  @override
+  String get printingExtraFieldsDeleteAction => 'Löschen';
+
+  @override
+  String get printingExtraFieldsDeleteConfirmTitle => 'Feld löschen';
+
+  @override
+  String printingExtraFieldsDeleteConfirmBody(String name) {
+    return '\'$name\' löschen? Bestehende Werte bleiben erhalten.';
+  }
+
+  @override
+  String printingExtraFieldsDeleteSuccess(String name) {
+    return 'Feld \'$name\' gelöscht.';
+  }
+
+  @override
+  String get printingExtraFieldsDeleteFailed => 'Löschen fehlgeschlagen.';
+
+  @override
+  String printingExtraFieldsChoicesSuffix(int count) {
+    return '$count Optionen';
+  }
 }

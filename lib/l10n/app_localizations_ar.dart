@@ -7915,7 +7915,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingBackupPreviewSettings => 'الإعدادات مضمّنة';
 
   @override
-  String get printingBackupSettingsSheetEntry => 'النسخ الاحتياطي';
+  String get printingBackupSettingsSheetEntry => 'النسخ الاحتياطي والاستعادة';
 
   @override
   String get printingBackupImportFailed =>
@@ -12111,7 +12111,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingLocationPickerClear => '[ar] Clear location';
 
   @override
-  String printingCatalogSelectedCount(int count) => 'المحدد: $count';
+  String printingCatalogSelectedCount(Object count) {
+    return 'المحدد: $count';
+  }
 
   @override
   String get printingCatalogBulkImport => 'استيراد المحدد';
@@ -12146,8 +12148,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingCatalogOptInCancel => 'إلغاء';
 
   @override
-  String printingCatalogOptInSyncFailed(String message) =>
-      'فشل المزامنة: $message. الإعداد مفعّل — أعد المحاولة لاحقاً.';
+  String printingCatalogOptInSyncFailed(Object message) {
+    return 'فشل المزامنة: $message. الإعداد مفعّل — أعد المحاولة لاحقاً.';
+  }
 
   @override
   String get printingCatalogJsonPreviewTitle => 'استيراد رابط JSON';
@@ -12169,8 +12172,9 @@ class AppLocalizationsAr extends AppLocalizations {
       'أدخل رابط HTTPS (بدون بيانات اعتماد وبدون مضيفي شبكات خاصة).';
 
   @override
-  String printingCatalogJsonPreviewLoadFailed(String message) =>
-      'فشل المعاينة: $message';
+  String printingCatalogJsonPreviewLoadFailed(Object message) {
+    return 'فشل المعاينة: $message';
+  }
 
   @override
   String get printingCatalogBulkResultImported => 'تم الاستيراد';
@@ -12182,8 +12186,65 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingCatalogBulkResultErrors => 'أخطاء';
 
   @override
-  String printingCatalogBulkResultTruncate(int count) => 'عرض الكل ($count)';
+  String printingCatalogBulkResultTruncate(Object count) {
+    return 'عرض الكل ($count)';
+  }
 
   @override
   String get printingCatalogBulkResultClose => 'تم';
+
+  @override
+  String get printingSettingsExtraFieldsLabel => 'حقول مخصصة';
+
+  @override
+  String get printingExtraFieldsNoDataTitle => 'لا توجد حقول مخصصة';
+
+  @override
+  String printingExtraFieldsNoDataSubtitle(String entity) {
+    return 'أضف حقولًا تظهر في نموذج $entity.';
+  }
+
+  @override
+  String get printingExtraFieldsAddAction => 'إضافة حقل';
+
+  @override
+  String get printingExtraFieldsEntityManufacturer => 'الشركات المصنعة';
+
+  @override
+  String get printingExtraFieldsEntityFilament => 'الخيوط';
+
+  @override
+  String get printingExtraFieldsEntitySpool => 'البكرات';
+
+  @override
+  String printingExtraFieldsCountLabel(int count) {
+    return 'عرض $count';
+  }
+
+  @override
+  String get printingExtraFieldsEditAction => 'تعديل';
+
+  @override
+  String get printingExtraFieldsDeleteAction => 'حذف';
+
+  @override
+  String get printingExtraFieldsDeleteConfirmTitle => 'حذف الحقل';
+
+  @override
+  String printingExtraFieldsDeleteConfirmBody(String name) {
+    return 'هل تريد حذف \'$name\'؟ ستبقى القيم الحالية.';
+  }
+
+  @override
+  String printingExtraFieldsDeleteSuccess(String name) {
+    return 'تم حذف الحقل \'$name\'.';
+  }
+
+  @override
+  String get printingExtraFieldsDeleteFailed => 'فشل في حذف الحقل.';
+
+  @override
+  String printingExtraFieldsChoicesSuffix(int count) {
+    return '$count خيارات';
+  }
 }

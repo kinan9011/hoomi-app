@@ -3269,7 +3269,9 @@
   "@printingSpoolAutoArchivedSnackbar": {
     "description": "Snackbar surfaced when a spool flips to autoArchived",
     "placeholders": {
-      "name": {"type": "String"}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "printingSettingsSaveError": "Could not save settings. Try again.",
@@ -4188,10 +4190,8 @@
   "@printingBackupPreviewSettings": {
     "description": "Pre-import preview line indicating the settings block is non-empty"
   },
-  "printingBackupSettingsSheetEntry": "Backup",
-  "@printingBackupSettingsSheetEntry": {
-    "description": "ListTile label in the printing settings sheet that navigates to the backup screen (Phase 92)"
-  },
+  "printingBackupSettingsSheetEntry": "Backup & Restore",
+  "@printingBackupSettingsSheetEntry": {},
   "printingBackupImportFailed": "Backup import failed. Try again.",
   "@printingBackupImportFailed": {
     "description": "Snackbar when the import network call fails"
@@ -8034,7 +8034,9 @@
   "@printingCatalogEmptyFilterBody": {
     "description": "Empty-state body when a search query yields no matches",
     "placeholders": {
-      "q": {"type": "String"}
+      "q": {
+        "type": "String"
+      }
     }
   },
   "printingCatalogLoading": "Loading catalog…",
@@ -8061,8 +8063,12 @@
   "@printingCatalogPageIndicator": {
     "description": "Pagination page indicator",
     "placeholders": {
-      "page": {"type": "int"},
-      "totalPages": {"type": "int"}
+      "page": {
+        "type": "int"
+      },
+      "totalPages": {
+        "type": "int"
+      }
     }
   },
   "printingCatalogBrowseSemantic": "Browse catalog",
@@ -8081,8 +8087,12 @@
   "@printingImportSheetSubtitle": {
     "description": "Subtitle of the catalog import review sheet",
     "placeholders": {
-      "manufacturer": {"type": "String"},
-      "material": {"type": "String"}
+      "manufacturer": {
+        "type": "String"
+      },
+      "material": {
+        "type": "String"
+      }
     }
   },
   "printingImportSheetPreviewLabel": "Catalog preview",
@@ -8117,7 +8127,9 @@
   "@printingImportSuccessSnackbar": {
     "description": "Snackbar shown after a successful catalog import",
     "placeholders": {
-      "name": {"type": "String"}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "printingImportDuplicateProblem": "This catalog entry is already linked to a filament",
@@ -8390,5 +8402,65 @@
   "printingCatalogBulkResultSkipped": "Skipped",
   "printingCatalogBulkResultErrors": "Errors",
   "printingCatalogBulkResultTruncate": "Show all ({count})",
-  "printingCatalogBulkResultClose": "Done"
+  "printingCatalogBulkResultClose": "Done",
+  "printingSettingsExtraFieldsLabel": "Custom Fields",
+  "@printingSettingsExtraFieldsLabel": {},
+  "printingExtraFieldsNoDataTitle": "No custom fields",
+  "@printingExtraFieldsNoDataTitle": {},
+  "printingExtraFieldsNoDataSubtitle": "Add custom fields that show up on the {entity} form.",
+  "@printingExtraFieldsNoDataSubtitle": {
+    "placeholders": {
+      "entity": {
+        "type": "String"
+      }
+    }
+  },
+  "printingExtraFieldsAddAction": "Add field",
+  "@printingExtraFieldsAddAction": {},
+  "printingExtraFieldsEntityManufacturer": "Manufacturers",
+  "@printingExtraFieldsEntityManufacturer": {},
+  "printingExtraFieldsEntityFilament": "Filaments",
+  "@printingExtraFieldsEntityFilament": {},
+  "printingExtraFieldsEntitySpool": "Spools",
+  "@printingExtraFieldsEntitySpool": {},
+  "printingExtraFieldsCountLabel": "Showing {count}",
+  "@printingExtraFieldsCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "printingExtraFieldsEditAction": "Edit",
+  "@printingExtraFieldsEditAction": {},
+  "printingExtraFieldsDeleteAction": "Delete",
+  "@printingExtraFieldsDeleteAction": {},
+  "printingExtraFieldsDeleteConfirmTitle": "Delete field",
+  "@printingExtraFieldsDeleteConfirmTitle": {},
+  "printingExtraFieldsDeleteConfirmBody": "Delete '{name}'? Existing values will remain.",
+  "@printingExtraFieldsDeleteConfirmBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "printingExtraFieldsDeleteSuccess": "Field '{name}' deleted.",
+  "@printingExtraFieldsDeleteSuccess": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "printingExtraFieldsDeleteFailed": "Failed to delete field.",
+  "@printingExtraFieldsDeleteFailed": {},
+  "printingExtraFieldsChoicesSuffix": "{count} choices",
+  "@printingExtraFieldsChoicesSuffix": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }
