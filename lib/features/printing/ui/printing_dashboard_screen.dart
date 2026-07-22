@@ -143,6 +143,7 @@ class _PrintingDashboardScreenState
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final ids = List<String>.unmodifiable(_selectedIds);
     final count = ids.length;
+    final l10n = AppLocalizations.of(context)!;
 
     final action = await showModalBottomSheet<String>(
       context: context,
@@ -166,26 +167,26 @@ class _PrintingDashboardScreenState
             ),
             const SizedBox(height: HoomiSpacing.md),
             Text(
-              '$count selected',
+              l10n.locationItemCountLabel(count),
               style: Theme.of(sheetCtx).textTheme.titleMedium,
             ),
             const SizedBox(height: HoomiSpacing.sm),
             ListTile(
               key: const ValueKey('bulkArchiveBtn'),
               leading: const Icon(Icons.archive_outlined),
-              title: const Text('Archive'),
+              title: Text(l10n.printingBulkActionArchive),
               onTap: () => Navigator.of(sheetCtx).pop('archive'),
             ),
             ListTile(
               key: const ValueKey('bulkUnarchiveBtn'),
               leading: const Icon(Icons.unarchive_outlined),
-              title: const Text('Unarchive'),
+              title: Text(l10n.printingBulkActionUnarchive),
               onTap: () => Navigator.of(sheetCtx).pop('unarchive'),
             ),
             ListTile(
               key: const ValueKey('bulkDeleteBtn'),
               leading: Icon(Icons.delete_outline, color: colors.danger),
-              title: Text('Delete', style: TextStyle(color: colors.danger)),
+              title: Text(l10n.printingBulkActionDelete, style: TextStyle(color: colors.danger)),
               onTap: () => Navigator.of(sheetCtx).pop('delete'),
             ),
             const SizedBox(height: HoomiSpacing.sm),
@@ -217,8 +218,8 @@ class _PrintingDashboardScreenState
       if (!mounted) return;
       _exitSelection();
       final message = affected >= ids.length
-          ? '${_pastTense(action)} $affected spool${affected == 1 ? '' : 's'}.'
-          : '${_pastTense(action)} $affected of ${ids.length}.';
+          ? l10n.printingBulkActionResultAll(_pastTense(action, l10n), affected)
+          : l10n.printingBulkActionResult(_pastTense(action, l10n), affected, ids.length);
       ScaffoldMessenger.of(context)
         ..clearSnackBars()
         ..showSnackBar(SnackBar(content: Text(message)));
@@ -236,15 +237,15 @@ class _PrintingDashboardScreenState
     }
   }
 
-  String _pastTense(String action) {
+  String _pastTense(String action, AppLocalizations l10n) {
     switch (action) {
       case 'archive':
-        return 'Archived';
+        return l10n.printingBulkActionPastArchive;
       case 'unarchive':
-        return 'Unarchived';
+        return l10n.printingBulkActionPastUnarchive;
       case 'delete':
       default:
-        return 'Removed';
+        return l10n.printingBulkActionPastDelete;
     }
   }
 
@@ -401,7 +402,7 @@ class _PrintingDashboardScreenState
                                     ? null
                                     : _showBulkActionsSheet,
                                 child: Text(
-                                  'Actions (${_selectedIds.length})',
+                                  l10n.printingBulkActionsCount(_selectedIds.length),
                                   style: TextStyle(
                                     color: _selectedIds.isEmpty
                                         ? colors.inkMuted
@@ -413,24 +414,94 @@ class _PrintingDashboardScreenState
                             ),
                           ]
                         : [
-                            IconButton(
-                              icon: const Icon(Icons.category_outlined),
-                              tooltip: l10n.printingMaterialsTooltip,
-                              onPressed: () =>
-                                  context.push(Routes.printingMaterials_),
-                            ),
-                            IconButton(
-                              icon: const Icon(Icons.print_outlined),
-                              tooltip: l10n.printingPrintersTooltip,
-                              onPressed: () =>
-                                  context.push(Routes.printingPrinters_),
-                            ),
-                            IconButton(
-                              icon: const Icon(Icons.tune),
-                              tooltip: l10n.printingSettingsTooltip,
-                              onPressed: () =>
-                                  context.push(Routes.printingSettings_),
-                            ),
+                            if (breakpoint != LayoutBreakpoint.compact) ...[
+                              IconButton(
+                                icon: const Icon(Icons.category_outlined),
+                                tooltip: l10n.printingMaterialsTooltip,
+                                onPressed: () =>
+                                    context.push(Routes.printingMaterials_),
+                              ),
+                              IconButton(
+                                icon: const Icon(Icons.print_outlined),
+                                tooltip: l10n.printingPrintersTooltip,
+                                onPressed: () =>
+                                    context.push(Routes.printingPrinters_),
+                              ),
+                              IconButton(
+                                icon: const Icon(Icons.location_on_outlined),
+                                tooltip: l10n.printingLocationsTitle,
+                                onPressed: () =>
+                                    context.push(Routes.printingLocations_),
+                              ),
+                              IconButton(
+                                icon: const Icon(Icons.tune),
+                                tooltip: l10n.printingSettingsTooltip,
+                                onPressed: () =>
+                                    context.push(Routes.printingSettings_),
+                              ),
+                            ] else
+                              PopupMenuButton<String>(
+                                icon: const Icon(Icons.more_vert),
+                                tooltip: l10n.dashboardMoreActions,
+                                onSelected: (value) {
+                                  switch (value) {
+                                    case 'materials':
+                                      context.push(Routes.printingMaterials_);
+                                      break;
+                                    case 'printers':
+                                      context.push(Routes.printingPrinters_);
+                                      break;
+                                    case 'locations':
+                                      context.push(Routes.printingLocations_);
+                                      break;
+                                    case 'settings':
+                                      context.push(Routes.printingSettings_);
+                                      break;
+                                  }
+                                },
+                                itemBuilder: (context) => [
+                                  PopupMenuItem(
+                                    value: 'materials',
+                                    child: Row(
+                                      children: [
+                                        const Icon(Icons.category_outlined, size: 20),
+                                        const SizedBox(width: HoomiSpacing.sm),
+                                        Text(l10n.printingMaterialsTooltip),
+                                      ],
+                                    ),
+                                  ),
+                                  PopupMenuItem(
+                                    value: 'printers',
+                                    child: Row(
+                                      children: [
+                                        const Icon(Icons.print_outlined, size: 20),
+                                        const SizedBox(width: HoomiSpacing.sm),
+                                        Text(l10n.printingPrintersTooltip),
+                                      ],
+                                    ),
+                                  ),
+                                  PopupMenuItem(
+                                    value: 'locations',
+                                    child: Row(
+                                      children: [
+                                        const Icon(Icons.location_on_outlined, size: 20),
+                                        const SizedBox(width: HoomiSpacing.sm),
+                                        Text(l10n.printingLocationsTitle),
+                                      ],
+                                    ),
+                                  ),
+                                  PopupMenuItem(
+                                    value: 'settings',
+                                    child: Row(
+                                      children: [
+                                        const Icon(Icons.tune, size: 20),
+                                        const SizedBox(width: HoomiSpacing.sm),
+                                        Text(l10n.printingSettingsTooltip),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
                             IconButton(
                               icon: const Icon(Icons.playlist_add),
                               tooltip: l10n.printingBatchCreateTooltip,
@@ -465,36 +536,53 @@ class _PrintingDashboardScreenState
                         // Low stock alerts (conditional)
                         if (lowStockSpools.isNotEmpty) ...[
                           SectionHeader(label: l10n.printingLowStockSection),
-                          ...lowStockSpools.map(
-                            (s) => PrintingLowStockRow(spool: s),
+                          Wrap(
+                            spacing: HoomiSpacing.sm,
+                            runSpacing: HoomiSpacing.sm,
+                            children: lowStockSpools.map((s) {
+                              return SizedBox(
+                                width: breakpoint == LayoutBreakpoint.compact
+                                    ? double.infinity
+                                    : (breakpoint == LayoutBreakpoint.medium
+                                        ? (constraints.maxWidth - horizontalPadding * 2 - HoomiSpacing.sm) / 2
+                                        : (constraints.maxWidth - horizontalPadding * 2 - HoomiSpacing.sm * 2) / 3),
+                                child: PrintingLowStockRow(spool: s),
+                              );
+                            }).toList(),
                           ),
                           SizedBox(height: density.gap),
                         ],
 
                         // Spool cards list — Phase 91: multi-select aware
-                        ...spoolsState.allSpools.map(
-                          (s) => Padding(
-                            padding: const EdgeInsets.only(
-                              bottom: HoomiSpacing.sm,
-                            ),
-                            child: PrintingSpoolCard(
-                              spool: s,
-                              selected: _selectedIds.contains(s.id),
-                              selectionMode: _selecting,
-                              onTap: _selecting
-                                  ? () => _toggleSelected(s.id)
-                                  : () => context.push(
-                                      Routes.printingSpoolDetail_(id: s.id),
-                                    ),
-                              onLongPress: () {
-                                if (_selecting) {
-                                  _toggleSelected(s.id);
-                                } else {
-                                  _enterSelection(s.id);
-                                }
-                              },
-                            ),
-                          ),
+                        Wrap(
+                          spacing: HoomiSpacing.sm,
+                          runSpacing: HoomiSpacing.sm,
+                          children: spoolsState.allSpools.map((s) {
+                            return SizedBox(
+                              width: breakpoint == LayoutBreakpoint.compact
+                                  ? double.infinity
+                                  : (breakpoint == LayoutBreakpoint.medium
+                                      ? (constraints.maxWidth - horizontalPadding * 2 - HoomiSpacing.sm) / 2
+                                      : (constraints.maxWidth - horizontalPadding * 2 - HoomiSpacing.sm * 2) / 3),
+                              child: PrintingSpoolCard(
+                                spool: s,
+                                selected: _selectedIds.contains(s.id),
+                                selectionMode: _selecting,
+                                onTap: _selecting
+                                    ? () => _toggleSelected(s.id)
+                                    : () => context.push(
+                                        Routes.printingSpoolDetail_(id: s.id),
+                                      ),
+                                onLongPress: () {
+                                  if (_selecting) {
+                                    _toggleSelected(s.id);
+                                  } else {
+                                    _enterSelection(s.id);
+                                  }
+                                },
+                              ),
+                            );
+                          }).toList(),
                         ),
 
                         const SizedBox(height: HoomiSpacing.xl2),
@@ -538,7 +626,7 @@ class _PrintingDashboardScreenState
       if (!w.visible) continue;
       final label = _sectionLabelFor(l10n, w.id);
       if (label == null) continue;
-      final widget = _widgetFor(w.id, analyticsState);
+      final widget = _widgetFor(l10n, w.id, analyticsState);
       if (widget == null) continue;
       out.add(SectionHeader(label: label));
       out.add(widget);
@@ -568,14 +656,14 @@ class _PrintingDashboardScreenState
     }
   }
 
-  Widget? _widgetFor(String id, PrintingAnalyticsState s) {
+  Widget? _widgetFor(AppLocalizations l10n, String id, PrintingAnalyticsState s) {
     switch (id) {
       case 'stat_cards':
         final AsyncValue<AnalyticsSummary> async = switch (s.status) {
           PrintingAnalyticsStatus.initial || PrintingAnalyticsStatus.loading =>
             const AsyncValue<AnalyticsSummary>.loading(),
           PrintingAnalyticsStatus.failure => AsyncValue<AnalyticsSummary>.error(
-            s.error ?? 'Unknown error',
+            s.error ?? l10n.error,
             StackTrace.empty,
           ),
           PrintingAnalyticsStatus.loaded =>

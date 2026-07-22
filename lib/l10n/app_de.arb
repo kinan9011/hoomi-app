@@ -119,6 +119,8 @@
   "printingInventoryUnarchiveSnackbarAll": "{count} Spulen wiederhergestellt",
   "printingInventoryUnarchiveSnackbarPartial": "{affected} von {total} wiederhergestellt",
   "printingLocationsTitle": "Standorte",
+  "printingSpoolCardSemanticsRemaining": "{name}, {remaining}g verbleibend",
+  "printingMaterialDonutGramsTotal": "g gesamt",
   "printingMetadataSection": "Metadaten",
   "printingMultiColorDirection": "Mehrfarb-Richtung",
   "printingMultiColorDirectionCoaxial": "Koaxial",
@@ -643,5 +645,58 @@
   "printingExtraFieldsDeleteSuccess": "Feld '{name}' gelöscht.",
   "printingExtraFieldsDeleteFailed": "Löschen fehlgeschlagen.",
   "printingExtraFieldsChoicesSuffix": "{count} Optionen",
-  "printingBackupSettingsSheetEntry": "Sicherung & Wiederherstellung"
+  "printingBackupSettingsSheetEntry": "Sicherung & Wiederherstellung",
+  "printingExtraFieldsLoading": "Zusätzliche Felder werden geladen...",
+  "printingExtraFieldsError": "Zusätzliche Felder konnten nicht geladen werden.",
+  "printingBulkActionsCount": "Aktionen ({count})",
+  "@printingBulkActionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "printingBulkActionArchive": "Archivieren",
+  "printingBulkActionUnarchive": "Wiederherstellen",
+  "printingBulkActionDelete": "Löschen",
+  "printingBulkActionResult": "{affected} von {total} {action}.",
+  "@printingBulkActionResult": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "affected": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "printingBulkActionResultAll": "{affected} Spule(n) {action}.",
+  "@printingBulkActionResultAll": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "affected": {
+        "type": "int"
+      }
+    }
+  },
+  "printingBulkActionPastArchive": "archiviert",
+  "printingBulkActionPastUnarchive": "wiederhergestellt",
+  "printingBulkActionPastDelete": "gelöscht",
+  "printingSpoolUnknownFilament": "Unbekanntes Filament",
+  "printingLowStockAmount": "{amount}g wenig",
+  "@printingLowStockAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "printingSpoolCardAutoArchivedTooltip": "Spule wurde automatisch archiviert, da leer",
+  "printingSpoolCardUserArchivedTooltip": "Spule wurde manuell archiviert",
+  "dashboardMoreActions": "Weitere Aktionen"
 }

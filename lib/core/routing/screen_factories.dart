@@ -49,6 +49,7 @@ import '../../features/printing/ui/printing_dashboard_screen.dart';
 import '../../features/printing/ui/printing_inventory_screen.dart';
 // import '../../features/printing/ui/printing_extra_field_defs_screen.dart';
 import '../../features/printing/ui/printing_label_presets_screen.dart';
+import '../../features/printing/ui/printing_locations_screen.dart';
 import '../../features/printing/ui/printing_manufacturers_screen.dart';
 import '../../features/printing/ui/printing_materials_screen.dart';
 import '../../features/printing/ui/printing_printer_detail_screen.dart';
@@ -232,18 +233,7 @@ final Map<String, ScreenFactory> screenFactories = {
   // 'printingBackup': (c, s) => const PrintingBackupScreen(),
   // 'printingDashboardConfig': (c, s) => const PrintingDashboardConfigScreen(),
   'printingInventory': (c, s) => const PrintingInventoryScreen(),
-  'printingLocations': (c, s) {
-    final l10n = AppLocalizations.of(c)!;
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.printingLocationsTitle)),
-      body: FeaturePlaceholderView(
-        icon: Icons.location_on_outlined,
-        title: l10n.featureComingNext,
-        body: l10n.modulePlaceholderBody,
-        actionLabel: l10n.comingSoon,
-      ),
-    );
-  },
+  'printingLocations': (c, s) => const PrintingLocationsScreen(),
   'printingSpoolDetail': (c, s) =>
       PrintingSpoolDetailScreen(spoolId: s.pathParameters['id']!),
   'printingSpoolWeightHistory': (c, s) =>

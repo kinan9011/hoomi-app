@@ -1313,6 +1313,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get printingLocationsTitle => 'Locations';
 
   @override
+  String printingSpoolCardSemanticsRemaining(Object name, Object remaining) {
+    return '$name, ${remaining}g remaining';
+  }
+
+  @override
+  String get printingMaterialDonutGramsTotal => 'g total';
+
+  @override
   String get cancel => 'Cancel';
 
   @override
@@ -12344,4 +12352,62 @@ class AppLocalizationsEn extends AppLocalizations {
   String printingExtraFieldsChoicesSuffix(int count) {
     return '$count choices';
   }
+
+  @override
+  String get printingExtraFieldsLoading => 'Loading extra fields...';
+
+  @override
+  String get printingExtraFieldsError => 'Could not load extra fields.';
+
+  @override
+  String printingBulkActionsCount(int count) {
+    return 'Actions ($count)';
+  }
+
+  @override
+  String get printingBulkActionArchive => 'Archive';
+
+  @override
+  String get printingBulkActionUnarchive => 'Unarchive';
+
+  @override
+  String get printingBulkActionDelete => 'Delete';
+
+  @override
+  String printingBulkActionResult(String action, int affected, int total) {
+    return '$action $affected of $total.';
+  }
+
+  @override
+  String printingBulkActionResultAll(String action, int affected) {
+    return '$action $affected spool(s).';
+  }
+
+  @override
+  String get printingBulkActionPastArchive => 'Archived';
+
+  @override
+  String get printingBulkActionPastUnarchive => 'Unarchived';
+
+  @override
+  String get printingBulkActionPastDelete => 'Removed';
+
+  @override
+  String get printingSpoolUnknownFilament => 'Unknown filament';
+
+  @override
+  String printingLowStockAmount(String amount) {
+    return '${amount}g low';
+  }
+
+  @override
+  String get printingSpoolCardAutoArchivedTooltip =>
+      'Spool was archived automatically when empty';
+
+  @override
+  String get printingSpoolCardUserArchivedTooltip =>
+      'Spool was archived manually';
+
+  @override
+  String get dashboardMoreActions => 'More actions';
 }

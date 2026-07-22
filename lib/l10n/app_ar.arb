@@ -450,6 +450,8 @@
   "printingInventoryUnarchiveSnackbarAll": "تم إلغاء أرشفة {count} بكرة",
   "printingInventoryUnarchiveSnackbarPartial": "تم إلغاء أرشفة {affected} من {total}",
   "printingLocationsTitle": "المواقع",
+  "printingSpoolCardSemanticsRemaining": "{name}، {remaining}غ متبقية",
+  "printingMaterialDonutGramsTotal": "غ الإجمالي",
   "cancel": "إلغاء",
   "save": "حفظ",
   "delete": "حذف",
@@ -3729,5 +3731,58 @@
   "printingExtraFieldsDeleteConfirmBody": "هل تريد حذف '{name}'؟ ستبقى القيم الحالية.",
   "printingExtraFieldsDeleteSuccess": "تم حذف الحقل '{name}'.",
   "printingExtraFieldsDeleteFailed": "فشل في حذف الحقل.",
-  "printingExtraFieldsChoicesSuffix": "{count} خيارات"
+  "printingExtraFieldsChoicesSuffix": "{count} خيارات",
+  "printingExtraFieldsLoading": "جاري تحميل الحقول الإضافية...",
+  "printingExtraFieldsError": "تعذر تحميل الحقول الإضافية.",
+  "printingBulkActionsCount": "إجراءات ({count})",
+  "@printingBulkActionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "printingBulkActionArchive": "أرشفة",
+  "printingBulkActionUnarchive": "إلغاء الأرشفة",
+  "printingBulkActionDelete": "حذف",
+  "printingBulkActionResult": "تم {action} {affected} من {total}.",
+  "@printingBulkActionResult": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "affected": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "printingBulkActionResultAll": "تم {action} {affected} بكرة/بكرات.",
+  "@printingBulkActionResultAll": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "affected": {
+        "type": "int"
+      }
+    }
+  },
+  "printingBulkActionPastArchive": "أرشفة",
+  "printingBulkActionPastUnarchive": "إلغاء أرشفة",
+  "printingBulkActionPastDelete": "حذف",
+  "printingSpoolUnknownFilament": "خيط غير معروف",
+  "printingLowStockAmount": "{amount}g متبقي قليل",
+  "@printingLowStockAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "printingSpoolCardAutoArchivedTooltip": "تمت أرشفة البكرة تلقائياً عند نفاذها",
+  "printingSpoolCardUserArchivedTooltip": "تمت أرشفة البكرة يدوياً",
+  "dashboardMoreActions": "المزيد من الإجراءات"
 }

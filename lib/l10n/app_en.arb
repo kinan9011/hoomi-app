@@ -456,15 +456,21 @@
   "printingInventoryArchivedSection": "Archived ({count})",
   "@printingInventoryArchivedSection": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "printingInventoryArchivedEmpty": "No archived spools.",
   "printingInventoryCountOf": "Showing {visible} of {total}",
   "@printingInventoryCountOf": {
     "placeholders": {
-      "visible": { "type": "int" },
-      "total": { "type": "int" }
+      "visible": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   },
   "printingInventoryStatTotal": "Total",
@@ -473,27 +479,51 @@
   "printingInventoryStatWeight": "Remaining",
   "printingInventoryArchiveSnackbarAll": "Archived {count} spools",
   "@printingInventoryArchiveSnackbarAll": {
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "printingInventoryArchiveSnackbarPartial": "Archived {affected} of {total}",
   "@printingInventoryArchiveSnackbarPartial": {
     "placeholders": {
-      "affected": { "type": "int" },
-      "total": { "type": "int" }
+      "affected": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   },
   "printingInventoryUnarchiveSnackbarAll": "Unarchived {count} spools",
   "@printingInventoryUnarchiveSnackbarAll": {
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "printingInventoryUnarchiveSnackbarPartial": "Unarchived {affected} of {total}",
   "@printingInventoryUnarchiveSnackbarPartial": {
     "placeholders": {
-      "affected": { "type": "int" },
-      "total": { "type": "int" }
+      "affected": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   },
   "printingLocationsTitle": "Locations",
+  "printingSpoolCardSemanticsRemaining": "{name}, {remaining}g remaining",
+  "@printingSpoolCardSemanticsRemaining": {
+    "placeholders": {
+      "name": {},
+      "remaining": {}
+    }
+  },
+  "printingMaterialDonutGramsTotal": "g total",
   "cancel": "Cancel",
   "save": "Save",
   "delete": "Delete",
@@ -8509,5 +8539,64 @@
         "type": "int"
       }
     }
-  }
+  },
+  "printingExtraFieldsLoading": "Loading extra fields...",
+  "@printingExtraFieldsLoading": {
+    "description": "Loading state for extra fields"
+  },
+  "printingExtraFieldsError": "Could not load extra fields.",
+  "@printingExtraFieldsError": {
+    "description": "Error message when extra fields fail to load"
+  },
+  "printingBulkActionsCount": "Actions ({count})",
+  "@printingBulkActionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "printingBulkActionArchive": "Archive",
+  "printingBulkActionUnarchive": "Unarchive",
+  "printingBulkActionDelete": "Delete",
+  "printingBulkActionResult": "{action} {affected} of {total}.",
+  "@printingBulkActionResult": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "affected": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "printingBulkActionResultAll": "{action} {affected} spool(s).",
+  "@printingBulkActionResultAll": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "affected": {
+        "type": "int"
+      }
+    }
+  },
+  "printingBulkActionPastArchive": "Archived",
+  "printingBulkActionPastUnarchive": "Unarchived",
+  "printingBulkActionPastDelete": "Removed",
+  "printingSpoolUnknownFilament": "Unknown filament",
+  "printingLowStockAmount": "{amount}g low",
+  "@printingLowStockAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "printingSpoolCardAutoArchivedTooltip": "Spool was archived automatically when empty",
+  "printingSpoolCardUserArchivedTooltip": "Spool was archived manually",
+  "dashboardMoreActions": "More actions"
 }

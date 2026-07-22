@@ -2518,6 +2518,18 @@ abstract class AppLocalizations {
   /// **'Locations'**
   String get printingLocationsTitle;
 
+  /// No description provided for @printingSpoolCardSemanticsRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {remaining}g remaining'**
+  String printingSpoolCardSemanticsRemaining(Object name, Object remaining);
+
+  /// No description provided for @printingMaterialDonutGramsTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'g total'**
+  String get printingMaterialDonutGramsTotal;
+
   /// No description provided for @cancel.
   ///
   /// In en, this message translates to:
@@ -22693,6 +22705,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} choices'**
   String printingExtraFieldsChoicesSuffix(int count);
+
+  /// Loading state for extra fields
+  ///
+  /// In en, this message translates to:
+  /// **'Loading extra fields...'**
+  String get printingExtraFieldsLoading;
+
+  /// Error message when extra fields fail to load
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load extra fields.'**
+  String get printingExtraFieldsError;
+
+  /// No description provided for @printingBulkActionsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions ({count})'**
+  String printingBulkActionsCount(int count);
+
+  /// No description provided for @printingBulkActionArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get printingBulkActionArchive;
+
+  /// No description provided for @printingBulkActionUnarchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Unarchive'**
+  String get printingBulkActionUnarchive;
+
+  /// No description provided for @printingBulkActionDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get printingBulkActionDelete;
+
+  /// No description provided for @printingBulkActionResult.
+  ///
+  /// In en, this message translates to:
+  /// **'{action} {affected} of {total}.'**
+  String printingBulkActionResult(String action, int affected, int total);
+
+  /// No description provided for @printingBulkActionResultAll.
+  ///
+  /// In en, this message translates to:
+  /// **'{action} {affected} spool(s).'**
+  String printingBulkActionResultAll(String action, int affected);
+
+  /// No description provided for @printingBulkActionPastArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get printingBulkActionPastArchive;
+
+  /// No description provided for @printingBulkActionPastUnarchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Unarchived'**
+  String get printingBulkActionPastUnarchive;
+
+  /// No description provided for @printingBulkActionPastDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed'**
+  String get printingBulkActionPastDelete;
+
+  /// No description provided for @printingSpoolUnknownFilament.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown filament'**
+  String get printingSpoolUnknownFilament;
+
+  /// No description provided for @printingLowStockAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount}g low'**
+  String printingLowStockAmount(String amount);
+
+  /// No description provided for @printingSpoolCardAutoArchivedTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Spool was archived automatically when empty'**
+  String get printingSpoolCardAutoArchivedTooltip;
+
+  /// No description provided for @printingSpoolCardUserArchivedTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Spool was archived manually'**
+  String get printingSpoolCardUserArchivedTooltip;
+
+  /// No description provided for @dashboardMoreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get dashboardMoreActions;
 }
 
 class _AppLocalizationsDelegate

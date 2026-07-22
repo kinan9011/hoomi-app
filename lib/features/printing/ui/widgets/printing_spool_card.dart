@@ -59,11 +59,11 @@ class PrintingSpoolCard extends ConsumerWidget {
       }
     }
 
-    final filamentName = spool.filament?.name ?? 'Unknown filament';
+    final filamentName = spool.filament?.name ?? AppLocalizations.of(context)!.printingSpoolUnknownFilament;
 
     return Semantics(
-      label:
-          '$filamentName, ${spool.weightRemaining.toStringAsFixed(0)}g remaining',
+      label: AppLocalizations.of(context)!.printingSpoolCardSemanticsRemaining(
+          filamentName, spool.weightRemaining.toStringAsFixed(0)),
       child: HoomiCard(
         onTap: onTap,
         onLongPress: onLongPress,
@@ -147,8 +147,8 @@ class _ArchiveChip extends StatelessWidget {
     final icon = isAuto ? Icons.archive_outlined : Icons.archive;
     return Tooltip(
       message: isAuto
-          ? 'Spool was archived automatically when empty'
-          : 'Spool was archived manually',
+          ? AppLocalizations.of(context)!.printingSpoolCardAutoArchivedTooltip
+          : AppLocalizations.of(context)!.printingSpoolCardUserArchivedTooltip,
       child: Container(
         padding: const EdgeInsets.symmetric(
           horizontal: HoomiSpacing.sm,

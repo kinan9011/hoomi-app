@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../models/printing_models.dart';
+import '../../../../l10n/app_localizations.dart';
 
 /// Display-only warning row for a spool with low remaining filament.
 ///
@@ -15,7 +16,8 @@ class PrintingLowStockRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final filamentName = spool.filament?.name ?? 'Unknown filament';
+    final l10n = AppLocalizations.of(context)!;
+    final filamentName = spool.filament?.name ?? l10n.printingSpoolUnknownFilament;
 
     return Container(
       margin: const EdgeInsets.only(bottom: HoomiSpacing.xs),
@@ -43,7 +45,7 @@ class PrintingLowStockRow extends StatelessWidget {
             ),
           ),
           Text(
-            '${spool.weightRemaining.toStringAsFixed(0)}g low',
+            l10n.printingLowStockAmount(spool.weightRemaining.toStringAsFixed(0)),
             style: TextStyle(fontSize: 13, color: colors.warning),
           ),
         ],

@@ -1315,6 +1315,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get printingLocationsTitle => 'Standorte';
 
   @override
+  String printingSpoolCardSemanticsRemaining(Object name, Object remaining) {
+    return '$name, ${remaining}g verbleibend';
+  }
+
+  @override
+  String get printingMaterialDonutGramsTotal => 'g gesamt';
+
+  @override
   String get cancel => 'Cancel';
 
   @override
@@ -12368,4 +12376,64 @@ class AppLocalizationsDe extends AppLocalizations {
   String printingExtraFieldsChoicesSuffix(int count) {
     return '$count Optionen';
   }
+
+  @override
+  String get printingExtraFieldsLoading =>
+      'Zusätzliche Felder werden geladen...';
+
+  @override
+  String get printingExtraFieldsError =>
+      'Zusätzliche Felder konnten nicht geladen werden.';
+
+  @override
+  String printingBulkActionsCount(int count) {
+    return 'Aktionen ($count)';
+  }
+
+  @override
+  String get printingBulkActionArchive => 'Archivieren';
+
+  @override
+  String get printingBulkActionUnarchive => 'Wiederherstellen';
+
+  @override
+  String get printingBulkActionDelete => 'Löschen';
+
+  @override
+  String printingBulkActionResult(String action, int affected, int total) {
+    return '$affected von $total $action.';
+  }
+
+  @override
+  String printingBulkActionResultAll(String action, int affected) {
+    return '$affected Spule(n) $action.';
+  }
+
+  @override
+  String get printingBulkActionPastArchive => 'archiviert';
+
+  @override
+  String get printingBulkActionPastUnarchive => 'wiederhergestellt';
+
+  @override
+  String get printingBulkActionPastDelete => 'gelöscht';
+
+  @override
+  String get printingSpoolUnknownFilament => 'Unbekanntes Filament';
+
+  @override
+  String printingLowStockAmount(String amount) {
+    return '${amount}g wenig';
+  }
+
+  @override
+  String get printingSpoolCardAutoArchivedTooltip =>
+      'Spule wurde automatisch archiviert, da leer';
+
+  @override
+  String get printingSpoolCardUserArchivedTooltip =>
+      'Spule wurde manuell archiviert';
+
+  @override
+  String get dashboardMoreActions => 'Weitere Aktionen';
 }

@@ -73,7 +73,7 @@ class PrintingMaterialDonut extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(totalFormatted, style: theme.textTheme.titleLarge),
-                    Text('g total', style: theme.textTheme.bodySmall),
+                    Text(l10n.printingMaterialDonutGramsTotal, style: theme.textTheme.bodySmall),
                   ],
                 ),
               ],

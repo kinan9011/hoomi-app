@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/theme/breakpoints.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../dashboard/ui/widgets/stat_card.dart';
 import '../../../../core/theme/appearance_notifier.dart';
@@ -25,33 +26,37 @@ class PrintingStatsGrid extends ConsumerWidget {
     final stats = statsAsync.valueOrNull;
     final isLoading = statsAsync.isLoading;
 
-    return Column(
-      children: [
-        // Row 1: Total Spools + Active
-        Row(
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final breakpoint = constraints.breakpoint;
+        final isCompact = breakpoint == LayoutBreakpoint.compact;
+        final isMedium = breakpoint == LayoutBreakpoint.medium;
+        
+        final crossAxisCount = isCompact ? 2 : (isMedium ? 3 : 5);
+        final itemWidth = (constraints.maxWidth - (crossAxisCount - 1) * density.gap) / crossAxisCount;
+
+        return Wrap(
+          spacing: density.gap,
+          runSpacing: density.gap,
           children: [
-            Expanded(
+            SizedBox(
+              width: itemWidth,
               child: StatCard(
                 icon: Icons.print_outlined,
                 label: l10n.printingStatsTotalSpools,
                 value: isLoading ? null : '${stats?.totalSpools ?? 0}',
               ),
             ),
-            SizedBox(width: density.gap),
-            Expanded(
+            SizedBox(
+              width: itemWidth,
               child: StatCard(
                 icon: Icons.check_circle_outline,
                 label: l10n.printingStatsActive,
                 value: isLoading ? null : '${stats?.activeSpools ?? 0}',
               ),
             ),
-          ],
-        ),
-        SizedBox(height: density.gap),
-        // Row 2: Total Spend + Weight Used
-        Row(
-          children: [
-            Expanded(
+            SizedBox(
+              width: itemWidth,
               child: StatCard(
                 icon: Icons.payments_outlined,
                 label: l10n.printingStatsTotalSpend,
@@ -62,8 +67,8 @@ class PrintingStatsGrid extends ConsumerWidget {
                       ),
               ),
             ),
-            SizedBox(width: density.gap),
-            Expanded(
+            SizedBox(
+              width: itemWidth,
               child: StatCard(
                 icon: Icons.scale_outlined,
                 label: l10n.printingStatsWeightUsed,
@@ -72,13 +77,8 @@ class PrintingStatsGrid extends ConsumerWidget {
                     : '${(stats?.totalWeightG ?? 0).toStringAsFixed(0)}g',
               ),
             ),
-          ],
-        ),
-        SizedBox(height: density.gap),
-        // Row 3: Success Rate (centred, half-width)
-        Row(
-          children: [
-            Expanded(
+            SizedBox(
+              width: itemWidth,
               child: StatCard(
                 icon: Icons.trending_up_outlined,
                 label: l10n.printingStatsSuccessRate,
@@ -87,11 +87,9 @@ class PrintingStatsGrid extends ConsumerWidget {
                     : '${(stats?.successRate ?? 0).toStringAsFixed(0)}%',
               ),
             ),
-            SizedBox(width: density.gap),
-            const Expanded(child: SizedBox.shrink()),
           ],
-        ),
-      ],
+        );
+      },
     );
   }
 }

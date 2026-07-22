@@ -1318,6 +1318,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingLocationsTitle => 'المواقع';
 
   @override
+  String printingSpoolCardSemanticsRemaining(Object name, Object remaining) {
+    return '$name، $remainingغ متبقية';
+  }
+
+  @override
+  String get printingMaterialDonutGramsTotal => 'غ الإجمالي';
+
+  @override
   String get cancel => 'إلغاء';
 
   @override
@@ -12315,4 +12323,61 @@ class AppLocalizationsAr extends AppLocalizations {
   String printingExtraFieldsChoicesSuffix(int count) {
     return '$count خيارات';
   }
+
+  @override
+  String get printingExtraFieldsLoading => 'جاري تحميل الحقول الإضافية...';
+
+  @override
+  String get printingExtraFieldsError => 'تعذر تحميل الحقول الإضافية.';
+
+  @override
+  String printingBulkActionsCount(int count) {
+    return 'إجراءات ($count)';
+  }
+
+  @override
+  String get printingBulkActionArchive => 'أرشفة';
+
+  @override
+  String get printingBulkActionUnarchive => 'إلغاء الأرشفة';
+
+  @override
+  String get printingBulkActionDelete => 'حذف';
+
+  @override
+  String printingBulkActionResult(String action, int affected, int total) {
+    return 'تم $action $affected من $total.';
+  }
+
+  @override
+  String printingBulkActionResultAll(String action, int affected) {
+    return 'تم $action $affected بكرة/بكرات.';
+  }
+
+  @override
+  String get printingBulkActionPastArchive => 'أرشفة';
+
+  @override
+  String get printingBulkActionPastUnarchive => 'إلغاء أرشفة';
+
+  @override
+  String get printingBulkActionPastDelete => 'حذف';
+
+  @override
+  String get printingSpoolUnknownFilament => 'خيط غير معروف';
+
+  @override
+  String printingLowStockAmount(String amount) {
+    return '${amount}g متبقي قليل';
+  }
+
+  @override
+  String get printingSpoolCardAutoArchivedTooltip =>
+      'تمت أرشفة البكرة تلقائياً عند نفاذها';
+
+  @override
+  String get printingSpoolCardUserArchivedTooltip => 'تمت أرشفة البكرة يدوياً';
+
+  @override
+  String get dashboardMoreActions => 'المزيد من الإجراءات';
 }
