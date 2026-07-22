@@ -144,18 +144,24 @@ class _PrintingInventoryScreenState
       if (!mounted) return;
       _exitSelection();
       final message = switch (action) {
-        'delete' => affected >= ids.length
-            ? l10n.printingBulkDeleteSnackbarAll(affected)
-            : l10n.printingBulkDeleteSnackbarPartial(affected, ids.length),
-        'archive' => affected >= ids.length
-            ? l10n.printingInventoryArchiveSnackbarAll(affected)
-            : l10n.printingInventoryArchiveSnackbarPartial(affected, ids.length),
-        'unarchive' => affected >= ids.length
-            ? l10n.printingInventoryUnarchiveSnackbarAll(affected)
-            : l10n.printingInventoryUnarchiveSnackbarPartial(
-                affected,
-                ids.length,
-              ),
+        'delete' =>
+          affected >= ids.length
+              ? l10n.printingBulkDeleteSnackbarAll(affected)
+              : l10n.printingBulkDeleteSnackbarPartial(affected, ids.length),
+        'archive' =>
+          affected >= ids.length
+              ? l10n.printingInventoryArchiveSnackbarAll(affected)
+              : l10n.printingInventoryArchiveSnackbarPartial(
+                  affected,
+                  ids.length,
+                ),
+        'unarchive' =>
+          affected >= ids.length
+              ? l10n.printingInventoryUnarchiveSnackbarAll(affected)
+              : l10n.printingInventoryUnarchiveSnackbarPartial(
+                  affected,
+                  ids.length,
+                ),
         _ => l10n.printingSpoolSaveErrorSnackbar,
       };
       ScaffoldMessenger.of(context)
@@ -175,15 +181,8 @@ class _PrintingInventoryScreenState
     }
   }
 
-  Future<void> _toggleArchivedSection() async {
-    final notifier = ref.read(printingSpoolsControllerProvider.notifier);
-    if (_archiveExpanded) {
-      setState(() => _archiveExpanded = false);
-      await notifier.setArchivedFilter(null);
-    } else {
-      setState(() => _archiveExpanded = true);
-      await notifier.setArchivedFilter(true);
-    }
+  void _toggleArchivedSection() {
+    setState(() => _archiveExpanded = !_archiveExpanded);
   }
 
   /// Visible spools after type chip + low-stock chip + search. The active
@@ -213,8 +212,10 @@ class _PrintingInventoryScreenState
   List<SpoolOut> _sortForInventory(List<SpoolOut> rows) {
     final sorted = [...rows];
     sorted.sort((a, b) {
-      final aLow = a.weightTotal > 0 && a.weightRemaining / a.weightTotal < 0.10;
-      final bLow = b.weightTotal > 0 && b.weightRemaining / b.weightTotal < 0.10;
+      final aLow =
+          a.weightTotal > 0 && a.weightRemaining / a.weightTotal < 0.10;
+      final bLow =
+          b.weightTotal > 0 && b.weightRemaining / b.weightTotal < 0.10;
       if (aLow != bLow) return aLow ? -1 : 1;
       return a.percentRemaining.compareTo(b.percentRemaining);
     });
@@ -258,9 +259,10 @@ class _PrintingInventoryScreenState
 
     final visibleActive = _filterActive(state.filteredSpools);
     final visibleArchived = _archiveExpanded
-        ? _filterArchived(state.allSpools)
+        ? _filterArchived(state.filteredSpools)
         : const <SpoolOut>[];
-    final showEmpty = state.filteredSpools.where((s) => !s.archived).isEmpty &&
+    final showEmpty =
+        state.filteredSpools.where((s) => !s.archived).isEmpty &&
         state.searchQuery.isEmpty &&
         state.typeFilter == null &&
         _stockChip == _StockChip.all;
@@ -268,11 +270,10 @@ class _PrintingInventoryScreenState
     return Scaffold(
       floatingActionButton: _selecting
           ? null
-          : FloatingActionButton.extended(
+          : FloatingActionButton(
+              child: const Icon(Icons.add),
               heroTag: null,
               tooltip: l10n.printingAddSpoolTooltip,
-              icon: const Icon(Icons.add),
-              label: Text(l10n.printingAddSpoolTooltip),
               onPressed: () => context.push(Routes.printingCreate_),
             ),
       body: SafeArea(
@@ -355,12 +356,6 @@ class _PrintingInventoryScreenState
                                 icon: const Icon(Icons.filter_alt_off_outlined),
                                 onPressed: _clearFilters,
                               ),
-                            IconButton(
-                              tooltip: l10n.printingAddSpoolTooltip,
-                              icon: const Icon(Icons.add_outlined),
-                              onPressed: () =>
-                                  context.push(Routes.printingCreate_),
-                            ),
                           ],
                   ),
                   SliverToBoxAdapter(
@@ -431,14 +426,13 @@ class _PrintingInventoryScreenState
                       height: 44,
                       child: ListView(
                         scrollDirection: Axis.horizontal,
-                        padding: EdgeInsets.symmetric(
-                          horizontal: hPad,
-                        ),
+                        padding: EdgeInsets.symmetric(horizontal: hPad),
                         children: [
                           _ChipButton(
                             label: l10n.printingInventoryChipAll,
                             icon: Icons.all_inclusive,
-                            selected: _typeChip == _TypeChip.all &&
+                            selected:
+                                _typeChip == _TypeChip.all &&
                                 _stockChip == _StockChip.all,
                             onTap: () {
                               setState(() {
@@ -446,7 +440,9 @@ class _PrintingInventoryScreenState
                                 _stockChip = _StockChip.all;
                               });
                               ref
-                                  .read(printingSpoolsControllerProvider.notifier)
+                                  .read(
+                                    printingSpoolsControllerProvider.notifier,
+                                  )
                                   .setTypeFilter(null);
                             },
                             colors: colors,
@@ -458,7 +454,9 @@ class _PrintingInventoryScreenState
                             onTap: () {
                               setState(() => _typeChip = _TypeChip.spools);
                               ref
-                                  .read(printingSpoolsControllerProvider.notifier)
+                                  .read(
+                                    printingSpoolsControllerProvider.notifier,
+                                  )
                                   .setTypeFilter('filament');
                             },
                             colors: colors,
@@ -470,7 +468,9 @@ class _PrintingInventoryScreenState
                             onTap: () {
                               setState(() => _typeChip = _TypeChip.bottles);
                               ref
-                                  .read(printingSpoolsControllerProvider.notifier)
+                                  .read(
+                                    printingSpoolsControllerProvider.notifier,
+                                  )
                                   .setTypeFilter('bottle');
                             },
                             colors: colors,
@@ -509,49 +509,68 @@ class _PrintingInventoryScreenState
                               ),
                             ),
                           )
-                        : SliverList(
-                            delegate: SliverChildListDelegate([
-                              if (_anyFilterActive)
-                                Padding(
-                                  padding: const EdgeInsets.only(
-                                    bottom: HoomiSpacing.sm,
-                                  ),
-                                  child: Text(
-                                    l10n.printingInventoryCountOf(
-                                      visibleActive.length,
-                                      totalActive,
+                        : SliverMainAxisGroup(
+                            slivers: [
+                              SliverToBoxAdapter(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    if (_anyFilterActive)
+                                      Padding(
+                                        padding: const EdgeInsets.only(
+                                          bottom: HoomiSpacing.sm,
+                                        ),
+                                        child: Text(
+                                          l10n.printingInventoryCountOf(
+                                            visibleActive.length,
+                                            totalActive,
+                                          ),
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .labelMedium
+                                              ?.copyWith(
+                                                color: colors.inkMuted,
+                                              ),
+                                        ),
+                                      ),
+                                    SectionHeader(
+                                      label: l10n.printingActiveSpoolsSection,
                                     ),
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .labelMedium
-                                        ?.copyWith(color: colors.inkMuted),
-                                  ),
+                                    if (visibleActive.isEmpty)
+                                      _InlineNote(
+                                        text:
+                                            l10n.printingInventoryEmptyFiltered,
+                                        colors: colors,
+                                      ),
+                                    const SizedBox(height: HoomiSpacing.sm),
+                                  ],
                                 ),
-                              SectionHeader(
-                                label: l10n.printingActiveSpoolsSection,
                               ),
-                              if (visibleActive.isEmpty)
-                                _InlineNote(
-                                  text: l10n.printingInventoryEmptyFiltered,
-                                  colors: colors,
-                                )
-                              else
-                                ...visibleActive.map(
-                                  (s) => Padding(
-                                    padding: const EdgeInsets.only(
-                                      bottom: HoomiSpacing.sm,
-                                    ),
-                                    child: PrintingSpoolCard(
+                              if (visibleActive.isNotEmpty)
+                                SliverGrid(
+                                  gridDelegate:
+                                      const SliverGridDelegateWithMaxCrossAxisExtent(
+                                        maxCrossAxisExtent: 450,
+                                        mainAxisExtent: 120,
+                                        mainAxisSpacing: HoomiSpacing.sm,
+                                        crossAxisSpacing: HoomiSpacing.sm,
+                                      ),
+                                  delegate: SliverChildBuilderDelegate((
+                                    context,
+                                    index,
+                                  ) {
+                                    final s = visibleActive[index];
+                                    return PrintingSpoolCard(
                                       spool: s,
                                       selected: _selectedIds.contains(s.id),
                                       selectionMode: _selecting,
                                       onTap: _selecting
                                           ? () => _toggleSelected(s.id)
                                           : () => context.push(
-                                                Routes.printingSpoolDetail_(
-                                                  id: s.id,
-                                                ),
+                                              Routes.printingSpoolDetail_(
+                                                id: s.id,
                                               ),
+                                            ),
                                       onLongPress: () {
                                         if (_selecting) {
                                           _toggleSelected(s.id);
@@ -559,52 +578,71 @@ class _PrintingInventoryScreenState
                                           _enterSelection(s.id);
                                         }
                                       },
-                                    ),
-                                  ),
+                                    );
+                                  }, childCount: visibleActive.length),
                                 ),
-                              const SizedBox(height: HoomiSpacing.lg),
-                              _ArchivedHeader(
-                                count: totalArchived,
-                                expanded: _archiveExpanded,
-                                colors: colors,
-                                l10n: l10n,
-                                onTap: _toggleArchivedSection,
-                              ),
-                              if (_archiveExpanded) ...[
-                                if (visibleArchived.isEmpty)
-                                  _InlineNote(
-                                    text: l10n.printingInventoryArchivedEmpty,
-                                    colors: colors,
-                                  )
-                                else
-                                  ...visibleArchived.map(
-                                    (s) => Padding(
-                                      padding: const EdgeInsets.only(
-                                        bottom: HoomiSpacing.sm,
-                                      ),
-                                      child: PrintingSpoolCard(
-                                        spool: s,
-                                        selected: _selectedIds.contains(s.id),
-                                        selectionMode: _selecting,
-                                        onTap: _selecting
-                                            ? () => _toggleSelected(s.id)
-                                            : () => context.push(
-                                                  Routes.printingSpoolDetail_(
-                                                    id: s.id,
-                                                  ),
-                                                ),
-                                        onLongPress: () {
-                                          if (_selecting) {
-                                            _toggleSelected(s.id);
-                                          } else {
-                                            _enterSelection(s.id);
-                                          }
-                                        },
-                                      ),
+                              SliverToBoxAdapter(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    const SizedBox(height: HoomiSpacing.lg),
+                                    _ArchivedHeader(
+                                      count: totalArchived,
+                                      expanded: _archiveExpanded,
+                                      colors: colors,
+                                      l10n: l10n,
+                                      onTap: _toggleArchivedSection,
                                     ),
-                                  ),
-                              ],
-                            ]),
+                                    if (_archiveExpanded &&
+                                        visibleArchived.isEmpty)
+                                      _InlineNote(
+                                        text:
+                                            l10n.printingInventoryArchivedEmpty,
+                                        colors: colors,
+                                      ),
+                                    if (_archiveExpanded &&
+                                        visibleArchived.isNotEmpty)
+                                      const SizedBox(height: HoomiSpacing.sm),
+                                  ],
+                                ),
+                              ),
+                              if (_archiveExpanded &&
+                                  visibleArchived.isNotEmpty)
+                                SliverGrid(
+                                  gridDelegate:
+                                      const SliverGridDelegateWithMaxCrossAxisExtent(
+                                        maxCrossAxisExtent: 450,
+                                        mainAxisExtent: 120,
+                                        mainAxisSpacing: HoomiSpacing.sm,
+                                        crossAxisSpacing: HoomiSpacing.sm,
+                                      ),
+                                  delegate: SliverChildBuilderDelegate((
+                                    context,
+                                    index,
+                                  ) {
+                                    final s = visibleArchived[index];
+                                    return PrintingSpoolCard(
+                                      spool: s,
+                                      selected: _selectedIds.contains(s.id),
+                                      selectionMode: _selecting,
+                                      onTap: _selecting
+                                          ? () => _toggleSelected(s.id)
+                                          : () => context.push(
+                                              Routes.printingSpoolDetail_(
+                                                id: s.id,
+                                              ),
+                                            ),
+                                      onLongPress: () {
+                                        if (_selecting) {
+                                          _toggleSelected(s.id);
+                                        } else {
+                                          _enterSelection(s.id);
+                                        }
+                                      },
+                                    );
+                                  }, childCount: visibleArchived.length),
+                                ),
+                            ],
                           ),
                   ),
                 ],
@@ -667,12 +705,33 @@ class _InventoryStatsStrip extends StatelessWidget {
       ),
     ];
 
+    if (context.isCompact) {
+      return Column(
+        children: [
+          Row(
+            children: [
+              Expanded(child: tiles[0]),
+              const SizedBox(width: HoomiSpacing.sm),
+              Expanded(child: tiles[1]),
+            ],
+          ),
+          const SizedBox(height: HoomiSpacing.sm),
+          Row(
+            children: [
+              Expanded(child: tiles[2]),
+              const SizedBox(width: HoomiSpacing.sm),
+              Expanded(child: tiles[3]),
+            ],
+          ),
+        ],
+      );
+    }
+
     return Row(
       children: [
         for (var i = 0; i < tiles.length; i++) ...[
           Expanded(child: tiles[i]),
-          if (i < tiles.length - 1)
-            const SizedBox(width: HoomiSpacing.sm),
+          if (i < tiles.length - 1) const SizedBox(width: HoomiSpacing.sm),
         ],
       ],
     );
