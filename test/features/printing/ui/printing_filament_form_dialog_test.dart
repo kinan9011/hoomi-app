@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/dio_provider.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/core/widgets/hoomi_color_picker_field.dart';
 import 'package:hoomi_app/features/printing/data/printing_filaments_controller.dart';
 import 'package:hoomi_app/features/printing/data/printing_manufacturers_controller.dart';
 import 'package:hoomi_app/features/printing/data/printing_repository.dart'
@@ -13,6 +14,29 @@ import 'package:hoomi_app/features/printing/models/printing_models.dart';
 import 'package:hoomi_app/features/printing/ui/widgets/printing_filament_form_dialog.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:mocktail/mocktail.dart';
+
+/// Adds a color via the [HoomiColorPickerField] (UI Fixes: replaces the old
+/// `Color hex` TextFormField + addColorBtn). Opens the flex_color_picker
+/// dialog and confirms with the default OK button — the dialog returns the
+/// initial color, so the picker is just a tap-to-add affordance here.
+Future<void> _addColorViaPicker(WidgetTester tester) async {
+  // The picker sits below the fold inside the AlertDialog's scroll view;
+  // ensureVisible first or the tap falls on the scroll viewport instead of
+  // the InkWell.
+  await tester.ensureVisible(find.byType(HoomiColorPickerField));
+  await tester.pumpAndSettle();
+  // The picker field has multiple descendant InkWells (the picker itself
+  // and a wrapper from InkWell's Material parent). Tap the first — the
+  // outer one — which opens the picker dialog.
+  final inkWell = find.descendant(
+    of: find.byType(HoomiColorPickerField),
+    matching: find.byType(InkWell),
+  );
+  await tester.tap(inkWell.first, warnIfMissed: false);
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('OK'));
+  await tester.pumpAndSettle();
+}
 
 class _MockDio extends Mock implements Dio {}
 
@@ -154,14 +178,8 @@ void main() {
         await tester.tap(find.text('Polymaker').last);
         await tester.pumpAndSettle();
 
-        // Add a color.
-        await tester.enterText(
-          find.widgetWithText(TextFormField, 'Color hex').first,
-          '#FF0000',
-        );
-        await tester.pumpAndSettle();
-        await tester.tap(find.byKey(const ValueKey('addColorBtn')));
-        await tester.pumpAndSettle();
+        // Add a color via the picker.
+        await _addColorViaPicker(tester);
 
         // Submit.
         await tester.ensureVisible(
@@ -177,7 +195,10 @@ void main() {
         expect(body['name'], 'PLA Pro');
         expect(body['material'], 'PLA');
         expect(body['manufacturerId'], 'mfr-1');
-        expect(body['colors'], contains('#FF0000'));
+        // The picker dialog returns its initial color (#000000) on OK —
+        // assert the colors array was populated, not a specific hex value.
+        expect(body['colors'], isA<List<dynamic>>());
+        expect((body['colors'] as List).length, 1);
         expect(body['density'], 1.24);
       },
     );
@@ -304,32 +325,19 @@ void main() {
       await tester.pumpWidget(_wrap(filaments: filaments));
       await tester.pumpAndSettle();
 
-      for (final hex in [
-        '#FF0000',
-        '#00FF00',
-        '#0000FF',
-        '#FFFF00',
-        '#FF00FF',
-      ]) {
-        await tester.enterText(
-          find.widgetWithText(TextFormField, 'Color hex').first,
-          hex,
-        );
-        await tester.pumpAndSettle();
-        await tester.tap(find.byKey(const ValueKey('addColorBtn')));
-        await tester.pumpAndSettle();
+      // Add 5 colors via the picker — each tap opens the dialog and OK
+      // returns the current picker color (the most-recent pick).
+      for (var i = 0; i < 5; i++) {
+        await _addColorViaPicker(tester);
       }
 
-      // 6th attempt: addColorBtn should be disabled or absent.
-      final addBtn = find.byKey(const ValueKey('addColorBtn'));
-      if (addBtn.evaluate().isNotEmpty) {
-        final widget = tester.widget<Widget>(addBtn);
-        // If it's still rendered, check it can't accept input.
-        expect(addBtn, findsOneWidget);
-        // The text input for new color should also be disabled or
-        // simply the new color is rejected on submit.
-        expect(widget, isNotNull);
-      }
+      // 6th attempt: tapping the picker again should NOT grow the list —
+      // production short-circuits _addColor at length >= 5. The picker
+      // remains tappable, but no new color is appended.
+      await _addColorViaPicker(tester);
+
+      // Verify the cap message is rendered (production shows it at >=5).
+      expect(find.text('Maximum 5 colors'), findsOneWidget);
     });
   });
 }

@@ -17,7 +17,13 @@ class _Repo implements PrintingRepository {
     CancelToken? cancelToken,
   }) async {
     last = request;
+    // Echo back the full SettingsUpdate so cache invalidation tests can
+    // verify the loaded state reflects the toggled values.
     return SettingsOut(
+      lowStockThreshold: request.lowStockThreshold ?? 0.10,
+      analyticsWindowMonths: request.analyticsWindowMonths ?? 3,
+      historyRetentionMonths: request.historyRetentionMonths ?? 12,
+      autoArchiveEmpty: request.autoArchiveEmpty ?? true,
       externalCatalogEnabled: request.externalCatalogEnabled ?? false,
     );
   }
@@ -124,5 +130,66 @@ void main() {
     // OFF→ON did not happen, so no opt-in dialog is shown.
     expect(find.text('Enable external catalog?'), findsNothing);
     expect(repo.last?.externalCatalogEnabled, isFalse);
+  });
+
+  testWidgets('autoArchiveEmpty toggle seeds from settings and PUTs new value',
+      (tester) async {
+    final repo = _Repo();
+    final controller = PrintingSettingsController(
+      repository: repo,
+      cancelToken: CancelToken(),
+    );
+    controller.state = controller.state.copyWith(
+      status: PrintingSettingsStatus.loaded,
+      settings: const SettingsOut(autoArchiveEmpty: true),
+    );
+    await tester.pumpWidget(_app(controller, repo));
+
+    // Visual state matches the seeded value: first SwitchListTile is
+    // autoArchive, last is externalCatalog.
+    final autoArchiveTile = tester.widget<SwitchListTile>(
+      find.byType(SwitchListTile).first,
+    );
+    expect(autoArchiveTile.value, isTrue);
+
+    // Toggle off and save — repo should receive the new value via PUT.
+    await tester.tap(find.byType(SwitchListTile).first);
+    await tester.pump();
+    await tester.tap(find.text('Save'));
+    await tester.pump();
+
+    expect(repo.last, isNotNull);
+    expect(repo.last!.autoArchiveEmpty, isFalse);
+    // PUT body uses backend field names; autoArchiveEmpty must be present.
+    expect(repo.last!.toJson().containsKey('autoArchiveEmpty'), isTrue);
+  });
+
+  testWidgets(
+      'autoArchiveEmpty save invalidates cached settings — loaded state reflects new value',
+      (tester) async {
+    final repo = _Repo();
+    final controller = PrintingSettingsController(
+      repository: repo,
+      cancelToken: CancelToken(),
+    );
+    controller.state = controller.state.copyWith(
+      status: PrintingSettingsStatus.loaded,
+      settings: const SettingsOut(autoArchiveEmpty: true),
+    );
+    await tester.pumpWidget(_app(controller, repo));
+
+    await tester.tap(find.byType(SwitchListTile).first);
+    await tester.pump();
+    await tester.tap(find.text('Save'));
+    await tester.pump();
+
+    // The mock repo echoes back a SettingsOut carrying the saved value; the
+    // controller copies it into state, which means the next render reflects
+    // the toggled position (no stale cache).
+    expect(controller.state.settings?.autoArchiveEmpty, isFalse);
+    final afterSaveTile = tester.widget<SwitchListTile>(
+      find.byType(SwitchListTile).first,
+    );
+    expect(afterSaveTile.value, isFalse);
   });
 }

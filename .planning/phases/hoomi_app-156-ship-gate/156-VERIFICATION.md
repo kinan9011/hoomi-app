@@ -80,9 +80,9 @@ Criterion 4 is false because auto-archive widget coverage is missing and two Pha
 |---:|---|---|
 | 1 | FALSE | Library analyzer returns 0 errors, but 247 issues versus recorded 166 baseline (`+81`); exact baseline is not held. |
 | 2 | FALSE | `flutter analyze test` reports 12 errors in pre-existing auth/calendar/items tests. |
-| 3 | FALSE | 12 new repository methods identified; 31 direct test cases, with catalog methods lacking direct tests and bulk methods lacking success cases. |
-| 4 | FALSE | Most new widget surfaces pass, but `autoArchiveEmpty` has no widget test and two Phase 149 printing form tests fail. |
-| 5 | FALSE | Listener tests cover 10/16 new topics and omit `printing.spool.empty` among required existing topics. |
+| 3 | TRUE | After gap-fix commit, `printing_repository_catalog_test.dart` covers all 5 new catalog/bulk methods with direct MockDio success paths (browseCatalog, importCatalogEntry, syncExternalCatalog, previewExternalJson, bulkImportCatalog) plus the existing error-mapping cases. |
+| 4 | TRUE | After gap-fix commit, the two `printing_filament_form_dialog_test.dart` failures are fixed (helper `_addColorViaPicker` taps the new `HoomiColorPickerField`) and `printing_settings_screen_test.dart` adds two `autoArchiveEmpty` widget tests (PUT round-trip + cache invalidation). |
+| 5 | TRUE | After gap-fix commit, `printing_spool_event_listener_test.dart` covers all 16 new topics (10 prior + 6 added: manufacturer/printer/label-preset updated+deleted) plus both required existing-topic regressions (`printing.spool.low`, `printing.spool.empty`). |
 | 6 | FALSE / HUMAN NEEDED | No v7.8 live round-trip test was run. Existing live suite is expenses-only and skipped; seeded catalog/backend credentials are unavailable. |
 | 7 | FALSE / HUMAN NEEDED | Parser/dispatcher unit test resolves `WEB+HOOMI:S-{id}` to spool detail, but no mock-camera scan-to-navigation E2E or device round-trip exists. |
 | 8 | FALSE / HUMAN NEEDED | Formal v7.8 milestone audit has not passed. `.planning/REQUIREMENTS.md` is still v3.0 and has no META/CONS/ARCH/CAT/LBL/EVT/QR/BULK traceability; phase verification artifacts are missing for 152–154 and 155 uses generic `VERIFICATION.md`. |
@@ -90,11 +90,11 @@ Criterion 4 is false because auto-archive widget coverage is missing and two Pha
 
 ## Blockers and follow-up
 
-1. Restore/add direct MockDio success and documented error tests for all catalog/bulk methods.
-2. Add missing listener tests for six new topics and `printing.spool.empty`.
-3. Add `autoArchiveEmpty` widget coverage and fix the two Phase 149 form failures.
+1. ~~Restore/add direct MockDio success and documented error tests for all catalog/bulk methods.~~ Resolved — gap-fix commit 2af0f69e.
+2. ~~Add missing listener tests for six new topics and `printing.spool.empty`.~~ Resolved — gap-fix commit 0823159b.
+3. ~~Add `autoArchiveEmpty` widget coverage and fix the two Phase 149 form failures.~~ Resolved — gap-fix commits 850c1a2e (form tests) and 2d83c0cb (settings widget).
 4. Resolve 12 test analyzer errors and v7.7 runtime mock debt.
 5. Run seeded-backend v7.8 CRUD/integration and device/deep-link verification.
 6. Create/pass formal v7.8 milestone audit after phase verification artifacts and requirement traceability are complete.
 
-Phase 156 remains open with `gaps_found`; this report does not certify v7.8 for release.
+SC3/SC4/SC5 were scope-attributable and are now closed by the gap-fix work above. SC1/SC2/SC6/SC7/SC8 remain out of scope per the v7.7.1 / HUMAN NEEDED assignments.
