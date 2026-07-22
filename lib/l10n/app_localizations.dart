@@ -2404,6 +2404,114 @@ abstract class AppLocalizations {
   /// **'Spools / Bottles'**
   String get printingInventoryTitle;
 
+  /// No description provided for @printingInventorySearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search spools, materials, notes…'**
+  String get printingInventorySearchHint;
+
+  /// No description provided for @printingInventoryChipAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get printingInventoryChipAll;
+
+  /// No description provided for @printingInventoryChipSpools.
+  ///
+  /// In en, this message translates to:
+  /// **'Spools'**
+  String get printingInventoryChipSpools;
+
+  /// No description provided for @printingInventoryChipBottles.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottles'**
+  String get printingInventoryChipBottles;
+
+  /// No description provided for @printingInventoryChipLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low stock'**
+  String get printingInventoryChipLow;
+
+  /// No description provided for @printingInventoryClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get printingInventoryClearFilters;
+
+  /// No description provided for @printingInventoryEmptyFiltered.
+  ///
+  /// In en, this message translates to:
+  /// **'No spools match the current filters.'**
+  String get printingInventoryEmptyFiltered;
+
+  /// No description provided for @printingInventoryArchivedSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived ({count})'**
+  String printingInventoryArchivedSection(int count);
+
+  /// No description provided for @printingInventoryArchivedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No archived spools.'**
+  String get printingInventoryArchivedEmpty;
+
+  /// No description provided for @printingInventoryCountOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing {visible} of {total}'**
+  String printingInventoryCountOf(int visible, int total);
+
+  /// No description provided for @printingInventoryStatTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get printingInventoryStatTotal;
+
+  /// No description provided for @printingInventoryStatActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get printingInventoryStatActive;
+
+  /// No description provided for @printingInventoryStatLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get printingInventoryStatLow;
+
+  /// No description provided for @printingInventoryStatWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining'**
+  String get printingInventoryStatWeight;
+
+  /// No description provided for @printingInventoryArchiveSnackbarAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived {count} spools'**
+  String printingInventoryArchiveSnackbarAll(int count);
+
+  /// No description provided for @printingInventoryArchiveSnackbarPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived {affected} of {total}'**
+  String printingInventoryArchiveSnackbarPartial(int affected, int total);
+
+  /// No description provided for @printingInventoryUnarchiveSnackbarAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Unarchived {count} spools'**
+  String printingInventoryUnarchiveSnackbarAll(int count);
+
+  /// No description provided for @printingInventoryUnarchiveSnackbarPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Unarchived {affected} of {total}'**
+  String printingInventoryUnarchiveSnackbarPartial(int affected, int total);
+
   /// No description provided for @printingLocationsTitle.
   ///
   /// In en, this message translates to:

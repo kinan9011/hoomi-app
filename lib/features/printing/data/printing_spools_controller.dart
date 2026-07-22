@@ -21,6 +21,7 @@ class PrintingSpoolsState {
     required this.filteredSpools,
     required this.searchQuery,
     this.archivedFilter,
+    this.typeFilter,
     this.error,
     required this.isRefreshing,
     this.lowStockSpools,
@@ -34,6 +35,7 @@ class PrintingSpoolsState {
       filteredSpools = const <SpoolOut>[],
       searchQuery = '',
       archivedFilter = null,
+      typeFilter = null,
       error = null,
       isRefreshing = false,
       lowStockSpools = const <SpoolOut>[],
@@ -45,6 +47,11 @@ class PrintingSpoolsState {
   final List<SpoolOut> filteredSpools;
   final String searchQuery;
   final bool? archivedFilter;
+
+  /// Client-side filter on `FilamentOut.type` (e.g. `'filament'` vs `'bottle'`).
+  /// `null` means "all types". Composes with [searchQuery] — both predicates
+  /// must match for a spool to land in [filteredSpools].
+  final String? typeFilter;
   final Object? error;
   final bool isRefreshing;
 
@@ -62,6 +69,8 @@ class PrintingSpoolsState {
     String? searchQuery,
     bool? archivedFilter,
     bool clearArchivedFilter = false,
+    String? typeFilter,
+    bool clearTypeFilter = false,
     Object? error,
     bool clearError = false,
     bool? isRefreshing,
@@ -78,6 +87,7 @@ class PrintingSpoolsState {
       archivedFilter: clearArchivedFilter
           ? null
           : (archivedFilter ?? this.archivedFilter),
+      typeFilter: clearTypeFilter ? null : (typeFilter ?? this.typeFilter),
       error: clearError ? null : (error ?? this.error),
       isRefreshing: isRefreshing ?? this.isRefreshing,
       lowStockSpools: lowStockSpools ?? this.lowStockSpools,
@@ -245,6 +255,19 @@ class PrintingSpoolsController extends StateNotifier<PrintingSpoolsState> {
     await load();
   }
 
+  /// Client-side filter on `FilamentOut.type`. `null` clears the filter.
+  /// No backend round-trip — just recomputes [filteredSpools] from the
+  /// already-fetched [allSpools]. Composes with [searchQuery] inside
+  /// [_applyFilters].
+  void setTypeFilter(String? type) {
+    if (type == null) {
+      state = state.copyWith(clearTypeFilter: true);
+    } else {
+      state = state.copyWith(typeFilter: type);
+    }
+    _applyFilters();
+  }
+
   Future<SpoolOut> createSpool(SpoolCreate request) async {
     final spool = await _repository.createSpool(
       request,
@@ -290,7 +313,11 @@ class PrintingSpoolsController extends StateNotifier<PrintingSpoolsState> {
 
   void _applyFilters() {
     final query = state.searchQuery.toLowerCase().trim();
-    if (query.isEmpty) {
+    final typeFilter = state.typeFilter;
+    final hasQuery = query.isNotEmpty;
+    final hasType = typeFilter != null && typeFilter.isNotEmpty;
+
+    if (!hasQuery && !hasType) {
       state = state.copyWith(
         filteredSpools: state.allSpools,
         status: state.allSpools.isEmpty
@@ -300,18 +327,24 @@ class PrintingSpoolsController extends StateNotifier<PrintingSpoolsState> {
       return;
     }
 
-    final filtered = state.allSpools
-        .where((spool) {
-          final filament = spool.filament;
-          final fields = <String>[
-            if (filament != null) filament.name,
-            if (filament != null) filament.material,
-            spool.notes,
-            if (spool.lotNumber != null) spool.lotNumber!,
-          ];
-          return fields.any((f) => f.toLowerCase().contains(query));
-        })
-        .toList(growable: false);
+    final filtered = state.allSpools.where((spool) {
+      if (hasType && (spool.filament?.type ?? '') != typeFilter) {
+        return false;
+      }
+      if (hasQuery) {
+        final filament = spool.filament;
+        final fields = <String>[
+          if (filament != null) filament.name,
+          if (filament != null) filament.material,
+          spool.notes,
+          if (spool.lotNumber != null) spool.lotNumber!,
+        ];
+        if (!fields.any((f) => f.toLowerCase().contains(query))) {
+          return false;
+        }
+      }
+      return true;
+    }).toList(growable: false);
 
     state = state.copyWith(
       filteredSpools: filtered,

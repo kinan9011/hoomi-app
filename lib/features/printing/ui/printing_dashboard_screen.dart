@@ -458,7 +458,8 @@ class _PrintingDashboardScreenState
                         SectionHeader(
                           label: l10n.printingActiveSpoolsSection,
                           actionLabel: l10n.printingSeeAll,
-                          onAction: () {},
+                          onAction: () =>
+                              context.push(Routes.printingInventory_),
                         ),
 
                         // Low stock alerts (conditional)

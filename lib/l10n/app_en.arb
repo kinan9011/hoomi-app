@@ -446,6 +446,53 @@
   "drawerSubFormat": "Format",
   "expensesTransactionsTitle": "All Transactions",
   "printingInventoryTitle": "Spools / Bottles",
+  "printingInventorySearchHint": "Search spools, materials, notes…",
+  "printingInventoryChipAll": "All",
+  "printingInventoryChipSpools": "Spools",
+  "printingInventoryChipBottles": "Bottles",
+  "printingInventoryChipLow": "Low stock",
+  "printingInventoryClearFilters": "Clear filters",
+  "printingInventoryEmptyFiltered": "No spools match the current filters.",
+  "printingInventoryArchivedSection": "Archived ({count})",
+  "@printingInventoryArchivedSection": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "printingInventoryArchivedEmpty": "No archived spools.",
+  "printingInventoryCountOf": "Showing {visible} of {total}",
+  "@printingInventoryCountOf": {
+    "placeholders": {
+      "visible": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "printingInventoryStatTotal": "Total",
+  "printingInventoryStatActive": "Active",
+  "printingInventoryStatLow": "Low",
+  "printingInventoryStatWeight": "Remaining",
+  "printingInventoryArchiveSnackbarAll": "Archived {count} spools",
+  "@printingInventoryArchiveSnackbarAll": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "printingInventoryArchiveSnackbarPartial": "Archived {affected} of {total}",
+  "@printingInventoryArchiveSnackbarPartial": {
+    "placeholders": {
+      "affected": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "printingInventoryUnarchiveSnackbarAll": "Unarchived {count} spools",
+  "@printingInventoryUnarchiveSnackbarAll": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "printingInventoryUnarchiveSnackbarPartial": "Unarchived {affected} of {total}",
+  "@printingInventoryUnarchiveSnackbarPartial": {
+    "placeholders": {
+      "affected": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
   "printingLocationsTitle": "Locations",
   "cancel": "Cancel",
   "save": "Save",

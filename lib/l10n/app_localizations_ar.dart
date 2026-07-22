@@ -1247,6 +1247,74 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingInventoryTitle => 'البكرات / الزجاجات';
 
   @override
+  String get printingInventorySearchHint =>
+      'ابحث في البكرات أو المواد أو الملاحظات…';
+
+  @override
+  String get printingInventoryChipAll => 'الكل';
+
+  @override
+  String get printingInventoryChipSpools => 'البكرات';
+
+  @override
+  String get printingInventoryChipBottles => 'الزجاجات';
+
+  @override
+  String get printingInventoryChipLow => 'مخزون منخفض';
+
+  @override
+  String get printingInventoryClearFilters => 'مسح الفلاتر';
+
+  @override
+  String get printingInventoryEmptyFiltered =>
+      'لا توجد بكرات تطابق الفلاتر الحالية.';
+
+  @override
+  String printingInventoryArchivedSection(int count) {
+    return 'مؤرشفة ($count)';
+  }
+
+  @override
+  String get printingInventoryArchivedEmpty => 'لا توجد بكرات مؤرشفة.';
+
+  @override
+  String printingInventoryCountOf(int visible, int total) {
+    return 'عرض $visible من $total';
+  }
+
+  @override
+  String get printingInventoryStatTotal => 'الإجمالي';
+
+  @override
+  String get printingInventoryStatActive => 'نشطة';
+
+  @override
+  String get printingInventoryStatLow => 'منخفض';
+
+  @override
+  String get printingInventoryStatWeight => 'المتبقي';
+
+  @override
+  String printingInventoryArchiveSnackbarAll(int count) {
+    return 'تمت أرشفة $count بكرة';
+  }
+
+  @override
+  String printingInventoryArchiveSnackbarPartial(int affected, int total) {
+    return 'تمت أرشفة $affected من $total';
+  }
+
+  @override
+  String printingInventoryUnarchiveSnackbarAll(int count) {
+    return 'تم إلغاء أرشفة $count بكرة';
+  }
+
+  @override
+  String printingInventoryUnarchiveSnackbarPartial(int affected, int total) {
+    return 'تم إلغاء أرشفة $affected من $total';
+  }
+
+  @override
   String get printingLocationsTitle => 'المواقع';
 
   @override

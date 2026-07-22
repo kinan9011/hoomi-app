@@ -10,6 +10,8 @@ SpoolOut _spool({
   double weightTotal = 1000,
   double weightRemaining = 500,
   bool archived = false,
+  String? filamentType,
+  String? filamentName,
 }) {
   return SpoolOut(
     id: id,
@@ -17,6 +19,14 @@ SpoolOut _spool({
     weightRemaining: weightRemaining,
     percentRemaining: weightRemaining / weightTotal * 100,
     archived: archived,
+    filament: (filamentType != null || filamentName != null)
+        ? FilamentOut(
+            id: '$id-filament',
+            name: filamentName ?? 'Unknown',
+            material: 'PLA',
+            type: filamentType ?? 'filament',
+          )
+        : null,
   );
 }
 
@@ -126,5 +136,75 @@ void main() {
 
     expect(repo.deleteSpoolCalls, 1);
     expect(repo.deleteSpoolIds, ['spool-1']);
+  });
+
+  test('setTypeFilter narrows filteredSpools to the matching filament type',
+      () async {
+    final repo = _FakeSpoolsRepo()
+      ..spoolsResult = [
+        _spool(id: 'a', filamentType: 'filament'),
+        _spool(id: 'b', filamentType: 'bottle'),
+        _spool(id: 'c', filamentType: 'filament'),
+      ];
+    final container = _container(repo);
+    await container.read(printingSpoolsControllerProvider.notifier).load();
+
+    container
+        .read(printingSpoolsControllerProvider.notifier)
+        .setTypeFilter('bottle');
+
+    final state = container.read(printingSpoolsControllerProvider);
+    expect(state.typeFilter, 'bottle');
+    expect(state.filteredSpools.map((s) => s.id), ['b']);
+    expect(state.allSpools.length, 3, reason: 'underlying cache intact');
+  });
+
+  test(
+    'setTypeFilter(null) clears the filter and restores filteredSpools',
+    () async {
+      final repo = _FakeSpoolsRepo()
+        ..spoolsResult = [
+          _spool(id: 'a', filamentType: 'filament'),
+          _spool(id: 'b', filamentType: 'bottle'),
+        ];
+      final container = _container(repo);
+      await container.read(printingSpoolsControllerProvider.notifier).load();
+      final notifier =
+          container.read(printingSpoolsControllerProvider.notifier);
+
+      notifier.setTypeFilter('bottle');
+      expect(
+        container.read(printingSpoolsControllerProvider).filteredSpools.length,
+        1,
+      );
+
+      notifier.setTypeFilter(null);
+      final state = container.read(printingSpoolsControllerProvider);
+      expect(state.typeFilter, isNull);
+      expect(state.filteredSpools.length, 2);
+    },
+  );
+
+  test('search + type filters compose (AND)', () async {
+    final repo = _FakeSpoolsRepo()
+      ..spoolsResult = [
+        _spool(id: 'a', filamentType: 'filament', filamentName: 'Polymaker'),
+        _spool(id: 'b', filamentType: 'bottle', filamentName: 'Poly resin'),
+        _spool(id: 'c', filamentType: 'filament', filamentName: 'Generic'),
+      ];
+    final container = _container(repo);
+    await container.read(printingSpoolsControllerProvider.notifier).load();
+    final notifier =
+        container.read(printingSpoolsControllerProvider.notifier);
+
+    notifier.setSearchQuery('poly');
+    await Future<void>.delayed(
+      const Duration(milliseconds: 500),
+    );
+    notifier.setTypeFilter('filament');
+
+    final filtered =
+        container.read(printingSpoolsControllerProvider).filteredSpools;
+    expect(filtered.map((s) => s.id), ['a']);
   });
 }

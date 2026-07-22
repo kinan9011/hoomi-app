@@ -1243,6 +1243,73 @@ class AppLocalizationsEn extends AppLocalizations {
   String get printingInventoryTitle => 'Spools / Bottles';
 
   @override
+  String get printingInventorySearchHint => 'Search spools, materials, notes…';
+
+  @override
+  String get printingInventoryChipAll => 'All';
+
+  @override
+  String get printingInventoryChipSpools => 'Spools';
+
+  @override
+  String get printingInventoryChipBottles => 'Bottles';
+
+  @override
+  String get printingInventoryChipLow => 'Low stock';
+
+  @override
+  String get printingInventoryClearFilters => 'Clear filters';
+
+  @override
+  String get printingInventoryEmptyFiltered =>
+      'No spools match the current filters.';
+
+  @override
+  String printingInventoryArchivedSection(int count) {
+    return 'Archived ($count)';
+  }
+
+  @override
+  String get printingInventoryArchivedEmpty => 'No archived spools.';
+
+  @override
+  String printingInventoryCountOf(int visible, int total) {
+    return 'Showing $visible of $total';
+  }
+
+  @override
+  String get printingInventoryStatTotal => 'Total';
+
+  @override
+  String get printingInventoryStatActive => 'Active';
+
+  @override
+  String get printingInventoryStatLow => 'Low';
+
+  @override
+  String get printingInventoryStatWeight => 'Remaining';
+
+  @override
+  String printingInventoryArchiveSnackbarAll(int count) {
+    return 'Archived $count spools';
+  }
+
+  @override
+  String printingInventoryArchiveSnackbarPartial(int affected, int total) {
+    return 'Archived $affected of $total';
+  }
+
+  @override
+  String printingInventoryUnarchiveSnackbarAll(int count) {
+    return 'Unarchived $count spools';
+  }
+
+  @override
+  String printingInventoryUnarchiveSnackbarPartial(int affected, int total) {
+    return 'Unarchived $affected of $total';
+  }
+
+  @override
   String get printingLocationsTitle => 'Locations';
 
   @override
