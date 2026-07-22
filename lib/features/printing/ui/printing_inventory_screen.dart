@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/api/server_config_provider.dart';
+import '../../../core/env.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/appearance_notifier.dart';
 import '../../../core/theme/breakpoints.dart';
@@ -16,20 +18,13 @@ import '../../../core/widgets/section_header.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/printing_spools_controller.dart';
 import '../models/printing_models.dart';
+
+import 'widgets/printing_columns_sheet.dart';
+import 'widgets/printing_filter_sheet.dart';
+import 'widgets/printing_list_enums.dart';
+import 'widgets/printing_sort_sheet.dart';
 import 'widgets/printing_spool_card.dart';
-
-/// "Spools / Bottles" inventory page — destination of the dashboard's
-/// "See all" link. Reuses the dashboard's [PrintingSpoolCard] so multi-select,
-/// archive chip, weight gauge, and tap-to-detail work identically.
-///
-/// Filters:
-/// - Search (debounced 300 ms via the controller's setSearchQuery)
-/// - Type chip: All / Spools / Bottles (client-side via filament.type)
-/// - Low stock chip: predicate on top of filteredSpools
-/// - Archived section: collapsible; fetched on expand via setArchivedFilter(true)
-enum _TypeChip { all, spools, bottles }
-
-enum _StockChip { all, low }
+import 'widgets/printing_table_view.dart';
 
 class PrintingInventoryScreen extends ConsumerStatefulWidget {
   const PrintingInventoryScreen({super.key});
@@ -41,16 +36,94 @@ class PrintingInventoryScreen extends ConsumerStatefulWidget {
 
 class _PrintingInventoryScreenState
     extends ConsumerState<PrintingInventoryScreen> {
-  final _searchController = TextEditingController();
-  _TypeChip _typeChip = _TypeChip.all;
-  _StockChip _stockChip = _StockChip.all;
+  late final TextEditingController _searchController;
+  late final FocusNode _searchFocusNode;
+
+  PrintingViewMode _viewMode = PrintingViewMode.grid;
+  PrintingSortKey _sortKey = PrintingSortKey.name;
+  bool _sortAsc = true;
+  PrintingFilterType _typeFilter = PrintingFilterType.all;
+  PrintingStockFilter _stockFilter = PrintingStockFilter.all;
+
+  Set<PrintingTableColumn> _visibleColumns = {
+    PrintingTableColumn.name,
+    PrintingTableColumn.material,
+    PrintingTableColumn.weight,
+    PrintingTableColumn.notes,
+  };
+
   bool _archiveExpanded = false;
   final Set<String> _selectedIds = <String>{};
   bool _selecting = false;
   bool _bulkBusy = false;
 
   @override
+  void initState() {
+    super.initState();
+    _searchController = TextEditingController();
+    _searchFocusNode = FocusNode();
+    _searchFocusNode.addListener(_onSearchFocusChanged);
+    _loadUiPrefs();
+  }
+
+  void _onSearchFocusChanged() {
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _loadUiPrefs() async {
+    final prefs = ref.read(serverPreferencesStoreProvider);
+    final mode = await prefs.getString(Env.keyPrintingViewMode);
+    final colsStr = await prefs.getString(Env.keyPrintingVisibleColumns);
+    if (!mounted) return;
+    setState(() {
+      if (mode != null) {
+        _viewMode = PrintingViewMode.values.firstWhere(
+          (e) => e.name == mode,
+          orElse: () => PrintingViewMode.grid,
+        );
+      }
+      if (colsStr != null && colsStr.isNotEmpty) {
+        _visibleColumns = colsStr
+            .split(',')
+            .map((s) => PrintingTableColumn.values.firstWhere(
+                  (e) => e.name == s,
+                  orElse: () => PrintingTableColumn.name,
+                ))
+            .toSet();
+      }
+    });
+  }
+
+  Future<void> _showColumnsSheet() async {
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(HoomiSpacing.radiusXl),
+        ),
+      ),
+      builder: (_) => PrintingColumnsSheet(
+        initialColumns: _visibleColumns,
+        onApply: (columns) {
+          setState(() {
+            _visibleColumns = columns;
+          });
+          ref
+              .read(serverPreferencesStoreProvider)
+              .setString(
+                Env.keyPrintingVisibleColumns,
+                columns.map((c) => c.name).join(','),
+              );
+        },
+      ),
+    );
+  }
+
+  @override
   void dispose() {
+    _searchFocusNode.removeListener(_onSearchFocusChanged);
+    _searchFocusNode.dispose();
     _searchController.dispose();
     super.dispose();
   }
@@ -61,9 +134,10 @@ class _PrintingInventoryScreenState
 
   void _clearFilters() {
     setState(() {
-      _typeChip = _TypeChip.all;
-      _stockChip = _StockChip.all;
+      _typeFilter = PrintingFilterType.all;
+      _stockFilter = PrintingStockFilter.all;
       _searchController.clear();
+      _searchFocusNode.unfocus();
     });
     final notifier = ref.read(printingSpoolsControllerProvider.notifier);
     notifier
@@ -72,8 +146,8 @@ class _PrintingInventoryScreenState
   }
 
   bool get _anyFilterActive =>
-      _typeChip != _TypeChip.all ||
-      _stockChip != _StockChip.all ||
+      _typeFilter != PrintingFilterType.all ||
+      _stockFilter != PrintingStockFilter.all ||
       _searchController.text.isNotEmpty;
 
   void _enterSelection(String id) {
@@ -185,16 +259,64 @@ class _PrintingInventoryScreenState
     setState(() => _archiveExpanded = !_archiveExpanded);
   }
 
-  /// Visible spools after type chip + low-stock chip + search. The active
-  /// subset mirrors the dashboard's "active spools" semantics: not archived.
+  Future<void> _showFilterSheet(BuildContext context) async {
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(HoomiSpacing.radiusXl),
+        ),
+      ),
+      builder: (_) => PrintingFilterSheet(
+        initialType: _typeFilter,
+        initialStock: _stockFilter,
+        onApply: (type, stock) {
+          setState(() {
+            _typeFilter = type;
+            _stockFilter = stock;
+          });
+          final typeStr = switch (type) {
+            PrintingFilterType.all => null,
+            PrintingFilterType.spools => 'filament',
+            PrintingFilterType.bottles => 'bottle',
+          };
+          ref
+              .read(printingSpoolsControllerProvider.notifier)
+              .setTypeFilter(typeStr);
+        },
+      ),
+    );
+  }
+
+  Future<void> _showSortSheet() async {
+    final picked = await showModalBottomSheet<({PrintingSortKey key, bool asc})>(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(HoomiSpacing.radiusXl),
+        ),
+      ),
+      builder: (_) =>
+          PrintingSortSheet(currentKey: _sortKey, currentAsc: _sortAsc),
+    );
+    if (picked != null) {
+      setState(() {
+        _sortKey = picked.key;
+        _sortAsc = picked.asc;
+      });
+    }
+  }
+
+  /// Visible spools after type chip + low-stock chip + search.
   List<SpoolOut> _filterActive(List<SpoolOut> source) {
     Iterable<SpoolOut> rows = source.where((s) => !s.archived);
-    if (_typeChip == _TypeChip.spools) {
+    if (_typeFilter == PrintingFilterType.spools) {
       rows = rows.where((s) => (s.filament?.type ?? 'filament') == 'filament');
-    } else if (_typeChip == _TypeChip.bottles) {
+    } else if (_typeFilter == PrintingFilterType.bottles) {
       rows = rows.where((s) => (s.filament?.type ?? '') == 'bottle');
     }
-    if (_stockChip == _StockChip.low) {
+    if (_stockFilter == PrintingStockFilter.low) {
       rows = rows.where(
         (s) => s.weightTotal > 0 && s.weightRemaining / s.weightTotal < 0.10,
       );
@@ -208,18 +330,140 @@ class _PrintingInventoryScreenState
     return _sortForInventory(rows);
   }
 
-  /// Low stock first, then by % remaining ascending — actionable default.
+  /// Sorts items based on the active SortKey and direction.
   List<SpoolOut> _sortForInventory(List<SpoolOut> rows) {
     final sorted = [...rows];
-    sorted.sort((a, b) {
-      final aLow =
-          a.weightTotal > 0 && a.weightRemaining / a.weightTotal < 0.10;
-      final bLow =
-          b.weightTotal > 0 && b.weightRemaining / b.weightTotal < 0.10;
-      if (aLow != bLow) return aLow ? -1 : 1;
-      return a.percentRemaining.compareTo(b.percentRemaining);
-    });
+    int cmp(SpoolOut a, SpoolOut b) {
+      final dir = _sortAsc ? 1 : -1;
+      switch (_sortKey) {
+        case PrintingSortKey.name:
+          return (a.filament?.name ?? '').compareTo(b.filament?.name ?? '') *
+              dir;
+        case PrintingSortKey.weight:
+          return a.weightRemaining.compareTo(b.weightRemaining) * dir;
+        case PrintingSortKey.material:
+          return (a.filament?.material ?? '').compareTo(
+                b.filament?.material ?? '',
+              ) *
+              dir;
+      }
+    }
+
+    sorted.sort(cmp);
     return sorted;
+  }
+
+  Widget _buildControlsRow(
+    BuildContext context,
+    AppLocalizations l10n,
+    double hPad,
+  ) {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: hPad),
+      child: Row(
+        children: [
+          _ViewToggle(
+            viewMode: _viewMode,
+            onChanged: (v) {
+              setState(() => _viewMode = v);
+              ref
+                  .read(serverPreferencesStoreProvider)
+                  .setString(Env.keyPrintingViewMode, v.name);
+            },
+          ),
+          if (_viewMode == PrintingViewMode.table) ...[
+            const SizedBox(width: HoomiSpacing.sm),
+            ActionChip(
+              label: Text(AppLocalizations.of(context)!.columns),
+              avatar: const Icon(Icons.view_column_outlined, size: 18),
+              onPressed: _showColumnsSheet,
+            ),
+          ],
+          const Spacer(),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSpoolsSliver(List<SpoolOut> spools, double hPad) {
+    if (_viewMode == PrintingViewMode.table) {
+      return SliverToBoxAdapter(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: hPad),
+          child: PrintingTableView(
+            spools: spools,
+            selectedIds: _selectedIds,
+            selecting: _selecting,
+            visibleColumns: _visibleColumns,
+            onTap: (id) => context.push(Routes.printingSpoolDetail_(id: id)),
+            onToggleSelected: _toggleSelected,
+            onLongPress: (id) {
+              if (_selecting) {
+                _toggleSelected(id);
+              } else {
+                _enterSelection(id);
+              }
+            },
+          ),
+        ),
+      );
+    }
+
+    if (_viewMode == PrintingViewMode.list) {
+      return SliverPadding(
+        padding: const EdgeInsets.only(top: 0),
+        sliver: SliverList.separated(
+          itemCount: spools.length,
+          separatorBuilder: (context, index) => const SizedBox(height: HoomiSpacing.sm),
+          itemBuilder: (context, index) {
+            final s = spools[index];
+            return PrintingSpoolCard(
+              spool: s,
+              selected: _selectedIds.contains(s.id),
+              selectionMode: _selecting,
+              onTap: _selecting
+                  ? () => _toggleSelected(s.id)
+                  : () => context.push(Routes.printingSpoolDetail_(id: s.id)),
+              onLongPress: () {
+                if (_selecting) {
+                  _toggleSelected(s.id);
+                } else {
+                  _enterSelection(s.id);
+                }
+              },
+            );
+          },
+        ),
+      );
+    }
+
+    // Grid
+    return SliverGrid(
+      gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+        maxCrossAxisExtent: 450,
+        mainAxisExtent: 120,
+        mainAxisSpacing: HoomiSpacing.sm,
+        crossAxisSpacing: HoomiSpacing.sm,
+      ),
+      delegate: SliverChildBuilderDelegate((context, index) {
+        final s = spools[index];
+        return PrintingSpoolCard(
+          spool: s,
+          selected: _selectedIds.contains(s.id),
+          selectionMode: _selecting,
+          onTap: _selecting
+              ? () => _toggleSelected(s.id)
+              : () => context.push(Routes.printingSpoolDetail_(id: s.id)),
+          onLongPress: () {
+            if (_selecting) {
+              _toggleSelected(s.id);
+            } else {
+              _enterSelection(s.id);
+            }
+          },
+        );
+      }, childCount: spools.length),
+    );
   }
 
   @override
@@ -265,16 +509,21 @@ class _PrintingInventoryScreenState
         state.filteredSpools.where((s) => !s.archived).isEmpty &&
         state.searchQuery.isEmpty &&
         state.typeFilter == null &&
-        _stockChip == _StockChip.all;
+        _stockFilter == PrintingStockFilter.all;
+
+    final activeFilterCount = [
+      _typeFilter != PrintingFilterType.all,
+      _stockFilter != PrintingStockFilter.all,
+    ].where((v) => v).length;
 
     return Scaffold(
       floatingActionButton: _selecting
           ? null
           : FloatingActionButton(
-              child: const Icon(Icons.add),
               heroTag: null,
               tooltip: l10n.printingAddSpoolTooltip,
               onPressed: () => context.push(Routes.printingCreate_),
+              child: const Icon(Icons.add),
             ),
       body: SafeArea(
         child: RefreshIndicator(
@@ -379,113 +628,113 @@ class _PrintingInventoryScreenState
                   ),
                   SliverToBoxAdapter(
                     child: Padding(
-                      padding: EdgeInsets.fromLTRB(
-                        hPad,
-                        0,
-                        hPad,
-                        HoomiSpacing.sm,
-                      ),
-                      child: TextField(
-                        controller: _searchController,
-                        onChanged: (value) {
-                          setState(() {});
-                          _onSearchChanged(value);
-                        },
-                        decoration: InputDecoration(
-                          hintText: l10n.printingInventorySearchHint,
-                          prefixIcon: const Icon(Icons.search),
-                          suffixIcon: _searchController.text.isEmpty
-                              ? null
-                              : IconButton(
-                                  tooltip: l10n.printingCatalogSearchClear,
-                                  icon: const Icon(Icons.clear),
-                                  onPressed: () {
-                                    _searchController.clear();
-                                    _onSearchChanged('');
-                                    setState(() {});
-                                  },
+                      padding: EdgeInsets.fromLTRB(hPad, 0, hPad, 0),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: TextField(
+                              controller: _searchController,
+                              focusNode: _searchFocusNode,
+                              onChanged: (value) {
+                                setState(() {});
+                                _onSearchChanged(value);
+                              },
+                              decoration: InputDecoration(
+                                hintText: l10n.printingInventorySearchHint,
+                                prefixIcon: const Icon(Icons.search),
+                                suffixIcon: _searchFocusNode.hasFocus ||
+                                        _searchController.text.isNotEmpty
+                                    ? IconButton(
+                                        tooltip: l10n.printingCatalogSearchClear,
+                                        icon: const Icon(Icons.clear),
+                                        onPressed: () {
+                                          if (_searchController.text.isNotEmpty) {
+                                            _searchController.clear();
+                                            _onSearchChanged('');
+                                          } else {
+                                            _searchFocusNode.unfocus();
+                                          }
+                                          setState(() {});
+                                        },
+                                      )
+                                    : null,
+                                filled: true,
+                                fillColor: colors.surfaceAlt,
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(
+                                    HoomiSpacing.radiusMd,
+                                  ),
+                                  borderSide: BorderSide.none,
                                 ),
-                          filled: true,
-                          fillColor: colors.surfaceAlt,
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(
-                              HoomiSpacing.radiusMd,
+                                contentPadding: const EdgeInsets.symmetric(
+                                  horizontal: HoomiSpacing.md,
+                                  vertical: HoomiSpacing.sm,
+                                ),
+                              ),
                             ),
-                            borderSide: BorderSide.none,
                           ),
-                          contentPadding: const EdgeInsets.symmetric(
-                            horizontal: HoomiSpacing.md,
-                            vertical: HoomiSpacing.sm,
+                          AnimatedSize(
+                            duration: const Duration(milliseconds: 300),
+                            curve: Curves.easeOutCubic,
+                            child: _searchFocusNode.hasFocus
+                                ? const SizedBox(width: 0)
+                                : SingleChildScrollView(
+                                    scrollDirection: Axis.horizontal,
+                                    physics: const NeverScrollableScrollPhysics(),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Stack(
+                                          alignment: Alignment.center,
+                                          children: [
+                                            IconButton(
+                                              icon: const Icon(Icons.tune_outlined),
+                                              tooltip: l10n.foodFilterItemsTooltip,
+                                              onPressed: () =>
+                                                  _showFilterSheet(context),
+                                            ),
+                                            if (activeFilterCount > 0)
+                                              Positioned(
+                                                top: 8,
+                                                right: 8,
+                                                child: Container(
+                                                  width: 16,
+                                                  height: 16,
+                                                  decoration: BoxDecoration(
+                                                    color: colors.accent,
+                                                    shape: BoxShape.circle,
+                                                  ),
+                                                  child: Center(
+                                                    child: Text(
+                                                      '$activeFilterCount',
+                                                      style: TextStyle(
+                                                        fontSize: 10,
+                                                        fontWeight: FontWeight.w700,
+                                                        color: colors.accentInk,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                          ],
+                                        ),
+                                        IconButton(
+                                          icon: const Icon(Icons.swap_vert),
+                                          tooltip: l10n.foodSortBy,
+                                          onPressed: _showSortSheet,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
                           ),
-                        ),
+                        ],
                       ),
                     ),
                   ),
                   SliverToBoxAdapter(
-                    child: SizedBox(
-                      height: 44,
-                      child: ListView(
-                        scrollDirection: Axis.horizontal,
-                        padding: EdgeInsets.symmetric(horizontal: hPad),
-                        children: [
-                          _ChipButton(
-                            label: l10n.printingInventoryChipAll,
-                            icon: Icons.all_inclusive,
-                            selected:
-                                _typeChip == _TypeChip.all &&
-                                _stockChip == _StockChip.all,
-                            onTap: () {
-                              setState(() {
-                                _typeChip = _TypeChip.all;
-                                _stockChip = _StockChip.all;
-                              });
-                              ref
-                                  .read(
-                                    printingSpoolsControllerProvider.notifier,
-                                  )
-                                  .setTypeFilter(null);
-                            },
-                            colors: colors,
-                          ),
-                          _ChipButton(
-                            label: l10n.printingInventoryChipSpools,
-                            icon: Icons.spoke,
-                            selected: _typeChip == _TypeChip.spools,
-                            onTap: () {
-                              setState(() => _typeChip = _TypeChip.spools);
-                              ref
-                                  .read(
-                                    printingSpoolsControllerProvider.notifier,
-                                  )
-                                  .setTypeFilter('filament');
-                            },
-                            colors: colors,
-                          ),
-                          _ChipButton(
-                            label: l10n.printingInventoryChipBottles,
-                            icon: Icons.local_drink_outlined,
-                            selected: _typeChip == _TypeChip.bottles,
-                            onTap: () {
-                              setState(() => _typeChip = _TypeChip.bottles);
-                              ref
-                                  .read(
-                                    printingSpoolsControllerProvider.notifier,
-                                  )
-                                  .setTypeFilter('bottle');
-                            },
-                            colors: colors,
-                          ),
-                          _ChipButton(
-                            label: l10n.printingInventoryChipLow,
-                            icon: Icons.warning_amber_outlined,
-                            selected: _stockChip == _StockChip.low,
-                            onTap: () {
-                              setState(() => _stockChip = _StockChip.low);
-                            },
-                            colors: colors,
-                          ),
-                        ],
-                      ),
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: HoomiSpacing.sm),
+                      child: _buildControlsRow(context, l10n, hPad),
                     ),
                   ),
                   SliverPadding(
@@ -547,40 +796,7 @@ class _PrintingInventoryScreenState
                                 ),
                               ),
                               if (visibleActive.isNotEmpty)
-                                SliverGrid(
-                                  gridDelegate:
-                                      const SliverGridDelegateWithMaxCrossAxisExtent(
-                                        maxCrossAxisExtent: 450,
-                                        mainAxisExtent: 120,
-                                        mainAxisSpacing: HoomiSpacing.sm,
-                                        crossAxisSpacing: HoomiSpacing.sm,
-                                      ),
-                                  delegate: SliverChildBuilderDelegate((
-                                    context,
-                                    index,
-                                  ) {
-                                    final s = visibleActive[index];
-                                    return PrintingSpoolCard(
-                                      spool: s,
-                                      selected: _selectedIds.contains(s.id),
-                                      selectionMode: _selecting,
-                                      onTap: _selecting
-                                          ? () => _toggleSelected(s.id)
-                                          : () => context.push(
-                                              Routes.printingSpoolDetail_(
-                                                id: s.id,
-                                              ),
-                                            ),
-                                      onLongPress: () {
-                                        if (_selecting) {
-                                          _toggleSelected(s.id);
-                                        } else {
-                                          _enterSelection(s.id);
-                                        }
-                                      },
-                                    );
-                                  }, childCount: visibleActive.length),
-                                ),
+                                _buildSpoolsSliver(visibleActive, hPad),
                               SliverToBoxAdapter(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -608,40 +824,7 @@ class _PrintingInventoryScreenState
                               ),
                               if (_archiveExpanded &&
                                   visibleArchived.isNotEmpty)
-                                SliverGrid(
-                                  gridDelegate:
-                                      const SliverGridDelegateWithMaxCrossAxisExtent(
-                                        maxCrossAxisExtent: 450,
-                                        mainAxisExtent: 120,
-                                        mainAxisSpacing: HoomiSpacing.sm,
-                                        crossAxisSpacing: HoomiSpacing.sm,
-                                      ),
-                                  delegate: SliverChildBuilderDelegate((
-                                    context,
-                                    index,
-                                  ) {
-                                    final s = visibleArchived[index];
-                                    return PrintingSpoolCard(
-                                      spool: s,
-                                      selected: _selectedIds.contains(s.id),
-                                      selectionMode: _selecting,
-                                      onTap: _selecting
-                                          ? () => _toggleSelected(s.id)
-                                          : () => context.push(
-                                              Routes.printingSpoolDetail_(
-                                                id: s.id,
-                                              ),
-                                            ),
-                                      onLongPress: () {
-                                        if (_selecting) {
-                                          _toggleSelected(s.id);
-                                        } else {
-                                          _enterSelection(s.id);
-                                        }
-                                      },
-                                    );
-                                  }, childCount: visibleArchived.length),
-                                ),
+                                _buildSpoolsSliver(visibleArchived, hPad),
                             ],
                           ),
                   ),
@@ -796,53 +979,36 @@ class _StatTile extends StatelessWidget {
   }
 }
 
-// ─── Chips ───────────────────────────────────────────────────────────────────
+class _ViewToggle extends StatelessWidget {
+  const _ViewToggle({required this.viewMode, required this.onChanged});
 
-class _ChipButton extends StatelessWidget {
-  const _ChipButton({
-    required this.label,
-    required this.icon,
-    required this.selected,
-    required this.onTap,
-    required this.colors,
-  });
-
-  final String label;
-  final IconData icon;
-  final bool selected;
-  final VoidCallback onTap;
-  final HoomiColors colors;
+  final PrintingViewMode viewMode;
+  final ValueChanged<PrintingViewMode> onChanged;
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(right: HoomiSpacing.sm),
-      child: ChoiceChip(
-        avatar: Icon(
-          icon,
-          size: 16,
-          color: selected ? colors.accentInk : colors.inkSoft,
+    return SegmentedButton<PrintingViewMode>(
+      segments: const [
+        ButtonSegment(
+          value: PrintingViewMode.list,
+          icon: Icon(Icons.format_list_bulleted),
         ),
-        label: Text(label),
-        selected: selected,
-        showCheckmark: false,
-        onSelected: (_) => onTap(),
-        selectedColor: colors.accent,
-        backgroundColor: colors.surfaceAlt,
-        labelStyle: TextStyle(
-          color: selected ? colors.accentInk : colors.ink,
-          fontWeight: FontWeight.w600,
+        ButtonSegment(
+          value: PrintingViewMode.grid,
+          icon: Icon(Icons.grid_view_outlined),
         ),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
+        ButtonSegment(
+          value: PrintingViewMode.table,
+          icon: Icon(Icons.table_chart_outlined),
         ),
-        side: BorderSide.none,
-      ),
+      ],
+      selected: {viewMode},
+      onSelectionChanged: (s) => onChanged(s.first),
+      showSelectedIcon: false,
+      style: const ButtonStyle(visualDensity: VisualDensity.compact),
     );
   }
 }
-
-// ─── Archived Section ────────────────────────────────────────────────────────
 
 class _ArchivedHeader extends StatelessWidget {
   const _ArchivedHeader({
@@ -861,34 +1027,34 @@ class _ArchivedHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: HoomiSpacing.sm,
-            vertical: HoomiSpacing.sm,
-          ),
-          child: Row(
-            children: [
-              Icon(
-                expanded ? Icons.expand_less : Icons.expand_more,
-                color: colors.inkSoft,
-              ),
-              const SizedBox(width: HoomiSpacing.xs),
-              Expanded(
-                child: Text(
-                  l10n.printingInventoryArchivedSection(count),
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: colors.ink,
-                  ),
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          vertical: HoomiSpacing.sm,
+          horizontal: HoomiSpacing.xs,
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                l10n.printingInventoryArchivedSection(count),
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: colors.ink,
                 ),
               ),
-            ],
-          ),
+            ),
+            AnimatedRotation(
+              turns: expanded ? 0.5 : 0,
+              duration: const Duration(milliseconds: 200),
+              child: Icon(
+                Icons.keyboard_arrow_down,
+                color: colors.inkMuted,
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -897,22 +1063,22 @@ class _ArchivedHeader extends StatelessWidget {
 
 class _InlineNote extends StatelessWidget {
   const _InlineNote({required this.text, required this.colors});
-
   final String text;
   final HoomiColors colors;
-
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: HoomiSpacing.sm,
-        vertical: HoomiSpacing.md,
+        vertical: HoomiSpacing.xs,
       ),
       child: Text(
         text,
-        style: Theme.of(
-          context,
-        ).textTheme.bodyMedium?.copyWith(color: colors.inkMuted),
+        style: TextStyle(
+          color: colors.inkMuted,
+          fontSize: 14,
+          fontStyle: FontStyle.italic,
+        ),
       ),
     );
   }

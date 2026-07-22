@@ -166,6 +166,8 @@ abstract final class Env {
   static const String keyItemsViewMode = 'items_view_mode';
   static const String keyFoodViewMode = 'food_view_mode';
   static const String keyFoodVisibleColumns = 'food_visible_columns';
+  static const String keyPrintingVisibleColumns = 'printing_visible_columns';
+  static const String keyPrintingViewMode = 'printing_view_mode';
   static const String keyUtilitiesVisibleColumns = 'utilities_visible_columns';
   static const String keySubscriptionViewMode = 'subscription_view_mode';
   static const String keySubscriptionVisibleColumns = 'subscription_visible_columns';
