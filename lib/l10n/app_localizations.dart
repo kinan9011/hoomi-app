@@ -22801,6 +22801,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More actions'**
   String get dashboardMoreActions;
+
+  /// No description provided for @printingSpoolEditMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Spool'**
+  String get printingSpoolEditMenu;
+
+  /// No description provided for @printingSpoolEditTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit this spool'**
+  String get printingSpoolEditTooltip;
+
+  /// No description provided for @printingJobStatusInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In Progress'**
+  String get printingJobStatusInProgress;
 }
 
 class _AppLocalizationsDelegate

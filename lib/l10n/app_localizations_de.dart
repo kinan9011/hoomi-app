@@ -12436,4 +12436,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get dashboardMoreActions => 'Weitere Aktionen';
+
+  @override
+  String get printingSpoolEditMenu => 'Edit Spool';
+
+  @override
+  String get printingSpoolEditTooltip => 'Edit this spool';
+
+  @override
+  String get printingJobStatusInProgress => 'In Progress';
 }

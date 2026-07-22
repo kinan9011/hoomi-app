@@ -250,8 +250,8 @@
   "itemsExcludeSelectedTags": "Exclude selected tags",
   "itemsCustomFieldName": "Custom field",
   "utilitiesStatsGranularityAuto": "Auto",
-  "utilitiesStatsAnomalyPlusMinus": "±",
-  "utilitiesStatsAnomalySigma": "σ",
+  "utilitiesStatsAnomalyPlusMinus": "\u00b1",
+  "utilitiesStatsAnomalySigma": "\u03c3",
   "utilitiesStatsInstructionGranularity": "Configure your chart's period and data grouping (granularity). Adjusting granularity changes how the data is grouped (e.g. daily vs monthly bars).",
   "utilitiesStatsInstructionCompare": "Enable 'Compare to prior period' to see how your current consumption and costs stack up against the preceding date range.",
   "utilitiesStatsInstructionCost": "Enable 'Show cost' to display your estimated monetary cost alongside your consumption usage.",
@@ -405,7 +405,7 @@
   "printingMultiColorDirection": "Multi-Color Direction",
   "printingMultiColorDirectionCoaxial": "Coaxial",
   "printingMultiColorDirectionLongitudinal": "Longitudinal",
-  "printingMultiColorDirectionTooltip": "Requires ≥ 2 colors",
+  "printingMultiColorDirectionTooltip": "Requires \u2265 2 colors",
   "printingFinish": "Finish",
   "printingFinishMatte": "Matte",
   "printingFinishGlossy": "Glossy",
@@ -446,7 +446,7 @@
   "drawerSubFormat": "Format",
   "expensesTransactionsTitle": "All Transactions",
   "printingInventoryTitle": "Spools / Bottles",
-  "printingInventorySearchHint": "Search spools, materials, notes…",
+  "printingInventorySearchHint": "Search spools, materials, notes\u2026",
   "printingInventoryChipAll": "All",
   "printingInventoryChipSpools": "Spools",
   "printingInventoryChipBottles": "Bottles",
@@ -947,7 +947,7 @@
   "attachmentSectionManuals": "Manuals",
   "attachmentSectionReceipts": "Receipts",
   "attachmentSectionOther": "Other",
-  "nullFieldPlaceholder": "—",
+  "nullFieldPlaceholder": "\u2014",
   "duplicateItemDialogTitle": "Duplicate Item",
   "duplicateItemDialogBody": "Choose what to copy to the new item.",
   "duplicateItemCopyMaintenance": "Copy maintenance records",
@@ -960,7 +960,7 @@
   "duplicateItemQuantityReset": "Set to 1",
   "duplicateItemKeepOriginal": "Keep original",
   "duplicateItemConfirm": "Duplicate",
-  "lifetimeWarrantyLabel": "Lifetime Warranty ✓",
+  "lifetimeWarrantyLabel": "Lifetime Warranty \u2713",
   "warrantyExpiresLabel": "Expires",
   "insurancePolicyNumberLabel": "Policy number",
   "insuranceNotesLabel": "Insurance notes",
@@ -985,7 +985,7 @@
   "itemFormSyncChildLocationsLabel": "Sync child item locations",
   "itemFormSyncChildLocationsSubtitle": "Update child items when this item's location changes",
   "itemFormSelectParentTitle": "Select Parent Item",
-  "itemFormParentSearchHint": "Search items…",
+  "itemFormParentSearchHint": "Search items\u2026",
   "itemFormParentSearchEmpty": "No items found.",
   "itemFormParentSearchEmptyBody": "Try a different search term.",
   "itemFormLockedParentBanner": "Sub-item of: {parentItemName}",
@@ -1055,11 +1055,11 @@
   "attachmentRenameHint": "File name",
   "attachmentDeleteTooltip": "Delete attachment",
   "attachmentReorderTooltip": "Reorder",
-  "attachmentUploadFailedHint": "Upload failed — tap to retry",
-  "ocrSuccessBannerText": "Receipt scanned — fields pre-filled.",
+  "attachmentUploadFailedHint": "Upload failed \u2014 tap to retry",
+  "ocrSuccessBannerText": "Receipt scanned \u2014 fields pre-filled.",
   "ocrSuccessBannerUndo": "Undo",
   "ocrSuccessBannerDismiss": "Dismiss",
-  "ocrFailureSnackbar": "Couldn't read receipt — fill fields manually.",
+  "ocrFailureSnackbar": "Couldn't read receipt \u2014 fill fields manually.",
   "attachmentRemovedSnackbar": "Attachment removed.",
   "attachmentRemovedUndo": "Undo",
   "attachmentRenameError": "Couldn't rename attachment. Try again.",
@@ -1082,11 +1082,11 @@
   "@itemsExportCsv": {
     "description": "Button label for exporting items as a CSV file."
   },
-  "itemsImporting": "Importing…",
+  "itemsImporting": "Importing\u2026",
   "@itemsImporting": {
     "description": "In-progress label shown while importing items."
   },
-  "itemsImportSuccess": "Import complete — {count} items added",
+  "itemsImportSuccess": "Import complete \u2014 {count} items added",
   "@itemsImportSuccess": {
     "description": "Success message after importing items.",
     "placeholders": {
@@ -1132,7 +1132,7 @@
   "@itemsSearchTipsFilter": {
     "description": "Search tip: filter usage."
   },
-  "itemsSearchTipsAssetId": "Start with # to jump directly to an item by asset ID — e.g. #ABC-001",
+  "itemsSearchTipsAssetId": "Start with # to jump directly to an item by asset ID \u2014 e.g. #ABC-001",
   "@itemsSearchTipsAssetId": {
     "description": "Search tip: asset ID lookup."
   },
@@ -1183,7 +1183,7 @@
   "locationsCollapseAll": "Collapse All",
   "locationsShowItems": "Show Items",
   "locationsFloorPlan": "Floor Plan",
-  "locationsFloorPlanTitle": "{locationName} — Floor Plan",
+  "locationsFloorPlanTitle": "{locationName} \u2014 Floor Plan",
   "@locationsFloorPlanTitle": {
     "placeholders": {
       "locationName": {
@@ -1201,7 +1201,7 @@
   "locationsMarkerPlacementHint": "Tap anywhere on the floor plan to place a marker.",
   "locationsItemSearchTitle": "Select Item",
   "locationsItemSearchHint": "Search items...",
-  "locationsItemSearchEmpty": "No items match your search — try a different term.",
+  "locationsItemSearchEmpty": "No items match your search \u2014 try a different term.",
   "locationsRemoveMarkerTitle": "Remove marker?",
   "locationsRemoveMarkerBody": "This will remove the \"{itemName}\" marker from the floor plan.",
   "@locationsRemoveMarkerBody": {
@@ -1309,9 +1309,9 @@
   },
   "securityNoPasskeys": "No passkeys registered.",
   "securityRegisterPasskey": "Register passkey",
-  "securityRegisterPasskeyComingSoon": "Passkey registration requires device biometrics — full support coming in a future release.",
+  "securityRegisterPasskeyComingSoon": "Passkey registration requires device biometrics \u2014 full support coming in a future release.",
   "securityManagePasskeys": "Manage passkeys",
-  "securityManagePasskeysComingSoon": "Individual passkey management requires listing credentials — full support coming in a future release.",
+  "securityManagePasskeysComingSoon": "Individual passkey management requires listing credentials \u2014 full support coming in a future release.",
   "securityDaysAgo": "{days}d ago",
   "@securityDaysAgo": {
     "placeholders": {
@@ -1358,7 +1358,7 @@
   "reportsInsuranceTagsLabel": "Tags",
   "reportsInsuranceInsuredOnlyLabel": "Insured items only",
   "reportsInsuranceGenerate": "Generate Report",
-  "reportsInsuranceGenerating": "Generating…",
+  "reportsInsuranceGenerating": "Generating\u2026",
   "reportsInsuranceError": "Couldn't generate report. Check your connection and try again.",
   "reportsInsuranceRetry": "Try again",
   "reportsInsuranceAddFilter": "+ Add",
@@ -1368,15 +1368,15 @@
   "reportsLabelToId": "To ID",
   "reportsLabelColumnsLabel": "Columns",
   "reportsLabelGenerate": "Generate Labels",
-  "reportsLabelGenerating": "Generating…",
+  "reportsLabelGenerating": "Generating\u2026",
   "reportsLabelError": "Couldn't generate label sheet. Try again.",
   "reportsLabelValidationRequired": "Required",
-  "reportsLabelValidationRange": "Must be ≥ From ID",
+  "reportsLabelValidationRange": "Must be \u2265 From ID",
   "reportsLabelValidationMaxRange": "Max 100 labels per sheet",
   "reportsBomTitle": "Bill of Materials",
   "reportsBomDescription": "Download a complete CSV export of all inventory items, including quantities, values, and locations.",
   "reportsBomDownload": "Download CSV",
-  "reportsBomDownloading": "Downloading…",
+  "reportsBomDownloading": "Downloading\u2026",
   "reportsBomError": "Couldn't download the file. Check your connection and try again.",
   "securityTitle": "Security",
   "securityLoadError": "Failed to load security settings.",
@@ -1545,8 +1545,8 @@
   "toolsSectionDangerZone": "Danger Zone",
   "toolsBackupExport": "Export Backup",
   "toolsBackupImport": "Import Backup",
-  "toolsBackupExporting": "Exporting backup…",
-  "toolsBackupImporting": "Importing backup…",
+  "toolsBackupExporting": "Exporting backup\u2026",
+  "toolsBackupImporting": "Importing backup\u2026",
   "toolsBackupExportSuccess": "Backup exported.",
   "toolsBackupImportSuccess": "Backup imported.",
   "toolsBackupExportError": "Backup export failed. Try again.",
@@ -1562,7 +1562,7 @@
   "toolsUtilitySetPrimaryPhotos": "Set Primary Photos",
   "toolsUtilityCreateThumbnails": "Create Thumbnails",
   "toolsUtilityZeroDatetimes": "Zero Datetimes",
-  "toolsUtilityRunning": "Running…",
+  "toolsUtilityRunning": "Running\u2026",
   "toolsUtilitySuccess": "Utility completed.",
   "toolsUtilityError": "Utility failed. Try again.",
   "toolsWipeTitle": "Wipe Inventory",
@@ -1699,11 +1699,11 @@
   "adminBackupSchedulesTab": "Schedules",
   "adminBackupExport": "Export Backup",
   "adminBackupImport": "Import Backup",
-  "adminBackupExporting": "Exporting…",
+  "adminBackupExporting": "Exporting\u2026",
   "adminBackupDownload": "Download",
   "adminBackupImportTitle": "Import Backup",
   "adminBackupImportBody": "Select a backup file and choose a restore strategy.",
-  "adminBackupSelectFile": "Select file…",
+  "adminBackupSelectFile": "Select file\u2026",
   "adminBackupStrategy": "Restore strategy",
   "adminBackupStartImport": "Start Import",
   "adminBackupEmptyHeading": "No backups yet",
@@ -1722,7 +1722,7 @@
   "forgotPasswordHeading": "Forgot your password?",
   "forgotPasswordBody": "Enter your email address and we''ll send you a reset link.",
   "forgotPasswordSubmit": "Send Reset Link",
-  "forgotPasswordSubmitting": "Sending…",
+  "forgotPasswordSubmitting": "Sending\u2026",
   "forgotPasswordSuccessTitle": "Check your email",
   "forgotPasswordSuccessBody": "If an account exists for that address, a reset link has been sent.",
   "forgotPasswordSendAgain": "Send again",
@@ -1732,7 +1732,7 @@
   "blockedReasonLabel": "Reason for unblock request",
   "blockedReasonRequired": "Enter a reason before submitting.",
   "blockedSubmit": "Submit Request",
-  "blockedSubmitting": "Submitting…",
+  "blockedSubmitting": "Submitting\u2026",
   "blockedSuccessTitle": "Request submitted",
   "blockedSuccessBody": "Your unblock request has been sent. The administrator will review it.",
   "blockedError": "Hoomi could not submit your request. Check your connection and try again.",
@@ -1763,7 +1763,7 @@
   "forgotPasswordEmailRequired": "Email is required",
   "forgotPasswordEmailInvalid": "Enter a valid email address",
   "twoFactorCodeRequired": "Please enter your verification code",
-  "payActivating": "Activating your subscription…",
+  "payActivating": "Activating your subscription\u2026",
   "orContinueWith": "Or continue with",
   "notifBell": "Notifications",
   "@notifBell": {
@@ -1817,7 +1817,7 @@
   "@apiKeyNameRequired": {},
   "apiKeyCreatedTitle": "API Key Created",
   "@apiKeyCreatedTitle": {},
-  "apiKeyCreatedBody": "Copy this key now — it will not be shown again.",
+  "apiKeyCreatedBody": "Copy this key now \u2014 it will not be shown again.",
   "@apiKeyCreatedBody": {},
   "apiKeyCopyAndClose": "Copy and Close",
   "@apiKeyCopyAndClose": {},
@@ -1847,7 +1847,7 @@
       }
     }
   },
-  "apiKeyCopiedHint": "Keep this key secret — treat it like a password.",
+  "apiKeyCopiedHint": "Keep this key secret \u2014 treat it like a password.",
   "@apiKeyCopiedHint": {},
   "apiKeyCreateTitle": "New API Key",
   "@apiKeyCreateTitle": {},
@@ -1901,7 +1901,7 @@
   "labelMakerDownloadError": "Could not save label.",
   "labelMakerServerPrintSuccess": "Sent to printer.",
   "labelMakerServerPrintError": "Could not send to printer.",
-  "labelMakerLoading": "Loading label…",
+  "labelMakerLoading": "Loading label\u2026",
   "labelMakerLoadError": "Could not load label.",
   "createdAt": "Created",
   "itemCreatedAt": "Created {dateTime}",
@@ -1943,13 +1943,13 @@
   "suppliesAddItem": "Add Supplies Item",
   "suppliesRestockAction": "Restock",
   "pantrySuppliesTitle": "Supplies",
-  "pantrySuppliesLoading": "Loading supplies…",
+  "pantrySuppliesLoading": "Loading supplies\u2026",
   "pantrySuppliesError": "Could not load supplies. Please try again.",
   "pantrySuppliesEmpty": "No supplies yet",
   "pantrySuppliesEmptyBody": "Add your first supply item to start tracking stock.",
   "pantrySuppliesFilteredEmpty": "No items match your filters",
   "pantrySuppliesFilteredEmptyBody": "Try clearing filters or adjusting your search.",
-  "pantrySuppliesSearchHint": "Search supplies…",
+  "pantrySuppliesSearchHint": "Search supplies\u2026",
   "addSupplyItemTooltip": "Add supply item",
   "pantrySuppliesFilterTooltip": "Filter supplies",
   "pantrySuppliesCategoriesAction": "Categories",
@@ -1969,7 +1969,7 @@
       }
     }
   },
-  "pantrySuppliesDetailLoading": "Loading supply details…",
+  "pantrySuppliesDetailLoading": "Loading supply details\u2026",
   "pantrySuppliesDetailError": "Could not load this supply. Please try again.",
   "pantrySuppliesDetailNotFound": "Supply not found",
   "pantrySuppliesDetailNotFoundBody": "This item may have been deleted.",
@@ -2011,7 +2011,7 @@
   "pantrySuppliesPriceLabel": "Price",
   "pantrySuppliesExpiryLabel": "Expiry",
   "pantryCategoriesTitle": "Supply categories",
-  "pantryCategoriesLoading": "Loading categories…",
+  "pantryCategoriesLoading": "Loading categories\u2026",
   "pantryCategoriesError": "Could not load categories. Please try again.",
   "pantryCategoriesEmpty": "No categories yet",
   "pantryCategoriesEmptyBody": "Create a category to organise your supplies.",
@@ -2134,12 +2134,12 @@
   "recipeLinksAdd": "Add link",
   "recipeLinksUnlink": "Unlink",
   "recipeLinksPickerTitle": "Link to another recipe",
-  "recipeLinksPickerSearchHint": "Search recipes…",
+  "recipeLinksPickerSearchHint": "Search recipes\u2026",
   "recipeLinksEmpty": "No recipes found",
   "recipeStepAddSubStep": "Add sub-step",
   "recipeStepSubStepHint": "Sub-step text",
   "recipeStepUploadPhoto": "Upload photo",
-  "recipeScrapePartialWarning": "Partial scrape — review carefully",
+  "recipeScrapePartialWarning": "Partial scrape \u2014 review carefully",
   "recipeFavoriteAction": "Favourite",
   "recipeReadinessReady": "Ready to cook",
   "recipeReadinessPartial": "Partially ready",
@@ -2191,7 +2191,7 @@
   "foodBarcodeFilled": "Item details filled from barcode",
   "foodCreateSuccess": "Food item added",
   "foodCreateError": "Could not add item. Please try again.",
-  "foodCreateSuccessWithWarnings": "Item added — {count} safety warning(s)",
+  "foodCreateSuccessWithWarnings": "Item added \u2014 {count} safety warning(s)",
   "@foodCreateSuccessWithWarnings": {
     "placeholders": {
       "count": {
@@ -2475,7 +2475,7 @@
   "@printingRemainingWeightLabel": {
     "description": "Remaining weight field label on spool create screen"
   },
-  "printingRemainingWeightHint": "Used to verify entry — not stored separately",
+  "printingRemainingWeightHint": "Used to verify entry \u2014 not stored separately",
   "@printingRemainingWeightHint": {
     "description": "Helper text clarifying remaining weight field is informational only"
   },
@@ -2759,7 +2759,7 @@
   "@printingWeightAdjustSubmitRecord": {
     "description": "Submit button label for from-scale tab"
   },
-  "printingWeightAdjustHelperDensity": "Filament density: {density} g/cm³, diameter: {diameter} mm",
+  "printingWeightAdjustHelperDensity": "Filament density: {density} g/cm\u00b3, diameter: {diameter} mm",
   "@printingWeightAdjustHelperDensity": {
     "description": "Helper text shown under the length tab showing filament density and diameter used by the backend for length-to-weight conversion",
     "placeholders": {
@@ -2972,7 +2972,7 @@
   "@printingFilamentPickerTitle": {
     "description": "Sheet title for filament picker"
   },
-  "printingFilamentPickerSearchHint": "Search filaments…",
+  "printingFilamentPickerSearchHint": "Search filaments\u2026",
   "@printingFilamentPickerSearchHint": {
     "description": "Search hint in filament picker sheet"
   },
@@ -3286,7 +3286,7 @@
   "@printingSettingsTitle": {
     "description": "Title of the Printing settings screen"
   },
-  "printingSettingsLoading": "Loading settings…",
+  "printingSettingsLoading": "Loading settings\u2026",
   "@printingSettingsLoading": {
     "description": "Loading-state message for the Printing settings screen"
   },
@@ -3359,7 +3359,7 @@
   "@printingDashboardConfigTitle": {
     "description": "Title of the per-user dashboard-config screen"
   },
-  "printingDashboardConfigLoading": "Loading layout…",
+  "printingDashboardConfigLoading": "Loading layout\u2026",
   "@printingDashboardConfigLoading": {
     "description": "Loading-state message for the dashboard-config screen"
   },
@@ -3415,7 +3415,7 @@
   "@printingWeightHistoryTitle": {
     "description": "AppBar title for the per-spool weight history screen"
   },
-  "printingWeightHistoryLoading": "Loading history…",
+  "printingWeightHistoryLoading": "Loading history\u2026",
   "@printingWeightHistoryLoading": {
     "description": "Loading-state message for the weight history screen"
   },
@@ -3718,7 +3718,7 @@
       }
     }
   },
-  "subTrackerPriceHistoryCurrency": "{cycle} • {currency}",
+  "subTrackerPriceHistoryCurrency": "{cycle} \u2022 {currency}",
   "@subTrackerPriceHistoryCurrency": {
     "placeholders": {
       "cycle": {
@@ -3759,7 +3759,7 @@
     }
   },
   "subTrackerSavedViewsTitle": "Saved Views",
-  "subTrackerSavedViewsSaveAs": "Save current as…",
+  "subTrackerSavedViewsSaveAs": "Save current as\u2026",
   "subTrackerSavedViewsApply": "Apply",
   "subTrackerBulkReminderTitle": "Bulk Reminder",
   "subTrackerBulkReminderNote": "Note (optional)",
@@ -3788,7 +3788,7 @@
   "subTrackerDue30d": "Next 30 days",
   "subTrackerDueNone": "Any time",
   "subTrackerSortBy": "Sort by",
-  "subTrackerClearCustomDaysNote": "Switching off custom cycle — change billing cycle too",
+  "subTrackerClearCustomDaysNote": "Switching off custom cycle \u2014 change billing cycle too",
   "subTrackerImportRowError": "Row {row}: {message}",
   "@subTrackerImportRowError": {
     "placeholders": {
@@ -3817,7 +3817,7 @@
   "expensesWalletNameHint": "e.g. Main Account",
   "expensesWalletNameRequired": "Name is required",
   "expensesWalletCurrencyLabel": "Currency",
-  "expensesWalletCurrencyHint": "USD, EUR, SYP …",
+  "expensesWalletCurrencyHint": "USD, EUR, SYP \u2026",
   "expensesWalletCurrencyInvalid": "Enter a valid 3-letter currency code",
   "expensesWalletNotesLabel": "Notes",
   "expensesWalletNotesHint": "Optional notes",
@@ -3927,7 +3927,7 @@
   "expensesTransactionAttachmentPickImage": "Pick from Gallery",
   "expensesTransactionAttachmentPickCamera": "Take Photo",
   "expensesTransactionAttachmentPickFile": "Pick Document",
-  "expensesTransactionAttachmentUploading": "Uploading receipt…",
+  "expensesTransactionAttachmentUploading": "Uploading receipt\u2026",
   "expensesTransactionAttachmentUploadError": "Could not upload attachment. Try again.",
   "expensesTransactionAttachmentDeleteConfirm": "Remove Attachment",
   "expensesPicturesTitle": "Pictures",
@@ -3942,7 +3942,7 @@
   "expensesPictureDeleteConfirm": "Delete",
   "expensesPictureDeleteError": "Could not delete picture. Try again.",
   "expensesReceiptScan": "Scan Receipt",
-  "expensesReceiptScanning": "Reading receipt…",
+  "expensesReceiptScanning": "Reading receipt\u2026",
   "expensesReceiptScanError": "Could not read receipt. Try again.",
   "expensesReceiptScanned": "Receipt fields prefilled",
   "expensesTransactionFxAddTitle": "Cross-Currency Transfer",
@@ -4158,11 +4158,11 @@
   "@printingBackupImportButton": {
     "description": "Primary button to trigger a backup import"
   },
-  "printingBackupExporting": "Exporting backup…",
+  "printingBackupExporting": "Exporting backup\u2026",
   "@printingBackupExporting": {
     "description": "Loading label while the export request is in flight"
   },
-  "printingBackupImporting": "Importing backup…",
+  "printingBackupImporting": "Importing backup\u2026",
   "@printingBackupImporting": {
     "description": "Loading label while the import request is in flight"
   },
@@ -4309,7 +4309,7 @@
   "@printingSpoolLabelLoadError": {
     "description": "Error state when fetching the label image fails"
   },
-  "printingSpoolLabelLoading": "Loading label…",
+  "printingSpoolLabelLoading": "Loading label\u2026",
   "@printingSpoolLabelLoading": {
     "description": "Loading state shown while the label image is fetched"
   },
@@ -4418,7 +4418,7 @@
   "@utilitiesEmptyCta": {
     "description": "Empty state CTA on the Utilities dashboard"
   },
-  "utilitiesLoadingMeters": "Loading meters…",
+  "utilitiesLoadingMeters": "Loading meters\u2026",
   "@utilitiesLoadingMeters": {
     "description": "Loading message on the Utilities dashboard"
   },
@@ -4522,7 +4522,7 @@
   "@utilitiesMeterUnitLabel": {
     "description": "Label for the meter unit field"
   },
-  "utilitiesMeterUnitHint": "e.g. kWh, m³, L",
+  "utilitiesMeterUnitHint": "e.g. kWh, m\u00b3, L",
   "@utilitiesMeterUnitHint": {
     "description": "Hint for the meter unit field"
   },
@@ -4667,7 +4667,7 @@
   "@utilitiesCardBalanceShortfall": {
     "description": "Balance status badge: prepaid balance has gone negative"
   },
-  "utilitiesCardBalanceUnknown": "—",
+  "utilitiesCardBalanceUnknown": "\u2014",
   "@utilitiesCardBalanceUnknown": {
     "description": "Balance status badge: stats not yet loaded"
   },
@@ -4680,7 +4680,7 @@
       }
     }
   },
-  "utilitiesCardLoadingStats": "Loading stats…",
+  "utilitiesCardLoadingStats": "Loading stats\u2026",
   "@utilitiesCardLoadingStats": {
     "description": "Placeholder text shown on the meter card while stats are loading"
   },
@@ -4876,7 +4876,7 @@
   "@utilitiesContractAllowanceUnit": {
     "description": "Label for the allowance unit dropdown"
   },
-  "utilitiesContractAllowanceHint": "Units included in the contract (e.g. kWh, m³)",
+  "utilitiesContractAllowanceHint": "Units included in the contract (e.g. kWh, m\u00b3)",
   "@utilitiesContractAllowanceHint": {
     "description": "Hint for the allowance field"
   },
@@ -5577,11 +5577,11 @@
   "@imageViewerDownloaded": {
     "description": "Snackbar text after successfully saving an image to the device gallery"
   },
-  "imageViewerDownloadFailed": "Couldn’t save image",
+  "imageViewerDownloadFailed": "Couldn\u2019t save image",
   "@imageViewerDownloadFailed": {
     "description": "Snackbar text when saving an image to the device gallery fails"
   },
-  "imageViewerEditFailed": "Couldn’t open editor",
+  "imageViewerEditFailed": "Couldn\u2019t open editor",
   "@imageViewerEditFailed": {
     "description": "Snackbar text when the cropper fails to open or returns an error"
   },
@@ -5613,7 +5613,7 @@
   "@utilitiesContractCancel": {
     "description": "Cancel button on the contract form"
   },
-  "utilitiesContractSaving": "Saving…",
+  "utilitiesContractSaving": "Saving\u2026",
   "@utilitiesContractSaving": {
     "description": "Submitting indicator on the contract form"
   },
@@ -5704,23 +5704,23 @@
       }
     }
   },
-  "utilitiesContractCurrencyEur": "EUR — Euro",
+  "utilitiesContractCurrencyEur": "EUR \u2014 Euro",
   "@utilitiesContractCurrencyEur": {
     "description": "Currency preset option for Euro"
   },
-  "utilitiesContractCurrencyUsd": "USD — US Dollar",
+  "utilitiesContractCurrencyUsd": "USD \u2014 US Dollar",
   "@utilitiesContractCurrencyUsd": {
     "description": "Currency preset option for US Dollar"
   },
-  "utilitiesContractCurrencyGbp": "GBP — British Pound",
+  "utilitiesContractCurrencyGbp": "GBP \u2014 British Pound",
   "@utilitiesContractCurrencyGbp": {
     "description": "Currency preset option for British Pound"
   },
-  "utilitiesContractCurrencyChf": "CHF — Swiss Franc",
+  "utilitiesContractCurrencyChf": "CHF \u2014 Swiss Franc",
   "@utilitiesContractCurrencyChf": {
     "description": "Currency preset option for Swiss Franc"
   },
-  "utilitiesContractCurrencyCustom": "Other — enter a 3-letter code",
+  "utilitiesContractCurrencyCustom": "Other \u2014 enter a 3-letter code",
   "@utilitiesContractCurrencyCustom": {
     "description": "Currency preset option for custom ISO-4217 code"
   },
@@ -5813,7 +5813,7 @@
   "@utilitiesDevicesSectionTitle": {
     "description": "Section header for the device breakdown list on the detail screen"
   },
-  "utilitiesDevicesEmptyInline": "No devices yet — devices will appear once added.",
+  "utilitiesDevicesEmptyInline": "No devices yet \u2014 devices will appear once added.",
   "@utilitiesDevicesEmptyInline": {
     "description": "Empty state shown inside the device section on the detail screen"
   },
@@ -5959,11 +5959,11 @@
   "@utilitiesCsvImportDownloadTemplate": {
     "description": "Action that downloads a CSV template to the device"
   },
-  "utilitiesCsvImportSubmitting": "Importing…",
+  "utilitiesCsvImportSubmitting": "Importing\u2026",
   "@utilitiesCsvImportSubmitting": {
     "description": "Loading label while the import POST is in-flight"
   },
-  "utilitiesCsvImportParsing": "Validating…",
+  "utilitiesCsvImportParsing": "Validating\u2026",
   "@utilitiesCsvImportParsing": {
     "description": "Loading label while parsing/validating pasted CSV"
   },
@@ -6085,11 +6085,11 @@
   "@utilitiesInlineCancelAction": {
     "description": "Generic cancel action label"
   },
-  "utilitiesDetailLoading": "Loading…",
+  "utilitiesDetailLoading": "Loading\u2026",
   "@utilitiesDetailLoading": {
     "description": "Loading label inside a section on the meter detail screen"
   },
-  "utilitiesContractsNoContractSelected": "No contract selected — adjustments and payments are unavailable until you attach a contract.",
+  "utilitiesContractsNoContractSelected": "No contract selected \u2014 adjustments and payments are unavailable until you attach a contract.",
   "@utilitiesContractsNoContractSelected": {
     "description": "Hint inside prepayment/payment sections when the meter has no contract"
   },
@@ -6312,7 +6312,7 @@
   "@shoppingNewItemsSync": {
     "description": "Sync selected items back to source template"
   },
-  "shoppingAisleCategoryMapTitle": "Category ↔ Aisle mapping",
+  "shoppingAisleCategoryMapTitle": "Category \u2194 Aisle mapping",
   "@shoppingAisleCategoryMapTitle": {
     "description": "Title for aisle category mapping editor"
   },
@@ -6443,7 +6443,7 @@
   },
   "expensesDashboardTitle": "Expenses",
   "@expensesDashboardTitle": {
-    "description": "Phase 112 — Expenses dashboard section title"
+    "description": "Phase 112 \u2014 Expenses dashboard section title"
   },
   "expensesDashboardNetThisMonth": "This month",
   "@expensesDashboardNetThisMonth": {
@@ -6457,7 +6457,7 @@
   "@expensesDashboardLowestBalance": {
     "description": "Lowest account balance stat label"
   },
-  "expensesDashboardEmpty": "No expenses yet — tap + to add a transaction.",
+  "expensesDashboardEmpty": "No expenses yet \u2014 tap + to add a transaction.",
   "@expensesDashboardEmpty": {
     "description": "Empty state copy for expenses dashboard section"
   },
@@ -7005,7 +7005,7 @@
   "@expensesStatisticsAssetTrendsEmpty": {
     "description": "Empty state for asset-trends chart"
   },
-  "expensesStatisticsSankeyTitle": "Income → expense flow",
+  "expensesStatisticsSankeyTitle": "Income \u2192 expense flow",
   "@expensesStatisticsSankeyTitle": {
     "description": "Section header for the sankey chart"
   },
@@ -7077,7 +7077,7 @@
   "@expensesExplorerChartTypeAsset": {
     "description": "Display label for chartType=asset"
   },
-  "expensesExplorerChartTypeSankey": "Income → expense flow",
+  "expensesExplorerChartTypeSankey": "Income \u2192 expense flow",
   "@expensesExplorerChartTypeSankey": {
     "description": "Display label for chartType=sankey"
   },
@@ -7187,31 +7187,31 @@
   },
   "expensesFormatTitle": "Format preferences",
   "@expensesFormatTitle": {
-    "description": "UI-14 — screen title"
+    "description": "UI-14 \u2014 screen title"
   },
   "expensesFormatDateSection": "Date & time",
   "@expensesFormatDateSection": {
-    "description": "UI-14 — section header"
+    "description": "UI-14 \u2014 section header"
   },
   "expensesFormatDateFormatLabel": "Date format",
   "@expensesFormatDateFormatLabel": {
-    "description": "UI-14 — date format input label"
+    "description": "UI-14 \u2014 date format input label"
   },
   "expensesFormatDateFormatHelper": "e.g. yyyy-MM-dd, dd/MM/yyyy",
   "@expensesFormatDateFormatHelper": {
-    "description": "UI-14 — helper text"
+    "description": "UI-14 \u2014 helper text"
   },
   "expensesFormatTimeFormatLabel": "Time format",
   "@expensesFormatTimeFormatLabel": {
-    "description": "UI-14 — time format choice"
+    "description": "UI-14 \u2014 time format choice"
   },
   "expensesFormatTime12h": "12-hour",
   "@expensesFormatTime12h": {
-    "description": "UI-14 — 12h label"
+    "description": "UI-14 \u2014 12h label"
   },
   "expensesFormatTime24h": "24-hour",
   "@expensesFormatTime24h": {
-    "description": "UI-14 — 24h label"
+    "description": "UI-14 \u2014 24h label"
   },
   "expensesFormatFirstDayLabel": "First day of the week",
   "@expensesFormatFirstDayLabel": {
@@ -7243,7 +7243,7 @@
   },
   "expensesFormatNumberSection": "Numbers",
   "@expensesFormatNumberSection": {
-    "description": "UI-14 — section header"
+    "description": "UI-14 \u2014 section header"
   },
   "expensesFormatNumberFormatLabel": "Number format",
   "@expensesFormatNumberFormatLabel": {
@@ -7299,7 +7299,7 @@
   },
   "expensesMcpTitle": "MCP (AI assistants)",
   "@expensesMcpTitle": {
-    "description": "UI-15 — screen title"
+    "description": "UI-15 \u2014 screen title"
   },
   "expensesMcpEndpointSection": "Endpoint",
   "@expensesMcpEndpointSection": {
@@ -7339,7 +7339,7 @@
   },
   "expensesMapTitle": "Map view",
   "@expensesMapTitle": {
-    "description": "UI-16 — screen title"
+    "description": "UI-16 \u2014 screen title"
   },
   "expensesMapLoadError": "Could not load map points.",
   "@expensesMapLoadError": {
@@ -7403,7 +7403,7 @@
   "onboardingStepCurrencyTitle": "Choose your currency",
   "onboardingStepCurrencySubtitle": "Used for prices and reports.",
   "onboardingStepModulesTitle": "Pick what you'll track",
-  "onboardingStepModulesSubtitle": "Turn off anything you don't need — change anytime.",
+  "onboardingStepModulesSubtitle": "Turn off anything you don't need \u2014 change anytime.",
   "onboardingStepModulesCoreLocked": "Always on",
   "onboardingStepModulesSelectAll": "Select optional",
   "onboardingStepModulesClear": "Clear optional",
@@ -7425,7 +7425,7 @@
   "onboardingCommonNext": "Next",
   "onboardingCommonBack": "Back",
   "onboardingCommonFinish": "Finish",
-  "toastModuleDisabled": "Module disabled in Settings → Modules",
+  "toastModuleDisabled": "Module disabled in Settings \u2192 Modules",
   "settingsMenuModules": "Modules",
   "settingsModulesTitle": "Modules",
   "settingsModulesSubtitle": "Turn modules on or off. Core modules are always on.",
@@ -7447,23 +7447,23 @@
   "pantrySuppliesCreateStockHint": "Stock is added from the item detail screen after you create it.",
   "pantrySuppliesEditSuccess": "Supply item updated",
   "pantrySuppliesLowStockThresholdInvalid": "Threshold must be zero or higher",
-  "pantrySuppliesLocationsLoading": "Loading locations…",
+  "pantrySuppliesLocationsLoading": "Loading locations\u2026",
   "shoppingArchiveAction": "Archive",
-  "shoppingShareHeading": "Share…",
+  "shoppingShareHeading": "Share\u2026",
   "shoppingShareText": "Copy as text",
   "shoppingShareCsv": "Copy as CSV",
   "shoppingShareJson": "Copy as JSON",
-  "shoppingLoadingStores": "Loading stores…",
+  "shoppingLoadingStores": "Loading stores\u2026",
   "shoppingAddStore": "Add store",
   "shoppingNoStoresTitle": "No stores saved",
   "shoppingNoStoresSubtitle": "Add a store to enable trip mode and aisle grouping.",
-  "shoppingLoadingList": "Loading list…",
-  "shoppingLoadingTrip": "Loading trip…",
+  "shoppingLoadingList": "Loading list\u2026",
+  "shoppingLoadingTrip": "Loading trip\u2026",
   "shoppingLoadingStore": "Loading store...",
-  "shoppingLoadingRecipes": "Loading recipes…",
+  "shoppingLoadingRecipes": "Loading recipes\u2026",
   "recipeListTitle": "Recipes",
-  "recipeListSearchHint": "Search recipes…",
-  "recipeListLoading": "Loading recipes…",
+  "recipeListSearchHint": "Search recipes\u2026",
+  "recipeListLoading": "Loading recipes\u2026",
   "recipeListEmpty": "No recipes yet",
   "recipeListEmptyBody": "Tap + to add your first recipe.",
   "recipeListEmptyCta": "Add recipe",
@@ -7552,18 +7552,18 @@
   "recipeCreateFieldCaloriesHint": "e.g. 450",
   "recipeCreateFieldNutrition": "Nutrition (per serving)",
   "recipeCreateFieldNotes": "Notes & Tips",
-  "recipeCreateFieldNotesHint": "Add notes, substitution tips, or variations…",
+  "recipeCreateFieldNotesHint": "Add notes, substitution tips, or variations\u2026",
   "recipeCreateSave": "Save Recipe",
   "recipeCreateCancel": "Cancel",
   "recipeCreateRequired": "Required",
   "recipeCreateImportUrl": "Recipe URL",
-  "recipeCreateImportUrlHint": "Paste a recipe URL…",
+  "recipeCreateImportUrlHint": "Paste a recipe URL\u2026",
   "recipeCreateImportPreview": "Preview",
   "recipeCreateImportRecipe": "Import Recipe",
-  "recipeCreateImporting": "Importing…",
-  "recipeCreateImportJsonHint": "Paste recipe JSON here…",
+  "recipeCreateImporting": "Importing\u2026",
+  "recipeCreateImportJsonHint": "Paste recipe JSON here\u2026",
   "recipeCreateImportJsonAction": "Import",
-  "recipeCreatePreviewPartialWarning": "Partial extraction — review carefully",
+  "recipeCreatePreviewPartialWarning": "Partial extraction \u2014 review carefully",
   "recipeCreatePreviewPartialBody": "We could only pull the title and image automatically. Fill in the ingredients and steps below.",
   "recipeCreateScrapeFailed": "Could not fetch recipe from that URL. Check the URL and try again.",
   "recipeCreateImportFailed": "Import failed. Try again.",
@@ -7574,7 +7574,7 @@
   "recipeCreateIngredientUnit": "Unit",
   "recipeCreateRemoveIngredient": "Remove ingredient",
   "recipeCreateTagChip": "Tags",
-  "recipeCreateTagAdd": "Add tag…",
+  "recipeCreateTagAdd": "Add tag\u2026",
   "recipeDetailEditNotes": "Edit notes",
   "recipeDetailSaveNotes": "Save notes",
   "recipeDetailNotesEmpty": "No notes added yet.",
@@ -7634,7 +7634,7 @@
   "shoppingListTabActive": "Active",
   "shoppingListTabCompleted": "Completed",
   "shoppingListTabArchived": "Archived",
-  "shoppingListsLoading": "Loading lists…",
+  "shoppingListsLoading": "Loading lists\u2026",
   "shoppingListsLoadFailure": "Could not load lists. Check your connection and try again.",
   "shoppingNoActiveListsTitle": "No active lists",
   "shoppingNoActiveListsSubtitle": "Create a shopping list to get started.",
@@ -7703,7 +7703,7 @@
   "shoppingDelete": "Delete",
   "shoppingAislesTitle": "Aisles",
   "shoppingNoAislesMessage": "No aisles yet. Add one to group items by location.",
-  "shoppingAisleMappingTitle": "Category ↔ Aisle mapping",
+  "shoppingAisleMappingTitle": "Category \u2194 Aisle mapping",
   "shoppingEdit": "Edit",
   "shoppingEditStoreTitle": "Edit Store",
   "shoppingStoreNameLabel": "Store name",
@@ -7791,7 +7791,7 @@
   "shoppingFilterSortQty": "Quantity",
   "shoppingFilterSortOrigin": "Origin",
   "shoppingFilterSortCustom": "Custom Order",
-  "shoppingInlineAddHint": "Add to list…",
+  "shoppingInlineAddHint": "Add to list\u2026",
   "shoppingInlineAddTooltip": "Add",
   "shoppingItemMenuEdit": "Edit",
   "shoppingItemMenuMove": "Move",
@@ -7833,7 +7833,7 @@
   "recipeDetailDeleteRecipeConfirm": "Delete Recipe",
   "recipeDetailDeleteRecipeKeep": "Keep",
   "recipeDetailDeletedSuccess": "Recipe deleted",
-  "recipeDetailLoading": "Loading recipe…",
+  "recipeDetailLoading": "Loading recipe\u2026",
   "recipeDetailError": "Could not load recipe.",
   "recipeDetailRetry": "Retry",
   "recipeDetailEdit": "Edit",
@@ -7976,16 +7976,16 @@
   "subTrackerCategoryOther": "Other",
   "subTrackerErrorRequired": "Required field",
   "subTrackerErrorInvalidNumber": "Please enter a valid number",
-  "subTrackerCurrencyUSD": "USD — US Dollar",
-  "subTrackerCurrencyEUR": "EUR — Euro",
-  "subTrackerCurrencyGBP": "GBP — British Pound",
-  "subTrackerCurrencyAED": "AED — UAE Dirham",
-  "subTrackerCurrencySAR": "SAR — Saudi Riyal",
-  "subTrackerCurrencyEGP": "EGP — Egyptian Pound",
-  "subTrackerCurrencyTRY": "TRY — Turkish Lira",
-  "subTrackerCurrencyINR": "INR — Indian Rupee",
-  "subTrackerCurrencyCNY": "CNY — Chinese Yuan",
-  "subTrackerCurrencyJPY": "JPY — Japanese Yen",
+  "subTrackerCurrencyUSD": "USD \u2014 US Dollar",
+  "subTrackerCurrencyEUR": "EUR \u2014 Euro",
+  "subTrackerCurrencyGBP": "GBP \u2014 British Pound",
+  "subTrackerCurrencyAED": "AED \u2014 UAE Dirham",
+  "subTrackerCurrencySAR": "SAR \u2014 Saudi Riyal",
+  "subTrackerCurrencyEGP": "EGP \u2014 Egyptian Pound",
+  "subTrackerCurrencyTRY": "TRY \u2014 Turkish Lira",
+  "subTrackerCurrencyINR": "INR \u2014 Indian Rupee",
+  "subTrackerCurrencyCNY": "CNY \u2014 Chinese Yuan",
+  "subTrackerCurrencyJPY": "JPY \u2014 Japanese Yen",
   "subTrackerContract2yr": "2 Years",
   "subTrackerContract3yr": "3 Years",
   "subTrackerGeneralInfo": "General Information",
@@ -8074,9 +8074,9 @@
   "toolsSelectAll": "Select All",
   "toolsExport": "Export",
   "toolsImportStrategy": "Import Strategy",
-  "toolsImportStrategyMerge": "Merge — add new, keep existing",
-  "toolsImportStrategyReplace": "Replace — overwrite all data",
-  "toolsImportStrategySkip": "Skip duplicates — only add new",
+  "toolsImportStrategyMerge": "Merge \u2014 add new, keep existing",
+  "toolsImportStrategyReplace": "Replace \u2014 overwrite all data",
+  "toolsImportStrategySkip": "Skip duplicates \u2014 only add new",
   "toolsContinue": "Continue",
   "toolsImportFailed": "Import failed.",
   "toolsOperationDone": "Done.",
@@ -8116,7 +8116,7 @@
       }
     }
   },
-  "printingCatalogLoading": "Loading catalog…",
+  "printingCatalogLoading": "Loading catalog\u2026",
   "@printingCatalogLoading": {
     "description": "Loading-state message for the catalog screen"
   },
@@ -8160,7 +8160,7 @@
   "@printingImportSheetTitle": {
     "description": "Title of the catalog import review sheet"
   },
-  "printingImportSheetSubtitle": "From {manufacturer} · {material}",
+  "printingImportSheetSubtitle": "From {manufacturer} \u00b7 {material}",
   "@printingImportSheetSubtitle": {
     "description": "Subtitle of the catalog import review sheet",
     "placeholders": {
@@ -8184,7 +8184,7 @@
   "@printingImportSheetOverrideHelper": {
     "description": "Helper text below the override section header"
   },
-  "printingImportSheetColorHelper": "Replace the catalog color — leave empty to keep it",
+  "printingImportSheetColorHelper": "Replace the catalog color \u2014 leave empty to keep it",
   "@printingImportSheetColorHelper": {
     "description": "Helper text below the color override picker"
   },
@@ -8192,7 +8192,7 @@
   "@printingImportSheetSubmit": {
     "description": "Primary CTA label for the catalog import sheet"
   },
-  "printingImportSheetSubmitting": "Importing filament…",
+  "printingImportSheetSubmitting": "Importing filament\u2026",
   "@printingImportSheetSubmitting": {
     "description": "Primary CTA label while the import is in flight"
   },
@@ -8277,7 +8277,7 @@
   "@printingScanSpoolDesktopTitle": {
     "description": "Title of the desktop manual spool lookup view"
   },
-  "printingScanSpoolDesktopHelper": "Paste a Hoomi spool QR payload — `WEB+HOOMI:S-{id}` or a /printing/spools/{id} URL",
+  "printingScanSpoolDesktopHelper": "Paste a Hoomi spool QR payload \u2014 `WEB+HOOMI:S-{id}` or a /printing/spools/{id} URL",
   "@printingScanSpoolDesktopHelper": {
     "description": "Helper text shown on the desktop manual spool lookup view"
   },
@@ -8291,7 +8291,7 @@
   },
   "printingLabelPresetsSettingsLink": "Label presets",
   "printingLabelPresetsNew": "New preset",
-  "printingLabelPresetsListEmpty": "No presets yet — create one to get started.",
+  "printingLabelPresetsListEmpty": "No presets yet \u2014 create one to get started.",
   "printingLabelPresetsListError": "Couldn't load label presets.",
   "printingLabelPresetEdit": "Edit preset",
   "printingLabelPresetNameLabel": "Name",
@@ -8310,7 +8310,7 @@
   "printingLabelPresetMarginRight": "Right margin (mm)",
   "printingLabelPresetMarginBottom": "Bottom margin (mm)",
   "printingLabelPresetMarginLeft": "Left margin (mm)",
-  "printingLabelPresetMarginRequired": "Margin must be ≥ 0.",
+  "printingLabelPresetMarginRequired": "Margin must be \u2265 0.",
   "printingLabelPresetPerItemCopies": "Copies per item",
   "printingLabelPresetTemplate": "Template",
   "printingLabelPresetTemplateTooLong": "Template must be 50 characters or fewer.",
@@ -8467,7 +8467,7 @@
   "printingCatalogOptInBody": "This syncs the SpoolmanDB cache for this group. Browsing and importing from the public catalog requires network access.",
   "printingCatalogOptInEnable": "Enable and sync",
   "printingCatalogOptInCancel": "Cancel",
-  "printingCatalogOptInSyncFailed": "Sync failed: {message}. Setting is enabled — try syncing again later.",
+  "printingCatalogOptInSyncFailed": "Sync failed: {message}. Setting is enabled \u2014 try syncing again later.",
   "printingCatalogJsonPreviewTitle": "Import JSON URL",
   "printingCatalogJsonPreviewUrlLabel": "Public JSON URL",
   "printingCatalogJsonPreviewSubmit": "Preview candidates",
@@ -8598,5 +8598,8 @@
   },
   "printingSpoolCardAutoArchivedTooltip": "Spool was archived automatically when empty",
   "printingSpoolCardUserArchivedTooltip": "Spool was archived manually",
-  "dashboardMoreActions": "More actions"
+  "dashboardMoreActions": "More actions",
+  "printingSpoolEditMenu": "Edit Spool",
+  "printingSpoolEditTooltip": "Edit this spool",
+  "printingJobStatusInProgress": "In Progress"
 }

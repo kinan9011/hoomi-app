@@ -4,14 +4,7 @@ import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 
-/// Displays a spool's weight remaining as a color-coded LinearProgressIndicator.
-///
-/// Color thresholds (D-02):
-/// - > 50% remaining → success (green)
-/// - 10–50% remaining → warning (yellow)
-/// - < 10% remaining → danger (red)
-///
-/// Guard: initial <= 0 returns ratio 0.0 and success color (Pitfall-02).
+/// Displays a spool's weight remaining as a modern, color-coded progress bar.
 class PrintingWeightGauge extends StatelessWidget {
   const PrintingWeightGauge({
     super.key,
@@ -19,10 +12,7 @@ class PrintingWeightGauge extends StatelessWidget {
     required this.initial,
   });
 
-  /// Weight remaining in grams.
   final double remaining;
-
-  /// Initial weight in grams (total capacity of the spool).
   final double initial;
 
   Color _gaugeColor(HoomiColors colors) {
@@ -36,10 +26,10 @@ class PrintingWeightGauge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    // PITFALL-02: divide-by-zero guard
     final ratio = initial > 0 ? (remaining / initial).clamp(0.0, 1.0) : 0.0;
     final gaugeColor = _gaugeColor(colors);
     final l10n = AppLocalizations.of(context)!;
+    final textTheme = Theme.of(context).textTheme;
 
     return Semantics(
       label: l10n.printingWeightGaugeSemantics(
@@ -50,32 +40,70 @@ class PrintingWeightGauge extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
                 l10n.printingWeightRemaining,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600),
+                style: textTheme.labelLarge?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: colors.inkSoft,
+                  letterSpacing: 0.3,
+                ),
               ),
-              const Spacer(),
-              Text(
-                '${remaining.toStringAsFixed(0)}g / ${initial.toStringAsFixed(0)}g',
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  fontWeight: FontWeight.w600,
-                  color: gaugeColor,
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                decoration: BoxDecoration(
+                  color: gaugeColor.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: gaugeColor.withValues(alpha: 0.2)),
+                ),
+                child: Text(
+                  '${remaining.toStringAsFixed(0)}g / ${initial.toStringAsFixed(0)}g',
+                  style: textTheme.labelMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    color: gaugeColor,
+                  ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: HoomiSpacing.xs),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
-            child: LinearProgressIndicator(
-              value: ratio,
-              minHeight: 8, // semantic widget boundary — literal permitted
-              backgroundColor: colors.surfaceAlt,
-              valueColor: AlwaysStoppedAnimation(gaugeColor),
-            ),
+          const SizedBox(height: HoomiSpacing.sm),
+          Stack(
+            children: [
+              Container(
+                height: 12,
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  color: colors.surfaceAlt,
+                  borderRadius: BorderRadius.circular(6),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.05),
+                      blurRadius: 2,
+                      offset: const Offset(0, 1),
+                      spreadRadius: 0,
+                    ),
+                  ],
+                ),
+              ),
+              FractionallySizedBox(
+                widthFactor: ratio,
+                child: Container(
+                  height: 12,
+                  decoration: BoxDecoration(
+                    color: gaugeColor,
+                    borderRadius: BorderRadius.circular(6),
+                    boxShadow: [
+                      BoxShadow(
+                        color: gaugeColor.withValues(alpha: 0.4),
+                        blurRadius: 6,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
           ),
         ],
       ),

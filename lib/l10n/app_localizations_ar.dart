@@ -12380,4 +12380,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dashboardMoreActions => 'المزيد من الإجراءات';
+
+  @override
+  String get printingSpoolEditMenu => 'Edit Spool';
+
+  @override
+  String get printingSpoolEditTooltip => 'Edit this spool';
+
+  @override
+  String get printingJobStatusInProgress => 'In Progress';
 }

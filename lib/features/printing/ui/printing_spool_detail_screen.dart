@@ -81,6 +81,7 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
     final jobs = state.jobs;
 
     return Scaffold(
+      backgroundColor: Theme.of(context).colorScheme.surface,
       appBar: AppBar(
         title: Text(
           spool.filament?.name ?? l10n.printingSpoolDetailFallbackTitle,
@@ -103,7 +104,16 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
           ),
           // Popup delete menu
           PopupMenuButton<String>(
+            icon: const Icon(Icons.more_vert),
             itemBuilder: (_) => [
+              PopupMenuItem(
+                value: 'edit',
+                child: ListTile(
+                  leading: const Icon(Icons.edit_outlined),
+                  title: Text(l10n.printingSpoolEditMenu),
+                  dense: true,
+                ),
+              ),
               PopupMenuItem(
                 value: 'label',
                 child: ListTile(
@@ -138,7 +148,11 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
               ),
             ],
             onSelected: (v) async {
-              if (v == 'label') {
+              if (v == 'edit') {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Edit spool coming soon!')),
+                );
+              } else if (v == 'label') {
                 showPrintingLabelSheet(context, ref, spoolId);
               } else if (v == 'delete') {
                 _showDeleteConfirm(context, ref, l10n);
@@ -157,68 +171,87 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
           child: CustomScrollView(
             slivers: [
               // Spool header with color swatch, weight gauge, detail grid
-              SliverToBoxAdapter(child: _SpoolHeaderSection(spool: spool)),
-
-            // Print jobs section header with add button
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  HoomiSpacing.md,
-                  HoomiSpacing.md,
-                  HoomiSpacing.md,
-                  0,
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: SectionHeader(
-                        label: l10n.printingPrintJobsSection,
-                      ),
-                    ),
-                    IconButton(
-                      icon: const Icon(Icons.add),
-                      tooltip: l10n.printingAddJobTooltip,
-                      onPressed: () => _showAddJobSheet(context),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-
-            // Empty state
-            if (jobs.isEmpty)
               SliverToBoxAdapter(
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: HoomiSpacing.md,
-                    vertical: HoomiSpacing.sm,
+                  padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md, vertical: HoomiSpacing.md),
+                  child: _SpoolHeaderSection(spool: spool),
+                ),
+              ),
+
+              // Print jobs section header with add button
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    HoomiSpacing.md,
+                    HoomiSpacing.md,
+                    HoomiSpacing.md,
+                    HoomiSpacing.sm,
                   ),
-                  child: Text(
-                    l10n.printingEmptyJobs,
-                    style: Theme.of(
-                      context,
-                    ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: SectionHeader(
+                          label: l10n.printingPrintJobsSection,
+                        ),
+                      ),
+                      FilledButton.icon(
+                        icon: const Icon(Icons.add, size: 20),
+                        label: Text(l10n.printingAddJob),
+                        style: FilledButton.styleFrom(
+                          visualDensity: VisualDensity.compact,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                          ),
+                        ),
+                        onPressed: () => _showAddJobSheet(context),
+                      ),
+                    ],
                   ),
                 ),
               ),
 
-            // Jobs list
-            SliverList(
-              delegate: SliverChildBuilderDelegate(
-                (ctx, i) => PrintingJobTile(
-                  job: jobs[i],
-                  onEdit: () => _showEditJobSheet(context, jobs[i]),
-                  onDelete: () =>
-                      _showDeleteJobConfirm(context, ref, l10n, jobs[i].id),
+              // Empty state
+              if (jobs.isEmpty)
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: HoomiSpacing.md,
+                      vertical: HoomiSpacing.xl,
+                    ),
+                    child: Center(
+                      child: Column(
+                        children: [
+                          Icon(Icons.print_disabled, size: 48, color: colors.inkMuted.withValues(alpha: 0.5)),
+                          const SizedBox(height: HoomiSpacing.md),
+                          Text(
+                            l10n.printingEmptyJobs,
+                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                              color: colors.inkMuted,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
                 ),
-                childCount: jobs.length,
-              ),
-            ),
 
-            const SliverToBoxAdapter(child: SizedBox(height: HoomiSpacing.xl2)),
-          ],
+              // Jobs list
+              SliverList(
+                delegate: SliverChildBuilderDelegate(
+                  (ctx, i) => PrintingJobTile(
+                    job: jobs[i],
+                    onEdit: () => _showEditJobSheet(context, jobs[i]),
+                    onDelete: () =>
+                        _showDeleteJobConfirm(context, ref, l10n, jobs[i].id),
+                  ),
+                  childCount: jobs.length,
+                ),
+              ),
+
+              const SliverToBoxAdapter(child: SizedBox(height: HoomiSpacing.xl2)),
+            ],
+          ),
         ),
-      ),
       ),
     );
   }
@@ -393,7 +426,7 @@ class _SpoolHeaderSection extends StatelessWidget {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
 
-    // WR-01: Robust hex color parsing — handles no-# prefix, 6 and 8 char forms.
+    // WR-01: Robust hex color parsing
     Color swatchColor = colors.info;
     final colorsList = spool.filament?.colors ?? const <String>[];
     final colorHex = colorsList.isNotEmpty ? colorsList.first : null;
@@ -405,7 +438,7 @@ class _SpoolHeaderSection extends StatelessWidget {
         try {
           swatchColor = Color(int.parse(h.length == 6 ? 'FF$h' : h, radix: 16));
         } catch (e) {
-          printLog('[PrintingSpoolDetailScreen] operation failed: $e');
+          printLog('[PrintingSpoolDetailScreen] color parse failed: $e');
         }
       }
     }
@@ -413,55 +446,110 @@ class _SpoolHeaderSection extends StatelessWidget {
     final filamentName = spool.filament?.name ?? '—';
     final materialType = spool.filament?.material ?? '—';
 
-    return Card(
-      margin: const EdgeInsets.all(HoomiSpacing.md),
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // Color swatch + filament name row
-            Row(
-              children: [
-                Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: swatchColor,
-                    shape: BoxShape.circle,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // Top visual card
+        Container(
+          decoration: BoxDecoration(
+            color: Theme.of(context).cardColor,
+            borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
+            border: Border.all(color: colors.outline.withValues(alpha: 0.1)),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.03),
+                blurRadius: 8,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: Column(
+            children: [
+              // Gradient header line based on filament color
+              Container(
+                height: 8,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [swatchColor.withValues(alpha: 0.7), swatchColor],
+                    begin: Alignment.centerLeft,
+                    end: Alignment.centerRight,
                   ),
                 ),
-                const SizedBox(width: HoomiSpacing.md),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(filamentName, style: textTheme.titleLarge),
-                      Text(
-                        materialType,
-                        style: textTheme.bodySmall?.copyWith(
-                          color: colors.inkSoft,
+              ),
+              Padding(
+                padding: const EdgeInsets.all(HoomiSpacing.lg),
+                child: Column(
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Container(
+                          width: 64,
+                          height: 64,
+                          decoration: BoxDecoration(
+                            color: swatchColor,
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: Theme.of(context).scaffoldBackgroundColor,
+                              width: 3,
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: swatchColor.withValues(alpha: 0.3),
+                                blurRadius: 8,
+                                offset: const Offset(0, 4),
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
+                        const SizedBox(width: HoomiSpacing.lg),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                filamentName,
+                                style: textTheme.titleLarge?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                decoration: BoxDecoration(
+                                  color: colors.surfaceAlt,
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                child: Text(
+                                  materialType,
+                                  style: textTheme.labelMedium?.copyWith(
+                                    color: colors.inkSoft,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: HoomiSpacing.xl),
+                    PrintingWeightGauge(
+                      remaining: spool.weightRemaining,
+                      initial: spool.weightTotal,
+                    ),
+                  ],
                 ),
-              ],
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-
-            // Weight gauge
-            PrintingWeightGauge(
-              remaining: spool.weightRemaining,
-              initial: spool.weightTotal,
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-
-            // Detail grid
-            _DetailGrid(spool: spool),
-          ],
+              ),
+            ],
+          ),
         ),
-      ),
+        const SizedBox(height: HoomiSpacing.xl),
+
+        // Detail list
+        _DetailGrid(spool: spool),
+      ],
     );
   }
 }
@@ -488,41 +576,44 @@ class _DetailGrid extends ConsumerWidget {
 
     final rows = <_DetailRow>[
       _DetailRow(
+        icon: Icons.scale,
         label: l10n.printingSpoolWeight,
         value: '${spool.weightTotal.toStringAsFixed(0)}g',
       ),
       _DetailRow(
-        label: l10n.printingSpoolWeightRemaining,
-        value: '${spool.weightRemaining.toStringAsFixed(0)}g',
-      ),
-      _DetailRow(
+        icon: Icons.payments_outlined,
         label: l10n.printingSpoolPrice,
         value: spool.price > 0 ? spool.price.toStringAsFixed(2) : '—',
       ),
       _DetailRow(
+        icon: Icons.place_outlined,
         label: l10n.printingSpoolLocation,
         value: resolvedName ?? spool.locationId ?? '—',
         locationId: spool.locationId,
       ),
       _DetailRow(
+        icon: Icons.shopping_bag_outlined,
         label: l10n.printingSpoolPurchaseDate,
         value: spool.purchaseDate != null
             ? DateFormat('MMM d, y').format(spool.purchaseDate!)
             : '—',
       ),
       _DetailRow(
+        icon: Icons.inventory_2_outlined,
         label: l10n.printingSpoolOpenedAt,
         value: spool.openedAt != null
             ? DateFormat('MMM d, y').format(spool.openedAt!)
             : '—',
       ),
       _DetailRow(
+        icon: Icons.play_arrow_outlined,
         label: l10n.printingConsumptionFirstUsed,
         value: spool.firstUsedAt != null
             ? DateFormat.yMMMd().add_Hm().format(spool.firstUsedAt!)
             : l10n.printingConsumptionNotYetUsed,
       ),
       _DetailRow(
+        icon: Icons.update,
         label: l10n.printingConsumptionLastUsed,
         value: spool.lastUsedAt != null
             ? DateFormat.yMMMd().add_Hm().format(spool.lastUsedAt!)
@@ -530,12 +621,22 @@ class _DetailGrid extends ConsumerWidget {
       ),
     ];
 
-    return Column(
-      children: rows
-          .map(
-            (r) => _renderRow(context, textTheme, colors, r),
-          )
-          .toList(),
+    return Container(
+      decoration: BoxDecoration(
+        color: Theme.of(context).cardColor,
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
+        border: Border.all(color: colors.outline.withValues(alpha: 0.1)),
+      ),
+      child: Column(
+        children: [
+          for (var i = 0; i < rows.length; i++)
+            ...[
+              _renderRow(context, textTheme, colors, rows[i]),
+              if (i < rows.length - 1)
+                Divider(height: 1, indent: 48, endIndent: 16, color: colors.outline.withValues(alpha: 0.1)),
+            ],
+        ],
+      ),
     );
   }
 
@@ -550,23 +651,29 @@ class _DetailGrid extends ConsumerWidget {
       valueWidget = Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(r.value, style: textTheme.bodySmall),
+          Text(r.value, style: textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
           const SizedBox(width: 4),
-          Icon(Icons.chevron_right, size: 16, color: colors.inkMuted),
+          Icon(Icons.chevron_right, size: 18, color: colors.inkMuted),
         ],
       );
     } else {
-      valueWidget = Text(r.value, style: textTheme.bodySmall);
+      valueWidget = Text(r.value, style: textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600));
     }
 
     final body = Padding(
-      padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xs),
+      padding: const EdgeInsets.symmetric(
+        horizontal: HoomiSpacing.md,
+        vertical: HoomiSpacing.md,
+      ),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            r.label,
-            style: textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+          Icon(r.icon, size: 20, color: colors.inkMuted),
+          const SizedBox(width: HoomiSpacing.md),
+          Expanded(
+            child: Text(
+              r.label,
+              style: textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
+            ),
           ),
           valueWidget,
         ],
@@ -579,8 +686,7 @@ class _DetailGrid extends ConsumerWidget {
       label: 'Open location ${r.value}',
       child: InkWell(
         key: const Key('spoolDetailLocationCell'),
-        onTap: () =>
-            context.push(Routes.locationDetail_(id: r.locationId!)),
+        onTap: () => context.push(Routes.locationDetail_(id: r.locationId!)),
         child: body,
       ),
     );
@@ -589,10 +695,12 @@ class _DetailGrid extends ConsumerWidget {
 
 class _DetailRow {
   const _DetailRow({
+    required this.icon,
     required this.label,
     required this.value,
     this.locationId,
   });
+  final IconData icon;
   final String label;
   final String value;
   final String? locationId;
