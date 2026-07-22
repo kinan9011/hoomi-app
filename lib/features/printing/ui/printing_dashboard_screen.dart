@@ -29,6 +29,7 @@ import 'widgets/printing_spool_card.dart';
 import 'widgets/printing_stats_grid.dart';
 import 'widgets/printing_time_by_material_chart.dart';
 import 'widgets/printing_time_by_printer_chart.dart';
+import '../../../core/widgets/quick_action_card.dart';
 
 /// Main 3D Printing module dashboard.
 ///
@@ -259,6 +260,46 @@ class _PrintingDashboardScreenState
         ),
       ),
       builder: (_) => const PrintingBatchSpoolFormSheet(),
+    );
+  }
+
+  Widget _buildQuickActions(BuildContext context, HoomiColors colors, AppLocalizations l10n) {
+    return Wrap(
+      spacing: HoomiSpacing.md,
+      runSpacing: HoomiSpacing.md,
+      alignment: WrapAlignment.center,
+      children: [
+        QuickActionCard(
+          icon: Icons.qr_code_scanner,
+          label: l10n.printingScanSpoolFabTooltip,
+          color: colors.primary,
+          onTap: () => context.push(Routes.printingScanPrinting_),
+        ),
+        QuickActionCard(
+          icon: Icons.category_outlined,
+          label: l10n.printingMaterialsTitle,
+          color: colors.success,
+          onTap: () => context.push(Routes.printingMaterials_),
+        ),
+        QuickActionCard(
+          icon: Icons.print_outlined,
+          label: l10n.printingPrintersTitle,
+          color: colors.warning,
+          onTap: () => context.push(Routes.printingPrinters_),
+        ),
+        QuickActionCard(
+          icon: Icons.location_on_outlined,
+          label: l10n.printingLocationsTitle,
+          color: colors.info,
+          onTap: () => context.push(Routes.printingLocations_),
+        ),
+        QuickActionCard(
+          icon: Icons.inventory_2_outlined,
+          label: l10n.printingInventoryTitle,
+          color: colors.primary,
+          onTap: () => context.push(Routes.printingInventory_),
+        ),
+      ],
     );
   }
 
@@ -524,6 +565,12 @@ class _PrintingDashboardScreenState
                     ),
                     sliver: SliverList(
                       delegate: SliverChildListDelegate([
+                        Padding(
+                          padding: const EdgeInsets.only(
+                            bottom: HoomiSpacing.xl,
+                          ),
+                          child: _buildQuickActions(context, colors, l10n),
+                        ),
                         ...gatedWidgets,
                         // Active spools section header
                         SectionHeader(
