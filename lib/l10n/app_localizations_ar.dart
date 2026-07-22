@@ -12395,4 +12395,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get printingEditSpoolTitle => 'Edit Spool';
+
+  @override
+  String get printingFilamentPickerEmpty => 'لم يتم العثور على مواد';
 }

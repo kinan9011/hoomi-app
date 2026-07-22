@@ -698,5 +698,6 @@
   },
   "printingSpoolCardAutoArchivedTooltip": "Spule wurde automatisch archiviert, da leer",
   "printingSpoolCardUserArchivedTooltip": "Spule wurde manuell archiviert",
-  "dashboardMoreActions": "Weitere Aktionen"
+  "dashboardMoreActions": "Weitere Aktionen",
+  "printingFilamentPickerEmpty": "Keine Materialien gefunden"
 }

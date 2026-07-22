@@ -22831,6 +22831,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit Spool'**
   String get printingEditSpoolTitle;
+
+  /// No description provided for @printingFilamentPickerEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No materials found'**
+  String get printingFilamentPickerEmpty;
 }
 
 class _AppLocalizationsDelegate

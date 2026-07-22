@@ -3784,5 +3784,6 @@
   },
   "printingSpoolCardAutoArchivedTooltip": "تمت أرشفة البكرة تلقائياً عند نفاذها",
   "printingSpoolCardUserArchivedTooltip": "تمت أرشفة البكرة يدوياً",
-  "dashboardMoreActions": "المزيد من الإجراءات"
+  "dashboardMoreActions": "المزيد من الإجراءات",
+  "printingFilamentPickerEmpty": "لم يتم العثور على مواد"
 }

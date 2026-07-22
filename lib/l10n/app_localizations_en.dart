@@ -12425,4 +12425,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get printingEditSpoolTitle => 'Edit Spool';
+
+  @override
+  String get printingFilamentPickerEmpty => 'No materials found';
 }

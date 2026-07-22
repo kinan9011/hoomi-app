@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../data/printing_filaments_controller.dart';
 import '../../models/printing_models.dart';
 
@@ -30,43 +31,45 @@ class _PrintingFilamentPickerSheetState
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
     final state = ref.watch(printingFilamentsControllerProvider);
+    final l10n = AppLocalizations.of(context)!;
 
     return SafeArea(
-      child: Padding(
-        padding: EdgeInsets.only(
-          left: HoomiSpacing.lg,
-          right: HoomiSpacing.lg,
-          top: HoomiSpacing.lg,
-          bottom: MediaQuery.viewInsetsOf(context).bottom + HoomiSpacing.md,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Center(
-              child: Container(
-                width: 32,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: colors.surfaceAlt,
-                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              HoomiSpacing.md,
+              HoomiSpacing.md,
+              HoomiSpacing.md,
+              HoomiSpacing.md,
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    l10n.printingFilamentPickerTitle,
+                    style: textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
                 ),
-              ),
+                IconButton(
+                  icon: const Icon(Icons.close),
+                  onPressed: () => Navigator.of(context).pop(),
+                  padding: EdgeInsets.zero,
+                  constraints: const BoxConstraints(),
+                  splashRadius: 24,
+                ),
+              ],
             ),
-            const SizedBox(height: HoomiSpacing.md),
-            Text(
-              'Select Material',
-              style: textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            SizedBox(
-              height: 280,
-              child: _buildFilamentList(state.filaments, colors, textTheme),
-            ),
-          ],
-        ),
+          ),
+          const Divider(height: 1),
+          Flexible(
+            child: _buildFilamentList(state.filaments, colors, textTheme, l10n),
+          ),
+        ],
       ),
     );
   }
@@ -75,33 +78,77 @@ class _PrintingFilamentPickerSheetState
     List<FilamentOut> filaments,
     HoomiColors colors,
     TextTheme textTheme,
+    AppLocalizations l10n,
   ) {
     if (filaments.isEmpty) {
-      return Center(
-        child: Text(
-          'No materials found',
-          style: textTheme.bodyMedium?.copyWith(color: colors.inkMuted),
+      return Padding(
+        padding: const EdgeInsets.all(HoomiSpacing.lg),
+        child: Center(
+          child: Text(
+            l10n.printingFilamentPickerEmpty,
+            style: textTheme.bodyMedium?.copyWith(color: colors.inkMuted),
+          ),
         ),
       );
     }
 
     return ListView.builder(
+      shrinkWrap: true,
       itemCount: filaments.length,
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       itemBuilder: (context, index) {
         final f = filaments[index];
-        return ListTile(
-          dense: true,
-          leading: _ColorSwatch(
-            colorHex: f.colors.isNotEmpty ? f.colors.first : '',
-            colors: colors,
-          ),
-          title: Text(f.name),
-          subtitle: Text(f.material),
-          selected: f.id == widget.selectedFilamentId,
+        final isSelected = f.id == widget.selectedFilamentId;
+
+        return InkWell(
           onTap: () {
             widget.onSelected(f.id);
             Navigator.of(context).pop();
           },
+          child: Container(
+            color: isSelected
+                ? colors.primary.withValues(alpha: 0.1)
+                : Colors.transparent,
+            padding: const EdgeInsets.symmetric(
+              horizontal: HoomiSpacing.md,
+              vertical: HoomiSpacing.sm,
+            ),
+            child: Row(
+              children: [
+                _ColorSwatch(
+                  colorHex: f.colors.isNotEmpty ? f.colors.first : '',
+                  colors: colors,
+                ),
+                const SizedBox(width: HoomiSpacing.md),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        f.name,
+                        style: textTheme.bodyLarge?.copyWith(
+                          fontWeight: isSelected
+                              ? FontWeight.w600
+                              : FontWeight.w500,
+                          color: isSelected ? colors.primary : colors.ink,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        f.material,
+                        style: textTheme.bodyMedium?.copyWith(
+                          color: isSelected
+                              ? colors.primary.withValues(alpha: 0.8)
+                              : colors.inkMuted,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                if (isSelected) Icon(Icons.check_circle, color: colors.primary),
+              ],
+            ),
+          ),
         );
       },
     );
@@ -132,9 +179,16 @@ class _ColorSwatch extends StatelessWidget {
     }
 
     return Container(
-      width: 20,
-      height: 20,
-      decoration: BoxDecoration(color: swatchColor, shape: BoxShape.circle),
+      width: 24,
+      height: 24,
+      decoration: BoxDecoration(
+        color: swatchColor,
+        shape: BoxShape.circle,
+        border: Border.all(
+          color: colors.hairline.withValues(alpha: 0.5),
+          width: 1,
+        ),
+      ),
     );
   }
 }
