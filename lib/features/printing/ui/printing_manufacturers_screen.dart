@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import '../../../l10n/app_localizations.dart';
 
 import '../../../core/api/server_config_provider.dart';
 import '../../../core/env.dart';
@@ -527,7 +527,7 @@ class _ManufacturerGridCard extends StatelessWidget {
                   child: Text(
                     manufacturer.comment,
                     style: textTheme.bodyMedium?.copyWith(
-                        color: colors.foreground.withValues(alpha: 0.7)),
+                        color: colors.ink.withValues(alpha: 0.7)),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
