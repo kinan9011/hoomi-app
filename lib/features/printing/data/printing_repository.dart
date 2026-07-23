@@ -922,11 +922,6 @@ class PrintingRepository {
     final queryParameters = sourceId != null && sourceId.isNotEmpty
         ? <String, dynamic>{'sourceId': sourceId}
         : null;
-    print("importCatalogEntry");
-    print("PrintingApiPaths: ${PrintingApiPaths.importExternalFilament(externalId)}");
-    print("overrides: $overrides");
-    print("body: $body");
-    print("queryParameters: $queryParameters");
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         PrintingApiPaths.importExternalFilament(externalId),
@@ -936,7 +931,6 @@ class PrintingRepository {
       ),
       statusMap: {409: _mapFilamentNameConflict},
     );
-    print("response: $response");
     return FilamentOut.fromJson(response.data ?? const {});
   }
 

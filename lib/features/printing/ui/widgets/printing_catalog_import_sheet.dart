@@ -246,7 +246,6 @@ class _PrintingCatalogImportSheetState
             ),
             sourceId: widget.item.sourceId,
           );
-      print("result: $result");
       // ponytail: refresh the manufacturers cache *before* popping so the
       // caller (materials screen) can open the edit dialog with an up-to-date
       // dropdown list. The catalog import may have match-or-created a
