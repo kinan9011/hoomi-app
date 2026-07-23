@@ -143,21 +143,110 @@ class _PrintingCatalogScreenState extends ConsumerState<PrintingCatalogScreen> {
           physics: const AlwaysScrollableScrollPhysics(),
           slivers: [
             SliverAppBar(
-              title: Text(
-                state.selectedCount == 0
-                    ? l10n.printingCatalogTitle
-                    : '${l10n.printingCatalogTitle} (${state.selectedCount})',
-              ),
               floating: true,
               pinned: true,
+              titleSpacing: HoomiSpacing.md,
+              title: Row(
+                children: [
+                  if (state.selectedCount > 0)
+                    Text(
+                      '${l10n.printingCatalogTitle} (${state.selectedCount})',
+                    )
+                  else ...[
+                    Expanded(
+                      child: TextField(
+                        controller: _searchController,
+                        focusNode: _searchFocusNode,
+                        enabled: !state.isPreviewActive,
+                        decoration: InputDecoration(
+                          hintText: state.isPreviewActive
+                              ? l10n.printingCatalogJsonPreviewSource
+                              : l10n.printingCatalogSearchHint,
+                          prefixIcon: const Icon(Icons.search_outlined),
+                          suffixIcon: _searchFocusNode.hasFocus ||
+                                  _searchController.text.isNotEmpty
+                              ? IconButton(
+                                  tooltip: l10n.printingCatalogSearchClear,
+                                  icon: const Icon(Icons.clear),
+                                  onPressed: () {
+                                    if (_searchController.text.isNotEmpty) {
+                                      _searchController.clear();
+                                      controller.setSearchQuery('');
+                                    } else {
+                                      _searchFocusNode.unfocus();
+                                    }
+                                    setState(() {});
+                                  },
+                                )
+                              : null,
+                          filled: true,
+                          fillColor: colors.surfaceAlt,
+                          contentPadding: EdgeInsets.zero,
+                          isDense: true,
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(
+                              HoomiSpacing.radiusMd,
+                            ),
+                            borderSide: BorderSide.none,
+                          ),
+                        ),
+                        onChanged: controller.setSearchQuery,
+                      ),
+                    ),
+                    AnimatedSize(
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeOutCubic,
+                      child: _searchFocusNode.hasFocus
+                          ? const SizedBox(width: 0)
+                          : SingleChildScrollView(
+                              scrollDirection: Axis.horizontal,
+                              physics: const NeverScrollableScrollPhysics(),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const SizedBox(width: HoomiSpacing.xs),
+                                  Stack(
+                                    alignment: Alignment.center,
+                                    children: [
+                                      IconButton(
+                                        icon: const Icon(Icons.tune_outlined),
+                                        tooltip: l10n.printingCatalogFilterTitle,
+                                        onPressed: () =>
+                                            _showFilterSheet(context),
+                                      ),
+                                      if (activeFilterCount > 0)
+                                        Positioned(
+                                          top: 4,
+                                          right: 4,
+                                          child: Container(
+                                            width: 16,
+                                            height: 16,
+                                            decoration: BoxDecoration(
+                                              color: colors.accent,
+                                              shape: BoxShape.circle,
+                                            ),
+                                            child: Center(
+                                              child: Text(
+                                                '$activeFilterCount',
+                                                style: TextStyle(
+                                                  fontSize: 10,
+                                                  fontWeight: FontWeight.w700,
+                                                  color: colors.accentInk,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                    ),
+                  ],
+                ],
+              ),
               actions: [
-                IconButton(
-                  tooltip: l10n.printingCatalogRefreshSemantic,
-                  icon: const Icon(Icons.refresh),
-                  onPressed: state.isPreviewActive
-                      ? controller.resetPreview
-                      : controller.refresh,
-                ),
                 IconButton(
                   tooltip: l10n.printingCatalogJsonPreview,
                   icon: const Icon(Icons.cloud_download_outlined),
@@ -179,114 +268,6 @@ class _PrintingCatalogScreenState extends ConsumerState<PrintingCatalogScreen> {
                   ),
                 ),
               ),
-            // Search and filter row
-            SliverToBoxAdapter(
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(maxWidth: contentMaxWidth),
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      HoomiSpacing.md,
-                      HoomiSpacing.md,
-                      HoomiSpacing.md,
-                      0,
-                    ),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: TextField(
-                            controller: _searchController,
-                            focusNode: _searchFocusNode,
-                            enabled: !state.isPreviewActive,
-                            decoration: InputDecoration(
-                              hintText: state.isPreviewActive
-                                  ? l10n.printingCatalogJsonPreviewSource
-                                  : l10n.printingCatalogSearchHint,
-                              prefixIcon: const Icon(Icons.search_outlined),
-                              suffixIcon: _searchFocusNode.hasFocus ||
-                                      _searchController.text.isNotEmpty
-                                  ? IconButton(
-                                      tooltip: l10n.printingCatalogSearchClear,
-                                      icon: const Icon(Icons.clear),
-                                      onPressed: () {
-                                        if (_searchController.text.isNotEmpty) {
-                                          _searchController.clear();
-                                          controller.setSearchQuery('');
-                                        } else {
-                                          _searchFocusNode.unfocus();
-                                        }
-                                        setState(() {});
-                                      },
-                                    )
-                                  : null,
-                              filled: true,
-                              fillColor: colors.surfaceAlt,
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(
-                                  HoomiSpacing.radiusMd,
-                                ),
-                                borderSide: BorderSide.none,
-                              ),
-                            ),
-                            onChanged: controller.setSearchQuery,
-                          ),
-                        ),
-                        AnimatedSize(
-                          duration: const Duration(milliseconds: 300),
-                          curve: Curves.easeOutCubic,
-                          child: _searchFocusNode.hasFocus
-                              ? const SizedBox(width: 0)
-                              : SingleChildScrollView(
-                                  scrollDirection: Axis.horizontal,
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      const SizedBox(width: HoomiSpacing.xs),
-                                      Stack(
-                                        alignment: Alignment.center,
-                                        children: [
-                                          IconButton(
-                                            icon: const Icon(Icons.tune_outlined),
-                                            tooltip: l10n.printingCatalogFilterTitle,
-                                            onPressed: () =>
-                                                _showFilterSheet(context),
-                                          ),
-                                          if (activeFilterCount > 0)
-                                            Positioned(
-                                              top: 4,
-                                              right: 4,
-                                              child: Container(
-                                                width: 16,
-                                                height: 16,
-                                                decoration: BoxDecoration(
-                                                  color: colors.accent,
-                                                  shape: BoxShape.circle,
-                                                ),
-                                                child: Center(
-                                                  child: Text(
-                                                    '$activeFilterCount',
-                                                    style: TextStyle(
-                                                      fontSize: 10,
-                                                      fontWeight: FontWeight.w700,
-                                                      color: colors.accentInk,
-                                                    ),
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                        ],
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
             // Controls row (view toggles, select all / clear)
             SliverToBoxAdapter(
               child: Center(
