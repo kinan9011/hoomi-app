@@ -8649,5 +8649,19 @@
   },
   "locationsCatalogTypeFoodHeader": "Food",
   "locationsCatalogTypeSuppliesHeader": "Supplies",
-  "locationsCatalogTypeOtherHeader": "Other"
+  "locationsCatalogTypeOtherHeader": "Other",
+  "printingViewKanban": "Kanban View",
+  "printingViewList": "List View",
+  "printingLocationColor": "Location Color",
+  "printingLocationIcon": "Location Icon",
+  "printingRemaining": "{percent}% Remaining",
+  "@printingRemaining": {
+    "placeholders": {
+      "percent": {}
+    }
+  },
+  "printingItemTypeFilament": "Filament Spool",
+  "printingItemTypeBottle": "Resin Bottle",
+  "printingUnknownMaterial": "Unknown Material",
+  "printingEditLocation": "Edit Location"
 }

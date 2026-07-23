@@ -29,6 +29,28 @@ enum Pattern {
   sparkle,
 }
 
+// ─── Catalog Source/Conflict Enums (Phase 152, Vue parity) ──────────────────
+
+enum CatalogSourceKind {
+  @JsonValue('builtin_spoolmandb')
+  builtinSpoolmandb,
+  @JsonValue('json_url')
+  jsonUrl,
+  @JsonValue('github_repo')
+  githubRepo,
+}
+
+enum ConflictAction {
+  @JsonValue('skip')
+  skip,
+  @JsonValue('replace')
+  replace,
+  @JsonValue('merge')
+  merge,
+  @JsonValue('rename')
+  rename,
+}
+
 // ─── Filament Models ─────────────────────────────────────────────────────────
 // Backend authoritative source: `repo_filament.go`. Wire format uses
 // `manufacturerId: uuid`, `colors: [hex]` (max 5 entries, each hex-validated),
@@ -884,6 +906,7 @@ class CatalogBulkImportResult with _$CatalogBulkImportResult {
     @Default(<CatalogImportSuccess>[]) List<CatalogImportSuccess> imported,
     @Default(<CatalogImportSkip>[]) List<CatalogImportSkip> skipped,
     @Default(<CatalogImportError>[]) List<CatalogImportError> errors,
+    @Default(<CatalogConflict>[]) List<CatalogConflict> conflicts,
   }) = _CatalogBulkImportResult;
 
   factory CatalogBulkImportResult.fromJson(Map<String, dynamic> json) =>
@@ -891,15 +914,150 @@ class CatalogBulkImportResult with _$CatalogBulkImportResult {
 }
 
 @freezed
+class CatalogImportRowError with _$CatalogImportRowError {
+  const factory CatalogImportRowError({
+    @Default(0) int row,
+    int? family,
+    int? color,
+    @Default('') String message,
+  }) = _CatalogImportRowError;
+
+  factory CatalogImportRowError.fromJson(Map<String, dynamic> json) =>
+      _$CatalogImportRowErrorFromJson(json);
+}
+
+@freezed
 class CatalogSyncResult with _$CatalogSyncResult {
   const factory CatalogSyncResult({
     @Default(0) int synced,
+    int? skipped,
+    @Default(<CatalogImportRowError>[])
+    List<CatalogImportRowError> errors,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTimeOrNull)
     required DateTime fetchedAt,
   }) = _CatalogSyncResult;
 
   factory CatalogSyncResult.fromJson(Map<String, dynamic> json) =>
       _$CatalogSyncResultFromJson(json);
+}
+
+// ─── Catalog Facets + Sources (Vue parity) ────────────────────────────────────
+
+@freezed
+class CatalogFacets with _$CatalogFacets {
+  const factory CatalogFacets({
+    @Default(<String>[]) List<String> materials,
+    @Default(<String>[]) List<String> manufacturers,
+    @Default(<double>[]) List<double> diameters,
+    @Default(<String>[]) List<String> colors,
+    double? densityMin,
+    double? densityMax,
+  }) = _CatalogFacets;
+
+  factory CatalogFacets.fromJson(Map<String, dynamic> json) =>
+      _$CatalogFacetsFromJson(json);
+}
+
+@freezed
+class CatalogSource with _$CatalogSource {
+  @JsonSerializable(explicitToJson: true)
+  const factory CatalogSource({
+    required String id,
+    required String name,
+    required CatalogSourceKind kind,
+    required String url,
+    String? branch,
+    String? path,
+    @Default(true) bool enabled,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    DateTime? fetchedAt,
+    String? lastError,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    DateTime? createdAt,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    DateTime? updatedAt,
+  }) = _CatalogSource;
+
+  factory CatalogSource.fromJson(Map<String, dynamic> json) =>
+      _$CatalogSourceFromJson(json);
+}
+
+@freezed
+class CatalogSourceCreate with _$CatalogSourceCreate {
+  const factory CatalogSourceCreate({
+    required String name,
+    required CatalogSourceKind kind,
+    required String url,
+    String? branch,
+    String? path,
+  }) = _CatalogSourceCreate;
+
+  factory CatalogSourceCreate.fromJson(Map<String, dynamic> json) =>
+      _$CatalogSourceCreateFromJson(json);
+}
+
+@freezed
+class CatalogSourceUpdate with _$CatalogSourceUpdate {
+  const factory CatalogSourceUpdate({
+    String? name,
+    String? url,
+    String? branch,
+    String? path,
+    bool? enabled,
+  }) = _CatalogSourceUpdate;
+
+  factory CatalogSourceUpdate.fromJson(Map<String, dynamic> json) =>
+      _$CatalogSourceUpdateFromJson(json);
+}
+
+@freezed
+class ExistingFilamentSummary with _$ExistingFilamentSummary {
+  @JsonSerializable(explicitToJson: true)
+  const factory ExistingFilamentSummary({
+    required String id,
+    @Default('') String name,
+    @Default('') String material,
+    @Default(0) double density,
+    double? diameter,
+    @Default(<String>[]) List<String> colors,
+    @Default('') String colorName,
+    double? netWeight,
+    double? spoolWeight,
+    Finish? finish,
+    int? printTempMin,
+    int? printTempMax,
+  }) = _ExistingFilamentSummary;
+
+  factory ExistingFilamentSummary.fromJson(Map<String, dynamic> json) =>
+      _$ExistingFilamentSummaryFromJson(json);
+}
+
+@freezed
+class CatalogConflict with _$CatalogConflict {
+  @JsonSerializable(explicitToJson: true)
+  const factory CatalogConflict({
+    required String externalId,
+    required ExistingFilamentSummary existing,
+    required CatalogCandidate candidate,
+  }) = _CatalogConflict;
+
+  factory CatalogConflict.fromJson(Map<String, dynamic> json) =>
+      _$CatalogConflictFromJson(json);
+}
+
+@freezed
+class ConflictResolutionOut with _$ConflictResolutionOut {
+  @JsonSerializable(explicitToJson: true)
+  const factory ConflictResolutionOut({
+    required String externalId,
+    required CatalogCandidate candidate,
+    required ConflictAction action,
+    String? renameTo,
+    @Default(<String, dynamic>{}) Map<String, dynamic> mergeFields,
+  }) = _ConflictResolutionOut;
+
+  factory ConflictResolutionOut.fromJson(Map<String, dynamic> json) =>
+      _$ConflictResolutionOutFromJson(json);
 }
 
 // Backend authoritative source: `flutter-handoff-v1.3.md § Phase 22`. Wire

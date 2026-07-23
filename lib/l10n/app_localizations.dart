@@ -22921,6 +22921,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Other'**
   String get locationsCatalogTypeOtherHeader;
+
+  /// No description provided for @printingViewKanban.
+  ///
+  /// In en, this message translates to:
+  /// **'Kanban View'**
+  String get printingViewKanban;
+
+  /// No description provided for @printingViewList.
+  ///
+  /// In en, this message translates to:
+  /// **'List View'**
+  String get printingViewList;
+
+  /// No description provided for @printingLocationColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Location Color'**
+  String get printingLocationColor;
+
+  /// No description provided for @printingLocationIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Location Icon'**
+  String get printingLocationIcon;
+
+  /// No description provided for @printingRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% Remaining'**
+  String printingRemaining(Object percent);
+
+  /// No description provided for @printingItemTypeFilament.
+  ///
+  /// In en, this message translates to:
+  /// **'Filament Spool'**
+  String get printingItemTypeFilament;
+
+  /// No description provided for @printingItemTypeBottle.
+  ///
+  /// In en, this message translates to:
+  /// **'Resin Bottle'**
+  String get printingItemTypeBottle;
+
+  /// No description provided for @printingUnknownMaterial.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown Material'**
+  String get printingUnknownMaterial;
+
+  /// No description provided for @printingEditLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Location'**
+  String get printingEditLocation;
 }
 
 class _AppLocalizationsDelegate

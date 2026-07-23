@@ -163,6 +163,23 @@ abstract final class PrintingApiPaths {
   static const String externalBulkImport =
       '/api/v1/printing/external/filaments/bulk-import';
 
+  /// POST per-conflict resolutions returned by [CatalogConflict] (Vue parity).
+  static const String externalBulkResolve =
+      '/api/v1/printing/external/filaments/bulk-resolve';
+
+  /// GET aggregate facet counts for the catalog filters (Vue parity).
+  static const String externalFacets =
+      '/api/v1/printing/external/filaments/facets';
+
+  /// CRUD endpoints for user-managed catalog sources (Vue parity).
+  static const String catalogSources = '/api/v1/printing/catalog/sources';
+
+  static String catalogSourceById(String id) =>
+      '/api/v1/printing/catalog/sources/$id';
+
+  static String catalogSourceRefresh(String id) =>
+      '/api/v1/printing/catalog/sources/$id/refresh';
+
   /// List / create label presets for the current group.
   static const String labelPresets = '/api/v1/printing/label-presets';
 

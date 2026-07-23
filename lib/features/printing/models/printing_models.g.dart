@@ -1117,6 +1117,11 @@ _$CatalogBulkImportResultImpl _$$CatalogBulkImportResultImplFromJson(
           ?.map((e) => CatalogImportError.fromJson(e as Map<String, dynamic>))
           .toList() ??
       const <CatalogImportError>[],
+  conflicts:
+      (json['conflicts'] as List<dynamic>?)
+          ?.map((e) => CatalogConflict.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <CatalogConflict>[],
 );
 
 Map<String, dynamic> _$$CatalogBulkImportResultImplToJson(
@@ -1125,12 +1130,39 @@ Map<String, dynamic> _$$CatalogBulkImportResultImplToJson(
   'imported': instance.imported,
   'skipped': instance.skipped,
   'errors': instance.errors,
+  'conflicts': instance.conflicts,
+};
+
+_$CatalogImportRowErrorImpl _$$CatalogImportRowErrorImplFromJson(
+  Map<String, dynamic> json,
+) => _$CatalogImportRowErrorImpl(
+  row: (json['row'] as num?)?.toInt() ?? 0,
+  family: (json['family'] as num?)?.toInt(),
+  color: (json['color'] as num?)?.toInt(),
+  message: json['message'] as String? ?? '',
+);
+
+Map<String, dynamic> _$$CatalogImportRowErrorImplToJson(
+  _$CatalogImportRowErrorImpl instance,
+) => <String, dynamic>{
+  'row': instance.row,
+  'family': instance.family,
+  'color': instance.color,
+  'message': instance.message,
 };
 
 _$CatalogSyncResultImpl _$$CatalogSyncResultImplFromJson(
   Map<String, dynamic> json,
 ) => _$CatalogSyncResultImpl(
   synced: (json['synced'] as num?)?.toInt() ?? 0,
+  skipped: (json['skipped'] as num?)?.toInt(),
+  errors:
+      (json['errors'] as List<dynamic>?)
+          ?.map(
+            (e) => CatalogImportRowError.fromJson(e as Map<String, dynamic>),
+          )
+          .toList() ??
+      const <CatalogImportRowError>[],
   fetchedAt: _dateTimeFromJson(json['fetchedAt']),
 );
 
@@ -1138,7 +1170,204 @@ Map<String, dynamic> _$$CatalogSyncResultImplToJson(
   _$CatalogSyncResultImpl instance,
 ) => <String, dynamic>{
   'synced': instance.synced,
+  'skipped': instance.skipped,
+  'errors': instance.errors,
   'fetchedAt': apiDateTimeOrNull(instance.fetchedAt),
+};
+
+_$CatalogFacetsImpl _$$CatalogFacetsImplFromJson(
+  Map<String, dynamic> json,
+) => _$CatalogFacetsImpl(
+  materials:
+      (json['materials'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const <String>[],
+  manufacturers:
+      (json['manufacturers'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      const <String>[],
+  diameters:
+      (json['diameters'] as List<dynamic>?)
+          ?.map((e) => (e as num).toDouble())
+          .toList() ??
+      const <double>[],
+  colors:
+      (json['colors'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const <String>[],
+  densityMin: (json['densityMin'] as num?)?.toDouble(),
+  densityMax: (json['densityMax'] as num?)?.toDouble(),
+);
+
+Map<String, dynamic> _$$CatalogFacetsImplToJson(_$CatalogFacetsImpl instance) =>
+    <String, dynamic>{
+      'materials': instance.materials,
+      'manufacturers': instance.manufacturers,
+      'diameters': instance.diameters,
+      'colors': instance.colors,
+      'densityMin': instance.densityMin,
+      'densityMax': instance.densityMax,
+    };
+
+_$CatalogSourceImpl _$$CatalogSourceImplFromJson(Map<String, dynamic> json) =>
+    _$CatalogSourceImpl(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      kind: $enumDecode(_$CatalogSourceKindEnumMap, json['kind']),
+      url: json['url'] as String,
+      branch: json['branch'] as String?,
+      path: json['path'] as String?,
+      enabled: json['enabled'] as bool? ?? true,
+      fetchedAt: _nullableDateTimeFromJson(json['fetchedAt']),
+      lastError: json['lastError'] as String?,
+      createdAt: _nullableDateTimeFromJson(json['createdAt']),
+      updatedAt: _nullableDateTimeFromJson(json['updatedAt']),
+    );
+
+Map<String, dynamic> _$$CatalogSourceImplToJson(_$CatalogSourceImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'name': instance.name,
+      'kind': _$CatalogSourceKindEnumMap[instance.kind]!,
+      'url': instance.url,
+      'branch': instance.branch,
+      'path': instance.path,
+      'enabled': instance.enabled,
+      'fetchedAt': apiDateTimeOrNull(instance.fetchedAt),
+      'lastError': instance.lastError,
+      'createdAt': apiDateTimeOrNull(instance.createdAt),
+      'updatedAt': apiDateTimeOrNull(instance.updatedAt),
+    };
+
+const _$CatalogSourceKindEnumMap = {
+  CatalogSourceKind.builtinSpoolmandb: 'builtin_spoolmandb',
+  CatalogSourceKind.jsonUrl: 'json_url',
+  CatalogSourceKind.githubRepo: 'github_repo',
+};
+
+_$CatalogSourceCreateImpl _$$CatalogSourceCreateImplFromJson(
+  Map<String, dynamic> json,
+) => _$CatalogSourceCreateImpl(
+  name: json['name'] as String,
+  kind: $enumDecode(_$CatalogSourceKindEnumMap, json['kind']),
+  url: json['url'] as String,
+  branch: json['branch'] as String?,
+  path: json['path'] as String?,
+);
+
+Map<String, dynamic> _$$CatalogSourceCreateImplToJson(
+  _$CatalogSourceCreateImpl instance,
+) => <String, dynamic>{
+  'name': instance.name,
+  'kind': _$CatalogSourceKindEnumMap[instance.kind]!,
+  'url': instance.url,
+  'branch': instance.branch,
+  'path': instance.path,
+};
+
+_$CatalogSourceUpdateImpl _$$CatalogSourceUpdateImplFromJson(
+  Map<String, dynamic> json,
+) => _$CatalogSourceUpdateImpl(
+  name: json['name'] as String?,
+  url: json['url'] as String?,
+  branch: json['branch'] as String?,
+  path: json['path'] as String?,
+  enabled: json['enabled'] as bool?,
+);
+
+Map<String, dynamic> _$$CatalogSourceUpdateImplToJson(
+  _$CatalogSourceUpdateImpl instance,
+) => <String, dynamic>{
+  'name': instance.name,
+  'url': instance.url,
+  'branch': instance.branch,
+  'path': instance.path,
+  'enabled': instance.enabled,
+};
+
+_$ExistingFilamentSummaryImpl _$$ExistingFilamentSummaryImplFromJson(
+  Map<String, dynamic> json,
+) => _$ExistingFilamentSummaryImpl(
+  id: json['id'] as String,
+  name: json['name'] as String? ?? '',
+  material: json['material'] as String? ?? '',
+  density: (json['density'] as num?)?.toDouble() ?? 0,
+  diameter: (json['diameter'] as num?)?.toDouble(),
+  colors:
+      (json['colors'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const <String>[],
+  colorName: json['colorName'] as String? ?? '',
+  netWeight: (json['netWeight'] as num?)?.toDouble(),
+  spoolWeight: (json['spoolWeight'] as num?)?.toDouble(),
+  finish: $enumDecodeNullable(_$FinishEnumMap, json['finish']),
+  printTempMin: (json['printTempMin'] as num?)?.toInt(),
+  printTempMax: (json['printTempMax'] as num?)?.toInt(),
+);
+
+Map<String, dynamic> _$$ExistingFilamentSummaryImplToJson(
+  _$ExistingFilamentSummaryImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'name': instance.name,
+  'material': instance.material,
+  'density': instance.density,
+  'diameter': instance.diameter,
+  'colors': instance.colors,
+  'colorName': instance.colorName,
+  'netWeight': instance.netWeight,
+  'spoolWeight': instance.spoolWeight,
+  'finish': _$FinishEnumMap[instance.finish],
+  'printTempMin': instance.printTempMin,
+  'printTempMax': instance.printTempMax,
+};
+
+_$CatalogConflictImpl _$$CatalogConflictImplFromJson(
+  Map<String, dynamic> json,
+) => _$CatalogConflictImpl(
+  externalId: json['externalId'] as String,
+  existing: ExistingFilamentSummary.fromJson(
+    json['existing'] as Map<String, dynamic>,
+  ),
+  candidate: CatalogCandidate.fromJson(
+    json['candidate'] as Map<String, dynamic>,
+  ),
+);
+
+Map<String, dynamic> _$$CatalogConflictImplToJson(
+  _$CatalogConflictImpl instance,
+) => <String, dynamic>{
+  'externalId': instance.externalId,
+  'existing': instance.existing.toJson(),
+  'candidate': instance.candidate.toJson(),
+};
+
+_$ConflictResolutionOutImpl _$$ConflictResolutionOutImplFromJson(
+  Map<String, dynamic> json,
+) => _$ConflictResolutionOutImpl(
+  externalId: json['externalId'] as String,
+  candidate: CatalogCandidate.fromJson(
+    json['candidate'] as Map<String, dynamic>,
+  ),
+  action: $enumDecode(_$ConflictActionEnumMap, json['action']),
+  renameTo: json['renameTo'] as String?,
+  mergeFields:
+      json['mergeFields'] as Map<String, dynamic>? ?? const <String, dynamic>{},
+);
+
+Map<String, dynamic> _$$ConflictResolutionOutImplToJson(
+  _$ConflictResolutionOutImpl instance,
+) => <String, dynamic>{
+  'externalId': instance.externalId,
+  'candidate': instance.candidate.toJson(),
+  'action': _$ConflictActionEnumMap[instance.action]!,
+  'renameTo': instance.renameTo,
+  'mergeFields': instance.mergeFields,
+};
+
+const _$ConflictActionEnumMap = {
+  ConflictAction.skip: 'skip',
+  ConflictAction.replace: 'replace',
+  ConflictAction.merge: 'merge',
+  ConflictAction.rename: 'rename',
 };
 
 _$ExternalFilamentImpl _$$ExternalFilamentImplFromJson(

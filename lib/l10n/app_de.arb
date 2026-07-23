@@ -710,5 +710,14 @@
   "itemsFilterAssignedModulesLabel": "Module",
   "locationsCatalogTypeFoodHeader": "Lebensmittel",
   "locationsCatalogTypeSuppliesHeader": "Vorräte",
-  "locationsCatalogTypeOtherHeader": "Sonstiges"
+  "locationsCatalogTypeOtherHeader": "Sonstiges",
+  "printingViewKanban": "Kanban View",
+  "printingViewList": "List View",
+  "printingLocationColor": "Location Color",
+  "printingLocationIcon": "Location Icon",
+  "printingRemaining": "{percent}% Remaining",
+  "printingItemTypeFilament": "Filament Spool",
+  "printingItemTypeBottle": "Resin Bottle",
+  "printingUnknownMaterial": "Unknown Material",
+  "printingEditLocation": "Edit Location"
 }

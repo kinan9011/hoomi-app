@@ -12823,6 +12823,7 @@ mixin _$CatalogBulkImportResult {
   List<CatalogImportSuccess> get imported => throw _privateConstructorUsedError;
   List<CatalogImportSkip> get skipped => throw _privateConstructorUsedError;
   List<CatalogImportError> get errors => throw _privateConstructorUsedError;
+  List<CatalogConflict> get conflicts => throw _privateConstructorUsedError;
 
   /// Serializes this CatalogBulkImportResult to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -12845,6 +12846,7 @@ abstract class $CatalogBulkImportResultCopyWith<$Res> {
     List<CatalogImportSuccess> imported,
     List<CatalogImportSkip> skipped,
     List<CatalogImportError> errors,
+    List<CatalogConflict> conflicts,
   });
 }
 
@@ -12869,6 +12871,7 @@ class _$CatalogBulkImportResultCopyWithImpl<
     Object? imported = null,
     Object? skipped = null,
     Object? errors = null,
+    Object? conflicts = null,
   }) {
     return _then(
       _value.copyWith(
@@ -12884,6 +12887,10 @@ class _$CatalogBulkImportResultCopyWithImpl<
                 ? _value.errors
                 : errors // ignore: cast_nullable_to_non_nullable
                       as List<CatalogImportError>,
+            conflicts: null == conflicts
+                ? _value.conflicts
+                : conflicts // ignore: cast_nullable_to_non_nullable
+                      as List<CatalogConflict>,
           )
           as $Val,
     );
@@ -12903,6 +12910,7 @@ abstract class _$$CatalogBulkImportResultImplCopyWith<$Res>
     List<CatalogImportSuccess> imported,
     List<CatalogImportSkip> skipped,
     List<CatalogImportError> errors,
+    List<CatalogConflict> conflicts,
   });
 }
 
@@ -12927,6 +12935,7 @@ class __$$CatalogBulkImportResultImplCopyWithImpl<$Res>
     Object? imported = null,
     Object? skipped = null,
     Object? errors = null,
+    Object? conflicts = null,
   }) {
     return _then(
       _$CatalogBulkImportResultImpl(
@@ -12942,6 +12951,10 @@ class __$$CatalogBulkImportResultImplCopyWithImpl<$Res>
             ? _value._errors
             : errors // ignore: cast_nullable_to_non_nullable
                   as List<CatalogImportError>,
+        conflicts: null == conflicts
+            ? _value._conflicts
+            : conflicts // ignore: cast_nullable_to_non_nullable
+                  as List<CatalogConflict>,
       ),
     );
   }
@@ -12954,9 +12967,11 @@ class _$CatalogBulkImportResultImpl implements _CatalogBulkImportResult {
     final List<CatalogImportSuccess> imported = const <CatalogImportSuccess>[],
     final List<CatalogImportSkip> skipped = const <CatalogImportSkip>[],
     final List<CatalogImportError> errors = const <CatalogImportError>[],
+    final List<CatalogConflict> conflicts = const <CatalogConflict>[],
   }) : _imported = imported,
        _skipped = skipped,
-       _errors = errors;
+       _errors = errors,
+       _conflicts = conflicts;
 
   factory _$CatalogBulkImportResultImpl.fromJson(Map<String, dynamic> json) =>
       _$$CatalogBulkImportResultImplFromJson(json);
@@ -12988,9 +13003,18 @@ class _$CatalogBulkImportResultImpl implements _CatalogBulkImportResult {
     return EqualUnmodifiableListView(_errors);
   }
 
+  final List<CatalogConflict> _conflicts;
+  @override
+  @JsonKey()
+  List<CatalogConflict> get conflicts {
+    if (_conflicts is EqualUnmodifiableListView) return _conflicts;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_conflicts);
+  }
+
   @override
   String toString() {
-    return 'CatalogBulkImportResult(imported: $imported, skipped: $skipped, errors: $errors)';
+    return 'CatalogBulkImportResult(imported: $imported, skipped: $skipped, errors: $errors, conflicts: $conflicts)';
   }
 
   @override
@@ -13000,7 +13024,11 @@ class _$CatalogBulkImportResultImpl implements _CatalogBulkImportResult {
             other is _$CatalogBulkImportResultImpl &&
             const DeepCollectionEquality().equals(other._imported, _imported) &&
             const DeepCollectionEquality().equals(other._skipped, _skipped) &&
-            const DeepCollectionEquality().equals(other._errors, _errors));
+            const DeepCollectionEquality().equals(other._errors, _errors) &&
+            const DeepCollectionEquality().equals(
+              other._conflicts,
+              _conflicts,
+            ));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -13010,6 +13038,7 @@ class _$CatalogBulkImportResultImpl implements _CatalogBulkImportResult {
     const DeepCollectionEquality().hash(_imported),
     const DeepCollectionEquality().hash(_skipped),
     const DeepCollectionEquality().hash(_errors),
+    const DeepCollectionEquality().hash(_conflicts),
   );
 
   /// Create a copy of CatalogBulkImportResult
@@ -13034,6 +13063,7 @@ abstract class _CatalogBulkImportResult implements CatalogBulkImportResult {
     final List<CatalogImportSuccess> imported,
     final List<CatalogImportSkip> skipped,
     final List<CatalogImportError> errors,
+    final List<CatalogConflict> conflicts,
   }) = _$CatalogBulkImportResultImpl;
 
   factory _CatalogBulkImportResult.fromJson(Map<String, dynamic> json) =
@@ -13045,12 +13075,239 @@ abstract class _CatalogBulkImportResult implements CatalogBulkImportResult {
   List<CatalogImportSkip> get skipped;
   @override
   List<CatalogImportError> get errors;
+  @override
+  List<CatalogConflict> get conflicts;
 
   /// Create a copy of CatalogBulkImportResult
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$CatalogBulkImportResultImplCopyWith<_$CatalogBulkImportResultImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+CatalogImportRowError _$CatalogImportRowErrorFromJson(
+  Map<String, dynamic> json,
+) {
+  return _CatalogImportRowError.fromJson(json);
+}
+
+/// @nodoc
+mixin _$CatalogImportRowError {
+  int get row => throw _privateConstructorUsedError;
+  int? get family => throw _privateConstructorUsedError;
+  int? get color => throw _privateConstructorUsedError;
+  String get message => throw _privateConstructorUsedError;
+
+  /// Serializes this CatalogImportRowError to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of CatalogImportRowError
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $CatalogImportRowErrorCopyWith<CatalogImportRowError> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $CatalogImportRowErrorCopyWith<$Res> {
+  factory $CatalogImportRowErrorCopyWith(
+    CatalogImportRowError value,
+    $Res Function(CatalogImportRowError) then,
+  ) = _$CatalogImportRowErrorCopyWithImpl<$Res, CatalogImportRowError>;
+  @useResult
+  $Res call({int row, int? family, int? color, String message});
+}
+
+/// @nodoc
+class _$CatalogImportRowErrorCopyWithImpl<
+  $Res,
+  $Val extends CatalogImportRowError
+>
+    implements $CatalogImportRowErrorCopyWith<$Res> {
+  _$CatalogImportRowErrorCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of CatalogImportRowError
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? row = null,
+    Object? family = freezed,
+    Object? color = freezed,
+    Object? message = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            row: null == row
+                ? _value.row
+                : row // ignore: cast_nullable_to_non_nullable
+                      as int,
+            family: freezed == family
+                ? _value.family
+                : family // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            color: freezed == color
+                ? _value.color
+                : color // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            message: null == message
+                ? _value.message
+                : message // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$CatalogImportRowErrorImplCopyWith<$Res>
+    implements $CatalogImportRowErrorCopyWith<$Res> {
+  factory _$$CatalogImportRowErrorImplCopyWith(
+    _$CatalogImportRowErrorImpl value,
+    $Res Function(_$CatalogImportRowErrorImpl) then,
+  ) = __$$CatalogImportRowErrorImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({int row, int? family, int? color, String message});
+}
+
+/// @nodoc
+class __$$CatalogImportRowErrorImplCopyWithImpl<$Res>
+    extends
+        _$CatalogImportRowErrorCopyWithImpl<$Res, _$CatalogImportRowErrorImpl>
+    implements _$$CatalogImportRowErrorImplCopyWith<$Res> {
+  __$$CatalogImportRowErrorImplCopyWithImpl(
+    _$CatalogImportRowErrorImpl _value,
+    $Res Function(_$CatalogImportRowErrorImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of CatalogImportRowError
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? row = null,
+    Object? family = freezed,
+    Object? color = freezed,
+    Object? message = null,
+  }) {
+    return _then(
+      _$CatalogImportRowErrorImpl(
+        row: null == row
+            ? _value.row
+            : row // ignore: cast_nullable_to_non_nullable
+                  as int,
+        family: freezed == family
+            ? _value.family
+            : family // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        color: freezed == color
+            ? _value.color
+            : color // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        message: null == message
+            ? _value.message
+            : message // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$CatalogImportRowErrorImpl implements _CatalogImportRowError {
+  const _$CatalogImportRowErrorImpl({
+    this.row = 0,
+    this.family,
+    this.color,
+    this.message = '',
+  });
+
+  factory _$CatalogImportRowErrorImpl.fromJson(Map<String, dynamic> json) =>
+      _$$CatalogImportRowErrorImplFromJson(json);
+
+  @override
+  @JsonKey()
+  final int row;
+  @override
+  final int? family;
+  @override
+  final int? color;
+  @override
+  @JsonKey()
+  final String message;
+
+  @override
+  String toString() {
+    return 'CatalogImportRowError(row: $row, family: $family, color: $color, message: $message)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$CatalogImportRowErrorImpl &&
+            (identical(other.row, row) || other.row == row) &&
+            (identical(other.family, family) || other.family == family) &&
+            (identical(other.color, color) || other.color == color) &&
+            (identical(other.message, message) || other.message == message));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, row, family, color, message);
+
+  /// Create a copy of CatalogImportRowError
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$CatalogImportRowErrorImplCopyWith<_$CatalogImportRowErrorImpl>
+  get copyWith =>
+      __$$CatalogImportRowErrorImplCopyWithImpl<_$CatalogImportRowErrorImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$CatalogImportRowErrorImplToJson(this);
+  }
+}
+
+abstract class _CatalogImportRowError implements CatalogImportRowError {
+  const factory _CatalogImportRowError({
+    final int row,
+    final int? family,
+    final int? color,
+    final String message,
+  }) = _$CatalogImportRowErrorImpl;
+
+  factory _CatalogImportRowError.fromJson(Map<String, dynamic> json) =
+      _$CatalogImportRowErrorImpl.fromJson;
+
+  @override
+  int get row;
+  @override
+  int? get family;
+  @override
+  int? get color;
+  @override
+  String get message;
+
+  /// Create a copy of CatalogImportRowError
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$CatalogImportRowErrorImplCopyWith<_$CatalogImportRowErrorImpl>
   get copyWith => throw _privateConstructorUsedError;
 }
 
@@ -13061,6 +13318,8 @@ CatalogSyncResult _$CatalogSyncResultFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$CatalogSyncResult {
   int get synced => throw _privateConstructorUsedError;
+  int? get skipped => throw _privateConstructorUsedError;
+  List<CatalogImportRowError> get errors => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime get fetchedAt => throw _privateConstructorUsedError;
 
@@ -13083,6 +13342,8 @@ abstract class $CatalogSyncResultCopyWith<$Res> {
   @useResult
   $Res call({
     int synced,
+    int? skipped,
+    List<CatalogImportRowError> errors,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime fetchedAt,
   });
@@ -13102,13 +13363,26 @@ class _$CatalogSyncResultCopyWithImpl<$Res, $Val extends CatalogSyncResult>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? synced = null, Object? fetchedAt = null}) {
+  $Res call({
+    Object? synced = null,
+    Object? skipped = freezed,
+    Object? errors = null,
+    Object? fetchedAt = null,
+  }) {
     return _then(
       _value.copyWith(
             synced: null == synced
                 ? _value.synced
                 : synced // ignore: cast_nullable_to_non_nullable
                       as int,
+            skipped: freezed == skipped
+                ? _value.skipped
+                : skipped // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            errors: null == errors
+                ? _value.errors
+                : errors // ignore: cast_nullable_to_non_nullable
+                      as List<CatalogImportRowError>,
             fetchedAt: null == fetchedAt
                 ? _value.fetchedAt
                 : fetchedAt // ignore: cast_nullable_to_non_nullable
@@ -13130,6 +13404,8 @@ abstract class _$$CatalogSyncResultImplCopyWith<$Res>
   @useResult
   $Res call({
     int synced,
+    int? skipped,
+    List<CatalogImportRowError> errors,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime fetchedAt,
   });
@@ -13148,13 +13424,26 @@ class __$$CatalogSyncResultImplCopyWithImpl<$Res>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? synced = null, Object? fetchedAt = null}) {
+  $Res call({
+    Object? synced = null,
+    Object? skipped = freezed,
+    Object? errors = null,
+    Object? fetchedAt = null,
+  }) {
     return _then(
       _$CatalogSyncResultImpl(
         synced: null == synced
             ? _value.synced
             : synced // ignore: cast_nullable_to_non_nullable
                   as int,
+        skipped: freezed == skipped
+            ? _value.skipped
+            : skipped // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        errors: null == errors
+            ? _value._errors
+            : errors // ignore: cast_nullable_to_non_nullable
+                  as List<CatalogImportRowError>,
         fetchedAt: null == fetchedAt
             ? _value.fetchedAt
             : fetchedAt // ignore: cast_nullable_to_non_nullable
@@ -13169,9 +13458,11 @@ class __$$CatalogSyncResultImplCopyWithImpl<$Res>
 class _$CatalogSyncResultImpl implements _CatalogSyncResult {
   const _$CatalogSyncResultImpl({
     this.synced = 0,
+    this.skipped,
+    final List<CatalogImportRowError> errors = const <CatalogImportRowError>[],
     @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTimeOrNull)
     required this.fetchedAt,
-  });
+  }) : _errors = errors;
 
   factory _$CatalogSyncResultImpl.fromJson(Map<String, dynamic> json) =>
       _$$CatalogSyncResultImplFromJson(json);
@@ -13180,12 +13471,23 @@ class _$CatalogSyncResultImpl implements _CatalogSyncResult {
   @JsonKey()
   final int synced;
   @override
+  final int? skipped;
+  final List<CatalogImportRowError> _errors;
+  @override
+  @JsonKey()
+  List<CatalogImportRowError> get errors {
+    if (_errors is EqualUnmodifiableListView) return _errors;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_errors);
+  }
+
+  @override
   @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime fetchedAt;
 
   @override
   String toString() {
-    return 'CatalogSyncResult(synced: $synced, fetchedAt: $fetchedAt)';
+    return 'CatalogSyncResult(synced: $synced, skipped: $skipped, errors: $errors, fetchedAt: $fetchedAt)';
   }
 
   @override
@@ -13194,13 +13496,21 @@ class _$CatalogSyncResultImpl implements _CatalogSyncResult {
         (other.runtimeType == runtimeType &&
             other is _$CatalogSyncResultImpl &&
             (identical(other.synced, synced) || other.synced == synced) &&
+            (identical(other.skipped, skipped) || other.skipped == skipped) &&
+            const DeepCollectionEquality().equals(other._errors, _errors) &&
             (identical(other.fetchedAt, fetchedAt) ||
                 other.fetchedAt == fetchedAt));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, synced, fetchedAt);
+  int get hashCode => Object.hash(
+    runtimeType,
+    synced,
+    skipped,
+    const DeepCollectionEquality().hash(_errors),
+    fetchedAt,
+  );
 
   /// Create a copy of CatalogSyncResult
   /// with the given fields replaced by the non-null parameter values.
@@ -13222,6 +13532,8 @@ class _$CatalogSyncResultImpl implements _CatalogSyncResult {
 abstract class _CatalogSyncResult implements CatalogSyncResult {
   const factory _CatalogSyncResult({
     final int synced,
+    final int? skipped,
+    final List<CatalogImportRowError> errors,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTimeOrNull)
     required final DateTime fetchedAt,
   }) = _$CatalogSyncResultImpl;
@@ -13232,6 +13544,10 @@ abstract class _CatalogSyncResult implements CatalogSyncResult {
   @override
   int get synced;
   @override
+  int? get skipped;
+  @override
+  List<CatalogImportRowError> get errors;
+  @override
   @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime get fetchedAt;
 
@@ -13241,6 +13557,2169 @@ abstract class _CatalogSyncResult implements CatalogSyncResult {
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$CatalogSyncResultImplCopyWith<_$CatalogSyncResultImpl> get copyWith =>
       throw _privateConstructorUsedError;
+}
+
+CatalogFacets _$CatalogFacetsFromJson(Map<String, dynamic> json) {
+  return _CatalogFacets.fromJson(json);
+}
+
+/// @nodoc
+mixin _$CatalogFacets {
+  List<String> get materials => throw _privateConstructorUsedError;
+  List<String> get manufacturers => throw _privateConstructorUsedError;
+  List<double> get diameters => throw _privateConstructorUsedError;
+  List<String> get colors => throw _privateConstructorUsedError;
+  double? get densityMin => throw _privateConstructorUsedError;
+  double? get densityMax => throw _privateConstructorUsedError;
+
+  /// Serializes this CatalogFacets to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of CatalogFacets
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $CatalogFacetsCopyWith<CatalogFacets> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $CatalogFacetsCopyWith<$Res> {
+  factory $CatalogFacetsCopyWith(
+    CatalogFacets value,
+    $Res Function(CatalogFacets) then,
+  ) = _$CatalogFacetsCopyWithImpl<$Res, CatalogFacets>;
+  @useResult
+  $Res call({
+    List<String> materials,
+    List<String> manufacturers,
+    List<double> diameters,
+    List<String> colors,
+    double? densityMin,
+    double? densityMax,
+  });
+}
+
+/// @nodoc
+class _$CatalogFacetsCopyWithImpl<$Res, $Val extends CatalogFacets>
+    implements $CatalogFacetsCopyWith<$Res> {
+  _$CatalogFacetsCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of CatalogFacets
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? materials = null,
+    Object? manufacturers = null,
+    Object? diameters = null,
+    Object? colors = null,
+    Object? densityMin = freezed,
+    Object? densityMax = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            materials: null == materials
+                ? _value.materials
+                : materials // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+            manufacturers: null == manufacturers
+                ? _value.manufacturers
+                : manufacturers // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+            diameters: null == diameters
+                ? _value.diameters
+                : diameters // ignore: cast_nullable_to_non_nullable
+                      as List<double>,
+            colors: null == colors
+                ? _value.colors
+                : colors // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+            densityMin: freezed == densityMin
+                ? _value.densityMin
+                : densityMin // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            densityMax: freezed == densityMax
+                ? _value.densityMax
+                : densityMax // ignore: cast_nullable_to_non_nullable
+                      as double?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$CatalogFacetsImplCopyWith<$Res>
+    implements $CatalogFacetsCopyWith<$Res> {
+  factory _$$CatalogFacetsImplCopyWith(
+    _$CatalogFacetsImpl value,
+    $Res Function(_$CatalogFacetsImpl) then,
+  ) = __$$CatalogFacetsImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    List<String> materials,
+    List<String> manufacturers,
+    List<double> diameters,
+    List<String> colors,
+    double? densityMin,
+    double? densityMax,
+  });
+}
+
+/// @nodoc
+class __$$CatalogFacetsImplCopyWithImpl<$Res>
+    extends _$CatalogFacetsCopyWithImpl<$Res, _$CatalogFacetsImpl>
+    implements _$$CatalogFacetsImplCopyWith<$Res> {
+  __$$CatalogFacetsImplCopyWithImpl(
+    _$CatalogFacetsImpl _value,
+    $Res Function(_$CatalogFacetsImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of CatalogFacets
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? materials = null,
+    Object? manufacturers = null,
+    Object? diameters = null,
+    Object? colors = null,
+    Object? densityMin = freezed,
+    Object? densityMax = freezed,
+  }) {
+    return _then(
+      _$CatalogFacetsImpl(
+        materials: null == materials
+            ? _value._materials
+            : materials // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        manufacturers: null == manufacturers
+            ? _value._manufacturers
+            : manufacturers // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        diameters: null == diameters
+            ? _value._diameters
+            : diameters // ignore: cast_nullable_to_non_nullable
+                  as List<double>,
+        colors: null == colors
+            ? _value._colors
+            : colors // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        densityMin: freezed == densityMin
+            ? _value.densityMin
+            : densityMin // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        densityMax: freezed == densityMax
+            ? _value.densityMax
+            : densityMax // ignore: cast_nullable_to_non_nullable
+                  as double?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$CatalogFacetsImpl implements _CatalogFacets {
+  const _$CatalogFacetsImpl({
+    final List<String> materials = const <String>[],
+    final List<String> manufacturers = const <String>[],
+    final List<double> diameters = const <double>[],
+    final List<String> colors = const <String>[],
+    this.densityMin,
+    this.densityMax,
+  }) : _materials = materials,
+       _manufacturers = manufacturers,
+       _diameters = diameters,
+       _colors = colors;
+
+  factory _$CatalogFacetsImpl.fromJson(Map<String, dynamic> json) =>
+      _$$CatalogFacetsImplFromJson(json);
+
+  final List<String> _materials;
+  @override
+  @JsonKey()
+  List<String> get materials {
+    if (_materials is EqualUnmodifiableListView) return _materials;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_materials);
+  }
+
+  final List<String> _manufacturers;
+  @override
+  @JsonKey()
+  List<String> get manufacturers {
+    if (_manufacturers is EqualUnmodifiableListView) return _manufacturers;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_manufacturers);
+  }
+
+  final List<double> _diameters;
+  @override
+  @JsonKey()
+  List<double> get diameters {
+    if (_diameters is EqualUnmodifiableListView) return _diameters;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_diameters);
+  }
+
+  final List<String> _colors;
+  @override
+  @JsonKey()
+  List<String> get colors {
+    if (_colors is EqualUnmodifiableListView) return _colors;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_colors);
+  }
+
+  @override
+  final double? densityMin;
+  @override
+  final double? densityMax;
+
+  @override
+  String toString() {
+    return 'CatalogFacets(materials: $materials, manufacturers: $manufacturers, diameters: $diameters, colors: $colors, densityMin: $densityMin, densityMax: $densityMax)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$CatalogFacetsImpl &&
+            const DeepCollectionEquality().equals(
+              other._materials,
+              _materials,
+            ) &&
+            const DeepCollectionEquality().equals(
+              other._manufacturers,
+              _manufacturers,
+            ) &&
+            const DeepCollectionEquality().equals(
+              other._diameters,
+              _diameters,
+            ) &&
+            const DeepCollectionEquality().equals(other._colors, _colors) &&
+            (identical(other.densityMin, densityMin) ||
+                other.densityMin == densityMin) &&
+            (identical(other.densityMax, densityMax) ||
+                other.densityMax == densityMax));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    const DeepCollectionEquality().hash(_materials),
+    const DeepCollectionEquality().hash(_manufacturers),
+    const DeepCollectionEquality().hash(_diameters),
+    const DeepCollectionEquality().hash(_colors),
+    densityMin,
+    densityMax,
+  );
+
+  /// Create a copy of CatalogFacets
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$CatalogFacetsImplCopyWith<_$CatalogFacetsImpl> get copyWith =>
+      __$$CatalogFacetsImplCopyWithImpl<_$CatalogFacetsImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$CatalogFacetsImplToJson(this);
+  }
+}
+
+abstract class _CatalogFacets implements CatalogFacets {
+  const factory _CatalogFacets({
+    final List<String> materials,
+    final List<String> manufacturers,
+    final List<double> diameters,
+    final List<String> colors,
+    final double? densityMin,
+    final double? densityMax,
+  }) = _$CatalogFacetsImpl;
+
+  factory _CatalogFacets.fromJson(Map<String, dynamic> json) =
+      _$CatalogFacetsImpl.fromJson;
+
+  @override
+  List<String> get materials;
+  @override
+  List<String> get manufacturers;
+  @override
+  List<double> get diameters;
+  @override
+  List<String> get colors;
+  @override
+  double? get densityMin;
+  @override
+  double? get densityMax;
+
+  /// Create a copy of CatalogFacets
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$CatalogFacetsImplCopyWith<_$CatalogFacetsImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+CatalogSource _$CatalogSourceFromJson(Map<String, dynamic> json) {
+  return _CatalogSource.fromJson(json);
+}
+
+/// @nodoc
+mixin _$CatalogSource {
+  String get id => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  CatalogSourceKind get kind => throw _privateConstructorUsedError;
+  String get url => throw _privateConstructorUsedError;
+  String? get branch => throw _privateConstructorUsedError;
+  String? get path => throw _privateConstructorUsedError;
+  bool get enabled => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  DateTime? get fetchedAt => throw _privateConstructorUsedError;
+  String? get lastError => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  DateTime? get createdAt => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  DateTime? get updatedAt => throw _privateConstructorUsedError;
+
+  /// Serializes this CatalogSource to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of CatalogSource
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $CatalogSourceCopyWith<CatalogSource> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $CatalogSourceCopyWith<$Res> {
+  factory $CatalogSourceCopyWith(
+    CatalogSource value,
+    $Res Function(CatalogSource) then,
+  ) = _$CatalogSourceCopyWithImpl<$Res, CatalogSource>;
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    CatalogSourceKind kind,
+    String url,
+    String? branch,
+    String? path,
+    bool enabled,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    DateTime? fetchedAt,
+    String? lastError,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    DateTime? createdAt,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    DateTime? updatedAt,
+  });
+}
+
+/// @nodoc
+class _$CatalogSourceCopyWithImpl<$Res, $Val extends CatalogSource>
+    implements $CatalogSourceCopyWith<$Res> {
+  _$CatalogSourceCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of CatalogSource
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? kind = null,
+    Object? url = null,
+    Object? branch = freezed,
+    Object? path = freezed,
+    Object? enabled = null,
+    Object? fetchedAt = freezed,
+    Object? lastError = freezed,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            kind: null == kind
+                ? _value.kind
+                : kind // ignore: cast_nullable_to_non_nullable
+                      as CatalogSourceKind,
+            url: null == url
+                ? _value.url
+                : url // ignore: cast_nullable_to_non_nullable
+                      as String,
+            branch: freezed == branch
+                ? _value.branch
+                : branch // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            path: freezed == path
+                ? _value.path
+                : path // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            enabled: null == enabled
+                ? _value.enabled
+                : enabled // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            fetchedAt: freezed == fetchedAt
+                ? _value.fetchedAt
+                : fetchedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            lastError: freezed == lastError
+                ? _value.lastError
+                : lastError // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            createdAt: freezed == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            updatedAt: freezed == updatedAt
+                ? _value.updatedAt
+                : updatedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$CatalogSourceImplCopyWith<$Res>
+    implements $CatalogSourceCopyWith<$Res> {
+  factory _$$CatalogSourceImplCopyWith(
+    _$CatalogSourceImpl value,
+    $Res Function(_$CatalogSourceImpl) then,
+  ) = __$$CatalogSourceImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    CatalogSourceKind kind,
+    String url,
+    String? branch,
+    String? path,
+    bool enabled,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    DateTime? fetchedAt,
+    String? lastError,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    DateTime? createdAt,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    DateTime? updatedAt,
+  });
+}
+
+/// @nodoc
+class __$$CatalogSourceImplCopyWithImpl<$Res>
+    extends _$CatalogSourceCopyWithImpl<$Res, _$CatalogSourceImpl>
+    implements _$$CatalogSourceImplCopyWith<$Res> {
+  __$$CatalogSourceImplCopyWithImpl(
+    _$CatalogSourceImpl _value,
+    $Res Function(_$CatalogSourceImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of CatalogSource
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? kind = null,
+    Object? url = null,
+    Object? branch = freezed,
+    Object? path = freezed,
+    Object? enabled = null,
+    Object? fetchedAt = freezed,
+    Object? lastError = freezed,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+  }) {
+    return _then(
+      _$CatalogSourceImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        kind: null == kind
+            ? _value.kind
+            : kind // ignore: cast_nullable_to_non_nullable
+                  as CatalogSourceKind,
+        url: null == url
+            ? _value.url
+            : url // ignore: cast_nullable_to_non_nullable
+                  as String,
+        branch: freezed == branch
+            ? _value.branch
+            : branch // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        path: freezed == path
+            ? _value.path
+            : path // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        enabled: null == enabled
+            ? _value.enabled
+            : enabled // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        fetchedAt: freezed == fetchedAt
+            ? _value.fetchedAt
+            : fetchedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        lastError: freezed == lastError
+            ? _value.lastError
+            : lastError // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        createdAt: freezed == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        updatedAt: freezed == updatedAt
+            ? _value.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+@JsonSerializable(explicitToJson: true)
+class _$CatalogSourceImpl implements _CatalogSource {
+  const _$CatalogSourceImpl({
+    required this.id,
+    required this.name,
+    required this.kind,
+    required this.url,
+    this.branch,
+    this.path,
+    this.enabled = true,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    this.fetchedAt,
+    this.lastError,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    this.createdAt,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    this.updatedAt,
+  });
+
+  factory _$CatalogSourceImpl.fromJson(Map<String, dynamic> json) =>
+      _$$CatalogSourceImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String name;
+  @override
+  final CatalogSourceKind kind;
+  @override
+  final String url;
+  @override
+  final String? branch;
+  @override
+  final String? path;
+  @override
+  @JsonKey()
+  final bool enabled;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  final DateTime? fetchedAt;
+  @override
+  final String? lastError;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  final DateTime? createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  final DateTime? updatedAt;
+
+  @override
+  String toString() {
+    return 'CatalogSource(id: $id, name: $name, kind: $kind, url: $url, branch: $branch, path: $path, enabled: $enabled, fetchedAt: $fetchedAt, lastError: $lastError, createdAt: $createdAt, updatedAt: $updatedAt)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$CatalogSourceImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.kind, kind) || other.kind == kind) &&
+            (identical(other.url, url) || other.url == url) &&
+            (identical(other.branch, branch) || other.branch == branch) &&
+            (identical(other.path, path) || other.path == path) &&
+            (identical(other.enabled, enabled) || other.enabled == enabled) &&
+            (identical(other.fetchedAt, fetchedAt) ||
+                other.fetchedAt == fetchedAt) &&
+            (identical(other.lastError, lastError) ||
+                other.lastError == lastError) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    name,
+    kind,
+    url,
+    branch,
+    path,
+    enabled,
+    fetchedAt,
+    lastError,
+    createdAt,
+    updatedAt,
+  );
+
+  /// Create a copy of CatalogSource
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$CatalogSourceImplCopyWith<_$CatalogSourceImpl> get copyWith =>
+      __$$CatalogSourceImplCopyWithImpl<_$CatalogSourceImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$CatalogSourceImplToJson(this);
+  }
+}
+
+abstract class _CatalogSource implements CatalogSource {
+  const factory _CatalogSource({
+    required final String id,
+    required final String name,
+    required final CatalogSourceKind kind,
+    required final String url,
+    final String? branch,
+    final String? path,
+    final bool enabled,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    final DateTime? fetchedAt,
+    final String? lastError,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    final DateTime? createdAt,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+    final DateTime? updatedAt,
+  }) = _$CatalogSourceImpl;
+
+  factory _CatalogSource.fromJson(Map<String, dynamic> json) =
+      _$CatalogSourceImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get name;
+  @override
+  CatalogSourceKind get kind;
+  @override
+  String get url;
+  @override
+  String? get branch;
+  @override
+  String? get path;
+  @override
+  bool get enabled;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  DateTime? get fetchedAt;
+  @override
+  String? get lastError;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  DateTime? get createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
+  DateTime? get updatedAt;
+
+  /// Create a copy of CatalogSource
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$CatalogSourceImplCopyWith<_$CatalogSourceImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+CatalogSourceCreate _$CatalogSourceCreateFromJson(Map<String, dynamic> json) {
+  return _CatalogSourceCreate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$CatalogSourceCreate {
+  String get name => throw _privateConstructorUsedError;
+  CatalogSourceKind get kind => throw _privateConstructorUsedError;
+  String get url => throw _privateConstructorUsedError;
+  String? get branch => throw _privateConstructorUsedError;
+  String? get path => throw _privateConstructorUsedError;
+
+  /// Serializes this CatalogSourceCreate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of CatalogSourceCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $CatalogSourceCreateCopyWith<CatalogSourceCreate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $CatalogSourceCreateCopyWith<$Res> {
+  factory $CatalogSourceCreateCopyWith(
+    CatalogSourceCreate value,
+    $Res Function(CatalogSourceCreate) then,
+  ) = _$CatalogSourceCreateCopyWithImpl<$Res, CatalogSourceCreate>;
+  @useResult
+  $Res call({
+    String name,
+    CatalogSourceKind kind,
+    String url,
+    String? branch,
+    String? path,
+  });
+}
+
+/// @nodoc
+class _$CatalogSourceCreateCopyWithImpl<$Res, $Val extends CatalogSourceCreate>
+    implements $CatalogSourceCreateCopyWith<$Res> {
+  _$CatalogSourceCreateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of CatalogSourceCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? kind = null,
+    Object? url = null,
+    Object? branch = freezed,
+    Object? path = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            kind: null == kind
+                ? _value.kind
+                : kind // ignore: cast_nullable_to_non_nullable
+                      as CatalogSourceKind,
+            url: null == url
+                ? _value.url
+                : url // ignore: cast_nullable_to_non_nullable
+                      as String,
+            branch: freezed == branch
+                ? _value.branch
+                : branch // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            path: freezed == path
+                ? _value.path
+                : path // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$CatalogSourceCreateImplCopyWith<$Res>
+    implements $CatalogSourceCreateCopyWith<$Res> {
+  factory _$$CatalogSourceCreateImplCopyWith(
+    _$CatalogSourceCreateImpl value,
+    $Res Function(_$CatalogSourceCreateImpl) then,
+  ) = __$$CatalogSourceCreateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String name,
+    CatalogSourceKind kind,
+    String url,
+    String? branch,
+    String? path,
+  });
+}
+
+/// @nodoc
+class __$$CatalogSourceCreateImplCopyWithImpl<$Res>
+    extends _$CatalogSourceCreateCopyWithImpl<$Res, _$CatalogSourceCreateImpl>
+    implements _$$CatalogSourceCreateImplCopyWith<$Res> {
+  __$$CatalogSourceCreateImplCopyWithImpl(
+    _$CatalogSourceCreateImpl _value,
+    $Res Function(_$CatalogSourceCreateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of CatalogSourceCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? kind = null,
+    Object? url = null,
+    Object? branch = freezed,
+    Object? path = freezed,
+  }) {
+    return _then(
+      _$CatalogSourceCreateImpl(
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        kind: null == kind
+            ? _value.kind
+            : kind // ignore: cast_nullable_to_non_nullable
+                  as CatalogSourceKind,
+        url: null == url
+            ? _value.url
+            : url // ignore: cast_nullable_to_non_nullable
+                  as String,
+        branch: freezed == branch
+            ? _value.branch
+            : branch // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        path: freezed == path
+            ? _value.path
+            : path // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$CatalogSourceCreateImpl implements _CatalogSourceCreate {
+  const _$CatalogSourceCreateImpl({
+    required this.name,
+    required this.kind,
+    required this.url,
+    this.branch,
+    this.path,
+  });
+
+  factory _$CatalogSourceCreateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$CatalogSourceCreateImplFromJson(json);
+
+  @override
+  final String name;
+  @override
+  final CatalogSourceKind kind;
+  @override
+  final String url;
+  @override
+  final String? branch;
+  @override
+  final String? path;
+
+  @override
+  String toString() {
+    return 'CatalogSourceCreate(name: $name, kind: $kind, url: $url, branch: $branch, path: $path)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$CatalogSourceCreateImpl &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.kind, kind) || other.kind == kind) &&
+            (identical(other.url, url) || other.url == url) &&
+            (identical(other.branch, branch) || other.branch == branch) &&
+            (identical(other.path, path) || other.path == path));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, name, kind, url, branch, path);
+
+  /// Create a copy of CatalogSourceCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$CatalogSourceCreateImplCopyWith<_$CatalogSourceCreateImpl> get copyWith =>
+      __$$CatalogSourceCreateImplCopyWithImpl<_$CatalogSourceCreateImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$CatalogSourceCreateImplToJson(this);
+  }
+}
+
+abstract class _CatalogSourceCreate implements CatalogSourceCreate {
+  const factory _CatalogSourceCreate({
+    required final String name,
+    required final CatalogSourceKind kind,
+    required final String url,
+    final String? branch,
+    final String? path,
+  }) = _$CatalogSourceCreateImpl;
+
+  factory _CatalogSourceCreate.fromJson(Map<String, dynamic> json) =
+      _$CatalogSourceCreateImpl.fromJson;
+
+  @override
+  String get name;
+  @override
+  CatalogSourceKind get kind;
+  @override
+  String get url;
+  @override
+  String? get branch;
+  @override
+  String? get path;
+
+  /// Create a copy of CatalogSourceCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$CatalogSourceCreateImplCopyWith<_$CatalogSourceCreateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+CatalogSourceUpdate _$CatalogSourceUpdateFromJson(Map<String, dynamic> json) {
+  return _CatalogSourceUpdate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$CatalogSourceUpdate {
+  String? get name => throw _privateConstructorUsedError;
+  String? get url => throw _privateConstructorUsedError;
+  String? get branch => throw _privateConstructorUsedError;
+  String? get path => throw _privateConstructorUsedError;
+  bool? get enabled => throw _privateConstructorUsedError;
+
+  /// Serializes this CatalogSourceUpdate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of CatalogSourceUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $CatalogSourceUpdateCopyWith<CatalogSourceUpdate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $CatalogSourceUpdateCopyWith<$Res> {
+  factory $CatalogSourceUpdateCopyWith(
+    CatalogSourceUpdate value,
+    $Res Function(CatalogSourceUpdate) then,
+  ) = _$CatalogSourceUpdateCopyWithImpl<$Res, CatalogSourceUpdate>;
+  @useResult
+  $Res call({
+    String? name,
+    String? url,
+    String? branch,
+    String? path,
+    bool? enabled,
+  });
+}
+
+/// @nodoc
+class _$CatalogSourceUpdateCopyWithImpl<$Res, $Val extends CatalogSourceUpdate>
+    implements $CatalogSourceUpdateCopyWith<$Res> {
+  _$CatalogSourceUpdateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of CatalogSourceUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = freezed,
+    Object? url = freezed,
+    Object? branch = freezed,
+    Object? path = freezed,
+    Object? enabled = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            name: freezed == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            url: freezed == url
+                ? _value.url
+                : url // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            branch: freezed == branch
+                ? _value.branch
+                : branch // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            path: freezed == path
+                ? _value.path
+                : path // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            enabled: freezed == enabled
+                ? _value.enabled
+                : enabled // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$CatalogSourceUpdateImplCopyWith<$Res>
+    implements $CatalogSourceUpdateCopyWith<$Res> {
+  factory _$$CatalogSourceUpdateImplCopyWith(
+    _$CatalogSourceUpdateImpl value,
+    $Res Function(_$CatalogSourceUpdateImpl) then,
+  ) = __$$CatalogSourceUpdateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String? name,
+    String? url,
+    String? branch,
+    String? path,
+    bool? enabled,
+  });
+}
+
+/// @nodoc
+class __$$CatalogSourceUpdateImplCopyWithImpl<$Res>
+    extends _$CatalogSourceUpdateCopyWithImpl<$Res, _$CatalogSourceUpdateImpl>
+    implements _$$CatalogSourceUpdateImplCopyWith<$Res> {
+  __$$CatalogSourceUpdateImplCopyWithImpl(
+    _$CatalogSourceUpdateImpl _value,
+    $Res Function(_$CatalogSourceUpdateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of CatalogSourceUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = freezed,
+    Object? url = freezed,
+    Object? branch = freezed,
+    Object? path = freezed,
+    Object? enabled = freezed,
+  }) {
+    return _then(
+      _$CatalogSourceUpdateImpl(
+        name: freezed == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        url: freezed == url
+            ? _value.url
+            : url // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        branch: freezed == branch
+            ? _value.branch
+            : branch // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        path: freezed == path
+            ? _value.path
+            : path // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        enabled: freezed == enabled
+            ? _value.enabled
+            : enabled // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$CatalogSourceUpdateImpl implements _CatalogSourceUpdate {
+  const _$CatalogSourceUpdateImpl({
+    this.name,
+    this.url,
+    this.branch,
+    this.path,
+    this.enabled,
+  });
+
+  factory _$CatalogSourceUpdateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$CatalogSourceUpdateImplFromJson(json);
+
+  @override
+  final String? name;
+  @override
+  final String? url;
+  @override
+  final String? branch;
+  @override
+  final String? path;
+  @override
+  final bool? enabled;
+
+  @override
+  String toString() {
+    return 'CatalogSourceUpdate(name: $name, url: $url, branch: $branch, path: $path, enabled: $enabled)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$CatalogSourceUpdateImpl &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.url, url) || other.url == url) &&
+            (identical(other.branch, branch) || other.branch == branch) &&
+            (identical(other.path, path) || other.path == path) &&
+            (identical(other.enabled, enabled) || other.enabled == enabled));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, name, url, branch, path, enabled);
+
+  /// Create a copy of CatalogSourceUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$CatalogSourceUpdateImplCopyWith<_$CatalogSourceUpdateImpl> get copyWith =>
+      __$$CatalogSourceUpdateImplCopyWithImpl<_$CatalogSourceUpdateImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$CatalogSourceUpdateImplToJson(this);
+  }
+}
+
+abstract class _CatalogSourceUpdate implements CatalogSourceUpdate {
+  const factory _CatalogSourceUpdate({
+    final String? name,
+    final String? url,
+    final String? branch,
+    final String? path,
+    final bool? enabled,
+  }) = _$CatalogSourceUpdateImpl;
+
+  factory _CatalogSourceUpdate.fromJson(Map<String, dynamic> json) =
+      _$CatalogSourceUpdateImpl.fromJson;
+
+  @override
+  String? get name;
+  @override
+  String? get url;
+  @override
+  String? get branch;
+  @override
+  String? get path;
+  @override
+  bool? get enabled;
+
+  /// Create a copy of CatalogSourceUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$CatalogSourceUpdateImplCopyWith<_$CatalogSourceUpdateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ExistingFilamentSummary _$ExistingFilamentSummaryFromJson(
+  Map<String, dynamic> json,
+) {
+  return _ExistingFilamentSummary.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ExistingFilamentSummary {
+  String get id => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  String get material => throw _privateConstructorUsedError;
+  double get density => throw _privateConstructorUsedError;
+  double? get diameter => throw _privateConstructorUsedError;
+  List<String> get colors => throw _privateConstructorUsedError;
+  String get colorName => throw _privateConstructorUsedError;
+  double? get netWeight => throw _privateConstructorUsedError;
+  double? get spoolWeight => throw _privateConstructorUsedError;
+  Finish? get finish => throw _privateConstructorUsedError;
+  int? get printTempMin => throw _privateConstructorUsedError;
+  int? get printTempMax => throw _privateConstructorUsedError;
+
+  /// Serializes this ExistingFilamentSummary to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ExistingFilamentSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ExistingFilamentSummaryCopyWith<ExistingFilamentSummary> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ExistingFilamentSummaryCopyWith<$Res> {
+  factory $ExistingFilamentSummaryCopyWith(
+    ExistingFilamentSummary value,
+    $Res Function(ExistingFilamentSummary) then,
+  ) = _$ExistingFilamentSummaryCopyWithImpl<$Res, ExistingFilamentSummary>;
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    String material,
+    double density,
+    double? diameter,
+    List<String> colors,
+    String colorName,
+    double? netWeight,
+    double? spoolWeight,
+    Finish? finish,
+    int? printTempMin,
+    int? printTempMax,
+  });
+}
+
+/// @nodoc
+class _$ExistingFilamentSummaryCopyWithImpl<
+  $Res,
+  $Val extends ExistingFilamentSummary
+>
+    implements $ExistingFilamentSummaryCopyWith<$Res> {
+  _$ExistingFilamentSummaryCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ExistingFilamentSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? material = null,
+    Object? density = null,
+    Object? diameter = freezed,
+    Object? colors = null,
+    Object? colorName = null,
+    Object? netWeight = freezed,
+    Object? spoolWeight = freezed,
+    Object? finish = freezed,
+    Object? printTempMin = freezed,
+    Object? printTempMax = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            material: null == material
+                ? _value.material
+                : material // ignore: cast_nullable_to_non_nullable
+                      as String,
+            density: null == density
+                ? _value.density
+                : density // ignore: cast_nullable_to_non_nullable
+                      as double,
+            diameter: freezed == diameter
+                ? _value.diameter
+                : diameter // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            colors: null == colors
+                ? _value.colors
+                : colors // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+            colorName: null == colorName
+                ? _value.colorName
+                : colorName // ignore: cast_nullable_to_non_nullable
+                      as String,
+            netWeight: freezed == netWeight
+                ? _value.netWeight
+                : netWeight // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            spoolWeight: freezed == spoolWeight
+                ? _value.spoolWeight
+                : spoolWeight // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            finish: freezed == finish
+                ? _value.finish
+                : finish // ignore: cast_nullable_to_non_nullable
+                      as Finish?,
+            printTempMin: freezed == printTempMin
+                ? _value.printTempMin
+                : printTempMin // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            printTempMax: freezed == printTempMax
+                ? _value.printTempMax
+                : printTempMax // ignore: cast_nullable_to_non_nullable
+                      as int?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ExistingFilamentSummaryImplCopyWith<$Res>
+    implements $ExistingFilamentSummaryCopyWith<$Res> {
+  factory _$$ExistingFilamentSummaryImplCopyWith(
+    _$ExistingFilamentSummaryImpl value,
+    $Res Function(_$ExistingFilamentSummaryImpl) then,
+  ) = __$$ExistingFilamentSummaryImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    String material,
+    double density,
+    double? diameter,
+    List<String> colors,
+    String colorName,
+    double? netWeight,
+    double? spoolWeight,
+    Finish? finish,
+    int? printTempMin,
+    int? printTempMax,
+  });
+}
+
+/// @nodoc
+class __$$ExistingFilamentSummaryImplCopyWithImpl<$Res>
+    extends
+        _$ExistingFilamentSummaryCopyWithImpl<
+          $Res,
+          _$ExistingFilamentSummaryImpl
+        >
+    implements _$$ExistingFilamentSummaryImplCopyWith<$Res> {
+  __$$ExistingFilamentSummaryImplCopyWithImpl(
+    _$ExistingFilamentSummaryImpl _value,
+    $Res Function(_$ExistingFilamentSummaryImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ExistingFilamentSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? material = null,
+    Object? density = null,
+    Object? diameter = freezed,
+    Object? colors = null,
+    Object? colorName = null,
+    Object? netWeight = freezed,
+    Object? spoolWeight = freezed,
+    Object? finish = freezed,
+    Object? printTempMin = freezed,
+    Object? printTempMax = freezed,
+  }) {
+    return _then(
+      _$ExistingFilamentSummaryImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        material: null == material
+            ? _value.material
+            : material // ignore: cast_nullable_to_non_nullable
+                  as String,
+        density: null == density
+            ? _value.density
+            : density // ignore: cast_nullable_to_non_nullable
+                  as double,
+        diameter: freezed == diameter
+            ? _value.diameter
+            : diameter // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        colors: null == colors
+            ? _value._colors
+            : colors // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        colorName: null == colorName
+            ? _value.colorName
+            : colorName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        netWeight: freezed == netWeight
+            ? _value.netWeight
+            : netWeight // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        spoolWeight: freezed == spoolWeight
+            ? _value.spoolWeight
+            : spoolWeight // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        finish: freezed == finish
+            ? _value.finish
+            : finish // ignore: cast_nullable_to_non_nullable
+                  as Finish?,
+        printTempMin: freezed == printTempMin
+            ? _value.printTempMin
+            : printTempMin // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        printTempMax: freezed == printTempMax
+            ? _value.printTempMax
+            : printTempMax // ignore: cast_nullable_to_non_nullable
+                  as int?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+@JsonSerializable(explicitToJson: true)
+class _$ExistingFilamentSummaryImpl implements _ExistingFilamentSummary {
+  const _$ExistingFilamentSummaryImpl({
+    required this.id,
+    this.name = '',
+    this.material = '',
+    this.density = 0,
+    this.diameter,
+    final List<String> colors = const <String>[],
+    this.colorName = '',
+    this.netWeight,
+    this.spoolWeight,
+    this.finish,
+    this.printTempMin,
+    this.printTempMax,
+  }) : _colors = colors;
+
+  factory _$ExistingFilamentSummaryImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ExistingFilamentSummaryImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  @JsonKey()
+  final String name;
+  @override
+  @JsonKey()
+  final String material;
+  @override
+  @JsonKey()
+  final double density;
+  @override
+  final double? diameter;
+  final List<String> _colors;
+  @override
+  @JsonKey()
+  List<String> get colors {
+    if (_colors is EqualUnmodifiableListView) return _colors;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_colors);
+  }
+
+  @override
+  @JsonKey()
+  final String colorName;
+  @override
+  final double? netWeight;
+  @override
+  final double? spoolWeight;
+  @override
+  final Finish? finish;
+  @override
+  final int? printTempMin;
+  @override
+  final int? printTempMax;
+
+  @override
+  String toString() {
+    return 'ExistingFilamentSummary(id: $id, name: $name, material: $material, density: $density, diameter: $diameter, colors: $colors, colorName: $colorName, netWeight: $netWeight, spoolWeight: $spoolWeight, finish: $finish, printTempMin: $printTempMin, printTempMax: $printTempMax)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ExistingFilamentSummaryImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.material, material) ||
+                other.material == material) &&
+            (identical(other.density, density) || other.density == density) &&
+            (identical(other.diameter, diameter) ||
+                other.diameter == diameter) &&
+            const DeepCollectionEquality().equals(other._colors, _colors) &&
+            (identical(other.colorName, colorName) ||
+                other.colorName == colorName) &&
+            (identical(other.netWeight, netWeight) ||
+                other.netWeight == netWeight) &&
+            (identical(other.spoolWeight, spoolWeight) ||
+                other.spoolWeight == spoolWeight) &&
+            (identical(other.finish, finish) || other.finish == finish) &&
+            (identical(other.printTempMin, printTempMin) ||
+                other.printTempMin == printTempMin) &&
+            (identical(other.printTempMax, printTempMax) ||
+                other.printTempMax == printTempMax));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    name,
+    material,
+    density,
+    diameter,
+    const DeepCollectionEquality().hash(_colors),
+    colorName,
+    netWeight,
+    spoolWeight,
+    finish,
+    printTempMin,
+    printTempMax,
+  );
+
+  /// Create a copy of ExistingFilamentSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ExistingFilamentSummaryImplCopyWith<_$ExistingFilamentSummaryImpl>
+  get copyWith =>
+      __$$ExistingFilamentSummaryImplCopyWithImpl<
+        _$ExistingFilamentSummaryImpl
+      >(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ExistingFilamentSummaryImplToJson(this);
+  }
+}
+
+abstract class _ExistingFilamentSummary implements ExistingFilamentSummary {
+  const factory _ExistingFilamentSummary({
+    required final String id,
+    final String name,
+    final String material,
+    final double density,
+    final double? diameter,
+    final List<String> colors,
+    final String colorName,
+    final double? netWeight,
+    final double? spoolWeight,
+    final Finish? finish,
+    final int? printTempMin,
+    final int? printTempMax,
+  }) = _$ExistingFilamentSummaryImpl;
+
+  factory _ExistingFilamentSummary.fromJson(Map<String, dynamic> json) =
+      _$ExistingFilamentSummaryImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get name;
+  @override
+  String get material;
+  @override
+  double get density;
+  @override
+  double? get diameter;
+  @override
+  List<String> get colors;
+  @override
+  String get colorName;
+  @override
+  double? get netWeight;
+  @override
+  double? get spoolWeight;
+  @override
+  Finish? get finish;
+  @override
+  int? get printTempMin;
+  @override
+  int? get printTempMax;
+
+  /// Create a copy of ExistingFilamentSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ExistingFilamentSummaryImplCopyWith<_$ExistingFilamentSummaryImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+CatalogConflict _$CatalogConflictFromJson(Map<String, dynamic> json) {
+  return _CatalogConflict.fromJson(json);
+}
+
+/// @nodoc
+mixin _$CatalogConflict {
+  String get externalId => throw _privateConstructorUsedError;
+  ExistingFilamentSummary get existing => throw _privateConstructorUsedError;
+  CatalogCandidate get candidate => throw _privateConstructorUsedError;
+
+  /// Serializes this CatalogConflict to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of CatalogConflict
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $CatalogConflictCopyWith<CatalogConflict> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $CatalogConflictCopyWith<$Res> {
+  factory $CatalogConflictCopyWith(
+    CatalogConflict value,
+    $Res Function(CatalogConflict) then,
+  ) = _$CatalogConflictCopyWithImpl<$Res, CatalogConflict>;
+  @useResult
+  $Res call({
+    String externalId,
+    ExistingFilamentSummary existing,
+    CatalogCandidate candidate,
+  });
+
+  $ExistingFilamentSummaryCopyWith<$Res> get existing;
+  $CatalogCandidateCopyWith<$Res> get candidate;
+}
+
+/// @nodoc
+class _$CatalogConflictCopyWithImpl<$Res, $Val extends CatalogConflict>
+    implements $CatalogConflictCopyWith<$Res> {
+  _$CatalogConflictCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of CatalogConflict
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? externalId = null,
+    Object? existing = null,
+    Object? candidate = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            externalId: null == externalId
+                ? _value.externalId
+                : externalId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            existing: null == existing
+                ? _value.existing
+                : existing // ignore: cast_nullable_to_non_nullable
+                      as ExistingFilamentSummary,
+            candidate: null == candidate
+                ? _value.candidate
+                : candidate // ignore: cast_nullable_to_non_nullable
+                      as CatalogCandidate,
+          )
+          as $Val,
+    );
+  }
+
+  /// Create a copy of CatalogConflict
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $ExistingFilamentSummaryCopyWith<$Res> get existing {
+    return $ExistingFilamentSummaryCopyWith<$Res>(_value.existing, (value) {
+      return _then(_value.copyWith(existing: value) as $Val);
+    });
+  }
+
+  /// Create a copy of CatalogConflict
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $CatalogCandidateCopyWith<$Res> get candidate {
+    return $CatalogCandidateCopyWith<$Res>(_value.candidate, (value) {
+      return _then(_value.copyWith(candidate: value) as $Val);
+    });
+  }
+}
+
+/// @nodoc
+abstract class _$$CatalogConflictImplCopyWith<$Res>
+    implements $CatalogConflictCopyWith<$Res> {
+  factory _$$CatalogConflictImplCopyWith(
+    _$CatalogConflictImpl value,
+    $Res Function(_$CatalogConflictImpl) then,
+  ) = __$$CatalogConflictImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String externalId,
+    ExistingFilamentSummary existing,
+    CatalogCandidate candidate,
+  });
+
+  @override
+  $ExistingFilamentSummaryCopyWith<$Res> get existing;
+  @override
+  $CatalogCandidateCopyWith<$Res> get candidate;
+}
+
+/// @nodoc
+class __$$CatalogConflictImplCopyWithImpl<$Res>
+    extends _$CatalogConflictCopyWithImpl<$Res, _$CatalogConflictImpl>
+    implements _$$CatalogConflictImplCopyWith<$Res> {
+  __$$CatalogConflictImplCopyWithImpl(
+    _$CatalogConflictImpl _value,
+    $Res Function(_$CatalogConflictImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of CatalogConflict
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? externalId = null,
+    Object? existing = null,
+    Object? candidate = null,
+  }) {
+    return _then(
+      _$CatalogConflictImpl(
+        externalId: null == externalId
+            ? _value.externalId
+            : externalId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        existing: null == existing
+            ? _value.existing
+            : existing // ignore: cast_nullable_to_non_nullable
+                  as ExistingFilamentSummary,
+        candidate: null == candidate
+            ? _value.candidate
+            : candidate // ignore: cast_nullable_to_non_nullable
+                  as CatalogCandidate,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+@JsonSerializable(explicitToJson: true)
+class _$CatalogConflictImpl implements _CatalogConflict {
+  const _$CatalogConflictImpl({
+    required this.externalId,
+    required this.existing,
+    required this.candidate,
+  });
+
+  factory _$CatalogConflictImpl.fromJson(Map<String, dynamic> json) =>
+      _$$CatalogConflictImplFromJson(json);
+
+  @override
+  final String externalId;
+  @override
+  final ExistingFilamentSummary existing;
+  @override
+  final CatalogCandidate candidate;
+
+  @override
+  String toString() {
+    return 'CatalogConflict(externalId: $externalId, existing: $existing, candidate: $candidate)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$CatalogConflictImpl &&
+            (identical(other.externalId, externalId) ||
+                other.externalId == externalId) &&
+            (identical(other.existing, existing) ||
+                other.existing == existing) &&
+            (identical(other.candidate, candidate) ||
+                other.candidate == candidate));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, externalId, existing, candidate);
+
+  /// Create a copy of CatalogConflict
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$CatalogConflictImplCopyWith<_$CatalogConflictImpl> get copyWith =>
+      __$$CatalogConflictImplCopyWithImpl<_$CatalogConflictImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$CatalogConflictImplToJson(this);
+  }
+}
+
+abstract class _CatalogConflict implements CatalogConflict {
+  const factory _CatalogConflict({
+    required final String externalId,
+    required final ExistingFilamentSummary existing,
+    required final CatalogCandidate candidate,
+  }) = _$CatalogConflictImpl;
+
+  factory _CatalogConflict.fromJson(Map<String, dynamic> json) =
+      _$CatalogConflictImpl.fromJson;
+
+  @override
+  String get externalId;
+  @override
+  ExistingFilamentSummary get existing;
+  @override
+  CatalogCandidate get candidate;
+
+  /// Create a copy of CatalogConflict
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$CatalogConflictImplCopyWith<_$CatalogConflictImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ConflictResolutionOut _$ConflictResolutionOutFromJson(
+  Map<String, dynamic> json,
+) {
+  return _ConflictResolutionOut.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ConflictResolutionOut {
+  String get externalId => throw _privateConstructorUsedError;
+  CatalogCandidate get candidate => throw _privateConstructorUsedError;
+  ConflictAction get action => throw _privateConstructorUsedError;
+  String? get renameTo => throw _privateConstructorUsedError;
+  Map<String, dynamic> get mergeFields => throw _privateConstructorUsedError;
+
+  /// Serializes this ConflictResolutionOut to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ConflictResolutionOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ConflictResolutionOutCopyWith<ConflictResolutionOut> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ConflictResolutionOutCopyWith<$Res> {
+  factory $ConflictResolutionOutCopyWith(
+    ConflictResolutionOut value,
+    $Res Function(ConflictResolutionOut) then,
+  ) = _$ConflictResolutionOutCopyWithImpl<$Res, ConflictResolutionOut>;
+  @useResult
+  $Res call({
+    String externalId,
+    CatalogCandidate candidate,
+    ConflictAction action,
+    String? renameTo,
+    Map<String, dynamic> mergeFields,
+  });
+
+  $CatalogCandidateCopyWith<$Res> get candidate;
+}
+
+/// @nodoc
+class _$ConflictResolutionOutCopyWithImpl<
+  $Res,
+  $Val extends ConflictResolutionOut
+>
+    implements $ConflictResolutionOutCopyWith<$Res> {
+  _$ConflictResolutionOutCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ConflictResolutionOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? externalId = null,
+    Object? candidate = null,
+    Object? action = null,
+    Object? renameTo = freezed,
+    Object? mergeFields = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            externalId: null == externalId
+                ? _value.externalId
+                : externalId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            candidate: null == candidate
+                ? _value.candidate
+                : candidate // ignore: cast_nullable_to_non_nullable
+                      as CatalogCandidate,
+            action: null == action
+                ? _value.action
+                : action // ignore: cast_nullable_to_non_nullable
+                      as ConflictAction,
+            renameTo: freezed == renameTo
+                ? _value.renameTo
+                : renameTo // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            mergeFields: null == mergeFields
+                ? _value.mergeFields
+                : mergeFields // ignore: cast_nullable_to_non_nullable
+                      as Map<String, dynamic>,
+          )
+          as $Val,
+    );
+  }
+
+  /// Create a copy of ConflictResolutionOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $CatalogCandidateCopyWith<$Res> get candidate {
+    return $CatalogCandidateCopyWith<$Res>(_value.candidate, (value) {
+      return _then(_value.copyWith(candidate: value) as $Val);
+    });
+  }
+}
+
+/// @nodoc
+abstract class _$$ConflictResolutionOutImplCopyWith<$Res>
+    implements $ConflictResolutionOutCopyWith<$Res> {
+  factory _$$ConflictResolutionOutImplCopyWith(
+    _$ConflictResolutionOutImpl value,
+    $Res Function(_$ConflictResolutionOutImpl) then,
+  ) = __$$ConflictResolutionOutImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String externalId,
+    CatalogCandidate candidate,
+    ConflictAction action,
+    String? renameTo,
+    Map<String, dynamic> mergeFields,
+  });
+
+  @override
+  $CatalogCandidateCopyWith<$Res> get candidate;
+}
+
+/// @nodoc
+class __$$ConflictResolutionOutImplCopyWithImpl<$Res>
+    extends
+        _$ConflictResolutionOutCopyWithImpl<$Res, _$ConflictResolutionOutImpl>
+    implements _$$ConflictResolutionOutImplCopyWith<$Res> {
+  __$$ConflictResolutionOutImplCopyWithImpl(
+    _$ConflictResolutionOutImpl _value,
+    $Res Function(_$ConflictResolutionOutImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ConflictResolutionOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? externalId = null,
+    Object? candidate = null,
+    Object? action = null,
+    Object? renameTo = freezed,
+    Object? mergeFields = null,
+  }) {
+    return _then(
+      _$ConflictResolutionOutImpl(
+        externalId: null == externalId
+            ? _value.externalId
+            : externalId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        candidate: null == candidate
+            ? _value.candidate
+            : candidate // ignore: cast_nullable_to_non_nullable
+                  as CatalogCandidate,
+        action: null == action
+            ? _value.action
+            : action // ignore: cast_nullable_to_non_nullable
+                  as ConflictAction,
+        renameTo: freezed == renameTo
+            ? _value.renameTo
+            : renameTo // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        mergeFields: null == mergeFields
+            ? _value._mergeFields
+            : mergeFields // ignore: cast_nullable_to_non_nullable
+                  as Map<String, dynamic>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+@JsonSerializable(explicitToJson: true)
+class _$ConflictResolutionOutImpl implements _ConflictResolutionOut {
+  const _$ConflictResolutionOutImpl({
+    required this.externalId,
+    required this.candidate,
+    required this.action,
+    this.renameTo,
+    final Map<String, dynamic> mergeFields = const <String, dynamic>{},
+  }) : _mergeFields = mergeFields;
+
+  factory _$ConflictResolutionOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ConflictResolutionOutImplFromJson(json);
+
+  @override
+  final String externalId;
+  @override
+  final CatalogCandidate candidate;
+  @override
+  final ConflictAction action;
+  @override
+  final String? renameTo;
+  final Map<String, dynamic> _mergeFields;
+  @override
+  @JsonKey()
+  Map<String, dynamic> get mergeFields {
+    if (_mergeFields is EqualUnmodifiableMapView) return _mergeFields;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_mergeFields);
+  }
+
+  @override
+  String toString() {
+    return 'ConflictResolutionOut(externalId: $externalId, candidate: $candidate, action: $action, renameTo: $renameTo, mergeFields: $mergeFields)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ConflictResolutionOutImpl &&
+            (identical(other.externalId, externalId) ||
+                other.externalId == externalId) &&
+            (identical(other.candidate, candidate) ||
+                other.candidate == candidate) &&
+            (identical(other.action, action) || other.action == action) &&
+            (identical(other.renameTo, renameTo) ||
+                other.renameTo == renameTo) &&
+            const DeepCollectionEquality().equals(
+              other._mergeFields,
+              _mergeFields,
+            ));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    externalId,
+    candidate,
+    action,
+    renameTo,
+    const DeepCollectionEquality().hash(_mergeFields),
+  );
+
+  /// Create a copy of ConflictResolutionOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ConflictResolutionOutImplCopyWith<_$ConflictResolutionOutImpl>
+  get copyWith =>
+      __$$ConflictResolutionOutImplCopyWithImpl<_$ConflictResolutionOutImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ConflictResolutionOutImplToJson(this);
+  }
+}
+
+abstract class _ConflictResolutionOut implements ConflictResolutionOut {
+  const factory _ConflictResolutionOut({
+    required final String externalId,
+    required final CatalogCandidate candidate,
+    required final ConflictAction action,
+    final String? renameTo,
+    final Map<String, dynamic> mergeFields,
+  }) = _$ConflictResolutionOutImpl;
+
+  factory _ConflictResolutionOut.fromJson(Map<String, dynamic> json) =
+      _$ConflictResolutionOutImpl.fromJson;
+
+  @override
+  String get externalId;
+  @override
+  CatalogCandidate get candidate;
+  @override
+  ConflictAction get action;
+  @override
+  String? get renameTo;
+  @override
+  Map<String, dynamic> get mergeFields;
+
+  /// Create a copy of ConflictResolutionOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ConflictResolutionOutImplCopyWith<_$ConflictResolutionOutImpl>
+  get copyWith => throw _privateConstructorUsedError;
 }
 
 ExternalFilament _$ExternalFilamentFromJson(Map<String, dynamic> json) {

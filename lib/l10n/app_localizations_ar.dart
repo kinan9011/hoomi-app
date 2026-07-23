@@ -12442,4 +12442,33 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get locationsCatalogTypeOtherHeader => 'أخرى';
+
+  @override
+  String get printingViewKanban => 'Kanban View';
+
+  @override
+  String get printingViewList => 'List View';
+
+  @override
+  String get printingLocationColor => 'Location Color';
+
+  @override
+  String get printingLocationIcon => 'Location Icon';
+
+  @override
+  String printingRemaining(Object percent) {
+    return '$percent% Remaining';
+  }
+
+  @override
+  String get printingItemTypeFilament => 'Filament Spool';
+
+  @override
+  String get printingItemTypeBottle => 'Resin Bottle';
+
+  @override
+  String get printingUnknownMaterial => 'Unknown Material';
+
+  @override
+  String get printingEditLocation => 'Edit Location';
 }

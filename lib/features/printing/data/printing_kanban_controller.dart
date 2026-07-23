@@ -12,31 +12,64 @@ import 'printing_repository.dart';
 
 enum PrintingKanbanStatus { initial, loading, loaded, empty, failure }
 
+class PrintingLocationColumn {
+  const PrintingLocationColumn({
+    required this.location,
+    required this.spools,
+    this.localColorHex,
+    this.localIconName,
+  });
+
+  final LocationTreeNode location;
+  final List<SpoolOut> spools;
+  final String? localColorHex;
+  final String? localIconName;
+
+  PrintingLocationColumn copyWith({
+    LocationTreeNode? location,
+    List<SpoolOut>? spools,
+    String? localColorHex,
+    String? localIconName,
+  }) {
+    return PrintingLocationColumn(
+      location: location ?? this.location,
+      spools: spools ?? this.spools,
+      localColorHex: localColorHex ?? this.localColorHex,
+      localIconName: localIconName ?? this.localIconName,
+    );
+  }
+}
+
 class PrintingKanbanState {
   const PrintingKanbanState({
     required this.status,
-    required this.locations,
+    required this.columns,
+    required this.viewMode,
     this.error,
   });
 
   const PrintingKanbanState.initial()
     : status = PrintingKanbanStatus.initial,
-      locations = const <LocationTreeNode>[],
+      columns = const <PrintingLocationColumn>[],
+      viewMode = 'kanban',
       error = null;
 
   final PrintingKanbanStatus status;
-  final List<LocationTreeNode> locations;
+  final List<PrintingLocationColumn> columns;
+  final String viewMode;
   final Object? error;
 
   PrintingKanbanState copyWith({
     PrintingKanbanStatus? status,
-    List<LocationTreeNode>? locations,
+    List<PrintingLocationColumn>? columns,
+    String? viewMode,
     Object? error,
     bool clearError = false,
   }) {
     return PrintingKanbanState(
       status: status ?? this.status,
-      locations: locations ?? this.locations,
+      columns: columns ?? this.columns,
+      viewMode: viewMode ?? this.viewMode,
       error: clearError ? null : (error ?? this.error),
     );
   }
@@ -52,7 +85,14 @@ class PrintingKanbanController extends StateNotifier<PrintingKanbanState> {
        _itemsRepository = itemsRepository,
        _printingRepository = printingRepository,
        _prefs = prefs,
-       super(const PrintingKanbanState.initial()) {
+       super(
+         PrintingKanbanState(
+           status: PrintingKanbanStatus.initial,
+           columns: const [],
+           viewMode:
+               prefs.getString('printing_locations_view_mode') ?? 'kanban',
+         ),
+       ) {
     refresh();
   }
 
@@ -66,7 +106,7 @@ class PrintingKanbanController extends StateNotifier<PrintingKanbanState> {
     _cancelToken?.cancel('superseded');
     _cancelToken = CancelToken();
     state = state.copyWith(
-      status: state.locations.isEmpty
+      status: state.columns.isEmpty
           ? PrintingKanbanStatus.loading
           : state.status,
       clearError: true,
@@ -88,7 +128,7 @@ class PrintingKanbanController extends StateNotifier<PrintingKanbanState> {
       if (!mounted) return;
 
       // Flatten the tree to just the locations we care about
-      final List<LocationTreeNode> flatLocations = [];
+      final List<PrintingLocationColumn> flatColumns = [];
       void traverse(List<LocationTreeNode> nodes) {
         for (final node in nodes) {
           if (node.assignedModules.contains('printing')) {
@@ -96,16 +136,19 @@ class PrintingKanbanController extends StateNotifier<PrintingKanbanState> {
             final locationSpools = spools
                 .where((s) => s.locationId == node.id)
                 .toList();
-            final items = locationSpools
-                .map(
-                  (s) => ItemTreeNode(
-                    id: s.id,
-                    name: s.filament?.name ?? 'Unknown Material',
-                  ),
-                )
-                .toList();
 
-            flatLocations.add(node.copyWith(items: items));
+            flatColumns.add(
+              PrintingLocationColumn(
+                location: node,
+                spools: locationSpools,
+                localColorHex: _prefs.getString(
+                  'printing_kanban_color_${node.id}',
+                ),
+                localIconName: _prefs.getString(
+                  'printing_kanban_icon_${node.id}',
+                ),
+              ),
+            );
           }
           traverse(node.children);
         }
@@ -116,9 +159,9 @@ class PrintingKanbanController extends StateNotifier<PrintingKanbanState> {
       final savedOrder =
           _prefs.getStringList('printing_kanban_column_order') ?? [];
       if (savedOrder.isNotEmpty) {
-        flatLocations.sort((a, b) {
-          final indexA = savedOrder.indexOf(a.id);
-          final indexB = savedOrder.indexOf(b.id);
+        flatColumns.sort((a, b) {
+          final indexA = savedOrder.indexOf(a.location.id);
+          final indexB = savedOrder.indexOf(b.location.id);
           if (indexA == -1 && indexB == -1) return 0;
           if (indexA == -1) return 1;
           if (indexB == -1) return -1;
@@ -127,10 +170,11 @@ class PrintingKanbanController extends StateNotifier<PrintingKanbanState> {
       }
 
       state = PrintingKanbanState(
-        status: flatLocations.isEmpty
+        status: flatColumns.isEmpty
             ? PrintingKanbanStatus.empty
             : PrintingKanbanStatus.loaded,
-        locations: flatLocations,
+        columns: flatColumns,
+        viewMode: state.viewMode,
       );
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
@@ -148,13 +192,13 @@ class PrintingKanbanController extends StateNotifier<PrintingKanbanState> {
     if (oldIndex < newIndex) {
       newIndex -= 1;
     }
-    final newLocations = List<LocationTreeNode>.from(state.locations);
-    final item = newLocations.removeAt(oldIndex);
-    newLocations.insert(newIndex, item);
-    state = state.copyWith(locations: newLocations);
+    final newColumns = List<PrintingLocationColumn>.from(state.columns);
+    final item = newColumns.removeAt(oldIndex);
+    newColumns.insert(newIndex, item);
+    state = state.copyWith(columns: newColumns);
     _prefs.setStringList(
       'printing_kanban_column_order',
-      newLocations.map((l) => l.id).toList(),
+      newColumns.map((l) => l.location.id).toList(),
     );
   }
 
@@ -166,25 +210,29 @@ class PrintingKanbanController extends StateNotifier<PrintingKanbanState> {
     if (sourceLocationId == targetLocationId) return;
 
     // Optimistic update
-    final oldLocations = state.locations;
-    final newLocations = oldLocations.map((loc) {
-      if (loc.id == sourceLocationId) {
-        return loc.copyWith(
-          items: loc.items.where((i) => i.id != itemId).toList(),
+    final oldColumns = state.columns;
+    final newColumns = oldColumns.map((col) {
+      if (col.location.id == sourceLocationId) {
+        return col.copyWith(
+          spools: col.spools.where((i) => i.id != itemId).toList(),
         );
       }
-      if (loc.id == targetLocationId) {
-        // We need the item to add it. We can find it from the source location in the old state.
-        final sourceLoc = oldLocations.firstWhere(
-          (l) => l.id == sourceLocationId,
+      if (col.location.id == targetLocationId) {
+        final sourceCol = oldColumns.firstWhere(
+          (l) => l.location.id == sourceLocationId,
         );
-        final item = sourceLoc.items.firstWhere((i) => i.id == itemId);
-        return loc.copyWith(items: [...loc.items, item]);
+        final item = sourceCol.spools.firstWhere((i) => i.id == itemId);
+        return col.copyWith(
+          spools: [
+            ...col.spools,
+            item.copyWith(locationId: targetLocationId),
+          ],
+        );
       }
-      return loc;
+      return col;
     }).toList();
 
-    state = state.copyWith(locations: newLocations);
+    state = state.copyWith(columns: newColumns);
 
     try {
       await _itemsRepository.bulkEdit(
@@ -198,8 +246,39 @@ class PrintingKanbanController extends StateNotifier<PrintingKanbanState> {
       // Revert on error
       if (!mounted) return;
       printError(e, null, '[PrintingKanbanController] moveItem failed');
-      state = state.copyWith(locations: oldLocations);
+      state = state.copyWith(columns: oldColumns);
     }
+  }
+
+  Future<void> setViewMode(String mode) async {
+    await _prefs.setString('printing_locations_view_mode', mode);
+    state = state.copyWith(viewMode: mode);
+  }
+
+  Future<void> setLocationCustomizations(
+    String locationId,
+    String? colorHex,
+    String? iconName,
+  ) async {
+    if (colorHex != null) {
+      await _prefs.setString('printing_kanban_color_$locationId', colorHex);
+    } else {
+      await _prefs.remove('printing_kanban_color_$locationId');
+    }
+
+    if (iconName != null) {
+      await _prefs.setString('printing_kanban_icon_$locationId', iconName);
+    } else {
+      await _prefs.remove('printing_kanban_icon_$locationId');
+    }
+
+    final newColumns = state.columns.map((col) {
+      if (col.location.id == locationId) {
+        return col.copyWith(localColorHex: colorHex, localIconName: iconName);
+      }
+      return col;
+    }).toList();
+    state = state.copyWith(columns: newColumns);
   }
 
   @override

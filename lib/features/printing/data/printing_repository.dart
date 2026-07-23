@@ -1,7 +1,6 @@
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
-import 'package:dio_cache_interceptor/dio_cache_interceptor.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_error_mapper.dart';
@@ -762,25 +761,48 @@ class PrintingRepository {
   // 422 surfaces as `ValidationException` and 404 as `NotFoundException` via
   // `ApiErrorMapper`.
 
-  /// GET /external/filaments?q=&page=&limit=. [q] is only sent when non-empty
-  /// to keep the wire tidy; defaults to page 1, limit 20 (D-03). Accepts both
-  /// the standard envelope and a bare list (defensive against older backends).
+  /// GET /external/filaments?q=&page=&limit=&sourceId=&material=...&color=.
+  /// All filters forwarded only when non-empty to keep the wire tidy; defaults
+  /// to page 1, limit 20 (D-03). Accepts both the standard envelope and a
+  /// bare list (defensive against older backends).
   Future<ExternalFilamentPage> browseCatalog({
     String? q,
     int page = 1,
     int limit = 20,
+    String? sourceId,
+    String? material,
+    String? manufacturer,
+    double? diameter,
+    double? densityMin,
+    double? densityMax,
+    String? color,
     CancelToken? cancelToken,
   }) async {
-    final query = <String, dynamic>{'page': page, 'limit': limit};
-    if (q != null && q.isNotEmpty) query['q'] = q;
+    final query = <String, dynamic>{
+      'page': page,
+      'limit': limit,
+    };
+    void putIfNotEmpty(String key, String? value) {
+      if (value != null && value.isNotEmpty) query[key] = value;
+    }
+
+    void putIfNotNull(String key, Object? value) {
+      if (value != null) query[key] = value;
+    }
+
+    putIfNotEmpty('q', q);
+    putIfNotEmpty('sourceId', sourceId);
+    putIfNotEmpty('material', material);
+    putIfNotEmpty('manufacturer', manufacturer);
+    putIfNotNull('diameter', diameter);
+    putIfNotNull('densityMin', densityMin);
+    putIfNotNull('densityMax', densityMax);
+    putIfNotEmpty('color', color);
+
     final response = await _guard(
       () => _dio.get<dynamic>(
         PrintingApiPaths.externalFilaments,
         queryParameters: query,
-        options: CacheOptions(
-          policy: CachePolicy.refresh,
-          store: null,
-        ).toOptions(),
         cancelToken: cancelToken,
       ),
     );
@@ -829,22 +851,59 @@ class PrintingRepository {
     );
   }
 
-  /// POST /external/filaments/{externalId}/import with the merged
-  /// `{externalId, ...overrides}` body. Overrides omit fields that match the
-  /// catalog defaults (D-08). Returns the freshly-imported [FilamentOut] so
-  /// the import sheet can open the existing edit surface.
+  /// GET /external/filaments/facets — aggregate facet counts for the same
+  /// filter set as [browseCatalog]. Vue parity (`getCatalogFacets`).
+  Future<CatalogFacets> fetchCatalogFacets({
+    String? sourceId,
+    String? material,
+    String? manufacturer,
+    double? diameter,
+    double? densityMin,
+    double? densityMax,
+    String? color,
+    CancelToken? cancelToken,
+  }) async {
+    final query = <String, dynamic>{};
+    void putIfNotEmpty(String key, String? value) {
+      if (value != null && value.isNotEmpty) query[key] = value;
+    }
+
+    void putIfNotNull(String key, Object? value) {
+      if (value != null) query[key] = value;
+    }
+
+    putIfNotEmpty('sourceId', sourceId);
+    putIfNotEmpty('material', material);
+    putIfNotEmpty('manufacturer', manufacturer);
+    putIfNotNull('diameter', diameter);
+    putIfNotNull('densityMin', densityMin);
+    putIfNotNull('densityMax', densityMax);
+    putIfNotEmpty('color', color);
+
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        PrintingApiPaths.externalFacets,
+        queryParameters: query.isEmpty ? null : query,
+        cancelToken: cancelToken,
+      ),
+    );
+    return CatalogFacets.fromJson(response.data ?? const {});
+  }
+
+  /// POST /external/filaments/{externalId}/import with the overrides body.
+  /// The Vue frontend sends only the overrides — the backend reads the id
+  /// from the URL path. Overrides omit fields that match the catalog
+  /// defaults (D-08). Returns the freshly-imported [FilamentOut] so the
+  /// import sheet can open the existing edit surface.
   Future<FilamentOut> importCatalogEntry(
     String externalId,
     ExternalFilamentImportRequest overrides, {
     CancelToken? cancelToken,
   }) async {
-    final body = <String, dynamic>{
-      'externalId': externalId,
-      ...externalFilamentImportToJson(overrides),
-    };
+    final body = externalFilamentImportToJson(overrides);
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
-        PrintingApiPaths.importExternalFilament,
+        PrintingApiPaths.importExternalFilament(externalId),
         data: body,
         cancelToken: cancelToken,
       ),
@@ -897,6 +956,118 @@ class PrintingRepository {
       ),
     );
     return CatalogBulkImportResult.fromJson(response.data ?? const {});
+  }
+
+  /// POST /external/filaments/bulk-resolve with the per-conflict
+  /// [resolutions] (Vue parity). Same response shape as
+  /// [bulkImportCatalog] — including the `conflicts` list for any rows that
+  /// still could not be resolved.
+  Future<CatalogBulkImportResult> bulkResolveExternalFilaments(
+    List<ConflictResolutionOut> resolutions, {
+    CancelToken? cancelToken,
+  }) async {
+    if (resolutions.isEmpty || resolutions.length > 100) {
+      throw ArgumentError.value(
+        resolutions.length,
+        'resolutions',
+        'must contain 1 to 100 items',
+      );
+    }
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        PrintingApiPaths.externalBulkResolve,
+        data: {
+          'resolutions': resolutions.map((r) => r.toJson()).toList(),
+        },
+        cancelToken: cancelToken,
+      ),
+    );
+    return CatalogBulkImportResult.fromJson(response.data ?? const {});
+  }
+
+  // ─── Catalog Sources (Vue parity) ──────────────────────────────────────────
+
+  /// GET /catalog/sources — list all (or enabled-only) sources for the
+  /// current group. Defaults to page 1, limit 100 to match the Vue screen.
+  Future<List<CatalogSource>> listCatalogSources({
+    bool? enabledOnly,
+    int page = 1,
+    int limit = 100,
+    CancelToken? cancelToken,
+  }) async {
+    final query = <String, dynamic>{
+      'page': page,
+      'limit': limit,
+    };
+    if (enabledOnly != null) query['enabledOnly'] = enabledOnly.toString();
+    final response = await _guard(
+      () => _dio.get<dynamic>(
+        PrintingApiPaths.catalogSources,
+        queryParameters: query,
+        cancelToken: cancelToken,
+      ),
+    );
+    return _parseListOrEnvelope<CatalogSource>(
+      response.data,
+      CatalogSource.fromJson,
+    );
+  }
+
+  /// POST /catalog/sources.
+  Future<CatalogSource> createCatalogSource(
+    CatalogSourceCreate request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        PrintingApiPaths.catalogSources,
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return CatalogSource.fromJson(response.data ?? const {});
+  }
+
+  /// PUT /catalog/sources/{id}. Vue sends only the patched fields (Partial).
+  Future<CatalogSource> updateCatalogSource(
+    String id,
+    CatalogSourceUpdate request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.put<Map<String, dynamic>>(
+        PrintingApiPaths.catalogSourceById(id),
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return CatalogSource.fromJson(response.data ?? const {});
+  }
+
+  /// DELETE /catalog/sources/{id}.
+  Future<void> deleteCatalogSource(String id, {CancelToken? cancelToken}) async {
+    await _guard<void>(
+      () => _dio.delete<void>(
+        PrintingApiPaths.catalogSourceById(id),
+        cancelToken: cancelToken,
+      ),
+    );
+  }
+
+  /// POST /catalog/sources/{id}/refresh — re-sync the source now. Vue sends
+  /// `{id}` in the body even though the id is in the URL (kept for parity).
+  Future<CatalogSyncResult> refreshCatalogSource(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        PrintingApiPaths.catalogSourceRefresh(id),
+        data: {'id': id},
+        cancelToken: cancelToken,
+      ),
+    );
+    return CatalogSyncResult.fromJson(response.data ?? const {});
   }
 
   // docs/api/label-presets.md (flutter-handoff-v1.3.md § Phase 23). All five

@@ -16,6 +16,13 @@ class _Repo implements PrintingRepository {
     String? q,
     int page = 1,
     int limit = 20,
+    String? sourceId,
+    String? material,
+    String? manufacturer,
+    double? diameter,
+    double? densityMin,
+    double? densityMax,
+    String? color,
     CancelToken? cancelToken,
   }) async => const ExternalFilamentPage(items: [], total: 0, page: 1);
   @override

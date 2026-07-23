@@ -3796,5 +3796,14 @@
   "itemsFilterAssignedModulesLabel": "الوحدات",
   "locationsCatalogTypeFoodHeader": "طعام",
   "locationsCatalogTypeSuppliesHeader": "مستلزمات",
-  "locationsCatalogTypeOtherHeader": "أخرى"
+  "locationsCatalogTypeOtherHeader": "أخرى",
+  "printingViewKanban": "Kanban View",
+  "printingViewList": "List View",
+  "printingLocationColor": "Location Color",
+  "printingLocationIcon": "Location Icon",
+  "printingRemaining": "{percent}% Remaining",
+  "printingItemTypeFilament": "Filament Spool",
+  "printingItemTypeBottle": "Resin Bottle",
+  "printingUnknownMaterial": "Unknown Material",
+  "printingEditLocation": "Edit Location"
 }
