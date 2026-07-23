@@ -23299,6 +23299,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Actions'**
   String get printingManufacturersHeaderActions;
+
+  /// Search field hint on materials screen
+  ///
+  /// In en, this message translates to:
+  /// **'Search materials...'**
+  String get printingMaterialsSearchHint;
+
+  /// Tooltip or label for list view mode
+  ///
+  /// In en, this message translates to:
+  /// **'List view'**
+  String get printingMaterialsViewList;
+
+  /// Tooltip or label for grid view mode
+  ///
+  /// In en, this message translates to:
+  /// **'Grid view'**
+  String get printingMaterialsViewGrid;
+
+  /// Filter by type label
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get printingMaterialsFilterType;
+
+  /// Filter by material type label
+  ///
+  /// In en, this message translates to:
+  /// **'Material Type'**
+  String get printingMaterialsFilterMaterial;
+
+  /// Filter by manufacturer label
+  ///
+  /// In en, this message translates to:
+  /// **'Manufacturer'**
+  String get printingMaterialsFilterManufacturer;
+
+  /// Title of the filter modal / sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Filter Materials'**
+  String get printingMaterialsFilterTitle;
+
+  /// Clear all filters button label
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get printingMaterialsFilterClear;
+
+  /// Title when search has no results
+  ///
+  /// In en, this message translates to:
+  /// **'No materials found'**
+  String get printingMaterialsEmptySearchTitle;
+
+  /// Subtitle when search has no results
+  ///
+  /// In en, this message translates to:
+  /// **'No materials match your search \"{query}\".'**
+  String printingMaterialsEmptySearchSubtitle(String query);
+
+  /// Tooltip for manufacturers icon button in AppBar
+  ///
+  /// In en, this message translates to:
+  /// **'Manufacturers'**
+  String get printingMaterialsManufacturersTooltip;
+
+  /// Generic apply button label
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get apply;
 }
 
 class _AppLocalizationsDelegate

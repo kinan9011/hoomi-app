@@ -61,10 +61,11 @@ class _PrintingManufacturersScreenState
     if (!mounted) return;
     setState(() {
       if (mode != null) {
-        _viewMode = PrintingViewMode.values.firstWhere(
+        final loaded = PrintingViewMode.values.firstWhere(
           (e) => e.name == mode,
           orElse: () => PrintingViewMode.list,
         );
+        _viewMode = loaded == PrintingViewMode.table ? PrintingViewMode.list : loaded;
       }
     });
   }
@@ -213,15 +214,28 @@ class _PrintingManufacturersScreenState
           },
         ),
         actions: [
-          if (!_isSearchExpanded)
+          if (!_isSearchExpanded) ...[
             IconButton(
               icon: const Icon(Icons.search),
               onPressed: () {
                 setState(() => _isSearchExpanded = true);
                 _searchFocusNode.requestFocus();
               },
-            )
-          else
+            ),
+            IconButton(
+              icon: Icon(_viewMode == PrintingViewMode.list
+                  ? Icons.grid_view
+                  : Icons.view_list),
+              tooltip: _viewMode == PrintingViewMode.list
+                  ? l10n.printingManufacturersViewGrid
+                  : l10n.printingManufacturersViewList,
+              onPressed: () {
+                _setViewMode(_viewMode == PrintingViewMode.list
+                    ? PrintingViewMode.grid
+                    : PrintingViewMode.list);
+              },
+            ),
+          ] else
             IconButton(
               icon: const Icon(Icons.close),
               onPressed: () {
@@ -244,43 +258,12 @@ class _PrintingManufacturersScreenState
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: notifier.load,
-          child: Column(
-            children: [
-              if (state.manufacturers.isNotEmpty)
-                Padding(
-                  padding: const EdgeInsets.all(HoomiSpacing.md),
-                  child: SegmentedButton<PrintingViewMode>(
-                    segments: [
-                      ButtonSegment(
-                        value: PrintingViewMode.list,
-                        icon: const Icon(Icons.view_list),
-                        label: Text(l10n.printingManufacturersViewList),
-                      ),
-                      ButtonSegment(
-                        value: PrintingViewMode.grid,
-                        icon: const Icon(Icons.grid_view),
-                        label: Text(l10n.printingManufacturersViewGrid),
-                      ),
-                      ButtonSegment(
-                        value: PrintingViewMode.table,
-                        icon: const Icon(Icons.table_chart),
-                        label: Text(l10n.printingManufacturersViewTable),
-                      ),
-                    ],
-                    selected: {_viewMode},
-                    onSelectionChanged: (v) => _setViewMode(v.first),
-                  ),
-                ),
-              Expanded(
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 1200),
-                    child: _buildBody(
-                        l10n, filteredList, density, state.manufacturers.isEmpty),
-                  ),
-                ),
-              ),
-            ],
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 1200),
+              child: _buildBody(
+                  l10n, filteredList, density, state.manufacturers.isEmpty),
+            ),
           ),
         ),
       ),
@@ -329,12 +312,11 @@ class _PrintingManufacturersScreenState
       duration: const Duration(milliseconds: 300),
       child: () {
         switch (_viewMode) {
-          case PrintingViewMode.list:
-            return _buildList(filtered, density);
           case PrintingViewMode.grid:
             return _buildGrid(filtered, density);
-          case PrintingViewMode.table:
-            return _buildTable(l10n, filtered);
+          case PrintingViewMode.list:
+          default:
+            return _buildList(filtered, density);
         }
       }(),
     );
@@ -384,49 +366,6 @@ class _PrintingManufacturersScreenState
           },
         );
       },
-    );
-  }
-
-  Widget _buildTable(
-      AppLocalizations l10n, List<ManufacturerOut> manufacturers) {
-    return SingleChildScrollView(
-      key: const ValueKey('table'),
-      physics: const AlwaysScrollableScrollPhysics(),
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: DataTable(
-          columns: [
-            DataColumn(label: Text(l10n.printingManufacturersHeaderName)),
-            DataColumn(label: Text(l10n.printingManufacturersHeaderComment)),
-            DataColumn(label: Text(l10n.printingManufacturersHeaderActions)),
-          ],
-          rows: manufacturers.map((m) {
-            return DataRow(
-              cells: [
-                DataCell(Text(m.name.isEmpty ? '—' : m.name)),
-                DataCell(Text(m.comment.isEmpty ? '—' : m.comment)),
-                DataCell(
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      IconButton(
-                        icon: const Icon(Icons.edit_outlined),
-                        onPressed: () => _showEdit(m),
-                        tooltip: l10n.printingManufacturersEdit,
-                      ),
-                      IconButton(
-                        icon: const Icon(Icons.delete_outline),
-                        onPressed: () => _confirmDelete(m),
-                        tooltip: l10n.printingManufacturersDelete,
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            );
-          }).toList(),
-        ),
-      ),
     );
   }
 }

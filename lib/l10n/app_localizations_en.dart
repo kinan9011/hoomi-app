@@ -12680,4 +12680,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get printingManufacturersHeaderActions => 'Actions';
+
+  @override
+  String get printingMaterialsSearchHint => 'Search materials...';
+
+  @override
+  String get printingMaterialsViewList => 'List view';
+
+  @override
+  String get printingMaterialsViewGrid => 'Grid view';
+
+  @override
+  String get printingMaterialsFilterType => 'Type';
+
+  @override
+  String get printingMaterialsFilterMaterial => 'Material Type';
+
+  @override
+  String get printingMaterialsFilterManufacturer => 'Manufacturer';
+
+  @override
+  String get printingMaterialsFilterTitle => 'Filter Materials';
+
+  @override
+  String get printingMaterialsFilterClear => 'Clear filters';
+
+  @override
+  String get printingMaterialsEmptySearchTitle => 'No materials found';
+
+  @override
+  String printingMaterialsEmptySearchSubtitle(String query) {
+    return 'No materials match your search \"$query\".';
+  }
+
+  @override
+  String get printingMaterialsManufacturersTooltip => 'Manufacturers';
+
+  @override
+  String get apply => 'Apply';
 }

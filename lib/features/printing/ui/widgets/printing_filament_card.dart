@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/logging/logs.dart';
+
+
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_card.dart';
@@ -9,8 +10,6 @@ import '../../../../core/theme/appearance_notifier.dart';
 import '../../models/printing_models.dart';
 
 /// Tappable card displaying a filament's color swatch, name, type badge, and manufacturer.
-///
-/// Hex string is parsed defensively; falls back to [HoomiColors.info] on error.
 class PrintingFilamentCard extends ConsumerWidget {
   const PrintingFilamentCard({
     super.key,
@@ -26,24 +25,24 @@ class PrintingFilamentCard extends ConsumerWidget {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final density = ref.watch(appearanceNotifierProvider).density;
 
-    // WR-01: Robust hex color parsing — handles no-# prefix, 6 and 8 char forms.
-    Color swatchColor = colors.info;
-    final firstColor = filament.colors.isNotEmpty ? filament.colors.first : '';
-    if (firstColor.isNotEmpty) {
-      final h = firstColor.trim().startsWith('#')
-          ? firstColor.trim().substring(1)
-          : firstColor.trim();
-      if (h.length == 6 || h.length == 8) {
-        try {
-          swatchColor = Color(int.parse(h.length == 6 ? 'FF$h' : h, radix: 16));
-        } catch (e) {
-          printLog('[PrintingFilamentCard] loading filament failed: $e');
-        }
-      }
-    }
-
     final manufacturerName = filament.manufacturer?.name ?? '';
     final hasManufacturer = manufacturerName.isNotEmpty;
+
+    // Build specs list
+    final specPills = <Widget>[];
+    if (filament.diameter != null) {
+      specPills.add(_specBadge('${filament.diameter} mm', colors));
+    }
+    if (filament.wavelength != null) {
+      specPills.add(_specBadge('${filament.wavelength} nm', colors));
+    }
+    if (filament.printTempMin != null || filament.printTempMax != null) {
+      final minT = filament.printTempMin ?? 0;
+      final maxT = filament.printTempMax ?? 0;
+      if (minT > 0 && maxT > 0) {
+        specPills.add(_specBadge('$minT-$maxT°C', colors));
+      }
+    }
 
     return Semantics(
       label: '${filament.name}, ${filament.type}',
@@ -53,29 +52,53 @@ class PrintingFilamentCard extends ConsumerWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: swatchColor,
-              ),
+            FilamentColorSwatch(
+              colors: filament.colors,
+              infoColor: colors.info,
+              borderColor: colors.hairline,
             ),
             const SizedBox(width: HoomiSpacing.md),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    filament.name,
-                    style: Theme.of(context).textTheme.titleLarge,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          filament.name,
+                          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.w600,
+                              ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
                   ),
                   const SizedBox(height: HoomiSpacing.xs),
                   Row(
                     children: [
                       _typeBadge(filament.type, colors),
+                      const SizedBox(width: HoomiSpacing.sm),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: HoomiSpacing.sm,
+                          vertical: HoomiSpacing.xs,
+                        ),
+                        decoration: BoxDecoration(
+                          color: colors.accentSoft.withValues(alpha: 0.1),
+                          borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
+                        ),
+                        child: Text(
+                          filament.material.toUpperCase(),
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                            color: colors.accentDeep,
+                          ),
+                        ),
+                      ),
                       if (hasManufacturer) ...[
                         const SizedBox(width: HoomiSpacing.sm),
                         Expanded(
@@ -92,6 +115,14 @@ class PrintingFilamentCard extends ConsumerWidget {
                       ],
                     ],
                   ),
+                  if (specPills.isNotEmpty) ...[
+                    const SizedBox(height: HoomiSpacing.xs),
+                    Wrap(
+                      spacing: HoomiSpacing.xs,
+                      runSpacing: HoomiSpacing.xs,
+                      children: specPills,
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -118,10 +149,100 @@ Widget _typeBadge(String type, HoomiColors colors) {
     child: Text(
       isResin ? 'Resin' : 'Filament',
       style: TextStyle(
-        fontSize: 13,
+        fontSize: 11,
         fontWeight: FontWeight.w600,
         color: isResin ? colors.info : colors.inkSoft,
       ),
     ),
   );
+}
+
+Widget _specBadge(String text, HoomiColors colors) {
+  return Container(
+    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(4),
+      border: Border.all(color: colors.hairlineSoft, width: 1),
+      color: colors.surfaceAlt,
+    ),
+    child: Text(
+      text,
+      style: TextStyle(
+        fontSize: 11,
+        fontWeight: FontWeight.w500,
+        color: colors.inkSoft,
+      ),
+    ),
+  );
+}
+
+class FilamentColorSwatch extends StatelessWidget {
+  const FilamentColorSwatch({
+    super.key,
+    required this.colors,
+    required this.infoColor,
+    required this.borderColor,
+    this.size = 40.0,
+  });
+
+  final List<String> colors;
+  final Color infoColor;
+  final Color borderColor;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    if (colors.isEmpty) {
+      return Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: infoColor,
+        ),
+        child: Icon(Icons.palette_outlined, size: size * 0.5, color: Colors.white),
+      );
+    }
+
+    final parsedColors = <Color>[];
+    for (final rawColor in colors) {
+      final clean = rawColor.trim().startsWith('#')
+          ? rawColor.trim().substring(1)
+          : rawColor.trim();
+      if (clean.length == 6 || clean.length == 8) {
+        try {
+          parsedColors.add(Color(int.parse(clean.length == 6 ? 'FF$clean' : clean, radix: 16)));
+        } catch (_) {}
+      }
+    }
+
+    if (parsedColors.isEmpty) {
+      parsedColors.add(infoColor);
+    }
+
+    if (parsedColors.length == 1) {
+      return Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: parsedColors.first,
+          border: Border.all(color: borderColor, width: 1.5),
+        ),
+      );
+    }
+
+    // Sweep gradient for multi-color filaments
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(color: borderColor, width: 1.5),
+        gradient: SweepGradient(
+          colors: parsedColors,
+        ),
+      ),
+    );
+  }
 }

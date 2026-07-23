@@ -171,6 +171,7 @@ abstract final class Env {
   static const String keyPrintingCatalogViewMode = 'printing_catalog_view_mode';
   static const String keyPrintingCatalogVisibleColumns = 'printing_catalog_visible_columns';
   static const String keyPrintingManufacturersViewMode = 'printing_manufacturers_view_mode';
+  static const String keyPrintingMaterialsViewMode = 'printing_materials_view_mode';
   static const String keyUtilitiesVisibleColumns = 'utilities_visible_columns';
   static const String keySubscriptionViewMode = 'subscription_view_mode';
   static const String keySubscriptionVisibleColumns = 'subscription_visible_columns';

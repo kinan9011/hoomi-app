@@ -12650,4 +12650,42 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get printingManufacturersHeaderActions => 'الإجراءات';
+
+  @override
+  String get printingMaterialsSearchHint => 'البحث عن المواد...';
+
+  @override
+  String get printingMaterialsViewList => 'عرض القائمة';
+
+  @override
+  String get printingMaterialsViewGrid => 'عرض الشبكة';
+
+  @override
+  String get printingMaterialsFilterType => 'النوع';
+
+  @override
+  String get printingMaterialsFilterMaterial => 'نوع المادة';
+
+  @override
+  String get printingMaterialsFilterManufacturer => 'الشركة المصنعة';
+
+  @override
+  String get printingMaterialsFilterTitle => 'تصفية المواد';
+
+  @override
+  String get printingMaterialsFilterClear => 'مسح الفلاتر';
+
+  @override
+  String get printingMaterialsEmptySearchTitle => 'لم يتم العثور على مواد';
+
+  @override
+  String printingMaterialsEmptySearchSubtitle(String query) {
+    return 'لا توجد مواد تطابق بحثك \"$query\".';
+  }
+
+  @override
+  String get printingMaterialsManufacturersTooltip => 'الشركات المصنعة';
+
+  @override
+  String get apply => 'تطبيق';
 }
