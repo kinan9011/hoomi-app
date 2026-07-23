@@ -226,6 +226,8 @@ class ItemsQuery with _$ItemsQuery {
     @JsonKey(includeIfNull: false) String? parentId,
     @Default(false) bool negateTags,
     @Default(<String>[]) List<String> customFieldFilters,
+    @Default(<String>[]) List<String> itemTypes,
+    @Default(<String>[]) List<String> assignedModules,
   }) = _ItemsQuery;
 
   Map<String, dynamic> toQueryParameters() {
@@ -243,6 +245,12 @@ class ItemsQuery with _$ItemsQuery {
       if (negateTags) {
         query['negateTags'] = true;
       }
+    }
+    if (itemTypes.isNotEmpty) {
+      query['itemTypes'] = itemTypes.join(',');
+    }
+    if (assignedModules.isNotEmpty) {
+      query['assignedModules'] = assignedModules.join(',');
     }
     if (customFieldFilters.isNotEmpty) {
       query['fields'] = customFieldFilters;

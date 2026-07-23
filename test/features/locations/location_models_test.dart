@@ -120,12 +120,119 @@ void main() {
         'name': 'Closet',
         'description': 'Hallway closet',
         'parentId': 'loc-root',
+        'itemTypes': <String>[],
+        'assignedModules': <String>[],
       });
       expect(update.toJson(), {
         'name': 'Closet',
         'description': 'Updated',
         'parentId': 'loc-root',
+        'itemTypes': <String>[],
+        'assignedModules': <String>[],
       });
+    });
+
+    test('LocationCreateInput and LocationUpdateInput serialize catalog arrays', () {
+      const create = LocationCreateInput(
+        name: 'Pantry',
+        itemTypes: ['food'],
+        assignedModules: ['food'],
+      );
+      const update = LocationUpdateInput(
+        name: 'Pantry',
+        itemTypes: ['food'],
+        assignedModules: ['food'],
+      );
+      expect(create.toJson(), {
+        'name': 'Pantry',
+        'description': '',
+        'parentId': null,
+        'itemTypes': ['food'],
+        'assignedModules': ['food'],
+      });
+      expect(update.toJson(), {
+        'name': 'Pantry',
+        'description': '',
+        'parentId': null,
+        'itemTypes': ['food'],
+        'assignedModules': ['food'],
+      });
+    });
+  });
+
+  group('filterLocationTree', () {
+    LocationTreeNode node({
+      required String id,
+      List<String> itemTypes = const [],
+      List<String> assignedModules = const [],
+      List<LocationTreeNode> children = const [],
+    }) {
+      return LocationTreeNode(
+        id: id,
+        name: id,
+        itemTypes: itemTypes,
+        assignedModules: assignedModules,
+        children: children,
+      );
+    }
+
+    test('returns the tree untouched when both filters are empty', () {
+      final tree = [
+        node(id: 'a'),
+        node(id: 'b', children: [node(id: 'b1')]),
+      ];
+      final filtered = filterLocationTree(tree);
+      expect(filtered, tree);
+    });
+
+    test('itemTypes filter matches by intersection, OR within', () {
+      final tree = [
+        node(id: 'a', itemTypes: ['food']),
+        node(id: 'b', itemTypes: ['supplies']),
+        node(id: 'c', itemTypes: ['food', 'supplies']),
+      ];
+      final filtered = filterLocationTree(
+        tree,
+        itemTypes: ['food', 'other'],
+      );
+      expect(filtered.map((n) => n.id), ['a', 'c']);
+    });
+
+    test('assignedModules filter uses OR within and AND across dimensions', () {
+      final tree = [
+        node(
+          id: 'a',
+          itemTypes: ['food'],
+          assignedModules: ['food'],
+        ),
+        node(
+          id: 'b',
+          itemTypes: ['supplies'],
+          assignedModules: ['inventory'],
+        ),
+        node(
+          id: 'c',
+          itemTypes: ['food'],
+          assignedModules: ['3d-printing'],
+        ),
+      ];
+      final filtered = filterLocationTree(
+        tree,
+        itemTypes: ['food'],
+        assignedModules: ['food'],
+      );
+      expect(filtered.map((n) => n.id), ['a']);
+    });
+
+    test('node with empty arrays matches any non-empty filter (wildcard)', () {
+      final tree = [
+        node(id: 'a'),
+        node(id: 'b', itemTypes: ['food']),
+      ];
+      final filtered = filterLocationTree(tree, itemTypes: ['food']);
+      // Both: 'a' has no itemTypes so the filter matches it as wildcard;
+      // 'b' intersects explicitly.
+      expect(filtered.map((n) => n.id), ['a', 'b']);
     });
   });
 }

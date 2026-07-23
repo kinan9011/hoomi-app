@@ -81,6 +81,22 @@ void main() {
       );
     });
 
+    test('ItemsQuery serializes itemTypes and assignedModules as CSV', () {
+      expect(
+        const ItemsQuery(
+          itemTypes: ['food', 'supplies'],
+          assignedModules: ['3d-printing'],
+        ).toQueryParameters(),
+        {
+          'page': 1,
+          'pageSize': 25,
+          'orderBy': 'createdAt',
+          'itemTypes': 'food,supplies',
+          'assignedModules': '3d-printing',
+        },
+      );
+    });
+
     test('bulk edit request and result serialize expected values', () {
       final request = BulkEditRequest(
         itemIds: const ['item-1', 'item-2'],

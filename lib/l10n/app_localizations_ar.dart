@@ -12403,4 +12403,37 @@ class AppLocalizationsAr extends AppLocalizations {
   String printingCatalogBulkImportFailed(String error) {
     return 'Bulk import failed: $error';
   }
+
+  @override
+  String get locationsCatalogStoresLabel => 'ما يخزنه هذا الموقع';
+
+  @override
+  String get locationsCatalogUsedByLabel => 'مستخدم من قبل الوحدات';
+
+  @override
+  String get locationsCatalogEmptyHint => 'الكتالوج غير متوفر';
+
+  @override
+  String get locationsCatalogFilterItemTypesLabel => 'تصفية حسب نوع العنصر';
+
+  @override
+  String get locationsCatalogFilterModulesLabel => 'تصفية حسب الوحدة';
+
+  @override
+  String get locationsCatalogFilterAllLabel => 'الكل';
+
+  @override
+  String get itemsFilterItemTypesLabel => 'أنواع العناصر';
+
+  @override
+  String get itemsFilterAssignedModulesLabel => 'الوحدات';
+
+  @override
+  String get locationsCatalogTypeFoodHeader => 'طعام';
+
+  @override
+  String get locationsCatalogTypeSuppliesHeader => 'مستلزمات';
+
+  @override
+  String get locationsCatalogTypeOtherHeader => 'أخرى';
 }

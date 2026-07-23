@@ -24,6 +24,7 @@ import '../../items/ui/widgets/items_search_field.dart';
 import '../../items/ui/widgets/items_table_view.dart';
 import '../data/location_detail_controller.dart';
 import '../models/location_models.dart';
+import 'widgets/catalog_chips.dart';
 import 'widgets/location_bulk_action_sheet.dart';
 import 'widgets/location_bulk_progress_dialog.dart';
 import 'widgets/location_delete_dialog.dart';
@@ -44,6 +45,8 @@ class LocationDetailScreen extends ConsumerStatefulWidget {
 class _LocationDetailScreenState extends ConsumerState<LocationDetailScreen> {
   late final TextEditingController _searchController;
   late final FocusNode _searchFocusNode;
+  List<String> _filterItemTypes = const <String>[];
+  List<String> _filterAssignedModules = const <String>[];
 
   @override
   void initState() {
@@ -257,6 +260,24 @@ class _LocationDetailScreenState extends ConsumerState<LocationDetailScreen> {
                                       ),
                               ),
                               const SizedBox(height: HoomiSpacing.sm),
+                              CatalogBadges(
+                                itemTypes: location.itemTypes,
+                                assignedModules: location.assignedModules,
+                              ),
+                              const SizedBox(height: HoomiSpacing.sm),
+                              CatalogChips(
+                                itemTypes: _filterItemTypes,
+                                assignedModules: _filterAssignedModules,
+                                onItemTypesChanged: (v) {
+                                  setState(() => _filterItemTypes = v);
+                                  controller.applyFilters(itemTypes: v);
+                                },
+                                onAssignedModulesChanged: (v) {
+                                  setState(() => _filterAssignedModules = v);
+                                  controller.applyFilters(assignedModules: v);
+                                },
+                              ),
+                              const SizedBox(height: HoomiSpacing.sm),
                               ActiveFilterChips(
                                 query: state.query,
                                 // Location is locked to this screen's locationId; chip cannot be removed.
@@ -266,7 +287,13 @@ class _LocationDetailScreenState extends ConsumerState<LocationDetailScreen> {
                                       .where((tagId) => tagId != id)
                                       .toList(growable: false),
                                 ),
-                                onClearAll: controller.clearFilters,
+                                onClearAll: () {
+                                  setState(() {
+                                    _filterItemTypes = const <String>[];
+                                    _filterAssignedModules = const <String>[];
+                                  });
+                                  controller.clearFilters();
+                                },
                                 onRemoveCustomFieldFilter: (filter) =>
                                     controller.applyFilters(
                                       customFieldFilters: state
@@ -391,6 +418,8 @@ class _LocationDetailScreenState extends ConsumerState<LocationDetailScreen> {
               required int pageSize,
               required bool negateTags,
               required List<String> customFieldFilters,
+              required List<String> itemTypes,
+              required List<String> assignedModules,
             }) => controller.applyFilters(
               tagIds: tagIds,
               includeArchived: includeArchived,
@@ -398,6 +427,8 @@ class _LocationDetailScreenState extends ConsumerState<LocationDetailScreen> {
               pageSize: pageSize,
               negateTags: negateTags,
               customFieldFilters: customFieldFilters,
+              itemTypes: itemTypes,
+              assignedModules: assignedModules,
             ),
       ),
     );
@@ -481,6 +512,8 @@ class _LocationActionsMenu extends ConsumerWidget {
                 editingLocationId: locationId,
                 initialName: location.name,
                 initialParentId: location.parent?.id,
+                initialItemTypes: location.itemTypes,
+                initialAssignedModules: location.assignedModules,
               ),
             );
             if (context.mounted) controller.reload();

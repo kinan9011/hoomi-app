@@ -3785,5 +3785,16 @@
   "printingSpoolCardAutoArchivedTooltip": "تمت أرشفة البكرة تلقائياً عند نفاذها",
   "printingSpoolCardUserArchivedTooltip": "تمت أرشفة البكرة يدوياً",
   "dashboardMoreActions": "المزيد من الإجراءات",
-  "printingFilamentPickerEmpty": "لم يتم العثور على مواد"
+  "printingFilamentPickerEmpty": "لم يتم العثور على مواد",
+  "locationsCatalogStoresLabel": "ما يخزنه هذا الموقع",
+  "locationsCatalogUsedByLabel": "مستخدم من قبل الوحدات",
+  "locationsCatalogEmptyHint": "الكتالوج غير متوفر",
+  "locationsCatalogFilterItemTypesLabel": "تصفية حسب نوع العنصر",
+  "locationsCatalogFilterModulesLabel": "تصفية حسب الوحدة",
+  "locationsCatalogFilterAllLabel": "الكل",
+  "itemsFilterItemTypesLabel": "أنواع العناصر",
+  "itemsFilterAssignedModulesLabel": "الوحدات",
+  "locationsCatalogTypeFoodHeader": "طعام",
+  "locationsCatalogTypeSuppliesHeader": "مستلزمات",
+  "locationsCatalogTypeOtherHeader": "أخرى"
 }

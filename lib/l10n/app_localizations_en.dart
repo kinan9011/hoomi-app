@@ -12433,4 +12433,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String printingCatalogBulkImportFailed(String error) {
     return 'Bulk import failed: $error';
   }
+
+  @override
+  String get locationsCatalogStoresLabel => 'What this location stores';
+
+  @override
+  String get locationsCatalogUsedByLabel => 'Used by modules';
+
+  @override
+  String get locationsCatalogEmptyHint => 'Catalog unavailable';
+
+  @override
+  String get locationsCatalogFilterItemTypesLabel => 'Filter by item type';
+
+  @override
+  String get locationsCatalogFilterModulesLabel => 'Filter by module';
+
+  @override
+  String get locationsCatalogFilterAllLabel => 'All';
+
+  @override
+  String get itemsFilterItemTypesLabel => 'Item types';
+
+  @override
+  String get itemsFilterAssignedModulesLabel => 'Modules';
+
+  @override
+  String get locationsCatalogTypeFoodHeader => 'Food';
+
+  @override
+  String get locationsCatalogTypeSuppliesHeader => 'Supplies';
+
+  @override
+  String get locationsCatalogTypeOtherHeader => 'Other';
 }

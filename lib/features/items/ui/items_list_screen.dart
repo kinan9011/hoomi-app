@@ -464,6 +464,8 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
                 required int pageSize,
                 required bool negateTags,
                 required List<String> customFieldFilters,
+                required List<String> itemTypes,
+                required List<String> assignedModules,
               }) async {
                 await controller.applyFilters(
                   locationIds: locationIds,
@@ -473,6 +475,8 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
                   pageSize: pageSize,
                   negateTags: negateTags,
                   customFieldFilters: customFieldFilters,
+                  itemTypes: itemTypes,
+                  assignedModules: assignedModules,
                 );
               },
         );

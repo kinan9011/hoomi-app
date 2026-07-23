@@ -8,6 +8,7 @@
 abstract final class LocationsApiPaths {
   // ── Locations ────────────────────────────────────────────────────────────
   static const String locations = '/api/v1/locations';
+  static const String locationsCatalog = '/api/v1/locations/catalog';
   static const String locationsTree = '/api/v1/locations/tree';
   static String location(String id) => '/api/v1/locations/$id';
 

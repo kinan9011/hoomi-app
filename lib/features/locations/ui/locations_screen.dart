@@ -9,16 +9,26 @@ import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/taxonomy_controller.dart';
+import '../models/location_models.dart';
+import 'widgets/catalog_chips.dart';
 import 'widgets/location_form_sheet.dart';
 import 'widgets/location_tree_section.dart';
 
 enum _LocationMenuAction { expandAll, collapseAll, openTags }
 
-class LocationsScreen extends ConsumerWidget {
+class LocationsScreen extends ConsumerStatefulWidget {
   const LocationsScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<LocationsScreen> createState() => _LocationsScreenState();
+}
+
+class _LocationsScreenState extends ConsumerState<LocationsScreen> {
+  List<String> _itemTypes = const <String>[];
+  List<String> _assignedModules = const <String>[];
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final state = ref.watch(taxonomyControllerProvider);
@@ -80,6 +90,13 @@ class LocationsScreen extends ConsumerWidget {
         ),
       );
     }
+
+    final filteredTree = filterLocationTree(
+      state.locationTree,
+      itemTypes: _itemTypes,
+      assignedModules: _assignedModules,
+    );
+    final isFiltering = _itemTypes.isNotEmpty || _assignedModules.isNotEmpty;
 
     return Scaffold(
       backgroundColor: colors.surface,
@@ -185,8 +202,42 @@ class LocationsScreen extends ConsumerWidget {
                                 : const SizedBox.shrink(),
                           ),
                           const SizedBox(height: HoomiSpacing.lg),
+                          if (state.locationTree.isNotEmpty)
+                            Padding(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: horizontalPadding,
+                              ),
+                              child: CatalogChips(
+                                itemTypes: _itemTypes,
+                                assignedModules: _assignedModules,
+                                onItemTypesChanged: (v) =>
+                                    setState(() => _itemTypes = v),
+                                onAssignedModulesChanged: (v) =>
+                                    setState(() => _assignedModules = v),
+                              ),
+                            ),
+                          if (state.locationTree.isNotEmpty)
+                            const SizedBox(height: HoomiSpacing.md),
+                          if (isFiltering && filteredTree.isEmpty)
+                            Padding(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: horizontalPadding,
+                              ),
+                              child: Align(
+                                alignment: Alignment.centerLeft,
+                                child: TextButton.icon(
+                                  onPressed: () => setState(() {
+                                    _itemTypes = const <String>[];
+                                    _assignedModules = const <String>[];
+                                  }),
+                                  icon: const Icon(Icons.clear, size: 18),
+                                  label: Text(l10n.itemsClearAllFilters),
+                                ),
+                              ),
+                            ),
                           LocationTreeSection(
                             state: state,
+                            filteredTree: filteredTree,
                             onRefresh: controller.refresh,
                             onCreateLocation: () => _showLocationSheet(context),
                           ),

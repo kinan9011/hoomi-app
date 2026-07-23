@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../data/taxonomy_controller.dart';
 import '../../models/location_models.dart';
+import 'catalog_chips.dart';
 import 'location_parent_picker.dart';
 
 class LocationFormSheet extends ConsumerStatefulWidget {
@@ -13,12 +14,16 @@ class LocationFormSheet extends ConsumerStatefulWidget {
     this.initialDescription,
     this.initialParentId,
     this.editingLocationId,
+    this.initialItemTypes = const <String>[],
+    this.initialAssignedModules = const <String>[],
   });
 
   final String? initialName;
   final String? initialDescription;
   final String? initialParentId;
   final String? editingLocationId;
+  final List<String> initialItemTypes;
+  final List<String> initialAssignedModules;
 
   bool get isEditing => editingLocationId != null;
 
@@ -30,6 +35,8 @@ class _LocationFormSheetState extends ConsumerState<LocationFormSheet> {
   late final TextEditingController _nameController;
   late final TextEditingController _descriptionController;
   String? _parentId;
+  late List<String> _itemTypes;
+  late List<String> _assignedModules;
   String? _validationError;
 
   @override
@@ -40,6 +47,8 @@ class _LocationFormSheetState extends ConsumerState<LocationFormSheet> {
       text: widget.initialDescription ?? '',
     );
     _parentId = widget.initialParentId;
+    _itemTypes = List<String>.from(widget.initialItemTypes);
+    _assignedModules = List<String>.from(widget.initialAssignedModules);
   }
 
   @override
@@ -93,6 +102,14 @@ class _LocationFormSheetState extends ConsumerState<LocationFormSheet> {
               editingLocationId: widget.editingLocationId,
               onChanged: (value) => setState(() => _parentId = value),
             ),
+            const SizedBox(height: HoomiSpacing.md),
+            CatalogChips(
+              itemTypes: _itemTypes,
+              assignedModules: _assignedModules,
+              onItemTypesChanged: (v) => setState(() => _itemTypes = v),
+              onAssignedModulesChanged: (v) =>
+                  setState(() => _assignedModules = v),
+            ),
             if (state.mutationError != null) ...[
               const SizedBox(height: HoomiSpacing.md),
               Text(
@@ -127,6 +144,8 @@ class _LocationFormSheetState extends ConsumerState<LocationFormSheet> {
                               name: name,
                               description: _descriptionController.text.trim(),
                               parentId: _parentId,
+                              itemTypes: _itemTypes,
+                              assignedModules: _assignedModules,
                             ),
                           );
                         } else {
@@ -135,6 +154,8 @@ class _LocationFormSheetState extends ConsumerState<LocationFormSheet> {
                               name: name,
                               description: _descriptionController.text.trim(),
                               parentId: _parentId,
+                              itemTypes: _itemTypes,
+                              assignedModules: _assignedModules,
                             ),
                           );
                         }

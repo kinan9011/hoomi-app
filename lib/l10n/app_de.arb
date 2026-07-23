@@ -699,5 +699,16 @@
   "printingSpoolCardAutoArchivedTooltip": "Spule wurde automatisch archiviert, da leer",
   "printingSpoolCardUserArchivedTooltip": "Spule wurde manuell archiviert",
   "dashboardMoreActions": "Weitere Aktionen",
-  "printingFilamentPickerEmpty": "Keine Materialien gefunden"
+  "printingFilamentPickerEmpty": "Keine Materialien gefunden",
+  "locationsCatalogStoresLabel": "Was dieser Ort lagert",
+  "locationsCatalogUsedByLabel": "Verwendet von Modulen",
+  "locationsCatalogEmptyHint": "Katalog nicht verfügbar",
+  "locationsCatalogFilterItemTypesLabel": "Nach Elementtyp filtern",
+  "locationsCatalogFilterModulesLabel": "Nach Modul filtern",
+  "locationsCatalogFilterAllLabel": "Alle",
+  "itemsFilterItemTypesLabel": "Elementtypen",
+  "itemsFilterAssignedModulesLabel": "Module",
+  "locationsCatalogTypeFoodHeader": "Lebensmittel",
+  "locationsCatalogTypeSuppliesHeader": "Vorräte",
+  "locationsCatalogTypeOtherHeader": "Sonstiges"
 }

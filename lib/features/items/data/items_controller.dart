@@ -75,7 +75,9 @@ class ItemsState {
       query.sort != ItemsSort.newest ||
       query.pageSize != 25 ||
       query.negateTags ||
-      query.customFieldFilters.isNotEmpty;
+      query.customFieldFilters.isNotEmpty ||
+      query.itemTypes.isNotEmpty ||
+      query.assignedModules.isNotEmpty;
 
   bool get hasMore => items.length < total;
   bool get isSelectionMode => selectedItemIds.isNotEmpty;
@@ -252,6 +254,8 @@ class ItemsController extends StateNotifier<ItemsState> {
     int? pageSize,
     bool? negateTags,
     List<String>? customFieldFilters,
+    List<String>? itemTypes,
+    List<String>? assignedModules,
   }) {
     return _applyQuery(
       state.query.copyWith(
@@ -263,6 +267,8 @@ class ItemsController extends StateNotifier<ItemsState> {
         negateTags: negateTags ?? state.query.negateTags,
         customFieldFilters:
             customFieldFilters ?? state.query.customFieldFilters,
+        itemTypes: itemTypes ?? state.query.itemTypes,
+        assignedModules: assignedModules ?? state.query.assignedModules,
         page: 1,
       ),
     );
@@ -285,6 +291,8 @@ class ItemsController extends StateNotifier<ItemsState> {
         pageSize: 25,
         negateTags: false,
         customFieldFilters: const <String>[],
+        itemTypes: const <String>[],
+        assignedModules: const <String>[],
       ),
     );
   }

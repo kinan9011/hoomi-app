@@ -22843,6 +22843,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bulk import failed: {error}'**
   String printingCatalogBulkImportFailed(String error);
+
+  /// Section label above the item-type chip row in the catalog filter
+  ///
+  /// In en, this message translates to:
+  /// **'What this location stores'**
+  String get locationsCatalogStoresLabel;
+
+  /// Section label above the assigned-module chip row in the catalog filter
+  ///
+  /// In en, this message translates to:
+  /// **'Used by modules'**
+  String get locationsCatalogUsedByLabel;
+
+  /// Shown when the location catalog endpoint returns no entries
+  ///
+  /// In en, this message translates to:
+  /// **'Catalog unavailable'**
+  String get locationsCatalogEmptyHint;
+
+  /// Tooltip / a11y label on the item-type filter chips
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by item type'**
+  String get locationsCatalogFilterItemTypesLabel;
+
+  /// Tooltip / a11y label on the assigned-module filter chips
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by module'**
+  String get locationsCatalogFilterModulesLabel;
+
+  /// Reset label for clearing the catalog filter
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get locationsCatalogFilterAllLabel;
+
+  /// Section label inside the items filter sheet for the catalog chips
+  ///
+  /// In en, this message translates to:
+  /// **'Item types'**
+  String get itemsFilterItemTypesLabel;
+
+  /// Section label inside the items filter sheet for assigned-module chips
+  ///
+  /// In en, this message translates to:
+  /// **'Modules'**
+  String get itemsFilterAssignedModulesLabel;
+
+  /// No description provided for @locationsCatalogTypeFoodHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get locationsCatalogTypeFoodHeader;
+
+  /// No description provided for @locationsCatalogTypeSuppliesHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplies'**
+  String get locationsCatalogTypeSuppliesHeader;
+
+  /// No description provided for @locationsCatalogTypeOtherHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get locationsCatalogTypeOtherHeader;
 }
 
 class _AppLocalizationsDelegate

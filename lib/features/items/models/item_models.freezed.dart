@@ -3210,6 +3210,8 @@ mixin _$ItemsQuery {
   String? get parentId => throw _privateConstructorUsedError;
   bool get negateTags => throw _privateConstructorUsedError;
   List<String> get customFieldFilters => throw _privateConstructorUsedError;
+  List<String> get itemTypes => throw _privateConstructorUsedError;
+  List<String> get assignedModules => throw _privateConstructorUsedError;
 
   /// Create a copy of ItemsQuery
   /// with the given fields replaced by the non-null parameter values.
@@ -3237,6 +3239,8 @@ abstract class $ItemsQueryCopyWith<$Res> {
     @JsonKey(includeIfNull: false) String? parentId,
     bool negateTags,
     List<String> customFieldFilters,
+    List<String> itemTypes,
+    List<String> assignedModules,
   });
 }
 
@@ -3266,6 +3270,8 @@ class _$ItemsQueryCopyWithImpl<$Res, $Val extends ItemsQuery>
     Object? parentId = freezed,
     Object? negateTags = null,
     Object? customFieldFilters = null,
+    Object? itemTypes = null,
+    Object? assignedModules = null,
   }) {
     return _then(
       _value.copyWith(
@@ -3313,6 +3319,14 @@ class _$ItemsQueryCopyWithImpl<$Res, $Val extends ItemsQuery>
                 ? _value.customFieldFilters
                 : customFieldFilters // ignore: cast_nullable_to_non_nullable
                       as List<String>,
+            itemTypes: null == itemTypes
+                ? _value.itemTypes
+                : itemTypes // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+            assignedModules: null == assignedModules
+                ? _value.assignedModules
+                : assignedModules // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
           )
           as $Val,
     );
@@ -3340,6 +3354,8 @@ abstract class _$$ItemsQueryImplCopyWith<$Res>
     @JsonKey(includeIfNull: false) String? parentId,
     bool negateTags,
     List<String> customFieldFilters,
+    List<String> itemTypes,
+    List<String> assignedModules,
   });
 }
 
@@ -3368,6 +3384,8 @@ class __$$ItemsQueryImplCopyWithImpl<$Res>
     Object? parentId = freezed,
     Object? negateTags = null,
     Object? customFieldFilters = null,
+    Object? itemTypes = null,
+    Object? assignedModules = null,
   }) {
     return _then(
       _$ItemsQueryImpl(
@@ -3415,6 +3433,14 @@ class __$$ItemsQueryImplCopyWithImpl<$Res>
             ? _value._customFieldFilters
             : customFieldFilters // ignore: cast_nullable_to_non_nullable
                   as List<String>,
+        itemTypes: null == itemTypes
+            ? _value._itemTypes
+            : itemTypes // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        assignedModules: null == assignedModules
+            ? _value._assignedModules
+            : assignedModules // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
       ),
     );
   }
@@ -3435,9 +3461,13 @@ class _$ItemsQueryImpl extends _ItemsQuery {
     @JsonKey(includeIfNull: false) this.parentId,
     this.negateTags = false,
     final List<String> customFieldFilters = const <String>[],
+    final List<String> itemTypes = const <String>[],
+    final List<String> assignedModules = const <String>[],
   }) : _locationIds = locationIds,
        _tagIds = tagIds,
        _customFieldFilters = customFieldFilters,
+       _itemTypes = itemTypes,
+       _assignedModules = assignedModules,
        super._();
 
   @override
@@ -3492,9 +3522,27 @@ class _$ItemsQueryImpl extends _ItemsQuery {
     return EqualUnmodifiableListView(_customFieldFilters);
   }
 
+  final List<String> _itemTypes;
+  @override
+  @JsonKey()
+  List<String> get itemTypes {
+    if (_itemTypes is EqualUnmodifiableListView) return _itemTypes;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_itemTypes);
+  }
+
+  final List<String> _assignedModules;
+  @override
+  @JsonKey()
+  List<String> get assignedModules {
+    if (_assignedModules is EqualUnmodifiableListView) return _assignedModules;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_assignedModules);
+  }
+
   @override
   String toString() {
-    return 'ItemsQuery(search: $search, locationIds: $locationIds, tagIds: $tagIds, includeArchived: $includeArchived, photoFilter: $photoFilter, sort: $sort, page: $page, pageSize: $pageSize, parentId: $parentId, negateTags: $negateTags, customFieldFilters: $customFieldFilters)';
+    return 'ItemsQuery(search: $search, locationIds: $locationIds, tagIds: $tagIds, includeArchived: $includeArchived, photoFilter: $photoFilter, sort: $sort, page: $page, pageSize: $pageSize, parentId: $parentId, negateTags: $negateTags, customFieldFilters: $customFieldFilters, itemTypes: $itemTypes, assignedModules: $assignedModules)';
   }
 
   @override
@@ -3523,6 +3571,14 @@ class _$ItemsQueryImpl extends _ItemsQuery {
             const DeepCollectionEquality().equals(
               other._customFieldFilters,
               _customFieldFilters,
+            ) &&
+            const DeepCollectionEquality().equals(
+              other._itemTypes,
+              _itemTypes,
+            ) &&
+            const DeepCollectionEquality().equals(
+              other._assignedModules,
+              _assignedModules,
             ));
   }
 
@@ -3540,6 +3596,8 @@ class _$ItemsQueryImpl extends _ItemsQuery {
     parentId,
     negateTags,
     const DeepCollectionEquality().hash(_customFieldFilters),
+    const DeepCollectionEquality().hash(_itemTypes),
+    const DeepCollectionEquality().hash(_assignedModules),
   );
 
   /// Create a copy of ItemsQuery
@@ -3564,6 +3622,8 @@ abstract class _ItemsQuery extends ItemsQuery {
     @JsonKey(includeIfNull: false) final String? parentId,
     final bool negateTags,
     final List<String> customFieldFilters,
+    final List<String> itemTypes,
+    final List<String> assignedModules,
   }) = _$ItemsQueryImpl;
   const _ItemsQuery._() : super._();
 
@@ -3590,6 +3650,10 @@ abstract class _ItemsQuery extends ItemsQuery {
   bool get negateTags;
   @override
   List<String> get customFieldFilters;
+  @override
+  List<String> get itemTypes;
+  @override
+  List<String> get assignedModules;
 
   /// Create a copy of ItemsQuery
   /// with the given fields replaced by the non-null parameter values.

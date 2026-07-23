@@ -5,6 +5,7 @@ import '../../../../core/logging/logs.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../locations/data/taxonomy_controller.dart';
 import '../../../locations/models/location_models.dart';
+import '../../../locations/ui/widgets/catalog_chips.dart';
 import '../../../locations/ui/widgets/taxonomy_picker.dart';
 import '../../../locations/ui/widgets/taxonomy_picker_field.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -27,6 +28,8 @@ class ItemsFilterSheet extends ConsumerStatefulWidget {
     required int pageSize,
     required bool negateTags,
     required List<String> customFieldFilters,
+    required List<String> itemTypes,
+    required List<String> assignedModules,
   })
   onApply;
 
@@ -41,6 +44,8 @@ class _ItemsFilterSheetState extends ConsumerState<ItemsFilterSheet> {
   late PhotoFilter _photoFilter;
   late int _pageSize;
   late bool _negateTags;
+  late List<String> _itemTypes;
+  late List<String> _assignedModules;
   List<({String fieldName, String value})> _customFieldFilters = [];
   List<String> _availableFieldNames = [];
   bool _fieldsLoading = false;
@@ -55,6 +60,8 @@ class _ItemsFilterSheetState extends ConsumerState<ItemsFilterSheet> {
     _photoFilter = widget.initialQuery.photoFilter;
     _pageSize = widget.initialQuery.pageSize;
     _negateTags = widget.initialQuery.negateTags;
+    _itemTypes = [...widget.initialQuery.itemTypes];
+    _assignedModules = [...widget.initialQuery.assignedModules];
     _customFieldFilters = widget.initialQuery.customFieldFilters.map((s) {
       final idx = s.indexOf('=');
       if (idx < 0) return (fieldName: s, value: '');
@@ -144,6 +151,14 @@ class _ItemsFilterSheetState extends ConsumerState<ItemsFilterSheet> {
               value: _negateTags,
               onChanged: (v) => setState(() => _negateTags = v),
             ),
+            const SizedBox(height: HoomiSpacing.sm),
+            CatalogChips(
+              itemTypes: _itemTypes,
+              assignedModules: _assignedModules,
+              onItemTypesChanged: (v) => setState(() => _itemTypes = v),
+              onAssignedModulesChanged: (v) =>
+                  setState(() => _assignedModules = v),
+            ),
             // Custom field filter rows
             for (var i = 0; i < _customFieldFilters.length; i++)
               _buildCustomFieldRow(context, l10n, i),
@@ -220,6 +235,8 @@ class _ItemsFilterSheetState extends ConsumerState<ItemsFilterSheet> {
                         .where((f) => f.fieldName.isNotEmpty)
                         .map((f) => '${f.fieldName}=${f.value}')
                         .toList(growable: false),
+                    itemTypes: _itemTypes,
+                    assignedModules: _assignedModules,
                   );
                   if (context.mounted) {
                     Navigator.of(context).pop();

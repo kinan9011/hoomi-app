@@ -100,7 +100,9 @@ class LocationDetailState {
       query.sort != ItemsSort.newest ||
       query.pageSize != 25 ||
       query.negateTags ||
-      query.customFieldFilters.isNotEmpty;
+      query.customFieldFilters.isNotEmpty ||
+      query.itemTypes.isNotEmpty ||
+      query.assignedModules.isNotEmpty;
 
   LocationDetailState copyWith({
     LocationDetailStatus? status,
@@ -311,6 +313,8 @@ class LocationDetailController extends StateNotifier<LocationDetailState> {
     int? pageSize,
     bool? negateTags,
     List<String>? customFieldFilters,
+    List<String>? itemTypes,
+    List<String>? assignedModules,
   }) async {
     await _loadPage(
       state.query.copyWith(
@@ -321,6 +325,8 @@ class LocationDetailController extends StateNotifier<LocationDetailState> {
         negateTags: negateTags ?? state.query.negateTags,
         customFieldFilters:
             customFieldFilters ?? state.query.customFieldFilters,
+        itemTypes: itemTypes ?? state.query.itemTypes,
+        assignedModules: assignedModules ?? state.query.assignedModules,
         page: 1,
       ),
       showLoading: false,
@@ -345,6 +351,8 @@ class LocationDetailController extends StateNotifier<LocationDetailState> {
         pageSize: 25,
         negateTags: false,
         customFieldFilters: const <String>[],
+        itemTypes: const <String>[],
+        assignedModules: const <String>[],
         page: 1,
       ),
       showLoading: false,

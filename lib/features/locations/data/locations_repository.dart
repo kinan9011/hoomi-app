@@ -19,11 +19,17 @@ class LocationsRepository {
 
   Future<List<LocationTreeNode>> fetchLocationTree({
     CancelToken? cancelToken,
+    List<String> itemTypes = const <String>[],
+    List<String> assignedModules = const <String>[],
   }) async {
     final response = await _guard(
       () => _dio.get<List<dynamic>>(
         LocationsApiPaths.locationsTree,
-        queryParameters: const {'withItems': true},
+        queryParameters: _catalogQuery(
+          withItems: true,
+          itemTypes: itemTypes,
+          assignedModules: assignedModules,
+        ),
         cancelToken: cancelToken,
       ),
     );
@@ -52,11 +58,17 @@ class LocationsRepository {
   Future<List<LocationSummary>> fetchLocations({
     bool filterChildren = false,
     CancelToken? cancelToken,
+    List<String> itemTypes = const <String>[],
+    List<String> assignedModules = const <String>[],
   }) async {
     final response = await _guard(
       () => _dio.get<List<dynamic>>(
         LocationsApiPaths.locations,
-        queryParameters: filterChildren ? const {'filterChildren': true} : null,
+        queryParameters: _catalogQuery(
+          filterChildren: filterChildren,
+          itemTypes: itemTypes,
+          assignedModules: assignedModules,
+        ),
         cancelToken: cancelToken,
       ),
     );
@@ -65,6 +77,22 @@ class LocationsRepository {
         .whereType<Map<String, dynamic>>()
         .map(LocationSummary.fromJson)
         .toList(growable: false);
+  }
+
+  Future<LocationCatalog> fetchCatalog({
+    CancelToken? cancelToken,
+  }) async {
+    try {
+      final response = await _guard(
+        () => _dio.get<Map<String, dynamic>>(
+          LocationsApiPaths.locationsCatalog,
+          cancelToken: cancelToken,
+        ),
+      );
+      return LocationCatalog.fromJson(response.data ?? const {});
+    } on NotFoundException {
+      return LocationCatalog.empty();
+    }
   }
 
   Future<LocationSummary> createLocation(
@@ -78,6 +106,8 @@ class LocationsRepository {
           'name': input.name,
           'description': input.description,
           'parentId': input.parentId,
+          'itemTypes': input.itemTypes,
+          'assignedModules': input.assignedModules,
         },
         cancelToken: cancelToken,
       ),
@@ -98,6 +128,8 @@ class LocationsRepository {
           'name': input.name,
           'description': input.description,
           'parentId': input.parentId,
+          'itemTypes': input.itemTypes,
+          'assignedModules': input.assignedModules,
         },
         cancelToken: cancelToken,
       ),
@@ -196,5 +228,21 @@ class LocationsRepository {
 
       throw ApiErrorMapper.map(error);
     }
+  }
+
+  Map<String, dynamic> _catalogQuery({
+    bool filterChildren = false,
+    bool withItems = false,
+    List<String> itemTypes = const <String>[],
+    List<String> assignedModules = const <String>[],
+  }) {
+    final query = <String, dynamic>{};
+    if (filterChildren) query['filterChildren'] = true;
+    if (withItems) query['withItems'] = true;
+    if (itemTypes.isNotEmpty) query['itemTypes'] = itemTypes.join(',');
+    if (assignedModules.isNotEmpty) {
+      query['assignedModules'] = assignedModules.join(',');
+    }
+    return query;
   }
 }

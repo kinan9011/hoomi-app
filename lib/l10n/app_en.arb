@@ -8612,5 +8612,40 @@
         "type": "String"
       }
     }
-  }
+  },
+  "locationsCatalogStoresLabel": "What this location stores",
+  "@locationsCatalogStoresLabel": {
+    "description": "Section label above the item-type chip row in the catalog filter"
+  },
+  "locationsCatalogUsedByLabel": "Used by modules",
+  "@locationsCatalogUsedByLabel": {
+    "description": "Section label above the assigned-module chip row in the catalog filter"
+  },
+  "locationsCatalogEmptyHint": "Catalog unavailable",
+  "@locationsCatalogEmptyHint": {
+    "description": "Shown when the location catalog endpoint returns no entries"
+  },
+  "locationsCatalogFilterItemTypesLabel": "Filter by item type",
+  "@locationsCatalogFilterItemTypesLabel": {
+    "description": "Tooltip / a11y label on the item-type filter chips"
+  },
+  "locationsCatalogFilterModulesLabel": "Filter by module",
+  "@locationsCatalogFilterModulesLabel": {
+    "description": "Tooltip / a11y label on the assigned-module filter chips"
+  },
+  "locationsCatalogFilterAllLabel": "All",
+  "@locationsCatalogFilterAllLabel": {
+    "description": "Reset label for clearing the catalog filter"
+  },
+  "itemsFilterItemTypesLabel": "Item types",
+  "@itemsFilterItemTypesLabel": {
+    "description": "Section label inside the items filter sheet for the catalog chips"
+  },
+  "itemsFilterAssignedModulesLabel": "Modules",
+  "@itemsFilterAssignedModulesLabel": {
+    "description": "Section label inside the items filter sheet for assigned-module chips"
+  },
+  "locationsCatalogTypeFoodHeader": "Food",
+  "locationsCatalogTypeSuppliesHeader": "Supplies",
+  "locationsCatalogTypeOtherHeader": "Other"
 }

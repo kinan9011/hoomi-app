@@ -155,6 +155,8 @@ void main() {
         'name': 'Kitchen',
         'description': 'Main floor',
         'parentId': 'loc-0',
+        'itemTypes': <String>[],
+        'assignedModules': <String>[],
       });
       expect(created.parent?.id, 'loc-0');
     },
@@ -185,6 +187,8 @@ void main() {
         'name': 'Kitchen Updated',
         'description': 'Renamed',
         'parentId': null,
+        'itemTypes': <String>[],
+        'assignedModules': <String>[],
       });
     },
   );
@@ -207,4 +211,130 @@ void main() {
 
     expect(repository.fetchLocations(), throwsA(isA<AppException>()));
   });
+
+  test('fetchCatalog hits /api/v1/locations/catalog and parses both groups', () async {
+    adapter.responseData = {
+      'core': [
+        {'key': 'food', 'label': 'Food'},
+        {'key': 'supplies', 'label': 'Supplies'},
+      ],
+      'modules': [
+        {
+          'moduleId': '3d-printing',
+          'name': '3D Printing',
+          'types': [
+            {'key': 'filament', 'label': 'Filament'},
+          ],
+        },
+      ],
+    };
+
+    final catalog = await repository.fetchCatalog();
+
+    expect(adapter.lastRequest?.path, '/api/v1/locations/catalog');
+    expect(adapter.lastRequest?.method, 'GET');
+    expect(catalog.core, hasLength(2));
+    expect(catalog.core.first.key, 'food');
+    expect(catalog.modules.single.moduleId, '3d-printing');
+    expect(catalog.modules.single.types.single.key, 'filament');
+  });
+
+  test(
+    'createLocation posts itemTypes and assignedModules in the body',
+    () async {
+      adapter.responseData = {
+        'id': 'loc-1',
+        'name': 'Pantry',
+        'createdAt': '2026-05-01T08:30:00.000Z',
+        'updatedAt': '2026-05-01T08:30:00.000Z',
+        'itemTypes': ['food'],
+        'assignedModules': ['food'],
+      };
+
+      await repository.createLocation(
+        const LocationCreateInput(
+          name: 'Pantry',
+          itemTypes: ['food'],
+          assignedModules: ['food'],
+        ),
+      );
+
+      expect(adapter.lastRequest?.path, '/api/v1/locations');
+      expect(adapter.lastRequest?.body, {
+        'name': 'Pantry',
+        'description': '',
+        'parentId': null,
+        'itemTypes': ['food'],
+        'assignedModules': ['food'],
+      });
+    },
+  );
+
+  test(
+    'updateLocation puts itemTypes and assignedModules in the body',
+    () async {
+      adapter.responseData = {
+        'id': 'loc-1',
+        'name': 'Pantry',
+        'createdAt': '2026-05-01T08:30:00.000Z',
+        'updatedAt': '2026-05-02T08:30:00.000Z',
+      };
+
+      await repository.updateLocation(
+        'loc-1',
+        const LocationUpdateInput(
+          name: 'Pantry',
+          itemTypes: ['supplies'],
+          assignedModules: ['inventory'],
+        ),
+      );
+
+      expect(adapter.lastRequest?.path, '/api/v1/locations/loc-1');
+      expect(adapter.lastRequest?.method, 'PUT');
+      expect(adapter.lastRequest?.body, {
+        'name': 'Pantry',
+        'description': '',
+        'parentId': null,
+        'itemTypes': ['supplies'],
+        'assignedModules': ['inventory'],
+      });
+    },
+  );
+
+  test(
+    'fetchLocations sends CSV itemTypes and assignedModules when set',
+    () async {
+      adapter.responseData = <Map<String, dynamic>>[];
+
+      await repository.fetchLocations(
+        itemTypes: ['food', 'supplies'],
+        assignedModules: ['3d-printing'],
+      );
+
+      expect(adapter.lastRequest?.path, '/api/v1/locations');
+      expect(adapter.lastRequest?.queryParameters, {
+        'itemTypes': 'food,supplies',
+        'assignedModules': '3d-printing',
+      });
+    },
+  );
+
+  test(
+    'fetchLocationTree sends CSV catalog filters when set',
+    () async {
+      adapter.responseData = <Map<String, dynamic>>[];
+
+      await repository.fetchLocationTree(
+        itemTypes: ['filament'],
+        assignedModules: ['3d-printing'],
+      );
+
+      expect(adapter.lastRequest?.path, '/api/v1/locations/tree');
+      expect(adapter.lastRequest?.queryParameters, {
+        'withItems': true,
+        'itemTypes': 'filament',
+        'assignedModules': '3d-printing',
+      });
+    },
+  );
 }
