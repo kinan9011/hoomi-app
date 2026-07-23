@@ -11,6 +11,8 @@ import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/printing_kanban_controller.dart';
 import '../models/printing_models.dart';
+import 'widgets/printing_filter_sheet.dart';
+import 'widgets/printing_list_enums.dart';
 
 const Map<String, IconData> _availableIcons = {
   'location_on': Icons.location_on,
@@ -47,7 +49,52 @@ class PrintingLocationsScreen extends ConsumerStatefulWidget {
 
 class _PrintingLocationsScreenState
     extends ConsumerState<PrintingLocationsScreen> {
-  String _searchQuery = '';
+  late final TextEditingController _searchController;
+  late final FocusNode _searchFocusNode;
+  PrintingFilterType _filterType = PrintingFilterType.all;
+  PrintingStockFilter _filterStock = PrintingStockFilter.all;
+
+  @override
+  void initState() {
+    super.initState();
+    _searchController = TextEditingController();
+    _searchFocusNode = FocusNode();
+    _searchFocusNode.addListener(_onSearchFocusChanged);
+  }
+
+  void _onSearchFocusChanged() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    _searchFocusNode.removeListener(_onSearchFocusChanged);
+    _searchController.dispose();
+    _searchFocusNode.dispose();
+    super.dispose();
+  }
+
+  Future<void> _showFilterSheet(BuildContext context) async {
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(HoomiSpacing.radiusXl),
+        ),
+      ),
+      builder: (_) => PrintingFilterSheet(
+        initialType: _filterType,
+        initialStock: _filterStock,
+        onApply: (type, stock) {
+          setState(() {
+            _filterType = type;
+            _filterStock = stock;
+          });
+        },
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -59,83 +106,130 @@ class _PrintingLocationsScreenState
 
     final isListView = state.viewMode == 'list';
 
+    final activeFilterCount = [
+      _filterType != PrintingFilterType.all,
+      _filterStock != PrintingStockFilter.all,
+    ].where((v) => v).length;
+
     return Scaffold(
       backgroundColor: colors.surface,
-      appBar: AppBar(
-        title: Text(
-          l10n.printingLocationsTitle,
-          style: TextStyle(fontWeight: FontWeight.w700, color: colors.ink),
-        ),
-        backgroundColor: colors.bgRaised,
-        surfaceTintColor: Colors.transparent,
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: colors.ink),
-          onPressed: () => context.pop(),
-        ),
-        actions: [
-          IconButton(
-            icon: Icon(
-              isListView ? Icons.view_kanban : Icons.view_list,
-              color: colors.ink,
-            ),
-            tooltip: isListView
-                ? l10n.printingViewKanban
-                : l10n.printingViewList,
-            onPressed: () {
-              controller.setViewMode(isListView ? 'kanban' : 'list');
-            },
-          ),
-        ],
-        bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(60),
-          child: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: HoomiSpacing.md,
-              vertical: HoomiSpacing.sm,
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: TextField(
-                    decoration: InputDecoration(
-                      hintText: l10n.printingKanbanSearchHint,
-                      prefixIcon: const Icon(Icons.search),
-                      filled: true,
-                      fillColor: colors.surface,
-                      contentPadding: EdgeInsets.zero,
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(
-                          HoomiSpacing.radiusLg,
-                        ),
-                        borderSide: BorderSide(color: colors.hairlineSoft),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(
-                          HoomiSpacing.radiusLg,
-                        ),
-                        borderSide: BorderSide(color: colors.hairlineSoft),
-                      ),
-                    ),
-                    onChanged: (val) => setState(() => _searchQuery = val),
-                  ),
-                ),
-                const SizedBox(width: HoomiSpacing.sm),
-                IconButton.filledTonal(
-                  onPressed: () {
-                    // Open filter sheet if necessary
-                  },
-                  icon: const Icon(Icons.filter_list),
-                  tooltip: l10n.printingKanbanFilter,
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
       body: SafeArea(
-        child: RefreshIndicator(
-          onRefresh: controller.refresh,
-          child: _buildBody(state, controller, l10n, colors, density),
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                HoomiSpacing.md,
+                HoomiSpacing.sm,
+                HoomiSpacing.md,
+                0,
+              ),
+              child: Row(
+                children: [
+                  IconButton(
+                    icon: Icon(Icons.arrow_back, color: colors.ink),
+                    onPressed: () => context.pop(),
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+                  ),
+                  const SizedBox(width: HoomiSpacing.xs),
+                  Expanded(
+                    child: TextField(
+                      controller: _searchController,
+                      focusNode: _searchFocusNode,
+                      decoration: InputDecoration(
+                        hintText: l10n.printingLocationsTitle,
+                        prefixIcon: const Icon(Icons.search_outlined),
+                        suffixIcon: _searchFocusNode.hasFocus || _searchController.text.isNotEmpty
+                            ? IconButton(
+                                icon: const Icon(Icons.clear),
+                                onPressed: () {
+                                  if (_searchController.text.isNotEmpty) {
+                                    _searchController.clear();
+                                  } else {
+                                    _searchFocusNode.unfocus();
+                                  }
+                                  setState(() {});
+                                },
+                              )
+                            : null,
+                        filled: true,
+                        fillColor: colors.surfaceAlt,
+                        contentPadding: EdgeInsets.zero,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                          borderSide: BorderSide.none,
+                        ),
+                      ),
+                      onChanged: (_) => setState(() {}),
+                    ),
+                  ),
+                  AnimatedSize(
+                    duration: const Duration(milliseconds: 300),
+                    curve: Curves.easeOutCubic,
+                    child: _searchFocusNode.hasFocus
+                        ? const SizedBox(width: 0)
+                        : SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            physics: const NeverScrollableScrollPhysics(),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const SizedBox(width: HoomiSpacing.xs),
+                                Stack(
+                                  alignment: Alignment.center,
+                                  children: [
+                                    IconButton(
+                                      icon: const Icon(Icons.tune_outlined),
+                                      tooltip: l10n.printingKanbanFilter,
+                                      onPressed: () => _showFilterSheet(context),
+                                    ),
+                                    if (activeFilterCount > 0)
+                                      Positioned(
+                                        top: 8,
+                                        right: 8,
+                                        child: Container(
+                                          width: 16,
+                                          height: 16,
+                                          decoration: BoxDecoration(
+                                            color: colors.accent,
+                                            shape: BoxShape.circle,
+                                          ),
+                                          child: Center(
+                                            child: Text(
+                                              '$activeFilterCount',
+                                              style: TextStyle(
+                                                fontSize: 10,
+                                                fontWeight: FontWeight.w700,
+                                                color: colors.accentInk,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                  ],
+                                ),
+                                IconButton(
+                                  icon: Icon(isListView ? Icons.view_kanban : Icons.view_list),
+                                  tooltip: isListView ? l10n.printingViewKanban : l10n.printingViewList,
+                                  onPressed: () {
+                                    controller.setViewMode(isListView ? 'kanban' : 'list');
+                                  },
+                                ),
+                              ],
+                            ),
+                          ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: HoomiSpacing.sm),
+            Expanded(
+              child: RefreshIndicator(
+                onRefresh: controller.refresh,
+                child: _buildBody(state, controller, l10n, colors, density),
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -175,20 +269,30 @@ class _PrintingLocationsScreenState
       );
     }
 
-    final query = _searchQuery.toLowerCase();
-    final filteredColumns = state.columns.where((col) {
-      if (query.isEmpty) return true;
-      if (col.location.name.toLowerCase().contains(query)) return true;
-      return col.spools.any(
-        (s) => (s.filament?.name ?? '').toLowerCase().contains(query),
-      );
+    final query = _searchController.text.trim().toLowerCase();
+    
+    bool itemFilter(SpoolOut item) {
+      if (query.isNotEmpty && !(item.filament?.name ?? '').toLowerCase().contains(query)) return false;
+      if (_filterType == PrintingFilterType.spools && item.filament?.type != 'filament') return false;
+      if (_filterType == PrintingFilterType.bottles && item.filament?.type != 'bottle') return false;
+      if (_filterStock == PrintingStockFilter.low && item.percentRemaining > 0.10) return false;
+      return true;
+    }
+
+    final filteredColumns = state.columns.map((col) {
+      return col.copyWith(spools: col.spools.where(itemFilter).toList());
+    }).where((col) {
+      if (col.spools.isNotEmpty) return true;
+      if (query.isEmpty && _filterType == PrintingFilterType.all && _filterStock == PrintingStockFilter.all) return true;
+      if (query.isNotEmpty && col.location.name.toLowerCase().contains(query) && _filterType == PrintingFilterType.all && _filterStock == PrintingStockFilter.all) return true;
+      return false;
     }).toList();
 
     final isListView = state.viewMode == 'list';
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        if (query.isEmpty) {
+        if (query.isEmpty && _filterType == PrintingFilterType.all && _filterStock == PrintingStockFilter.all) {
           return ReorderableListView(
             scrollDirection: isListView ? Axis.vertical : Axis.horizontal,
             padding: EdgeInsets.all(HoomiSpacing.md),
@@ -203,7 +307,6 @@ class _PrintingLocationsScreenState
                         key: ValueKey(filteredColumns[i].location.id),
                         index: i,
                         column: filteredColumns[i],
-                        searchQuery: query,
                         colors: colors,
                         density: density,
                         l10n: l10n,
@@ -220,7 +323,6 @@ class _PrintingLocationsScreenState
                         key: ValueKey(filteredColumns[i].location.id),
                         index: i,
                         column: filteredColumns[i],
-                        searchQuery: query,
                         colors: colors,
                         density: density,
                         l10n: l10n,
@@ -250,7 +352,6 @@ class _PrintingLocationsScreenState
                           key: ValueKey(filteredColumns[i].location.id),
                           index: -1,
                           column: filteredColumns[i],
-                          searchQuery: query,
                           colors: colors,
                           density: density,
                           l10n: l10n,
@@ -282,7 +383,6 @@ class _PrintingLocationsScreenState
                             key: ValueKey(filteredColumns[i].location.id),
                             index: -1,
                             column: filteredColumns[i],
-                            searchQuery: query,
                             colors: colors,
                             density: density,
                             l10n: l10n,
@@ -434,7 +534,6 @@ class _ListSection extends StatelessWidget {
     super.key,
     required this.index,
     required this.column,
-    required this.searchQuery,
     required this.colors,
     required this.density,
     required this.l10n,
@@ -444,7 +543,6 @@ class _ListSection extends StatelessWidget {
 
   final int index;
   final PrintingLocationColumn column;
-  final String searchQuery;
   final HoomiColors colors;
   final HoomiDensity density;
   final AppLocalizations l10n;
@@ -454,10 +552,7 @@ class _ListSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final filteredItems = column.spools.where((item) {
-      if (searchQuery.isEmpty) return true;
-      return (item.filament?.name ?? '').toLowerCase().contains(searchQuery);
-    }).toList();
+    final filteredItems = column.spools;
 
     final locationColor =
         _availableColors[column.localColorHex] ?? colors.inkMuted;
@@ -612,7 +707,6 @@ class _KanbanColumn extends StatelessWidget {
     super.key,
     required this.index,
     required this.column,
-    required this.searchQuery,
     required this.colors,
     required this.density,
     required this.l10n,
@@ -622,7 +716,6 @@ class _KanbanColumn extends StatelessWidget {
 
   final int index;
   final PrintingLocationColumn column;
-  final String searchQuery;
   final HoomiColors colors;
   final HoomiDensity density;
   final AppLocalizations l10n;
@@ -632,10 +725,7 @@ class _KanbanColumn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final filteredItems = column.spools.where((item) {
-      if (searchQuery.isEmpty) return true;
-      return (item.filament?.name ?? '').toLowerCase().contains(searchQuery);
-    }).toList();
+    final filteredItems = column.spools;
 
     final locationColor =
         _availableColors[column.localColorHex] ?? colors.inkMuted;

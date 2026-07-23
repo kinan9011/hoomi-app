@@ -7,8 +7,9 @@ import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_color_picker_field.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/printing_catalog_controller.dart';
-import '../../data/printing_filaments_controller.dart';
+import '../../data/printing_manufacturers_controller.dart';
 import '../../data/printing_repository.dart';
+import '../../exceptions.dart';
 import '../../models/printing_models.dart';
 
 Future<FilamentOut?> showPrintingCatalogImportSheet(
@@ -45,14 +46,20 @@ class _PrintingCatalogImportSheetState
   String? _color;
   bool _submitting = false;
   Object? _error;
+  FilamentNameConflictException? _conflict;
 
   @override
   void initState() {
     super.initState();
-    _name = TextEditingController();
-    _material = TextEditingController();
-    _density = TextEditingController();
-    _diameter = TextEditingController();
+    _name = TextEditingController(text: widget.item.name);
+    _material = TextEditingController(text: widget.item.material);
+    _density = TextEditingController(
+      text: widget.item.density?.toString() ?? '',
+    );
+    _diameter = TextEditingController(
+      text: widget.item.diameter?.toString() ?? '',
+    );
+    _color = widget.item.colorHex;
   }
 
   @override
@@ -145,7 +152,15 @@ class _PrintingCatalogImportSheetState
               l10n.printingImportSheetColorHelper,
               style: Theme.of(context).textTheme.bodySmall,
             ),
-            if (_error != null) ...[
+            if (_conflict != null) ...[
+              const SizedBox(height: HoomiSpacing.md),
+              _ConflictView(
+                conflict: _conflict!,
+                l10n: l10n,
+                onOpenExisting: _openExisting,
+                onImportAsNew: _importAsNew,
+              ),
+            ] else if (_error != null) ...[
               const SizedBox(height: HoomiSpacing.md),
               _ErrorBanner(
                 error: _error!,
@@ -185,32 +200,43 @@ class _PrintingCatalogImportSheetState
     material: _different(_material.text, widget.item.material),
     density: _differentDouble(_density.text, widget.item.density),
     diameter: _differentDouble(_diameter.text, widget.item.diameter),
+    // ponytail: always forward the catalog's color list unless the user
+    // explicitly edited the swatch — sending `[]` would clear the multi-color
+    // entry on the backend, matching Vue's `colors ?? target.colors` rule.
     colors: _color != null && _color != widget.item.colorHex
         ? [_color!]
-        : const [],
+        : List<String>.from(widget.item.colors),
   );
 
   String? _different(String value, String original) {
     final trimmed = value.trim();
-    return trimmed.isEmpty || trimmed == original ? null : trimmed;
+    if (trimmed.isEmpty) return null;
+    return trimmed;
   }
 
   double? _differentDouble(String value, double? original) {
     final trimmed = value.trim();
     final parsed = double.tryParse(trimmed);
-    return parsed == null || parsed == original ? null : parsed;
+    return parsed;
   }
 
   Future<void> _submit() async {
     setState(() {
       _submitting = true;
       _error = null;
+      _conflict = null;
     });
     try {
       final result = await ref
           .read(printingRepositoryProvider)
           .importCatalogEntry(
-            widget.item.id,
+            // ponytail: backend distinguishes `id` (catalog DB UUID) from
+            // `externalId` (upstream SKU). The import endpoint URL expects
+            // the SKU — falling back to `id` covers pre-mirror legacy rows
+            // whose `externalId` is empty.
+            (widget.item.externalId?.isNotEmpty ?? false)
+                ? widget.item.externalId!
+                : widget.item.id,
             ExternalFilamentImportRequest(
               name: _overrides().name,
               material: _overrides().material,
@@ -218,13 +244,46 @@ class _PrintingCatalogImportSheetState
               diameter: _overrides().diameter,
               colors: _overrides().colors,
             ),
+            sourceId: widget.item.sourceId,
           );
+      print("result: $result");
+      // ponytail: refresh the manufacturers cache *before* popping so the
+      // caller (materials screen) can open the edit dialog with an up-to-date
+      // dropdown list. The catalog import may have match-or-created a
+      // manufacturer server-side without publishing the event.
+      await ref.read(printingManufacturersControllerProvider.notifier).refresh();
       if (mounted) Navigator.of(context).pop(result);
+    } on FilamentNameConflictException catch (conflict) {
+      if (mounted) setState(() => _conflict = conflict);
     } catch (error) {
       if (mounted) setState(() => _error = error);
     } finally {
       if (mounted) setState(() => _submitting = false);
     }
+  }
+
+  void _openExisting() {
+    Navigator.of(context).pop(_conflict!.existing);
+  }
+
+  Future<void> _importAsNew() async {
+    final candidate = _conflict!.candidate;
+    final existing = _conflict!.existing;
+    // ponytail: when the candidate already differs from the existing on at
+    // least one identifying field (diameter or netWeight), append that
+    // disambiguator to the name so the user can spot it later. Otherwise
+    // (truly identical entry) keep the user's current name — the user can
+    // edit the text field before pressing again.
+    final rename = candidate.diameter != existing.diameter
+        ? '${candidate.name} (${candidate.diameter.toStringAsFixed(2)}mm)'
+        : candidate.netWeight != null && candidate.netWeight != existing.netWeight
+            ? '${candidate.name} (${candidate.netWeight!.toStringAsFixed(0)}g)'
+            : null;
+    setState(() {
+      if (rename != null) _name.text = rename;
+      _conflict = null;
+      _error = null;
+    });
   }
 
   void _refreshCatalog() {
@@ -327,6 +386,169 @@ class _ErrorBanner extends StatelessWidget {
             ),
         ],
       ),
+    );
+  }
+}
+
+class _ConflictView extends StatelessWidget {
+  const _ConflictView({
+    required this.conflict,
+    required this.l10n,
+    required this.onOpenExisting,
+    required this.onImportAsNew,
+  });
+
+  final FilamentNameConflictException conflict;
+  final AppLocalizations l10n;
+  final VoidCallback onOpenExisting;
+  final VoidCallback onImportAsNew;
+
+  @override
+  Widget build(BuildContext context) {
+    final candidate = conflict.candidate;
+    final existing = conflict.existing;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final errorColor = Theme.of(context).colorScheme.error;
+    final diffs = _diffs(candidate, existing);
+    return Container(
+      padding: const EdgeInsets.all(HoomiSpacing.md),
+      decoration: BoxDecoration(
+        color: errorColor.withOpacity(.08),
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+        border: Border.all(color: errorColor.withOpacity(.3)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.printingImportNameConflictTitle(existing.name),
+            style: const TextStyle(fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: HoomiSpacing.xs),
+          Text(l10n.printingImportNameConflictBody),
+          if (diffs.isNotEmpty) ...[
+            const SizedBox(height: HoomiSpacing.sm),
+            for (final diff in diffs)
+              Padding(
+                padding: const EdgeInsets.only(top: HoomiSpacing.xs),
+                child: _DiffRow(
+                  label: diff.label,
+                  candidate: diff.candidateText,
+                  existing: diff.existingText,
+                  colors: colors,
+                ),
+              ),
+          ],
+          const SizedBox(height: HoomiSpacing.md),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              if (diffs.isNotEmpty)
+                FilledButton.tonal(
+                  onPressed: onImportAsNew,
+                  child: Text(l10n.printingImportNameConflictImportAsNew),
+                ),
+              const SizedBox(width: HoomiSpacing.sm),
+              FilledButton(
+                onPressed: onOpenExisting,
+                child: Text(l10n.printingImportNameConflictOpenExisting),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  List<_Diff> _diffs(CatalogCandidate candidate, FilamentOut existing) {
+    final diffs = <_Diff>[];
+    if (candidate.diameter != existing.diameter) {
+      diffs.add(_Diff(
+        label: 'Diameter',
+        candidateText: '${candidate.diameter.toStringAsFixed(2)} mm',
+        existingText: '${existing.diameter?.toStringAsFixed(2) ?? '—'} mm',
+      ));
+    }
+    if (candidate.netWeight != null &&
+        candidate.netWeight != existing.netWeight) {
+      diffs.add(_Diff(
+        label: 'Net weight',
+        candidateText: '${candidate.netWeight!.toStringAsFixed(0)} g',
+        existingText: '${existing.netWeight?.toStringAsFixed(0) ?? '—'} g',
+      ));
+    }
+    if (candidate.spoolWeight != null &&
+        candidate.spoolWeight != existing.spoolWeight) {
+      diffs.add(_Diff(
+        label: 'Spool weight',
+        candidateText: '${candidate.spoolWeight!.toStringAsFixed(0)} g',
+        existingText: '${existing.spoolWeight?.toStringAsFixed(0) ?? '—'} g',
+      ));
+    }
+    if (candidate.material != existing.material) {
+      diffs.add(_Diff(
+        label: 'Material',
+        candidateText: candidate.material,
+        existingText: existing.material,
+      ));
+    }
+    if (!_listEquals(candidate.colors, existing.colors)) {
+      diffs.add(_Diff(
+        label: 'Colors',
+        candidateText: candidate.colors.join(', '),
+        existingText: existing.colors.join(', '),
+      ));
+    }
+    return diffs;
+  }
+
+  static bool _listEquals(List<String> a, List<String> b) {
+    if (a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) return false;
+    }
+    return true;
+  }
+}
+
+class _Diff {
+  const _Diff({
+    required this.label,
+    required this.candidateText,
+    required this.existingText,
+  });
+  final String label;
+  final String candidateText;
+  final String existingText;
+}
+
+class _DiffRow extends StatelessWidget {
+  const _DiffRow({
+    required this.label,
+    required this.candidate,
+    required this.existing,
+    required this.colors,
+  });
+  final String label;
+  final String candidate;
+  final String existing;
+  final HoomiColors colors;
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(label, style: Theme.of(context).textTheme.labelMedium),
+        Row(
+          children: [
+            Expanded(child: Text(candidate, style: const TextStyle(fontWeight: FontWeight.w500))),
+            const SizedBox(width: HoomiSpacing.sm),
+            Icon(Icons.arrow_forward, size: 14, color: colors.inkMuted),
+            const SizedBox(width: HoomiSpacing.sm),
+            Expanded(child: Text(existing)),
+          ],
+        ),
+      ],
     );
   }
 }

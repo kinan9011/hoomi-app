@@ -12029,6 +12029,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get printingImportDuplicateCta => 'View existing material';
 
   @override
+  String printingImportNameConflictTitle(String existingName) {
+    return '$existingName already exists in this group';
+  }
+
+  @override
+  String get printingImportNameConflictBody =>
+      'This catalog entry has the same name as an existing filament. Open the existing filament or import this one with a different name.';
+
+  @override
+  String get printingImportNameConflictOpenExisting => 'Open existing';
+
+  @override
+  String get printingImportNameConflictImportAsNew => 'Import as new';
+
+  @override
   String get printingImportStaleProblem =>
       'This catalog entry is no longer available';
 

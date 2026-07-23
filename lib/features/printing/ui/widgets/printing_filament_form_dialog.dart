@@ -136,6 +136,21 @@ class _PrintingFilamentFormDialogState
     _translucent = e?.translucent;
     _glow = e?.glow;
     _externalIdController.text = e?.externalId ?? '';
+
+    // ponytail: when editing a filament whose manufacturer was just created
+    // upstream (catalog import, backend match-or-create) the cached
+    // manufacturers list may not yet contain its ID. Without a refresh, the
+    // DropdownButtonFormField invariant in `material/dropdown.dart:1830` fires
+    // ("zero or 2 or more matching items"). Refresh defensively after the
+    // first frame so any new ID is loaded before the dropdown is built.
+    if (_manufacturerId != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        final list = ref.read(printingManufacturersControllerProvider).manufacturers;
+        if (list.any((m) => m.id == _manufacturerId)) return;
+        ref.read(printingManufacturersControllerProvider.notifier).refresh();
+      });
+    }
   }
 
   @override
@@ -339,11 +354,23 @@ class _PrintingFilamentFormDialogState
     final manufacturers = ref
         .watch(printingManufacturersControllerProvider)
         .manufacturers;
+    // ponytail: if the cached list doesn't contain the selected
+    // `_manufacturerId` yet (e.g. just-imported from catalog), inject a
+    // synthetic item so Flutter's DropdownButtonFormField invariant passes.
+    // The post-frame refresh in initState will replace the list with real
+    // data on the next rebuild.
+    final hasIdInList = _manufacturerId == null ||
+        manufacturers.any((m) => m.id == _manufacturerId);
     final mfrItems = <DropdownMenuItem<String?>>[
       const DropdownMenuItem<String?>(value: null, child: Text('None')),
       ...manufacturers.map(
         (m) => DropdownMenuItem<String?>(value: m.id, child: Text(m.name)),
       ),
+      if (!hasIdInList && _manufacturerId != null)
+        DropdownMenuItem<String?>(
+          value: _manufacturerId,
+          child: const Text('Loading…'),
+        ),
     ];
 
     return AlertDialog(

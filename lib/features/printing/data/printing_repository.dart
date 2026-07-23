@@ -8,6 +8,7 @@ import '../../../core/api/app_exception.dart';
 import '../../../core/api/dio_provider.dart';
 import '../../../core/api/printing_api_paths.dart';
 import '../../../core/logging/logs.dart';
+import '../exceptions.dart';
 import '../models/printing_models.dart';
 
 final printingRepositoryProvider = Provider<PrintingRepository>((ref) {
@@ -812,18 +813,26 @@ class PrintingRepository {
       if (!map.containsKey('items')) {
         map['items'] = map['data'] ?? map['filaments'] ?? map['results'] ?? [];
       }
-      // Ensure 'id' exists if 'externalId' is used by the backend
+// Normalise legacy / snake_case keys the freezed `ExternalFilament`
+      // parser expects. Note: the backend sends BOTH `id` (catalog DB row
+      // UUID) and `externalId` (upstream SKU like `3dxtech_asa_*`) — these
+      // must stay distinct; see `ExternalFilament.externalId` doc.
       if (map['items'] is List) {
         map['items'] = (map['items'] as List)
             .map((rawItem) {
               if (rawItem is! Map) return rawItem;
               final item = Map<String, dynamic>.from(rawItem);
-              if (!item.containsKey('id') && item.containsKey('externalId')) {
-                item['id'] = item['externalId'];
-              }
               if (!item.containsKey('manufacturer') &&
                   item.containsKey('manufacturerName')) {
                 item['manufacturer'] = item['manufacturerName'];
+              }
+              if (!item.containsKey('sourceId') &&
+                  item.containsKey('source_id')) {
+                item['sourceId'] = item['source_id'];
+              }
+              if (!item.containsKey('sourceKind') &&
+                  item.containsKey('source_kind')) {
+                item['sourceKind'] = item['source_kind'];
               }
               return item;
             })
@@ -833,12 +842,15 @@ class PrintingRepository {
     }
     final items = _parseListOrEnvelope<ExternalFilament>(raw, (json) {
       final map = Map<String, dynamic>.from(json);
-      if (!map.containsKey('id') && map.containsKey('externalId')) {
-        map['id'] = map['externalId'];
-      }
       if (!map.containsKey('manufacturer') &&
           map.containsKey('manufacturerName')) {
         map['manufacturer'] = map['manufacturerName'];
+      }
+      if (!map.containsKey('sourceId') && map.containsKey('source_id')) {
+        map['sourceId'] = map['source_id'];
+      }
+      if (!map.containsKey('sourceKind') && map.containsKey('source_kind')) {
+        map['sourceKind'] = map['source_kind'];
       }
       return ExternalFilament.fromJson(map);
     });
@@ -895,19 +907,36 @@ class PrintingRepository {
   /// from the URL path. Overrides omit fields that match the catalog
   /// defaults (D-08). Returns the freshly-imported [FilamentOut] so the
   /// import sheet can open the existing edit surface.
+  ///
+  /// When [sourceId] is supplied (e.g. captured from the browse row), it is
+  /// forwarded as `?sourceId=` so the backend can locate the entry by the
+  /// (group, source, externalId) tuple. Omitting it falls back to the
+  /// backend's "first enabled source" default — legacy behavior.
   Future<FilamentOut> importCatalogEntry(
     String externalId,
     ExternalFilamentImportRequest overrides, {
+    String? sourceId,
     CancelToken? cancelToken,
   }) async {
     final body = externalFilamentImportToJson(overrides);
+    final queryParameters = sourceId != null && sourceId.isNotEmpty
+        ? <String, dynamic>{'sourceId': sourceId}
+        : null;
+    print("importCatalogEntry");
+    print("PrintingApiPaths: ${PrintingApiPaths.importExternalFilament(externalId)}");
+    print("overrides: $overrides");
+    print("body: $body");
+    print("queryParameters: $queryParameters");
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         PrintingApiPaths.importExternalFilament(externalId),
         data: body,
+        queryParameters: queryParameters,
         cancelToken: cancelToken,
       ),
+      statusMap: {409: _mapFilamentNameConflict},
     );
+    print("response: $response");
     return FilamentOut.fromJson(response.data ?? const {});
   }
 
@@ -1378,6 +1407,39 @@ class PrintingRepository {
   }
 
   // ─── Guard ──────────────────────────────────────────────────────────────────
+
+  /// Builds a [FilamentNameConflictException] from a 409 body that looks like
+  /// `{error, candidate, existing}`. Falls back to a generic [ConflictException]
+  /// when the body shape is missing or malformed — keeps the caller honest
+  /// instead of swallowing the failure.
+  AppException _mapFilamentNameConflict(Response<dynamic> response) {
+    final body = response.data;
+    if (body is Map<String, dynamic>) {
+      final candidateRaw = body['candidate'];
+      final existingRaw = body['existing'];
+      final externalIdRaw = body['externalId'];
+      if (candidateRaw is Map<String, dynamic> &&
+          existingRaw is Map<String, dynamic>) {
+        try {
+          return FilamentNameConflictException(
+            message: (body['error'] as String?) ?? 'filament name conflict',
+            externalId: (externalIdRaw as String?) ?? '',
+            candidate: CatalogCandidate.fromJson(candidateRaw),
+            existing: FilamentOut.fromJson(existingRaw),
+            details: body,
+          );
+        } catch (_) {
+          // fall through to generic 409
+        }
+      }
+    }
+    return ConflictException(
+      message: (body is Map<String, dynamic> && body['error'] is String)
+          ? body['error'] as String
+          : 'filament name conflict',
+      details: body,
+    );
+  }
 
   Future<Response<T>> _guard<T>(
     Future<Response<T>> Function() request, {

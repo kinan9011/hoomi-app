@@ -1012,6 +1012,7 @@ _$CatalogCandidateImpl _$$CatalogCandidateImplFromJson(
   ),
   translucent: json['translucent'] as bool? ?? false,
   glow: json['glow'] as bool? ?? false,
+  sourceId: json['sourceId'] as String?,
 );
 
 Map<String, dynamic> _$$CatalogCandidateImplToJson(
@@ -1039,6 +1040,7 @@ Map<String, dynamic> _$$CatalogCandidateImplToJson(
   'pattern': _$PatternEnumMap[instance.pattern],
   'translucent': instance.translucent,
   'glow': instance.glow,
+  'sourceId': instance.sourceId,
 };
 
 _$CatalogPreviewImpl _$$CatalogPreviewImplFromJson(Map<String, dynamic> json) =>
@@ -1374,6 +1376,7 @@ _$ExternalFilamentImpl _$$ExternalFilamentImplFromJson(
   Map<String, dynamic> json,
 ) => _$ExternalFilamentImpl(
   id: json['id'] as String,
+  externalId: json['externalId'] as String?,
   name: json['name'] as String,
   manufacturer: json['manufacturer'] as String,
   material: json['material'] as String,
@@ -1384,12 +1387,18 @@ _$ExternalFilamentImpl _$$ExternalFilamentImplFromJson(
       const <String>[],
   colorHex: json['colorHex'] as String?,
   fetchedAt: _nullableDateTimeFromJson(json['fetchedAt']),
+  sourceId: json['sourceId'] as String?,
+  sourceKind: $enumDecodeNullable(
+    _$CatalogSourceKindEnumMap,
+    json['sourceKind'],
+  ),
 );
 
 Map<String, dynamic> _$$ExternalFilamentImplToJson(
   _$ExternalFilamentImpl instance,
 ) => <String, dynamic>{
   'id': instance.id,
+  'externalId': instance.externalId,
   'name': instance.name,
   'manufacturer': instance.manufacturer,
   'material': instance.material,
@@ -1398,6 +1407,8 @@ Map<String, dynamic> _$$ExternalFilamentImplToJson(
   'colors': instance.colors,
   'colorHex': instance.colorHex,
   'fetchedAt': apiDateTimeOrNull(instance.fetchedAt),
+  'sourceId': instance.sourceId,
+  'sourceKind': _$CatalogSourceKindEnumMap[instance.sourceKind],
 };
 
 _$ExternalFilamentPageImpl _$$ExternalFilamentPageImplFromJson(

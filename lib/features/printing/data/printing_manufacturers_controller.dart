@@ -77,6 +77,8 @@ class PrintingManufacturersController
   final PrintingRepository _repository;
   final CancelToken _cancelToken;
 
+  Future<void> refresh() => load();
+
   Future<void> load() async {
     state = state.copyWith(
       status: state.manufacturers.isEmpty

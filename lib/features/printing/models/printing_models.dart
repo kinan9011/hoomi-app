@@ -849,6 +849,7 @@ class CatalogCandidate with _$CatalogCandidate {
     Pattern? pattern,
     @Default(false) bool translucent,
     @Default(false) bool glow,
+    String? sourceId,
   }) = _CatalogCandidate;
 
   factory CatalogCandidate.fromJson(Map<String, dynamic> json) =>
@@ -1073,6 +1074,12 @@ class ExternalFilament with _$ExternalFilament {
   @JsonSerializable(explicitToJson: true)
   const factory ExternalFilament({
     required String id,
+    /// Upstream SKU identifier (e.g. SpoolmanDB `3dxtech_asa_3dxmaxblack_*`).
+    /// Distinct from [id], which is the catalog DB row UUID. The import
+    /// endpoint at `/external/filaments/{externalId}/import` expects this
+    /// SKU — passing [id] would target the wrong row. Nullable for legacy
+    /// catalog rows that pre-date the upstream mirror.
+    String externalId,
     required String name,
     required String manufacturer,
     required String material,
@@ -1082,6 +1089,8 @@ class ExternalFilament with _$ExternalFilament {
     String? colorHex,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? fetchedAt,
+    String? sourceId,
+    CatalogSourceKind? sourceKind,
   }) = _ExternalFilament;
 
   factory ExternalFilament.fromJson(Map<String, dynamic> json) =>

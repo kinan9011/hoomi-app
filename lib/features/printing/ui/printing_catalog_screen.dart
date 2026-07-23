@@ -13,6 +13,7 @@ import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/printing_catalog_controller.dart';
 import '../data/printing_filaments_controller.dart';
+import '../data/printing_manufacturers_controller.dart';
 import '../data/printing_repository.dart';
 import '../data/printing_settings_controller.dart';
 import '../models/printing_models.dart';
@@ -362,6 +363,7 @@ class _PrintingCatalogScreenState extends ConsumerState<PrintingCatalogScreen> {
               colors: item.colors.isEmpty
                   ? (item.colorHex == null ? const [] : [item.colorHex!])
                   : item.colors,
+              sourceId: item.sourceId,
             )).toList(),
           );
           
@@ -379,6 +381,12 @@ class _PrintingCatalogScreenState extends ConsumerState<PrintingCatalogScreen> {
       }
       
       await ref.read(printingFilamentsControllerProvider.notifier).refresh();
+      // ponytail: bulk import may match-or-create manufacturers server-side.
+      // Refresh so the materials-screen edit dialog (if opened from any of
+      // these rows) sees up-to-date options.
+      await ref
+          .read(printingManufacturersControllerProvider.notifier)
+          .refresh();
       if (controller.current.isPreviewActive) {
         controller.resetPreview();
       }

@@ -22124,6 +22124,30 @@ abstract class AppLocalizations {
   /// **'View existing material'**
   String get printingImportDuplicateCta;
 
+  /// Conflict banner title when an import is rejected because a filament with the same name already exists in the group (409)
+  ///
+  /// In en, this message translates to:
+  /// **'{existingName} already exists in this group'**
+  String printingImportNameConflictTitle(String existingName);
+
+  /// Conflict banner body explaining the two options when the import collides with an existing filament
+  ///
+  /// In en, this message translates to:
+  /// **'This catalog entry has the same name as an existing filament. Open the existing filament or import this one with a different name.'**
+  String get printingImportNameConflictBody;
+
+  /// CTA to navigate to the existing filament that already has this name
+  ///
+  /// In en, this message translates to:
+  /// **'Open existing'**
+  String get printingImportNameConflictOpenExisting;
+
+  /// CTA to resubmit the import with a disambiguated name so the catalog entry becomes a new filament
+  ///
+  /// In en, this message translates to:
+  /// **'Import as new'**
+  String get printingImportNameConflictImportAsNew;
+
   /// Inline banner title when the imported catalog entry is no longer available (404)
   ///
   /// In en, this message translates to:

@@ -44,6 +44,7 @@ Widget _wrap({
   required PrintingFilamentsController filaments,
   PrintingManufacturersController? manufacturers,
   repo.PrintingRepository? repository,
+  FilamentOut? existing,
 }) {
   final overrides = <Override>[
     dioProvider.overrideWithValue(_MockDio()),
@@ -61,7 +62,7 @@ Widget _wrap({
       theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      home: const Scaffold(body: PrintingFilamentFormDialog()),
+      home: Scaffold(body: PrintingFilamentFormDialog(existing: existing)),
     ),
   );
 }
@@ -100,10 +101,28 @@ class _StubManufacturers extends PrintingManufacturersController {
     required super.repository,
     required super.cancelToken,
     required List<ManufacturerOut> manufacturers,
+    this.loadedAfterTest = const <ManufacturerOut>[],
   }) : super() {
     state = state.copyWith(
       status: PrintingManufacturersStatus.loaded,
       manufacturers: manufacturers,
+    );
+  }
+
+  /// Manufacturers to surface after a [refresh] call — simulating the
+  /// scenario where the upstream call match-or-creates a row that's missing
+  /// from the initial cached list.
+  final List<ManufacturerOut> loadedAfterTest;
+  int refreshCount = 0;
+
+  @override
+  Future<void> load() async {
+    refreshCount++;
+    state = state.copyWith(
+      status: loadedAfterTest.isEmpty
+          ? PrintingManufacturersStatus.empty
+          : PrintingManufacturersStatus.loaded,
+      manufacturers: loadedAfterTest,
     );
   }
 }
@@ -338,6 +357,80 @@ void main() {
 
       // Verify the cap message is rendered (production shows it at >=5).
       expect(find.text('Maximum 5 colors'), findsOneWidget);
+    });
+
+    testWidgets(
+        'editing a filament whose manufacturer is missing from the '
+        'cached list triggers a post-frame manufacturers refresh '
+        '(regression: 14f3fe41... dropdown assertion)', (tester) async {
+      final filaments = _StubFilaments(
+        repository: _repo(),
+        cancelToken: CancelToken(),
+      );
+      // Controller starts empty — simulates the post-import cold cache
+      // that produced the original "zero matching items" assertion.
+      final manufacturers = _StubManufacturers(
+        repository: _repo(),
+        cancelToken: CancelToken(),
+        manufacturers: const [],
+        loadedAfterTest: const [
+          ManufacturerOut(
+            id: '14f3fe41-8b77-44cb-8ef3-e32d96368811',
+            name: '3DXTECH',
+          ),
+        ],
+      );
+      final existing = FilamentOut(
+        id: 'f1',
+        name: '3DXMAX Black',
+        material: 'ASA',
+        manufacturerId: '14f3fe41-8b77-44cb-8ef3-e32d96368811',
+      );
+      await tester.pumpWidget(_wrap(
+        filaments: filaments,
+        manufacturers: manufacturers,
+        existing: existing,
+      ));
+      await tester.pumpAndSettle();
+
+      // Post-frame refresh path: the dialog should have called refresh()
+      // because the initial manufacturer list was empty.
+      expect(manufacturers.refreshCount, greaterThanOrEqualTo(1));
+      // After refresh resolves, 3DXTECH must be selectable without an
+      // assertion thrown. Two widgets appear when the dropdown is open
+      // (selected + menu item), so use at-least-one.
+      await tester.tap(find.byKey(const ValueKey('manufacturerPicker')));
+      await tester.pumpAndSettle();
+      expect(find.text('3DXTECH'), findsAtLeastNWidgets(1));
+    });
+
+    testWidgets(
+        'editing a filament whose manufacturer is already cached does '
+        'NOT trigger a refresh (no-op fast path)', (tester) async {
+      final filaments = _StubFilaments(
+        repository: _repo(),
+        cancelToken: CancelToken(),
+      );
+      final manufacturers = _StubManufacturers(
+        repository: _repo(),
+        cancelToken: CancelToken(),
+        manufacturers: const [
+          ManufacturerOut(id: 'mfr-1', name: 'Polymaker'),
+        ],
+      );
+      final existing = FilamentOut(
+        id: 'f1',
+        name: 'PLA Pro',
+        material: 'PLA',
+        manufacturerId: 'mfr-1',
+      );
+      await tester.pumpWidget(_wrap(
+        filaments: filaments,
+        manufacturers: manufacturers,
+        existing: existing,
+      ));
+      await tester.pumpAndSettle();
+      expect(manufacturers.refreshCount, 0);
     });
   });
 }

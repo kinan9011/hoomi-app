@@ -11469,6 +11469,7 @@ mixin _$CatalogCandidate {
   Pattern? get pattern => throw _privateConstructorUsedError;
   bool get translucent => throw _privateConstructorUsedError;
   bool get glow => throw _privateConstructorUsedError;
+  String? get sourceId => throw _privateConstructorUsedError;
 
   /// Serializes this CatalogCandidate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -11512,6 +11513,7 @@ abstract class $CatalogCandidateCopyWith<$Res> {
     Pattern? pattern,
     bool translucent,
     bool glow,
+    String? sourceId,
   });
 }
 
@@ -11551,6 +11553,7 @@ class _$CatalogCandidateCopyWithImpl<$Res, $Val extends CatalogCandidate>
     Object? pattern = freezed,
     Object? translucent = null,
     Object? glow = null,
+    Object? sourceId = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -11638,6 +11641,10 @@ class _$CatalogCandidateCopyWithImpl<$Res, $Val extends CatalogCandidate>
                 ? _value.glow
                 : glow // ignore: cast_nullable_to_non_nullable
                       as bool,
+            sourceId: freezed == sourceId
+                ? _value.sourceId
+                : sourceId // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -11678,6 +11685,7 @@ abstract class _$$CatalogCandidateImplCopyWith<$Res>
     Pattern? pattern,
     bool translucent,
     bool glow,
+    String? sourceId,
   });
 }
 
@@ -11716,6 +11724,7 @@ class __$$CatalogCandidateImplCopyWithImpl<$Res>
     Object? pattern = freezed,
     Object? translucent = null,
     Object? glow = null,
+    Object? sourceId = freezed,
   }) {
     return _then(
       _$CatalogCandidateImpl(
@@ -11803,6 +11812,10 @@ class __$$CatalogCandidateImplCopyWithImpl<$Res>
             ? _value.glow
             : glow // ignore: cast_nullable_to_non_nullable
                   as bool,
+        sourceId: freezed == sourceId
+            ? _value.sourceId
+            : sourceId // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -11834,6 +11847,7 @@ class _$CatalogCandidateImpl implements _CatalogCandidate {
     @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) this.pattern,
     this.translucent = false,
     this.glow = false,
+    this.sourceId,
   }) : _colors = colors;
 
   factory _$CatalogCandidateImpl.fromJson(Map<String, dynamic> json) =>
@@ -11893,10 +11907,12 @@ class _$CatalogCandidateImpl implements _CatalogCandidate {
   @override
   @JsonKey()
   final bool glow;
+  @override
+  final String? sourceId;
 
   @override
   String toString() {
-    return 'CatalogCandidate(externalId: $externalId, manufacturerExternalId: $manufacturerExternalId, manufacturerName: $manufacturerName, name: $name, material: $material, density: $density, diameter: $diameter, colorName: $colorName, colors: $colors, netWeight: $netWeight, spoolWeight: $spoolWeight, spoolType: $spoolType, printTempMin: $printTempMin, printTempMax: $printTempMax, bedTempMin: $bedTempMin, bedTempMax: $bedTempMax, finish: $finish, multiColorDirection: $multiColorDirection, pattern: $pattern, translucent: $translucent, glow: $glow)';
+    return 'CatalogCandidate(externalId: $externalId, manufacturerExternalId: $manufacturerExternalId, manufacturerName: $manufacturerName, name: $name, material: $material, density: $density, diameter: $diameter, colorName: $colorName, colors: $colors, netWeight: $netWeight, spoolWeight: $spoolWeight, spoolType: $spoolType, printTempMin: $printTempMin, printTempMax: $printTempMax, bedTempMin: $bedTempMin, bedTempMax: $bedTempMax, finish: $finish, multiColorDirection: $multiColorDirection, pattern: $pattern, translucent: $translucent, glow: $glow, sourceId: $sourceId)';
   }
 
   @override
@@ -11939,7 +11955,9 @@ class _$CatalogCandidateImpl implements _CatalogCandidate {
             (identical(other.pattern, pattern) || other.pattern == pattern) &&
             (identical(other.translucent, translucent) ||
                 other.translucent == translucent) &&
-            (identical(other.glow, glow) || other.glow == glow));
+            (identical(other.glow, glow) || other.glow == glow) &&
+            (identical(other.sourceId, sourceId) ||
+                other.sourceId == sourceId));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -11967,6 +11985,7 @@ class _$CatalogCandidateImpl implements _CatalogCandidate {
     pattern,
     translucent,
     glow,
+    sourceId,
   ]);
 
   /// Create a copy of CatalogCandidate
@@ -12012,6 +12031,7 @@ abstract class _CatalogCandidate implements CatalogCandidate {
     final Pattern? pattern,
     final bool translucent,
     final bool glow,
+    final String? sourceId,
   }) = _$CatalogCandidateImpl;
 
   factory _CatalogCandidate.fromJson(Map<String, dynamic> json) =
@@ -12062,6 +12082,8 @@ abstract class _CatalogCandidate implements CatalogCandidate {
   bool get translucent;
   @override
   bool get glow;
+  @override
+  String? get sourceId;
 
   /// Create a copy of CatalogCandidate
   /// with the given fields replaced by the non-null parameter values.
@@ -15729,6 +15751,13 @@ ExternalFilament _$ExternalFilamentFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$ExternalFilament {
   String get id => throw _privateConstructorUsedError;
+
+  /// Upstream SKU identifier (e.g. SpoolmanDB `3dxtech_asa_3dxmaxblack_*`).
+  /// Distinct from [id], which is the catalog DB row UUID. The import
+  /// endpoint at `/external/filaments/{externalId}/import` expects this
+  /// SKU — passing [id] would target the wrong row. Nullable for legacy
+  /// catalog rows that pre-date the upstream mirror.
+  String? get externalId => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
   String get manufacturer => throw _privateConstructorUsedError;
   String get material => throw _privateConstructorUsedError;
@@ -15738,6 +15767,8 @@ mixin _$ExternalFilament {
   String? get colorHex => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get fetchedAt => throw _privateConstructorUsedError;
+  String? get sourceId => throw _privateConstructorUsedError;
+  CatalogSourceKind? get sourceKind => throw _privateConstructorUsedError;
 
   /// Serializes this ExternalFilament to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -15758,6 +15789,7 @@ abstract class $ExternalFilamentCopyWith<$Res> {
   @useResult
   $Res call({
     String id,
+    String? externalId,
     String name,
     String manufacturer,
     String material,
@@ -15767,6 +15799,8 @@ abstract class $ExternalFilamentCopyWith<$Res> {
     String? colorHex,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? fetchedAt,
+    String? sourceId,
+    CatalogSourceKind? sourceKind,
   });
 }
 
@@ -15786,6 +15820,7 @@ class _$ExternalFilamentCopyWithImpl<$Res, $Val extends ExternalFilament>
   @override
   $Res call({
     Object? id = null,
+    Object? externalId = freezed,
     Object? name = null,
     Object? manufacturer = null,
     Object? material = null,
@@ -15794,6 +15829,8 @@ class _$ExternalFilamentCopyWithImpl<$Res, $Val extends ExternalFilament>
     Object? colors = null,
     Object? colorHex = freezed,
     Object? fetchedAt = freezed,
+    Object? sourceId = freezed,
+    Object? sourceKind = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -15801,6 +15838,10 @@ class _$ExternalFilamentCopyWithImpl<$Res, $Val extends ExternalFilament>
                 ? _value.id
                 : id // ignore: cast_nullable_to_non_nullable
                       as String,
+            externalId: freezed == externalId
+                ? _value.externalId
+                : externalId // ignore: cast_nullable_to_non_nullable
+                      as String?,
             name: null == name
                 ? _value.name
                 : name // ignore: cast_nullable_to_non_nullable
@@ -15833,6 +15874,14 @@ class _$ExternalFilamentCopyWithImpl<$Res, $Val extends ExternalFilament>
                 ? _value.fetchedAt
                 : fetchedAt // ignore: cast_nullable_to_non_nullable
                       as DateTime?,
+            sourceId: freezed == sourceId
+                ? _value.sourceId
+                : sourceId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            sourceKind: freezed == sourceKind
+                ? _value.sourceKind
+                : sourceKind // ignore: cast_nullable_to_non_nullable
+                      as CatalogSourceKind?,
           )
           as $Val,
     );
@@ -15850,6 +15899,7 @@ abstract class _$$ExternalFilamentImplCopyWith<$Res>
   @useResult
   $Res call({
     String id,
+    String? externalId,
     String name,
     String manufacturer,
     String material,
@@ -15859,6 +15909,8 @@ abstract class _$$ExternalFilamentImplCopyWith<$Res>
     String? colorHex,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? fetchedAt,
+    String? sourceId,
+    CatalogSourceKind? sourceKind,
   });
 }
 
@@ -15877,6 +15929,7 @@ class __$$ExternalFilamentImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? id = null,
+    Object? externalId = freezed,
     Object? name = null,
     Object? manufacturer = null,
     Object? material = null,
@@ -15885,6 +15938,8 @@ class __$$ExternalFilamentImplCopyWithImpl<$Res>
     Object? colors = null,
     Object? colorHex = freezed,
     Object? fetchedAt = freezed,
+    Object? sourceId = freezed,
+    Object? sourceKind = freezed,
   }) {
     return _then(
       _$ExternalFilamentImpl(
@@ -15892,6 +15947,10 @@ class __$$ExternalFilamentImplCopyWithImpl<$Res>
             ? _value.id
             : id // ignore: cast_nullable_to_non_nullable
                   as String,
+        externalId: freezed == externalId
+            ? _value.externalId
+            : externalId // ignore: cast_nullable_to_non_nullable
+                  as String?,
         name: null == name
             ? _value.name
             : name // ignore: cast_nullable_to_non_nullable
@@ -15924,6 +15983,14 @@ class __$$ExternalFilamentImplCopyWithImpl<$Res>
             ? _value.fetchedAt
             : fetchedAt // ignore: cast_nullable_to_non_nullable
                   as DateTime?,
+        sourceId: freezed == sourceId
+            ? _value.sourceId
+            : sourceId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        sourceKind: freezed == sourceKind
+            ? _value.sourceKind
+            : sourceKind // ignore: cast_nullable_to_non_nullable
+                  as CatalogSourceKind?,
       ),
     );
   }
@@ -15935,6 +16002,7 @@ class __$$ExternalFilamentImplCopyWithImpl<$Res>
 class _$ExternalFilamentImpl implements _ExternalFilament {
   const _$ExternalFilamentImpl({
     required this.id,
+    this.externalId,
     required this.name,
     required this.manufacturer,
     required this.material,
@@ -15944,6 +16012,8 @@ class _$ExternalFilamentImpl implements _ExternalFilament {
     this.colorHex,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.fetchedAt,
+    this.sourceId,
+    this.sourceKind,
   }) : _colors = colors;
 
   factory _$ExternalFilamentImpl.fromJson(Map<String, dynamic> json) =>
@@ -15951,6 +16021,14 @@ class _$ExternalFilamentImpl implements _ExternalFilament {
 
   @override
   final String id;
+
+  /// Upstream SKU identifier (e.g. SpoolmanDB `3dxtech_asa_3dxmaxblack_*`).
+  /// Distinct from [id], which is the catalog DB row UUID. The import
+  /// endpoint at `/external/filaments/{externalId}/import` expects this
+  /// SKU — passing [id] would target the wrong row. Nullable for legacy
+  /// catalog rows that pre-date the upstream mirror.
+  @override
+  final String? externalId;
   @override
   final String name;
   @override
@@ -15975,10 +16053,14 @@ class _$ExternalFilamentImpl implements _ExternalFilament {
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? fetchedAt;
+  @override
+  final String? sourceId;
+  @override
+  final CatalogSourceKind? sourceKind;
 
   @override
   String toString() {
-    return 'ExternalFilament(id: $id, name: $name, manufacturer: $manufacturer, material: $material, density: $density, diameter: $diameter, colors: $colors, colorHex: $colorHex, fetchedAt: $fetchedAt)';
+    return 'ExternalFilament(id: $id, externalId: $externalId, name: $name, manufacturer: $manufacturer, material: $material, density: $density, diameter: $diameter, colors: $colors, colorHex: $colorHex, fetchedAt: $fetchedAt, sourceId: $sourceId, sourceKind: $sourceKind)';
   }
 
   @override
@@ -15987,6 +16069,8 @@ class _$ExternalFilamentImpl implements _ExternalFilament {
         (other.runtimeType == runtimeType &&
             other is _$ExternalFilamentImpl &&
             (identical(other.id, id) || other.id == id) &&
+            (identical(other.externalId, externalId) ||
+                other.externalId == externalId) &&
             (identical(other.name, name) || other.name == name) &&
             (identical(other.manufacturer, manufacturer) ||
                 other.manufacturer == manufacturer) &&
@@ -15999,7 +16083,11 @@ class _$ExternalFilamentImpl implements _ExternalFilament {
             (identical(other.colorHex, colorHex) ||
                 other.colorHex == colorHex) &&
             (identical(other.fetchedAt, fetchedAt) ||
-                other.fetchedAt == fetchedAt));
+                other.fetchedAt == fetchedAt) &&
+            (identical(other.sourceId, sourceId) ||
+                other.sourceId == sourceId) &&
+            (identical(other.sourceKind, sourceKind) ||
+                other.sourceKind == sourceKind));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -16007,6 +16095,7 @@ class _$ExternalFilamentImpl implements _ExternalFilament {
   int get hashCode => Object.hash(
     runtimeType,
     id,
+    externalId,
     name,
     manufacturer,
     material,
@@ -16015,6 +16104,8 @@ class _$ExternalFilamentImpl implements _ExternalFilament {
     const DeepCollectionEquality().hash(_colors),
     colorHex,
     fetchedAt,
+    sourceId,
+    sourceKind,
   );
 
   /// Create a copy of ExternalFilament
@@ -16037,6 +16128,7 @@ class _$ExternalFilamentImpl implements _ExternalFilament {
 abstract class _ExternalFilament implements ExternalFilament {
   const factory _ExternalFilament({
     required final String id,
+    final String? externalId,
     required final String name,
     required final String manufacturer,
     required final String material,
@@ -16046,6 +16138,8 @@ abstract class _ExternalFilament implements ExternalFilament {
     final String? colorHex,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? fetchedAt,
+    final String? sourceId,
+    final CatalogSourceKind? sourceKind,
   }) = _$ExternalFilamentImpl;
 
   factory _ExternalFilament.fromJson(Map<String, dynamic> json) =
@@ -16053,6 +16147,14 @@ abstract class _ExternalFilament implements ExternalFilament {
 
   @override
   String get id;
+
+  /// Upstream SKU identifier (e.g. SpoolmanDB `3dxtech_asa_3dxmaxblack_*`).
+  /// Distinct from [id], which is the catalog DB row UUID. The import
+  /// endpoint at `/external/filaments/{externalId}/import` expects this
+  /// SKU — passing [id] would target the wrong row. Nullable for legacy
+  /// catalog rows that pre-date the upstream mirror.
+  @override
+  String? get externalId;
   @override
   String get name;
   @override
@@ -16070,6 +16172,10 @@ abstract class _ExternalFilament implements ExternalFilament {
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get fetchedAt;
+  @override
+  String? get sourceId;
+  @override
+  CatalogSourceKind? get sourceKind;
 
   /// Create a copy of ExternalFilament
   /// with the given fields replaced by the non-null parameter values.
