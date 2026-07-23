@@ -22837,6 +22837,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No materials found'**
   String get printingFilamentPickerEmpty;
+
+  /// No description provided for @printingCatalogBulkImportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Bulk import failed: {error}'**
+  String printingCatalogBulkImportFailed(String error);
 }
 
 class _AppLocalizationsDelegate

@@ -3,8 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:hoomi_app/core/api/server_config_provider.dart'
-    as server_config;
+import 'package:hoomi_app/core/api/server_config_provider.dart' as serverConfig;
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/core/api/auth_token_store.dart';
 import 'package:hoomi_app/core/api/server_config_provider.dart';
@@ -13,6 +12,7 @@ import 'package:hoomi_app/features/auth/auth_controller.dart';
 import 'package:hoomi_app/features/auth/data/auth_repository.dart';
 import 'package:hoomi_app/features/auth/ui/login_screen.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class _FakeAuthRepository extends AuthRepository {
   _FakeAuthRepository(this._connected) : super(Dio());

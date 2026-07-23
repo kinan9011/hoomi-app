@@ -12454,4 +12454,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get printingFilamentPickerEmpty => 'Keine Materialien gefunden';
+
+  @override
+  String printingCatalogBulkImportFailed(String error) {
+    return 'Bulk import failed: $error';
+  }
 }

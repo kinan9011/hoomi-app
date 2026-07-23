@@ -779,13 +779,43 @@ class PrintingRepository {
         cancelToken: cancelToken,
       ),
     );
+    print("map: ${response}]");
     final raw = response.data;
     if (raw is Map<String, dynamic>) {
-      return ExternalFilamentPage.fromJson(raw);
+      final map = Map<String, dynamic>.from(raw);
+      if (!map.containsKey('items')) {
+        map['items'] = map['data'] ?? map['filaments'] ?? map['results'] ?? [];
+      }
+      // Ensure 'id' exists if 'externalId' is used by the backend
+      if (map['items'] is List) {
+        final items = map['items'] as List;
+        for (var i = 0; i < items.length; i++) {
+          if (items[i] is Map) {
+            final item = Map<String, dynamic>.from(items[i]);
+            if (!item.containsKey('id') && item.containsKey('externalId')) {
+              item['id'] = item['externalId'];
+            }
+            if (!item.containsKey('manufacturer') && item.containsKey('manufacturerName')) {
+              item['manufacturer'] = item['manufacturerName'];
+            }
+            items[i] = item;
+          }
+        }
+      }
+      return ExternalFilamentPage.fromJson(map);
     }
     final items = _parseListOrEnvelope<ExternalFilament>(
       raw,
-      ExternalFilament.fromJson,
+      (json) {
+        final map = Map<String, dynamic>.from(json);
+        if (!map.containsKey('id') && map.containsKey('externalId')) {
+          map['id'] = map['externalId'];
+        }
+        if (!map.containsKey('manufacturer') && map.containsKey('manufacturerName')) {
+          map['manufacturer'] = map['manufacturerName'];
+        }
+        return ExternalFilament.fromJson(map);
+      },
     );
     return ExternalFilamentPage(
       items: items,
@@ -1160,7 +1190,7 @@ class PrintingRepository {
           .toList(growable: false);
     }
     if (data is Map) {
-      final items = (data as Map<String, dynamic>)['items'];
+      final map = data as Map<String, dynamic>; final items = map['items'] ?? map['data'] ?? map['filaments'] ?? map['results'];
       if (items is List) {
         return items
             .whereType<Map<String, dynamic>>()

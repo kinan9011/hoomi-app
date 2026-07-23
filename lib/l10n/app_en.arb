@@ -8604,5 +8604,13 @@
   "printingJobStatusInProgress": "In Progress",
   "printingSpoolUpdatedSnackbar": "Spool updated",
   "printingEditSpoolTitle": "Edit Spool",
-  "printingFilamentPickerEmpty": "No materials found"
+  "printingFilamentPickerEmpty": "No materials found",
+  "printingCatalogBulkImportFailed": "Bulk import failed: {error}",
+  "@printingCatalogBulkImportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  }
 }

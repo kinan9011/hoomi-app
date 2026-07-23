@@ -12398,4 +12398,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get printingFilamentPickerEmpty => 'لم يتم العثور على مواد';
+
+  @override
+  String printingCatalogBulkImportFailed(String error) {
+    return 'Bulk import failed: $error';
+  }
 }
