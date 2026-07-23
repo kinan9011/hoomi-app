@@ -90,6 +90,22 @@ class _PrintingSettingsScreenState extends State<PrintingSettingsScreen>
 
     if (isDesktop) {
       return Scaffold(
+        appBar: AppBar(
+          title: Text(l10n.printingSettingsTitle),
+          centerTitle: false,
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back),
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+          bottom: PreferredSize(
+            preferredSize: const Size.fromHeight(48),
+            child: _MobileTabBar(
+              controller: _tabController,
+              tabs: tabs,
+              colors: colors,
+            ),
+          ),
+        ),
         backgroundColor: Theme.of(context).colorScheme.surfaceContainerLowest,
         body: Row(
           children: [
@@ -115,6 +131,10 @@ class _PrintingSettingsScreenState extends State<PrintingSettingsScreen>
       appBar: AppBar(
         title: Text(l10n.printingSettingsTitle),
         centerTitle: false,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(48),
           child: _MobileTabBar(
@@ -165,43 +185,12 @@ class _DesktopNav extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(HoomiSpacing.lg, HoomiSpacing.xl, HoomiSpacing.lg, HoomiSpacing.lg),
-              child: Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(HoomiSpacing.sm),
-                    decoration: BoxDecoration(
-                      color: colors.accent.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                    ),
-                    child: Icon(Icons.settings_outlined, color: colors.accent, size: 20),
-                  ),
-                  const SizedBox(width: HoomiSpacing.sm),
-                  Expanded(
-                    child: Text(
-                      l10n.printingSettingsTitle,
-                      style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
-                    ),
-                  ),
-                ],
-              ),
-            ),
             const SizedBox(height: HoomiSpacing.xs),
             for (int i = 0; i < tabs.length; i++) _DesktopNavItem(
               tab: tabs[i],
               selected: selectedIndex == i,
               colors: colors,
               onTap: () => onSelect(i),
-            ),
-            const Spacer(),
-            Padding(
-              padding: const EdgeInsets.all(HoomiSpacing.md),
-              child: Text(
-                l10n.printingSettingsTitle,
-                style: theme.textTheme.bodySmall?.copyWith(color: colors.inkMuted),
-                textAlign: TextAlign.center,
-              ),
             ),
           ],
         ),

@@ -85,10 +85,12 @@ class _PrintingInventoryScreenState
       if (colsStr != null && colsStr.isNotEmpty) {
         _visibleColumns = colsStr
             .split(',')
-            .map((s) => PrintingTableColumn.values.firstWhere(
-                  (e) => e.name == s,
-                  orElse: () => PrintingTableColumn.name,
-                ))
+            .map(
+              (s) => PrintingTableColumn.values.firstWhere(
+                (e) => e.name == s,
+                orElse: () => PrintingTableColumn.name,
+              ),
+            )
             .toSet();
       }
     });
@@ -290,16 +292,17 @@ class _PrintingInventoryScreenState
   }
 
   Future<void> _showSortSheet() async {
-    final picked = await showModalBottomSheet<({PrintingSortKey key, bool asc})>(
-      context: context,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusXl),
-        ),
-      ),
-      builder: (_) =>
-          PrintingSortSheet(currentKey: _sortKey, currentAsc: _sortAsc),
-    );
+    final picked =
+        await showModalBottomSheet<({PrintingSortKey key, bool asc})>(
+          context: context,
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(
+              top: Radius.circular(HoomiSpacing.radiusXl),
+            ),
+          ),
+          builder: (_) =>
+              PrintingSortSheet(currentKey: _sortKey, currentAsc: _sortAsc),
+        );
     if (picked != null) {
       setState(() {
         _sortKey = picked.key;
@@ -414,7 +417,8 @@ class _PrintingInventoryScreenState
         padding: const EdgeInsets.only(top: 0),
         sliver: SliverList.separated(
           itemCount: spools.length,
-          separatorBuilder: (context, index) => const SizedBox(height: HoomiSpacing.sm),
+          separatorBuilder: (context, index) =>
+              const SizedBox(height: HoomiSpacing.sm),
           itemBuilder: (context, index) {
             final s = spools[index];
             return PrintingSpoolCard(
@@ -560,15 +564,113 @@ class _PrintingInventoryScreenState
                 physics: const AlwaysScrollableScrollPhysics(),
                 slivers: [
                   SliverAppBar(
+                    floating: true,
                     pinned: true,
-                    backgroundColor: colors.bgRaised,
-                    title: Text(
-                      l10n.printingInventoryTitle,
-                      style: TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.w800,
-                        color: colors.ink,
-                      ),
+                    titleSpacing: HoomiSpacing.md,
+                    title: Row(
+                      children: [
+                        Expanded(
+                          child: TextField(
+                            controller: _searchController,
+                            focusNode: _searchFocusNode,
+                            onChanged: (value) {
+                              setState(() {});
+                              _onSearchChanged(value);
+                            },
+                            decoration: InputDecoration(
+                              hintText: l10n.printingInventorySearchHint,
+                              prefixIcon: const Icon(Icons.search),
+                              suffixIcon:
+                                  _searchFocusNode.hasFocus ||
+                                      _searchController.text.isNotEmpty
+                                  ? IconButton(
+                                      tooltip: l10n.printingCatalogSearchClear,
+                                      icon: const Icon(Icons.clear),
+                                      onPressed: () {
+                                        if (_searchController.text.isNotEmpty) {
+                                          _searchController.clear();
+                                          _onSearchChanged('');
+                                        } else {
+                                          _searchFocusNode.unfocus();
+                                        }
+                                        setState(() {});
+                                      },
+                                    )
+                                  : null,
+                              filled: true,
+                              fillColor: colors.surfaceAlt,
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(
+                                  HoomiSpacing.radiusMd,
+                                ),
+                                borderSide: BorderSide.none,
+                              ),
+                              contentPadding: const EdgeInsets.symmetric(
+                                horizontal: HoomiSpacing.md,
+                                vertical: HoomiSpacing.sm,
+                              ),
+                            ),
+                          ),
+                        ),
+                        AnimatedSize(
+                          duration: const Duration(milliseconds: 300),
+                          curve: Curves.easeOutCubic,
+                          child: _searchFocusNode.hasFocus
+                              ? const SizedBox(width: 0)
+                              : SingleChildScrollView(
+                                  scrollDirection: Axis.horizontal,
+                                  physics: const NeverScrollableScrollPhysics(),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Stack(
+                                        alignment: Alignment.center,
+                                        children: [
+                                          IconButton(
+                                            icon: const Icon(
+                                              Icons.tune_outlined,
+                                            ),
+                                            tooltip:
+                                                l10n.foodFilterItemsTooltip,
+                                            onPressed: () =>
+                                                _showFilterSheet(context),
+                                          ),
+                                          if (activeFilterCount > 0)
+                                            Positioned(
+                                              top: 8,
+                                              right: 8,
+                                              child: Container(
+                                                width: 16,
+                                                height: 16,
+                                                decoration: BoxDecoration(
+                                                  color: colors.accent,
+                                                  shape: BoxShape.circle,
+                                                ),
+                                                child: Center(
+                                                  child: Text(
+                                                    '$activeFilterCount',
+                                                    style: TextStyle(
+                                                      fontSize: 10,
+                                                      fontWeight:
+                                                          FontWeight.w700,
+                                                      color: colors.accentInk,
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                        ],
+                                      ),
+                                      IconButton(
+                                        icon: const Icon(Icons.swap_vert),
+                                        tooltip: l10n.foodSortBy,
+                                        onPressed: _showSortSheet,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                        ),
+                      ],
                     ),
                     actions: _selecting
                         ? [
@@ -606,111 +708,6 @@ class _PrintingInventoryScreenState
                                 onPressed: _clearFilters,
                               ),
                           ],
-                  ),
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: EdgeInsets.fromLTRB(hPad, 0, hPad, 0),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: TextField(
-                              controller: _searchController,
-                              focusNode: _searchFocusNode,
-                              onChanged: (value) {
-                                setState(() {});
-                                _onSearchChanged(value);
-                              },
-                              decoration: InputDecoration(
-                                hintText: l10n.printingInventorySearchHint,
-                                prefixIcon: const Icon(Icons.search),
-                                suffixIcon: _searchFocusNode.hasFocus ||
-                                        _searchController.text.isNotEmpty
-                                    ? IconButton(
-                                        tooltip: l10n.printingCatalogSearchClear,
-                                        icon: const Icon(Icons.clear),
-                                        onPressed: () {
-                                          if (_searchController.text.isNotEmpty) {
-                                            _searchController.clear();
-                                            _onSearchChanged('');
-                                          } else {
-                                            _searchFocusNode.unfocus();
-                                          }
-                                          setState(() {});
-                                        },
-                                      )
-                                    : null,
-                                filled: true,
-                                fillColor: colors.surfaceAlt,
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(
-                                    HoomiSpacing.radiusMd,
-                                  ),
-                                  borderSide: BorderSide.none,
-                                ),
-                                contentPadding: const EdgeInsets.symmetric(
-                                  horizontal: HoomiSpacing.md,
-                                  vertical: HoomiSpacing.sm,
-                                ),
-                              ),
-                            ),
-                          ),
-                          AnimatedSize(
-                            duration: const Duration(milliseconds: 300),
-                            curve: Curves.easeOutCubic,
-                            child: _searchFocusNode.hasFocus
-                                ? const SizedBox(width: 0)
-                                : SingleChildScrollView(
-                                    scrollDirection: Axis.horizontal,
-                                    physics: const NeverScrollableScrollPhysics(),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Stack(
-                                          alignment: Alignment.center,
-                                          children: [
-                                            IconButton(
-                                              icon: const Icon(Icons.tune_outlined),
-                                              tooltip: l10n.foodFilterItemsTooltip,
-                                              onPressed: () =>
-                                                  _showFilterSheet(context),
-                                            ),
-                                            if (activeFilterCount > 0)
-                                              Positioned(
-                                                top: 8,
-                                                right: 8,
-                                                child: Container(
-                                                  width: 16,
-                                                  height: 16,
-                                                  decoration: BoxDecoration(
-                                                    color: colors.accent,
-                                                    shape: BoxShape.circle,
-                                                  ),
-                                                  child: Center(
-                                                    child: Text(
-                                                      '$activeFilterCount',
-                                                      style: TextStyle(
-                                                        fontSize: 10,
-                                                        fontWeight: FontWeight.w700,
-                                                        color: colors.accentInk,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ),
-                                              ),
-                                          ],
-                                        ),
-                                        IconButton(
-                                          icon: const Icon(Icons.swap_vert),
-                                          tooltip: l10n.foodSortBy,
-                                          onPressed: _showSortSheet,
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                          ),
-                        ],
-                      ),
-                    ),
                   ),
                   SliverToBoxAdapter(
                     child: Padding(
@@ -1030,10 +1027,7 @@ class _ArchivedHeader extends StatelessWidget {
             AnimatedRotation(
               turns: expanded ? 0.5 : 0,
               duration: const Duration(milliseconds: 200),
-              child: Icon(
-                Icons.keyboard_arrow_down,
-                color: colors.inkMuted,
-              ),
+              child: Icon(Icons.keyboard_arrow_down, color: colors.inkMuted),
             ),
           ],
         ),
@@ -1044,8 +1038,10 @@ class _ArchivedHeader extends StatelessWidget {
 
 class _InlineNote extends StatelessWidget {
   const _InlineNote({required this.text, required this.colors});
+
   final String text;
   final HoomiColors colors;
+
   @override
   Widget build(BuildContext context) {
     return Padding(
