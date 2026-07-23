@@ -360,11 +360,11 @@ class _PrintingManufacturersScreenState
 
   Widget _buildGrid(List<ManufacturerOut> manufacturers, HoomiDensity density) {
     return LayoutBuilder(
+      key: const ValueKey('grid'),
       builder: (context, constraints) {
         final isDesktop = constraints.maxWidth > 600;
         final crossAxisCount = isDesktop ? 4 : 2;
         return GridView.builder(
-          key: const ValueKey('grid'),
           physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.all(HoomiSpacing.md),
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
