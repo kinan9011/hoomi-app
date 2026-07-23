@@ -7,6 +7,7 @@ import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/hoomi_card.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/printing_kanban_controller.dart';
@@ -882,101 +883,87 @@ class _ItemCard extends StatelessWidget {
         : l10n.printingItemTypeFilament;
     final remainingPct = (item.percentRemaining * 100).round();
 
-    return Container(
-      width: isDragging ? 288 : null,
-      decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-        border: Border.all(color: colors.hairlineSoft),
-        boxShadow: isDragging
-            ? [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.1),
-                  blurRadius: 10,
-                  spreadRadius: 2,
-                ),
-              ]
-            : null,
-      ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-          onTap: () {
-            context.push('/items/${item.id}');
-          },
-          child: Padding(
-            padding: EdgeInsets.all(HoomiSpacing.md),
-            child: Row(
+    final card = HoomiCard(
+      style: isDragging ? HoomiCardStyle.elevated : HoomiCardStyle.outlined,
+      padding: EdgeInsets.all(HoomiSpacing.md),
+      onTap: () {
+        context.push('/items/${item.id}');
+      },
+      child: Row(
+        children: [
+          Container(
+            width: 24,
+            height: 24,
+            decoration: BoxDecoration(
+              color: displayColor,
+              shape: BoxShape.circle,
+              border: Border.all(color: colors.hairlineSoft),
+            ),
+          ),
+          SizedBox(width: HoomiSpacing.sm),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  width: 24,
-                  height: 24,
-                  decoration: BoxDecoration(
-                    color: displayColor,
-                    shape: BoxShape.circle,
-                    border: Border.all(color: colors.hairlineSoft),
+                Text(
+                  item.filament?.name ?? l10n.printingUnknownMaterial,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: colors.ink,
                   ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
-                SizedBox(width: HoomiSpacing.sm),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        item.filament?.name ?? l10n.printingUnknownMaterial,
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                          color: colors.ink,
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                const SizedBox(height: 2),
+                Row(
+                  children: [
+                    Text(
+                      typeName,
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: colors.inkMuted,
                       ),
-                      const SizedBox(height: 2),
-                      Row(
-                        children: [
-                          Text(
-                            typeName,
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: colors.inkMuted,
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Container(
-                            width: 4,
-                            height: 4,
-                            decoration: BoxDecoration(
-                              color: colors.inkMuted,
-                              shape: BoxShape.circle,
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            l10n.printingRemaining(remainingPct.toString()),
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: remainingPct < 20
-                                  ? colors.danger
-                                  : colors.inkMuted,
-                              fontWeight: remainingPct < 20
-                                  ? FontWeight.w600
-                                  : FontWeight.normal,
-                            ),
-                          ),
-                        ],
+                    ),
+                    const SizedBox(width: 8),
+                    Container(
+                      width: 4,
+                      height: 4,
+                      decoration: BoxDecoration(
+                        color: colors.inkMuted,
+                        shape: BoxShape.circle,
                       ),
-                    ],
-                  ),
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      l10n.printingRemaining(remainingPct.toString()),
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: remainingPct < 20
+                            ? colors.danger
+                            : colors.inkMuted,
+                        fontWeight: remainingPct < 20
+                            ? FontWeight.w600
+                            : FontWeight.normal,
+                      ),
+                    ),
+                  ],
                 ),
-                Icon(Icons.drag_indicator, size: 16, color: colors.inkMuted),
               ],
             ),
           ),
-        ),
+          Icon(Icons.drag_indicator, size: 16, color: colors.inkMuted),
+        ],
       ),
     );
+
+    if (isDragging) {
+      return SizedBox(
+        width: 288,
+        child: card,
+      );
+    }
+    return card;
   }
 
   Color _parseColor(String? hex) {
