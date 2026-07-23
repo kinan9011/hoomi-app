@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
+import 'package:dio_cache_interceptor/dio_cache_interceptor.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_error_mapper.dart';
@@ -776,6 +777,10 @@ class PrintingRepository {
       () => _dio.get<dynamic>(
         PrintingApiPaths.externalFilaments,
         queryParameters: query,
+        options: CacheOptions(
+          policy: CachePolicy.refresh,
+          store: null,
+        ).toOptions(),
         cancelToken: cancelToken,
       ),
     );
@@ -787,35 +792,34 @@ class PrintingRepository {
       }
       // Ensure 'id' exists if 'externalId' is used by the backend
       if (map['items'] is List) {
-        final items = map['items'] as List;
-        for (var i = 0; i < items.length; i++) {
-          if (items[i] is Map) {
-            final item = Map<String, dynamic>.from(items[i]);
-            if (!item.containsKey('id') && item.containsKey('externalId')) {
-              item['id'] = item['externalId'];
-            }
-            if (!item.containsKey('manufacturer') && item.containsKey('manufacturerName')) {
-              item['manufacturer'] = item['manufacturerName'];
-            }
-            items[i] = item;
-          }
-        }
+        map['items'] = (map['items'] as List)
+            .map((rawItem) {
+              if (rawItem is! Map) return rawItem;
+              final item = Map<String, dynamic>.from(rawItem);
+              if (!item.containsKey('id') && item.containsKey('externalId')) {
+                item['id'] = item['externalId'];
+              }
+              if (!item.containsKey('manufacturer') &&
+                  item.containsKey('manufacturerName')) {
+                item['manufacturer'] = item['manufacturerName'];
+              }
+              return item;
+            })
+            .toList(growable: false);
       }
       return ExternalFilamentPage.fromJson(map);
     }
-    final items = _parseListOrEnvelope<ExternalFilament>(
-      raw,
-      (json) {
-        final map = Map<String, dynamic>.from(json);
-        if (!map.containsKey('id') && map.containsKey('externalId')) {
-          map['id'] = map['externalId'];
-        }
-        if (!map.containsKey('manufacturer') && map.containsKey('manufacturerName')) {
-          map['manufacturer'] = map['manufacturerName'];
-        }
-        return ExternalFilament.fromJson(map);
-      },
-    );
+    final items = _parseListOrEnvelope<ExternalFilament>(raw, (json) {
+      final map = Map<String, dynamic>.from(json);
+      if (!map.containsKey('id') && map.containsKey('externalId')) {
+        map['id'] = map['externalId'];
+      }
+      if (!map.containsKey('manufacturer') &&
+          map.containsKey('manufacturerName')) {
+        map['manufacturer'] = map['manufacturerName'];
+      }
+      return ExternalFilament.fromJson(map);
+    });
     return ExternalFilamentPage(
       items: items,
       total: items.length,
@@ -840,7 +844,7 @@ class PrintingRepository {
     };
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
-        PrintingApiPaths.importExternalFilament(externalId),
+        PrintingApiPaths.importExternalFilament,
         data: body,
         cancelToken: cancelToken,
       ),
@@ -1189,7 +1193,9 @@ class PrintingRepository {
           .toList(growable: false);
     }
     if (data is Map) {
-      final map = data as Map<String, dynamic>; final items = map['items'] ?? map['data'] ?? map['filaments'] ?? map['results'];
+      final map = data as Map<String, dynamic>;
+      final items =
+          map['items'] ?? map['data'] ?? map['filaments'] ?? map['results'];
       if (items is List) {
         return items
             .whereType<Map<String, dynamic>>()

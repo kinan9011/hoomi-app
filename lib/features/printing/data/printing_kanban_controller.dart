@@ -7,6 +7,8 @@ import '../../locations/data/locations_repository.dart';
 import '../../locations/models/location_models.dart';
 import '../../items/data/items_repository.dart';
 import '../../items/models/item_models.dart';
+import '../models/printing_models.dart';
+import 'printing_repository.dart';
 
 enum PrintingKanbanStatus { initial, loading, loaded, empty, failure }
 
@@ -44,16 +46,19 @@ class PrintingKanbanController extends StateNotifier<PrintingKanbanState> {
   PrintingKanbanController({
     required LocationsRepository locationsRepository,
     required ItemsRepository itemsRepository,
+    required PrintingRepository printingRepository,
     required SharedPreferences prefs,
-  })  : _locationsRepository = locationsRepository,
-        _itemsRepository = itemsRepository,
-        _prefs = prefs,
-        super(const PrintingKanbanState.initial()) {
+  }) : _locationsRepository = locationsRepository,
+       _itemsRepository = itemsRepository,
+       _printingRepository = printingRepository,
+       _prefs = prefs,
+       super(const PrintingKanbanState.initial()) {
     refresh();
   }
 
   final LocationsRepository _locationsRepository;
   final ItemsRepository _itemsRepository;
+  final PrintingRepository _printingRepository;
   final SharedPreferences _prefs;
   CancelToken? _cancelToken;
 
@@ -61,29 +66,55 @@ class PrintingKanbanController extends StateNotifier<PrintingKanbanState> {
     _cancelToken?.cancel('superseded');
     _cancelToken = CancelToken();
     state = state.copyWith(
-      status: state.locations.isEmpty ? PrintingKanbanStatus.loading : state.status,
+      status: state.locations.isEmpty
+          ? PrintingKanbanStatus.loading
+          : state.status,
       clearError: true,
     );
     try {
-      final tree = await _locationsRepository.fetchLocationTree(
+      final treeFuture = _locationsRepository.fetchLocationTree(
         cancelToken: _cancelToken,
-        assignedModules: ['printing'],
+        itemTypes: ['filament', 'bottle', 'spool'],
       );
+      final spoolsFuture = _printingRepository.fetchSpools(
+        cancelToken: _cancelToken,
+        archived: false,
+      );
+
+      final results = await Future.wait([treeFuture, spoolsFuture]);
+      final tree = results[0] as List<LocationTreeNode>;
+      final spools = results[1] as List<SpoolOut>;
+
       if (!mounted) return;
-      
+
       // Flatten the tree to just the locations we care about
       final List<LocationTreeNode> flatLocations = [];
       void traverse(List<LocationTreeNode> nodes) {
         for (final node in nodes) {
           if (node.assignedModules.contains('printing')) {
-            flatLocations.add(node);
+            // Find spools for this location
+            final locationSpools = spools
+                .where((s) => s.locationId == node.id)
+                .toList();
+            final items = locationSpools
+                .map(
+                  (s) => ItemTreeNode(
+                    id: s.id,
+                    name: s.filament?.name ?? 'Unknown Material',
+                  ),
+                )
+                .toList();
+
+            flatLocations.add(node.copyWith(items: items));
           }
           traverse(node.children);
         }
       }
+
       traverse(tree);
 
-      final savedOrder = _prefs.getStringList('printing_kanban_column_order') ?? [];
+      final savedOrder =
+          _prefs.getStringList('printing_kanban_column_order') ?? [];
       if (savedOrder.isNotEmpty) {
         flatLocations.sort((a, b) {
           final indexA = savedOrder.indexOf(a.id);
@@ -96,7 +127,9 @@ class PrintingKanbanController extends StateNotifier<PrintingKanbanState> {
       }
 
       state = PrintingKanbanState(
-        status: flatLocations.isEmpty ? PrintingKanbanStatus.empty : PrintingKanbanStatus.loaded,
+        status: flatLocations.isEmpty
+            ? PrintingKanbanStatus.empty
+            : PrintingKanbanStatus.loaded,
         locations: flatLocations,
       );
     } on DioException catch (e) {
@@ -125,24 +158,32 @@ class PrintingKanbanController extends StateNotifier<PrintingKanbanState> {
     );
   }
 
-  Future<void> moveItem(String itemId, String sourceLocationId, String targetLocationId) async {
+  Future<void> moveItem(
+    String itemId,
+    String sourceLocationId,
+    String targetLocationId,
+  ) async {
     if (sourceLocationId == targetLocationId) return;
-    
+
     // Optimistic update
     final oldLocations = state.locations;
     final newLocations = oldLocations.map((loc) {
       if (loc.id == sourceLocationId) {
-        return loc.copyWith(items: loc.items.where((i) => i.id != itemId).toList());
+        return loc.copyWith(
+          items: loc.items.where((i) => i.id != itemId).toList(),
+        );
       }
       if (loc.id == targetLocationId) {
         // We need the item to add it. We can find it from the source location in the old state.
-        final sourceLoc = oldLocations.firstWhere((l) => l.id == sourceLocationId);
+        final sourceLoc = oldLocations.firstWhere(
+          (l) => l.id == sourceLocationId,
+        );
         final item = sourceLoc.items.firstWhere((i) => i.id == itemId);
         return loc.copyWith(items: [...loc.items, item]);
       }
       return loc;
     }).toList();
-    
+
     state = state.copyWith(locations: newLocations);
 
     try {
@@ -170,9 +211,10 @@ class PrintingKanbanController extends StateNotifier<PrintingKanbanState> {
 
 final printingKanbanControllerProvider =
     StateNotifierProvider<PrintingKanbanController, PrintingKanbanState>((ref) {
-  return PrintingKanbanController(
-    locationsRepository: ref.watch(locationsRepositoryProvider),
-    itemsRepository: ref.watch(itemsRepositoryProvider),
-    prefs: ref.watch(sharedPreferencesProvider),
-  );
-});
+      return PrintingKanbanController(
+        locationsRepository: ref.watch(locationsRepositoryProvider),
+        itemsRepository: ref.watch(itemsRepositoryProvider),
+        printingRepository: ref.watch(printingRepositoryProvider),
+        prefs: ref.watch(sharedPreferencesProvider),
+      );
+    });
