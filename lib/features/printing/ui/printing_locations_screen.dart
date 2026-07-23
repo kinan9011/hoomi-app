@@ -144,6 +144,31 @@ class _PrintingLocationsScreenState
 
     return LayoutBuilder(
       builder: (context, constraints) {
+        if (query.isEmpty) {
+          return ReorderableListView(
+            scrollDirection: Axis.horizontal,
+            padding: EdgeInsets.all(HoomiSpacing.md),
+            buildDefaultDragHandles: false,
+            onReorder: (oldIndex, newIndex) {
+              controller.reorderColumns(oldIndex, newIndex);
+            },
+            children: [
+              for (int i = 0; i < filteredLocations.length; i++)
+                _KanbanColumn(
+                  key: ValueKey(filteredLocations[i].id),
+                  index: i,
+                  location: filteredLocations[i],
+                  searchQuery: query,
+                  colors: colors,
+                  density: density,
+                  onMoveItem: (itemId, sourceId, targetId) {
+                    controller.moveItem(itemId, sourceId, targetId);
+                  },
+                ),
+            ],
+          );
+        }
+
         return SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
           child: ConstrainedBox(
@@ -157,9 +182,11 @@ class _PrintingLocationsScreenState
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  for (final loc in filteredLocations)
+                  for (int i = 0; i < filteredLocations.length; i++)
                     _KanbanColumn(
-                      location: loc,
+                      key: ValueKey(filteredLocations[i].id),
+                      index: -1,
+                      location: filteredLocations[i],
                       searchQuery: query,
                       colors: colors,
                       density: density,
@@ -179,6 +206,8 @@ class _PrintingLocationsScreenState
 
 class _KanbanColumn extends StatelessWidget {
   const _KanbanColumn({
+    super.key,
+    required this.index,
     required this.location,
     required this.searchQuery,
     required this.colors,
@@ -186,6 +215,7 @@ class _KanbanColumn extends StatelessWidget {
     required this.onMoveItem,
   });
 
+  final int index;
   final LocationTreeNode location;
   final String searchQuery;
   final HoomiColors colors;
@@ -231,6 +261,15 @@ class _KanbanColumn extends StatelessWidget {
                 padding: EdgeInsets.all(HoomiSpacing.md),
                 child: Row(
                   children: [
+                    if (index >= 0)
+                      ReorderableDragStartListener(
+                        index: index,
+                        child: MouseRegion(
+                          cursor: SystemMouseCursors.grab,
+                          child: Icon(Icons.drag_indicator, size: 20, color: colors.inkMuted),
+                        ),
+                      ),
+                    if (index >= 0) SizedBox(width: HoomiSpacing.xs),
                     Icon(Icons.location_on, size: 20, color: colors.inkMuted),
                     SizedBox(width: HoomiSpacing.xs),
                     Expanded(
