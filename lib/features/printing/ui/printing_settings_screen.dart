@@ -486,40 +486,41 @@ class _GeneralSettingsViewState extends ConsumerState<_GeneralSettingsView> {
                 const SizedBox(height: HoomiSpacing.lg),
 
                 // ── Quick Links ──────────────────────────────────────────
-                _SectionHeader(
-                  icon: Icons.link_rounded,
-                  label: l10n.printingSettingsQuickLinks,
-                  colors: colors,
-                ),
-                const SizedBox(height: HoomiSpacing.sm),
-                HoomiCard(
-                  onTap: () => context.push(Routes.printingLabelPresets_),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md, vertical: HoomiSpacing.sm + 2),
-                    child: Row(
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.all(HoomiSpacing.sm),
-                          decoration: BoxDecoration(
-                            color: colors.accent.withValues(alpha: 0.1),
-                            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                          ),
-                          child: Icon(Icons.label_outline, color: colors.accent, size: 20),
-                        ),
-                        const SizedBox(width: HoomiSpacing.md),
-                        Expanded(
-                          child: Text(
-                            l10n.printingLabelPresetsSettingsLink,
-                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                  fontWeight: FontWeight.w500,
-                                ),
-                          ),
-                        ),
-                        Icon(Icons.chevron_right_rounded, color: colors.inkMuted, size: 20),
-                      ],
-                    ),
-                  ),
-                ),
+                // ToDo: Not yet implemented
+                // _SectionHeader(
+                //   icon: Icons.link_rounded,
+                //   label: l10n.printingSettingsQuickLinks,
+                //   colors: colors,
+                // ),
+                // const SizedBox(height: HoomiSpacing.sm),
+                // HoomiCard(
+                //   onTap: () => context.push(Routes.printingLabelPresets_),
+                //   child: Padding(
+                //     padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md, vertical: HoomiSpacing.sm + 2),
+                //     child: Row(
+                //       children: [
+                //         Container(
+                //           padding: const EdgeInsets.all(HoomiSpacing.sm),
+                //           decoration: BoxDecoration(
+                //             color: colors.accent.withValues(alpha: 0.1),
+                //             borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                //           ),
+                //           child: Icon(Icons.label_outline, color: colors.accent, size: 20),
+                //         ),
+                //         const SizedBox(width: HoomiSpacing.md),
+                //         Expanded(
+                //           child: Text(
+                //             l10n.printingLabelPresetsSettingsLink,
+                //             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                //                   fontWeight: FontWeight.w500,
+                //                 ),
+                //           ),
+                //         ),
+                //         Icon(Icons.chevron_right_rounded, color: colors.inkMuted, size: 20),
+                //       ],
+                //     ),
+                //   ),
+                // ),
 
                 const SizedBox(height: HoomiSpacing.xl),
 

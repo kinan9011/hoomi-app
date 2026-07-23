@@ -311,6 +311,12 @@ class _PrintingDashboardScreenState
           color: colors.primary,
           onTap: () => context.push(Routes.printingSettings_),
         ),
+        QuickActionCard(
+          icon: Icons.download,
+          label: l10n.printingCatalogTitle,
+          color: colors.primary,
+          onTap: () => context.push(Routes.printingCatalog_),
+        ),
       ],
     );
   }

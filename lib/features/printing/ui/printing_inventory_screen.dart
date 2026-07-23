@@ -609,25 +609,6 @@ class _PrintingInventoryScreenState
                   ),
                   SliverToBoxAdapter(
                     child: Padding(
-                      padding: EdgeInsets.fromLTRB(
-                        hPad,
-                        HoomiSpacing.sm,
-                        hPad,
-                        HoomiSpacing.sm,
-                      ),
-                      child: _InventoryStatsStrip(
-                        total: totalAll,
-                        active: totalActive,
-                        low: lowStockCount,
-                        remainingG: remainingG,
-                        density: density,
-                        colors: colors,
-                        l10n: l10n,
-                      ),
-                    ),
-                  ),
-                  SliverToBoxAdapter(
-                    child: Padding(
                       padding: EdgeInsets.fromLTRB(hPad, 0, hPad, 0),
                       child: Row(
                         children: [
