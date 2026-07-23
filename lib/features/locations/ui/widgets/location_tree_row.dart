@@ -112,8 +112,11 @@ class LocationTreeRow extends ConsumerWidget {
                         ),
                         builder: (context) => LocationFormSheet(
                           initialName: node.name,
+                          initialDescription: node.description,
                           initialParentId: parentId,
                           editingLocationId: node.id,
+                          initialItemTypes: node.itemTypes,
+                          initialAssignedModules: node.assignedModules,
                         ),
                       ),
                       icon: const Icon(Icons.edit_outlined),
@@ -149,12 +152,6 @@ class LocationTreeRow extends ConsumerWidget {
             LocationTreeRow(
               node: child,
               parentId: node.id,
-              expandedIds: expandedIds,
-              onToggleExpanded: onToggleExpanded,
-              level: level + 1,
-            ),
-            LocationTreeRow(
-              node: child,
               expandedIds: expandedIds,
               onToggleExpanded: onToggleExpanded,
               level: level + 1,
