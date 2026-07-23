@@ -172,9 +172,19 @@ class _PrintingCatalogFilterSheetState
                         return TextField(
                           controller: textEditingController,
                           focusNode: focusNode,
+                          onChanged: (_) => setState(() {}),
                           decoration: InputDecoration(
                             hintText: l10n.printingCatalogFilterManufacturer,
                             prefixIcon: const Icon(Icons.business_outlined),
+                            suffixIcon: textEditingController.text.isNotEmpty
+                                ? IconButton(
+                                    icon: const Icon(Icons.clear),
+                                    onPressed: () {
+                                      textEditingController.clear();
+                                      setState(() {});
+                                    },
+                                  )
+                                : null,
                             filled: true,
                             fillColor: colors.surfaceAlt,
                             border: OutlineInputBorder(
