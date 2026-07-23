@@ -23083,6 +23083,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit Location'**
   String get printingEditLocation;
+
+  /// Title of the manufacturers screen
+  ///
+  /// In en, this message translates to:
+  /// **'Manufacturers'**
+  String get printingManufacturersTitle;
+
+  /// Hint text for the manufacturer search field
+  ///
+  /// In en, this message translates to:
+  /// **'Search manufacturers...'**
+  String get printingManufacturersSearchHint;
+
+  /// Title shown when there are no manufacturers in the system
+  ///
+  /// In en, this message translates to:
+  /// **'No manufacturers yet'**
+  String get printingManufacturersEmptyStateTitle;
+
+  /// Subtitle explaining how to add manufacturers
+  ///
+  /// In en, this message translates to:
+  /// **'Add your filament/printer manufacturers here. Spools can link back to them.'**
+  String get printingManufacturersEmptyStateSubtitle;
+
+  /// Title shown when search returns empty results
+  ///
+  /// In en, this message translates to:
+  /// **'No results found'**
+  String get printingManufacturersEmptySearchTitle;
+
+  /// Subtitle shown for empty search results
+  ///
+  /// In en, this message translates to:
+  /// **'No manufacturers matching \"{query}\" were found.'**
+  String printingManufacturersEmptySearchSubtitle(String query);
+
+  /// Tooltip for the add manufacturer button
+  ///
+  /// In en, this message translates to:
+  /// **'Add manufacturer'**
+  String get printingManufacturersAddTooltip;
+
+  /// Label for the add manufacturer button
+  ///
+  /// In en, this message translates to:
+  /// **'Add manufacturer'**
+  String get printingManufacturersAddBtn;
+
+  /// Title for the delete manufacturer confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Delete manufacturer'**
+  String get printingManufacturersDeleteTitle;
+
+  /// Message for the delete manufacturer confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{name}\"? Linked filaments must be removed first.'**
+  String printingManufacturersDeleteConfirm(String name);
+
+  /// Snackbar message when a manufacturer is successfully deleted
+  ///
+  /// In en, this message translates to:
+  /// **'Manufacturer \"{name}\" deleted.'**
+  String printingManufacturersDeleteSuccess(String name);
+
+  /// Error message when trying to delete a referenced manufacturer
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot delete: filaments still reference this manufacturer.'**
+  String get printingManufacturersDeleteErrorLinked;
+
+  /// Generic delete error message
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to delete manufacturer. Try again.'**
+  String get printingManufacturersDeleteErrorGeneric;
+
+  /// Label for edit action
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get printingManufacturersEdit;
+
+  /// Label for delete action
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get printingManufacturersDelete;
+
+  /// Loading message
+  ///
+  /// In en, this message translates to:
+  /// **'Loading manufacturers...'**
+  String get printingManufacturersLoading;
+
+  /// Error message when loading fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load manufacturers.'**
+  String get printingManufacturersLoadError;
+
+  /// Tooltip/Label for list view mode
+  ///
+  /// In en, this message translates to:
+  /// **'List view'**
+  String get printingManufacturersViewList;
+
+  /// Tooltip/Label for grid view mode
+  ///
+  /// In en, this message translates to:
+  /// **'Grid view'**
+  String get printingManufacturersViewGrid;
+
+  /// Tooltip/Label for table view mode
+  ///
+  /// In en, this message translates to:
+  /// **'Table view'**
+  String get printingManufacturersViewTable;
+
+  /// Title for editing manufacturer dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Manufacturer'**
+  String get printingManufacturersDialogEditTitle;
+
+  /// Title for creating manufacturer dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Create Manufacturer'**
+  String get printingManufacturersDialogCreateTitle;
+
+  /// Name field label
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get printingManufacturersDialogNameLabel;
+
+  /// Validation error for empty name
+  ///
+  /// In en, this message translates to:
+  /// **'Name is required'**
+  String get printingManufacturersDialogNameRequired;
+
+  /// Comment field label
+  ///
+  /// In en, this message translates to:
+  /// **'Comment'**
+  String get printingManufacturersDialogCommentLabel;
+
+  /// Weight field label
+  ///
+  /// In en, this message translates to:
+  /// **'Empty spool weight (g, optional)'**
+  String get printingManufacturersDialogWeightLabel;
+
+  /// Cancel button label
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get printingManufacturersDialogDismiss;
+
+  /// Save button label
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get printingManufacturersDialogSave;
+
+  /// Create button label
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get printingManufacturersDialogCreate;
+
+  /// Success message when updating manufacturer succeeds
+  ///
+  /// In en, this message translates to:
+  /// **'Manufacturer updated.'**
+  String get printingManufacturersDialogUpdateSuccess;
+
+  /// Success message when creating manufacturer succeeds
+  ///
+  /// In en, this message translates to:
+  /// **'Manufacturer created.'**
+  String get printingManufacturersDialogCreateSuccess;
+
+  /// Error message when updating manufacturer fails
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to update manufacturer. Try again.'**
+  String get printingManufacturersDialogUpdateError;
+
+  /// Error message when creating manufacturer fails
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to create manufacturer. Try again.'**
+  String get printingManufacturersDialogCreateError;
+
+  /// Name column header
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get printingManufacturersHeaderName;
+
+  /// Comment column header
+  ///
+  /// In en, this message translates to:
+  /// **'Comment'**
+  String get printingManufacturersHeaderComment;
+
+  /// Actions column header
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get printingManufacturersHeaderActions;
 }
 
 class _AppLocalizationsDelegate

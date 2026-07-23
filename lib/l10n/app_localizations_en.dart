@@ -12558,4 +12558,126 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get printingEditLocation => 'Edit Location';
+
+  @override
+  String get printingManufacturersTitle => 'Manufacturers';
+
+  @override
+  String get printingManufacturersSearchHint => 'Search manufacturers...';
+
+  @override
+  String get printingManufacturersEmptyStateTitle => 'No manufacturers yet';
+
+  @override
+  String get printingManufacturersEmptyStateSubtitle =>
+      'Add your filament/printer manufacturers here. Spools can link back to them.';
+
+  @override
+  String get printingManufacturersEmptySearchTitle => 'No results found';
+
+  @override
+  String printingManufacturersEmptySearchSubtitle(String query) {
+    return 'No manufacturers matching \"$query\" were found.';
+  }
+
+  @override
+  String get printingManufacturersAddTooltip => 'Add manufacturer';
+
+  @override
+  String get printingManufacturersAddBtn => 'Add manufacturer';
+
+  @override
+  String get printingManufacturersDeleteTitle => 'Delete manufacturer';
+
+  @override
+  String printingManufacturersDeleteConfirm(String name) {
+    return 'Delete \"$name\"? Linked filaments must be removed first.';
+  }
+
+  @override
+  String printingManufacturersDeleteSuccess(String name) {
+    return 'Manufacturer \"$name\" deleted.';
+  }
+
+  @override
+  String get printingManufacturersDeleteErrorLinked =>
+      'Cannot delete: filaments still reference this manufacturer.';
+
+  @override
+  String get printingManufacturersDeleteErrorGeneric =>
+      'Failed to delete manufacturer. Try again.';
+
+  @override
+  String get printingManufacturersEdit => 'Edit';
+
+  @override
+  String get printingManufacturersDelete => 'Delete';
+
+  @override
+  String get printingManufacturersLoading => 'Loading manufacturers...';
+
+  @override
+  String get printingManufacturersLoadError => 'Could not load manufacturers.';
+
+  @override
+  String get printingManufacturersViewList => 'List view';
+
+  @override
+  String get printingManufacturersViewGrid => 'Grid view';
+
+  @override
+  String get printingManufacturersViewTable => 'Table view';
+
+  @override
+  String get printingManufacturersDialogEditTitle => 'Edit Manufacturer';
+
+  @override
+  String get printingManufacturersDialogCreateTitle => 'Create Manufacturer';
+
+  @override
+  String get printingManufacturersDialogNameLabel => 'Name';
+
+  @override
+  String get printingManufacturersDialogNameRequired => 'Name is required';
+
+  @override
+  String get printingManufacturersDialogCommentLabel => 'Comment';
+
+  @override
+  String get printingManufacturersDialogWeightLabel =>
+      'Empty spool weight (g, optional)';
+
+  @override
+  String get printingManufacturersDialogDismiss => 'Dismiss';
+
+  @override
+  String get printingManufacturersDialogSave => 'Save';
+
+  @override
+  String get printingManufacturersDialogCreate => 'Create';
+
+  @override
+  String get printingManufacturersDialogUpdateSuccess =>
+      'Manufacturer updated.';
+
+  @override
+  String get printingManufacturersDialogCreateSuccess =>
+      'Manufacturer created.';
+
+  @override
+  String get printingManufacturersDialogUpdateError =>
+      'Failed to update manufacturer. Try again.';
+
+  @override
+  String get printingManufacturersDialogCreateError =>
+      'Failed to create manufacturer. Try again.';
+
+  @override
+  String get printingManufacturersHeaderName => 'Name';
+
+  @override
+  String get printingManufacturersHeaderComment => 'Comment';
+
+  @override
+  String get printingManufacturersHeaderActions => 'Actions';
 }

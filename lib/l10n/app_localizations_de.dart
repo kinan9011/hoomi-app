@@ -12584,4 +12584,127 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get printingEditLocation => 'Edit Location';
+
+  @override
+  String get printingManufacturersTitle => 'Hersteller';
+
+  @override
+  String get printingManufacturersSearchHint => 'Hersteller suchen...';
+
+  @override
+  String get printingManufacturersEmptyStateTitle => 'Noch keine Hersteller';
+
+  @override
+  String get printingManufacturersEmptyStateSubtitle =>
+      'Fügen Sie hier Ihre Filament-/Druckerhersteller hinzu. Spulen können darauf verweisen.';
+
+  @override
+  String get printingManufacturersEmptySearchTitle =>
+      'Keine Ergebnisse gefunden';
+
+  @override
+  String printingManufacturersEmptySearchSubtitle(String query) {
+    return 'Es wurden keine Hersteller gefunden, die \"$query\" entsprechen.';
+  }
+
+  @override
+  String get printingManufacturersAddTooltip => 'Hersteller hinzufügen';
+
+  @override
+  String get printingManufacturersAddBtn => 'Hersteller hinzufügen';
+
+  @override
+  String get printingManufacturersDeleteTitle => 'Hersteller löschen';
+
+  @override
+  String printingManufacturersDeleteConfirm(String name) {
+    return '\"$name\" löschen? Verknüpfte Filamente müssen zuerst entfernt werden.';
+  }
+
+  @override
+  String printingManufacturersDeleteSuccess(String name) {
+    return 'Hersteller \"$name\" gelöscht.';
+  }
+
+  @override
+  String get printingManufacturersDeleteErrorLinked =>
+      'Löschen nicht möglich: Filamente verweisen noch auf diesen Hersteller.';
+
+  @override
+  String get printingManufacturersDeleteErrorGeneric =>
+      'Hersteller konnte nicht gelöscht werden. Versuchen Sie es erneut.';
+
+  @override
+  String get printingManufacturersEdit => 'Bearbeiten';
+
+  @override
+  String get printingManufacturersDelete => 'Löschen';
+
+  @override
+  String get printingManufacturersLoading => 'Hersteller werden geladen...';
+
+  @override
+  String get printingManufacturersLoadError =>
+      'Hersteller konnten nicht geladen werden.';
+
+  @override
+  String get printingManufacturersViewList => 'Listenansicht';
+
+  @override
+  String get printingManufacturersViewGrid => 'Rasteransicht';
+
+  @override
+  String get printingManufacturersViewTable => 'Tabellenansicht';
+
+  @override
+  String get printingManufacturersDialogEditTitle => 'Hersteller bearbeiten';
+
+  @override
+  String get printingManufacturersDialogCreateTitle => 'Hersteller erstellen';
+
+  @override
+  String get printingManufacturersDialogNameLabel => 'Name';
+
+  @override
+  String get printingManufacturersDialogNameRequired => 'Name ist erforderlich';
+
+  @override
+  String get printingManufacturersDialogCommentLabel => 'Kommentar';
+
+  @override
+  String get printingManufacturersDialogWeightLabel =>
+      'Leergewicht der Spule (g, optional)';
+
+  @override
+  String get printingManufacturersDialogDismiss => 'Verwerfen';
+
+  @override
+  String get printingManufacturersDialogSave => 'Speichern';
+
+  @override
+  String get printingManufacturersDialogCreate => 'Erstellen';
+
+  @override
+  String get printingManufacturersDialogUpdateSuccess =>
+      'Hersteller aktualisiert.';
+
+  @override
+  String get printingManufacturersDialogCreateSuccess => 'Hersteller erstellt.';
+
+  @override
+  String get printingManufacturersDialogUpdateError =>
+      'Hersteller konnte nicht aktualisiert werden. Versuchen Sie es erneut.';
+
+  @override
+  String get printingManufacturersDialogCreateError =>
+      'Hersteller konnte nicht erstellt werden. Versuchen Sie es erneut.';
+
+  @override
+  String get printingManufacturersHeaderName => 'Name';
+
+  @override
+  String get printingManufacturersHeaderComment => 'Kommentar';
+
+  @override
+  String get printingManufacturersHeaderActions => 'Aktionen';
 }

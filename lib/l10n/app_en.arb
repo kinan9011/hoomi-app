@@ -8740,5 +8740,165 @@
   "printingItemTypeFilament": "Filament Spool",
   "printingItemTypeBottle": "Resin Bottle",
   "printingUnknownMaterial": "Unknown Material",
-  "printingEditLocation": "Edit Location"
+  "printingEditLocation": "Edit Location",
+  "printingManufacturersTitle": "Manufacturers",
+  "@printingManufacturersTitle": {
+    "description": "Title of the manufacturers screen"
+  },
+  "printingManufacturersSearchHint": "Search manufacturers...",
+  "@printingManufacturersSearchHint": {
+    "description": "Hint text for the manufacturer search field"
+  },
+  "printingManufacturersEmptyStateTitle": "No manufacturers yet",
+  "@printingManufacturersEmptyStateTitle": {
+    "description": "Title shown when there are no manufacturers in the system"
+  },
+  "printingManufacturersEmptyStateSubtitle": "Add your filament/printer manufacturers here. Spools can link back to them.",
+  "@printingManufacturersEmptyStateSubtitle": {
+    "description": "Subtitle explaining how to add manufacturers"
+  },
+  "printingManufacturersEmptySearchTitle": "No results found",
+  "@printingManufacturersEmptySearchTitle": {
+    "description": "Title shown when search returns empty results"
+  },
+  "printingManufacturersEmptySearchSubtitle": "No manufacturers matching \"{query}\" were found.",
+  "@printingManufacturersEmptySearchSubtitle": {
+    "description": "Subtitle shown for empty search results",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "printingManufacturersAddTooltip": "Add manufacturer",
+  "@printingManufacturersAddTooltip": {
+    "description": "Tooltip for the add manufacturer button"
+  },
+  "printingManufacturersAddBtn": "Add manufacturer",
+  "@printingManufacturersAddBtn": {
+    "description": "Label for the add manufacturer button"
+  },
+  "printingManufacturersDeleteTitle": "Delete manufacturer",
+  "@printingManufacturersDeleteTitle": {
+    "description": "Title for the delete manufacturer confirmation dialog"
+  },
+  "printingManufacturersDeleteConfirm": "Delete \"{name}\"? Linked filaments must be removed first.",
+  "@printingManufacturersDeleteConfirm": {
+    "description": "Message for the delete manufacturer confirmation dialog",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "printingManufacturersDeleteSuccess": "Manufacturer \"{name}\" deleted.",
+  "@printingManufacturersDeleteSuccess": {
+    "description": "Snackbar message when a manufacturer is successfully deleted",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "printingManufacturersDeleteErrorLinked": "Cannot delete: filaments still reference this manufacturer.",
+  "@printingManufacturersDeleteErrorLinked": {
+    "description": "Error message when trying to delete a referenced manufacturer"
+  },
+  "printingManufacturersDeleteErrorGeneric": "Failed to delete manufacturer. Try again.",
+  "@printingManufacturersDeleteErrorGeneric": {
+    "description": "Generic delete error message"
+  },
+  "printingManufacturersEdit": "Edit",
+  "@printingManufacturersEdit": {
+    "description": "Label for edit action"
+  },
+  "printingManufacturersDelete": "Delete",
+  "@printingManufacturersDelete": {
+    "description": "Label for delete action"
+  },
+  "printingManufacturersLoading": "Loading manufacturers...",
+  "@printingManufacturersLoading": {
+    "description": "Loading message"
+  },
+  "printingManufacturersLoadError": "Could not load manufacturers.",
+  "@printingManufacturersLoadError": {
+    "description": "Error message when loading fails"
+  },
+  "printingManufacturersViewList": "List view",
+  "@printingManufacturersViewList": {
+    "description": "Tooltip/Label for list view mode"
+  },
+  "printingManufacturersViewGrid": "Grid view",
+  "@printingManufacturersViewGrid": {
+    "description": "Tooltip/Label for grid view mode"
+  },
+  "printingManufacturersViewTable": "Table view",
+  "@printingManufacturersViewTable": {
+    "description": "Tooltip/Label for table view mode"
+  },
+  "printingManufacturersDialogEditTitle": "Edit Manufacturer",
+  "@printingManufacturersDialogEditTitle": {
+    "description": "Title for editing manufacturer dialog"
+  },
+  "printingManufacturersDialogCreateTitle": "Create Manufacturer",
+  "@printingManufacturersDialogCreateTitle": {
+    "description": "Title for creating manufacturer dialog"
+  },
+  "printingManufacturersDialogNameLabel": "Name",
+  "@printingManufacturersDialogNameLabel": {
+    "description": "Name field label"
+  },
+  "printingManufacturersDialogNameRequired": "Name is required",
+  "@printingManufacturersDialogNameRequired": {
+    "description": "Validation error for empty name"
+  },
+  "printingManufacturersDialogCommentLabel": "Comment",
+  "@printingManufacturersDialogCommentLabel": {
+    "description": "Comment field label"
+  },
+  "printingManufacturersDialogWeightLabel": "Empty spool weight (g, optional)",
+  "@printingManufacturersDialogWeightLabel": {
+    "description": "Weight field label"
+  },
+  "printingManufacturersDialogDismiss": "Dismiss",
+  "@printingManufacturersDialogDismiss": {
+    "description": "Cancel button label"
+  },
+  "printingManufacturersDialogSave": "Save",
+  "@printingManufacturersDialogSave": {
+    "description": "Save button label"
+  },
+  "printingManufacturersDialogCreate": "Create",
+  "@printingManufacturersDialogCreate": {
+    "description": "Create button label"
+  },
+  "printingManufacturersDialogUpdateSuccess": "Manufacturer updated.",
+  "@printingManufacturersDialogUpdateSuccess": {
+    "description": "Success message when updating manufacturer succeeds"
+  },
+  "printingManufacturersDialogCreateSuccess": "Manufacturer created.",
+  "@printingManufacturersDialogCreateSuccess": {
+    "description": "Success message when creating manufacturer succeeds"
+  },
+  "printingManufacturersDialogUpdateError": "Failed to update manufacturer. Try again.",
+  "@printingManufacturersDialogUpdateError": {
+    "description": "Error message when updating manufacturer fails"
+  },
+  "printingManufacturersDialogCreateError": "Failed to create manufacturer. Try again.",
+  "@printingManufacturersDialogCreateError": {
+    "description": "Error message when creating manufacturer fails"
+  },
+  "printingManufacturersHeaderName": "Name",
+  "@printingManufacturersHeaderName": {
+    "description": "Name column header"
+  },
+  "printingManufacturersHeaderComment": "Comment",
+  "@printingManufacturersHeaderComment": {
+    "description": "Comment column header"
+  },
+  "printingManufacturersHeaderActions": "Actions",
+  "@printingManufacturersHeaderActions": {
+    "description": "Actions column header"
+  }
 }
+

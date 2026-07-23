@@ -12528,4 +12528,126 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get printingEditLocation => 'Edit Location';
+
+  @override
+  String get printingManufacturersTitle => 'الشركات المصنعة';
+
+  @override
+  String get printingManufacturersSearchHint => 'البحث عن الشركات المصنعة...';
+
+  @override
+  String get printingManufacturersEmptyStateTitle => 'لا توجد شركات مصنعة بعد';
+
+  @override
+  String get printingManufacturersEmptyStateSubtitle =>
+      'أضف الشركات المصنعة للخيوط/الطابعات هنا. يمكن ربط البكرات بها.';
+
+  @override
+  String get printingManufacturersEmptySearchTitle => 'لم يتم العثور على نتائج';
+
+  @override
+  String printingManufacturersEmptySearchSubtitle(String query) {
+    return 'لم يتم العثور على شركات مصنعة تطابق \"$query\".';
+  }
+
+  @override
+  String get printingManufacturersAddTooltip => 'إضافة شركة مصنعة';
+
+  @override
+  String get printingManufacturersAddBtn => 'إضافة شركة مصنعة';
+
+  @override
+  String get printingManufacturersDeleteTitle => 'حذف الشركة المصنعة';
+
+  @override
+  String printingManufacturersDeleteConfirm(String name) {
+    return 'هل تريد حذف \"$name\"؟ يجب إزالة الخيوط المرتبطة أولاً.';
+  }
+
+  @override
+  String printingManufacturersDeleteSuccess(String name) {
+    return 'تم حذف الشركة المصنعة \"$name\".';
+  }
+
+  @override
+  String get printingManufacturersDeleteErrorLinked =>
+      'لا يمكن الحذف: لا تزال هناك خيوط تشير إلى هذه الشركة المصنعة.';
+
+  @override
+  String get printingManufacturersDeleteErrorGeneric =>
+      'فشل حذف الشركة المصنعة. حاول مرة أخرى.';
+
+  @override
+  String get printingManufacturersEdit => 'تعديل';
+
+  @override
+  String get printingManufacturersDelete => 'حذف';
+
+  @override
+  String get printingManufacturersLoading => 'جاري تحميل الشركات المصنعة...';
+
+  @override
+  String get printingManufacturersLoadError => 'تعذر تحميل الشركات المصنعة.';
+
+  @override
+  String get printingManufacturersViewList => 'عرض القائمة';
+
+  @override
+  String get printingManufacturersViewGrid => 'عرض الشبكة';
+
+  @override
+  String get printingManufacturersViewTable => 'عرض الجدول';
+
+  @override
+  String get printingManufacturersDialogEditTitle => 'تعديل الشركة المصنعة';
+
+  @override
+  String get printingManufacturersDialogCreateTitle => 'إنشاء شركة مصنعة';
+
+  @override
+  String get printingManufacturersDialogNameLabel => 'الاسم';
+
+  @override
+  String get printingManufacturersDialogNameRequired => 'الاسم مطلوب';
+
+  @override
+  String get printingManufacturersDialogCommentLabel => 'ملاحظة';
+
+  @override
+  String get printingManufacturersDialogWeightLabel =>
+      'وزن البكرة الفارغة (جرام، اختياري)';
+
+  @override
+  String get printingManufacturersDialogDismiss => 'إلغاء';
+
+  @override
+  String get printingManufacturersDialogSave => 'حفظ';
+
+  @override
+  String get printingManufacturersDialogCreate => 'إنشاء';
+
+  @override
+  String get printingManufacturersDialogUpdateSuccess =>
+      'تم تحديث الشركة المصنعة.';
+
+  @override
+  String get printingManufacturersDialogCreateSuccess =>
+      'تم إنشاء الشركة المصنعة.';
+
+  @override
+  String get printingManufacturersDialogUpdateError =>
+      'فشل تحديث الشركة المصنعة. حاول مرة أخرى.';
+
+  @override
+  String get printingManufacturersDialogCreateError =>
+      'فشل إنشاء الشركة المصنعة. حاول مرة أخرى.';
+
+  @override
+  String get printingManufacturersHeaderName => 'الاسم';
+
+  @override
+  String get printingManufacturersHeaderComment => 'الملاحظة';
+
+  @override
+  String get printingManufacturersHeaderActions => 'الإجراءات';
 }
