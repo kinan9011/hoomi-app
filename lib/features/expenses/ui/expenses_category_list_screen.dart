@@ -86,7 +86,13 @@ class ExpensesCategoryListScreen extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.expensesCategoriesTitle)),
+      appBar: AppBar(title: Text(l10n.expensesCategoriesTitle),
+
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+      ),
       floatingActionButton: FloatingActionButton(
         tooltip: l10n.expensesAddCategoryTooltip,
         backgroundColor: colors.accent,
