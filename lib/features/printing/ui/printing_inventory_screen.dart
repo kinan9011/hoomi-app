@@ -363,27 +363,14 @@ class _PrintingInventoryScreenState
   ) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: hPad),
-      child: Row(
-        children: [
-          _ViewToggle(
-            viewMode: _viewMode,
-            onChanged: (v) {
-              setState(() => _viewMode = v);
-              ref
-                  .read(serverPreferencesStoreProvider)
-                  .setString(Env.keyPrintingViewMode, v.name);
-            },
-          ),
-          if (_viewMode == PrintingViewMode.table) ...[
-            const SizedBox(width: HoomiSpacing.sm),
-            ActionChip(
-              label: Text(AppLocalizations.of(context)!.columns),
-              avatar: const Icon(Icons.view_column_outlined, size: 18),
-              onPressed: _showColumnsSheet,
-            ),
-          ],
-          const Spacer(),
-        ],
+      child: _ViewToggle(
+        viewMode: _viewMode,
+        onChanged: (v) {
+          setState(() => _viewMode = v);
+          ref
+              .read(serverPreferencesStoreProvider)
+              .setString(Env.keyPrintingViewMode, v.name);
+        },
       ),
     );
   }
@@ -707,6 +694,12 @@ class _PrintingInventoryScreenState
                                 icon: const Icon(Icons.filter_alt_off_outlined),
                                 onPressed: _clearFilters,
                               ),
+                            if (_viewMode == PrintingViewMode.table)
+                              IconButton(
+                                tooltip: AppLocalizations.of(context)!.columns,
+                                icon: const Icon(Icons.view_column_outlined, size: 18),
+                                onPressed: _showColumnsSheet,
+                              ),
                           ],
                   ),
                   SliverToBoxAdapter(
@@ -983,6 +976,7 @@ class _ViewToggle extends StatelessWidget {
       selected: {viewMode},
       onSelectionChanged: (s) => onChanged(s.first),
       showSelectedIcon: false,
+      expandedInsets: EdgeInsets.zero,
       style: const ButtonStyle(visualDensity: VisualDensity.compact),
     );
   }
