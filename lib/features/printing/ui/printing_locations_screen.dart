@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/routing/generated/manifest.dart';
 import '../../../core/theme/appearance_notifier.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
@@ -887,7 +888,7 @@ class _ItemCard extends StatelessWidget {
       style: isDragging ? HoomiCardStyle.elevated : HoomiCardStyle.outlined,
       padding: EdgeInsets.all(HoomiSpacing.md),
       onTap: () {
-        context.push('/items/${item.id}');
+        context.push(Routes.printingSpoolDetail_(id: item.id));
       },
       child: Row(
         children: [
@@ -935,16 +936,20 @@ class _ItemCard extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    Text(
-                      l10n.printingRemaining(remainingPct.toString()),
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: remainingPct < 20
-                            ? colors.danger
-                            : colors.inkMuted,
-                        fontWeight: remainingPct < 20
-                            ? FontWeight.w600
-                            : FontWeight.normal,
+                    Flexible(
+                      child: Text(
+                        l10n.printingRemaining(remainingPct.toString()),
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: remainingPct < 20
+                              ? colors.danger
+                              : colors.inkMuted,
+                          fontWeight: remainingPct < 20
+                              ? FontWeight.w600
+                              : FontWeight.normal,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
                   ],

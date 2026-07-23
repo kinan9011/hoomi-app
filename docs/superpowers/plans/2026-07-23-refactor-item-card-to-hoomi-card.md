@@ -130,3 +130,41 @@ Run:
 git add lib/features/printing/ui/printing_locations_screen.dart docs/superpowers/specs/2026-07-23-refactor-item-card-to-hoomi-card-design.md docs/superpowers/plans/2026-07-23-refactor-item-card-to-hoomi-card.md
 git commit -m "refactor: replace custom _ItemCard with HoomiCard in locations screen"
 ```
+
+### Task 2: Correct Item Tap Routing
+
+**Files:**
+- Modify: `lib/features/printing/ui/printing_locations_screen.dart`
+
+**Interfaces:**
+- Consumes: `Routes` class from `../../../core/routing/generated/manifest.dart`
+- Produces: Correct route redirection to printing spool detail screen
+
+- [x] **Step 1: Import manifest.dart**
+
+Add import statement at the top of `lib/features/printing/ui/printing_locations_screen.dart`:
+```dart
+import '../../../core/routing/generated/manifest.dart';
+```
+
+- [x] **Step 2: Correct routing target in onTap callback**
+
+Replace the onTap implementation in `_ItemCard`:
+```dart
+      onTap: () {
+        context.push(Routes.printingSpoolDetail_(id: item.id));
+      },
+```
+
+- [x] **Step 3: Run static analysis to verify correctness**
+
+Run: `flutter analyze`
+Expected: Passes with no errors in `printing_locations_screen.dart`.
+
+- [x] **Step 4: Commit changes**
+
+Run:
+```bash
+git add lib/features/printing/ui/printing_locations_screen.dart docs/superpowers/plans/2026-07-23-refactor-item-card-to-hoomi-card.md
+git commit -m "fix: route spool card tap to 3d-printing details screen"
+```
