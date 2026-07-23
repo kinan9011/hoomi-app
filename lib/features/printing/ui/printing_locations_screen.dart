@@ -142,24 +142,37 @@ class _PrintingLocationsScreenState
       return loc.items.any((item) => item.name.toLowerCase().contains(query));
     }).toList();
 
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      padding: EdgeInsets.all(HoomiSpacing.md),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          for (final loc in filteredLocations)
-            _KanbanColumn(
-              location: loc,
-              searchQuery: query,
-              colors: colors,
-              density: density,
-              onMoveItem: (itemId, sourceId, targetId) {
-                controller.moveItem(itemId, sourceId, targetId);
-              },
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight: constraints.maxHeight,
+              maxHeight: constraints.maxHeight,
             ),
-        ],
-      ),
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              padding: EdgeInsets.all(HoomiSpacing.md),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (final loc in filteredLocations)
+                    _KanbanColumn(
+                      location: loc,
+                      searchQuery: query,
+                      colors: colors,
+                      density: density,
+                      onMoveItem: (itemId, sourceId, targetId) {
+                        controller.moveItem(itemId, sourceId, targetId);
+                      },
+                    ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }

@@ -779,7 +779,6 @@ class PrintingRepository {
         cancelToken: cancelToken,
       ),
     );
-    print("map: ${response}]");
     final raw = response.data;
     if (raw is Map<String, dynamic>) {
       final map = Map<String, dynamic>.from(raw);

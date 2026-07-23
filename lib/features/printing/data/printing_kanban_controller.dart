@@ -62,7 +62,7 @@ class PrintingKanbanController extends StateNotifier<PrintingKanbanState> {
     try {
       final tree = await _locationsRepository.fetchLocationTree(
         cancelToken: _cancelToken,
-        assignedModules: ['3d-printing'],
+        assignedModules: ['printing'],
       );
       if (!mounted) return;
       
@@ -70,7 +70,7 @@ class PrintingKanbanController extends StateNotifier<PrintingKanbanState> {
       final List<LocationTreeNode> flatLocations = [];
       void traverse(List<LocationTreeNode> nodes) {
         for (final node in nodes) {
-          if (node.assignedModules.contains('3d-printing')) {
+          if (node.assignedModules.contains('printing')) {
             flatLocations.add(node);
           }
           traverse(node.children);
