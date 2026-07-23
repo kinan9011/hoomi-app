@@ -6243,6 +6243,32 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingSettingsSaveError => 'تعذّر حفظ الإعدادات. حاول مجدداً.';
 
   @override
+  String get printingSettingsGeneralSectionStock => 'إدارة المخزون';
+
+  @override
+  String get printingSettingsGeneralSectionAnalytics => 'التحليلات والسجل';
+
+  @override
+  String get printingSettingsGeneralSectionIntegrations => 'التكاملات';
+
+  @override
+  String get printingSettingsQuickLinks => 'روابط سريعة';
+
+  @override
+  String get printingSettingsUnsavedBanner => 'لديك تغييرات غير محفوظة';
+
+  @override
+  String get printingSettingsUnsavedDiscard => 'تجاهل';
+
+  @override
+  String get printingSettingsDashboardHint =>
+      'اسحب العناصر لإعادة الترتيب. فعّل المفتاح للتحكم في الظهور.';
+
+  @override
+  String get printingSettingsBackupNote =>
+      'تشمل التصديرات جميع البكرات والخيوط والمصنّعين ووظائف الطباعة والحقول المخصصة والإعدادات.';
+
+  @override
   String get printingDashboardConfigTitle => 'عناصر لوحة المعلومات';
 
   @override

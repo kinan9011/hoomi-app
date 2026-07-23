@@ -11598,6 +11598,54 @@ abstract class AppLocalizations {
   /// **'Could not save settings. Try again.'**
   String get printingSettingsSaveError;
 
+  /// Section header for the stock management settings card
+  ///
+  /// In en, this message translates to:
+  /// **'Stock management'**
+  String get printingSettingsGeneralSectionStock;
+
+  /// Section header for the analytics and history settings card
+  ///
+  /// In en, this message translates to:
+  /// **'Analytics & history'**
+  String get printingSettingsGeneralSectionAnalytics;
+
+  /// Section header for the integrations card on the settings screen
+  ///
+  /// In en, this message translates to:
+  /// **'Integrations'**
+  String get printingSettingsGeneralSectionIntegrations;
+
+  /// Section header for the quick-links row on the general settings tab
+  ///
+  /// In en, this message translates to:
+  /// **'Quick links'**
+  String get printingSettingsQuickLinks;
+
+  /// Banner shown at the top of the general settings tab when there are unsaved changes
+  ///
+  /// In en, this message translates to:
+  /// **'You have unsaved changes'**
+  String get printingSettingsUnsavedBanner;
+
+  /// Discard button on the unsaved-changes banner
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get printingSettingsUnsavedDiscard;
+
+  /// Hint text shown at the top of the dashboard widgets configuration tab
+  ///
+  /// In en, this message translates to:
+  /// **'Drag items to reorder. Toggle visibility with the switch.'**
+  String get printingSettingsDashboardHint;
+
+  /// Informational note shown below the export card on the Backup tab
+  ///
+  /// In en, this message translates to:
+  /// **'Exports include all spools, filaments, manufacturers, print jobs, custom fields, and settings.'**
+  String get printingSettingsBackupNote;
+
   /// Title of the per-user dashboard-config screen
   ///
   /// In en, this message translates to:

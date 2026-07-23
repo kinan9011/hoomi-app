@@ -6261,6 +6261,33 @@ class AppLocalizationsDe extends AppLocalizations {
   String get printingSettingsSaveError => 'Could not save settings. Try again.';
 
   @override
+  String get printingSettingsGeneralSectionStock => 'Lagerverwaltung';
+
+  @override
+  String get printingSettingsGeneralSectionAnalytics => 'Analysen & Verlauf';
+
+  @override
+  String get printingSettingsGeneralSectionIntegrations => 'Integrationen';
+
+  @override
+  String get printingSettingsQuickLinks => 'Schnellzugriff';
+
+  @override
+  String get printingSettingsUnsavedBanner =>
+      'Du hast nicht gespeicherte Änderungen';
+
+  @override
+  String get printingSettingsUnsavedDiscard => 'Verwerfen';
+
+  @override
+  String get printingSettingsDashboardHint =>
+      'Elemente ziehen zum Sortieren. Sichtbarkeit per Schalter ändern.';
+
+  @override
+  String get printingSettingsBackupNote =>
+      'Exporte enthalten alle Spulen, Filamente, Hersteller, Druckaufträge, Zusatzfelder und Einstellungen.';
+
+  @override
   String get printingDashboardConfigTitle => 'Dashboard widgets';
 
   @override

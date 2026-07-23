@@ -3355,6 +3355,38 @@
   "@printingSettingsSaveError": {
     "description": "Error snackbar when Printing settings save fails"
   },
+  "printingSettingsGeneralSectionStock": "Stock management",
+  "@printingSettingsGeneralSectionStock": {
+    "description": "Section header for the stock management settings card"
+  },
+  "printingSettingsGeneralSectionAnalytics": "Analytics & history",
+  "@printingSettingsGeneralSectionAnalytics": {
+    "description": "Section header for the analytics and history settings card"
+  },
+  "printingSettingsGeneralSectionIntegrations": "Integrations",
+  "@printingSettingsGeneralSectionIntegrations": {
+    "description": "Section header for the integrations card on the settings screen"
+  },
+  "printingSettingsQuickLinks": "Quick links",
+  "@printingSettingsQuickLinks": {
+    "description": "Section header for the quick-links row on the general settings tab"
+  },
+  "printingSettingsUnsavedBanner": "You have unsaved changes",
+  "@printingSettingsUnsavedBanner": {
+    "description": "Banner shown at the top of the general settings tab when there are unsaved changes"
+  },
+  "printingSettingsUnsavedDiscard": "Discard",
+  "@printingSettingsUnsavedDiscard": {
+    "description": "Discard button on the unsaved-changes banner"
+  },
+  "printingSettingsDashboardHint": "Drag items to reorder. Toggle visibility with the switch.",
+  "@printingSettingsDashboardHint": {
+    "description": "Hint text shown at the top of the dashboard widgets configuration tab"
+  },
+  "printingSettingsBackupNote": "Exports include all spools, filaments, manufacturers, print jobs, custom fields, and settings.",
+  "@printingSettingsBackupNote": {
+    "description": "Informational note shown below the export card on the Backup tab"
+  },
   "printingDashboardConfigTitle": "Dashboard widgets",
   "@printingDashboardConfigTitle": {
     "description": "Title of the per-user dashboard-config screen"
