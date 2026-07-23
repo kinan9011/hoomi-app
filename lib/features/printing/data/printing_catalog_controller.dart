@@ -20,6 +20,9 @@ class PrintingCatalogState {
   const PrintingCatalogState({
     required this.status,
     required this.query,
+    this.filterMaterial,
+    this.filterManufacturer,
+    this.filterDiameter,
     required this.page,
     required this.pageSize,
     required this.total,
@@ -36,6 +39,9 @@ class PrintingCatalogState {
   const PrintingCatalogState.initial()
     : status = PrintingCatalogStatus.initial,
       query = '',
+      filterMaterial = null,
+      filterManufacturer = null,
+      filterDiameter = null,
       page = 1,
       pageSize = 20,
       total = 0,
@@ -50,6 +56,9 @@ class PrintingCatalogState {
 
   final PrintingCatalogStatus status;
   final String query;
+  final String? filterMaterial;
+  final String? filterManufacturer;
+  final double? filterDiameter;
   final int page;
   final int pageSize;
   final int total;
@@ -74,6 +83,12 @@ class PrintingCatalogState {
   PrintingCatalogState copyWith({
     PrintingCatalogStatus? status,
     String? query,
+    String? filterMaterial,
+    bool clearMaterial = false,
+    String? filterManufacturer,
+    bool clearManufacturer = false,
+    double? filterDiameter,
+    bool clearDiameter = false,
     int? page,
     int? pageSize,
     int? total,
@@ -89,6 +104,9 @@ class PrintingCatalogState {
   }) => PrintingCatalogState(
     status: status ?? this.status,
     query: query ?? this.query,
+    filterMaterial: clearMaterial ? null : (filterMaterial ?? this.filterMaterial),
+    filterManufacturer: clearManufacturer ? null : (filterManufacturer ?? this.filterManufacturer),
+    filterDiameter: clearDiameter ? null : (filterDiameter ?? this.filterDiameter),
     page: page ?? this.page,
     pageSize: pageSize ?? this.pageSize,
     total: total ?? this.total,
@@ -232,6 +250,38 @@ class PrintingCatalogController extends StateNotifier<PrintingCatalogState> {
     return completer.future;
   }
 
+  Future<void> setFilters({
+    String? filterMaterial,
+    bool clearMaterial = false,
+    String? filterManufacturer,
+    bool clearManufacturer = false,
+    double? filterDiameter,
+    bool clearDiameter = false,
+  }) async {
+    state = state.copyWith(
+      filterMaterial: filterMaterial,
+      clearMaterial: clearMaterial,
+      filterManufacturer: filterManufacturer,
+      clearManufacturer: clearManufacturer,
+      filterDiameter: filterDiameter,
+      clearDiameter: clearDiameter,
+      page: 1,
+      clearError: true,
+    );
+    await _fetch();
+  }
+
+  Future<void> clearFilters() async {
+    state = state.copyWith(
+      clearMaterial: true,
+      clearManufacturer: true,
+      clearDiameter: true,
+      page: 1,
+      clearError: true,
+    );
+    await _fetch();
+  }
+
   Future<void> goToPage(int page) async {
     final target = page.clamp(1, state.totalPages > 0 ? state.totalPages : 1);
     state = state.copyWith(page: target, clearError: true);
@@ -262,6 +312,9 @@ class PrintingCatalogController extends StateNotifier<PrintingCatalogState> {
         q: state.query.isEmpty ? null : state.query,
         page: state.page,
         limit: state.pageSize,
+        material: state.filterMaterial,
+        manufacturer: state.filterManufacturer,
+        diameter: state.filterDiameter,
         cancelToken: _cancelToken,
       );
       if (!mounted || requestGeneration != _generation) return;

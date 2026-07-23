@@ -8152,6 +8152,62 @@
   "@printingCatalogBrowseSemantic": {
     "description": "Accessibility label for the catalog browse action"
   },
+  "printingCatalogFilterTitle": "Filter Catalog",
+  "@printingCatalogFilterTitle": {
+    "description": "Title of the catalog filter sheet"
+  },
+  "printingCatalogFilterMaterial": "Material",
+  "@printingCatalogFilterMaterial": {
+    "description": "Label for material filter in catalog"
+  },
+  "printingCatalogFilterManufacturer": "Manufacturer",
+  "@printingCatalogFilterManufacturer": {
+    "description": "Label for manufacturer filter in catalog"
+  },
+  "printingCatalogFilterDiameter": "Diameter (mm)",
+  "@printingCatalogFilterDiameter": {
+    "description": "Label for diameter filter in catalog"
+  },
+  "printingCatalogFilterClear": "Clear Filters",
+  "@printingCatalogFilterClear": {
+    "description": "Label for clear filters button"
+  },
+  "printingCatalogFilterApply": "Apply Filters",
+  "@printingCatalogFilterApply": {
+    "description": "Label for apply filters button"
+  },
+  "printingCatalogViewList": "List view",
+  "@printingCatalogViewList": {
+    "description": "Label for list view mode"
+  },
+  "printingCatalogViewGrid": "Grid view",
+  "@printingCatalogViewGrid": {
+    "description": "Label for grid view mode"
+  },
+  "printingCatalogViewTable": "Table view",
+  "@printingCatalogViewTable": {
+    "description": "Label for table view mode"
+  },
+  "printingCatalogDiameterAny": "Any",
+  "@printingCatalogDiameterAny": {
+    "description": "Label for any diameter option"
+  },
+  "printingCatalogNoFilters": "No filters active",
+  "@printingCatalogNoFilters": {
+    "description": "Label when no filters are active"
+  },
+  "printingCatalogColumns": "Columns",
+  "@printingCatalogColumns": {
+    "description": "Label for columns sheet button"
+  },
+  "printingCatalogSelectAll": "Select all visible",
+  "@printingCatalogSelectAll": {
+    "description": "Label to select all visible catalog items"
+  },
+  "printingCatalogClearSelection": "Clear selection",
+  "@printingCatalogClearSelection": {
+    "description": "Label to clear selection"
+  },
   "printingImportFromCatalog": "Import from catalog",
   "@printingImportFromCatalog": {
     "description": "Label for the import-from-catalog action in the filament form"

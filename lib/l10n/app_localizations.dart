@@ -22040,6 +22040,90 @@ abstract class AppLocalizations {
   /// **'Browse catalog'**
   String get printingCatalogBrowseSemantic;
 
+  /// Title of the catalog filter sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Filter Catalog'**
+  String get printingCatalogFilterTitle;
+
+  /// Label for material filter in catalog
+  ///
+  /// In en, this message translates to:
+  /// **'Material'**
+  String get printingCatalogFilterMaterial;
+
+  /// Label for manufacturer filter in catalog
+  ///
+  /// In en, this message translates to:
+  /// **'Manufacturer'**
+  String get printingCatalogFilterManufacturer;
+
+  /// Label for diameter filter in catalog
+  ///
+  /// In en, this message translates to:
+  /// **'Diameter (mm)'**
+  String get printingCatalogFilterDiameter;
+
+  /// Label for clear filters button
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Filters'**
+  String get printingCatalogFilterClear;
+
+  /// Label for apply filters button
+  ///
+  /// In en, this message translates to:
+  /// **'Apply Filters'**
+  String get printingCatalogFilterApply;
+
+  /// Label for list view mode
+  ///
+  /// In en, this message translates to:
+  /// **'List view'**
+  String get printingCatalogViewList;
+
+  /// Label for grid view mode
+  ///
+  /// In en, this message translates to:
+  /// **'Grid view'**
+  String get printingCatalogViewGrid;
+
+  /// Label for table view mode
+  ///
+  /// In en, this message translates to:
+  /// **'Table view'**
+  String get printingCatalogViewTable;
+
+  /// Label for any diameter option
+  ///
+  /// In en, this message translates to:
+  /// **'Any'**
+  String get printingCatalogDiameterAny;
+
+  /// Label when no filters are active
+  ///
+  /// In en, this message translates to:
+  /// **'No filters active'**
+  String get printingCatalogNoFilters;
+
+  /// Label for columns sheet button
+  ///
+  /// In en, this message translates to:
+  /// **'Columns'**
+  String get printingCatalogColumns;
+
+  /// Label to select all visible catalog items
+  ///
+  /// In en, this message translates to:
+  /// **'Select all visible'**
+  String get printingCatalogSelectAll;
+
+  /// Label to clear selection
+  ///
+  /// In en, this message translates to:
+  /// **'Clear selection'**
+  String get printingCatalogClearSelection;
+
   /// Label for the import-from-catalog action in the filament form
   ///
   /// In en, this message translates to:

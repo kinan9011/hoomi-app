@@ -11979,6 +11979,48 @@ class AppLocalizationsEn extends AppLocalizations {
   String get printingCatalogBrowseSemantic => 'Browse catalog';
 
   @override
+  String get printingCatalogFilterTitle => 'Filter Catalog';
+
+  @override
+  String get printingCatalogFilterMaterial => 'Material';
+
+  @override
+  String get printingCatalogFilterManufacturer => 'Manufacturer';
+
+  @override
+  String get printingCatalogFilterDiameter => 'Diameter (mm)';
+
+  @override
+  String get printingCatalogFilterClear => 'Clear Filters';
+
+  @override
+  String get printingCatalogFilterApply => 'Apply Filters';
+
+  @override
+  String get printingCatalogViewList => 'List view';
+
+  @override
+  String get printingCatalogViewGrid => 'Grid view';
+
+  @override
+  String get printingCatalogViewTable => 'Table view';
+
+  @override
+  String get printingCatalogDiameterAny => 'Any';
+
+  @override
+  String get printingCatalogNoFilters => 'No filters active';
+
+  @override
+  String get printingCatalogColumns => 'Columns';
+
+  @override
+  String get printingCatalogSelectAll => 'Select all visible';
+
+  @override
+  String get printingCatalogClearSelection => 'Clear selection';
+
+  @override
   String get printingImportFromCatalog => 'Import from catalog';
 
   @override

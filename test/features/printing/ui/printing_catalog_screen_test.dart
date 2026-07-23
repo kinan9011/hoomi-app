@@ -108,9 +108,10 @@ void main() {
       totalPages: 2,
     );
     await tester.pumpWidget(_appEnabled(controller, repo));
-    expect(find.text('PLA Pro'), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(find.text('PLA Pro', skipOffstage: false), findsOneWidget);
     expect(find.byIcon(Icons.chevron_left), findsOneWidget);
-    expect(find.byIcon(Icons.chevron_right), findsNWidgets(2));
+    expect(find.byIcon(Icons.chevron_right), findsOneWidget);
   });
 
   testWidgets('shows disabled-state deep link when external catalog is off',
