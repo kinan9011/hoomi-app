@@ -22466,6 +22466,18 @@ abstract class AppLocalizations {
   /// **'No locations yet'**
   String get printingLocationPickerEmpty;
 
+  /// No description provided for @printingKanbanSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search locations and items...'**
+  String get printingKanbanSearchHint;
+
+  /// No description provided for @printingKanbanFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter'**
+  String get printingKanbanFilter;
+
   /// Entry in the location picker that sets the selected location to null
   ///
   /// In en, this message translates to:

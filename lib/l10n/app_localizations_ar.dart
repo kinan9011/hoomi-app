@@ -12184,6 +12184,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingLocationPickerEmpty => '[ar] No locations yet';
 
   @override
+  String get printingKanbanSearchHint => 'Search locations and items...';
+
+  @override
+  String get printingKanbanFilter => 'Filter';
+
+  @override
   String get printingLocationPickerClear => '[ar] Clear location';
 
   @override

@@ -43,10 +43,7 @@ class _CatalogChipsState extends ConsumerState<CatalogChips> {
   }
 
   List<ItemTypeSpec> _allTypes(LocationCatalog catalog) {
-    return [
-      ...catalog.core,
-      ...catalog.modules.expand((m) => m.types),
-    ];
+    return [...catalog.core, ...catalog.modules.expand((m) => m.types)];
   }
 
   List<ItemTypeSpecGroup> _modules(LocationCatalog catalog) => catalog.modules;
@@ -60,7 +57,10 @@ class _CatalogChipsState extends ConsumerState<CatalogChips> {
   String _localized(String key, {required String fallback}) {
     final l10n = AppLocalizations.of(context);
     if (l10n == null) return fallback;
-    final localized = _localizedLookup(l10n, 'locationsCatalogType${_pascal(key)}');
+    final localized = _localizedLookup(
+      l10n,
+      'locationsCatalogType${_pascal(key)}',
+    );
     return localized ?? fallback;
   }
 
@@ -95,7 +95,7 @@ class _CatalogChipsState extends ConsumerState<CatalogChips> {
           items: [
             for (final t in types)
               _ChipItem(
-                key: 't:${t.key}',
+                key: t.key,
                 label: _labelForType(t),
                 selected: widget.itemTypes.contains(t.key),
               ),
@@ -120,7 +120,7 @@ class _CatalogChipsState extends ConsumerState<CatalogChips> {
           items: [
             for (final m in modules)
               _ChipItem(
-                key: 'm:${m.moduleId}',
+                key: m.moduleId,
                 label: _labelForModule(m),
                 selected: widget.assignedModules.contains(m.moduleId),
               ),
@@ -140,7 +140,7 @@ class _CatalogChipsState extends ConsumerState<CatalogChips> {
           items: [
             for (final t in types)
               _ChipItem(
-                key: 't:${t.key}',
+                key: t.key,
                 label: _labelForType(t),
                 selected: widget.itemTypes.contains(t.key),
               ),
@@ -156,7 +156,7 @@ class _CatalogChipsState extends ConsumerState<CatalogChips> {
           items: [
             for (final m in modules)
               _ChipItem(
-                key: 'm:${m.moduleId}',
+                key: m.moduleId,
                 label: _labelForModule(m),
                 selected: widget.assignedModules.contains(m.moduleId),
               ),
@@ -214,11 +214,7 @@ class _SectionLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       text,
-      style: TextStyle(
-        fontSize: 13,
-        fontWeight: FontWeight.w600,
-        color: color,
-      ),
+      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: color),
     );
   }
 }
@@ -299,7 +295,10 @@ class CatalogBadges extends ConsumerWidget {
     }
     final catalog = ref.watch(locationCatalogProvider).catalog;
     final typeByKey = <String, String>{
-      for (final t in [...catalog.core, ...catalog.modules.expand((m) => m.types)])
+      for (final t in [
+        ...catalog.core,
+        ...catalog.modules.expand((m) => m.types),
+      ])
         t.key: t.label,
     };
     final moduleById = <String, String>{

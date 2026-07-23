@@ -12236,6 +12236,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get printingLocationPickerEmpty => 'Noch keine Standorte';
 
   @override
+  String get printingKanbanSearchHint => 'Search locations and items...';
+
+  @override
+  String get printingKanbanFilter => 'Filter';
+
+  @override
   String get printingLocationPickerClear => 'Standort entfernen';
 
   @override

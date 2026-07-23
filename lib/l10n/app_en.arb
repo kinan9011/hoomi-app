@@ -8449,6 +8449,8 @@
   "@printingLocationPickerEmpty": {
     "description": "Empty-state copy in the location picker when /locations returns 0 rows"
   },
+  "printingKanbanSearchHint": "Search locations and items...",
+  "printingKanbanFilter": "Filter",
   "printingLocationPickerClear": "Clear location",
   "@printingLocationPickerClear": {
     "description": "Entry in the location picker that sets the selected location to null"
