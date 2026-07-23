@@ -54,11 +54,13 @@ class _PrintingManufacturerFormDialogState
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
 
+    final l10n = AppLocalizations.of(context)!;
+
     // externalId normalization (Decision 2 from CONTEXT.md)
     final rawExternalId = _externalIdController.text.trim();
     final externalId = rawExternalId.isEmpty ? null : rawExternalId;
     if (externalId != null && externalId.length > 255) {
-      setState(() => _externalIdError = AppLocalizations.of(context)!.printingExternalIdTooLong);
+      setState(() => _externalIdError = l10n.printingExternalIdTooLong);
       return;
     }
 
@@ -107,8 +109,8 @@ class _PrintingManufacturerFormDialogState
           SnackBar(
             content: Text(
               _isEditing
-                  ? 'Failed to update manufacturer. Try again.'
-                  : 'Failed to create manufacturer. Try again.',
+                  ? l10n.printingManufacturersDialogUpdateError
+                  : l10n.printingManufacturersDialogCreateError,
             ),
           ),
         );
@@ -117,7 +119,9 @@ class _PrintingManufacturerFormDialogState
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              _isEditing ? 'Manufacturer updated.' : 'Manufacturer created.',
+              _isEditing
+                  ? l10n.printingManufacturersDialogUpdateSuccess
+                  : l10n.printingManufacturersDialogCreateSuccess,
             ),
           ),
         );
@@ -129,8 +133,8 @@ class _PrintingManufacturerFormDialogState
         SnackBar(
           content: Text(
             _isEditing
-                ? 'Failed to update manufacturer. Try again.'
-                : 'Failed to create manufacturer. Try again.',
+                ? l10n.printingManufacturersDialogUpdateError
+                : l10n.printingManufacturersDialogCreateError,
           ),
         ),
       );
@@ -139,11 +143,16 @@ class _PrintingManufacturerFormDialogState
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return AlertDialog(
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.all(Radius.circular(HoomiSpacing.radiusXl)),
       ),
-      title: Text(_isEditing ? 'Edit Manufacturer' : 'Create Manufacturer'),
+      title: Text(
+        _isEditing
+            ? l10n.printingManufacturersDialogEditTitle
+            : l10n.printingManufacturersDialogCreateTitle,
+      ),
       content: SizedBox(
         width: 480,
         child: Form(
@@ -156,16 +165,20 @@ class _PrintingManufacturerFormDialogState
                 TextFormField(
                   key: const ValueKey('manufacturerName'),
                   controller: _nameCtrl,
-                  decoration: const InputDecoration(labelText: 'Name'),
+                  decoration: InputDecoration(
+                    labelText: l10n.printingManufacturersDialogNameLabel,
+                  ),
                   validator: (v) => (v == null || v.trim().isEmpty)
-                      ? 'Name is required'
+                      ? l10n.printingManufacturersDialogNameRequired
                       : null,
                 ),
                 const SizedBox(height: HoomiSpacing.sm),
                 TextFormField(
                   controller: _commentCtrl,
                   maxLines: 3,
-                  decoration: const InputDecoration(labelText: 'Comment'),
+                  decoration: InputDecoration(
+                    labelText: l10n.printingManufacturersDialogCommentLabel,
+                  ),
                 ),
                 const SizedBox(height: HoomiSpacing.sm),
                 TextFormField(
@@ -174,8 +187,8 @@ class _PrintingManufacturerFormDialogState
                   keyboardType: const TextInputType.numberWithOptions(
                     decimal: true,
                   ),
-                  decoration: const InputDecoration(
-                    labelText: 'Empty spool weight (g, optional)',
+                  decoration: InputDecoration(
+                    labelText: l10n.printingManufacturersDialogWeightLabel,
                   ),
                 ),
                 const SizedBox(height: HoomiSpacing.sm),
@@ -183,8 +196,8 @@ class _PrintingManufacturerFormDialogState
                   key: const ValueKey('manufacturerExternalId'),
                   controller: _externalIdController,
                   decoration: InputDecoration(
-                    labelText: AppLocalizations.of(context)!.printingExternalId,
-                    hintText: AppLocalizations.of(context)!.printingExternalIdHint,
+                    labelText: l10n.printingExternalId,
+                    hintText: l10n.printingExternalIdHint,
                     errorText: _externalIdError,
                   ),
                   onChanged: (_) => setState(() => _externalIdError = null),
@@ -197,7 +210,7 @@ class _PrintingManufacturerFormDialogState
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Dismiss'),
+          child: Text(l10n.printingManufacturersDialogDismiss),
         ),
         FilledButton(
           key: const ValueKey('manufacturerSubmitBtn'),
@@ -208,7 +221,11 @@ class _PrintingManufacturerFormDialogState
                   height: 20,
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
-              : Text(_isEditing ? 'Save' : 'Create'),
+              : Text(
+                  _isEditing
+                      ? l10n.printingManufacturersDialogSave
+                      : l10n.printingManufacturersDialogCreate,
+                ),
         ),
       ],
     );
