@@ -1,174 +1,121 @@
-# Requirements: Hoomi Flutter App — v3.0 Complete Web Frontend Parity
+# Requirements: Hoomi Flutter App — v8.0 Offline Mode + Sync
 
-**Defined:** 2026-05-20
+**Defined:** 2026-07-24
 **Core Value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Web source:** `/home/kinan/Other/Develope/Hoomi-Test/hoomi/frontend`
-**Reference:** `UI_FUNCTIONALITY_DESIGN_HANDOFF.md`
+**Research:** `.planning/research/SUMMARY.md`, `STACK.md`, `FEATURES.md`, `ARCHITECTURE.md`, `PITFALLS.md`
+**Scope doc:** `/home/kinan/.claude/plans/i-want-you-to-harmonic-mountain.md`
 
 ---
 
-## v2.0 Requirements — All Validated ✓
+## v8.0 Requirements
 
-*(Archived to traceability table below — all 47 requirements delivered across Phases 33–40)*
+Offline mode + bidirectional sync, piloted end-to-end on `items` before rolling out tier-by-tier across the rest of the app's 29 feature modules.
 
----
+### BEAUDIT — Backend-Dependency Audit
 
-## v3.0 Requirements
+- [ ] **BEAUDIT-01**: Audit confirms whether the backend supports idempotency keys on write endpoints (required for safe outbox replay)
+- [ ] **BEAUDIT-02**: Audit confirms whether the backend accepts client-provided entity IDs, or returns an ID-mapping on create
+- [ ] **BEAUDIT-03**: Audit confirms whether the backend exposes delta-fetch (`updated_since`/cursor) on list endpoints
+- [ ] **BEAUDIT-04**: Audit confirms whether the backend exposes tombstones/soft-delete so deletes propagate on pull
+- [ ] **BEAUDIT-05**: Audit confirms whether the backend exposes version/`updated_at` fields for conflict detection
+- [ ] **BEAUDIT-06**: A full-refetch-degradation fallback is documented for any backend capability found unsupported
 
-Requirements derived from systematic comparison of every web frontend page, component, and behavior against the current Flutter app. Each requirement = a verifiable user-facing capability gap or incomplete port.
+### PERSIST — Local Persistence Foundation
 
-### AUTH — Authentication & Public Flows
+- [ ] **PERSIST-01**: App has a persistent local datastore (Drift/SQLite) that survives app restart
+- [ ] **PERSIST-02**: Local schema supports non-destructive migrations, verified against a test harness that includes populated/non-empty outbox fixtures
+- [ ] **PERSIST-03**: Every local table is scoped by `group_id` (tenant) from its first migration
+- [ ] **PERSIST-04**: Local storage lives under `lib/core/offline/` as a feature-agnostic schema that never imports a feature's `@freezed` model
 
-- [ ] **AUTH-01**: User sees correct validation feedback and error messages for all auth form fields (login, register, forgot-password, 2FA) matching web field-level rules
-- [ ] **AUTH-02**: User can complete the full registration flow with all web form fields and validation (name, email, password, confirm-password, terms acceptance)
-- [ ] **AUTH-03**: User sees blocked-account screen with all web options (unblock request action, contact info display)
-- [ ] **AUTH-04**: User can complete subscribe/paywall flow matching web `/subscribe` and `/subscribe/success` states
+### OFFREAD — Offline-First Reads
 
-### ITEM — Item Detail Screen
+- [ ] **OFFREAD-01**: User can browse previously-viewed item lists/details with no network connection
+- [ ] **OFFREAD-02**: Cached reads refresh in the background when connectivity returns, without blocking the UI
+- [ ] **OFFREAD-03**: Switching the active group/tenant shows only that group's cached data, never stale cross-tenant data
+- [ ] **OFFREAD-04**: Cache-aware read path is proven end-to-end on `items` before any other module adopts it
+- [ ] **OFFREAD-05**: Cache-aware reads extend to the rest of Tier 1 (`locations`, `tags`, `food`, `supplies`, `shopping`, `expenses`)
+- [ ] **OFFREAD-06**: `dashboard` and `reports` show the last-cached result read-only with a visible "as of [time]" staleness marker when offline
 
-- [ ] **ITEM-01**: User can view Move History tab in item detail showing location-change timeline (old→new location with timestamps, load-more pagination) — web: `/item/:id/moves`
-- [ ] **ITEM-02**: User can view and navigate to subitems (child items) list from item detail Details tab
-- [x] **ITEM-03**: User can view attachments grouped by type (manuals, attachments, warranty files, receipts) in item detail
-- [x] **ITEM-04**: User can view purchase details section (price, purchased-from, purchased-at date, lifetime-warranty flag)
-- [x] **ITEM-05**: User can view warranty details section (warranty-expires date, warranty notes)
-- [x] **ITEM-06**: User can view insurance details section when item is marked as insured
-- [x] **ITEM-07**: User can view sold/disposed details section when item is sold
-- [ ] **ITEM-08**: User can view QR/asset-ID card with print action when item has an asset ID assigned
-- [ ] **ITEM-09**: User can inline-increment and inline-decrement item quantity from Details tab without opening edit form
-- [x] **ITEM-10**: User can duplicate an item with configurable options (copy maintenance records, attachments, custom fields, child items; name-suffix and quantity behavior)
-- [x] **ITEM-11**: User can save an item as a template from item detail actions menu
-- [x] **ITEM-12**: User can create a sub-item directly from item detail header action
-- [x] **ITEM-13**: User can toggle show/hide empty fields in item Details tab
+### OUTBOX — Client IDs + Mutation Queue
 
-### ITEMS — Items List Screen
+- [ ] **OUTBOX-01**: User can create an entity while offline and it gets a stable client-generated ID immediately
+- [ ] **OUTBOX-02**: Client-generated IDs are namespaced distinctly from server IDs and never collide with them
+- [ ] **OUTBOX-03**: An entity created offline is blocked from QR/label export, print, or deep-link sharing until it is server-reconciled
+- [ ] **OUTBOX-04**: Offline create/edit/delete mutations are recorded in a persistent, ordered outbox queue that survives app restart
+- [ ] **OUTBOX-05**: Each outbox entry snapshots the active `group_id` and session identity at the moment it is queued, not at replay time
+- [ ] **OUTBOX-06**: Each outbox entry carries a stable idempotency key so a retried replay cannot create a duplicate server record
+- [ ] **OUTBOX-07**: Offline mutations apply optimistically to local state immediately, with a visible per-entity pending-sync indicator
+- [ ] **OUTBOX-08**: Optimistic local mutations notify dependent screens/controllers via an event bus, added alongside (not replacing) the existing WebSocket invalidate+refetch behavior until proven
 
-- [ ] **ITEMS-01**: User can search items using `#assetId` syntax with asset-ID parsing feedback in search bar
-- [ ] **ITEMS-02**: User can add custom-field filters (select field + select field value, add/remove multiple filter rows)
-- [ ] **ITEMS-03**: User can enable "negate tags" filter option to exclude items with selected tags
-- [ ] **ITEMS-04**: User can filter by "only without photo" or "only with photo" options
-- [ ] **ITEMS-05**: User can sort items by name, created date, or updated date from options
-- [ ] **ITEMS-06**: User can reset all active search/filter state via a single reset action
-- [ ] **ITEMS-07**: User can export selected table-view rows as CSV or JSON file
-- [ ] **ITEMS-08**: User can save an item as template from per-item action dropdown in list
-- [ ] **ITEMS-09**: User can duplicate an item with options from per-item action dropdown in list
-- [ ] **ITEMS-10**: User can see query-syntax tips (popover or help dialog) from items list screen
+### SYNCENG — Sync Engine
 
-### LOC — Locations & Tags
+- [ ] **SYNCENG-01**: Pending outbox entries automatically push to the server as soon as connectivity returns, with no manual action required
+- [ ] **SYNCENG-02**: Outbox flush is serialized (not concurrent) to avoid racing the existing 401 token-refresh interceptor
+- [ ] **SYNCENG-03**: Sync retry reuses the same exponential-backoff pattern as the existing WebSocket reconnect logic
+- [ ] **SYNCENG-04**: A background task (WorkManager) periodically pulls deltas so cached data is fresh even before the app is opened
+- [ ] **SYNCENG-05**: Sync engine pulls server-side changes (delta cursor, or full refetch if the backend can't support cursors) and reconciles them into the local cache
 
-- [ ] **LOC-01**: User can view complete location detail matching web `/location/:id` — items at this location list, sub-locations list, metadata, all CRUD actions
-- [ ] **LOC-02**: User can view complete tag detail matching web `/tag/:id` — items with this tag (paginated), tag color/metadata, edit and delete actions
-- [ ] **LOC-03**: User can access, view, and interact with floor plan from location detail (view image, upload/replace plan image, pin items to floor plan)
+### CONFLICT — Conflict Resolution
 
-### TMPL — Templates
+- [ ] **CONFLICT-01**: When sync detects a conflicting server-side change, the app resolves it (default last-write-wins) and visibly marks the affected entity so the user knows a conflict occurred
+- [ ] **CONFLICT-02**: Delete-vs-edit conflicts are handled as a distinct case, never silently discarding either side
+- [ ] **CONFLICT-03**: Filament-weight primitives (printing `/use`, `/measure`) and utility meter readings use additive-merge (sum deltas) conflict resolution instead of overwrite-based last-write-wins
+- [ ] **CONFLICT-04**: No conflict is ever auto-resolved without a visible, user-reviewable indicator
 
-- [ ] **TMPL-01**: User can view an individual template detail screen showing all template fields and metadata — web: `/template/:id`
-- [ ] **TMPL-02**: User can create a new item from a specific template via the template detail screen
-- [ ] **TMPL-03**: User can edit a template's fields and metadata from the template detail screen
+### ROLLOUT — Tiered Module Rollout
 
-### RPT — Reports & Tools
+- [ ] **ROLLOUT-01**: Offline read+write+sync rolls out to Tier 2 modules (`maintenance`, `calendar`, `recipes`, `templates`) only after Tier 1 is proven stable
+- [ ] **ROLLOUT-02**: Calendar recurrence expansion computed locally matches server rules exactly (no duplicate/missing recurring events)
+- [ ] **ROLLOUT-03**: `payments`, `subscription_tracker`, and `admin` remain explicitly online-only, with a clear "requires connection" message instead of silent failure
+- [ ] **ROLLOUT-04**: `reports` regeneration (not viewing) requires connectivity; viewing a cached report works offline
 
-- [ ] **RPT-01**: User can configure and generate printable asset label sheets with all web options (sheet dimensions, rows/columns/margins, QR code sizing, start position/count, replace-Hoomi behavior mode, custom replacement text)
-- [ ] **RPT-02**: User can download a Bill of Materials report (CSV/printable) for the current collection
-- [ ] **RPT-03**: User can generate and view/download an insurance report for the current collection
-- [ ] **RPT-04**: User can run all data-action tools from Settings → Tools: ensure asset IDs, ensure import references, zero/repair datetime fields, set primary photo, create missing thumbnails
+### OFFUX — Offline UX & Differentiators
 
-### SHARE — Shared Links
+- [ ] **OFFUX-01**: Connectivity/sync state is clearly distinguished in the UI (offline-viewing-cache / offline-with-pending-changes / syncing / sync-error), extending the existing `network_banner`
+- [ ] **OFFUX-02**: User can search/filter/sort previously-cached data fully offline
+- [ ] **OFFUX-03**: User can manually trigger a full resync and view a sync-diagnostics screen (pending items, last successful sync, retry failed items)
+- [ ] **OFFUX-04**: Attachment/photo sync runs on a separate resumable upload pipeline, never blocking or blocked by the JSON mutation outbox
+- [ ] **OFFUX-05**: No screen waits indefinitely on a dead network without falling back to cached data or a clear offline message
+- [ ] **OFFUX-06**: Background pre-sync via WorkManager keeps the cache warm even when the app hasn't been opened recently
 
-- [ ] **SHARE-01**: User can view a shared item via public token URL (`/shared/:token`) without authentication, seeing the item details as configured by the sharer
-- [ ] **SHARE-02**: User can create, view, copy link, and delete share links from Settings → Shares, matching web `/settings/shares` options (expiry, permissions)
+## Future Requirements (v8.x+ — deferred, not in this roadmap)
 
-### SET — Collection Settings
+### Low-Priority Offline Writes
 
-- [ ] **SET-01**: User can view notification history log (list of past sent notifications with type, target, timestamp, status) from collection settings
-- [ ] **SET-02**: User can manage all notifier types matching web — create/edit/delete/test notifiers for Discord, Slack, Telegram, Gotify, Generic Webhook, and other supported types
-- [ ] **SET-03**: User can manage collection subscription from settings with all web options (current plan display, upgrade/downgrade action, billing cycle, payment info link)
-
-### ACCT — Account & Profile
-
-- [ ] **ACCT-01**: User can edit all profile fields matching web `/account/profile` — display name, email, avatar upload/remove, language, currency, date/time format preferences
-- [ ] **ACCT-02**: User can manage security settings matching web `/account/security` — change password, view active sessions list, revoke individual sessions or all sessions
-- [ ] **ACCT-03**: User can create, view, copy, and delete personal API keys matching web `/account/api-keys` — shows key name, created date, last-used, and scopes
-
-### ADMIN — Admin Panel
-
-- [ ] **ADMIN-01**: Superuser can manage support links (create, edit, delete, reorder) from admin panel matching web `/admin/support-links`
-- [ ] **ADMIN-02**: All existing admin screens are verified complete against web — users, subscriptions, collections, branding, auth providers, AI access, backup schedule/config, unblock requests, modules, landing-page editor
-
-### NOTIF — Notifications
-
-- [ ] **NOTIF-01**: User can view notification list with all web actions: mark single as read, mark all as read, delete notification, filter/group by type
-- [ ] **NOTIF-02**: User can configure notification preferences for all notification event types matching web `/account/notifications` behavior
-
-### CAL — Calendar
-
-- [ ] **CAL-01**: User can use calendar with all web features: month and list/agenda views, maintenance events displayed, click-through to item detail, date-range navigation, event color coding by type
-
-### MAINT — Maintenance
-
-- [ ] **MAINT-01**: User can manage maintenance tasks with all web features: create, edit, mark complete, snooze, filter by status (scheduled/overdue/completed) and due-date range, navigate to linked item
-
-### ANA — Analytics
-
-- [ ] **ANA-01**: User can view all analytics chart types and their filter/drill-down options matching web — location breakdown, tag breakdown, value over time, maintenance cost, condition distribution, label stats, purchase date histogram
-
----
-
-## Future Requirements (deferred)
-
-- Animated onboarding illustrations (Lottie or Rive)
-- Custom accent color picker beyond 5 presets
-- RTL layout for all v3.0 new screens
-- Web platform support
-- `/assets/:id`, `/a/:id` deep-link handling (mobile uses QR scanner instead)
-- Landing page (`/`) — not applicable for mobile app
+- **ACCTOFF-01**: `profile`, `settings`, `preferences` support offline edits — low value, fold in mechanically once the Tier 1 pattern is mature
+- **SCANOFF-01**: `scanner`'s "add via external barcode database" queues the lookup for when back online, instead of requiring connectivity upfront
 
 ## Out of Scope
 
+Explicitly excluded — flagged during requirements definition as a scope amendment against the milestone's original "all 29 modules" framing, confirmed by the user.
+
 | Feature | Reason |
 |---------|--------|
-| Backend API changes | All gaps are Flutter-only; backend API already supports these features |
-| New features not in web | Parity milestone only — nothing beyond what web frontend offers |
-| Platform-native UX divergence | Mobile bottom sheets vs web modals are intentional differences, not gaps |
-| Admin panel restyling | Visual polish is v2.0 scope; v3.0 is about functional completeness |
-
----
+| `payments` / `subscription_tracker` offline queuing | IAP/Stripe are platform-level network operations with no supported offline-queue pattern; queuing risks entitlement fraud (granting premium features before payment confirms server-side). No offline-first product researched (Notion, Linear, Todoist, PowerSync) attempts this. |
+| `admin` panel offline queuing | Admin actions mutate other tenants'/users' data; offline-queuing creates authority-conflict and audit-trail problems — a security concern, not just a UX one. |
+| `reports`/dashboard live aggregate recomputation client-side | Duplicates server-side aggregation logic on-device and risks drift between client/server calculations; some reports aggregate across data the device may not fully cache. Viewing a cached report offline is in scope — regenerating one is not. |
+| Full CRDT/operational-transform merge machinery | Linear/Notion's CRDT investment comes from real-time collaborative document editing by many simultaneous users; hoomi's inventory entities are edited by 1-3 household members, rarely at the same literal second. Disproportionate complexity for this app's concurrency profile — start with LWW + visible marker, additive-merge only where physically necessary (CONFLICT-03). |
 
 ## Traceability
 
-### v2.0 Requirements (all validated)
+Populated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| DSYS-01 – DSYS-07 | Phase 33 | ✓ Complete |
-| NAV-01 – NAV-04, SCR-07 | Phase 34 | ✓ Complete |
-| SCR-01 – SCR-06 | Phase 35 | ✓ Complete |
-| AUTHU-01 – AUTHU-04 | Phase 36 | ✓ Complete |
-| DASH-01 – DASH-03, INV-01 – INV-06 | Phase 37 | ✓ Complete |
-| ORG-01 – ORG-03, WORK-01 – WORK-03 | Phase 38 | ✓ Complete |
-| SET-01 – SET-05 | Phase 39 | ✓ Complete |
-| MOD-01 – MOD-05 | Phase 40 | ✓ Complete |
+| BEAUDIT-01 to 06 | TBD | Pending |
+| PERSIST-01 to 04 | TBD | Pending |
+| OFFREAD-01 to 06 | TBD | Pending |
+| OUTBOX-01 to 08 | TBD | Pending |
+| SYNCENG-01 to 05 | TBD | Pending |
+| CONFLICT-01 to 04 | TBD | Pending |
+| ROLLOUT-01 to 04 | TBD | Pending |
+| OFFUX-01 to 06 | TBD | Pending |
 
-### v3.0 Requirements
-
-| Requirement | Phase | Status |
-|-------------|-------|--------|
-| AUTH-01 – AUTH-04 | Phase 41 | Pending |
-| ITEM-01 – ITEM-13 | Phase 42 | ITEM-03–07, ITEM-10–13 complete; ITEM-01, ITEM-02, ITEM-08, ITEM-09 pending |
-| ITEMS-01 – ITEMS-10 | Phase 43 | Pending |
-| LOC-01 – LOC-03 | Phase 44 | Pending |
-| TMPL-01 – TMPL-03 | Phase 44 | Pending |
-| RPT-01 – RPT-04 | Phase 45 | Pending |
-| SHARE-01 – SHARE-02 | Phase 45 | Pending |
-| SET-01 – SET-03 | Phase 46 | Pending |
-| ACCT-01 – ACCT-03 | Phase 46 | Pending |
-| ADMIN-01 – ADMIN-02 | Phase 47 | Pending |
-| NOTIF-01 – NOTIF-02 | Phase 47 | Pending |
-| CAL-01 | Phase 48 | Pending |
-| MAINT-01 | Phase 48 | Pending |
-| ANA-01 | Phase 48 | Pending |
-
-**v3.0 coverage:** 52 requirements across 13 categories | 52/52 mapped to Phases 41-48
+**Coverage:**
+- v8.0 requirements: 37 total
+- Mapped to phases: 0 (pending roadmap)
+- Unmapped: 37 ⚠️ (resolved by `/gsd-roadmapper` next)
 
 ---
-*Requirements defined: 2026-05-20*
-*Last updated: 2026-05-20 — traceability updated after roadmap creation*
+*Requirements defined: 2026-07-24*
+*Last updated: 2026-07-24 after initial v8.0 definition*
