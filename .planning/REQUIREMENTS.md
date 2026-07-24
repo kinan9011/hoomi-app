@@ -13,27 +13,27 @@ Offline mode + bidirectional sync, piloted end-to-end on `items` before rolling 
 
 ### BEAUDIT — Backend-Dependency Audit
 
-- [ ] **BEAUDIT-01**: Audit confirms whether the backend supports idempotency keys on write endpoints (required for safe outbox replay)
-- [ ] **BEAUDIT-02**: Audit confirms whether the backend accepts client-provided entity IDs, or returns an ID-mapping on create
-- [ ] **BEAUDIT-03**: Audit confirms whether the backend exposes delta-fetch (`updated_since`/cursor) on list endpoints
-- [ ] **BEAUDIT-04**: Audit confirms whether the backend exposes tombstones/soft-delete so deletes propagate on pull
-- [ ] **BEAUDIT-05**: Audit confirms whether the backend exposes version/`updated_at` fields for conflict detection
-- [ ] **BEAUDIT-06**: A full-refetch-degradation fallback is documented for any backend capability found unsupported
+- [x] **BEAUDIT-01**: Audit confirms whether the backend supports idempotency keys on write endpoints (required for safe outbox replay)
+- [x] **BEAUDIT-02**: Audit confirms whether the backend accepts client-provided entity IDs, or returns an ID-mapping on create
+- [x] **BEAUDIT-03**: Audit confirms whether the backend exposes delta-fetch (`updated_since`/cursor) on list endpoints
+- [x] **BEAUDIT-04**: Audit confirms whether the backend exposes tombstones/soft-delete so deletes propagate on pull
+- [x] **BEAUDIT-05**: Audit confirms whether the backend exposes version/`updated_at` fields for conflict detection
+- [x] **BEAUDIT-06**: A full-refetch-degradation fallback is documented for any backend capability found unsupported
 
 ### PERSIST — Local Persistence Foundation
 
-- [ ] **PERSIST-01**: App has a persistent local datastore (Drift/SQLite) that survives app restart
-- [ ] **PERSIST-02**: Local schema supports non-destructive migrations, verified against a test harness that includes populated/non-empty outbox fixtures
-- [ ] **PERSIST-03**: Every local table is scoped by `group_id` (tenant) from its first migration
-- [ ] **PERSIST-04**: Local storage lives under `lib/core/offline/` as a feature-agnostic schema that never imports a feature's `@freezed` model
+- [x] **PERSIST-01**: App has a persistent local datastore (Drift/SQLite) that survives app restart
+- [x] **PERSIST-02**: Local schema supports non-destructive migrations, verified against a test harness that includes populated/non-empty outbox fixtures
+- [x] **PERSIST-03**: Every local table is scoped by `group_id` (tenant) from its first migration
+- [x] **PERSIST-04**: Local storage lives under `lib/core/offline/` as a feature-agnostic schema that never imports a feature's `@freezed` model
 
 ### DEVTEST — Developer Offline Testing
 
 - [ ] **DEVTEST-01**: In non-release builds, Settings exposes a developer-only “Force offline mode” switch for manually exercising offline and sync behavior
 - [ ] **DEVTEST-02**: The switch persists locally, overrides automatic connectivity for offline/sync services, and can be returned to automatic connectivity
 - [ ] **DEVTEST-03**: Developer-toggle state and propagation to the shared offline/connectivity service are covered by tests
-### OFFREAD — Offline-First Reads
 
+### OFFREAD — Offline-First Reads
 
 - [ ] **OFFREAD-02**: Cached reads refresh in the background when connectivity returns, without blocking the UI
 - [ ] **OFFREAD-03**: Switching the active group/tenant shows only that group's cached data, never stale cross-tenant data
@@ -105,19 +105,19 @@ Explicitly excluded — flagged during requirements definition as a scope amendm
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| BEAUDIT-01 | Phase 157 | Pending |
+| BEAUDIT-01 | Phase 157 | Complete |
 | DEVTEST-01 | Phase 157 | Pending |
 | DEVTEST-02 | Phase 157 | Pending |
 | DEVTEST-03 | Phase 157 | Pending |
-| BEAUDIT-02 | Phase 157 | Pending |
-| BEAUDIT-03 | Phase 157 | Pending |
-| BEAUDIT-04 | Phase 157 | Pending |
-| BEAUDIT-05 | Phase 157 | Pending |
-| BEAUDIT-06 | Phase 157 | Pending |
-| PERSIST-01 | Phase 157 | Pending |
-| PERSIST-02 | Phase 157 | Pending |
-| PERSIST-03 | Phase 157 | Pending |
-| PERSIST-04 | Phase 157 | Pending |
+| BEAUDIT-02 | Phase 157 | Complete |
+| BEAUDIT-03 | Phase 157 | Complete |
+| BEAUDIT-04 | Phase 157 | Complete |
+| BEAUDIT-05 | Phase 157 | Complete |
+| BEAUDIT-06 | Phase 157 | Complete |
+| PERSIST-01 | Phase 157 | Complete |
+| PERSIST-02 | Phase 157 | Complete |
+| PERSIST-03 | Phase 157 | Complete |
+| PERSIST-04 | Phase 157 | Complete |
 | OFFREAD-01 | Phase 158 | Pending |
 | OFFREAD-02 | Phase 158 | Pending |
 | OFFREAD-03 | Phase 158 | Pending |
@@ -153,6 +153,7 @@ Explicitly excluded — flagged during requirements definition as a scope amendm
 | OFFUX-06 | Phase 164 | Pending |
 
 **Coverage:**
+
 - v8.0 requirements: 46 total (BEAUDIT×6, PERSIST×4, DEVTEST×3, OFFREAD×6, OUTBOX×8, SYNCENG×5, CONFLICT×4, ROLLOUT×4, OFFUX×6)
 - Mapped to phases: 46/46 ✓
 - Unmapped: 0 ✓
