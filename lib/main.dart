@@ -21,6 +21,8 @@ import 'core/force_update/force_update_checker.dart';
 import 'core/force_update/force_update_dialog.dart';
 import 'core/logging/logs.dart';
 import 'core/notifications/notification_service.dart';
+import 'core/offline/hoomi_offline_database.dart';
+import 'core/offline/offline_database_provider.dart';
 
 Future<void> main() async {
   await runZonedGuarded(
@@ -85,6 +87,12 @@ Future<void> main() async {
         '[App] Custom server URL from prefs: ${savedUrl ?? "(none — using default)"}',
       );
 
+      // Open the offline Drift database once at startup. The provider is
+      // process-wide (no autoDispose) so the file handle stays open for the
+      // app lifetime. Phase 159 wires the outbox controller; for now this
+      // just initialises the schema and the WAL pragmas.
+      final appDatabase = AppDatabase();
+
       FlutterError.onError = (FlutterErrorDetails details) {
         FlutterError.presentError(details);
         Sentry.captureException(details.exception, stackTrace: details.stack);
@@ -111,6 +119,7 @@ Future<void> main() async {
               overrides: [
                 sharedPreferencesProvider.overrideWithValue(sharedPrefs),
                 initialServerUrlProvider.overrideWithValue(savedUrl),
+                appDatabaseProvider.overrideWithValue(appDatabase),
               ],
               child: const HoomiApp(),
             ),
@@ -123,6 +132,7 @@ Future<void> main() async {
             overrides: [
               sharedPreferencesProvider.overrideWithValue(sharedPrefs),
               initialServerUrlProvider.overrideWithValue(savedUrl),
+              appDatabaseProvider.overrideWithValue(appDatabase),
             ],
             child: const HoomiApp(),
           ),
