@@ -1999,6 +1999,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aboutTitle => 'About';
 
   @override
+  String get forceOfflineTileLabel => 'Force offline mode';
+
+  @override
+  String get forceOfflineTileSubtitle =>
+      'Developer override: behave as if offline even when connected. Use to test offline flows.';
+
+  @override
   String get appVersionLabel => 'Version';
 
   @override

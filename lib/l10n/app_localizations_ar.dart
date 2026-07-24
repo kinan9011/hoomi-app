@@ -2006,6 +2006,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get aboutTitle => 'حول';
 
   @override
+  String get forceOfflineTileLabel => 'فرض وضع التغيب عن الإنترنت (developer)';
+
+  @override
+  String get forceOfflineTileSubtitle =>
+      'تجاوز المطور: تصرف كأن الجهاز غير متصل. استخدمه لاختبار سلوك التغيب عن الإنترنت.';
+
+  @override
   String get appVersionLabel => 'الإصدار';
 
   @override

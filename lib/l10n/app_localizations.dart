@@ -3748,6 +3748,18 @@ abstract class AppLocalizations {
   /// **'About'**
   String get aboutTitle;
 
+  /// No description provided for @forceOfflineTileLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Force offline mode'**
+  String get forceOfflineTileLabel;
+
+  /// No description provided for @forceOfflineTileSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Developer override: behave as if offline even when connected. Use to test offline flows.'**
+  String get forceOfflineTileSubtitle;
+
   /// No description provided for @appVersionLabel.
   ///
   /// In en, this message translates to:

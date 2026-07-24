@@ -108,3 +108,23 @@ Phase 157 establishes the foundational datastore layer for v8.0 offline mode + s
 - Per-feature typed local tables (Phase 162-163 rollout)
 
 </deferred>
+
+<schema_discipline>
+## Schema Discipline (added by Plan 03)
+
+Every Drift table in `lib/core/offline/hoomi_offline_database.dart` carries
+`group_id INTEGER NOT NULL` from v1. Composite indices on
+`(group_id, ...)` cover every query path. Tests
+`test/core/offline/migrations_test.dart` and
+`test/core/offline/group_isolation_test.dart` enforce this:
+
+- Outbox rows survive app kill + relaunch (5-row fixture, file-backed
+  database open/close cycle).
+- No cross-group leakage: each group's rows return only that group's rows
+  on `cached_entities`, `sync_cursors`, and `outbox_entries`.
+
+`schemaVersion = 2` — the v1 -> v2 migration step (Plan 03) creates the
+`outbox_entries` placeholder table and its `idx_outbox_group_id` index.
+</schema_discipline>
+
+</deferred>

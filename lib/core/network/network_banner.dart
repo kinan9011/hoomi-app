@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'connectivity_service.dart';
+import 'force_offline_provider.dart';
 
 /// Wraps [child] and shows a persistent red banner when the device is offline.
 ///
@@ -33,6 +34,13 @@ class _NetworkBannerState extends ConsumerState<NetworkBanner> {
   }
 
   Future<void> _checkInitial() async {
+    // Honour the developer "force offline" override on first frame so the
+    // banner matches what the composed stream will eventually emit.
+    final forceOffline = ref.read(forceOfflineProvider);
+    if (forceOffline) {
+      if (mounted) setState(() => _isOnline = false);
+      return;
+    }
     final service = ref.read(connectivityServiceProvider);
     final online = await service.checkOnline();
     if (mounted) {
@@ -42,37 +50,38 @@ class _NetworkBannerState extends ConsumerState<NetworkBanner> {
 
   @override
   Widget build(BuildContext context) {
-    final service = ref.watch(connectivityServiceProvider);
+    final onlineAsync = ref.watch(onlineStatusProvider);
 
-    return StreamBuilder<bool>(
-      stream: service.isOnline,
-      initialData: _isOnline,
-      builder: (context, snapshot) {
-        final online = snapshot.data ?? true;
-        return Column(
-          mainAxisSize: MainAxisSize.max,
-          children: [
-            if (!online)
-              Material(
-                color: Colors.transparent,
-                child: Container(
-                  width: double.infinity,
-                  height: 28,
-                  color: Colors.red[700],
-                  alignment: Alignment.center,
-                  child: Text(
-                    'No internet connection',
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
+    return onlineAsync.when(
+      data: (online) => _buildBanner(context, online),
+      loading: () => _buildBanner(context, _isOnline),
+      error: (_, _) => _buildBanner(context, _isOnline),
+    );
+  }
+
+  Widget _buildBanner(BuildContext context, bool online) {
+    return Column(
+      mainAxisSize: MainAxisSize.max,
+      children: [
+        if (!online)
+          Material(
+            color: Colors.transparent,
+            child: Container(
+              width: double.infinity,
+              height: 28,
+              color: Colors.red[700],
+              alignment: Alignment.center,
+              child: Text(
+                'No internet connection',
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
-            Expanded(child: widget.child),
-          ],
-        );
-      },
+            ),
+          ),
+        Expanded(child: widget.child),
+      ],
     );
   }
 }

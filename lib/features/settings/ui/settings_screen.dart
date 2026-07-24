@@ -13,6 +13,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../auth/auth_controller.dart';
 import '../data/settings_repository.dart';
 import '../models/settings_models.dart';
+import 'widgets/force_offline_tile.dart';
 import 'widgets/language_selector_tile.dart';
 import 'widgets/notification_toggle_tile.dart';
 import 'widgets/server_url_stub_tile.dart';
@@ -201,7 +202,9 @@ class SettingsScreen extends ConsumerWidget {
 
               // ── Server ───────────────────────────────────────────────────
               sectionHeader(l10n.settingsSectionServer),
-              const SettingsCard(children: [ServerUrlStubTile()]),
+              const SettingsCard(
+                children: [ServerUrlStubTile(), ForceOfflineTile()],
+              ),
 
               const SizedBox(height: HoomiSpacing.md),
 
