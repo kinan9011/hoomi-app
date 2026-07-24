@@ -27,7 +27,7 @@ See: `.planning/PROJECT.md` (updated 2026-07-24)
 Phase: 157 of 164 (Persistence Foundation + Backend-Dependency Audit) — 1st of 8 phases in v8.0
 Plan: — (not yet planned)
 Status: Roadmap created — ready to plan Phase 157
-Last activity: 2026-07-24 — ROADMAP.md written (8 phases, 157-164); REQUIREMENTS.md traceability populated (43/43 mapped)
+Last activity: 2026-07-24 — ROADMAP.md amended with developer offline testing scope; REQUIREMENTS.md traceability updated to 46/46 mapped
 
 Progress: [░░░░░░░░░░] 0%
 
@@ -35,7 +35,7 @@ Progress: [░░░░░░░░░░] 0%
 
 | Phase | Name | Requirements |
 |-------|------|--------------|
-| 157 | Persistence Foundation + Backend-Dependency Audit | BEAUDIT-01..06, PERSIST-01..04 |
+| 157 | Persistence Foundation + Backend-Dependency Audit | BEAUDIT-01..06, PERSIST-01..04, DEVTEST-01..03 |
 | 158 | Cache-Aware Reads (Items Pilot) | OFFREAD-01..04 |
 | 159 | Client IDs + Outbox (Items Pilot) | OUTBOX-01..08 |
 | 160 | Sync Engine (Items Pilot) | SYNCENG-01..05 |
@@ -58,7 +58,7 @@ Not yet started — no plans executed in v8.0.
 - v8.0: Single feature-agnostic `CachedEntities` JSON-blob table under `lib/core/offline/`, not per-feature typed tables — avoids a `core → features` import violation.
 - v8.0: `payments`, `subscription_tracker`, `admin` explicitly excluded from offline queuing (user-confirmed scope amendment) — see REQUIREMENTS.md Out of Scope.
 - v8.0: LWW + visible marker for general conflicts; additive-merge reserved for physical counters only (filament weight, meter readings) — full CRDT/OT explicitly rejected as disproportionate.
-- v8.0: Requirements traceability corrected from a stated 37 to the actual 43 distinct requirement IDs found in REQUIREMENTS.md — see Coverage Notes below.
+- v8.0: Developer offline testing is part of Phase 157: non-release Settings exposes a persistent force-offline switch that overrides automatic connectivity and is covered by tests.
 
 ### Pending Todos
 

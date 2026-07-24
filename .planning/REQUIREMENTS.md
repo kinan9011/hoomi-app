@@ -27,9 +27,14 @@ Offline mode + bidirectional sync, piloted end-to-end on `items` before rolling 
 - [ ] **PERSIST-03**: Every local table is scoped by `group_id` (tenant) from its first migration
 - [ ] **PERSIST-04**: Local storage lives under `lib/core/offline/` as a feature-agnostic schema that never imports a feature's `@freezed` model
 
+### DEVTEST — Developer Offline Testing
+
+- [ ] **DEVTEST-01**: In non-release builds, Settings exposes a developer-only “Force offline mode” switch for manually exercising offline and sync behavior
+- [ ] **DEVTEST-02**: The switch persists locally, overrides automatic connectivity for offline/sync services, and can be returned to automatic connectivity
+- [ ] **DEVTEST-03**: Developer-toggle state and propagation to the shared offline/connectivity service are covered by tests
 ### OFFREAD — Offline-First Reads
 
-- [ ] **OFFREAD-01**: User can browse previously-viewed item lists/details with no network connection
+
 - [ ] **OFFREAD-02**: Cached reads refresh in the background when connectivity returns, without blocking the UI
 - [ ] **OFFREAD-03**: Switching the active group/tenant shows only that group's cached data, never stale cross-tenant data
 - [ ] **OFFREAD-04**: Cache-aware read path is proven end-to-end on `items` before any other module adopts it
@@ -101,6 +106,9 @@ Explicitly excluded — flagged during requirements definition as a scope amendm
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | BEAUDIT-01 | Phase 157 | Pending |
+| DEVTEST-01 | Phase 157 | Pending |
+| DEVTEST-02 | Phase 157 | Pending |
+| DEVTEST-03 | Phase 157 | Pending |
 | BEAUDIT-02 | Phase 157 | Pending |
 | BEAUDIT-03 | Phase 157 | Pending |
 | BEAUDIT-04 | Phase 157 | Pending |
@@ -145,10 +153,10 @@ Explicitly excluded — flagged during requirements definition as a scope amendm
 | OFFUX-06 | Phase 164 | Pending |
 
 **Coverage:**
-- v8.0 requirements: 43 total (corrected from an initial stated 37 — recount at roadmap time found 43 distinct requirement IDs actually listed above: BEAUDIT×6, PERSIST×4, OFFREAD×6, OUTBOX×8, SYNCENG×5, CONFLICT×4, ROLLOUT×4, OFFUX×6)
-- Mapped to phases: 43/43 ✓
+- v8.0 requirements: 46 total (BEAUDIT×6, PERSIST×4, DEVTEST×3, OFFREAD×6, OUTBOX×8, SYNCENG×5, CONFLICT×4, ROLLOUT×4, OFFUX×6)
+- Mapped to phases: 46/46 ✓
 - Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-07-24*
-*Last updated: 2026-07-24 after v8.0 roadmap creation (Phases 157-164) — traceability populated, requirement count corrected 37→43*
+*Last updated: 2026-07-24 after developer offline testing scope amendment (DEVTEST-01..03 added to Phase 157)*

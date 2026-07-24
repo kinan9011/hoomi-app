@@ -30,7 +30,7 @@
 
 **Milestone Goal:** Make hoomi_app fully usable offline — browse, search, create, edit, delete — piloted end-to-end on `items`, then rolled out tier-by-tier across the rest of the app's feature modules, and sync bidirectionally with the cloud backend on reconnect.
 
-- [ ] **Phase 157: Persistence Foundation + Backend-Dependency Audit** - Group-scoped, migration-safe Drift datastore plus a definitive backend-capability audit that gates every later sync phase
+- [ ] **Phase 157: Persistence Foundation + Backend-Dependency Audit** - Group-scoped, migration-safe Drift datastore plus a definitive backend-capability audit that gates every later sync phase; includes a developer-only Settings toggle to force offline mode for manual testing
 - [ ] **Phase 158: Cache-Aware Reads (Items Pilot)** - `items` lists/details are readable offline and refresh silently in the background, group-scoped
 - [ ] **Phase 159: Client IDs + Outbox (Items Pilot)** - Offline creates on `items` get stable namespaced client IDs and queue durably in a persistent outbox
 - [ ] **Phase 160: Sync Engine (Items Pilot)** - Outbox auto-pushes and deltas auto-pull on reconnect and in the background, reusing the WebSocket backoff pattern
@@ -50,7 +50,7 @@ For complete phase details of shipped milestones, see their archives:
 ## Phase Details
 
 ### Phase 157: Persistence Foundation + Backend-Dependency Audit
-**Goal**: The app has a persistent, group-scoped, migration-safe local datastore, and every backend capability the sync phases will need (idempotency keys, client IDs, delta cursors, tombstones, version fields) has a definitive documented answer — supported, or a full-refetch-degradation fallback.
+**Goal**: The app has a persistent, group-scoped, migration-safe local datastore, and every backend capability the sync phases will need (idempotency keys, client IDs, delta cursors, tombstones, version fields) has a definitive documented answer — supported, or a full-refetch-degradation fallback. Developers can also force offline behavior from Settings for repeatable manual testing.
 **Depends on**: Nothing (first phase of v8.0 milestone)
 **Requirements**: BEAUDIT-01, BEAUDIT-02, BEAUDIT-03, BEAUDIT-04, BEAUDIT-05, BEAUDIT-06, PERSIST-01, PERSIST-02, PERSIST-03, PERSIST-04
 **Success Criteria** (what must be TRUE):
@@ -59,6 +59,8 @@ For complete phase details of shipped milestones, see their archives:
   3. Every local table carries a `group_id` column from its first migration, verified by a test that seeds two groups' data and confirms no cross-group leakage.
   4. A migration test suite runs schema upgrades against fixtures containing a non-empty outbox without data loss.
   5. `lib/core/offline/` holds all local storage code, and no file there imports a feature's `@freezed` model.
+   6. In non-release builds, Settings exposes a developer-only “Force offline mode” switch that persists locally, overrides automatic connectivity for the app's offline/sync services, and can be returned to automatic connectivity; its state and propagation are covered by tests.
+
 **Plans**: TBD
 
 ### Phase 158: Cache-Aware Reads (Items Pilot)
