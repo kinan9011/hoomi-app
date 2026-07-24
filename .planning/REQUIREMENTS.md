@@ -35,9 +35,9 @@ Offline mode + bidirectional sync, piloted end-to-end on `items` before rolling 
 
 ### OFFREAD — Offline-First Reads
 
-- [ ] **OFFREAD-02**: Cached reads refresh in the background when connectivity returns, without blocking the UI
-- [ ] **OFFREAD-03**: Switching the active group/tenant shows only that group's cached data, never stale cross-tenant data
-- [ ] **OFFREAD-04**: Cache-aware read path is proven end-to-end on `items` before any other module adopts it
+- [x] **OFFREAD-02**: Cached reads refresh in the background when connectivity returns, without blocking the UI
+- [x] **OFFREAD-03**: Switching the active group/tenant shows only that group's cached data, never stale cross-tenant data
+- [x] **OFFREAD-04**: Cache-aware read path is proven end-to-end on `items` before any other module adopts it
 - [ ] **OFFREAD-05**: Cache-aware reads extend to the rest of Tier 1 (`locations`, `tags`, `food`, `supplies`, `shopping`, `expenses`)
 - [ ] **OFFREAD-06**: `dashboard` and `reports` show the last-cached result read-only with a visible "as of [time]" staleness marker when offline
 
@@ -118,10 +118,10 @@ Explicitly excluded — flagged during requirements definition as a scope amendm
 | PERSIST-02 | Phase 157 | Complete |
 | PERSIST-03 | Phase 157 | Complete |
 | PERSIST-04 | Phase 157 | Complete |
-| OFFREAD-01 | Phase 158 | Pending |
-| OFFREAD-02 | Phase 158 | Pending |
-| OFFREAD-03 | Phase 158 | Pending |
-| OFFREAD-04 | Phase 158 | Pending |
+| OFFREAD-01 | Phase 158 | Complete |
+| OFFREAD-02 | Phase 158 | Complete |
+| OFFREAD-03 | Phase 158 | Complete |
+| OFFREAD-04 | Phase 158 | Complete |
 | OUTBOX-01 | Phase 159 | Pending |
 | OUTBOX-02 | Phase 159 | Pending |
 | OUTBOX-03 | Phase 159 | Pending |
