@@ -24,22 +24,27 @@ Users can reliably find, manage, and update their home inventory across devices 
 **Open debt:** v7.7.1 Test Mocks Completion (60 pre-existing runtime failures, MockDio infrastructure + auth/platform-channel override)
 **HUMAN-NEEDED:** Live backend round-trip (CI cannot exercise `hoomi-backend.kinan.me`), camera E2E (`mobile_scanner` needs device), deep-link device test (`web+hoomi` scheme needs platform build)
 
-## Current Milestone: v7.8 Printing v1.3 Frontend (SHIPPED-WITH-KNOWN-DEBT)
+## Current Milestone: v8.0 Offline Mode + Sync
 
-**Goal:** Match the backend's v1.3 printing contract end-to-end on the Flutter side — metadata fields, atomic consumption primitive, auto-archive hook, external catalog browse+import, label preset CRUD, WS event refetching, QR deep-link scanner, and settings toggles.
+**Goal:** Make hoomi_app fully usable offline — browse, search, create, edit, delete across all 29 feature modules — and sync bidirectionally with the cloud backend on reconnect.
 
-**Source contracts:**
-- `~/Other/Develope/Hoomi-Modules/printing/docs/flutter-handoff-v1.3.md` — endpoint catalog, Dart model deltas, QR scheme, WS events
-- `~/Other/Develope/Hoomi-Modules/printing/docs/spoolman-printing-gap-report.md` — gap analysis that drove the backend v1.3 scope
+**Scope doc:** `/home/kinan/.claude/plans/i-want-you-to-harmonic-mountain.md` — codebase exploration findings, target architecture, backend dependencies, proposed phase seed.
 
-**Target features (mapped to backend phases 19–24 + the phase-22 bulk-import amendment, executed as frontend Phases A–G):**
-- **Phase A (← backend 19):** Filament + Manufacturer metadata fields (`multiColorDirection`, `finish`, `pattern`, `translucent?`, `glow?`, `externalId`). Embedded manufacturer on Filament responses. Cross-field 422 rule. PUT full-replacement semantics. `externalId` trim/blank/null/255-char/unique-in-group normalization. New enums: multiColorDirection (coaxial/longitudinal), finish (matte/glossy), pattern (marble/sparkle).
-- **Phase B (← backend 20):** Atomic consumption primitive in repo + weight-adjust sheet. `useSpool({weight|length})` (mutually exclusive, 422 on both/neither), `measureSpool(grossGrams)` (tare + used subtraction, clamped delta). `firstUsedAt`/`lastUsedAt` semantic timestamps returned on every SpoolOut response. `adjustSpoolWeight` (PATCH) now routes through the same primitive (3-retry optimistic concurrency → 409 on exhaustion).
-- **Phase C (← backend 21):** Auto-archive-on-empty + auto-unarchive hook (server-driven, atomic with weight write inside applyDeltaOnce). Settings toggle `autoArchiveEmpty: bool`. `autoArchived` flag distinguishes user-archive from auto. Empty-spool-weight cascade on `POST /spools` and `POST /spools/batch`: explicit caller → filament.spoolWeight → filament.manufacturer.emptySpoolWeight → 0. Spool-weight cascade on `POST /filaments`: manufacturer.emptySpoolWeight → spoolWeight. Update endpoints do not cascade.
-- **Phase D (← backend 22):** External catalog browse + import. `GET /external/filaments?q&page&limit` (paginated, not tenant-scoped, includes cached `ExternalFilament` rows with manufacturerExternalId/Name, material, density, diameter, colorHex, fetchedAt). `GET /external/materials` alias. `POST /external/filaments/{externalId}/import` with optional overrides (name/material/density/diameter/colors) → returns new FilamentOut. Manufacturer match-or-create by `externalId`. Per-group externalId uniqueness enforces 422 on repeat imports. Setting `externalCatalogEnabled: bool` toggles the sync goroutine; browse endpoint reads cache regardless. QR scanner (frontend-only, no backend) decodes `WEB+HOOMI:S-{id}` and `{baseUrl}/printing/spools/{id}` URIs, navigates to spool detail.
-- **Phase E (← backend 23):** Label preset CRUD (group-scoped). 15 fields including paperSize (A4/Letter/62mm/custom with widthMm/heightMm required for custom), columns/rows, per-side margins, perItemCopies, template (≤50 chars, free-form), qrDisplayMode (url/webscheme/both/none). New `LabelPreset`/`LabelPresetCreate`/`LabelPresetUpdate` model trios + 5 repo methods + path constants. Batch/PDF render remains deferred (depends on host labelmaker module's `POST /labelmaker/spool/batch`).
-- **Phase F (← backend 24):** Wire 16 new durable WS events (`printing.filament.created/updated/deleted`, `printing.manufacturer.{created,updated,deleted}`, `printing.spool.{created,updated,deleted,batch}`, `printing.printer.{created,updated,deleted}`, `printing.settings.updated`, `printing.label_preset.{created,updated,deleted}`). Event handlers refetch by id (consumer invalidates affected Riverpod providers). QR rendering mode mapping `qrDisplayMode` → `WEB+HOOMI:S-{id}` only / `{baseUrl}/printing/spools/{id}` only / both (two QRs on label) / none. `Locations` — host-owned endpoint consumption, no printing-owned `Location` model (out of scope, deferred).
-- **Phase G (← backend 22 amendment — "Approved Design: External Catalog JSON + Bulk Import"):** SpoolmanDB on-demand sync (`POST /external/sync`, gated by opt-in `externalCatalogEnabled` setting, default false), multi-select bulk import (`POST /external/filaments/bulk-import`, 1–100 items, partial success), and arbitrary-URL JSON preview (`POST /external/json/preview`, SSRF-guarded HTTPS-only, URL never persisted). Materials screen gains catalog checkboxes with cross-page-persistent selection, "Import selected" (capped at 100), an "Import JSON URL" form sharing the same preview table, and a post-import result dialog (imported/skipped/errors). Supersedes single-import-only assumptions from Phase D for the materials entry point.
+**Current-state gaps this milestone closes:**
+- No local datastore today (Drift/Hive/Isar all absent) — every screen fetches fresh from the backend every time.
+- Connectivity detection (`connectivity_plus`) is display-only — never gates or queues requests.
+- Dio HTTP cache is in-memory only — lost on restart, no persistent offline mirror.
+- No outbox/mutation queue, no client-side entity IDs (all IDs server-assigned today), no retry/sync logic.
+
+**Target features:**
+- Persistent local datastore for all domain entities (evaluate Drift vs alternatives) with schema versioning/migrations
+- Cache-aware repository layer (retrofit all 27 existing repos): read-local-first, background refresh, upsert cache
+- Client-side entity IDs (uuid) for offline creates, reconciled to server IDs on sync
+- Outbox/mutation queue: persistent, ordered, idempotent, optimistic local apply, replayed on reconnect
+- Sync engine: push outbox → pull deltas → reconcile, triggered by connectivity + `workmanager`, reusing the WebSocket exponential-backoff pattern
+- Conflict resolution (beyond last-write-wins) with surfaced UI for unresolvable conflicts
+- Offline UX: per-entity sync status, manual sync trigger, extended `network_banner`
+- **Backend-dependency audit (early, gates sync phases):** delta-fetch cursors, idempotency keys, client-ID support, tombstones/soft-delete, version/etag fields — if backend can't change, sync degrades to full-refetch pull + best-effort 409 handling
 
 ## Requirements
 
@@ -84,6 +89,7 @@ Users can reliably find, manage, and update their home inventory across devices 
 - [ ] Printing v1.3 Flutter frontend: filament/manufacturer metadata (multiColorDirection, finish, pattern, translucent, glow, externalId), atomic /use + /measure primitive with firstUsedAt/lastUsedAt, auto-archive-on-empty + weight cascade, external catalog browse+import with QR scanner, LabelPreset CRUD with qrDisplayMode mapping, 16 new WS event handlers — v7.8 ✅ SHIPPED (84/84 requirements SATISFIED per `.planning/v7.8-MILESTONE-AUDIT.md`)
 - [ ] SpoolmanDB catalog sync + JSON-URL preview + multi-select bulk import (externalCatalogEnabled opt-in, 100-item cap, partial success, result dialog) — v7.8 ✅ SHIPPED (Phase G, added 2026-07-21 from backend phase-22 amendment)
 - [ ] v7.7.1 Test Mocks Completion — Recommended follow-up; MockDio infrastructure + auth/platform-channel override for 60 pre-existing runtime failures — OPEN
+- [ ] Offline mode + bidirectional sync across all 29 feature modules: local datastore, cache-aware repos, client IDs, outbox, sync engine, conflict resolution, offline UX — v8.0 ACTIVE
 
 ### Out of Scope
 
@@ -145,4 +151,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state.
 
 ---
-*Last updated: 2026-07-22 — v7.8 Printing v1.3 Frontend shipped-with-known-debt (84/84 requirements SATISFIED; v7.7.1 Test Mocks Completion is recommended follow-up)*
+*Last updated: 2026-07-24 — v8.0 Offline Mode + Sync milestone started*

@@ -1,20 +1,16 @@
 ---
 gsd_state_version: 1.0
-milestone: v7.8
-milestone_name: Printing v1.3 Frontend
-current_phase: none
-current_phase_name: (transitioning — milestone closed)
-status: shipped_with_known_debt
-stopped_at: Milestone closure — v7.8 archived
-last_updated: "2026-07-22T02:50:00+02:00"
-last_activity: 2026-07-22
-last_activity_desc: v7.8 milestone archived (ROADMAP + REQUIREMENTS); ROADMAP collapsed to one-line entry
+milestone: v8.0
+milestone_name: Offline Mode + Sync
+status: planning
+last_updated: "2026-07-24T14:13:37.788Z"
+last_activity: 2026-07-24
 progress:
-  total_phases: 8
-  completed_phases: 8
-  total_plans: 19
-  completed_plans: 19
-  percent: 100
+  total_phases: 0
+  completed_phases: 0
+  total_plans: 0
+  completed_plans: 0
+  percent: 0
 ---
 
 # Project State: Hoomi Flutter App
@@ -29,15 +25,17 @@ See: `.planning/PROJECT.md` (updated 2026-07-22)
 
 ## Current Position
 
-Phase: none (transitioning)
-Status: Milestone closed (shipped-with-known-debt)
-Last activity: 2026-07-22 — v7.8 archived to `.planning/milestones/v7.8-ROADMAP.md` + `.planning/v7.8-REQUIREMENTS.md`; ROADMAP.md collapsed to one-line entry.
+Phase: Not started (defining requirements)
+Plan: —
+Status: Defining requirements
+Last activity: 2026-07-24 — Milestone v8.0 started
 
 ## v7.8 outcome
 
 **Ship gate: SHIPPED-WITH-KNOWN-DEBT.** All 84 v1.3 requirements implemented and verified at unit/widget/repository level. Focused printing suite passes 409/0. Full-suite pass rate improved from 94.5% (v7.7) to 96.7% (v7.8): +304 tests pass, -31 failures closed.
 
 **Audit status:** `tech_debt` (`.planning/v7.8-MILESTONE-AUDIT.md`). Remaining gaps out-of-scope:
+
 - 12 pre-existing test-analyzer errors (auth/calendar/items — none v7.8-attributable)
 - +81 analyzer info/warning drift vs v7.7 baseline (0 errors; reflects v7.8 expanded model coverage)
 - 60 pre-existing runtime test failures (assigned to v7.7.1)
@@ -52,6 +50,7 @@ v7.7.1 cleanup is **separate scope** — recommended next milestone.
 ## Next Action
 
 **Recommended next milestone:** v7.7.1 Test Mocks Completion.
+
 - Scope: MockDio infrastructure for ~50 shell tests, refactor ~20 repository tests from real Dio to MockDio, override authRepositoryProvider for ~10 platform-channel tests
 - Estimated: 1-2 days; closes 60 pre-existing runtime failures; restores SC-2 of v7.7 ship gate
 - See `.planning/v7.7-MILESTONE-AUDIT.md` for full breakdown
