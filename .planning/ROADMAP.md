@@ -31,7 +31,7 @@
 **Milestone Goal:** Make hoomi_app fully usable offline — browse, search, create, edit, delete — piloted end-to-end on `items`, then rolled out tier-by-tier across the rest of the app's feature modules, and sync bidirectionally with the cloud backend on reconnect.
 
 - [x] **Phase 157: Persistence Foundation + Backend-Dependency Audit** - Group-scoped, migration-safe Drift datastore plus a definitive backend-capability audit that gates every later sync phase; includes a developer-only Settings toggle to force offline mode for manual testing (completed 2026-07-25)
-- [ ] **Phase 158: Cache-Aware Reads (Items Pilot)** - `items` lists/details are readable offline and refresh silently in the background, group-scoped
+- [x] **Phase 158: Cache-Aware Reads (Items Pilot)** - `items` lists/details are readable offline and refresh silently in the background, group-scoped (completed 2026-07-25)
 - [ ] **Phase 159: Client IDs + Outbox (Items Pilot)** - Offline creates on `items` get stable namespaced client IDs and queue durably in a persistent outbox
 - [ ] **Phase 160: Sync Engine (Items Pilot)** - Outbox auto-pushes and deltas auto-pull on reconnect and in the background, reusing the WebSocket backoff pattern
 - [ ] **Phase 161: Conflict Resolution (Items Pilot)** - Sync conflicts on `items` resolve predictably (LWW + visible marker, distinct delete-vs-edit handling, additive-merge for physical counters) and are never silently discarded
@@ -178,7 +178,7 @@ Phases execute in numeric order: 157 → 158 → 159 → 160 → 161 → 162 →
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 157. Persistence Foundation + Backend-Dependency Audit | 3/0 | Complete    | 2026-07-25 |
-| 158. Cache-Aware Reads (Items Pilot) | 0/TBD | Not started | - |
+| 158. Cache-Aware Reads (Items Pilot) | 2/2 | Complete    | 2026-07-25 |
 | 159. Client IDs + Outbox (Items Pilot) | 0/TBD | Not started | - |
 | 160. Sync Engine (Items Pilot) | 0/TBD | Not started | - |
 | 161. Conflict Resolution (Items Pilot) | 0/TBD | Not started | - |
