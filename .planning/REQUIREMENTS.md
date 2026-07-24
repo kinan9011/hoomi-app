@@ -98,24 +98,57 @@ Explicitly excluded — flagged during requirements definition as a scope amendm
 
 ## Traceability
 
-Populated during roadmap creation.
-
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| BEAUDIT-01 to 06 | TBD | Pending |
-| PERSIST-01 to 04 | TBD | Pending |
-| OFFREAD-01 to 06 | TBD | Pending |
-| OUTBOX-01 to 08 | TBD | Pending |
-| SYNCENG-01 to 05 | TBD | Pending |
-| CONFLICT-01 to 04 | TBD | Pending |
-| ROLLOUT-01 to 04 | TBD | Pending |
-| OFFUX-01 to 06 | TBD | Pending |
+| BEAUDIT-01 | Phase 157 | Pending |
+| BEAUDIT-02 | Phase 157 | Pending |
+| BEAUDIT-03 | Phase 157 | Pending |
+| BEAUDIT-04 | Phase 157 | Pending |
+| BEAUDIT-05 | Phase 157 | Pending |
+| BEAUDIT-06 | Phase 157 | Pending |
+| PERSIST-01 | Phase 157 | Pending |
+| PERSIST-02 | Phase 157 | Pending |
+| PERSIST-03 | Phase 157 | Pending |
+| PERSIST-04 | Phase 157 | Pending |
+| OFFREAD-01 | Phase 158 | Pending |
+| OFFREAD-02 | Phase 158 | Pending |
+| OFFREAD-03 | Phase 158 | Pending |
+| OFFREAD-04 | Phase 158 | Pending |
+| OUTBOX-01 | Phase 159 | Pending |
+| OUTBOX-02 | Phase 159 | Pending |
+| OUTBOX-03 | Phase 159 | Pending |
+| OUTBOX-04 | Phase 159 | Pending |
+| OUTBOX-05 | Phase 159 | Pending |
+| OUTBOX-06 | Phase 159 | Pending |
+| OUTBOX-07 | Phase 159 | Pending |
+| OUTBOX-08 | Phase 159 | Pending |
+| SYNCENG-01 | Phase 160 | Pending |
+| SYNCENG-02 | Phase 160 | Pending |
+| SYNCENG-03 | Phase 160 | Pending |
+| SYNCENG-04 | Phase 160 | Pending |
+| SYNCENG-05 | Phase 160 | Pending |
+| CONFLICT-01 | Phase 161 | Pending |
+| CONFLICT-02 | Phase 161 | Pending |
+| CONFLICT-03 | Phase 161 | Pending |
+| CONFLICT-04 | Phase 161 | Pending |
+| OFFREAD-05 | Phase 162 | Pending |
+| OFFREAD-06 | Phase 162 | Pending |
+| ROLLOUT-03 | Phase 162 | Pending |
+| ROLLOUT-04 | Phase 162 | Pending |
+| ROLLOUT-01 | Phase 163 | Pending |
+| ROLLOUT-02 | Phase 163 | Pending |
+| OFFUX-01 | Phase 164 | Pending |
+| OFFUX-02 | Phase 164 | Pending |
+| OFFUX-03 | Phase 164 | Pending |
+| OFFUX-04 | Phase 164 | Pending |
+| OFFUX-05 | Phase 164 | Pending |
+| OFFUX-06 | Phase 164 | Pending |
 
 **Coverage:**
-- v8.0 requirements: 37 total
-- Mapped to phases: 0 (pending roadmap)
-- Unmapped: 37 ⚠️ (resolved by `/gsd-roadmapper` next)
+- v8.0 requirements: 43 total (corrected from an initial stated 37 — recount at roadmap time found 43 distinct requirement IDs actually listed above: BEAUDIT×6, PERSIST×4, OFFREAD×6, OUTBOX×8, SYNCENG×5, CONFLICT×4, ROLLOUT×4, OFFUX×6)
+- Mapped to phases: 43/43 ✓
+- Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-07-24*
-*Last updated: 2026-07-24 after initial v8.0 definition*
+*Last updated: 2026-07-24 after v8.0 roadmap creation (Phases 157-164) — traceability populated, requirement count corrected 37→43*

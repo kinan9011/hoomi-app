@@ -3,10 +3,10 @@ gsd_state_version: 1.0
 milestone: v8.0
 milestone_name: Offline Mode + Sync
 status: planning
-last_updated: "2026-07-24T14:13:37.788Z"
+last_updated: "2026-07-24T16:40:00.000Z"
 last_activity: 2026-07-24
 progress:
-  total_phases: 0
+  total_phases: 8
   completed_phases: 0
   total_plans: 0
   completed_plans: 0
@@ -17,58 +17,68 @@ progress:
 
 ## Project Reference
 
-See: `.planning/PROJECT.md` (updated 2026-07-22)
+See: `.planning/PROJECT.md` (updated 2026-07-24)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Previous focus:** v7.8 Printing v1.3 Frontend — match backend v1.3 contract across 7 phases (metadata, atomic primitive, auto-archive, external catalog, label presets, WS events + QR, SpoolmanDB bulk import).
-**Recommended next:** v7.7.1 Test Mocks Completion (60 pre-existing runtime failures: MockDio infrastructure + auth/platform-channel override).
+**Current focus:** v8.0 Offline Mode + Sync — Phase 157 (Persistence Foundation + Backend-Dependency Audit)
 
 ## Current Position
 
-Phase: Not started (defining requirements)
-Plan: —
-Status: Defining requirements
-Last activity: 2026-07-24 — Milestone v8.0 started
+Phase: 157 of 164 (Persistence Foundation + Backend-Dependency Audit) — 1st of 8 phases in v8.0
+Plan: — (not yet planned)
+Status: Roadmap created — ready to plan Phase 157
+Last activity: 2026-07-24 — ROADMAP.md written (8 phases, 157-164); REQUIREMENTS.md traceability populated (43/43 mapped)
 
-## v7.8 outcome
+Progress: [░░░░░░░░░░] 0%
 
-**Ship gate: SHIPPED-WITH-KNOWN-DEBT.** All 84 v1.3 requirements implemented and verified at unit/widget/repository level. Focused printing suite passes 409/0. Full-suite pass rate improved from 94.5% (v7.7) to 96.7% (v7.8): +304 tests pass, -31 failures closed.
+## v8.0 Roadmap Overview
 
-**Audit status:** `tech_debt` (`.planning/v7.8-MILESTONE-AUDIT.md`). Remaining gaps out-of-scope:
+| Phase | Name | Requirements |
+|-------|------|--------------|
+| 157 | Persistence Foundation + Backend-Dependency Audit | BEAUDIT-01..06, PERSIST-01..04 |
+| 158 | Cache-Aware Reads (Items Pilot) | OFFREAD-01..04 |
+| 159 | Client IDs + Outbox (Items Pilot) | OUTBOX-01..08 |
+| 160 | Sync Engine (Items Pilot) | SYNCENG-01..05 |
+| 161 | Conflict Resolution (Items Pilot) | CONFLICT-01..04 |
+| 162 | Tier 1 Read Rollout + Online-Only Decision | OFFREAD-05/06, ROLLOUT-03/04 |
+| 163 | Tier 2 Write+Sync Rollout | ROLLOUT-01/02 |
+| 164 | Offline UX Polish + Attachment Sync | OFFUX-01..06 |
 
-- 12 pre-existing test-analyzer errors (auth/calendar/items — none v7.8-attributable)
-- +81 analyzer info/warning drift vs v7.7 baseline (0 errors; reflects v7.8 expanded model coverage)
-- 60 pre-existing runtime test failures (assigned to v7.7.1)
-- HUMAN-NEEDED gates SC6 (live-backend round-trip) and SC7 (camera E2E + deep-link device test) cannot run in CI
+**Gate:** Phases 158-161 must all pass their success criteria on `items` before Phase 162 rollout begins — explicit checkpoint per research, not a soft recommendation.
 
-## v7.7 verdict (predecessor — known debt)
+## Performance Metrics
 
-**Ship gate: BLOCKED.** SC-2 requires `flutter test --no-pub` → 0 failures. v7.7 final: 1523 passed / 49 skipped / 91 failed.
-Failure categories: HTTP/network mocks (~50), repo real-Dio (~20), auth platform channel (~10), label drift (~5), RenderFlex overflow (~3).
-v7.7.1 cleanup is **separate scope** — recommended next milestone.
+Not yet started — no plans executed in v8.0.
 
-## Next Action
+## Accumulated Context
 
-**Recommended next milestone:** v7.7.1 Test Mocks Completion.
+### Decisions
 
-- Scope: MockDio infrastructure for ~50 shell tests, refactor ~20 repository tests from real Dio to MockDio, override authRepositoryProvider for ~10 platform-channel tests
-- Estimated: 1-2 days; closes 60 pre-existing runtime failures; restores SC-2 of v7.7 ship gate
-- See `.planning/v7.7-MILESTONE-AUDIT.md` for full breakdown
+- v8.0: Decorator pattern (`Cached{Feature}Repository`) per module instead of retrofitting all 27 existing repos directly — gives an incremental checkpoint per module.
+- v8.0: Single feature-agnostic `CachedEntities` JSON-blob table under `lib/core/offline/`, not per-feature typed tables — avoids a `core → features` import violation.
+- v8.0: `payments`, `subscription_tracker`, `admin` explicitly excluded from offline queuing (user-confirmed scope amendment) — see REQUIREMENTS.md Out of Scope.
+- v8.0: LWW + visible marker for general conflicts; additive-merge reserved for physical counters only (filament weight, meter readings) — full CRDT/OT explicitly rejected as disproportionate.
+- v8.0: Requirements traceability corrected from a stated 37 to the actual 43 distinct requirement IDs found in REQUIREMENTS.md — see Coverage Notes below.
 
-## Tech debt
+### Pending Todos
 
-| Source | Count | Note |
-|--------|------:|------|
-| v7.7.1 (pre-existing) | 60 | MockDio + auth/platform-channel — recommended follow-up |
-| v7.8.1 (newly surfaced) | 81 | Analyzer info/warning drift (0 errors) — accepted as known baseline drift |
-| v7.8 HUMAN-NEEDED | 3 SCs | Live round-trip + camera E2E + deep-link device — cannot run in CI |
+None yet.
 
-## Scope extension log
+### Blockers/Concerns
 
-**2026-07-22:** v7.8 milestone closed. Phase 156 ship gate `gaps_found` closed via 3 gap-fix commits (`850c1a2e`, `2af0f69e`, `0823159b`). Milestone archived; v7.7.1 remains recommended follow-up.
+- BEAUDIT (Phase 157) hard-gates Phases 159-161 detailed design — idempotency-key/client-ID/delta-cursor/tombstone backend support is unresolved as of 2026-07-24; a full-refetch-degradation fallback must be documented wherever the backend can't change.
+- Carried forward: v7.7.1 Test Mocks Completion (60 pre-existing runtime test failures) remains open and unscheduled.
 
-## Session
+## Deferred Items
 
-**Last session:** 2026-07-22T02:50:00+02:00
-**Stopped at:** v7.8 milestone archived
-**Resume file:** `.planning/milestones/v7.8-ROADMAP.md` + `.planning/v7.8-REQUIREMENTS.md`
+| Category | Item | Status | Deferred At |
+|----------|------|--------|-------------|
+| Test debt | v7.7.1 MockDio + auth/platform-channel overrides (60 runtime failures) | Open | v7.7 |
+| Analyzer drift | +81 info/warning drift vs v7.7 baseline (0 errors) | Accepted | v7.8 |
+| Offline writes | `profile`/`settings`/`preferences` edits, scanner barcode-lookup queuing | Deferred to v8.x+ | v8.0 requirements |
+
+## Session Continuity
+
+Last session: 2026-07-24
+Stopped at: ROADMAP.md + STATE.md created for v8.0; REQUIREMENTS.md traceability populated
+Resume file: `.planning/ROADMAP.md` (Phase 157 detail) — run `/gsd-plan-phase 157` next
