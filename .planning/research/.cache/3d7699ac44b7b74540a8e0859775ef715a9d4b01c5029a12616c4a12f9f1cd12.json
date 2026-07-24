@@ -1,0 +1,1 @@
+{"content":"Outbox pattern: persist-then-send, per-op idempotency key, single SyncManager to avoid concurrent sync/db-lock races, transaction-wrap local write + outbox insert together.","source":"web","provider":"websearch","confidence":"MEDIUM","fetched_at":"2026-07-24T14:17:21.205Z","ttl":86400000,"kind":"web"}

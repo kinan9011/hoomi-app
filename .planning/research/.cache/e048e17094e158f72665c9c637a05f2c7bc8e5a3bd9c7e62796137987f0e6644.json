@@ -1,0 +1,1 @@
+{"content":"Drift migrations: never destructive drop-and-recreate; export schema JSON snapshots before changing schema so generated migration tests can validate stepwise upgrades; use MigrationStrategy.onUpgrade with versioned steps.","source":"web","provider":"websearch","confidence":"MEDIUM","fetched_at":"2026-07-24T14:17:21.486Z","ttl":86400000,"kind":"web"}

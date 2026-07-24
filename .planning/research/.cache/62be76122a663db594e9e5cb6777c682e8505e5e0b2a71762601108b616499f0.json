@@ -1,0 +1,1 @@
+{"content":"Naive LWW silently discards concurrent edits to different fields; delete-vs-edit conflicts need explicit handling (tombstones), not silent overwrite; field-level LWW or CRDTs reduce loss vs whole-record LWW.","source":"web","provider":"websearch","confidence":"MEDIUM","fetched_at":"2026-07-24T14:17:21.406Z","ttl":86400000,"kind":"web"}

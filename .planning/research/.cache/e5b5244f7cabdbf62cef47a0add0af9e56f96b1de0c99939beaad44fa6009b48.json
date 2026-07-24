@@ -1,0 +1,1 @@
+{"content":"Multi-tenant cache leaks mostly happen in caching/session layers, not the DB: every cache key/query must be scoped by tenant id; token issued for tenant A must not read tenant B data after switch.","source":"web","provider":"websearch","confidence":"MEDIUM","fetched_at":"2026-07-24T14:17:21.276Z","ttl":86400000,"kind":"web"}
