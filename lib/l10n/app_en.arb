@@ -842,6 +842,8 @@
   "payWizardStep3Back": "Go Back",
   "payWizardFinishSuccessNote": "Self-host server saved successfully.",
   "aboutTitle": "About",
+  "forceOfflineTileLabel": "Force offline mode",
+  "forceOfflineTileSubtitle": "Developer override: behave as if offline even when connected. Use to test offline flows.",
   "appVersionLabel": "Version",
   "openSourceLicensesLabel": "Open Source Licenses",
   "privacyPolicyLabel": "Privacy Policy",

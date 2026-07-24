@@ -793,5 +793,9 @@
   "printingMaterialsEmptySearchTitle": "Keine Materialien gefunden",
   "printingMaterialsEmptySearchSubtitle": "Keine Materialien entsprechen Ihrer Suche \"{query}\".",
   "printingMaterialsManufacturersTooltip": "Hersteller",
-  "apply": "Anwenden"
+  "apply": "Anwenden",
+  "forceOfflineTileLabel": "Offline-Modus erzwingen",
+  "forceOfflineTileSubtitle": "Entwickler-Override: Verhalten, als ob offline, auch wenn eine Verbindung besteht. Zum Testen von Offline-Flows.",
+  "aboutTitle": "Über",
+  "appVersionLabel": "Version"
 }

@@ -1999,7 +1999,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Self-host server saved successfully.';
 
   @override
-  String get aboutTitle => 'About';
+  String get aboutTitle => 'Über';
+
+  @override
+  String get forceOfflineTileLabel => 'Offline-Modus erzwingen';
+
+  @override
+  String get forceOfflineTileSubtitle =>
+      'Entwickler-Override: Verhalten, als ob offline, auch wenn eine Verbindung besteht. Zum Testen von Offline-Flows.';
 
   @override
   String get appVersionLabel => 'Version';

@@ -42,37 +42,38 @@ class _NetworkBannerState extends ConsumerState<NetworkBanner> {
 
   @override
   Widget build(BuildContext context) {
-    final service = ref.watch(connectivityServiceProvider);
+    final onlineAsync = ref.watch(onlineStatusProvider);
 
-    return StreamBuilder<bool>(
-      stream: service.isOnline,
-      initialData: _isOnline,
-      builder: (context, snapshot) {
-        final online = snapshot.data ?? true;
-        return Column(
-          mainAxisSize: MainAxisSize.max,
-          children: [
-            if (!online)
-              Material(
-                color: Colors.transparent,
-                child: Container(
-                  width: double.infinity,
-                  height: 28,
-                  color: Colors.red[700],
-                  alignment: Alignment.center,
-                  child: Text(
-                    'No internet connection',
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
+    return onlineAsync.when(
+      data: (online) => _buildBanner(context, online),
+      loading: () => _buildBanner(context, _isOnline),
+      error: (_, _) => _buildBanner(context, _isOnline),
+    );
+  }
+
+  Widget _buildBanner(BuildContext context, bool online) {
+    return Column(
+      mainAxisSize: MainAxisSize.max,
+      children: [
+        if (!online)
+          Material(
+            color: Colors.transparent,
+            child: Container(
+              width: double.infinity,
+              height: 28,
+              color: Colors.red[700],
+              alignment: Alignment.center,
+              child: Text(
+                'No internet connection',
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
-            Expanded(child: widget.child),
-          ],
-        );
-      },
+            ),
+          ),
+        Expanded(child: widget.child),
+      ],
     );
   }
 }
