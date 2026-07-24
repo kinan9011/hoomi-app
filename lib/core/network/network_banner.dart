@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'connectivity_service.dart';
+import 'force_offline_provider.dart';
 
 /// Wraps [child] and shows a persistent red banner when the device is offline.
 ///
@@ -33,6 +34,13 @@ class _NetworkBannerState extends ConsumerState<NetworkBanner> {
   }
 
   Future<void> _checkInitial() async {
+    // Honour the developer "force offline" override on first frame so the
+    // banner matches what the composed stream will eventually emit.
+    final forceOffline = ref.read(forceOfflineProvider);
+    if (forceOffline) {
+      if (mounted) setState(() => _isOnline = false);
+      return;
+    }
     final service = ref.read(connectivityServiceProvider);
     final online = await service.checkOnline();
     if (mounted) {

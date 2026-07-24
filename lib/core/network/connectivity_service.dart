@@ -8,19 +8,15 @@ import 'force_offline_provider.dart';
 /// Wraps connectivity_plus v7 API (which returns `List<ConnectivityResult>`)
 /// and exposes a `Stream<bool>` for online/offline state.
 ///
-/// Supports a **developer-only override** that, when set, forces the stream
-/// to emit `false` regardless of real connectivity. The override is read
-/// from a function passed at construction so the service stays testable
-/// without a Riverpod dependency.
+/// The developer "force offline" override is applied at the Riverpod layer
+/// via [onlineStatusProvider] (which composes this service's stream with
+/// the override stream). The service itself is override-free so it stays
+/// pure and easy to test in isolation.
 class ConnectivityService {
-  ConnectivityService({
-    Connectivity? connectivity,
-    bool Function()? readOverride,
-  }) : _connectivity = connectivity ?? Connectivity(),
-       _readOverride = readOverride;
+  ConnectivityService({Connectivity? connectivity})
+    : _connectivity = connectivity ?? Connectivity();
 
   final Connectivity _connectivity;
-  final bool Function()? _readOverride;
 
   /// Maps a list of ConnectivityResult values to an online boolean.
   ///
@@ -91,23 +87,19 @@ class ConnectivityService {
 
   /// Stream that emits true when online, false when offline.
   ///
-  /// Reads real connectivity via connectivity_plus v7 and applies the
-  /// developer override if one is configured. If the override is on, the
-  /// stream emits `false` and stops re-emitting until the override flips.
+  /// Reads real connectivity via connectivity_plus v7.
+  /// (The developer override is composed at [onlineStatusProvider].)
   Stream<bool> get isOnline {
-    final real = buildOnlineStream(
+    return buildOnlineStream(
       _connectivity.onConnectivityChanged,
     ).handleError((_) {});
-    if (_readOverride == null) return real;
-    return real; // override is applied at the Riverpod layer below
   }
 
   /// Checks current connectivity state synchronously (one-shot).
   ///
   /// Use for initial state to avoid flickering on launch.
-  /// Honours the developer override.
+  /// (The developer override is composed at [onlineStatusProvider].)
   Future<bool> checkOnline() async {
-    if (_readOverride?.call() ?? false) return false;
     try {
       final results = await _connectivity.checkConnectivity();
       return mapResults(results);
