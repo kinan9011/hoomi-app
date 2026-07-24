@@ -43,14 +43,14 @@ Offline mode + bidirectional sync, piloted end-to-end on `items` before rolling 
 
 ### OUTBOX — Client IDs + Mutation Queue
 
-- [ ] **OUTBOX-01**: User can create an entity while offline and it gets a stable client-generated ID immediately
-- [ ] **OUTBOX-02**: Client-generated IDs are namespaced distinctly from server IDs and never collide with them
-- [ ] **OUTBOX-03**: An entity created offline is blocked from QR/label export, print, or deep-link sharing until it is server-reconciled
-- [ ] **OUTBOX-04**: Offline create/edit/delete mutations are recorded in a persistent, ordered outbox queue that survives app restart
-- [ ] **OUTBOX-05**: Each outbox entry snapshots the active `group_id` and session identity at the moment it is queued, not at replay time
-- [ ] **OUTBOX-06**: Each outbox entry carries a stable idempotency key so a retried replay cannot create a duplicate server record
-- [ ] **OUTBOX-07**: Offline mutations apply optimistically to local state immediately, with a visible per-entity pending-sync indicator
-- [ ] **OUTBOX-08**: Optimistic local mutations notify dependent screens/controllers via an event bus, added alongside (not replacing) the existing WebSocket invalidate+refetch behavior until proven
+- [x] **OUTBOX-01**: User can create an entity while offline and it gets a stable client-generated ID immediately
+- [x] **OUTBOX-02**: Client-generated IDs are namespaced distinctly from server IDs and never collide with them
+- [x] **OUTBOX-03**: An entity created offline is blocked from QR/label export, print, or deep-link sharing until it is server-reconciled
+- [x] **OUTBOX-04**: Offline create/edit/delete mutations are recorded in a persistent, ordered outbox queue that survives app restart
+- [x] **OUTBOX-05**: Each outbox entry snapshots the active `group_id` and session identity at the moment it is queued, not at replay time
+- [x] **OUTBOX-06**: Each outbox entry carries a stable idempotency key so a retried replay cannot create a duplicate server record
+- [x] **OUTBOX-07**: Offline mutations apply optimistically to local state immediately, with a visible per-entity pending-sync indicator
+- [x] **OUTBOX-08**: Optimistic local mutations notify dependent screens/controllers via an event bus, added alongside (not replacing) the existing WebSocket invalidate+refetch behavior until proven
 
 ### SYNCENG — Sync Engine
 
@@ -122,14 +122,14 @@ Explicitly excluded — flagged during requirements definition as a scope amendm
 | OFFREAD-02 | Phase 158 | Complete |
 | OFFREAD-03 | Phase 158 | Complete |
 | OFFREAD-04 | Phase 158 | Complete |
-| OUTBOX-01 | Phase 159 | Pending |
-| OUTBOX-02 | Phase 159 | Pending |
-| OUTBOX-03 | Phase 159 | Pending |
-| OUTBOX-04 | Phase 159 | Pending |
-| OUTBOX-05 | Phase 159 | Pending |
-| OUTBOX-06 | Phase 159 | Pending |
-| OUTBOX-07 | Phase 159 | Pending |
-| OUTBOX-08 | Phase 159 | Pending |
+| OUTBOX-01 | Phase 159 | Complete |
+| OUTBOX-02 | Phase 159 | Complete |
+| OUTBOX-03 | Phase 159 | Complete |
+| OUTBOX-04 | Phase 159 | Complete |
+| OUTBOX-05 | Phase 159 | Complete |
+| OUTBOX-06 | Phase 159 | Complete |
+| OUTBOX-07 | Phase 159 | Complete |
+| OUTBOX-08 | Phase 159 | Complete |
 | SYNCENG-01 | Phase 160 | Pending |
 | SYNCENG-02 | Phase 160 | Pending |
 | SYNCENG-03 | Phase 160 | Pending |

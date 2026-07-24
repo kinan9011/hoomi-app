@@ -7,22 +7,28 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 
+import '../../../core/events/local_mutation_event.dart';
 import '../../../core/logging/logs.dart';
+import '../../../core/offline/client_id_generator.dart';
 import '../../../core/offline/hoomi_offline_database.dart';
+import '../../../core/offline/outbox_controller.dart';
+import '../../../core/offline/outbox_operation.dart';
+import '../../../core/offline/pending_sync_guard.dart';
+import '../../../core/offline/pending_sync_registry.dart';
 import '../models/item_models.dart';
 import 'items_repository.dart';
 
 /// Cache-aware decorator that wraps [ItemsRepository] with a Drift-backed
 /// per-group read cache.
 ///
-/// Phase 158 (Items Pilot) keeps the decorator narrow:
+/// Phase 158 (Items Pilot) keeps the read path narrow:
 ///
 /// - Read methods check the cache first. On hit, return immediately and
 ///   schedule a non-blocking background refresh via [scheduleMicrotask].
 ///   On miss, fetch from the network and write through to the cache.
-/// - Mutations, bulk-edit, attachments, maintenance, lending, OCR, import,
-///   and export pass through to the inner repository unchanged. Outbox
-///   semantics land in Phase 159.
+/// - Mutations enqueue to the outbox (Phase 159) and apply the
+///   optimistic local update. The actual network call still happens —
+///   Phase 160 lets the sync engine own it; today both run.
 /// - Binary endpoints (QR, label, asset IDs by image) and search-live
 ///   lookups skip the cache entirely.
 ///
@@ -34,9 +40,17 @@ class CachedItemsRepository implements ItemsRepository {
     required ItemsRepository inner,
     required this.db,
     required this.activeGroupId,
+    OutboxController? outbox,
+    LocalMutationEvent? localMutationBus,
+    PendingSyncRegistry? pendingSyncRegistry,
+    PendingSyncGuard? pendingSyncGuard,
     DateTime Function()? clock,
     Duration refreshCooldown = const Duration(seconds: 5),
   }) : _inner = inner,
+       _outbox = outbox,
+       _localMutationBus = localMutationBus,
+       _pendingSyncRegistry = pendingSyncRegistry,
+       _pendingSyncGuard = pendingSyncGuard,
        _clock = clock ?? DateTime.now,
        _refreshCooldown = refreshCooldown;
 
@@ -45,6 +59,10 @@ class CachedItemsRepository implements ItemsRepository {
   final ItemsRepository _inner;
   final AppDatabase db;
   final int? Function() activeGroupId;
+  final OutboxController? _outbox;
+  final LocalMutationEvent? _localMutationBus;
+  final PendingSyncRegistry? _pendingSyncRegistry;
+  final PendingSyncGuard? _pendingSyncGuard;
   final DateTime Function() _clock;
   final Duration _refreshCooldown;
 
@@ -458,28 +476,157 @@ class CachedItemsRepository implements ItemsRepository {
   Future<ItemSummary> createItem(
     ItemCreateRequest request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.createItem(request, cancelToken: cancelToken);
+  }) async {
+    final outbox = _outbox;
+    if (outbox == null) {
+      return _inner.createItem(request, cancelToken: cancelToken);
+    }
+
+    final clientId = ClientIdGenerator.generate();
+    final groupId = _groupId();
+    final now = _clock();
+
+    // Optimistic local cache entry so the rest of the UI sees the row
+    // before the network round-trip completes.
+    final placeholder = ItemSummary(
+      id: clientId,
+      assetId: '',
+      name: request.name,
+      description: request.description.isEmpty ? null : request.description,
+      quantity: request.quantity,
+      createdAt: now,
+      updatedAt: now,
+    );
+
+    if (groupId != null) {
+      await _writeJson(
+        groupId,
+        clientId,
+        _jsonCodec.encode(placeholder.toJson()),
+      );
+    }
+
+    await outbox.enqueue(
+      entityType: _entityType,
+      entityId: clientId,
+      operation: OutboxOperation.create,
+      payload: {
+        'id': clientId,
+        'request': request.toJson(),
+      },
+    );
+    _pendingSyncRegistry?.markPending(clientId);
+    _fireLocalMutation(groupId, OutboxOperation.create, clientId);
+
+    // Fire the network call in the background — Phase 159 lets it
+    // succeed or fail without blocking the caller. The outbox is
+    // durable regardless of network outcome.
+    unawaited(_inner.createItem(request, cancelToken: cancelToken).then(
+      (serverItem) {
+        if (groupId != null) {
+          // ponytail: cache write-through is best-effort; the outbox
+          // remains the source of truth for the sync engine.
+          _writeJson(groupId, clientId, _jsonCodec.encode(serverItem.toJson()))
+              .catchError((Object e) {
+            printLog('[CachedItemsRepository] write-through failed: $e');
+          });
+        }
+      },
+      onError: (Object e, StackTrace st) {
+        printLog('[CachedItemsRepository] createItem network failed: $e');
+      },
+    ));
+
+    return placeholder;
+  }
 
   @override
   Future<ItemDetail> updateItem(
     String id,
     ItemUpdateRequest request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.updateItem(id, request, cancelToken: cancelToken);
+  }) async {
+    final outbox = _outbox;
+    if (outbox == null) {
+      return _inner.updateItem(id, request, cancelToken: cancelToken);
+    }
+
+    final groupId = _groupId();
+    await outbox.enqueue(
+      entityType: _entityType,
+      entityId: id,
+      operation: OutboxOperation.update,
+      payload: {
+        'id': id,
+        'request': request.toJson(),
+      },
+    );
+    _fireLocalMutation(groupId, OutboxOperation.update, id);
+
+    return _inner.updateItem(id, request, cancelToken: cancelToken);
+  }
 
   @override
   Future<ItemDetail> patchItem(
     String id,
     ItemPatchRequest request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.patchItem(id, request, cancelToken: cancelToken);
+  }) async {
+    final outbox = _outbox;
+    if (outbox == null) {
+      return _inner.patchItem(id, request, cancelToken: cancelToken);
+    }
+
+    final groupId = _groupId();
+    await outbox.enqueue(
+      entityType: _entityType,
+      entityId: id,
+      operation: OutboxOperation.update,
+      payload: {
+        'id': id,
+        'request': request.toJson(),
+      },
+    );
+    _fireLocalMutation(groupId, OutboxOperation.update, id);
+
+    return _inner.patchItem(id, request, cancelToken: cancelToken);
+  }
 
   @override
-  Future<void> deleteItem(String id, {CancelToken? cancelToken}) =>
-      _inner.deleteItem(id, cancelToken: cancelToken);
+  Future<void> deleteItem(String id, {CancelToken? cancelToken}) async {
+    final outbox = _outbox;
+    if (outbox == null) {
+      return _inner.deleteItem(id, cancelToken: cancelToken);
+    }
+
+    final groupId = _groupId();
+    await outbox.enqueue(
+      entityType: _entityType,
+      entityId: id,
+      operation: OutboxOperation.delete,
+      payload: {
+        'id': id,
+      },
+    );
+
+    if (groupId != null) {
+      await _deleteCached(groupId, id);
+    }
+    _pendingSyncRegistry?.clear(id);
+    _fireLocalMutation(groupId, OutboxOperation.delete, id);
+
+    await _inner.deleteItem(id, cancelToken: cancelToken);
+  }
+
+  void _fireLocalMutation(int? groupId, OutboxOperation op, String entityId) {
+    final bus = _localMutationBus;
+    if (bus == null || groupId == null) return;
+    bus.groupId = groupId;
+    bus.entityType = _entityType;
+    bus.operation = op.value;
+    bus.entityId = entityId;
+    bus.emit();
+  }
 
   @override
   Future<ItemDetail> duplicateItem(
@@ -497,8 +644,39 @@ class CachedItemsRepository implements ItemsRepository {
   Future<Uint8List> fetchItemQrCode(
     String id, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.fetchItemQrCode(id, cancelToken: cancelToken);
+  }) {
+    _pendingSyncGuard?.assertReady(id);
+    return _inner.fetchItemQrCode(id, cancelToken: cancelToken);
+  }
+
+  @override
+  Future<Uint8List> fetchAssetLabel(
+    String assetId, {
+    bool print = false,
+    CancelToken? cancelToken,
+  }) {
+    _pendingSyncGuard?.assertReady(assetId);
+    return _inner.fetchAssetLabel(
+      assetId,
+      print: print,
+      cancelToken: cancelToken,
+    );
+  }
+
+  @override
+  Future<Uint8List> fetchQrCode(String data, {CancelToken? cancelToken}) {
+    _pendingSyncGuard?.assertReady(data);
+    return _inner.fetchQrCode(data, cancelToken: cancelToken);
+  }
+
+  /// True when the entity id is either a `client-` placeholder or is in
+  /// the pending-sync registry. UI uses this to grey out QR / print /
+  /// share buttons.
+  bool isBlocked(String entityId) {
+    final guard = _pendingSyncGuard;
+    if (guard == null) return ClientIdGenerator.isClientId(entityId);
+    return guard.isPending(entityId);
+  }
 
   @override
   Future<ItemDetail> uploadAttachment(
@@ -624,23 +802,11 @@ class CachedItemsRepository implements ItemsRepository {
       _inner.downloadAttachment(itemId, attachmentId, cancelToken: cancelToken);
 
   @override
-  Future<Uint8List> fetchAssetLabel(
-    String assetId, {
-    bool print = false,
-    CancelToken? cancelToken,
-  }) =>
-      _inner.fetchAssetLabel(assetId, print: print, cancelToken: cancelToken);
-
-  @override
   Future<List<BarcodeProduct>> searchFromBarcode(
     String data, {
     CancelToken? cancelToken,
   }) =>
       _inner.searchFromBarcode(data, cancelToken: cancelToken);
-
-  @override
-  Future<Uint8List> fetchQrCode(String data, {CancelToken? cancelToken}) =>
-      _inner.fetchQrCode(data, cancelToken: cancelToken);
 
   @override
   Future<void> permanentlyDeleteTrashItem(

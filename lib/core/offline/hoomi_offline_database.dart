@@ -39,9 +39,9 @@ class SyncCursors extends Table {
   Set<Column<Object>> get primaryKey => {key, groupId};
 }
 
-/// Placeholder outbox table (schemaVersion=2). Phase 159 wires the outbox
-/// controller and queue semantics. The table exists in v157 only to prove
-/// migrations and outbox-survives-restart behaviour.
+/// Outbox table. Phase 159 wires the outbox controller and queue semantics
+/// on top of the v2 placeholder. Columns `idempotency_key`, `session_id`,
+/// and `status` were added in v3.
 class OutboxEntries extends Table {
   TextColumn get id => text()();
   IntColumn get groupId => integer().named('group_id')();
@@ -50,6 +50,9 @@ class OutboxEntries extends Table {
   TextColumn get payloadJson => text().named('payload_json')();
   IntColumn get attempts => integer().withDefault(const Constant(0))();
   IntColumn get createdAt => integer().named('created_at')();
+  TextColumn get idempotencyKey => text().named('idempotency_key').nullable()();
+  TextColumn get sessionId => text().named('session_id').nullable()();
+  TextColumn get status => text().withDefault(const Constant('pending'))();
 
   @override
   Set<Column<Object>> get primaryKey => {id};
@@ -71,12 +74,20 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.e);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) async {
       await m.createAll();
+      await customStatement(
+        'CREATE INDEX IF NOT EXISTS idx_outbox_group_id '
+        'ON outbox_entries (group_id)',
+      );
+      await customStatement(
+        'CREATE UNIQUE INDEX IF NOT EXISTS idx_outbox_idempotency_key '
+        'ON outbox_entries (idempotency_key)',
+      );
     },
     onUpgrade: (m, from, to) async {
       if (from < 2) {
@@ -84,6 +95,15 @@ class AppDatabase extends _$AppDatabase {
         await customStatement(
           'CREATE INDEX IF NOT EXISTS idx_outbox_group_id '
           'ON outbox_entries (group_id)',
+        );
+      }
+      if (from < 3) {
+        await m.addColumn(outboxEntries, outboxEntries.idempotencyKey);
+        await m.addColumn(outboxEntries, outboxEntries.sessionId);
+        await m.addColumn(outboxEntries, outboxEntries.status);
+        await customStatement(
+          'CREATE UNIQUE INDEX IF NOT EXISTS idx_outbox_idempotency_key '
+          'ON outbox_entries (idempotency_key)',
         );
       }
     },
