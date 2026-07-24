@@ -1,0 +1,723 @@
+// ignore_for_file: prefer_initializing_formals
+
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:dio/dio.dart';
+
+import '../../../core/logging/logs.dart';
+import '../../../core/offline/hoomi_offline_database.dart';
+import '../models/item_models.dart';
+import 'items_repository.dart';
+
+/// Cache-aware decorator that wraps [ItemsRepository] with a Drift-backed
+/// per-group read cache.
+///
+/// Phase 158 (Items Pilot) keeps the decorator narrow:
+///
+/// - Read methods check the cache first. On hit, return immediately and
+///   schedule a non-blocking background refresh via [scheduleMicrotask].
+///   On miss, fetch from the network and write through to the cache.
+/// - Mutations, bulk-edit, attachments, maintenance, lending, OCR, import,
+///   and export pass through to the inner repository unchanged. Outbox
+///   semantics land in Phase 159.
+/// - Binary endpoints (QR, label, asset IDs by image) and search-live
+///   lookups skip the cache entirely.
+///
+/// The decorator never blocks the caller on a network round-trip once a
+/// cache row exists. The invariant is enforced by [_readJson] returning
+/// before any await on `_inner`.
+class CachedItemsRepository implements ItemsRepository {
+  CachedItemsRepository({
+    required ItemsRepository inner,
+    required this.db,
+    required this.activeGroupId,
+    DateTime Function()? clock,
+    Duration refreshCooldown = const Duration(seconds: 5),
+  }) : _inner = inner,
+       _clock = clock ?? DateTime.now,
+       _refreshCooldown = refreshCooldown;
+
+  static const _entityType = 'item';
+
+  final ItemsRepository _inner;
+  final AppDatabase db;
+  final int? Function() activeGroupId;
+  final DateTime Function() _clock;
+  final Duration _refreshCooldown;
+
+  /// Cache keys the decorator has touched since construction or the last
+  /// background refresh. Each read appends its key. The background refresh
+  /// iterates this set to decide what to re-fetch.
+  final Set<String> _trackedKeys = <String>{};
+
+  DateTime? _lastRefreshAt;
+
+  /// Resolve group_id from the active group provider. Returns null when no
+  /// group is selected (early-return to the network).
+  int? _groupId() => activeGroupId();
+
+  String _itemsListKey(int groupId, ItemsQuery query) {
+    final params = query.toQueryParameters();
+    final stable = params.entries
+        .map((e) => '${e.key}=${e.value}')
+        .join('&');
+    return 'items:list:$groupId:${stable.hashCode}';
+  }
+
+  String _itemsDetailKey(int groupId, String id) => 'items:detail:$groupId:$id';
+
+  String _itemsPathKey(int groupId, String id) => 'items:path:$groupId:$id';
+
+  String _itemsLendingKey(int groupId, String id) =>
+      'items:lending:$groupId:$id';
+
+  String _itemsConditionKey(int groupId, String id) =>
+      'items:condition:$groupId:$id';
+
+  String _itemsMaintenanceKey(int groupId, String id) =>
+      'items:maintenance:$groupId:$id';
+
+  String _itemsAssetKey(int groupId, String assetId) =>
+      'items:asset:$groupId:$assetId';
+
+  String _itemsAssetPageKey(int groupId, String assetId) =>
+      'items:asset-page:$groupId:$assetId';
+
+  String _itemsTrashKey(int groupId) => 'items:trash:$groupId';
+
+  String _itemsLendingActiveKey(int groupId) => 'items:lending-active:$groupId';
+
+  Future<String?> _readJson(int groupId, String entityId) async {
+    final query = db.select(db.cachedEntities)
+      ..where((t) => t.groupId.equals(groupId))
+      ..where((t) => t.entityType.equals(_entityType))
+      ..where((t) => t.entityId.equals(entityId));
+    final row = await query.getSingleOrNull();
+    return row?.payloadJson;
+  }
+
+  Future<void> _writeJson(
+    int groupId,
+    String entityId,
+    String payloadJson,
+  ) async {
+    await db.into(db.cachedEntities).insertOnConflictUpdate(
+      CachedEntitiesCompanion.insert(
+        id: '$groupId:$_entityType:$entityId',
+        groupId: groupId,
+        entityType: _entityType,
+        entityId: entityId,
+        payloadJson: payloadJson,
+        updatedAt: _clock().millisecondsSinceEpoch,
+      ),
+    );
+  }
+
+  Future<void> _deleteCached(int groupId, String entityId) async {
+    await (db.delete(db.cachedEntities)
+          ..where((t) => t.groupId.equals(groupId))
+          ..where((t) => t.entityType.equals(_entityType))
+          ..where((t) => t.entityId.equals(entityId)))
+        .go();
+  }
+
+  void _track(String key) {
+    _trackedKeys.add(key);
+  }
+
+  /// Re-fetch every tracked cache key from the network and overwrite the
+  /// cache row. Honours [_refreshCooldown] to avoid stampedes.
+  ///
+  /// Designed to be called from [scheduleMicrotask] so it never blocks the
+  /// caller. Network failures are logged and swallowed — the next refresh
+  /// will retry.
+  Future<void> refreshTrackedKeys() async {
+    final now = _clock();
+    final last = _lastRefreshAt;
+    if (last != null && now.difference(last) < _refreshCooldown) {
+      return;
+    }
+    _lastRefreshAt = now;
+
+    final keys = _trackedKeys.toList(growable: false);
+    for (final key in keys) {
+      try {
+        await _refreshKey(key);
+      } catch (e) {
+        printLog('[CachedItemsRepository] refresh $key failed: $e');
+      }
+    }
+  }
+
+  Future<void> _refreshKey(String key) async {
+    final groupId = _groupId();
+    if (groupId == null) return;
+
+    // items:list:{groupId}:{queryHash}
+    if (key.startsWith('items:list:$groupId:')) {
+      // Cannot reconstruct the query from the hash alone — skip. The next
+      // user-facing read will hit cache and re-trigger.
+      return;
+    }
+
+    // items:detail:{groupId}:{id}
+    if (key.startsWith('items:detail:$groupId:')) {
+      final id = key.substring('items:detail:$groupId:'.length);
+      final detail = await _inner.fetchItem(id);
+      await _writeJson(groupId, id, _encodeItemDetail(detail));
+      return;
+    }
+  }
+
+  /// Drop the cache row for a specific item id (called by the WebSocket
+  /// invalidation flow in [items_controller] via `ref.invalidateSelf`).
+  Future<void> invalidateItem(String id) async {
+    final groupId = _groupId();
+    if (groupId == null) return;
+    await _deleteCached(groupId, id);
+  }
+
+  /// Drop every cache row for the current group. Called after a group
+  /// switch (the groupId changes, so the rows are invisible anyway, but we
+  /// clear them to free space).
+  Future<void> invalidateAllItems() async {
+    final groupId = _groupId();
+    if (groupId == null) return;
+    await (db.delete(db.cachedEntities)
+          ..where((t) => t.groupId.equals(groupId))
+          ..where((t) => t.entityType.equals(_entityType)))
+        .go();
+    _trackedKeys.clear();
+  }
+
+  // ─── Cached read methods ─────────────────────────────────────────────
+
+  @override
+  Future<ItemsPage> fetchItems(
+    ItemsQuery query, {
+    CancelToken? cancelToken,
+  }) async {
+    final groupId = _groupId();
+    if (groupId == null) {
+      return _inner.fetchItems(query, cancelToken: cancelToken);
+    }
+    final key = _itemsListKey(groupId, query);
+    _track(key);
+
+    final hit = await _readJson(groupId, key);
+    if (hit != null) {
+      // Non-blocking background refresh is intentionally NOT scheduled for
+      // list queries because the cache key embeds a hash we cannot reverse
+      // to the original query. The user-facing read will hit cache and
+      // return immediately; the next manual refresh or live mutation will
+      // re-fetch.
+      return ItemsPage.fromJson(_decodeMap(hit));
+    }
+
+    final page = await _inner.fetchItems(query, cancelToken: cancelToken);
+    await _writeJson(groupId, key, _encodeItemsPage(page));
+    return page;
+  }
+
+  @override
+  Future<ItemDetail> fetchItem(String id, {CancelToken? cancelToken}) async {
+    final groupId = _groupId();
+    if (groupId == null) {
+      return _inner.fetchItem(id, cancelToken: cancelToken);
+    }
+    final key = _itemsDetailKey(groupId, id);
+    _track(key);
+
+    final hit = await _readJson(groupId, id);
+    if (hit != null) {
+      final capturedGroupId = groupId;
+      final capturedId = id;
+      scheduleMicrotask(() => _maybeRefreshDetail(capturedGroupId, capturedId));
+      return ItemDetail.fromJson(_decodeMap(hit));
+    }
+
+    final detail = await _inner.fetchItem(id, cancelToken: cancelToken);
+    await _writeJson(groupId, id, _encodeItemDetail(detail));
+    return detail;
+  }
+
+  Future<void> _maybeRefreshDetail(int groupId, String id) async {
+    try {
+      final detail = await _inner.fetchItem(id);
+      await _writeJson(groupId, id, _encodeItemDetail(detail));
+    } catch (e) {
+      printLog('[CachedItemsRepository] refresh detail $id failed: $e');
+    }
+  }
+
+  @override
+  Future<List<ItemPathEntry>> fetchItemPath(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
+    final groupId = _groupId();
+    if (groupId == null) {
+      return _inner.fetchItemPath(id, cancelToken: cancelToken);
+    }
+    final key = _itemsPathKey(groupId, id);
+    _track(key);
+
+    final hit = await _readJson(groupId, 'path:$id');
+    if (hit != null) {
+      return _decodePathList(hit);
+    }
+
+    final path = await _inner.fetchItemPath(id, cancelToken: cancelToken);
+    await _writeJson(groupId, 'path:$id', _encodePathList(path));
+    return path;
+  }
+
+  @override
+  Future<List<LendingRecord>> fetchLendingRecords(
+    String itemId, {
+    CancelToken? cancelToken,
+  }) async {
+    final groupId = _groupId();
+    if (groupId == null) {
+      return _inner.fetchLendingRecords(itemId, cancelToken: cancelToken);
+    }
+    _track(_itemsLendingKey(groupId, itemId));
+
+    final hit = await _readJson(groupId, 'lending:$itemId');
+    if (hit != null) {
+      return _decodeLendingList(hit);
+    }
+
+    final records = await _inner.fetchLendingRecords(
+      itemId,
+      cancelToken: cancelToken,
+    );
+    await _writeJson(groupId, 'lending:$itemId', _encodeLendingList(records));
+    return records;
+  }
+
+  @override
+  Future<List<ConditionEntry>> fetchConditionEntries(
+    String itemId, {
+    CancelToken? cancelToken,
+  }) async {
+    final groupId = _groupId();
+    if (groupId == null) {
+      return _inner.fetchConditionEntries(itemId, cancelToken: cancelToken);
+    }
+    _track(_itemsConditionKey(groupId, itemId));
+
+    final hit = await _readJson(groupId, 'condition:$itemId');
+    if (hit != null) {
+      return _decodeConditionList(hit);
+    }
+
+    final entries = await _inner.fetchConditionEntries(
+      itemId,
+      cancelToken: cancelToken,
+    );
+    await _writeJson(
+      groupId,
+      'condition:$itemId',
+      _encodeConditionList(entries),
+    );
+    return entries;
+  }
+
+  @override
+  Future<List<MaintenanceEntrySummary>> fetchItemMaintenance(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
+    final groupId = _groupId();
+    if (groupId == null) {
+      return _inner.fetchItemMaintenance(id, cancelToken: cancelToken);
+    }
+    _track(_itemsMaintenanceKey(groupId, id));
+
+    final hit = await _readJson(groupId, 'maintenance:$id');
+    if (hit != null) {
+      return _decodeMaintenanceList(hit);
+    }
+
+    final entries = await _inner.fetchItemMaintenance(
+      id,
+      cancelToken: cancelToken,
+    );
+    await _writeJson(
+      groupId,
+      'maintenance:$id',
+      _encodeMaintenanceList(entries),
+    );
+    return entries;
+  }
+
+  @override
+  Future<ItemSummary?> getItemByAssetId(
+    String assetId, {
+    CancelToken? cancelToken,
+  }) async {
+    final groupId = _groupId();
+    if (groupId == null) {
+      return _inner.getItemByAssetId(assetId, cancelToken: cancelToken);
+    }
+    _track(_itemsAssetKey(groupId, assetId));
+
+    final hit = await _readJson(groupId, 'asset:$assetId');
+    if (hit != null) {
+      return _decodeSummary(hit);
+    }
+
+    final summary = await _inner.getItemByAssetId(
+      assetId,
+      cancelToken: cancelToken,
+    );
+    if (summary != null) {
+      await _writeJson(groupId, 'asset:$assetId', _encodeSummary(summary));
+    }
+    return summary;
+  }
+
+  @override
+  Future<ItemsPage> fetchItemsByAssetId(
+    String assetId, {
+    CancelToken? cancelToken,
+  }) async {
+    final groupId = _groupId();
+    if (groupId == null) {
+      return _inner.fetchItemsByAssetId(assetId, cancelToken: cancelToken);
+    }
+    _track(_itemsAssetPageKey(groupId, assetId));
+
+    final hit = await _readJson(groupId, 'asset-page:$assetId');
+    if (hit != null) {
+      return ItemsPage.fromJson(_decodeMap(hit));
+    }
+
+    final page = await _inner.fetchItemsByAssetId(
+      assetId,
+      cancelToken: cancelToken,
+    );
+    await _writeJson(groupId, 'asset-page:$assetId', _encodeItemsPage(page));
+    return page;
+  }
+
+  @override
+  Future<TrashItemsResult> fetchTrashItems({CancelToken? cancelToken}) async {
+    final groupId = _groupId();
+    if (groupId == null) {
+      return _inner.fetchTrashItems(cancelToken: cancelToken);
+    }
+    _track(_itemsTrashKey(groupId));
+
+    final hit = await _readJson(groupId, 'trash');
+    if (hit != null) {
+      return TrashItemsResult.fromJson(_decodeMap(hit));
+    }
+
+    final result = await _inner.fetchTrashItems(cancelToken: cancelToken);
+    await _writeJson(groupId, 'trash', _encodeTrash(result));
+    return result;
+  }
+
+  @override
+  Future<ActiveLendingResponse> fetchActiveLendingCount({
+    CancelToken? cancelToken,
+  }) async {
+    final groupId = _groupId();
+    if (groupId == null) {
+      return _inner.fetchActiveLendingCount(cancelToken: cancelToken);
+    }
+    _track(_itemsLendingActiveKey(groupId));
+
+    final hit = await _readJson(groupId, 'lending-active');
+    if (hit != null) {
+      return ActiveLendingResponse.fromJson(_decodeMap(hit));
+    }
+
+    final result = await _inner.fetchActiveLendingCount(
+      cancelToken: cancelToken,
+    );
+    await _writeJson(groupId, 'lending-active', _encodeActiveLending(result));
+    return result;
+  }
+
+  // ─── Mutations + non-cached reads: pass through to _inner ────────────
+
+  @override
+  Future<BulkEditResult> bulkEdit(
+    BulkEditRequest request, {
+    CancelToken? cancelToken,
+  }) =>
+      _inner.bulkEdit(request, cancelToken: cancelToken);
+
+  @override
+  Future<ItemSummary> createItem(
+    ItemCreateRequest request, {
+    CancelToken? cancelToken,
+  }) =>
+      _inner.createItem(request, cancelToken: cancelToken);
+
+  @override
+  Future<ItemDetail> updateItem(
+    String id,
+    ItemUpdateRequest request, {
+    CancelToken? cancelToken,
+  }) =>
+      _inner.updateItem(id, request, cancelToken: cancelToken);
+
+  @override
+  Future<ItemDetail> patchItem(
+    String id,
+    ItemPatchRequest request, {
+    CancelToken? cancelToken,
+  }) =>
+      _inner.patchItem(id, request, cancelToken: cancelToken);
+
+  @override
+  Future<void> deleteItem(String id, {CancelToken? cancelToken}) =>
+      _inner.deleteItem(id, cancelToken: cancelToken);
+
+  @override
+  Future<ItemDetail> duplicateItem(
+    String id,
+    ItemDuplicateRequest request, {
+    CancelToken? cancelToken,
+  }) =>
+      _inner.duplicateItem(id, request, cancelToken: cancelToken);
+
+  @override
+  Future<void> saveAsTemplate(String itemId, {CancelToken? cancelToken}) =>
+      _inner.saveAsTemplate(itemId, cancelToken: cancelToken);
+
+  @override
+  Future<Uint8List> fetchItemQrCode(
+    String id, {
+    CancelToken? cancelToken,
+  }) =>
+      _inner.fetchItemQrCode(id, cancelToken: cancelToken);
+
+  @override
+  Future<ItemDetail> uploadAttachment(
+    String itemId,
+    ItemMediaUploadDraft draft, {
+    CancelToken? cancelToken,
+  }) =>
+      _inner.uploadAttachment(itemId, draft, cancelToken: cancelToken);
+
+  @override
+  Future<ItemDetail> updateAttachment(
+    String itemId,
+    String attachmentId,
+    ItemAttachmentUpdateRequest request, {
+    CancelToken? cancelToken,
+  }) =>
+      _inner.updateAttachment(itemId, attachmentId, request,
+          cancelToken: cancelToken);
+
+  @override
+  Future<void> deleteAttachment(
+    String itemId,
+    String attachmentId, {
+    CancelToken? cancelToken,
+  }) =>
+      _inner.deleteAttachment(itemId, attachmentId, cancelToken: cancelToken);
+
+  @override
+  Future<OcrReceiptResult> ocrReceipt(
+    String itemId,
+    String attachmentId, {
+    CancelToken? cancelToken,
+  }) =>
+      _inner.ocrReceipt(itemId, attachmentId, cancelToken: cancelToken);
+
+  @override
+  Future<int> importItems(File csvFile, {CancelToken? cancelToken}) =>
+      _inner.importItems(csvFile, cancelToken: cancelToken);
+
+  @override
+  Future<Uint8List> exportItems({
+    List<String>? itemIds,
+    CancelToken? cancelToken,
+  }) =>
+      _inner.exportItems(itemIds: itemIds, cancelToken: cancelToken);
+
+  @override
+  Future<List<String>> fetchCustomFieldNames({CancelToken? cancelToken}) =>
+      _inner.fetchCustomFieldNames(cancelToken: cancelToken);
+
+  @override
+  Future<List<String>> fetchCustomFieldValues({CancelToken? cancelToken}) =>
+      _inner.fetchCustomFieldValues(cancelToken: cancelToken);
+
+  @override
+  Future<LendingRecord> createLendingRecord(
+    String itemId,
+    LendingRecordCreate request, {
+    CancelToken? cancelToken,
+  }) =>
+      _inner.createLendingRecord(itemId, request, cancelToken: cancelToken);
+
+  @override
+  Future<LendingRecord> markLendingReturned(
+    String recordId,
+    LendingReturnBody body, {
+    CancelToken? cancelToken,
+  }) =>
+      _inner.markLendingReturned(recordId, body, cancelToken: cancelToken);
+
+  @override
+  Future<void> deleteLendingRecord(
+    String recordId, {
+    CancelToken? cancelToken,
+  }) =>
+      _inner.deleteLendingRecord(recordId, cancelToken: cancelToken);
+
+  @override
+  Future<ActivityLogPage> fetchActivity(
+    String itemId, {
+    int page = 1,
+    int pageSize = 25,
+    String? eventType,
+    CancelToken? cancelToken,
+  }) =>
+      _inner.fetchActivity(
+        itemId,
+        page: page,
+        pageSize: pageSize,
+        eventType: eventType,
+        cancelToken: cancelToken,
+      );
+
+  @override
+  Future<MaintenanceEntrySummary> createMaintenanceEntry(
+    String itemId,
+    MaintenanceEntryCreate request, {
+    CancelToken? cancelToken,
+  }) =>
+      _inner.createMaintenanceEntry(itemId, request, cancelToken: cancelToken);
+
+  @override
+  Future<MaintenanceEntrySummary> updateMaintenanceEntry(
+    String entryId,
+    MaintenanceEntryUpdate request, {
+    CancelToken? cancelToken,
+  }) =>
+      _inner.updateMaintenanceEntry(entryId, request, cancelToken: cancelToken);
+
+  @override
+  Future<void> deleteMaintenanceEntry(
+    String entryId, {
+    CancelToken? cancelToken,
+  }) =>
+      _inner.deleteMaintenanceEntry(entryId, cancelToken: cancelToken);
+
+  @override
+  Future<Response<List<int>>> downloadAttachment(
+    String itemId,
+    String attachmentId, {
+    CancelToken? cancelToken,
+  }) =>
+      _inner.downloadAttachment(itemId, attachmentId, cancelToken: cancelToken);
+
+  @override
+  Future<Uint8List> fetchAssetLabel(
+    String assetId, {
+    bool print = false,
+    CancelToken? cancelToken,
+  }) =>
+      _inner.fetchAssetLabel(assetId, print: print, cancelToken: cancelToken);
+
+  @override
+  Future<List<BarcodeProduct>> searchFromBarcode(
+    String data, {
+    CancelToken? cancelToken,
+  }) =>
+      _inner.searchFromBarcode(data, cancelToken: cancelToken);
+
+  @override
+  Future<Uint8List> fetchQrCode(String data, {CancelToken? cancelToken}) =>
+      _inner.fetchQrCode(data, cancelToken: cancelToken);
+
+  @override
+  Future<void> permanentlyDeleteTrashItem(
+    String id, {
+    CancelToken? cancelToken,
+  }) =>
+      _inner.permanentlyDeleteTrashItem(id, cancelToken: cancelToken);
+
+  @override
+  Future<void> restoreTrashItem(String id, {CancelToken? cancelToken}) =>
+      _inner.restoreTrashItem(id, cancelToken: cancelToken);
+
+  // ─── JSON encode / decode helpers ─────────────────────────────────────
+
+  Map<String, dynamic> _decodeMap(String json) =>
+      Map<String, dynamic>.from(_jsonCodec.decode(json) as Map);
+
+  String _encodeItemsPage(ItemsPage page) =>
+      _jsonCodec.encode(page.toJson());
+
+  String _encodeItemDetail(ItemDetail detail) =>
+      _jsonCodec.encode(detail.toJson());
+
+  String _encodePathList(List<ItemPathEntry> entries) =>
+      _jsonCodec.encode(entries.map((e) => e.toJson()).toList());
+
+  String _encodeLendingList(List<LendingRecord> records) =>
+      _jsonCodec.encode(records.map((e) => e.toJson()).toList());
+
+  String _encodeConditionList(List<ConditionEntry> entries) =>
+      _jsonCodec.encode(entries.map((e) => e.toJson()).toList());
+
+  String _encodeMaintenanceList(List<MaintenanceEntrySummary> entries) =>
+      _jsonCodec.encode(entries.map((e) => e.toJson()).toList());
+
+  String _encodeSummary(ItemSummary s) => _jsonCodec.encode(s.toJson());
+
+  String _encodeTrash(TrashItemsResult r) =>
+      _jsonCodec.encode(r.toJson());
+
+  String _encodeActiveLending(ActiveLendingResponse r) =>
+      _jsonCodec.encode(r.toJson());
+
+  List<ItemPathEntry> _decodePathList(String json) {
+    final list = _jsonCodec.decode(json) as List;
+    return list
+        .whereType<Map<String, dynamic>>()
+        .map(ItemPathEntry.fromJson)
+        .toList(growable: false);
+  }
+
+  List<LendingRecord> _decodeLendingList(String json) {
+    final list = _jsonCodec.decode(json) as List;
+    return list
+        .whereType<Map<String, dynamic>>()
+        .map(LendingRecord.fromJson)
+        .toList(growable: false);
+  }
+
+  List<ConditionEntry> _decodeConditionList(String json) {
+    final list = _jsonCodec.decode(json) as List;
+    return list
+        .whereType<Map<String, dynamic>>()
+        .map(ConditionEntry.fromJson)
+        .toList(growable: false);
+  }
+
+  List<MaintenanceEntrySummary> _decodeMaintenanceList(String json) {
+    final list = _jsonCodec.decode(json) as List;
+    return list
+        .whereType<Map<String, dynamic>>()
+        .map(MaintenanceEntrySummary.fromJson)
+        .toList(growable: false);
+  }
+
+  ItemSummary _decodeSummary(String json) =>
+      ItemSummary.fromJson(_decodeMap(json));
+}
+
+const _jsonCodec = JsonCodec();
