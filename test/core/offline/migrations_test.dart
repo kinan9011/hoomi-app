@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/offline/hoomi_offline_database.dart';
@@ -53,11 +54,11 @@ void main() {
       expect(afterRows.last.createdAt, 1700000005);
     });
 
-    test('fresh AppDatabase starts at schemaVersion=2 with all three tables',
+    test('fresh AppDatabase starts at schemaVersion=3 with all three tables',
         () async {
       final db = AppDatabase.forTesting(NativeDatabase.memory());
       addTearDown(db.close);
-      expect(db.schemaVersion, 2);
+      expect(db.schemaVersion, 3);
       expect(await db.select(db.cachedEntities).get(), isEmpty);
       expect(await db.select(db.syncCursors).get(), isEmpty);
       expect(await db.select(db.outboxEntries).get(), isEmpty);
@@ -84,6 +85,60 @@ void main() {
       expect(row.groupId, 2);
       expect(row.operation, 'delete');
       expect(row.attempts, 0);
+    });
+
+    test('schemaVersion=3: idempotency_key is unique', () async {
+      final db = AppDatabase.forTesting(NativeDatabase.memory());
+      addTearDown(db.close);
+
+      await db.into(db.outboxEntries).insert(
+        OutboxEntriesCompanion.insert(
+          id: 'u-1',
+          groupId: 1,
+          entityType: 'item',
+          operation: 'create',
+          payloadJson: '{}',
+          createdAt: 1,
+          idempotencyKey: Value('idem-aaa'),
+        ),
+      );
+
+      // Duplicate idempotency key must throw.
+      await expectLater(
+        db.into(db.outboxEntries).insert(
+          OutboxEntriesCompanion.insert(
+            id: 'u-2',
+            groupId: 1,
+            entityType: 'item',
+            operation: 'create',
+            payloadJson: '{}',
+            createdAt: 2,
+            idempotencyKey: Value('idem-aaa'),
+          ),
+        ),
+        throwsA(anything),
+      );
+    });
+
+    test('schemaVersion=3: status defaults to pending', () async {
+      final db = AppDatabase.forTesting(NativeDatabase.memory());
+      addTearDown(db.close);
+
+      await db.into(db.outboxEntries).insert(
+        OutboxEntriesCompanion.insert(
+          id: 's-1',
+          groupId: 1,
+          entityType: 'item',
+          operation: 'create',
+          payloadJson: '{}',
+          createdAt: 1,
+        ),
+      );
+
+      final row = await (db.select(
+        db.outboxEntries,
+      )..where((t) => t.id.equals('s-1'))).getSingle();
+      expect(row.status, 'pending');
     });
 
     test('schemaVersion=2 includes the onUpgrade outbox index', () async {

@@ -21,7 +21,7 @@ void main() {
       expect(db.cachedEntities, isNotNull);
       expect(db.syncCursors, isNotNull);
       expect(db.outboxEntries, isNotNull);
-      expect(db.schemaVersion, 2);
+      expect(db.schemaVersion, 3);
     });
 
     test('insert + read back a cached entity row', () async {

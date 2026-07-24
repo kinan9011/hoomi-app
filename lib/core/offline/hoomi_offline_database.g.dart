@@ -865,6 +865,38 @@ class $OutboxEntriesTable extends OutboxEntries
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _idempotencyKeyMeta = const VerificationMeta(
+    'idempotencyKey',
+  );
+  @override
+  late final GeneratedColumn<String> idempotencyKey = GeneratedColumn<String>(
+    'idempotency_key',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _sessionIdMeta = const VerificationMeta(
+    'sessionId',
+  );
+  @override
+  late final GeneratedColumn<String> sessionId = GeneratedColumn<String>(
+    'session_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('pending'),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -874,6 +906,9 @@ class $OutboxEntriesTable extends OutboxEntries
     payloadJson,
     attempts,
     createdAt,
+    idempotencyKey,
+    sessionId,
+    status,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -941,6 +976,27 @@ class $OutboxEntriesTable extends OutboxEntries
     } else if (isInserting) {
       context.missing(_createdAtMeta);
     }
+    if (data.containsKey('idempotency_key')) {
+      context.handle(
+        _idempotencyKeyMeta,
+        idempotencyKey.isAcceptableOrUnknown(
+          data['idempotency_key']!,
+          _idempotencyKeyMeta,
+        ),
+      );
+    }
+    if (data.containsKey('session_id')) {
+      context.handle(
+        _sessionIdMeta,
+        sessionId.isAcceptableOrUnknown(data['session_id']!, _sessionIdMeta),
+      );
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    }
     return context;
   }
 
@@ -978,6 +1034,18 @@ class $OutboxEntriesTable extends OutboxEntries
         DriftSqlType.int,
         data['${effectivePrefix}created_at'],
       )!,
+      idempotencyKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}idempotency_key'],
+      ),
+      sessionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}session_id'],
+      ),
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
     );
   }
 
@@ -995,6 +1063,9 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
   final String payloadJson;
   final int attempts;
   final int createdAt;
+  final String? idempotencyKey;
+  final String? sessionId;
+  final String status;
   const OutboxEntry({
     required this.id,
     required this.groupId,
@@ -1003,6 +1074,9 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
     required this.payloadJson,
     required this.attempts,
     required this.createdAt,
+    this.idempotencyKey,
+    this.sessionId,
+    required this.status,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1014,6 +1088,13 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
     map['payload_json'] = Variable<String>(payloadJson);
     map['attempts'] = Variable<int>(attempts);
     map['created_at'] = Variable<int>(createdAt);
+    if (!nullToAbsent || idempotencyKey != null) {
+      map['idempotency_key'] = Variable<String>(idempotencyKey);
+    }
+    if (!nullToAbsent || sessionId != null) {
+      map['session_id'] = Variable<String>(sessionId);
+    }
+    map['status'] = Variable<String>(status);
     return map;
   }
 
@@ -1026,6 +1107,13 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
       payloadJson: Value(payloadJson),
       attempts: Value(attempts),
       createdAt: Value(createdAt),
+      idempotencyKey: idempotencyKey == null && nullToAbsent
+          ? const Value.absent()
+          : Value(idempotencyKey),
+      sessionId: sessionId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sessionId),
+      status: Value(status),
     );
   }
 
@@ -1042,6 +1130,9 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
       payloadJson: serializer.fromJson<String>(json['payloadJson']),
       attempts: serializer.fromJson<int>(json['attempts']),
       createdAt: serializer.fromJson<int>(json['createdAt']),
+      idempotencyKey: serializer.fromJson<String?>(json['idempotencyKey']),
+      sessionId: serializer.fromJson<String?>(json['sessionId']),
+      status: serializer.fromJson<String>(json['status']),
     );
   }
   @override
@@ -1055,6 +1146,9 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
       'payloadJson': serializer.toJson<String>(payloadJson),
       'attempts': serializer.toJson<int>(attempts),
       'createdAt': serializer.toJson<int>(createdAt),
+      'idempotencyKey': serializer.toJson<String?>(idempotencyKey),
+      'sessionId': serializer.toJson<String?>(sessionId),
+      'status': serializer.toJson<String>(status),
     };
   }
 
@@ -1066,6 +1160,9 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
     String? payloadJson,
     int? attempts,
     int? createdAt,
+    Value<String?> idempotencyKey = const Value.absent(),
+    Value<String?> sessionId = const Value.absent(),
+    String? status,
   }) => OutboxEntry(
     id: id ?? this.id,
     groupId: groupId ?? this.groupId,
@@ -1074,6 +1171,11 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
     payloadJson: payloadJson ?? this.payloadJson,
     attempts: attempts ?? this.attempts,
     createdAt: createdAt ?? this.createdAt,
+    idempotencyKey: idempotencyKey.present
+        ? idempotencyKey.value
+        : this.idempotencyKey,
+    sessionId: sessionId.present ? sessionId.value : this.sessionId,
+    status: status ?? this.status,
   );
   OutboxEntry copyWithCompanion(OutboxEntriesCompanion data) {
     return OutboxEntry(
@@ -1088,6 +1190,11 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
           : this.payloadJson,
       attempts: data.attempts.present ? data.attempts.value : this.attempts,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      idempotencyKey: data.idempotencyKey.present
+          ? data.idempotencyKey.value
+          : this.idempotencyKey,
+      sessionId: data.sessionId.present ? data.sessionId.value : this.sessionId,
+      status: data.status.present ? data.status.value : this.status,
     );
   }
 
@@ -1100,7 +1207,10 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
           ..write('operation: $operation, ')
           ..write('payloadJson: $payloadJson, ')
           ..write('attempts: $attempts, ')
-          ..write('createdAt: $createdAt')
+          ..write('createdAt: $createdAt, ')
+          ..write('idempotencyKey: $idempotencyKey, ')
+          ..write('sessionId: $sessionId, ')
+          ..write('status: $status')
           ..write(')'))
         .toString();
   }
@@ -1114,6 +1224,9 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
     payloadJson,
     attempts,
     createdAt,
+    idempotencyKey,
+    sessionId,
+    status,
   );
   @override
   bool operator ==(Object other) =>
@@ -1125,7 +1238,10 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
           other.operation == this.operation &&
           other.payloadJson == this.payloadJson &&
           other.attempts == this.attempts &&
-          other.createdAt == this.createdAt);
+          other.createdAt == this.createdAt &&
+          other.idempotencyKey == this.idempotencyKey &&
+          other.sessionId == this.sessionId &&
+          other.status == this.status);
 }
 
 class OutboxEntriesCompanion extends UpdateCompanion<OutboxEntry> {
@@ -1136,6 +1252,9 @@ class OutboxEntriesCompanion extends UpdateCompanion<OutboxEntry> {
   final Value<String> payloadJson;
   final Value<int> attempts;
   final Value<int> createdAt;
+  final Value<String?> idempotencyKey;
+  final Value<String?> sessionId;
+  final Value<String> status;
   final Value<int> rowid;
   const OutboxEntriesCompanion({
     this.id = const Value.absent(),
@@ -1145,6 +1264,9 @@ class OutboxEntriesCompanion extends UpdateCompanion<OutboxEntry> {
     this.payloadJson = const Value.absent(),
     this.attempts = const Value.absent(),
     this.createdAt = const Value.absent(),
+    this.idempotencyKey = const Value.absent(),
+    this.sessionId = const Value.absent(),
+    this.status = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   OutboxEntriesCompanion.insert({
@@ -1155,6 +1277,9 @@ class OutboxEntriesCompanion extends UpdateCompanion<OutboxEntry> {
     required String payloadJson,
     this.attempts = const Value.absent(),
     required int createdAt,
+    this.idempotencyKey = const Value.absent(),
+    this.sessionId = const Value.absent(),
+    this.status = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        groupId = Value(groupId),
@@ -1170,6 +1295,9 @@ class OutboxEntriesCompanion extends UpdateCompanion<OutboxEntry> {
     Expression<String>? payloadJson,
     Expression<int>? attempts,
     Expression<int>? createdAt,
+    Expression<String>? idempotencyKey,
+    Expression<String>? sessionId,
+    Expression<String>? status,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1180,6 +1308,9 @@ class OutboxEntriesCompanion extends UpdateCompanion<OutboxEntry> {
       if (payloadJson != null) 'payload_json': payloadJson,
       if (attempts != null) 'attempts': attempts,
       if (createdAt != null) 'created_at': createdAt,
+      if (idempotencyKey != null) 'idempotency_key': idempotencyKey,
+      if (sessionId != null) 'session_id': sessionId,
+      if (status != null) 'status': status,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1192,6 +1323,9 @@ class OutboxEntriesCompanion extends UpdateCompanion<OutboxEntry> {
     Value<String>? payloadJson,
     Value<int>? attempts,
     Value<int>? createdAt,
+    Value<String?>? idempotencyKey,
+    Value<String?>? sessionId,
+    Value<String>? status,
     Value<int>? rowid,
   }) {
     return OutboxEntriesCompanion(
@@ -1202,6 +1336,9 @@ class OutboxEntriesCompanion extends UpdateCompanion<OutboxEntry> {
       payloadJson: payloadJson ?? this.payloadJson,
       attempts: attempts ?? this.attempts,
       createdAt: createdAt ?? this.createdAt,
+      idempotencyKey: idempotencyKey ?? this.idempotencyKey,
+      sessionId: sessionId ?? this.sessionId,
+      status: status ?? this.status,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1230,6 +1367,15 @@ class OutboxEntriesCompanion extends UpdateCompanion<OutboxEntry> {
     if (createdAt.present) {
       map['created_at'] = Variable<int>(createdAt.value);
     }
+    if (idempotencyKey.present) {
+      map['idempotency_key'] = Variable<String>(idempotencyKey.value);
+    }
+    if (sessionId.present) {
+      map['session_id'] = Variable<String>(sessionId.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1246,6 +1392,9 @@ class OutboxEntriesCompanion extends UpdateCompanion<OutboxEntry> {
           ..write('payloadJson: $payloadJson, ')
           ..write('attempts: $attempts, ')
           ..write('createdAt: $createdAt, ')
+          ..write('idempotencyKey: $idempotencyKey, ')
+          ..write('sessionId: $sessionId, ')
+          ..write('status: $status, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -1703,6 +1852,9 @@ typedef $$OutboxEntriesTableCreateCompanionBuilder =
       required String payloadJson,
       Value<int> attempts,
       required int createdAt,
+      Value<String?> idempotencyKey,
+      Value<String?> sessionId,
+      Value<String> status,
       Value<int> rowid,
     });
 typedef $$OutboxEntriesTableUpdateCompanionBuilder =
@@ -1714,6 +1866,9 @@ typedef $$OutboxEntriesTableUpdateCompanionBuilder =
       Value<String> payloadJson,
       Value<int> attempts,
       Value<int> createdAt,
+      Value<String?> idempotencyKey,
+      Value<String?> sessionId,
+      Value<String> status,
       Value<int> rowid,
     });
 
@@ -1758,6 +1913,21 @@ class $$OutboxEntriesTableFilterComposer
 
   ColumnFilters<int> get createdAt => $composableBuilder(
     column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sessionId => $composableBuilder(
+    column: $table.sessionId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -1805,6 +1975,21 @@ class $$OutboxEntriesTableOrderingComposer
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sessionId => $composableBuilder(
+    column: $table.sessionId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$OutboxEntriesTableAnnotationComposer
@@ -1840,6 +2025,17 @@ class $$OutboxEntriesTableAnnotationComposer
 
   GeneratedColumn<int> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get sessionId =>
+      $composableBuilder(column: $table.sessionId, builder: (column) => column);
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
 }
 
 class $$OutboxEntriesTableTableManager
@@ -1880,6 +2076,9 @@ class $$OutboxEntriesTableTableManager
                 Value<String> payloadJson = const Value.absent(),
                 Value<int> attempts = const Value.absent(),
                 Value<int> createdAt = const Value.absent(),
+                Value<String?> idempotencyKey = const Value.absent(),
+                Value<String?> sessionId = const Value.absent(),
+                Value<String> status = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => OutboxEntriesCompanion(
                 id: id,
@@ -1889,6 +2088,9 @@ class $$OutboxEntriesTableTableManager
                 payloadJson: payloadJson,
                 attempts: attempts,
                 createdAt: createdAt,
+                idempotencyKey: idempotencyKey,
+                sessionId: sessionId,
+                status: status,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -1900,6 +2102,9 @@ class $$OutboxEntriesTableTableManager
                 required String payloadJson,
                 Value<int> attempts = const Value.absent(),
                 required int createdAt,
+                Value<String?> idempotencyKey = const Value.absent(),
+                Value<String?> sessionId = const Value.absent(),
+                Value<String> status = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => OutboxEntriesCompanion.insert(
                 id: id,
@@ -1909,6 +2114,9 @@ class $$OutboxEntriesTableTableManager
                 payloadJson: payloadJson,
                 attempts: attempts,
                 createdAt: createdAt,
+                idempotencyKey: idempotencyKey,
+                sessionId: sessionId,
+                status: status,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
