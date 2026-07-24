@@ -6,6 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 
+import 'core/offline/client_id_generator.dart';
+import 'core/offline/pending_sync_exception.dart';
 import 'features/payments/data/payment_repository.dart';
 import 'features/payments/data/subscription_status_notifier.dart';
 import 'features/payments/models/subscription_models.dart';
@@ -105,6 +107,14 @@ class _HoomiAppState extends ConsumerState<HoomiApp> {
           return;
         }
         final id = uri.pathSegments.first;
+        if (ClientIdGenerator.isClientId(id)) {
+          printLog('[App] deep link items: client- id blocked ($id)');
+          if (!mounted) return;
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(PendingSyncException(id).toString())),
+          );
+          return;
+        }
         router.go(Routes.itemsDetail_(id: id));
 
       case 'locations':

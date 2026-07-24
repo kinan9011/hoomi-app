@@ -13,6 +13,7 @@ import '../../../core/offline/client_id_generator.dart';
 import '../../../core/offline/hoomi_offline_database.dart';
 import '../../../core/offline/outbox_controller.dart';
 import '../../../core/offline/outbox_operation.dart';
+import '../../../core/offline/pending_sync_guard.dart';
 import '../../../core/offline/pending_sync_registry.dart';
 import '../models/item_models.dart';
 import 'items_repository.dart';
@@ -42,12 +43,14 @@ class CachedItemsRepository implements ItemsRepository {
     OutboxController? outbox,
     LocalMutationEvent? localMutationBus,
     PendingSyncRegistry? pendingSyncRegistry,
+    PendingSyncGuard? pendingSyncGuard,
     DateTime Function()? clock,
     Duration refreshCooldown = const Duration(seconds: 5),
   }) : _inner = inner,
        _outbox = outbox,
        _localMutationBus = localMutationBus,
        _pendingSyncRegistry = pendingSyncRegistry,
+       _pendingSyncGuard = pendingSyncGuard,
        _clock = clock ?? DateTime.now,
        _refreshCooldown = refreshCooldown;
 
@@ -59,6 +62,7 @@ class CachedItemsRepository implements ItemsRepository {
   final OutboxController? _outbox;
   final LocalMutationEvent? _localMutationBus;
   final PendingSyncRegistry? _pendingSyncRegistry;
+  final PendingSyncGuard? _pendingSyncGuard;
   final DateTime Function() _clock;
   final Duration _refreshCooldown;
 
@@ -640,8 +644,39 @@ class CachedItemsRepository implements ItemsRepository {
   Future<Uint8List> fetchItemQrCode(
     String id, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.fetchItemQrCode(id, cancelToken: cancelToken);
+  }) {
+    _pendingSyncGuard?.assertReady(id);
+    return _inner.fetchItemQrCode(id, cancelToken: cancelToken);
+  }
+
+  @override
+  Future<Uint8List> fetchAssetLabel(
+    String assetId, {
+    bool print = false,
+    CancelToken? cancelToken,
+  }) {
+    _pendingSyncGuard?.assertReady(assetId);
+    return _inner.fetchAssetLabel(
+      assetId,
+      print: print,
+      cancelToken: cancelToken,
+    );
+  }
+
+  @override
+  Future<Uint8List> fetchQrCode(String data, {CancelToken? cancelToken}) {
+    _pendingSyncGuard?.assertReady(data);
+    return _inner.fetchQrCode(data, cancelToken: cancelToken);
+  }
+
+  /// True when the entity id is either a `client-` placeholder or is in
+  /// the pending-sync registry. UI uses this to grey out QR / print /
+  /// share buttons.
+  bool isBlocked(String entityId) {
+    final guard = _pendingSyncGuard;
+    if (guard == null) return ClientIdGenerator.isClientId(entityId);
+    return guard.isPending(entityId);
+  }
 
   @override
   Future<ItemDetail> uploadAttachment(
@@ -767,23 +802,11 @@ class CachedItemsRepository implements ItemsRepository {
       _inner.downloadAttachment(itemId, attachmentId, cancelToken: cancelToken);
 
   @override
-  Future<Uint8List> fetchAssetLabel(
-    String assetId, {
-    bool print = false,
-    CancelToken? cancelToken,
-  }) =>
-      _inner.fetchAssetLabel(assetId, print: print, cancelToken: cancelToken);
-
-  @override
   Future<List<BarcodeProduct>> searchFromBarcode(
     String data, {
     CancelToken? cancelToken,
   }) =>
       _inner.searchFromBarcode(data, cancelToken: cancelToken);
-
-  @override
-  Future<Uint8List> fetchQrCode(String data, {CancelToken? cancelToken}) =>
-      _inner.fetchQrCode(data, cancelToken: cancelToken);
 
   @override
   Future<void> permanentlyDeleteTrashItem(

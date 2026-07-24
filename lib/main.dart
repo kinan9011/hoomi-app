@@ -91,8 +91,9 @@ Future<void> main() async {
 
       // Open the offline Drift database once at startup. The provider is
       // process-wide (no autoDispose) so the file handle stays open for the
-      // app lifetime. Phase 159 wires the outbox controller; for now this
-      // just initialises the schema and the WAL pragmas.
+      // app lifetime. Phase 159 wires the outbox controller; the registry
+      // hydrates itself from the outbox on first read so QR / print
+      // blocking has immediate visibility into queued mutations.
       final appDatabase = AppDatabase();
 
       FlutterError.onError = (FlutterErrorDetails details) {
