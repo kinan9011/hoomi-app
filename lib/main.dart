@@ -23,6 +23,8 @@ import 'core/logging/logs.dart';
 import 'core/notifications/notification_service.dart';
 import 'core/offline/hoomi_offline_database.dart';
 import 'core/offline/offline_database_provider.dart';
+import 'features/items/data/cached_items_repository_provider.dart';
+import 'features/items/data/items_repository.dart';
 
 Future<void> main() async {
   await runZonedGuarded(
@@ -120,6 +122,10 @@ Future<void> main() async {
                 sharedPreferencesProvider.overrideWithValue(sharedPrefs),
                 initialServerUrlProvider.overrideWithValue(savedUrl),
                 appDatabaseProvider.overrideWithValue(appDatabase),
+                // ignore: deprecated_member_use
+                itemsRepositoryProvider.overrideWithProvider(
+                  cachedItemsRepositoryProvider,
+                ),
               ],
               child: const HoomiApp(),
             ),
@@ -133,6 +139,10 @@ Future<void> main() async {
               sharedPreferencesProvider.overrideWithValue(sharedPrefs),
               initialServerUrlProvider.overrideWithValue(savedUrl),
               appDatabaseProvider.overrideWithValue(appDatabase),
+              // ignore: deprecated_member_use
+              itemsRepositoryProvider.overrideWithProvider(
+                cachedItemsRepositoryProvider,
+              ),
             ],
             child: const HoomiApp(),
           ),
