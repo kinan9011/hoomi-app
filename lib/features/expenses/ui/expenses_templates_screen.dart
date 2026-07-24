@@ -42,7 +42,13 @@ class ExpensesTemplatesScreen extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.expensesTemplatesTitle)),
+      appBar: AppBar(
+        title: Text(l10n.expensesTemplatesTitle),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () => Navigator.pop(context),
+        ),
+      ),
       floatingActionButton: FloatingActionButton(
         tooltip: l10n.expensesAddTemplateCta,
         backgroundColor: colors.accent,

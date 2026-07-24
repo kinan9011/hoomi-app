@@ -7,6 +7,7 @@ import 'package:dio/dio.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:workmanager/workmanager.dart';
@@ -25,6 +26,11 @@ Future<void> main() async {
   await runZonedGuarded(
     () async {
       WidgetsFlutterBinding.ensureInitialized();
+
+      // Edge-to-edge: let the app draw behind the status bar and nav bar,
+      // while MediaQuery still reports the correct safe-area insets so
+      // nothing is obscured. Required on Android 10+ / Flutter 3.22+.
+      SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
 
       // Background task scheduler — mobile only (WorkManager unsupported on desktop/web).
       // T-77-05-02: ExistingPeriodicWorkPolicy.keep prevents duplicate tasks

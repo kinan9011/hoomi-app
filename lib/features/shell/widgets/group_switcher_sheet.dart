@@ -52,12 +52,14 @@ class _GroupSwitcherSheetState extends ConsumerState<GroupSwitcherSheet> {
     final l10n = AppLocalizations.of(context)!;
     final activeGroupId = ref.watch(activeGroupIdProvider);
 
-    return Container(
-      padding: const EdgeInsets.only(bottom: HoomiSpacing.lg),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const SizedBox(height: HoomiSpacing.sm),
+    return SafeArea(
+      top: false,
+      child: Container(
+        padding: const EdgeInsets.only(bottom: HoomiSpacing.lg),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SizedBox(height: HoomiSpacing.sm),
           Container(
             width: 40,
             height: 4,
@@ -112,6 +114,7 @@ class _GroupSwitcherSheetState extends ConsumerState<GroupSwitcherSheet> {
             ),
         ],
       ),
-    );
-  }
+    ),
+  );
+}
 }

@@ -185,56 +185,62 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
                 onNavigate: (route) => _navigateFromDrawer(context, route),
               )
             : null,
-        body: Row(
-          children: [
-            NavigationRail(
-              selectedIndex: isOnPrimaryDestination
-                  ? widget.navigationShell.currentIndex
-                  : null,
-              labelType: NavigationRailLabelType.all,
-              destinations: _primaryRailDestinations(l10n),
-              onDestinationSelected: (index) => _goToBranch(index),
-            ),
-            const VerticalDivider(width: 1),
-            Expanded(
-              child: Column(
-                children: [
-                  const _WsReconnectionBanner(),
-                  Expanded(child: widget.navigationShell),
-                ],
+        body: SafeArea(
+          top: false,
+          child: Row(
+            children: [
+              NavigationRail(
+                selectedIndex: isOnPrimaryDestination
+                    ? widget.navigationShell.currentIndex
+                    : null,
+                labelType: NavigationRailLabelType.all,
+                destinations: _primaryRailDestinations(l10n),
+                onDestinationSelected: (index) => _goToBranch(index),
               ),
-            ),
-          ],
+              const VerticalDivider(width: 1),
+              Expanded(
+                child: Column(
+                  children: [
+                    const _WsReconnectionBanner(),
+                    Expanded(child: widget.navigationShell),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
       LayoutBreakpoint.expanded => Scaffold(
-        body: Row(
-          children: [
-            SizedBox(
-              width: 304,
-              child: SafeArea(
-                child: _DesktopSidebar(
-                  currentRoute: currentRoute,
-                  selectedIndex: widget.navigationShell.currentIndex,
-                  onPrimarySelected: _goToBranch,
-                  onNavigate: (route) => context.go(route),
-                  onSignOut: () {
-                    ref.read(authControllerProvider.notifier).logout();
-                  },
-                  isDesktop: isDesktop,
+        body: SafeArea(
+          top: false,
+          child: Row(
+            children: [
+              SizedBox(
+                width: 304,
+                child: SafeArea(
+                  child: _DesktopSidebar(
+                    currentRoute: currentRoute,
+                    selectedIndex: widget.navigationShell.currentIndex,
+                    onPrimarySelected: _goToBranch,
+                    onNavigate: (route) => context.go(route),
+                    onSignOut: () {
+                      ref.read(authControllerProvider.notifier).logout();
+                    },
+                    isDesktop: isDesktop,
+                  ),
                 ),
               ),
-            ),
-            const VerticalDivider(width: 1),
-            Expanded(
-              child: Column(
-                children: [
-                  const _WsReconnectionBanner(),
-                  Expanded(child: widget.navigationShell),
-                ],
+              const VerticalDivider(width: 1),
+              Expanded(
+                child: Column(
+                  children: [
+                    const _WsReconnectionBanner(),
+                    Expanded(child: widget.navigationShell),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     });
