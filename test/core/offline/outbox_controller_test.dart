@@ -1,0 +1,216 @@
+import 'dart:math';
+
+import 'package:drift/drift.dart' show Value;
+import 'package:drift/native.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/offline/hoomi_offline_database.dart';
+import 'package:hoomi_app/core/offline/outbox_controller.dart';
+import 'package:hoomi_app/core/offline/outbox_operation.dart';
+
+void main() {
+  group('OutboxController', () {
+    late AppDatabase db;
+    late int? activeGroupId;
+    late String? sessionId;
+    late DateTime now;
+    late OutboxController controller;
+
+    setUp(() {
+      db = AppDatabase.forTesting(NativeDatabase.memory());
+      activeGroupId = 1;
+      sessionId = 'session-abc';
+      now = DateTime(2026, 7, 25, 12, 0, 0);
+      controller = OutboxController(
+        db: db,
+        activeGroupId: () => activeGroupId,
+        sessionIdProvider: () => sessionId,
+        clock: () => now,
+        random: Random(42),
+      );
+    });
+
+    tearDown(() async {
+      await db.close();
+    });
+
+    test('enqueue writes a row with every column populated', () async {
+      final record = await controller.enqueue(
+        entityType: 'item',
+        entityId: 'client-aaa',
+        operation: OutboxOperation.create,
+        payload: {'id': 'client-aaa', 'name': 'Drill'},
+      );
+
+      expect(record.entityId, 'client-aaa');
+      expect(record.operation, OutboxOperation.create);
+      expect(record.idempotencyKey, startsWith('idem-'));
+      expect(record.sessionId, 'session-abc');
+      expect(record.payload, {'id': 'client-aaa', 'name': 'Drill'});
+
+      final rows = await db.select(db.outboxEntries).get();
+      expect(rows, hasLength(1));
+      final row = rows.single;
+      expect(row.id, record.id);
+      expect(row.groupId, 1);
+      expect(row.entityType, 'item');
+      expect(row.operation, 'create');
+      expect(row.status, 'pending');
+      expect(row.idempotencyKey, record.idempotencyKey);
+      expect(row.sessionId, 'session-abc');
+      expect(row.payloadJson, contains('"name":"Drill"'));
+    });
+
+    test('enqueue without active group throws StateError', () async {
+      activeGroupId = null;
+      await expectLater(
+        controller.enqueue(
+          entityType: 'item',
+          entityId: 'client-aaa',
+          operation: OutboxOperation.create,
+          payload: const {},
+        ),
+        throwsA(isA<StateError>()),
+      );
+    });
+
+    test('idempotency_key is unique across calls', () async {
+      // Insert two rows with the same idempotency_key directly — the
+      // unique index must reject the second.
+      await db.into(db.outboxEntries).insert(
+        OutboxEntriesCompanion.insert(
+          id: 'first',
+          groupId: 1,
+          entityType: 'item',
+          operation: 'create',
+          payloadJson: '{}',
+          createdAt: 1,
+          idempotencyKey: Value('idem-shared'),
+        ),
+      );
+      await expectLater(
+        db.into(db.outboxEntries).insert(
+          OutboxEntriesCompanion.insert(
+            id: 'second',
+            groupId: 1,
+            entityType: 'item',
+            operation: 'create',
+            payloadJson: '{}',
+            createdAt: 2,
+            idempotencyKey: Value('idem-shared'),
+          ),
+        ),
+        throwsA(anything),
+      );
+    });
+
+    test('pendingForActiveGroup returns FIFO-ordered rows', () async {
+      now = DateTime(2026, 7, 25, 12, 0, 0);
+      await controller.enqueue(
+        entityType: 'item',
+        entityId: 'first',
+        operation: OutboxOperation.create,
+        payload: {'id': 'first'},
+      );
+
+      now = now.add(const Duration(seconds: 1));
+      await controller.enqueue(
+        entityType: 'item',
+        entityId: 'second',
+        operation: OutboxOperation.update,
+        payload: {'id': 'second'},
+      );
+
+      now = now.add(const Duration(seconds: 1));
+      await controller.enqueue(
+        entityType: 'item',
+        entityId: 'third',
+        operation: OutboxOperation.delete,
+        payload: {'id': 'third'},
+      );
+
+      final rows = await controller.pendingForActiveGroup();
+      expect(rows.map((r) => r.entityId), ['first', 'second', 'third']);
+      expect(rows.map((r) => r.operation),
+          [OutboxOperation.create, OutboxOperation.update, OutboxOperation.delete]);
+    });
+
+    test('group snapshot: rows persist even after active group switches',
+        () async {
+      await controller.enqueue(
+        entityType: 'item',
+        entityId: 'orphan',
+        operation: OutboxOperation.create,
+        payload: {'id': 'orphan'},
+      );
+
+      // Switch the active group — the rows are still group 1's.
+      activeGroupId = 2;
+      final rows = await controller.pendingForActiveGroup();
+      expect(rows, isEmpty);
+      final allRows = await db.select(db.outboxEntries).get();
+      expect(allRows.map((r) => r.groupId).toSet(), {1});
+    });
+
+    test('session_id snapshot captured at enqueue time', () async {
+      await controller.enqueue(
+        entityType: 'item',
+        entityId: 'a',
+        operation: OutboxOperation.create,
+        payload: {'id': 'a'},
+      );
+
+      // Switch session — the row keeps the original snapshot.
+      sessionId = 'session-xyz';
+      await controller.enqueue(
+        entityType: 'item',
+        entityId: 'b',
+        operation: OutboxOperation.create,
+        payload: {'id': 'b'},
+      );
+
+      final rows = await db.select(db.outboxEntries).get();
+      expect(rows[0].sessionId, 'session-abc');
+      expect(rows[1].sessionId, 'session-xyz');
+    });
+
+    test('null session_id is stored as null', () async {
+      sessionId = null;
+      await controller.enqueue(
+        entityType: 'item',
+        entityId: 'a',
+        operation: OutboxOperation.create,
+        payload: const {},
+      );
+      final row = await db.select(db.outboxEntries).getSingle();
+      expect(row.sessionId, isNull);
+    });
+
+    test('status defaults to pending', () async {
+      await controller.enqueue(
+        entityType: 'item',
+        entityId: 'a',
+        operation: OutboxOperation.create,
+        payload: const {},
+      );
+      final row = await db.select(db.outboxEntries).getSingle();
+      expect(row.status, 'pending');
+    });
+
+    test('pendingForActiveGroup filters by status', () async {
+      await controller.enqueue(
+        entityType: 'item',
+        entityId: 'a',
+        operation: OutboxOperation.create,
+        payload: const {},
+      );
+
+      // Mark the row as synced — it should drop off the pending list.
+      await db.update(db.outboxEntries).write(
+        const OutboxEntriesCompanion(status: Value('synced')),
+      );
+
+      final rows = await controller.pendingForActiveGroup();
+      expect(rows, isEmpty);
+    });
+  });
+}
