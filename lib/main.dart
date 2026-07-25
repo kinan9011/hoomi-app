@@ -31,6 +31,16 @@ import 'features/tags/data/cached_tags_repository_provider.dart';
 import 'features/tags/data/tags_repository.dart';
 import 'features/dashboard/data/cached_dashboard_repository_provider.dart';
 import 'features/dashboard/data/dashboard_repository.dart';
+import 'features/food/data/cached_food_repository_provider.dart';
+import 'features/food/data/food_repository.dart';
+import 'features/supplies/data/cached_supplies_repository_provider.dart';
+import 'features/supplies/data/supplies_repository.dart';
+import 'features/shopping/data/cached_shopping_repository_provider.dart';
+import 'features/shopping/data/shopping_repository.dart';
+import 'features/expenses/data/cached_expenses_repository_provider.dart';
+import 'features/expenses/data/expenses_repository.dart';
+import 'features/reports/data/cached_reports_repository_provider.dart';
+import 'features/reports/data/reports_repository.dart';
 
 Future<void> main() async {
   await runZonedGuarded(
@@ -147,9 +157,24 @@ Future<void> main() async {
                 tagsRepositoryProvider.overrideWithProvider(
                   cachedTagsRepositoryProvider,
                 ),
-                // Phase 162 / OFFREAD-06: dashboard cached reads.
+                foodRepositoryProvider.overrideWithProvider(
+                  cachedFoodRepositoryProvider,
+                ),
+                suppliesRepositoryProvider.overrideWithProvider(
+                  cachedSuppliesRepositoryProvider,
+                ),
+                shoppingRepositoryProvider.overrideWithProvider(
+                  cachedShoppingRepositoryProvider,
+                ),
+                expensesRepositoryProvider.overrideWithProvider(
+                  cachedExpensesRepositoryProvider,
+                ),
+                // Phase 162 / OFFREAD-06: dashboard + reports cached reads.
                 dashboardRepositoryProvider.overrideWithProvider(
                   cachedDashboardRepositoryProvider,
+                ),
+                reportsRepositoryProvider.overrideWithProvider(
+                  cachedReportsRepositoryProvider,
                 ),
               ],
               child: const HoomiApp(),
@@ -175,9 +200,24 @@ Future<void> main() async {
               tagsRepositoryProvider.overrideWithProvider(
                 cachedTagsRepositoryProvider,
               ),
-              // Phase 162 / OFFREAD-06: dashboard cached reads.
+              foodRepositoryProvider.overrideWithProvider(
+                cachedFoodRepositoryProvider,
+              ),
+              suppliesRepositoryProvider.overrideWithProvider(
+                cachedSuppliesRepositoryProvider,
+              ),
+              shoppingRepositoryProvider.overrideWithProvider(
+                cachedShoppingRepositoryProvider,
+              ),
+              expensesRepositoryProvider.overrideWithProvider(
+                cachedExpensesRepositoryProvider,
+              ),
+              // Phase 162 / OFFREAD-06: dashboard + reports cached reads.
               dashboardRepositoryProvider.overrideWithProvider(
                 cachedDashboardRepositoryProvider,
+              ),
+              reportsRepositoryProvider.overrideWithProvider(
+                cachedReportsRepositoryProvider,
               ),
             ],
             child: const HoomiApp(),
