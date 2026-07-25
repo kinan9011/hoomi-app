@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -16,6 +17,7 @@ import '../../features/admin/ui/admin_shell.dart';
 import '../../features/admin/ui/admin_subscriptions_screen.dart';
 import '../../features/admin/ui/admin_unblock_screen.dart';
 import '../../features/admin/ui/admin_users_screen.dart';
+import '../offline/requires_connection_screen.dart';
 import '../../features/auth/ui/blocked_screen.dart';
 import '../../features/auth/ui/forgot_password_screen.dart';
 import '../../features/auth/ui/login_screen.dart';
@@ -330,7 +332,10 @@ final GoRoute appearanceRoute = GoRoute(
 );
 
 final ShellRoute adminShellRoute = ShellRoute(
-  builder: (context, state, child) => AdminShell(child: child),
+  builder: (context, state, child) => OfflineGuard(
+    icon: Icons.admin_panel_settings_outlined,
+    child: AdminShell(child: child),
+  ),
   routes: [
     GoRoute(
       path: Routes.admin_,

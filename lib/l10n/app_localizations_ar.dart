@@ -12790,4 +12790,23 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get apply => 'تطبيق';
+
+  @override
+  String cachedDataAsOf(String timestamp) {
+    return 'بيانات مخزنة — في $timestamp';
+  }
+
+  @override
+  String get reportGenerateRequiresConnection =>
+      'لا يمكن إنشاء تقرير جديد أثناء غياب الاتصال. أعد الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get requiresConnectionTitle => 'يلزم اتصال بالإنترنت';
+
+  @override
+  String get requiresConnectionBody =>
+      'هذه المنطقة تحتاج إلى اتصال بالإنترنت لتحميل بيانات حديثة من الخادم.';
+
+  @override
+  String get requiresConnectionRetry => 'إعادة المحاولة';
 }

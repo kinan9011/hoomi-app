@@ -25,6 +25,12 @@ import 'core/offline/hoomi_offline_database.dart';
 import 'core/offline/offline_database_provider.dart';
 import 'features/items/data/cached_items_repository_provider.dart';
 import 'features/items/data/items_repository.dart';
+import 'features/locations/data/cached_locations_repository_provider.dart';
+import 'features/locations/data/locations_repository.dart';
+import 'features/tags/data/cached_tags_repository_provider.dart';
+import 'features/tags/data/tags_repository.dart';
+import 'features/dashboard/data/cached_dashboard_repository_provider.dart';
+import 'features/dashboard/data/dashboard_repository.dart';
 
 Future<void> main() async {
   await runZonedGuarded(
@@ -134,6 +140,17 @@ Future<void> main() async {
                 itemsRepositoryProvider.overrideWithProvider(
                   cachedItemsRepositoryProvider,
                 ),
+                // Phase 162 / OFFREAD-05: Tier 1 read-rollout.
+                locationsRepositoryProvider.overrideWithProvider(
+                  cachedLocationsRepositoryProvider,
+                ),
+                tagsRepositoryProvider.overrideWithProvider(
+                  cachedTagsRepositoryProvider,
+                ),
+                // Phase 162 / OFFREAD-06: dashboard cached reads.
+                dashboardRepositoryProvider.overrideWithProvider(
+                  cachedDashboardRepositoryProvider,
+                ),
               ],
               child: const HoomiApp(),
             ),
@@ -150,6 +167,17 @@ Future<void> main() async {
               // ignore: deprecated_member_use
               itemsRepositoryProvider.overrideWithProvider(
                 cachedItemsRepositoryProvider,
+              ),
+              // Phase 162 / OFFREAD-05: Tier 1 read-rollout.
+              locationsRepositoryProvider.overrideWithProvider(
+                cachedLocationsRepositoryProvider,
+              ),
+              tagsRepositoryProvider.overrideWithProvider(
+                cachedTagsRepositoryProvider,
+              ),
+              // Phase 162 / OFFREAD-06: dashboard cached reads.
+              dashboardRepositoryProvider.overrideWithProvider(
+                cachedDashboardRepositoryProvider,
               ),
             ],
             child: const HoomiApp(),

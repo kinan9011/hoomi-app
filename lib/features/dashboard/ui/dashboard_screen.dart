@@ -16,6 +16,8 @@ import '../../auth/auth_controller.dart';
 import '../../settings/controllers/collection_controller.dart';
 import '../../../core/theme/appearance_notifier.dart';
 import '../data/dashboard_controller.dart';
+import '../data/dashboard_staleness_provider.dart';
+import 'cached_staleness_pill.dart';
 import 'no_collections_screen.dart';
 import 'widgets/dashboard_header.dart';
 import 'widgets/dashboard_stats_grid.dart';
@@ -100,6 +102,11 @@ class DashboardScreen extends ConsumerWidget {
               return CustomScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
                 slivers: [
+                  SliverToBoxAdapter(
+                    child: CachedStalenessPill(
+                      lastFetchedAtProvider: dashboardLastFetchedAtProvider,
+                    ),
+                  ),
                   SliverPadding(
                     padding: EdgeInsets.fromLTRB(
                       horizontalPadding,

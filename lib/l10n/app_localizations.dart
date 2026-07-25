@@ -23545,6 +23545,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Apply'**
   String get apply;
+
+  /// Staleness pill shown on dashboard/reports when offline with cached data (Phase 162 / OFFREAD-06)
+  ///
+  /// In en, this message translates to:
+  /// **'Showing cached data — as of {timestamp}'**
+  String cachedDataAsOf(String timestamp);
+
+  /// Snackbar shown when user attempts to generate a report while offline (Phase 162 / ROLLOUT-04)
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t generate a new report while offline. Reconnect and try again.'**
+  String get reportGenerateRequiresConnection;
+
+  /// Heading on the online-only fallback screen for payments/subscription/admin (Phase 162 / ROLLOUT-03)
+  ///
+  /// In en, this message translates to:
+  /// **'Connection required'**
+  String get requiresConnectionTitle;
+
+  /// Body sentence on the online-only fallback screen (Phase 162 / ROLLOUT-03)
+  ///
+  /// In en, this message translates to:
+  /// **'This area needs an internet connection to load fresh data from the server.'**
+  String get requiresConnectionBody;
+
+  /// Retry button on the online-only fallback screen (Phase 162 / ROLLOUT-03)
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get requiresConnectionRetry;
 }
 
 class _AppLocalizationsDelegate

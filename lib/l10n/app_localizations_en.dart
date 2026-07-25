@@ -12820,4 +12820,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get apply => 'Apply';
+
+  @override
+  String cachedDataAsOf(String timestamp) {
+    return 'Showing cached data — as of $timestamp';
+  }
+
+  @override
+  String get reportGenerateRequiresConnection =>
+      'Can\'t generate a new report while offline. Reconnect and try again.';
+
+  @override
+  String get requiresConnectionTitle => 'Connection required';
+
+  @override
+  String get requiresConnectionBody =>
+      'This area needs an internet connection to load fresh data from the server.';
+
+  @override
+  String get requiresConnectionRetry => 'Retry';
 }
