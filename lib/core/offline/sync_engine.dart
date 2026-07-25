@@ -119,6 +119,9 @@ class SyncEngine {
   /// Observable lifecycle state for UI consumption.
   final state = ValueNotifier<SyncEngineState>(SyncEngineState.idle);
 
+  /// Last bounded sync failure for diagnostics and the app-wide banner.
+  final lastError = ValueNotifier<Object?>(null);
+
   /// Serializes concurrent [flushOutbox] calls. `null` means no flush is
   /// currently in flight. While non-null, a second concurrent call joins
   /// this completer's future instead of starting a parallel loop over the
@@ -150,6 +153,7 @@ class SyncEngine {
 
   Future<void> _runFlushLoop(Completer<void> completer) async {
     state.value = SyncEngineState.flushing;
+    lastError.value = null;
     try {
       while (true) {
         final pending = await outbox.pendingForActiveGroup();
@@ -165,14 +169,20 @@ class SyncEngine {
           // A resolver verdict was retryNextCycle (transient fetch
           // failure). Leave the row pending and stop this flush loop so
           // the next cycle retries it. The pull path is not affected.
+          lastError.value = StateError('Sync will retry on the next cycle');
           break;
         } on DioException catch (e) {
           final shouldContinue = await _handleDispatchFailure(record, e);
           if (!shouldContinue) break;
         }
       }
+    } catch (error, stackTrace) {
+      lastError.value = error;
+      developer.log('sync flush failed', error: error, stackTrace: stackTrace);
     } finally {
-      state.value = SyncEngineState.idle;
+      state.value = lastError.value == null
+          ? SyncEngineState.idle
+          : SyncEngineState.error;
       _flushLock = null;
       completer.complete();
     }
@@ -189,6 +199,7 @@ class SyncEngine {
     OutboxRecord record,
     DioException e,
   ) async {
+    lastError.value = e;
     final statusCode = e.response?.statusCode;
 
     if (e.response == null || (statusCode ?? 0) >= 500) {
@@ -604,19 +615,20 @@ class SyncEngine {
     required String entityId,
     required int groupId,
   }) async {
-    final row = await (_db.select(_db.cachedEntities)
-          ..where((t) => t.groupId.equals(groupId))
-          ..where((t) => t.entityType.equals('item'))
-          ..where((t) => t.entityId.equals(entityId)))
-        .getSingleOrNull();
+    final row =
+        await (_db.select(_db.cachedEntities)
+              ..where((t) => t.groupId.equals(groupId))
+              ..where((t) => t.entityType.equals('item'))
+              ..where((t) => t.entityId.equals(entityId)))
+            .getSingleOrNull();
     if (row == null) return;
     final softDeleted = row.payloadJson.replaceFirst(
       '"deleted":false',
       '"deleted":true',
     );
-    await (_db.update(_db.cachedEntities)
-          ..where((t) => t.id.equals(row.id)))
-        .write(
+    await (_db.update(
+      _db.cachedEntities,
+    )..where((t) => t.id.equals(row.id))).write(
       CachedEntitiesCompanion(
         payloadJson: Value(softDeleted),
         deleted: const Value(1),
@@ -675,7 +687,8 @@ class SyncEngine {
     final useWeightG = (record.payload['useWeightG'] as num).toDouble();
     final baseline = (record.payload['baselineTotalG'] as num).toDouble();
     final idemKey = record.idempotencyKey;
-    if (idemKey.isNotEmpty && !_recentlyAppliedPhysicalCounterKeys.add(idemKey)) {
+    if (idemKey.isNotEmpty &&
+        !_recentlyAppliedPhysicalCounterKeys.add(idemKey)) {
       // Duplicate idempotency key — short-circuit (D-13, T-161-08).
       return;
     }
@@ -728,7 +741,8 @@ class SyncEngine {
     final grossWeightG = (record.payload['grossWeightG'] as num).toDouble();
     final baseline = (record.payload['baselineTotalG'] as num).toDouble();
     final idemKey = record.idempotencyKey;
-    if (idemKey.isNotEmpty && !_recentlyAppliedPhysicalCounterKeys.add(idemKey)) {
+    if (idemKey.isNotEmpty &&
+        !_recentlyAppliedPhysicalCounterKeys.add(idemKey)) {
       return;
     }
     final spool = await printing.fetchSpool(id);
@@ -769,7 +783,8 @@ class SyncEngine {
     final value = (record.payload['value'] as num).toDouble();
     final baseline = (record.payload['baselineValue'] as num).toDouble();
     final idemKey = record.idempotencyKey;
-    if (idemKey.isNotEmpty && !_recentlyAppliedPhysicalCounterKeys.add(idemKey)) {
+    if (idemKey.isNotEmpty &&
+        !_recentlyAppliedPhysicalCounterKeys.add(idemKey)) {
       return;
     }
     final readings = await utilities.fetchReadings(meterId);
@@ -822,6 +837,7 @@ class SyncEngine {
     if (groupId == null) return;
 
     state.value = SyncEngineState.pulling;
+    lastError.value = null;
     try {
       final collected = <ItemSummary>[];
       var page = 1;
@@ -859,8 +875,13 @@ class SyncEngine {
               ),
             );
       }
+    } catch (error, stackTrace) {
+      lastError.value = error;
+      developer.log('sync pull failed', error: error, stackTrace: stackTrace);
     } finally {
-      state.value = SyncEngineState.idle;
+      state.value = lastError.value == null
+          ? SyncEngineState.idle
+          : SyncEngineState.error;
     }
   }
 
@@ -869,6 +890,7 @@ class SyncEngine {
   /// so outbox mutations must land first.
   Future<void> flushThenPull() async {
     await flushOutbox();
+    if (state.value == SyncEngineState.error) return;
     await pullDeltas();
   }
 
@@ -890,6 +912,7 @@ class SyncEngine {
   /// Releases resources. After calling dispose, the engine cannot be used.
   void dispose() {
     state.dispose();
+    lastError.dispose();
   }
 }
 

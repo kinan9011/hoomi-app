@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'package:drift/drift.dart';
+import 'package:flutter/foundation.dart';
 
 import 'hoomi_offline_database.dart';
 import 'outbox_operation.dart';
@@ -17,7 +18,7 @@ import 'outbox_operation.dart';
 /// - Captures the active `group_id` and `session_id` at enqueue time so
 ///   group/session switches don't repoint a queued mutation.
 /// - Maintains FIFO ordering via `created_at` (+ `id` as tie-breaker).
-class OutboxController {
+class OutboxController extends ChangeNotifier {
   OutboxController({
     required AppDatabase db,
     required int? Function() activeGroupId,
@@ -81,6 +82,7 @@ class OutboxController {
             baselineDeleted: Value(baselineDeleted ? 1 : 0),
           ),
         );
+    notifyListeners();
 
     return OutboxRecord(
       id: id,
@@ -147,6 +149,7 @@ class OutboxController {
     await (_db.update(_db.outboxEntries)..where((t) => t.id.equals(id))).write(
       const OutboxEntriesCompanion(status: Value('synced')),
     );
+    notifyListeners();
   }
 
   /// Marks the outbox row [id] as `failed` (a permanent 4xx rejection other
@@ -158,6 +161,7 @@ class OutboxController {
     await (_db.update(_db.outboxEntries)..where((t) => t.id.equals(id))).write(
       const OutboxEntriesCompanion(status: Value('failed')),
     );
+    notifyListeners();
   }
 
   /// Increments the outbox row [id]'s `attempts` counter by exactly 1 —
@@ -171,6 +175,7 @@ class OutboxController {
     await (_db.update(_db.outboxEntries)..where((t) => t.id.equals(id))).write(
       OutboxEntriesCompanion(attempts: Value(row.attempts + 1)),
     );
+    notifyListeners();
   }
 
   String _generateIdempotencyKey() {
