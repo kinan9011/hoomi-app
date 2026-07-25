@@ -163,6 +163,12 @@ class _HoomiAppState extends ConsumerState<HoomiApp> {
     final locale = ref.watch(localeNotifierProvider);
 
     return NetworkBanner(
+      onOpenDiagnostics: () {
+        // Phase 164 OFFUX-03 — the pending/error banner taps land here.
+        // Push (not go) so the user returns to whatever screen they were on.
+        final router = ref.read(goRouterProvider);
+        router.push(Routes.syncDiagnostics_);
+      },
       child: MaterialApp.router(
         onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
         theme: AppTheme.buildTheme(

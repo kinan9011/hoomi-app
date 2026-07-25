@@ -86,6 +86,7 @@ import '../../features/settings/ui/api_keys_screen.dart';
 import '../../features/settings/ui/appearance_screen.dart';
 import '../../features/settings/ui/change_password_screen.dart';
 import '../../features/settings/ui/collection_screen.dart';
+import '../../features/settings/ui/sync_diagnostics_screen.dart';
 import '../../features/settings/ui/imports_screen.dart';
 import '../../features/settings/ui/invites_screen.dart';
 import '../../features/settings/ui/members_screen.dart';
@@ -400,6 +401,7 @@ final Map<String, ScreenFactory> screenFactories = {
   'profileRoot': (c, s) => const ProfileScreen(),
   'profileSecurity': (c, s) => const SecurityScreen(),
   'appearance': (c, s) => const AppearanceScreen(),
+  'syncDiagnostics': (c, s) => const SyncDiagnosticsScreen(),
   'billingRoot': (c, s) => const OfflineGuard(
         icon: Icons.payments_outlined,
         child: PaywallScreen(),

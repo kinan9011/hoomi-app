@@ -331,6 +331,13 @@ final GoRoute appearanceRoute = GoRoute(
   builder: (c, s) => screenFactories['appearance']!(c, s),
 );
 
+// Phase 164 OFFUX-03 — reachable from the app-wide banner pending/error
+// tap and from Settings. Renders an operational view of the sync state.
+final GoRoute syncDiagnosticsRoute = GoRoute(
+  path: Routes.syncDiagnostics_,
+  builder: (c, s) => screenFactories['syncDiagnostics']!(c, s),
+);
+
 final ShellRoute adminShellRoute = ShellRoute(
   builder: (context, state, child) => OfflineGuard(
     icon: Icons.admin_panel_settings_outlined,

@@ -212,6 +212,12 @@ class SettingsScreen extends ConsumerWidget {
               SettingsCard(
                 children: [
                   SettingsTile(
+                    icon: Icons.health_and_safety_outlined,
+                    title: 'Sync diagnostics',
+                    subtitle: 'Review pending changes, attachments, and conflicts',
+                    onTap: () => context.push(Routes.syncDiagnostics_),
+                  ),
+                  SettingsTile(
                     icon: Icons.info_outline,
                     title: l10n.aboutTitle,
                     onTap: () => context.push(Routes.settingsAbout_),

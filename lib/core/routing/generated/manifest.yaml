@@ -1445,3 +1445,10 @@ routes:
     show_in_drawer: false
     show_drawer: true
     show_back_button: false
+  - id: syncDiagnostics
+    path: /sync-diagnostics
+    module: standalone
+    screen: SyncDiagnosticsScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: true

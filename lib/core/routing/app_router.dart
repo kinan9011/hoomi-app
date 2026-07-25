@@ -62,6 +62,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
       foodBarcodeRoute,
       printingQRScanRoute,
       appearanceRoute,
+      syncDiagnosticsRoute,
       adminShellRoute,
       sharedViewRoute,
     ],
