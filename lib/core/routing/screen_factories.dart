@@ -392,7 +392,10 @@ final Map<String, ScreenFactory> screenFactories = {
   'templateDetail': (c, s) =>
       TemplateDetailScreen(templateId: s.pathParameters['id']!),
   'calendar': (c, s) => const CalendarScreen(),
-  'reports': (c, s) => const ReportsScreen(),
+  'reports': (c, s) => const OfflineGuard(
+        icon: Icons.summarize_outlined,
+        child: ReportsScreen(),
+      ),
   'apiKeys': (c, s) => const ApiKeysScreen(),
   'profileRoot': (c, s) => const ProfileScreen(),
   'profileSecurity': (c, s) => const SecurityScreen(),
