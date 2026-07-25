@@ -173,7 +173,15 @@ For complete phase details of shipped milestones, see their archives:
   4. Photo/attachment uploads run on their own resumable pipeline — a slow or failed attachment upload never blocks, and is never blocked by, pending JSON mutations in the outbox.
   5. Background pre-sync via WorkManager keeps the cache warm even when the app hasn't been opened recently, verified by checking cache freshness after a background-only period.
 
-**Plans**: TBD
+**Plans**: 4/6 plans executed
+
+- [x] 164-01-PLAN.md
+- [x] 164-02-PLAN.md
+- [x] 164-03-PLAN.md
+- [x] 164-04-PLAN.md
+- [ ] 164-05-PLAN.md
+- [ ] 164-06-PLAN.md
+
 **UI hint**: yes
 
 ## Progress
@@ -190,7 +198,7 @@ Phases execute in numeric order: 157 → 158 → 159 → 160 → 161 → 162 →
 | 161. Conflict Resolution (Items Pilot) | 0/TBD | Not started | - |
 | 162. Tier 1 Read Rollout + Online-Only Decision | 0/TBD | Not started | - |
 | 163. Tier 2 Write+Sync Rollout | 0/TBD | Not started | - |
-| 164. Offline UX Polish + Attachment Sync | 2/6 | In Progress |  |
+| 164. Offline UX Polish + Attachment Sync | 4/6 | In Progress|  |
 
 ---
 

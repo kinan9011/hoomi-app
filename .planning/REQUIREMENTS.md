@@ -77,7 +77,7 @@ Offline mode + bidirectional sync, piloted end-to-end on `items` before rolling 
 ### OFFUX — Offline UX & Differentiators
 
 - [x] **OFFUX-01**: Connectivity/sync state is clearly distinguished in the UI (offline-viewing-cache / offline-with-pending-changes / syncing / sync-error), extending the existing `network_banner`
-- [ ] **OFFUX-02**: User can search/filter/sort previously-cached data fully offline
+- [x] **OFFUX-02**: User can search/filter/sort previously-cached data fully offline
 - [ ] **OFFUX-03**: User can manually trigger a full resync and view a sync-diagnostics screen (pending items, last successful sync, retry failed items)
 - [x] **OFFUX-04**: Attachment/photo sync runs on a separate resumable upload pipeline, never blocking or blocked by the JSON mutation outbox
 - [ ] **OFFUX-05**: No screen waits indefinitely on a dead network without falling back to cached data or a clear offline message
@@ -146,7 +146,7 @@ Explicitly excluded — flagged during requirements definition as a scope amendm
 | ROLLOUT-01 | Phase 163 | Pending |
 | ROLLOUT-02 | Phase 163 | Pending |
 | OFFUX-01 | Phase 164 | Complete |
-| OFFUX-02 | Phase 164 | Pending |
+| OFFUX-02 | Phase 164 | Complete |
 | OFFUX-03 | Phase 164 | Pending |
 | OFFUX-04 | Phase 164 | Complete |
 | OFFUX-05 | Phase 164 | Pending |

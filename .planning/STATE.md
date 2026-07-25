@@ -5,15 +5,15 @@ milestone_name: Offline Mode + Sync (In Progress)
 current_phase: 164
 current_phase_name: offline-ux-polish-attachment-sync
 status: in_progress
-stopped_at: Phase 164 Plan 04 complete
-last_updated: "2026-07-25T16:02:00Z"
+stopped_at: Completed 164-02-PLAN.md
+last_updated: "2026-07-25T16:30:20.677Z"
 last_activity: 2026-07-25
-last_activity_desc: Phase hoomi_app-164 plan 04 execution complete
+last_activity_desc: Phase hoomi_app-164 plan 02 execution complete
 progress:
   total_phases: 8
   completed_phases: 6
-  total_plans: 28
-  completed_plans: 24
+  total_plans: 34
+  completed_plans: 28
   percent: 75
 ---
 
@@ -29,11 +29,11 @@ See: `.planning/PROJECT.md` (updated 2026-07-24)
 ## Current Position
 
 Phase: hoomi_app-164 (offline-ux-polish-attachment-sync) — IN PROGRESS
-Plan: 4 of 6 — COMPLETE (Plans 02, 03, 05, and 06 remain)
-Status: Independent Drift-backed attachment queue, bounded worker, and durable Riverpod controller implemented
-Last activity: 2026-07-25 — Phase hoomi_app-164 plan 04 execution complete
+Plan: 3 of 6 — COMPLETE (Plans 03, 05, and 06 remain)
+Status: Offline cached repositories now execute existing search/filter/sort locally after offline misses (OFFUX-02).
+Last activity: 2026-07-25 — Phase hoomi_app-164 plan 02 execution complete
 
-Progress: [████████████] 100%
+Progress: [████████░░] 82%
 
 ## v8.0 Roadmap Overview
 
@@ -61,6 +61,11 @@ Progress: [████████████] 100%
 | Phase 160 P05 | 15min | 2 tasks | 4 files |
 | Phase 164 P01 | 20min | 1 task | 4 files |
 | Phase 164 P04 | 33min | 4 tasks | 10 files |
+**Per-Plan Metrics:**
+
+| Plan | Duration | Tasks | Files |
+|------|----------|-------|-------|
+| Phase 164 P02 | 45min | 1 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -80,6 +85,8 @@ Progress: [████████████] 100%
 - [Phase 160]: SyncCursors row is written only when collected.isNotEmpty (no sentinel '1970-01-01' marker).
 - [Phase 164]: NetworkBanner derives mutually exclusive state from connectivity, SyncEngine lifecycle/error, JSON outbox counts, and attachment counts; retry taps are single-flight.
 - [Phase 164 Plan 04]: Attachment uploads persist in a separate group-scoped Drift table; the byte-aware transport boundary stores progress, while the current backend fallback retries whole files and never claims byte-level resume.
+- [Phase 164]: Offline cached repositories apply local query transforms only after non-cancelled read failures — Preserves online behavior while making cache misses usable offline.
+- [Phase 164]: Local cache scans remain active-group scoped and exclude Drift/payload tombstones — Prevents cross-tenant and soft-deleted rows from appearing in offline results.
 
 ### Pending Todos
 
@@ -101,6 +108,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-07-25T16:02:00Z
-Stopped at: Phase 164 Plan 04 complete
-Resume file: .planning/phases/hoomi_app-164-offline-ux-polish-attachment-sync/164-05-PLAN.md
+Last session: 2026-07-25T16:28:07.747Z
+Stopped at: Completed 164-02-PLAN.md
+Resume file: None
