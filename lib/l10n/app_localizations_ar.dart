@@ -12954,4 +12954,127 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get subscriptionsNoUpcomingSubtitle =>
       'ستظهر تجديدات اشتراكاتك القادمة هنا.';
+
+  @override
+  String get printingLocationsSubtitle =>
+      'نظّم مواد الطباعة حسب الموقع وانقلها عند الحاجة.';
+
+  @override
+  String get printingLocationsSearchLabel => 'البحث في المواقع والمواد';
+
+  @override
+  String get printingLocationsSearchHint => 'ابحث باسم الموقع أو المادة';
+
+  @override
+  String get printingLocationsClearSearch => 'مسح البحث';
+
+  @override
+  String get printingLocationsRefresh => 'تحديث مواقع الطباعة';
+
+  @override
+  String get printingLocationsBack => 'رجوع';
+
+  @override
+  String printingLocationsFilterCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count فلتر مفعّل',
+      many: '$count فلترًا مفعّلًا',
+      few: '$count فلاتر مفعّلة',
+      two: 'فلتران مفعّلان',
+      one: 'فلتر واحد مفعّل',
+      zero: 'لا توجد فلاتر مفعّلة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String printingLocationsResultsSummary(int locationCount, int itemCount) {
+    return '$locationCount مواقع · $itemCount عناصر';
+  }
+
+  @override
+  String get printingLocationsNoResultsTitle => 'لا توجد مواقع أو مواد مطابقة';
+
+  @override
+  String get printingLocationsNoResultsDescription =>
+      'غيّر البحث أو امسح الفلاتر المفعّلة لعرض نتائج إضافية.';
+
+  @override
+  String get printingLocationsClearFilters => 'مسح الفلاتر';
+
+  @override
+  String get printingLocationsEmptyTitle => 'لا توجد مواقع طباعة بعد';
+
+  @override
+  String get printingLocationsEmptyDescription =>
+      'ستظهر المواقع هنا بعد إنشائها أو مزامنتها.';
+
+  @override
+  String get printingLocationsPartialLoadError =>
+      'قد تكون بعض بيانات المواقع قديمة لأن آخر عملية تحديث فشلت.';
+
+  @override
+  String printingLocationItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عنصر',
+      many: '$count عنصرًا',
+      few: '$count عناصر',
+      two: 'عنصران',
+      one: 'عنصر واحد',
+      zero: 'لا توجد عناصر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get printingLocationEmptyDescription =>
+      'لا توجد مواد في هذا الموقع. انقل عنصرًا إليه أو حدّث الصفحة.';
+
+  @override
+  String printingLocationEditTooltip(String name) {
+    return 'تخصيص $name';
+  }
+
+  @override
+  String printingLocationReorderTooltip(String name) {
+    return 'إعادة ترتيب $name';
+  }
+
+  @override
+  String printingLocationColorOption(int index) {
+    return 'خيار اللون $index';
+  }
+
+  @override
+  String printingLocationIconOption(int index) {
+    return 'خيار الأيقونة $index';
+  }
+
+  @override
+  String get printingLocationResetCustomization => 'إعادة تعيين';
+
+  @override
+  String printingItemOpenDetails(String name) {
+    return 'فتح تفاصيل $name';
+  }
+
+  @override
+  String get printingItemMove => 'نقل العنصر';
+
+  @override
+  String printingItemMoveTo(String name) {
+    return 'نقل إلى $name';
+  }
+
+  @override
+  String printingItemDragLabel(String name) {
+    return 'اسحب $name إلى موقع آخر';
+  }
+
+  @override
+  String get printingLowStock => 'مخزون منخفض';
 }

@@ -23809,6 +23809,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your upcoming subscription renewals will appear here.'**
   String get subscriptionsNoUpcomingSubtitle;
+
+  /// No description provided for @printingLocationsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Organize printing materials by location and move them when needed.'**
+  String get printingLocationsSubtitle;
+
+  /// No description provided for @printingLocationsSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search locations and materials'**
+  String get printingLocationsSearchLabel;
+
+  /// No description provided for @printingLocationsSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by location or material name'**
+  String get printingLocationsSearchHint;
+
+  /// No description provided for @printingLocationsClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get printingLocationsClearSearch;
+
+  /// No description provided for @printingLocationsRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh printing locations'**
+  String get printingLocationsRefresh;
+
+  /// No description provided for @printingLocationsBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get printingLocationsBack;
+
+  /// No description provided for @printingLocationsFilterCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No filters applied} =1{1 filter applied} other{{count} filters applied}}'**
+  String printingLocationsFilterCount(int count);
+
+  /// No description provided for @printingLocationsResultsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{locationCount} locations · {itemCount} items'**
+  String printingLocationsResultsSummary(int locationCount, int itemCount);
+
+  /// No description provided for @printingLocationsNoResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching locations or materials'**
+  String get printingLocationsNoResultsTitle;
+
+  /// No description provided for @printingLocationsNoResultsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the search or clear the active filters to see more results.'**
+  String get printingLocationsNoResultsDescription;
+
+  /// No description provided for @printingLocationsClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get printingLocationsClearFilters;
+
+  /// No description provided for @printingLocationsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No printing locations yet'**
+  String get printingLocationsEmptyTitle;
+
+  /// No description provided for @printingLocationsEmptyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Locations will appear here after they are created or synchronized.'**
+  String get printingLocationsEmptyDescription;
+
+  /// No description provided for @printingLocationsPartialLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Some location data may be outdated because the latest refresh failed.'**
+  String get printingLocationsPartialLoadError;
+
+  /// No description provided for @printingLocationItemCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No items} =1{1 item} other{{count} items}}'**
+  String printingLocationItemCount(int count);
+
+  /// No description provided for @printingLocationEmptyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'No materials in this location. Move an item here or refresh the page.'**
+  String get printingLocationEmptyDescription;
+
+  /// No description provided for @printingLocationEditTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Customize {name}'**
+  String printingLocationEditTooltip(String name);
+
+  /// No description provided for @printingLocationReorderTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Reorder {name}'**
+  String printingLocationReorderTooltip(String name);
+
+  /// No description provided for @printingLocationColorOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Color option {index}'**
+  String printingLocationColorOption(int index);
+
+  /// No description provided for @printingLocationIconOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon option {index}'**
+  String printingLocationIconOption(int index);
+
+  /// No description provided for @printingLocationResetCustomization.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get printingLocationResetCustomization;
+
+  /// No description provided for @printingItemOpenDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Open details for {name}'**
+  String printingItemOpenDetails(String name);
+
+  /// No description provided for @printingItemMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Move item'**
+  String get printingItemMove;
+
+  /// No description provided for @printingItemMoveTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to {name}'**
+  String printingItemMoveTo(String name);
+
+  /// No description provided for @printingItemDragLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag {name} to another location'**
+  String printingItemDragLabel(String name);
+
+  /// No description provided for @printingLowStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Low stock'**
+  String get printingLowStock;
 }
 
 class _AppLocalizationsDelegate

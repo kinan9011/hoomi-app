@@ -13020,4 +13020,124 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get subscriptionsNoUpcomingSubtitle =>
       'Bevorstehende Abonnementverlängerungen werden hier angezeigt.';
+
+  @override
+  String get printingLocationsSubtitle =>
+      'Druckmaterialien nach Standort organisieren und bei Bedarf verschieben.';
+
+  @override
+  String get printingLocationsSearchLabel =>
+      'Standorte und Materialien durchsuchen';
+
+  @override
+  String get printingLocationsSearchHint =>
+      'Nach Standort oder Materialname suchen';
+
+  @override
+  String get printingLocationsClearSearch => 'Suche löschen';
+
+  @override
+  String get printingLocationsRefresh => 'Druckstandorte aktualisieren';
+
+  @override
+  String get printingLocationsBack => 'Zurück';
+
+  @override
+  String printingLocationsFilterCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Filter aktiv',
+      one: '1 Filter aktiv',
+      zero: 'Keine Filter aktiv',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String printingLocationsResultsSummary(int locationCount, int itemCount) {
+    return '$locationCount Standorte · $itemCount Elemente';
+  }
+
+  @override
+  String get printingLocationsNoResultsTitle =>
+      'Keine passenden Standorte oder Materialien';
+
+  @override
+  String get printingLocationsNoResultsDescription =>
+      'Ändere die Suche oder entferne die aktiven Filter, um weitere Ergebnisse zu sehen.';
+
+  @override
+  String get printingLocationsClearFilters => 'Filter löschen';
+
+  @override
+  String get printingLocationsEmptyTitle => 'Noch keine Druckstandorte';
+
+  @override
+  String get printingLocationsEmptyDescription =>
+      'Standorte werden hier angezeigt, nachdem sie erstellt oder synchronisiert wurden.';
+
+  @override
+  String get printingLocationsPartialLoadError =>
+      'Einige Standortdaten können veraltet sein, weil die letzte Aktualisierung fehlgeschlagen ist.';
+
+  @override
+  String printingLocationItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Elemente',
+      one: '1 Element',
+      zero: 'Keine Elemente',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get printingLocationEmptyDescription =>
+      'An diesem Standort gibt es keine Materialien. Verschiebe ein Element hierher oder aktualisiere die Seite.';
+
+  @override
+  String printingLocationEditTooltip(String name) {
+    return '$name anpassen';
+  }
+
+  @override
+  String printingLocationReorderTooltip(String name) {
+    return '$name neu anordnen';
+  }
+
+  @override
+  String printingLocationColorOption(int index) {
+    return 'Farboption $index';
+  }
+
+  @override
+  String printingLocationIconOption(int index) {
+    return 'Symboloption $index';
+  }
+
+  @override
+  String get printingLocationResetCustomization => 'Zurücksetzen';
+
+  @override
+  String printingItemOpenDetails(String name) {
+    return 'Details für $name öffnen';
+  }
+
+  @override
+  String get printingItemMove => 'Element verschieben';
+
+  @override
+  String printingItemMoveTo(String name) {
+    return 'Nach $name verschieben';
+  }
+
+  @override
+  String printingItemDragLabel(String name) {
+    return '$name an einen anderen Standort ziehen';
+  }
+
+  @override
+  String get printingLowStock => 'Niedriger Bestand';
 }

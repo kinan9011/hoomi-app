@@ -9188,5 +9188,104 @@
   "subscriptionsNoUpcomingSubtitle": "Your upcoming subscription renewals will appear here.",
   "@subscriptionsNoUpcomingSubtitle": {
     "description": "Explanation shown when there are no upcoming renewals."
-  }
+  },
+  "printingLocationsSubtitle": "Organize printing materials by location and move them when needed.",
+  "printingLocationsSearchLabel": "Search locations and materials",
+  "printingLocationsSearchHint": "Search by location or material name",
+  "printingLocationsClearSearch": "Clear search",
+  "printingLocationsRefresh": "Refresh printing locations",
+  "printingLocationsBack": "Back",
+  "printingLocationsFilterCount": "{count, plural, =0{No filters applied} =1{1 filter applied} other{{count} filters applied}}",
+  "@printingLocationsFilterCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "printingLocationsResultsSummary": "{locationCount} locations · {itemCount} items",
+  "@printingLocationsResultsSummary": {
+    "placeholders": {
+      "locationCount": {
+        "type": "int"
+      },
+      "itemCount": {
+        "type": "int"
+      }
+    }
+  },
+  "printingLocationsNoResultsTitle": "No matching locations or materials",
+  "printingLocationsNoResultsDescription": "Change the search or clear the active filters to see more results.",
+  "printingLocationsClearFilters": "Clear filters",
+  "printingLocationsEmptyTitle": "No printing locations yet",
+  "printingLocationsEmptyDescription": "Locations will appear here after they are created or synchronized.",
+  "printingLocationsPartialLoadError": "Some location data may be outdated because the latest refresh failed.",
+  "printingLocationItemCount": "{count, plural, =0{No items} =1{1 item} other{{count} items}}",
+  "@printingLocationItemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "printingLocationEmptyDescription": "No materials in this location. Move an item here or refresh the page.",
+  "printingLocationEditTooltip": "Customize {name}",
+  "@printingLocationEditTooltip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "printingLocationReorderTooltip": "Reorder {name}",
+  "@printingLocationReorderTooltip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "printingLocationColorOption": "Color option {index}",
+  "@printingLocationColorOption": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "printingLocationIconOption": "Icon option {index}",
+  "@printingLocationIconOption": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "printingLocationResetCustomization": "Reset",
+  "printingItemOpenDetails": "Open details for {name}",
+  "@printingItemOpenDetails": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "printingItemMove": "Move item",
+  "printingItemMoveTo": "Move to {name}",
+  "@printingItemMoveTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "printingItemDragLabel": "Drag {name} to another location",
+  "@printingItemDragLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "printingLowStock": "Low stock"
 }

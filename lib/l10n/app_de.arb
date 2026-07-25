@@ -849,5 +849,104 @@
   "subscriptionsUpcomingSemantics": "Bevorstehende Abonnementverlängerungen",
   "subscriptionsViewAll": "Alle anzeigen",
   "subscriptionsNoUpcomingTitle": "Keine Verlängerungen anstehend",
-  "subscriptionsNoUpcomingSubtitle": "Bevorstehende Abonnementverlängerungen werden hier angezeigt."
+  "subscriptionsNoUpcomingSubtitle": "Bevorstehende Abonnementverlängerungen werden hier angezeigt.",
+  "printingLocationsSubtitle": "Druckmaterialien nach Standort organisieren und bei Bedarf verschieben.",
+  "printingLocationsSearchLabel": "Standorte und Materialien durchsuchen",
+  "printingLocationsSearchHint": "Nach Standort oder Materialname suchen",
+  "printingLocationsClearSearch": "Suche löschen",
+  "printingLocationsRefresh": "Druckstandorte aktualisieren",
+  "printingLocationsBack": "Zurück",
+  "printingLocationsFilterCount": "{count, plural, =0{Keine Filter aktiv} =1{1 Filter aktiv} other{{count} Filter aktiv}}",
+  "@printingLocationsFilterCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "printingLocationsResultsSummary": "{locationCount} Standorte · {itemCount} Elemente",
+  "@printingLocationsResultsSummary": {
+    "placeholders": {
+      "locationCount": {
+        "type": "int"
+      },
+      "itemCount": {
+        "type": "int"
+      }
+    }
+  },
+  "printingLocationsNoResultsTitle": "Keine passenden Standorte oder Materialien",
+  "printingLocationsNoResultsDescription": "Ändere die Suche oder entferne die aktiven Filter, um weitere Ergebnisse zu sehen.",
+  "printingLocationsClearFilters": "Filter löschen",
+  "printingLocationsEmptyTitle": "Noch keine Druckstandorte",
+  "printingLocationsEmptyDescription": "Standorte werden hier angezeigt, nachdem sie erstellt oder synchronisiert wurden.",
+  "printingLocationsPartialLoadError": "Einige Standortdaten können veraltet sein, weil die letzte Aktualisierung fehlgeschlagen ist.",
+  "printingLocationItemCount": "{count, plural, =0{Keine Elemente} =1{1 Element} other{{count} Elemente}}",
+  "@printingLocationItemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "printingLocationEmptyDescription": "An diesem Standort gibt es keine Materialien. Verschiebe ein Element hierher oder aktualisiere die Seite.",
+  "printingLocationEditTooltip": "{name} anpassen",
+  "@printingLocationEditTooltip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "printingLocationReorderTooltip": "{name} neu anordnen",
+  "@printingLocationReorderTooltip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "printingLocationColorOption": "Farboption {index}",
+  "@printingLocationColorOption": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "printingLocationIconOption": "Symboloption {index}",
+  "@printingLocationIconOption": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "printingLocationResetCustomization": "Zurücksetzen",
+  "printingItemOpenDetails": "Details für {name} öffnen",
+  "@printingItemOpenDetails": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "printingItemMove": "Element verschieben",
+  "printingItemMoveTo": "Nach {name} verschieben",
+  "@printingItemMoveTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "printingItemDragLabel": "{name} an einen anderen Standort ziehen",
+  "@printingItemDragLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "printingLowStock": "Niedriger Bestand"
 }

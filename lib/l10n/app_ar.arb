@@ -3933,5 +3933,104 @@
   "subscriptionsUpcomingSemantics": "تجديدات الاشتراكات القادمة",
   "subscriptionsViewAll": "عرض الكل",
   "subscriptionsNoUpcomingTitle": "لا توجد تجديدات قادمة",
-  "subscriptionsNoUpcomingSubtitle": "ستظهر تجديدات اشتراكاتك القادمة هنا."
+  "subscriptionsNoUpcomingSubtitle": "ستظهر تجديدات اشتراكاتك القادمة هنا.",
+  "printingLocationsSubtitle": "نظّم مواد الطباعة حسب الموقع وانقلها عند الحاجة.",
+  "printingLocationsSearchLabel": "البحث في المواقع والمواد",
+  "printingLocationsSearchHint": "ابحث باسم الموقع أو المادة",
+  "printingLocationsClearSearch": "مسح البحث",
+  "printingLocationsRefresh": "تحديث مواقع الطباعة",
+  "printingLocationsBack": "رجوع",
+  "printingLocationsFilterCount": "{count, plural, =0{لا توجد فلاتر مفعّلة} =1{فلتر واحد مفعّل} =2{فلتران مفعّلان} few{{count} فلاتر مفعّلة} many{{count} فلترًا مفعّلًا} other{{count} فلتر مفعّل}}",
+  "@printingLocationsFilterCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "printingLocationsResultsSummary": "{locationCount} مواقع · {itemCount} عناصر",
+  "@printingLocationsResultsSummary": {
+    "placeholders": {
+      "locationCount": {
+        "type": "int"
+      },
+      "itemCount": {
+        "type": "int"
+      }
+    }
+  },
+  "printingLocationsNoResultsTitle": "لا توجد مواقع أو مواد مطابقة",
+  "printingLocationsNoResultsDescription": "غيّر البحث أو امسح الفلاتر المفعّلة لعرض نتائج إضافية.",
+  "printingLocationsClearFilters": "مسح الفلاتر",
+  "printingLocationsEmptyTitle": "لا توجد مواقع طباعة بعد",
+  "printingLocationsEmptyDescription": "ستظهر المواقع هنا بعد إنشائها أو مزامنتها.",
+  "printingLocationsPartialLoadError": "قد تكون بعض بيانات المواقع قديمة لأن آخر عملية تحديث فشلت.",
+  "printingLocationItemCount": "{count, plural, =0{لا توجد عناصر} =1{عنصر واحد} =2{عنصران} few{{count} عناصر} many{{count} عنصرًا} other{{count} عنصر}}",
+  "@printingLocationItemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "printingLocationEmptyDescription": "لا توجد مواد في هذا الموقع. انقل عنصرًا إليه أو حدّث الصفحة.",
+  "printingLocationEditTooltip": "تخصيص {name}",
+  "@printingLocationEditTooltip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "printingLocationReorderTooltip": "إعادة ترتيب {name}",
+  "@printingLocationReorderTooltip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "printingLocationColorOption": "خيار اللون {index}",
+  "@printingLocationColorOption": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "printingLocationIconOption": "خيار الأيقونة {index}",
+  "@printingLocationIconOption": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "printingLocationResetCustomization": "إعادة تعيين",
+  "printingItemOpenDetails": "فتح تفاصيل {name}",
+  "@printingItemOpenDetails": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "printingItemMove": "نقل العنصر",
+  "printingItemMoveTo": "نقل إلى {name}",
+  "@printingItemMoveTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "printingItemDragLabel": "اسحب {name} إلى موقع آخر",
+  "@printingItemDragLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "printingLowStock": "مخزون منخفض"
 }
