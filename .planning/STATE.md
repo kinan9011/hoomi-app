@@ -5,8 +5,8 @@ milestone_name: Offline Mode + Sync (In Progress)
 current_phase: 160
 current_phase_name: sync-engine-items-pilot
 status: complete
-stopped_at: Phase 164 context gathered
-last_updated: "2026-07-25T12:58:15.406Z"
+stopped_at: Phase 164 UI-SPEC approved
+last_updated: "2026-07-25T13:00:23.878Z"
 last_activity: 2026-07-25
 last_activity_desc: Phase hoomi_app-160 execution complete
 progress:
@@ -96,6 +96,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-07-25T12:58:15.396Z
-Stopped at: Phase 164 context gathered
-Resume file: .planning/phases/hoomi_app-164-offline-ux-polish-attachment-sync/164-CONTEXT.md
+Last session: 2026-07-25T13:00:23.867Z
+Stopped at: Phase 164 UI-SPEC approved
+Resume file: .planning/phases/hoomi_app-164-offline-ux-polish-attachment-sync/164-UI-SPEC.md
