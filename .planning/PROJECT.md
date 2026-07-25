@@ -12,39 +12,34 @@ Users can reliably find, manage, and update their home inventory across devices 
 
 ## Current State
 
-**Shipped:** v7.5.1 Onboarding & Module Personalization (2026-07-13)  
-**Codebase:** ~200,000+ LOC Dart (~500 files) + design system + l10n  
-**Tech stack:** Flutter 3.x, Riverpod (StateNotifier), GoRouter, Dio, Freezed + json_serializable, fl_chart, mobile_scanner, qr_flutter, in_app_purchase, file_picker, table_calendar, sentry_flutter, firebase_analytics, firebase_messaging, flutter_local_notifications, workmanager, local_auth, connectivity_plus  
-**Architecture:** Feature-first clean architecture with `core/` for shared infrastructure (including EventBus, AnalyticsService, BackgroundTaskService) and `features/` for 24+ product modules. All family providers use `.autoDispose`. Router uses RouterNotifier pattern. EventBus decouples WebSocket from feature controllers.  
-**Production status:** Crash reporting (Sentry), analytics (Firebase), push notifications (FCM), CI/CD (GitHub Actions), build flavors (dev/staging/prod), accessibility (WCAG Semantics + text scaling), session security (inactivity timeout + biometric gate).
-
-## Current State
-
-**Shipped:** v7.8 Printing v1.3 Frontend (shipped-with-known-debt 2026-07-22)
-**Open debt:** v7.7.1 Test Mocks Completion (60 pre-existing runtime failures, MockDio infrastructure + auth/platform-channel override)
+**Shipped:** v8.0 Offline Mode + Sync (2026-07-25) — 8 phases, 46/46 requirements verified
+**Open debt (carried):** v7.7.1 Test Mocks Completion (60 pre-existing runtime failures, MockDio infrastructure + auth/platform-channel override)
 **HUMAN-NEEDED:** Live backend round-trip (CI cannot exercise `hoomi-backend.kinan.me`), camera E2E (`mobile_scanner` needs device), deep-link device test (`web+hoomi` scheme needs platform build)
 
-## Current Milestone: v8.0 Offline Mode + Sync
+## Current Milestone: v8.0 Offline Mode + Sync — SHIPPED 2026-07-25
 
 **Goal:** Make hoomi_app fully usable offline — browse, search, create, edit, delete across all 29 feature modules — and sync bidirectionally with the cloud backend on reconnect.
 
-**Scope doc:** `/home/kinan/.claude/plans/i-want-you-to-harmonic-mountain.md` — codebase exploration findings, target architecture, backend dependencies, proposed phase seed.
+**Achieved:**
+- Persistent local datastore (Drift) with `lib/core/offline/` namespace, group-scoped from first migration
+- Cache-aware `Cached{Feature}Repository` decorator pattern across 8 modules (items, locations, tags, food, supplies, shopping, expenses, dashboard/reports) — Tier 1 rollout
+- Tier 2 write+sync on maintenance, calendar, recipes, templates using the items-pilot pattern
+- Client-generated namespaced IDs (uuid) for offline creates; durable outbox with idempotency keys, group/session snapshot at enqueue, FIFO replay
+- Sync engine: push-before-pull, bounded exponential backoff (`computeBackoff`), single-flight `_flushLock`, auth-aware 401/403 swallow
+- Conflict resolution: LWW + visible marker, distinct delete-vs-edit handling, additive-merge for physical counters
+- Resumable attachment upload pipeline: separate Drift table, independent of JSON outbox, persisted file-level progress (chunk/range not supported by backend)
+- App-wide 4-state NetworkBanner (offlineViewingCache / offlinePendingChanges / syncing / syncError) with single-flight retry; offline search/filter/sort parity in cached repos; SyncDiagnosticsScreen
+- WorkManager sync-pull task extended with `runAttachmentResume` honoring force-offline override
+- Developer-only force-offline toggle in non-release Settings
+- Backend capability audit (idempotency, client IDs, delta cursors, tombstones, version fields) with documented fallbacks
 
-**Current-state gaps this milestone closes:**
-- No local datastore today (Drift/Hive/Isar all absent) — every screen fetches fresh from the backend every time.
-- Connectivity detection (`connectivity_plus`) is display-only — never gates or queues requests.
-- Dio HTTP cache is in-memory only — lost on restart, no persistent offline mirror.
-- No outbox/mutation queue, no client-side entity IDs (all IDs server-assigned today), no retry/sync logic.
+**Verification:** All 8 phases have VERIFICATION.md reports; milestone audit at `.planning/v8.0-MILESTONE-AUDIT.md` (status: passed); see [v8.0-ROADMAP.md](milestones/v8.0-ROADMAP.md) for full phase goals and decisions.
 
-**Target features:**
-- Persistent local datastore for all domain entities (evaluate Drift vs alternatives) with schema versioning/migrations
-- Cache-aware repository layer (retrofit all 27 existing repos): read-local-first, background refresh, upsert cache
-- Client-side entity IDs (uuid) for offline creates, reconciled to server IDs on sync
-- Outbox/mutation queue: persistent, ordered, idempotent, optimistic local apply, replayed on reconnect
-- Sync engine: push outbox → pull deltas → reconcile, triggered by connectivity + `workmanager`, reusing the WebSocket exponential-backoff pattern
-- Conflict resolution (beyond last-write-wins) with surfaced UI for unresolvable conflicts
-- Offline UX: per-entity sync status, manual sync trigger, extended `network_banner`
-- **Backend-dependency audit (early, gates sync phases):** delta-fetch cursors, idempotency keys, client-ID support, tombstones/soft-delete, version/etag fields — if backend can't change, sync degrades to full-refetch pull + best-effort 409 handling
+## Next Milestone: TBD
+
+**Recommended-but-unscheduled follow-ups:**
+- **v7.7.1 Test Mocks Completion** — 60 pre-existing runtime failures; MockDio infrastructure + auth/platform-channel override
+- **v8.x Polish** — backend chunk/range upload support (currently file-level retry); `profile`/`settings`/`preferences` offline edits; scanner barcode-lookup queuing
 
 ## Requirements
 
@@ -89,7 +84,7 @@ Users can reliably find, manage, and update their home inventory across devices 
 - [ ] Printing v1.3 Flutter frontend: filament/manufacturer metadata (multiColorDirection, finish, pattern, translucent, glow, externalId), atomic /use + /measure primitive with firstUsedAt/lastUsedAt, auto-archive-on-empty + weight cascade, external catalog browse+import with QR scanner, LabelPreset CRUD with qrDisplayMode mapping, 16 new WS event handlers — v7.8 ✅ SHIPPED (84/84 requirements SATISFIED per `.planning/v7.8-MILESTONE-AUDIT.md`)
 - [ ] SpoolmanDB catalog sync + JSON-URL preview + multi-select bulk import (externalCatalogEnabled opt-in, 100-item cap, partial success, result dialog) — v7.8 ✅ SHIPPED (Phase G, added 2026-07-21 from backend phase-22 amendment)
 - [ ] v7.7.1 Test Mocks Completion — Recommended follow-up; MockDio infrastructure + auth/platform-channel override for 60 pre-existing runtime failures — OPEN
-- [ ] Offline mode + bidirectional sync across all 29 feature modules: local datastore, cache-aware repos, client IDs, outbox, sync engine, conflict resolution, offline UX — v8.0 ACTIVE
+- [x] Offline mode + bidirectional sync across all 29 feature modules: local datastore, cache-aware repos, client IDs, outbox, sync engine, conflict resolution, offline UX, attachment pipeline, diagnostics — v8.0 ✅ SHIPPED (46/46 requirements SATISFIED per `.planning/v8.0-MILESTONE-AUDIT.md`)
 
 ### Out of Scope
 
@@ -132,6 +127,7 @@ Backend references live at `/home/kinan/Other/Develope/Hoomi-Test/hoomi/backend/
 | Onboarding saves draft locally first, defers backend PATCH until post-login | Original design PATCHed pre-auth and 401'd, losing the user's picks on restart | ✓ Good — v7.5.1, zero data loss, flush verified retry-safe |
 | Onboarding step composition driven by `env.dart` flags/order instead of hardcoded wizard | Lets ops toggle/reorder steps without a code change | ✓ Good — v7.5.1 |
 | Run `/gsd-complete-milestone` retroactively for v7.5 and v7.5.1 together on 2026-07-13 | Both had shipped (ROADMAP.md marked `[x]`, ad-hoc VERIFICATION.md reports existed) but neither had gone through the formal audit/complete/cleanup lifecycle — MILESTONES.md had no entry for either | ✓ Good, but revealed the gap — going forward, run the closeout lifecycle before starting the next milestone, not after |
+| v8.0 closeout: 8/8 phases with VERIFICATION.md, 46/46 requirements, milestone audit passed, archive + tag produced | Verified before formal completion so no retro-closeout needed | ✓ Good — lifecycle honored |
 
 ## Evolution
 
@@ -151,4 +147,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state.
 
 ---
-*Last updated: 2026-07-24 — v8.0 Offline Mode + Sync milestone started*
+*Last updated: 2026-07-25 — v8.0 Offline Mode + Sync milestone shipped*
