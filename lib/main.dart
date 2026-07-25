@@ -41,6 +41,14 @@ import 'features/expenses/data/cached_expenses_repository_provider.dart';
 import 'features/expenses/data/expenses_repository.dart';
 import 'features/reports/data/cached_reports_repository_provider.dart';
 import 'features/reports/data/reports_repository.dart';
+import 'features/maintenance/data/cached_maintenance_repository_provider.dart';
+import 'features/maintenance/data/maintenance_repository.dart';
+import 'features/recipes/data/cached_recipes_repository_provider.dart';
+import 'features/recipes/data/recipes_repository.dart';
+import 'features/templates/data/cached_templates_repository_provider.dart';
+import 'features/templates/data/templates_repository.dart';
+import 'features/calendar/data/cached_calendar_repository_provider.dart';
+import 'features/calendar/data/calendar_repository.dart';
 
 Future<void> main() async {
   await runZonedGuarded(
@@ -176,6 +184,19 @@ Future<void> main() async {
                 reportsRepositoryProvider.overrideWithProvider(
                   cachedReportsRepositoryProvider,
                 ),
+                // Phase 163 / ROLLOUT-01: Tier 2 write+sync rollout.
+                maintenanceRepositoryProvider.overrideWithProvider(
+                  cachedMaintenanceRepositoryProvider,
+                ),
+                recipesRepositoryProvider.overrideWithProvider(
+                  cachedRecipesRepositoryProvider,
+                ),
+                templatesRepositoryProvider.overrideWithProvider(
+                  cachedTemplatesRepositoryProvider,
+                ),
+                calendarRepositoryProvider.overrideWithProvider(
+                  cachedCalendarRepositoryProvider,
+                ),
               ],
               child: const HoomiApp(),
             ),
@@ -218,6 +239,19 @@ Future<void> main() async {
               ),
               reportsRepositoryProvider.overrideWithProvider(
                 cachedReportsRepositoryProvider,
+              ),
+              // Phase 163 / ROLLOUT-01: Tier 2 write+sync rollout.
+              maintenanceRepositoryProvider.overrideWithProvider(
+                cachedMaintenanceRepositoryProvider,
+              ),
+              recipesRepositoryProvider.overrideWithProvider(
+                cachedRecipesRepositoryProvider,
+              ),
+              templatesRepositoryProvider.overrideWithProvider(
+                cachedTemplatesRepositoryProvider,
+              ),
+              calendarRepositoryProvider.overrideWithProvider(
+                cachedCalendarRepositoryProvider,
               ),
             ],
             child: const HoomiApp(),
