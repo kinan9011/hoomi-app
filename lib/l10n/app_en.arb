@@ -9049,5 +9049,30 @@
   "apply": "Apply",
   "@apply": {
     "description": "Generic apply button label"
+  },
+  "cachedDataAsOf": "Showing cached data — as of {timestamp}",
+  "@cachedDataAsOf": {
+    "description": "Staleness pill shown on dashboard/reports when offline with cached data (Phase 162 / OFFREAD-06)",
+    "placeholders": {
+      "timestamp": {
+        "type": "String"
+      }
+    }
+  },
+  "reportGenerateRequiresConnection": "Can't generate a new report while offline. Reconnect and try again.",
+  "@reportGenerateRequiresConnection": {
+    "description": "Snackbar shown when user attempts to generate a report while offline (Phase 162 / ROLLOUT-04)"
+  },
+  "requiresConnectionTitle": "Connection required",
+  "@requiresConnectionTitle": {
+    "description": "Heading on the online-only fallback screen for payments/subscription/admin (Phase 162 / ROLLOUT-03)"
+  },
+  "requiresConnectionBody": "This area needs an internet connection to load fresh data from the server.",
+  "@requiresConnectionBody": {
+    "description": "Body sentence on the online-only fallback screen (Phase 162 / ROLLOUT-03)"
+  },
+  "requiresConnectionRetry": "Retry",
+  "@requiresConnectionRetry": {
+    "description": "Retry button on the online-only fallback screen (Phase 162 / ROLLOUT-03)"
   }
 }

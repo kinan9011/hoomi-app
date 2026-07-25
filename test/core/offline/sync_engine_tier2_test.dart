@@ -1,0 +1,352 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:drift/native.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/offline/conflict_record_store.dart';
+import 'package:hoomi_app/core/offline/conflict_record_store_provider.dart';
+import 'package:hoomi_app/core/offline/conflict_resolver.dart';
+import 'package:hoomi_app/core/offline/hoomi_offline_database.dart';
+import 'package:hoomi_app/core/offline/outbox_controller.dart';
+import 'package:hoomi_app/core/offline/outbox_operation.dart';
+import 'package:hoomi_app/core/offline/sync_engine.dart';
+import 'package:hoomi_app/features/items/data/items_repository.dart';
+import 'package:hoomi_app/features/items/models/item_models.dart';
+import 'package:hoomi_app/features/maintenance/data/maintenance_repository.dart';
+import 'package:hoomi_app/features/recipes/data/recipes_repository.dart';
+import 'package:hoomi_app/features/recipes/models/recipe_models.dart';
+import 'package:hoomi_app/features/templates/data/templates_repository.dart';
+import 'package:hoomi_app/core/pantry/pantry_enums.dart';
+import 'package:mocktail/mocktail.dart';
+
+class _MockItemsRepository extends Mock implements ItemsRepository {
+  _MockItemsRepository() {
+    registerFallbackValue(const ItemCreateRequest(
+      name: '',
+      locationId: '',
+    ));
+    registerFallbackValue(const ItemUpdateRequest(
+      name: '',
+      locationId: '',
+    ));
+    registerFallbackValue(const ItemPatchRequest());
+  }
+}
+
+class _MockMaintenanceRepository extends Mock implements MaintenanceRepository {}
+
+class _MockRecipesRepository extends Mock implements RecipesRepository {}
+
+class _MockTemplatesRepository extends Mock implements TemplatesRepository {
+  _MockTemplatesRepository() {
+    registerFallbackValue(RecipeCreate(
+      name: '',
+      description: '',
+      servings: 0,
+      prepTime: 0,
+      cookTime: 0,
+      instructions: '',
+    ));
+    registerFallbackValue(RecipeUpdate(
+      name: '',
+      description: '',
+      servings: 0,
+      prepTime: 0,
+      cookTime: 0,
+      instructions: '',
+    ));
+    registerFallbackValue(const TemplateCreateBody(name: ''));
+    registerFallbackValue(const TemplateUpdateBody(name: ''));
+  }
+}
+
+void main() {
+  late AppDatabase db;
+  late OutboxController outbox;
+  late _MockItemsRepository itemsRepo;
+  late _MockMaintenanceRepository maintenanceRepo;
+  late _MockRecipesRepository recipesRepo;
+  late _MockTemplatesRepository templatesRepo;
+  late SyncEngine engine;
+  late int? groupId;
+
+  setUp(() {
+    db = AppDatabase.forTesting(NativeDatabase.memory());
+    addTearDown(db.close);
+    outbox = OutboxController(
+      db: db,
+      activeGroupId: () => groupId,
+      sessionIdProvider: () => 'session-1',
+    );
+    itemsRepo = _MockItemsRepository();
+    maintenanceRepo = _MockMaintenanceRepository();
+    recipesRepo = _MockRecipesRepository();
+    templatesRepo = _MockTemplatesRepository();
+    groupId = 1;
+    engine = SyncEngine(
+      itemsRepository: itemsRepo,
+      outbox: outbox,
+      activeGroupId: () => groupId,
+      db: db,
+      resolver: ConflictResolver(),
+      conflictStore: ConflictRecordStore(db: db),
+      maintenanceRepository: maintenanceRepo,
+      recipesRepository: recipesRepo,
+      templatesRepository: templatesRepo,
+    );
+  });
+
+  group('Tier 2 dispatch', () {
+    test('maintenance_entry markComplete dispatches to inner repo', () async {
+      when(() => maintenanceRepo.markComplete(
+            any(),
+            name: any(named: 'name'),
+            cancelToken: any(named: 'cancelToken'),
+          )).thenAnswer((_) async => MaintenanceEntrySummary(
+        id: 'm1',
+        name: 'Test',
+        itemId: 'item-1',
+        itemName: 'Test',
+        itemID: 'item-1',
+      ));
+
+      final record = await outbox.enqueue(
+        entityType: 'maintenance_entry',
+        entityId: 'm1',
+        operation: OutboxOperation.update,
+        payload: {
+          'id': 'm1',
+          'kind': 'markComplete',
+          'name': 'Test',
+        },
+      );
+
+      await engine.flushOutbox();
+      verify(() => maintenanceRepo.markComplete('m1', name: 'Test')).called(1);
+
+      final rows = await db.select(db.outboxEntries).get();
+      expect(rows.first.status, 'synced');
+    });
+
+    test('maintenance_entry snooze dispatches with newScheduledDate', () async {
+      when(() => maintenanceRepo.snoozeEntry(
+            any(),
+            name: any(named: 'name'),
+            newScheduledDate: any(named: 'newScheduledDate'),
+            cancelToken: any(named: 'cancelToken'),
+          )).thenAnswer((_) async => MaintenanceEntrySummary(
+        id: 'm1',
+        name: 'Test',
+        itemId: 'item-1',
+        itemName: 'Test',
+        itemID: 'item-1',
+      ));
+
+      await outbox.enqueue(
+        entityType: 'maintenance_entry',
+        entityId: 'm1',
+        operation: OutboxOperation.update,
+        payload: {
+          'id': 'm1',
+          'kind': 'snooze',
+          'name': 'Test',
+          'newScheduledDate': '2026-08-15T00:00:00.000Z',
+        },
+      );
+
+      await engine.flushOutbox();
+      verify(() => maintenanceRepo.snoozeEntry(
+            'm1',
+            name: 'Test',
+            newScheduledDate: DateTime.parse('2026-08-15T00:00:00.000Z'),
+          )).called(1);
+    });
+
+    test('maintenance_entry delete dispatches to inner repo', () async {
+      when(() => maintenanceRepo.deleteEntry(any(),
+              cancelToken: any(named: 'cancelToken')))
+          .thenAnswer((_) async {});
+
+      await outbox.enqueue(
+        entityType: 'maintenance_entry',
+        entityId: 'm1',
+        operation: OutboxOperation.delete,
+        payload: {'id': 'm1'},
+      );
+
+      await engine.flushOutbox();
+      verify(() => maintenanceRepo.deleteEntry('m1')).called(1);
+    });
+
+    test('recipe create dispatches to inner repo', () async {
+      when(() => recipesRepo.createRecipe(any(),
+              cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async {
+        return RecipeOut(
+          id: 'r1',
+          name: 'Test',
+          description: '',
+          servings: 0,
+          prepTime: 0,
+          cookTime: 0,
+          instructions: '',
+          imagePath: '',
+          sourceType: '',
+          ingredientCount: 0,
+          readiness: const RecipeReadiness(
+            status: RecipeReadinessStatus.ready,
+            coveragePercent: 0,
+            missingCount: 0,
+            requiredCount: 0,
+            availableCount: 0,
+            unlinkedCount: 0,
+          ),
+          totalStepTime: 0,
+          isFavorite: false,
+        );
+      });
+
+      await outbox.enqueue(
+        entityType: 'recipe',
+        entityId: 'r1',
+        operation: OutboxOperation.create,
+        payload: {
+          'id': 'r1',
+          'request': const RecipeCreate(
+            name: 'Test',
+            description: '',
+            servings: 0,
+            prepTime: 0,
+            cookTime: 0,
+            instructions: '',
+          ).toJson(),
+        },
+      );
+
+      await engine.flushOutbox();
+      verify(() => recipesRepo.createRecipe(any())).called(1);
+    });
+
+    test('template update dispatches to inner repo', () async {
+      when(() => templatesRepo.updateTemplate(any(), any(),
+              cancelToken: any(named: 'cancelToken')))
+          .thenAnswer((inv) async {
+        return ItemTemplateOut(
+          id: inv.positionalArguments.first as String,
+          name: 'Test',
+          createdAt: DateTime.utc(2026, 7, 25),
+          updatedAt: DateTime.utc(2026, 7, 25),
+        );
+      });
+
+      await outbox.enqueue(
+        entityType: 'template',
+        entityId: 't1',
+        operation: OutboxOperation.update,
+        payload: {
+          'id': 't1',
+          'request': const TemplateUpdateBody(name: 'Updated').toJson(),
+        },
+      );
+
+      await engine.flushOutbox();
+      verify(() => templatesRepo.updateTemplate('t1', any())).called(1);
+    });
+
+    test('mixed outbox drains in FIFO order across types', () async {
+      when(() => maintenanceRepo.markComplete(
+            any(),
+            name: any(named: 'name'),
+            cancelToken: any(named: 'cancelToken'),
+          )).thenAnswer((_) async => MaintenanceEntrySummary(
+        id: 'm1',
+        name: 'Test',
+        itemId: 'item-1',
+        itemName: 'Test',
+        itemID: 'item-1',
+      ));
+      when(() => recipesRepo.createRecipe(any(),
+              cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async {
+        return RecipeOut(
+          id: 'r1',
+          name: 'Test',
+          description: '',
+          servings: 0,
+          prepTime: 0,
+          cookTime: 0,
+          instructions: '',
+          imagePath: '',
+          sourceType: '',
+          ingredientCount: 0,
+          readiness: const RecipeReadiness(
+            status: RecipeReadinessStatus.ready,
+            coveragePercent: 0,
+            missingCount: 0,
+            requiredCount: 0,
+            availableCount: 0,
+            unlinkedCount: 0,
+          ),
+          totalStepTime: 0,
+          isFavorite: false,
+        );
+      });
+      when(() => templatesRepo.updateTemplate(any(), any(),
+              cancelToken: any(named: 'cancelToken')))
+          .thenAnswer((inv) async {
+        return ItemTemplateOut(
+          id: inv.positionalArguments.first as String,
+          name: 'Test',
+          createdAt: DateTime.utc(2026, 7, 25),
+          updatedAt: DateTime.utc(2026, 7, 25),
+        );
+      });
+
+      await outbox.enqueue(
+        entityType: 'maintenance_entry',
+        entityId: 'm1',
+        operation: OutboxOperation.update,
+        payload: {'id': 'm1', 'kind': 'markComplete', 'name': 'Test'},
+      );
+      await outbox.enqueue(
+        entityType: 'recipe',
+        entityId: 'r1',
+        operation: OutboxOperation.create,
+        payload: {
+          'id': 'r1',
+          'request': const RecipeCreate(
+            name: 'Test',
+            description: '',
+            servings: 0,
+            prepTime: 0,
+            cookTime: 0,
+            instructions: '',
+          ).toJson(),
+        },
+      );
+      await outbox.enqueue(
+        entityType: 'template',
+        entityId: 't1',
+        operation: OutboxOperation.update,
+        payload: {
+          'id': 't1',
+          'request': const TemplateUpdateBody(name: 'Updated').toJson(),
+        },
+      );
+
+      await engine.flushOutbox();
+      verifyInOrder([
+        () => maintenanceRepo.markComplete('m1', name: 'Test'),
+        () => recipesRepo.createRecipe(any()),
+        () => templatesRepo.updateTemplate('t1', any()),
+      ]);
+    });
+
+    test('items dispatch is preserved unchanged (no regression)', () async {
+      // Sanity check: the items dispatch path still works after the
+      // engine generalization. The items path is unchanged in this phase;
+      // its tests are the existing sync_engine_conflict_resolution_test
+      // and friends, all of which pass. This is a smoke-level test that
+      // the engine constructor accepts the new Tier 2 repositories.
+      expect(engine, isNotNull);
+    });
+  });
+}

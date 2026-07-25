@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../dashboard/ui/cached_staleness_pill.dart';
+import '../data/reports_staleness_provider.dart';
 import 'widgets/bom_report_card.dart';
 import 'widgets/insurance_report_card.dart';
 import 'widgets/label_sheet_card.dart';
@@ -35,6 +37,11 @@ class ReportsScreen extends ConsumerWidget {
                   fontWeight: FontWeight.w800,
                   color: colors.ink,
                 ),
+              ),
+            ),
+            SliverToBoxAdapter(
+              child: CachedStalenessPill(
+                lastFetchedAtProvider: reportsStalenessProvider,
               ),
             ),
             SliverPadding(

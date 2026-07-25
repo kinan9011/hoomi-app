@@ -797,5 +797,10 @@
   "forceOfflineTileLabel": "Offline-Modus erzwingen",
   "forceOfflineTileSubtitle": "Entwickler-Override: Verhalten, als ob offline, auch wenn eine Verbindung besteht. Zum Testen von Offline-Flows.",
   "aboutTitle": "Über",
-  "appVersionLabel": "Version"
+  "appVersionLabel": "Version",
+  "cachedDataAsOf": "Zwischengespeicherte Daten — Stand {timestamp}",
+  "reportGenerateRequiresConnection": "Ohne Verbindung kann kein neuer Bericht erstellt werden. Bitte erneut verbinden.",
+  "requiresConnectionTitle": "Verbindung erforderlich",
+  "requiresConnectionBody": "Dieser Bereich benötigt eine Internetverbindung, um aktuelle Daten vom Server zu laden.",
+  "requiresConnectionRetry": "Erneut versuchen"
 }

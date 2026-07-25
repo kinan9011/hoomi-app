@@ -12848,4 +12848,23 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get apply => 'Anwenden';
+
+  @override
+  String cachedDataAsOf(String timestamp) {
+    return 'Zwischengespeicherte Daten — Stand $timestamp';
+  }
+
+  @override
+  String get reportGenerateRequiresConnection =>
+      'Ohne Verbindung kann kein neuer Bericht erstellt werden. Bitte erneut verbinden.';
+
+  @override
+  String get requiresConnectionTitle => 'Verbindung erforderlich';
+
+  @override
+  String get requiresConnectionBody =>
+      'Dieser Bereich benötigt eine Internetverbindung, um aktuelle Daten vom Server zu laden.';
+
+  @override
+  String get requiresConnectionRetry => 'Erneut versuchen';
 }

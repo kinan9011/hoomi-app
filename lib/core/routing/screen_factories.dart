@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/calendar/ui/calendar_screen.dart';
+import '../offline/requires_connection_screen.dart';
 import '../../features/dashboard/ui/dashboard_screen.dart';
 import '../../features/expenses/ui/expenses_account_detail_screen.dart';
 import '../../features/expenses/ui/expenses_account_form_screen.dart';
@@ -85,6 +86,7 @@ import '../../features/settings/ui/api_keys_screen.dart';
 import '../../features/settings/ui/appearance_screen.dart';
 import '../../features/settings/ui/change_password_screen.dart';
 import '../../features/settings/ui/collection_screen.dart';
+import '../../features/settings/ui/sync_diagnostics_screen.dart';
 import '../../features/settings/ui/imports_screen.dart';
 import '../../features/settings/ui/invites_screen.dart';
 import '../../features/settings/ui/members_screen.dart';
@@ -259,13 +261,22 @@ final Map<String, ScreenFactory> screenFactories = {
       UtilitiesDeviceListScreen(meterId: s.pathParameters['id']!),
   'meterStats': (c, s) =>
       UtilitiesStatsScreen(meterId: s.pathParameters['id']!),
-  'subscriptionTrackerRoot': (c, s) =>
-      const SubscriptionTrackerDashboardScreen(),
-  'subscriptionTrackerAll': (c, s) => const SubscriptionTrackerListScreen(),
-  'subscriptionTrackerCreate': (c, s) =>
-      const SubscriptionTrackerCreateScreen(),
-  'subscriptionTrackerExpenses': (c, s) =>
-      const SubscriptionTrackerExpensesScreen(),
+  'subscriptionTrackerRoot': (c, s) => const OfflineGuard(
+        icon: Icons.subscriptions_outlined,
+        child: SubscriptionTrackerDashboardScreen(),
+      ),
+  'subscriptionTrackerAll': (c, s) => const OfflineGuard(
+        icon: Icons.subscriptions_outlined,
+        child: SubscriptionTrackerListScreen(),
+      ),
+  'subscriptionTrackerCreate': (c, s) => const OfflineGuard(
+        icon: Icons.subscriptions_outlined,
+        child: SubscriptionTrackerCreateScreen(),
+      ),
+  'subscriptionTrackerExpenses': (c, s) => const OfflineGuard(
+        icon: Icons.subscriptions_outlined,
+        child: SubscriptionTrackerExpensesScreen(),
+      ),
   // 'subscriptionTrackerCalendar': (c, s) =>
   //     const SubscriptionTrackerCalendarScreen(),
   'subscriptionTrackerBudgets': (c, s) =>
@@ -382,11 +393,21 @@ final Map<String, ScreenFactory> screenFactories = {
   'templateDetail': (c, s) =>
       TemplateDetailScreen(templateId: s.pathParameters['id']!),
   'calendar': (c, s) => const CalendarScreen(),
-  'reports': (c, s) => const ReportsScreen(),
+  'reports': (c, s) => const OfflineGuard(
+        icon: Icons.summarize_outlined,
+        child: ReportsScreen(),
+      ),
   'apiKeys': (c, s) => const ApiKeysScreen(),
   'profileRoot': (c, s) => const ProfileScreen(),
   'profileSecurity': (c, s) => const SecurityScreen(),
   'appearance': (c, s) => const AppearanceScreen(),
-  'billingRoot': (c, s) => const PaywallScreen(),
-  'billingSelfHostPurchase': (c, s) => const SelfHostPurchaseScreen(),
+  'syncDiagnostics': (c, s) => const SyncDiagnosticsScreen(),
+  'billingRoot': (c, s) => const OfflineGuard(
+        icon: Icons.payments_outlined,
+        child: PaywallScreen(),
+      ),
+  'billingSelfHostPurchase': (c, s) => const OfflineGuard(
+        icon: Icons.payments_outlined,
+        child: SelfHostPurchaseScreen(),
+      ),
 };

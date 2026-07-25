@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'package:drift/drift.dart';
+import 'package:flutter/foundation.dart';
 
 import 'hoomi_offline_database.dart';
 import 'outbox_operation.dart';
@@ -17,7 +18,7 @@ import 'outbox_operation.dart';
 /// - Captures the active `group_id` and `session_id` at enqueue time so
 ///   group/session switches don't repoint a queued mutation.
 /// - Maintains FIFO ordering via `created_at` (+ `id` as tie-breaker).
-class OutboxController {
+class OutboxController extends ChangeNotifier {
   OutboxController({
     required AppDatabase db,
     required int? Function() activeGroupId,
@@ -81,6 +82,7 @@ class OutboxController {
             baselineDeleted: Value(baselineDeleted ? 1 : 0),
           ),
         );
+    notifyListeners();
 
     return OutboxRecord(
       id: id,
@@ -140,6 +142,66 @@ class OutboxController {
     return rows;
   }
 
+  /// All rows in `status='failed'` for the active group, FIFO-ordered by
+  /// creation time. Used by the diagnostics screen to render the retry-able
+  /// failed changes list (D-08, OFFUX-03).
+  Future<List<OutboxRecord>> failedForActiveGroup() async {
+    final groupId = _activeGroupId();
+    if (groupId == null) return const [];
+    final query = _db.select(_db.outboxEntries)
+      ..where((t) => t.groupId.equals(groupId))
+      ..where((t) => t.status.equals('failed'))
+      ..orderBy([
+        (t) => OrderingTerm.asc(t.createdAt),
+        (t) => OrderingTerm.asc(t.id),
+      ]);
+    final rows = await query.get();
+    return rows
+        .map((r) {
+          final payload = jsonDecode(r.payloadJson) as Map<String, dynamic>;
+          final entityId = payload['id'] as String? ?? '';
+          return OutboxRecord(
+            id: r.id,
+            groupId: r.groupId,
+            entityType: r.entityType,
+            entityId: entityId,
+            operation:
+                OutboxOperation.fromValue(r.operation) ??
+                OutboxOperation.update,
+            payload: payload,
+            idempotencyKey: r.idempotencyKey ?? '',
+            sessionId: r.sessionId,
+            createdAt: DateTime.fromMillisecondsSinceEpoch(r.createdAt),
+            attempts: r.attempts,
+            baselineUpdatedAt: r.baselineUpdatedAt == null
+                ? null
+                : DateTime.fromMillisecondsSinceEpoch(r.baselineUpdatedAt!),
+            baselineDeleted: r.baselineDeleted != 0,
+          );
+        })
+        .toList(growable: false);
+  }
+
+  /// Resets a previously failed outbox row back to `status='pending'` so
+  /// the engine picks it up on the next flush. Also clears its
+  /// `attempts` counter — a manual retry from diagnostics is a deliberate
+  /// user action, not a backoff-scheduled retry. Returns `false` when the
+  /// row id is unknown (defensive: never throw to the UI).
+  Future<bool> retryOne(String id) async {
+    final row = await (_db.select(
+      _db.outboxEntries,
+    )..where((t) => t.id.equals(id))).getSingleOrNull();
+    if (row == null) return false;
+    await (_db.update(_db.outboxEntries)..where((t) => t.id.equals(id))).write(
+      const OutboxEntriesCompanion(
+        status: Value('pending'),
+        attempts: Value(0),
+      ),
+    );
+    notifyListeners();
+    return true;
+  }
+
   /// Marks the outbox row [id] as `synced`, so it is excluded from a future
   /// [pendingForActiveGroup] read and is never replayed by
   /// `SyncEngine.flushOutbox`. Only the targeted row is updated.
@@ -147,6 +209,7 @@ class OutboxController {
     await (_db.update(_db.outboxEntries)..where((t) => t.id.equals(id))).write(
       const OutboxEntriesCompanion(status: Value('synced')),
     );
+    notifyListeners();
   }
 
   /// Marks the outbox row [id] as `failed` (a permanent 4xx rejection other
@@ -158,6 +221,7 @@ class OutboxController {
     await (_db.update(_db.outboxEntries)..where((t) => t.id.equals(id))).write(
       const OutboxEntriesCompanion(status: Value('failed')),
     );
+    notifyListeners();
   }
 
   /// Increments the outbox row [id]'s `attempts` counter by exactly 1 —
@@ -171,6 +235,7 @@ class OutboxController {
     await (_db.update(_db.outboxEntries)..where((t) => t.id.equals(id))).write(
       OutboxEntriesCompanion(attempts: Value(row.attempts + 1)),
     );
+    notifyListeners();
   }
 
   String _generateIdempotencyKey() {

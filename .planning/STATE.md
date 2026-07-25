@@ -1,20 +1,20 @@
 ---
 gsd_state_version: 1.0
 milestone: v8.0
-milestone_name: Offline Mode + Sync
-current_phase: 160
-current_phase_name: sync-engine-items-pilot
+milestone_name: Offline Mode + Sync (Complete)
+current_phase: 164
+current_phase_name: offline-ux-polish-attachment-sync
 status: complete
-stopped_at: Completed 160-05-PLAN.md (phase close)
-last_updated: "2026-07-25T03:00:00.000Z"
+stopped_at: Completed 164-06-PLAN.md
+last_updated: "2026-07-25T16:50:00.000Z"
 last_activity: 2026-07-25
-last_activity_desc: Phase hoomi_app-160 complete (all 5 plans)
+last_activity_desc: Phase hoomi_app-164 execution complete
 progress:
   total_phases: 8
-  completed_phases: 4
-  total_plans: 13
-  completed_plans: 13
-  percent: 50
+  completed_phases: 8
+  total_plans: 34
+  completed_plans: 34
+  percent: 100
 ---
 
 # Project State: Hoomi Flutter App
@@ -24,16 +24,16 @@ progress:
 See: `.planning/PROJECT.md` (updated 2026-07-24)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** Phase hoomi_app-161 — conflict-resolution-items-pilot (next)
+**Current focus:** Phase hoomi_app-164 — offline-ux-polish-attachment-sync — COMPLETE. v8.0 milestone is ready for audit / lifecycle completion.
 
 ## Current Position
 
-Phase: hoomi_app-160 (sync-engine-items-pilot) — COMPLETE
-Plan: 5 of 5
-Status: All SYNCENG-01..05 implemented; full sync engine push + pull + background wiring in place
-Last activity: 2026-07-25 — Phase hoomi_app-160 execution complete
+Phase: hoomi_app-164 (offline-ux-polish-attachment-sync) — COMPLETE
+Plan: 6 of 6 — COMPLETE
+Status: All 6 OFFUX requirements covered. End-to-end integration test (`test/integration/phase164_offline_ux_test.dart`, 12 tests) exercises banner states, offline query parity, single-flight guards, attachment independence + process-restart persistence, background pre-sync, group isolation, and dead-network timeout fallback.
+Last activity: 2026-07-25 — Phase hoomi_app-164 execution complete
 
-Progress: [████████████] 100%
+Progress: [██████████] 100%
 
 ## v8.0 Roadmap Overview
 
@@ -59,6 +59,16 @@ Progress: [████████████] 100%
 | Phase 160 P03 | 8min | 2 tasks | 6 files |
 | Phase 160 P04 | 12min | 2 tasks | 8 files |
 | Phase 160 P05 | 15min | 2 tasks | 4 files |
+| Phase 164 P01 | 20min | 1 task | 4 files |
+| Phase 164 P04 | 33min | 4 tasks | 10 files |
+**Per-Plan Metrics:**
+
+| Plan | Duration | Tasks | Files |
+|------|----------|-------|-------|
+| Phase 164 P02 | 45min | 1 tasks | 5 files |
+| Phase 164 P03 | 35min | 4 tasks | 11 files |
+| Phase 164 P05 | 22min | 1 task | 2 files |
+| Phase 164 P06 | 8min | 1 task | 2 files |
 
 ## Accumulated Context
 
@@ -76,6 +86,12 @@ Progress: [████████████] 100%
 - [Phase 160]: SyncReconciler filters composite cache blobs (entityId starts with 'items:') in Dart rather than at the SQL layer — Drift 2.28's NOT LIKE syntax didn't match cleanly.
 - [Phase 160]: runSyncPull uses raw dio.get instead of ItemsRepository.fetchItems so the 401/403 swallow can read the status code before the _guard wrapper maps it.
 - [Phase 160]: SyncCursors row is written only when collected.isNotEmpty (no sentinel '1970-01-01' marker).
+- [Phase 164]: NetworkBanner derives mutually exclusive state from connectivity, SyncEngine lifecycle/error, JSON outbox counts, and attachment counts; retry taps are single-flight.
+- [Phase 164 Plan 03]: SyncDiagnosticsScreen reuses the same DiagnosticsRetryGuard as the banner — duplicate taps during an in-flight flush coalesce into one cycle; diagnostics surface is operational only, never exposes payload JSON, auth headers, or secrets.
+- [Phase 164 Plan 04]: Attachment uploads persist in a separate group-scoped Drift table; the byte-aware transport boundary stores progress, while the current backend fallback retries whole files and never claims byte-level resume.
+- [Phase 164 Plan 05]: runAttachmentResume is the same function WorkManager calls after runSyncPull — defense-in-depth gate checks (force-offline, missing auth, no active group) keep the resume safe even when called directly; always returns true so WorkManager's best-effort contract is honoured.
+- [Phase 164]: Offline cached repositories apply local query transforms only after non-cancelled read failures — Preserves online behavior while making cache misses usable offline.
+- [Phase 164]: Local cache scans remain active-group scoped and exclude Drift/payload tombstones — Prevents cross-tenant and soft-deleted rows from appearing in offline results.
 
 ### Pending Todos
 
@@ -91,12 +107,12 @@ None yet.
 | Category | Item | Status | Deferred At |
 |----------|------|--------|------------|
 | Test debt | v7.7.1 MockDio + auth/platform-channel overrides (60 runtime failures) | Open | v7.7 |
-| Analyzer drift | +81 info/warning drift vs v7.7 baseline (0 errors) | Accepted | v7.8 |
+| Analyzer drift | +81 info/warning drift vs v7.7 baseline (0 errors) | Accepted | v8.0 |
 | Offline writes | `profile`/`settings`/`preferences` edits, scanner barcode-lookup queuing | Deferred to v8.x+ | v8.0 requirements |
+| Build tooling | Full build_runner blocked by pre-existing `ExternalFilament.externalId` model error | Open, unrelated to Plan 164-04 | 2026-07-25 |
 
 ## Session Continuity
 
-Last session: 2026-07-25T03:00:00.000Z
-Stopped at: Completed 160-05-PLAN.md (phase complete)
+Last session: 2026-07-25T16:50:00.000Z
+Stopped at: Completed 164-06-PLAN.md (phase 164 complete; v8.0 milestone ready for audit / lifecycle completion)
 Resume file: None
-

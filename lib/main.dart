@@ -25,6 +25,30 @@ import 'core/offline/hoomi_offline_database.dart';
 import 'core/offline/offline_database_provider.dart';
 import 'features/items/data/cached_items_repository_provider.dart';
 import 'features/items/data/items_repository.dart';
+import 'features/locations/data/cached_locations_repository_provider.dart';
+import 'features/locations/data/locations_repository.dart';
+import 'features/tags/data/cached_tags_repository_provider.dart';
+import 'features/tags/data/tags_repository.dart';
+import 'features/dashboard/data/cached_dashboard_repository_provider.dart';
+import 'features/dashboard/data/dashboard_repository.dart';
+import 'features/food/data/cached_food_repository_provider.dart';
+import 'features/food/data/food_repository.dart';
+import 'features/supplies/data/cached_supplies_repository_provider.dart';
+import 'features/supplies/data/supplies_repository.dart';
+import 'features/shopping/data/cached_shopping_repository_provider.dart';
+import 'features/shopping/data/shopping_repository.dart';
+import 'features/expenses/data/cached_expenses_repository_provider.dart';
+import 'features/expenses/data/expenses_repository.dart';
+import 'features/reports/data/cached_reports_repository_provider.dart';
+import 'features/reports/data/reports_repository.dart';
+import 'features/maintenance/data/cached_maintenance_repository_provider.dart';
+import 'features/maintenance/data/maintenance_repository.dart';
+import 'features/recipes/data/cached_recipes_repository_provider.dart';
+import 'features/recipes/data/recipes_repository.dart';
+import 'features/templates/data/cached_templates_repository_provider.dart';
+import 'features/templates/data/templates_repository.dart';
+import 'features/calendar/data/cached_calendar_repository_provider.dart';
+import 'features/calendar/data/calendar_repository.dart';
 
 Future<void> main() async {
   await runZonedGuarded(
@@ -134,6 +158,45 @@ Future<void> main() async {
                 itemsRepositoryProvider.overrideWithProvider(
                   cachedItemsRepositoryProvider,
                 ),
+                // Phase 162 / OFFREAD-05: Tier 1 read-rollout.
+                locationsRepositoryProvider.overrideWithProvider(
+                  cachedLocationsRepositoryProvider,
+                ),
+                tagsRepositoryProvider.overrideWithProvider(
+                  cachedTagsRepositoryProvider,
+                ),
+                foodRepositoryProvider.overrideWithProvider(
+                  cachedFoodRepositoryProvider,
+                ),
+                suppliesRepositoryProvider.overrideWithProvider(
+                  cachedSuppliesRepositoryProvider,
+                ),
+                shoppingRepositoryProvider.overrideWithProvider(
+                  cachedShoppingRepositoryProvider,
+                ),
+                expensesRepositoryProvider.overrideWithProvider(
+                  cachedExpensesRepositoryProvider,
+                ),
+                // Phase 162 / OFFREAD-06: dashboard + reports cached reads.
+                dashboardRepositoryProvider.overrideWithProvider(
+                  cachedDashboardRepositoryProvider,
+                ),
+                reportsRepositoryProvider.overrideWithProvider(
+                  cachedReportsRepositoryProvider,
+                ),
+                // Phase 163 / ROLLOUT-01: Tier 2 write+sync rollout.
+                maintenanceRepositoryProvider.overrideWithProvider(
+                  cachedMaintenanceRepositoryProvider,
+                ),
+                recipesRepositoryProvider.overrideWithProvider(
+                  cachedRecipesRepositoryProvider,
+                ),
+                templatesRepositoryProvider.overrideWithProvider(
+                  cachedTemplatesRepositoryProvider,
+                ),
+                calendarRepositoryProvider.overrideWithProvider(
+                  cachedCalendarRepositoryProvider,
+                ),
               ],
               child: const HoomiApp(),
             ),
@@ -150,6 +213,45 @@ Future<void> main() async {
               // ignore: deprecated_member_use
               itemsRepositoryProvider.overrideWithProvider(
                 cachedItemsRepositoryProvider,
+              ),
+              // Phase 162 / OFFREAD-05: Tier 1 read-rollout.
+              locationsRepositoryProvider.overrideWithProvider(
+                cachedLocationsRepositoryProvider,
+              ),
+              tagsRepositoryProvider.overrideWithProvider(
+                cachedTagsRepositoryProvider,
+              ),
+              foodRepositoryProvider.overrideWithProvider(
+                cachedFoodRepositoryProvider,
+              ),
+              suppliesRepositoryProvider.overrideWithProvider(
+                cachedSuppliesRepositoryProvider,
+              ),
+              shoppingRepositoryProvider.overrideWithProvider(
+                cachedShoppingRepositoryProvider,
+              ),
+              expensesRepositoryProvider.overrideWithProvider(
+                cachedExpensesRepositoryProvider,
+              ),
+              // Phase 162 / OFFREAD-06: dashboard + reports cached reads.
+              dashboardRepositoryProvider.overrideWithProvider(
+                cachedDashboardRepositoryProvider,
+              ),
+              reportsRepositoryProvider.overrideWithProvider(
+                cachedReportsRepositoryProvider,
+              ),
+              // Phase 163 / ROLLOUT-01: Tier 2 write+sync rollout.
+              maintenanceRepositoryProvider.overrideWithProvider(
+                cachedMaintenanceRepositoryProvider,
+              ),
+              recipesRepositoryProvider.overrideWithProvider(
+                cachedRecipesRepositoryProvider,
+              ),
+              templatesRepositoryProvider.overrideWithProvider(
+                cachedTemplatesRepositoryProvider,
+              ),
+              calendarRepositoryProvider.overrideWithProvider(
+                cachedCalendarRepositoryProvider,
               ),
             ],
             child: const HoomiApp(),

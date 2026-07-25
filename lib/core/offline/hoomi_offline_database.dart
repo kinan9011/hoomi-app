@@ -19,8 +19,7 @@ class CachedEntities extends Table {
   TextColumn get entityId => text().named('entity_id')();
   TextColumn get payloadJson => text().named('payload_json')();
   IntColumn get updatedAt => integer().named('updated_at')();
-  IntColumn get deleted =>
-      integer().withDefault(const Constant(0))();
+  IntColumn get deleted => integer().withDefault(const Constant(0))();
 
   @override
   Set<Column<Object>> get primaryKey => {id};
@@ -56,14 +55,41 @@ class ConflictRecords extends Table {
   TextColumn get resolvedSnapshotJson =>
       text().named('resolved_snapshot_json').nullable()();
   IntColumn get resolvedAt => integer().named('resolved_at')();
-  TextColumn get outboxOpId =>
-      text().named('outbox_op_id').nullable()();
+  TextColumn get outboxOpId => text().named('outbox_op_id').nullable()();
   TextColumn get outboxIdempotencyKey =>
       text().named('outbox_idempotency_key').nullable()();
   IntColumn get reviewedAt => integer().named('reviewed_at').nullable()();
 
   @override
   Set<Column<Object>> get primaryKey => {id};
+}
+
+/// Durable queue for attachment uploads. This table deliberately does not
+/// share [OutboxEntries]: attachment retries and progress must never acquire
+/// the JSON mutation flush lock or change JSON ordering.
+class AttachmentUploadEntries extends Table {
+  TextColumn get uploadId => text().named('upload_id')();
+  IntColumn get groupId => integer().named('group_id')();
+  TextColumn get sessionId => text().named('session_id').nullable()();
+  TextColumn get localFilePath => text().named('local_file_path')();
+  TextColumn get targetEntityType => text().named('target_entity_type')();
+  TextColumn get targetEntityId => text().named('target_entity_id')();
+  IntColumn get byteSize => integer().named('byte_size')();
+  IntColumn get uploadedOffset =>
+      integer().named('uploaded_offset').withDefault(const Constant(0))();
+  TextColumn get completedChunksJson =>
+      text().named('completed_chunks_json').withDefault(const Constant('[]'))();
+  IntColumn get retryCount =>
+      integer().named('retry_count').withDefault(const Constant(0))();
+  TextColumn get status => text().withDefault(const Constant('pending'))();
+  IntColumn get nextAttemptAt =>
+      integer().named('next_attempt_at').nullable()();
+  TextColumn get lastError => text().named('last_error').nullable()();
+  IntColumn get createdAt => integer().named('created_at')();
+  IntColumn get updatedAt => integer().named('updated_at')();
+
+  @override
+  Set<Column<Object>> get primaryKey => {uploadId};
 }
 
 /// Outbox table. Phase 159 wires the outbox controller and queue semantics
@@ -101,7 +127,13 @@ LazyDatabase _openConnection(String filename) {
 }
 
 @DriftDatabase(
-  tables: [CachedEntities, SyncCursors, OutboxEntries, ConflictRecords],
+  tables: [
+    CachedEntities,
+    SyncCursors,
+    OutboxEntries,
+    ConflictRecords,
+    AttachmentUploadEntries,
+  ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection('hoomi_offline.db'));
@@ -110,7 +142,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.e);
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -131,6 +163,10 @@ class AppDatabase extends _$AppDatabase {
       await customStatement(
         'CREATE INDEX IF NOT EXISTS idx_conflict_group_entity '
         'ON conflict_records (group_id, entity_type, entity_id)',
+      );
+      await customStatement(
+        'CREATE INDEX IF NOT EXISTS idx_attachment_group_status '
+        'ON attachment_upload_entries (group_id, status, next_attempt_at)',
       );
     },
     onUpgrade: (m, from, to) async {
@@ -164,6 +200,13 @@ class AppDatabase extends _$AppDatabase {
       if (from < 5) {
         await m.addColumn(outboxEntries, outboxEntries.baselineUpdatedAt);
         await m.addColumn(outboxEntries, outboxEntries.baselineDeleted);
+      }
+      if (from < 6) {
+        await m.createTable(attachmentUploadEntries);
+        await customStatement(
+          'CREATE INDEX IF NOT EXISTS idx_attachment_group_status '
+          'ON attachment_upload_entries (group_id, status, next_attempt_at)',
+        );
       }
     },
     beforeOpen: (details) async {
