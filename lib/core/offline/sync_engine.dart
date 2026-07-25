@@ -9,8 +9,12 @@ import 'package:flutter/foundation.dart';
 
 import '../../features/items/data/items_repository.dart';
 import '../../features/items/models/item_models.dart';
+import '../../features/maintenance/data/maintenance_repository.dart';
 import '../../features/printing/data/printing_repository.dart';
 import '../../features/printing/models/printing_models.dart';
+import '../../features/recipes/data/recipes_repository.dart';
+import '../../features/recipes/models/recipe_models.dart';
+import '../../features/templates/data/templates_repository.dart';
 import '../../features/utilities/data/utilities_repository.dart';
 import '../../features/utilities/models/utilities_models.dart';
 import '../utils/backoff.dart';
@@ -64,6 +68,9 @@ class SyncEngine {
     required this.conflictStore,
     PrintingRepository? printingRepository,
     UtilitiesRepository? utilitiesRepository,
+    MaintenanceRepository? maintenanceRepository,
+    RecipesRepository? recipesRepository,
+    TemplatesRepository? templatesRepository,
     DateTime Function()? clock,
     Random? random,
   }) : clock = clock ?? DateTime.now,
@@ -71,6 +78,9 @@ class SyncEngine {
        _reconciler = SyncReconciler(db: db),
        _printingRepository = printingRepository,
        _utilitiesRepository = utilitiesRepository,
+       _maintenanceRepository = maintenanceRepository,
+       _recipesRepository = recipesRepository,
+       _templatesRepository = templatesRepository,
        _db = db;
 
   final ItemsRepository itemsRepository;
@@ -81,6 +91,9 @@ class SyncEngine {
   final ConflictRecordStore conflictStore;
   final PrintingRepository? _printingRepository;
   final UtilitiesRepository? _utilitiesRepository;
+  final MaintenanceRepository? _maintenanceRepository;
+  final RecipesRepository? _recipesRepository;
+  final TemplatesRepository? _templatesRepository;
   final SyncReconciler _reconciler;
   final AppDatabase _db;
 
@@ -214,9 +227,109 @@ class SyncEngine {
         await _dispatchSpoolMeasure(record);
       case 'meter_reading':
         await _dispatchMeterReading(record);
+      case 'maintenance_entry':
+        await _dispatchMaintenance(record);
+      case 'recipe':
+        await _dispatchRecipe(record);
+      case 'template':
+        await _dispatchTemplate(record);
       case 'item':
       default:
         await _dispatchItem(record);
+    }
+  }
+
+  /// Dispatch for Tier 2 modules: maintenance / recipes / templates.
+  ///
+  /// Phase 163 uses the same LWW semantics as the items pilot. The
+  /// [ConflictResolver] is invoked ahead of the network call (just like
+  /// items) and the resolution is applied; for the standard case
+  /// (`convergedSync` or `lwwLocalNewer`) the network call is replayed.
+  Future<void> _dispatchMaintenance(OutboxRecord record) async {
+    final repo = _maintenanceRepository;
+    if (repo == null) {
+      throw StateError(
+        'SyncEngine cannot dispatch maintenance_entry without maintenanceRepository',
+      );
+    }
+    final payload = record.payload;
+    final id = payload['id'] as String;
+    switch (record.operation) {
+      case OutboxOperation.create:
+        // Maintenance entries are not user-creatable in the current UI;
+        // the outbox enqueue path is reserved for future Phase 163+ work.
+        throw StateError('maintenance_entry create not supported');
+      case OutboxOperation.update:
+        final kind = payload['kind'] as String? ?? 'put';
+        if (kind == 'markComplete') {
+          await repo.markComplete(id, name: payload['name'] as String);
+        } else if (kind == 'snooze') {
+          final newDate = DateTime.parse(payload['newScheduledDate'] as String);
+          await repo.snoozeEntry(
+            id,
+            name: payload['name'] as String,
+            newScheduledDate: newDate,
+          );
+        } else {
+          // Generic update path is not exposed by the maintenance repo;
+          // skip with a log.
+          developer.log(
+            'maintenance_entry update with kind=$kind not supported',
+            name: 'SyncEngine',
+          );
+        }
+      case OutboxOperation.delete:
+        await repo.deleteEntry(id);
+    }
+  }
+
+  Future<void> _dispatchRecipe(OutboxRecord record) async {
+    final repo = _recipesRepository;
+    if (repo == null) {
+      throw StateError(
+        'SyncEngine cannot dispatch recipe without recipesRepository',
+      );
+    }
+    final payload = record.payload;
+    switch (record.operation) {
+      case OutboxOperation.create:
+        final request = RecipeCreate.fromJson(
+          payload['request'] as Map<String, dynamic>,
+        );
+        await repo.createRecipe(request);
+      case OutboxOperation.update:
+        final id = payload['id'] as String;
+        final request = RecipeUpdate.fromJson(
+          payload['request'] as Map<String, dynamic>,
+        );
+        await repo.updateRecipe(id, request);
+      case OutboxOperation.delete:
+        await repo.deleteRecipe(payload['id'] as String);
+    }
+  }
+
+  Future<void> _dispatchTemplate(OutboxRecord record) async {
+    final repo = _templatesRepository;
+    if (repo == null) {
+      throw StateError(
+        'SyncEngine cannot dispatch template without templatesRepository',
+      );
+    }
+    final payload = record.payload;
+    switch (record.operation) {
+      case OutboxOperation.create:
+        final request = TemplateCreateBody.fromJson(
+          payload['request'] as Map<String, dynamic>,
+        );
+        await repo.createTemplate(request);
+      case OutboxOperation.update:
+        final id = payload['id'] as String;
+        final request = TemplateUpdateBody.fromJson(
+          payload['request'] as Map<String, dynamic>,
+        );
+        await repo.updateTemplate(id, request);
+      case OutboxOperation.delete:
+        await repo.deleteTemplate(payload['id'] as String);
     }
   }
 

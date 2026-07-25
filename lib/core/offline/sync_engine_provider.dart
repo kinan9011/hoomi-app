@@ -1,6 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/items/data/items_repository.dart';
+import '../../features/maintenance/data/maintenance_repository.dart';
+import '../../features/recipes/data/recipes_repository.dart';
+import '../../features/templates/data/templates_repository.dart';
 import '../api/dio_provider.dart';
 import '../network/connectivity_service.dart';
 import 'conflict_record_store.dart';
@@ -23,6 +26,10 @@ import 'sync_engine.dart';
 /// every dispatched outbox entry goes through the LWW / delete-vs-edit /
 /// additive-merge verdicts. The spool and utilities repositories are
 /// optional — tests that don't exercise additive-merge can pass `null`.
+///
+/// Phase 163 generalizes the engine to also dispatch the four Tier 2
+/// entity types (`maintenance_entry`, `recipe`, `template`). The
+/// corresponding inner repositories are wired here.
 final syncEngineProvider = Provider<SyncEngine>((ref) {
   final engine = SyncEngine(
     itemsRepository: ItemsRepository(ref.watch(dioProvider)),
@@ -31,6 +38,9 @@ final syncEngineProvider = Provider<SyncEngine>((ref) {
     db: ref.watch(appDatabaseProvider),
     resolver: ConflictResolver(),
     conflictStore: ref.watch(conflictRecordStoreProvider),
+    maintenanceRepository: MaintenanceRepository(ref.watch(dioProvider)),
+    recipesRepository: RecipesRepository(ref.watch(dioProvider)),
+    templatesRepository: TemplatesRepository(ref.watch(dioProvider)),
   );
 
   ref.listen<AsyncValue<bool>>(onlineStatusProvider, (prev, next) {
