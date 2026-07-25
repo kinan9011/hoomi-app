@@ -9,6 +9,7 @@ void main() {
     int pendingChanges = 0,
     int pendingAttachments = 0,
     int failedAttachments = 0,
+    bool attachmentsActive = false,
     Object? lastError,
   }) {
     return BannerSnapshot(
@@ -17,16 +18,14 @@ void main() {
       pendingChanges: pendingChanges,
       pendingAttachments: pendingAttachments,
       failedAttachments: failedAttachments,
+      attachmentsActive: attachmentsActive,
       lastError: lastError,
     );
   }
 
   group('BannerSnapshot state derivation', () {
     test('shows offlineViewingCache when offline without pending work', () {
-      expect(
-        snapshot(online: false).state,
-        isA<OfflineViewingCacheState>(),
-      );
+      expect(snapshot(online: false).state, isA<OfflineViewingCacheState>());
     });
 
     test('shows offlinePendingChanges for pending JSON or attachments', () {
@@ -46,18 +45,19 @@ void main() {
         isA<SyncingState>(),
       );
       expect(
-        snapshot(online: true, pendingAttachments: 1).state,
+        snapshot(
+          online: true,
+          pendingAttachments: 1,
+          attachmentsActive: true,
+        ).state,
         isA<SyncingState>(),
       );
     });
 
     test('shows syncError after an engine or attachment failure', () {
+      expect(snapshot(failedAttachments: 1).state, isA<SyncErrorState>());
       expect(
-        snapshot(lastError: StateError('network')).state,
-        isA<SyncErrorState>(),
-      );
-      expect(
-        snapshot(failedAttachments: 1).state,
+        snapshot(syncState: SyncEngineState.error).state,
         isA<SyncErrorState>(),
       );
     });
@@ -66,51 +66,54 @@ void main() {
       expect(snapshot().state, isNull);
     });
 
-    test('prioritizes error, active work, pending offline work, then cache', () {
-      expect(
-        snapshot(
-          online: false,
-          syncState: SyncEngineState.flushing,
-          pendingChanges: 1,
-          lastError: StateError('failed'),
-        ).state,
-        isA<SyncErrorState>(),
-      );
-      expect(
-        snapshot(
-          online: false,
-          syncState: SyncEngineState.pulling,
-          pendingChanges: 1,
-        ).state,
-        isA<SyncingState>(),
-      );
-    });
+    test(
+      'prioritizes error, active work, pending offline work, then cache',
+      () {
+        expect(
+          snapshot(
+            online: false,
+            syncState: SyncEngineState.flushing,
+            pendingChanges: 1,
+            lastError: StateError('failed'),
+          ).state,
+          isA<SyncErrorState>(),
+        );
+        expect(
+          snapshot(
+            online: false,
+            syncState: SyncEngineState.pulling,
+            pendingChanges: 1,
+          ).state,
+          isA<SyncingState>(),
+        );
+      },
+    );
   });
 
-  test('BannerRetryGuard coalesces duplicate retries into one flight', () async {
-    final guard = BannerRetryGuard();
-    var calls = 0;
-    final completer = Future<void>.delayed(const Duration(milliseconds: 20));
+  test(
+    'BannerRetryGuard coalesces duplicate retries into one flight',
+    () async {
+      final guard = BannerRetryGuard();
+      var calls = 0;
+      final completer = Future<void>.delayed(const Duration(milliseconds: 20));
 
-    Future<void> retry() async {
-      calls++;
-      await completer;
-    }
+      Future<void> retry() async {
+        calls++;
+        await completer;
+      }
 
-    await Future.wait([guard.run(retry), guard.run(retry)]);
+      await Future.wait([guard.run(retry), guard.run(retry)]);
 
-    expect(calls, 1);
-    expect(guard.isRunning, isFalse);
-  });
+      expect(calls, 1);
+      expect(guard.isRunning, isFalse);
+    },
+  );
 
   test('state transitions from offline cache to syncing to hidden idle', () {
     var current = snapshot(online: false);
     expect(current.state, isA<OfflineViewingCacheState>());
 
-    current = snapshot(
-      syncState: SyncEngineState.flushing,
-      pendingChanges: 1,
-    );
+    current = snapshot(syncState: SyncEngineState.flushing, pendingChanges: 1);
     expect(current.state, isA<SyncingState>());
 
     current = snapshot();
