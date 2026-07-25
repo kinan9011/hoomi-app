@@ -56,7 +56,7 @@ Offline mode + bidirectional sync, piloted end-to-end on `items` before rolling 
 
 - [ ] **SYNCENG-01**: Pending outbox entries automatically push to the server as soon as connectivity returns, with no manual action required
 - [ ] **SYNCENG-02**: Outbox flush is serialized (not concurrent) to avoid racing the existing 401 token-refresh interceptor
-- [ ] **SYNCENG-03**: Sync retry reuses the same exponential-backoff pattern as the existing WebSocket reconnect logic
+- [x] **SYNCENG-03**: Sync retry reuses the same exponential-backoff pattern as the existing WebSocket reconnect logic
 - [ ] **SYNCENG-04**: A background task (WorkManager) periodically pulls deltas so cached data is fresh even before the app is opened
 - [ ] **SYNCENG-05**: Sync engine pulls server-side changes (delta cursor, or full refetch if the backend can't support cursors) and reconciles them into the local cache
 
@@ -132,7 +132,7 @@ Explicitly excluded — flagged during requirements definition as a scope amendm
 | OUTBOX-08 | Phase 159 | Complete |
 | SYNCENG-01 | Phase 160 | Pending |
 | SYNCENG-02 | Phase 160 | Pending |
-| SYNCENG-03 | Phase 160 | Pending |
+| SYNCENG-03 | Phase 160 | Complete |
 | SYNCENG-04 | Phase 160 | Pending |
 | SYNCENG-05 | Phase 160 | Pending |
 | CONFLICT-01 | Phase 161 | Pending |

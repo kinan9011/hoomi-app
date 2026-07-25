@@ -1,19 +1,19 @@
 ---
 gsd_state_version: 1.0
 milestone: v8.0
-milestone_name: Offline Mode + Sync (In Progress)
+milestone_name: Offline Mode + Sync
 current_phase: 160
-current_phase_name: Sync Engine (Items Pilot
-status: planning
-stopped_at: ROADMAP.md + STATE.md created for v8.0; REQUIREMENTS.md traceability populated
-last_updated: "2026-07-24T23:20:05.569Z"
+current_phase_name: sync-engine-items-pilot
+status: executing
+stopped_at: Completed 160-01-PLAN.md
+last_updated: "2026-07-25T00:18:28.986Z"
 last_activity: 2026-07-25
-last_activity_desc: Phase 159 complete, transitioned to Phase 160
+last_activity_desc: Phase hoomi_app-160 execution started
 progress:
   total_phases: 8
   completed_phases: 3
-  total_plans: 8
-  completed_plans: 8
+  total_plans: 13
+  completed_plans: 9
   percent: 38
 ---
 
@@ -24,16 +24,16 @@ progress:
 See: `.planning/PROJECT.md` (updated 2026-07-24)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** v8.0 Offline Mode + Sync — Phase 157 (Persistence Foundation + Backend-Dependency Audit)
+**Current focus:** Phase hoomi_app-160 — sync-engine-items-pilot
 
 ## Current Position
 
-Phase: 160 of 164 (Sync Engine (Items Pilot))
-Plan: Not started
-Status: Ready to plan
-Last activity: 2026-07-25 — Phase 159 complete, transitioned to Phase 160
+Phase: hoomi_app-160 (sync-engine-items-pilot) — EXECUTING
+Plan: 2 of 5
+Status: Executing Phase hoomi_app-160
+Last activity: 2026-07-25 — Phase hoomi_app-160 execution started
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [███████░░░] 69%
 
 ## v8.0 Roadmap Overview
 
@@ -52,7 +52,9 @@ Progress: [░░░░░░░░░░] 0%
 
 ## Performance Metrics
 
-Not yet started — no plans executed in v8.0.
+| Phase-Plan | Duration | Tasks | Files |
+|------------|----------|-------|-------|
+| Phase 160 P01 | 4min | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -63,6 +65,8 @@ Not yet started — no plans executed in v8.0.
 - v8.0: `payments`, `subscription_tracker`, `admin` explicitly excluded from offline queuing (user-confirmed scope amendment) — see REQUIREMENTS.md Out of Scope.
 - v8.0: LWW + visible marker for general conflicts; additive-merge reserved for physical counters only (filament weight, meter readings) — full CRDT/OT explicitly rejected as disproportionate.
 - v8.0: Developer offline testing is part of Phase 157: non-release Settings exposes a persistent force-offline switch that overrides automatic connectivity and is covered by tests.
+- Phase 160: computeBackoff caps the final result (base + jitter) at maxDelaySeconds, not just the base - jitter can never push the delay above the cap (T-160-06).
+- Phase 160: WS backoff test group now calls computeBackoff directly with a seeded Random and range assertions instead of duplicating the raw formula (VALIDATION.md Wave 0 requirement).
 
 ### Pending Todos
 
@@ -83,6 +87,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-07-24
-Stopped at: ROADMAP.md + STATE.md created for v8.0; REQUIREMENTS.md traceability populated
-Resume file: `.planning/ROADMAP.md` (Phase 157 detail) — run `/gsd-plan-phase 157` next
+Last session: 2026-07-25T00:18:28.980Z
+Stopped at: Completed 160-01-PLAN.md
+Resume file: None
