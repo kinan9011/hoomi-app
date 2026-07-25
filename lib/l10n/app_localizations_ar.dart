@@ -2971,8 +2971,12 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count عناصر',
+      other: '$count عنصر',
+      many: '$count عنصرًا',
+      few: '$count عناصر',
+      two: 'عنصران',
       one: 'عنصر واحد',
+      zero: 'لا توجد عناصر',
     );
     return '$_temp0';
   }
@@ -9746,7 +9750,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shoppingAisleCategoryMapEmpty =>
-      'لا توجد فئات للربط. أضف بعض الفئات أولاً.';
+      'لا توجد فئات للربط. أضف فئات أولًا.';
 
   @override
   String get shoppingSseLive => 'Live';
@@ -10771,17 +10775,17 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shoppingShareJson => 'Copy as JSON';
 
   @override
-  String get shoppingLoadingStores => 'Loading stores…';
+  String get shoppingLoadingStores => 'جارٍ تحميل المتاجر…';
 
   @override
-  String get shoppingAddStore => 'Add store';
+  String get shoppingAddStore => 'إضافة متجر';
 
   @override
-  String get shoppingNoStoresTitle => 'No stores saved';
+  String get shoppingNoStoresTitle => 'لا توجد متاجر محفوظة';
 
   @override
   String get shoppingNoStoresSubtitle =>
-      'Add a store to enable trip mode and aisle grouping.';
+      'أضف متجرًا لاستخدام وضع التسوق وتجميع العناصر حسب الممر.';
 
   @override
   String get shoppingLoadingList => 'Loading list…';
@@ -10790,7 +10794,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shoppingLoadingTrip => 'Loading trip…';
 
   @override
-  String get shoppingLoadingStore => 'Loading store...';
+  String get shoppingLoadingStore => 'جارٍ تحميل المتجر…';
 
   @override
   String get shoppingLoadingRecipes => 'Loading recipes…';
@@ -11154,7 +11158,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shoppingCreateListTooltip => 'Create list';
 
   @override
-  String get shoppingRetry => 'Retry';
+  String get shoppingRetry => 'إعادة المحاولة';
 
   @override
   String shoppingBudgetPrefix(String amount) {
@@ -11162,144 +11166,148 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get shoppingStoreCreateError => 'Could not save store. Try again.';
+  String get shoppingStoreCreateError => 'تعذّر حفظ المتجر. حاول مرة أخرى.';
 
   @override
-  String get shoppingStoreCreated => 'Store created';
+  String get shoppingStoreCreated => 'تم إنشاء المتجر.';
 
   @override
-  String get shoppingStoreName => 'Store name';
+  String get shoppingStoreName => 'اسم المتجر';
 
   @override
-  String get shoppingStoreNameHint => 'e.g. Carrefour';
+  String get shoppingStoreNameHint => 'مثال: كارفور';
 
   @override
-  String get shoppingStoreAddress => 'Address';
+  String get shoppingStoreAddress => 'العنوان';
 
   @override
-  String get shoppingStoreAddressHint => 'e.g. 123 Main St';
+  String get shoppingStoreAddressHint => 'مثال: شارع الملك 123';
 
   @override
-  String get shoppingStoreNotes => 'Notes';
+  String get shoppingStoreNotes => 'ملاحظات';
 
   @override
-  String get shoppingStoreNotesHint => 'Optional notes';
+  String get shoppingStoreNotesHint => 'ملاحظات اختيارية';
 
   @override
-  String get shoppingStoreColor => 'Color';
+  String get shoppingStoreColor => 'اللون';
 
   @override
-  String get shoppingStoreAisles => 'Aisles';
+  String get shoppingStoreAisles => 'الممرات';
 
   @override
-  String get shoppingStoreAddAisle => 'Add';
+  String get shoppingStoreAddAisle => 'إضافة';
 
   @override
-  String get shoppingStoreNoAisles => 'No aisles. Tap \"Add\" to create one.';
+  String get shoppingStoreNoAisles =>
+      'لا توجد ممرات بعد. اضغط على «إضافة» لإنشاء ممر.';
 
   @override
   String shoppingStoreAisleNumber(int number) {
-    return 'Aisle $number';
+    return 'الممر $number';
   }
 
   @override
-  String get shoppingStoreAisleDelete => 'Delete';
+  String get shoppingStoreAisleDelete => 'حذف';
 
   @override
-  String get shoppingStoreSave => 'Save';
+  String get shoppingStoreSave => 'حفظ';
 
   @override
-  String get shoppingStoreDismiss => 'Dismiss';
+  String get shoppingStoreDismiss => 'إغلاق';
 
   @override
-  String get shoppingStoreRequired => 'Required';
+  String get shoppingStoreRequired => 'مطلوب';
 
   @override
   String shoppingStoreAislesCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count aisles',
-      one: '1 aisle',
-      zero: 'No aisles',
+      other: '$count ممر',
+      many: '$count ممرًا',
+      few: '$count ممرات',
+      two: 'ممران',
+      one: 'ممر واحد',
+      zero: 'لا توجد ممرات',
     );
     return '$_temp0';
   }
 
   @override
   String get shoppingStoresLoadFailure =>
-      'Could not load stores. Check your connection and try again.';
+      'تعذّر تحميل المتاجر. تحقّق من الاتصال وحاول مرة أخرى.';
 
   @override
-  String get shoppingStoreTitle => 'Store';
+  String get shoppingStoreTitle => 'المتجر';
 
   @override
-  String get shoppingStoreNotFound => 'Store not found.';
+  String get shoppingStoreNotFound => 'لم يتم العثور على المتجر.';
 
   @override
-  String get shoppingGoBack => 'Go back';
+  String get shoppingGoBack => 'رجوع';
 
   @override
-  String get shoppingEditStore => 'Edit store';
+  String get shoppingEditStore => 'تعديل المتجر';
 
   @override
-  String get shoppingDeleteStore => 'Delete store';
+  String get shoppingDeleteStore => 'حذف المتجر';
 
   @override
   String shoppingDeleteStoreTitle(String name) {
-    return 'Delete \"$name\"?';
+    return 'حذف «$name»؟';
   }
 
   @override
-  String get shoppingDeleteStoreContent => 'This cannot be undone.';
+  String get shoppingDeleteStoreContent => 'لا يمكن التراجع عن هذا الإجراء.';
 
   @override
-  String get shoppingCancel => 'Cancel';
+  String get shoppingCancel => 'إلغاء';
 
   @override
-  String get shoppingDelete => 'Delete';
+  String get shoppingDelete => 'حذف';
 
   @override
-  String get shoppingAislesTitle => 'Aisles';
+  String get shoppingAislesTitle => 'الممرات';
 
   @override
   String get shoppingNoAislesMessage =>
-      'No aisles yet. Add one to group items by location.';
+      'لا توجد ممرات بعد. أضف ممرًا لتجميع العناصر حسب موقعها.';
 
   @override
-  String get shoppingAisleMappingTitle => 'Category ↔ Aisle mapping';
+  String get shoppingAisleMappingTitle => 'ربط الفئة بالممر';
 
   @override
-  String get shoppingEdit => 'Edit';
+  String get shoppingEdit => 'تعديل';
 
   @override
-  String get shoppingEditStoreTitle => 'Edit Store';
+  String get shoppingEditStoreTitle => 'تعديل المتجر';
 
   @override
-  String get shoppingStoreNameLabel => 'Store name';
+  String get shoppingStoreNameLabel => 'اسم المتجر';
 
   @override
-  String get shoppingRequiredField => 'Required';
+  String get shoppingRequiredField => 'مطلوب';
 
   @override
-  String get shoppingAddressLabel => 'Address';
+  String get shoppingAddressLabel => 'العنوان';
 
   @override
-  String get shoppingNotesLabel => 'Notes';
+  String get shoppingNotesLabel => 'ملاحظات';
 
   @override
-  String get shoppingColorLabel => 'Color';
+  String get shoppingColorLabel => 'اللون';
 
   @override
-  String get shoppingAdd => 'Add';
+  String get shoppingAdd => 'إضافة';
 
   @override
   String get shoppingNoAislesEditMessage =>
-      'No aisles. Tap \"Add\" to create one.';
+      'لا توجد ممرات بعد. اضغط على «إضافة» لإنشاء ممر.';
 
   @override
   String shoppingAisleLabel(int position) {
-    return 'Aisle $position';
+    return 'الممر $position';
   }
 
   @override
@@ -11309,20 +11317,20 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shoppingMoveDown => 'Move down';
 
   @override
-  String get shoppingDismiss => 'Dismiss';
+  String get shoppingDismiss => 'إغلاق';
 
   @override
-  String get shoppingSave => 'Save';
+  String get shoppingSave => 'حفظ';
 
   @override
-  String get shoppingStoreUpdated => 'Store updated';
+  String get shoppingStoreUpdated => 'تم تحديث المتجر.';
 
   @override
-  String get shoppingStoreUpdateFailed => 'Could not update store. Try again.';
+  String get shoppingStoreUpdateFailed => 'تعذّر تحديث المتجر. حاول مرة أخرى.';
 
   @override
   String shoppingAislePositionLabel(int position) {
-    return 'Position $position';
+    return 'الموضع $position';
   }
 
   @override
@@ -11330,28 +11338,31 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count aisles',
-      one: '1 aisle',
-      zero: '0 aisles',
+      other: '$count ممر',
+      many: '$count ممرًا',
+      few: '$count ممرات',
+      two: 'ممران',
+      one: 'ممر واحد',
+      zero: '0 ممر',
     );
     return '$_temp0';
   }
 
   @override
   String get shoppingAisleMappingDescription =>
-      'Tap a category to assign it to one aisle.';
+      'اضغط على فئة لربطها بممر واحد فقط.';
 
   @override
-  String get shoppingNoAislesToMap => 'No aisles to map. Add some first.';
+  String get shoppingNoAislesToMap => 'لا توجد ممرات للربط. أضف ممرات أولًا.';
 
   @override
-  String get shoppingSaveMapping => 'Save mapping';
+  String get shoppingSaveMapping => 'حفظ الربط';
 
   @override
-  String get shoppingMappingSaved => 'Mapping saved.';
+  String get shoppingMappingSaved => 'تم حفظ الربط.';
 
   @override
-  String get shoppingMappingSaveFailed => 'Could not save mapping.';
+  String get shoppingMappingSaveFailed => 'تعذّر حفظ الربط.';
 
   @override
   String get shoppingListArchiveFailure => 'Could not archive. Try again.';
@@ -13077,4 +13088,108 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get printingLowStock => 'مخزون منخفض';
+
+  @override
+  String get shoppingStoresDescription => 'نظّم المتاجر والممرات وربط الفئات.';
+
+  @override
+  String get shoppingTemplatesDescription =>
+      'أنشئ قوائم بداية قابلة لإعادة الاستخدام، ثم حوّل أي قالب إلى قائمة تسوق جديدة عند الحاجة.';
+
+  @override
+  String get shoppingTemplatesLoading => 'جارٍ تحميل القوالب…';
+
+  @override
+  String get shoppingTemplatesEmptyBody =>
+      'افتح أي قائمة تسوق واختر «حفظ كقالب» لإنشاء قوائم بداية قابلة لإعادة الاستخدام.';
+
+  @override
+  String get shoppingTemplatesUseAction => 'استخدام القالب';
+
+  @override
+  String get shoppingTemplatesCreatingAction => 'جارٍ إنشاء القائمة…';
+
+  @override
+  String shoppingTemplatesCreatedSnackbar(String name) {
+    return 'تم إنشاء قائمة جديدة من «$name».';
+  }
+
+  @override
+  String get shoppingTemplatesCreateFailure =>
+      'تعذّر إنشاء قائمة من هذا القالب. حاول مرة أخرى.';
+
+  @override
+  String shoppingTemplatesDeleteConfirmBody(String name) {
+    return 'سيتم حذف «$name» نهائيًا. لن تتغير القوائم التي أُنشئت منه سابقًا.';
+  }
+
+  @override
+  String get shoppingTemplatesMoreActionsTooltip => 'المزيد من إجراءات القالب';
+
+  @override
+  String get shoppingTemplatesRefreshFailed =>
+      'قد لا تكون القوالب محدّثة. اسحب للأسفل للمحاولة مرة أخرى.';
+
+  @override
+  String shoppingTemplatesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count قالب',
+      many: '$count قالبًا',
+      few: '$count قوالب',
+      two: 'قالبان',
+      one: 'قالب واحد',
+      zero: 'لا توجد قوالب',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shoppingStoreManageDescription =>
+      'رتّب الممرات حسب مسارك داخل المتجر.';
+
+  @override
+  String get shoppingStoreDeleted => 'تم حذف المتجر.';
+
+  @override
+  String get shoppingStoreDeleteFailed => 'تعذّر حذف المتجر. حاول مرة أخرى.';
+
+  @override
+  String shoppingDeleteAisleTitle(String name) {
+    return 'حذف «$name»؟';
+  }
+
+  @override
+  String get shoppingDeleteAisleContent =>
+      'لن تُجمع العناصر المرتبطة بهذا الممر هنا بعد الآن. لا يمكن التراجع عن هذا الإجراء.';
+
+  @override
+  String get shoppingAisleDeleted => 'تم حذف الممر.';
+
+  @override
+  String get shoppingAisleDeleteFailed => 'تعذّر حذف الممر. حاول مرة أخرى.';
+
+  @override
+  String get shoppingAisleReorderFailed =>
+      'تعذّر حفظ ترتيب الممرات. حاول مرة أخرى.';
+
+  @override
+  String shoppingMappedCategoriesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count فئة مرتبطة',
+      many: '$count فئة مرتبطة',
+      few: '$count فئات مرتبطة',
+      two: 'فئتان مرتبطتان',
+      one: 'فئة واحدة مرتبطة',
+      zero: 'لا توجد فئات مرتبطة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shoppingAisleMappingLoadFailed =>
+      'تعذّر تحميل الفئات. حاول مرة أخرى.';
 }

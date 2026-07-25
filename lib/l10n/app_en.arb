@@ -9287,5 +9287,62 @@
       }
     }
   },
-  "printingLowStock": "Low stock"
+  "printingLowStock": "Low stock",
+  "shoppingStoresDescription": "Organize stores, aisles, and category mapping.",
+  "shoppingTemplatesDescription": "Create reusable starter lists, then turn one into a fresh shopping list whenever you need it.",
+  "shoppingTemplatesLoading": "Loading templates…",
+  "shoppingTemplatesEmptyBody": "Open any shopping list and choose “Save as template” to create reusable starter lists.",
+  "shoppingTemplatesUseAction": "Use template",
+  "shoppingTemplatesCreatingAction": "Creating list…",
+  "shoppingTemplatesCreatedSnackbar": "Created a new list from “{name}”.",
+  "@shoppingTemplatesCreatedSnackbar": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingTemplatesCreateFailure": "Could not create a list from this template. Try again.",
+  "shoppingTemplatesDeleteConfirmBody": "“{name}” will be permanently removed. Lists already created from it will not change.",
+  "@shoppingTemplatesDeleteConfirmBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingTemplatesMoreActionsTooltip": "More template actions",
+  "shoppingTemplatesRefreshFailed": "Templates may be out of date. Pull down to try again.",
+  "shoppingTemplatesCount": "{count, plural, =0{No templates} =1{1 template} other{{count} templates}}",
+  "@shoppingTemplatesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingStoreManageDescription": "Arrange aisles in the order you walk through the store.",
+  "shoppingStoreDeleted": "Store deleted.",
+  "shoppingStoreDeleteFailed": "Could not delete store. Try again.",
+  "shoppingDeleteAisleTitle": "Delete \"{name}\"?",
+  "@shoppingDeleteAisleTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingDeleteAisleContent": "Items assigned to this aisle will no longer be grouped here. This cannot be undone.",
+  "shoppingAisleDeleted": "Aisle deleted.",
+  "shoppingAisleDeleteFailed": "Could not delete aisle. Try again.",
+  "shoppingAisleReorderFailed": "Could not save the aisle order. Try again.",
+  "shoppingMappedCategoriesCount": "{count, plural, =0 {No categories assigned} =1 {1 category assigned} other {{count} categories assigned}}",
+  "@shoppingMappedCategoriesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingAisleMappingLoadFailed": "Could not load categories. Try again."
 }

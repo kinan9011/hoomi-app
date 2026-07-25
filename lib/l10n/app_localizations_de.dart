@@ -2912,7 +2912,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get templatesCreateAction => 'Create template';
 
   @override
-  String get templatesEmptyTitle => 'No templates';
+  String get templatesEmptyTitle => 'Keine Vorlagen';
 
   @override
   String get templatesEmptyBody =>
@@ -2920,7 +2920,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get templatesLoadError =>
-      'Could not load templates. Pull down to retry.';
+      'Vorlagen konnten nicht geladen werden. Ziehe zum erneuten Versuchen nach unten.';
 
   @override
   String get templatesCreateTitle => 'Create template';
@@ -2950,10 +2950,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get templatesCreateItemAction => 'Create item';
 
   @override
-  String get templatesDeleteAction => 'Delete template';
+  String get templatesDeleteAction => 'Vorlage löschen';
 
   @override
-  String get templatesDeleteConfirmTitle => 'Delete template?';
+  String get templatesDeleteConfirmTitle => 'Vorlage löschen?';
 
   @override
   String templatesDeleteConfirmBody(String name) {
@@ -2961,18 +2961,18 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get templatesDeleteConfirmAction => 'Delete template';
+  String get templatesDeleteConfirmAction => 'Vorlage löschen';
 
   @override
-  String get templatesDeleteConfirmCancel => 'Keep template';
+  String get templatesDeleteConfirmCancel => 'Vorlage behalten';
 
   @override
   String templatesItemCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
-      one: '1 item',
+      other: '$count Elemente',
+      one: '1 Element',
     );
     return '$_temp0';
   }
@@ -2994,7 +2994,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get templatesUpdatedSnackbar => 'Template updated';
 
   @override
-  String get templatesDeletedSnackbar => 'Template deleted';
+  String get templatesDeletedSnackbar => 'Vorlage gelöscht';
 
   @override
   String get templatesDuplicatedSnackbar => 'Template duplicated';
@@ -3009,7 +3009,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String get templatesUpdateError => 'Could not update template. Try again.';
 
   @override
-  String get templatesDeleteError => 'Could not delete template. Try again.';
+  String get templatesDeleteError =>
+      'Vorlage konnte nicht gelöscht werden. Versuche es erneut.';
 
   @override
   String get templatesDuplicateError =>
@@ -5003,13 +5004,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shoppingAddItem => 'Add Item';
 
   @override
-  String get shoppingStoresTitle => 'Stores';
+  String get shoppingStoresTitle => 'Geschäfte';
 
   @override
-  String get shoppingStoreNew => 'New Store';
+  String get shoppingStoreNew => 'Neues Geschäft';
 
   @override
-  String get shoppingTemplatesTitle => 'List Templates';
+  String get shoppingTemplatesTitle => 'Listenvorlagen';
 
   @override
   String get shoppingAnalyticsTitle => 'Shopping Analytics';
@@ -9788,7 +9789,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get shoppingAisleCategoryMapEmpty =>
-      'No categories to map. Add some first.';
+      'Keine Kategorien zum Zuordnen. Füge zuerst Kategorien hinzu.';
 
   @override
   String get shoppingSseLive => 'Live';
@@ -10820,17 +10821,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shoppingShareJson => 'Copy as JSON';
 
   @override
-  String get shoppingLoadingStores => 'Loading stores…';
+  String get shoppingLoadingStores => 'Geschäfte werden geladen …';
 
   @override
-  String get shoppingAddStore => 'Add store';
+  String get shoppingAddStore => 'Geschäft hinzufügen';
 
   @override
-  String get shoppingNoStoresTitle => 'No stores saved';
+  String get shoppingNoStoresTitle => 'Keine Geschäfte gespeichert';
 
   @override
   String get shoppingNoStoresSubtitle =>
-      'Add a store to enable trip mode and aisle grouping.';
+      'Füge ein Geschäft hinzu, um den Einkaufsmodus und die Sortierung nach Gängen zu nutzen.';
 
   @override
   String get shoppingLoadingList => 'Loading list…';
@@ -10839,7 +10840,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shoppingLoadingTrip => 'Loading trip…';
 
   @override
-  String get shoppingLoadingStore => 'Loading store...';
+  String get shoppingLoadingStore => 'Geschäft wird geladen …';
 
   @override
   String get shoppingLoadingRecipes => 'Loading recipes…';
@@ -11203,7 +11204,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shoppingCreateListTooltip => 'Create list';
 
   @override
-  String get shoppingRetry => 'Retry';
+  String get shoppingRetry => 'Erneut versuchen';
 
   @override
   String shoppingBudgetPrefix(String amount) {
@@ -11211,144 +11212,147 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get shoppingStoreCreateError => 'Could not save store. Try again.';
+  String get shoppingStoreCreateError =>
+      'Das Geschäft konnte nicht gespeichert werden. Versuche es erneut.';
 
   @override
-  String get shoppingStoreCreated => 'Store created';
+  String get shoppingStoreCreated => 'Geschäft erstellt.';
 
   @override
-  String get shoppingStoreName => 'Store name';
+  String get shoppingStoreName => 'Name des Geschäfts';
 
   @override
-  String get shoppingStoreNameHint => 'e.g. Carrefour';
+  String get shoppingStoreNameHint => 'z. B. REWE';
 
   @override
-  String get shoppingStoreAddress => 'Address';
+  String get shoppingStoreAddress => 'Adresse';
 
   @override
-  String get shoppingStoreAddressHint => 'e.g. 123 Main St';
+  String get shoppingStoreAddressHint => 'z. B. Hauptstraße 123';
 
   @override
-  String get shoppingStoreNotes => 'Notes';
+  String get shoppingStoreNotes => 'Notizen';
 
   @override
-  String get shoppingStoreNotesHint => 'Optional notes';
+  String get shoppingStoreNotesHint => 'Optionale Notizen';
 
   @override
-  String get shoppingStoreColor => 'Color';
+  String get shoppingStoreColor => 'Farbe';
 
   @override
-  String get shoppingStoreAisles => 'Aisles';
+  String get shoppingStoreAisles => 'Gänge';
 
   @override
-  String get shoppingStoreAddAisle => 'Add';
+  String get shoppingStoreAddAisle => 'Hinzufügen';
 
   @override
-  String get shoppingStoreNoAisles => 'No aisles. Tap \"Add\" to create one.';
+  String get shoppingStoreNoAisles =>
+      'Noch keine Gänge. Tippe auf „Hinzufügen“, um einen anzulegen.';
 
   @override
   String shoppingStoreAisleNumber(int number) {
-    return 'Aisle $number';
+    return 'Gang $number';
   }
 
   @override
-  String get shoppingStoreAisleDelete => 'Delete';
+  String get shoppingStoreAisleDelete => 'Löschen';
 
   @override
-  String get shoppingStoreSave => 'Save';
+  String get shoppingStoreSave => 'Speichern';
 
   @override
-  String get shoppingStoreDismiss => 'Dismiss';
+  String get shoppingStoreDismiss => 'Schließen';
 
   @override
-  String get shoppingStoreRequired => 'Required';
+  String get shoppingStoreRequired => 'Erforderlich';
 
   @override
   String shoppingStoreAislesCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count aisles',
-      one: '1 aisle',
-      zero: 'No aisles',
+      other: '$count Gänge',
+      one: '1 Gang',
+      zero: 'Keine Gänge',
     );
     return '$_temp0';
   }
 
   @override
   String get shoppingStoresLoadFailure =>
-      'Could not load stores. Check your connection and try again.';
+      'Geschäfte konnten nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.';
 
   @override
-  String get shoppingStoreTitle => 'Store';
+  String get shoppingStoreTitle => 'Geschäft';
 
   @override
-  String get shoppingStoreNotFound => 'Store not found.';
+  String get shoppingStoreNotFound => 'Geschäft nicht gefunden.';
 
   @override
-  String get shoppingGoBack => 'Go back';
+  String get shoppingGoBack => 'Zurück';
 
   @override
-  String get shoppingEditStore => 'Edit store';
+  String get shoppingEditStore => 'Geschäft bearbeiten';
 
   @override
-  String get shoppingDeleteStore => 'Delete store';
+  String get shoppingDeleteStore => 'Geschäft löschen';
 
   @override
   String shoppingDeleteStoreTitle(String name) {
-    return 'Delete \"$name\"?';
+    return '„$name“ löschen?';
   }
 
   @override
-  String get shoppingDeleteStoreContent => 'This cannot be undone.';
+  String get shoppingDeleteStoreContent =>
+      'Dies kann nicht rückgängig gemacht werden.';
 
   @override
-  String get shoppingCancel => 'Cancel';
+  String get shoppingCancel => 'Abbrechen';
 
   @override
-  String get shoppingDelete => 'Delete';
+  String get shoppingDelete => 'Löschen';
 
   @override
-  String get shoppingAislesTitle => 'Aisles';
+  String get shoppingAislesTitle => 'Gänge';
 
   @override
   String get shoppingNoAislesMessage =>
-      'No aisles yet. Add one to group items by location.';
+      'Noch keine Gänge. Füge einen hinzu, um Artikel nach ihrem Standort zu gruppieren.';
 
   @override
-  String get shoppingAisleMappingTitle => 'Category ↔ Aisle mapping';
+  String get shoppingAisleMappingTitle => 'Kategorie ↔ Gang-Zuordnung';
 
   @override
-  String get shoppingEdit => 'Edit';
+  String get shoppingEdit => 'Bearbeiten';
 
   @override
-  String get shoppingEditStoreTitle => 'Edit Store';
+  String get shoppingEditStoreTitle => 'Geschäft bearbeiten';
 
   @override
-  String get shoppingStoreNameLabel => 'Store name';
+  String get shoppingStoreNameLabel => 'Name des Geschäfts';
 
   @override
-  String get shoppingRequiredField => 'Required';
+  String get shoppingRequiredField => 'Erforderlich';
 
   @override
-  String get shoppingAddressLabel => 'Address';
+  String get shoppingAddressLabel => 'Adresse';
 
   @override
-  String get shoppingNotesLabel => 'Notes';
+  String get shoppingNotesLabel => 'Notizen';
 
   @override
-  String get shoppingColorLabel => 'Color';
+  String get shoppingColorLabel => 'Farbe';
 
   @override
-  String get shoppingAdd => 'Add';
+  String get shoppingAdd => 'Hinzufügen';
 
   @override
   String get shoppingNoAislesEditMessage =>
-      'No aisles. Tap \"Add\" to create one.';
+      'Noch keine Gänge. Tippe auf „Hinzufügen“, um einen anzulegen.';
 
   @override
   String shoppingAisleLabel(int position) {
-    return 'Aisle $position';
+    return 'Gang $position';
   }
 
   @override
@@ -11358,16 +11362,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shoppingMoveDown => 'Move down';
 
   @override
-  String get shoppingDismiss => 'Dismiss';
+  String get shoppingDismiss => 'Schließen';
 
   @override
-  String get shoppingSave => 'Save';
+  String get shoppingSave => 'Speichern';
 
   @override
-  String get shoppingStoreUpdated => 'Store updated';
+  String get shoppingStoreUpdated => 'Geschäft aktualisiert.';
 
   @override
-  String get shoppingStoreUpdateFailed => 'Could not update store. Try again.';
+  String get shoppingStoreUpdateFailed =>
+      'Das Geschäft konnte nicht aktualisiert werden. Versuche es erneut.';
 
   @override
   String shoppingAislePositionLabel(int position) {
@@ -11379,28 +11384,30 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count aisles',
-      one: '1 aisle',
-      zero: '0 aisles',
+      other: '$count Gänge',
+      one: '1 Gang',
+      zero: '0 Gänge',
     );
     return '$_temp0';
   }
 
   @override
   String get shoppingAisleMappingDescription =>
-      'Tap a category to assign it to one aisle.';
+      'Tippe auf eine Kategorie, um sie genau einem Gang zuzuordnen.';
 
   @override
-  String get shoppingNoAislesToMap => 'No aisles to map. Add some first.';
+  String get shoppingNoAislesToMap =>
+      'Keine Gänge zum Zuordnen. Füge zuerst Gänge hinzu.';
 
   @override
-  String get shoppingSaveMapping => 'Save mapping';
+  String get shoppingSaveMapping => 'Zuordnung speichern';
 
   @override
-  String get shoppingMappingSaved => 'Mapping saved.';
+  String get shoppingMappingSaved => 'Zuordnung gespeichert.';
 
   @override
-  String get shoppingMappingSaveFailed => 'Could not save mapping.';
+  String get shoppingMappingSaveFailed =>
+      'Die Zuordnung konnte nicht gespeichert werden.';
 
   @override
   String get shoppingListArchiveFailure => 'Could not archive. Try again.';
@@ -13140,4 +13147,105 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get printingLowStock => 'Niedriger Bestand';
+
+  @override
+  String get shoppingStoresDescription =>
+      'Verwalte Geschäfte, Gänge und Kategoriezuordnungen.';
+
+  @override
+  String get shoppingTemplatesDescription =>
+      'Erstelle wiederverwendbare Startlisten und daraus bei Bedarf eine neue Einkaufsliste.';
+
+  @override
+  String get shoppingTemplatesLoading => 'Vorlagen werden geladen…';
+
+  @override
+  String get shoppingTemplatesEmptyBody =>
+      'Öffne eine Einkaufsliste und wähle „Als Vorlage speichern“, um wiederverwendbare Startlisten zu erstellen.';
+
+  @override
+  String get shoppingTemplatesUseAction => 'Vorlage verwenden';
+
+  @override
+  String get shoppingTemplatesCreatingAction => 'Liste wird erstellt…';
+
+  @override
+  String shoppingTemplatesCreatedSnackbar(String name) {
+    return 'Neue Liste aus „$name“ erstellt.';
+  }
+
+  @override
+  String get shoppingTemplatesCreateFailure =>
+      'Aus dieser Vorlage konnte keine Liste erstellt werden. Versuche es erneut.';
+
+  @override
+  String shoppingTemplatesDeleteConfirmBody(String name) {
+    return '„$name“ wird dauerhaft gelöscht. Bereits daraus erstellte Listen bleiben unverändert.';
+  }
+
+  @override
+  String get shoppingTemplatesMoreActionsTooltip => 'Weitere Vorlagenaktionen';
+
+  @override
+  String get shoppingTemplatesRefreshFailed =>
+      'Die Vorlagen sind möglicherweise nicht aktuell. Ziehe zum erneuten Versuchen nach unten.';
+
+  @override
+  String shoppingTemplatesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Vorlagen',
+      one: '1 Vorlage',
+      zero: 'Keine Vorlagen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shoppingStoreManageDescription =>
+      'Ordne die Gänge so an, wie du durch das Geschäft gehst.';
+
+  @override
+  String get shoppingStoreDeleted => 'Geschäft gelöscht.';
+
+  @override
+  String get shoppingStoreDeleteFailed =>
+      'Das Geschäft konnte nicht gelöscht werden. Versuche es erneut.';
+
+  @override
+  String shoppingDeleteAisleTitle(String name) {
+    return '„$name“ löschen?';
+  }
+
+  @override
+  String get shoppingDeleteAisleContent =>
+      'Artikel in diesem Gang werden hier nicht mehr gruppiert. Dies kann nicht rückgängig gemacht werden.';
+
+  @override
+  String get shoppingAisleDeleted => 'Gang gelöscht.';
+
+  @override
+  String get shoppingAisleDeleteFailed =>
+      'Der Gang konnte nicht gelöscht werden. Versuche es erneut.';
+
+  @override
+  String get shoppingAisleReorderFailed =>
+      'Die Reihenfolge der Gänge konnte nicht gespeichert werden. Versuche es erneut.';
+
+  @override
+  String shoppingMappedCategoriesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Kategorien zugeordnet',
+      one: '1 Kategorie zugeordnet',
+      zero: 'Keine Kategorien zugeordnet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shoppingAisleMappingLoadFailed =>
+      'Kategorien konnten nicht geladen werden. Versuche es erneut.';
 }

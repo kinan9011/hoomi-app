@@ -23965,6 +23965,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Low stock'**
   String get printingLowStock;
+
+  /// No description provided for @shoppingStoresDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Organize stores, aisles, and category mapping.'**
+  String get shoppingStoresDescription;
+
+  /// No description provided for @shoppingTemplatesDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Create reusable starter lists, then turn one into a fresh shopping list whenever you need it.'**
+  String get shoppingTemplatesDescription;
+
+  /// No description provided for @shoppingTemplatesLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading templates…'**
+  String get shoppingTemplatesLoading;
+
+  /// No description provided for @shoppingTemplatesEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Open any shopping list and choose “Save as template” to create reusable starter lists.'**
+  String get shoppingTemplatesEmptyBody;
+
+  /// No description provided for @shoppingTemplatesUseAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Use template'**
+  String get shoppingTemplatesUseAction;
+
+  /// No description provided for @shoppingTemplatesCreatingAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating list…'**
+  String get shoppingTemplatesCreatingAction;
+
+  /// No description provided for @shoppingTemplatesCreatedSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Created a new list from “{name}”.'**
+  String shoppingTemplatesCreatedSnackbar(String name);
+
+  /// No description provided for @shoppingTemplatesCreateFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not create a list from this template. Try again.'**
+  String get shoppingTemplatesCreateFailure;
+
+  /// No description provided for @shoppingTemplatesDeleteConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'“{name}” will be permanently removed. Lists already created from it will not change.'**
+  String shoppingTemplatesDeleteConfirmBody(String name);
+
+  /// No description provided for @shoppingTemplatesMoreActionsTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'More template actions'**
+  String get shoppingTemplatesMoreActionsTooltip;
+
+  /// No description provided for @shoppingTemplatesRefreshFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Templates may be out of date. Pull down to try again.'**
+  String get shoppingTemplatesRefreshFailed;
+
+  /// No description provided for @shoppingTemplatesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No templates} =1{1 template} other{{count} templates}}'**
+  String shoppingTemplatesCount(int count);
+
+  /// No description provided for @shoppingStoreManageDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrange aisles in the order you walk through the store.'**
+  String get shoppingStoreManageDescription;
+
+  /// No description provided for @shoppingStoreDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Store deleted.'**
+  String get shoppingStoreDeleted;
+
+  /// No description provided for @shoppingStoreDeleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete store. Try again.'**
+  String get shoppingStoreDeleteFailed;
+
+  /// No description provided for @shoppingDeleteAisleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{name}\"?'**
+  String shoppingDeleteAisleTitle(String name);
+
+  /// No description provided for @shoppingDeleteAisleContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Items assigned to this aisle will no longer be grouped here. This cannot be undone.'**
+  String get shoppingDeleteAisleContent;
+
+  /// No description provided for @shoppingAisleDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Aisle deleted.'**
+  String get shoppingAisleDeleted;
+
+  /// No description provided for @shoppingAisleDeleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete aisle. Try again.'**
+  String get shoppingAisleDeleteFailed;
+
+  /// No description provided for @shoppingAisleReorderFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the aisle order. Try again.'**
+  String get shoppingAisleReorderFailed;
+
+  /// No description provided for @shoppingMappedCategoriesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0 {No categories assigned} =1 {1 category assigned} other {{count} categories assigned}}'**
+  String shoppingMappedCategoriesCount(int count);
+
+  /// No description provided for @shoppingAisleMappingLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load categories. Try again.'**
+  String get shoppingAisleMappingLoadFailed;
 }
 
 class _AppLocalizationsDelegate

@@ -13104,4 +13104,103 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get printingLowStock => 'Low stock';
+
+  @override
+  String get shoppingStoresDescription =>
+      'Organize stores, aisles, and category mapping.';
+
+  @override
+  String get shoppingTemplatesDescription =>
+      'Create reusable starter lists, then turn one into a fresh shopping list whenever you need it.';
+
+  @override
+  String get shoppingTemplatesLoading => 'Loading templates…';
+
+  @override
+  String get shoppingTemplatesEmptyBody =>
+      'Open any shopping list and choose “Save as template” to create reusable starter lists.';
+
+  @override
+  String get shoppingTemplatesUseAction => 'Use template';
+
+  @override
+  String get shoppingTemplatesCreatingAction => 'Creating list…';
+
+  @override
+  String shoppingTemplatesCreatedSnackbar(String name) {
+    return 'Created a new list from “$name”.';
+  }
+
+  @override
+  String get shoppingTemplatesCreateFailure =>
+      'Could not create a list from this template. Try again.';
+
+  @override
+  String shoppingTemplatesDeleteConfirmBody(String name) {
+    return '“$name” will be permanently removed. Lists already created from it will not change.';
+  }
+
+  @override
+  String get shoppingTemplatesMoreActionsTooltip => 'More template actions';
+
+  @override
+  String get shoppingTemplatesRefreshFailed =>
+      'Templates may be out of date. Pull down to try again.';
+
+  @override
+  String shoppingTemplatesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count templates',
+      one: '1 template',
+      zero: 'No templates',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shoppingStoreManageDescription =>
+      'Arrange aisles in the order you walk through the store.';
+
+  @override
+  String get shoppingStoreDeleted => 'Store deleted.';
+
+  @override
+  String get shoppingStoreDeleteFailed => 'Could not delete store. Try again.';
+
+  @override
+  String shoppingDeleteAisleTitle(String name) {
+    return 'Delete \"$name\"?';
+  }
+
+  @override
+  String get shoppingDeleteAisleContent =>
+      'Items assigned to this aisle will no longer be grouped here. This cannot be undone.';
+
+  @override
+  String get shoppingAisleDeleted => 'Aisle deleted.';
+
+  @override
+  String get shoppingAisleDeleteFailed => 'Could not delete aisle. Try again.';
+
+  @override
+  String get shoppingAisleReorderFailed =>
+      'Could not save the aisle order. Try again.';
+
+  @override
+  String shoppingMappedCategoriesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count categories assigned',
+      one: '1 category assigned',
+      zero: 'No categories assigned',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shoppingAisleMappingLoadFailed =>
+      'Could not load categories. Try again.';
 }

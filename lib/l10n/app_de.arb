@@ -293,7 +293,7 @@
   "shoppingNoArchivedListsTitle": "No archived lists",
   "shoppingNoArchivedListsSubtitle": "Archived lists will appear here.",
   "shoppingCreateListTooltip": "Create list",
-  "shoppingRetry": "Retry",
+  "shoppingRetry": "Erneut versuchen",
   "shoppingBudgetPrefix": "budget {amount}",
   "@shoppingBudgetPrefix": {
     "placeholders": {
@@ -948,5 +948,183 @@
       }
     }
   },
-  "printingLowStock": "Niedriger Bestand"
+  "printingLowStock": "Niedriger Bestand",
+
+  "shoppingTemplatesTitle": "Listenvorlagen",
+  "templatesEmptyTitle": "Keine Vorlagen",
+  "templatesLoadError": "Vorlagen konnten nicht geladen werden. Ziehe zum erneuten Versuchen nach unten.",
+  "templatesDeleteAction": "Vorlage löschen",
+  "templatesDeleteConfirmTitle": "Vorlage löschen?",
+  "templatesDeleteConfirmAction": "Vorlage löschen",
+  "templatesDeleteConfirmCancel": "Vorlage behalten",
+  "templatesItemCount": "{count, plural, =1{1 Element} other{{count} Elemente}}",
+  "@templatesItemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "templatesDeletedSnackbar": "Vorlage gelöscht",
+  "templatesDeleteError": "Vorlage konnte nicht gelöscht werden. Versuche es erneut.",
+  "shoppingTemplatesDescription": "Erstelle wiederverwendbare Startlisten und daraus bei Bedarf eine neue Einkaufsliste.",
+  "shoppingTemplatesLoading": "Vorlagen werden geladen…",
+  "shoppingTemplatesEmptyBody": "Öffne eine Einkaufsliste und wähle „Als Vorlage speichern“, um wiederverwendbare Startlisten zu erstellen.",
+  "shoppingTemplatesUseAction": "Vorlage verwenden",
+  "shoppingTemplatesCreatingAction": "Liste wird erstellt…",
+  "shoppingTemplatesCreatedSnackbar": "Neue Liste aus „{name}“ erstellt.",
+  "@shoppingTemplatesCreatedSnackbar": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingTemplatesCreateFailure": "Aus dieser Vorlage konnte keine Liste erstellt werden. Versuche es erneut.",
+  "shoppingTemplatesDeleteConfirmBody": "„{name}“ wird dauerhaft gelöscht. Bereits daraus erstellte Listen bleiben unverändert.",
+  "@shoppingTemplatesDeleteConfirmBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingTemplatesMoreActionsTooltip": "Weitere Vorlagenaktionen",
+  "shoppingTemplatesRefreshFailed": "Die Vorlagen sind möglicherweise nicht aktuell. Ziehe zum erneuten Versuchen nach unten.",
+  "shoppingTemplatesCount": "{count, plural, =0{Keine Vorlagen} =1{1 Vorlage} other{{count} Vorlagen}}",
+  "@shoppingTemplatesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingStoresTitle": "Gesch\u00e4fte",
+  "shoppingStoresDescription": "Verwalte Gesch\u00e4fte, G\u00e4nge und Kategoriezuordnungen.",
+  "shoppingLoadingStores": "Gesch\u00e4fte werden geladen \u2026",
+  "shoppingStoresLoadFailure": "Gesch\u00e4fte konnten nicht geladen werden. Pr\u00fcfe deine Verbindung und versuche es erneut.",
+  "shoppingAddStore": "Gesch\u00e4ft hinzuf\u00fcgen",
+  "shoppingNoStoresTitle": "Keine Gesch\u00e4fte gespeichert",
+  "shoppingNoStoresSubtitle": "F\u00fcge ein Gesch\u00e4ft hinzu, um den Einkaufsmodus und die Sortierung nach G\u00e4ngen zu nutzen.",
+  "shoppingStoreNew": "Neues Gesch\u00e4ft",
+  "shoppingStoreName": "Name des Gesch\u00e4fts",
+  "shoppingStoreNameHint": "z. B. REWE",
+  "shoppingStoreAddress": "Adresse",
+  "shoppingStoreAddressHint": "z. B. Hauptstra\u00dfe 123",
+  "shoppingStoreNotes": "Notizen",
+  "shoppingStoreNotesHint": "Optionale Notizen",
+  "shoppingStoreColor": "Farbe",
+  "shoppingStoreAisles": "G\u00e4nge",
+  "shoppingStoreAddAisle": "Hinzuf\u00fcgen",
+  "shoppingStoreNoAisles": "Noch keine G\u00e4nge. Tippe auf \u201eHinzuf\u00fcgen\u201c, um einen anzulegen.",
+  "shoppingStoreAisleNumber": "Gang {number}",
+  "@shoppingStoreAisleNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingStoreAisleDelete": "L\u00f6schen",
+  "shoppingStoreSave": "Speichern",
+  "shoppingStoreDismiss": "Schlie\u00dfen",
+  "shoppingStoreRequired": "Erforderlich",
+  "shoppingStoreCreateError": "Das Gesch\u00e4ft konnte nicht gespeichert werden. Versuche es erneut.",
+  "shoppingStoreCreated": "Gesch\u00e4ft erstellt.",
+  "shoppingStoreAislesCount": "{count, plural, =0 {Keine G\u00e4nge} =1 {1 Gang} other {{count} G\u00e4nge}}",
+  "@shoppingStoreAislesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingLoadingStore": "Gesch\u00e4ft wird geladen \u2026",
+  "shoppingStoreTitle": "Gesch\u00e4ft",
+  "shoppingStoreNotFound": "Gesch\u00e4ft nicht gefunden.",
+  "shoppingGoBack": "Zur\u00fcck",
+  "shoppingEditStore": "Gesch\u00e4ft bearbeiten",
+  "shoppingDeleteStore": "Gesch\u00e4ft l\u00f6schen",
+  "shoppingDeleteStoreTitle": "\u201e{name}\u201c l\u00f6schen?",
+  "@shoppingDeleteStoreTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingDeleteStoreContent": "Dies kann nicht r\u00fcckg\u00e4ngig gemacht werden.",
+  "shoppingCancel": "Abbrechen",
+  "shoppingDelete": "L\u00f6schen",
+  "shoppingAislesTitle": "G\u00e4nge",
+  "shoppingNoAislesMessage": "Noch keine G\u00e4nge. F\u00fcge einen hinzu, um Artikel nach ihrem Standort zu gruppieren.",
+  "shoppingAisleMappingTitle": "Kategorie \u2194 Gang-Zuordnung",
+  "shoppingEdit": "Bearbeiten",
+  "shoppingEditStoreTitle": "Gesch\u00e4ft bearbeiten",
+  "shoppingStoreNameLabel": "Name des Gesch\u00e4fts",
+  "shoppingRequiredField": "Erforderlich",
+  "shoppingAddressLabel": "Adresse",
+  "shoppingNotesLabel": "Notizen",
+  "shoppingColorLabel": "Farbe",
+  "shoppingAdd": "Hinzuf\u00fcgen",
+  "shoppingNoAislesEditMessage": "Noch keine G\u00e4nge. Tippe auf \u201eHinzuf\u00fcgen\u201c, um einen anzulegen.",
+  "shoppingAisleLabel": "Gang {position}",
+  "@shoppingAisleLabel": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingDismiss": "Schlie\u00dfen",
+  "shoppingSave": "Speichern",
+  "shoppingStoreUpdated": "Gesch\u00e4ft aktualisiert.",
+  "shoppingStoreUpdateFailed": "Das Gesch\u00e4ft konnte nicht aktualisiert werden. Versuche es erneut.",
+  "shoppingAislePositionLabel": "Position {position}",
+  "@shoppingAislePositionLabel": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingAislesCount": "{count, plural, =0 {0 G\u00e4nge} =1 {1 Gang} other {{count} G\u00e4nge}}",
+  "@shoppingAislesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingAisleMappingDescription": "Tippe auf eine Kategorie, um sie genau einem Gang zuzuordnen.",
+  "shoppingNoAislesToMap": "Keine G\u00e4nge zum Zuordnen. F\u00fcge zuerst G\u00e4nge hinzu.",
+  "shoppingSaveMapping": "Zuordnung speichern",
+  "shoppingMappingSaved": "Zuordnung gespeichert.",
+  "shoppingMappingSaveFailed": "Die Zuordnung konnte nicht gespeichert werden.",
+  "shoppingAisleCategoryMapEmpty": "Keine Kategorien zum Zuordnen. F\u00fcge zuerst Kategorien hinzu.",
+  "shoppingStoreManageDescription": "Ordne die G\u00e4nge so an, wie du durch das Gesch\u00e4ft gehst.",
+  "shoppingStoreDeleted": "Gesch\u00e4ft gel\u00f6scht.",
+  "shoppingStoreDeleteFailed": "Das Gesch\u00e4ft konnte nicht gel\u00f6scht werden. Versuche es erneut.",
+  "shoppingDeleteAisleTitle": "\u201e{name}\u201c l\u00f6schen?",
+  "@shoppingDeleteAisleTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingDeleteAisleContent": "Artikel in diesem Gang werden hier nicht mehr gruppiert. Dies kann nicht r\u00fcckg\u00e4ngig gemacht werden.",
+  "shoppingAisleDeleted": "Gang gel\u00f6scht.",
+  "shoppingAisleDeleteFailed": "Der Gang konnte nicht gel\u00f6scht werden. Versuche es erneut.",
+  "shoppingAisleReorderFailed": "Die Reihenfolge der G\u00e4nge konnte nicht gespeichert werden. Versuche es erneut.",
+  "shoppingMappedCategoriesCount": "{count, plural, =0 {Keine Kategorien zugeordnet} =1 {1 Kategorie zugeordnet} other {{count} Kategorien zugeordnet}}",
+  "@shoppingMappedCategoriesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingAisleMappingLoadFailed": "Kategorien konnten nicht geladen werden. Versuche es erneut."
+
 }
