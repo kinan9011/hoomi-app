@@ -12918,4 +12918,40 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get subscriptionsDashboardSubtitle =>
+      'تتبّع المدفوعات المتكررة والتجديدات والإنفاق الشهري.';
+
+  @override
+  String get subscriptionsQuickActions => 'إجراءات سريعة';
+
+  @override
+  String get subscriptionsMonthlyTotalsByCurrency =>
+      'الإجماليات الشهرية حسب العملة';
+
+  @override
+  String get subscriptionsPartialErrorTitle => 'تعذر تحميل بعض البيانات';
+
+  @override
+  String get subscriptionsRefresh => 'تحديث';
+
+  @override
+  String get subscriptionsOverviewSemantics => 'نظرة عامة على الاشتراكات';
+
+  @override
+  String get subscriptionsSpendChartSemantics => 'مخطط الإنفاق حسب الفئة';
+
+  @override
+  String get subscriptionsUpcomingSemantics => 'تجديدات الاشتراكات القادمة';
+
+  @override
+  String get subscriptionsViewAll => 'عرض الكل';
+
+  @override
+  String get subscriptionsNoUpcomingTitle => 'لا توجد تجديدات قادمة';
+
+  @override
+  String get subscriptionsNoUpcomingSubtitle =>
+      'ستظهر تجديدات اشتراكاتك القادمة هنا.';
 }

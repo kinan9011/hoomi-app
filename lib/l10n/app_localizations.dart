@@ -23743,6 +23743,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{Selection mode. 1 spool selected.} other{Selection mode. {count} spools selected.}}'**
   String printingSelectionModeSemantics(int count);
+
+  /// Subtitle shown in the subscription tracker dashboard header.
+  ///
+  /// In en, this message translates to:
+  /// **'Track recurring payments, renewals, and monthly spending.'**
+  String get subscriptionsDashboardSubtitle;
+
+  /// Heading above the subscription dashboard action shortcuts.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick actions'**
+  String get subscriptionsQuickActions;
+
+  /// Heading above monthly subscription totals grouped by currency.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly totals by currency'**
+  String get subscriptionsMonthlyTotalsByCurrency;
+
+  /// Title for a non-blocking partial data loading error.
+  ///
+  /// In en, this message translates to:
+  /// **'Some data could not be loaded'**
+  String get subscriptionsPartialErrorTitle;
+
+  /// Label and tooltip for refreshing subscription tracker data.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get subscriptionsRefresh;
+
+  /// Screen-reader label for the subscription statistics overview.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription overview'**
+  String get subscriptionsOverviewSemantics;
+
+  /// Screen-reader label for the category spending chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending by category chart'**
+  String get subscriptionsSpendChartSemantics;
+
+  /// Screen-reader label for the upcoming renewals section.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming subscription renewals'**
+  String get subscriptionsUpcomingSemantics;
+
+  /// Action that opens the complete subscription list.
+  ///
+  /// In en, this message translates to:
+  /// **'View all'**
+  String get subscriptionsViewAll;
+
+  /// Title for the empty upcoming-renewals section.
+  ///
+  /// In en, this message translates to:
+  /// **'No renewals coming up'**
+  String get subscriptionsNoUpcomingTitle;
+
+  /// Explanation shown when there are no upcoming renewals.
+  ///
+  /// In en, this message translates to:
+  /// **'Your upcoming subscription renewals will appear here.'**
+  String get subscriptionsNoUpcomingSubtitle;
 }
 
 class _AppLocalizationsDelegate

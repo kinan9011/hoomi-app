@@ -838,5 +838,16 @@
   "foodRefreshError": "Die Lebensmittel konnten nicht aktualisiert werden. Versuche es erneut.",
   "foodMarkConsumedSuccess": "Artikel als verbraucht markiert.",
   "foodMarkConsumedError": "Der Artikel konnte nicht als verbraucht markiert werden. Versuche es erneut.",
-  "foodDeleteError": "Der Artikel konnte nicht gelöscht werden. Versuche es erneut."
+  "foodDeleteError": "Der Artikel konnte nicht gelöscht werden. Versuche es erneut.",
+  "subscriptionsDashboardSubtitle": "Wiederkehrende Zahlungen, Verlängerungen und monatliche Ausgaben im Blick behalten.",
+  "subscriptionsQuickActions": "Schnellaktionen",
+  "subscriptionsMonthlyTotalsByCurrency": "Monatliche Summen nach Währung",
+  "subscriptionsPartialErrorTitle": "Einige Daten konnten nicht geladen werden",
+  "subscriptionsRefresh": "Aktualisieren",
+  "subscriptionsOverviewSemantics": "Abonnementübersicht",
+  "subscriptionsSpendChartSemantics": "Diagramm der Ausgaben nach Kategorie",
+  "subscriptionsUpcomingSemantics": "Bevorstehende Abonnementverlängerungen",
+  "subscriptionsViewAll": "Alle anzeigen",
+  "subscriptionsNoUpcomingTitle": "Keine Verlängerungen anstehend",
+  "subscriptionsNoUpcomingSubtitle": "Bevorstehende Abonnementverlängerungen werden hier angezeigt."
 }

@@ -12981,4 +12981,43 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get subscriptionsDashboardSubtitle =>
+      'Wiederkehrende Zahlungen, Verlängerungen und monatliche Ausgaben im Blick behalten.';
+
+  @override
+  String get subscriptionsQuickActions => 'Schnellaktionen';
+
+  @override
+  String get subscriptionsMonthlyTotalsByCurrency =>
+      'Monatliche Summen nach Währung';
+
+  @override
+  String get subscriptionsPartialErrorTitle =>
+      'Einige Daten konnten nicht geladen werden';
+
+  @override
+  String get subscriptionsRefresh => 'Aktualisieren';
+
+  @override
+  String get subscriptionsOverviewSemantics => 'Abonnementübersicht';
+
+  @override
+  String get subscriptionsSpendChartSemantics =>
+      'Diagramm der Ausgaben nach Kategorie';
+
+  @override
+  String get subscriptionsUpcomingSemantics =>
+      'Bevorstehende Abonnementverlängerungen';
+
+  @override
+  String get subscriptionsViewAll => 'Alle anzeigen';
+
+  @override
+  String get subscriptionsNoUpcomingTitle => 'Keine Verlängerungen anstehend';
+
+  @override
+  String get subscriptionsNoUpcomingSubtitle =>
+      'Bevorstehende Abonnementverlängerungen werden hier angezeigt.';
 }

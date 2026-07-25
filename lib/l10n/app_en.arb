@@ -9144,5 +9144,49 @@
         "type": "int"
       }
     }
+  },
+  "subscriptionsDashboardSubtitle": "Track recurring payments, renewals, and monthly spending.",
+  "@subscriptionsDashboardSubtitle": {
+    "description": "Subtitle shown in the subscription tracker dashboard header."
+  },
+  "subscriptionsQuickActions": "Quick actions",
+  "@subscriptionsQuickActions": {
+    "description": "Heading above the subscription dashboard action shortcuts."
+  },
+  "subscriptionsMonthlyTotalsByCurrency": "Monthly totals by currency",
+  "@subscriptionsMonthlyTotalsByCurrency": {
+    "description": "Heading above monthly subscription totals grouped by currency."
+  },
+  "subscriptionsPartialErrorTitle": "Some data could not be loaded",
+  "@subscriptionsPartialErrorTitle": {
+    "description": "Title for a non-blocking partial data loading error."
+  },
+  "subscriptionsRefresh": "Refresh",
+  "@subscriptionsRefresh": {
+    "description": "Label and tooltip for refreshing subscription tracker data."
+  },
+  "subscriptionsOverviewSemantics": "Subscription overview",
+  "@subscriptionsOverviewSemantics": {
+    "description": "Screen-reader label for the subscription statistics overview."
+  },
+  "subscriptionsSpendChartSemantics": "Spending by category chart",
+  "@subscriptionsSpendChartSemantics": {
+    "description": "Screen-reader label for the category spending chart."
+  },
+  "subscriptionsUpcomingSemantics": "Upcoming subscription renewals",
+  "@subscriptionsUpcomingSemantics": {
+    "description": "Screen-reader label for the upcoming renewals section."
+  },
+  "subscriptionsViewAll": "View all",
+  "@subscriptionsViewAll": {
+    "description": "Action that opens the complete subscription list."
+  },
+  "subscriptionsNoUpcomingTitle": "No renewals coming up",
+  "@subscriptionsNoUpcomingTitle": {
+    "description": "Title for the empty upcoming-renewals section."
+  },
+  "subscriptionsNoUpcomingSubtitle": "Your upcoming subscription renewals will appear here.",
+  "@subscriptionsNoUpcomingSubtitle": {
+    "description": "Explanation shown when there are no upcoming renewals."
   }
 }

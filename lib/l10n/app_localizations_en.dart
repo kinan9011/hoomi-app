@@ -12949,4 +12949,40 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get subscriptionsDashboardSubtitle =>
+      'Track recurring payments, renewals, and monthly spending.';
+
+  @override
+  String get subscriptionsQuickActions => 'Quick actions';
+
+  @override
+  String get subscriptionsMonthlyTotalsByCurrency =>
+      'Monthly totals by currency';
+
+  @override
+  String get subscriptionsPartialErrorTitle => 'Some data could not be loaded';
+
+  @override
+  String get subscriptionsRefresh => 'Refresh';
+
+  @override
+  String get subscriptionsOverviewSemantics => 'Subscription overview';
+
+  @override
+  String get subscriptionsSpendChartSemantics => 'Spending by category chart';
+
+  @override
+  String get subscriptionsUpcomingSemantics => 'Upcoming subscription renewals';
+
+  @override
+  String get subscriptionsViewAll => 'View all';
+
+  @override
+  String get subscriptionsNoUpcomingTitle => 'No renewals coming up';
+
+  @override
+  String get subscriptionsNoUpcomingSubtitle =>
+      'Your upcoming subscription renewals will appear here.';
 }

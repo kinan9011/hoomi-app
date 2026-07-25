@@ -3922,5 +3922,16 @@
   "foodRefreshError": "تعذر تحديث المواد الغذائية. حاول مرة أخرى.",
   "foodMarkConsumedSuccess": "تم وضع علامة على العنصر كمستهلك.",
   "foodMarkConsumedError": "تعذر وضع علامة على العنصر كمستهلك. حاول مرة أخرى.",
-  "foodDeleteError": "تعذر حذف العنصر. حاول مرة أخرى."
+  "foodDeleteError": "تعذر حذف العنصر. حاول مرة أخرى.",
+  "subscriptionsDashboardSubtitle": "تتبّع المدفوعات المتكررة والتجديدات والإنفاق الشهري.",
+  "subscriptionsQuickActions": "إجراءات سريعة",
+  "subscriptionsMonthlyTotalsByCurrency": "الإجماليات الشهرية حسب العملة",
+  "subscriptionsPartialErrorTitle": "تعذر تحميل بعض البيانات",
+  "subscriptionsRefresh": "تحديث",
+  "subscriptionsOverviewSemantics": "نظرة عامة على الاشتراكات",
+  "subscriptionsSpendChartSemantics": "مخطط الإنفاق حسب الفئة",
+  "subscriptionsUpcomingSemantics": "تجديدات الاشتراكات القادمة",
+  "subscriptionsViewAll": "عرض الكل",
+  "subscriptionsNoUpcomingTitle": "لا توجد تجديدات قادمة",
+  "subscriptionsNoUpcomingSubtitle": "ستظهر تجديدات اشتراكاتك القادمة هنا."
 }
