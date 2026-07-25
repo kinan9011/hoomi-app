@@ -89,8 +89,9 @@ class AttachmentUploadQueue {
     if (groupId <= 0) {
       throw ArgumentError.value(groupId, 'groupId');
     }
-    if (localFilePath.isEmpty)
+    if (localFilePath.isEmpty) {
       throw ArgumentError.value(localFilePath, 'localFilePath');
+    }
     if (targetEntityType.isEmpty) {
       throw ArgumentError.value(targetEntityType, 'targetEntityType');
     }
