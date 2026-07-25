@@ -19,10 +19,7 @@ void main() {
   setUpAll(() {
     registerFallbackValue(const ItemsQuery());
     registerFallbackValue(
-      const ItemCreateRequest(
-        name: 'fallback',
-        locationId: 'fallback',
-      ),
+      const ItemCreateRequest(name: 'fallback', locationId: 'fallback'),
     );
     registerFallbackValue(
       const ItemUpdateRequest(name: 'fallback', locationId: 'fallback'),
@@ -90,9 +87,9 @@ void main() {
 
   group('createItem with outbox', () {
     test('returns a client- prefixed id and enqueues create', () async {
-      when(() =>
-              inner.createItem(any(), cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => sampleSummary(id: 'client-aaa'));
+      when(
+        () => inner.createItem(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => sampleSummary(id: 'client-aaa'));
 
       final result = await cache.createItem(
         const ItemCreateRequest(name: 'New', locationId: 'loc-1'),
@@ -114,9 +111,9 @@ void main() {
     });
 
     test('writes a placeholder cache row for the client- id', () async {
-      when(() =>
-              inner.createItem(any(), cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => sampleSummary(id: 'client-zzz'));
+      when(
+        () => inner.createItem(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => sampleSummary(id: 'client-zzz'));
 
       final result = await cache.createItem(
         const ItemCreateRequest(name: 'Cached', locationId: 'loc-1'),
@@ -129,9 +126,9 @@ void main() {
     });
 
     test('emits a LocalMutationEvent for create', () async {
-      when(() =>
-              inner.createItem(any(), cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => sampleSummary(id: 'client-bbb'));
+      when(
+        () => inner.createItem(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => sampleSummary(id: 'client-bbb'));
 
       final events = <LocalMutationEvent>[];
       final sub = bus.events.listen(events.add);
@@ -148,13 +145,53 @@ void main() {
       expect(events.single.entityType, 'item');
       expect(events.single.entityId, startsWith('client-'));
     });
+
+    test('marks the outbox row synced once the direct-dispatch network call '
+        'succeeds', () async {
+      when(
+        () => inner.createItem(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => sampleSummary(id: 'client-synced'));
+
+      await cache.createItem(
+        const ItemCreateRequest(name: 'New', locationId: 'loc-1'),
+      );
+
+      // createItem's direct network dispatch is unawaited — give the
+      // microtask/then chain a turn to complete before asserting.
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+
+      final rows = await db.select(db.outboxEntries).get();
+      expect(rows, hasLength(1));
+      expect(rows.single.status, 'synced');
+    });
+
+    test('leaves the outbox row pending when the direct-dispatch network '
+        'call throws', () async {
+      when(
+        () => inner.createItem(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => throw Exception('offline'));
+
+      await cache.createItem(
+        const ItemCreateRequest(name: 'New', locationId: 'loc-1'),
+      );
+
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+
+      final rows = await db.select(db.outboxEntries).get();
+      expect(rows, hasLength(1));
+      expect(rows.single.status, 'pending');
+    });
   });
 
   group('updateItem / patchItem with outbox', () {
     test('updateItem enqueues an update row', () async {
-      when(() => inner.updateItem(any(), any(),
-              cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => sampleDetail());
+      when(
+        () => inner.updateItem(
+          any(),
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => sampleDetail());
 
       await cache.updateItem(
         'item-1',
@@ -168,14 +205,15 @@ void main() {
     });
 
     test('patchItem enqueues an update row', () async {
-      when(() => inner.patchItem(any(), any(),
-              cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => sampleDetail());
+      when(
+        () => inner.patchItem(
+          any(),
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => sampleDetail());
 
-      await cache.patchItem(
-        'item-1',
-        const ItemPatchRequest(quantity: 5),
-      );
+      await cache.patchItem('item-1', const ItemPatchRequest(quantity: 5));
 
       final rows = await db.select(db.outboxEntries).get();
       expect(rows.single.operation, 'update');
@@ -183,22 +221,24 @@ void main() {
   });
 
   group('deleteItem with outbox', () {
-    test('deleteItem enqueues a delete row and drops the cache row',
-        () async {
+    test('deleteItem enqueues a delete row and drops the cache row', () async {
       // Seed a cache row.
-      await db.into(db.cachedEntities).insert(
-        CachedEntitiesCompanion.insert(
-          id: '1:item:item-1',
-          groupId: 1,
-          entityType: 'item',
-          entityId: 'item-1',
-          payloadJson: '{}',
-          updatedAt: 1700000000000,
-        ),
-      );
+      await db
+          .into(db.cachedEntities)
+          .insert(
+            CachedEntitiesCompanion.insert(
+              id: '1:item:item-1',
+              groupId: 1,
+              entityType: 'item',
+              entityId: 'item-1',
+              payloadJson: '{}',
+              updatedAt: 1700000000000,
+            ),
+          );
 
-      when(() => inner.deleteItem(any(), cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async {});
+      when(
+        () => inner.deleteItem(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async {});
 
       await cache.deleteItem('item-1');
 
@@ -211,8 +251,9 @@ void main() {
     });
 
     test('clear() removes the id from the pending registry', () async {
-      when(() => inner.deleteItem(any(), cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async {});
+      when(
+        () => inner.deleteItem(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async {});
 
       registry.markPending('item-1');
       await cache.deleteItem('item-1');
@@ -222,9 +263,13 @@ void main() {
 
   group('snapshot isolation', () {
     test('mutations capture group at enqueue time', () async {
-      when(() => inner.updateItem(any(), any(),
-              cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => sampleDetail());
+      when(
+        () => inner.updateItem(
+          any(),
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => sampleDetail());
 
       activeGroupId = 1;
       await cache.updateItem(
@@ -250,9 +295,9 @@ void main() {
         db: db,
         activeGroupId: () => activeGroupId,
       );
-      when(() =>
-              inner.createItem(any(), cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => sampleSummary(id: 'server-id'));
+      when(
+        () => inner.createItem(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => sampleSummary(id: 'server-id'));
 
       final result = await emptyCache.createItem(
         const ItemCreateRequest(name: 'Old', locationId: 'loc-1'),

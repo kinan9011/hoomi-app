@@ -57,43 +57,40 @@ void main() {
     await db.close();
   });
 
-  test(
-    'offline->online transition flushes the one pending create entry and '
-    'marks it synced',
-    () async {
-      when(
-        () => itemsRepository.createItem(
-          any(),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenAnswer((_) async => sampleServerItem());
+  test('offline->online transition flushes the one pending create entry and '
+      'marks it synced', () async {
+    when(
+      () => itemsRepository.createItem(
+        any(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async => sampleServerItem());
 
-      const request = ItemCreateRequest(name: 'Drill', locationId: 'loc-1');
-      await outbox.enqueue(
-        entityType: 'item',
-        entityId: 'client-xxx',
-        operation: OutboxOperation.create,
-        payload: {'id': 'client-xxx', 'request': request.toJson()},
-      );
+    const request = ItemCreateRequest(name: 'Drill', locationId: 'loc-1');
+    await outbox.enqueue(
+      entityType: 'item',
+      entityId: 'client-xxx',
+      operation: OutboxOperation.create,
+      payload: {'id': 'client-xxx', 'request': request.toJson()},
+    );
 
-      engine.handleConnectivityChange(wasOnline: false, isOnline: true);
+    engine.handleConnectivityChange(wasOnline: false, isOnline: true);
 
-      // handleConnectivityChange fires flushThenPull() fire-and-forget;
-      // give the async chain a turn to complete before asserting.
-      await Future<void>.delayed(const Duration(milliseconds: 20));
+    // handleConnectivityChange fires flushThenPull() fire-and-forget;
+    // give the async chain a turn to complete before asserting.
+    await Future<void>.delayed(const Duration(milliseconds: 20));
 
-      verify(
-        () => itemsRepository.createItem(
-          any(),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).called(1);
+    verify(
+      () => itemsRepository.createItem(
+        any(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).called(1);
 
-      final rows = await db.select(db.outboxEntries).get();
-      expect(rows, hasLength(1));
-      expect(rows.single.status, 'synced');
-    },
-  );
+    final rows = await db.select(db.outboxEntries).get();
+    expect(rows, hasLength(1));
+    expect(rows.single.status, 'synced');
+  });
 
   test('no transition (already online) does not flush', () async {
     const request = ItemCreateRequest(name: 'Drill', locationId: 'loc-1');

@@ -76,29 +76,33 @@ void main() {
     test('idempotency_key is unique across calls', () async {
       // Insert two rows with the same idempotency_key directly — the
       // unique index must reject the second.
-      await db.into(db.outboxEntries).insert(
-        OutboxEntriesCompanion.insert(
-          id: 'first',
-          groupId: 1,
-          entityType: 'item',
-          operation: 'create',
-          payloadJson: '{}',
-          createdAt: 1,
-          idempotencyKey: Value('idem-shared'),
-        ),
-      );
+      await db
+          .into(db.outboxEntries)
+          .insert(
+            OutboxEntriesCompanion.insert(
+              id: 'first',
+              groupId: 1,
+              entityType: 'item',
+              operation: 'create',
+              payloadJson: '{}',
+              createdAt: 1,
+              idempotencyKey: Value('idem-shared'),
+            ),
+          );
       await expectLater(
-        db.into(db.outboxEntries).insert(
-          OutboxEntriesCompanion.insert(
-            id: 'second',
-            groupId: 1,
-            entityType: 'item',
-            operation: 'create',
-            payloadJson: '{}',
-            createdAt: 2,
-            idempotencyKey: Value('idem-shared'),
-          ),
-        ),
+        db
+            .into(db.outboxEntries)
+            .insert(
+              OutboxEntriesCompanion.insert(
+                id: 'second',
+                groupId: 1,
+                entityType: 'item',
+                operation: 'create',
+                payloadJson: '{}',
+                createdAt: 2,
+                idempotencyKey: Value('idem-shared'),
+              ),
+            ),
         throwsA(anything),
       );
     });
@@ -130,26 +134,31 @@ void main() {
 
       final rows = await controller.pendingForActiveGroup();
       expect(rows.map((r) => r.entityId), ['first', 'second', 'third']);
-      expect(rows.map((r) => r.operation),
-          [OutboxOperation.create, OutboxOperation.update, OutboxOperation.delete]);
+      expect(rows.map((r) => r.operation), [
+        OutboxOperation.create,
+        OutboxOperation.update,
+        OutboxOperation.delete,
+      ]);
     });
 
-    test('group snapshot: rows persist even after active group switches',
-        () async {
-      await controller.enqueue(
-        entityType: 'item',
-        entityId: 'orphan',
-        operation: OutboxOperation.create,
-        payload: {'id': 'orphan'},
-      );
+    test(
+      'group snapshot: rows persist even after active group switches',
+      () async {
+        await controller.enqueue(
+          entityType: 'item',
+          entityId: 'orphan',
+          operation: OutboxOperation.create,
+          payload: {'id': 'orphan'},
+        );
 
-      // Switch the active group — the rows are still group 1's.
-      activeGroupId = 2;
-      final rows = await controller.pendingForActiveGroup();
-      expect(rows, isEmpty);
-      final allRows = await db.select(db.outboxEntries).get();
-      expect(allRows.map((r) => r.groupId).toSet(), {1});
-    });
+        // Switch the active group — the rows are still group 1's.
+        activeGroupId = 2;
+        final rows = await controller.pendingForActiveGroup();
+        expect(rows, isEmpty);
+        final allRows = await db.select(db.outboxEntries).get();
+        expect(allRows.map((r) => r.groupId).toSet(), {1});
+      },
+    );
 
     test('session_id snapshot captured at enqueue time', () async {
       await controller.enqueue(
@@ -205,12 +214,34 @@ void main() {
       );
 
       // Mark the row as synced — it should drop off the pending list.
-      await db.update(db.outboxEntries).write(
-        const OutboxEntriesCompanion(status: Value('synced')),
-      );
+      await db
+          .update(db.outboxEntries)
+          .write(const OutboxEntriesCompanion(status: Value('synced')));
 
       final rows = await controller.pendingForActiveGroup();
       expect(rows, isEmpty);
+    });
+
+    test('markSynced flips status to synced for the given id only', () async {
+      final first = await controller.enqueue(
+        entityType: 'item',
+        entityId: 'a',
+        operation: OutboxOperation.create,
+        payload: {'id': 'a'},
+      );
+      final second = await controller.enqueue(
+        entityType: 'item',
+        entityId: 'b',
+        operation: OutboxOperation.create,
+        payload: {'id': 'b'},
+      );
+
+      await controller.markSynced(first.id);
+
+      final rows = await db.select(db.outboxEntries).get();
+      final rowFor = {for (final r in rows) r.id: r};
+      expect(rowFor[first.id]!.status, 'synced');
+      expect(rowFor[second.id]!.status, 'pending');
     });
   });
 }

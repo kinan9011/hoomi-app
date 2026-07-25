@@ -24,11 +24,11 @@ class OutboxController {
     String? Function()? sessionIdProvider,
     DateTime Function()? clock,
     Random? random,
-  })  : _db = db,
-        _activeGroupId = activeGroupId,
-        _sessionIdProvider = sessionIdProvider,
-        _clock = clock ?? DateTime.now,
-        _random = random ?? Random.secure();
+  }) : _db = db,
+       _activeGroupId = activeGroupId,
+       _sessionIdProvider = sessionIdProvider,
+       _clock = clock ?? DateTime.now,
+       _random = random ?? Random.secure();
 
   final AppDatabase _db;
   final int? Function() _activeGroupId;
@@ -55,19 +55,21 @@ class OutboxController {
     final id = _generateRowId();
     final createdAt = _clock().millisecondsSinceEpoch;
 
-    await _db.into(_db.outboxEntries).insert(
-      OutboxEntriesCompanion.insert(
-        id: id,
-        groupId: groupId,
-        entityType: entityType,
-        operation: operation.value,
-        payloadJson: jsonEncode(payload),
-        createdAt: createdAt,
-        idempotencyKey: Value(idempotencyKey),
-        sessionId: Value(sessionId),
-        status: const Value('pending'),
-      ),
-    );
+    await _db
+        .into(_db.outboxEntries)
+        .insert(
+          OutboxEntriesCompanion.insert(
+            id: id,
+            groupId: groupId,
+            entityType: entityType,
+            operation: operation.value,
+            payloadJson: jsonEncode(payload),
+            createdAt: createdAt,
+            idempotencyKey: Value(idempotencyKey),
+            sessionId: Value(sessionId),
+            status: const Value('pending'),
+          ),
+        );
 
     return OutboxRecord(
       id: id,
@@ -102,7 +104,8 @@ class OutboxController {
             groupId: r.groupId,
             entityType: r.entityType,
             entityId: entityId,
-            operation: OutboxOperation.fromValue(r.operation) ??
+            operation:
+                OutboxOperation.fromValue(r.operation) ??
                 OutboxOperation.update,
             payload: payload,
             idempotencyKey: r.idempotencyKey ?? '',
