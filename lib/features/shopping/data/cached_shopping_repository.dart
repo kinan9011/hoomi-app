@@ -19,9 +19,9 @@ class CachedShoppingRepository implements ShoppingRepository {
     required this.activeGroupId,
     DateTime Function()? clock,
     Duration refreshCooldown = const Duration(seconds: 5),
-  })  : _inner = inner,
-        _clock = clock ?? DateTime.now,
-        _refreshCooldown = refreshCooldown;
+  }) : _inner = inner,
+       _clock = clock ?? DateTime.now,
+       _refreshCooldown = refreshCooldown;
 
   static const _listsType = 'shopping_lists';
   static const _listType = 'shopping_list';
@@ -43,11 +43,13 @@ class CachedShoppingRepository implements ShoppingRepository {
       p.entries.map((e) => '${e.key}=${e.value}').join('&').hashCode.toString();
 
   Future<Map<String, dynamic>?> _read(int g, String type, String id) async {
-    final row = await (db.select(db.cachedEntities)
-          ..where((t) => t.groupId.equals(g))
-          ..where((t) => t.entityType.equals(type))
-          ..where((t) => t.entityId.equals(id)))
-        .getSingleOrNull();
+    final row =
+        await (db.select(db.cachedEntities)
+              ..where((t) => t.groupId.equals(g))
+              ..where((t) => t.entityType.equals(type))
+              ..where((t) => t.entityId.equals(id))
+              ..where((t) => t.deleted.equals(0)))
+            .getSingleOrNull();
     if (row == null) return null;
     try {
       final v = jsonDecode(row.payloadJson);
@@ -57,8 +59,15 @@ class CachedShoppingRepository implements ShoppingRepository {
     }
   }
 
-  Future<void> _write(int g, String type, String id, Map<String, dynamic> payload) async {
-    await db.into(db.cachedEntities).insertOnConflictUpdate(
+  Future<void> _write(
+    int g,
+    String type,
+    String id,
+    Map<String, dynamic> payload,
+  ) async {
+    await db
+        .into(db.cachedEntities)
+        .insertOnConflictUpdate(
           CachedEntitiesCompanion.insert(
             id: '$g:$type:$id',
             groupId: g,
@@ -99,13 +108,15 @@ class CachedShoppingRepository implements ShoppingRepository {
     if (g == null) return;
     await (db.delete(db.cachedEntities)
           ..where((t) => t.groupId.equals(g))
-          ..where((t) => t.entityType.isIn([
-                _listsType,
-                _listType,
-                _itemsType,
-                _storesType,
-                _storeType,
-              ])))
+          ..where(
+            (t) => t.entityType.isIn([
+              _listsType,
+              _listType,
+              _itemsType,
+              _storesType,
+              _storeType,
+            ]),
+          ))
         .go();
     _trackedKeys.clear();
   }
@@ -131,14 +142,21 @@ class CachedShoppingRepository implements ShoppingRepository {
       }
       return const <ShoppingListOut>[];
     }
-    final fresh = await _inner.fetchLists(query, cancelToken: cancelToken);
-    await _write(
-      g,
-      _listsType,
-      id,
-      {'items': fresh.map((l) => l.toJson()).toList(growable: false)},
-    );
-    return fresh;
+
+    try {
+      final fresh = await _inner.fetchLists(query, cancelToken: cancelToken);
+      await _write(g, _listsType, id, {
+        'items': fresh.map((l) => l.toJson()).toList(growable: false),
+      });
+      return fresh;
+    } catch (error, stackTrace) {
+      if (error is DioException && error.type == DioExceptionType.cancel) {
+        rethrow;
+      }
+      final local = await _searchLists(g, query);
+      if (local != null) return local;
+      Error.throwWithStackTrace(error, stackTrace);
+    }
   }
 
   @override
@@ -178,9 +196,16 @@ class CachedShoppingRepository implements ShoppingRepository {
   }) async {
     final g = _gid();
     if (g == null) {
-      return _inner.fetchItems(listId, storeId: storeId, cancelToken: cancelToken);
+      return _inner.fetchItems(
+        listId,
+        storeId: storeId,
+        cancelToken: cancelToken,
+      );
     }
-    final h = _hashParams({'storeId': storeId, 'cancel': cancelToken?.hashCode});
+    final h = _hashParams({
+      'storeId': storeId,
+      'cancel': cancelToken?.hashCode,
+    });
     final id = 'items:$listId:$h';
     final hit = await _read(g, _itemsType, id);
     if (hit != null) {
@@ -193,18 +218,137 @@ class CachedShoppingRepository implements ShoppingRepository {
       }
       return const <ShoppingItemOut>[];
     }
-    final fresh = await _inner.fetchItems(
-      listId,
-      storeId: storeId,
-      cancelToken: cancelToken,
-    );
-    await _write(
-      g,
-      _itemsType,
-      id,
-      {'items': fresh.map((i) => i.toJson()).toList(growable: false)},
-    );
-    return fresh;
+
+    try {
+      final fresh = await _inner.fetchItems(
+        listId,
+        storeId: storeId,
+        cancelToken: cancelToken,
+      );
+      await _write(g, _itemsType, id, {
+        'items': fresh.map((i) => i.toJson()).toList(growable: false),
+      });
+      return fresh;
+    } catch (error, stackTrace) {
+      if (error is DioException && error.type == DioExceptionType.cancel) {
+        rethrow;
+      }
+      final local = await _searchShoppingItems(g, listId, storeId);
+      if (local != null) return local;
+      Error.throwWithStackTrace(error, stackTrace);
+    }
+  }
+
+  Future<List<ShoppingListOut>?> _searchLists(
+    int groupId,
+    ShoppingListQuery query,
+  ) async {
+    final rows =
+        await (db.select(db.cachedEntities)
+              ..where((t) => t.groupId.equals(groupId))
+              ..where((t) => t.entityType.isIn([_listsType, _listType]))
+              ..where((t) => t.deleted.equals(0)))
+            .get();
+    if (rows.isEmpty) return null;
+
+    rows.sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
+    final byId = <String, ShoppingListOut>{};
+    for (final row in rows) {
+      Object? decoded;
+      try {
+        decoded = jsonDecode(row.payloadJson);
+      } catch (_) {
+        continue;
+      }
+      final values = decoded is Map && decoded['items'] is List
+          ? decoded['items'] as List
+          : decoded is Map && decoded['id'] != null
+          ? [decoded]
+          : const <Object>[];
+      for (final value in values) {
+        if (value is! Map || _isDeletedPayload(value)) continue;
+        try {
+          final parsed = ShoppingListOut.fromJson(
+            Map<String, dynamic>.from(value),
+          );
+          byId.putIfAbsent(parsed.id, () => parsed);
+        } catch (_) {
+          // Skip incomplete rows from older cache payloads.
+        }
+      }
+    }
+
+    final result = byId.values
+        .where((list) {
+          if (query.status != null && list.status != query.status) return false;
+          if (query.isTemplate != null && list.isTemplate != query.isTemplate) {
+            return false;
+          }
+          return true;
+        })
+        .toList(growable: false);
+    return result;
+  }
+
+  Future<List<ShoppingItemOut>?> _searchShoppingItems(
+    int groupId,
+    String listId,
+    String? storeId,
+  ) async {
+    final rows =
+        await (db.select(db.cachedEntities)
+              ..where((t) => t.groupId.equals(groupId))
+              ..where((t) => t.entityType.equals(_itemsType))
+              ..where((t) => t.deleted.equals(0)))
+            .get();
+    if (rows.isEmpty) return null;
+
+    final byId = <String, ShoppingItemOut>{};
+    var sawListCache = false;
+    for (final row in rows) {
+      if (!row.entityId.startsWith('items:$listId:')) continue;
+      sawListCache = true;
+      Object? decoded;
+      try {
+        decoded = jsonDecode(row.payloadJson);
+      } catch (_) {
+        continue;
+      }
+      final values = decoded is Map && decoded['items'] is List
+          ? decoded['items'] as List
+          : decoded is Map && decoded['id'] != null
+          ? [decoded]
+          : const <Object>[];
+      for (final value in values) {
+        if (value is! Map || _isDeletedPayload(value)) continue;
+        final raw = Map<String, dynamic>.from(value);
+        try {
+          final parsed = ShoppingItemOut.fromJson(raw);
+          if (storeId != null) {
+            final hasStore =
+                parsed.stores.any((store) => store.id == storeId) ||
+                raw['storeId']?.toString() == storeId;
+            if (!hasStore) continue;
+          }
+          byId.putIfAbsent(parsed.id, () => parsed);
+        } catch (_) {
+          // Skip incomplete rows from older cache payloads.
+        }
+      }
+    }
+    if (!sawListCache) return null;
+    return byId.values.toList(growable: false);
+  }
+
+  bool _isDeletedPayload(Object value) {
+    if (value is! Map) return false;
+    final deleted = value['deleted'] ?? value['isDeleted'];
+    final deletedAt = value['deletedAt'];
+    return deleted == true ||
+        deleted == 1 ||
+        deleted == '1' ||
+        deleted == 'true' ||
+        (deletedAt is String ? deletedAt.trim().isNotEmpty : deletedAt != null);
   }
 
   @override
@@ -224,12 +368,9 @@ class CachedShoppingRepository implements ShoppingRepository {
       return const <StoreOut>[];
     }
     final fresh = await _inner.fetchStores(cancelToken: cancelToken);
-    await _write(
-      g,
-      _storesType,
-      id,
-      {'items': fresh.map((s) => s.toJson()).toList(growable: false)},
-    );
+    await _write(g, _storesType, id, {
+      'items': fresh.map((s) => s.toJson()).toList(growable: false),
+    });
     return fresh;
   }
 
@@ -264,16 +405,14 @@ class CachedShoppingRepository implements ShoppingRepository {
   Future<ShoppingListOut> createList(
     ShoppingListCreate request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.createList(request, cancelToken: cancelToken);
+  }) => _inner.createList(request, cancelToken: cancelToken);
 
   @override
   Future<ShoppingListOut> updateList(
     String id,
     ShoppingListUpdate request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.updateList(id, request, cancelToken: cancelToken);
+  }) => _inner.updateList(id, request, cancelToken: cancelToken);
 
   @override
   Future<void> deleteList(String id, {CancelToken? cancelToken}) =>
@@ -284,45 +423,37 @@ class CachedShoppingRepository implements ShoppingRepository {
     String id, {
     CompleteListRequest? request,
     CancelToken? cancelToken,
-  }) =>
-      _inner.completeList(id, request: request, cancelToken: cancelToken);
+  }) => _inner.completeList(id, request: request, cancelToken: cancelToken);
 
   @override
-  Future<ShoppingListOut> archiveList(
-    String id, {
-    CancelToken? cancelToken,
-  }) =>
+  Future<ShoppingListOut> archiveList(String id, {CancelToken? cancelToken}) =>
       _inner.archiveList(id, cancelToken: cancelToken);
 
   @override
   Future<ShoppingListOut> saveAsTemplate(
     String listId, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.saveAsTemplate(listId, cancelToken: cancelToken);
+  }) => _inner.saveAsTemplate(listId, cancelToken: cancelToken);
 
   @override
   Future<ShoppingListOut> createFromTemplate(
     String templateId, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.createFromTemplate(templateId, cancelToken: cancelToken);
+  }) => _inner.createFromTemplate(templateId, cancelToken: cancelToken);
 
   @override
   Future<ShoppingItemOut> fetchItem(
     String listId,
     String itemId, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.fetchItem(listId, itemId, cancelToken: cancelToken);
+  }) => _inner.fetchItem(listId, itemId, cancelToken: cancelToken);
 
   @override
   Future<ShoppingItemOut> addItem(
     String listId,
     ShoppingItemCreate request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.addItem(listId, request, cancelToken: cancelToken);
+  }) => _inner.addItem(listId, request, cancelToken: cancelToken);
 
   @override
   Future<ShoppingItemOut> updateItem(
@@ -330,16 +461,14 @@ class CachedShoppingRepository implements ShoppingRepository {
     String itemId,
     ShoppingItemUpdate request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.updateItem(listId, itemId, request, cancelToken: cancelToken);
+  }) => _inner.updateItem(listId, itemId, request, cancelToken: cancelToken);
 
   @override
   Future<void> deleteItem(
     String listId,
     String itemId, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.deleteItem(listId, itemId, cancelToken: cancelToken);
+  }) => _inner.deleteItem(listId, itemId, cancelToken: cancelToken);
 
   @override
   Future<ShoppingItemOut> toggleItem(
@@ -348,22 +477,20 @@ class CachedShoppingRepository implements ShoppingRepository {
     int? actualQuantity,
     int? actualPrice,
     CancelToken? cancelToken,
-  }) =>
-      _inner.toggleItem(
-        listId,
-        itemId,
-        actualQuantity: actualQuantity,
-        actualPrice: actualPrice,
-        cancelToken: cancelToken,
-      );
+  }) => _inner.toggleItem(
+    listId,
+    itemId,
+    actualQuantity: actualQuantity,
+    actualPrice: actualPrice,
+    cancelToken: cancelToken,
+  );
 
   @override
   Future<ShoppingItemOut> moveItem(
     String itemId,
     String targetListId, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.moveItem(itemId, targetListId, cancelToken: cancelToken);
+  }) => _inner.moveItem(itemId, targetListId, cancelToken: cancelToken);
 
   @override
   Future<ShoppingItemOut> uploadItemPhoto(
@@ -378,37 +505,32 @@ class CachedShoppingRepository implements ShoppingRepository {
   Future<List<int>> fetchItemPhotoBytes(
     String itemId, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.fetchItemPhotoBytes(itemId, cancelToken: cancelToken);
+  }) => _inner.fetchItemPhotoBytes(itemId, cancelToken: cancelToken);
 
   @override
   Future<ShoppingItemOut> deleteItemPhoto(
     String itemId, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.deleteItemPhoto(itemId, cancelToken: cancelToken);
+  }) => _inner.deleteItemPhoto(itemId, cancelToken: cancelToken);
 
   @override
   Future<List<ShoppingItemOut>> fetchUnlinkedItems(
     String listId, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.fetchUnlinkedItems(listId, cancelToken: cancelToken);
+  }) => _inner.fetchUnlinkedItems(listId, cancelToken: cancelToken);
 
   @override
   Future<List<ShoppingItemOut>> fetchNewItems(
     String listId, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.fetchNewItems(listId, cancelToken: cancelToken);
+  }) => _inner.fetchNewItems(listId, cancelToken: cancelToken);
 
   @override
   Future<void> syncItems(
     String listId,
     List<String> itemIds, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.syncItems(listId, itemIds, cancelToken: cancelToken);
+  }) => _inner.syncItems(listId, itemIds, cancelToken: cancelToken);
 
   @override
   Future<List<ShoppingPriceHistoryOut>> fetchPriceHistory({
@@ -418,30 +540,27 @@ class CachedShoppingRepository implements ShoppingRepository {
     int? limit,
     int? offset,
     CancelToken? cancelToken,
-  }) =>
-      _inner.fetchPriceHistory(
-        foodItemId: foodItemId,
-        suppliesItemId: suppliesItemId,
-        storeId: storeId,
-        limit: limit,
-        offset: offset,
-        cancelToken: cancelToken,
-      );
+  }) => _inner.fetchPriceHistory(
+    foodItemId: foodItemId,
+    suppliesItemId: suppliesItemId,
+    storeId: storeId,
+    limit: limit,
+    offset: offset,
+    cancelToken: cancelToken,
+  );
 
   @override
   Future<StoreOut> createStore(
     StoreCreate request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.createStore(request, cancelToken: cancelToken);
+  }) => _inner.createStore(request, cancelToken: cancelToken);
 
   @override
   Future<StoreOut> updateStore(
     String id,
     StoreUpdate request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.updateStore(id, request, cancelToken: cancelToken);
+  }) => _inner.updateStore(id, request, cancelToken: cancelToken);
 
   @override
   Future<void> deleteStore(String id, {CancelToken? cancelToken}) =>
