@@ -15,6 +15,7 @@ import '../../../core/offline/outbox_controller.dart';
 import '../../../core/offline/outbox_operation.dart';
 import '../../../core/offline/pending_sync_guard.dart';
 import '../../../core/offline/pending_sync_registry.dart';
+import '../../locations/data/items_sort.dart';
 import '../models/item_models.dart';
 import 'items_repository.dart';
 
@@ -110,7 +111,8 @@ class CachedItemsRepository implements ItemsRepository {
     final query = db.select(db.cachedEntities)
       ..where((t) => t.groupId.equals(groupId))
       ..where((t) => t.entityType.equals(_entityType))
-      ..where((t) => t.entityId.equals(entityId));
+      ..where((t) => t.entityId.equals(entityId))
+      ..where((t) => t.deleted.equals(0));
     final row = await query.getSingleOrNull();
     return row?.payloadJson;
   }
@@ -136,8 +138,8 @@ class CachedItemsRepository implements ItemsRepository {
       final DateTime? updatedAt = updated is String
           ? DateTime.tryParse(updated)?.toUtc()
           : updated is int
-              ? DateTime.fromMillisecondsSinceEpoch(updated, isUtc: true)
-              : null;
+          ? DateTime.fromMillisecondsSinceEpoch(updated, isUtc: true)
+          : null;
       final deleted = decoded['deleted'] == true;
       return (updatedAt: updatedAt, deleted: deleted);
     } catch (_) {
@@ -265,9 +267,18 @@ class CachedItemsRepository implements ItemsRepository {
       return ItemsPage.fromJson(_decodeMap(hit));
     }
 
-    final page = await _inner.fetchItems(query, cancelToken: cancelToken);
-    await _writeJson(groupId, key, _encodeItemsPage(page));
-    return page;
+    try {
+      final page = await _inner.fetchItems(query, cancelToken: cancelToken);
+      await _writeJson(groupId, key, _encodeItemsPage(page));
+      return page;
+    } catch (error, stackTrace) {
+      if (error is DioException && error.type == DioExceptionType.cancel) {
+        rethrow;
+      }
+      final local = await _searchItems(groupId, query);
+      if (local != null) return local;
+      Error.throwWithStackTrace(error, stackTrace);
+    }
   }
 
   @override
@@ -863,6 +874,203 @@ class CachedItemsRepository implements ItemsRepository {
   @override
   Future<void> restoreTrashItem(String id, {CancelToken? cancelToken}) =>
       _inner.restoreTrashItem(id, cancelToken: cancelToken);
+
+  Future<ItemsPage?> _searchItems(int groupId, ItemsQuery query) async {
+    final rows =
+        await (db.select(db.cachedEntities)
+              ..where((t) => t.groupId.equals(groupId))
+              ..where((t) => t.entityType.equals(_entityType))
+              ..where((t) => t.deleted.equals(0)))
+            .get();
+    if (rows.isEmpty) return null;
+
+    rows.sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
+    final byId = <String, ({ItemSummary item, Map<String, dynamic> raw})>{};
+    for (final row in rows) {
+      Object? decoded;
+      try {
+        decoded = _jsonCodec.decode(row.payloadJson);
+      } catch (_) {
+        continue;
+      }
+      final values = decoded is Map && decoded['items'] is List
+          ? decoded['items'] as List
+          : decoded is Map && decoded['id'] != null
+          ? [decoded]
+          : const <Object>[];
+      for (final value in values) {
+        if (value is! Map || _isDeletedPayload(value)) continue;
+        final raw = Map<String, dynamic>.from(value);
+        try {
+          final parsed = ItemSummary.fromJson(raw);
+          byId.putIfAbsent(parsed.id, () => (item: parsed, raw: raw));
+        } catch (_) {
+          // A partial detail/list payload is not a usable list row.
+        }
+      }
+    }
+
+    var filtered = byId.values
+        .where((candidate) => _matchesItem(candidate, query))
+        .toList(growable: false);
+    if (query.sort == ItemsSort.newest || query.sort == ItemsSort.updated) {
+      filtered = [...filtered]
+        ..sort((a, b) {
+          final comparison = query.sort == ItemsSort.newest
+              ? b.item.createdAt.compareTo(a.item.createdAt)
+              : b.item.updatedAt.compareTo(a.item.updatedAt);
+          return comparison == 0 ? a.item.id.compareTo(b.item.id) : comparison;
+        });
+    } else {
+      final sorted = sortItemsClient(
+        filtered.map((candidate) => candidate.item).toList(growable: false),
+        query.sort,
+      );
+      final candidatesById = {
+        for (final candidate in filtered) candidate.item.id: candidate,
+      };
+      filtered = sorted
+          .map((item) => candidatesById[item.id]!)
+          .toList(growable: false);
+    }
+
+    final page = query.page < 1 ? 1 : query.page;
+    final pageSize = query.pageSize < 1 ? 1 : query.pageSize;
+    final start = ((page - 1) * pageSize).clamp(0, filtered.length).toInt();
+    final end = (start + pageSize).clamp(start, filtered.length).toInt();
+    return ItemsPage(
+      page: page,
+      pageSize: pageSize,
+      total: filtered.length,
+      items: filtered
+          .sublist(start, end)
+          .map((candidate) => candidate.item)
+          .toList(growable: false),
+    );
+  }
+
+  bool _matchesItem(
+    ({ItemSummary item, Map<String, dynamic> raw}) candidate,
+    ItemsQuery query,
+  ) {
+    final item = candidate.item;
+    final raw = candidate.raw;
+    if (!query.includeArchived && item.archived) return false;
+
+    final search = query.search.trim().toLowerCase();
+    if (search.isNotEmpty) {
+      final locationName = item.location?.name ?? '';
+      final tagNames = item.tags.map((tag) => tag.name).join(' ');
+      final searchable = <Object?>[
+        item.name,
+        item.assetId,
+        item.description,
+        item.barcode,
+        item.itemType,
+        item.condition,
+        locationName,
+        tagNames,
+        raw['serialNumber'],
+        raw['modelNumber'],
+        raw['manufacturer'],
+      ].map((value) => value?.toString().toLowerCase() ?? '').join(' ');
+      if (!searchable.contains(search)) return false;
+    }
+
+    if (query.locationIds.isNotEmpty) {
+      final rawLocation = raw['location'];
+      final locationId =
+          item.location?.id ??
+          (rawLocation is Map ? rawLocation['id']?.toString() : null) ??
+          raw['locationId']?.toString();
+      if (locationId == null || !query.locationIds.contains(locationId)) {
+        return false;
+      }
+    }
+
+    if (query.tagIds.isNotEmpty) {
+      final tagIds = item.tags.map((tag) => tag.id).toSet();
+      final hasSelectedTag = query.tagIds.any(tagIds.contains);
+      if (query.negateTags ? hasSelectedTag : !hasSelectedTag) return false;
+    }
+
+    if (query.photoFilter != PhotoFilter.any) {
+      final attachments = raw['attachments'];
+      final hasPhoto =
+          item.imageId?.isNotEmpty == true ||
+          item.thumbnailId?.isNotEmpty == true ||
+          (attachments is List &&
+              attachments.any(
+                (value) => value is Map && value['type'] == 'photo',
+              ));
+      if (query.photoFilter == PhotoFilter.withPhoto && !hasPhoto) return false;
+      if (query.photoFilter == PhotoFilter.withoutPhoto && hasPhoto) {
+        return false;
+      }
+    }
+
+    if (query.parentId != null) {
+      final rawParent = raw['parent'];
+      final parentId =
+          raw['parentId']?.toString() ??
+          (rawParent is Map ? rawParent['id']?.toString() : null);
+      if (parentId != query.parentId) return false;
+    }
+
+    if (query.itemTypes.isNotEmpty &&
+        !query.itemTypes.contains(item.itemType)) {
+      return false;
+    }
+    if (query.assignedModules.isNotEmpty) {
+      final modules = _stringList(raw['assignedModules']);
+      if (!query.assignedModules.any(modules.contains)) return false;
+    }
+
+    for (final filter in query.customFieldFilters) {
+      final separator = filter.indexOf('=');
+      final name = (separator < 0 ? filter : filter.substring(0, separator))
+          .trim()
+          .toLowerCase();
+      final expected = separator < 0
+          ? ''
+          : filter.substring(separator + 1).trim().toLowerCase();
+      final fields = raw['fields'];
+      final match =
+          fields is List &&
+          fields.any((value) {
+            if (value is! Map ||
+                value['name']?.toString().toLowerCase() != name) {
+              return false;
+            }
+            if (expected.isEmpty) return true;
+            return <Object?>[
+                  value['textValue'],
+                  value['numberValue'],
+                  value['booleanValue'],
+                ]
+                .map((part) => part?.toString().toLowerCase() ?? '')
+                .any((part) => part == expected);
+          });
+      if (!match) return false;
+    }
+
+    return true;
+  }
+
+  List<String> _stringList(Object? value) => value is List
+      ? value.whereType<Object>().map((item) => item.toString()).toList()
+      : const <String>[];
+
+  bool _isDeletedPayload(Object value) {
+    if (value is! Map) return false;
+    final deleted = value['deleted'] ?? value['isDeleted'];
+    final deletedAt = value['deletedAt'];
+    return deleted == true ||
+        deleted == 1 ||
+        deleted == '1' ||
+        deleted == 'true' ||
+        (deletedAt is String ? deletedAt.trim().isNotEmpty : deletedAt != null);
+  }
 
   // ─── JSON encode / decode helpers ─────────────────────────────────────
 

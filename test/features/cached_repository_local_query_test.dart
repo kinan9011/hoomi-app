@@ -113,7 +113,7 @@ void main() {
     bool archived = false,
     bool? deleted,
   }) {
-    return {
+    final result = <String, dynamic>{
       'id': id,
       'assetId': id.toUpperCase(),
       'name': name,
@@ -130,8 +130,9 @@ void main() {
       ],
       'attachments': const [],
       'fields': const [],
-      if (deleted != null) 'deleted': deleted,
     };
+    if (deleted != null) result['deleted'] = deleted;
+    return result;
   }
 
   test(
