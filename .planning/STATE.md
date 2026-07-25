@@ -5,10 +5,10 @@ milestone_name: Offline Mode + Sync (In Progress)
 current_phase: 164
 current_phase_name: offline-ux-polish-attachment-sync
 status: in_progress
-stopped_at: Phase 164 Plan 01 complete
-last_updated: "2026-07-25T15:39:32Z"
+stopped_at: Phase 164 Plan 04 complete
+last_updated: "2026-07-25T16:02:00Z"
 last_activity: 2026-07-25
-last_activity_desc: Phase hoomi_app-164 plan 01 execution complete
+last_activity_desc: Phase hoomi_app-164 plan 04 execution complete
 progress:
   total_phases: 8
   completed_phases: 6
@@ -24,14 +24,14 @@ progress:
 See: `.planning/PROJECT.md` (updated 2026-07-24)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** Phase hoomi_app-164 — offline-ux-polish-attachment-sync (Plan 01 complete; Plan 02 next)
+**Current focus:** Phase hoomi_app-164 — offline-ux-polish-attachment-sync (Plans 01 and 04 complete; Plans 02, 03, 05, and 06 remain)
 
 ## Current Position
 
 Phase: hoomi_app-164 (offline-ux-polish-attachment-sync) — IN PROGRESS
-Plan: 1 of 6 — COMPLETE
-Status: Four-state NetworkBanner, bounded sync error lifecycle, and single-flight retry implemented
-Last activity: 2026-07-25 — Phase hoomi_app-164 plan 01 execution complete
+Plan: 4 of 6 — COMPLETE (Plans 02, 03, 05, and 06 remain)
+Status: Independent Drift-backed attachment queue, bounded worker, and durable Riverpod controller implemented
+Last activity: 2026-07-25 — Phase hoomi_app-164 plan 04 execution complete
 
 Progress: [████████████] 100%
 
@@ -60,6 +60,7 @@ Progress: [████████████] 100%
 | Phase 160 P04 | 12min | 2 tasks | 8 files |
 | Phase 160 P05 | 15min | 2 tasks | 4 files |
 | Phase 164 P01 | 20min | 1 task | 4 files |
+| Phase 164 P04 | 33min | 4 tasks | 10 files |
 
 ## Accumulated Context
 
@@ -78,6 +79,7 @@ Progress: [████████████] 100%
 - [Phase 160]: runSyncPull uses raw dio.get instead of ItemsRepository.fetchItems so the 401/403 swallow can read the status code before the _guard wrapper maps it.
 - [Phase 160]: SyncCursors row is written only when collected.isNotEmpty (no sentinel '1970-01-01' marker).
 - [Phase 164]: NetworkBanner derives mutually exclusive state from connectivity, SyncEngine lifecycle/error, JSON outbox counts, and attachment counts; retry taps are single-flight.
+- [Phase 164 Plan 04]: Attachment uploads persist in a separate group-scoped Drift table; the byte-aware transport boundary stores progress, while the current backend fallback retries whole files and never claims byte-level resume.
 
 ### Pending Todos
 
@@ -95,9 +97,10 @@ None yet.
 | Test debt | v7.7.1 MockDio + auth/platform-channel overrides (60 runtime failures) | Open | v7.7 |
 | Analyzer drift | +81 info/warning drift vs v7.7 baseline (0 errors) | Accepted | v7.8 |
 | Offline writes | `profile`/`settings`/`preferences` edits, scanner barcode-lookup queuing | Deferred to v8.x+ | v8.0 requirements |
+| Build tooling | Full build_runner blocked by pre-existing `ExternalFilament.externalId` model error | Open, unrelated to Plan 164-04 | 2026-07-25 |
 
 ## Session Continuity
 
-Last session: 2026-07-25T15:39:32Z
-Stopped at: Phase 164 Plan 01 complete
-Resume file: .planning/phases/hoomi_app-164-offline-ux-polish-attachment-sync/164-02-PLAN.md
+Last session: 2026-07-25T16:02:00Z
+Stopped at: Phase 164 Plan 04 complete
+Resume file: .planning/phases/hoomi_app-164-offline-ux-polish-attachment-sync/164-05-PLAN.md

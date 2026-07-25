@@ -79,7 +79,7 @@ Offline mode + bidirectional sync, piloted end-to-end on `items` before rolling 
 - [x] **OFFUX-01**: Connectivity/sync state is clearly distinguished in the UI (offline-viewing-cache / offline-with-pending-changes / syncing / sync-error), extending the existing `network_banner`
 - [ ] **OFFUX-02**: User can search/filter/sort previously-cached data fully offline
 - [ ] **OFFUX-03**: User can manually trigger a full resync and view a sync-diagnostics screen (pending items, last successful sync, retry failed items)
-- [ ] **OFFUX-04**: Attachment/photo sync runs on a separate resumable upload pipeline, never blocking or blocked by the JSON mutation outbox
+- [x] **OFFUX-04**: Attachment/photo sync runs on a separate resumable upload pipeline, never blocking or blocked by the JSON mutation outbox
 - [ ] **OFFUX-05**: No screen waits indefinitely on a dead network without falling back to cached data or a clear offline message
 - [ ] **OFFUX-06**: Background pre-sync via WorkManager keeps the cache warm even when the app hasn't been opened recently
 
@@ -148,7 +148,7 @@ Explicitly excluded — flagged during requirements definition as a scope amendm
 | OFFUX-01 | Phase 164 | Complete |
 | OFFUX-02 | Phase 164 | Pending |
 | OFFUX-03 | Phase 164 | Pending |
-| OFFUX-04 | Phase 164 | Pending |
+| OFFUX-04 | Phase 164 | Complete |
 | OFFUX-05 | Phase 164 | Pending |
 | OFFUX-06 | Phase 164 | Pending |
 

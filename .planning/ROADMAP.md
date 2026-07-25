@@ -190,8 +190,8 @@ Phases execute in numeric order: 157 → 158 → 159 → 160 → 161 → 162 →
 | 161. Conflict Resolution (Items Pilot) | 0/TBD | Not started | - |
 | 162. Tier 1 Read Rollout + Online-Only Decision | 0/TBD | Not started | - |
 | 163. Tier 2 Write+Sync Rollout | 0/TBD | Not started | - |
-| 164. Offline UX Polish + Attachment Sync | 1/6 | In Progress |  |
+| 164. Offline UX Polish + Attachment Sync | 2/6 | In Progress |  |
 
 ---
 
-*Roadmap updated: 2026-07-24 (v8.0 Offline Mode + Sync roadmap created — Phases 157-164, 43/43 requirements mapped)*
+*Roadmap updated: 2026-07-25 (Phase 164 Plan 04 attachment pipeline completed)*
