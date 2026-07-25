@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../offline/attachment_controller.dart';
 import '../offline/outbox_controller.dart';
 import '../offline/outbox_controller_provider.dart';
 import '../offline/sync_engine.dart';
@@ -11,6 +12,8 @@ import '../theme/hoomi_colors.dart';
 import '../theme/hoomi_spacing.dart';
 import 'connectivity_service.dart';
 import 'force_offline_provider.dart';
+
+export '../offline/attachment_controller.dart';
 
 enum BannerStateKind {
   offlineViewingCache,
@@ -157,39 +160,6 @@ class BannerSnapshot {
 }
 
 const _unset = Object();
-
-/// Temporary Phase 164-01 seam for the attachment controller delivered in
-/// plan 164-04. Counts are observable now, so the banner will not need a new
-/// UI contract when the durable controller replaces this implementation.
-class AttachmentController extends ChangeNotifier {
-  int pendingAttachmentCount = 0;
-  int failedAttachmentCount = 0;
-  bool isUploading = false;
-  int completedAttachmentCount = 0;
-  int totalAttachmentCount = 0;
-
-  Future<void> resync() async {}
-
-  void setCounts({
-    int? pending,
-    int? failed,
-    bool? uploading,
-    int? completed,
-    int? total,
-  }) {
-    pendingAttachmentCount = pending ?? pendingAttachmentCount;
-    failedAttachmentCount = failed ?? failedAttachmentCount;
-    isUploading = uploading ?? isUploading;
-    completedAttachmentCount = completed ?? completedAttachmentCount;
-    totalAttachmentCount = total ?? totalAttachmentCount;
-    notifyListeners();
-  }
-}
-
-final attachmentControllerProvider =
-    ChangeNotifierProvider<AttachmentController>(
-      (ref) => AttachmentController(),
-    );
 
 class BannerSnapshotController extends ChangeNotifier {
   BannerSnapshotController({
