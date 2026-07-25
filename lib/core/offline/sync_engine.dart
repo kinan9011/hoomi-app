@@ -2,13 +2,16 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:dio/dio.dart';
+import 'package:drift/drift.dart' show Value;
 import 'package:flutter/foundation.dart';
 
 import '../../features/items/data/items_repository.dart';
 import '../../features/items/models/item_models.dart';
 import '../utils/backoff.dart';
+import 'hoomi_offline_database.dart';
 import 'outbox_controller.dart';
 import 'outbox_operation.dart';
+import 'sync_reconciler.dart';
 
 /// Lifecycle states for [SyncEngine]'s push/pull cycle, exposed via
 /// [SyncEngine.state]. Mirrors [WebSocketService.connectionState]'s
@@ -48,15 +51,20 @@ class SyncEngine {
     required this.itemsRepository,
     required this.outbox,
     required this.activeGroupId,
+    required AppDatabase db,
     DateTime Function()? clock,
     Random? random,
   }) : clock = clock ?? DateTime.now,
-       random = random ?? Random.secure();
+       random = random ?? Random.secure(),
+       _reconciler = SyncReconciler(db: db),
+       _db = db;
 
   final ItemsRepository itemsRepository;
   final OutboxController outbox;
   final int? Function() activeGroupId;
   final DateTime Function() clock;
+  final SyncReconciler _reconciler;
+  final AppDatabase _db;
 
   /// Reserved for future jitter needs; `computeBackoff`'s own default
   /// `Random.secure()` is used for retry scheduling unless a test injects
@@ -192,10 +200,63 @@ class SyncEngine {
 
   /// Pulls server-side deltas into the local cache.
   ///
-  /// Documented no-op in this plan — plan 160-04 Task 1-2 replaces this
-  /// method's body with the real delta/full-refetch reconciliation.
+  /// Phase 160 plan 04 implements this as the audit-confirmed
+  /// full-refetch fallback (BEAUDIT-03: the backend has no delta-cursor
+  /// support). We walk every page of [ItemsRepository.fetchItems] for
+  /// the active group, build the `excludeEntityIds` set from the outbox's
+  /// still-pending local mutations (so a pull never clobbers a local edit
+  /// awaiting flush), hand the combined list to [SyncReconciler] for the
+  /// Drift upsert/soft-delete, and write a `SyncCursors` row tagged
+  /// `items:updated_since` for forward compatibility with a future
+  /// delta-cursor backend upgrade.
+  ///
+  /// Returns immediately when `activeGroupId()` is null — a legitimate
+  /// post-logout state, not an error.
   Future<void> pullDeltas() async {
-    return;
+    final groupId = activeGroupId();
+    if (groupId == null) return;
+
+    state.value = SyncEngineState.pulling;
+    try {
+      final collected = <ItemSummary>[];
+      var page = 1;
+      const pageSize = 100;
+      while (true) {
+        final response = await itemsRepository.fetchItems(
+          ItemsQuery(page: page, pageSize: pageSize),
+        );
+        collected.addAll(response.items);
+        if (collected.length >= response.total) break;
+        page++;
+      }
+
+      final pending = await outbox.pendingForActiveGroup();
+      final excludeEntityIds = pending.map((r) => r.entityId).toSet();
+
+      await _reconciler.reconcileFullRefetch(
+        groupId: groupId,
+        serverItems: collected,
+        excludeEntityIds: excludeEntityIds,
+      );
+
+      if (collected.isNotEmpty) {
+        final maxUpdatedAt = collected
+            .map((i) => i.updatedAt)
+            .reduce((a, b) => a.isAfter(b) ? a : b);
+        await _db
+            .into(_db.syncCursors)
+            .insertOnConflictUpdate(
+              SyncCursorsCompanion.insert(
+                key: 'items:updated_since',
+                groupId: groupId,
+                value: maxUpdatedAt.toUtc().toIso8601String(),
+                updatedAt: clock().millisecondsSinceEpoch,
+              ),
+            );
+      }
+    } finally {
+      state.value = SyncEngineState.idle;
+    }
   }
 
   /// Runs [flushOutbox] then [pullDeltas], in that order: the server may

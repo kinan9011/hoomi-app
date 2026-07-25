@@ -17,6 +17,7 @@ void main() {
     registerFallbackValue(
       const ItemCreateRequest(name: 'fallback', locationId: 'fallback'),
     );
+    registerFallbackValue(const ItemsQuery());
   });
 
   late _MockItemsRepository itemsRepository;
@@ -49,6 +50,13 @@ void main() {
       itemsRepository: itemsRepository,
       outbox: outbox,
       activeGroupId: () => activeGroupId,
+      db: db,
+    );
+    // The reconnect flow now calls pullDeltas after flushOutbox
+    // (flushThenPull); stub it with an empty page so the test stays
+    // focused on the push-path assertions.
+    when(() => itemsRepository.fetchItems(any())).thenAnswer(
+      (_) async => ItemsPage(page: 1, pageSize: 100, total: 0, items: const []),
     );
   });
 

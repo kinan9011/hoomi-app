@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../features/items/data/items_repository.dart';
 import '../api/dio_provider.dart';
 import '../network/connectivity_service.dart';
+import 'offline_database_provider.dart';
 import 'outbox_controller_provider.dart';
 import 'sync_engine.dart';
 
@@ -19,6 +20,7 @@ final syncEngineProvider = Provider<SyncEngine>((ref) {
     itemsRepository: ItemsRepository(ref.watch(dioProvider)),
     outbox: ref.watch(outboxControllerProvider),
     activeGroupId: () => ref.read(outboxActiveGroupIdProvider),
+    db: ref.watch(appDatabaseProvider),
   );
 
   ref.listen<AsyncValue<bool>>(onlineStatusProvider, (prev, next) {

@@ -63,6 +63,7 @@ void main() {
       itemsRepository: itemsRepository,
       outbox: outbox,
       activeGroupId: () => activeGroupId,
+      db: db,
     );
   });
 
