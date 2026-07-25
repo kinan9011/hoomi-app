@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -5,10 +7,20 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:workmanager/workmanager.dart';
 
 import '../core/env.dart';
+import '../core/offline/hoomi_offline_database.dart';
+import '../core/offline/sync_reconciler.dart';
+import '../features/items/data/group_id_hash.dart';
+import '../features/items/models/item_models.dart';
+import '../core/network/force_offline_provider.dart';
+import '../core/api/items_api_paths.dart';
 
 /// The unique task name used both for registration and dispatch matching.
 /// MUST match BGTaskSchedulerPermittedIdentifiers in ios/Runner/Info.plist.
 const kBackgroundNotifyTask = 'hoomi.background.notify';
+
+/// Periodic background delta-pull task (Phase 160 plan 05). Reuses
+/// [SyncReconciler] directly inside the background isolate — no Riverpod.
+const kBackgroundSyncPullTask = 'hoomi.background.sync_pull';
 
 /// Background task dispatcher — runs in a separate Dart isolate.
 ///
@@ -28,6 +40,12 @@ void callbackDispatcher() {
         // Swallow all errors — background task must always return true
         // to satisfy the WorkManager contract and prevent immediate rescheduling
         // as a failed task.
+      }
+    } else if (taskName == kBackgroundSyncPullTask) {
+      try {
+        await _runSyncPull();
+      } catch (e) {
+        // Swallow all errors — same contract as kBackgroundNotifyTask.
       }
     }
     return true;
@@ -152,8 +170,128 @@ Future<void> _checkPantryExpiry(
   }
 }
 
-/// Fetches the user subscription detail and fires a notification if the
-/// subscription renews within 7 days.
+/// Testable core of the background sync-pull task. Pulls server-side
+/// item deltas for [groupId] via [ItemsRepository] and reconciles them
+/// into the local [AppDatabase] via [SyncReconciler] — the same
+/// reconciler the foreground [SyncEngine] uses (plan 160-04).
+///
+/// Isolated from the WorkManager/platform-channel surface so it can be
+/// unit-tested directly with a mocktail [Dio] and an in-memory
+/// [AppDatabase] — matches the project's existing background-task
+/// testability gap noted in 160-VALIDATION.md (the WorkManager-bound
+/// `_runSyncPull` and `callbackDispatcher` itself remain untestable in
+/// `flutter_test`, same as `_runExpiryNotifications`).
+///
+/// Auth-exhausted 401/403 responses are swallowed silently — the next
+/// 15-minute tick will retry once the user re-authenticates. Other
+/// `DioException`s are rethrown so the isolate wrapper's outer
+/// try/catch is the final backstop, matching the existing two-layer
+/// swallow pattern used by `_checkPantryExpiry`.
+Future<void> runSyncPull({
+  required Dio dio,
+  required AppDatabase db,
+  required int groupId,
+}) async {
+  try {
+    final pendingRows = await (db.select(db.outboxEntries)
+          ..where((t) => t.groupId.equals(groupId))
+          ..where((t) => t.status.equals('pending')))
+        .get();
+    final excludeEntityIds = <String>{};
+    for (final row in pendingRows) {
+      final payload = _tryDecode(row.payloadJson);
+      final id = payload['id'];
+      if (id is String && id.isNotEmpty) excludeEntityIds.add(id);
+    }
+
+    final collected = <ItemSummary>[];
+    var page = 1;
+    const pageSize = 100;
+    while (true) {
+      // ponytail: raw dio.get keeps DioException intact (the
+      // ItemsRepository._guard wrapper maps it to SessionExpiredException
+      // before our 401/403 swallow can read the status code, so we go
+      // straight to the network here).
+      final response = await dio.get<Map<String, dynamic>>(
+        ItemsApiPaths.items,
+        queryParameters: ItemsQuery(
+          page: page,
+          pageSize: pageSize,
+        ).toQueryParameters(),
+      );
+      final pageData = response.data ?? const <String, dynamic>{};
+      final itemsPage = ItemsPage.fromJson(pageData);
+      collected.addAll(itemsPage.items);
+      if (collected.length >= itemsPage.total) break;
+      page++;
+    }
+
+    await SyncReconciler(db: db).reconcileFullRefetch(
+      groupId: groupId,
+      serverItems: collected,
+      excludeEntityIds: excludeEntityIds,
+    );
+  } on DioException catch (e) {
+    final status = e.response?.statusCode;
+    if (status == 401 || status == 403) {
+      return;
+    }
+    rethrow;
+  }
+}
+
+Map<String, dynamic> _tryDecode(String json) {
+  try {
+    final decoded = jsonDecode(json);
+    if (decoded is Map<String, dynamic>) return decoded;
+    return const <String, dynamic>{};
+  } catch (_) {
+    return const <String, dynamic>{};
+  }
+}
+
+/// Isolate wrapper for [runSyncPull]. Builds the bare Dio + AppDatabase,
+/// honours the developer force-offline override, reads the auth token /
+/// persisted active group id from SharedPreferences / flutter_secure_storage
+/// — same isolation contract as [_runExpiryNotifications].
+Future<void> _runSyncPull() async {
+  final prefs = await SharedPreferences.getInstance();
+  if (prefs.getBool(kForceOfflinePrefKey) ?? false) {
+    // Developer forced offline — skip pull entirely.
+    return;
+  }
+
+  final persistedGroupId = prefs.getString('active_group_id');
+  if (persistedGroupId == null || persistedGroupId.isEmpty) {
+    return;
+  }
+  final groupId = groupIdHash(persistedGroupId);
+
+  const storage = FlutterSecureStorage();
+  final token = await storage.read(key: 'auth_token');
+  if (token == null || token.isEmpty) {
+    return;
+  }
+
+  final customUrl = prefs.getString(Env.keyCustomServerUrl);
+  final baseUrl = (customUrl != null && customUrl.trim().isNotEmpty)
+      ? customUrl.trim()
+      : Env.defaultBaseUrl;
+
+  final dio = Dio(
+    BaseOptions(
+      baseUrl: baseUrl,
+      headers: {'Authorization': 'Bearer $token'},
+      connectTimeout: const Duration(seconds: 15),
+      receiveTimeout: const Duration(seconds: 15),
+    ),
+  );
+
+  final db = AppDatabase();
+
+  await runSyncPull(dio: dio, db: db, groupId: groupId);
+}
+
 Future<void> _checkSubscriptionRenewal(
   Dio dio,
   FlutterLocalNotificationsPlugin plugin,
