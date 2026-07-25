@@ -470,15 +470,15 @@ class ItemDetailScreen extends ConsumerWidget {
                                           const EdgeInsets.only(bottom: 8.0),
                                       child: Consumer(
                                         builder: (context, ref, _) {
-                                          final itemId = ref
-                                              .watch(itemDetailControllerProvider
+                                          final activeId = ref
+                                              .watch(itemDetailControllerProvider(itemId)
                                                   .select((s) => s.detail?.id));
-                                          if (itemId == null) {
+                                          if (activeId == null) {
                                             return const SizedBox.shrink();
                                           }
                                           return ConflictResolvedBadge(
                                             entityType: 'item',
-                                            entityId: itemId,
+                                            entityId: activeId,
                                           );
                                         },
                                       ),

@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/dio_provider.dart';
 import '../../../core/events/local_mutation_event.dart';
+import '../../../core/offline/offline_database_provider.dart';
 import '../../../core/offline/outbox_controller_provider.dart';
 import '../../../core/offline/pending_sync_registry_provider.dart';
 import 'cached_maintenance_repository.dart';
@@ -13,7 +15,7 @@ import 'maintenance_repository.dart';
 /// reads from the cache.
 final cachedMaintenanceRepositoryProvider =
     Provider<CachedMaintenanceRepository>((ref) {
-  final inner = ref.read(maintenanceRepositoryProvider);
+  final inner = MaintenanceRepository(ref.watch(dioProvider));
   final db = ref.read(appDatabaseProvider);
   final outbox = ref.read(outboxControllerProvider);
   final registry = ref.read(pendingSyncRegistryProvider);

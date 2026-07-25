@@ -1,6 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/dio_provider.dart';
 import '../../../core/offline/outbox_controller_provider.dart';
+import '../../maintenance/data/cached_maintenance_repository_provider.dart';
+import '../../maintenance/data/maintenance_repository.dart';
+import '../../subscription_tracker/data/subscription_tracker_repository.dart';
 import 'cached_calendar_repository.dart';
 import 'calendar_repository.dart';
 import 'recurrence_expander.dart';
@@ -21,7 +25,10 @@ class _DefaultOnlineStatus implements OnlineStatusSnapshot {
 
 final cachedCalendarRepositoryProvider = Provider<CachedCalendarRepository>(
   (ref) {
-    final inner = ref.read(calendarRepositoryProvider);
+    final inner = CalendarRepository(
+      MaintenanceRepository(ref.watch(dioProvider)),
+      SubscriptionTrackerRepository(ref.watch(dioProvider)),
+    );
     final maintenance = ref.read(cachedMaintenanceRepositoryProvider);
     // The subscription tracker is intentionally not cached; online-only.
     final subscriptionTracker = ref.read(subscriptionTrackerRepositoryProvider);
