@@ -19,9 +19,9 @@ class CachedFoodRepository implements FoodRepository {
     required this.activeGroupId,
     DateTime Function()? clock,
     Duration refreshCooldown = const Duration(seconds: 5),
-  })  : _inner = inner,
-        _clock = clock ?? DateTime.now,
-        _refreshCooldown = refreshCooldown;
+  }) : _inner = inner,
+       _clock = clock ?? DateTime.now,
+       _refreshCooldown = refreshCooldown;
 
   static const _itemsType = 'food_items';
   static const _itemType = 'food_item';
@@ -46,11 +46,13 @@ class CachedFoodRepository implements FoodRepository {
       p.entries.map((e) => '${e.key}=${e.value}').join('&').hashCode.toString();
 
   Future<Map<String, dynamic>?> _read(int g, String type, String id) async {
-    final row = await (db.select(db.cachedEntities)
-          ..where((t) => t.groupId.equals(g))
-          ..where((t) => t.entityType.equals(type))
-          ..where((t) => t.entityId.equals(id)))
-        .getSingleOrNull();
+    final row =
+        await (db.select(db.cachedEntities)
+              ..where((t) => t.groupId.equals(g))
+              ..where((t) => t.entityType.equals(type))
+              ..where((t) => t.entityId.equals(id))
+              ..where((t) => t.deleted.equals(0)))
+            .getSingleOrNull();
     if (row == null) return null;
     try {
       final v = jsonDecode(row.payloadJson);
@@ -60,8 +62,15 @@ class CachedFoodRepository implements FoodRepository {
     }
   }
 
-  Future<void> _write(int g, String type, String id, Map<String, dynamic> payload) async {
-    await db.into(db.cachedEntities).insertOnConflictUpdate(
+  Future<void> _write(
+    int g,
+    String type,
+    String id,
+    Map<String, dynamic> payload,
+  ) async {
+    await db
+        .into(db.cachedEntities)
+        .insertOnConflictUpdate(
           CachedEntitiesCompanion.insert(
             id: '$g:$type:$id',
             groupId: g,
@@ -98,16 +107,18 @@ class CachedFoodRepository implements FoodRepository {
     if (g == null) return;
     await (db.delete(db.cachedEntities)
           ..where((t) => t.groupId.equals(g))
-          ..where((t) => t.entityType.isIn([
-                _itemsType,
-                _itemType,
-                _batchesType,
-                _categoriesType,
-                _categoryType,
-                _statsType,
-                _alertsType,
-                _expiryType,
-              ])))
+          ..where(
+            (t) => t.entityType.isIn([
+              _itemsType,
+              _itemType,
+              _batchesType,
+              _categoriesType,
+              _categoryType,
+              _statsType,
+              _alertsType,
+              _expiryType,
+            ]),
+          ))
         .go();
     _trackedKeys.clear();
   }
@@ -127,9 +138,22 @@ class CachedFoodRepository implements FoodRepository {
     _trackedKeys.add('$_itemsType:item:$g:$id');
     final hit = await _read(g, _itemsType, id);
     if (hit != null) return FoodItemPaginatedResult.fromJson(hit);
-    final fresh = await _inner.fetchFoodItems(query, cancelToken: cancelToken);
-    await _write(g, _itemsType, id, fresh.toJson());
-    return fresh;
+
+    try {
+      final fresh = await _inner.fetchFoodItems(
+        query,
+        cancelToken: cancelToken,
+      );
+      await _write(g, _itemsType, id, fresh.toJson());
+      return fresh;
+    } catch (error, stackTrace) {
+      if (error is DioException && error.type == DioExceptionType.cancel) {
+        rethrow;
+      }
+      final local = await _searchFoodItems(g, query);
+      if (local != null) return local;
+      Error.throwWithStackTrace(error, stackTrace);
+    }
   }
 
   @override
@@ -181,12 +205,9 @@ class CachedFoodRepository implements FoodRepository {
       return const <FoodItemBatchOut>[];
     }
     final fresh = await _inner.fetchBatches(itemId, cancelToken: cancelToken);
-    await _write(
-      g,
-      _batchesType,
-      id,
-      {'items': fresh.map((b) => b.toJson()).toList(growable: false)},
-    );
+    await _write(g, _batchesType, id, {
+      'items': fresh.map((b) => b.toJson()).toList(growable: false),
+    });
     return fresh;
   }
 
@@ -209,12 +230,9 @@ class CachedFoodRepository implements FoodRepository {
       return const <FoodCategoryOut>[];
     }
     final fresh = await _inner.fetchCategories(cancelToken: cancelToken);
-    await _write(
-      g,
-      _categoriesType,
-      id,
-      {'items': fresh.map((c) => c.toJson()).toList(growable: false)},
-    );
+    await _write(g, _categoriesType, id, {
+      'items': fresh.map((c) => c.toJson()).toList(growable: false),
+    });
     return fresh;
   }
 
@@ -279,12 +297,9 @@ class CachedFoodRepository implements FoodRepository {
       return const <FoodWarningOut>[];
     }
     final fresh = await _inner.fetchSafetyAlerts(cancelToken: cancelToken);
-    await _write(
-      g,
-      _alertsType,
-      id,
-      {'items': fresh.map((a) => a.toJson()).toList(growable: false)},
-    );
+    await _write(g, _alertsType, id, {
+      'items': fresh.map((a) => a.toJson()).toList(growable: false),
+    });
     return fresh;
   }
 
@@ -313,21 +328,155 @@ class CachedFoodRepository implements FoodRepository {
     }
   }
 
+  Future<FoodItemPaginatedResult?> _searchFoodItems(
+    int groupId,
+    FoodItemQuery query,
+  ) async {
+    final rows =
+        await (db.select(db.cachedEntities)
+              ..where((t) => t.groupId.equals(groupId))
+              ..where((t) => t.entityType.isIn([_itemsType, _itemType]))
+              ..where((t) => t.deleted.equals(0)))
+            .get();
+    if (rows.isEmpty) return null;
+
+    rows.sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
+    final byId = <String, ({FoodItemOut item, Map<String, dynamic> raw})>{};
+    for (final row in rows) {
+      Object? decoded;
+      try {
+        decoded = jsonDecode(row.payloadJson);
+      } catch (_) {
+        continue;
+      }
+      final values = decoded is Map && decoded['items'] is List
+          ? decoded['items'] as List
+          : decoded is Map && decoded['id'] != null
+          ? [decoded]
+          : const <Object>[];
+      for (final value in values) {
+        if (value is! Map || _isDeletedPayload(value)) continue;
+        final raw = Map<String, dynamic>.from(value);
+        try {
+          final parsed = FoodItemOut.fromJson(raw);
+          byId.putIfAbsent(parsed.id, () => (item: parsed, raw: raw));
+        } catch (_) {
+          // Skip incomplete rows from older cache payloads.
+        }
+      }
+    }
+
+    final filtered = byId.values
+        .where((candidate) => _matchesFoodItem(candidate, query))
+        .toList(growable: false);
+    final offset = (query.offset ?? 0).clamp(0, filtered.length).toInt();
+    final requestedLimit = query.limit;
+    final end = requestedLimit == null
+        ? filtered.length
+        : (offset + requestedLimit).clamp(offset, filtered.length).toInt();
+    return FoodItemPaginatedResult(
+      items: filtered
+          .sublist(offset, end)
+          .map((candidate) => candidate.item)
+          .toList(growable: false),
+      total: filtered.length,
+    );
+  }
+
+  bool _matchesFoodItem(
+    ({FoodItemOut item, Map<String, dynamic> raw}) candidate,
+    FoodItemQuery query,
+  ) {
+    final item = candidate.item;
+    final raw = candidate.raw;
+    final searchable = <Object?>[
+      item.name,
+      item.description,
+      item.barcode,
+      item.notes,
+      item.icon,
+      item.imageURL,
+      item.category?.name,
+      item.location?.name,
+    ].map((value) => value?.toString().toLowerCase() ?? '').join(' ');
+    for (final term in [query.q, query.name]) {
+      final normalized = term?.trim().toLowerCase() ?? '';
+      if (normalized.isNotEmpty && !searchable.contains(normalized)) {
+        return false;
+      }
+    }
+
+    if (query.categoryId != null) {
+      final categoryId =
+          item.category?.id ??
+          (raw['category'] is Map
+              ? raw['category']['id']?.toString()
+              : raw['categoryId']?.toString());
+      if (categoryId != query.categoryId) return false;
+    }
+    if (query.locationId != null) {
+      final locationId =
+          item.location?.id ??
+          (raw['location'] is Map
+              ? raw['location']['id']?.toString()
+              : raw['locationId']?.toString());
+      if (locationId != query.locationId) return false;
+    }
+
+    final expiry = _expiryFor(item);
+    final now = _clock();
+    final expired = expiry != null && expiry.isBefore(now);
+    final expiringSoon =
+        expiry != null &&
+        !expired &&
+        !expiry.isAfter(now.add(const Duration(days: 7)));
+    if (query.expired != null && query.expired != expired) return false;
+    if (query.expiringSoon != null && query.expiringSoon != expiringSoon) {
+      return false;
+    }
+    if (query.lowStock != null) {
+      final lowStock = item.quantity <= item.lowStockThreshold;
+      if (query.lowStock != lowStock) return false;
+    }
+    return true;
+  }
+
+  DateTime? _expiryFor(FoodItemOut item) {
+    final direct = item.expiryDate;
+    if (direct != null) return direct;
+    final dates = item.batches
+        .where((batch) => batch.consumedAt == null && batch.expiryDate != null)
+        .map((batch) => batch.expiryDate!)
+        .toList(growable: false);
+    if (dates.isEmpty) return null;
+    dates.sort();
+    return dates.first;
+  }
+
+  bool _isDeletedPayload(Object value) {
+    if (value is! Map) return false;
+    final deleted = value['deleted'] ?? value['isDeleted'];
+    final deletedAt = value['deletedAt'];
+    return deleted == true ||
+        deleted == 1 ||
+        deleted == '1' ||
+        deleted == 'true' ||
+        (deletedAt is String ? deletedAt.trim().isNotEmpty : deletedAt != null);
+  }
+
   // Mutations bypass cache; Phase 163 will route them through the outbox.
   @override
   Future<FoodItemOut> createFoodItem(
     FoodItemCreate request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.createFoodItem(request, cancelToken: cancelToken);
+  }) => _inner.createFoodItem(request, cancelToken: cancelToken);
 
   @override
   Future<FoodItemOut> updateFoodItem(
     String id,
     FoodItemUpdate request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.updateFoodItem(id, request, cancelToken: cancelToken);
+  }) => _inner.updateFoodItem(id, request, cancelToken: cancelToken);
 
   @override
   Future<void> deleteFoodItem(String id, {CancelToken? cancelToken}) =>
@@ -338,14 +487,10 @@ class CachedFoodRepository implements FoodRepository {
     String id,
     ConsumeRequest request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.consumeFoodItem(id, request, cancelToken: cancelToken);
+  }) => _inner.consumeFoodItem(id, request, cancelToken: cancelToken);
 
   @override
-  Future<FoodItemOut> markConsumed(
-    String id, {
-    CancelToken? cancelToken,
-  }) =>
+  Future<FoodItemOut> markConsumed(String id, {CancelToken? cancelToken}) =>
       _inner.markConsumed(id, cancelToken: cancelToken);
 
   @override
@@ -353,8 +498,7 @@ class CachedFoodRepository implements FoodRepository {
     String itemId,
     FoodItemBatchCreate request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.createBatch(itemId, request, cancelToken: cancelToken);
+  }) => _inner.createBatch(itemId, request, cancelToken: cancelToken);
 
   @override
   Future<FoodItemBatchOut> updateBatch(
@@ -362,31 +506,27 @@ class CachedFoodRepository implements FoodRepository {
     String batchId,
     FoodItemBatchUpdate request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.updateBatch(itemId, batchId, request, cancelToken: cancelToken);
+  }) => _inner.updateBatch(itemId, batchId, request, cancelToken: cancelToken);
 
   @override
   Future<void> deleteBatch(
     String itemId,
     String batchId, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.deleteBatch(itemId, batchId, cancelToken: cancelToken);
+  }) => _inner.deleteBatch(itemId, batchId, cancelToken: cancelToken);
 
   @override
   Future<FoodCategoryOut> createCategory(
     FoodCategoryCreate request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.createCategory(request, cancelToken: cancelToken);
+  }) => _inner.createCategory(request, cancelToken: cancelToken);
 
   @override
   Future<FoodCategoryOut> updateCategory(
     String id,
     FoodCategoryUpdate request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.updateCategory(id, request, cancelToken: cancelToken);
+  }) => _inner.updateCategory(id, request, cancelToken: cancelToken);
 
   @override
   Future<void> deleteCategory(String id, {CancelToken? cancelToken}) =>
@@ -397,20 +537,19 @@ class CachedFoodRepository implements FoodRepository {
       _inner.checkWarnings(cancelToken: cancelToken);
 
   @override
-  Future<List<LocationCount>> fetchItemsByLocation({CancelToken? cancelToken}) =>
-      _inner.fetchItemsByLocation(cancelToken: cancelToken);
+  Future<List<LocationCount>> fetchItemsByLocation({
+    CancelToken? cancelToken,
+  }) => _inner.fetchItemsByLocation(cancelToken: cancelToken);
 
   @override
   Future<FoodAuditLogPaginatedResult> fetchAuditLog(
     FoodAuditLogQuery query, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.fetchAuditLog(query, cancelToken: cancelToken);
+  }) => _inner.fetchAuditLog(query, cancelToken: cancelToken);
 
   @override
   Future<FoodBarcodeResult> lookupBarcode(
     String barcode, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.lookupBarcode(barcode, cancelToken: cancelToken);
+  }) => _inner.lookupBarcode(barcode, cancelToken: cancelToken);
 }
