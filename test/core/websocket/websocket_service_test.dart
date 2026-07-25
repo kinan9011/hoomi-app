@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/env.dart';
+import 'package:hoomi_app/core/utils/backoff.dart';
 import 'package:hoomi_app/core/websocket/websocket_service.dart';
 
 void main() {
@@ -40,36 +41,70 @@ void main() {
   });
 
   group('Exponential backoff calculation', () {
-    test('attempt 0 yields 1 second', () {
-      final delay = min(pow(2, 0).toInt(), Env.wsMaxBackoffSeconds);
-      expect(delay, 1);
+    // These now delegate to the shared `computeBackoff` (lib/core/utils/
+    // backoff.dart) instead of duplicating the raw formula inline, and
+    // assert ranges (not bare exact values) since computeBackoff adds
+    // bounded jitter on top of the base delay. A fixed seeded Random keeps
+    // each assertion deterministic. The two capped-attempt cases stay exact
+    // because the cap re-clamps jitter to the same ceiling value.
+    test('attempt 0 yields base 1 second (+ bounded jitter)', () {
+      final delay = computeBackoff(
+        0,
+        maxDelaySeconds: Env.wsMaxBackoffSeconds,
+        random: Random(1),
+      );
+      expect(delay, inInclusiveRange(1, 2));
     });
 
-    test('attempt 1 yields 2 seconds', () {
-      final delay = min(pow(2, 1).toInt(), Env.wsMaxBackoffSeconds);
-      expect(delay, 2);
+    test('attempt 1 yields base 2 seconds (+ bounded jitter)', () {
+      final delay = computeBackoff(
+        1,
+        maxDelaySeconds: Env.wsMaxBackoffSeconds,
+        random: Random(1),
+      );
+      expect(delay, inInclusiveRange(2, 3));
     });
 
-    test('attempt 2 yields 4 seconds', () {
-      final delay = min(pow(2, 2).toInt(), Env.wsMaxBackoffSeconds);
-      expect(delay, 4);
+    test('attempt 2 yields base 4 seconds (+ bounded jitter)', () {
+      final delay = computeBackoff(
+        2,
+        maxDelaySeconds: Env.wsMaxBackoffSeconds,
+        random: Random(1),
+      );
+      expect(delay, inInclusiveRange(4, 5));
     });
 
-    test('attempt 3 yields 8 seconds', () {
-      final delay = min(pow(2, 3).toInt(), Env.wsMaxBackoffSeconds);
-      expect(delay, 8);
+    test('attempt 3 yields base 8 seconds (+ bounded jitter)', () {
+      final delay = computeBackoff(
+        3,
+        maxDelaySeconds: Env.wsMaxBackoffSeconds,
+        random: Random(1),
+      );
+      expect(delay, inInclusiveRange(8, 10));
     });
 
-    test('attempt 5 yields 30 seconds (capped)', () {
-      // 2^5 = 32, but max is 30
-      final delay = min(pow(2, 5).toInt(), Env.wsMaxBackoffSeconds);
-      expect(delay, 30);
+    test('attempt 5 yields exactly 30 seconds (capped)', () {
+      // 2^5 = 32, but max is 30; jitter is re-capped so the result is exact.
+      for (var seed = 0; seed < 10; seed++) {
+        final delay = computeBackoff(
+          5,
+          maxDelaySeconds: Env.wsMaxBackoffSeconds,
+          random: Random(seed),
+        );
+        expect(delay, Env.wsMaxBackoffSeconds);
+      }
     });
 
-    test('attempt 10 yields 30 seconds (capped)', () {
-      // 2^10 = 1024, capped at 30
-      final delay = min(pow(2, 10).toInt(), Env.wsMaxBackoffSeconds);
-      expect(delay, 30);
+    test('attempt 10 yields exactly 30 seconds (capped)', () {
+      // 2^10 = 1024, capped at 30; jitter is re-capped so the result is exact.
+      for (var seed = 0; seed < 10; seed++) {
+        final delay = computeBackoff(
+          10,
+          maxDelaySeconds: Env.wsMaxBackoffSeconds,
+          random: Random(seed),
+        );
+        expect(delay, Env.wsMaxBackoffSeconds);
+      }
     });
   });
 
