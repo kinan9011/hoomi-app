@@ -14,6 +14,7 @@ import '../../features/shell/widgets/keyboard_shortcuts_dialog.dart';
 import '../../features/shell/widgets/notification_bell.dart';
 import '../../features/shell/widgets/quick_create_fab.dart';
 import '../../l10n/app_localizations.dart';
+import '../offline/sync_engine_provider.dart';
 import '../theme/breakpoints.dart';
 import '../theme/hoomi_colors.dart';
 import '../theme/hoomi_spacing.dart';
@@ -108,6 +109,9 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
     // the shell. Watching it here (rather than inside a leaf widget)
     // ensures the subscription outlives any single route push.
     ref.watch(printingSpoolEventListenerProvider);
+    // Keep the non-autoDispose SyncEngine alive for the shell's lifetime,
+    // the same way the printing listener above is kept alive.
+    ref.watch(syncEngineProvider);
 
     final breakpoint = context.breakpoint;
     final l10n = AppLocalizations.of(context)!;

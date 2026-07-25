@@ -39,9 +39,39 @@ class SyncCursors extends Table {
   Set<Column<Object>> get primaryKey => {key, groupId};
 }
 
+/// Feature-agnostic, group-scoped trace of every conflict resolution the
+/// sync engine records. Phase 161 introduces this table; one-way migration
+/// (CONFLICT-04, D-15).
+class ConflictRecords extends Table {
+  TextColumn get id => text()();
+  IntColumn get groupId => integer().named('group_id')();
+  TextColumn get entityType => text().named('entity_type')();
+  TextColumn get entityId => text().named('entity_id')();
+  TextColumn get kind => text()();
+  TextColumn get winner => text()();
+  TextColumn get localSnapshotJson =>
+      text().named('local_snapshot_json').nullable()();
+  TextColumn get serverSnapshotJson =>
+      text().named('server_snapshot_json').nullable()();
+  TextColumn get resolvedSnapshotJson =>
+      text().named('resolved_snapshot_json').nullable()();
+  IntColumn get resolvedAt => integer().named('resolved_at')();
+  TextColumn get outboxOpId =>
+      text().named('outbox_op_id').nullable()();
+  TextColumn get outboxIdempotencyKey =>
+      text().named('outbox_idempotency_key').nullable()();
+  IntColumn get reviewedAt => integer().named('reviewed_at').nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
 /// Outbox table. Phase 159 wires the outbox controller and queue semantics
 /// on top of the v2 placeholder. Columns `idempotency_key`, `session_id`,
-/// and `status` were added in v3.
+/// and `status` were added in v3. Phase 161 adds `baseline_updated_at`
+/// and `baseline_deleted` (CONFLICT-01, D-01) so the resolver can compare
+/// the queued mutation against the server version captured at enqueue
+/// time.
 class OutboxEntries extends Table {
   TextColumn get id => text()();
   IntColumn get groupId => integer().named('group_id')();
@@ -53,6 +83,10 @@ class OutboxEntries extends Table {
   TextColumn get idempotencyKey => text().named('idempotency_key').nullable()();
   TextColumn get sessionId => text().named('session_id').nullable()();
   TextColumn get status => text().withDefault(const Constant('pending'))();
+  IntColumn get baselineUpdatedAt =>
+      integer().named('baseline_updated_at').nullable()();
+  IntColumn get baselineDeleted =>
+      integer().named('baseline_deleted').withDefault(const Constant(0))();
 
   @override
   Set<Column<Object>> get primaryKey => {id};
@@ -66,7 +100,9 @@ LazyDatabase _openConnection(String filename) {
   });
 }
 
-@DriftDatabase(tables: [CachedEntities, SyncCursors, OutboxEntries])
+@DriftDatabase(
+  tables: [CachedEntities, SyncCursors, OutboxEntries, ConflictRecords],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection('hoomi_offline.db'));
 
@@ -74,7 +110,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.e);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -87,6 +123,14 @@ class AppDatabase extends _$AppDatabase {
       await customStatement(
         'CREATE UNIQUE INDEX IF NOT EXISTS idx_outbox_idempotency_key '
         'ON outbox_entries (idempotency_key)',
+      );
+      await customStatement(
+        'CREATE INDEX IF NOT EXISTS idx_conflict_group_id '
+        'ON conflict_records (group_id)',
+      );
+      await customStatement(
+        'CREATE INDEX IF NOT EXISTS idx_conflict_group_entity '
+        'ON conflict_records (group_id, entity_type, entity_id)',
       );
     },
     onUpgrade: (m, from, to) async {
@@ -105,6 +149,21 @@ class AppDatabase extends _$AppDatabase {
           'CREATE UNIQUE INDEX IF NOT EXISTS idx_outbox_idempotency_key '
           'ON outbox_entries (idempotency_key)',
         );
+      }
+      if (from < 4) {
+        await m.createTable(conflictRecords);
+        await customStatement(
+          'CREATE INDEX IF NOT EXISTS idx_conflict_group_id '
+          'ON conflict_records (group_id)',
+        );
+        await customStatement(
+          'CREATE INDEX IF NOT EXISTS idx_conflict_group_entity '
+          'ON conflict_records (group_id, entity_type, entity_id)',
+        );
+      }
+      if (from < 5) {
+        await m.addColumn(outboxEntries, outboxEntries.baselineUpdatedAt);
+        await m.addColumn(outboxEntries, outboxEntries.baselineDeleted);
       }
     },
     beforeOpen: (details) async {

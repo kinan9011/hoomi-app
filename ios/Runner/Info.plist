@@ -87,6 +87,7 @@
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
 		<string>hoomi.background.notify</string>
+		<string>hoomi.background.sync_pull</string>
 	</array>
 	<key>UIBackgroundModes</key>
 	<array>

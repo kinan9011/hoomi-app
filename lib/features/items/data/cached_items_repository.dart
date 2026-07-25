@@ -79,9 +79,7 @@ class CachedItemsRepository implements ItemsRepository {
 
   String _itemsListKey(int groupId, ItemsQuery query) {
     final params = query.toQueryParameters();
-    final stable = params.entries
-        .map((e) => '${e.key}=${e.value}')
-        .join('&');
+    final stable = params.entries.map((e) => '${e.key}=${e.value}').join('&');
     return 'items:list:$groupId:${stable.hashCode}';
   }
 
@@ -117,21 +115,53 @@ class CachedItemsRepository implements ItemsRepository {
     return row?.payloadJson;
   }
 
+  /// Snapshot of the cached item the resolver compares against the live
+  /// server version. `null` when the row is locally-new (the user just
+  /// created it and the server has never seen the id) or absent from
+  /// the cache. The engine falls back to the D-04 server path when the
+  /// baseline is `null` (CONFLICT-01, D-01, D-04).
+  Future<({DateTime? updatedAt, bool deleted})> _readBaseline(
+    int? groupId,
+    String entityId,
+  ) async {
+    if (groupId == null) return (updatedAt: null, deleted: false);
+    final raw = await _readJson(groupId, entityId);
+    if (raw == null) return (updatedAt: null, deleted: false);
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is! Map<String, dynamic>) {
+        return (updatedAt: null, deleted: false);
+      }
+      final updated = decoded['updatedAt'];
+      final DateTime? updatedAt = updated is String
+          ? DateTime.tryParse(updated)?.toUtc()
+          : updated is int
+              ? DateTime.fromMillisecondsSinceEpoch(updated, isUtc: true)
+              : null;
+      final deleted = decoded['deleted'] == true;
+      return (updatedAt: updatedAt, deleted: deleted);
+    } catch (_) {
+      return (updatedAt: null, deleted: false);
+    }
+  }
+
   Future<void> _writeJson(
     int groupId,
     String entityId,
     String payloadJson,
   ) async {
-    await db.into(db.cachedEntities).insertOnConflictUpdate(
-      CachedEntitiesCompanion.insert(
-        id: '$groupId:$_entityType:$entityId',
-        groupId: groupId,
-        entityType: _entityType,
-        entityId: entityId,
-        payloadJson: payloadJson,
-        updatedAt: _clock().millisecondsSinceEpoch,
-      ),
-    );
+    await db
+        .into(db.cachedEntities)
+        .insertOnConflictUpdate(
+          CachedEntitiesCompanion.insert(
+            id: '$groupId:$_entityType:$entityId',
+            groupId: groupId,
+            entityType: _entityType,
+            entityId: entityId,
+            payloadJson: payloadJson,
+            updatedAt: _clock().millisecondsSinceEpoch,
+          ),
+        );
   }
 
   Future<void> _deleteCached(int groupId, String entityId) async {
@@ -469,8 +499,7 @@ class CachedItemsRepository implements ItemsRepository {
   Future<BulkEditResult> bulkEdit(
     BulkEditRequest request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.bulkEdit(request, cancelToken: cancelToken);
+  }) => _inner.bulkEdit(request, cancelToken: cancelToken);
 
   @override
   Future<ItemSummary> createItem(
@@ -506,14 +535,11 @@ class CachedItemsRepository implements ItemsRepository {
       );
     }
 
-    await outbox.enqueue(
+    final record = await outbox.enqueue(
       entityType: _entityType,
       entityId: clientId,
       operation: OutboxOperation.create,
-      payload: {
-        'id': clientId,
-        'request': request.toJson(),
-      },
+      payload: {'id': clientId, 'request': request.toJson()},
     );
     _pendingSyncRegistry?.markPending(clientId);
     _fireLocalMutation(groupId, OutboxOperation.create, clientId);
@@ -521,21 +547,36 @@ class CachedItemsRepository implements ItemsRepository {
     // Fire the network call in the background — Phase 159 lets it
     // succeed or fail without blocking the caller. The outbox is
     // durable regardless of network outcome.
-    unawaited(_inner.createItem(request, cancelToken: cancelToken).then(
-      (serverItem) {
-        if (groupId != null) {
-          // ponytail: cache write-through is best-effort; the outbox
-          // remains the source of truth for the sync engine.
-          _writeJson(groupId, clientId, _jsonCodec.encode(serverItem.toJson()))
-              .catchError((Object e) {
-            printLog('[CachedItemsRepository] write-through failed: $e');
-          });
-        }
-      },
-      onError: (Object e, StackTrace st) {
-        printLog('[CachedItemsRepository] createItem network failed: $e');
-      },
-    ));
+    unawaited(
+      _inner
+          .createItem(request, cancelToken: cancelToken)
+          .then(
+            (serverItem) {
+              if (groupId != null) {
+                // ponytail: cache write-through is best-effort; the outbox
+                // remains the source of truth for the sync engine.
+                _writeJson(
+                  groupId,
+                  clientId,
+                  _jsonCodec.encode(serverItem.toJson()),
+                ).catchError((Object e) {
+                  printLog('[CachedItemsRepository] write-through failed: $e');
+                });
+              }
+              // This direct dispatch already resolved the mutation — mark the
+              // outbox row synced now so SyncEngine.flushOutbox never replays
+              // it as a duplicate create.
+              unawaited(
+                outbox.markSynced(record.id).catchError((Object e) {
+                  printLog('[CachedItemsRepository] markSynced failed: $e');
+                }),
+              );
+            },
+            onError: (Object e, StackTrace st) {
+              printLog('[CachedItemsRepository] createItem network failed: $e');
+            },
+          ),
+    );
 
     return placeholder;
   }
@@ -552,18 +593,24 @@ class CachedItemsRepository implements ItemsRepository {
     }
 
     final groupId = _groupId();
-    await outbox.enqueue(
+    final baseline = await _readBaseline(groupId, id);
+    final record = await outbox.enqueue(
       entityType: _entityType,
       entityId: id,
       operation: OutboxOperation.update,
-      payload: {
-        'id': id,
-        'request': request.toJson(),
-      },
+      payload: {'id': id, 'kind': 'put', 'request': request.toJson()},
+      baselineUpdatedAt: baseline.updatedAt,
+      baselineDeleted: baseline.deleted,
     );
     _fireLocalMutation(groupId, OutboxOperation.update, id);
 
-    return _inner.updateItem(id, request, cancelToken: cancelToken);
+    final result = await _inner.updateItem(
+      id,
+      request,
+      cancelToken: cancelToken,
+    );
+    await outbox.markSynced(record.id);
+    return result;
   }
 
   @override
@@ -578,18 +625,24 @@ class CachedItemsRepository implements ItemsRepository {
     }
 
     final groupId = _groupId();
-    await outbox.enqueue(
+    final baseline = await _readBaseline(groupId, id);
+    final record = await outbox.enqueue(
       entityType: _entityType,
       entityId: id,
       operation: OutboxOperation.update,
-      payload: {
-        'id': id,
-        'request': request.toJson(),
-      },
+      payload: {'id': id, 'kind': 'patch', 'request': request.toJson()},
+      baselineUpdatedAt: baseline.updatedAt,
+      baselineDeleted: baseline.deleted,
     );
     _fireLocalMutation(groupId, OutboxOperation.update, id);
 
-    return _inner.patchItem(id, request, cancelToken: cancelToken);
+    final result = await _inner.patchItem(
+      id,
+      request,
+      cancelToken: cancelToken,
+    );
+    await outbox.markSynced(record.id);
+    return result;
   }
 
   @override
@@ -600,13 +653,16 @@ class CachedItemsRepository implements ItemsRepository {
     }
 
     final groupId = _groupId();
-    await outbox.enqueue(
+    // Capture the baseline BEFORE deleting the cache row so the resolver
+    // sees the same server `updatedAt` the user just looked at.
+    final baseline = await _readBaseline(groupId, id);
+    final record = await outbox.enqueue(
       entityType: _entityType,
       entityId: id,
       operation: OutboxOperation.delete,
-      payload: {
-        'id': id,
-      },
+      payload: {'id': id},
+      baselineUpdatedAt: baseline.updatedAt,
+      baselineDeleted: baseline.deleted,
     );
 
     if (groupId != null) {
@@ -616,6 +672,7 @@ class CachedItemsRepository implements ItemsRepository {
     _fireLocalMutation(groupId, OutboxOperation.delete, id);
 
     await _inner.deleteItem(id, cancelToken: cancelToken);
+    await outbox.markSynced(record.id);
   }
 
   void _fireLocalMutation(int? groupId, OutboxOperation op, String entityId) {
@@ -633,18 +690,14 @@ class CachedItemsRepository implements ItemsRepository {
     String id,
     ItemDuplicateRequest request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.duplicateItem(id, request, cancelToken: cancelToken);
+  }) => _inner.duplicateItem(id, request, cancelToken: cancelToken);
 
   @override
   Future<void> saveAsTemplate(String itemId, {CancelToken? cancelToken}) =>
       _inner.saveAsTemplate(itemId, cancelToken: cancelToken);
 
   @override
-  Future<Uint8List> fetchItemQrCode(
-    String id, {
-    CancelToken? cancelToken,
-  }) {
+  Future<Uint8List> fetchItemQrCode(String id, {CancelToken? cancelToken}) {
     _pendingSyncGuard?.assertReady(id);
     return _inner.fetchItemQrCode(id, cancelToken: cancelToken);
   }
@@ -683,8 +736,7 @@ class CachedItemsRepository implements ItemsRepository {
     String itemId,
     ItemMediaUploadDraft draft, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.uploadAttachment(itemId, draft, cancelToken: cancelToken);
+  }) => _inner.uploadAttachment(itemId, draft, cancelToken: cancelToken);
 
   @override
   Future<ItemDetail> updateAttachment(
@@ -692,25 +744,26 @@ class CachedItemsRepository implements ItemsRepository {
     String attachmentId,
     ItemAttachmentUpdateRequest request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.updateAttachment(itemId, attachmentId, request,
-          cancelToken: cancelToken);
+  }) => _inner.updateAttachment(
+    itemId,
+    attachmentId,
+    request,
+    cancelToken: cancelToken,
+  );
 
   @override
   Future<void> deleteAttachment(
     String itemId,
     String attachmentId, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.deleteAttachment(itemId, attachmentId, cancelToken: cancelToken);
+  }) => _inner.deleteAttachment(itemId, attachmentId, cancelToken: cancelToken);
 
   @override
   Future<OcrReceiptResult> ocrReceipt(
     String itemId,
     String attachmentId, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.ocrReceipt(itemId, attachmentId, cancelToken: cancelToken);
+  }) => _inner.ocrReceipt(itemId, attachmentId, cancelToken: cancelToken);
 
   @override
   Future<int> importItems(File csvFile, {CancelToken? cancelToken}) =>
@@ -720,8 +773,7 @@ class CachedItemsRepository implements ItemsRepository {
   Future<Uint8List> exportItems({
     List<String>? itemIds,
     CancelToken? cancelToken,
-  }) =>
-      _inner.exportItems(itemIds: itemIds, cancelToken: cancelToken);
+  }) => _inner.exportItems(itemIds: itemIds, cancelToken: cancelToken);
 
   @override
   Future<List<String>> fetchCustomFieldNames({CancelToken? cancelToken}) =>
@@ -736,23 +788,20 @@ class CachedItemsRepository implements ItemsRepository {
     String itemId,
     LendingRecordCreate request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.createLendingRecord(itemId, request, cancelToken: cancelToken);
+  }) => _inner.createLendingRecord(itemId, request, cancelToken: cancelToken);
 
   @override
   Future<LendingRecord> markLendingReturned(
     String recordId,
     LendingReturnBody body, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.markLendingReturned(recordId, body, cancelToken: cancelToken);
+  }) => _inner.markLendingReturned(recordId, body, cancelToken: cancelToken);
 
   @override
   Future<void> deleteLendingRecord(
     String recordId, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.deleteLendingRecord(recordId, cancelToken: cancelToken);
+  }) => _inner.deleteLendingRecord(recordId, cancelToken: cancelToken);
 
   @override
   Future<ActivityLogPage> fetchActivity(
@@ -761,14 +810,13 @@ class CachedItemsRepository implements ItemsRepository {
     int pageSize = 25,
     String? eventType,
     CancelToken? cancelToken,
-  }) =>
-      _inner.fetchActivity(
-        itemId,
-        page: page,
-        pageSize: pageSize,
-        eventType: eventType,
-        cancelToken: cancelToken,
-      );
+  }) => _inner.fetchActivity(
+    itemId,
+    page: page,
+    pageSize: pageSize,
+    eventType: eventType,
+    cancelToken: cancelToken,
+  );
 
   @override
   Future<MaintenanceEntrySummary> createMaintenanceEntry(
@@ -790,8 +838,7 @@ class CachedItemsRepository implements ItemsRepository {
   Future<void> deleteMaintenanceEntry(
     String entryId, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.deleteMaintenanceEntry(entryId, cancelToken: cancelToken);
+  }) => _inner.deleteMaintenanceEntry(entryId, cancelToken: cancelToken);
 
   @override
   Future<Response<List<int>>> downloadAttachment(
@@ -805,15 +852,13 @@ class CachedItemsRepository implements ItemsRepository {
   Future<List<BarcodeProduct>> searchFromBarcode(
     String data, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.searchFromBarcode(data, cancelToken: cancelToken);
+  }) => _inner.searchFromBarcode(data, cancelToken: cancelToken);
 
   @override
   Future<void> permanentlyDeleteTrashItem(
     String id, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.permanentlyDeleteTrashItem(id, cancelToken: cancelToken);
+  }) => _inner.permanentlyDeleteTrashItem(id, cancelToken: cancelToken);
 
   @override
   Future<void> restoreTrashItem(String id, {CancelToken? cancelToken}) =>
@@ -824,8 +869,7 @@ class CachedItemsRepository implements ItemsRepository {
   Map<String, dynamic> _decodeMap(String json) =>
       Map<String, dynamic>.from(_jsonCodec.decode(json) as Map);
 
-  String _encodeItemsPage(ItemsPage page) =>
-      _jsonCodec.encode(page.toJson());
+  String _encodeItemsPage(ItemsPage page) => _jsonCodec.encode(page.toJson());
 
   String _encodeItemDetail(ItemDetail detail) =>
       _jsonCodec.encode(detail.toJson());
@@ -844,8 +888,7 @@ class CachedItemsRepository implements ItemsRepository {
 
   String _encodeSummary(ItemSummary s) => _jsonCodec.encode(s.toJson());
 
-  String _encodeTrash(TrashItemsResult r) =>
-      _jsonCodec.encode(r.toJson());
+  String _encodeTrash(TrashItemsResult r) => _jsonCodec.encode(r.toJson());
 
   String _encodeActiveLending(ActiveLendingResponse r) =>
       _jsonCodec.encode(r.toJson());

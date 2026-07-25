@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -12,6 +11,7 @@ import '../logging/logs.dart';
 import '../api/dio_provider.dart';
 import '../api/server_config_provider.dart';
 import '../env.dart';
+import '../utils/backoff.dart';
 import 'websocket_event.dart';
 
 /// Connection lifecycle states for the WebSocket service.
@@ -150,7 +150,9 @@ class WebSocketService {
 
   /// Schedule a reconnection attempt with exponential backoff.
   ///
-  /// Delay = min(2^attempts, [Env.wsMaxBackoffSeconds]) seconds.
+  /// Delay = computeBackoff(attempts, maxDelaySeconds: [Env.wsMaxBackoffSeconds])
+  /// — the shared formula (per D-03) also used by SyncEngine's retry
+  /// scheduler (plan 160-03).
   /// T-31-02-03: Capped backoff prevents reconnection storm.
   void _scheduleReconnect() {
     if (_disposed) return;
@@ -158,9 +160,9 @@ class WebSocketService {
     connectionState.value = WsConnectionState.reconnecting;
     _reconnectTimer?.cancel();
 
-    final delaySec = min(
-      pow(2, _reconnectAttempts).toInt(),
-      Env.wsMaxBackoffSeconds,
+    final delaySec = computeBackoff(
+      _reconnectAttempts,
+      maxDelaySeconds: Env.wsMaxBackoffSeconds,
     );
     _reconnectAttempts++;
     printLog(

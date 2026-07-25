@@ -1,0 +1,789 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:developer' as developer;
+import 'dart:math';
+
+import 'package:dio/dio.dart';
+import 'package:drift/drift.dart' show Value;
+import 'package:flutter/foundation.dart';
+
+import '../../features/items/data/items_repository.dart';
+import '../../features/items/models/item_models.dart';
+import '../../features/printing/data/printing_repository.dart';
+import '../../features/printing/models/printing_models.dart';
+import '../../features/utilities/data/utilities_repository.dart';
+import '../../features/utilities/models/utilities_models.dart';
+import '../utils/backoff.dart';
+import 'conflict_record_store.dart';
+import 'conflict_resolver.dart';
+import 'hoomi_offline_database.dart';
+import 'outbox_controller.dart';
+import 'outbox_operation.dart';
+import 'sync_reconciler.dart';
+
+/// Lifecycle states for [SyncEngine]'s push/pull cycle, exposed via
+/// [SyncEngine.state]. Mirrors [WebSocketService.connectionState]'s
+/// `ValueNotifier` pattern.
+enum SyncEngineState { idle, flushing, pulling, error }
+
+/// Coordinates pushing pending outbox mutations to the server and pulling
+/// server-side deltas into the local cache, on the `items` pilot module.
+///
+/// Phase 160 plan 02 proved the push path (`flushOutbox`) end-to-end for a
+/// single pending outbox entry. This file (plan 160-03) expands it into the
+/// full, phase-required flush behavior:
+///
+/// - `flushOutbox()` processes *every* pending entry in a loop, one at a
+///   time, strictly serialized by a `Completer`-based `_flushLock`: a
+///   second concurrent call joins the first call's in-flight future rather
+///   than starting a parallel loop over the same rows.
+/// - A transient failure (5xx or a network error with no HTTP response)
+///   increments the entry's `attempts` counter and schedules a retry using
+///   `computeBackoff` — the same formula `WebSocketService` uses for
+///   reconnects (plan 160-01) — then stops the current loop iteration.
+/// - A permanent failure (4xx other than 401) marks the entry `'failed'`
+///   and the loop continues to the next pending entry.
+/// - A 401 that survives `AuthInterceptor`'s own refresh-and-retry (i.e.
+///   the interceptor's refresh itself failed) stops the loop without
+///   marking the entry failed or synced — it stays `'pending'` for the
+///   next successful reconnect after the user re-authenticates.
+///
+/// `pullDeltas()` remains a documented no-op until plan 160-04 replaces its
+/// body with the real delta/full-refetch reconciliation.
+///
+/// Depends on the raw [ItemsRepository] directly — never on
+/// `CachedItemsRepository` — so replaying an outbox entry can never
+/// re-trigger another outbox enqueue.
+class SyncEngine {
+  SyncEngine({
+    required this.itemsRepository,
+    required this.outbox,
+    required this.activeGroupId,
+    required AppDatabase db,
+    required this.resolver,
+    required this.conflictStore,
+    PrintingRepository? printingRepository,
+    UtilitiesRepository? utilitiesRepository,
+    DateTime Function()? clock,
+    Random? random,
+  }) : clock = clock ?? DateTime.now,
+       random = random ?? Random.secure(),
+       _reconciler = SyncReconciler(db: db),
+       _printingRepository = printingRepository,
+       _utilitiesRepository = utilitiesRepository,
+       _db = db;
+
+  final ItemsRepository itemsRepository;
+  final OutboxController outbox;
+  final int? Function() activeGroupId;
+  final DateTime Function() clock;
+  final ConflictResolver resolver;
+  final ConflictRecordStore conflictStore;
+  final PrintingRepository? _printingRepository;
+  final UtilitiesRepository? _utilitiesRepository;
+  final SyncReconciler _reconciler;
+  final AppDatabase _db;
+
+  /// Reserved for future jitter needs; `computeBackoff`'s own default
+  /// `Random.secure()` is used for retry scheduling unless a test injects
+  /// its own via `computeBackoff`'s `random` parameter through this field
+  /// in a future revision.
+  final Random random;
+
+  /// Idempotency-key dedup set for additive-merge dispatches (D-13,
+  /// T-161-08). A duplicate spool /use or meter reading whose key is
+  /// already in the set is short-circuited to `markSynced` without a
+  /// second network call. The set grows monotonically across the
+  /// engine's lifetime — sufficient for the dedup window because the
+  /// outbox row is never re-dispatched after `markSynced`.
+  final Set<String> _recentlyAppliedPhysicalCounterKeys = <String>{};
+
+  /// @visibleForTesting: the in-memory additive-merge dedup set.
+  @visibleForTesting
+  Set<String> get recentlyAppliedPhysicalCounterKeys =>
+      _recentlyAppliedPhysicalCounterKeys;
+
+  /// Observable lifecycle state for UI consumption.
+  final state = ValueNotifier<SyncEngineState>(SyncEngineState.idle);
+
+  /// Serializes concurrent [flushOutbox] calls. `null` means no flush is
+  /// currently in flight. While non-null, a second concurrent call joins
+  /// this completer's future instead of starting a parallel loop over the
+  /// same pending rows.
+  Completer<void>? _flushLock;
+
+  /// Pushes every pending outbox entry for the active group to the server,
+  /// strictly one at a time.
+  ///
+  /// If another call to [flushOutbox] is already in flight, this call
+  /// joins that call's future instead of starting a second loop — see
+  /// [_flushLock]. Otherwise it loops: read the oldest pending entries
+  /// ([OutboxController.pendingForActiveGroup]), dispatch the front one,
+  /// and on success mark it `synced` and re-read the pending list so the
+  /// next iteration naturally picks up the new front of the queue. On
+  /// failure the error is classified (see [_handleDispatchFailure]) and
+  /// the loop stops.
+  Future<void> flushOutbox() {
+    final existingLock = _flushLock;
+    if (existingLock != null) {
+      return existingLock.future;
+    }
+
+    final completer = Completer<void>();
+    _flushLock = completer;
+    unawaited(_runFlushLoop(completer));
+    return completer.future;
+  }
+
+  Future<void> _runFlushLoop(Completer<void> completer) async {
+    state.value = SyncEngineState.flushing;
+    try {
+      while (true) {
+        final pending = await outbox.pendingForActiveGroup();
+        if (pending.isEmpty) break;
+
+        final record = pending.first;
+        try {
+          await _dispatch(record);
+          await outbox.markSynced(record.id);
+          // Loop again — re-reading pendingForActiveGroup() above
+          // naturally picks up the new front of the queue.
+        } on _RetryRequestedSignal {
+          // A resolver verdict was retryNextCycle (transient fetch
+          // failure). Leave the row pending and stop this flush loop so
+          // the next cycle retries it. The pull path is not affected.
+          break;
+        } on DioException catch (e) {
+          final shouldContinue = await _handleDispatchFailure(record, e);
+          if (!shouldContinue) break;
+        }
+      }
+    } finally {
+      state.value = SyncEngineState.idle;
+      _flushLock = null;
+      completer.complete();
+    }
+  }
+
+  /// Classifies a [DioException] raised by [_dispatch] and applies the
+  /// corresponding outbox transition.
+  ///
+  /// Returns `true` when the flush loop should continue to the next
+  /// pending entry (a permanent 4xx rejection, excluding 401). Returns
+  /// `false` when the loop must stop for this call (a transient failure
+  /// scheduled for backoff-delayed retry, or an auth-exhausted 401).
+  Future<bool> _handleDispatchFailure(
+    OutboxRecord record,
+    DioException e,
+  ) async {
+    final statusCode = e.response?.statusCode;
+
+    if (e.response == null || (statusCode ?? 0) >= 500) {
+      // Transient failure: a network-level error (no response at all) or
+      // a 5xx server error. Bump the persisted attempts counter and
+      // schedule a retry using the shared backoff formula — the same one
+      // WebSocketService._scheduleReconnect uses.
+      await outbox.incrementAttempts(record.id);
+      final attempts = record.attempts + 1;
+      final delaySeconds = computeBackoff(attempts, maxDelaySeconds: 30);
+      Timer(Duration(seconds: delaySeconds), flushOutbox);
+      return false;
+    }
+
+    if (statusCode == 401) {
+      // AuthInterceptor (a QueuedInterceptor) already attempted a
+      // refresh-and-retry transparently before this awaited call
+      // returned; a 401 surfacing here means that refresh itself failed
+      // and forceLocalLogout already ran. Stop without marking the entry
+      // failed or synced — it stays pending for the next successful
+      // reconnect after the user re-authenticates.
+      return false;
+    }
+
+    // Any other 4xx is a permanent rejection: mark it failed and let the
+    // loop continue to the next pending entry.
+    await outbox.markFailed(record.id);
+    return true;
+  }
+
+  Future<void> _dispatch(OutboxRecord record) async {
+    switch (record.entityType) {
+      case 'spool_use':
+        await _dispatchSpoolUse(record);
+      case 'spool_measure':
+        await _dispatchSpoolMeasure(record);
+      case 'meter_reading':
+        await _dispatchMeterReading(record);
+      case 'item':
+      default:
+        await _dispatchItem(record);
+    }
+  }
+
+  Future<void> _dispatchItem(OutboxRecord record) async {
+    final groupId = record.groupId;
+    switch (record.operation) {
+      case OutboxOperation.create:
+        // Creates have no server baseline (D-01); the optimistic local
+        // write-through is the only side effect on this side. The
+        // post-create server response is captured by the cache write in
+        // CachedItemsRepository.createItem's background fan-out.
+        final request = ItemCreateRequest.fromJson(
+          record.payload['request'] as Map<String, dynamic>,
+        );
+        await itemsRepository.createItem(request);
+      case OutboxOperation.update:
+        final id = record.payload['id'] as String;
+        final requestJson = record.payload['request'] as Map<String, dynamic>;
+        final kind = record.payload['kind'] as String? ?? 'put';
+        final verdict = await _resolveItemUpdateVerdict(
+          record: record,
+          entityId: id,
+          localRequestJson: requestJson,
+          kind: kind,
+        );
+        await _applyItemResolution(
+          verdict: verdict,
+          record: record,
+          entityId: id,
+          requestJson: requestJson,
+          kind: kind,
+          groupId: groupId,
+        );
+      case OutboxOperation.delete:
+        final id = record.payload['id'] as String;
+        final verdict = await _resolveItemDeleteVerdict(
+          record: record,
+          entityId: id,
+        );
+        await _applyItemDeleteResolution(
+          verdict: verdict,
+          record: record,
+          entityId: id,
+          groupId: groupId,
+        );
+    }
+  }
+
+  Future<ConflictResolution> _resolveItemUpdateVerdict({
+    required OutboxRecord record,
+    required String entityId,
+    required Map<String, dynamic> localRequestJson,
+    required String kind,
+  }) async {
+    final baselineUpdatedAt = record.baselineUpdatedAt;
+    final localPayload = jsonEncode({
+      'id': entityId,
+      'kind': kind,
+      'request': localRequestJson,
+    });
+    String? serverSnapshotJson;
+    DateTime? serverUpdatedAt;
+    bool fetchFailed = false;
+    try {
+      final detail = await itemsRepository.fetchItem(entityId);
+      serverSnapshotJson = jsonEncode(detail.toJson());
+      serverUpdatedAt = detail.updatedAt.toUtc();
+    } on DioException catch (e) {
+      final status = e.response?.statusCode;
+      if (status == 404) {
+        // 404 is a confirmed server-side absence, not a transient failure.
+        // Leave serverSnapshotJson null so the resolver picks the
+        // serverDeletedLocalEdited path.
+        serverSnapshotJson = null;
+        serverUpdatedAt = null;
+      } else {
+        fetchFailed = true;
+      }
+    } catch (_) {
+      fetchFailed = true;
+    }
+    return resolver.resolveItemUpdate(
+      baselineUpdatedAt: baselineUpdatedAt,
+      localMutationAt: record.createdAt,
+      serverUpdatedAt: serverUpdatedAt,
+      serverSnapshotJson: serverSnapshotJson,
+      localSnapshotJson: localPayload,
+      fetchFailed: fetchFailed,
+    );
+  }
+
+  Future<void> _applyItemResolution({
+    required ConflictResolution verdict,
+    required OutboxRecord record,
+    required String entityId,
+    required Map<String, dynamic> requestJson,
+    required String kind,
+    required int groupId,
+  }) async {
+    switch (verdict) {
+      case ConvergedSync():
+        return; // engine marks the outbox row synced
+      case RetryNextCycle():
+        throw _RetryRequestedSignal();
+      case LwwServerNewer(:final serverSnapshotJson, :final localSnapshotJson):
+        await _writeItemCacheFromServer(
+          entityId: entityId,
+          serverSnapshotJson: serverSnapshotJson,
+        );
+        await _recordTrace(
+          record: record,
+          verdict: verdict,
+          localSnapshotJson: localSnapshotJson,
+          serverSnapshotJson: serverSnapshotJson,
+          resolvedSnapshotJson: serverSnapshotJson,
+        );
+      case LwwLocalNewer(:final localSnapshotJson, :final serverSnapshotJson):
+        if (kind == 'patch') {
+          final request = ItemPatchRequest.fromJson(requestJson);
+          await itemsRepository.patchItem(entityId, request);
+        } else {
+          final request = ItemUpdateRequest.fromJson(requestJson);
+          await itemsRepository.updateItem(entityId, request);
+        }
+        // Refresh the cache with the authoritative server response.
+        final refreshed = await itemsRepository.fetchItem(entityId);
+        await _writeItemCacheFromServer(
+          entityId: entityId,
+          serverSnapshotJson: jsonEncode(refreshed.toJson()),
+        );
+        await _recordTrace(
+          record: record,
+          verdict: verdict,
+          localSnapshotJson: localSnapshotJson,
+          serverSnapshotJson: serverSnapshotJson,
+          resolvedSnapshotJson: jsonEncode(refreshed.toJson()),
+        );
+      case ServerDeletedLocalEdited(:final localSnapshotJson):
+        await _softDeleteItem(entityId: entityId, groupId: groupId);
+        await _recordTrace(
+          record: record,
+          verdict: verdict,
+          localSnapshotJson: localSnapshotJson,
+          serverSnapshotJson: null,
+          resolvedSnapshotJson: null,
+        );
+      case LocalDeletedServerEdited(:final serverSnapshotJson):
+        await _softDeleteItem(entityId: entityId, groupId: groupId);
+        await _recordTrace(
+          record: record,
+          verdict: verdict,
+          localSnapshotJson: null,
+          serverSnapshotJson: serverSnapshotJson,
+          resolvedSnapshotJson: null,
+        );
+      case AdditiveMerge():
+        // Items never use additive merge — treat as a no-op verdict.
+        return;
+    }
+  }
+
+  Future<ConflictResolution> _resolveItemDeleteVerdict({
+    required OutboxRecord record,
+    required String entityId,
+  }) async {
+    final baselineUpdatedAt = record.baselineUpdatedAt;
+    String? serverSnapshotJson;
+    bool fetchFailed = false;
+    try {
+      final detail = await itemsRepository.fetchItem(entityId);
+      serverSnapshotJson = jsonEncode(detail.toJson());
+    } on DioException catch (e) {
+      final status = e.response?.statusCode;
+      if (status == 404) {
+        // 404 = server-confirmed absence. Both sides deleted (D-09).
+        serverSnapshotJson = null;
+      } else {
+        fetchFailed = true;
+      }
+    } catch (_) {
+      fetchFailed = true;
+    }
+    return resolver.resolveItemDelete(
+      baselineUpdatedAt: baselineUpdatedAt,
+      serverSnapshotJson: serverSnapshotJson,
+      localSnapshotJson: jsonEncode({'id': entityId}),
+      fetchFailed: fetchFailed,
+    );
+  }
+
+  Future<void> _applyItemDeleteResolution({
+    required ConflictResolution verdict,
+    required OutboxRecord record,
+    required String entityId,
+    required int groupId,
+  }) async {
+    switch (verdict) {
+      case ConvergedSync():
+        return;
+      case RetryNextCycle():
+        throw _RetryRequestedSignal();
+      case LwwServerNewer(:final serverSnapshotJson, :final localSnapshotJson):
+        // The cached row was deleted locally; restore it from the
+        // authoritative server snapshot. Then call the delete endpoint so
+        // the queue can drain.
+        await _writeItemCacheFromServer(
+          entityId: entityId,
+          serverSnapshotJson: serverSnapshotJson,
+        );
+        await itemsRepository.deleteItem(entityId);
+        await _recordTrace(
+          record: record,
+          verdict: verdict,
+          localSnapshotJson: localSnapshotJson,
+          serverSnapshotJson: serverSnapshotJson,
+          resolvedSnapshotJson: serverSnapshotJson,
+        );
+      case LwwLocalNewer(:final serverSnapshotJson):
+        await itemsRepository.deleteItem(entityId);
+        await _recordTrace(
+          record: record,
+          verdict: verdict,
+          localSnapshotJson: null,
+          serverSnapshotJson: serverSnapshotJson,
+          resolvedSnapshotJson: serverSnapshotJson,
+        );
+      case ServerDeletedLocalEdited(:final localSnapshotJson):
+        await _softDeleteItem(entityId: entityId, groupId: groupId);
+        await _recordTrace(
+          record: record,
+          verdict: verdict,
+          localSnapshotJson: localSnapshotJson,
+          serverSnapshotJson: null,
+          resolvedSnapshotJson: null,
+        );
+      case LocalDeletedServerEdited(:final serverSnapshotJson):
+        await itemsRepository.deleteItem(entityId);
+        await _softDeleteItem(entityId: entityId, groupId: groupId);
+        await _recordTrace(
+          record: record,
+          verdict: verdict,
+          localSnapshotJson: null,
+          serverSnapshotJson: serverSnapshotJson,
+          resolvedSnapshotJson: null,
+        );
+      case AdditiveMerge():
+        return;
+    }
+  }
+
+  Future<void> _writeItemCacheFromServer({
+    required String entityId,
+    required String serverSnapshotJson,
+  }) async {
+    final groupId = activeGroupId();
+    if (groupId == null) return;
+    await _db
+        .into(_db.cachedEntities)
+        .insertOnConflictUpdate(
+          CachedEntitiesCompanion.insert(
+            id: '$groupId:item:$entityId',
+            groupId: groupId,
+            entityType: 'item',
+            entityId: entityId,
+            payloadJson: serverSnapshotJson,
+            updatedAt: clock().millisecondsSinceEpoch,
+          ),
+        );
+  }
+
+  Future<void> _softDeleteItem({
+    required String entityId,
+    required int groupId,
+  }) async {
+    final row = await (_db.select(_db.cachedEntities)
+          ..where((t) => t.groupId.equals(groupId))
+          ..where((t) => t.entityType.equals('item'))
+          ..where((t) => t.entityId.equals(entityId)))
+        .getSingleOrNull();
+    if (row == null) return;
+    final softDeleted = row.payloadJson.replaceFirst(
+      '"deleted":false',
+      '"deleted":true',
+    );
+    await (_db.update(_db.cachedEntities)
+          ..where((t) => t.id.equals(row.id)))
+        .write(
+      CachedEntitiesCompanion(
+        payloadJson: Value(softDeleted),
+        deleted: const Value(1),
+        updatedAt: Value(clock().millisecondsSinceEpoch),
+      ),
+    );
+  }
+
+  Future<void> _recordTrace({
+    required OutboxRecord record,
+    required ConflictResolution verdict,
+    String? localSnapshotJson,
+    String? serverSnapshotJson,
+    String? resolvedSnapshotJson,
+  }) async {
+    final kind = verdict.kind;
+    if (kind == null) return;
+    final traceId = 'cr-${record.id}';
+    final winner = switch (verdict.winner) {
+      ResolutionWinner.server => 'server',
+      ResolutionWinner.local => 'local',
+      ResolutionWinner.both => 'both',
+      null => 'unknown',
+    };
+    try {
+      await conflictStore.recordConflict(
+        record: ConflictRecordData(
+          id: traceId,
+          groupId: record.groupId,
+          entityType: record.entityType,
+          entityId: record.entityId,
+          kind: kind,
+          winner: winner,
+          localSnapshotJson: localSnapshotJson,
+          serverSnapshotJson: serverSnapshotJson,
+          resolvedSnapshotJson: resolvedSnapshotJson,
+          resolvedAt: clock(),
+          outboxOpId: record.id,
+          outboxIdempotencyKey: record.idempotencyKey,
+        ),
+      );
+    } catch (e) {
+      // T-161 protection: a trace write that fails must not roll back
+      // the cache write / outbox transition. Log and continue; the next
+      // resolution attempt for the same entity will write a fresh trace.
+      developer.log('conflict trace write failed', error: e);
+    }
+  }
+
+  Future<void> _dispatchSpoolUse(OutboxRecord record) async {
+    final printing = _printingRepository;
+    if (printing == null) {
+      throw StateError('printingRepository not provided to SyncEngine');
+    }
+    final id = record.payload['id'] as String;
+    final useWeightG = (record.payload['useWeightG'] as num).toDouble();
+    final baseline = (record.payload['baselineTotalG'] as num).toDouble();
+    final idemKey = record.idempotencyKey;
+    if (idemKey.isNotEmpty && !_recentlyAppliedPhysicalCounterKeys.add(idemKey)) {
+      // Duplicate idempotency key — short-circuit (D-13, T-161-08).
+      return;
+    }
+    final spool = await printing.fetchSpool(id);
+    final serverTotal = spool.weightTotal.toDouble();
+    final localValue = baseline - useWeightG;
+    final merged = resolver.resolvePhysicalCounter(
+      currentServerValue: serverTotal,
+      localValue: localValue,
+      baselineValue: baseline,
+      idempotencyKey: idemKey,
+    );
+    if (merged is RetryNextCycle) {
+      throw _RetryRequestedSignal();
+    }
+    final additive = merged as AdditiveMerge;
+    // The merged value is the new total we want on the server. The
+    // backend's /use endpoint accepts a `useWeightG` consumption delta,
+    // so we apply `(serverTotal - merged) > 0` as the consumption call.
+    // The merged value is a target total; we trust the server to handle
+    // the absolute-vs-delta math when our useWeightG is the only way to
+    // land at `merged` from `serverTotal`. The trace preserves the
+    // inputs for review.
+    final consumptionFromMerged = serverTotal - additive.mergedValue;
+    if (consumptionFromMerged > 0) {
+      await printing.useSpool(
+        id,
+        SpoolUseRequest(useWeightG: consumptionFromMerged),
+      );
+    }
+    await _recordTrace(
+      record: record,
+      verdict: additive,
+      localSnapshotJson: jsonEncode({
+        'useWeightG': useWeightG,
+        'baseline': baseline,
+        'localValue': localValue,
+      }),
+      serverSnapshotJson: jsonEncode({'weightTotalG': serverTotal}),
+      resolvedSnapshotJson: additive.resolvedSnapshotJson,
+    );
+  }
+
+  Future<void> _dispatchSpoolMeasure(OutboxRecord record) async {
+    final printing = _printingRepository;
+    if (printing == null) {
+      throw StateError('printingRepository not provided to SyncEngine');
+    }
+    final id = record.payload['id'] as String;
+    final grossWeightG = (record.payload['grossWeightG'] as num).toDouble();
+    final baseline = (record.payload['baselineTotalG'] as num).toDouble();
+    final idemKey = record.idempotencyKey;
+    if (idemKey.isNotEmpty && !_recentlyAppliedPhysicalCounterKeys.add(idemKey)) {
+      return;
+    }
+    final spool = await printing.fetchSpool(id);
+    final serverTotal = spool.weightTotal.toDouble();
+    final merged = resolver.resolvePhysicalCounter(
+      currentServerValue: serverTotal,
+      localValue: grossWeightG,
+      baselineValue: baseline,
+      idempotencyKey: idemKey,
+    );
+    if (merged is RetryNextCycle) {
+      throw _RetryRequestedSignal();
+    }
+    final additive = merged as AdditiveMerge;
+    // The merged value is the new total. Apply it as a gross measure.
+    await printing.measureSpool(
+      id,
+      SpoolMeasureRequest(grossWeightG: additive.mergedValue),
+    );
+    await _recordTrace(
+      record: record,
+      verdict: additive,
+      localSnapshotJson: jsonEncode({
+        'grossWeightG': grossWeightG,
+        'baseline': baseline,
+      }),
+      serverSnapshotJson: jsonEncode({'weightTotalG': serverTotal}),
+      resolvedSnapshotJson: additive.resolvedSnapshotJson,
+    );
+  }
+
+  Future<void> _dispatchMeterReading(OutboxRecord record) async {
+    final utilities = _utilitiesRepository;
+    if (utilities == null) {
+      throw StateError('utilitiesRepository not provided to SyncEngine');
+    }
+    final meterId = record.payload['meterId'] as String;
+    final value = (record.payload['value'] as num).toDouble();
+    final baseline = (record.payload['baselineValue'] as num).toDouble();
+    final idemKey = record.idempotencyKey;
+    if (idemKey.isNotEmpty && !_recentlyAppliedPhysicalCounterKeys.add(idemKey)) {
+      return;
+    }
+    final readings = await utilities.fetchReadings(meterId);
+    final lastValue = readings.items.isEmpty
+        ? baseline
+        : (readings.items.first.value as num).toDouble();
+    final merged = resolver.resolvePhysicalCounter(
+      currentServerValue: lastValue,
+      localValue: value,
+      baselineValue: baseline,
+      idempotencyKey: idemKey,
+    );
+    if (merged is RetryNextCycle) {
+      throw _RetryRequestedSignal();
+    }
+    final additive = merged as AdditiveMerge;
+    await utilities.createReading(
+      meterId,
+      MeterReadingCreate(
+        value: additive.mergedValue,
+        readingType: ReadingType.cumulative,
+        readingAt: clock(),
+      ),
+    );
+    await _recordTrace(
+      record: record,
+      verdict: additive,
+      localSnapshotJson: jsonEncode({'value': value, 'baseline': baseline}),
+      serverSnapshotJson: jsonEncode({'lastValue': lastValue}),
+      resolvedSnapshotJson: additive.resolvedSnapshotJson,
+    );
+  }
+
+  /// Pulls server-side deltas into the local cache.
+  ///
+  /// Phase 160 plan 04 implements this as the audit-confirmed
+  /// full-refetch fallback (BEAUDIT-03: the backend has no delta-cursor
+  /// support). We walk every page of [ItemsRepository.fetchItems] for
+  /// the active group, build the `excludeEntityIds` set from the outbox's
+  /// still-pending local mutations (so a pull never clobbers a local edit
+  /// awaiting flush), hand the combined list to [SyncReconciler] for the
+  /// Drift upsert/soft-delete, and write a `SyncCursors` row tagged
+  /// `items:updated_since` for forward compatibility with a future
+  /// delta-cursor backend upgrade.
+  ///
+  /// Returns immediately when `activeGroupId()` is null — a legitimate
+  /// post-logout state, not an error.
+  Future<void> pullDeltas() async {
+    final groupId = activeGroupId();
+    if (groupId == null) return;
+
+    state.value = SyncEngineState.pulling;
+    try {
+      final collected = <ItemSummary>[];
+      var page = 1;
+      const pageSize = 100;
+      while (true) {
+        final response = await itemsRepository.fetchItems(
+          ItemsQuery(page: page, pageSize: pageSize),
+        );
+        collected.addAll(response.items);
+        if (collected.length >= response.total) break;
+        page++;
+      }
+
+      final pending = await outbox.pendingForActiveGroup();
+      final excludeEntityIds = pending.map((r) => r.entityId).toSet();
+
+      await _reconciler.reconcileFullRefetch(
+        groupId: groupId,
+        serverItems: collected,
+        excludeEntityIds: excludeEntityIds,
+      );
+
+      if (collected.isNotEmpty) {
+        final maxUpdatedAt = collected
+            .map((i) => i.updatedAt)
+            .reduce((a, b) => a.isAfter(b) ? a : b);
+        await _db
+            .into(_db.syncCursors)
+            .insertOnConflictUpdate(
+              SyncCursorsCompanion.insert(
+                key: 'items:updated_since',
+                groupId: groupId,
+                value: maxUpdatedAt.toUtc().toIso8601String(),
+                updatedAt: clock().millisecondsSinceEpoch,
+              ),
+            );
+      }
+    } finally {
+      state.value = SyncEngineState.idle;
+    }
+  }
+
+  /// Runs [flushOutbox] then [pullDeltas], in that order: the server may
+  /// reject a pull-driven overwrite of a mutation it hasn't received yet,
+  /// so outbox mutations must land first.
+  Future<void> flushThenPull() async {
+    await flushOutbox();
+    await pullDeltas();
+  }
+
+  /// Called on every `onlineStatusProvider` emission by
+  /// `syncEngineProvider`'s `ref.listen`. Only an offline->online
+  /// transition triggers a flush+pull; no-transition emissions
+  /// (already-online, already-offline) are no-ops.
+  void handleConnectivityChange({
+    required bool wasOnline,
+    required bool isOnline,
+  }) {
+    if (!wasOnline && isOnline) {
+      // Fire-and-forget is acceptable here — the caller is a `ref.listen`
+      // callback, not awaited.
+      unawaited(flushThenPull());
+    }
+  }
+
+  /// Releases resources. After calling dispose, the engine cannot be used.
+  void dispose() {
+    state.dispose();
+  }
+}
+
+/// Internal control-flow sentinel — a ConflictResolver verdict of
+/// retryNextCycle surfaces to the dispatch loop as a thrown signal so
+/// the loop can break and leave the outbox row pending. Tests should
+/// never observe this class directly.
+class _RetryRequestedSignal implements Exception {
+  const _RetryRequestedSignal();
+}

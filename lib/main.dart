@@ -47,6 +47,13 @@ Future<void> main() async {
           frequency: const Duration(hours: 24),
           existingWorkPolicy: ExistingPeriodicWorkPolicy.keep,
         );
+        await Workmanager().registerPeriodicTask(
+          kBackgroundSyncPullTask,
+          kBackgroundSyncPullTask,
+          frequency: const Duration(minutes: 15),
+          existingWorkPolicy: ExistingPeriodicWorkPolicy.keep,
+          constraints: Constraints(networkType: NetworkType.connected),
+        );
       }
 
       // Force-update check — network failure does NOT block launch (D-17)

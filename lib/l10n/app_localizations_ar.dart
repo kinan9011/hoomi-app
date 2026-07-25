@@ -542,6 +542,75 @@ class AppLocalizationsAr extends AppLocalizations {
   String get itemsNoResultsTitle => 'لا توجد عناصر مخزون مطابقة';
 
   @override
+  String get conflictResolvedBadge => 'Conflict resolved';
+
+  @override
+  String unreviewedConflictsBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count unreviewed conflicts',
+      one: '1 unreviewed conflict',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get conflictReviewSheetTitle => 'Conflict review';
+
+  @override
+  String get conflictReviewSheetError =>
+      'Could not load conflicts. Reopen to retry.';
+
+  @override
+  String get conflictReviewSheetEmptyTitle => 'No unreviewed conflicts';
+
+  @override
+  String get conflictReviewSheetEmptyBody =>
+      'Sync is up to date. You\'re all caught up.';
+
+  @override
+  String get conflictReviewMarkReviewed => 'Mark reviewed';
+
+  @override
+  String get conflictKindLwwServerNewer => 'Server was newer';
+
+  @override
+  String get conflictKindLwwLocalNewer => 'Local was newer';
+
+  @override
+  String get conflictKindServerDeletedLocalEdited =>
+      'Server deleted, local edited';
+
+  @override
+  String get conflictKindLocalDeletedServerEdited =>
+      'Local deleted, server edited';
+
+  @override
+  String get conflictKindAdditiveMerge => 'Additive merge';
+
+  @override
+  String get conflictReviewWinnerLabel => 'Winner';
+
+  @override
+  String get conflictReviewLocalLabel => 'Local';
+
+  @override
+  String get conflictReviewServerLabel => 'Server';
+
+  @override
+  String get conflictReviewResolvedLabel => 'Resolved';
+
+  @override
+  String get conflictReviewOutboxKeyLabel => 'Outbox key';
+
+  @override
+  String get conflictReviewShowMore => 'Show more';
+
+  @override
+  String get conflictReviewSnapshotDialogTitle => 'Conflict trace';
+
+  @override
   String get itemsNoResultsBody =>
       'جرّب تغيير البحث أو الفلاتر أو الترتيب لرؤية المزيد من المخزون.';
 

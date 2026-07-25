@@ -18,6 +18,7 @@ import 'widgets/duplicate_item_dialog.dart';
 import 'widgets/item_detail_attachment_adder.dart';
 import 'widgets/item_delete_dialog.dart';
 import 'widgets/label_maker_dialog.dart';
+import 'conflict_review_sheet.dart';
 import 'widgets/tabs/activity_tab_view.dart';
 import 'widgets/tabs/condition_history_tab_view.dart';
 import 'widgets/tabs/details_tab_view.dart';
@@ -459,6 +460,29 @@ class ItemDetailScreen extends ConsumerWidget {
                                   crossAxisAlignment:
                                       CrossAxisAlignment.stretch,
                                   children: [
+                                    // CONFLICT-04: compact badge when the
+                                    // active item has an unreviewed conflict
+                                    // trace. Sits above the tab content; the
+                                    // slot collapses to SizedBox.shrink()
+                                    // when the count is 0.
+                                    Padding(
+                                      padding:
+                                          const EdgeInsets.only(bottom: 8.0),
+                                      child: Consumer(
+                                        builder: (context, ref, _) {
+                                          final itemId = ref
+                                              .watch(itemDetailControllerProvider
+                                                  .select((s) => s.detail?.id));
+                                          if (itemId == null) {
+                                            return const SizedBox.shrink();
+                                          }
+                                          return ConflictResolvedBadge(
+                                            entityType: 'item',
+                                            entityId: itemId,
+                                          );
+                                        },
+                                      ),
+                                    ),
                                     Card(
                                       margin: EdgeInsets.zero,
                                       elevation: 0,

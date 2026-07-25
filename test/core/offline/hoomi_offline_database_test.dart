@@ -17,11 +17,12 @@ void main() {
       await db.close();
     });
 
-    test('opens and exposes all three tables', () {
+    test('opens and exposes all four tables', () {
       expect(db.cachedEntities, isNotNull);
       expect(db.syncCursors, isNotNull);
       expect(db.outboxEntries, isNotNull);
-      expect(db.schemaVersion, 3);
+      expect(db.conflictRecords, isNotNull);
+      expect(db.schemaVersion, 5);
     });
 
     test('insert + read back a cached entity row', () async {

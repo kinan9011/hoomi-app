@@ -5,12 +5,11 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/offline/hoomi_offline_database.dart';
 import 'package:path/path.dart' as p;
+import 'package:sqlite3/sqlite3.dart';
 
-/// Outbox-survives-restart: pre-populate an outbox fixture at v1 schema,
-/// then close the file, reopen it, and assert the rows are intact.
 void main() {
   group('Drift migrations', () {
-    test('outbox rows survive app kill + relaunch (5-row fixture)', () async {
+    test('outbox + conflict rows survive app kill + relaunch', () async {
       final dir = Directory.systemTemp.createTempSync('hoomi_offline_mig_');
       final dbFile = File(p.join(dir.path, 'hoomi.db'));
       addTearDown(() {
@@ -18,11 +17,10 @@ void main() {
         if (dir.existsSync()) {
           try {
             dir.deleteSync(recursive: true);
-          } catch (_) {/* swallow: best-effort cleanup */}
+          } catch (_) {}
         }
       });
 
-      // First "app session": open the database, seed the outbox fixture.
       final session1 = AppDatabase.forTesting(NativeDatabase(dbFile));
       for (var i = 1; i <= 5; i++) {
         await session1.into(session1.outboxEntries).insert(
@@ -36,9 +34,26 @@ void main() {
           ),
         );
       }
+      for (var i = 1; i <= 3; i++) {
+        await session1.into(session1.conflictRecords).insert(
+          ConflictRecordsCompanion.insert(
+            id: 'conflict-seed-$i',
+            groupId: i == 3 ? 2 : 1,
+            entityType: 'item',
+            entityId: 'item-$i',
+            kind: 'lwwServerNewer',
+            winner: 'server',
+            localSnapshotJson: Value('{"name":"Local $i"}'),
+            serverSnapshotJson: Value('{"name":"Server $i"}'),
+            resolvedSnapshotJson: Value('{"name":"Server $i"}'),
+            resolvedAt: 1700000100 + i,
+            outboxOpId: Value('outbox-seed-$i'),
+            outboxIdempotencyKey: Value('idem-seed-$i'),
+          ),
+        );
+      }
       await session1.close();
 
-      // Second "app session": reopen the same file (simulates restart).
       final session2 = AppDatabase.forTesting(NativeDatabase(dbFile));
       addTearDown(session2.close);
 
@@ -52,16 +67,99 @@ void main() {
       expect(afterRows.every((r) => r.groupId == 1), isTrue);
       expect(afterRows.first.createdAt, 1700000001);
       expect(afterRows.last.createdAt, 1700000005);
+
+      final conflictRows = await session2.select(session2.conflictRecords).get();
+      expect(conflictRows, hasLength(3));
+      expect(
+        conflictRows.map((r) => r.id).toSet(),
+        {'conflict-seed-1', 'conflict-seed-2', 'conflict-seed-3'},
+      );
+      expect(conflictRows.where((r) => r.groupId == 1), hasLength(2));
+      expect(conflictRows.where((r) => r.groupId == 2), hasLength(1));
     });
 
-    test('fresh AppDatabase starts at schemaVersion=3 with all three tables',
+    test('fresh AppDatabase starts at schemaVersion=4 with all four tables',
         () async {
       final db = AppDatabase.forTesting(NativeDatabase.memory());
       addTearDown(db.close);
-      expect(db.schemaVersion, 3);
+      expect(db.schemaVersion, 5);
       expect(await db.select(db.cachedEntities).get(), isEmpty);
       expect(await db.select(db.syncCursors).get(), isEmpty);
       expect(await db.select(db.outboxEntries).get(), isEmpty);
+      expect(await db.select(db.conflictRecords).get(), isEmpty);
+    });
+
+    test('migration v3 to v4 preserves outbox rows and creates conflict table',
+        () async {
+      final dir = Directory.systemTemp.createTempSync('hoomi_offline_v3_');
+      final dbFile = File(p.join(dir.path, 'hoomi.db'));
+      addTearDown(() {
+        if (dbFile.existsSync()) dbFile.deleteSync();
+        if (dir.existsSync()) {
+          try {
+            dir.deleteSync(recursive: true);
+          } catch (_) {}
+        }
+      });
+
+      final legacyDb = sqlite3.open(dbFile.path);
+      legacyDb.execute('''
+        CREATE TABLE cached_entities (
+          id TEXT NOT NULL PRIMARY KEY,
+          group_id INTEGER NOT NULL,
+          entity_type TEXT NOT NULL,
+          entity_id TEXT NOT NULL,
+          payload_json TEXT NOT NULL,
+          updated_at INTEGER NOT NULL,
+          deleted INTEGER NOT NULL DEFAULT 0
+        )
+      ''');
+      legacyDb.execute('''
+        CREATE TABLE sync_cursors (
+          key TEXT NOT NULL,
+          group_id INTEGER NOT NULL,
+          value TEXT NOT NULL,
+          updated_at INTEGER NOT NULL,
+          PRIMARY KEY (key, group_id)
+        )
+      ''');
+      legacyDb.execute('''
+        CREATE TABLE outbox_entries (
+          id TEXT NOT NULL PRIMARY KEY,
+          group_id INTEGER NOT NULL,
+          entity_type TEXT NOT NULL,
+          operation TEXT NOT NULL,
+          payload_json TEXT NOT NULL,
+          attempts INTEGER NOT NULL DEFAULT 0,
+          created_at INTEGER NOT NULL,
+          idempotency_key TEXT,
+          session_id TEXT,
+          status TEXT NOT NULL DEFAULT 'pending'
+        )
+      ''');
+      legacyDb.execute(
+        'CREATE INDEX idx_outbox_group_id ON outbox_entries (group_id)',
+      );
+      legacyDb.execute(
+        'CREATE UNIQUE INDEX idx_outbox_idempotency_key '
+        'ON outbox_entries (idempotency_key)',
+      );
+      for (var i = 1; i <= 5; i++) {
+        legacyDb.execute(
+          'INSERT INTO outbox_entries '
+          '(id, group_id, entity_type, operation, payload_json, created_at) '
+          'VALUES (?, ?, ?, ?, ?, ?)',
+          ['v3-outbox-$i', 1, 'item', 'update', '{"id":"item-$i"}', 1800000000 + i],
+        );
+      }
+      legacyDb.execute('PRAGMA user_version = 3');
+      legacyDb.dispose();
+
+      final db = AppDatabase.forTesting(NativeDatabase(dbFile));
+      addTearDown(db.close);
+      expect(db.schemaVersion, 5);
+      expect(await db.select(db.outboxEntries).get(), hasLength(5));
+      expect(await db.select(db.conflictRecords).get(), isEmpty);
     });
 
     test('insert into outbox post-migration works', () async {
@@ -87,7 +185,7 @@ void main() {
       expect(row.attempts, 0);
     });
 
-    test('schemaVersion=3: idempotency_key is unique', () async {
+    test('schemaVersion=4: idempotency_key is unique', () async {
       final db = AppDatabase.forTesting(NativeDatabase.memory());
       addTearDown(db.close);
 
@@ -103,7 +201,6 @@ void main() {
         ),
       );
 
-      // Duplicate idempotency key must throw.
       await expectLater(
         db.into(db.outboxEntries).insert(
           OutboxEntriesCompanion.insert(
@@ -120,7 +217,7 @@ void main() {
       );
     });
 
-    test('schemaVersion=3: status defaults to pending', () async {
+    test('schemaVersion=4: status defaults to pending', () async {
       final db = AppDatabase.forTesting(NativeDatabase.memory());
       addTearDown(db.close);
 
@@ -144,8 +241,6 @@ void main() {
     test('schemaVersion=2 includes the onUpgrade outbox index', () async {
       final db = AppDatabase.forTesting(NativeDatabase.memory());
       addTearDown(db.close);
-      // Insert one row so the planner walks the index — drift generates
-      // the index DDL inside beforeOpen when the schema was just created.
       await db.into(db.outboxEntries).insert(
         OutboxEntriesCompanion.insert(
           id: 'idx-probe',
@@ -156,9 +251,6 @@ void main() {
           createdAt: 1,
         ),
       );
-      // Index lookup is smoke-tested by re-issuing the SELECT — if the
-      // index is missing, the query still works (full scan), but the row
-      // must be present.
       final row = await (db.select(
         db.outboxEntries,
       )..where((t) => t.groupId.equals(1))).getSingle();

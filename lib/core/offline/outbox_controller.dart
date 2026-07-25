@@ -24,11 +24,11 @@ class OutboxController {
     String? Function()? sessionIdProvider,
     DateTime Function()? clock,
     Random? random,
-  })  : _db = db,
-        _activeGroupId = activeGroupId,
-        _sessionIdProvider = sessionIdProvider,
-        _clock = clock ?? DateTime.now,
-        _random = random ?? Random.secure();
+  }) : _db = db,
+       _activeGroupId = activeGroupId,
+       _sessionIdProvider = sessionIdProvider,
+       _clock = clock ?? DateTime.now,
+       _random = random ?? Random.secure();
 
   final AppDatabase _db;
   final int? Function() _activeGroupId;
@@ -40,11 +40,20 @@ class OutboxController {
   ///
   /// Throws [StateError] when no active group is selected — the outbox
   /// is group-scoped and there is no neutral default.
+  ///
+  /// `baselineUpdatedAt` and `baselineDeleted` are the server values
+  /// captured at enqueue time (CONFLICT-01, D-01). The resolver compares
+  /// them against the live server version to decide LWW / delete-vs-edit
+  /// verdicts. New callers that have no server baseline (e.g. `create`
+  /// operations) pass `null` / `false` and the resolver falls back to
+  /// the deterministic D-04 server path.
   Future<OutboxRecord> enqueue({
     required String entityType,
     required String entityId,
     required OutboxOperation operation,
     required Map<String, dynamic> payload,
+    DateTime? baselineUpdatedAt,
+    bool baselineDeleted = false,
   }) async {
     final groupId = _activeGroupId();
     if (groupId == null) {
@@ -55,19 +64,23 @@ class OutboxController {
     final id = _generateRowId();
     final createdAt = _clock().millisecondsSinceEpoch;
 
-    await _db.into(_db.outboxEntries).insert(
-      OutboxEntriesCompanion.insert(
-        id: id,
-        groupId: groupId,
-        entityType: entityType,
-        operation: operation.value,
-        payloadJson: jsonEncode(payload),
-        createdAt: createdAt,
-        idempotencyKey: Value(idempotencyKey),
-        sessionId: Value(sessionId),
-        status: const Value('pending'),
-      ),
-    );
+    await _db
+        .into(_db.outboxEntries)
+        .insert(
+          OutboxEntriesCompanion.insert(
+            id: id,
+            groupId: groupId,
+            entityType: entityType,
+            operation: operation.value,
+            payloadJson: jsonEncode(payload),
+            createdAt: createdAt,
+            idempotencyKey: Value(idempotencyKey),
+            sessionId: Value(sessionId),
+            status: const Value('pending'),
+            baselineUpdatedAt: Value(baselineUpdatedAt?.millisecondsSinceEpoch),
+            baselineDeleted: Value(baselineDeleted ? 1 : 0),
+          ),
+        );
 
     return OutboxRecord(
       id: id,
@@ -79,6 +92,9 @@ class OutboxController {
       idempotencyKey: idempotencyKey,
       sessionId: sessionId,
       createdAt: DateTime.fromMillisecondsSinceEpoch(createdAt),
+      attempts: 0,
+      baselineUpdatedAt: baselineUpdatedAt,
+      baselineDeleted: baselineDeleted,
     );
   }
 
@@ -102,12 +118,18 @@ class OutboxController {
             groupId: r.groupId,
             entityType: r.entityType,
             entityId: entityId,
-            operation: OutboxOperation.fromValue(r.operation) ??
+            operation:
+                OutboxOperation.fromValue(r.operation) ??
                 OutboxOperation.update,
             payload: payload,
             idempotencyKey: r.idempotencyKey ?? '',
             sessionId: r.sessionId,
             createdAt: DateTime.fromMillisecondsSinceEpoch(r.createdAt),
+            attempts: r.attempts,
+            baselineUpdatedAt: r.baselineUpdatedAt == null
+                ? null
+                : DateTime.fromMillisecondsSinceEpoch(r.baselineUpdatedAt!),
+            baselineDeleted: r.baselineDeleted != 0,
           );
         })
         .toList(growable: false);
@@ -116,6 +138,39 @@ class OutboxController {
   Future<List<OutboxRecord>> pendingIdsForActiveGroup() async {
     final rows = await pendingForActiveGroup();
     return rows;
+  }
+
+  /// Marks the outbox row [id] as `synced`, so it is excluded from a future
+  /// [pendingForActiveGroup] read and is never replayed by
+  /// `SyncEngine.flushOutbox`. Only the targeted row is updated.
+  Future<void> markSynced(String id) async {
+    await (_db.update(_db.outboxEntries)..where((t) => t.id.equals(id))).write(
+      const OutboxEntriesCompanion(status: Value('synced')),
+    );
+  }
+
+  /// Marks the outbox row [id] as `failed` (a permanent 4xx rejection other
+  /// than 401), so it is excluded from a future [pendingForActiveGroup] read
+  /// and `SyncEngine.flushOutbox` moves on to the next pending entry instead
+  /// of retrying forever or blocking the queue. Only the targeted row is
+  /// updated.
+  Future<void> markFailed(String id) async {
+    await (_db.update(_db.outboxEntries)..where((t) => t.id.equals(id))).write(
+      const OutboxEntriesCompanion(status: Value('failed')),
+    );
+  }
+
+  /// Increments the outbox row [id]'s `attempts` counter by exactly 1 —
+  /// called on a transient (5xx/network) failure before scheduling a
+  /// backoff-delayed retry. Reads the current value first since Drift's
+  /// `write` does not support a raw SQL increment expression.
+  Future<void> incrementAttempts(String id) async {
+    final row = await (_db.select(
+      _db.outboxEntries,
+    )..where((t) => t.id.equals(id))).getSingle();
+    await (_db.update(_db.outboxEntries)..where((t) => t.id.equals(id))).write(
+      OutboxEntriesCompanion(attempts: Value(row.attempts + 1)),
+    );
   }
 
   String _generateIdempotencyKey() {
@@ -143,6 +198,9 @@ class OutboxRecord {
     required this.idempotencyKey,
     required this.sessionId,
     required this.createdAt,
+    this.attempts = 0,
+    this.baselineUpdatedAt,
+    this.baselineDeleted = false,
   });
 
   final String id;
@@ -154,4 +212,21 @@ class OutboxRecord {
   final String idempotencyKey;
   final String? sessionId;
   final DateTime createdAt;
+
+  /// Snapshot of `OutboxEntries.attempts` at the time this record was read.
+  /// After a transient-failure retry (see `SyncEngine.flushOutbox`), the
+  /// persisted column is bumped via [OutboxController.incrementAttempts] —
+  /// this field does not auto-refresh.
+  final int attempts;
+
+  /// Server `updatedAt` captured at enqueue time. The resolver compares
+  /// this against the live server version to decide LWW (CONFLICT-01,
+  /// D-01). `null` when the caller had no baseline to record (e.g.
+  /// `create` operations or pre-Phase-161 legacy rows).
+  final DateTime? baselineUpdatedAt;
+
+  /// `true` when the cached row was already soft-deleted at enqueue time.
+  /// The resolver compares this against the live server's presence to
+  /// classify delete-vs-edit verdicts (D-06, D-08).
+  final bool baselineDeleted;
 }

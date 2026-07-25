@@ -1108,11 +1108,125 @@ abstract class AppLocalizations {
   /// **'Value: Low to High'**
   String get itemsSortValueLow;
 
-  /// No description provided for @itemsNoResultsTitle.
+  /// Title shown when the items list returns no rows.
   ///
   /// In en, this message translates to:
   /// **'No matching inventory items'**
   String get itemsNoResultsTitle;
+
+  /// Compact badge shown on an item detail screen when the item has an unreviewed conflict trace (CONFLICT-04).
+  ///
+  /// In en, this message translates to:
+  /// **'Conflict resolved'**
+  String get conflictResolvedBadge;
+
+  /// Banner above the items list when at least one conflict is unreviewed. Tapping opens the review sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 unreviewed conflict} other{{count} unreviewed conflicts}}'**
+  String unreviewedConflictsBanner(int count);
+
+  /// Title of the conflict review bottom sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflict review'**
+  String get conflictReviewSheetTitle;
+
+  /// Error state copy for the conflict review sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load conflicts. Reopen to retry.'**
+  String get conflictReviewSheetError;
+
+  /// Empty-state heading when the conflict review sheet has nothing to show.
+  ///
+  /// In en, this message translates to:
+  /// **'No unreviewed conflicts'**
+  String get conflictReviewSheetEmptyTitle;
+
+  /// Empty-state body copy for the conflict review sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync is up to date. You\'re all caught up.'**
+  String get conflictReviewSheetEmptyBody;
+
+  /// Per-row CTA on each conflict review row.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark reviewed'**
+  String get conflictReviewMarkReviewed;
+
+  /// User-facing label for ConflictKind.lwwServerNewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Server was newer'**
+  String get conflictKindLwwServerNewer;
+
+  /// User-facing label for ConflictKind.lwwLocalNewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Local was newer'**
+  String get conflictKindLwwLocalNewer;
+
+  /// User-facing label for ConflictKind.serverDeletedLocalEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Server deleted, local edited'**
+  String get conflictKindServerDeletedLocalEdited;
+
+  /// User-facing label for ConflictKind.localDeletedServerEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Local deleted, server edited'**
+  String get conflictKindLocalDeletedServerEdited;
+
+  /// User-facing label for ConflictKind.additiveMerge.
+  ///
+  /// In en, this message translates to:
+  /// **'Additive merge'**
+  String get conflictKindAdditiveMerge;
+
+  /// No description provided for @conflictReviewWinnerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Winner'**
+  String get conflictReviewWinnerLabel;
+
+  /// No description provided for @conflictReviewLocalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Local'**
+  String get conflictReviewLocalLabel;
+
+  /// No description provided for @conflictReviewServerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Server'**
+  String get conflictReviewServerLabel;
+
+  /// No description provided for @conflictReviewResolvedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolved'**
+  String get conflictReviewResolvedLabel;
+
+  /// No description provided for @conflictReviewOutboxKeyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Outbox key'**
+  String get conflictReviewOutboxKeyLabel;
+
+  /// No description provided for @conflictReviewShowMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get conflictReviewShowMore;
+
+  /// No description provided for @conflictReviewSnapshotDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflict trace'**
+  String get conflictReviewSnapshotDialogTitle;
 
   /// No description provided for @itemsNoResultsBody.
   ///
