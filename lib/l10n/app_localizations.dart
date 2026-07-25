@@ -23707,6 +23707,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The item could not be deleted. Try again.'**
   String get foodDeleteError;
+
+  /// Supporting text displayed in the printing dashboard overview card.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage spool inventory, monitor material usage, and access printing tools from one place.'**
+  String get printingDashboardOverviewDescription;
+
+  /// Section heading for printing dashboard shortcuts.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick actions'**
+  String get printingQuickActionsSection;
+
+  /// Tooltip and accessibility label for refreshing the printing dashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh printing dashboard'**
+  String get printingRefreshTooltip;
+
+  /// Non-blocking error shown when cached printing data remains available.
+  ///
+  /// In en, this message translates to:
+  /// **'Some printing data could not be updated. Previously loaded information is still shown.'**
+  String get printingPartialErrorMessage;
+
+  /// Detailed confirmation text before deleting one or more printing spools.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Permanently delete this spool? This action cannot be undone.} other{Permanently delete these {count} spools? This action cannot be undone.}}'**
+  String printingBulkDeleteDescription(int count);
+
+  /// Screen-reader label for printing spool multi-selection mode.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Selection mode. 1 spool selected.} other{Selection mode. {count} spools selected.}}'**
+  String printingSelectionModeSemantics(int count);
 }
 
 class _AppLocalizationsDelegate

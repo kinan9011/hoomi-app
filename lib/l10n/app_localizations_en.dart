@@ -12912,4 +12912,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get foodDeleteError => 'The item could not be deleted. Try again.';
+
+  @override
+  String get printingDashboardOverviewDescription =>
+      'Manage spool inventory, monitor material usage, and access printing tools from one place.';
+
+  @override
+  String get printingQuickActionsSection => 'Quick actions';
+
+  @override
+  String get printingRefreshTooltip => 'Refresh printing dashboard';
+
+  @override
+  String get printingPartialErrorMessage =>
+      'Some printing data could not be updated. Previously loaded information is still shown.';
+
+  @override
+  String printingBulkDeleteDescription(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Permanently delete these $count spools? This action cannot be undone.',
+      one: 'Permanently delete this spool? This action cannot be undone.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String printingSelectionModeSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Selection mode. $count spools selected.',
+      one: 'Selection mode. 1 spool selected.',
+    );
+    return '$_temp0';
+  }
 }
