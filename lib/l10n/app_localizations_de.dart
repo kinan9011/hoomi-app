@@ -12890,4 +12890,58 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get foodWarningsRefreshError =>
       'Lebensmittelwarnungen konnten nicht aktualisiert werden.';
+
+  @override
+  String get foodRefreshTooltip => 'Lebensmittel aktualisieren';
+
+  @override
+  String get foodItemsSearchLabel => 'Lebensmittel durchsuchen';
+
+  @override
+  String get foodSearchClearTooltip => 'Suche löschen';
+
+  @override
+  String foodItemsVisibleCount(int count) {
+    return '$count sichtbar';
+  }
+
+  @override
+  String foodActiveFiltersCount(int count) {
+    return '$count aktive Filter';
+  }
+
+  @override
+  String get foodClearFilters => 'Suche und Filter zurücksetzen';
+
+  @override
+  String get foodFilterApplyError =>
+      'Die Filter konnten nicht angewendet werden. Versuche es erneut.';
+
+  @override
+  String get foodFilterClearError =>
+      'Die Suche wurde gelöscht, aber die Filter konnten nicht zurückgesetzt werden.';
+
+  @override
+  String get foodViewList => 'Liste';
+
+  @override
+  String get foodViewGrid => 'Raster';
+
+  @override
+  String get foodViewTable => 'Tabelle';
+
+  @override
+  String get foodRefreshError =>
+      'Die Lebensmittel konnten nicht aktualisiert werden. Versuche es erneut.';
+
+  @override
+  String get foodMarkConsumedSuccess => 'Artikel als verbraucht markiert.';
+
+  @override
+  String get foodMarkConsumedError =>
+      'Der Artikel konnte nicht als verbraucht markiert werden. Versuche es erneut.';
+
+  @override
+  String get foodDeleteError =>
+      'Der Artikel konnte nicht gelöscht werden. Versuche es erneut.';
 }

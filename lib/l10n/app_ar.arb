@@ -3893,5 +3893,34 @@
   "auditLog": "سجل التغييرات",
   "allFood": "كل المواد الغذائية",
   "foodNoExpiryItems": "لا توجد مواد غذائية لها تاريخ انتهاء.",
-  "foodWarningsRefreshError": "تعذر تحديث تحذيرات المواد الغذائية."
+  "foodWarningsRefreshError": "تعذر تحديث تحذيرات المواد الغذائية.",
+  "foodRefreshTooltip": "تحديث المواد الغذائية",
+  "foodItemsSearchLabel": "البحث في المواد الغذائية",
+  "foodSearchClearTooltip": "مسح البحث",
+  "foodItemsVisibleCount": "{count} معروض",
+  "@foodItemsVisibleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foodActiveFiltersCount": "{count} عوامل تصفية نشطة",
+  "@foodActiveFiltersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foodClearFilters": "مسح البحث وإعادة ضبط عوامل التصفية",
+  "foodFilterApplyError": "تعذر تطبيق عوامل التصفية. حاول مرة أخرى.",
+  "foodFilterClearError": "تم مسح البحث، ولكن تعذر إعادة ضبط عوامل التصفية.",
+  "foodViewList": "قائمة",
+  "foodViewGrid": "شبكة",
+  "foodViewTable": "جدول",
+  "foodRefreshError": "تعذر تحديث المواد الغذائية. حاول مرة أخرى.",
+  "foodMarkConsumedSuccess": "تم وضع علامة على العنصر كمستهلك.",
+  "foodMarkConsumedError": "تعذر وضع علامة على العنصر كمستهلك. حاول مرة أخرى.",
+  "foodDeleteError": "تعذر حذف العنصر. حاول مرة أخرى."
 }

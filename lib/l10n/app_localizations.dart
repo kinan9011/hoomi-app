@@ -23615,8 +23615,98 @@ abstract class AppLocalizations {
   /// No description provided for @foodWarningsRefreshError.
   ///
   /// In en, this message translates to:
-  /// **'Could not refresh food warnings. '**
+  /// **'Could not refresh food warnings.'**
   String get foodWarningsRefreshError;
+
+  /// No description provided for @foodRefreshTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh food items'**
+  String get foodRefreshTooltip;
+
+  /// No description provided for @foodItemsSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search food items'**
+  String get foodItemsSearchLabel;
+
+  /// No description provided for @foodSearchClearTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get foodSearchClearTooltip;
+
+  /// No description provided for @foodItemsVisibleCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} visible'**
+  String foodItemsVisibleCount(int count);
+
+  /// No description provided for @foodActiveFiltersCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} active filters'**
+  String foodActiveFiltersCount(int count);
+
+  /// No description provided for @foodClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search and filters'**
+  String get foodClearFilters;
+
+  /// No description provided for @foodFilterApplyError.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters could not be applied. Try again.'**
+  String get foodFilterApplyError;
+
+  /// No description provided for @foodFilterClearError.
+  ///
+  /// In en, this message translates to:
+  /// **'Search was cleared, but filters could not be reset.'**
+  String get foodFilterClearError;
+
+  /// No description provided for @foodViewList.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get foodViewList;
+
+  /// No description provided for @foodViewGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Grid'**
+  String get foodViewGrid;
+
+  /// No description provided for @foodViewTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Table'**
+  String get foodViewTable;
+
+  /// No description provided for @foodRefreshError.
+  ///
+  /// In en, this message translates to:
+  /// **'Food items could not be refreshed. Try again.'**
+  String get foodRefreshError;
+
+  /// No description provided for @foodMarkConsumedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Item marked as consumed.'**
+  String get foodMarkConsumedSuccess;
+
+  /// No description provided for @foodMarkConsumedError.
+  ///
+  /// In en, this message translates to:
+  /// **'The item could not be marked as consumed. Try again.'**
+  String get foodMarkConsumedError;
+
+  /// No description provided for @foodDeleteError.
+  ///
+  /// In en, this message translates to:
+  /// **'The item could not be deleted. Try again.'**
+  String get foodDeleteError;
 }
 
 class _AppLocalizationsDelegate

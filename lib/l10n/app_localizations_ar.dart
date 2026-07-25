@@ -12830,4 +12830,55 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get foodWarningsRefreshError => 'تعذر تحديث تحذيرات المواد الغذائية.';
+
+  @override
+  String get foodRefreshTooltip => 'تحديث المواد الغذائية';
+
+  @override
+  String get foodItemsSearchLabel => 'البحث في المواد الغذائية';
+
+  @override
+  String get foodSearchClearTooltip => 'مسح البحث';
+
+  @override
+  String foodItemsVisibleCount(int count) {
+    return '$count معروض';
+  }
+
+  @override
+  String foodActiveFiltersCount(int count) {
+    return '$count عوامل تصفية نشطة';
+  }
+
+  @override
+  String get foodClearFilters => 'مسح البحث وإعادة ضبط عوامل التصفية';
+
+  @override
+  String get foodFilterApplyError => 'تعذر تطبيق عوامل التصفية. حاول مرة أخرى.';
+
+  @override
+  String get foodFilterClearError =>
+      'تم مسح البحث، ولكن تعذر إعادة ضبط عوامل التصفية.';
+
+  @override
+  String get foodViewList => 'قائمة';
+
+  @override
+  String get foodViewGrid => 'شبكة';
+
+  @override
+  String get foodViewTable => 'جدول';
+
+  @override
+  String get foodRefreshError => 'تعذر تحديث المواد الغذائية. حاول مرة أخرى.';
+
+  @override
+  String get foodMarkConsumedSuccess => 'تم وضع علامة على العنصر كمستهلك.';
+
+  @override
+  String get foodMarkConsumedError =>
+      'تعذر وضع علامة على العنصر كمستهلك. حاول مرة أخرى.';
+
+  @override
+  String get foodDeleteError => 'تعذر حذف العنصر. حاول مرة أخرى.';
 }

@@ -809,5 +809,34 @@
   "auditLog": "Änderungsprotokoll",
   "allFood": "Alle Lebensmittel",
   "foodNoExpiryItems": "Keine Lebensmittel mit Ablaufdatum vorhanden.",
-  "foodWarningsRefreshError": "Lebensmittelwarnungen konnten nicht aktualisiert werden."
+  "foodWarningsRefreshError": "Lebensmittelwarnungen konnten nicht aktualisiert werden.",
+  "foodRefreshTooltip": "Lebensmittel aktualisieren",
+  "foodItemsSearchLabel": "Lebensmittel durchsuchen",
+  "foodSearchClearTooltip": "Suche löschen",
+  "foodItemsVisibleCount": "{count} sichtbar",
+  "@foodItemsVisibleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foodActiveFiltersCount": "{count} aktive Filter",
+  "@foodActiveFiltersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foodClearFilters": "Suche und Filter zurücksetzen",
+  "foodFilterApplyError": "Die Filter konnten nicht angewendet werden. Versuche es erneut.",
+  "foodFilterClearError": "Die Suche wurde gelöscht, aber die Filter konnten nicht zurückgesetzt werden.",
+  "foodViewList": "Liste",
+  "foodViewGrid": "Raster",
+  "foodViewTable": "Tabelle",
+  "foodRefreshError": "Die Lebensmittel konnten nicht aktualisiert werden. Versuche es erneut.",
+  "foodMarkConsumedSuccess": "Artikel als verbraucht markiert.",
+  "foodMarkConsumedError": "Der Artikel konnte nicht als verbraucht markiert werden. Versuche es erneut.",
+  "foodDeleteError": "Der Artikel konnte nicht gelöscht werden. Versuche es erneut."
 }

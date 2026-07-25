@@ -12859,5 +12859,57 @@ class AppLocalizationsEn extends AppLocalizations {
   String get foodNoExpiryItems => 'No food items with an expiry date.';
 
   @override
-  String get foodWarningsRefreshError => 'Could not refresh food warnings. ';
+  String get foodWarningsRefreshError => 'Could not refresh food warnings.';
+
+  @override
+  String get foodRefreshTooltip => 'Refresh food items';
+
+  @override
+  String get foodItemsSearchLabel => 'Search food items';
+
+  @override
+  String get foodSearchClearTooltip => 'Clear search';
+
+  @override
+  String foodItemsVisibleCount(int count) {
+    return '$count visible';
+  }
+
+  @override
+  String foodActiveFiltersCount(int count) {
+    return '$count active filters';
+  }
+
+  @override
+  String get foodClearFilters => 'Clear search and filters';
+
+  @override
+  String get foodFilterApplyError => 'Filters could not be applied. Try again.';
+
+  @override
+  String get foodFilterClearError =>
+      'Search was cleared, but filters could not be reset.';
+
+  @override
+  String get foodViewList => 'List';
+
+  @override
+  String get foodViewGrid => 'Grid';
+
+  @override
+  String get foodViewTable => 'Table';
+
+  @override
+  String get foodRefreshError =>
+      'Food items could not be refreshed. Try again.';
+
+  @override
+  String get foodMarkConsumedSuccess => 'Item marked as consumed.';
+
+  @override
+  String get foodMarkConsumedError =>
+      'The item could not be marked as consumed. Try again.';
+
+  @override
+  String get foodDeleteError => 'The item could not be deleted. Try again.';
 }
