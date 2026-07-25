@@ -179,6 +179,69 @@
   "itemsSortValueHigh": "Value: High to Low",
   "itemsSortValueLow": "Value: Low to High",
   "itemsNoResultsTitle": "No matching inventory items",
+  "@itemsNoResultsTitle": {
+    "description": "Title shown when the items list returns no rows."
+  },
+  "conflictResolvedBadge": "Conflict resolved",
+  "@conflictResolvedBadge": {
+    "description": "Compact badge shown on an item detail screen when the item has an unreviewed conflict trace (CONFLICT-04)."
+  },
+  "unreviewedConflictsBanner": "{count, plural, =1{1 unreviewed conflict} other{{count} unreviewed conflicts}}",
+  "@unreviewedConflictsBanner": {
+    "description": "Banner above the items list when at least one conflict is unreviewed. Tapping opens the review sheet.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "conflictReviewSheetTitle": "Conflict review",
+  "@conflictReviewSheetTitle": {
+    "description": "Title of the conflict review bottom sheet."
+  },
+  "conflictReviewSheetError": "Could not load conflicts. Reopen to retry.",
+  "@conflictReviewSheetError": {
+    "description": "Error state copy for the conflict review sheet."
+  },
+  "conflictReviewSheetEmptyTitle": "No unreviewed conflicts",
+  "@conflictReviewSheetEmptyTitle": {
+    "description": "Empty-state heading when the conflict review sheet has nothing to show."
+  },
+  "conflictReviewSheetEmptyBody": "Sync is up to date. You're all caught up.",
+  "@conflictReviewSheetEmptyBody": {
+    "description": "Empty-state body copy for the conflict review sheet."
+  },
+  "conflictReviewMarkReviewed": "Mark reviewed",
+  "@conflictReviewMarkReviewed": {
+    "description": "Per-row CTA on each conflict review row."
+  },
+  "conflictKindLwwServerNewer": "Server was newer",
+  "@conflictKindLwwServerNewer": {
+    "description": "User-facing label for ConflictKind.lwwServerNewer."
+  },
+  "conflictKindLwwLocalNewer": "Local was newer",
+  "@conflictKindLwwLocalNewer": {
+    "description": "User-facing label for ConflictKind.lwwLocalNewer."
+  },
+  "conflictKindServerDeletedLocalEdited": "Server deleted, local edited",
+  "@conflictKindServerDeletedLocalEdited": {
+    "description": "User-facing label for ConflictKind.serverDeletedLocalEdited."
+  },
+  "conflictKindLocalDeletedServerEdited": "Local deleted, server edited",
+  "@conflictKindLocalDeletedServerEdited": {
+    "description": "User-facing label for ConflictKind.localDeletedServerEdited."
+  },
+  "conflictKindAdditiveMerge": "Additive merge",
+  "@conflictKindAdditiveMerge": {
+    "description": "User-facing label for ConflictKind.additiveMerge."
+  },
+  "conflictReviewWinnerLabel": "Winner",
+  "conflictReviewLocalLabel": "Local",
+  "conflictReviewServerLabel": "Server",
+  "conflictReviewResolvedLabel": "Resolved",
+  "conflictReviewOutboxKeyLabel": "Outbox key",
+  "conflictReviewShowMore": "Show more",
+  "conflictReviewSnapshotDialogTitle": "Conflict trace",
   "itemsNoResultsBody": "Try changing the search, filters, or sorting to see more inventory.",
   "itemsEmptyTitle": "No inventory yet",
   "itemsEmptyBody": "Inventory items will appear here after they are added.",

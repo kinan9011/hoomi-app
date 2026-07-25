@@ -30,6 +30,7 @@ import 'widgets/items_results_grid.dart';
 import 'widgets/items_search_field.dart';
 import 'widgets/items_search_tips_sheet.dart';
 import 'widgets/items_table_view.dart';
+import 'conflict_review_sheet.dart';
 import '../../shell/widgets/quick_create_fab.dart';
 
 enum _AppBarAction { importCsv, exportCsv }
@@ -357,6 +358,11 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
                                   ),
                                 ],
                                 const SizedBox(height: HoomiSpacing.md),
+
+                                // CONFLICT-04: tappable banner above the
+                                // items list when at least one conflict
+                                // is unreviewed. Hidden when count is 0.
+                                const UnreviewedConflictBanner(),
 
                                 // Main Content Area with AnimatedSwitcher for UX polish
                                 AnimatedSwitcher(
