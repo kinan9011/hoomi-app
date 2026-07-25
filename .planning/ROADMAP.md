@@ -190,7 +190,7 @@ Phases execute in numeric order: 157 → 158 → 159 → 160 → 161 → 162 →
 | 161. Conflict Resolution (Items Pilot) | 0/TBD | Not started | - |
 | 162. Tier 1 Read Rollout + Online-Only Decision | 0/TBD | Not started | - |
 | 163. Tier 2 Write+Sync Rollout | 0/TBD | Not started | - |
-| 164. Offline UX Polish + Attachment Sync | 0/TBD | Not started | - |
+| 164. Offline UX Polish + Attachment Sync | 1/6 | In Progress |  |
 
 ---
 

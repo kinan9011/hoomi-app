@@ -2,13 +2,13 @@
 gsd_state_version: 1.0
 milestone: v8.0
 milestone_name: Offline Mode + Sync (In Progress)
-current_phase: 160
-current_phase_name: sync-engine-items-pilot
-status: complete
-stopped_at: Phase 164 UI-SPEC approved
-last_updated: "2026-07-25T13:00:23.878Z"
+current_phase: 164
+current_phase_name: offline-ux-polish-attachment-sync
+status: in_progress
+stopped_at: Phase 164 Plan 01 complete
+last_updated: "2026-07-25T15:39:32Z"
 last_activity: 2026-07-25
-last_activity_desc: Phase hoomi_app-160 execution complete
+last_activity_desc: Phase hoomi_app-164 plan 01 execution complete
 progress:
   total_phases: 8
   completed_phases: 6
@@ -24,14 +24,14 @@ progress:
 See: `.planning/PROJECT.md` (updated 2026-07-24)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** Phase hoomi_app-161 — conflict-resolution-items-pilot (next)
+**Current focus:** Phase hoomi_app-164 — offline-ux-polish-attachment-sync (Plan 01 complete; Plan 02 next)
 
 ## Current Position
 
-Phase: hoomi_app-160 (sync-engine-items-pilot) — COMPLETE
-Plan: 5 of 5
-Status: All SYNCENG-01..05 implemented; full sync engine push + pull + background wiring in place
-Last activity: 2026-07-25 — Phase hoomi_app-160 execution complete
+Phase: hoomi_app-164 (offline-ux-polish-attachment-sync) — IN PROGRESS
+Plan: 1 of 6 — COMPLETE
+Status: Four-state NetworkBanner, bounded sync error lifecycle, and single-flight retry implemented
+Last activity: 2026-07-25 — Phase hoomi_app-164 plan 01 execution complete
 
 Progress: [████████████] 100%
 
@@ -59,6 +59,7 @@ Progress: [████████████] 100%
 | Phase 160 P03 | 8min | 2 tasks | 6 files |
 | Phase 160 P04 | 12min | 2 tasks | 8 files |
 | Phase 160 P05 | 15min | 2 tasks | 4 files |
+| Phase 164 P01 | 20min | 1 task | 4 files |
 
 ## Accumulated Context
 
@@ -76,6 +77,7 @@ Progress: [████████████] 100%
 - [Phase 160]: SyncReconciler filters composite cache blobs (entityId starts with 'items:') in Dart rather than at the SQL layer — Drift 2.28's NOT LIKE syntax didn't match cleanly.
 - [Phase 160]: runSyncPull uses raw dio.get instead of ItemsRepository.fetchItems so the 401/403 swallow can read the status code before the _guard wrapper maps it.
 - [Phase 160]: SyncCursors row is written only when collected.isNotEmpty (no sentinel '1970-01-01' marker).
+- [Phase 164]: NetworkBanner derives mutually exclusive state from connectivity, SyncEngine lifecycle/error, JSON outbox counts, and attachment counts; retry taps are single-flight.
 
 ### Pending Todos
 
@@ -96,6 +98,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-07-25T13:00:23.867Z
-Stopped at: Phase 164 UI-SPEC approved
-Resume file: .planning/phases/hoomi_app-164-offline-ux-polish-attachment-sync/164-UI-SPEC.md
+Last session: 2026-07-25T15:39:32Z
+Stopped at: Phase 164 Plan 01 complete
+Resume file: .planning/phases/hoomi_app-164-offline-ux-polish-attachment-sync/164-02-PLAN.md
