@@ -110,10 +110,10 @@ For complete phase details of shipped milestones, see their archives:
   4. A WorkManager background task periodically pulls item deltas even while the app is closed, so reopening shows fresher-than-last-session data.
   5. The sync engine reconciles pulled server changes into the local items cache, using delta cursors where the backend supports them or a full refetch where it doesn't.
 
-**Plans**: 1/5 plans executed
+**Plans**: 2/5 plans executed
 
 - [x] 160-01-PLAN.md
-- [ ] 160-02-PLAN.md
+- [x] 160-02-PLAN.md
 - [ ] 160-03-PLAN.md
 - [ ] 160-04-PLAN.md
 - [ ] 160-05-PLAN.md
@@ -186,7 +186,7 @@ Phases execute in numeric order: 157 → 158 → 159 → 160 → 161 → 162 →
 | 157. Persistence Foundation + Backend-Dependency Audit | 3/0 | Complete    | 2026-07-25 |
 | 158. Cache-Aware Reads (Items Pilot) | 2/2 | Complete    | 2026-07-25 |
 | 159. Client IDs + Outbox (Items Pilot) | 3/3 | Complete    | 2026-07-25 |
-| 160. Sync Engine (Items Pilot) | 1/5 | In Progress|  |
+| 160. Sync Engine (Items Pilot) | 2/5 | In Progress|  |
 | 161. Conflict Resolution (Items Pilot) | 0/TBD | Not started | - |
 | 162. Tier 1 Read Rollout + Online-Only Decision | 0/TBD | Not started | - |
 | 163. Tier 2 Write+Sync Rollout | 0/TBD | Not started | - |

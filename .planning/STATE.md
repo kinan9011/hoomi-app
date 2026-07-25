@@ -5,15 +5,15 @@ milestone_name: Offline Mode + Sync
 current_phase: 160
 current_phase_name: sync-engine-items-pilot
 status: executing
-stopped_at: Completed 160-01-PLAN.md
-last_updated: "2026-07-25T00:18:28.986Z"
+stopped_at: Completed 160-02-PLAN.md
+last_updated: "2026-07-25T00:29:49.513Z"
 last_activity: 2026-07-25
 last_activity_desc: Phase hoomi_app-160 execution started
 progress:
   total_phases: 8
   completed_phases: 3
   total_plans: 13
-  completed_plans: 9
+  completed_plans: 10
   percent: 38
 ---
 
@@ -29,7 +29,7 @@ See: `.planning/PROJECT.md` (updated 2026-07-24)
 ## Current Position
 
 Phase: hoomi_app-160 (sync-engine-items-pilot) — EXECUTING
-Plan: 2 of 5
+Plan: 3 of 5
 Status: Executing Phase hoomi_app-160
 Last activity: 2026-07-25 — Phase hoomi_app-160 execution started
 
@@ -55,6 +55,7 @@ Progress: [███████░░░] 69%
 | Phase-Plan | Duration | Tasks | Files |
 |------------|----------|-------|-------|
 | Phase 160 P01 | 4min | 2 tasks | 4 files |
+| Phase 160 P02 | 9min | 2 tasks | 8 files |
 
 ## Accumulated Context
 
@@ -67,6 +68,8 @@ Progress: [███████░░░] 69%
 - v8.0: Developer offline testing is part of Phase 157: non-release Settings exposes a persistent force-offline switch that overrides automatic connectivity and is covered by tests.
 - Phase 160: computeBackoff caps the final result (base + jitter) at maxDelaySeconds, not just the base - jitter can never push the delay above the cap (T-160-06).
 - Phase 160: WS backoff test group now calls computeBackoff directly with a seeded Random and range assertions instead of duplicating the raw formula (VALIDATION.md Wave 0 requirement).
+- [Phase ?]: Phase 160-02: flushOutbox() dispatches only the single oldest pending entry per call in this plan (one entry, one Dio call) — the full multi-entry loop + Completer _flushLock is plan 160-03's explicit scope.
+- [Phase ?]: Phase 160-02: OutboxController.markSynced added in Task 1 (not Task 2) since SyncEngine.flushOutbox() itself calls it — a Rule 3 blocking-dependency reorder, not a scope change.
 
 ### Pending Todos
 
@@ -87,6 +90,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-07-25T00:18:28.980Z
-Stopped at: Completed 160-01-PLAN.md
+Last session: 2026-07-25T00:29:49.507Z
+Stopped at: Completed 160-02-PLAN.md
 Resume file: None
