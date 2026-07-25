@@ -40,11 +40,20 @@ class OutboxController {
   ///
   /// Throws [StateError] when no active group is selected — the outbox
   /// is group-scoped and there is no neutral default.
+  ///
+  /// `baselineUpdatedAt` and `baselineDeleted` are the server values
+  /// captured at enqueue time (CONFLICT-01, D-01). The resolver compares
+  /// them against the live server version to decide LWW / delete-vs-edit
+  /// verdicts. New callers that have no server baseline (e.g. `create`
+  /// operations) pass `null` / `false` and the resolver falls back to
+  /// the deterministic D-04 server path.
   Future<OutboxRecord> enqueue({
     required String entityType,
     required String entityId,
     required OutboxOperation operation,
     required Map<String, dynamic> payload,
+    DateTime? baselineUpdatedAt,
+    bool baselineDeleted = false,
   }) async {
     final groupId = _activeGroupId();
     if (groupId == null) {
@@ -68,6 +77,8 @@ class OutboxController {
             idempotencyKey: Value(idempotencyKey),
             sessionId: Value(sessionId),
             status: const Value('pending'),
+            baselineUpdatedAt: Value(baselineUpdatedAt?.millisecondsSinceEpoch),
+            baselineDeleted: Value(baselineDeleted ? 1 : 0),
           ),
         );
 
@@ -82,6 +93,8 @@ class OutboxController {
       sessionId: sessionId,
       createdAt: DateTime.fromMillisecondsSinceEpoch(createdAt),
       attempts: 0,
+      baselineUpdatedAt: baselineUpdatedAt,
+      baselineDeleted: baselineDeleted,
     );
   }
 
@@ -113,6 +126,10 @@ class OutboxController {
             sessionId: r.sessionId,
             createdAt: DateTime.fromMillisecondsSinceEpoch(r.createdAt),
             attempts: r.attempts,
+            baselineUpdatedAt: r.baselineUpdatedAt == null
+                ? null
+                : DateTime.fromMillisecondsSinceEpoch(r.baselineUpdatedAt!),
+            baselineDeleted: r.baselineDeleted != 0,
           );
         })
         .toList(growable: false);
@@ -182,6 +199,8 @@ class OutboxRecord {
     required this.sessionId,
     required this.createdAt,
     this.attempts = 0,
+    this.baselineUpdatedAt,
+    this.baselineDeleted = false,
   });
 
   final String id;
@@ -199,4 +218,15 @@ class OutboxRecord {
   /// persisted column is bumped via [OutboxController.incrementAttempts] —
   /// this field does not auto-refresh.
   final int attempts;
+
+  /// Server `updatedAt` captured at enqueue time. The resolver compares
+  /// this against the live server version to decide LWW (CONFLICT-01,
+  /// D-01). `null` when the caller had no baseline to record (e.g.
+  /// `create` operations or pre-Phase-161 legacy rows).
+  final DateTime? baselineUpdatedAt;
+
+  /// `true` when the cached row was already soft-deleted at enqueue time.
+  /// The resolver compares this against the live server's presence to
+  /// classify delete-vs-edit verdicts (D-06, D-08).
+  final bool baselineDeleted;
 }

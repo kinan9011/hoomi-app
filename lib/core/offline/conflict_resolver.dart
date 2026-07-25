@@ -200,10 +200,7 @@ class RetryNextCycle extends ConflictResolution {
 /// I/O, no Drift, no feature imports — every input is passed in. Tests
 /// in `conflict_resolver_test.dart` cover D-01..D-12 exhaustively.
 class ConflictResolver {
-  ConflictResolver({DateTime Function()? clock})
-      : _clock = clock ?? DateTime.now;
-
-  final DateTime Function() _clock;
+  ConflictResolver();
 
   /// Decide the conflict kind for a queued item **update** whose
   /// baseline `updatedAt` was captured at enqueue time (D-01).

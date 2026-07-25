@@ -897,6 +897,29 @@ class $OutboxEntriesTable extends OutboxEntries
     requiredDuringInsert: false,
     defaultValue: const Constant('pending'),
   );
+  static const VerificationMeta _baselineUpdatedAtMeta = const VerificationMeta(
+    'baselineUpdatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> baselineUpdatedAt = GeneratedColumn<int>(
+    'baseline_updated_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _baselineDeletedMeta = const VerificationMeta(
+    'baselineDeleted',
+  );
+  @override
+  late final GeneratedColumn<int> baselineDeleted = GeneratedColumn<int>(
+    'baseline_deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -909,6 +932,8 @@ class $OutboxEntriesTable extends OutboxEntries
     idempotencyKey,
     sessionId,
     status,
+    baselineUpdatedAt,
+    baselineDeleted,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -997,6 +1022,24 @@ class $OutboxEntriesTable extends OutboxEntries
         status.isAcceptableOrUnknown(data['status']!, _statusMeta),
       );
     }
+    if (data.containsKey('baseline_updated_at')) {
+      context.handle(
+        _baselineUpdatedAtMeta,
+        baselineUpdatedAt.isAcceptableOrUnknown(
+          data['baseline_updated_at']!,
+          _baselineUpdatedAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('baseline_deleted')) {
+      context.handle(
+        _baselineDeletedMeta,
+        baselineDeleted.isAcceptableOrUnknown(
+          data['baseline_deleted']!,
+          _baselineDeletedMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -1046,6 +1089,14 @@ class $OutboxEntriesTable extends OutboxEntries
         DriftSqlType.string,
         data['${effectivePrefix}status'],
       )!,
+      baselineUpdatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}baseline_updated_at'],
+      ),
+      baselineDeleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}baseline_deleted'],
+      )!,
     );
   }
 
@@ -1066,6 +1117,8 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
   final String? idempotencyKey;
   final String? sessionId;
   final String status;
+  final int? baselineUpdatedAt;
+  final int baselineDeleted;
   const OutboxEntry({
     required this.id,
     required this.groupId,
@@ -1077,6 +1130,8 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
     this.idempotencyKey,
     this.sessionId,
     required this.status,
+    this.baselineUpdatedAt,
+    required this.baselineDeleted,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1095,6 +1150,10 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
       map['session_id'] = Variable<String>(sessionId);
     }
     map['status'] = Variable<String>(status);
+    if (!nullToAbsent || baselineUpdatedAt != null) {
+      map['baseline_updated_at'] = Variable<int>(baselineUpdatedAt);
+    }
+    map['baseline_deleted'] = Variable<int>(baselineDeleted);
     return map;
   }
 
@@ -1114,6 +1173,10 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
           ? const Value.absent()
           : Value(sessionId),
       status: Value(status),
+      baselineUpdatedAt: baselineUpdatedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(baselineUpdatedAt),
+      baselineDeleted: Value(baselineDeleted),
     );
   }
 
@@ -1133,6 +1196,8 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
       idempotencyKey: serializer.fromJson<String?>(json['idempotencyKey']),
       sessionId: serializer.fromJson<String?>(json['sessionId']),
       status: serializer.fromJson<String>(json['status']),
+      baselineUpdatedAt: serializer.fromJson<int?>(json['baselineUpdatedAt']),
+      baselineDeleted: serializer.fromJson<int>(json['baselineDeleted']),
     );
   }
   @override
@@ -1149,6 +1214,8 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
       'idempotencyKey': serializer.toJson<String?>(idempotencyKey),
       'sessionId': serializer.toJson<String?>(sessionId),
       'status': serializer.toJson<String>(status),
+      'baselineUpdatedAt': serializer.toJson<int?>(baselineUpdatedAt),
+      'baselineDeleted': serializer.toJson<int>(baselineDeleted),
     };
   }
 
@@ -1163,6 +1230,8 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
     Value<String?> idempotencyKey = const Value.absent(),
     Value<String?> sessionId = const Value.absent(),
     String? status,
+    Value<int?> baselineUpdatedAt = const Value.absent(),
+    int? baselineDeleted,
   }) => OutboxEntry(
     id: id ?? this.id,
     groupId: groupId ?? this.groupId,
@@ -1176,6 +1245,10 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
         : this.idempotencyKey,
     sessionId: sessionId.present ? sessionId.value : this.sessionId,
     status: status ?? this.status,
+    baselineUpdatedAt: baselineUpdatedAt.present
+        ? baselineUpdatedAt.value
+        : this.baselineUpdatedAt,
+    baselineDeleted: baselineDeleted ?? this.baselineDeleted,
   );
   OutboxEntry copyWithCompanion(OutboxEntriesCompanion data) {
     return OutboxEntry(
@@ -1195,6 +1268,12 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
           : this.idempotencyKey,
       sessionId: data.sessionId.present ? data.sessionId.value : this.sessionId,
       status: data.status.present ? data.status.value : this.status,
+      baselineUpdatedAt: data.baselineUpdatedAt.present
+          ? data.baselineUpdatedAt.value
+          : this.baselineUpdatedAt,
+      baselineDeleted: data.baselineDeleted.present
+          ? data.baselineDeleted.value
+          : this.baselineDeleted,
     );
   }
 
@@ -1210,7 +1289,9 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
           ..write('createdAt: $createdAt, ')
           ..write('idempotencyKey: $idempotencyKey, ')
           ..write('sessionId: $sessionId, ')
-          ..write('status: $status')
+          ..write('status: $status, ')
+          ..write('baselineUpdatedAt: $baselineUpdatedAt, ')
+          ..write('baselineDeleted: $baselineDeleted')
           ..write(')'))
         .toString();
   }
@@ -1227,6 +1308,8 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
     idempotencyKey,
     sessionId,
     status,
+    baselineUpdatedAt,
+    baselineDeleted,
   );
   @override
   bool operator ==(Object other) =>
@@ -1241,7 +1324,9 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
           other.createdAt == this.createdAt &&
           other.idempotencyKey == this.idempotencyKey &&
           other.sessionId == this.sessionId &&
-          other.status == this.status);
+          other.status == this.status &&
+          other.baselineUpdatedAt == this.baselineUpdatedAt &&
+          other.baselineDeleted == this.baselineDeleted);
 }
 
 class OutboxEntriesCompanion extends UpdateCompanion<OutboxEntry> {
@@ -1255,6 +1340,8 @@ class OutboxEntriesCompanion extends UpdateCompanion<OutboxEntry> {
   final Value<String?> idempotencyKey;
   final Value<String?> sessionId;
   final Value<String> status;
+  final Value<int?> baselineUpdatedAt;
+  final Value<int> baselineDeleted;
   final Value<int> rowid;
   const OutboxEntriesCompanion({
     this.id = const Value.absent(),
@@ -1267,6 +1354,8 @@ class OutboxEntriesCompanion extends UpdateCompanion<OutboxEntry> {
     this.idempotencyKey = const Value.absent(),
     this.sessionId = const Value.absent(),
     this.status = const Value.absent(),
+    this.baselineUpdatedAt = const Value.absent(),
+    this.baselineDeleted = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   OutboxEntriesCompanion.insert({
@@ -1280,6 +1369,8 @@ class OutboxEntriesCompanion extends UpdateCompanion<OutboxEntry> {
     this.idempotencyKey = const Value.absent(),
     this.sessionId = const Value.absent(),
     this.status = const Value.absent(),
+    this.baselineUpdatedAt = const Value.absent(),
+    this.baselineDeleted = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        groupId = Value(groupId),
@@ -1298,6 +1389,8 @@ class OutboxEntriesCompanion extends UpdateCompanion<OutboxEntry> {
     Expression<String>? idempotencyKey,
     Expression<String>? sessionId,
     Expression<String>? status,
+    Expression<int>? baselineUpdatedAt,
+    Expression<int>? baselineDeleted,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1311,6 +1404,8 @@ class OutboxEntriesCompanion extends UpdateCompanion<OutboxEntry> {
       if (idempotencyKey != null) 'idempotency_key': idempotencyKey,
       if (sessionId != null) 'session_id': sessionId,
       if (status != null) 'status': status,
+      if (baselineUpdatedAt != null) 'baseline_updated_at': baselineUpdatedAt,
+      if (baselineDeleted != null) 'baseline_deleted': baselineDeleted,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1326,6 +1421,8 @@ class OutboxEntriesCompanion extends UpdateCompanion<OutboxEntry> {
     Value<String?>? idempotencyKey,
     Value<String?>? sessionId,
     Value<String>? status,
+    Value<int?>? baselineUpdatedAt,
+    Value<int>? baselineDeleted,
     Value<int>? rowid,
   }) {
     return OutboxEntriesCompanion(
@@ -1339,6 +1436,8 @@ class OutboxEntriesCompanion extends UpdateCompanion<OutboxEntry> {
       idempotencyKey: idempotencyKey ?? this.idempotencyKey,
       sessionId: sessionId ?? this.sessionId,
       status: status ?? this.status,
+      baselineUpdatedAt: baselineUpdatedAt ?? this.baselineUpdatedAt,
+      baselineDeleted: baselineDeleted ?? this.baselineDeleted,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1376,6 +1475,12 @@ class OutboxEntriesCompanion extends UpdateCompanion<OutboxEntry> {
     if (status.present) {
       map['status'] = Variable<String>(status.value);
     }
+    if (baselineUpdatedAt.present) {
+      map['baseline_updated_at'] = Variable<int>(baselineUpdatedAt.value);
+    }
+    if (baselineDeleted.present) {
+      map['baseline_deleted'] = Variable<int>(baselineDeleted.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1395,6 +1500,8 @@ class OutboxEntriesCompanion extends UpdateCompanion<OutboxEntry> {
           ..write('idempotencyKey: $idempotencyKey, ')
           ..write('sessionId: $sessionId, ')
           ..write('status: $status, ')
+          ..write('baselineUpdatedAt: $baselineUpdatedAt, ')
+          ..write('baselineDeleted: $baselineDeleted, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -2668,6 +2775,8 @@ typedef $$OutboxEntriesTableCreateCompanionBuilder =
       Value<String?> idempotencyKey,
       Value<String?> sessionId,
       Value<String> status,
+      Value<int?> baselineUpdatedAt,
+      Value<int> baselineDeleted,
       Value<int> rowid,
     });
 typedef $$OutboxEntriesTableUpdateCompanionBuilder =
@@ -2682,6 +2791,8 @@ typedef $$OutboxEntriesTableUpdateCompanionBuilder =
       Value<String?> idempotencyKey,
       Value<String?> sessionId,
       Value<String> status,
+      Value<int?> baselineUpdatedAt,
+      Value<int> baselineDeleted,
       Value<int> rowid,
     });
 
@@ -2741,6 +2852,16 @@ class $$OutboxEntriesTableFilterComposer
 
   ColumnFilters<String> get status => $composableBuilder(
     column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get baselineUpdatedAt => $composableBuilder(
+    column: $table.baselineUpdatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get baselineDeleted => $composableBuilder(
+    column: $table.baselineDeleted,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -2803,6 +2924,16 @@ class $$OutboxEntriesTableOrderingComposer
     column: $table.status,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<int> get baselineUpdatedAt => $composableBuilder(
+    column: $table.baselineUpdatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get baselineDeleted => $composableBuilder(
+    column: $table.baselineDeleted,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$OutboxEntriesTableAnnotationComposer
@@ -2849,6 +2980,16 @@ class $$OutboxEntriesTableAnnotationComposer
 
   GeneratedColumn<String> get status =>
       $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<int> get baselineUpdatedAt => $composableBuilder(
+    column: $table.baselineUpdatedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get baselineDeleted => $composableBuilder(
+    column: $table.baselineDeleted,
+    builder: (column) => column,
+  );
 }
 
 class $$OutboxEntriesTableTableManager
@@ -2892,6 +3033,8 @@ class $$OutboxEntriesTableTableManager
                 Value<String?> idempotencyKey = const Value.absent(),
                 Value<String?> sessionId = const Value.absent(),
                 Value<String> status = const Value.absent(),
+                Value<int?> baselineUpdatedAt = const Value.absent(),
+                Value<int> baselineDeleted = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => OutboxEntriesCompanion(
                 id: id,
@@ -2904,6 +3047,8 @@ class $$OutboxEntriesTableTableManager
                 idempotencyKey: idempotencyKey,
                 sessionId: sessionId,
                 status: status,
+                baselineUpdatedAt: baselineUpdatedAt,
+                baselineDeleted: baselineDeleted,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -2918,6 +3063,8 @@ class $$OutboxEntriesTableTableManager
                 Value<String?> idempotencyKey = const Value.absent(),
                 Value<String?> sessionId = const Value.absent(),
                 Value<String> status = const Value.absent(),
+                Value<int?> baselineUpdatedAt = const Value.absent(),
+                Value<int> baselineDeleted = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => OutboxEntriesCompanion.insert(
                 id: id,
@@ -2930,6 +3077,8 @@ class $$OutboxEntriesTableTableManager
                 idempotencyKey: idempotencyKey,
                 sessionId: sessionId,
                 status: status,
+                baselineUpdatedAt: baselineUpdatedAt,
+                baselineDeleted: baselineDeleted,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

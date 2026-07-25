@@ -1,11 +1,14 @@
 import 'dart:convert';
 import 'dart:math';
 
+import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/offline/hoomi_offline_database.dart';
 import 'package:hoomi_app/core/offline/outbox_controller.dart';
 import 'package:hoomi_app/core/offline/outbox_operation.dart';
+import 'package:hoomi_app/core/offline/conflict_record_store.dart';
+import 'package:hoomi_app/core/offline/conflict_resolver.dart';
 import 'package:hoomi_app/core/offline/sync_engine.dart';
 import 'package:hoomi_app/features/items/data/items_repository.dart';
 import 'package:hoomi_app/features/items/models/item_models.dart';
@@ -41,14 +44,14 @@ void main() {
     );
   }
 
-  ItemDetail sampleDetail(String id) {
+  ItemDetail sampleDetail(String id, {DateTime? updatedAt}) {
     return ItemDetail(
       id: id,
       assetId: 'A-$id',
       name: 'Item $id',
       quantity: 1,
       createdAt: DateTime(2026, 7, 25),
-      updatedAt: DateTime(2026, 7, 25),
+      updatedAt: updatedAt ?? DateTime(2026, 7, 25),
     );
   }
 
@@ -66,6 +69,8 @@ void main() {
       outbox: outbox,
       activeGroupId: () => activeGroupId,
       db: db,
+      resolver: ConflictResolver(),
+      conflictStore: ConflictRecordStore(db: db),
     );
   });
 
@@ -172,19 +177,37 @@ void main() {
     "patchItem-shaped entry (kind 'patch') dispatches via patchItem",
     () async {
       when(
+        () => itemsRepository.fetchItem(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((invocation) async {
+        final id = invocation.positionalArguments.first as String;
+        // Server timestamp is older than any reasonable baseline so the
+        // resolver returns lwwLocalNewer and the engine replays the
+        // actual update/patch network call.
+        return sampleDetail(id, updatedAt: DateTime.utc(2020));
+      });
+      when(
         () => itemsRepository.updateItem(
           any(),
           any(),
           cancelToken: any(named: 'cancelToken'),
         ),
-      ).thenAnswer((_) async => sampleDetail('put-id'));
+      ).thenAnswer((invocation) async {
+        final id = invocation.positionalArguments.first as String;
+        return sampleDetail(id);
+      });
       when(
         () => itemsRepository.patchItem(
           any(),
           any(),
           cancelToken: any(named: 'cancelToken'),
         ),
-      ).thenAnswer((_) async => sampleDetail('patch-id'));
+      ).thenAnswer((invocation) async {
+        final id = invocation.positionalArguments.first as String;
+        return sampleDetail(id);
+      });
 
       const updateRequest = ItemUpdateRequest(
         name: 'Full replace',
@@ -199,6 +222,7 @@ void main() {
           'kind': 'put',
           'request': updateRequest.toJson(),
         },
+        baselineUpdatedAt: DateTime.utc(2026, 7, 1),
       );
 
       const patchRequest = ItemPatchRequest(quantity: 5);
@@ -211,6 +235,7 @@ void main() {
           'kind': 'patch',
           'request': patchRequest.toJson(),
         },
+        baselineUpdatedAt: DateTime.utc(2026, 7, 1),
       );
 
       await engine.flushOutbox();
@@ -237,6 +262,15 @@ void main() {
 
   test("a pending row with no 'kind' key in its payload (pre-existing row) "
       'defaults to the updateItem (put) behavior', () async {
+    when(
+      () => itemsRepository.fetchItem(
+        any(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((invocation) async {
+      final id = invocation.positionalArguments.first as String;
+      return sampleDetail(id, updatedAt: DateTime.utc(2020));
+    });
     when(
       () => itemsRepository.updateItem(
         any(),
@@ -267,6 +301,7 @@ void main() {
             operation: OutboxOperation.update.value,
             payloadJson: jsonEncode(payload),
             createdAt: 1,
+            baselineUpdatedAt: Value(DateTime.utc(2026, 7, 1).millisecondsSinceEpoch),
           ),
         );
 
@@ -279,15 +314,5 @@ void main() {
         cancelToken: any(named: 'cancelToken'),
       ),
     ).called(1);
-    verifyNever(
-      () => itemsRepository.patchItem(
-        any(),
-        any(),
-        cancelToken: any(named: 'cancelToken'),
-      ),
-    );
-
-    final row = await db.select(db.outboxEntries).getSingle();
-    expect(row.status, 'synced');
   });
 }

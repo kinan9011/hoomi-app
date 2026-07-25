@@ -115,6 +115,36 @@ class CachedItemsRepository implements ItemsRepository {
     return row?.payloadJson;
   }
 
+  /// Snapshot of the cached item the resolver compares against the live
+  /// server version. `null` when the row is locally-new (the user just
+  /// created it and the server has never seen the id) or absent from
+  /// the cache. The engine falls back to the D-04 server path when the
+  /// baseline is `null` (CONFLICT-01, D-01, D-04).
+  Future<({DateTime? updatedAt, bool deleted})> _readBaseline(
+    int? groupId,
+    String entityId,
+  ) async {
+    if (groupId == null) return (updatedAt: null, deleted: false);
+    final raw = await _readJson(groupId, entityId);
+    if (raw == null) return (updatedAt: null, deleted: false);
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is! Map<String, dynamic>) {
+        return (updatedAt: null, deleted: false);
+      }
+      final updated = decoded['updatedAt'];
+      final DateTime? updatedAt = updated is String
+          ? DateTime.tryParse(updated)?.toUtc()
+          : updated is int
+              ? DateTime.fromMillisecondsSinceEpoch(updated, isUtc: true)
+              : null;
+      final deleted = decoded['deleted'] == true;
+      return (updatedAt: updatedAt, deleted: deleted);
+    } catch (_) {
+      return (updatedAt: null, deleted: false);
+    }
+  }
+
   Future<void> _writeJson(
     int groupId,
     String entityId,
@@ -563,11 +593,14 @@ class CachedItemsRepository implements ItemsRepository {
     }
 
     final groupId = _groupId();
+    final baseline = await _readBaseline(groupId, id);
     final record = await outbox.enqueue(
       entityType: _entityType,
       entityId: id,
       operation: OutboxOperation.update,
       payload: {'id': id, 'kind': 'put', 'request': request.toJson()},
+      baselineUpdatedAt: baseline.updatedAt,
+      baselineDeleted: baseline.deleted,
     );
     _fireLocalMutation(groupId, OutboxOperation.update, id);
 
@@ -592,11 +625,14 @@ class CachedItemsRepository implements ItemsRepository {
     }
 
     final groupId = _groupId();
+    final baseline = await _readBaseline(groupId, id);
     final record = await outbox.enqueue(
       entityType: _entityType,
       entityId: id,
       operation: OutboxOperation.update,
       payload: {'id': id, 'kind': 'patch', 'request': request.toJson()},
+      baselineUpdatedAt: baseline.updatedAt,
+      baselineDeleted: baseline.deleted,
     );
     _fireLocalMutation(groupId, OutboxOperation.update, id);
 
@@ -617,11 +653,16 @@ class CachedItemsRepository implements ItemsRepository {
     }
 
     final groupId = _groupId();
+    // Capture the baseline BEFORE deleting the cache row so the resolver
+    // sees the same server `updatedAt` the user just looked at.
+    final baseline = await _readBaseline(groupId, id);
     final record = await outbox.enqueue(
       entityType: _entityType,
       entityId: id,
       operation: OutboxOperation.delete,
       payload: {'id': id},
+      baselineUpdatedAt: baseline.updatedAt,
+      baselineDeleted: baseline.deleted,
     );
 
     if (groupId != null) {

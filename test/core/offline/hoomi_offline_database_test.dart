@@ -22,7 +22,7 @@ void main() {
       expect(db.syncCursors, isNotNull);
       expect(db.outboxEntries, isNotNull);
       expect(db.conflictRecords, isNotNull);
-      expect(db.schemaVersion, 4);
+      expect(db.schemaVersion, 5);
     });
 
     test('insert + read back a cached entity row', () async {

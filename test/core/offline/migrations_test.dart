@@ -82,7 +82,7 @@ void main() {
         () async {
       final db = AppDatabase.forTesting(NativeDatabase.memory());
       addTearDown(db.close);
-      expect(db.schemaVersion, 4);
+      expect(db.schemaVersion, 5);
       expect(await db.select(db.cachedEntities).get(), isEmpty);
       expect(await db.select(db.syncCursors).get(), isEmpty);
       expect(await db.select(db.outboxEntries).get(), isEmpty);
@@ -157,7 +157,7 @@ void main() {
 
       final db = AppDatabase.forTesting(NativeDatabase(dbFile));
       addTearDown(db.close);
-      expect(db.schemaVersion, 4);
+      expect(db.schemaVersion, 5);
       expect(await db.select(db.outboxEntries).get(), hasLength(5));
       expect(await db.select(db.conflictRecords).get(), isEmpty);
     });

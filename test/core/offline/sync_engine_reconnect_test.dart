@@ -5,6 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/offline/hoomi_offline_database.dart';
 import 'package:hoomi_app/core/offline/outbox_controller.dart';
 import 'package:hoomi_app/core/offline/outbox_operation.dart';
+import 'package:hoomi_app/core/offline/conflict_record_store.dart';
+import 'package:hoomi_app/core/offline/conflict_resolver.dart';
 import 'package:hoomi_app/core/offline/sync_engine.dart';
 import 'package:hoomi_app/features/items/data/items_repository.dart';
 import 'package:hoomi_app/features/items/models/item_models.dart';
@@ -51,6 +53,8 @@ void main() {
       outbox: outbox,
       activeGroupId: () => activeGroupId,
       db: db,
+      resolver: ConflictResolver(),
+      conflictStore: ConflictRecordStore(db: db),
     );
     // The reconnect flow now calls pullDeltas after flushOutbox
     // (flushThenPull); stub it with an empty page so the test stays

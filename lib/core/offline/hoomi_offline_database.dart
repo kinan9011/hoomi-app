@@ -68,7 +68,10 @@ class ConflictRecords extends Table {
 
 /// Outbox table. Phase 159 wires the outbox controller and queue semantics
 /// on top of the v2 placeholder. Columns `idempotency_key`, `session_id`,
-/// and `status` were added in v3.
+/// and `status` were added in v3. Phase 161 adds `baseline_updated_at`
+/// and `baseline_deleted` (CONFLICT-01, D-01) so the resolver can compare
+/// the queued mutation against the server version captured at enqueue
+/// time.
 class OutboxEntries extends Table {
   TextColumn get id => text()();
   IntColumn get groupId => integer().named('group_id')();
@@ -80,6 +83,10 @@ class OutboxEntries extends Table {
   TextColumn get idempotencyKey => text().named('idempotency_key').nullable()();
   TextColumn get sessionId => text().named('session_id').nullable()();
   TextColumn get status => text().withDefault(const Constant('pending'))();
+  IntColumn get baselineUpdatedAt =>
+      integer().named('baseline_updated_at').nullable()();
+  IntColumn get baselineDeleted =>
+      integer().named('baseline_deleted').withDefault(const Constant(0))();
 
   @override
   Set<Column<Object>> get primaryKey => {id};
@@ -103,7 +110,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.e);
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -153,6 +160,10 @@ class AppDatabase extends _$AppDatabase {
           'CREATE INDEX IF NOT EXISTS idx_conflict_group_entity '
           'ON conflict_records (group_id, entity_type, entity_id)',
         );
+      }
+      if (from < 5) {
+        await m.addColumn(outboxEntries, outboxEntries.baselineUpdatedAt);
+        await m.addColumn(outboxEntries, outboxEntries.baselineDeleted);
       }
     },
     beforeOpen: (details) async {
