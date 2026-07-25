@@ -118,6 +118,15 @@ class OutboxController {
     return rows;
   }
 
+  /// Marks the outbox row [id] as `synced`, so it is excluded from a future
+  /// [pendingForActiveGroup] read and is never replayed by
+  /// `SyncEngine.flushOutbox`. Only the targeted row is updated.
+  Future<void> markSynced(String id) async {
+    await (_db.update(_db.outboxEntries)..where((t) => t.id.equals(id))).write(
+      const OutboxEntriesCompanion(status: Value('synced')),
+    );
+  }
+
   String _generateIdempotencyKey() {
     final bytes = List<int>.generate(16, (_) => _random.nextInt(256));
     final hex = bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
