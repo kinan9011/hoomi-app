@@ -4,17 +4,17 @@ milestone: v8.0
 milestone_name: Offline Mode + Sync
 current_phase: 160
 current_phase_name: sync-engine-items-pilot
-status: executing
-stopped_at: Completed 160-02-PLAN.md
-last_updated: "2026-07-25T00:29:49.513Z"
+status: complete
+stopped_at: Completed 160-05-PLAN.md (phase close)
+last_updated: "2026-07-25T03:00:00.000Z"
 last_activity: 2026-07-25
-last_activity_desc: Phase hoomi_app-160 execution started
+last_activity_desc: Phase hoomi_app-160 complete (all 5 plans)
 progress:
   total_phases: 8
-  completed_phases: 3
+  completed_phases: 4
   total_plans: 13
-  completed_plans: 10
-  percent: 38
+  completed_plans: 13
+  percent: 50
 ---
 
 # Project State: Hoomi Flutter App
@@ -24,16 +24,16 @@ progress:
 See: `.planning/PROJECT.md` (updated 2026-07-24)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** Phase hoomi_app-160 — sync-engine-items-pilot
+**Current focus:** Phase hoomi_app-161 — conflict-resolution-items-pilot (next)
 
 ## Current Position
 
-Phase: hoomi_app-160 (sync-engine-items-pilot) — EXECUTING
-Plan: 3 of 5
-Status: Executing Phase hoomi_app-160
-Last activity: 2026-07-25 — Phase hoomi_app-160 execution started
+Phase: hoomi_app-160 (sync-engine-items-pilot) — COMPLETE
+Plan: 5 of 5
+Status: All SYNCENG-01..05 implemented; full sync engine push + pull + background wiring in place
+Last activity: 2026-07-25 — Phase hoomi_app-160 execution complete
 
-Progress: [███████░░░] 69%
+Progress: [████████████] 100%
 
 ## v8.0 Roadmap Overview
 
@@ -56,6 +56,9 @@ Progress: [███████░░░] 69%
 |------------|----------|-------|-------|
 | Phase 160 P01 | 4min | 2 tasks | 4 files |
 | Phase 160 P02 | 9min | 2 tasks | 8 files |
+| Phase 160 P03 | 8min | 2 tasks | 6 files |
+| Phase 160 P04 | 12min | 2 tasks | 8 files |
+| Phase 160 P05 | 15min | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -68,8 +71,11 @@ Progress: [███████░░░] 69%
 - v8.0: Developer offline testing is part of Phase 157: non-release Settings exposes a persistent force-offline switch that overrides automatic connectivity and is covered by tests.
 - Phase 160: computeBackoff caps the final result (base + jitter) at maxDelaySeconds, not just the base - jitter can never push the delay above the cap (T-160-06).
 - Phase 160: WS backoff test group now calls computeBackoff directly with a seeded Random and range assertions instead of duplicating the raw formula (VALIDATION.md Wave 0 requirement).
-- [Phase ?]: Phase 160-02: flushOutbox() dispatches only the single oldest pending entry per call in this plan (one entry, one Dio call) — the full multi-entry loop + Completer _flushLock is plan 160-03's explicit scope.
-- [Phase ?]: Phase 160-02: OutboxController.markSynced added in Task 1 (not Task 2) since SyncEngine.flushOutbox() itself calls it — a Rule 3 blocking-dependency reorder, not a scope change.
+- [Phase 160]: flushOutbox processes every pending entry strictly one at a time under a Completer-based _flushLock; concurrent calls join the in-flight future (SYNCENG-02).
+- [Phase 160]: 'kind' payload tag disambiguates PUT vs PATCH in OutboxOperation.update entries; legacy rows default to 'put' for backward compatibility.
+- [Phase 160]: SyncReconciler filters composite cache blobs (entityId starts with 'items:') in Dart rather than at the SQL layer — Drift 2.28's NOT LIKE syntax didn't match cleanly.
+- [Phase 160]: runSyncPull uses raw dio.get instead of ItemsRepository.fetchItems so the 401/403 swallow can read the status code before the _guard wrapper maps it.
+- [Phase 160]: SyncCursors row is written only when collected.isNotEmpty (no sentinel '1970-01-01' marker).
 
 ### Pending Todos
 
@@ -83,13 +89,14 @@ None yet.
 ## Deferred Items
 
 | Category | Item | Status | Deferred At |
-|----------|------|--------|-------------|
+|----------|------|--------|------------|
 | Test debt | v7.7.1 MockDio + auth/platform-channel overrides (60 runtime failures) | Open | v7.7 |
 | Analyzer drift | +81 info/warning drift vs v7.7 baseline (0 errors) | Accepted | v7.8 |
 | Offline writes | `profile`/`settings`/`preferences` edits, scanner barcode-lookup queuing | Deferred to v8.x+ | v8.0 requirements |
 
 ## Session Continuity
 
-Last session: 2026-07-25T00:29:49.507Z
-Stopped at: Completed 160-02-PLAN.md
+Last session: 2026-07-25T03:00:00.000Z
+Stopped at: Completed 160-05-PLAN.md (phase complete)
 Resume file: None
+
