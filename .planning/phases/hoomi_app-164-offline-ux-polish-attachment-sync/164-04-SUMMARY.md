@@ -83,7 +83,7 @@ Each task was committed atomically:
 5. **Verification fix: Update schema assertions for the new table** - `cbbc2a56` (fix)
 6. **Verification fix: Apply attachment queue lint correction** - `b21b654d` (fix)
 
-**Plan metadata:** pending summary/state commit.
+**Plan metadata:** `ab5d8a49` (docs: complete plan).
 
 ## Files Created/Modified
 
