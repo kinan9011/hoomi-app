@@ -155,6 +155,13 @@ void main() {
         },
       );
       await seed(
+        groupId: 1,
+        entityType: 'item',
+        entityId: 'item-row-tombstone',
+        payload: item(id: 'item-row-tombstone', name: 'Row Tombstone Lamp'),
+        deleted: 1,
+      );
+      await seed(
         groupId: 2,
         entityType: 'item',
         entityId: 'items:list:other-group',
