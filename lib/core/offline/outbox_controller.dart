@@ -81,6 +81,7 @@ class OutboxController {
       idempotencyKey: idempotencyKey,
       sessionId: sessionId,
       createdAt: DateTime.fromMillisecondsSinceEpoch(createdAt),
+      attempts: 0,
     );
   }
 
@@ -111,6 +112,7 @@ class OutboxController {
             idempotencyKey: r.idempotencyKey ?? '',
             sessionId: r.sessionId,
             createdAt: DateTime.fromMillisecondsSinceEpoch(r.createdAt),
+            attempts: r.attempts,
           );
         })
         .toList(growable: false);
@@ -127,6 +129,30 @@ class OutboxController {
   Future<void> markSynced(String id) async {
     await (_db.update(_db.outboxEntries)..where((t) => t.id.equals(id))).write(
       const OutboxEntriesCompanion(status: Value('synced')),
+    );
+  }
+
+  /// Marks the outbox row [id] as `failed` (a permanent 4xx rejection other
+  /// than 401), so it is excluded from a future [pendingForActiveGroup] read
+  /// and `SyncEngine.flushOutbox` moves on to the next pending entry instead
+  /// of retrying forever or blocking the queue. Only the targeted row is
+  /// updated.
+  Future<void> markFailed(String id) async {
+    await (_db.update(_db.outboxEntries)..where((t) => t.id.equals(id))).write(
+      const OutboxEntriesCompanion(status: Value('failed')),
+    );
+  }
+
+  /// Increments the outbox row [id]'s `attempts` counter by exactly 1 —
+  /// called on a transient (5xx/network) failure before scheduling a
+  /// backoff-delayed retry. Reads the current value first since Drift's
+  /// `write` does not support a raw SQL increment expression.
+  Future<void> incrementAttempts(String id) async {
+    final row = await (_db.select(
+      _db.outboxEntries,
+    )..where((t) => t.id.equals(id))).getSingle();
+    await (_db.update(_db.outboxEntries)..where((t) => t.id.equals(id))).write(
+      OutboxEntriesCompanion(attempts: Value(row.attempts + 1)),
     );
   }
 
@@ -155,6 +181,7 @@ class OutboxRecord {
     required this.idempotencyKey,
     required this.sessionId,
     required this.createdAt,
+    this.attempts = 0,
   });
 
   final String id;
@@ -166,4 +193,10 @@ class OutboxRecord {
   final String idempotencyKey;
   final String? sessionId;
   final DateTime createdAt;
+
+  /// Snapshot of `OutboxEntries.attempts` at the time this record was read.
+  /// After a transient-failure retry (see `SyncEngine.flushOutbox`), the
+  /// persisted column is bumped via [OutboxController.incrementAttempts] —
+  /// this field does not auto-refresh.
+  final int attempts;
 }

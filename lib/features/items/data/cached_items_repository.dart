@@ -567,7 +567,7 @@ class CachedItemsRepository implements ItemsRepository {
       entityType: _entityType,
       entityId: id,
       operation: OutboxOperation.update,
-      payload: {'id': id, 'request': request.toJson()},
+      payload: {'id': id, 'kind': 'put', 'request': request.toJson()},
     );
     _fireLocalMutation(groupId, OutboxOperation.update, id);
 
@@ -596,7 +596,7 @@ class CachedItemsRepository implements ItemsRepository {
       entityType: _entityType,
       entityId: id,
       operation: OutboxOperation.update,
-      payload: {'id': id, 'request': request.toJson()},
+      payload: {'id': id, 'kind': 'patch', 'request': request.toJson()},
     );
     _fireLocalMutation(groupId, OutboxOperation.update, id);
 

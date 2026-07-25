@@ -243,5 +243,58 @@ void main() {
       expect(rowFor[first.id]!.status, 'synced');
       expect(rowFor[second.id]!.status, 'pending');
     });
+
+    test('markFailed sets status to failed and excludes the row from '
+        'pendingForActiveGroup', () async {
+      final first = await controller.enqueue(
+        entityType: 'item',
+        entityId: 'a',
+        operation: OutboxOperation.create,
+        payload: {'id': 'a'},
+      );
+      final second = await controller.enqueue(
+        entityType: 'item',
+        entityId: 'b',
+        operation: OutboxOperation.create,
+        payload: {'id': 'b'},
+      );
+
+      await controller.markFailed(first.id);
+
+      final rows = await db.select(db.outboxEntries).get();
+      final rowFor = {for (final r in rows) r.id: r};
+      expect(rowFor[first.id]!.status, 'failed');
+      expect(rowFor[second.id]!.status, 'pending');
+
+      final pending = await controller.pendingForActiveGroup();
+      expect(pending.map((r) => r.id), [second.id]);
+    });
+
+    test('incrementAttempts bumps the attempts column by exactly 1 per '
+        'call', () async {
+      final record = await controller.enqueue(
+        entityType: 'item',
+        entityId: 'a',
+        operation: OutboxOperation.create,
+        payload: {'id': 'a'},
+      );
+
+      var row = await (db.select(
+        db.outboxEntries,
+      )..where((t) => t.id.equals(record.id))).getSingle();
+      expect(row.attempts, 0);
+
+      await controller.incrementAttempts(record.id);
+      row = await (db.select(
+        db.outboxEntries,
+      )..where((t) => t.id.equals(record.id))).getSingle();
+      expect(row.attempts, 1);
+
+      await controller.incrementAttempts(record.id);
+      row = await (db.select(
+        db.outboxEntries,
+      )..where((t) => t.id.equals(record.id))).getSingle();
+      expect(row.attempts, 2);
+    });
   });
 }
