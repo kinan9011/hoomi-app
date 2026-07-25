@@ -1,20 +1,20 @@
 ---
 gsd_state_version: 1.0
 milestone: v8.0
-milestone_name: Offline Mode + Sync
+milestone_name: Offline Mode + Sync (In Progress)
 current_phase: 160
 current_phase_name: sync-engine-items-pilot
 status: complete
-stopped_at: Completed 160-05-PLAN.md (phase close)
-last_updated: "2026-07-25T03:00:00.000Z"
+stopped_at: Phase 164 context gathered
+last_updated: "2026-07-25T12:58:15.406Z"
 last_activity: 2026-07-25
-last_activity_desc: Phase hoomi_app-160 complete (all 5 plans)
+last_activity_desc: Phase hoomi_app-160 execution complete
 progress:
   total_phases: 8
-  completed_phases: 4
-  total_plans: 13
-  completed_plans: 13
-  percent: 50
+  completed_phases: 6
+  total_plans: 28
+  completed_plans: 24
+  percent: 75
 ---
 
 # Project State: Hoomi Flutter App
@@ -96,7 +96,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-07-25T03:00:00.000Z
-Stopped at: Completed 160-05-PLAN.md (phase complete)
-Resume file: None
-
+Last session: 2026-07-25T12:58:15.396Z
+Stopped at: Phase 164 context gathered
+Resume file: .planning/phases/hoomi_app-164-offline-ux-polish-attachment-sync/164-CONTEXT.md
