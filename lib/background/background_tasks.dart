@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer' as developer;
 
 import 'package:dio/dio.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -7,6 +8,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:workmanager/workmanager.dart';
 
 import '../core/env.dart';
+import '../core/offline/attachment_controller.dart';
+import '../core/offline/attachment_upload_queue.dart';
+import '../core/offline/attachment_upload_worker.dart';
 import '../core/offline/hoomi_offline_database.dart';
 import '../core/offline/sync_reconciler.dart';
 import '../features/items/data/group_id_hash.dart';
@@ -250,6 +254,64 @@ Map<String, dynamic> _tryDecode(String json) {
   }
 }
 
+/// Background attachment-resume entry point (OFFUX-05). Drains the durable
+/// attachment upload queue after the cache pull using the same Dio that
+/// [runSyncPull] authenticated.
+///
+/// Defense-in-depth gate checks match [_runSyncPull] — if the developer
+/// force-offline override is active, auth token is missing, or the active
+/// group id is non-positive, the function returns true without touching
+/// the queue or the network. Any error raised during the resume is caught
+/// and logged; the function is best-effort and always returns `true`
+/// regardless of outcome (D-16). The queue's own transitions persist
+/// `updatedAt` and `lastError` for the foreground diagnostics/banner UI
+/// (D-08).
+Future<bool> runAttachmentResume({
+  required Dio dio,
+  required AppDatabase db,
+  required int groupId,
+}) async {
+  try {
+    final prefs = await SharedPreferences.getInstance();
+    if (prefs.getBool(kForceOfflinePrefKey) ?? false) {
+      // Developer forced offline — skip attachment resume entirely.
+      return true;
+    }
+
+    const storage = FlutterSecureStorage();
+    final token = await storage.read(key: 'auth_token');
+    if (token == null || token.isEmpty) {
+      return true;
+    }
+
+    if (groupId <= 0) {
+      return true;
+    }
+
+    final queue = AttachmentUploadQueue(db: db);
+    final transport = DioAttachmentUploadTransport(dio);
+    final worker = AttachmentUploadWorker(queue: queue, transport: transport);
+    final controller = AttachmentController(
+      queue: queue,
+      worker: worker,
+      // ponytail: background isolate has no Riverpod scope, so the
+      // active-group closure receives the hash we already resolved in
+      // [_runSyncPull]. Session id is unavailable in the isolate; the
+      // controller treats it as best-effort and proceeds.
+      activeGroupId: () => groupId,
+      sessionIdProvider: () => null,
+    );
+    await controller.resync();
+  } catch (error, stackTrace) {
+    developer.log(
+      'attachment resume failed',
+      error: error,
+      stackTrace: stackTrace,
+    );
+  }
+  return true;
+}
+
 /// Isolate wrapper for [runSyncPull]. Builds the bare Dio + AppDatabase,
 /// honours the developer force-offline override, reads the auth token /
 /// persisted active group id from SharedPreferences / flutter_secure_storage
@@ -290,6 +352,12 @@ Future<void> _runSyncPull() async {
   final db = AppDatabase();
 
   await runSyncPull(dio: dio, db: db, groupId: groupId);
+
+  // OFFUX-05: extend the existing task to also resume eligible attachment
+  // uploads after the cache pull. No new scheduler — same isolate, same
+  // dependency stack. The resume function does its own gate checks for
+  // defense-in-depth (force-offline / auth / group).
+  await runAttachmentResume(dio: dio, db: db, groupId: groupId);
 }
 
 Future<void> _checkSubscriptionRenewal(
