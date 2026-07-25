@@ -12839,4 +12839,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get requiresConnectionRetry => 'Retry';
+
+  @override
+  String get quickActionsTitle => 'Quick actions';
+
+  @override
+  String get categories => 'Categories';
+
+  @override
+  String get locations => 'Locations';
+
+  @override
+  String get auditLog => 'Audit log';
+
+  @override
+  String get allFood => 'All food';
+
+  @override
+  String get foodNoExpiryItems => 'No food items with an expiry date.';
+
+  @override
+  String get foodWarningsRefreshError => 'Could not refresh food warnings. ';
 }

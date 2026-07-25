@@ -12867,4 +12867,27 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get requiresConnectionRetry => 'Erneut versuchen';
+
+  @override
+  String get quickActionsTitle => 'Schnellaktionen';
+
+  @override
+  String get categories => 'Kategorien';
+
+  @override
+  String get locations => 'Lagerorte';
+
+  @override
+  String get auditLog => 'Änderungsprotokoll';
+
+  @override
+  String get allFood => 'Alle Lebensmittel';
+
+  @override
+  String get foodNoExpiryItems =>
+      'Keine Lebensmittel mit Ablaufdatum vorhanden.';
+
+  @override
+  String get foodWarningsRefreshError =>
+      'Lebensmittelwarnungen konnten nicht aktualisiert werden.';
 }

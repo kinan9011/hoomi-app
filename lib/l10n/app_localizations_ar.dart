@@ -12809,4 +12809,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get requiresConnectionRetry => 'إعادة المحاولة';
+
+  @override
+  String get quickActionsTitle => 'إجراءات سريعة';
+
+  @override
+  String get categories => 'التصنيفات';
+
+  @override
+  String get locations => 'مواقع التخزين';
+
+  @override
+  String get auditLog => 'سجل التغييرات';
+
+  @override
+  String get allFood => 'كل المواد الغذائية';
+
+  @override
+  String get foodNoExpiryItems => 'لا توجد مواد غذائية لها تاريخ انتهاء.';
+
+  @override
+  String get foodWarningsRefreshError => 'تعذر تحديث تحذيرات المواد الغذائية.';
 }

@@ -23575,6 +23575,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retry'**
   String get requiresConnectionRetry;
+
+  /// No description provided for @quickActionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick actions'**
+  String get quickActionsTitle;
+
+  /// No description provided for @categories.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get categories;
+
+  /// No description provided for @locations.
+  ///
+  /// In en, this message translates to:
+  /// **'Locations'**
+  String get locations;
+
+  /// No description provided for @auditLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Audit log'**
+  String get auditLog;
+
+  /// No description provided for @allFood.
+  ///
+  /// In en, this message translates to:
+  /// **'All food'**
+  String get allFood;
+
+  /// No description provided for @foodNoExpiryItems.
+  ///
+  /// In en, this message translates to:
+  /// **'No food items with an expiry date.'**
+  String get foodNoExpiryItems;
+
+  /// No description provided for @foodWarningsRefreshError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not refresh food warnings. '**
+  String get foodWarningsRefreshError;
 }
 
 class _AppLocalizationsDelegate

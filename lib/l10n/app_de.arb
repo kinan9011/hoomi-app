@@ -802,5 +802,12 @@
   "reportGenerateRequiresConnection": "Ohne Verbindung kann kein neuer Bericht erstellt werden. Bitte erneut verbinden.",
   "requiresConnectionTitle": "Verbindung erforderlich",
   "requiresConnectionBody": "Dieser Bereich benötigt eine Internetverbindung, um aktuelle Daten vom Server zu laden.",
-  "requiresConnectionRetry": "Erneut versuchen"
+  "requiresConnectionRetry": "Erneut versuchen",
+  "quickActionsTitle": "Schnellaktionen",
+  "categories": "Kategorien",
+  "locations": "Lagerorte",
+  "auditLog": "Änderungsprotokoll",
+  "allFood": "Alle Lebensmittel",
+  "foodNoExpiryItems": "Keine Lebensmittel mit Ablaufdatum vorhanden.",
+  "foodWarningsRefreshError": "Lebensmittelwarnungen konnten nicht aktualisiert werden."
 }

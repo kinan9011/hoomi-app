@@ -9074,5 +9074,12 @@
   "requiresConnectionRetry": "Retry",
   "@requiresConnectionRetry": {
     "description": "Retry button on the online-only fallback screen (Phase 162 / ROLLOUT-03)"
-  }
+  },
+  "quickActionsTitle": "Quick actions",
+  "categories": "Categories",
+  "locations": "Locations",
+  "auditLog": "Audit log",
+  "allFood": "All food",
+  "foodNoExpiryItems": "No food items with an expiry date.",
+  "foodWarningsRefreshError": "Could not refresh food warnings."
 }
