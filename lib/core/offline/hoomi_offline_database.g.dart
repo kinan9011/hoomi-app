@@ -2317,6 +2317,895 @@ class ConflictRecordsCompanion extends UpdateCompanion<ConflictRecord> {
   }
 }
 
+class $AttachmentUploadEntriesTable extends AttachmentUploadEntries
+    with TableInfo<$AttachmentUploadEntriesTable, AttachmentUploadEntry> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AttachmentUploadEntriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _uploadIdMeta = const VerificationMeta(
+    'uploadId',
+  );
+  @override
+  late final GeneratedColumn<String> uploadId = GeneratedColumn<String>(
+    'upload_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _groupIdMeta = const VerificationMeta(
+    'groupId',
+  );
+  @override
+  late final GeneratedColumn<int> groupId = GeneratedColumn<int>(
+    'group_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sessionIdMeta = const VerificationMeta(
+    'sessionId',
+  );
+  @override
+  late final GeneratedColumn<String> sessionId = GeneratedColumn<String>(
+    'session_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _localFilePathMeta = const VerificationMeta(
+    'localFilePath',
+  );
+  @override
+  late final GeneratedColumn<String> localFilePath = GeneratedColumn<String>(
+    'local_file_path',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _targetEntityTypeMeta = const VerificationMeta(
+    'targetEntityType',
+  );
+  @override
+  late final GeneratedColumn<String> targetEntityType = GeneratedColumn<String>(
+    'target_entity_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _targetEntityIdMeta = const VerificationMeta(
+    'targetEntityId',
+  );
+  @override
+  late final GeneratedColumn<String> targetEntityId = GeneratedColumn<String>(
+    'target_entity_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _byteSizeMeta = const VerificationMeta(
+    'byteSize',
+  );
+  @override
+  late final GeneratedColumn<int> byteSize = GeneratedColumn<int>(
+    'byte_size',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _uploadedOffsetMeta = const VerificationMeta(
+    'uploadedOffset',
+  );
+  @override
+  late final GeneratedColumn<int> uploadedOffset = GeneratedColumn<int>(
+    'uploaded_offset',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _completedChunksJsonMeta =
+      const VerificationMeta('completedChunksJson');
+  @override
+  late final GeneratedColumn<String> completedChunksJson =
+      GeneratedColumn<String>(
+        'completed_chunks_json',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: const Constant('[]'),
+      );
+  static const VerificationMeta _retryCountMeta = const VerificationMeta(
+    'retryCount',
+  );
+  @override
+  late final GeneratedColumn<int> retryCount = GeneratedColumn<int>(
+    'retry_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('pending'),
+  );
+  static const VerificationMeta _nextAttemptAtMeta = const VerificationMeta(
+    'nextAttemptAt',
+  );
+  @override
+  late final GeneratedColumn<int> nextAttemptAt = GeneratedColumn<int>(
+    'next_attempt_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _lastErrorMeta = const VerificationMeta(
+    'lastError',
+  );
+  @override
+  late final GeneratedColumn<String> lastError = GeneratedColumn<String>(
+    'last_error',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    uploadId,
+    groupId,
+    sessionId,
+    localFilePath,
+    targetEntityType,
+    targetEntityId,
+    byteSize,
+    uploadedOffset,
+    completedChunksJson,
+    retryCount,
+    status,
+    nextAttemptAt,
+    lastError,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'attachment_upload_entries';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AttachmentUploadEntry> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('upload_id')) {
+      context.handle(
+        _uploadIdMeta,
+        uploadId.isAcceptableOrUnknown(data['upload_id']!, _uploadIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_uploadIdMeta);
+    }
+    if (data.containsKey('group_id')) {
+      context.handle(
+        _groupIdMeta,
+        groupId.isAcceptableOrUnknown(data['group_id']!, _groupIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_groupIdMeta);
+    }
+    if (data.containsKey('session_id')) {
+      context.handle(
+        _sessionIdMeta,
+        sessionId.isAcceptableOrUnknown(data['session_id']!, _sessionIdMeta),
+      );
+    }
+    if (data.containsKey('local_file_path')) {
+      context.handle(
+        _localFilePathMeta,
+        localFilePath.isAcceptableOrUnknown(
+          data['local_file_path']!,
+          _localFilePathMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_localFilePathMeta);
+    }
+    if (data.containsKey('target_entity_type')) {
+      context.handle(
+        _targetEntityTypeMeta,
+        targetEntityType.isAcceptableOrUnknown(
+          data['target_entity_type']!,
+          _targetEntityTypeMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_targetEntityTypeMeta);
+    }
+    if (data.containsKey('target_entity_id')) {
+      context.handle(
+        _targetEntityIdMeta,
+        targetEntityId.isAcceptableOrUnknown(
+          data['target_entity_id']!,
+          _targetEntityIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_targetEntityIdMeta);
+    }
+    if (data.containsKey('byte_size')) {
+      context.handle(
+        _byteSizeMeta,
+        byteSize.isAcceptableOrUnknown(data['byte_size']!, _byteSizeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_byteSizeMeta);
+    }
+    if (data.containsKey('uploaded_offset')) {
+      context.handle(
+        _uploadedOffsetMeta,
+        uploadedOffset.isAcceptableOrUnknown(
+          data['uploaded_offset']!,
+          _uploadedOffsetMeta,
+        ),
+      );
+    }
+    if (data.containsKey('completed_chunks_json')) {
+      context.handle(
+        _completedChunksJsonMeta,
+        completedChunksJson.isAcceptableOrUnknown(
+          data['completed_chunks_json']!,
+          _completedChunksJsonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('retry_count')) {
+      context.handle(
+        _retryCountMeta,
+        retryCount.isAcceptableOrUnknown(data['retry_count']!, _retryCountMeta),
+      );
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    }
+    if (data.containsKey('next_attempt_at')) {
+      context.handle(
+        _nextAttemptAtMeta,
+        nextAttemptAt.isAcceptableOrUnknown(
+          data['next_attempt_at']!,
+          _nextAttemptAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('last_error')) {
+      context.handle(
+        _lastErrorMeta,
+        lastError.isAcceptableOrUnknown(data['last_error']!, _lastErrorMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {uploadId};
+  @override
+  AttachmentUploadEntry map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AttachmentUploadEntry(
+      uploadId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}upload_id'],
+      )!,
+      groupId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}group_id'],
+      )!,
+      sessionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}session_id'],
+      ),
+      localFilePath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}local_file_path'],
+      )!,
+      targetEntityType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}target_entity_type'],
+      )!,
+      targetEntityId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}target_entity_id'],
+      )!,
+      byteSize: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}byte_size'],
+      )!,
+      uploadedOffset: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}uploaded_offset'],
+      )!,
+      completedChunksJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}completed_chunks_json'],
+      )!,
+      retryCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}retry_count'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      nextAttemptAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}next_attempt_at'],
+      ),
+      lastError: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}last_error'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $AttachmentUploadEntriesTable createAlias(String alias) {
+    return $AttachmentUploadEntriesTable(attachedDatabase, alias);
+  }
+}
+
+class AttachmentUploadEntry extends DataClass
+    implements Insertable<AttachmentUploadEntry> {
+  final String uploadId;
+  final int groupId;
+  final String? sessionId;
+  final String localFilePath;
+  final String targetEntityType;
+  final String targetEntityId;
+  final int byteSize;
+  final int uploadedOffset;
+  final String completedChunksJson;
+  final int retryCount;
+  final String status;
+  final int? nextAttemptAt;
+  final String? lastError;
+  final int createdAt;
+  final int updatedAt;
+  const AttachmentUploadEntry({
+    required this.uploadId,
+    required this.groupId,
+    this.sessionId,
+    required this.localFilePath,
+    required this.targetEntityType,
+    required this.targetEntityId,
+    required this.byteSize,
+    required this.uploadedOffset,
+    required this.completedChunksJson,
+    required this.retryCount,
+    required this.status,
+    this.nextAttemptAt,
+    this.lastError,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['upload_id'] = Variable<String>(uploadId);
+    map['group_id'] = Variable<int>(groupId);
+    if (!nullToAbsent || sessionId != null) {
+      map['session_id'] = Variable<String>(sessionId);
+    }
+    map['local_file_path'] = Variable<String>(localFilePath);
+    map['target_entity_type'] = Variable<String>(targetEntityType);
+    map['target_entity_id'] = Variable<String>(targetEntityId);
+    map['byte_size'] = Variable<int>(byteSize);
+    map['uploaded_offset'] = Variable<int>(uploadedOffset);
+    map['completed_chunks_json'] = Variable<String>(completedChunksJson);
+    map['retry_count'] = Variable<int>(retryCount);
+    map['status'] = Variable<String>(status);
+    if (!nullToAbsent || nextAttemptAt != null) {
+      map['next_attempt_at'] = Variable<int>(nextAttemptAt);
+    }
+    if (!nullToAbsent || lastError != null) {
+      map['last_error'] = Variable<String>(lastError);
+    }
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
+    return map;
+  }
+
+  AttachmentUploadEntriesCompanion toCompanion(bool nullToAbsent) {
+    return AttachmentUploadEntriesCompanion(
+      uploadId: Value(uploadId),
+      groupId: Value(groupId),
+      sessionId: sessionId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sessionId),
+      localFilePath: Value(localFilePath),
+      targetEntityType: Value(targetEntityType),
+      targetEntityId: Value(targetEntityId),
+      byteSize: Value(byteSize),
+      uploadedOffset: Value(uploadedOffset),
+      completedChunksJson: Value(completedChunksJson),
+      retryCount: Value(retryCount),
+      status: Value(status),
+      nextAttemptAt: nextAttemptAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(nextAttemptAt),
+      lastError: lastError == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastError),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory AttachmentUploadEntry.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AttachmentUploadEntry(
+      uploadId: serializer.fromJson<String>(json['uploadId']),
+      groupId: serializer.fromJson<int>(json['groupId']),
+      sessionId: serializer.fromJson<String?>(json['sessionId']),
+      localFilePath: serializer.fromJson<String>(json['localFilePath']),
+      targetEntityType: serializer.fromJson<String>(json['targetEntityType']),
+      targetEntityId: serializer.fromJson<String>(json['targetEntityId']),
+      byteSize: serializer.fromJson<int>(json['byteSize']),
+      uploadedOffset: serializer.fromJson<int>(json['uploadedOffset']),
+      completedChunksJson: serializer.fromJson<String>(
+        json['completedChunksJson'],
+      ),
+      retryCount: serializer.fromJson<int>(json['retryCount']),
+      status: serializer.fromJson<String>(json['status']),
+      nextAttemptAt: serializer.fromJson<int?>(json['nextAttemptAt']),
+      lastError: serializer.fromJson<String?>(json['lastError']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'uploadId': serializer.toJson<String>(uploadId),
+      'groupId': serializer.toJson<int>(groupId),
+      'sessionId': serializer.toJson<String?>(sessionId),
+      'localFilePath': serializer.toJson<String>(localFilePath),
+      'targetEntityType': serializer.toJson<String>(targetEntityType),
+      'targetEntityId': serializer.toJson<String>(targetEntityId),
+      'byteSize': serializer.toJson<int>(byteSize),
+      'uploadedOffset': serializer.toJson<int>(uploadedOffset),
+      'completedChunksJson': serializer.toJson<String>(completedChunksJson),
+      'retryCount': serializer.toJson<int>(retryCount),
+      'status': serializer.toJson<String>(status),
+      'nextAttemptAt': serializer.toJson<int?>(nextAttemptAt),
+      'lastError': serializer.toJson<String?>(lastError),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+    };
+  }
+
+  AttachmentUploadEntry copyWith({
+    String? uploadId,
+    int? groupId,
+    Value<String?> sessionId = const Value.absent(),
+    String? localFilePath,
+    String? targetEntityType,
+    String? targetEntityId,
+    int? byteSize,
+    int? uploadedOffset,
+    String? completedChunksJson,
+    int? retryCount,
+    String? status,
+    Value<int?> nextAttemptAt = const Value.absent(),
+    Value<String?> lastError = const Value.absent(),
+    int? createdAt,
+    int? updatedAt,
+  }) => AttachmentUploadEntry(
+    uploadId: uploadId ?? this.uploadId,
+    groupId: groupId ?? this.groupId,
+    sessionId: sessionId.present ? sessionId.value : this.sessionId,
+    localFilePath: localFilePath ?? this.localFilePath,
+    targetEntityType: targetEntityType ?? this.targetEntityType,
+    targetEntityId: targetEntityId ?? this.targetEntityId,
+    byteSize: byteSize ?? this.byteSize,
+    uploadedOffset: uploadedOffset ?? this.uploadedOffset,
+    completedChunksJson: completedChunksJson ?? this.completedChunksJson,
+    retryCount: retryCount ?? this.retryCount,
+    status: status ?? this.status,
+    nextAttemptAt: nextAttemptAt.present
+        ? nextAttemptAt.value
+        : this.nextAttemptAt,
+    lastError: lastError.present ? lastError.value : this.lastError,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  AttachmentUploadEntry copyWithCompanion(
+    AttachmentUploadEntriesCompanion data,
+  ) {
+    return AttachmentUploadEntry(
+      uploadId: data.uploadId.present ? data.uploadId.value : this.uploadId,
+      groupId: data.groupId.present ? data.groupId.value : this.groupId,
+      sessionId: data.sessionId.present ? data.sessionId.value : this.sessionId,
+      localFilePath: data.localFilePath.present
+          ? data.localFilePath.value
+          : this.localFilePath,
+      targetEntityType: data.targetEntityType.present
+          ? data.targetEntityType.value
+          : this.targetEntityType,
+      targetEntityId: data.targetEntityId.present
+          ? data.targetEntityId.value
+          : this.targetEntityId,
+      byteSize: data.byteSize.present ? data.byteSize.value : this.byteSize,
+      uploadedOffset: data.uploadedOffset.present
+          ? data.uploadedOffset.value
+          : this.uploadedOffset,
+      completedChunksJson: data.completedChunksJson.present
+          ? data.completedChunksJson.value
+          : this.completedChunksJson,
+      retryCount: data.retryCount.present
+          ? data.retryCount.value
+          : this.retryCount,
+      status: data.status.present ? data.status.value : this.status,
+      nextAttemptAt: data.nextAttemptAt.present
+          ? data.nextAttemptAt.value
+          : this.nextAttemptAt,
+      lastError: data.lastError.present ? data.lastError.value : this.lastError,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AttachmentUploadEntry(')
+          ..write('uploadId: $uploadId, ')
+          ..write('groupId: $groupId, ')
+          ..write('sessionId: $sessionId, ')
+          ..write('localFilePath: $localFilePath, ')
+          ..write('targetEntityType: $targetEntityType, ')
+          ..write('targetEntityId: $targetEntityId, ')
+          ..write('byteSize: $byteSize, ')
+          ..write('uploadedOffset: $uploadedOffset, ')
+          ..write('completedChunksJson: $completedChunksJson, ')
+          ..write('retryCount: $retryCount, ')
+          ..write('status: $status, ')
+          ..write('nextAttemptAt: $nextAttemptAt, ')
+          ..write('lastError: $lastError, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    uploadId,
+    groupId,
+    sessionId,
+    localFilePath,
+    targetEntityType,
+    targetEntityId,
+    byteSize,
+    uploadedOffset,
+    completedChunksJson,
+    retryCount,
+    status,
+    nextAttemptAt,
+    lastError,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AttachmentUploadEntry &&
+          other.uploadId == this.uploadId &&
+          other.groupId == this.groupId &&
+          other.sessionId == this.sessionId &&
+          other.localFilePath == this.localFilePath &&
+          other.targetEntityType == this.targetEntityType &&
+          other.targetEntityId == this.targetEntityId &&
+          other.byteSize == this.byteSize &&
+          other.uploadedOffset == this.uploadedOffset &&
+          other.completedChunksJson == this.completedChunksJson &&
+          other.retryCount == this.retryCount &&
+          other.status == this.status &&
+          other.nextAttemptAt == this.nextAttemptAt &&
+          other.lastError == this.lastError &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class AttachmentUploadEntriesCompanion
+    extends UpdateCompanion<AttachmentUploadEntry> {
+  final Value<String> uploadId;
+  final Value<int> groupId;
+  final Value<String?> sessionId;
+  final Value<String> localFilePath;
+  final Value<String> targetEntityType;
+  final Value<String> targetEntityId;
+  final Value<int> byteSize;
+  final Value<int> uploadedOffset;
+  final Value<String> completedChunksJson;
+  final Value<int> retryCount;
+  final Value<String> status;
+  final Value<int?> nextAttemptAt;
+  final Value<String?> lastError;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
+  final Value<int> rowid;
+  const AttachmentUploadEntriesCompanion({
+    this.uploadId = const Value.absent(),
+    this.groupId = const Value.absent(),
+    this.sessionId = const Value.absent(),
+    this.localFilePath = const Value.absent(),
+    this.targetEntityType = const Value.absent(),
+    this.targetEntityId = const Value.absent(),
+    this.byteSize = const Value.absent(),
+    this.uploadedOffset = const Value.absent(),
+    this.completedChunksJson = const Value.absent(),
+    this.retryCount = const Value.absent(),
+    this.status = const Value.absent(),
+    this.nextAttemptAt = const Value.absent(),
+    this.lastError = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AttachmentUploadEntriesCompanion.insert({
+    required String uploadId,
+    required int groupId,
+    this.sessionId = const Value.absent(),
+    required String localFilePath,
+    required String targetEntityType,
+    required String targetEntityId,
+    required int byteSize,
+    this.uploadedOffset = const Value.absent(),
+    this.completedChunksJson = const Value.absent(),
+    this.retryCount = const Value.absent(),
+    this.status = const Value.absent(),
+    this.nextAttemptAt = const Value.absent(),
+    this.lastError = const Value.absent(),
+    required int createdAt,
+    required int updatedAt,
+    this.rowid = const Value.absent(),
+  }) : uploadId = Value(uploadId),
+       groupId = Value(groupId),
+       localFilePath = Value(localFilePath),
+       targetEntityType = Value(targetEntityType),
+       targetEntityId = Value(targetEntityId),
+       byteSize = Value(byteSize),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<AttachmentUploadEntry> custom({
+    Expression<String>? uploadId,
+    Expression<int>? groupId,
+    Expression<String>? sessionId,
+    Expression<String>? localFilePath,
+    Expression<String>? targetEntityType,
+    Expression<String>? targetEntityId,
+    Expression<int>? byteSize,
+    Expression<int>? uploadedOffset,
+    Expression<String>? completedChunksJson,
+    Expression<int>? retryCount,
+    Expression<String>? status,
+    Expression<int>? nextAttemptAt,
+    Expression<String>? lastError,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (uploadId != null) 'upload_id': uploadId,
+      if (groupId != null) 'group_id': groupId,
+      if (sessionId != null) 'session_id': sessionId,
+      if (localFilePath != null) 'local_file_path': localFilePath,
+      if (targetEntityType != null) 'target_entity_type': targetEntityType,
+      if (targetEntityId != null) 'target_entity_id': targetEntityId,
+      if (byteSize != null) 'byte_size': byteSize,
+      if (uploadedOffset != null) 'uploaded_offset': uploadedOffset,
+      if (completedChunksJson != null)
+        'completed_chunks_json': completedChunksJson,
+      if (retryCount != null) 'retry_count': retryCount,
+      if (status != null) 'status': status,
+      if (nextAttemptAt != null) 'next_attempt_at': nextAttemptAt,
+      if (lastError != null) 'last_error': lastError,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AttachmentUploadEntriesCompanion copyWith({
+    Value<String>? uploadId,
+    Value<int>? groupId,
+    Value<String?>? sessionId,
+    Value<String>? localFilePath,
+    Value<String>? targetEntityType,
+    Value<String>? targetEntityId,
+    Value<int>? byteSize,
+    Value<int>? uploadedOffset,
+    Value<String>? completedChunksJson,
+    Value<int>? retryCount,
+    Value<String>? status,
+    Value<int?>? nextAttemptAt,
+    Value<String?>? lastError,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return AttachmentUploadEntriesCompanion(
+      uploadId: uploadId ?? this.uploadId,
+      groupId: groupId ?? this.groupId,
+      sessionId: sessionId ?? this.sessionId,
+      localFilePath: localFilePath ?? this.localFilePath,
+      targetEntityType: targetEntityType ?? this.targetEntityType,
+      targetEntityId: targetEntityId ?? this.targetEntityId,
+      byteSize: byteSize ?? this.byteSize,
+      uploadedOffset: uploadedOffset ?? this.uploadedOffset,
+      completedChunksJson: completedChunksJson ?? this.completedChunksJson,
+      retryCount: retryCount ?? this.retryCount,
+      status: status ?? this.status,
+      nextAttemptAt: nextAttemptAt ?? this.nextAttemptAt,
+      lastError: lastError ?? this.lastError,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (uploadId.present) {
+      map['upload_id'] = Variable<String>(uploadId.value);
+    }
+    if (groupId.present) {
+      map['group_id'] = Variable<int>(groupId.value);
+    }
+    if (sessionId.present) {
+      map['session_id'] = Variable<String>(sessionId.value);
+    }
+    if (localFilePath.present) {
+      map['local_file_path'] = Variable<String>(localFilePath.value);
+    }
+    if (targetEntityType.present) {
+      map['target_entity_type'] = Variable<String>(targetEntityType.value);
+    }
+    if (targetEntityId.present) {
+      map['target_entity_id'] = Variable<String>(targetEntityId.value);
+    }
+    if (byteSize.present) {
+      map['byte_size'] = Variable<int>(byteSize.value);
+    }
+    if (uploadedOffset.present) {
+      map['uploaded_offset'] = Variable<int>(uploadedOffset.value);
+    }
+    if (completedChunksJson.present) {
+      map['completed_chunks_json'] = Variable<String>(
+        completedChunksJson.value,
+      );
+    }
+    if (retryCount.present) {
+      map['retry_count'] = Variable<int>(retryCount.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (nextAttemptAt.present) {
+      map['next_attempt_at'] = Variable<int>(nextAttemptAt.value);
+    }
+    if (lastError.present) {
+      map['last_error'] = Variable<String>(lastError.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AttachmentUploadEntriesCompanion(')
+          ..write('uploadId: $uploadId, ')
+          ..write('groupId: $groupId, ')
+          ..write('sessionId: $sessionId, ')
+          ..write('localFilePath: $localFilePath, ')
+          ..write('targetEntityType: $targetEntityType, ')
+          ..write('targetEntityId: $targetEntityId, ')
+          ..write('byteSize: $byteSize, ')
+          ..write('uploadedOffset: $uploadedOffset, ')
+          ..write('completedChunksJson: $completedChunksJson, ')
+          ..write('retryCount: $retryCount, ')
+          ..write('status: $status, ')
+          ..write('nextAttemptAt: $nextAttemptAt, ')
+          ..write('lastError: $lastError, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -2326,6 +3215,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $ConflictRecordsTable conflictRecords = $ConflictRecordsTable(
     this,
   );
+  late final $AttachmentUploadEntriesTable attachmentUploadEntries =
+      $AttachmentUploadEntriesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -2335,6 +3226,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     syncCursors,
     outboxEntries,
     conflictRecords,
+    attachmentUploadEntries,
   ];
 }
 
@@ -3480,6 +4372,429 @@ typedef $$ConflictRecordsTableProcessedTableManager =
       ConflictRecord,
       PrefetchHooks Function()
     >;
+typedef $$AttachmentUploadEntriesTableCreateCompanionBuilder =
+    AttachmentUploadEntriesCompanion Function({
+      required String uploadId,
+      required int groupId,
+      Value<String?> sessionId,
+      required String localFilePath,
+      required String targetEntityType,
+      required String targetEntityId,
+      required int byteSize,
+      Value<int> uploadedOffset,
+      Value<String> completedChunksJson,
+      Value<int> retryCount,
+      Value<String> status,
+      Value<int?> nextAttemptAt,
+      Value<String?> lastError,
+      required int createdAt,
+      required int updatedAt,
+      Value<int> rowid,
+    });
+typedef $$AttachmentUploadEntriesTableUpdateCompanionBuilder =
+    AttachmentUploadEntriesCompanion Function({
+      Value<String> uploadId,
+      Value<int> groupId,
+      Value<String?> sessionId,
+      Value<String> localFilePath,
+      Value<String> targetEntityType,
+      Value<String> targetEntityId,
+      Value<int> byteSize,
+      Value<int> uploadedOffset,
+      Value<String> completedChunksJson,
+      Value<int> retryCount,
+      Value<String> status,
+      Value<int?> nextAttemptAt,
+      Value<String?> lastError,
+      Value<int> createdAt,
+      Value<int> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$AttachmentUploadEntriesTableFilterComposer
+    extends Composer<_$AppDatabase, $AttachmentUploadEntriesTable> {
+  $$AttachmentUploadEntriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get uploadId => $composableBuilder(
+    column: $table.uploadId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get groupId => $composableBuilder(
+    column: $table.groupId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sessionId => $composableBuilder(
+    column: $table.sessionId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get localFilePath => $composableBuilder(
+    column: $table.localFilePath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get targetEntityType => $composableBuilder(
+    column: $table.targetEntityType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get targetEntityId => $composableBuilder(
+    column: $table.targetEntityId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get byteSize => $composableBuilder(
+    column: $table.byteSize,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get uploadedOffset => $composableBuilder(
+    column: $table.uploadedOffset,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get completedChunksJson => $composableBuilder(
+    column: $table.completedChunksJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get retryCount => $composableBuilder(
+    column: $table.retryCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get nextAttemptAt => $composableBuilder(
+    column: $table.nextAttemptAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get lastError => $composableBuilder(
+    column: $table.lastError,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$AttachmentUploadEntriesTableOrderingComposer
+    extends Composer<_$AppDatabase, $AttachmentUploadEntriesTable> {
+  $$AttachmentUploadEntriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get uploadId => $composableBuilder(
+    column: $table.uploadId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get groupId => $composableBuilder(
+    column: $table.groupId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sessionId => $composableBuilder(
+    column: $table.sessionId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get localFilePath => $composableBuilder(
+    column: $table.localFilePath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get targetEntityType => $composableBuilder(
+    column: $table.targetEntityType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get targetEntityId => $composableBuilder(
+    column: $table.targetEntityId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get byteSize => $composableBuilder(
+    column: $table.byteSize,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get uploadedOffset => $composableBuilder(
+    column: $table.uploadedOffset,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get completedChunksJson => $composableBuilder(
+    column: $table.completedChunksJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get retryCount => $composableBuilder(
+    column: $table.retryCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get nextAttemptAt => $composableBuilder(
+    column: $table.nextAttemptAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get lastError => $composableBuilder(
+    column: $table.lastError,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AttachmentUploadEntriesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $AttachmentUploadEntriesTable> {
+  $$AttachmentUploadEntriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get uploadId =>
+      $composableBuilder(column: $table.uploadId, builder: (column) => column);
+
+  GeneratedColumn<int> get groupId =>
+      $composableBuilder(column: $table.groupId, builder: (column) => column);
+
+  GeneratedColumn<String> get sessionId =>
+      $composableBuilder(column: $table.sessionId, builder: (column) => column);
+
+  GeneratedColumn<String> get localFilePath => $composableBuilder(
+    column: $table.localFilePath,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get targetEntityType => $composableBuilder(
+    column: $table.targetEntityType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get targetEntityId => $composableBuilder(
+    column: $table.targetEntityId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get byteSize =>
+      $composableBuilder(column: $table.byteSize, builder: (column) => column);
+
+  GeneratedColumn<int> get uploadedOffset => $composableBuilder(
+    column: $table.uploadedOffset,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get completedChunksJson => $composableBuilder(
+    column: $table.completedChunksJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get retryCount => $composableBuilder(
+    column: $table.retryCount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<int> get nextAttemptAt => $composableBuilder(
+    column: $table.nextAttemptAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get lastError =>
+      $composableBuilder(column: $table.lastError, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$AttachmentUploadEntriesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $AttachmentUploadEntriesTable,
+          AttachmentUploadEntry,
+          $$AttachmentUploadEntriesTableFilterComposer,
+          $$AttachmentUploadEntriesTableOrderingComposer,
+          $$AttachmentUploadEntriesTableAnnotationComposer,
+          $$AttachmentUploadEntriesTableCreateCompanionBuilder,
+          $$AttachmentUploadEntriesTableUpdateCompanionBuilder,
+          (
+            AttachmentUploadEntry,
+            BaseReferences<
+              _$AppDatabase,
+              $AttachmentUploadEntriesTable,
+              AttachmentUploadEntry
+            >,
+          ),
+          AttachmentUploadEntry,
+          PrefetchHooks Function()
+        > {
+  $$AttachmentUploadEntriesTableTableManager(
+    _$AppDatabase db,
+    $AttachmentUploadEntriesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AttachmentUploadEntriesTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$AttachmentUploadEntriesTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$AttachmentUploadEntriesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> uploadId = const Value.absent(),
+                Value<int> groupId = const Value.absent(),
+                Value<String?> sessionId = const Value.absent(),
+                Value<String> localFilePath = const Value.absent(),
+                Value<String> targetEntityType = const Value.absent(),
+                Value<String> targetEntityId = const Value.absent(),
+                Value<int> byteSize = const Value.absent(),
+                Value<int> uploadedOffset = const Value.absent(),
+                Value<String> completedChunksJson = const Value.absent(),
+                Value<int> retryCount = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<int?> nextAttemptAt = const Value.absent(),
+                Value<String?> lastError = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AttachmentUploadEntriesCompanion(
+                uploadId: uploadId,
+                groupId: groupId,
+                sessionId: sessionId,
+                localFilePath: localFilePath,
+                targetEntityType: targetEntityType,
+                targetEntityId: targetEntityId,
+                byteSize: byteSize,
+                uploadedOffset: uploadedOffset,
+                completedChunksJson: completedChunksJson,
+                retryCount: retryCount,
+                status: status,
+                nextAttemptAt: nextAttemptAt,
+                lastError: lastError,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String uploadId,
+                required int groupId,
+                Value<String?> sessionId = const Value.absent(),
+                required String localFilePath,
+                required String targetEntityType,
+                required String targetEntityId,
+                required int byteSize,
+                Value<int> uploadedOffset = const Value.absent(),
+                Value<String> completedChunksJson = const Value.absent(),
+                Value<int> retryCount = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<int?> nextAttemptAt = const Value.absent(),
+                Value<String?> lastError = const Value.absent(),
+                required int createdAt,
+                required int updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => AttachmentUploadEntriesCompanion.insert(
+                uploadId: uploadId,
+                groupId: groupId,
+                sessionId: sessionId,
+                localFilePath: localFilePath,
+                targetEntityType: targetEntityType,
+                targetEntityId: targetEntityId,
+                byteSize: byteSize,
+                uploadedOffset: uploadedOffset,
+                completedChunksJson: completedChunksJson,
+                retryCount: retryCount,
+                status: status,
+                nextAttemptAt: nextAttemptAt,
+                lastError: lastError,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AttachmentUploadEntriesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $AttachmentUploadEntriesTable,
+      AttachmentUploadEntry,
+      $$AttachmentUploadEntriesTableFilterComposer,
+      $$AttachmentUploadEntriesTableOrderingComposer,
+      $$AttachmentUploadEntriesTableAnnotationComposer,
+      $$AttachmentUploadEntriesTableCreateCompanionBuilder,
+      $$AttachmentUploadEntriesTableUpdateCompanionBuilder,
+      (
+        AttachmentUploadEntry,
+        BaseReferences<
+          _$AppDatabase,
+          $AttachmentUploadEntriesTable,
+          AttachmentUploadEntry
+        >,
+      ),
+      AttachmentUploadEntry,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -3492,4 +4807,9 @@ class $AppDatabaseManager {
       $$OutboxEntriesTableTableManager(_db, _db.outboxEntries);
   $$ConflictRecordsTableTableManager get conflictRecords =>
       $$ConflictRecordsTableTableManager(_db, _db.conflictRecords);
+  $$AttachmentUploadEntriesTableTableManager get attachmentUploadEntries =>
+      $$AttachmentUploadEntriesTableTableManager(
+        _db,
+        _db.attachmentUploadEntries,
+      );
 }

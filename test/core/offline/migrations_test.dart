@@ -78,15 +78,62 @@ void main() {
       expect(conflictRows.where((r) => r.groupId == 2), hasLength(1));
     });
 
-    test('fresh AppDatabase starts at schemaVersion=4 with all four tables',
+    test('fresh AppDatabase starts at schemaVersion=6 with all five tables',
         () async {
       final db = AppDatabase.forTesting(NativeDatabase.memory());
       addTearDown(db.close);
-      expect(db.schemaVersion, 5);
+      expect(db.schemaVersion, 6);
       expect(await db.select(db.cachedEntities).get(), isEmpty);
       expect(await db.select(db.syncCursors).get(), isEmpty);
       expect(await db.select(db.outboxEntries).get(), isEmpty);
       expect(await db.select(db.conflictRecords).get(), isEmpty);
+      expect(await db.select(db.attachmentUploadEntries).get(), isEmpty);
+    });
+
+    test('attachment uploads survive app kill + relaunch', () async {
+      final dir = Directory.systemTemp.createTempSync('hoomi_attachment_mig_');
+      final dbFile = File(p.join(dir.path, 'hoomi.db'));
+      addTearDown(() {
+        if (dbFile.existsSync()) dbFile.deleteSync();
+        if (dir.existsSync()) {
+          try {
+            dir.deleteSync(recursive: true);
+          } catch (_) {}
+        }
+      });
+
+      final session1 = AppDatabase.forTesting(NativeDatabase(dbFile));
+      await session1.into(session1.attachmentUploadEntries).insert(
+        AttachmentUploadEntriesCompanion.insert(
+          uploadId: 'attachment-seed-1',
+          groupId: 4,
+          localFilePath: '/tmp/attachment.jpg',
+          targetEntityType: 'item',
+          targetEntityId: 'item-4',
+          byteSize: 100,
+          uploadedOffset: const Value(60),
+          completedChunksJson: const Value('[0,1]'),
+          retryCount: const Value(1),
+          status: const Value('pending'),
+          sessionId: const Value('session-4'),
+          nextAttemptAt: const Value(1800000005),
+          lastError: const Value('temporary'),
+          createdAt: 1800000000,
+          updatedAt: 1800000001,
+        ),
+      );
+      await session1.close();
+
+      final session2 = AppDatabase.forTesting(NativeDatabase(dbFile));
+      addTearDown(session2.close);
+      final row = (await session2.select(session2.attachmentUploadEntries).get())
+          .single;
+      expect(row.uploadId, 'attachment-seed-1');
+      expect(row.groupId, 4);
+      expect(row.uploadedOffset, 60);
+      expect(row.completedChunksJson, '[0,1]');
+      expect(row.retryCount, 1);
+      expect(row.nextAttemptAt, 1800000005);
     });
 
     test('migration v3 to v4 preserves outbox rows and creates conflict table',
@@ -157,9 +204,10 @@ void main() {
 
       final db = AppDatabase.forTesting(NativeDatabase(dbFile));
       addTearDown(db.close);
-      expect(db.schemaVersion, 5);
+      expect(db.schemaVersion, 6);
       expect(await db.select(db.outboxEntries).get(), hasLength(5));
       expect(await db.select(db.conflictRecords).get(), isEmpty);
+      expect(await db.select(db.attachmentUploadEntries).get(), isEmpty);
     });
 
     test('insert into outbox post-migration works', () async {
