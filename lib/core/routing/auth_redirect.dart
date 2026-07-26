@@ -128,6 +128,7 @@ const _protectedPaths = <String>{
   Routes.pantryRoot_,
   Routes.pantryFood_,
   Routes.pantryFoodNew_,
+  Routes.pantryLocations_,
   Routes.pantryFoodCategories_,
   Routes.pantrySupplies_,
   Routes.pantrySuppliesNew_,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'food_list_enums.dart';
 
 export 'food_list_enums.dart' show FoodQuickFilter;
@@ -10,44 +11,69 @@ class FoodQuickFilterChips extends StatelessWidget {
     super.key,
     required this.selected,
     required this.onSelected,
+    this.enabled = true,
+    this.padding = EdgeInsets.zero,
   });
 
   final FoodQuickFilter selected;
   final ValueChanged<FoodQuickFilter> onSelected;
-
-  static const _entries = FoodQuickFilter.values;
+  final bool enabled;
+  final EdgeInsetsGeometry padding;
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 44,
-      child: ListView(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
-        children: [
-          for (final f in _entries) ...[
+    final l10n = AppLocalizations.of(context)!;
+    final entries = <({
+    FoodQuickFilter value,
+    IconData icon,
+    String label,
+    })>[
+      (
+      value: FoodQuickFilter.all,
+      icon: Icons.inventory_2_outlined,
+      label: l10n.foodQuickAll,
+      ),
+      (
+      value: FoodQuickFilter.expiring,
+      icon: Icons.schedule_outlined,
+      label: l10n.foodFilterExpiringSoon,
+      ),
+      (
+      value: FoodQuickFilter.expired,
+      icon: Icons.event_busy_outlined,
+      label: l10n.foodFilterExpired,
+      ),
+      (
+      value: FoodQuickFilter.lowStock,
+      icon: Icons.trending_down_outlined,
+      label: l10n.foodFilterLowStock,
+      ),
+    ];
+
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: padding,
+      child: Row(
+        children: <Widget>[
+          for (var index = 0; index < entries.length; index++) ...<Widget>[
             ChoiceChip(
-              label: Text(_labelFor(f)),
-              selected: selected == f,
-              onSelected: (_) => onSelected(f),
+              avatar: Icon(entries[index].icon, size: 18),
+              label: Text(entries[index].label),
+              selected: selected == entries[index].value,
+              onSelected: enabled
+                  ? (_) => onSelected(entries[index].value)
+                  : null,
+              showCheckmark: false,
+              labelPadding: const EdgeInsetsDirectional.only(
+                start: HoomiSpacing.xs,
+                end: HoomiSpacing.xs,
+              ),
             ),
-            const SizedBox(width: HoomiSpacing.sm),
+            if (index != entries.length - 1)
+              const SizedBox(width: HoomiSpacing.sm),
           ],
         ],
       ),
     );
-  }
-
-  String _labelFor(FoodQuickFilter f) {
-    switch (f) {
-      case FoodQuickFilter.all:
-        return 'All';
-      case FoodQuickFilter.expiring:
-        return 'Expiring';
-      case FoodQuickFilter.fresh:
-        return 'Fresh';
-      case FoodQuickFilter.lowStock:
-        return 'Low stock';
-    }
   }
 }

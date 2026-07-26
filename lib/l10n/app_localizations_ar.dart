@@ -59,10 +59,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get activityReloadAction => 'إعادة تحميل النشاط';
 
   @override
-  String get addCategory => 'Add category';
+  String get addCategory => 'إضافة فئة';
 
   @override
-  String get addFoodItemTooltip => 'Add food item';
+  String get addFoodItemTooltip => 'إضافة عنصر غذائي';
 
   @override
   String get addItemAttachmentTooltip => 'إضافة مرفق';
@@ -879,7 +879,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get collectionsModule => 'المجموعات';
 
   @override
-  String get columns => 'Columns';
+  String get columns => 'الأعمدة';
 
   @override
   String get comingSoon => 'قريبًا';
@@ -1222,7 +1222,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get description => 'Description';
+  String get description => 'الوصف';
 
   @override
   String get desktopLookupButton => 'بحث';
@@ -3063,28 +3063,202 @@ class AppLocalizationsAr extends AppLocalizations {
   String get foodAddItem => 'إضافة عنصر طعام';
 
   @override
+  String get foodAuditActionColumn => 'الإجراء';
+
+  @override
+  String get foodAuditActionConsumed => 'تم الاستهلاك';
+
+  @override
+  String get foodAuditActionCreated => 'تم الإنشاء';
+
+  @override
+  String get foodAuditActionDeleted => 'تم الحذف';
+
+  @override
+  String get foodAuditActionMoved => 'تم النقل';
+
+  @override
+  String get foodAuditActionRestocked => 'تمت إعادة التعبئة';
+
+  @override
+  String get foodAuditActionUpdated => 'تم التحديث';
+
+  @override
   String get foodAuditByLocation => 'حسب الموقع';
+
+  @override
+  String get foodAuditClearFilters => 'مسح البحث وعوامل التصفية';
+
+  @override
+  String get foodAuditClearSearch => 'مسح بحث سجل التدقيق';
+
+  @override
+  String get foodAuditDateColumn => 'التاريخ والوقت';
 
   @override
   String get foodAuditEmpty => 'لا توجد سجلات تدقيق بعد.';
 
   @override
+  String foodAuditEntrySemantics(
+    String item,
+    String action,
+    String quantity,
+    String date,
+  ) {
+    return '$item، $action، $quantity، $date';
+  }
+
+  @override
+  String get foodAuditFilterAction => 'الإجراء';
+
+  @override
+  String get foodAuditFilterAllActions => 'كل الإجراءات';
+
+  @override
+  String get foodAuditFilteredEmptyBody =>
+      'غيّر البحث أو الإجراء أو الفترة الزمنية لعرض المزيد من السجلات.';
+
+  @override
+  String get foodAuditFilteredEmptyTitle => 'لا توجد سجلات تدقيق مطابقة';
+
+  @override
+  String get foodAuditFilterPeriod => 'الفترة الزمنية';
+
+  @override
   String get foodAuditGlobal => 'سجل التدقيق';
+
+  @override
+  String get foodAuditHideFilters => 'إخفاء عوامل التصفية';
+
+  @override
+  String get foodAuditItemColumn => 'العنصر';
+
+  @override
+  String get foodAuditItemTitle => 'سجل تدقيق العنصر';
+
+  @override
+  String get foodAuditLoadError =>
+      'تعذّر تحميل سجل التدقيق. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get foodAuditLoading => 'جارٍ تحميل سجل التدقيق…';
 
   @override
   String get foodAuditLoadMore => 'تحميل المزيد';
 
   @override
+  String get foodAuditNotAvailable => 'غير متوفر';
+
+  @override
+  String get foodAuditPeriodAll => 'كل الوقت';
+
+  @override
+  String get foodAuditPeriodLastSevenDays => 'آخر 7 أيام';
+
+  @override
+  String get foodAuditPeriodLastThirtyDays => 'آخر 30 يومًا';
+
+  @override
+  String get foodAuditPeriodToday => 'اليوم';
+
+  @override
+  String get foodAuditRefreshError =>
+      'تعذّر تحديث سجل التدقيق. ما زالت السجلات المحمّلة سابقًا معروضة.';
+
+  @override
+  String get foodAuditRefreshTooltip => 'تحديث سجل التدقيق';
+
+  @override
+  String foodAuditResultsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count سجل ظاهر',
+      many: '$count سجلًا ظاهرًا',
+      few: '$count سجلات ظاهرة',
+      two: 'سجلان ظاهران',
+      one: 'سجل واحد ظاهر',
+      zero: 'لا توجد سجلات ظاهرة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foodAuditSearchHint =>
+      'ابحث في العناصر أو الإجراءات أو الفئات أو المواقع…';
+
+  @override
+  String get foodAuditSearchLabel => 'البحث في سجل التدقيق';
+
+  @override
+  String get foodAuditShowFilters => 'إظهار عوامل التصفية';
+
+  @override
+  String get foodAuditSortAction => 'الإجراء';
+
+  @override
+  String get foodAuditSortItem => 'اسم العنصر';
+
+  @override
+  String get foodAuditSortNewest => 'الأحدث أولًا';
+
+  @override
+  String get foodAuditSortOldest => 'الأقدم أولًا';
+
+  @override
+  String get foodAuditSortTooltip => 'ترتيب سجلات التدقيق';
+
+  @override
   String get foodAuditTitle => 'سجل تدقيق الطعام';
 
   @override
-  String get foodBarcodeFilled => 'Item details filled from barcode';
+  String get foodAuditUnknownAction => 'تغيير آخر';
 
   @override
-  String get foodBarcodeHint => 'Scan or enter barcode';
+  String get foodAuditViewGridTooltip => 'عرض الشبكة';
 
   @override
-  String get foodBarcodeManualEntry => 'Enter manually';
+  String get foodAuditViewListTooltip => 'عرض القائمة';
+
+  @override
+  String get foodAuditViewTableTooltip => 'عرض الجدول';
+
+  @override
+  String get foodBarcodeFilled => 'تم ملء تفاصيل العنصر من الباركود';
+
+  @override
+  String get foodBarcodeHint => 'امسح الباركود أو أدخله';
+
+  @override
+  String get foodBarcodeManualEntry => 'أدخل البيانات يدويًا';
+
+  @override
+  String get foodBarcodeScannerCameraErrorBody =>
+      'تعذر تشغيل الكاميرا. تحقق مما إذا كان تطبيق آخر يستخدمها، ثم حاول مرة أخرى.';
+
+  @override
+  String get foodBarcodeScannerCameraErrorTitle => 'الكاميرا غير متاحة';
+
+  @override
+  String get foodBarcodeScannerHelp =>
+      'ضع باركوداً واحداً في وسط الإطار. سيتم المسح تلقائياً.';
+
+  @override
+  String get foodBarcodeScannerManualBody =>
+      'اكتب أو الصق القيمة المطبوعة أسفل الباركود.';
+
+  @override
+  String get foodBarcodeScannerManualTitle => 'إدخال الباركود';
+
+  @override
+  String get foodBarcodeScannerPermissionBody =>
+      'اسمح بالوصول إلى الكاميرا للمسح، أو أدخل الباركود يدوياً.';
+
+  @override
+  String get foodBarcodeScannerProcessing => 'تم اكتشاف الباركود';
+
+  @override
+  String get foodBarcodeScannerSwitchCamera => 'تبديل الكاميرا';
 
   @override
   String get foodBarcodeScanning => 'Point camera at barcode';
@@ -3115,7 +3289,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get foodBatchExpiresTomorrow => 'تنتهي غدًا';
 
   @override
-  String get foodBatchExpiryLabel => 'Expiry date';
+  String get foodBatchExpiryLabel => 'تاريخ الانتهاء';
 
   @override
   String get foodBatchFormAddTitle => 'إضافة دفعة غذائية';
@@ -3124,22 +3298,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String get foodBatchFormEditTitle => 'تعديل دفعة غذائية';
 
   @override
-  String get foodBatchLotLabel => 'Lot number';
+  String get foodBatchLotLabel => 'رقم التشغيلة';
 
   @override
-  String get foodBatchManufacturerLabel => 'Manufacturer';
+  String get foodBatchManufacturerLabel => 'الشركة المصنعة';
 
   @override
-  String get foodBatchNotesLabel => 'Batch notes';
+  String get foodBatchNotesLabel => 'ملاحظات الدفعة';
 
   @override
-  String get foodBatchNumberLabel => 'Batch number';
+  String get foodBatchNumberLabel => 'رقم الدفعة';
 
   @override
-  String get foodBatchPriceLabel => 'Price';
+  String get foodBatchPriceInvalid => 'أدخل سعرًا يساوي 0 أو أكثر';
 
   @override
-  String get foodBatchPurchaseDateLabel => 'Purchase date';
+  String get foodBatchPriceLabel => 'السعر';
+
+  @override
+  String get foodBatchPurchaseDateLabel => 'تاريخ الشراء';
 
   @override
   String foodBatchPurchasedOn(String date) {
@@ -3147,16 +3324,112 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get foodBatchQuantityLabel => 'Quantity';
+  String get foodBatchQuantityInvalid => 'أدخل كمية أكبر من 0';
+
+  @override
+  String get foodBatchQuantityLabel => 'الكمية';
 
   @override
   String get foodBatchUnnamed => 'دفعة بلا اسم';
 
   @override
+  String get foodByLocationClearSearch => 'مسح البحث في المواقع';
+
+  @override
   String get foodByLocationEmpty => 'لا توجد مواقع مستخدمة بعد.';
 
   @override
+  String get foodByLocationError => 'تعذّر تحميل المواقع.';
+
+  @override
+  String get foodByLocationFilterAll => 'كل المواقع';
+
+  @override
+  String get foodByLocationFilterAssigned => 'بموقع';
+
+  @override
+  String get foodByLocationFilterUnassigned => 'بدون موقع';
+
+  @override
+  String foodByLocationItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عنصر',
+      many: '$count عنصرًا',
+      few: '$count عناصر',
+      two: 'عنصران',
+      one: 'عنصر واحد',
+      zero: 'لا توجد عناصر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foodByLocationItemsHeader => 'العناصر';
+
+  @override
+  String get foodByLocationLoading => 'جارٍ تحميل المواقع…';
+
+  @override
+  String foodByLocationLocationCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count موقع',
+      many: '$count موقعًا',
+      few: '$count مواقع',
+      two: 'موقعان',
+      one: 'موقع واحد',
+      zero: 'لا توجد مواقع',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get foodByLocationNoLocation => 'بدون موقع';
+
+  @override
+  String get foodByLocationNoResultsBody =>
+      'غيّر البحث أو عوامل التصفية لعرض مواقع أخرى.';
+
+  @override
+  String get foodByLocationNoResultsTitle => 'لا توجد مواقع مطابقة';
+
+  @override
+  String get foodByLocationOpen => 'فتح الموقع';
+
+  @override
+  String get foodByLocationRefreshTooltip => 'تحديث المواقع';
+
+  @override
+  String foodByLocationResultsCount(int shown, int total) {
+    return 'عرض $shown من $total موقعًا';
+  }
+
+  @override
+  String get foodByLocationRetry => 'إعادة المحاولة';
+
+  @override
+  String get foodByLocationSearchHint => 'البحث في المواقع';
+
+  @override
+  String get foodByLocationSortAscending => 'ترتيب تصاعدي';
+
+  @override
+  String get foodByLocationSortDescending => 'ترتيب تنازلي';
+
+  @override
+  String get foodByLocationSortItemCount => 'عدد العناصر';
+
+  @override
+  String get foodByLocationSortName => 'الاسم';
+
+  @override
+  String get foodByLocationSortTooltip => 'ترتيب المواقع';
+
+  @override
+  String get foodByLocationSubtitle => 'تصفّح مخزون الطعام حسب موقع التخزين.';
 
   @override
   String get foodByLocationTitle => 'عناصر حسب الموقع';
@@ -3165,20 +3438,54 @@ class AppLocalizationsAr extends AppLocalizations {
   String get foodCategoriesClearSearch => 'مسح البحث';
 
   @override
-  String get foodCategoriesEmpty => 'No categories yet';
+  String foodCategoriesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count فئة',
+      many: '$count فئة',
+      few: '$count فئات',
+      two: 'فئتان',
+      one: 'فئة واحدة',
+      zero: 'لا توجد فئات',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get foodCategoriesEmptyBody =>
-      'Add categories to organize your food items.';
+  String get foodCategoriesEmpty => 'لا توجد فئات بعد';
 
   @override
-  String get foodCategoriesError => 'Could not load categories.';
+  String get foodCategoriesEmptyBody => 'أضف فئات لتنظيم المواد الغذائية.';
 
   @override
-  String get foodCategoriesLoading => 'Loading categories...';
+  String get foodCategoriesError => 'تعذّر تحميل الفئات.';
 
   @override
-  String get foodCategoriesManage => 'Manage categories';
+  String get foodCategoriesFilterAll => 'الكل';
+
+  @override
+  String get foodCategoriesFilteredEmpty =>
+      'لا توجد فئات مطابقة لعوامل التصفية';
+
+  @override
+  String get foodCategoriesFilteredEmptyBody =>
+      'جرّب بحثًا آخر أو غيّر عامل تصفية الوصف.';
+
+  @override
+  String get foodCategoriesFiltersTooltip => 'تصفية الفئات';
+
+  @override
+  String get foodCategoriesFilterWithDescription => 'مع وصف';
+
+  @override
+  String get foodCategoriesFilterWithoutDescription => 'بلا وصف';
+
+  @override
+  String get foodCategoriesLoading => 'جارٍ تحميل الفئات…';
+
+  @override
+  String get foodCategoriesManage => 'إدارة الفئات';
 
   @override
   String foodCategoriesNoResults(String query) {
@@ -3186,33 +3493,84 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get foodCategoriesRefresh => 'تحديث الفئات';
+
+  @override
   String get foodCategoriesSearchHint => 'ابحث عن فئة';
+
+  @override
+  String get foodCategoriesSortAscending => 'ترتيب من أ إلى ي';
 
   @override
   String get foodCategoriesSortByName => 'ترتيب حسب الاسم';
 
   @override
+  String get foodCategoriesSortDescending => 'ترتيب من ي إلى أ';
+
+  @override
   String get foodCategoriesTitle => 'فئات الطعام';
 
   @override
-  String get foodCategoryDelete => 'Delete category';
+  String get foodCategoriesViewTooltip => 'تغيير طريقة عرض الفئات';
+
+  @override
+  String get foodCategoryCreateSuccess => 'تمت إضافة الفئة';
+
+  @override
+  String get foodCategoryDelete => 'حذف الفئة';
+
+  @override
+  String get foodCategoryDeleteCancel => 'الاحتفاظ بالفئة';
 
   @override
   String foodCategoryDeleteDescription(String name) {
-    return 'Delete \"$name\"? Items in this category will become uncategorized.';
+    return 'هل تريد حذف «$name»؟ ستصبح العناصر الموجودة في هذه الفئة بلا فئة.';
   }
 
   @override
-  String get foodCategoryDeleteSuccess => 'Category deleted';
+  String get foodCategoryDeleteError => 'تعذّر حذف الفئة. حاول مرة أخرى.';
 
   @override
-  String get foodCategoryDeleteTitle => 'Delete category';
+  String get foodCategoryDeleteSuccess => 'تم حذف الفئة';
 
   @override
-  String get foodCategoryEdit => 'Edit';
+  String get foodCategoryDeleteTitle => 'حذف الفئة';
+
+  @override
+  String get foodCategoryEdit => 'تعديل';
+
+  @override
+  String get foodCategoryNameRequired => 'أدخل اسم الفئة.';
+
+  @override
+  String get foodCategoryNoDescription => 'لا يوجد وصف';
+
+  @override
+  String get foodCategorySaveError => 'تعذّر حفظ الفئة. حاول مرة أخرى.';
+
+  @override
+  String get foodCategoryUpdateSuccess => 'تم تحديث الفئة';
+
+  @override
+  String get foodCategoryNone => 'بدون فئة';
+
+  @override
+  String get foodClearDate => 'مسح التاريخ';
 
   @override
   String get foodClearFilters => 'مسح البحث وإعادة ضبط عوامل التصفية';
+
+  @override
+  String get foodColumnsDescription => 'اختر المعلومات التي تظهر في الجدول.';
+
+  @override
+  String get foodColumnsNameRequired => 'يظهر اسم العنصر دائمًا.';
+
+  @override
+  String get foodColumnsTitle => 'أعمدة الجدول';
+
+  @override
+  String get foodClearIcon => 'إزالة الرمز';
 
   @override
   String get foodConsumeAction => 'استهلاك';
@@ -3241,46 +3599,78 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get foodCreateBatchSection => 'First Batch (optional)';
+  String get foodCreateBatchSection => 'الدفعة الأولى (اختياري)';
 
   @override
-  String get foodCreateCta => 'Add Food Item';
+  String get foodCreateBatchSectionBody =>
+      'سجّل كمية الدفعة الأولى وسعرها وتواريخها الآن، أو أضف دفعة لاحقًا.';
 
   @override
-  String get foodCreateError => 'Could not add item. Please try again.';
+  String get foodCreateCta => 'إضافة عنصر غذائي';
 
   @override
-  String get foodCreateSuccess => 'Food item added';
+  String get foodCreateError => 'تعذر إضافة العنصر. حاول مرة أخرى.';
+
+  @override
+  String get foodCreateNotesSectionBody =>
+      'أضف أي تفاصيل تساعد على التعرف على العنصر أو استخدامه.';
+
+  @override
+  String get foodCreateNotesSectionTitle => 'ملاحظات';
+
+  @override
+  String get foodCreateProductSectionBody =>
+      'أضف الاسم والباركود والصورة والوصف.';
+
+  @override
+  String get foodCreateProductSectionTitle => 'تفاصيل العنصر';
+
+  @override
+  String get foodCreateStorageSectionBody =>
+      'اختر مكان العنصر وحد التنبيه عند انخفاض المخزون.';
+
+  @override
+  String get foodCreateStorageSectionTitle => 'التخزين والمخزون';
+
+  @override
+  String get foodCreateSuccess => 'تمت إضافة العنصر الغذائي';
 
   @override
   String foodCreateSuccessWithWarnings(int count) {
-    return 'Item added — $count safety warning(s)';
+    return 'تمت إضافة العنصر — $count تحذير سلامة';
   }
 
   @override
-  String get foodCreateTitle => 'Add Food Item';
+  String get foodCreateTitle => 'إضافة عنصر غذائي';
 
   @override
-  String get foodDashboardEmpty => 'Your pantry is empty';
+  String get foodDashboardEmpty => 'مخزن المؤن فارغ';
 
   @override
   String get foodDashboardEmptyBody =>
-      'Start tracking food items to see expiry alerts and stock levels.';
+      'ابدأ بإضافة المواد الغذائية لتتبع تواريخ الانتهاء ومستويات المخزون.';
 
   @override
-  String get foodDashboardEmptyCta => 'Add food item';
+  String get foodDashboardEmptyCta => 'إضافة عنصر غذائي';
 
   @override
-  String get foodDashboardError => 'Could not load pantry. Try again.';
+  String get foodDashboardError => 'تعذر تحميل المؤن. حاول مرة أخرى.';
 
   @override
-  String get foodDashboardLoading => 'Loading pantry...';
+  String get foodDashboardLoading => 'جارٍ تحميل المؤن…';
 
   @override
-  String get foodDashboardRefreshing => 'Refreshing pantry';
+  String get foodDashboardRefreshing => 'جارٍ تحديث المؤن';
 
   @override
-  String get foodDashboardTitle => 'Pantry';
+  String get foodDashboardSubtitle =>
+      'تتبّع المخزون وتواريخ الانتهاء والمواقع وسلامة الغذاء في مكان واحد.';
+
+  @override
+  String get foodDashboardTitle => 'المؤن';
+
+  @override
+  String get foodDateNotSet => 'غير محدد';
 
   @override
   String get foodDeleteError => 'تعذر حذف العنصر. حاول مرة أخرى.';
@@ -3299,7 +3689,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get foodDeleteSuccess => 'تم حذف العنصر الغذائي';
 
   @override
-  String get foodDescriptionLabel => 'Description';
+  String get foodDescriptionLabel => 'الوصف';
 
   @override
   String get foodDetailAddBatch => 'إضافة دفعة';
@@ -3417,10 +3807,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get foodDetailViewHistory => 'عرض السجل';
 
   @override
+  String get foodEditTitle => 'تعديل عنصر غذائي';
+
+  @override
   String get foodExpiredWarning => 'منتهي الصلاحية';
 
   @override
-  String get foodExpiringSoon => 'Expiring Soon';
+  String get foodExpiringSoon => 'تنتهي قريبًا';
 
   @override
   String get foodExpiringWarning => 'ينتهي قريباً';
@@ -3439,75 +3832,112 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get foodFilterAllLocations => 'All locations';
+  String get foodFilterAllCategories => 'كل الفئات';
 
   @override
-  String get foodFilterApply => 'Apply Filters';
+  String get foodFilterAllLocations => 'كل المواقع';
+
+  @override
+  String get foodFilterAllStatuses => 'كل الحالات';
+
+  @override
+  String get foodFilterApply => 'تطبيق عوامل التصفية';
 
   @override
   String get foodFilterApplyError => 'تعذر تطبيق عوامل التصفية. حاول مرة أخرى.';
 
   @override
-  String get foodFilterCategory => 'Category';
+  String get foodFilterCategory => 'الفئة';
 
   @override
   String get foodFilterClearError =>
       'تم مسح البحث، ولكن تعذر إعادة ضبط عوامل التصفية.';
 
   @override
-  String get foodFilterExpired => 'Expired';
+  String get foodFilterExpired => 'منتهي الصلاحية';
 
   @override
-  String get foodFilterExpiringSoon => 'Expiring Soon';
+  String get foodFilterExpiringSoon => 'ينتهي قريبًا';
 
   @override
-  String get foodFilterItemsTooltip => 'Filter food items';
+  String get foodFilterFresh => 'طازج';
 
   @override
-  String get foodFilterLocation => 'Location';
+  String get foodFilterItemsTooltip => 'تصفية عناصر الطعام';
 
   @override
-  String get foodFilterLowStock => 'Low Stock';
+  String get foodFilterLocation => 'الموقع';
 
   @override
-  String get foodFilterReset => 'Reset Filters';
+  String get foodFilterLocationsError => 'تعذر تحميل المواقع.';
 
   @override
-  String get foodFilterStatus => 'Status';
+  String get foodFilterLocationsLoading => 'جارٍ تحميل المواقع…';
 
   @override
-  String get foodFilterTitle => 'Filter Items';
+  String get foodFilterLowStock => 'مخزون منخفض';
 
   @override
-  String get foodItemsEmpty => 'No food items yet';
+  String get foodFilterNoCategories => 'لا توجد فئات متاحة.';
 
   @override
-  String get foodItemsEmptyBody => 'Tap + to add your first food item.';
+  String get foodFilterReset => 'إعادة ضبط عوامل التصفية';
+
+  @override
+  String get foodFilterStatus => 'الحالة';
+
+  @override
+  String get foodFilterTitle => 'عوامل التصفية';
+
+  @override
+  String get foodIconPickerTitle => 'اختر رمزًا';
+
+  @override
+  String get foodImageRemoveTooltip => 'إزالة صورة المنتج';
+
+  @override
+  String get foodItemOptions => 'خيارات العنصر';
+
+  @override
+  String get foodInventorySubtitle =>
+      'ابحث وصفِّ ورتّب وبدّل طرق العرض من لوحة التحكم نفسها.';
+
+  @override
+  String get foodInventoryTitle => 'مخزون المؤن';
+
+  @override
+  String get foodItemsEmpty => 'لا توجد عناصر طعام بعد';
+
+  @override
+  String get foodItemsEmptyBody => 'أضف أول عنصر طعام إلى مخزونك.';
 
   @override
   String get foodItemsError =>
-      'Could not load food items. Check your connection and try again.';
+      'تعذر تحميل عناصر الطعام. تحقق من الاتصال وحاول مرة أخرى.';
 
   @override
-  String get foodItemsFilteredEmpty => 'No items match your filters';
+  String get foodItemsFilteredEmpty => 'لا توجد عناصر مطابقة';
 
   @override
   String get foodItemsFilteredEmptyBody =>
-      'Try adjusting or clearing your filters.';
+      'غيّر البحث أو عوامل التصفية أو أعد ضبطها.';
 
   @override
-  String get foodItemsLoading => 'Loading food items...';
+  String get foodItemsLoading => 'جارٍ تحميل عناصر الطعام…';
 
   @override
-  String get foodItemsSearchHint => 'Search food items...';
+  String get foodItemsSearchHint => 'ابحث في المواد الغذائية…';
 
   @override
   String get foodItemsSearchLabel => 'البحث في المواد الغذائية';
 
   @override
   String foodItemsShowingCount(int shown, int total) {
-    return 'Showing $shown of $total';
+    return 'عرض $shown من $total';
   }
+
+  @override
+  String get foodItemsSubtitle => 'ابحث في مخزون الطعام وصفِّه وأدِره بسهولة.';
 
   @override
   String get foodItemsTitle => 'عناصر الطعام';
@@ -3518,7 +3948,20 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get foodLowStockThresholdLabel => 'Low stock threshold';
+  String get foodLocationNone => 'بدون موقع';
+
+  @override
+  String get foodLocationSearchHint => 'ابحث في المواقع';
+
+  @override
+  String get foodLocationsEmpty => 'لا توجد مواقع تطابق البحث.';
+
+  @override
+  String get foodLowStockThresholdInvalid =>
+      'أدخل عددًا صحيحًا يساوي 0 أو أكثر';
+
+  @override
+  String get foodLowStockThresholdLabel => 'حد انخفاض المخزون';
 
   @override
   String get foodLowStockWarning => 'مخزون منخفض';
@@ -3538,13 +3981,31 @@ class AppLocalizationsAr extends AppLocalizations {
       'تتبع مخزون الطعام وتواريخ الانتهاء والاستهلاك';
 
   @override
-  String get foodNameLabel => 'Name';
+  String get foodNameLabel => 'الاسم';
+
+  @override
+  String get foodNoCategory => 'بدون فئة';
+
+  @override
+  String get foodNoExpiry => 'بدون تاريخ انتهاء';
+
+  @override
+  String get foodNoExpiryDate => 'لا يوجد تاريخ انتهاء';
+
+  @override
+  String get foodNameRequired => 'أدخل اسمًا';
 
   @override
   String get foodNoExpiryItems => 'لا توجد مواد غذائية لها تاريخ انتهاء.';
 
   @override
-  String get foodNotesLabel => 'Notes';
+  String get foodNoPrice => 'بدون سعر';
+
+  @override
+  String get foodNotesLabel => 'ملاحظات';
+
+  @override
+  String get foodQuickAll => 'كل العناصر';
 
   @override
   String get foodRecentItems => 'Recent Items';
@@ -3562,28 +4023,52 @@ class AppLocalizationsAr extends AppLocalizations {
   String get foodRefreshWarningsFailed => 'تعذر تحديث التنبيهات.';
 
   @override
+  String get foodSaveChanges => 'حفظ التغييرات';
+
+  @override
+  String get foodScannedProduct => 'منتج ممسوح ضوئيًا';
+
+  @override
   String get foodSearchClearTooltip => 'مسح البحث';
 
   @override
-  String get foodSeeAll => 'See all';
+  String get foodSeeAll => 'عرض الكل';
 
   @override
-  String get foodSortBy => 'Sort food items';
+  String get foodSelectCategory => 'اختر فئة';
 
   @override
-  String get foodStatsExpiringSoon => 'Expiring Soon';
+  String get foodSelectIcon => 'اختر رمزًا للطعام';
 
   @override
-  String get foodStatsHealthScore => 'Health Score';
+  String get foodSelectLocation => 'اختر موقعًا';
 
   @override
-  String get foodStatsStockValue => 'Stock Value';
+  String get foodSortAscending => 'تصاعدي';
 
   @override
-  String get foodStatsTotalItems => 'Total Items';
+  String get foodSortBy => 'ترتيب المواد الغذائية';
 
   @override
-  String get foodUnitLabel => 'Unit';
+  String get foodSortDescending => 'تنازلي';
+
+  @override
+  String get foodSortTitle => 'ترتيب العناصر';
+
+  @override
+  String get foodStatsExpiringSoon => 'تنتهي قريبًا';
+
+  @override
+  String get foodStatsHealthScore => 'صحة المخزون';
+
+  @override
+  String get foodStatsStockValue => 'قيمة المخزون';
+
+  @override
+  String get foodStatsTotalItems => 'إجمالي العناصر';
+
+  @override
+  String get foodUnitLabel => 'الوحدة';
 
   @override
   String foodUnitName(String unit) {
@@ -3613,6 +4098,12 @@ class AppLocalizationsAr extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get foodUpdateError => 'تعذر تحديث العنصر. حاول مرة أخرى.';
+
+  @override
+  String get foodUpdateSuccess => 'تم تحديث العنصر الغذائي';
 
   @override
   String get foodViewGrid => 'شبكة';
@@ -5772,6 +6263,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pantryBatchEditAction => 'تعديل';
 
   @override
+  String get pantryBatchesClearFilters => 'مسح عوامل التصفية';
+
+  @override
   String get pantryBatchesEmptyBody => 'أضف دفعة لتتبع المخزون والصلاحية.';
 
   @override
@@ -5784,10 +6278,82 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pantryBatchesError => 'تعذر تحميل الدفعات.';
 
   @override
+  String get pantryBatchesFilterActive => 'نشطة';
+
+  @override
+  String get pantryBatchesFilterAll => 'الكل';
+
+  @override
+  String get pantryBatchesFilterConsumed => 'مستهلكة';
+
+  @override
+  String get pantryBatchesFilterExpired => 'منتهية';
+
+  @override
+  String get pantryBatchesFilterExpiringSoon => 'تنتهي قريبًا';
+
+  @override
   String get pantryBatchesLoading => 'جارٍ تحميل الدفعات...';
 
   @override
+  String get pantryBatchesNoResultsBody =>
+      'غيّر البحث أو عوامل التصفية لعرض دفعات أخرى.';
+
+  @override
+  String get pantryBatchesNoResultsTitle => 'لا توجد دفعات مطابقة';
+
+  @override
+  String pantryBatchesQuantityValue(String quantity) {
+    return 'الكمية: $quantity';
+  }
+
+  @override
+  String get pantryBatchesSearchHint =>
+      'ابحث في الدفعات أو التشغيلات أو المصنّعين أو الملاحظات';
+
+  @override
+  String pantryBatchesShowingCount(int shown, int total) {
+    return 'عرض $shown من $total';
+  }
+
+  @override
+  String get pantryBatchesSortApply => 'تطبيق الترتيب';
+
+  @override
+  String get pantryBatchesSortAscending => 'تصاعدي';
+
+  @override
+  String get pantryBatchesSortButton => 'ترتيب';
+
+  @override
+  String get pantryBatchesSortBy => 'ترتيب الدفعات حسب';
+
+  @override
+  String get pantryBatchesSortDescending => 'تنازلي';
+
+  @override
+  String get pantryBatchesSummaryActive => 'الدفعات النشطة';
+
+  @override
+  String get pantryBatchesSummaryExpired => 'الدفعات المنتهية';
+
+  @override
+  String get pantryBatchesSummaryExpiring => 'تنتهي قريبًا';
+
+  @override
+  String get pantryBatchesSummaryTotal => 'إجمالي الدفعات';
+
+  @override
   String get pantryBatchesTitle => 'الدفعات';
+
+  @override
+  String get pantryBatchesViewGrid => 'شبكة';
+
+  @override
+  String get pantryBatchesViewList => 'قائمة';
+
+  @override
+  String get pantryBatchesViewTable => 'جدول';
 
   @override
   String get pantryBatchExpiryDateLabel => 'تاريخ انتهاء الصلاحية (اختياري)';
@@ -10387,7 +10953,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get scanAddItemButton => 'إضافة عنصر';
 
   @override
-  String get scanBarcode => 'Scan barcode';
+  String get scanBarcode => 'مسح الباركود';
 
   @override
   String get scanInstruction => 'وجّه الكاميرا إلى رمز QR أو باركود';

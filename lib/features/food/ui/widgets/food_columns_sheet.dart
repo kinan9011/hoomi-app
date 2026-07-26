@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'food_list_enums.dart';
@@ -23,97 +24,136 @@ class _FoodColumnsSheetState extends State<FoodColumnsSheet> {
   @override
   void initState() {
     super.initState();
-    _selectedColumns = Set.from(widget.initialColumns);
-  }
-
-  String _getColumnName(FoodTableColumn column) {
-    switch (column) {
-      case FoodTableColumn.name:
-        return 'Name';
-      case FoodTableColumn.category:
-        return 'Category';
-      case FoodTableColumn.quantity:
-        return 'Quantity';
-      case FoodTableColumn.price:
-        return 'Price';
-      case FoodTableColumn.expiry:
-        return 'Expiry Date';
-      case FoodTableColumn.location:
-        return 'Location';
-    }
+    _selectedColumns = <FoodTableColumn>{
+      FoodTableColumn.name,
+      ...widget.initialColumns,
+    };
   }
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
     final l10n = AppLocalizations.of(context)!;
 
     return SafeArea(
-      child: Padding(
-        padding: EdgeInsets.only(
-          bottom: MediaQuery.of(context).viewInsets.bottom,
+      top: false,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.sizeOf(context).height * 0.88,
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
+          children: <Widget>[
             Padding(
               padding: const EdgeInsets.fromLTRB(
                 HoomiSpacing.md,
-                HoomiSpacing.md,
-                HoomiSpacing.md,
-                0,
+                HoomiSpacing.xs,
+                HoomiSpacing.sm,
+                HoomiSpacing.sm,
               ),
               child: Row(
-                children: [
-                  Text(
-                    'Select Columns', // Fallback, no localization string defined yet
-                    style: Theme.of(context).textTheme.titleLarge,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Text(
+                          l10n.foodColumnsTitle,
+                          style: theme.textTheme.headlineSmall?.copyWith(
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        const SizedBox(height: HoomiSpacing.xs),
+                        Text(
+                          l10n.foodColumnsDescription,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                  const Spacer(),
                   IconButton(
-                    icon: const Icon(Icons.close),
+                    tooltip: l10n.cancel,
                     onPressed: () => Navigator.of(context).pop(),
+                    icon: const Icon(Icons.close),
                   ),
                 ],
               ),
             ),
-            const Divider(),
+            Divider(height: 1, color: colorScheme.outlineVariant),
             Flexible(
               child: ListView(
                 shrinkWrap: true,
-                children: FoodTableColumn.values.map((col) {
-                  return CheckboxListTile(
-                    title: Text(_getColumnName(col)),
-                    value: _selectedColumns.contains(col),
-                    onChanged: (selected) {
-                      setState(() {
-                        if (selected == true) {
-                          _selectedColumns.add(col);
-                        } else {
-                          // Prevent unselecting all columns
-                          if (_selectedColumns.length > 1) {
-                            _selectedColumns.remove(col);
+                padding: const EdgeInsets.symmetric(
+                  vertical: HoomiSpacing.sm,
+                ),
+                children: <Widget>[
+                  for (final column in FoodTableColumn.values)
+                    CheckboxListTile(
+                      secondary: Icon(_iconFor(column)),
+                      title: Text(_labelFor(l10n, column)),
+                      subtitle: column == FoodTableColumn.name
+                          ? Text(l10n.foodColumnsNameRequired)
+                          : null,
+                      value: _selectedColumns.contains(column),
+                      onChanged: column == FoodTableColumn.name
+                          ? null
+                          : (selected) {
+                        setState(() {
+                          if (selected == true) {
+                            _selectedColumns.add(column);
+                          } else {
+                            _selectedColumns.remove(column);
                           }
-                        }
-                      });
-                    },
-                  );
-                }).toList(),
+                        });
+                      },
+                    ),
+                ],
               ),
             ),
+            Divider(height: 1, color: colorScheme.outlineVariant),
             Padding(
               padding: const EdgeInsets.all(HoomiSpacing.md),
-              child: FilledButton(
+              child: FilledButton.icon(
                 onPressed: () {
-                  widget.onApply(_selectedColumns);
+                  widget.onApply(Set<FoodTableColumn>.unmodifiable(
+                    _selectedColumns,
+                  ));
                   Navigator.of(context).pop();
                 },
-                child: const Text('Apply'),
+                icon: const Icon(Icons.check),
+                label: Text(l10n.apply),
               ),
             ),
           ],
         ),
       ),
     );
+  }
+
+  String _labelFor(AppLocalizations l10n, FoodTableColumn column) {
+    return switch (column) {
+      FoodTableColumn.name => l10n.name,
+      FoodTableColumn.category => l10n.category,
+      FoodTableColumn.quantity => l10n.quantity,
+      FoodTableColumn.price => l10n.price,
+      FoodTableColumn.expiry => l10n.expiry,
+      FoodTableColumn.location => l10n.location,
+    };
+  }
+
+  IconData _iconFor(FoodTableColumn column) {
+    return switch (column) {
+      FoodTableColumn.name => Icons.label_outline,
+      FoodTableColumn.category => Icons.category_outlined,
+      FoodTableColumn.quantity => Icons.inventory_2_outlined,
+      FoodTableColumn.price => Icons.payments_outlined,
+      FoodTableColumn.expiry => Icons.event_outlined,
+      FoodTableColumn.location => Icons.place_outlined,
+    };
   }
 }

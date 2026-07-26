@@ -1,181 +1,306 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
+
 class FoodIconPicker extends StatelessWidget {
   const FoodIconPicker({
     super.key,
     required this.value,
     required this.onChanged,
+    this.size = 56,
   });
 
   final String value;
   final ValueChanged<String> onChanged;
+  final double size;
 
   static const List<String> _icons = [
-    '\u{1F34E}', // red apple
-    '\u{1F34C}', // banana
-    '\u{1F34A}', // orange
-    '\u{1F347}', // grapes
-    '\u{1F350}', // pear
-    '\u{1F351}', // peach
-    '\u{1F353}', // strawberry
-    '\u{1F352}', // cherries
-    '\u{1F34D}', // pineapple
-    '\u{1F96D}', // kiwi
-    '\u{1F349}', // watermelon
-    '\u{1F34B}', // lemon
-    '\u{1F95F}', // egg
-    '\u{1F9C5}', // onion
-    '\u{1F955}', // carrot
-    '\u{1F9C4}', // garlic
-    '\u{1F344}', // mushroom
-    '\u{1F33D}', // ear of corn
-    '\u{1F345}', // tomato
-    '\u{1F346}', // eggplant
-    '\u{1F33E}', // soybean
-    '\u{1F954}', // potato
-    '\u{1F35E}', // bread
-    '\u{1F356}', // meat on bone
-    '\u{1F357}', // poultry leg
-    '\u{1F354}', // hamburger
-    '\u{1F35F}', // fries
-    '\u{1F355}', // pizza
-    '\u{1F37F}', // popcorn
-    '\u{1F363}', // sushi
-    '\u{1F35A}', // cooked rice
-    '\u{1F37C}', // baby bottle
-    '\u{1F95A}', // egg in shell
-    '\u{1F373}', // cooking
-    '\u{1F37D}', // fork+knife+plate
-    '\u{1F969}', // cut of meat
-    '\u{1F953}', // bacon
-    '\u{1F952}', // cucumber
-    '\u{1F951}', // avocado
-    '\u{1F96C}', // leafy green
-    '\u{1F95E}', // pancake
-    '\u{1F9C0}', // cheese wedge
-    '\u{1F36F}', // honey
-    '\u{1F36A}', // cookie
-    '\u{1F370}', // cake
-    '\u{1F36E}', // custard
-    '\u{1F36D}', // lollipop
-    '\u{1F36C}', // candy
-    '\u{1F36B}', // chocolate
-    '\u{1F37A}', // beer
-    '\u{1F375}', // tea
-    '\u{2615}', // hot beverage
-    '\u{1F964}', // beverage cup
-    '\u{1F95B}', // glass of milk
-    '\u{1F9C3}', // beverage can
-    '\u{1F9C9}', // mate
-    '\u{1F9CB}', // ice
-    '\u{1F366}', // soft ice cream
-    '\u{1F367}', // shaved ice
-    '\u{1F368}', // ice cream
-    '\u{1F369}', // doughnut
-    '\u{1F382}', // birthday cake
-    '\u{1F371}', // bento
+    '\u{1F34E}',
+    '\u{1F34C}',
+    '\u{1F34A}',
+    '\u{1F347}',
+    '\u{1F350}',
+    '\u{1F351}',
+    '\u{1F353}',
+    '\u{1F352}',
+    '\u{1F34D}',
+    '\u{1F96D}',
+    '\u{1F349}',
+    '\u{1F34B}',
+    '\u{1F95F}',
+    '\u{1F9C5}',
+    '\u{1F955}',
+    '\u{1F9C4}',
+    '\u{1F344}',
+    '\u{1F33D}',
+    '\u{1F345}',
+    '\u{1F346}',
+    '\u{1F33E}',
+    '\u{1F954}',
+    '\u{1F35E}',
+    '\u{1F356}',
+    '\u{1F357}',
+    '\u{1F354}',
+    '\u{1F35F}',
+    '\u{1F355}',
+    '\u{1F37F}',
+    '\u{1F363}',
+    '\u{1F35A}',
+    '\u{1F37C}',
+    '\u{1F95A}',
+    '\u{1F373}',
+    '\u{1F37D}',
+    '\u{1F969}',
+    '\u{1F953}',
+    '\u{1F952}',
+    '\u{1F951}',
+    '\u{1F96C}',
+    '\u{1F95E}',
+    '\u{1F9C0}',
+    '\u{1F36F}',
+    '\u{1F36A}',
+    '\u{1F370}',
+    '\u{1F36E}',
+    '\u{1F36D}',
+    '\u{1F36C}',
+    '\u{1F36B}',
+    '\u{1F37A}',
+    '\u{1F375}',
+    '\u{2615}',
+    '\u{1F964}',
+    '\u{1F95B}',
+    '\u{1F9C3}',
+    '\u{1F9C9}',
+    '\u{1F9CB}',
+    '\u{1F366}',
+    '\u{1F367}',
+    '\u{1F368}',
+    '\u{1F369}',
+    '\u{1F382}',
+    '\u{1F371}',
   ];
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final colorScheme = Theme.of(context).colorScheme;
     final hasValue = value.isNotEmpty;
-    return InkWell(
-      onTap: () => _show(context),
-      borderRadius: BorderRadius.circular(12),
-      child: Container(
-        width: 56,
-        height: 56,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: hasValue
-              ? Theme.of(context).colorScheme.surfaceContainerHighest
-              : Theme.of(context).colorScheme.surface,
-          border: Border.all(color: Theme.of(context).dividerColor),
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Text(
-          hasValue ? value : '\u{1F37D}',
-          style: const TextStyle(fontSize: 28),
+
+    return Semantics(
+      label: l10n.foodSelectIcon,
+      button: true,
+      child: Tooltip(
+        message: l10n.foodSelectIcon,
+        child: InkWell(
+          onTap: () => _show(context),
+          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
+            width: size,
+            height: size,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: hasValue
+                  ? colorScheme.primaryContainer
+                  : colorScheme.surfaceContainerHighest,
+              border: Border.all(
+                color: hasValue
+                    ? colorScheme.primary
+                    : colorScheme.outlineVariant,
+              ),
+              borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+            ),
+            child: Text(
+              hasValue ? value : '\u{1F37D}',
+              style: TextStyle(fontSize: size * 0.48),
+            ),
+          ),
         ),
       ),
     );
   }
 
   Future<void> _show(BuildContext context) async {
-    final picked = await showModalBottomSheet<String>(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (_) => _IconGrid(icons: _icons, selected: value),
-    );
-    if (picked != null) {
-      onChanged(picked);
+    final isWide = MediaQuery.sizeOf(context).width >= 720;
+    final String? picked;
+
+    if (isWide) {
+      picked = await showDialog<String>(
+        context: context,
+        builder: (dialogContext) => Dialog(
+          clipBehavior: Clip.antiAlias,
+          child: SizedBox(
+            width: 600,
+            height: 620,
+            child: _IconGrid(
+              icons: _icons,
+              selected: value,
+              showDragHandle: false,
+            ),
+          ),
+        ),
+      );
+    } else {
+      picked = await showModalBottomSheet<String>(
+        context: context,
+        isScrollControlled: true,
+        useSafeArea: true,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(HoomiSpacing.radiusXl),
+          ),
+        ),
+        builder: (_) => SizedBox(
+          height: MediaQuery.sizeOf(context).height * 0.72,
+          child: _IconGrid(icons: _icons, selected: value),
+        ),
+      );
     }
+
+    if (picked != null) onChanged(picked);
   }
 }
 
 class _IconGrid extends StatelessWidget {
-  const _IconGrid({required this.icons, required this.selected});
+  const _IconGrid({
+    required this.icons,
+    required this.selected,
+    this.showDragHandle = true,
+  });
 
   final List<String> icons;
   final String selected;
+  final bool showDragHandle;
 
   @override
   Widget build(BuildContext context) {
-    return DraggableScrollableSheet(
-      expand: false,
-      initialChildSize: 0.6,
-      minChildSize: 0.4,
-      maxChildSize: 0.9,
-      builder: (context, controller) => GridView.builder(
-        controller: controller,
-        padding: const EdgeInsets.all(16),
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 6,
-          mainAxisSpacing: 8,
-          crossAxisSpacing: 8,
+    final l10n = AppLocalizations.of(context)!;
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(
+          HoomiSpacing.md,
+          HoomiSpacing.sm,
+          HoomiSpacing.md,
+          HoomiSpacing.md,
         ),
-        itemCount: icons.length + 1,
-        itemBuilder: (_, i) {
-          if (i == 0) {
-            return InkWell(
-              onTap: () => Navigator.of(context).pop(''),
-              borderRadius: BorderRadius.circular(12),
-              child: Container(
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  border: Border.all(color: Theme.of(context).dividerColor),
-                  borderRadius: BorderRadius.circular(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (showDragHandle) ...[
+              Center(
+                child: Container(
+                  width: 36,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: colorScheme.outlineVariant,
+                    borderRadius: BorderRadius.circular(
+                      HoomiSpacing.radiusFull,
+                    ),
+                  ),
                 ),
-                child: const Icon(Icons.block, size: 24),
               ),
-            );
-          }
-          final emoji = icons[i - 1];
-          final isSelected = emoji == selected;
-          return InkWell(
-            onTap: () => Navigator.of(context).pop(emoji),
-            borderRadius: BorderRadius.circular(12),
-            child: Container(
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: isSelected
-                    ? Theme.of(context).colorScheme.primaryContainer
-                    : null,
-                border: Border.all(
-                  color: isSelected
-                      ? Theme.of(context).colorScheme.primary
-                      : Theme.of(context).dividerColor,
-                  width: isSelected ? 2 : 1,
+              const SizedBox(height: HoomiSpacing.md),
+            ] else
+              const SizedBox(height: HoomiSpacing.sm),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    l10n.foodIconPickerTitle,
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
                 ),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Text(emoji, style: const TextStyle(fontSize: 28)),
+                IconButton(
+                  tooltip: l10n.commonClose,
+                  onPressed: () => Navigator.of(context).pop(),
+                  icon: const Icon(Icons.close),
+                ),
+              ],
             ),
-          );
-        },
+            const SizedBox(height: HoomiSpacing.sm),
+            Expanded(
+              child: GridView.builder(
+                gridDelegate:
+                const SliverGridDelegateWithMaxCrossAxisExtent(
+                  maxCrossAxisExtent: 76,
+                  mainAxisSpacing: HoomiSpacing.sm,
+                  crossAxisSpacing: HoomiSpacing.sm,
+                ),
+                itemCount: icons.length + 1,
+                itemBuilder: (context, index) {
+                  if (index == 0) {
+                    return _IconOption(
+                      semanticLabel: l10n.foodClearIcon,
+                      selected: selected.isEmpty,
+                      onTap: () => Navigator.of(context).pop(''),
+                      child: const Icon(Icons.block_outlined),
+                    );
+                  }
+
+                  final emoji = icons[index - 1];
+                  return _IconOption(
+                    semanticLabel: emoji,
+                    selected: emoji == selected,
+                    onTap: () => Navigator.of(context).pop(emoji),
+                    child: Text(
+                      emoji,
+                      style: const TextStyle(fontSize: 28),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _IconOption extends StatelessWidget {
+  const _IconOption({
+    required this.semanticLabel,
+    required this.selected,
+    required this.onTap,
+    required this.child,
+  });
+
+  final String semanticLabel;
+  final bool selected;
+  final VoidCallback onTap;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    return Semantics(
+      label: semanticLabel,
+      selected: selected,
+      button: true,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 160),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: selected ? colorScheme.primaryContainer : null,
+            border: Border.all(
+              color: selected
+                  ? colorScheme.primary
+                  : colorScheme.outlineVariant,
+              width: selected ? 2 : 1,
+            ),
+            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+          ),
+          child: child,
+        ),
       ),
     );
   }

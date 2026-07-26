@@ -47,6 +47,8 @@ class Routes {
   static const String pantryFood_ = '/pantry/food';
   static const pantryFoodNew = RouteRef('/pantry/food/new', []);
   static const String pantryFoodNew_ = '/pantry/food/new';
+  static const pantryLocations = RouteRef('/pantry/food/locations', []);
+  static const String pantryLocations_ = '/pantry/food/locations';
   static const pantryFoodCategories = RouteRef('/pantry/food/categories', []);
   static const String pantryFoodCategories_ = '/pantry/food/categories';
   static const pantryFoodAuditGlobal = RouteRef('/pantry/food/audit', []);
@@ -393,6 +395,7 @@ final routeManifest = <RouteSpec>[
   RouteSpec(id: 'pantryRoot', path: '/pantry', module: 'pantry', screenFactory: (c, s) => screenFactories['pantryRoot']!(c, s), showInDrawer: true, showDrawer: true, showBackButton: false, primary: true, premium: true, parent: null, params: [], redirectTo: null),
   // RRouteSpec(id: 'pantryRootScreen', path: '/pantry', module: 'pantry', screenFactory: (c, s) => screenFactories['pantryRootScreen']!(c, s), showInDrawer: true, showDrawer: true, showBackButton: false, primary: false, premium: true, parent: null, params: [], redirectTo: null),
   RouteSpec(id: 'pantryFood', path: '/pantry/food', module: 'pantry', screenFactory: (c, s) => screenFactories['pantryFood']!(c, s), showInDrawer: true, showDrawer: true, showBackButton: false, primary: true, premium: false, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'pantryLocations', path: '/pantry/food/locations', module: 'pantry', screenFactory: (c, s) => screenFactories['pantryLocations']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: false, primary: false, premium: false, parent: 'pantryFood', params: [], redirectTo: null),
   RouteSpec(id: 'pantryFoodNew', path: '/pantry/food/new', module: 'pantry', screenFactory: (c, s) => screenFactories['pantryFoodNew']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'pantryFood', params: [], redirectTo: null),
   RouteSpec(id: 'pantryFoodCategories', path: '/pantry/food/categories', module: 'pantry', screenFactory: (c, s) => screenFactories['pantryFoodCategories']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'pantryFood', params: [], redirectTo: null),
   RouteSpec(id: 'pantryFoodAuditGlobal', path: '/pantry/food/audit', module: 'pantry', screenFactory: (c, s) => screenFactories['pantryFoodAuditGlobal']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'pantryFood', params: [], redirectTo: null),

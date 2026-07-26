@@ -21,14 +21,18 @@ import 'widgets/food_price_history_section.dart';
 import 'widgets/food_warning_banner.dart';
 
 class FoodItemDetailScreen extends ConsumerWidget {
-  const FoodItemDetailScreen({super.key, required this.itemId});
+  const FoodItemDetailScreen({
+    super.key,
+    required this.itemId,
+    required this.showAppBar,
+  });
 
   final String itemId;
+  final bool showAppBar;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final provider = foodDetailControllerProvider(itemId);
     final state = ref.watch(provider);
     final controller = ref.read(provider.notifier);
@@ -69,7 +73,9 @@ class FoodItemDetailScreen extends ConsumerWidget {
 
     if (state.status == FoodDetailStatus.loading && state.detail == null) {
       return Scaffold(
+        appBar: AppBar(),
         body: SafeArea(
+          // top: false,
           child: LoadingView(
             message: l10n.foodDetailLoading,
             semanticsLabel: l10n.foodDetailLoading,
@@ -80,7 +86,9 @@ class FoodItemDetailScreen extends ConsumerWidget {
 
     if (state.status == FoodDetailStatus.notFound) {
       return Scaffold(
+        appBar: AppBar(),
         body: SafeArea(
+          // top: false,
           child: EmptyStateView(
             icon: Icons.search_off_outlined,
             title: l10n.foodDetailNotFound,
@@ -96,7 +104,9 @@ class FoodItemDetailScreen extends ConsumerWidget {
 
     if (state.status == FoodDetailStatus.failure && state.detail == null) {
       return Scaffold(
+        appBar: AppBar(),
         body: SafeArea(
+          // top: false,
           child: ErrorView(
             message: l10n.foodDetailError,
             retryLabel: l10n.commonRetry,
@@ -107,44 +117,17 @@ class FoodItemDetailScreen extends ConsumerWidget {
     }
 
     final item = state.detail!;
+    final compactActions = MediaQuery.sizeOf(context).width < 600;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(item.name, maxLines: 1, overflow: TextOverflow.ellipsis),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.history_outlined),
-            tooltip: l10n.foodDetailViewHistory,
-            onPressed: () =>
-                context.push(Routes.pantryFoodItemAudit_(id: itemId)),
-          ),
-          IconButton(
-            icon: const Icon(Icons.edit_outlined),
-            tooltip: l10n.foodDetailEditItem,
-            onPressed: () async {
-              await context.push(Routes.pantryFoodEdit_(id: itemId));
-              if (!context.mounted) return;
-              await _refresh(context, ref);
-            },
-          ),
-          IconButton(
-            icon: Icon(
-              Icons.delete_outline,
-              color: _semanticTone(context, colors.danger),
-            ),
-            tooltip: l10n.foodDetailDeleteItem,
-            onPressed: () => _showDeleteItemSheet(context, ref),
-          ),
-        ],
-      ),
+      appBar: showAppBar ? _buildAppBar(context, compactActions, l10n, item.name, ref) : null,
       body: SafeArea(
-        top: false,
+        // top: false,
         child: RefreshIndicator(
           onRefresh: () => _refresh(context, ref),
-          notificationPredicate: (notification) => true,
           child: Center(
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 900),
+              constraints: const BoxConstraints(maxWidth: 1180),
               child: _Body(
                 item: item,
                 state: state,
@@ -153,8 +136,9 @@ class FoodItemDetailScreen extends ConsumerWidget {
                     controller.consumeItem(ConsumeRequest(quantity: quantity)),
                 onAddBatch: (quantity) =>
                     _showBatchFormSheet(context, initialQuantity: quantity),
-                onEditBatch: (batch) =>
-                    _showBatchFormSheet(context, batch: batch),
+                onEditBatch: (batch) async {
+                  await _showBatchFormSheet(context, batch: batch);
+                },
                 onDeleteBatch: (batch) =>
                     _showDeleteBatchSheet(context, ref, batch),
               ),
@@ -163,6 +147,92 @@ class FoodItemDetailScreen extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  PreferredSizeWidget _buildAppBar(BuildContext context,
+      bool compactActions,
+      AppLocalizations l10n,
+      String title,
+      WidgetRef ref) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    return AppBar(
+      leading: const BackButton(),
+      title: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
+      actions: compactActions
+          ? [
+              IconButton(
+                icon: const Icon(Icons.edit_outlined),
+                tooltip: l10n.foodDetailEditItem,
+                onPressed: () => _editItem(context, ref),
+              ),
+              PopupMenuButton<_ItemAction>(
+                tooltip: MaterialLocalizations.of(context).moreButtonTooltip,
+                onSelected: (action) {
+                  switch (action) {
+                    case _ItemAction.history:
+                      context.push(Routes.pantryFoodItemAudit_(id: itemId));
+                      break;
+                    case _ItemAction.delete:
+                      _showDeleteItemSheet(context, ref);
+                      break;
+                  }
+                },
+                itemBuilder: (context) => [
+                  PopupMenuItem(
+                    value: _ItemAction.history,
+                    child: ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: const Icon(Icons.history_outlined),
+                      title: Text(l10n.foodDetailViewHistory),
+                    ),
+                  ),
+                  PopupMenuItem(
+                    value: _ItemAction.delete,
+                    child: ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: Icon(
+                        Icons.delete_outline,
+                        color: _semanticTone(context, colors.danger),
+                      ),
+                      title: Text(
+                        l10n.foodDetailDeleteItem,
+                        style: TextStyle(
+                          color: _semanticTone(context, colors.danger),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ]
+          : [
+              IconButton(
+                icon: const Icon(Icons.history_outlined),
+                tooltip: l10n.foodDetailViewHistory,
+                onPressed: () =>
+                    context.push(Routes.pantryFoodItemAudit_(id: itemId)),
+              ),
+              IconButton(
+                icon: const Icon(Icons.edit_outlined),
+                tooltip: l10n.foodDetailEditItem,
+                onPressed: () => _editItem(context, ref),
+              ),
+              IconButton(
+                icon: Icon(
+                  Icons.delete_outline,
+                  color: _semanticTone(context, colors.danger),
+                ),
+                tooltip: l10n.foodDetailDeleteItem,
+                onPressed: () => _showDeleteItemSheet(context, ref),
+              ),
+            ],
+    );
+  }
+
+  Future<void> _editItem(BuildContext context, WidgetRef ref) async {
+    await context.push(Routes.pantryFoodEdit_(id: itemId));
+    if (!context.mounted) return;
+    await _refresh(context, ref);
   }
 
   Future<void> _refresh(BuildContext context, WidgetRef ref) async {
@@ -202,12 +272,12 @@ class FoodItemDetailScreen extends ConsumerWidget {
     );
   }
 
-  void _showBatchFormSheet(
+  Future<bool> _showBatchFormSheet(
     BuildContext context, {
     num? initialQuantity,
     FoodItemBatchOut? batch,
-  }) {
-    showModalBottomSheet<void>(
+  }) async {
+    final saved = await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
       constraints: const BoxConstraints(maxWidth: 600),
@@ -224,6 +294,7 @@ class FoodItemDetailScreen extends ConsumerWidget {
         batch: batch,
       ),
     );
+    return saved ?? false;
   }
 
   void _showDeleteBatchSheet(
@@ -275,6 +346,8 @@ class FoodItemDetailScreen extends ConsumerWidget {
   }
 }
 
+enum _ItemAction { history, delete }
+
 class _Body extends StatelessWidget {
   const _Body({
     required this.item,
@@ -290,42 +363,30 @@ class _Body extends StatelessWidget {
   final FoodDetailState state;
   final VoidCallback onRefreshWarnings;
   final Future<bool> Function(num quantity) onConsume;
-  final void Function(num quantity) onAddBatch;
-  final void Function(FoodItemBatchOut batch) onEditBatch;
+  final Future<bool> Function(num quantity) onAddBatch;
+  final Future<void> Function(FoodItemBatchOut batch) onEditBatch;
   final void Function(FoodItemBatchOut batch) onDeleteBatch;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final expanded = context.isExpanded;
     final unitName = l10n.foodUnitName(item.unit.name);
-    final horizontalPadding = expanded
+    final horizontalPadding = context.isExpanded
         ? HoomiSpacing.xl
         : context.isMedium
         ? HoomiSpacing.lg
         : HoomiSpacing.md;
-    final hero = _HeroCard(item: item);
-    final stock = _StockStatusCard(item: item, unitName: unitName);
-    final top = expanded
-        ? Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(child: hero),
-              const SizedBox(width: HoomiSpacing.md),
-              Expanded(child: stock),
-            ],
-          )
-        : Column(
-            children: [
-              hero,
-              const SizedBox(height: HoomiSpacing.md),
-              stock,
-            ],
-          );
+    final isRefreshing =
+        state.status == FoodDetailStatus.loading && state.detail != null;
 
     return CustomScrollView(
+      key: PageStorageKey<String>('food-item-detail-${item.id}'),
       physics: const AlwaysScrollableScrollPhysics(),
       slivers: [
+        if (isRefreshing)
+          const SliverToBoxAdapter(
+            child: LinearProgressIndicator(minHeight: 2),
+          ),
         SliverPadding(
           padding: EdgeInsets.fromLTRB(
             horizontalPadding,
@@ -335,7 +396,7 @@ class _Body extends StatelessWidget {
           ),
           sliver: SliverList.list(
             children: [
-              top,
+              _OverviewLayout(item: item, unitName: unitName),
               if (item.warnings.isNotEmpty) ...[
                 const SizedBox(height: HoomiSpacing.md),
                 FoodWarningBanner(
@@ -351,7 +412,10 @@ class _Body extends StatelessWidget {
                 onAddBatch: onAddBatch,
               ),
               const SizedBox(height: HoomiSpacing.xl),
-              _BatchesHeader(count: item.batches.length),
+              _BatchesHeader(
+                count: item.batches.length,
+                onAdd: () => onAddBatch(1),
+              ),
               const SizedBox(height: HoomiSpacing.sm),
             ],
           ),
@@ -389,8 +453,47 @@ class _Body extends StatelessWidget {
   }
 }
 
-class _HeroCard extends StatelessWidget {
-  const _HeroCard({required this.item});
+class _OverviewLayout extends StatelessWidget {
+  const _OverviewLayout({required this.item, required this.unitName});
+
+  final FoodItemOut item;
+  final String unitName;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final useColumns = constraints.maxWidth >= 760;
+        final overview = _ItemOverviewCard(item: item);
+        final stock = _StockSnapshotCard(item: item, unitName: unitName);
+
+        if (!useColumns) {
+          return Column(
+            children: [
+              overview,
+              const SizedBox(height: HoomiSpacing.md),
+              stock,
+            ],
+          );
+        }
+
+        return IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(flex: 3, child: overview),
+              const SizedBox(width: HoomiSpacing.md),
+              Expanded(flex: 2, child: stock),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _ItemOverviewCard extends StatelessWidget {
+  const _ItemOverviewCard({required this.item});
 
   final FoodItemOut item;
 
@@ -399,6 +502,7 @@ class _HeroCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
+    final hasDetails = item.description.isNotEmpty || item.notes.isNotEmpty;
 
     return HoomiCard(
       padding: const EdgeInsets.all(HoomiSpacing.lg),
@@ -411,38 +515,63 @@ class _HeroCard extends StatelessWidget {
               _ItemIcon(icon: item.icon, name: item.name),
               const SizedBox(width: HoomiSpacing.md),
               Expanded(
-                child: Wrap(
-                  spacing: HoomiSpacing.sm,
-                  runSpacing: HoomiSpacing.xs,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    if (item.category != null)
-                      _MetaChip(
-                        icon: Icons.category_outlined,
-                        label: item.category!.name,
+                    Text(
+                      item.name,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: textTheme.headlineSmall?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: Theme.of(context).colorScheme.onSurface,
+                        height: 1.15,
                       ),
-                    _MetaChip(
-                      icon: Icons.place_outlined,
-                      label: item.location?.name ?? l10n.foodDetailNoLocation,
+                    ),
+                    const SizedBox(height: HoomiSpacing.sm),
+                    Wrap(
+                      spacing: HoomiSpacing.sm,
+                      runSpacing: HoomiSpacing.xs,
+                      children: [
+                        if (item.category != null)
+                          _MetaChip(
+                            icon: Icons.category_outlined,
+                            label: item.category!.name,
+                          ),
+                        _MetaChip(
+                          icon: Icons.place_outlined,
+                          label:
+                              item.location?.name ?? l10n.foodDetailNoLocation,
+                        ),
+                      ],
                     ),
                   ],
                 ),
               ),
             ],
           ),
+          if (hasDetails) ...[
+            const SizedBox(height: HoomiSpacing.lg),
+            Divider(height: 1, color: colors.hairlineSoft),
+          ],
           if (item.description.isNotEmpty) ...[
             const SizedBox(height: HoomiSpacing.md),
             Text(
               item.description,
-              style: textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
+              style: textTheme.bodyLarge?.copyWith(
+                color: colors.ink,
+                height: 1.45,
+              ),
             ),
           ],
           if (item.notes.isNotEmpty) ...[
             const SizedBox(height: HoomiSpacing.sm),
             Text(
               item.notes,
-              maxLines: 3,
-              overflow: TextOverflow.ellipsis,
-              style: textTheme.bodySmall?.copyWith(color: colors.inkSoft),
+              style: textTheme.bodyMedium?.copyWith(
+                color: colors.inkSoft,
+                height: 1.4,
+              ),
             ),
           ],
         ],
@@ -468,21 +597,21 @@ class _ItemIcon extends StatelessWidget {
       excludeSemantics: hasIcon,
       label: hasIcon ? name : null,
       child: Container(
-        width: 56,
-        height: 56,
+        width: 64,
+        height: 64,
         alignment: Alignment.center,
         decoration: BoxDecoration(
           color: colors.accentSoft,
           border: Border.all(color: colors.hairlineSoft),
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+          borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
         ),
         child: hasIcon
-            ? Text(icon, style: textTheme.headlineSmall)
+            ? Text(icon, style: textTheme.headlineMedium)
             : Text(
                 name.isEmpty ? '?' : name.characters.first.toUpperCase(),
-                style: textTheme.titleLarge?.copyWith(
+                style: textTheme.headlineSmall?.copyWith(
                   color: colors.accentDeep,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w800,
                 ),
               ),
       ),
@@ -501,8 +630,17 @@ class _MetaChip extends StatelessWidget {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final foreground = colors.inkSoft;
 
-    return ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 260),
+    return Container(
+      constraints: const BoxConstraints(maxWidth: 280),
+      padding: const EdgeInsets.symmetric(
+        horizontal: HoomiSpacing.sm,
+        vertical: HoomiSpacing.xs,
+      ),
+      decoration: BoxDecoration(
+        color: colors.surfaceAlt,
+        border: Border.all(color: colors.hairlineSoft),
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
+      ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -524,8 +662,8 @@ class _MetaChip extends StatelessWidget {
   }
 }
 
-class _StockStatusCard extends StatelessWidget {
-  const _StockStatusCard({required this.item, required this.unitName});
+class _StockSnapshotCard extends StatelessWidget {
+  const _StockSnapshotCard({required this.item, required this.unitName});
 
   final FoodItemOut item;
   final String unitName;
@@ -539,37 +677,78 @@ class _StockStatusCard extends StatelessWidget {
     final quantity = NumberFormat.decimalPattern(locale).format(item.quantity);
     final lowStock =
         item.lowStockThreshold > 0 && item.quantity < item.lowStockThreshold;
+    final reduceMotion =
+        MediaQuery.maybeOf(context)?.disableAnimations ?? false;
 
     return HoomiCard(
       padding: const EdgeInsets.all(HoomiSpacing.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            l10n.foodDetailTotalStock,
-            style: textTheme.labelMedium?.copyWith(
-              color: colors.inkSoft,
-              letterSpacing: 0.4,
-            ),
+          Row(
+            children: [
+              Container(
+                width: 40,
+                height: 40,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: lowStock
+                      ? colors.warning.withValues(alpha: 0.12)
+                      : colors.accentSoft,
+                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                ),
+                child: Icon(
+                  lowStock
+                      ? Icons.inventory_2_outlined
+                      : Icons.inventory_outlined,
+                  color: lowStock
+                      ? _semanticTone(context, colors.warning)
+                      : colors.accentDeep,
+                ),
+              ),
+              const SizedBox(width: HoomiSpacing.sm),
+              Expanded(
+                child: Text(
+                  l10n.foodDetailTotalStock,
+                  style: textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: HoomiSpacing.xs),
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: AlignmentDirectional.centerStart,
-            child: Text(
-              '$quantity $unitName',
-              style: textTheme.displaySmall?.copyWith(
-                color: lowStock
-                    ? _semanticTone(context, colors.warning)
-                    : colors.ink,
-                fontWeight: FontWeight.w700,
+          const SizedBox(height: HoomiSpacing.lg),
+          AnimatedSwitcher(
+            duration: reduceMotion
+                ? Duration.zero
+                : const Duration(milliseconds: 220),
+            transitionBuilder: (child, animation) => FadeTransition(
+              opacity: animation,
+              child: ScaleTransition(
+                scale: Tween<double>(begin: 0.98, end: 1).animate(animation),
+                child: child,
+              ),
+            ),
+            child: FittedBox(
+              key: ValueKey<num>(item.quantity),
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: Text(
+                '$quantity $unitName',
+                style: textTheme.displaySmall?.copyWith(
+                  color: lowStock
+                      ? _semanticTone(context, colors.warning)
+                      : colors.ink,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: -0.8,
+                ),
               ),
             ),
           ),
-          const SizedBox(height: HoomiSpacing.sm),
+          const SizedBox(height: HoomiSpacing.md),
           Wrap(
             spacing: HoomiSpacing.sm,
-            runSpacing: HoomiSpacing.xs,
+            runSpacing: HoomiSpacing.sm,
             children: [
               if (lowStock)
                 _StatusChip(
@@ -579,6 +758,10 @@ class _StockStatusCard extends StatelessWidget {
                 ),
               if (item.expiryDate != null)
                 _ExpiryChip(expiryDate: item.expiryDate!),
+              _NeutralStatusChip(
+                icon: Icons.layers_outlined,
+                label: l10n.foodDetailTotalBatches(item.batches.length),
+              ),
             ],
           ),
           if (item.lowStockThreshold > 0) ...[
@@ -592,9 +775,9 @@ class _StockStatusCard extends StatelessWidget {
             const SizedBox(height: HoomiSpacing.xs),
             Text(
               NumberFormat.simpleCurrency(locale: locale).format(item.price),
-              style: textTheme.bodyMedium?.copyWith(
-                color: colors.inkSoft,
-                fontWeight: FontWeight.w600,
+              style: textTheme.bodyLarge?.copyWith(
+                color: colors.ink,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ],
@@ -619,6 +802,7 @@ class _StatusChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final foreground = _semanticTone(context, color);
     return Semantics(
+      label: label,
       child: Container(
         padding: const EdgeInsets.symmetric(
           horizontal: HoomiSpacing.sm,
@@ -627,7 +811,7 @@ class _StatusChip extends StatelessWidget {
         decoration: BoxDecoration(
           color: color.withValues(alpha: 0.12),
           border: Border.all(color: color.withValues(alpha: 0.35)),
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
+          borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -647,6 +831,19 @@ class _StatusChip extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+class _NeutralStatusChip extends StatelessWidget {
+  const _NeutralStatusChip({required this.icon, required this.label});
+
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    return _StatusChip(icon: icon, label: label, color: colors.inkMuted);
   }
 }
 
@@ -695,46 +892,12 @@ class _StockActionsCard extends StatelessWidget {
   final FoodItemOut item;
   final FoodDetailState state;
   final Future<bool> Function(num quantity) onConsume;
-  final void Function(num quantity) onAddBatch;
+  final Future<bool> Function(num quantity) onAddBatch;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final expanded = context.isExpanded;
-    final add = _Stepper(
-      mode: _StepperMode.restock,
-      available: item.quantity,
-      isSubmitting: state.batchStatus == FoodMutationStatus.submitting,
-      onSubmit: (quantity) {
-        onAddBatch(quantity);
-        return Future.value(true);
-      },
-    );
-    final consume = item.quantity > 0
-        ? _Stepper(
-            mode: _StepperMode.consume,
-            available: item.quantity,
-            isSubmitting: state.consumeStatus == FoodMutationStatus.submitting,
-            onSubmit: onConsume,
-          )
-        : const _NoStockMessage();
-    final body = expanded
-        ? Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(child: add),
-              const SizedBox(width: HoomiSpacing.xl),
-              Expanded(child: consume),
-            ],
-          )
-        : Column(
-            children: [
-              add,
-              const SizedBox(height: HoomiSpacing.lg),
-              consume,
-            ],
-          );
 
     return HoomiCard(
       padding: const EdgeInsets.all(HoomiSpacing.lg),
@@ -743,15 +906,78 @@ class _StockActionsCard extends StatelessWidget {
         children: [
           Text(
             l10n.foodDetailStockActionsSection,
-            style: Theme.of(context).textTheme.labelMedium?.copyWith(
-              color: colors.inkSoft,
-              letterSpacing: 0.4,
-            ),
+            style: Theme.of(
+              context,
+            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: HoomiSpacing.md),
-          body,
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final useColumns = constraints.maxWidth >= 720;
+              final add = _ActionSurface(
+                child: _Stepper(
+                  mode: _StepperMode.restock,
+                  available: item.quantity,
+                  isSubmitting:
+                      state.batchStatus == FoodMutationStatus.submitting,
+                  onSubmit: onAddBatch,
+                ),
+              );
+              final consume = _ActionSurface(
+                child: item.quantity > 0
+                    ? _Stepper(
+                        mode: _StepperMode.consume,
+                        available: item.quantity,
+                        isSubmitting:
+                            state.consumeStatus ==
+                            FoodMutationStatus.submitting,
+                        onSubmit: onConsume,
+                      )
+                    : const _NoStockMessage(),
+              );
+
+              if (!useColumns) {
+                return Column(
+                  children: [
+                    add,
+                    const SizedBox(height: HoomiSpacing.md),
+                    consume,
+                  ],
+                );
+              }
+
+              return Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(child: add),
+                  const SizedBox(width: HoomiSpacing.md),
+                  Expanded(child: consume),
+                ],
+              );
+            },
+          ),
         ],
       ),
+    );
+  }
+}
+
+class _ActionSurface extends StatelessWidget {
+  const _ActionSurface({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    return Container(
+      padding: const EdgeInsets.all(HoomiSpacing.md),
+      decoration: BoxDecoration(
+        color: colors.surfaceAlt,
+        border: Border.all(color: colors.hairlineSoft),
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
+      ),
+      child: child,
     );
   }
 }
@@ -808,7 +1034,8 @@ class _Stepper extends StatefulWidget {
 class _StepperState extends State<_Stepper> {
   late final TextEditingController _quantityController;
   String? _error;
-  bool _initialized = false;
+  Locale? _locale;
+  bool _submitting = false;
 
   bool get _isConsume => widget.mode == _StepperMode.consume;
 
@@ -835,9 +1062,11 @@ class _StepperState extends State<_Stepper> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (_initialized) return;
-    _initialized = true;
-    _setQuantity(_initialQuantity);
+    final locale = Localizations.localeOf(context);
+    if (_locale == locale) return;
+    _locale = locale;
+    final current = _parseQuantity();
+    _setQuantity(current ?? _initialQuantity);
   }
 
   @override
@@ -893,8 +1122,19 @@ class _StepperState extends State<_Stepper> {
       setState(() => _error = l10n.foodDetailQuantityTooLarge);
       return;
     }
-    setState(() => _error = null);
-    final success = await widget.onSubmit(quantity);
+
+    setState(() {
+      _error = null;
+      _submitting = true;
+    });
+
+    var success = false;
+    try {
+      success = await widget.onSubmit(quantity);
+    } finally {
+      if (mounted) setState(() => _submitting = false);
+    }
+
     if (!mounted || !success) return;
     _setQuantity(_initialQuantity);
   }
@@ -905,7 +1145,7 @@ class _StepperState extends State<_Stepper> {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
     final consume = widget.mode == _StepperMode.consume;
-    final disabled = widget.isSubmitting;
+    final disabled = widget.isSubmitting || _submitting;
     final empty = consume && widget.available <= 0;
     final current = _parseQuantity();
     final minimum = (current ?? _minimumQuantity) <= _minimumQuantity;
@@ -914,44 +1154,83 @@ class _StepperState extends State<_Stepper> {
     final fieldLabel = consume
         ? l10n.foodDetailConsumeQuantityLabel
         : l10n.foodDetailAddQuantityLabel;
+    final actionLabel = consume
+        ? l10n.foodDetailConsumeStock
+        : l10n.foodDetailAddStock;
+    final actionIcon = consume
+        ? Icons.remove_done_outlined
+        : Icons.add_box_outlined;
     final buttonTone = consume ? colors.danger : colors.success;
-    final button = FilledButton.icon(
-      icon: Icon(consume ? Icons.remove_done_outlined : Icons.add_box_outlined),
-      label: Text(
-        consume ? l10n.foodDetailConsumeStock : l10n.foodDetailAddStock,
-      ),
+    final reduceMotion =
+        MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+
+    final button = FilledButton(
       style: FilledButton.styleFrom(
         backgroundColor: _semanticFill(context, buttonTone),
         foregroundColor: colors.bg,
-        minimumSize: const Size(0, 48),
+        minimumSize: const Size(0, 50),
       ),
       onPressed: disabled || empty ? null : _submit,
+      child: AnimatedSwitcher(
+        duration: reduceMotion
+            ? Duration.zero
+            : const Duration(milliseconds: 180),
+        child: disabled
+            ? SizedBox(
+                key: const ValueKey<String>('loading'),
+                width: 20,
+                height: 20,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2.2,
+                  color: colors.bg,
+                ),
+              )
+            : Row(
+                key: const ValueKey<String>('label'),
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(actionIcon),
+                  const SizedBox(width: HoomiSpacing.sm),
+                  Flexible(child: Text(actionLabel)),
+                ],
+              ),
+      ),
     );
+
     final controls = Row(
       children: [
         IconButton.filledTonal(
           tooltip: l10n.decreaseQuantityTooltip,
-          icon: const Icon(Icons.remove_circle_outline),
+          icon: const Icon(Icons.remove),
           onPressed: disabled || empty || minimum ? null : () => _bump(-1),
         ),
+        const SizedBox(width: HoomiSpacing.xs),
         Expanded(
           child: TextField(
             controller: _quantityController,
             textAlign: TextAlign.center,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            textInputAction: TextInputAction.done,
             enabled: !disabled && !empty,
+            autocorrect: false,
+            enableSuggestions: false,
             decoration: InputDecoration(
               labelText: fieldLabel,
               errorText: _error,
               isDense: true,
             ),
-            style: textTheme.titleMedium,
+            style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
             onChanged: (_) => setState(() => _error = null),
+            onSubmitted: (_) {
+              if (!disabled && !empty) _submit();
+            },
+            onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
           ),
         ),
+        const SizedBox(width: HoomiSpacing.xs),
         IconButton.filledTonal(
           tooltip: l10n.increaseQuantityTooltip,
-          icon: const Icon(Icons.add_circle_outline),
+          icon: const Icon(Icons.add),
           onPressed: disabled || empty || maximum ? null : () => _bump(1),
         ),
       ],
@@ -962,7 +1241,7 @@ class _StepperState extends State<_Stepper> {
       label: fieldLabel,
       child: LayoutBuilder(
         builder: (context, constraints) {
-          if (constraints.maxWidth < 420) {
+          if (constraints.maxWidth < 430) {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -976,7 +1255,7 @@ class _StepperState extends State<_Stepper> {
             children: [
               Expanded(child: controls),
               const SizedBox(width: HoomiSpacing.sm),
-              button,
+              Flexible(child: button),
             ],
           );
         },
@@ -993,30 +1272,34 @@ class _NoStockMessage extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
-      child: Row(
-        children: [
-          Icon(Icons.info_outline, size: 18, color: colors.inkSoft),
-          const SizedBox(width: HoomiSpacing.sm),
-          Expanded(
-            child: Text(
-              l10n.foodDetailNoStockToConsume,
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall?.copyWith(color: colors.inkSoft),
+    return Semantics(
+      container: true,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
+        child: Row(
+          children: [
+            Icon(Icons.info_outline, size: 20, color: colors.inkSoft),
+            const SizedBox(width: HoomiSpacing.sm),
+            Expanded(
+              child: Text(
+                l10n.foodDetailNoStockToConsume,
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
 }
 
 class _BatchesHeader extends StatelessWidget {
-  const _BatchesHeader({required this.count});
+  const _BatchesHeader({required this.count, required this.onAdd});
 
   final int count;
+  final VoidCallback onAdd;
 
   @override
   Widget build(BuildContext context) {
@@ -1024,19 +1307,49 @@ class _BatchesHeader extends StatelessWidget {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          l10n.foodDetailBatchesSection,
-          style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-        ),
-        const SizedBox(height: 2),
-        Text(
-          l10n.foodDetailTotalBatches(count),
-          style: textTheme.bodySmall?.copyWith(color: colors.inkSoft),
-        ),
-      ],
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final title = Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              l10n.foodDetailBatchesSection,
+              style: textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            const SizedBox(height: 2),
+            Text(
+              l10n.foodDetailTotalBatches(count),
+              style: textTheme.bodySmall?.copyWith(color: colors.inkSoft),
+            ),
+          ],
+        );
+        final button = FilledButton.tonalIcon(
+          onPressed: onAdd,
+          icon: const Icon(Icons.add),
+          label: Text(l10n.foodDetailAddBatch),
+        );
+
+        if (constraints.maxWidth < 420) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              title,
+              const SizedBox(height: HoomiSpacing.md),
+              button,
+            ],
+          );
+        }
+
+        return Row(
+          children: [
+            Expanded(child: title),
+            const SizedBox(width: HoomiSpacing.md),
+            button,
+          ],
+        );
+      },
     );
   }
 }
@@ -1051,7 +1364,7 @@ class _BatchGrid extends StatelessWidget {
 
   final List<FoodItemBatchOut> batches;
   final String unitName;
-  final void Function(FoodItemBatchOut batch) onEdit;
+  final Future<void> Function(FoodItemBatchOut batch) onEdit;
   final void Function(FoodItemBatchOut batch) onDelete;
 
   @override
@@ -1064,24 +1377,11 @@ class _BatchGrid extends StatelessWidget {
         itemBuilder: (context, index) => _buildRow(batches[index]),
       );
     }
-    if (context.isExpanded) {
-      return SliverGrid(
-        gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-          maxCrossAxisExtent: 290,
-          mainAxisExtent: 280,
-          crossAxisSpacing: HoomiSpacing.sm,
-          mainAxisSpacing: HoomiSpacing.sm,
-        ),
-        delegate: SliverChildBuilderDelegate(
-          (context, index) => _buildRow(batches[index]),
-          childCount: batches.length,
-        ),
-      );
-    }
+
     return SliverGrid(
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        mainAxisExtent: 280,
+      gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+        maxCrossAxisExtent: 410,
+        mainAxisExtent: 286,
         crossAxisSpacing: HoomiSpacing.sm,
         mainAxisSpacing: HoomiSpacing.sm,
       ),
@@ -1118,8 +1418,17 @@ class _EmptyBatchesCard extends StatelessWidget {
         builder: (context, constraints) {
           final message = Row(
             children: [
-              Icon(Icons.inventory_2_outlined, color: colors.inkSoft),
-              const SizedBox(width: HoomiSpacing.sm),
+              Container(
+                width: 44,
+                height: 44,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: colors.surfaceAlt,
+                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                ),
+                child: Icon(Icons.inventory_2_outlined, color: colors.inkSoft),
+              ),
+              const SizedBox(width: HoomiSpacing.md),
               Expanded(
                 child: Text(
                   l10n.foodDetailNoBatches,
@@ -1135,7 +1444,7 @@ class _EmptyBatchesCard extends StatelessWidget {
             icon: const Icon(Icons.add),
             label: Text(l10n.foodDetailAddBatch),
           );
-          if (constraints.maxWidth < 460) {
+          if (constraints.maxWidth < 500) {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -1213,7 +1522,7 @@ class _FoodBatchFormSheet extends ConsumerWidget {
           return;
         }
         final messenger = ScaffoldMessenger.of(context);
-        Navigator.of(context).pop();
+        Navigator.of(context).pop(true);
         messenger
           ..clearSnackBars()
           ..showSnackBar(

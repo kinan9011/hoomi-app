@@ -12,8 +12,7 @@ import 'widgets/meal_plan_date_range_picker.dart';
 import 'widgets/meal_plan_day_sheet.dart';
 
 class MealPlanCalendarScreen extends ConsumerStatefulWidget {
-  const MealPlanCalendarScreen({super.key,
-    required this.showAppBar,});
+  const MealPlanCalendarScreen({super.key, required this.showAppBar});
 
   final bool showAppBar;
 
@@ -49,7 +48,7 @@ class _MealPlanCalendarScreenState
 
   String _dateKey(DateTime day) =>
       '${day.year}-${day.month.toString().padLeft(2, '0')}-'
-          '${day.day.toString().padLeft(2, '0')}';
+      '${day.day.toString().padLeft(2, '0')}';
 
   Color _mealSlotColor(MealSlot slot, HoomiColors colors) => switch (slot) {
     MealSlot.breakfast => colors.info,
@@ -98,10 +97,8 @@ class _MealPlanCalendarScreenState
           top: Radius.circular(HoomiSpacing.radiusXl),
         ),
       ),
-      builder: (_) => MealPlanDaySheet(
-        selectedDate: selected,
-        rangeKey: _rangeKey,
-      ),
+      builder: (_) =>
+          MealPlanDaySheet(selectedDate: selected, rangeKey: _rangeKey),
       routeSettings: RouteSettings(name: l10n.mealPlanDaySheetRouteName),
     );
   }
@@ -121,11 +118,11 @@ class _MealPlanCalendarScreenState
   }
 
   Widget _buildCalendar(
-      MealPlanCalendarState state,
-      HoomiColors colors,
-      TextTheme textTheme,
-      AppLocalizations l10n,
-      ) {
+    MealPlanCalendarState state,
+    HoomiColors colors,
+    TextTheme textTheme,
+    AppLocalizations l10n,
+  ) {
     final materialLocalizations = MaterialLocalizations.of(context);
     final textDirection = Directionality.of(context);
     final previousIcon = textDirection == TextDirection.rtl
@@ -150,12 +147,13 @@ class _MealPlanCalendarScreenState
                 IconButton(
                   icon: Icon(previousIcon),
                   tooltip: l10n.mealPlanPreviousMonth,
-                  onPressed: _focusedDay.year == _firstAvailableDay.year &&
-                      _focusedDay.month == _firstAvailableDay.month
+                  onPressed:
+                      _focusedDay.year == _firstAvailableDay.year &&
+                          _focusedDay.month == _firstAvailableDay.month
                       ? null
                       : () => _setFocusedMonth(
-                    DateTime(_focusedDay.year, _focusedDay.month - 1),
-                  ),
+                          DateTime(_focusedDay.year, _focusedDay.month - 1),
+                        ),
                 ),
                 Expanded(
                   child: Semantics(
@@ -172,12 +170,13 @@ class _MealPlanCalendarScreenState
                 IconButton(
                   icon: Icon(nextIcon),
                   tooltip: l10n.mealPlanNextMonth,
-                  onPressed: _focusedDay.year == _lastAvailableDay.year &&
-                      _focusedDay.month == _lastAvailableDay.month
+                  onPressed:
+                      _focusedDay.year == _lastAvailableDay.year &&
+                          _focusedDay.month == _lastAvailableDay.month
                       ? null
                       : () => _setFocusedMonth(
-                    DateTime(_focusedDay.year, _focusedDay.month + 1),
-                  ),
+                          DateTime(_focusedDay.year, _focusedDay.month + 1),
+                        ),
                 ),
               ],
             ),
@@ -185,11 +184,14 @@ class _MealPlanCalendarScreenState
               duration: const Duration(milliseconds: 200),
               child: state.status == MealPlanCalendarStatus.loading
                   ? Semantics(
-                key: const ValueKey('meal-plan-loading'),
-                label: l10n.mealPlanLoading,
-                child: const LinearProgressIndicator(minHeight: 2),
-              )
-                  : const SizedBox(key: ValueKey('meal-plan-loaded'), height: 2),
+                      key: const ValueKey('meal-plan-loading'),
+                      label: l10n.mealPlanLoading,
+                      child: const LinearProgressIndicator(minHeight: 2),
+                    )
+                  : const SizedBox(
+                      key: ValueKey('meal-plan-loaded'),
+                      height: 2,
+                    ),
             ),
             const SizedBox(height: HoomiSpacing.xs),
             TableCalendar<MealPlanOut>(
@@ -202,7 +204,7 @@ class _MealPlanCalendarScreenState
               rowHeight: 52,
               daysOfWeekHeight: 32,
               selectedDayPredicate: (day) =>
-              _selectedDay != null && isSameDay(_selectedDay, day),
+                  _selectedDay != null && isSameDay(_selectedDay, day),
               onDaySelected: (selected, focused) {
                 setState(() {
                   _selectedDay = DateUtils.dateOnly(selected);
@@ -217,8 +219,8 @@ class _MealPlanCalendarScreenState
                   final materialLocalizations = MaterialLocalizations.of(
                     context,
                   );
-                  final label = materialLocalizations
-                      .narrowWeekdays[day.weekday % 7];
+                  final label =
+                      materialLocalizations.narrowWeekdays[day.weekday % 7];
                   return Center(
                     child: Text(
                       label,
@@ -271,23 +273,25 @@ class _MealPlanCalendarScreenState
                 outsideDaysVisible: false,
                 cellMargin: const EdgeInsets.all(4),
                 defaultTextStyle:
-                textTheme.bodyMedium?.copyWith(color: colors.ink) ??
+                    textTheme.bodyMedium?.copyWith(color: colors.ink) ??
                     const TextStyle(),
                 weekendTextStyle:
-                textTheme.bodyMedium?.copyWith(color: colors.ink) ??
+                    textTheme.bodyMedium?.copyWith(color: colors.ink) ??
                     const TextStyle(),
                 disabledTextStyle:
-                textTheme.bodyMedium?.copyWith(color: colors.inkMuted) ??
+                    textTheme.bodyMedium?.copyWith(color: colors.inkMuted) ??
                     const TextStyle(),
-                todayTextStyle: textTheme.bodyMedium?.copyWith(
-                  color: colors.accentInk,
-                  fontWeight: FontWeight.w700,
-                ) ??
+                todayTextStyle:
+                    textTheme.bodyMedium?.copyWith(
+                      color: colors.accentInk,
+                      fontWeight: FontWeight.w700,
+                    ) ??
                     const TextStyle(),
-                selectedTextStyle: textTheme.bodyMedium?.copyWith(
-                  color: colors.accentInk,
-                  fontWeight: FontWeight.w700,
-                ) ??
+                selectedTextStyle:
+                    textTheme.bodyMedium?.copyWith(
+                      color: colors.accentInk,
+                      fontWeight: FontWeight.w700,
+                    ) ??
                     const TextStyle(),
                 todayDecoration: BoxDecoration(
                   color: colors.accent,
@@ -306,10 +310,10 @@ class _MealPlanCalendarScreenState
   }
 
   Widget _buildPageHeader(
-      TextTheme textTheme,
-      HoomiColors colors,
-      AppLocalizations l10n,
-      ) {
+    TextTheme textTheme,
+    HoomiColors colors,
+    AppLocalizations l10n,
+  ) {
     final titleBlock = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -368,10 +372,10 @@ class _MealPlanCalendarScreenState
   }
 
   Widget _buildLegend(
-      HoomiColors colors,
-      TextTheme textTheme,
-      AppLocalizations l10n,
-      ) {
+    HoomiColors colors,
+    TextTheme textTheme,
+    AppLocalizations l10n,
+  ) {
     return Semantics(
       container: true,
       label: l10n.mealPlanLegendTitle,
@@ -392,11 +396,11 @@ class _MealPlanCalendarScreenState
   }
 
   Widget _buildStatusPanel(
-      MealPlanCalendarState state,
-      HoomiColors colors,
-      TextTheme textTheme,
-      AppLocalizations l10n,
-      ) {
+    MealPlanCalendarState state,
+    HoomiColors colors,
+    TextTheme textTheme,
+    AppLocalizations l10n,
+  ) {
     if (state.status == MealPlanCalendarStatus.failure) {
       return _InlineStatusPanel(
         icon: Icons.cloud_off_outlined,
@@ -422,11 +426,11 @@ class _MealPlanCalendarScreenState
   }
 
   Widget _buildCompactContent(
-      MealPlanCalendarState state,
-      HoomiColors colors,
-      TextTheme textTheme,
-      AppLocalizations l10n,
-      ) {
+    MealPlanCalendarState state,
+    HoomiColors colors,
+    TextTheme textTheme,
+    AppLocalizations l10n,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -451,11 +455,11 @@ class _MealPlanCalendarScreenState
   }
 
   Widget _buildWideContent(
-      MealPlanCalendarState state,
-      HoomiColors colors,
-      TextTheme textTheme,
-      AppLocalizations l10n,
-      ) {
+    MealPlanCalendarState state,
+    HoomiColors colors,
+    TextTheme textTheme,
+    AppLocalizations l10n,
+  ) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -545,18 +549,13 @@ class _MealPlanCalendarScreenState
                       child: ConstrainedBox(
                         constraints: const BoxConstraints(maxWidth: 1180),
                         child: useWideLayout
-                            ? _buildWideContent(
-                          state,
-                          colors,
-                          textTheme,
-                          l10n,
-                        )
+                            ? _buildWideContent(state, colors, textTheme, l10n)
                             : _buildCompactContent(
-                          state,
-                          colors,
-                          textTheme,
-                          l10n,
-                        ),
+                                state,
+                                colors,
+                                textTheme,
+                                l10n,
+                              ),
                       ),
                     ),
                   ),
@@ -598,10 +597,7 @@ class _LegendItem extends StatelessWidget {
           decoration: BoxDecoration(color: color, shape: BoxShape.circle),
         ),
         const SizedBox(width: HoomiSpacing.xs),
-        Text(
-          label,
-          style: textTheme.labelMedium?.copyWith(color: textColor),
-        ),
+        Text(label, style: textTheme.labelMedium?.copyWith(color: textColor)),
       ],
     );
   }

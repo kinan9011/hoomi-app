@@ -59,10 +59,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get activityReloadAction => 'Reload Activity';
 
   @override
-  String get addCategory => 'Add category';
+  String get addCategory => 'Kategorie hinzufügen';
 
   @override
-  String get addFoodItemTooltip => 'Add food item';
+  String get addFoodItemTooltip => 'Lebensmittel hinzufügen';
 
   @override
   String get addItemAttachmentTooltip => 'Add attachment';
@@ -815,13 +815,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get cameraPermissionBody =>
-      'Hoomi needs camera access to scan codes. Grant permission in Settings.';
+      'Hoomi benötigt Kamerazugriff, um Codes zu scannen. Erteile die Berechtigung in den Einstellungen.';
 
   @override
   String get cameraPermissionCta => 'Open Settings';
 
   @override
-  String get cameraPermissionTitle => 'Camera Access Required';
+  String get cameraPermissionTitle => 'Kamerazugriff erforderlich';
 
   @override
   String get cancel => 'Abbrechen';
@@ -858,7 +858,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get closeAttachments => 'Close Attachments';
 
   @override
-  String get closeScannerSemantic => 'Close scanner';
+  String get closeScannerSemantic => 'Scanner schließen';
 
   @override
   String get collectionCurrencyLabel => 'Currency';
@@ -882,7 +882,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get collectionsModule => 'Sammlungen';
 
   @override
-  String get columns => 'Columns';
+  String get columns => 'Spalten';
 
   @override
   String get comingSoon => 'Coming Soon';
@@ -1228,25 +1228,25 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get description => 'Description';
+  String get description => 'Beschreibung';
 
   @override
   String get desktopLookupButton => 'Look Up';
 
   @override
   String get desktopLookupEmptyValidation =>
-      'Enter a barcode or QR value to continue.';
+      'Gib einen Barcode- oder QR-Wert ein, um fortzufahren.';
 
   @override
   String get desktopLookupNoMatch => 'No item matched that code.';
 
   @override
   String get desktopScannerBody =>
-      'Use manual lookup on desktop by entering a barcode or QR value.';
+      'Gib auf diesem Gerät einen Barcode- oder QR-Wert manuell ein.';
 
   @override
   String get desktopScannerTitle =>
-      'Camera scanning is available on mobile devices';
+      'Kamerascannen ist auf Mobilgeräten verfügbar';
 
   @override
   String get dismiss => 'Dismiss';
@@ -3088,31 +3088,203 @@ class AppLocalizationsDe extends AppLocalizations {
   String get foodAddBatch => 'Add Batch';
 
   @override
-  String get foodAddItem => 'Add Food Item';
+  String get foodAddItem => 'Lebensmittel hinzufügen';
+
+  @override
+  String get foodAuditActionColumn => 'Aktion';
+
+  @override
+  String get foodAuditActionConsumed => 'Verbraucht';
+
+  @override
+  String get foodAuditActionCreated => 'Erstellt';
+
+  @override
+  String get foodAuditActionDeleted => 'Gelöscht';
+
+  @override
+  String get foodAuditActionMoved => 'Verschoben';
+
+  @override
+  String get foodAuditActionRestocked => 'Nachgefüllt';
+
+  @override
+  String get foodAuditActionUpdated => 'Aktualisiert';
 
   @override
   String get foodAuditByLocation => 'By location';
 
   @override
-  String get foodAuditEmpty => 'No audit entries yet.';
+  String get foodAuditClearFilters => 'Suche und Filter zurücksetzen';
+
+  @override
+  String get foodAuditClearSearch => 'Aktivitätssuche löschen';
+
+  @override
+  String get foodAuditDateColumn => 'Datum und Uhrzeit';
+
+  @override
+  String get foodAuditEmpty => 'Noch keine Aktivitätseinträge.';
+
+  @override
+  String foodAuditEntrySemantics(
+    String item,
+    String action,
+    String quantity,
+    String date,
+  ) {
+    return '$item, $action, $quantity, $date';
+  }
+
+  @override
+  String get foodAuditFilterAction => 'Aktion';
+
+  @override
+  String get foodAuditFilterAllActions => 'Alle Aktionen';
+
+  @override
+  String get foodAuditFilteredEmptyBody =>
+      'Ändere die Suche, Aktion oder den Zeitraum, um weitere Einträge zu sehen.';
+
+  @override
+  String get foodAuditFilteredEmptyTitle =>
+      'Keine passenden Aktivitätseinträge';
+
+  @override
+  String get foodAuditFilterPeriod => 'Zeitraum';
 
   @override
   String get foodAuditGlobal => 'Audit log';
 
   @override
-  String get foodAuditLoadMore => 'Load more';
+  String get foodAuditHideFilters => 'Filter ausblenden';
 
   @override
-  String get foodAuditTitle => 'Food audit log';
+  String get foodAuditItemColumn => 'Artikel';
 
   @override
-  String get foodBarcodeFilled => 'Item details filled from barcode';
+  String get foodAuditItemTitle => 'Artikelaktivität';
 
   @override
-  String get foodBarcodeHint => 'Scan or enter barcode';
+  String get foodAuditLoadError =>
+      'Das Aktivitätsprotokoll konnte nicht geladen werden. Prüfe die Verbindung und versuche es erneut.';
 
   @override
-  String get foodBarcodeManualEntry => 'Enter manually';
+  String get foodAuditLoading => 'Aktivitätsprotokoll wird geladen…';
+
+  @override
+  String get foodAuditLoadMore => 'Mehr laden';
+
+  @override
+  String get foodAuditNotAvailable => 'Nicht verfügbar';
+
+  @override
+  String get foodAuditPeriodAll => 'Gesamter Zeitraum';
+
+  @override
+  String get foodAuditPeriodLastSevenDays => 'Letzte 7 Tage';
+
+  @override
+  String get foodAuditPeriodLastThirtyDays => 'Letzte 30 Tage';
+
+  @override
+  String get foodAuditPeriodToday => 'Heute';
+
+  @override
+  String get foodAuditRefreshError =>
+      'Das Aktivitätsprotokoll konnte nicht aktualisiert werden. Bereits geladene Einträge werden weiterhin angezeigt.';
+
+  @override
+  String get foodAuditRefreshTooltip => 'Aktivitätsprotokoll aktualisieren';
+
+  @override
+  String foodAuditResultsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sichtbare Einträge',
+      one: '1 sichtbarer Eintrag',
+      zero: 'Keine sichtbaren Einträge',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foodAuditSearchHint =>
+      'Artikel, Aktionen, Kategorien oder Orte suchen…';
+
+  @override
+  String get foodAuditSearchLabel => 'Aktivitätsprotokoll durchsuchen';
+
+  @override
+  String get foodAuditShowFilters => 'Filter anzeigen';
+
+  @override
+  String get foodAuditSortAction => 'Aktion';
+
+  @override
+  String get foodAuditSortItem => 'Artikelname';
+
+  @override
+  String get foodAuditSortNewest => 'Neueste zuerst';
+
+  @override
+  String get foodAuditSortOldest => 'Älteste zuerst';
+
+  @override
+  String get foodAuditSortTooltip => 'Aktivitätseinträge sortieren';
+
+  @override
+  String get foodAuditTitle => 'Lebensmittel-Aktivitätsprotokoll';
+
+  @override
+  String get foodAuditUnknownAction => 'Sonstige Änderung';
+
+  @override
+  String get foodAuditViewGridTooltip => 'Rasteransicht';
+
+  @override
+  String get foodAuditViewListTooltip => 'Listenansicht';
+
+  @override
+  String get foodAuditViewTableTooltip => 'Tabellenansicht';
+
+  @override
+  String get foodBarcodeFilled => 'Artikeldetails aus dem Barcode übernommen';
+
+  @override
+  String get foodBarcodeHint => 'Barcode scannen oder eingeben';
+
+  @override
+  String get foodBarcodeManualEntry => 'Manuell eingeben';
+
+  @override
+  String get foodBarcodeScannerCameraErrorBody =>
+      'Die Kamera konnte nicht gestartet werden. Prüfe, ob eine andere App sie verwendet, und versuche es erneut.';
+
+  @override
+  String get foodBarcodeScannerCameraErrorTitle => 'Kamera nicht verfügbar';
+
+  @override
+  String get foodBarcodeScannerHelp =>
+      'Platziere einen Barcode mittig im Rahmen. Er wird automatisch gescannt.';
+
+  @override
+  String get foodBarcodeScannerManualBody =>
+      'Tippe oder füge den unter dem Barcode gedruckten Wert ein.';
+
+  @override
+  String get foodBarcodeScannerManualTitle => 'Barcode eingeben';
+
+  @override
+  String get foodBarcodeScannerPermissionBody =>
+      'Erlaube den Kamerazugriff zum Scannen oder gib den Barcode manuell ein.';
+
+  @override
+  String get foodBarcodeScannerProcessing => 'Barcode erkannt';
+
+  @override
+  String get foodBarcodeScannerSwitchCamera => 'Kamera wechseln';
 
   @override
   String get foodBarcodeScanning => 'Point camera at barcode';
@@ -3143,7 +3315,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get foodBatchExpiresTomorrow => 'Läuft morgen ab';
 
   @override
-  String get foodBatchExpiryLabel => 'Expiry date';
+  String get foodBatchExpiryLabel => 'Ablaufdatum';
 
   @override
   String get foodBatchFormAddTitle => 'Lebensmittelcharge hinzufügen';
@@ -3152,22 +3324,25 @@ class AppLocalizationsDe extends AppLocalizations {
   String get foodBatchFormEditTitle => 'Lebensmittelcharge bearbeiten';
 
   @override
-  String get foodBatchLotLabel => 'Lot number';
+  String get foodBatchLotLabel => 'Losnummer';
 
   @override
-  String get foodBatchManufacturerLabel => 'Manufacturer';
+  String get foodBatchManufacturerLabel => 'Hersteller';
 
   @override
-  String get foodBatchNotesLabel => 'Batch notes';
+  String get foodBatchNotesLabel => 'Chargennotizen';
 
   @override
-  String get foodBatchNumberLabel => 'Batch number';
+  String get foodBatchNumberLabel => 'Chargennummer';
 
   @override
-  String get foodBatchPriceLabel => 'Price';
+  String get foodBatchPriceInvalid => 'Gib einen Preis ab 0 ein';
 
   @override
-  String get foodBatchPurchaseDateLabel => 'Purchase date';
+  String get foodBatchPriceLabel => 'Preis';
+
+  @override
+  String get foodBatchPurchaseDateLabel => 'Kaufdatum';
 
   @override
   String foodBatchPurchasedOn(String date) {
@@ -3175,72 +3350,249 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get foodBatchQuantityLabel => 'Quantity';
+  String get foodBatchQuantityInvalid => 'Gib eine Menge größer als 0 ein';
+
+  @override
+  String get foodBatchQuantityLabel => 'Menge';
 
   @override
   String get foodBatchUnnamed => 'Unbenannte Charge';
 
   @override
-  String get foodByLocationEmpty => 'No locations in use yet.';
+  String get foodByLocationClearSearch => 'Standortsuche löschen';
 
   @override
-  String get foodByLocationNoLocation => 'No Location';
+  String get foodByLocationEmpty => 'Noch keine Standorte in Verwendung.';
 
   @override
-  String get foodByLocationTitle => 'Items by location';
+  String get foodByLocationError => 'Standorte konnten nicht geladen werden.';
 
   @override
-  String get foodCategoriesClearSearch => 'Clear search';
+  String get foodByLocationFilterAll => 'Alle Standorte';
 
   @override
-  String get foodCategoriesEmpty => 'No categories yet';
+  String get foodByLocationFilterAssigned => 'Mit Standort';
 
   @override
-  String get foodCategoriesEmptyBody =>
-      'Add categories to organize your food items.';
+  String get foodByLocationFilterUnassigned => 'Ohne Standort';
 
   @override
-  String get foodCategoriesError => 'Could not load categories.';
-
-  @override
-  String get foodCategoriesLoading => 'Loading categories...';
-
-  @override
-  String get foodCategoriesManage => 'Manage categories';
-
-  @override
-  String foodCategoriesNoResults(String query) {
-    return 'No categories match \"$query\"';
+  String foodByLocationItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel',
+      one: '1 Artikel',
+      zero: 'Keine Artikel',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get foodCategoriesSearchHint => 'Search categories';
+  String get foodByLocationItemsHeader => 'Artikel';
+
+  @override
+  String get foodByLocationLoading => 'Standorte werden geladen…';
+
+  @override
+  String foodByLocationLocationCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Standorte',
+      one: '1 Standort',
+      zero: 'Keine Standorte',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foodByLocationNoLocation => 'Kein Standort';
+
+  @override
+  String get foodByLocationNoResultsBody =>
+      'Ändere die Suche oder die Filter, um weitere Standorte zu sehen.';
+
+  @override
+  String get foodByLocationNoResultsTitle => 'Keine passenden Standorte';
+
+  @override
+  String get foodByLocationOpen => 'Standort öffnen';
+
+  @override
+  String get foodByLocationRefreshTooltip => 'Standorte aktualisieren';
+
+  @override
+  String foodByLocationResultsCount(int shown, int total) {
+    return '$shown von $total Standorten angezeigt';
+  }
+
+  @override
+  String get foodByLocationRetry => 'Erneut versuchen';
+
+  @override
+  String get foodByLocationSearchHint => 'Standorte durchsuchen';
+
+  @override
+  String get foodByLocationSortAscending => 'Aufsteigend sortieren';
+
+  @override
+  String get foodByLocationSortDescending => 'Absteigend sortieren';
+
+  @override
+  String get foodByLocationSortItemCount => 'Artikelanzahl';
+
+  @override
+  String get foodByLocationSortName => 'Name';
+
+  @override
+  String get foodByLocationSortTooltip => 'Standorte sortieren';
+
+  @override
+  String get foodByLocationSubtitle =>
+      'Durchsuche deinen Vorrat nach Lagerort.';
+
+  @override
+  String get foodByLocationTitle => 'Artikel nach Standort';
+
+  @override
+  String get foodCategoriesClearSearch => 'Suche löschen';
+
+  @override
+  String foodCategoriesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Kategorien',
+      one: '1 Kategorie',
+      zero: 'Keine Kategorien',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foodCategoriesEmpty => 'Noch keine Kategorien';
+
+  @override
+  String get foodCategoriesEmptyBody =>
+      'Füge Kategorien hinzu, um deine Lebensmittel zu organisieren.';
+
+  @override
+  String get foodCategoriesError => 'Kategorien konnten nicht geladen werden.';
+
+  @override
+  String get foodCategoriesFilterAll => 'Alle';
+
+  @override
+  String get foodCategoriesFilteredEmpty =>
+      'Keine Kategorien entsprechen diesen Filtern';
+
+  @override
+  String get foodCategoriesFilteredEmptyBody =>
+      'Versuche eine andere Suche oder ändere den Beschreibungsfilter.';
+
+  @override
+  String get foodCategoriesFiltersTooltip => 'Kategorien filtern';
+
+  @override
+  String get foodCategoriesFilterWithDescription => 'Mit Beschreibung';
+
+  @override
+  String get foodCategoriesFilterWithoutDescription => 'Ohne Beschreibung';
+
+  @override
+  String get foodCategoriesLoading => 'Kategorien werden geladen …';
+
+  @override
+  String get foodCategoriesManage => 'Kategorien verwalten';
+
+  @override
+  String foodCategoriesNoResults(String query) {
+    return 'Keine Kategorien entsprechen „$query“';
+  }
+
+  @override
+  String get foodCategoriesRefresh => 'Kategorien aktualisieren';
+
+  @override
+  String get foodCategoriesSearchHint => 'Kategorien durchsuchen';
+
+  @override
+  String get foodCategoriesSortAscending => 'Von A bis Z sortieren';
 
   @override
   String get foodCategoriesSortByName => 'Sort by name';
 
   @override
-  String get foodCategoriesTitle => 'Food Categories';
+  String get foodCategoriesSortDescending => 'Von Z bis A sortieren';
 
   @override
-  String get foodCategoryDelete => 'Delete category';
+  String get foodCategoriesTitle => 'Lebensmittelkategorien';
+
+  @override
+  String get foodCategoriesViewTooltip => 'Kategorieansicht ändern';
+
+  @override
+  String get foodCategoryCreateSuccess => 'Kategorie hinzugefügt';
+
+  @override
+  String get foodCategoryDelete => 'Kategorie löschen';
+
+  @override
+  String get foodCategoryDeleteCancel => 'Kategorie behalten';
 
   @override
   String foodCategoryDeleteDescription(String name) {
-    return 'Delete \"$name\"? Items in this category will become uncategorized.';
+    return '„$name“ löschen? Elemente in dieser Kategorie werden danach keiner Kategorie zugeordnet.';
   }
 
   @override
-  String get foodCategoryDeleteSuccess => 'Category deleted';
+  String get foodCategoryDeleteError =>
+      'Kategorie konnte nicht gelöscht werden. Versuche es erneut.';
 
   @override
-  String get foodCategoryDeleteTitle => 'Delete category';
+  String get foodCategoryDeleteSuccess => 'Kategorie gelöscht';
 
   @override
-  String get foodCategoryEdit => 'Edit';
+  String get foodCategoryDeleteTitle => 'Kategorie löschen';
+
+  @override
+  String get foodCategoryEdit => 'Bearbeiten';
+
+  @override
+  String get foodCategoryNameRequired => 'Gib einen Kategorienamen ein.';
+
+  @override
+  String get foodCategoryNoDescription => 'Keine Beschreibung';
+
+  @override
+  String get foodCategorySaveError =>
+      'Kategorie konnte nicht gespeichert werden. Versuche es erneut.';
+
+  @override
+  String get foodCategoryUpdateSuccess => 'Kategorie aktualisiert';
+
+  @override
+  String get foodCategoryNone => 'Keine Kategorie';
+
+  @override
+  String get foodClearDate => 'Datum löschen';
 
   @override
   String get foodClearFilters => 'Suche und Filter zurücksetzen';
+
+  @override
+  String get foodColumnsDescription =>
+      'Wähle aus, welche Informationen in der Tabelle angezeigt werden.';
+
+  @override
+  String get foodColumnsNameRequired => 'Der Artikelname wird immer angezeigt.';
+
+  @override
+  String get foodColumnsTitle => 'Tabellenspalten';
+
+  @override
+  String get foodClearIcon => 'Symbol entfernen';
 
   @override
   String get foodConsumeAction => 'Consume';
@@ -3270,46 +3622,80 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get foodCreateBatchSection => 'First Batch (optional)';
+  String get foodCreateBatchSection => 'Erste Charge (optional)';
 
   @override
-  String get foodCreateCta => 'Add Food Item';
+  String get foodCreateBatchSectionBody =>
+      'Erfasse jetzt Menge, Preis und Daten der ersten Charge oder füge später eine Charge hinzu.';
 
   @override
-  String get foodCreateError => 'Could not add item. Please try again.';
+  String get foodCreateCta => 'Lebensmittel hinzufügen';
 
   @override
-  String get foodCreateSuccess => 'Food item added';
+  String get foodCreateError =>
+      'Das Lebensmittel konnte nicht hinzugefügt werden. Versuche es erneut.';
+
+  @override
+  String get foodCreateNotesSectionBody =>
+      'Ergänze Angaben, die beim Erkennen oder Verwenden des Artikels helfen.';
+
+  @override
+  String get foodCreateNotesSectionTitle => 'Notizen';
+
+  @override
+  String get foodCreateProductSectionBody =>
+      'Name, Barcode, Bild und Beschreibung hinzufügen.';
+
+  @override
+  String get foodCreateProductSectionTitle => 'Artikeldetails';
+
+  @override
+  String get foodCreateStorageSectionBody =>
+      'Lege den Lagerort und den Grenzwert für Bestandswarnungen fest.';
+
+  @override
+  String get foodCreateStorageSectionTitle => 'Lagerung und Bestand';
+
+  @override
+  String get foodCreateSuccess => 'Lebensmittel hinzugefügt';
 
   @override
   String foodCreateSuccessWithWarnings(int count) {
-    return 'Item added — $count safety warning(s)';
+    return 'Artikel hinzugefügt – $count Sicherheitswarnung(en)';
   }
 
   @override
-  String get foodCreateTitle => 'Add Food Item';
+  String get foodCreateTitle => 'Lebensmittel hinzufügen';
 
   @override
-  String get foodDashboardEmpty => 'Your pantry is empty';
+  String get foodDashboardEmpty => 'Dein Vorrat ist leer';
 
   @override
   String get foodDashboardEmptyBody =>
-      'Start tracking food items to see expiry alerts and stock levels.';
+      'Füge Lebensmittel hinzu, um Ablaufdaten und Bestände zu verfolgen.';
 
   @override
-  String get foodDashboardEmptyCta => 'Add food item';
+  String get foodDashboardEmptyCta => 'Lebensmittel hinzufügen';
 
   @override
-  String get foodDashboardError => 'Could not load pantry. Try again.';
+  String get foodDashboardError =>
+      'Der Vorrat konnte nicht geladen werden. Versuche es erneut.';
 
   @override
-  String get foodDashboardLoading => 'Loading pantry...';
+  String get foodDashboardLoading => 'Vorrat wird geladen…';
 
   @override
-  String get foodDashboardRefreshing => 'Refreshing pantry';
+  String get foodDashboardRefreshing => 'Vorrat wird aktualisiert';
 
   @override
-  String get foodDashboardTitle => 'Pantry';
+  String get foodDashboardSubtitle =>
+      'Verwalte Bestände, Ablaufdaten, Lagerorte und Lebensmittelsicherheit an einem Ort.';
+
+  @override
+  String get foodDashboardTitle => 'Vorrat';
+
+  @override
+  String get foodDateNotSet => 'Nicht festgelegt';
 
   @override
   String get foodDeleteError =>
@@ -3329,7 +3715,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get foodDeleteSuccess => 'Lebensmittel gelöscht';
 
   @override
-  String get foodDescriptionLabel => 'Description';
+  String get foodDescriptionLabel => 'Beschreibung';
 
   @override
   String get foodDetailAddBatch => 'Charge hinzufügen';
@@ -3451,10 +3837,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get foodDetailViewHistory => 'Verlauf anzeigen';
 
   @override
+  String get foodEditTitle => 'Lebensmittel bearbeiten';
+
+  @override
   String get foodExpiredWarning => 'Expired';
 
   @override
-  String get foodExpiringSoon => 'Expiring Soon';
+  String get foodExpiringSoon => 'Läuft bald ab';
 
   @override
   String get foodExpiringWarning => 'Expiring soon';
@@ -3464,88 +3853,126 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String foodExpiryStatsExpired(int count) {
-    return 'Expired: $count';
+    return 'Abgelaufen: $count';
   }
 
   @override
   String foodExpiryStatsSoon(int count) {
-    return 'Soon: $count';
+    return 'Bald: $count';
   }
 
   @override
-  String get foodFilterAllLocations => 'All locations';
+  String get foodFilterAllCategories => 'Alle Kategorien';
 
   @override
-  String get foodFilterApply => 'Apply Filters';
+  String get foodFilterAllLocations => 'Alle Orte';
+
+  @override
+  String get foodFilterAllStatuses => 'Alle Status';
+
+  @override
+  String get foodFilterApply => 'Filter anwenden';
 
   @override
   String get foodFilterApplyError =>
       'Die Filter konnten nicht angewendet werden. Versuche es erneut.';
 
   @override
-  String get foodFilterCategory => 'Category';
+  String get foodFilterCategory => 'Kategorie';
 
   @override
   String get foodFilterClearError =>
       'Die Suche wurde gelöscht, aber die Filter konnten nicht zurückgesetzt werden.';
 
   @override
-  String get foodFilterExpired => 'Expired';
+  String get foodFilterExpired => 'Abgelaufen';
 
   @override
-  String get foodFilterExpiringSoon => 'Expiring Soon';
+  String get foodFilterExpiringSoon => 'Läuft bald ab';
 
   @override
-  String get foodFilterItemsTooltip => 'Filter food items';
+  String get foodFilterFresh => 'Frisch';
 
   @override
-  String get foodFilterLocation => 'Location';
+  String get foodFilterItemsTooltip => 'Lebensmittel filtern';
 
   @override
-  String get foodFilterLowStock => 'Low Stock';
+  String get foodFilterLocation => 'Ort';
 
   @override
-  String get foodFilterReset => 'Reset Filters';
+  String get foodFilterLocationsError => 'Orte konnten nicht geladen werden.';
+
+  @override
+  String get foodFilterLocationsLoading => 'Orte werden geladen…';
+
+  @override
+  String get foodFilterLowStock => 'Niedriger Bestand';
+
+  @override
+  String get foodFilterNoCategories => 'Keine Kategorien verfügbar.';
+
+  @override
+  String get foodFilterReset => 'Filter zurücksetzen';
 
   @override
   String get foodFilterStatus => 'Status';
 
   @override
-  String get foodFilterTitle => 'Filter Items';
+  String get foodFilterTitle => 'Filter';
 
   @override
-  String get foodItemsEmpty => 'No food items yet';
+  String get foodIconPickerTitle => 'Symbol auswählen';
 
   @override
-  String get foodItemsEmptyBody => 'Tap + to add your first food item.';
+  String get foodImageRemoveTooltip => 'Produktbild entfernen';
+
+  @override
+  String get foodItemOptions => 'Artikeloptionen';
+
+  @override
+  String get foodInventorySubtitle =>
+      'Durchsuche, filtere und sortiere deinen Bestand und wechsle direkt die Ansicht.';
+
+  @override
+  String get foodInventoryTitle => 'Vorratsbestand';
+
+  @override
+  String get foodItemsEmpty => 'Noch keine Lebensmittel';
+
+  @override
+  String get foodItemsEmptyBody => 'Füge dein erstes Lebensmittel hinzu.';
 
   @override
   String get foodItemsError =>
-      'Could not load food items. Check your connection and try again.';
+      'Lebensmittel konnten nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.';
 
   @override
-  String get foodItemsFilteredEmpty => 'No items match your filters';
+  String get foodItemsFilteredEmpty => 'Keine passenden Lebensmittel';
 
   @override
   String get foodItemsFilteredEmptyBody =>
-      'Try adjusting or clearing your filters.';
+      'Passe die Suche oder die Filter an.';
 
   @override
-  String get foodItemsLoading => 'Loading food items...';
+  String get foodItemsLoading => 'Lebensmittel werden geladen…';
 
   @override
-  String get foodItemsSearchHint => 'Search food items...';
+  String get foodItemsSearchHint => 'Lebensmittel suchen…';
 
   @override
   String get foodItemsSearchLabel => 'Lebensmittel durchsuchen';
 
   @override
   String foodItemsShowingCount(int shown, int total) {
-    return 'Showing $shown of $total';
+    return '$shown von $total angezeigt';
   }
 
   @override
-  String get foodItemsTitle => 'Food Items';
+  String get foodItemsSubtitle =>
+      'Durchsuche, filtere und verwalte deinen Vorrat.';
+
+  @override
+  String get foodItemsTitle => 'Lebensmittel';
 
   @override
   String foodItemsVisibleCount(int count) {
@@ -3553,7 +3980,19 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get foodLowStockThresholdLabel => 'Low stock threshold';
+  String get foodLocationNone => 'Kein Standort';
+
+  @override
+  String get foodLocationSearchHint => 'Standorte durchsuchen';
+
+  @override
+  String get foodLocationsEmpty => 'Keine Standorte entsprechen der Suche.';
+
+  @override
+  String get foodLowStockThresholdInvalid => 'Gib eine ganze Zahl ab 0 ein';
+
+  @override
+  String get foodLowStockThresholdLabel => 'Grenzwert für niedrigen Bestand';
 
   @override
   String get foodLowStockWarning => 'Low stock';
@@ -3576,11 +4015,29 @@ class AppLocalizationsDe extends AppLocalizations {
   String get foodNameLabel => 'Name';
 
   @override
+  String get foodNoCategory => 'Keine Kategorie';
+
+  @override
+  String get foodNoExpiry => 'Kein Ablaufdatum';
+
+  @override
+  String get foodNoExpiryDate => 'Kein Ablaufdatum';
+
+  @override
+  String get foodNameRequired => 'Namen eingeben';
+
+  @override
   String get foodNoExpiryItems =>
       'Keine Lebensmittel mit Ablaufdatum vorhanden.';
 
   @override
-  String get foodNotesLabel => 'Notes';
+  String get foodNoPrice => 'Kein Preis';
+
+  @override
+  String get foodNotesLabel => 'Notizen';
+
+  @override
+  String get foodQuickAll => 'Alle Artikel';
 
   @override
   String get foodRecentItems => 'Recent Items';
@@ -3599,28 +4056,52 @@ class AppLocalizationsDe extends AppLocalizations {
   String get foodRefreshWarningsFailed => 'Could not refresh warnings.';
 
   @override
+  String get foodSaveChanges => 'Änderungen speichern';
+
+  @override
+  String get foodScannedProduct => 'Gescanntes Produkt';
+
+  @override
   String get foodSearchClearTooltip => 'Suche löschen';
 
   @override
-  String get foodSeeAll => 'See all';
+  String get foodSeeAll => 'Alle anzeigen';
 
   @override
-  String get foodSortBy => 'Sort food items';
+  String get foodSelectCategory => 'Kategorie auswählen';
 
   @override
-  String get foodStatsExpiringSoon => 'Expiring Soon';
+  String get foodSelectIcon => 'Lebensmittelsymbol auswählen';
 
   @override
-  String get foodStatsHealthScore => 'Health Score';
+  String get foodSelectLocation => 'Standort auswählen';
 
   @override
-  String get foodStatsStockValue => 'Stock Value';
+  String get foodSortAscending => 'Aufsteigend';
 
   @override
-  String get foodStatsTotalItems => 'Total Items';
+  String get foodSortBy => 'Lebensmittel sortieren';
 
   @override
-  String get foodUnitLabel => 'Unit';
+  String get foodSortDescending => 'Absteigend';
+
+  @override
+  String get foodSortTitle => 'Artikel sortieren';
+
+  @override
+  String get foodStatsExpiringSoon => 'Läuft bald ab';
+
+  @override
+  String get foodStatsHealthScore => 'Bestandsstatus';
+
+  @override
+  String get foodStatsStockValue => 'Bestandswert';
+
+  @override
+  String get foodStatsTotalItems => 'Artikel insgesamt';
+
+  @override
+  String get foodUnitLabel => 'Einheit';
 
   @override
   String foodUnitName(String unit) {
@@ -3650,6 +4131,13 @@ class AppLocalizationsDe extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get foodUpdateError =>
+      'Das Lebensmittel konnte nicht aktualisiert werden. Versuche es erneut.';
+
+  @override
+  String get foodUpdateSuccess => 'Lebensmittel aktualisiert';
 
   @override
   String get foodViewGrid => 'Raster';
@@ -5030,10 +5518,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get locationsLoadError =>
-      'Hoomi could not load locations. Check the connection and try again.';
+      'Standorte konnten nicht geladen werden. Prüfe die Verbindung und versuche es erneut.';
 
   @override
-  String get locationsLoading => 'Loading locations...';
+  String get locationsLoading => 'Standorte werden geladen…';
 
   @override
   String get locationsMarkerPlacementHint =>
@@ -5053,7 +5541,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Failed to refresh locations. Check your connection.';
 
   @override
-  String get locationsReloadAction => 'Reload Locations';
+  String get locationsReloadAction => 'Standorte neu laden';
 
   @override
   String locationsRemoveMarkerBody(String itemName) {
@@ -5808,22 +6296,98 @@ class AppLocalizationsDe extends AppLocalizations {
   String get pantryBatchEditAction => 'Bearbeiten';
 
   @override
-  String get pantryBatchesEmptyBody => 'Add a batch to track stock and expiry.';
+  String get pantryBatchesClearFilters => 'Filter zurücksetzen';
 
   @override
-  String get pantryBatchesEmptyCta => 'Add first batch';
+  String get pantryBatchesEmptyBody =>
+      'Füge eine Charge hinzu, um Bestand und Ablaufdaten zu verfolgen.';
 
   @override
-  String get pantryBatchesEmptyTitle => 'No batches yet';
+  String get pantryBatchesEmptyCta => 'Erste Charge hinzufügen';
 
   @override
-  String get pantryBatchesError => 'Could not load batches.';
+  String get pantryBatchesEmptyTitle => 'Noch keine Chargen';
 
   @override
-  String get pantryBatchesLoading => 'Loading batches...';
+  String get pantryBatchesError => 'Chargen konnten nicht geladen werden.';
+
+  @override
+  String get pantryBatchesFilterActive => 'Aktiv';
+
+  @override
+  String get pantryBatchesFilterAll => 'Alle';
+
+  @override
+  String get pantryBatchesFilterConsumed => 'Verbraucht';
+
+  @override
+  String get pantryBatchesFilterExpired => 'Abgelaufen';
+
+  @override
+  String get pantryBatchesFilterExpiringSoon => 'Bald ablaufend';
+
+  @override
+  String get pantryBatchesLoading => 'Chargen werden geladen…';
+
+  @override
+  String get pantryBatchesNoResultsBody =>
+      'Ändere die Suche oder die Filter, um weitere Chargen anzuzeigen.';
+
+  @override
+  String get pantryBatchesNoResultsTitle => 'Keine passenden Chargen';
+
+  @override
+  String pantryBatchesQuantityValue(String quantity) {
+    return 'Menge: $quantity';
+  }
+
+  @override
+  String get pantryBatchesSearchHint =>
+      'Chargen, Lose, Hersteller oder Notizen durchsuchen';
+
+  @override
+  String pantryBatchesShowingCount(int shown, int total) {
+    return '$shown von $total werden angezeigt';
+  }
+
+  @override
+  String get pantryBatchesSortApply => 'Sortierung anwenden';
+
+  @override
+  String get pantryBatchesSortAscending => 'Aufsteigend';
+
+  @override
+  String get pantryBatchesSortButton => 'Sortieren';
+
+  @override
+  String get pantryBatchesSortBy => 'Chargen sortieren nach';
+
+  @override
+  String get pantryBatchesSortDescending => 'Absteigend';
+
+  @override
+  String get pantryBatchesSummaryActive => 'Aktive Chargen';
+
+  @override
+  String get pantryBatchesSummaryExpired => 'Abgelaufene Chargen';
+
+  @override
+  String get pantryBatchesSummaryExpiring => 'Bald ablaufend';
+
+  @override
+  String get pantryBatchesSummaryTotal => 'Chargen insgesamt';
 
   @override
   String get pantryBatchesTitle => 'Chargen';
+
+  @override
+  String get pantryBatchesViewGrid => 'Raster';
+
+  @override
+  String get pantryBatchesViewList => 'Liste';
+
+  @override
+  String get pantryBatchesViewTable => 'Tabelle';
 
   @override
   String get pantryBatchExpiryDateLabel => 'Ablaufdatum (optional)';
@@ -10441,7 +11005,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get safeAsyncBoundaryErrorTitle => 'Couldn\'t load this section';
 
   @override
-  String get save => 'Save';
+  String get save => 'Speichern';
 
   @override
   String get saveAsTemplateError =>
@@ -10466,22 +11030,23 @@ class AppLocalizationsDe extends AppLocalizations {
   String get saveProfileChanges => 'Save Changes';
 
   @override
-  String get scan => 'Scan';
+  String get scan => 'Scannen';
 
   @override
   String get scanAddItemButton => 'Add Item';
 
   @override
-  String get scanBarcode => 'Scan barcode';
+  String get scanBarcode => 'Barcode scannen';
 
   @override
-  String get scanInstruction => 'Point camera at a QR code or barcode';
+  String get scanInstruction =>
+      'Richte die Kamera auf einen QR-Code oder Barcode';
 
   @override
-  String get scannerManualEntryHint => 'Enter a barcode or QR value';
+  String get scannerManualEntryHint => 'Barcode- oder QR-Wert eingeben';
 
   @override
-  String get scannerManualEntrySubmit => 'Look up';
+  String get scannerManualEntrySubmit => 'Suchen';
 
   @override
   String get scannerPlaceholderBody =>
@@ -10501,7 +11066,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scanNotFoundTitle => 'Item Not Found';
 
   @override
-  String get scanTitle => 'Scan';
+  String get scanTitle => 'Scannen';
 
   @override
   String get scanUnknownCode => 'Unknown code - not a Hoomi item';
@@ -13598,10 +14163,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get toolsWipeTitle => 'Wipe Inventory';
 
   @override
-  String get torchToggleSemanticOff => 'Turn flashlight off';
+  String get torchToggleSemanticOff => 'Taschenlampe ausschalten';
 
   @override
-  String get torchToggleSemanticOn => 'Turn flashlight on';
+  String get torchToggleSemanticOn => 'Taschenlampe einschalten';
 
   @override
   String totalItems(int count) {

@@ -11,10 +11,14 @@ class FoodBarcodeField extends StatefulWidget {
     super.key,
     required this.controller,
     required this.onScanned,
+    this.onChanged,
+    this.enabled = true,
   });
 
   final TextEditingController controller;
   final ValueChanged<String> onScanned;
+  final ValueChanged<String>? onChanged;
+  final bool enabled;
 
   @override
   State<FoodBarcodeField> createState() => _FoodBarcodeFieldState();
@@ -22,8 +26,6 @@ class FoodBarcodeField extends StatefulWidget {
 
 class _FoodBarcodeFieldState extends State<FoodBarcodeField> {
   Future<void> _scanBarcode() async {
-    // Route literal — Routes.foodBarcodeScan_ constant is added in plan 52-06.
-    // Plan 52-06 registers this route and replaces this literal with the constant.
     final result = await context.push<String>(Routes.foodBarcodeScan_);
     if (result != null && mounted) widget.onScanned(result);
   }
@@ -33,10 +35,16 @@ class _FoodBarcodeFieldState extends State<FoodBarcodeField> {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
 
-    return TextField(
+    return TextFormField(
       controller: widget.controller,
+      enabled: widget.enabled,
       keyboardType: TextInputType.text,
+      textInputAction: TextInputAction.next,
+      autocorrect: false,
+      enableSuggestions: false,
+      onChanged: widget.onChanged,
       decoration: InputDecoration(
+        labelText: l10n.itemFormBarcodeLabel,
         hintText: l10n.foodBarcodeHint,
         hintStyle: TextStyle(color: colors.inkMuted),
         prefixIcon: const Icon(Icons.qr_code_outlined),
@@ -44,11 +52,11 @@ class _FoodBarcodeFieldState extends State<FoodBarcodeField> {
         fillColor: colors.surfaceAlt,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-          borderSide: BorderSide(color: colors.hairlineSoft, width: 1),
+          borderSide: BorderSide(color: colors.hairlineSoft),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-          borderSide: BorderSide(color: colors.hairlineSoft, width: 1),
+          borderSide: BorderSide(color: colors.hairlineSoft),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
@@ -57,7 +65,7 @@ class _FoodBarcodeFieldState extends State<FoodBarcodeField> {
         suffixIcon: IconButton(
           icon: const Icon(Icons.camera_alt_outlined),
           tooltip: l10n.scanBarcode,
-          onPressed: _scanBarcode,
+          onPressed: widget.enabled ? _scanBarcode : null,
         ),
       ),
     );

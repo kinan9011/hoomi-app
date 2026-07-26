@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../models/food_models.dart';
+
+enum _GridItemAction { consume, delete }
 
 class FoodItemGridCard extends StatelessWidget {
   const FoodItemGridCard({
@@ -11,131 +14,197 @@ class FoodItemGridCard extends StatelessWidget {
     required this.onTap,
     required this.onMarkConsumed,
     required this.onDelete,
+    this.isBusy = false,
   });
 
   final FoodItemOut item;
   final VoidCallback onTap;
   final VoidCallback onMarkConsumed;
   final VoidCallback onDelete;
-
-  bool get _isExpired {
-    if (item.expiryDate == null) return false;
-    return item.expiryDate!.isBefore(
-      DateTime.now().copyWith(hour: 0, minute: 0, second: 0, millisecond: 0),
-    );
-  }
-
-  bool get _isExpiringSoon {
-    if (item.expiryDate == null) return false;
-    final diff = item.expiryDate!.difference(DateTime.now()).inDays;
-    return diff >= 0 && diff <= 3;
-  }
+  final bool isBusy;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
     final colorScheme = theme.colorScheme;
-    final hasIcon = item.icon.isNotEmpty;
+    final l10n = AppLocalizations.of(context)!;
+    final expiry = _expiryPresentation(context, item.expiryDate);
+    final locale = Localizations.localeOf(context).toString();
+    final quantity = NumberFormat.decimalPattern(locale).format(item.quantity);
+    final unit = l10n.foodUnitName(item.unit.name);
 
-    // Determine expiry styling
-    Color? expiryColor = colors.inkMuted;
-    FontWeight expiryWeight = FontWeight.normal;
-    if (_isExpired) {
-      expiryColor = colorScheme.error;
-      expiryWeight = FontWeight.bold;
-    } else if (_isExpiringSoon) {
-      // Using a warm orange for warning
-      expiryColor = Colors.orange.shade700;
-      expiryWeight = FontWeight.w600;
-    }
-
-    return Card(
-      elevation: 2,
-      shadowColor: colorScheme.shadow.withOpacity(0.1),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-        side: BorderSide(
-          color: _isExpired
-              ? colorScheme.error.withOpacity(0.5)
-              : colors.surfaceAlt.withOpacity(0.5),
-          width: 1,
-        ),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(HoomiSpacing.md),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
+    return Semantics(
+      button: true,
+      label: '${item.name}, $quantity $unit',
+      child: AnimatedOpacity(
+        opacity: isBusy ? 0.62 : 1,
+        duration: const Duration(milliseconds: 180),
+        child: Card(
+          elevation: 0,
+          margin: EdgeInsets.zero,
+          color: colorScheme.surfaceContainerLow,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
+            side: BorderSide(
+              color: expiry.isExpired
+                  ? colorScheme.error.withValues(alpha: 0.55)
+                  : colorScheme.outlineVariant,
+            ),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: isBusy ? null : onTap,
+            child: Padding(
+              padding: const EdgeInsets.all(HoomiSpacing.md),
+              child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
+                children: <Widget>[
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Container(
+                        width: 48,
+                        height: 48,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: expiry.isExpired
+                              ? colorScheme.errorContainer
+                              : colorScheme.primaryContainer,
+                          borderRadius: BorderRadius.circular(
+                            HoomiSpacing.radiusMd,
+                          ),
+                        ),
+                        child: item.icon.trim().isNotEmpty
+                            ? Text(
+                          item.icon,
+                          style: const TextStyle(fontSize: 26),
+                        )
+                            : Text(
+                          item.name.trim().isEmpty
+                              ? '?'
+                              : item.name.trim()[0].toUpperCase(),
+                          style: theme.textTheme.titleLarge?.copyWith(
+                            color: expiry.isExpired
+                                ? colorScheme.onErrorContainer
+                                : colorScheme.onPrimaryContainer,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+                      const Spacer(),
+                      if (isBusy)
+                        const Padding(
+                          padding: EdgeInsets.all(HoomiSpacing.sm),
+                          child: SizedBox.square(
+                            dimension: 20,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          ),
+                        )
+                      else
+                        PopupMenuButton<_GridItemAction>(
+                          tooltip: l10n.foodItemOptions,
+                          icon: const Icon(Icons.more_horiz),
+                          onSelected: (action) {
+                            switch (action) {
+                              case _GridItemAction.consume:
+                                onMarkConsumed();
+                                return;
+                              case _GridItemAction.delete:
+                                onDelete();
+                                return;
+                            }
+                          },
+                          itemBuilder: (context) =>
+                          <PopupMenuEntry<_GridItemAction>>[
+                            PopupMenuItem<_GridItemAction>(
+                              value: _GridItemAction.consume,
+                              child: ListTile(
+                                contentPadding: EdgeInsets.zero,
+                                leading: const Icon(
+                                  Icons.check_circle_outline,
+                                ),
+                                title: Text(l10n.markConsumed),
+                                dense: true,
+                              ),
+                            ),
+                            PopupMenuItem<_GridItemAction>(
+                              value: _GridItemAction.delete,
+                              child: ListTile(
+                                contentPadding: EdgeInsets.zero,
+                                leading: Icon(
+                                  Icons.delete_outline,
+                                  color: colorScheme.error,
+                                ),
+                                title: Text(
+                                  l10n.delete,
+                                  style: TextStyle(color: colorScheme.error),
+                                ),
+                                dense: true,
+                              ),
+                            ),
+                          ],
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: HoomiSpacing.md),
+                  Text(
+                    item.name,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      height: 1.18,
+                    ),
+                  ),
+                  const SizedBox(height: HoomiSpacing.xs),
+                  Text(
+                    item.category?.name ?? l10n.foodNoCategory,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                  const Spacer(),
+                  _GridMetaRow(
+                    icon: Icons.inventory_2_outlined,
+                    label: '$quantity $unit',
+                  ),
+                  const SizedBox(height: HoomiSpacing.xs),
+                  _GridMetaRow(
+                    icon: Icons.place_outlined,
+                    label: item.location?.name ?? l10n.foodDetailNoLocation,
+                  ),
+                  const SizedBox(height: HoomiSpacing.sm),
                   Container(
-                    width: 44,
-                    height: 44,
-                    alignment: Alignment.center,
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: HoomiSpacing.sm,
+                      vertical: HoomiSpacing.xs,
+                    ),
                     decoration: BoxDecoration(
-                      color: _isExpired
-                          ? colorScheme.error.withOpacity(0.1)
-                          : colors.surfaceAlt,
+                      color: expiry.background,
                       borderRadius: BorderRadius.circular(
                         HoomiSpacing.radiusXs,
                       ),
                     ),
-                    child: Text(
-                      hasIcon ? item.icon : '\u{1F37D}',
-                      style: const TextStyle(fontSize: 24),
-                    ),
-                  ),
-                  const Spacer(),
-                  Material(
-                    color: Colors.transparent,
-                    child: PopupMenuButton<String>(
-                      icon: Icon(
-                        Icons.more_horiz,
-                        size: 24,
-                        color: colors.inkMuted,
-                      ),
-                      splashRadius: 20,
-                      padding: EdgeInsets.zero,
-                      tooltip: 'Item options',
-                      onSelected: (v) {
-                        if (v == 'consume') onMarkConsumed();
-                        if (v == 'delete') onDelete();
-                      },
-                      itemBuilder: (_) => [
-                        PopupMenuItem(
-                          value: 'consume',
-                          child: Row(
-                            children: [
-                              Icon(
-                                Icons.check_circle_outline,
-                                color: colorScheme.primary,
-                                size: 20,
-                              ),
-                              const SizedBox(width: HoomiSpacing.sm),
-                              const Text('Mark Consumed'),
-                            ],
-                          ),
+                    child: Row(
+                      children: <Widget>[
+                        Icon(
+                          expiry.icon,
+                          size: 16,
+                          color: expiry.foreground,
                         ),
-                        PopupMenuItem(
-                          value: 'delete',
-                          child: Row(
-                            children: [
-                              Icon(
-                                Icons.delete_outline,
-                                color: colorScheme.error,
-                                size: 20,
-                              ),
-                              const SizedBox(width: HoomiSpacing.sm),
-                              Text(
-                                'Delete',
-                                style: TextStyle(color: colorScheme.error),
-                              ),
-                            ],
+                        const SizedBox(width: HoomiSpacing.xs),
+                        Expanded(
+                          child: Text(
+                            expiry.label,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: expiry.foreground,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
                         ),
                       ],
@@ -143,99 +212,111 @@ class FoodItemGridCard extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: HoomiSpacing.sm),
-              Text(
-                item.name,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
-                  height: 1.2,
-                ),
-              ),
-              if (item.category != null) ...[
-                const SizedBox(height: 4),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 6,
-                    vertical: 2,
-                  ),
-                  decoration: BoxDecoration(
-                    color: colors.surfaceAlt.withOpacity(0.6),
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                  child: Text(
-                    item.category!.name,
-                    style: theme.textTheme.labelSmall?.copyWith(
-                      color: colors.inkMuted,
-                      fontWeight: FontWeight.w500,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-              ],
-              const Spacer(),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          item.location!.name,
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        Text(
-                          '${item.quantity} ${item.unit.name}',
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        if (item.expiryDate != null) ...[
-                          const SizedBox(height: 2),
-                          Row(
-                            children: [
-                              Icon(
-                                _isExpired
-                                    ? Icons.error_outline
-                                    : (_isExpiringSoon
-                                          ? Icons.warning_amber_rounded
-                                          : Icons.event_available),
-                                size: 14,
-                                color: expiryColor,
-                              ),
-                              const SizedBox(width: 4),
-                              Expanded(
-                                child: Text(
-                                  _isExpired
-                                      ? 'Expired'
-                                      : (_isExpiringSoon
-                                            ? 'Exp soon'
-                                            : 'Exp ${item.expiryDate!.toIso8601String().substring(0, 10)}'),
-                                  style: theme.textTheme.bodySmall?.copyWith(
-                                    color: expiryColor,
-                                    fontWeight: expiryWeight,
-                                  ),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ],
+            ),
           ),
         ),
       ),
+    );
+  }
+
+  ({
+  String label,
+  IconData icon,
+  Color foreground,
+  Color background,
+  bool isExpired,
+  }) _expiryPresentation(BuildContext context, DateTime? expiryDate) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context)!;
+    final locale = Localizations.localeOf(context).toString();
+
+    if (expiryDate == null) {
+      return (
+      label: l10n.foodNoExpiry,
+      icon: Icons.event_outlined,
+      foreground: colorScheme.onSurfaceVariant,
+      background: colorScheme.surfaceContainerHighest,
+      isExpired: false,
+      );
+    }
+
+    final today = DateUtils.dateOnly(DateTime.now());
+    final expiry = DateUtils.dateOnly(expiryDate);
+    final days = expiry.difference(today).inDays;
+
+    if (days < 0) {
+      return (
+      label: l10n.foodBatchExpired,
+      icon: Icons.event_busy_outlined,
+      foreground: colorScheme.onErrorContainer,
+      background: colorScheme.errorContainer,
+      isExpired: true,
+      );
+    }
+    if (days == 0) {
+      return (
+      label: l10n.foodBatchExpiresToday,
+      icon: Icons.warning_amber_rounded,
+      foreground: colorScheme.onTertiaryContainer,
+      background: colorScheme.tertiaryContainer,
+      isExpired: false,
+      );
+    }
+    if (days == 1) {
+      return (
+      label: l10n.foodBatchExpiresTomorrow,
+      icon: Icons.schedule_outlined,
+      foreground: colorScheme.onTertiaryContainer,
+      background: colorScheme.tertiaryContainer,
+      isExpired: false,
+      );
+    }
+    if (days <= 7) {
+      return (
+      label: l10n.foodBatchExpiresInDays(days),
+      icon: Icons.schedule_outlined,
+      foreground: colorScheme.onTertiaryContainer,
+      background: colorScheme.tertiaryContainer,
+      isExpired: false,
+      );
+    }
+
+    return (
+    label: l10n.foodBatchExpiresOn(
+      DateFormat.yMMMd(locale).format(expiryDate),
+    ),
+    icon: Icons.event_available_outlined,
+    foreground: colorScheme.onSecondaryContainer,
+    background: colorScheme.secondaryContainer,
+    isExpired: false,
+    );
+  }
+}
+
+class _GridMetaRow extends StatelessWidget {
+  const _GridMetaRow({required this.icon, required this.label});
+
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final color = theme.colorScheme.onSurfaceVariant;
+
+    return Row(
+      children: <Widget>[
+        Icon(icon, size: 16, color: color),
+        const SizedBox(width: HoomiSpacing.xs),
+        Expanded(
+          child: Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.bodySmall?.copyWith(color: color),
+          ),
+        ),
+      ],
     );
   }
 }

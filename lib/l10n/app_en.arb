@@ -1884,29 +1884,127 @@
   },
   "foodAddBatch": "Add Batch",
   "foodAddItem": "Add Food Item",
+  "foodAuditActionColumn": "Action",
+  "foodAuditActionConsumed": "Consumed",
+  "foodAuditActionCreated": "Created",
+  "foodAuditActionDeleted": "Deleted",
+  "foodAuditActionMoved": "Moved",
+  "foodAuditActionRestocked": "Restocked",
+  "foodAuditActionUpdated": "Updated",
   "foodAuditByLocation": "By location",
   "@foodAuditByLocation": {
     "description": "By location menu item on dashboard"
   },
+  "foodAuditClearFilters": "Clear search and filters",
+  "foodAuditClearSearch": "Clear audit search",
+  "foodAuditDateColumn": "Date and time",
   "foodAuditEmpty": "No audit entries yet.",
   "@foodAuditEmpty": {
     "description": "Empty audit log"
   },
+  "foodAuditEntrySemantics": "{item}, {action}, {quantity}, {date}",
+  "@foodAuditEntrySemantics": {
+    "description": "Accessibility label for an audit entry.",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "action": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "foodAuditFilterAction": "Action",
+  "foodAuditFilterAllActions": "All actions",
+  "foodAuditFilteredEmptyBody": "Change the search, action, or time period to see more entries.",
+  "foodAuditFilteredEmptyTitle": "No matching audit entries",
+  "foodAuditFilterPeriod": "Time period",
   "foodAuditGlobal": "Audit log",
   "@foodAuditGlobal": {
     "description": "Audit log menu item on dashboard"
   },
+  "foodAuditHideFilters": "Hide filters",
+  "foodAuditItemColumn": "Item",
+  "foodAuditItemTitle": "Item audit log",
+  "foodAuditLoadError": "Could not load the audit log. Check your connection and try again.",
+  "foodAuditLoading": "Loading audit log…",
   "foodAuditLoadMore": "Load more",
   "@foodAuditLoadMore": {
     "description": "Load more audit entries"
   },
+  "foodAuditNotAvailable": "Not available",
+  "foodAuditPeriodAll": "All time",
+  "foodAuditPeriodLastSevenDays": "Last 7 days",
+  "foodAuditPeriodLastThirtyDays": "Last 30 days",
+  "foodAuditPeriodToday": "Today",
+  "foodAuditRefreshError": "The audit log could not be refreshed. Previously loaded entries are still shown.",
+  "foodAuditRefreshTooltip": "Refresh audit log",
+  "foodAuditResultsCount": "{count, plural, =0{No visible entries} =1{1 visible entry} other{{count} visible entries}}",
+  "@foodAuditResultsCount": {
+    "description": "Number of audit entries visible after local search and filters.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foodAuditSearchHint": "Search items, actions, categories, or locations…",
+  "foodAuditSearchLabel": "Search audit log",
+  "foodAuditShowFilters": "Show filters",
+  "foodAuditSortAction": "Action",
+  "foodAuditSortItem": "Item name",
+  "foodAuditSortNewest": "Newest first",
+  "foodAuditSortOldest": "Oldest first",
+  "foodAuditSortTooltip": "Sort audit entries",
   "foodAuditTitle": "Food audit log",
   "@foodAuditTitle": {
     "description": "Title for food audit log screen"
   },
+  "foodAuditUnknownAction": "Other change",
+  "foodAuditViewGridTooltip": "Grid view",
+  "foodAuditViewListTooltip": "List view",
+  "foodAuditViewTableTooltip": "Table view",
   "foodBarcodeFilled": "Item details filled from barcode",
   "foodBarcodeHint": "Scan or enter barcode",
   "foodBarcodeManualEntry": "Enter manually",
+  "foodBarcodeScannerCameraErrorBody": "The camera could not be started. Check whether another app is using it, then try again.",
+  "@foodBarcodeScannerCameraErrorBody": {
+    "description": "Body shown when the food barcode camera cannot start"
+  },
+  "foodBarcodeScannerCameraErrorTitle": "Camera unavailable",
+  "@foodBarcodeScannerCameraErrorTitle": {
+    "description": "Title shown when the food barcode camera cannot start"
+  },
+  "foodBarcodeScannerHelp": "Center one barcode inside the frame. Scanning happens automatically.",
+  "@foodBarcodeScannerHelp": {
+    "description": "Supporting instructions shown beside the food barcode scanner on wide layouts"
+  },
+  "foodBarcodeScannerManualBody": "Type or paste the value printed below the barcode.",
+  "@foodBarcodeScannerManualBody": {
+    "description": "Supporting text in the manual food barcode entry sheet"
+  },
+  "foodBarcodeScannerManualTitle": "Enter barcode",
+  "@foodBarcodeScannerManualTitle": {
+    "description": "Title of the manual food barcode entry sheet"
+  },
+  "foodBarcodeScannerPermissionBody": "Allow camera access to scan, or enter the barcode manually.",
+  "@foodBarcodeScannerPermissionBody": {
+    "description": "Body shown when camera permission is unavailable on the food barcode scanner"
+  },
+  "foodBarcodeScannerProcessing": "Barcode detected",
+  "@foodBarcodeScannerProcessing": {
+    "description": "Status shown while the food barcode scanner returns a detected value"
+  },
+  "foodBarcodeScannerSwitchCamera": "Switch camera",
+  "@foodBarcodeScannerSwitchCamera": {
+    "description": "Tooltip for switching cameras on the food barcode scanner"
+  },
   "foodBarcodeScanning": "Point camera at barcode",
   "foodBatchConsumed": "Consumed",
   "foodBatchesTitle": "Batches",
@@ -1936,6 +2034,7 @@
   "foodBatchManufacturerLabel": "Manufacturer",
   "foodBatchNotesLabel": "Batch notes",
   "foodBatchNumberLabel": "Batch number",
+  "foodBatchPriceInvalid": "Enter a price of 0 or more",
   "foodBatchPriceLabel": "Price",
   "foodBatchPurchaseDateLabel": "Purchase date",
   "foodBatchPurchasedOn": "Purchased {date}",
@@ -1946,24 +2045,145 @@
       }
     }
   },
+  "foodBatchQuantityInvalid": "Enter a quantity greater than 0",
   "foodBatchQuantityLabel": "Quantity",
   "foodBatchUnnamed": "Unnamed batch",
+  "foodByLocationClearSearch": "Clear location search",
+  "@foodByLocationClearSearch": {
+    "description": "Tooltip for clearing the location search"
+  },
   "foodByLocationEmpty": "No locations in use yet.",
   "@foodByLocationEmpty": {
     "description": "Empty by-location"
   },
+  "foodByLocationError": "Could not load locations.",
+  "@foodByLocationError": {
+    "description": "Error state for food locations"
+  },
+  "foodByLocationFilterAll": "All locations",
+  "@foodByLocationFilterAll": {
+    "description": "Filter showing all food locations"
+  },
+  "foodByLocationFilterAssigned": "With location",
+  "@foodByLocationFilterAssigned": {
+    "description": "Filter showing assigned food locations"
+  },
+  "foodByLocationFilterUnassigned": "Without location",
+  "@foodByLocationFilterUnassigned": {
+    "description": "Filter showing food without a location"
+  },
+  "foodByLocationItemCount": "{count, plural, =0{No items} =1{1 item} other{{count} items}}",
+  "@foodByLocationItemCount": {
+    "description": "Number of food items in a location",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foodByLocationItemsHeader": "Items",
+  "@foodByLocationItemsHeader": {
+    "description": "Table header for item count"
+  },
+  "foodByLocationLoading": "Loading locations…",
+  "@foodByLocationLoading": {
+    "description": "Loading state for food locations"
+  },
+  "foodByLocationLocationCount": "{count, plural, =0{No locations} =1{1 location} other{{count} locations}}",
+  "@foodByLocationLocationCount": {
+    "description": "Number of food location groups",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "foodByLocationNoLocation": "No Location",
   "@foodByLocationNoLocation": {
     "description": "Synthetic bucket for items without location"
+  },
+  "foodByLocationNoResultsBody": "Change the search or filters to see more locations.",
+  "@foodByLocationNoResultsBody": {
+    "description": "Body when location search has no results"
+  },
+  "foodByLocationNoResultsTitle": "No matching locations",
+  "@foodByLocationNoResultsTitle": {
+    "description": "Title when location search has no results"
+  },
+  "foodByLocationOpen": "Open location",
+  "@foodByLocationOpen": {
+    "description": "Tooltip for opening a food location"
+  },
+  "foodByLocationRefreshTooltip": "Refresh locations",
+  "@foodByLocationRefreshTooltip": {
+    "description": "Tooltip for refreshing food locations"
+  },
+  "foodByLocationResultsCount": "Showing {shown} of {total} locations",
+  "@foodByLocationResultsCount": {
+    "description": "Visible and total food location count",
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "foodByLocationRetry": "Try again",
+  "@foodByLocationRetry": {
+    "description": "Retry action for loading food locations"
+  },
+  "foodByLocationSearchHint": "Search locations",
+  "@foodByLocationSearchHint": {
+    "description": "Search field label for filtering locations"
+  },
+  "foodByLocationSortAscending": "Sort ascending",
+  "@foodByLocationSortAscending": {
+    "description": "Tooltip for ascending location sort"
+  },
+  "foodByLocationSortDescending": "Sort descending",
+  "@foodByLocationSortDescending": {
+    "description": "Tooltip for descending location sort"
+  },
+  "foodByLocationSortItemCount": "Item count",
+  "@foodByLocationSortItemCount": {
+    "description": "Sort locations by item count"
+  },
+  "foodByLocationSortName": "Name",
+  "@foodByLocationSortName": {
+    "description": "Sort locations by name"
+  },
+  "foodByLocationSortTooltip": "Sort locations",
+  "@foodByLocationSortTooltip": {
+    "description": "Tooltip for opening location sort options"
+  },
+  "foodByLocationSubtitle": "Browse your pantry by storage location.",
+  "@foodByLocationSubtitle": {
+    "description": "Supporting text for the food-by-location screen"
   },
   "foodByLocationTitle": "Items by location",
   "@foodByLocationTitle": {
     "description": "Title for by-location screen"
   },
   "foodCategoriesClearSearch": "Clear search",
+  "foodCategoriesCount": "{count, plural, =0{No categories} =1{1 category} other{{count} categories}}",
+  "@foodCategoriesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "foodCategoriesEmpty": "No categories yet",
   "foodCategoriesEmptyBody": "Add categories to organize your food items.",
   "foodCategoriesError": "Could not load categories.",
+  "foodCategoriesFilterAll": "All",
+  "foodCategoriesFilteredEmpty": "No categories match these filters",
+  "foodCategoriesFilteredEmptyBody": "Try another search or change the description filter.",
+  "foodCategoriesFiltersTooltip": "Filter categories",
+  "foodCategoriesFilterWithDescription": "With description",
+  "foodCategoriesFilterWithoutDescription": "Without description",
   "foodCategoriesLoading": "Loading categories...",
   "foodCategoriesManage": "Manage categories",
   "foodCategoriesNoResults": "No categories match \"{query}\"",
@@ -1974,10 +2194,16 @@
       }
     }
   },
+  "foodCategoriesRefresh": "Refresh categories",
   "foodCategoriesSearchHint": "Search categories",
+  "foodCategoriesSortAscending": "Sort A to Z",
   "foodCategoriesSortByName": "Sort by name",
+  "foodCategoriesSortDescending": "Sort Z to A",
   "foodCategoriesTitle": "Food Categories",
+  "foodCategoriesViewTooltip": "Change category view",
+  "foodCategoryCreateSuccess": "Category added",
   "foodCategoryDelete": "Delete category",
+  "foodCategoryDeleteCancel": "Keep category",
   "foodCategoryDeleteDescription": "Delete \"{name}\"? Items in this category will become uncategorized.",
   "@foodCategoryDeleteDescription": {
     "placeholders": {
@@ -1986,10 +2212,21 @@
       }
     }
   },
+  "foodCategoryDeleteError": "Could not delete category. Try again.",
   "foodCategoryDeleteSuccess": "Category deleted",
   "foodCategoryDeleteTitle": "Delete category",
   "foodCategoryEdit": "Edit",
+  "foodCategoryNameRequired": "Enter a category name.",
+  "foodCategoryNoDescription": "No description",
+  "foodCategorySaveError": "Could not save category. Try again.",
+  "foodCategoryUpdateSuccess": "Category updated",
+  "foodCategoryNone": "No category",
+  "foodClearDate": "Clear date",
   "foodClearFilters": "Clear search and filters",
+  "foodColumnsDescription": "Choose the information shown in the table.",
+  "foodColumnsNameRequired": "The item name is always shown.",
+  "foodColumnsTitle": "Table columns",
+  "foodClearIcon": "Remove icon",
   "foodConsumeAction": "Consume",
   "foodConsumeCancel": "Keep batch",
   "foodConsumeCta": "Confirm Consumption",
@@ -2006,8 +2243,15 @@
     }
   },
   "foodCreateBatchSection": "First Batch (optional)",
+  "foodCreateBatchSectionBody": "Record the first quantity, price, and dates now, or add a batch later.",
   "foodCreateCta": "Add Food Item",
   "foodCreateError": "Could not add item. Please try again.",
+  "foodCreateNotesSectionBody": "Add any details that help identify or use this item.",
+  "foodCreateNotesSectionTitle": "Notes",
+  "foodCreateProductSectionBody": "Add the name, barcode, image, and description.",
+  "foodCreateProductSectionTitle": "Item details",
+  "foodCreateStorageSectionBody": "Choose where the item belongs and when low-stock alerts should appear.",
+  "foodCreateStorageSectionTitle": "Storage and stock",
   "foodCreateSuccess": "Food item added",
   "foodCreateSuccessWithWarnings": "Item added — {count} safety warning(s)",
   "@foodCreateSuccessWithWarnings": {
@@ -2024,7 +2268,9 @@
   "foodDashboardError": "Could not load pantry. Try again.",
   "foodDashboardLoading": "Loading pantry...",
   "foodDashboardRefreshing": "Refreshing pantry",
+  "foodDashboardSubtitle": "Track stock, expiry dates, locations, and food safety in one place.",
   "foodDashboardTitle": "Pantry",
+  "foodDateNotSet": "Not set",
   "foodDeleteError": "The item could not be deleted. Try again.",
   "foodDeleteItemDescription": "Delete this food item and all its batches? This cannot be undone.",
   "foodDeleteItemMenu": "Delete item",
@@ -2082,6 +2328,7 @@
   "foodDetailTotalStock": "Total stock",
   "foodDetailUpdateBatchSuccess": "Batch updated",
   "foodDetailViewHistory": "View history",
+  "foodEditTitle": "Edit Food Item",
   "foodExpiredWarning": "Expired",
   "foodExpiringSoon": "Expiring Soon",
   "foodExpiringWarning": "Expiring soon",
@@ -2106,19 +2353,30 @@
       }
     }
   },
+  "foodFilterAllCategories": "All categories",
   "foodFilterAllLocations": "All locations",
+  "foodFilterAllStatuses": "All statuses",
   "foodFilterApply": "Apply Filters",
   "foodFilterApplyError": "Filters could not be applied. Try again.",
   "foodFilterCategory": "Category",
   "foodFilterClearError": "Search was cleared, but filters could not be reset.",
   "foodFilterExpired": "Expired",
   "foodFilterExpiringSoon": "Expiring Soon",
+  "foodFilterFresh": "Fresh",
   "foodFilterItemsTooltip": "Filter food items",
   "foodFilterLocation": "Location",
+  "foodFilterLocationsError": "Could not load locations.",
+  "foodFilterLocationsLoading": "Loading locations...",
   "foodFilterLowStock": "Low Stock",
+  "foodFilterNoCategories": "No categories available.",
   "foodFilterReset": "Reset Filters",
   "foodFilterStatus": "Status",
   "foodFilterTitle": "Filter Items",
+  "foodIconPickerTitle": "Choose an icon",
+  "foodImageRemoveTooltip": "Remove product image",
+  "foodItemOptions": "Item options",
+  "foodInventorySubtitle": "Search, filter, sort, and switch views without leaving the dashboard.",
+  "foodInventoryTitle": "Pantry inventory",
   "foodItemsEmpty": "No food items yet",
   "foodItemsEmptyBody": "Tap + to add your first food item.",
   "foodItemsError": "Could not load food items. Check your connection and try again.",
@@ -2138,6 +2396,7 @@
       }
     }
   },
+  "foodItemsSubtitle": "Find, filter, and manage your pantry inventory.",
   "foodItemsTitle": "Food Items",
   "foodItemsVisibleCount": "{count} visible",
   "@foodItemsVisibleCount": {
@@ -2147,6 +2406,10 @@
       }
     }
   },
+  "foodLocationNone": "No location",
+  "foodLocationSearchHint": "Search locations",
+  "foodLocationsEmpty": "No locations match your search.",
+  "foodLowStockThresholdInvalid": "Enter a whole number of 0 or more",
   "foodLowStockThresholdLabel": "Low stock threshold",
   "foodLowStockWarning": "Low stock",
   "foodMarkConsumedError": "The item could not be marked as consumed. Try again.",
@@ -2154,8 +2417,14 @@
   "foodModule": "Food",
   "foodModuleDescription": "Track your food inventory, expiry dates, and consumption",
   "foodNameLabel": "Name",
+  "foodNoCategory": "No category",
+  "foodNoExpiry": "No expiry date",
+  "foodNoExpiryDate": "No expiry date",
+  "foodNameRequired": "Enter a name",
   "foodNoExpiryItems": "No food items with an expiry date.",
+  "foodNoPrice": "No price",
   "foodNotesLabel": "Notes",
+  "foodQuickAll": "All items",
   "foodRecentItems": "Recent Items",
   "foodRefreshError": "Food items could not be refreshed. Try again.",
   "foodRefreshTooltip": "Refresh food items",
@@ -2167,9 +2436,17 @@
   "@foodRefreshWarningsFailed": {
     "description": "Refresh warnings failure"
   },
+  "foodSaveChanges": "Save Changes",
+  "foodScannedProduct": "Scanned product",
   "foodSearchClearTooltip": "Clear search",
   "foodSeeAll": "See all",
+  "foodSelectCategory": "Select category",
+  "foodSelectIcon": "Select food icon",
+  "foodSelectLocation": "Select location",
+  "foodSortAscending": "Ascending",
   "foodSortBy": "Sort food items",
+  "foodSortDescending": "Descending",
+  "foodSortTitle": "Sort items",
   "foodStatsExpiringSoon": "Expiring Soon",
   "foodStatsHealthScore": "Health Score",
   "foodStatsStockValue": "Stock Value",
@@ -2183,6 +2460,8 @@
       }
     }
   },
+  "foodUpdateError": "Could not update the item. Please try again.",
+  "foodUpdateSuccess": "Food item updated",
   "foodViewGrid": "Grid",
   "foodViewHistory": "View history",
   "@foodViewHistory": {
@@ -3462,6 +3741,7 @@
   "pantryBatchDeleteSuccess": "Batch deleted",
   "pantryBatchDeleteTitle": "Delete batch?",
   "pantryBatchEditAction": "Edit",
+  "pantryBatchesClearFilters": "Clear filters",
   "pantryBatchesEmptyBody": "Add a batch to track stock and expiry.",
   "@pantryBatchesEmptyBody": {
     "description": "Empty state body for the batch list screens"
@@ -3478,14 +3758,54 @@
   "@pantryBatchesError": {
     "description": "Error state for the batch list screens"
   },
+  "pantryBatchesFilterActive": "Active",
+  "pantryBatchesFilterAll": "All",
+  "pantryBatchesFilterConsumed": "Consumed",
+  "pantryBatchesFilterExpired": "Expired",
+  "pantryBatchesFilterExpiringSoon": "Expiring soon",
   "pantryBatchesLoading": "Loading batches...",
   "@pantryBatchesLoading": {
     "description": "Loading state for the batch list screens"
   },
+  "pantryBatchesNoResultsBody": "Change the search or filters to see more batches.",
+  "pantryBatchesNoResultsTitle": "No matching batches",
+  "pantryBatchesQuantityValue": "Quantity: {quantity}",
+  "@pantryBatchesQuantityValue": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "pantryBatchesSearchHint": "Search batches, lots, manufacturers, or notes",
+  "pantryBatchesShowingCount": "Showing {shown} of {total}",
+  "@pantryBatchesShowingCount": {
+    "description": "Number of visible batches compared with the loaded total",
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "pantryBatchesSortApply": "Apply sort",
+  "pantryBatchesSortAscending": "Ascending",
+  "pantryBatchesSortButton": "Sort",
+  "pantryBatchesSortBy": "Sort batches by",
+  "pantryBatchesSortDescending": "Descending",
+  "pantryBatchesSummaryActive": "Active batches",
+  "pantryBatchesSummaryExpired": "Expired batches",
+  "pantryBatchesSummaryExpiring": "Expiring soon",
+  "pantryBatchesSummaryTotal": "Total batches",
   "pantryBatchesTitle": "Batches",
   "@pantryBatchesTitle": {
     "description": "Title for the food and supplies batch list screens"
   },
+  "pantryBatchesViewGrid": "Grid",
+  "pantryBatchesViewList": "List",
+  "pantryBatchesViewTable": "Table",
   "pantryBatchExpiryDateLabel": "Expiry date (optional)",
   "@pantryBatchExpiryDateLabel": {
     "description": "Expiry date field label on the food batch form sheet"

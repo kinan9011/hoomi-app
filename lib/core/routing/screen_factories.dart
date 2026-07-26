@@ -162,17 +162,17 @@ final Map<String, ScreenFactory> screenFactories = {
   'pantryRoot': (c, s) => const FoodDashboardScreen(),
   'pantryFood': (c, s) => const FoodItemsListScreen(),
   'pantryFoodNew': (c, s) => const FoodItemCreateScreen(),
+  'pantryLocations': (c, s) => const FoodByLocationScreen(),
   'pantryFoodCategories': (c, s) => const FoodCategoriesScreen(),
-  // 'pantryFoodByLocation': (c, s) => const FoodByLocationScreen(),
-  'pantryFoodAuditGlobal': (c, s) => const FoodAuditScreen(),
+  'pantryFoodAuditGlobal': (c, s) => const FoodAuditScreen(showAppBar: true,),
   'pantryFoodDetail': (c, s) =>
-      FoodItemDetailScreen(itemId: s.pathParameters['id']!),
+      FoodItemDetailScreen(itemId: s.pathParameters['id']!, showAppBar: true),
   'pantryFoodBatches': (c, s) =>
       FoodBatchesScreen(itemId: s.pathParameters['id']!),
   'pantryFoodEdit': (c, s) =>
       FoodItemCreateScreen(itemId: s.pathParameters['id']!),
   'pantryFoodItemAudit': (c, s) =>
-      FoodAuditScreen(itemId: s.pathParameters['id']),
+      FoodAuditScreen(itemId: s.pathParameters['id'], showAppBar: true,),
   'pantrySupplies': (c, s) => const SuppliesListScreen(),
   'pantrySuppliesNew': (c, s) => const SupplyItemCreateScreen(),
   'pantrySuppliesCategories': (c, s) => const SuppliesCategoriesScreen(),

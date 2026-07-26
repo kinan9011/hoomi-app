@@ -90,6 +90,7 @@ class _PantryBatchFormSheetState extends ConsumerState<PantryBatchFormSheet> {
   String? _priceError;
 
   bool get _showBatchFields => widget.mode != PantryBatchFormMode.restock;
+
   bool get _isFood => widget.kind == PantryBatchKind.food;
 
   @override
@@ -255,136 +256,138 @@ class _PantryBatchFormSheetState extends ConsumerState<PantryBatchFormSheet> {
         : l10n.pantryBatchFormAddTitle;
     final locale = Localizations.localeOf(context).toString();
 
-    return Padding(
-      padding: EdgeInsets.fromLTRB(
-        HoomiSpacing.md,
-        HoomiSpacing.lg,
-        HoomiSpacing.md,
-        MediaQuery.of(context).viewInsets.bottom + HoomiSpacing.lg,
-      ),
-      child: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(title, style: textTheme.titleLarge),
-            SizedBox(height: HoomiSpacing.md),
-            TextField(
-              controller: _qtyCtrl,
-              keyboardType: const TextInputType.numberWithOptions(
-                decimal: true,
-              ),
-              decoration: InputDecoration(
-                labelText: l10n.pantryBatchQtyLabel,
-                errorText: _quantityError,
-              ),
-              onChanged: (_) {
-                if (_quantityError != null) {
-                  setState(() => _quantityError = null);
-                }
-              },
-            ),
-            SizedBox(height: HoomiSpacing.md),
-            TextField(
-              controller: _notesCtrl,
-              maxLines: 2,
-              decoration: InputDecoration(
-                labelText: l10n.pantryBatchNotesLabel,
-              ),
-            ),
-            if (_showBatchFields) ...[
+    return SafeArea(
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(
+          HoomiSpacing.md,
+          HoomiSpacing.lg,
+          HoomiSpacing.md,
+          MediaQuery.of(context).viewInsets.bottom + HoomiSpacing.lg,
+        ),
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(title, style: textTheme.titleLarge),
               SizedBox(height: HoomiSpacing.md),
               TextField(
-                controller: _batchNumberCtrl,
-                decoration: InputDecoration(
-                  labelText: l10n.pantryBatchNumberLabel,
-                ),
-              ),
-              SizedBox(height: HoomiSpacing.md),
-              TextField(
-                controller: _lotCtrl,
-                decoration: InputDecoration(
-                  labelText: l10n.pantryBatchLotLabel,
-                ),
-              ),
-              SizedBox(height: HoomiSpacing.md),
-              TextField(
-                controller: _manufacturerCtrl,
-                decoration: InputDecoration(
-                  labelText: l10n.pantryBatchManufacturerLabel,
-                ),
-              ),
-              SizedBox(height: HoomiSpacing.md),
-              TextField(
-                controller: _priceCtrl,
+                controller: _qtyCtrl,
                 keyboardType: const TextInputType.numberWithOptions(
                   decimal: true,
                 ),
                 decoration: InputDecoration(
-                  labelText: l10n.pantryBatchPriceLabel,
-                  errorText: _priceError,
+                  labelText: l10n.pantryBatchQtyLabel,
+                  errorText: _quantityError,
                 ),
                 onChanged: (_) {
-                  if (_priceError != null) {
-                    setState(() => _priceError = null);
+                  if (_quantityError != null) {
+                    setState(() => _quantityError = null);
                   }
                 },
               ),
-            ],
-            SizedBox(height: HoomiSpacing.md),
-            ListTile(
-              title: Text(l10n.pantryBatchPurchaseDateLabel),
-              subtitle: Text(
-                _purchaseDate == null
-                    ? l10n.pantryBatchPurchaseDateNotSet
-                    : DateFormat.yMMMd(locale).format(_purchaseDate!),
-              ),
-              trailing: const Icon(Icons.calendar_month_outlined),
-              onTap: _pickPurchaseDate,
-            ),
-            if (_showBatchFields && _isFood) ...[
               SizedBox(height: HoomiSpacing.md),
-              ListTile(
-                title: Text(l10n.pantryBatchExpiryDateLabel),
-                subtitle: Text(
-                  _expiryDate == null
-                      ? l10n.pantryBatchExpiryDateNotSet
-                      : DateFormat.yMMMd(locale).format(_expiryDate!),
+              TextField(
+                controller: _notesCtrl,
+                maxLines: 2,
+                decoration: InputDecoration(
+                  labelText: l10n.pantryBatchNotesLabel,
                 ),
-                trailing: const Icon(Icons.event_busy_outlined),
-                onTap: _pickExpiryDate,
               ),
-            ],
-            SizedBox(height: HoomiSpacing.lg),
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed: _isSubmitting
-                        ? null
-                        : () => Navigator.of(context).pop(),
-                    child: Text(l10n.commonCancel),
+              if (_showBatchFields) ...[
+                SizedBox(height: HoomiSpacing.md),
+                TextField(
+                  controller: _batchNumberCtrl,
+                  decoration: InputDecoration(
+                    labelText: l10n.pantryBatchNumberLabel,
                   ),
                 ),
-                SizedBox(width: HoomiSpacing.md),
-                Expanded(
-                  child: FilledButton(
-                    onPressed: _isSubmitting ? null : _submit,
-                    child: _isSubmitting
-                        ? SizedBox(
-                            height: 20,
-                            width: 20,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: colors.accentInk,
-                            ),
-                          )
-                        : Text(l10n.commonSave),
+                SizedBox(height: HoomiSpacing.md),
+                TextField(
+                  controller: _lotCtrl,
+                  decoration: InputDecoration(
+                    labelText: l10n.pantryBatchLotLabel,
                   ),
+                ),
+                SizedBox(height: HoomiSpacing.md),
+                TextField(
+                  controller: _manufacturerCtrl,
+                  decoration: InputDecoration(
+                    labelText: l10n.pantryBatchManufacturerLabel,
+                  ),
+                ),
+                SizedBox(height: HoomiSpacing.md),
+                TextField(
+                  controller: _priceCtrl,
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
+                  decoration: InputDecoration(
+                    labelText: l10n.pantryBatchPriceLabel,
+                    errorText: _priceError,
+                  ),
+                  onChanged: (_) {
+                    if (_priceError != null) {
+                      setState(() => _priceError = null);
+                    }
+                  },
                 ),
               ],
-            ),
-          ],
+              SizedBox(height: HoomiSpacing.md),
+              ListTile(
+                title: Text(l10n.pantryBatchPurchaseDateLabel),
+                subtitle: Text(
+                  _purchaseDate == null
+                      ? l10n.pantryBatchPurchaseDateNotSet
+                      : DateFormat.yMMMd(locale).format(_purchaseDate!),
+                ),
+                trailing: const Icon(Icons.calendar_month_outlined),
+                onTap: _pickPurchaseDate,
+              ),
+              if (_showBatchFields && _isFood) ...[
+                SizedBox(height: HoomiSpacing.md),
+                ListTile(
+                  title: Text(l10n.pantryBatchExpiryDateLabel),
+                  subtitle: Text(
+                    _expiryDate == null
+                        ? l10n.pantryBatchExpiryDateNotSet
+                        : DateFormat.yMMMd(locale).format(_expiryDate!),
+                  ),
+                  trailing: const Icon(Icons.event_busy_outlined),
+                  onTap: _pickExpiryDate,
+                ),
+              ],
+              SizedBox(height: HoomiSpacing.lg),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: _isSubmitting
+                          ? null
+                          : () => Navigator.of(context).pop(),
+                      child: Text(l10n.commonCancel),
+                    ),
+                  ),
+                  SizedBox(width: HoomiSpacing.md),
+                  Expanded(
+                    child: FilledButton(
+                      onPressed: _isSubmitting ? null : _submit,
+                      child: _isSubmitting
+                          ? SizedBox(
+                              height: 20,
+                              width: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: colors.accentInk,
+                              ),
+                            )
+                          : Text(l10n.commonSave),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

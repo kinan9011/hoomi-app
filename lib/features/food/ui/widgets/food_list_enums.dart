@@ -4,4 +4,4 @@ enum FoodTableColumn { name, category, quantity, price, expiry, location }
 
 enum FoodSortKey { name, category, quantity, price, expiry, location }
 
-enum FoodQuickFilter { all, expiring, fresh, lowStock }
+enum FoodQuickFilter { all, expiring, expired, lowStock }
