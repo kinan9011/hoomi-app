@@ -400,46 +400,58 @@ class CachedShoppingRepository implements ShoppingRepository {
     }
   }
 
-  // Mutations bypass cache; Phase 163 will route them through the outbox.
+  // Mutations bypass the cache, then invalidate its shopping data. Controllers
+  // reload after a successful mutation, so leaving the old read cache intact
+  // makes that reload return stale data until the page is recreated.
+  Future<T> _mutate<T>(Future<T> Function() operation) async {
+    final result = await operation();
+    await invalidateAll();
+    return result;
+  }
+
   @override
   Future<ShoppingListOut> createList(
     ShoppingListCreate request, {
     CancelToken? cancelToken,
-  }) => _inner.createList(request, cancelToken: cancelToken);
+  }) => _mutate(() => _inner.createList(request, cancelToken: cancelToken));
 
   @override
   Future<ShoppingListOut> updateList(
     String id,
     ShoppingListUpdate request, {
     CancelToken? cancelToken,
-  }) => _inner.updateList(id, request, cancelToken: cancelToken);
+  }) => _mutate(() => _inner.updateList(id, request, cancelToken: cancelToken));
 
   @override
   Future<void> deleteList(String id, {CancelToken? cancelToken}) =>
-      _inner.deleteList(id, cancelToken: cancelToken);
+      _mutate(() => _inner.deleteList(id, cancelToken: cancelToken));
 
   @override
   Future<ShoppingListOut> completeList(
     String id, {
     CompleteListRequest? request,
     CancelToken? cancelToken,
-  }) => _inner.completeList(id, request: request, cancelToken: cancelToken);
+  }) => _mutate(
+    () => _inner.completeList(id, request: request, cancelToken: cancelToken),
+  );
 
   @override
   Future<ShoppingListOut> archiveList(String id, {CancelToken? cancelToken}) =>
-      _inner.archiveList(id, cancelToken: cancelToken);
+      _mutate(() => _inner.archiveList(id, cancelToken: cancelToken));
 
   @override
   Future<ShoppingListOut> saveAsTemplate(
     String listId, {
     CancelToken? cancelToken,
-  }) => _inner.saveAsTemplate(listId, cancelToken: cancelToken);
+  }) => _mutate(() => _inner.saveAsTemplate(listId, cancelToken: cancelToken));
 
   @override
   Future<ShoppingListOut> createFromTemplate(
     String templateId, {
     CancelToken? cancelToken,
-  }) => _inner.createFromTemplate(templateId, cancelToken: cancelToken);
+  }) => _mutate(
+    () => _inner.createFromTemplate(templateId, cancelToken: cancelToken),
+  );
 
   @override
   Future<ShoppingItemOut> fetchItem(
@@ -453,7 +465,8 @@ class CachedShoppingRepository implements ShoppingRepository {
     String listId,
     ShoppingItemCreate request, {
     CancelToken? cancelToken,
-  }) => _inner.addItem(listId, request, cancelToken: cancelToken);
+  }) =>
+      _mutate(() => _inner.addItem(listId, request, cancelToken: cancelToken));
 
   @override
   Future<ShoppingItemOut> updateItem(
@@ -461,14 +474,18 @@ class CachedShoppingRepository implements ShoppingRepository {
     String itemId,
     ShoppingItemUpdate request, {
     CancelToken? cancelToken,
-  }) => _inner.updateItem(listId, itemId, request, cancelToken: cancelToken);
+  }) => _mutate(
+    () => _inner.updateItem(listId, itemId, request, cancelToken: cancelToken),
+  );
 
   @override
   Future<void> deleteItem(
     String listId,
     String itemId, {
     CancelToken? cancelToken,
-  }) => _inner.deleteItem(listId, itemId, cancelToken: cancelToken);
+  }) => _mutate(
+    () => _inner.deleteItem(listId, itemId, cancelToken: cancelToken),
+  );
 
   @override
   Future<ShoppingItemOut> toggleItem(
@@ -477,12 +494,14 @@ class CachedShoppingRepository implements ShoppingRepository {
     int? actualQuantity,
     int? actualPrice,
     CancelToken? cancelToken,
-  }) => _inner.toggleItem(
-    listId,
-    itemId,
-    actualQuantity: actualQuantity,
-    actualPrice: actualPrice,
-    cancelToken: cancelToken,
+  }) => _mutate(
+    () => _inner.toggleItem(
+      listId,
+      itemId,
+      actualQuantity: actualQuantity,
+      actualPrice: actualPrice,
+      cancelToken: cancelToken,
+    ),
   );
 
   @override
@@ -490,7 +509,9 @@ class CachedShoppingRepository implements ShoppingRepository {
     String itemId,
     String targetListId, {
     CancelToken? cancelToken,
-  }) => _inner.moveItem(itemId, targetListId, cancelToken: cancelToken);
+  }) => _mutate(
+    () => _inner.moveItem(itemId, targetListId, cancelToken: cancelToken),
+  );
 
   @override
   Future<ShoppingItemOut> uploadItemPhoto(
@@ -498,8 +519,14 @@ class CachedShoppingRepository implements ShoppingRepository {
     List<int> bytes,
     String filename, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.uploadItemPhoto(itemId, bytes, filename, cancelToken: cancelToken);
+  }) => _mutate(
+    () => _inner.uploadItemPhoto(
+      itemId,
+      bytes,
+      filename,
+      cancelToken: cancelToken,
+    ),
+  );
 
   @override
   Future<List<int>> fetchItemPhotoBytes(
@@ -511,7 +538,7 @@ class CachedShoppingRepository implements ShoppingRepository {
   Future<ShoppingItemOut> deleteItemPhoto(
     String itemId, {
     CancelToken? cancelToken,
-  }) => _inner.deleteItemPhoto(itemId, cancelToken: cancelToken);
+  }) => _mutate(() => _inner.deleteItemPhoto(itemId, cancelToken: cancelToken));
 
   @override
   Future<List<ShoppingItemOut>> fetchUnlinkedItems(
@@ -530,7 +557,9 @@ class CachedShoppingRepository implements ShoppingRepository {
     String listId,
     List<String> itemIds, {
     CancelToken? cancelToken,
-  }) => _inner.syncItems(listId, itemIds, cancelToken: cancelToken);
+  }) => _mutate(
+    () => _inner.syncItems(listId, itemIds, cancelToken: cancelToken),
+  );
 
   @override
   Future<List<ShoppingPriceHistoryOut>> fetchPriceHistory({
@@ -553,16 +582,17 @@ class CachedShoppingRepository implements ShoppingRepository {
   Future<StoreOut> createStore(
     StoreCreate request, {
     CancelToken? cancelToken,
-  }) => _inner.createStore(request, cancelToken: cancelToken);
+  }) => _mutate(() => _inner.createStore(request, cancelToken: cancelToken));
 
   @override
   Future<StoreOut> updateStore(
     String id,
     StoreUpdate request, {
     CancelToken? cancelToken,
-  }) => _inner.updateStore(id, request, cancelToken: cancelToken);
+  }) =>
+      _mutate(() => _inner.updateStore(id, request, cancelToken: cancelToken));
 
   @override
   Future<void> deleteStore(String id, {CancelToken? cancelToken}) =>
-      _inner.deleteStore(id, cancelToken: cancelToken);
+      _mutate(() => _inner.deleteStore(id, cancelToken: cancelToken));
 }

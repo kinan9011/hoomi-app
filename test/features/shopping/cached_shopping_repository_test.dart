@@ -1,4 +1,3 @@
-import 'package:dio/dio.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/offline/hoomi_offline_database.dart';
@@ -53,37 +52,37 @@ void main() {
 
   group('fetchList', () {
     test('cache miss falls through to network and writes cache', () async {
-      when(() => inner.fetchList(
-            any(),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => sampleList());
+      when(
+        () => inner.fetchList(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => sampleList());
 
       final result = await cache.fetchList('list-1');
       expect(result.id, 'list-1');
-      verify(() => inner.fetchList(
-            any(),
-            cancelToken: any(named: 'cancelToken'),
-          )).called(1);
+      verify(
+        () => inner.fetchList(any(), cancelToken: any(named: 'cancelToken')),
+      ).called(1);
 
       final rows = await db.select(db.cachedEntities).get();
       expect(rows.where((r) => r.entityType == 'shopping_list'), hasLength(1));
     });
 
     test('cache hit returns cached value without network round-trip', () async {
-      await db.into(db.cachedEntities).insert(
+      await db
+          .into(db.cachedEntities)
+          .insert(
             CachedEntitiesCompanion.insert(
               id: '1:shopping_list:list-1',
               groupId: 1,
               entityType: 'shopping_list',
               entityId: 'list-1',
-              payloadJson: '{"id":"list-1","name":"Cached","status":"active","createdAt":"2026-05-01T08:30:00.000Z","updatedAt":"2026-05-02T09:45:00.000Z"}',
+              payloadJson:
+                  '{"id":"list-1","name":"Cached","status":"active","createdAt":"2026-05-01T08:30:00.000Z","updatedAt":"2026-05-02T09:45:00.000Z"}',
               updatedAt: 1700000000000,
             ),
           );
-      when(() => inner.fetchList(
-            any(),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => sampleList());
+      when(
+        () => inner.fetchList(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => sampleList());
 
       final result = await cache.fetchList('list-1');
       expect(result.name, 'Cached');
@@ -94,10 +93,9 @@ void main() {
 
   group('fetchLists', () {
     test('cache miss falls through to network and writes list cache', () async {
-      when(() => inner.fetchLists(
-            any(),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => [sampleList()]);
+      when(
+        () => inner.fetchLists(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => [sampleList()]);
 
       final result = await cache.fetchLists(const ShoppingListQuery());
       expect(result, hasLength(1));
@@ -108,8 +106,9 @@ void main() {
 
   group('fetchStores', () {
     test('cache miss falls through to network and writes cache', () async {
-      when(() => inner.fetchStores(cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => [sampleStore()]);
+      when(
+        () => inner.fetchStores(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => [sampleStore()]);
 
       final result = await cache.fetchStores();
       expect(result, hasLength(1));
@@ -118,17 +117,35 @@ void main() {
     });
   });
 
-  group('mutations bypass cache', () {
-    test('createList delegates to inner', () async {
-      when(() => inner.createList(
-            any(),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => sampleList(id: 'new'));
+  group('mutations invalidate stale cache', () {
+    test(
+      'createList delegates to inner and clears cached shopping data',
+      () async {
+        await db
+            .into(db.cachedEntities)
+            .insert(
+              CachedEntitiesCompanion.insert(
+                id: '1:shopping_lists:cached',
+                groupId: 1,
+                entityType: 'shopping_lists',
+                entityId: 'cached',
+                payloadJson: '{"items":[]}',
+                updatedAt: 1700000000000,
+              ),
+            );
+        when(
+          () => inner.createList(any(), cancelToken: any(named: 'cancelToken')),
+        ).thenAnswer((_) async => sampleList(id: 'new'));
 
-      final result = await cache.createList(
-        const ShoppingListCreate(name: 'New'),
-      );
-      expect(result.id, 'new');
-    });
+        final result = await cache.createList(
+          const ShoppingListCreate(name: 'New'),
+        );
+        expect(result.id, 'new');
+        verify(
+          () => inner.createList(any(), cancelToken: any(named: 'cancelToken')),
+        ).called(1);
+        expect(await db.select(db.cachedEntities).get(), isEmpty);
+      },
+    );
   });
 }
