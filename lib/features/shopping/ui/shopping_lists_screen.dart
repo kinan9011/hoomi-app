@@ -19,15 +19,15 @@ import 'widgets/shopping_list_card.dart';
 import 'widgets/shopping_ui_helpers.dart';
 
 class ShoppingListsScreen extends ConsumerStatefulWidget {
-  const ShoppingListsScreen({super.key, this.showCreateSheet = false});
+  const ShoppingListsScreen({
+    super.key,
+    this.showCreateSheet = false,
+    required this.showAppBar,
+  });
 
   final bool showCreateSheet;
 
-  // Future optional app bar support:
-  // final bool showAppBar;
-
-  // Add to the constructor later:
-  // this.showAppBar = true,
+  final bool showAppBar;
 
   @override
   ConsumerState<ShoppingListsScreen> createState() =>
@@ -72,20 +72,26 @@ class _ShoppingListsScreenState extends ConsumerState<ShoppingListsScreen>
     final state = ref.watch(shoppingListsControllerProvider);
     final controller = ref.read(shoppingListsControllerProvider.notifier);
     final active = state.items
-        .where((list) =>
-    list.status == ShoppingListStatus.active && !list.isTemplate)
+        .where(
+          (list) =>
+              list.status == ShoppingListStatus.active && !list.isTemplate,
+        )
         .toList(growable: false);
     final completed = state.items
-        .where((list) =>
-    list.status == ShoppingListStatus.completed && !list.isTemplate)
+        .where(
+          (list) =>
+              list.status == ShoppingListStatus.completed && !list.isTemplate,
+        )
         .toList(growable: false);
     final archived = state.items
-        .where((list) =>
-    list.status == ShoppingListStatus.archived && !list.isTemplate)
+        .where(
+          (list) =>
+              list.status == ShoppingListStatus.archived && !list.isTemplate,
+        )
         .toList(growable: false);
 
     return Scaffold(
-      // appBar: showAppBar ? _buildAppBar(context) : null,
+      appBar: widget.showAppBar ? _buildAppBar(context) : null,
       body: SafeArea(
         child: ShoppingHingeAwarePane(
           child: LayoutBuilder(
@@ -111,9 +117,7 @@ class _ShoppingListsScreenState extends ConsumerState<ShoppingListsScreen>
                       HoomiSpacing.sm,
                     ),
                     child: Material(
-                      color: Theme.of(context)
-                          .colorScheme
-                          .surfaceContainerLow,
+                      color: Theme.of(context).colorScheme.surfaceContainerLow,
                       borderRadius: BorderRadius.circular(
                         HoomiSpacing.radiusFull,
                       ),
@@ -185,6 +189,10 @@ class _ShoppingListsScreenState extends ConsumerState<ShoppingListsScreen>
         label: Text(l10n.shoppingListNew),
       ),
     );
+  }
+
+  PreferredSizeWidget _buildAppBar(BuildContext context) {
+    return AppBar(leading: const BackButton());
   }
 }
 
@@ -384,10 +392,10 @@ class _ListsTab extends ConsumerWidget {
                   action: onCreateList == null
                       ? null
                       : FilledButton.icon(
-                    onPressed: onCreateList,
-                    icon: const Icon(Icons.add),
-                    label: Text(l10n.shoppingCreateListTooltip),
-                  ),
+                          onPressed: onCreateList,
+                          icon: const Icon(Icons.add),
+                          label: Text(l10n.shoppingCreateListTooltip),
+                        ),
                 ),
               ),
             ),
@@ -409,9 +417,7 @@ class _ListsTab extends ConsumerWidget {
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [
           if (state.status == ShoppingListsStatus.failure)
-            SliverToBoxAdapter(
-              child: _InlineLoadWarning(onRetry: onRetry),
-            ),
+            SliverToBoxAdapter(child: _InlineLoadWarning(onRetry: onRetry)),
           SliverPadding(
             padding: EdgeInsetsDirectional.fromSTEB(
               horizontalPadding,
@@ -421,24 +427,24 @@ class _ListsTab extends ConsumerWidget {
             ),
             sliver: widthClass == _ShoppingWindowClass.compact
                 ? SliverList.separated(
-              itemCount: items.length,
-              itemBuilder: (context, index) => SizedBox(
-                height: cardHeight,
-                child: _buildCard(context, items[index]),
-              ),
-              separatorBuilder: (_, __) => SizedBox(height: density.gap),
-            )
+                    itemCount: items.length,
+                    itemBuilder: (context, index) => SizedBox(
+                      height: cardHeight,
+                      child: _buildCard(context, items[index]),
+                    ),
+                    separatorBuilder: (_, __) => SizedBox(height: density.gap),
+                  )
                 : SliverGrid.builder(
-              itemCount: items.length,
-              gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-                maxCrossAxisExtent: 440,
-                mainAxisExtent: cardHeight,
-                mainAxisSpacing: density.gap,
-                crossAxisSpacing: density.gap,
-              ),
-              itemBuilder: (context, index) =>
-                  _buildCard(context, items[index]),
-            ),
+                    itemCount: items.length,
+                    gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                      maxCrossAxisExtent: 440,
+                      mainAxisExtent: cardHeight,
+                      mainAxisSpacing: density.gap,
+                      crossAxisSpacing: density.gap,
+                    ),
+                    itemBuilder: (context, index) =>
+                        _buildCard(context, items[index]),
+                  ),
           ),
         ],
       ),
@@ -496,10 +502,7 @@ class _InlineLoadWarning extends StatelessWidget {
                   ),
                 ),
               ),
-              TextButton(
-                onPressed: onRetry,
-                child: Text(l10n.shoppingRetry),
-              ),
+              TextButton(onPressed: onRetry, child: Text(l10n.shoppingRetry)),
             ],
           ),
         ),

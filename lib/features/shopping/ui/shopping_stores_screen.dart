@@ -27,14 +27,14 @@ class ShoppingStoresScreen extends ConsumerWidget {
     final isCompact = ShoppingFoldAwarePane.effectiveWidth(context) < 600;
 
     return Scaffold(
-      appBar: showAppBar ? _buildAppBar(context, ) : null,
+      appBar: showAppBar ? _buildAppBar(context) : null,
       floatingActionButton: isCompact && state.stores.isNotEmpty
           ? FloatingActionButton.extended(
-        tooltip: l10n.shoppingAddStore,
-        onPressed: () => _showCreateStoreSheet(context),
-        icon: const Icon(Icons.add),
-        label: Text(l10n.shoppingAddStore),
-      )
+              tooltip: l10n.shoppingAddStore,
+              onPressed: () => _showCreateStoreSheet(context),
+              icon: const Icon(Icons.add),
+              label: Text(l10n.shoppingAddStore),
+            )
           : null,
       body: ShoppingFoldAwarePane(
         child: SafeArea(
@@ -42,9 +42,8 @@ class ShoppingStoresScreen extends ConsumerWidget {
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 1200),
               child: RefreshIndicator(
-                onRefresh: () => ref
-                    .read(shoppingStoresControllerProvider.notifier)
-                    .retry(),
+                onRefresh: () =>
+                    ref.read(shoppingStoresControllerProvider.notifier).retry(),
                 child: CustomScrollView(
                   physics: const AlwaysScrollableScrollPhysics(),
                   slivers: [
@@ -57,7 +56,6 @@ class ShoppingStoresScreen extends ConsumerWidget {
                       ),
                       sliver: SliverToBoxAdapter(
                         child: _StoresPageHeader(
-                          // Future: showTitle: !showAppBar,
                           showTitle: true,
                           showAction: !isCompact,
                           onAddStore: () => _showCreateStoreSheet(context),
@@ -83,9 +81,7 @@ class ShoppingStoresScreen extends ConsumerWidget {
                             message: l10n.shoppingStoresLoadFailure,
                             retryLabel: l10n.shoppingRetry,
                             onRetry: () => ref
-                                .read(
-                              shoppingStoresControllerProvider.notifier,
-                            )
+                                .read(shoppingStoresControllerProvider.notifier)
                                 .retry(),
                           ),
                         ),
@@ -109,11 +105,7 @@ class ShoppingStoresScreen extends ConsumerWidget {
     );
   }
 
-
-  PreferredSizeWidget _buildAppBar(
-      BuildContext context
-      ) {
-
+  PreferredSizeWidget _buildAppBar(BuildContext context) {
     return AppBar(leading: const BackButton());
   }
 
@@ -140,9 +132,8 @@ class ShoppingStoresScreen extends ConsumerWidget {
           hasScrollBody: false,
           child: ErrorView(
             message: l10n.shoppingStoresLoadFailure,
-            onRetry: () => ref
-                .read(shoppingStoresControllerProvider.notifier)
-                .retry(),
+            onRetry: () =>
+                ref.read(shoppingStoresControllerProvider.notifier).retry(),
             retryLabel: l10n.shoppingRetry,
           ),
         ),
@@ -185,32 +176,28 @@ class ShoppingStoresScreen extends ConsumerWidget {
               horizontal: HoomiSpacing.md,
             ),
             sliver: SliverList(
-              delegate: SliverChildBuilderDelegate(
-                    (context, rowIndex) {
-                  return Padding(
-                    padding: const EdgeInsetsDirectional.only(
-                      bottom: HoomiSpacing.md,
-                    ),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        for (var column = 0; column < columns; column++) ...[
-                          if (column > 0)
-                            const SizedBox(width: HoomiSpacing.md),
-                          Expanded(
-                            child: _buildStoreCell(
-                              context,
-                              stores: stores,
-                              index: rowIndex * columns + column,
-                            ),
+              delegate: SliverChildBuilderDelegate((context, rowIndex) {
+                return Padding(
+                  padding: const EdgeInsetsDirectional.only(
+                    bottom: HoomiSpacing.md,
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      for (var column = 0; column < columns; column++) ...[
+                        if (column > 0) const SizedBox(width: HoomiSpacing.md),
+                        Expanded(
+                          child: _buildStoreCell(
+                            context,
+                            stores: stores,
+                            index: rowIndex * columns + column,
                           ),
-                        ],
+                        ),
                       ],
-                    ),
-                  );
-                },
-                childCount: rowCount,
-              ),
+                    ],
+                  ),
+                );
+              }, childCount: rowCount),
             ),
           );
         },
@@ -219,16 +206,15 @@ class ShoppingStoresScreen extends ConsumerWidget {
   }
 
   Widget _buildStoreCell(
-      BuildContext context, {
-        required List<StoreOut> stores,
-        required int index,
-      }) {
+    BuildContext context, {
+    required List<StoreOut> stores,
+    required int index,
+  }) {
     if (index >= stores.length) return const SizedBox.shrink();
     final store = stores[index];
     return ShoppingStoreCard(
       store: store,
-      onTap: () =>
-          context.push(Routes.shoppingStoreDetail_(id: store.id)),
+      onTap: () => context.push(Routes.shoppingStoreDetail_(id: store.id)),
     );
   }
 
@@ -280,9 +266,7 @@ class _StoresPageHeader extends StatelessWidget {
           constraints: const BoxConstraints(maxWidth: 720),
           child: Text(
             l10n.shoppingStoresDescription,
-            style: theme.textTheme.bodyLarge?.copyWith(
-              color: colors.inkMuted,
-            ),
+            style: theme.textTheme.bodyLarge?.copyWith(color: colors.inkMuted),
           ),
         ),
         if (showAction) ...[

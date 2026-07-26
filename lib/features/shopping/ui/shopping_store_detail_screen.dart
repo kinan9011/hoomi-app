@@ -65,7 +65,6 @@ class _ShoppingStoreDetailScreenState
 
     return Scaffold(
       appBar: widget.showAppBar ? _buildAppBar(context, l10n, state.status) : null,
-      // appBar: AppBar(leading: const BackButton()),
       body: ShoppingFoldAwarePane(
         child: SafeArea(
           child: Center(
@@ -170,7 +169,6 @@ class _ShoppingStoreDetailScreenState
         sliver: SliverToBoxAdapter(
           child: ShoppingStoreHeaderCard(
             store: store,
-            // Future: showTitle: !showAppBar,
           ),
         ),
       ),

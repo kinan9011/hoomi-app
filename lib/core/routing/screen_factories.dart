@@ -184,18 +184,19 @@ final Map<String, ScreenFactory> screenFactories = {
       SupplyItemCreateScreen(initial: s.extra as SupplyItemOut?),
   'shoppingRoot': (c, s) {
     final showCreate = s.uri.queryParameters['showCreate'] == 'true';
-    return ShoppingListsScreen(showCreateSheet: showCreate);
+    return ShoppingListsScreen(showCreateSheet: showCreate, showAppBar: false
+    );
   },
   'shoppingStores': (c, s) => const ShoppingStoresScreen(showAppBar: true,),
   'shoppingStoreDetail': (c, s) =>
       ShoppingStoreDetailScreen(storeId: s.pathParameters['id']!, showAppBar: true,),
-  'shoppingAnalytics': (c, s) => const ShoppingAnalyticsScreen(),
-  'shoppingTemplates': (c, s) => const ShoppingTemplatesScreen(),
+  'shoppingAnalytics': (c, s) => const ShoppingAnalyticsScreen(showAppBar: true),
+  'shoppingTemplates': (c, s) => const ShoppingTemplatesScreen(showAppBar: true),
   'shoppingListDetail': (c, s) =>
-      ShoppingListDetailScreen(listId: s.pathParameters['id']!),
+      ShoppingListDetailScreen(listId: s.pathParameters['id']!, showAppBar: true),
   'shoppingListTrip': (c, s) => ShoppingTripScreen(
     listId: s.pathParameters['id']!,
-    storeId: s.uri.queryParameters['storeId'],
+    storeId: s.uri.queryParameters['storeId'], showAppBar: true
   ),
   'recipesRoot': (c, s) => const RecipesScreen(),
   'recipesNew': (c, s) => const RecipeCreateScreen(),

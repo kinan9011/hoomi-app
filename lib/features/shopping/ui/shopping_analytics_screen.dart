@@ -13,13 +13,9 @@ import '../models/shopping_models.dart';
 /// Displays shopping analytics driven by the three split providers
 /// ([spendingProvider], [frequencyProvider], [seasonalProvider]).
 class ShoppingAnalyticsScreen extends ConsumerStatefulWidget {
-  const ShoppingAnalyticsScreen({super.key});
+  const ShoppingAnalyticsScreen({super.key, required this.showAppBar});
 
-  // Future optional app bar support:
-  // final bool showAppBar;
-  //
-  // Add to the constructor later:
-  // this.showAppBar = true,
+  final bool showAppBar;
 
   @override
   ConsumerState<ShoppingAnalyticsScreen> createState() =>
@@ -94,7 +90,7 @@ class _ShoppingAnalyticsScreenState
         ref.invalidate(seasonalProvider(seasonalMonth));
 
     return Scaffold(
-      // appBar: showAppBar ? _buildAppBar(context) : null,
+      appBar: widget.showAppBar ? _buildAppBar(context) : null,
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
@@ -162,6 +158,12 @@ class _ShoppingAnalyticsScreenState
         ),
       ),
     );
+  }
+
+  PreferredSizeWidget _buildAppBar(
+      BuildContext context
+      ) {
+    return AppBar(leading: const BackButton());
   }
 }
 

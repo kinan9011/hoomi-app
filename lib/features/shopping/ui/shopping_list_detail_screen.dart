@@ -67,15 +67,15 @@ extension _ItemSortCodec on ItemSort {
 }
 
 class ShoppingListDetailScreen extends ConsumerStatefulWidget {
-  const ShoppingListDetailScreen({super.key, required this.listId});
+  const ShoppingListDetailScreen({
+    super.key,
+    required this.listId,
+    required this.showAppBar,
+  });
 
   final String listId;
 
-  // Future optional app bar support:
-  // final bool showAppBar;
-
-  // Add to the constructor later:
-  // this.showAppBar = true,
+  final bool showAppBar;
 
   @override
   ConsumerState<ShoppingListDetailScreen> createState() =>
@@ -94,6 +94,7 @@ class _ShoppingListDetailScreenState
   final Set<String> _pendingItemIds = <String>{};
 
   String get _sortPreferenceKey => 'shopping_list_sort_${widget.listId}';
+
   String get _customOrderPreferenceKey =>
       'shopping_list_custom_order_${widget.listId}';
 
@@ -182,9 +183,9 @@ class _ShoppingListDetailScreenState
   }
 
   Future<void> _runDetailAction(
-      _DetailAction action,
-      Future<void> Function() callback,
-      ) async {
+    _DetailAction action,
+    Future<void> Function() callback,
+  ) async {
     if (_runningAction != null) return;
     setState(() => _runningAction = action);
     try {
@@ -220,14 +221,15 @@ class _ShoppingListDetailScreenState
             }
             break;
           case UncheckedChoice.moveToNew:
-            final sourceName = detailState.list?.name ?? l10n.shoppingListsTitle;
+            final sourceName =
+                detailState.list?.name ?? l10n.shoppingListsTitle;
             final newList = await ref
                 .read(shoppingRepositoryProvider)
                 .createList(
-              ShoppingListCreate(
-                name: l10n.shoppingContinuedListName(sourceName),
-              ),
-            );
+                  ShoppingListCreate(
+                    name: l10n.shoppingContinuedListName(sourceName),
+                  ),
+                );
             for (final item in unchecked) {
               await detailController.moveItemTo(item.id, newList.id);
             }
@@ -261,10 +263,7 @@ class _ShoppingListDetailScreenState
         if (!mounted) return;
         if (newItems.isNotEmpty) {
           await _showSheet<void>(
-            ShoppingNewItemsSheet(
-              listId: widget.listId,
-              newItems: newItems,
-            ),
+            ShoppingNewItemsSheet(listId: widget.listId, newItems: newItems),
           );
         }
       }
@@ -355,10 +354,9 @@ class _ShoppingListDetailScreenState
       final filename = '${_safeFileName(list.name)}.$extension';
       final file = File('${directory.path}/$filename');
       await file.writeAsString(body);
-      await Share.shareXFiles(
-        [XFile(file.path, mimeType: mimeType, name: filename)],
-        subject: list.name,
-      );
+      await Share.shareXFiles([
+        XFile(file.path, mimeType: mimeType, name: filename),
+      ], subject: list.name);
     } catch (_) {
       if (!mounted) return;
       _showSnackBar(l10n.shoppingShareFailure);
@@ -371,9 +369,7 @@ class _ShoppingListDetailScreenState
     buffer.writeln('---');
     for (final item in items) {
       final mark = item.checked ? '[x]' : '[ ]';
-      buffer.writeln(
-        '$mark ${item.name} ${item.quantity} ${item.unit}'.trim(),
-      );
+      buffer.writeln('$mark ${item.name} ${item.quantity} ${item.unit}'.trim());
     }
     return buffer.toString();
   }
@@ -383,7 +379,7 @@ class _ShoppingListDetailScreenState
     for (final item in items) {
       buffer.writeln(
         '${item.checked},${_escapeCsv(item.name)},${item.quantity},'
-            '${_escapeCsv(item.unit)},${_escapeCsv(item.notes)}',
+        '${_escapeCsv(item.unit)},${_escapeCsv(item.notes)}',
       );
     }
     return buffer.toString();
@@ -401,15 +397,15 @@ class _ShoppingListDetailScreenState
       'items': items
           .map(
             (item) => {
-          'checked': item.checked,
-          'name': item.name,
-          'quantity': item.quantity,
-          'unit': item.unit,
-          'notes': item.notes,
-          'category': item.category,
-          'stores': item.stores.map((store) => store.id).toList(),
-        },
-      )
+              'checked': item.checked,
+              'name': item.name,
+              'quantity': item.quantity,
+              'unit': item.unit,
+              'notes': item.notes,
+              'category': item.category,
+              'stores': item.stores.map((store) => store.id).toList(),
+            },
+          )
           .toList(),
     });
   }
@@ -453,9 +449,7 @@ class _ShoppingListDetailScreenState
       if (!mounted) return;
       ref.invalidate(shoppingListsControllerProvider);
       context.pop();
-      messenger.showSnackBar(
-        SnackBar(content: Text(l10n.shoppingListDeleted)),
-      );
+      messenger.showSnackBar(SnackBar(content: Text(l10n.shoppingListDeleted)));
     } catch (_) {
       if (!mounted) return;
       _showSnackBar(l10n.shoppingListDeleteFailure);
@@ -463,9 +457,9 @@ class _ShoppingListDetailScreenState
   }
 
   Future<void> _confirmDeleteItem(
-      ShoppingItemOut item,
-      ShoppingDetailController controller,
-      ) async {
+    ShoppingItemOut item,
+    ShoppingDetailController controller,
+  ) async {
     final l10n = AppLocalizations.of(context)!;
     final confirmed = await showDialog<bool>(
       context: context,
@@ -513,19 +507,14 @@ class _ShoppingListDetailScreenState
     _setItemPending(item.id, true);
     try {
       if (item.checked) {
-        await controller.toggleItemChecked(
-          item.id,
-          ShoppingItemStatus.pending,
-        );
+        await controller.toggleItemChecked(item.id, ShoppingItemStatus.pending);
         return;
       }
 
       await showDialog<bool>(
         context: context,
-        builder: (_) => ShoppingToggleCaptureDialog(
-          listId: widget.listId,
-          item: item,
-        ),
+        builder: (_) =>
+            ShoppingToggleCaptureDialog(listId: widget.listId, item: item),
       );
     } catch (_) {
       if (!mounted) return;
@@ -548,15 +537,15 @@ class _ShoppingListDetailScreenState
   List<ShoppingItemOut> _filterItems(List<ShoppingItemOut> items) {
     return items
         .where((item) {
-      if (_categoryFilter != null && item.category != _categoryFilter) {
-        return false;
-      }
-      if (_storeFilter != null &&
-          !item.stores.any((store) => store.id == _storeFilter)) {
-        return false;
-      }
-      return true;
-    })
+          if (_categoryFilter != null && item.category != _categoryFilter) {
+            return false;
+          }
+          if (_storeFilter != null &&
+              !item.stores.any((store) => store.id == _storeFilter)) {
+            return false;
+          }
+          return true;
+        })
         .toList(growable: false);
   }
 
@@ -598,11 +587,11 @@ class _ShoppingListDetailScreenState
   }
 
   void _reorderVisibleItems(
-      int oldIndex,
-      int newIndex,
-      List<ShoppingItemOut> visibleItems,
-      List<ShoppingItemOut> allItems,
-      ) {
+    int oldIndex,
+    int newIndex,
+    List<ShoppingItemOut> visibleItems,
+    List<ShoppingItemOut> allItems,
+  ) {
     final reorderedVisible = visibleItems.map((item) => item.id).toList();
     if (oldIndex < newIndex) newIndex -= 1;
     final movedId = reorderedVisible.removeAt(oldIndex);
@@ -636,9 +625,9 @@ class _ShoppingListDetailScreenState
   }
 
   void _showSnackBar(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
   }
 
   Future<void> _handleDetailAction(_DetailAction action) async {
@@ -661,8 +650,11 @@ class _ShoppingListDetailScreenState
       case _DetailAction.delete:
         await _runDetailAction(
           action,
-              () => _showDeleteConfirm(
-            ref.read(shoppingDetailControllerProvider(widget.listId)).list?.name,
+          () => _showDeleteConfirm(
+            ref
+                .read(shoppingDetailControllerProvider(widget.listId))
+                .list
+                ?.name,
           ),
         );
         break;
@@ -680,25 +672,21 @@ class _ShoppingListDetailScreenState
 
     if (state.status == ShoppingDetailStatus.loading && state.items.isEmpty) {
       return Scaffold(
-        // appBar: showAppBar ? _buildAppBar(context) : null,
-        body: SafeArea(
-          child: LoadingView(message: l10n.shoppingLoadingList),
-        ),
+        appBar: widget.showAppBar ? _buildAppBar(context) : null,
+        body: SafeArea(child: LoadingView(message: l10n.shoppingLoadingList)),
       );
     }
 
     if (state.status == ShoppingDetailStatus.notFound) {
       return Scaffold(
-        // appBar: showAppBar ? _buildAppBar(context) : null,
-        body: SafeArea(
-          child: ErrorView(message: l10n.shoppingListNotFound),
-        ),
+        appBar: widget.showAppBar ? _buildAppBar(context) : null,
+        body: SafeArea(child: ErrorView(message: l10n.shoppingListNotFound)),
       );
     }
 
     if (state.status == ShoppingDetailStatus.failure && state.items.isEmpty) {
       return Scaffold(
-        // appBar: showAppBar ? _buildAppBar(context) : null,
+        appBar: widget.showAppBar ? _buildAppBar(context) : null,
         body: SafeArea(
           child: ErrorView(
             message: l10n.shoppingLoadFailure,
@@ -714,25 +702,25 @@ class _ShoppingListDetailScreenState
     final isActive = list?.status == ShoppingListStatus.active;
     final isCompleted = list?.status == ShoppingListStatus.completed;
     final visibleItems = _filteredSorted(state.items);
-    final categories = state.items
-        .map((item) => item.category)
-        .where((category) => category.isNotEmpty)
-        .toSet()
-        .toList()
-      ..sort();
+    final categories =
+        state.items
+            .map((item) => item.category)
+            .where((category) => category.isNotEmpty)
+            .toSet()
+            .toList()
+          ..sort();
     final compactFab = MediaQuery.sizeOf(context).width < 840;
 
     return Scaffold(
-      // appBar: showAppBar ? _buildAppBar(context) : null,
+      appBar: widget.showAppBar ? _buildAppBar(context) : null,
       floatingActionButton: isActive && compactFab
           ? FloatingActionButton.extended(
-        tooltip: l10n.shoppingAddItemTooltip,
-        onPressed: () => _showSheet<void>(
-          ShoppingAddItemSheet(listId: widget.listId),
-        ),
-        icon: const Icon(Icons.add),
-        label: Text(l10n.shoppingAddItem),
-      )
+              tooltip: l10n.shoppingAddItemTooltip,
+              onPressed: () =>
+                  _showSheet<void>(ShoppingAddItemSheet(listId: widget.listId)),
+              icon: const Icon(Icons.add),
+              label: Text(l10n.shoppingAddItem),
+            )
           : null,
       body: SafeArea(
         child: ShoppingHingeAwarePane(
@@ -741,33 +729,31 @@ class _ShoppingListDetailScreenState
               final expanded = constraints.maxWidth >= 840;
               final content = expanded
                   ? _buildExpandedLayout(
-                context: context,
-                state: state,
-                controller: controller,
-                visibleItems: visibleItems,
-                stores: storesState.stores,
-                categories: categories,
-                isActive: isActive,
-                isCompleted: isCompleted,
-                isTemplateDerived: isTemplateDerived,
-              )
+                      context: context,
+                      state: state,
+                      controller: controller,
+                      visibleItems: visibleItems,
+                      stores: storesState.stores,
+                      categories: categories,
+                      isActive: isActive,
+                      isCompleted: isCompleted,
+                      isTemplateDerived: isTemplateDerived,
+                    )
                   : _buildCompactLayout(
-                context: context,
-                state: state,
-                controller: controller,
-                visibleItems: visibleItems,
-                stores: storesState.stores,
-                categories: categories,
-                isActive: isActive,
-                isCompleted: isCompleted,
-                isTemplateDerived: isTemplateDerived,
-              );
+                      context: context,
+                      state: state,
+                      controller: controller,
+                      visibleItems: visibleItems,
+                      stores: storesState.stores,
+                      categories: categories,
+                      isActive: isActive,
+                      isCompleted: isCompleted,
+                      isTemplateDerived: isTemplateDerived,
+                    );
 
               return Center(
                 child: ConstrainedBox(
-                  constraints: BoxConstraints(
-                    maxWidth: expanded ? 1440 : 820,
-                  ),
+                  constraints: BoxConstraints(maxWidth: expanded ? 1440 : 820),
                   child: content,
                 ),
               );
@@ -776,6 +762,10 @@ class _ShoppingListDetailScreenState
         ),
       ),
     );
+  }
+
+  PreferredSizeWidget _buildAppBar(BuildContext context) {
+    return AppBar(leading: const BackButton());
   }
 
   Widget _buildCompactLayout({
@@ -802,9 +792,8 @@ class _ShoppingListDetailScreenState
               isTemplateDerived: isTemplateDerived,
             ),
             onAction: _handleDetailAction,
-            onStartTrip: () => context.push(
-              Routes.shoppingListTrip_(id: widget.listId),
-            ),
+            onStartTrip: () =>
+                context.push(Routes.shoppingListTrip_(id: widget.listId)),
           ),
         ),
         if (state.status == ShoppingDetailStatus.failure)
@@ -817,10 +806,7 @@ class _ShoppingListDetailScreenState
           SliverToBoxAdapter(child: ShoppingBudgetBar(list: state.list!)),
         const SliverToBoxAdapter(child: _SeasonalBanner()),
         SliverToBoxAdapter(
-          child: _ShopAtStoreButtons(
-            listId: widget.listId,
-            stores: stores,
-          ),
+          child: _ShopAtStoreButtons(listId: widget.listId, stores: stores),
         ),
         SliverToBoxAdapter(
           child: _FilterStrip(
@@ -874,9 +860,8 @@ class _ShoppingListDetailScreenState
           runningAction: _runningAction,
           actions: const [],
           onAction: _handleDetailAction,
-          onStartTrip: () => context.push(
-            Routes.shoppingListTrip_(id: widget.listId),
-          ),
+          onStartTrip: () =>
+              context.push(Routes.shoppingListTrip_(id: widget.listId)),
         ),
         if (state.status == ShoppingDetailStatus.failure)
           _DetailLoadWarning(onRetry: controller.retry),
@@ -927,8 +912,7 @@ class _ShoppingListDetailScreenState
                     pendingItemIds: _pendingItemIds,
                     onCategory: (value) =>
                         setState(() => _categoryFilter = value),
-                    onStore: (value) =>
-                        setState(() => _storeFilter = value),
+                    onStore: (value) => setState(() => _storeFilter = value),
                     onSort: (sort) {
                       setState(() {
                         _sort = sort;
@@ -980,10 +964,10 @@ class _ShoppingListDetailScreenState
                   : l10n.shoppingListEmptySubtitle,
               action: _hasFilters
                   ? OutlinedButton.icon(
-                onPressed: _clearFilters,
-                icon: const Icon(Icons.filter_alt_off),
-                label: Text(l10n.shoppingClearFilters),
-              )
+                      onPressed: _clearFilters,
+                      icon: const Icon(Icons.filter_alt_off),
+                      label: Text(l10n.shoppingClearFilters),
+                    )
                   : null,
             ),
           ),
@@ -1046,8 +1030,7 @@ class _ShoppingListDetailScreenState
               reorderable: false,
               pending: _pendingItemIds.contains(item.id),
               onToggle: () => _onToggleItem(item),
-              onAction: (action) =>
-                  _handleItemAction(item, action, controller),
+              onAction: (action) => _handleItemAction(item, action, controller),
             );
           },
         ),
@@ -1056,10 +1039,10 @@ class _ShoppingListDetailScreenState
   }
 
   Future<void> _handleItemAction(
-      ShoppingItemOut item,
-      _ItemAction action,
-      ShoppingDetailController controller,
-      ) async {
+    ShoppingItemOut item,
+    _ItemAction action,
+    ShoppingDetailController controller,
+  ) async {
     switch (action) {
       case _ItemAction.edit:
         await _showSheet<void>(
@@ -1068,10 +1051,7 @@ class _ShoppingListDetailScreenState
         break;
       case _ItemAction.move:
         await _showSheet<void>(
-          ShoppingMoveItemSheet(
-            currentListId: widget.listId,
-            itemId: item.id,
-          ),
+          ShoppingMoveItemSheet(currentListId: widget.listId, itemId: item.id),
         );
         break;
       case _ItemAction.photo:
@@ -1379,9 +1359,7 @@ class _ItemsPane extends StatelessWidget {
           ),
           if (isActive) _InlineAddRow(listId: listId),
           const Divider(height: 1),
-          Expanded(
-            child: _buildList(context),
-          ),
+          Expanded(child: _buildList(context)),
         ],
       ),
     );
@@ -1403,10 +1381,10 @@ class _ItemsPane extends StatelessWidget {
               : l10n.shoppingListEmptySubtitle,
           action: hasFilters
               ? OutlinedButton.icon(
-            onPressed: onClearFilters,
-            icon: const Icon(Icons.filter_alt_off),
-            label: Text(l10n.shoppingClearFilters),
-          )
+                  onPressed: onClearFilters,
+                  icon: const Icon(Icons.filter_alt_off),
+                  label: Text(l10n.shoppingClearFilters),
+                )
               : null,
         ),
       );
@@ -1583,9 +1561,7 @@ class _InlineAddRowState extends ConsumerState<_InlineAddRow> {
     try {
       await ref
           .read(shoppingDetailControllerProvider(widget.listId).notifier)
-          .addItem(
-        ShoppingItemCreate(name: name, quantity: 1, unit: 'pieces'),
-      );
+          .addItem(ShoppingItemCreate(name: name, quantity: 1, unit: 'pieces'));
       if (!mounted) return;
       _controller.clear();
       _focusNode.requestFocus();
@@ -1617,9 +1593,9 @@ class _InlineAddRowState extends ConsumerState<_InlineAddRow> {
           suffixIcon: IconButton(
             icon: _submitting
                 ? const SizedBox.square(
-              dimension: 18,
-              child: CircularProgressIndicator(strokeWidth: 2),
-            )
+                    dimension: 18,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
                 : const Icon(Icons.add),
             onPressed: _submitting ? null : _add,
             tooltip: l10n.shoppingInlineAddTooltip,
@@ -1712,10 +1688,7 @@ class _FilterStrip extends StatelessWidget {
                 child: Text(l10n.shoppingFilterAllStores),
               ),
               for (final candidate in stores)
-                PopupMenuItem(
-                  value: candidate.id,
-                  child: Text(candidate.name),
-                ),
+                PopupMenuItem(value: candidate.id, child: Text(candidate.name)),
             ],
             child: _FilterChipSurface(
               icon: Icons.store_outlined,
@@ -1799,11 +1772,7 @@ class _FilterChipSurface extends StatelessWidget {
             const SizedBox(width: HoomiSpacing.xs),
             ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 180),
-              child: Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
+              child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
             ),
             const SizedBox(width: HoomiSpacing.xs),
             const Icon(Icons.arrow_drop_down, size: 18),
@@ -1893,7 +1862,7 @@ class _ShopAtStoreButtons extends StatelessWidget {
               label: Text(l10n.shoppingShopAtStore(store.name)),
               onPressed: () => context.push(
                 '${Routes.shoppingListTrip_(id: listId)}?storeId='
-                    '${Uri.encodeComponent(store.id)}',
+                '${Uri.encodeComponent(store.id)}',
               ),
             ),
         ],
@@ -1935,15 +1904,10 @@ class _DetailLoadWarning extends StatelessWidget {
               Expanded(
                 child: Text(
                   l10n.shoppingDetailShowingCachedData,
-                  style: TextStyle(
-                    color: theme.colorScheme.onErrorContainer,
-                  ),
+                  style: TextStyle(color: theme.colorScheme.onErrorContainer),
                 ),
               ),
-              TextButton(
-                onPressed: onRetry,
-                child: Text(l10n.shoppingRetry),
-              ),
+              TextButton(onPressed: onRetry, child: Text(l10n.shoppingRetry)),
             ],
           ),
         ),
@@ -1979,9 +1943,9 @@ class _DetailActionButton extends StatelessWidget {
         onPressed: enabled ? onPressed : null,
         icon: busy
             ? const SizedBox.square(
-          dimension: 18,
-          child: CircularProgressIndicator(strokeWidth: 2),
-        )
+                dimension: 18,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              )
             : Icon(icon),
         label: Text(label),
       );
@@ -1991,9 +1955,9 @@ class _DetailActionButton extends StatelessWidget {
       onPressed: enabled ? onPressed : null,
       icon: busy
           ? const SizedBox.square(
-        dimension: 18,
-        child: CircularProgressIndicator(strokeWidth: 2),
-      )
+              dimension: 18,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            )
           : Icon(icon),
       label: Text(label),
     );
@@ -2021,9 +1985,9 @@ class _ShareFormatSheet extends StatelessWidget {
           children: [
             Text(
               l10n.shoppingShareHeading,
-              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.w800,
-              ),
+              style: Theme.of(
+                context,
+              ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: HoomiSpacing.sm),
             ListTile(
@@ -2049,9 +2013,9 @@ class _ShareFormatSheet extends StatelessWidget {
 }
 
 PopupMenuItem<_DetailAction> _detailMenuItem(
-    BuildContext context,
-    _DetailAction action,
-    ) {
+  BuildContext context,
+  _DetailAction action,
+) {
   final destructive = action == _DetailAction.delete;
   return PopupMenuItem(
     value: action,

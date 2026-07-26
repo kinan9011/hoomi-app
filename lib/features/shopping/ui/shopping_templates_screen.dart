@@ -12,13 +12,9 @@ import '../data/shopping_lists_controller.dart';
 import '../models/shopping_models.dart';
 
 class ShoppingTemplatesScreen extends ConsumerStatefulWidget {
-  const ShoppingTemplatesScreen({super.key});
+  const ShoppingTemplatesScreen({super.key, required this.showAppBar});
 
-  // Future optional app bar support:
-  // final bool showAppBar;
-  //
-  // Add to the constructor later:
-  // this.showAppBar = true,
+  final bool showAppBar;
 
   @override
   ConsumerState<ShoppingTemplatesScreen> createState() =>
@@ -70,9 +66,7 @@ class _ShoppingTemplatesScreenState
       final l10n = AppLocalizations.of(context)!;
       final state = ref.read(shoppingListsControllerProvider);
       if (state.createStatus == ShoppingMutationStatus.success) {
-        _showSnackBar(
-          l10n.shoppingTemplatesCreatedSnackbar(template.name),
-        );
+        _showSnackBar(l10n.shoppingTemplatesCreatedSnackbar(template.name));
       } else {
         _showSnackBar(l10n.shoppingTemplatesCreateFailure);
       }
@@ -97,9 +91,7 @@ class _ShoppingTemplatesScreenState
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: Text(l10n.templatesDeleteConfirmTitle),
-        content: Text(
-          l10n.shoppingTemplatesDeleteConfirmBody(template.name),
-        ),
+        content: Text(l10n.shoppingTemplatesDeleteConfirmBody(template.name)),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
@@ -162,15 +154,16 @@ class _ShoppingTemplatesScreenState
     ];
 
     return Scaffold(
-      // appBar: showAppBar ? _buildAppBar(context) : null,
+      appBar: widget.showAppBar ? _buildAppBar(context) : null,
       body: SafeArea(
         child: _FoldAwareBody(
           childBuilder: (context, availableWidth) {
             final compactPadding = density.cardPad < HoomiSpacing.md
                 ? HoomiSpacing.md
                 : density.cardPad;
-            final horizontalPadding =
-            availableWidth < 600 ? compactPadding : HoomiSpacing.lg;
+            final horizontalPadding = availableWidth < 600
+                ? compactPadding
+                : HoomiSpacing.lg;
             final maxPageWidth = availableWidth >= 840 ? 1040.0 : 760.0;
 
             return Align(
@@ -197,6 +190,10 @@ class _ShoppingTemplatesScreenState
         ),
       ),
     );
+  }
+
+  PreferredSizeWidget _buildAppBar(BuildContext context) {
+    return AppBar(leading: const BackButton());
   }
 }
 
@@ -232,7 +229,7 @@ class _TemplatesContent extends StatelessWidget {
     final isInitialLoading =
         (state.status == ShoppingListsStatus.initial ||
             state.status == ShoppingListsStatus.loading) &&
-            !hasCachedItems;
+        !hasCachedItems;
     final isBlockingFailure =
         state.status == ShoppingListsStatus.failure && !hasCachedItems;
     final isPartialFailure =
@@ -286,66 +283,59 @@ class _TemplatesContent extends StatelessWidget {
               ),
             )
           else if (templates.isEmpty)
-              SliverFillRemaining(
-                hasScrollBody: false,
-                child: Center(
-                  child: Padding(
-                    padding: EdgeInsetsDirectional.fromSTEB(
-                      horizontalPadding,
-                      HoomiSpacing.lg,
-                      horizontalPadding,
-                      HoomiSpacing.lg,
-                    ),
-                    child: EmptyStateView(
-                      icon: Icons.dashboard_customize_outlined,
-                      title: l10n.templatesEmptyTitle,
-                      subtitle: l10n.shoppingTemplatesEmptyBody,
-                    ),
+            SliverFillRemaining(
+              hasScrollBody: false,
+              child: Center(
+                child: Padding(
+                  padding: EdgeInsetsDirectional.fromSTEB(
+                    horizontalPadding,
+                    HoomiSpacing.lg,
+                    horizontalPadding,
+                    HoomiSpacing.lg,
                   ),
-                ),
-              )
-            else
-              SliverPadding(
-                padding: EdgeInsetsDirectional.fromSTEB(
-                  horizontalPadding,
-                  0,
-                  horizontalPadding,
-                  HoomiSpacing.lg,
-                ),
-                sliver: SliverList(
-                  delegate: SliverChildBuilderDelegate(
-                        (context, index) {
-                      final template = templates[index];
-                      return Align(
-                        alignment: AlignmentDirectional.topCenter,
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 760),
-                          child: Padding(
-                            padding: EdgeInsetsDirectional.only(
-                              bottom: index == templates.length - 1
-                                  ? 0
-                                  : HoomiSpacing.md,
-                            ),
-                            child: _TemplateCard(
-                              template: template,
-                              isCreating: creatingTemplateIds.contains(
-                                template.id,
-                              ),
-                              isDeleting: deletingTemplateIds.contains(
-                                template.id,
-                              ),
-                              interactionsLocked: interactionsLocked,
-                              onUse: () => onUseTemplate(template),
-                              onDelete: () => onDeleteTemplate(template),
-                            ),
-                          ),
-                        ),
-                      );
-                    },
-                    childCount: templates.length,
+                  child: EmptyStateView(
+                    icon: Icons.dashboard_customize_outlined,
+                    title: l10n.templatesEmptyTitle,
+                    subtitle: l10n.shoppingTemplatesEmptyBody,
                   ),
                 ),
               ),
+            )
+          else
+            SliverPadding(
+              padding: EdgeInsetsDirectional.fromSTEB(
+                horizontalPadding,
+                0,
+                horizontalPadding,
+                HoomiSpacing.lg,
+              ),
+              sliver: SliverList(
+                delegate: SliverChildBuilderDelegate((context, index) {
+                  final template = templates[index];
+                  return Align(
+                    alignment: AlignmentDirectional.topCenter,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 760),
+                      child: Padding(
+                        padding: EdgeInsetsDirectional.only(
+                          bottom: index == templates.length - 1
+                              ? 0
+                              : HoomiSpacing.md,
+                        ),
+                        child: _TemplateCard(
+                          template: template,
+                          isCreating: creatingTemplateIds.contains(template.id),
+                          isDeleting: deletingTemplateIds.contains(template.id),
+                          interactionsLocked: interactionsLocked,
+                          onUse: () => onUseTemplate(template),
+                          onDelete: () => onDeleteTemplate(template),
+                        ),
+                      ),
+                    ),
+                  );
+                }, childCount: templates.length),
+              ),
+            ),
         ],
       ),
     );
@@ -366,7 +356,7 @@ class _TemplatesHeader extends StatelessWidget {
       builder: (context, constraints) {
         final useWideHeader =
             constraints.maxWidth >= 720 &&
-                MediaQuery.textScalerOf(context).scale(16) / 16 <= 1.3;
+            MediaQuery.textScalerOf(context).scale(16) / 16 <= 1.3;
         final titleBlock = Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -548,14 +538,14 @@ class _TemplateCard extends StatelessWidget {
               builder: (context, constraints) {
                 final stackAction =
                     constraints.maxWidth < 360 ||
-                        MediaQuery.textScalerOf(context).scale(16) / 16 > 1.3;
+                    MediaQuery.textScalerOf(context).scale(16) / 16 > 1.3;
                 final action = FilledButton.icon(
                   onPressed: isBusy ? null : onUse,
                   icon: isCreating
                       ? const SizedBox.square(
-                    dimension: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
+                          dimension: 18,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
                       : const Icon(Icons.playlist_add_rounded),
                   label: Text(
                     isCreating
@@ -638,7 +628,7 @@ class _InlineErrorBanner extends StatelessWidget {
           builder: (context, constraints) {
             final stackContent =
                 constraints.maxWidth < 520 ||
-                    MediaQuery.textScalerOf(context).scale(16) / 16 > 1.3;
+                MediaQuery.textScalerOf(context).scale(16) / 16 > 1.3;
             final messageContent = Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -722,9 +712,9 @@ class _FoldAwareBody extends StatelessWidget {
             .clamp(0.0, constraints.maxWidth)
             .toDouble();
         final rightPaneWidth =
-        (constraints.maxWidth - verticalObstruction.right)
-            .clamp(0.0, constraints.maxWidth)
-            .toDouble();
+            (constraints.maxWidth - verticalObstruction.right)
+                .clamp(0.0, constraints.maxWidth)
+                .toDouble();
         final useLeftPane = leftPaneWidth >= rightPaneWidth;
         final paneWidth = useLeftPane ? leftPaneWidth : rightPaneWidth;
 
