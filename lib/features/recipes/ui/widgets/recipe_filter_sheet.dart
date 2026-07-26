@@ -1,12 +1,10 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/core/theme/hoomi_spacing.dart';
 import 'package:hoomi_app/features/food/models/food_models.dart';
-import 'package:hoomi_app/features/recipes/data/recipes_repository.dart';
 import 'package:hoomi_app/features/recipes/data/recipe_tags_controller.dart';
+import 'package:hoomi_app/features/recipes/data/recipes_repository.dart';
 import 'package:hoomi_app/features/recipes/models/recipe_models.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
@@ -37,6 +35,9 @@ class _RecipeFilterSheetState extends ConsumerState<RecipeFilterSheet> {
 
   List<FoodCategoryOut> _categories = const [];
   bool _categoriesLoading = true;
+  bool _categoriesFailed = false;
+  bool _applying = false;
+  bool _applyFailed = false;
 
   @override
   void initState() {
@@ -47,20 +48,40 @@ class _RecipeFilterSheetState extends ConsumerState<RecipeFilterSheet> {
     _readiness = widget.currentReadiness;
     _sort = widget.currentSort;
     _loadCategories();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final tagsState = ref.read(recipeTagsControllerProvider);
+      if (tagsState.status == RecipeTagsStatus.initial) {
+        ref.read(recipeTagsControllerProvider.notifier).load();
+      }
+    });
   }
 
   Future<void> _loadCategories() async {
+    setState(() {
+      _categoriesLoading = true;
+      _categoriesFailed = false;
+    });
     try {
-      final repo = ref.read(recipesRepositoryProvider);
-      final cats = await repo.fetchCategories();
+      final categories = await ref
+          .read(recipesRepositoryProvider)
+          .fetchCategories();
       if (!mounted) return;
       setState(() {
-        _categories = cats;
+        _categories = categories;
+        if (_categoryId != null &&
+            !categories.any((category) => category.id == _categoryId)) {
+          _categoryId = null;
+        }
         _categoriesLoading = false;
       });
     } catch (_) {
       if (!mounted) return;
-      setState(() => _categoriesLoading = false);
+      setState(() {
+        _categoriesLoading = false;
+        _categoriesFailed = true;
+      });
     }
   }
 
@@ -71,201 +92,407 @@ class _RecipeFilterSheetState extends ConsumerState<RecipeFilterSheet> {
       _readiness = 'all';
       _sort = 'recent';
       _favoritesOnly = false;
+      _applyFailed = false;
     });
   }
 
   Future<void> _apply() async {
+    if (_applying) return;
+    setState(() {
+      _applying = true;
+      _applyFailed = false;
+    });
+
+    final search = widget.currentQuery.q?.trim();
     final query = RecipeQuery(
+      q: search == null || search.isEmpty ? null : search,
       categoryId: _categoryId,
       tag: _selectedTagIds.isEmpty ? null : List<String>.from(_selectedTagIds),
       favorites: _favoritesOnly ? true : null,
     );
-    await widget.onApply(query, _readiness, _sort);
-    if (!mounted) return;
-    Navigator.of(context).pop();
+
+    try {
+      await widget.onApply(query, _readiness, _sort);
+      if (!mounted) return;
+      Navigator.of(context).pop();
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _applying = false;
+        _applyFailed = true;
+      });
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final mediaQuery = MediaQuery.of(context);
     final l10n = AppLocalizations.of(context)!;
+    final rawAvailableHeight = mediaQuery.size.height -
+        mediaQuery.viewInsets.bottom -
+        mediaQuery.padding.top -
+        HoomiSpacing.lg;
+    final availableHeight =
+    rawAvailableHeight > 0 ? rawAvailableHeight : 0.0;
+    final sheetHeight = availableHeight < 760.0 ? availableHeight : 760.0;
+
+    return SafeArea(
+      top: false,
+      child: AnimatedPadding(
+        duration: const Duration(milliseconds: 160),
+        curve: Curves.easeOutCubic,
+        padding: EdgeInsetsDirectional.fromSTEB(
+          HoomiSpacing.md,
+          HoomiSpacing.sm,
+          HoomiSpacing.md,
+          mediaQuery.viewInsets.bottom + HoomiSpacing.md,
+        ),
+        child: SizedBox(
+          height: sheetHeight,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _SheetHeader(
+                title: l10n.recipeListFilterTitle,
+                closeTooltip: l10n.recipeListFilterClose,
+              ),
+              const SizedBox(height: HoomiSpacing.sm),
+              Expanded(
+                child: ListView(
+                  keyboardDismissBehavior:
+                  ScrollViewKeyboardDismissBehavior.onDrag,
+                  padding: const EdgeInsets.only(bottom: HoomiSpacing.md),
+                  children: [
+                    _SectionLabel(text: l10n.recipeListFilterCategory),
+                    const SizedBox(height: HoomiSpacing.sm),
+                    _buildCategoryField(context, l10n),
+                    const SizedBox(height: HoomiSpacing.lg),
+                    _SectionLabel(text: l10n.recipeListFilterReadiness),
+                    const SizedBox(height: HoomiSpacing.sm),
+                    _ChoiceWrap(
+                      enabled: !_applying,
+                      values: const [
+                        'all',
+                        'ready',
+                        'partial',
+                        'missing',
+                        'needs-linking',
+                      ],
+                      current: _readiness,
+                      labelFor: (value) {
+                        switch (value) {
+                          case 'all':
+                            return l10n.recipeListFilterReadinessAll;
+                          case 'ready':
+                            return l10n.recipeReadinessReady;
+                          case 'partial':
+                            return l10n.recipeReadinessPartial;
+                          case 'missing':
+                            return l10n.recipeReadinessMissing;
+                          case 'needs-linking':
+                            return l10n.recipeReadinessNeedsLinking;
+                          default:
+                            return value;
+                        }
+                      },
+                      onChanged: (value) {
+                        setState(() => _readiness = value);
+                      },
+                    ),
+                    const SizedBox(height: HoomiSpacing.lg),
+                    _SectionLabel(text: l10n.recipeListFilterSort),
+                    const SizedBox(height: HoomiSpacing.sm),
+                    _ChoiceWrap(
+                      enabled: !_applying,
+                      values: const ['recent', 'stocked'],
+                      current: _sort,
+                      labelFor: (value) => value == 'recent'
+                          ? l10n.recipeListFilterSortRecent
+                          : l10n.recipeListFilterSortStocked,
+                      onChanged: (value) => setState(() => _sort = value),
+                    ),
+                    const SizedBox(height: HoomiSpacing.lg),
+                    _SectionLabel(text: l10n.recipesTagsTitle),
+                    const SizedBox(height: HoomiSpacing.sm),
+                    _buildTags(context, l10n),
+                    const SizedBox(height: HoomiSpacing.lg),
+                    Material(
+                      color: Theme.of(context)
+                          .extension<HoomiColors>()!
+                          .surfaceAlt,
+                      borderRadius: BorderRadius.circular(
+                        HoomiSpacing.radiusMd,
+                      ),
+                      child: SwitchListTile(
+                        title: Text(l10n.recipeListFilterFavorites),
+                        secondary: const Icon(Icons.favorite_outline),
+                        value: _favoritesOnly,
+                        onChanged: _applying
+                            ? null
+                            : (value) {
+                          setState(() => _favoritesOnly = value);
+                        },
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(
+                            HoomiSpacing.radiusMd,
+                          ),
+                        ),
+                      ),
+                    ),
+                    if (_applyFailed) ...[
+                      const SizedBox(height: HoomiSpacing.md),
+                      _InlineError(message: l10n.recipeListFilterApplyFailed),
+                    ],
+                  ],
+                ),
+              ),
+              const SizedBox(height: HoomiSpacing.sm),
+              _buildActions(context, l10n),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildCategoryField(
+      BuildContext context,
+      AppLocalizations l10n,
+      ) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+
+    if (_categoriesLoading) {
+      return InputDecorator(
+        decoration: InputDecoration(
+          filled: true,
+          fillColor: colors.surfaceAlt,
+          prefixIcon: Padding(
+            padding: const EdgeInsets.all(14),
+            child: SizedBox.square(
+              dimension: 20,
+              child: CircularProgressIndicator(
+                strokeWidth: 2,
+                semanticsLabel: l10n.recipeListFilterCategoriesLoading,
+              ),
+            ),
+          ),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+            borderSide: BorderSide.none,
+          ),
+        ),
+        child: Text(l10n.recipeListFilterCategoryAll),
+      );
+    }
+
+    if (_categoriesFailed) {
+      return _LoadFailure(
+        message: l10n.recipeListFilterCategoriesFailed,
+        retryLabel: l10n.tryLoadingAgain,
+        onRetry: _loadCategories,
+      );
+    }
+
+    return DropdownButtonFormField<String?>(
+      key: ValueKey(_categoryId),
+      initialValue: _categoryId,
+      decoration: InputDecoration(
+        filled: true,
+        fillColor: colors.surfaceAlt,
+        prefixIcon: const Icon(Icons.category_outlined),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+          borderSide: BorderSide.none,
+        ),
+      ),
+      hint: Text(l10n.recipeListFilterCategoryAll),
+      items: [
+        DropdownMenuItem<String?>(
+          value: null,
+          child: Text(l10n.recipeListFilterCategoryAll),
+        ),
+        for (final category in _categories)
+          DropdownMenuItem<String?>(
+            value: category.id,
+            child: Text(category.name, overflow: TextOverflow.ellipsis),
+          ),
+      ],
+      onChanged: _applying
+          ? null
+          : (value) => setState(() => _categoryId = value),
+    );
+  }
+
+  Widget _buildTags(BuildContext context, AppLocalizations l10n) {
     final tagsState = ref.watch(recipeTagsControllerProvider);
 
-    return Padding(
-      padding: EdgeInsets.fromLTRB(
-        HoomiSpacing.md,
-        HoomiSpacing.lg,
-        HoomiSpacing.md,
-        MediaQuery.viewInsetsOf(context).bottom + HoomiSpacing.lg,
-      ),
-      child: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Center(
-              child: Container(
-                width: 32,
-                height: 4,
-                margin: const EdgeInsets.only(bottom: HoomiSpacing.md),
-                decoration: BoxDecoration(
-                  color: colors.surfaceAlt,
-                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
-                ),
-              ),
-            ),
-            _SectionLabel(text: l10n.recipeListFilterCategory),
-            const SizedBox(height: HoomiSpacing.sm),
-            DropdownButtonFormField<String?>(
-              initialValue: _categoryId,
-              decoration: InputDecoration(
-                isDense: true,
-                contentPadding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 10,
-                ),
-                filled: true,
-                fillColor: colors.surfaceAlt,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                  borderSide: BorderSide.none,
-                ),
-              ),
-              hint: Text(
-                _categoriesLoading ? '…' : l10n.recipeListFilterCategoryAll,
-              ),
-              items: [
-                DropdownMenuItem<String?>(
-                  value: null,
-                  child: Text(l10n.recipeListFilterCategoryAll),
-                ),
-                for (final c in _categories)
-                  DropdownMenuItem<String?>(value: c.id, child: Text(c.name)),
-              ],
-              onChanged: (v) => setState(() => _categoryId = v),
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            _SectionLabel(text: l10n.recipeListFilterReadiness),
-            const SizedBox(height: HoomiSpacing.sm),
-            _SegmentedChoice(
-              values: const [
-                'all',
-                'ready',
-                'partial',
-                'missing',
-                'needs-linking',
-              ],
-              current: _readiness,
-              labelFor: (v) {
-                switch (v) {
-                  case 'all':
-                    return l10n.recipeListFilterReadinessAll;
-                  case 'ready':
-                    return l10n.recipeReadinessReady;
-                  case 'partial':
-                    return l10n.recipeReadinessPartial;
-                  case 'missing':
-                    return l10n.recipeReadinessMissing;
-                  case 'needs-linking':
-                    return l10n.recipeReadinessNeedsLinking;
-                  default:
-                    return v;
+    if (tagsState.status == RecipeTagsStatus.loading ||
+        tagsState.status == RecipeTagsStatus.initial) {
+      return LinearProgressIndicator(
+        semanticsLabel: l10n.recipeListFilterTagsLoading,
+      );
+    }
+
+    if (tagsState.status == RecipeTagsStatus.failure) {
+      return _LoadFailure(
+        message: l10n.recipeListFilterTagsFailed,
+        retryLabel: l10n.tryLoadingAgain,
+        onRetry: ref.read(recipeTagsControllerProvider.notifier).load,
+      );
+    }
+
+    if (tagsState.tags.isEmpty) {
+      return Text(
+        l10n.recipeListFilterTagsEmpty,
+        style: Theme.of(context).textTheme.bodyMedium,
+      );
+    }
+
+    return Wrap(
+      spacing: HoomiSpacing.sm,
+      runSpacing: HoomiSpacing.sm,
+      children: [
+        for (final tag in tagsState.tags)
+          FilterChip(
+            label: Text(tag.name),
+            selected: _selectedTagIds.contains(tag.id),
+            onSelected: _applying
+                ? null
+                : (selected) {
+              setState(() {
+                if (selected) {
+                  _selectedTagIds.add(tag.id);
+                } else {
+                  _selectedTagIds.remove(tag.id);
                 }
-              },
-              onChanged: (v) => setState(() => _readiness = v),
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            _SectionLabel(text: l10n.recipeListFilterSort),
-            const SizedBox(height: HoomiSpacing.sm),
-            _SegmentedChoice(
-              values: const ['recent', 'stocked'],
-              current: _sort,
-              labelFor: (v) => v == 'recent'
-                  ? l10n.recipeListFilterSortRecent
-                  : l10n.recipeListFilterSortStocked,
-              onChanged: (v) => setState(() => _sort = v),
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            _SectionLabel(text: l10n.recipesTagsTitle),
-            const SizedBox(height: HoomiSpacing.sm),
-            if (tagsState.tags.isNotEmpty)
-              Wrap(
-                spacing: HoomiSpacing.sm,
-                runSpacing: HoomiSpacing.sm,
-                children: tagsState.tags.map((tag) {
-                  final selected = _selectedTagIds.contains(tag.id);
-                  return FilterChip(
-                    label: Text(tag.name),
-                    selected: selected,
-                    onSelected: (value) {
-                      setState(() {
-                        if (value) {
-                          _selectedTagIds.add(tag.id);
-                        } else {
-                          _selectedTagIds.remove(tag.id);
-                        }
-                      });
-                    },
-                  );
-                }).toList(),
+              });
+            },
+          ),
+      ],
+    );
+  }
+
+  Widget _buildActions(BuildContext context, AppLocalizations l10n) {
+    final textScale = MediaQuery.textScalerOf(context).scale(1);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final stackActions = constraints.maxWidth < 360 || textScale > 1.3;
+        final resetButton = OutlinedButton(
+          onPressed: _applying ? null : _reset,
+          child: Text(l10n.recipeListFilterReset),
+        );
+        final applyButton = FilledButton(
+          onPressed: _applying ? null : _apply,
+          child: _applying
+              ? Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox.square(
+                dimension: 18,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  semanticsLabel: l10n.recipeListFilterApplying,
+                ),
               ),
-            const SizedBox(height: HoomiSpacing.md),
-            SwitchListTile(
-              title: Text(l10n.recipeListFilterFavorites),
-              value: _favoritesOnly,
-              onChanged: (v) => setState(() => _favoritesOnly = v),
-              contentPadding: EdgeInsets.zero,
+              const SizedBox(width: HoomiSpacing.sm),
+              Flexible(child: Text(l10n.recipeListFilterApplying)),
+            ],
+          )
+              : Text(l10n.recipeListFilterApply),
+        );
+
+        if (stackActions) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              applyButton,
+              const SizedBox(height: HoomiSpacing.sm),
+              resetButton,
+            ],
+          );
+        }
+
+        return Row(
+          children: [
+            Expanded(child: resetButton),
+            const SizedBox(width: HoomiSpacing.md),
+            Expanded(child: applyButton),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _SheetHeader extends StatelessWidget {
+  const _SheetHeader({required this.title, required this.closeTooltip});
+
+  final String title;
+  final String closeTooltip;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Container(
+          width: 32,
+          height: 4,
+          decoration: BoxDecoration(
+            color: Theme.of(context).extension<HoomiColors>()!.hairlineSoft,
+            borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
+          ),
+        ),
+        const SizedBox(height: HoomiSpacing.sm),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                title,
+                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
             ),
-            const SizedBox(height: HoomiSpacing.md),
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed: _reset,
-                    child: Text(l10n.recipeListFilterReset),
-                  ),
-                ),
-                const SizedBox(width: HoomiSpacing.md),
-                Expanded(
-                  child: FilledButton(
-                    onPressed: _apply,
-                    child: Text(l10n.recipeListFilterApply),
-                  ),
-                ),
-              ],
+            IconButton(
+              onPressed: () => Navigator.of(context).pop(),
+              icon: const Icon(Icons.close),
+              tooltip: closeTooltip,
             ),
           ],
         ),
-      ),
+      ],
     );
   }
 }
 
 class _SectionLabel extends StatelessWidget {
   const _SectionLabel({required this.text});
+
   final String text;
+
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     return Text(
-      text.toUpperCase(),
-      style: Theme.of(context).textTheme.labelMedium?.copyWith(
-        color: colors.inkMuted,
-        fontWeight: FontWeight.w600,
-        letterSpacing: 0.5,
+      text,
+      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+        color: colors.ink,
+        fontWeight: FontWeight.w700,
       ),
     );
   }
 }
 
-class _SegmentedChoice extends StatelessWidget {
-  const _SegmentedChoice({
+class _ChoiceWrap extends StatelessWidget {
+  const _ChoiceWrap({
+    required this.enabled,
     required this.values,
     required this.current,
     required this.labelFor,
     required this.onChanged,
   });
 
+  final bool enabled;
   final List<String> values;
   final String current;
   final String Function(String) labelFor;
@@ -273,37 +500,102 @@ class _SegmentedChoice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return Wrap(
+      spacing: HoomiSpacing.sm,
+      runSpacing: HoomiSpacing.sm,
+      children: [
+        for (final value in values)
+          ChoiceChip(
+            label: Text(labelFor(value)),
+            selected: value == current,
+            onSelected: enabled ? (_) => onChanged(value) : null,
+          ),
+      ],
+    );
+  }
+}
+
+class _LoadFailure extends StatelessWidget {
+  const _LoadFailure({
+    required this.message,
+    required this.retryLabel,
+    required this.onRetry,
+  });
+
+  final String message;
+  final String retryLabel;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: Row(
-        children: values.map((v) {
-          final selected = v == current;
-          return Padding(
-            padding: const EdgeInsets.only(right: 8),
-            child: GestureDetector(
-              onTap: () => onChanged(v),
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 8,
-                ),
-                decoration: BoxDecoration(
-                  color: selected ? colors.accent : colors.surfaceAlt,
-                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
-                ),
-                child: Text(
-                  labelFor(v),
-                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                    color: selected ? colors.accentInk : colors.ink,
-                    fontWeight: FontWeight.w600,
+    return Material(
+      color: colors.danger.withValues(alpha: 0.10),
+      borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+      child: Padding(
+        padding: const EdgeInsets.all(HoomiSpacing.sm),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final stackAction = constraints.maxWidth < 420 ||
+                MediaQuery.textScalerOf(context).scale(1) > 1.3;
+            final messageRow = Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(Icons.error_outline, color: colors.danger),
+                const SizedBox(width: HoomiSpacing.sm),
+                Expanded(child: Text(message)),
+              ],
+            );
+            if (stackAction) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  messageRow,
+                  Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: TextButton(
+                      onPressed: onRetry,
+                      child: Text(retryLabel),
+                    ),
                   ),
-                ),
-              ),
-            ),
-          );
-        }).toList(),
+                ],
+              );
+            }
+            return Row(
+              children: [
+                Expanded(child: messageRow),
+                TextButton(onPressed: onRetry, child: Text(retryLabel)),
+              ],
+            );
+          },
+        ),
       ),
+    );
+  }
+}
+
+class _InlineError extends StatelessWidget {
+  const _InlineError({required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(Icons.error_outline, color: colors.danger),
+        const SizedBox(width: HoomiSpacing.sm),
+        Expanded(
+          child: Text(
+            message,
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(color: colors.danger),
+          ),
+        ),
+      ],
     );
   }
 }

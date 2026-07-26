@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -18,6 +19,7 @@ Future<void> showRecipeLinkPickerSheet({
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
+    constraints: const BoxConstraints(maxWidth: 640),
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(
         top: Radius.circular(HoomiSpacing.radiusXl),
@@ -25,7 +27,7 @@ Future<void> showRecipeLinkPickerSheet({
     ),
     builder: (_) => _RecipeLinkPickerSheet(
       recipeId: recipeId,
-      excludeIds: {recipeId, for (final r in detail.relatedRecipes) r.id},
+      excludeIds: {recipeId, for (final recipe in detail.relatedRecipes) recipe.id},
     ),
   );
 }
@@ -46,141 +48,264 @@ class _RecipeLinkPickerSheet extends ConsumerStatefulWidget {
 
 class _RecipeLinkPickerSheetState
     extends ConsumerState<_RecipeLinkPickerSheet> {
-  final _searchCtrl = TextEditingController();
+  final TextEditingController _searchController = TextEditingController();
   Timer? _debounce;
   List<RecipeOutSummary> _results = const [];
   bool _loading = false;
   bool _hasSearched = false;
+  bool _linking = false;
+  String? _errorMessage;
+  bool _searchFailed = false;
+  String _lastQuery = '';
+  int _requestGeneration = 0;
 
   @override
   void dispose() {
+    _requestGeneration++;
     _debounce?.cancel();
-    _searchCtrl.dispose();
+    _searchController.dispose();
     super.dispose();
   }
 
   void _onSearchChanged(String value) {
     _debounce?.cancel();
-    _debounce = Timer(const Duration(milliseconds: 300), () {
-      _runSearch(value.trim());
-    });
+    final query = value.trim();
+    _debounce = Timer(
+      const Duration(milliseconds: 300),
+          () => _runSearch(query),
+    );
   }
 
   Future<void> _runSearch(String query) async {
+    final generation = ++_requestGeneration;
+    _lastQuery = query;
+
     if (query.isEmpty) {
+      if (!mounted) return;
       setState(() {
         _results = const [];
         _hasSearched = false;
         _loading = false;
+        _errorMessage = null;
+        _searchFailed = false;
       });
       return;
     }
+
     setState(() {
       _loading = true;
       _hasSearched = true;
+      _errorMessage = null;
+      _searchFailed = false;
     });
+
     try {
-      final repo = ref.read(recipesRepositoryProvider);
-      final results = await repo.fetchRecipes(RecipeQuery(q: query));
+      final repository = ref.read(recipesRepositoryProvider);
+      final results = await repository.fetchRecipes(RecipeQuery(q: query));
+      if (!mounted || generation != _requestGeneration) return;
       setState(() {
         _results = results
-            .where((r) => !widget.excludeIds.contains(r.id))
+            .where((recipe) => !widget.excludeIds.contains(recipe.id))
             .toList(growable: false);
         _loading = false;
+        _searchFailed = false;
       });
     } catch (_) {
-      if (!mounted) return;
+      if (!mounted || generation != _requestGeneration) return;
       setState(() {
         _results = const [];
         _loading = false;
+        _searchFailed = true;
+        _errorMessage = AppLocalizations.of(context)!.recipeLinksSearchError;
       });
     }
   }
 
   Future<void> _select(RecipeOutSummary summary) async {
-    final navigator = Navigator.of(context);
-    final controller = ref.read(
-      recipeDetailControllerProvider(widget.recipeId).notifier,
-    );
-    navigator.pop();
-    await controller.linkRelated(summary.id);
+    if (_linking) return;
+    setState(() {
+      _linking = true;
+      _errorMessage = null;
+      _searchFailed = false;
+    });
+
+    try {
+      await ref
+          .read(recipeDetailControllerProvider(widget.recipeId).notifier)
+          .linkRelated(summary.id);
+      if (!mounted) return;
+      Navigator.pop(context);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _linking = false;
+        _searchFailed = false;
+        _errorMessage = AppLocalizations.of(context)!.recipeLinksLinkError;
+      });
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
-    return Padding(
-      padding: EdgeInsets.fromLTRB(
-        HoomiSpacing.md,
-        HoomiSpacing.lg,
-        HoomiSpacing.md,
-        MediaQuery.viewInsetsOf(context).bottom + HoomiSpacing.lg,
-      ),
-      child: SizedBox(
-        height: MediaQuery.sizeOf(context).height * 0.6,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Center(
-              child: Container(
-                width: 32,
-                height: 4,
-                margin: const EdgeInsets.only(bottom: HoomiSpacing.md),
-                decoration: BoxDecoration(
-                  color: colors.surfaceAlt,
-                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
-                ),
-              ),
+    final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
+    final sheetHeight = math
+        .min(MediaQuery.sizeOf(context).height * 0.86, 720.0)
+        .toDouble();
+
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: EdgeInsets.only(bottom: bottomInset),
+        child: SizedBox(
+          height: sheetHeight,
+          child: Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(
+              HoomiSpacing.md,
+              HoomiSpacing.lg,
+              HoomiSpacing.md,
+              HoomiSpacing.lg,
             ),
-            Text(
-              l10n.recipeLinksPickerTitle,
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            TextField(
-              controller: _searchCtrl,
-              decoration: InputDecoration(
-                hintText: l10n.recipeLinksPickerSearchHint,
-                prefixIcon: const Icon(Icons.search),
-              ),
-              onChanged: _onSearchChanged,
-              autofocus: true,
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            Expanded(
-              child: _loading
-                  ? const Center(child: CircularProgressIndicator())
-                  : _results.isEmpty
-                  ? Center(
-                      child: Text(
-                        _hasSearched ? l10n.recipeLinksEmpty : '',
-                        style: Theme.of(context).textTheme.bodyMedium,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Center(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: colors.hairlineSoft,
+                      borderRadius: BorderRadius.circular(
+                        HoomiSpacing.radiusFull,
                       ),
-                    )
-                  : ListView.separated(
-                      itemCount: _results.length,
-                      separatorBuilder: (_, _) =>
-                          const SizedBox(height: HoomiSpacing.xs),
-                      itemBuilder: (_, i) {
-                        final r = _results[i];
-                        return ListTile(
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(
-                              HoomiSpacing.radiusMd,
-                            ),
-                            side: BorderSide(color: colors.hairlineSoft),
-                          ),
-                          title: Text(r.name),
-                          onTap: () => _select(r),
-                        );
-                      },
                     ),
+                    child: const SizedBox(width: 36, height: 4),
+                  ),
+                ),
+                const SizedBox(height: HoomiSpacing.md),
+                Text(
+                  l10n.recipeLinksPickerTitle,
+                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: HoomiSpacing.md),
+                TextField(
+                  controller: _searchController,
+                  enabled: !_linking,
+                  autofocus: true,
+                  textInputAction: TextInputAction.search,
+                  decoration: InputDecoration(
+                    hintText: l10n.recipeLinksPickerSearchHint,
+                    prefixIcon: const Icon(Icons.search_rounded),
+                    suffixIcon: _searchController.text.isEmpty
+                        ? null
+                        : IconButton(
+                      tooltip: l10n.recipeLinksClearSearch,
+                      onPressed: () {
+                        _searchController.clear();
+                        _runSearch('');
+                        setState(() {});
+                      },
+                      icon: const Icon(Icons.clear_rounded),
+                    ),
+                  ),
+                  onChanged: (value) {
+                    _onSearchChanged(value);
+                    setState(() {});
+                  },
+                  onSubmitted: (value) {
+                    _debounce?.cancel();
+                    _runSearch(value.trim());
+                  },
+                ),
+                if (_errorMessage != null) ...[
+                  const SizedBox(height: HoomiSpacing.sm),
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: colors.danger.withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(
+                        HoomiSpacing.radiusMd,
+                      ),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(HoomiSpacing.sm),
+                      child: Row(
+                        children: [
+                          Icon(Icons.error_outline, color: colors.danger),
+                          const SizedBox(width: HoomiSpacing.sm),
+                          Expanded(child: Text(_errorMessage!)),
+                          if (_searchFailed &&
+                              _lastQuery.isNotEmpty &&
+                              !_linking)
+                            TextButton(
+                              onPressed: () => _runSearch(_lastQuery),
+                              child: Text(l10n.recipeDetailRetry),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+                const SizedBox(height: HoomiSpacing.md),
+                Expanded(child: _buildResults(context, l10n)),
+              ],
             ),
-          ],
+          ),
         ),
       ),
+    );
+  }
+
+  Widget _buildResults(BuildContext context, AppLocalizations l10n) {
+    if (_loading) {
+      return Center(
+        child: Semantics(
+          label: l10n.recipeLinksSearching,
+          child: const CircularProgressIndicator(),
+        ),
+      );
+    }
+
+    if (!_hasSearched) {
+      return Center(
+        child: Text(
+          l10n.recipeLinksSearchPrompt,
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.bodyMedium,
+        ),
+      );
+    }
+
+    if (_results.isEmpty) {
+      return Center(
+        child: Text(
+          l10n.recipeLinksEmpty,
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.bodyMedium,
+        ),
+      );
+    }
+
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    return ListView.separated(
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+      itemCount: _results.length,
+      separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.xs),
+      itemBuilder: (context, index) {
+        final result = _results[index];
+        return ListTile(
+          enabled: !_linking,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+            side: BorderSide(color: colors.hairlineSoft),
+          ),
+          title: Text(result.name),
+          trailing: _linking
+              ? null
+              : const Icon(Icons.add_link_rounded),
+          onTap: () => _select(result),
+        );
+      },
     );
   }
 }

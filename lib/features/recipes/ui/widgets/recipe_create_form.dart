@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
@@ -9,8 +10,8 @@ import '../../../../core/widgets/quill_delta_codec.dart';
 import '../../../../core/widgets/quill_editor.dart';
 import '../../../../features/food/models/food_models.dart';
 import '../../../../features/recipes/data/recipes_repository.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../models/recipe_models.dart';
-import 'package:hoomi_app/l10n/app_localizations.dart';
 
 class RecipeCreateForm extends ConsumerStatefulWidget {
   const RecipeCreateForm({super.key, required this.onSave, this.initial});
@@ -24,6 +25,7 @@ class RecipeCreateForm extends ConsumerStatefulWidget {
 
 class RecipeCreateFormState extends ConsumerState<RecipeCreateForm> {
   final _formKey = GlobalKey<FormState>();
+  final _instructionsKey = GlobalKey();
 
   late final TextEditingController _nameCtrl;
   late final TextEditingController _descCtrl;
@@ -39,72 +41,92 @@ class RecipeCreateFormState extends ConsumerState<RecipeCreateForm> {
   late final TextEditingController _sugarCtrl;
   late final TextEditingController _sodiumCtrl;
 
-  // Quill delta JSON for instructions (required) and notes (optional).
   List<dynamic> _instructionsDelta = const [];
   List<dynamic> _notesDelta = const [];
 
   String? _categoryId;
+  String? _categoryName;
   List<FoodCategoryOut> _categories = const [];
   bool _categoriesLoading = true;
+  bool _categoriesFailed = false;
+  bool _instructionsInvalid = false;
+  bool _submitting = false;
 
   bool get _isEdit => widget.initial != null;
 
   @override
   void initState() {
     super.initState();
-    final init = widget.initial;
-    _nameCtrl = TextEditingController(text: init?.name ?? '');
-    _descCtrl = TextEditingController(text: init?.description ?? '');
+    final initial = widget.initial;
+    _nameCtrl = TextEditingController(text: initial?.name ?? '');
+    _descCtrl = TextEditingController(text: initial?.description ?? '');
     _prepTimeCtrl = TextEditingController(
-      text: init != null && init.prepTime > 0 ? '${init.prepTime}' : '',
+      text: initial != null && initial.prepTime > 0
+          ? initial.prepTime.toString()
+          : '',
     );
     _cookTimeCtrl = TextEditingController(
-      text: init != null && init.cookTime > 0 ? '${init.cookTime}' : '',
+      text: initial != null && initial.cookTime > 0
+          ? initial.cookTime.toString()
+          : '',
     );
     _servingsCtrl = TextEditingController(
-      text: init != null && init.servings > 0 ? '${init.servings}' : '',
+      text: initial != null && initial.servings > 0
+          ? initial.servings.toString()
+          : '',
     );
-    _cuisineCtrl = TextEditingController(text: init?.cuisine ?? '');
+    _cuisineCtrl = TextEditingController(text: initial?.cuisine ?? '');
     _caloriesCtrl = TextEditingController(
-      text: init?.calories?.toString() ?? '',
+      text: initial?.calories?.toString() ?? '',
     );
     _proteinCtrl = TextEditingController(
-      text: init?.nutrition?.protein?.toString() ?? '',
+      text: initial?.nutrition?.protein?.toString() ?? '',
     );
     _fatCtrl = TextEditingController(
-      text: init?.nutrition?.fat?.toString() ?? '',
+      text: initial?.nutrition?.fat?.toString() ?? '',
     );
     _carbsCtrl = TextEditingController(
-      text: init?.nutrition?.carbs?.toString() ?? '',
+      text: initial?.nutrition?.carbs?.toString() ?? '',
     );
     _fiberCtrl = TextEditingController(
-      text: init?.nutrition?.fiber?.toString() ?? '',
+      text: initial?.nutrition?.fiber?.toString() ?? '',
     );
     _sugarCtrl = TextEditingController(
-      text: init?.nutrition?.sugar?.toString() ?? '',
+      text: initial?.nutrition?.sugar?.toString() ?? '',
     );
     _sodiumCtrl = TextEditingController(
-      text: init?.nutrition?.sodium?.toString() ?? '',
+      text: initial?.nutrition?.sodium?.toString() ?? '',
     );
 
-    _instructionsDelta = decodeQuillDelta(init?.instructions);
-    _notesDelta = decodeQuillDelta(init?.notes);
-    _categoryId = init?.category?.id;
+    _instructionsDelta = decodeQuillDelta(initial?.instructions);
+    _notesDelta = decodeQuillDelta(initial?.notes);
+    _categoryId = initial?.category?.id;
+    _categoryName = initial?.category?.name;
     _loadCategories();
   }
 
   Future<void> _loadCategories() async {
+    if (!_categoriesLoading && !_categoriesFailed) return;
+    setState(() {
+      _categoriesLoading = true;
+      _categoriesFailed = false;
+    });
     try {
-      final repo = ref.read(recipesRepositoryProvider);
-      final cats = await repo.fetchCategories();
+      final categories = await ref
+          .read(recipesRepositoryProvider)
+          .fetchCategories();
       if (!mounted) return;
       setState(() {
-        _categories = cats;
+        _categories = categories;
         _categoriesLoading = false;
+        _categoriesFailed = false;
       });
     } catch (_) {
       if (!mounted) return;
-      setState(() => _categoriesLoading = false);
+      setState(() {
+        _categoriesLoading = false;
+        _categoriesFailed = true;
+      });
     }
   }
 
@@ -129,9 +151,15 @@ class RecipeCreateFormState extends ConsumerState<RecipeCreateForm> {
   void prefill(RecipeOut detail) {
     _nameCtrl.text = detail.name;
     _descCtrl.text = detail.description;
-    _prepTimeCtrl.text = detail.prepTime > 0 ? '${detail.prepTime}' : '';
-    _cookTimeCtrl.text = detail.cookTime > 0 ? '${detail.cookTime}' : '';
-    _servingsCtrl.text = detail.servings > 0 ? '${detail.servings}' : '';
+    _prepTimeCtrl.text = detail.prepTime > 0
+        ? detail.prepTime.toString()
+        : '';
+    _cookTimeCtrl.text = detail.cookTime > 0
+        ? detail.cookTime.toString()
+        : '';
+    _servingsCtrl.text = detail.servings > 0
+        ? detail.servings.toString()
+        : '';
     _cuisineCtrl.text = detail.cuisine ?? '';
     _caloriesCtrl.text = detail.calories?.toString() ?? '';
     _proteinCtrl.text = detail.nutrition?.protein?.toString() ?? '';
@@ -142,22 +170,84 @@ class RecipeCreateFormState extends ConsumerState<RecipeCreateForm> {
     _sodiumCtrl.text = detail.nutrition?.sodium?.toString() ?? '';
     _instructionsDelta = decodeQuillDelta(detail.instructions);
     _notesDelta = decodeQuillDelta(detail.notes);
-    setState(() => _categoryId = detail.category?.id);
+    setState(() {
+      _categoryId = detail.category?.id;
+      _categoryName = detail.category?.name;
+      _instructionsInvalid = false;
+    });
+  }
+
+  num? _parseLocalizedNumber(String raw) {
+    final value = raw.trim();
+    if (value.isEmpty) return null;
+    final localeName = Localizations.localeOf(context).toLanguageTag();
+    try {
+      return NumberFormat.decimalPattern(localeName).parse(value);
+    } catch (_) {
+      return num.tryParse(value.replaceAll(',', '.'));
+    }
+  }
+
+  int? _parseLocalizedInteger(String raw) {
+    final value = _parseLocalizedNumber(raw);
+    if (value == null || value % 1 != 0) return null;
+    return value.toInt();
+  }
+
+  String? _validateOptionalPositiveInteger(String? raw) {
+    final value = raw?.trim() ?? '';
+    if (value.isEmpty) return null;
+    final parsed = _parseLocalizedInteger(value);
+    if (parsed == null || parsed <= 0) {
+      return AppLocalizations.of(context)!
+          .recipeCreateValidationPositiveWholeNumber;
+    }
+    return null;
+  }
+
+  String? _validateOptionalNonNegativeInteger(String? raw) {
+    final value = raw?.trim() ?? '';
+    if (value.isEmpty) return null;
+    final parsed = _parseLocalizedInteger(value);
+    if (parsed == null || parsed < 0) {
+      return AppLocalizations.of(context)!
+          .recipeCreateValidationNonNegativeWholeNumber;
+    }
+    return null;
+  }
+
+  String? _validateOptionalNonNegativeNumber(String? raw) {
+    final value = raw?.trim() ?? '';
+    if (value.isEmpty) return null;
+    final parsed = _parseLocalizedNumber(value);
+    if (parsed == null || parsed < 0) {
+      return AppLocalizations.of(context)!
+          .recipeCreateValidationNonNegativeNumber;
+    }
+    return null;
   }
 
   Future<void> submit() async {
-    if (!(_formKey.currentState?.validate() ?? false)) return;
-    if (!_isEdit && _instructionsDelta.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context)!.recipeCreateInstructionsRequired)),
-      );
-      return;
+    if (_submitting) return;
+    FocusScope.of(context).unfocus();
+
+    final formValid = _formKey.currentState?.validate() ?? false;
+    final instructionsValid = _isEdit || _instructionsDelta.isNotEmpty;
+    if (_instructionsInvalid == instructionsValid) {
+      setState(() => _instructionsInvalid = !instructionsValid);
     }
 
-    final servings = int.tryParse(_servingsCtrl.text);
-    final prep = int.tryParse(_prepTimeCtrl.text);
-    final cook = int.tryParse(_cookTimeCtrl.text);
-    final calories = int.tryParse(_caloriesCtrl.text);
+    if (!formValid || !instructionsValid) {
+      if (!instructionsValid && _instructionsKey.currentContext != null) {
+        await Scrollable.ensureVisible(
+          _instructionsKey.currentContext!,
+          alignment: 0.15,
+          duration: const Duration(milliseconds: 250),
+          curve: Curves.easeOutCubic,
+        );
+      }
+      return;
+    }
 
     final nutrition = _buildNutrition(
       protein: _proteinCtrl.text,
@@ -170,26 +260,31 @@ class RecipeCreateFormState extends ConsumerState<RecipeCreateForm> {
 
     final create = RecipeCreate(
       name: _nameCtrl.text.trim(),
-      description: _descCtrl.text.trim().isEmpty ? null : _descCtrl.text.trim(),
-      servings: servings,
-      prepTime: prep,
-      cookTime: cook,
+      description: _nullableTrimmed(_descCtrl.text),
+      servings: _parseLocalizedInteger(_servingsCtrl.text),
+      prepTime: _parseLocalizedInteger(_prepTimeCtrl.text),
+      cookTime: _parseLocalizedInteger(_cookTimeCtrl.text),
       categoryId: _categoryId,
-      cuisine: _cuisineCtrl.text.trim().isEmpty
-          ? null
-          : _cuisineCtrl.text.trim(),
-      calories: calories,
+      cuisine: _nullableTrimmed(_cuisineCtrl.text),
+      calories: _parseLocalizedInteger(_caloriesCtrl.text),
       nutrition: nutrition,
-      // ponytail: backend stores Quill delta JSON in what looks like a plain
-      // text field. Vue stores Tiptap HTML here; Flutter stores Quill JSON.
-      // Both are valid opaque strings from the backend's perspective.
       instructions: _instructionsDelta.isEmpty
           ? null
           : jsonEncode(_instructionsDelta),
       notes: _notesDelta.isEmpty ? null : jsonEncode(_notesDelta),
     );
 
-    await widget.onSave(create);
+    setState(() => _submitting = true);
+    try {
+      await widget.onSave(create);
+    } finally {
+      if (mounted) setState(() => _submitting = false);
+    }
+  }
+
+  String? _nullableTrimmed(String raw) {
+    final value = raw.trim();
+    return value.isEmpty ? null : value;
   }
 
   NutritionInfo? _buildNutrition({
@@ -200,35 +295,68 @@ class RecipeCreateFormState extends ConsumerState<RecipeCreateForm> {
     required String sugar,
     required String sodium,
   }) {
-    final p = num.tryParse(protein);
-    final f = num.tryParse(fat);
-    final c = num.tryParse(carbs);
-    final fi = num.tryParse(fiber);
-    final su = num.tryParse(sugar);
-    final so = num.tryParse(sodium);
-    if (p == null &&
-        f == null &&
-        c == null &&
-        fi == null &&
-        su == null &&
-        so == null) {
+    final proteinValue = _parseLocalizedNumber(protein);
+    final fatValue = _parseLocalizedNumber(fat);
+    final carbsValue = _parseLocalizedNumber(carbs);
+    final fiberValue = _parseLocalizedNumber(fiber);
+    final sugarValue = _parseLocalizedNumber(sugar);
+    final sodiumValue = _parseLocalizedNumber(sodium);
+    if (proteinValue == null &&
+        fatValue == null &&
+        carbsValue == null &&
+        fiberValue == null &&
+        sugarValue == null &&
+        sodiumValue == null) {
       return null;
     }
     return NutritionInfo(
-      protein: p,
-      fat: f,
-      carbs: c,
-      fiber: fi,
-      sugar: su,
-      sodium: so,
+      protein: proteinValue,
+      fat: fatValue,
+      carbs: carbsValue,
+      fiber: fiberValue,
+      sugar: sugarValue,
+      sodium: sodiumValue,
     );
+  }
+
+  List<DropdownMenuItem<String?>> _categoryItems(
+      AppLocalizations l10n,
+      ) {
+    final items = <DropdownMenuItem<String?>>[
+      DropdownMenuItem<String?>(
+        value: null,
+        child: Text(l10n.recipeCreateCategoryNone),
+      ),
+    ];
+    final hasCurrent =
+        _categoryId == null || _categories.any((item) => item.id == _categoryId);
+    if (!hasCurrent) {
+      items.add(
+        DropdownMenuItem<String?>(
+          value: _categoryId,
+          child: Text(
+            _categoryName ?? l10n.recipeCreateCategoryUnavailable,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+      );
+    }
+    items.addAll(
+      _categories.map(
+            (category) => DropdownMenuItem<String?>(
+          value: category.id,
+          child: Text(category.name, overflow: TextOverflow.ellipsis),
+        ),
+      ),
+    );
+    return items;
   }
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final theme = Theme.of(context);
+    final colors = theme.extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
-
     final fieldDecoration = InputDecoration(
       filled: true,
       fillColor: colors.surfaceAlt,
@@ -240,211 +368,406 @@ class RecipeCreateFormState extends ConsumerState<RecipeCreateForm> {
 
     return Form(
       key: _formKey,
+      autovalidateMode: AutovalidateMode.onUserInteraction,
+      child: IgnorePointer(
+        ignoring: _submitting,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _FormSection(
+              title: l10n.recipeCreateSectionBasics,
+              description: l10n.recipeCreateSectionBasicsBody,
+              child: Column(
+                children: [
+                  TextFormField(
+                    controller: _nameCtrl,
+                    decoration: fieldDecoration.copyWith(
+                      labelText: l10n.recipeCreateFieldName,
+                    ),
+                    validator: (value) => value?.trim().isEmpty ?? true
+                        ? l10n.recipeCreateRequired
+                        : null,
+                    textInputAction: TextInputAction.next,
+                  ),
+                  const SizedBox(height: HoomiSpacing.md),
+                  TextFormField(
+                    controller: _descCtrl,
+                    decoration: fieldDecoration.copyWith(
+                      labelText: l10n.recipeCreateFieldDescription,
+                      alignLabelWithHint: true,
+                    ),
+                    maxLines: 4,
+                    textInputAction: TextInputAction.newline,
+                  ),
+                  const SizedBox(height: HoomiSpacing.lg),
+                  Column(
+                    key: _instructionsKey,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _FieldLabel(
+                        text: l10n.recipeCreateFieldInstructions,
+                        requiredField: !_isEdit,
+                      ),
+                      const SizedBox(height: HoomiSpacing.xs),
+                      HoomiQuillEditor(
+                        initialDelta: _instructionsDelta,
+                        onChanged: (delta) {
+                          _instructionsDelta = delta;
+                          if (_instructionsInvalid && delta.isNotEmpty) {
+                            setState(() => _instructionsInvalid = false);
+                          }
+                        },
+                        placeholder: l10n.recipeCreateFieldInstructionsHint,
+                        minHeight: 180,
+                      ),
+                      if (_instructionsInvalid)
+                        Padding(
+                          padding: const EdgeInsetsDirectional.only(
+                            start: HoomiSpacing.sm,
+                            top: HoomiSpacing.xs,
+                          ),
+                          child: Text(
+                            l10n.recipeCreateInstructionsRequired,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: colors.danger,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            _FormSection(
+              title: l10n.recipeCreateSectionTiming,
+              description: l10n.recipeCreateSectionTimingBody,
+              child: _ResponsiveFieldGrid(
+                maxColumns: 3,
+                children: [
+                  TextFormField(
+                    controller: _servingsCtrl,
+                    decoration: fieldDecoration.copyWith(
+                      labelText: l10n.recipeCreateFieldServings,
+                    ),
+                    keyboardType: TextInputType.number,
+                    textInputAction: TextInputAction.next,
+                    validator: _validateOptionalPositiveInteger,
+                  ),
+                  TextFormField(
+                    controller: _prepTimeCtrl,
+                    decoration: fieldDecoration.copyWith(
+                      labelText: l10n.recipeCreateFieldPrep,
+                    ),
+                    keyboardType: TextInputType.number,
+                    textInputAction: TextInputAction.next,
+                    validator: _validateOptionalNonNegativeInteger,
+                  ),
+                  TextFormField(
+                    controller: _cookTimeCtrl,
+                    decoration: fieldDecoration.copyWith(
+                      labelText: l10n.recipeCreateFieldCook,
+                    ),
+                    keyboardType: TextInputType.number,
+                    textInputAction: TextInputAction.next,
+                    validator: _validateOptionalNonNegativeInteger,
+                  ),
+                ],
+              ),
+            ),
+            _FormSection(
+              title: l10n.recipeCreateSectionClassification,
+              description: l10n.recipeCreateSectionClassificationBody,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  DropdownButtonFormField<String?>(
+                    key: ValueKey('recipe-category-$_categoryId'),
+                    initialValue: _categoryId,
+                    decoration: fieldDecoration.copyWith(
+                      labelText: l10n.recipeCreateFieldCategory,
+                      suffixIcon: _categoriesLoading
+                          ? const Padding(
+                        padding: EdgeInsets.all(HoomiSpacing.sm),
+                        child: SizedBox.square(
+                          dimension: 18,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                          ),
+                        ),
+                      )
+                          : null,
+                    ),
+                    items: _categoryItems(l10n),
+                    onChanged: _categoriesLoading
+                        ? null
+                        : (value) {
+                      setState(() {
+                        _categoryId = value;
+                        _categoryName = null;
+                        for (final item in _categories) {
+                          if (item.id == value) {
+                            _categoryName = item.name;
+                            break;
+                          }
+                        }
+                      });
+                    },
+                  ),
+                  if (_categoriesFailed)
+                    Padding(
+                      padding: const EdgeInsets.only(top: HoomiSpacing.xs),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Expanded(
+                            child: Text(
+                              l10n.recipeCreateCategoryLoadFailed,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: colors.danger,
+                              ),
+                            ),
+                          ),
+                          TextButton(
+                            onPressed: _loadCategories,
+                            child: Text(l10n.recipeDetailRetry),
+                          ),
+                        ],
+                      ),
+                    ),
+                  const SizedBox(height: HoomiSpacing.md),
+                  _ResponsiveFieldGrid(
+                    maxColumns: 2,
+                    children: [
+                      TextFormField(
+                        controller: _cuisineCtrl,
+                        decoration: fieldDecoration.copyWith(
+                          labelText: l10n.recipeCreateFieldCuisine,
+                          hintText: l10n.recipeCreateFieldCuisineHint,
+                        ),
+                        textInputAction: TextInputAction.next,
+                      ),
+                      TextFormField(
+                        controller: _caloriesCtrl,
+                        decoration: fieldDecoration.copyWith(
+                          labelText: l10n.recipeCreateFieldCalories,
+                          hintText: l10n.recipeCreateFieldCaloriesHint,
+                        ),
+                        keyboardType: TextInputType.number,
+                        textInputAction: TextInputAction.next,
+                        validator: _validateOptionalNonNegativeInteger,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            _FormSection(
+              title: l10n.recipeCreateFieldNutrition,
+              description: l10n.recipeCreateSectionNutritionBody,
+              child: _ResponsiveFieldGrid(
+                maxColumns: 3,
+                minFieldWidth: 180,
+                children: [
+                  TextFormField(
+                    controller: _proteinCtrl,
+                    decoration: fieldDecoration.copyWith(
+                      labelText: l10n.recipeDetailProtein,
+                    ),
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
+                    textInputAction: TextInputAction.next,
+                    validator: _validateOptionalNonNegativeNumber,
+                  ),
+                  TextFormField(
+                    controller: _fatCtrl,
+                    decoration: fieldDecoration.copyWith(
+                      labelText: l10n.recipeDetailFat,
+                    ),
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
+                    textInputAction: TextInputAction.next,
+                    validator: _validateOptionalNonNegativeNumber,
+                  ),
+                  TextFormField(
+                    controller: _carbsCtrl,
+                    decoration: fieldDecoration.copyWith(
+                      labelText: l10n.recipeDetailCarbs,
+                    ),
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
+                    textInputAction: TextInputAction.next,
+                    validator: _validateOptionalNonNegativeNumber,
+                  ),
+                  TextFormField(
+                    controller: _fiberCtrl,
+                    decoration: fieldDecoration.copyWith(
+                      labelText: l10n.recipeDetailFiber,
+                    ),
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
+                    textInputAction: TextInputAction.next,
+                    validator: _validateOptionalNonNegativeNumber,
+                  ),
+                  TextFormField(
+                    controller: _sugarCtrl,
+                    decoration: fieldDecoration.copyWith(
+                      labelText: l10n.recipeDetailSugar,
+                    ),
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
+                    textInputAction: TextInputAction.next,
+                    validator: _validateOptionalNonNegativeNumber,
+                  ),
+                  TextFormField(
+                    controller: _sodiumCtrl,
+                    decoration: fieldDecoration.copyWith(
+                      labelText: l10n.recipeDetailSodium,
+                    ),
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
+                    textInputAction: TextInputAction.done,
+                    validator: _validateOptionalNonNegativeNumber,
+                  ),
+                ],
+              ),
+            ),
+            _FormSection(
+              title: l10n.recipeCreateFieldNotes,
+              description: l10n.recipeCreateSectionNotesBody,
+              showDivider: false,
+              child: HoomiQuillEditor(
+                initialDelta: _notesDelta,
+                onChanged: (delta) => _notesDelta = delta,
+                placeholder: l10n.recipeCreateFieldNotesHint,
+                minHeight: 120,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _FormSection extends StatelessWidget {
+  const _FormSection({
+    required this.title,
+    required this.description,
+    required this.child,
+    this.showDivider = true,
+  });
+
+  final String title;
+  final String description;
+  final Widget child;
+  final bool showDivider;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.extension<HoomiColors>()!;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: HoomiSpacing.xl),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          TextFormField(
-            controller: _nameCtrl,
-            decoration: fieldDecoration.copyWith(
-              labelText: l10n.recipeCreateFieldName,
+          Text(
+            title,
+            style: theme.textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.w700,
             ),
-            validator: (v) =>
-                (v?.trim().isEmpty ?? true) ? l10n.recipeCreateRequired : null,
           ),
-          const SizedBox(height: HoomiSpacing.md),
-          TextFormField(
-            controller: _descCtrl,
-            decoration: fieldDecoration.copyWith(
-              labelText: l10n.recipeCreateFieldDescription,
-            ),
-            maxLines: 3,
-          ),
-          const SizedBox(height: HoomiSpacing.md),
-          _SectionTitle(text: l10n.recipeCreateFieldInstructions),
           const SizedBox(height: HoomiSpacing.xs),
-          HoomiQuillEditor(
-            initialDelta: _instructionsDelta,
-            onChanged: (delta) => _instructionsDelta = delta,
-            placeholder: l10n.recipeCreateFieldInstructionsHint,
-            minHeight: 200,
+          Text(
+            description,
+            style: theme.textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
           ),
-          const SizedBox(height: HoomiSpacing.md),
-          Row(
-            children: [
-              Expanded(
-                child: TextFormField(
-                  controller: _servingsCtrl,
-                  decoration: fieldDecoration.copyWith(
-                    labelText: l10n.recipeCreateFieldServings,
-                  ),
-                  keyboardType: TextInputType.number,
-                ),
-              ),
-              const SizedBox(width: HoomiSpacing.sm),
-              Expanded(
-                child: TextFormField(
-                  controller: _prepTimeCtrl,
-                  decoration: fieldDecoration.copyWith(
-                    labelText: l10n.recipeCreateFieldPrep,
-                  ),
-                  keyboardType: TextInputType.number,
-                ),
-              ),
-              const SizedBox(width: HoomiSpacing.sm),
-              Expanded(
-                child: TextFormField(
-                  controller: _cookTimeCtrl,
-                  decoration: fieldDecoration.copyWith(
-                    labelText: l10n.recipeCreateFieldCook,
-                  ),
-                  keyboardType: TextInputType.number,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: HoomiSpacing.md),
-          _SectionTitle(text: 'Category'),
-          const SizedBox(height: HoomiSpacing.xs),
-          DropdownButtonFormField<String?>(
-            initialValue: _categoryId,
-            decoration: fieldDecoration,
-            hint: Text(
-              _categoriesLoading ? '…' : l10n.recipeListFilterCategoryAll,
-            ),
-            items: [
-              DropdownMenuItem<String?>(value: null, child: Text('—')),
-              for (final c in _categories)
-                DropdownMenuItem<String?>(value: c.id, child: Text(c.name)),
-            ],
-            onChanged: (v) => setState(() => _categoryId = v),
-          ),
-          const SizedBox(height: HoomiSpacing.md),
-          Row(
-            children: [
-              Expanded(
-                child: TextFormField(
-                  controller: _cuisineCtrl,
-                  decoration: fieldDecoration.copyWith(
-                    labelText: l10n.recipeCreateFieldCuisine,
-                    hintText: l10n.recipeCreateFieldCuisineHint,
-                  ),
-                ),
-              ),
-              const SizedBox(width: HoomiSpacing.sm),
-              Expanded(
-                child: TextFormField(
-                  controller: _caloriesCtrl,
-                  decoration: fieldDecoration.copyWith(
-                    labelText: l10n.recipeCreateFieldCalories,
-                    hintText: l10n.recipeCreateFieldCaloriesHint,
-                  ),
-                  keyboardType: TextInputType.number,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: HoomiSpacing.md),
-          _SectionTitle(text: l10n.recipeCreateFieldNutrition),
-          const SizedBox(height: HoomiSpacing.xs),
-          Row(
-            children: [
-              Expanded(
-                child: TextFormField(
-                  controller: _proteinCtrl,
-                  decoration: fieldDecoration.copyWith(
-                    labelText: 'Protein (g)',
-                  ),
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
-                  ),
-                ),
-              ),
-              const SizedBox(width: HoomiSpacing.sm),
-              Expanded(
-                child: TextFormField(
-                  controller: _fatCtrl,
-                  decoration: fieldDecoration.copyWith(labelText: 'Fat (g)'),
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
-                  ),
-                ),
-              ),
-              const SizedBox(width: HoomiSpacing.sm),
-              Expanded(
-                child: TextFormField(
-                  controller: _carbsCtrl,
-                  decoration: fieldDecoration.copyWith(labelText: 'Carbs (g)'),
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          Row(
-            children: [
-              Expanded(
-                child: TextFormField(
-                  controller: _fiberCtrl,
-                  decoration: fieldDecoration.copyWith(labelText: 'Fiber (g)'),
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
-                  ),
-                ),
-              ),
-              const SizedBox(width: HoomiSpacing.sm),
-              Expanded(
-                child: TextFormField(
-                  controller: _sugarCtrl,
-                  decoration: fieldDecoration.copyWith(labelText: 'Sugar (g)'),
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
-                  ),
-                ),
-              ),
-              const SizedBox(width: HoomiSpacing.sm),
-              Expanded(
-                child: TextFormField(
-                  controller: _sodiumCtrl,
-                  decoration: fieldDecoration.copyWith(
-                    labelText: 'Sodium (mg)',
-                  ),
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: HoomiSpacing.md),
-          _SectionTitle(text: l10n.recipeCreateFieldNotes),
-          const SizedBox(height: HoomiSpacing.xs),
-          HoomiQuillEditor(
-            initialDelta: _notesDelta,
-            onChanged: (delta) => _notesDelta = delta,
-            placeholder: l10n.recipeCreateFieldNotesHint,
-            minHeight: 120,
-          ),
-          const SizedBox(height: 80),
+          const SizedBox(height: HoomiSpacing.lg),
+          child,
+          if (showDivider) ...[
+            const SizedBox(height: HoomiSpacing.xl),
+            Divider(color: colors.hairlineSoft, height: 1),
+          ],
         ],
       ),
     );
   }
 }
 
-class _SectionTitle extends StatelessWidget {
-  const _SectionTitle({required this.text});
+class _FieldLabel extends StatelessWidget {
+  const _FieldLabel({required this.text, this.requiredField = false});
+
   final String text;
+  final bool requiredField;
+
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    return Text(
-      text,
-      style: Theme.of(context).textTheme.titleSmall?.copyWith(
-        color: colors.ink,
-        fontWeight: FontWeight.w700,
-      ),
+    final theme = Theme.of(context);
+    final colors = theme.extension<HoomiColors>()!;
+    return Row(
+      children: [
+        Flexible(
+          child: Text(
+            text,
+            style: theme.textTheme.titleSmall?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+        if (requiredField) ...[
+          const SizedBox(width: HoomiSpacing.xs),
+          Text(
+            '*',
+            semanticsLabel: AppLocalizations.of(context)!
+                .recipeCreateRequiredFieldSemantics,
+            style: theme.textTheme.titleSmall?.copyWith(color: colors.danger),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _ResponsiveFieldGrid extends StatelessWidget {
+  const _ResponsiveFieldGrid({
+    required this.children,
+    required this.maxColumns,
+    this.minFieldWidth = 200,
+  });
+
+  final List<Widget> children;
+  final int maxColumns;
+  final double minFieldWidth;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final textScale = MediaQuery.textScalerOf(context).scale(1);
+        final scaledMinimum =
+            minFieldWidth * textScale.clamp(1.0, 1.5).toDouble();
+        final possibleColumns =
+        ((constraints.maxWidth + HoomiSpacing.sm) /
+            (scaledMinimum + HoomiSpacing.sm))
+            .floor();
+        final columns = possibleColumns.clamp(1, maxColumns).toInt();
+        final itemWidth =
+            (constraints.maxWidth - HoomiSpacing.sm * (columns - 1)) / columns;
+        return Wrap(
+          spacing: HoomiSpacing.sm,
+          runSpacing: HoomiSpacing.md,
+          children: [
+            for (final child in children)
+              SizedBox(width: itemWidth, child: child),
+          ],
+        );
+      },
     );
   }
 }

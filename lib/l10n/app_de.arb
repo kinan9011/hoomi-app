@@ -1839,5 +1839,1309 @@
         "type": "int"
       }
     }
+  },
+  "recipesTagsTitle": "Rezept-Tags",
+  "recipeTagsDescription": "Erstelle und verwalte Tags, um Rezepte zu ordnen und schneller zu finden.",
+  "@recipeTagsDescription": {
+    "description": "Supporting text for the recipe tags screen"
+  },
+  "recipeTagsAdd": "Tag hinzufügen",
+  "@recipeTagsAdd": {
+    "description": "Primary action to create a recipe tag"
+  },
+  "recipeTagsCount": "{count, plural, =0{Keine Tags} one{1 Tag} other{{count} Tags}}",
+  "@recipeTagsCount": {
+    "description": "Number of recipe tags",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeTagsListHeading": "Deine Tags",
+  "@recipeTagsListHeading": {
+    "description": "Heading above the recipe tag list"
+  },
+  "recipeTagsRecipeCount": "{count, plural, =0{In keinem Rezept verwendet} one{In 1 Rezept verwendet} other{In {count} Rezepten verwendet}}",
+  "@recipeTagsRecipeCount": {
+    "description": "Number of recipes using a tag",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeTagsEmptyTitle": "Keine Rezept-Tags",
+  "@recipeTagsEmptyTitle": {
+    "description": "Empty-state title for recipe tags"
+  },
+  "recipeTagsEmptyBody": "Füge ein Tag hinzu, um deine Rezepte zu organisieren.",
+  "@recipeTagsEmptyBody": {
+    "description": "Empty-state description for recipe tags"
+  },
+  "recipeTagsLoading": "Rezept-Tags werden geladen…",
+  "@recipeTagsLoading": {
+    "description": "Loading message for recipe tags"
+  },
+  "recipeTagsLoadError": "Rezept-Tags konnten nicht geladen werden. Versuche es erneut.",
+  "@recipeTagsLoadError": {
+    "description": "Safe error message when recipe tags cannot be loaded"
+  },
+  "recipeTagsMoreActions": "Weitere Aktionen für {name}",
+  "@recipeTagsMoreActions": {
+    "description": "Tooltip for a recipe tag overflow menu",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeTagsRename": "Umbenennen",
+  "@recipeTagsRename": {
+    "description": "Action to rename a recipe tag"
+  },
+  "recipeTagsDelete": "Löschen",
+  "@recipeTagsDelete": {
+    "description": "Action to delete a recipe tag"
+  },
+  "recipeTagsNewTitle": "Neues Tag",
+  "@recipeTagsNewTitle": {
+    "description": "Title of the create recipe tag editor"
+  },
+  "recipeTagsNewHelper": "Verwende einen kurzen, eindeutigen Namen, der in Rezeptfiltern verständlich ist.",
+  "@recipeTagsNewHelper": {
+    "description": "Helper text in the create recipe tag editor"
+  },
+  "recipeTagsEditTitle": "Tag umbenennen",
+  "@recipeTagsEditTitle": {
+    "description": "Title of the rename recipe tag editor"
+  },
+  "recipeTagsEditHelper": "Die Namensänderung wird überall übernommen, wo dieses Tag verwendet wird.",
+  "@recipeTagsEditHelper": {
+    "description": "Helper text in the rename recipe tag editor"
+  },
+  "recipeTagsNameLabel": "Tag-Name",
+  "@recipeTagsNameLabel": {
+    "description": "Label for the recipe tag name field"
+  },
+  "recipeTagsNameHint": "Zum Beispiel: Unter der Woche",
+  "@recipeTagsNameHint": {
+    "description": "Example hint for the recipe tag name field"
+  },
+  "recipeTagsNameRequired": "Gib einen Tag-Namen ein.",
+  "@recipeTagsNameRequired": {
+    "description": "Validation message for an empty recipe tag name"
+  },
+  "recipeTagsCreateAction": "Erstellen",
+  "@recipeTagsCreateAction": {
+    "description": "Submit action for creating a recipe tag"
+  },
+  "recipeTagsSaveAction": "Speichern",
+  "@recipeTagsSaveAction": {
+    "description": "Submit action for renaming a recipe tag"
+  },
+  "recipeTagsCreateError": "Das Tag konnte nicht erstellt werden. Versuche es erneut.",
+  "@recipeTagsCreateError": {
+    "description": "Safe error shown when creating a recipe tag fails"
+  },
+  "recipeTagsRenameError": "Das Tag konnte nicht umbenannt werden. Versuche es erneut.",
+  "@recipeTagsRenameError": {
+    "description": "Safe error shown when renaming a recipe tag fails"
+  },
+  "recipeTagsDeleteTitle": "„{name}“ löschen?",
+  "@recipeTagsDeleteTitle": {
+    "description": "Delete confirmation title for a recipe tag",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeTagsDeleteBody": "{count, plural, =0{Dieses Tag wird von keinem Rezept verwendet. Das Löschen kann nicht rückgängig gemacht werden.} one{Dieses Tag wird aus 1 Rezept entfernt. Das Rezept wird nicht gelöscht.} other{Dieses Tag wird aus {count} Rezepten entfernt. Die Rezepte werden nicht gelöscht.}}",
+  "@recipeTagsDeleteBody": {
+    "description": "Delete confirmation body explaining recipe impact",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeTagsDeleteConfirm": "Tag löschen",
+  "@recipeTagsDeleteConfirm": {
+    "description": "Destructive confirmation action for deleting a recipe tag"
+  },
+  "recipeTagsDeleteKeep": "Tag behalten",
+  "@recipeTagsDeleteKeep": {
+    "description": "Cancel action in recipe tag delete confirmation"
+  },
+  "recipeTagsDeleteError": "Das Tag konnte nicht gelöscht werden. Versuche es erneut.",
+  "@recipeTagsDeleteError": {
+    "description": "Safe error shown when deleting a recipe tag fails"
+  },
+  "recipeTagsCreated": "„{name}“ wurde erstellt.",
+  "@recipeTagsCreated": {
+    "description": "Success message after creating a recipe tag",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeTagsRenamed": "In „{name}“ umbenannt.",
+  "@recipeTagsRenamed": {
+    "description": "Success message after renaming a recipe tag",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeTagsDeleted": "„{name}“ wurde gelöscht.",
+  "@recipeTagsDeleted": {
+    "description": "Success message after deleting a recipe tag",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeTagsUpdatingSemantics": "{name} wird aktualisiert",
+  "@recipeTagsUpdatingSemantics": {
+    "description": "Screen-reader label while a recipe tag mutation is in progress",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeCardSemantics": "{name}. {readiness}. {coverage}. {missing}.",
+  "@recipeCardSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "readiness": {
+        "type": "String"
+      },
+      "coverage": {
+        "type": "String"
+      },
+      "missing": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeCardSemanticsWithoutReadiness": "{name}.",
+  "@recipeCardSemanticsWithoutReadiness": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+},
+  "cancel": "Abbrechen",
+  "edit": "Bearbeiten",
+  "retry": "Wiederholen",
+  "recipeCreateTitle": "Neues Rezept",
+  "recipeEditTitle": "Rezept bearbeiten",
+  "recipeCreateSubtitle": "Füge zuerst die wichtigsten Angaben hinzu. Zutaten, Schritte und Fotos kannst du anschließend weiter verfeinern.",
+  "recipeEditSubtitle": "Aktualisiere die Rezeptangaben und verwalte Zutaten, Schritte und Galerie.",
+  "recipeCreateTabManual": "Manuell",
+  "recipeCreateTabImportUrl": "URL importieren",
+  "recipeCreateTabImportJson": "JSON importieren",
+  "recipeCreateSectionDetails": "Rezeptangaben",
+  "recipeCreateSectionTiming": "Portionen und Zeiten",
+  "recipeCreateFieldName": "Name",
+  "recipeCreateFieldDescription": "Beschreibung",
+  "recipeCreateFieldInstructions": "Zubereitung",
+  "recipeCreateFieldInstructionsHint": "Schritt-für-Schritt-Anleitung zur Zubereitung…",
+  "recipeCreateFieldServings": "Portionen",
+  "recipeCreateFieldPrep": "Vorbereitungszeit (Min.)",
+  "recipeCreateFieldCook": "Kochzeit (Min.)",
+  "recipeCreateFieldCategory": "Kategorie",
+  "recipeCreateFieldNoCategory": "Keine Kategorie",
+  "recipeCreateCategoryLoading": "Kategorien werden geladen…",
+  "recipeCreateCategoryLoadFailed": "Kategorien konnten nicht geladen werden. Die aktuelle Auswahl bleibt erhalten.",
+  "recipeCreateFieldCuisine": "Küche",
+  "recipeCreateFieldCuisineHint": "z. B. italienisch",
+  "recipeCreateFieldCalories": "Kalorien (kcal)",
+  "recipeCreateFieldCaloriesHint": "z. B. 450",
+  "recipeCreateFieldNutrition": "Nährwerte (pro Portion)",
+  "recipeCreateFieldProtein": "Eiweiß (g)",
+  "recipeCreateFieldFat": "Fett (g)",
+  "recipeCreateFieldCarbs": "Kohlenhydrate (g)",
+  "recipeCreateFieldFiber": "Ballaststoffe (g)",
+  "recipeCreateFieldSugar": "Zucker (g)",
+  "recipeCreateFieldSodium": "Natrium (mg)",
+  "recipeCreateFieldNotes": "Notizen & Tipps",
+  "recipeCreateFieldNotesHint": "Notizen, Austauschmöglichkeiten oder Varianten hinzufügen…",
+  "recipeCreateSave": "Rezept speichern",
+  "recipeCreateSaving": "Wird gespeichert…",
+  "recipeCreateCancel": "Abbrechen",
+  "recipeCreateRequired": "Pflichtfeld",
+  "recipeCreateValidationWholeNumber": "Gib eine ganze Zahl ein.",
+  "recipeCreateValidationNumber": "Gib eine gültige Zahl ein.",
+  "recipeCreateValidationPositive": "Gib eine Zahl größer als null ein.",
+  "recipeCreateValidationNonNegative": "Gib null oder eine positive Zahl ein.",
+  "recipeCreateImportUrl": "Rezept-URL",
+  "recipeCreateImportUrlHint": "Rezept-URL einfügen…",
+  "recipeCreateImportPreview": "Vorschau",
+  "recipeCreatePreviewing": "Vorschau wird geladen…",
+  "recipeCreateImportRecipe": "Rezept importieren",
+  "recipeCreateImporting": "Wird importiert…",
+  "recipeCreateImportJsonHint": "Rezept-JSON hier einfügen…",
+  "recipeCreateImportJsonAction": "Importieren",
+  "recipeCreateUrlSectionTitle": "Von einer Rezeptseite importieren",
+  "recipeCreateUrlSectionBody": "Füge einen öffentlichen Rezeptlink ein, prüfe die erkannten Angaben und importiere anschließend das Rezept.",
+  "recipeCreateUrlInvalid": "Gib eine gültige HTTP- oder HTTPS-URL ein.",
+  "recipeCreateJsonSectionTitle": "Strukturierte Rezeptdaten importieren",
+  "recipeCreateJsonSectionBody": "Füge ein Rezept-Importobjekt ein, das dem vorhandenen Backend-Vertrag entspricht.",
+  "recipeCreateJsonLabel": "Rezept-JSON",
+  "recipeCreateJsonEmpty": "Füge vor dem Import Rezept-JSON ein.",
+  "recipeCreateJsonInvalid": "Das JSON ist ungültig oder entspricht nicht dem Rezept-Importformat.",
+  "recipeCreatePreviewPartialWarning": "Unvollständige Erkennung – sorgfältig prüfen",
+  "recipeCreatePreviewPartialBody": "Automatisch konnten nur Titel und Bild übernommen werden. Ergänze unten Zutaten und Schritte.",
+  "recipeCreateScrapeFailed": "Das Rezept konnte über diese URL nicht geladen werden. Prüfe die URL und versuche es erneut.",
+  "recipeCreateImportFailed": "Import fehlgeschlagen. Versuche es erneut.",
+  "recipeCreateSaveFailed": "Die Änderungen konnten nicht gespeichert werden. Versuche es erneut.",
+  "recipeCreateUpdatedSuccess": "Rezept aktualisiert.",
+  "recipeCreatePickIngredient": "Zutat hinzufügen",
+  "recipeCreateIngredientName": "Name",
+  "recipeCreateIngredientQty": "Menge",
+  "recipeCreateIngredientUnit": "Einheit",
+  "recipeCreateRemoveIngredient": "Zutat entfernen",
+  "recipeCreateTagChip": "Tags",
+  "recipeCreateTagAdd": "Tag hinzufügen…",
+  "recipeCreateStepsEmpty": "Noch keine Schritte.",
+  "recipeCreateDeleteIngredientTitle": "Zutat löschen?",
+  "recipeCreateDeleteIngredientBody": "Diese Zutat wird aus dem Rezept entfernt. Dies kann nicht rückgängig gemacht werden.",
+  "recipeCreateDeleteStepTitle": "Schritt löschen?",
+  "recipeCreateDeleteStepBody": "Dieser Schritt wird aus dem Rezept entfernt. Dies kann nicht rückgängig gemacht werden.",
+  "recipeCreateEditIngredientTooltip": "Zutat bearbeiten",
+  "recipeCreateDeleteIngredientTooltip": "Zutat löschen",
+  "recipeCreateEditStepTooltip": "Schritt bearbeiten",
+  "recipeCreateDeleteStepTooltip": "Schritt löschen",
+  "recipeCreateReorderStepTooltip": "Ziehen, um den Schritt neu anzuordnen",
+  "recipeCreateMoreActions": "Weitere Aktionen",
+  "recipeDetailIngredientOptional": "Optional",
+  "recipeMinutesShort": "{n} Min.",
+  "recipeReadinessReady": "Bereit",
+  "recipeReadinessPartial": "Teilweise bereit",
+  "recipeReadinessMissing": "Fehlend",
+  "@recipeMinutesShort": {"placeholders": {"n": {"type": "int"}}},
+  "@foodUnitName": {"placeholders": {"unit": {"type": "String"}}},
+  "recipeLinksAdd": "Verknüpfung hinzufügen",
+  "recipeLinksUnlink": "Verknüpfung entfernen",
+  "recipeDetailDeleteRecipe": "Rezept löschen",
+  "recipeDetailDeleteRecipeBody": "Das Rezept und alle zugehörigen Daten werden dauerhaft gelöscht. Dies kann nicht rückgängig gemacht werden.",
+  "recipeDetailDeleteRecipeConfirm": "Rezept löschen",
+  "recipeDetailDeleteRecipeKeep": "Rezept behalten",
+  "recipeDetailDeletedSuccess": "Rezept gelöscht",
+  "recipeDetailLoading": "Rezept wird geladen…",
+  "recipeDetailError": "Das Rezept konnte nicht geladen werden.",
+  "recipeDetailRetry": "Erneut versuchen",
+  "recipeDetailEdit": "Bearbeiten",
+  "recipeDetailDelete": "Löschen",
+  "recipeDetailSourceImported": "Importiert",
+  "recipeDetailSourceUrl": "Von URL",
+  "recipeDetailSourceManual": "Manuell",
+  "recipeDetailServings": "Portionen",
+  "recipeDetailPrep": "Vorbereitung",
+  "recipeDetailCook": "Garen",
+  "recipeDetailInstructions": "Anleitung",
+  "recipeDetailIngredients": "Zutaten",
+  "recipeDetailIngredientsEmpty": "Noch keine Zutaten.",
+  "recipeDetailSteps": "Schritte",
+  "recipeDetailNotes": "Notizen & Tipps",
+  "recipeDetailTags": "Tags",
+  "recipeDetailRelatedRecipes": "Verknüpfte Rezepte",
+  "recipeDetailProtein": "Eiweiß (g)",
+  "recipeDetailFat": "Fett (g)",
+  "recipeDetailCarbs": "Kohlenhydrate (g)",
+  "recipeDetailFiber": "Ballaststoffe (g)",
+  "recipeDetailSugar": "Zucker (g)",
+  "recipeDetailSodium": "Natrium (mg)",
+  "recipeDetailAdd": "Hinzufügen",
+  "recipeDetailCancel": "Abbrechen",
+  "recipeAddToListAll": "Alle Zutaten",
+  "recipeAddToListSelected": "Nur ausgewählte",
+  "recipeAddToListMissing": "Nur fehlende",
+  "recipeAddToListAction": "Zur Liste hinzufügen",
+  "recipeAddToListSummary": "{created} hinzugefügt, {skipped} übersprungen",
+  "@recipeAddToListSummary": {
+    "placeholders": {
+      "created": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeStepEditCancel": "Abbrechen",
+  "recipeStepEditProvideInstructions": "Füge eine Anleitung oder mindestens einen Unterschritt hinzu.",
+  "recipeStepEditSaveAndAddAnother": "Speichern & weiteren hinzufügen",
+  "recipeReadinessBadgeText": "Bereitschaft: {availableCount} von {requiredCount} Zutaten verfügbar",
+  "@recipeReadinessBadgeText": {
+    "placeholders": {
+      "availableCount": {
+        "type": "int"
+      },
+      "requiredCount": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeIngredientEditUnlink": "Verknüpfung lösen",
+  "recipeIngredientEditOptional": "Optional",
+  "recipeIngredientEditCancel": "Abbrechen",
+  "recipeIngredientEditSaveAndAddAnother": "Speichern & weitere hinzufügen",
+  "recipeIngredientEditNone": "Keine",
+  "recipeIngredientEditFood": "Lebensmittel",
+  "recipeIngredientEditSupplies": "Vorräte",
+  "recipeGallerySave": "Speichern",
+  "recipeGalleryCancel": "Abbrechen",
+  "recipeGalleryEditCaption": "Bildunterschrift bearbeiten",
+  "imageViewerEditSynced": "Bildänderungen gespeichert",
+  "imageViewerEditSyncFailed": "Bildänderungen konnten nicht gespeichert werden",
+  "mealSlotBreakfast": "Frühstück",
+  "mealSlotLunch": "Mittagessen",
+  "mealSlotDinner": "Abendessen",
+  "mealSlotSnack": "Snack",
+  "recipeAddToShoppingList": "Zur Einkaufsliste hinzufügen",
+  "recipeDetailActions": "Rezeptaktionen",
+  "recipeDetailAddToPlan": "Zum Essensplan hinzufügen",
+  "recipeDetailAddToPlanDialogDesc": "Plane dieses Rezept für ein bestimmtes Datum und eine Mahlzeit ein.",
+  "recipeDetailAddToPlanDialogTitle": "Zum Essensplan hinzufügen",
+  "recipeDetailAddToPlanError": "Das Rezept konnte nicht zum Essensplan hinzugefügt werden. Versuche es erneut.",
+  "recipeDetailAddToPlanSuccess": "Zum Essensplan hinzugefügt",
+  "recipeDetailCoverPlaceholder": "Kein Titelbild",
+  "recipeDetailDeleteFailed": "Das Rezept konnte nicht gelöscht werden. Versuche es erneut.",
+  "recipeDetailDeleteIngredientBody": "„{name}“ wird aus diesem Rezept entfernt.",
+  "@recipeDetailDeleteIngredientBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeDetailDeleteIngredientConfirm": "Zutat löschen",
+  "recipeDetailDeleteIngredientTitle": "„{name}“ löschen?",
+  "@recipeDetailDeleteIngredientTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeDetailDeleteIngredientTooltip": "{name} löschen",
+  "@recipeDetailDeleteIngredientTooltip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeDetailDeleteStepBody": "Schritt {number} wird aus diesem Rezept entfernt.",
+  "@recipeDetailDeleteStepBody": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeDetailDeleteStepConfirm": "Schritt löschen",
+  "recipeDetailDeleteStepTitle": "Schritt {number} löschen?",
+  "@recipeDetailDeleteStepTitle": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeDetailDeleteStepTooltip": "Schritt {number} löschen",
+  "@recipeDetailDeleteStepTooltip": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeDetailDragStep": "Schritt {number} neu anordnen",
+  "@recipeDetailDragStep": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeDetailEditIngredientTooltip": "{name} bearbeiten",
+  "@recipeDetailEditIngredientTooltip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeDetailEditNotes": "Notizen bearbeiten",
+  "recipeDetailEditStepTooltip": "Schritt {number} bearbeiten",
+  "@recipeDetailEditStepTooltip": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeDetailFavoriteAdd": "Zu Favoriten hinzufügen",
+  "recipeDetailFavoriteRemove": "Aus Favoriten entfernen",
+  "recipeDetailIngredientAvailable": "Verfügbar",
+  "recipeDetailIngredientMissing": "Fehlt",
+  "recipeDetailIngredientOptional": "Optional",
+  "recipeDetailIngredientPartial": "Teilweise verfügbar",
+  "recipeDetailKeep": "Behalten",
+  "recipeDetailMealPlanDate": "Datum",
+  "recipeDetailMealPlanMeal": "Mahlzeit",
+  "recipeDetailMealPlanNotes": "Notizen (optional)",
+  "recipeDetailMealPlanNotesHint": "Zum Beispiel: übriges Hähnchen verwenden",
+  "recipeDetailNotesEmpty": "Noch keine Notizen.",
+  "recipeDetailNotesSaveFailed": "Die Notizen konnten nicht gespeichert werden. Deine Änderungen bleiben erhalten.",
+  "recipeDetailNotesSaveSuccess": "Notizen gespeichert",
+  "recipeDetailNutritionFacts": "Nährwerte",
+  "recipeDetailOpenCoverPhoto": "Titelbild öffnen",
+  "recipeDetailOpenRelatedRecipe": "Verknüpftes Rezept {name} öffnen",
+  "@recipeDetailOpenRelatedRecipe": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeDetailOpenStepPhoto": "Foto zu Schritt {number} öffnen",
+  "@recipeDetailOpenStepPhoto": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeDetailRefreshError": "Einige Rezeptdaten konnten nicht aktualisiert werden. Die zuvor geladenen Informationen werden weiterhin angezeigt.",
+  "recipeDetailRelatedEmpty": "Noch keine verknüpften Rezepte.",
+  "recipeDetailSaveNotes": "Notizen speichern",
+  "recipeDetailStatCalories": "kcal",
+  "recipeDetailStatCuisine": "Küche",
+  "recipeDetailStatTotalTime": "Gesamtzeit",
+  "recipeDetailStepNumber": "Schritt {number}",
+  "@recipeDetailStepNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeDetailStepsEmpty": "Noch keine Schritte.",
+  "recipeMinutesShort": "{n, plural, =0 {0 Min.} =1 {1 Min.} other {{n} Min.}}",
+  "@recipeMinutesShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeReadinessMissing": "Zutaten fehlen",
+  "recipeReadinessNeedsLinking": "Verknüpfung nötig",
+  "recipeReadinessPartial": "Teilweise bereit",
+  "recipeReadinessReady": "Kochbereit",
+  "recipeLinksSearchError": "Rezepte konnten nicht durchsucht werden. Versuche es erneut.",
+  "recipeLinksLinkError": "Das Rezept konnte nicht verknüpft werden. Versuche es erneut.",
+  "recipeLinksClearSearch": "Suche löschen",
+  "recipeLinksSearching": "Rezepte werden durchsucht",
+  "recipeLinksSearchPrompt": "Suche nach einem Rezeptnamen, um eine Verknüpfung hinzuzufügen.",
+  "recipeAddToListTitle": "Zutaten zu einer Einkaufsliste hinzufügen",
+  "recipeAddToListNoActiveLists": "Es gibt keine aktive Einkaufsliste. Erstelle zuerst eine Liste.",
+  "recipeAddToListShoppingListLabel": "Einkaufsliste",
+  "recipeAddToListServingsLabel": "Portionen",
+  "recipeAddToListServingsInvalid": "Gib eine ganze Zahl größer als null ein.",
+  "recipeAddToListModeLabel": "Was soll hinzugefügt werden?",
+  "recipeAddToListIngredientsLabel": "Zutaten",
+  "recipeAddToListQuantityLabel": "Menge",
+  "recipeAddToListQuantityInvalid": "Gib null oder eine positive Zahl ein.",
+  "recipeAddToListFailure": "Die Zutaten konnten nicht hinzugefügt werden. Prüfe die Werte und versuche es erneut.",
+  "recipeIngredientAdd": "Hinzufügen",
+  "recipeIngredientAddTitle": "Zutat hinzufügen",
+  "recipeIngredientChangeLink": "Ändern",
+  "recipeIngredientEditTitle": "Zutat bearbeiten",
+  "recipeIngredientLinkFoodTitle": "Lebensmittel verknüpfen",
+  "recipeIngredientLinkNoMatches": "Keine passenden Einträge gefunden.",
+  "recipeIngredientLinkSearchPrompt": "Suche nach dem Namen eines Eintrags.",
+  "recipeIngredientLinkSearching": "Einträge werden durchsucht",
+  "recipeIngredientLinkSuppliesTitle": "Vorratsartikel verknüpfen",
+  "recipeIngredientLinkTitle": "Mit Vorrat verknüpfen",
+  "recipeIngredientNameLabel": "Name",
+  "recipeIngredientNameRequired": "Gib einen Namen für die Zutat ein.",
+  "recipeIngredientNoLinkedItem": "Kein Eintrag ausgewählt",
+  "recipeIngredientPickLink": "Auswählen",
+  "recipeIngredientQuantityInvalid": "Gib null oder eine positive Zahl ein.",
+  "recipeIngredientQuantityLabel": "Menge",
+  "recipeIngredientSave": "Speichern",
+  "recipeIngredientSaveFailed": "Die Zutat konnte nicht gespeichert werden. Versuche es erneut.",
+  "recipeIngredientSearchFoodHint": "Lebensmittel suchen…",
+  "recipeIngredientSearchSuppliesHint": "Vorräte suchen…",
+  "recipeIngredientUnitLabel": "Einheit",
+  "recipeIngredientUnlinkedHelp": "Diese Zutat ist nicht mit dem Vorrat verknüpft. Die Kochbereitschaft muss deshalb möglicherweise manuell geprüft werden.",
+  "recipeIngredientLinkSearchFailed": "Vorratseinträge konnten nicht durchsucht werden. Versuche es erneut.",
+  "recipeStepAdd": "Hinzufügen",
+  "recipeStepAddTitle": "Schritt hinzufügen",
+  "recipeStepDurationInvalid": "Gib null oder eine positive ganze Zahl ein.",
+  "recipeStepDurationLabel": "Dauer (Minuten)",
+  "recipeStepEditTitle": "Schritt bearbeiten",
+  "recipeStepInstructionsHelp": "Optional, wenn mindestens ein Unterschritt vorhanden ist.",
+  "recipeStepInstructionsLabel": "Anleitung",
+  "recipeStepPhotoAttached": "Diesem Schritt ist ein Foto zugeordnet.",
+  "recipeStepPhotoUploadFailed": "Das Foto konnte nicht hochgeladen werden. Versuche es erneut.",
+  "recipeStepPhotoUploadSuccess": "Foto zum Schritt hochgeladen",
+  "recipeStepRemoveSubStep": "Unterschritt {number} entfernen",
+  "@recipeStepRemoveSubStep": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeStepSave": "Speichern",
+  "recipeStepSaveFailed": "Der Schritt konnte nicht gespeichert werden. Versuche es erneut.",
+  "recipeStepSubStepNumber": "Unterschritt {number}",
+  "@recipeStepSubStepNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeStepSubStepsTitle": "Unterschritte",
+  "recipeStepTitleLabel": "Titel (optional)",
+  "recipeStepUploadPhoto": "Foto hochladen",
+  "recipeStepAddSubStep": "Unterschritt hinzufügen",
+  "recipeGalleryCaptionHint": "Bildunterschrift (optional)",
+  "recipeGalleryCaptionSaveFailed": "Die Bildunterschrift konnte nicht gespeichert werden. Versuche es erneut.",
+  "recipeGalleryConfirmDeleteBody": "Dieses Foto wird aus der Rezeptgalerie entfernt.",
+  "recipeGalleryConfirmDeleteTitle": "Foto löschen?",
+  "recipeGalleryCover": "Titelbild",
+  "recipeGalleryDeleteFailed": "Das Foto konnte nicht gelöscht werden. Versuche es erneut.",
+  "recipeGalleryMoveEarlier": "Nach vorne verschieben",
+  "recipeGalleryMoveLater": "Nach hinten verschieben",
+  "recipeGalleryPhotoActions": "Fotoaktionen",
+  "recipeGalleryPhotoLabel": "Rezeptfoto {number}",
+  "@recipeGalleryPhotoLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeGalleryReorderHint": "Über das Menü eines Fotos kannst du es sortieren oder bearbeiten.",
+  "recipeGalleryReplaceFailed": "Das Foto konnte nicht ersetzt werden. Versuche es erneut.",
+  "recipeGalleryReplaceImage": "Bild ersetzen",
+  "recipeGalleryReplaceSuccess": "Foto ersetzt",
+  "recipeGallerySetCover": "Als Titelbild festlegen",
+  "recipeGalleryUploadFailed": "Das Foto konnte nicht hochgeladen werden. Versuche es erneut.",
+  "recipeGalleryUploadSuccess": "Foto hochgeladen",
+  "recipeLinksEmpty": "Keine Rezepte gefunden.",
+  "recipeLinksPickerSearchHint": "Rezepte suchen…",
+  "recipeLinksPickerTitle": "Mit einem anderen Rezept verknüpfen",
+  "recipeIngredientsTitle": "Zutaten",
+  "recipeStepsTitle": "Schritte",
+  "recipeGalleryTitle": "Galerie",
+  "recipeGalleryAdd": "Foto hinzufügen",
+  "recipeGallerySetCover": "Als Titelbild festlegen",
+  "recipeGalleryEditCaption": "Bildunterschrift bearbeiten",
+  "recipeGalleryReplaceImage": "Bild ersetzen",
+  "recipeGalleryDelete": "Foto löschen",
+  "recipeGalleryConfirmDeleteTitle": "Foto löschen?",
+  "recipeGalleryConfirmDeleteBody": "Dieses Foto wird aus der Rezeptgalerie entfernt.",
+  "recipeGalleryCaptionHint": "Bildunterschrift (optional)",
+  "recipeGalleryCover": "Titelbild",
+  "recipeGalleryReorderHint": "Für das Menü lange drücken; mit den Pfeilen neu anordnen",
+  "recipeGallerySave": "Speichern",
+  "recipeGalleryCancel": "Abbrechen",
+  "recipeStepAddSubStep": "Teilschritt hinzufügen",
+  "recipeStepSubStepHint": "Text des Teilschritts",
+  "recipeStepUploadPhoto": "Foto hochladen",
+  "recipeStepEditCancel": "Abbrechen",
+  "recipeStepEditProvideInstructions": "Gib eine Anleitung oder Teilschritte an.",
+  "recipeStepEditSaveAndAddAnother": "Speichern und weitere hinzufügen",
+  "recipeIngredientEditUnlink": "Verknüpfung lösen",
+  "recipeIngredientEditOptional": "Optional",
+  "recipeIngredientEditCancel": "Abbrechen",
+  "recipeIngredientEditSaveAndAddAnother": "Speichern und weitere hinzufügen",
+  "recipeIngredientEditNone": "Keine",
+  "recipeIngredientEditFood": "Lebensmittel",
+  "recipeIngredientEditSupplies": "Vorräte",
+  "recipeCreateTitle": "Neues Rezept",
+  "recipeEditTitle": "Rezept bearbeiten",
+  "recipeCreateTabManual": "Manuell",
+  "recipeCreateTabImportUrl": "URL importieren",
+  "recipeCreateTabImportJson": "JSON importieren",
+  "recipeCreateFieldName": "Name",
+  "recipeCreateFieldDescription": "Beschreibung",
+  "recipeCreateFieldInstructions": "Anleitung",
+  "recipeCreateFieldInstructionsHint": "Schrittweise Kochanleitung…",
+  "recipeCreateFieldServings": "Portionen",
+  "recipeCreateFieldPrep": "Vorbereitungszeit (Min.)",
+  "recipeCreateFieldCook": "Kochzeit (Min.)",
+  "recipeCreateFieldCuisine": "Küche",
+  "recipeCreateFieldCuisineHint": "z. B. italienisch",
+  "recipeCreateFieldCalories": "Kalorien (kcal)",
+  "recipeCreateFieldCaloriesHint": "z. B. 450",
+  "recipeCreateFieldNutrition": "Nährwerte (pro Portion)",
+  "recipeCreateFieldNotes": "Notizen und Tipps",
+  "recipeCreateFieldNotesHint": "Notizen, Ersatztipps oder Varianten hinzufügen…",
+  "recipeCreateSave": "Rezept speichern",
+  "recipeCreateCancel": "Abbrechen",
+  "recipeCreateRequired": "Erforderlich",
+  "recipeCreateImportUrl": "Rezept-URL",
+  "recipeCreateImportUrlHint": "Rezept-URL einfügen…",
+  "recipeCreateImportPreview": "Vorschau",
+  "recipeCreateImportRecipe": "Rezept importieren",
+  "recipeCreateImporting": "Wird importiert…",
+  "recipeCreateImportJsonHint": "Rezept-JSON hier einfügen…",
+  "recipeCreateImportJsonAction": "Importieren",
+  "recipeCreatePreviewPartialWarning": "Unvollständige Erkennung – bitte sorgfältig prüfen",
+  "recipeCreatePreviewPartialBody": "Titel und Bild konnten automatisch erkannt werden. Ergänze unten Zutaten und Schritte.",
+  "recipeCreateScrapeFailed": "Das Rezept konnte über diese URL nicht geladen werden. Prüfe die URL und versuche es erneut.",
+  "recipeCreateImportFailed": "Import fehlgeschlagen. Versuche es erneut.",
+  "recipeCreateSaveFailed": "Änderungen konnten nicht gespeichert werden. Versuche es erneut.",
+  "recipeCreatePickIngredient": "Zutat hinzufügen",
+  "recipeCreateIngredientName": "Name",
+  "recipeCreateIngredientQty": "Menge",
+  "recipeCreateIngredientUnit": "Einheit",
+  "recipeCreateRemoveIngredient": "Zutat entfernen",
+  "recipeCreateTagChip": "Tags",
+  "recipeCreateTagAdd": "Tag hinzufügen…",
+  "recipeCreateInstructionsRequired": "Eine Anleitung ist erforderlich.",
+  "recipeDetailLoading": "Rezept wird geladen…",
+  "recipeDetailError": "Das Rezept konnte nicht geladen werden.",
+  "recipeDetailRetry": "Erneut versuchen",
+  "recipeDetailIngredientsEmpty": "Noch keine Zutaten.",
+  "recipeDetailAdd": "Hinzufügen",
+  "recipeDetailSave": "Speichern",
+  "recipeDetailProtein": "Protein (g)",
+  "recipeDetailFat": "Fett (g)",
+  "recipeDetailCarbs": "Kohlenhydrate (g)",
+  "recipeDetailFiber": "Ballaststoffe (g)",
+  "recipeDetailSugar": "Zucker (g)",
+  "recipeDetailSodium": "Natrium (mg)",
+  "recipeMinutesShort": "{n} Min.",
+  "recipeCreateSubtitle": "Erstelle ein Rezept manuell oder importiere es aus einer anderen Quelle.",
+  "recipeCreateEditSubtitle": "Aktualisiere die Rezeptdaten und verwalte Zutaten, Schritte und Fotos.",
+  "recipeCreateEditSuccess": "Rezept aktualisiert.",
+  "recipeCreateUrlSectionTitle": "Von einer Website importieren",
+  "recipeCreateUrlSectionBody": "Füge eine öffentliche Rezept-URL ein, prüfe die erkannten Angaben und importiere das Rezept.",
+  "recipeCreateJsonSectionTitle": "Rezept-JSON importieren",
+  "recipeCreateJsonSectionBody": "Füge ein gültiges exportiertes Rezeptobjekt ein. Ungültige oder nicht unterstützte Daten werden nicht importiert.",
+  "recipeCreateJsonLabel": "Rezept-JSON",
+  "recipeCreateJsonEmpty": "Füge ein JSON-Objekt zum Importieren ein.",
+  "recipeCreateJsonInvalid": "Das JSON ist ungültig oder entspricht nicht dem Rezeptformat.",
+  "recipeCreateImportUrlInvalid": "Gib eine gültige HTTP- oder HTTPS-URL ein.",
+  "recipeCreateStepsEmpty": "Noch keine Schritte.",
+  "recipeCreateKeep": "Behalten",
+  "recipeCreateDeleteIngredientTitle": "Zutat löschen?",
+  "recipeCreateDeleteIngredientBody": "Diese Zutat wird aus dem Rezept entfernt.",
+  "recipeCreateDeleteIngredientAction": "Zutat löschen",
+  "recipeCreateDeleteIngredientTooltip": "Zutat löschen",
+  "recipeCreateEditIngredientTooltip": "Zutat bearbeiten",
+  "recipeCreateDeleteStepTitle": "Schritt löschen?",
+  "recipeCreateDeleteStepBody": "Dieser Schritt wird aus dem Rezept entfernt.",
+  "recipeCreateDeleteStepAction": "Schritt löschen",
+  "recipeCreateDeleteStepTooltip": "Schritt löschen",
+  "recipeCreateEditStepTooltip": "Schritt bearbeiten",
+  "recipeCreateReorderStepTooltip": "Ziehen, um den Schritt neu anzuordnen",
+  "recipeCreateSectionBasics": "Rezeptdetails",
+  "recipeCreateSectionBasicsBody": "Füge Name, Beschreibung und Kochanleitung hinzu.",
+  "recipeCreateSectionTiming": "Menge und Zeiten",
+  "recipeCreateSectionTimingBody": "Lege Portionen sowie Vorbereitungs- und Kochzeit fest.",
+  "recipeCreateSectionClassification": "Einordnung",
+  "recipeCreateSectionClassificationBody": "Ordne das Rezept nach Kategorie und Küche ein.",
+  "recipeCreateSectionNutritionBody": "Optionale Nährwerte pro Portion.",
+  "recipeCreateSectionNotesBody": "Füge Ersatzmöglichkeiten, Varianten oder andere hilfreiche Hinweise hinzu.",
+  "recipeCreateFieldCategory": "Kategorie",
+  "recipeCreateCategoryNone": "Keine Kategorie",
+  "recipeCreateCategoryUnavailable": "Aktuelle Kategorie",
+  "recipeCreateCategoryLoadFailed": "Kategorien konnten nicht geladen werden. Die aktuelle Auswahl bleibt erhalten.",
+  "recipeCreateValidationPositiveWholeNumber": "Gib eine ganze Zahl größer als 0 ein.",
+  "recipeCreateValidationNonNegativeWholeNumber": "Gib eine ganze Zahl ab 0 ein.",
+  "recipeCreateValidationNonNegativeNumber": "Gib eine Zahl ab 0 ein.",
+  "recipeCreateRequiredFieldSemantics": "Pflichtfeld",
+  "recipeCreateTagAddAction": "Tag hinzufügen",
+  "recipeIngredientEditTitleAdd": "Zutat hinzufügen",
+  "recipeIngredientEditTitleEdit": "Zutat bearbeiten",
+  "recipeIngredientEditName": "Name",
+  "recipeIngredientEditQuantity": "Menge",
+  "recipeIngredientEditUnit": "Einheit",
+  "recipeIngredientEditQuantityInvalid": "Gib eine Menge größer als 0 ein.",
+  "recipeIngredientEditLinkTitle": "Mit Vorrat verknüpfen",
+  "recipeIngredientEditUnlinkedHelp": "Nicht verknüpft. Die Rezeptbereitschaft zeigt an, dass eine Verknüpfung erforderlich ist.",
+  "recipeIngredientEditNoItemSelected": "Kein Eintrag ausgewählt",
+  "recipeIngredientEditPick": "Auswählen",
+  "recipeIngredientEditChange": "Ändern",
+  "recipeIngredientEditSaveFailed": "Die Zutat konnte nicht gespeichert werden. Versuche es erneut.",
+  "recipeIngredientEditLinkFoodTitle": "Lebensmittel verknüpfen",
+  "recipeIngredientEditLinkSuppliesTitle": "Vorratsartikel verknüpfen",
+  "recipeIngredientEditSearchFoodHint": "Lebensmittel suchen…",
+  "recipeIngredientEditSearchSuppliesHint": "Vorräte suchen…",
+  "recipeIngredientEditClearSearch": "Suche löschen",
+  "recipeIngredientEditSearchFailed": "Vorratseinträge konnten nicht durchsucht werden.",
+  "recipeIngredientEditNoMatches": "Keine passenden Einträge gefunden.",
+  "recipeIngredientEditSearchPrompt": "Gib einen Namen ein, um Vorratseinträge zu suchen.",
+  "recipeIngredientAvailabilityAvailable": "Verfügbar",
+  "recipeIngredientAvailabilityPartial": "Teilweise verfügbar",
+  "recipeIngredientAvailabilityMissing": "Fehlt",
+  "recipeStepEditTitleAdd": "Schritt hinzufügen",
+  "recipeStepEditTitleEdit": "Schritt bearbeiten",
+  "recipeStepEditTitleOptional": "Titel (optional)",
+  "recipeStepEditInstructions": "Anleitung oder Teilschritte",
+  "recipeStepEditDuration": "Dauer (Minuten)",
+  "recipeStepEditSubSteps": "Teilschritte",
+  "recipeStepEditSubStepsEmpty": "Noch keine Teilschritte.",
+  "recipeStepEditRemoveSubStep": "Teilschritt entfernen",
+  "recipeStepEditSaveFailed": "Der Schritt konnte nicht gespeichert werden. Versuche es erneut.",
+  "recipeStepEditNoPhoto": "Kein Foto für den Schritt angehängt.",
+  "recipeStepEditPhotoAttached": "Foto für den Schritt angehängt.",
+  "recipeStepEditPhotoUploaded": "Foto für den Schritt hochgeladen.",
+  "recipeStepEditPhotoUploadFailed": "Das Foto für den Schritt konnte nicht hochgeladen werden.",
+  "recipeGalleryUploadFailed": "Das Foto konnte nicht hochgeladen werden.",
+  "recipeGalleryReplaceSuccess": "Foto ersetzt.",
+  "recipeGalleryReplaceFailed": "Das Foto konnte nicht ersetzt werden.",
+  "recipeGalleryCaptionSaveFailed": "Die Bildunterschrift konnte nicht gespeichert werden.",
+  "recipeGalleryDeleteFailed": "Das Foto konnte nicht gelöscht werden.",
+  "recipeGallerySetCoverFailed": "Das Titelbild konnte nicht festgelegt werden.",
+  "recipeGalleryMovePrevious": "Foto nach hinten verschieben",
+  "recipeGalleryMoveNext": "Foto nach vorne verschieben",
+  "recipeGalleryPhotoSemantics": "Rezeptfoto {index}",
+  "@recipeGalleryPhotoSemantics": {
+    "description": "Screen-reader label for a recipe gallery photo.",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeCreateSubtitle": "Create manually or import a recipe from another source.",
+  "recipeCreateEditSubtitle": "Update the recipe details and manage its ingredients, steps, and photos.",
+  "recipeCreateEditSuccess": "Recipe updated.",
+  "recipeCreateUrlSectionTitle": "Import from a website",
+  "recipeCreateUrlSectionBody": "Paste a public recipe URL, review the extracted details, then import it.",
+  "recipeCreateJsonSectionTitle": "Import recipe JSON",
+  "recipeCreateJsonSectionBody": "Paste a valid exported recipe object. Invalid or unsupported data will not be imported.",
+  "recipeCreateJsonLabel": "Recipe JSON",
+  "recipeCreateJsonEmpty": "Paste a JSON object to import.",
+  "recipeCreateJsonInvalid": "The JSON is invalid or does not match the recipe format.",
+  "recipeCreateImportUrlInvalid": "Enter a valid HTTP or HTTPS URL.",
+  "recipeCreateStepsEmpty": "No steps yet.",
+  "recipeCreateKeep": "Keep",
+  "recipeCreateDeleteIngredientTitle": "Delete ingredient?",
+  "recipeCreateDeleteIngredientBody": "This ingredient will be removed from the recipe.",
+  "recipeCreateDeleteIngredientAction": "Delete ingredient",
+  "recipeCreateDeleteIngredientTooltip": "Delete ingredient",
+  "recipeCreateEditIngredientTooltip": "Edit ingredient",
+  "recipeCreateDeleteStepTitle": "Delete step?",
+  "recipeCreateDeleteStepBody": "This step will be removed from the recipe.",
+  "recipeCreateDeleteStepAction": "Delete step",
+  "recipeCreateDeleteStepTooltip": "Delete step",
+  "recipeCreateEditStepTooltip": "Edit step",
+  "recipeCreateReorderStepTooltip": "Drag to reorder step",
+  "recipeCreateSectionBasics": "Recipe details",
+  "recipeCreateSectionBasicsBody": "Add the name, description, and cooking instructions.",
+  "recipeCreateSectionTiming": "Yield and timing",
+  "recipeCreateSectionTimingBody": "Set the number of servings and the preparation and cooking times.",
+  "recipeCreateSectionClassification": "Classification",
+  "recipeCreateSectionClassificationBody": "Organize the recipe by category and cuisine.",
+  "recipeCreateSectionNutritionBody": "Optional nutrition values per serving.",
+  "recipeCreateSectionNotesBody": "Add substitutions, variations, or other useful notes.",
+  "recipeCreateFieldCategory": "Category",
+  "recipeCreateCategoryNone": "No category",
+  "recipeCreateCategoryUnavailable": "Current category",
+  "recipeCreateCategoryLoadFailed": "Categories could not be loaded. The current selection is preserved.",
+  "recipeCreateValidationPositiveWholeNumber": "Enter a whole number greater than 0.",
+  "recipeCreateValidationNonNegativeWholeNumber": "Enter a whole number of 0 or more.",
+  "recipeCreateValidationNonNegativeNumber": "Enter a number of 0 or more.",
+  "recipeCreateRequiredFieldSemantics": "Required field",
+  "recipeCreateTagAddAction": "Add tag",
+  "recipeIngredientEditTitleAdd": "Add ingredient",
+  "recipeIngredientEditTitleEdit": "Edit ingredient",
+  "recipeIngredientEditName": "Name",
+  "recipeIngredientEditQuantity": "Quantity",
+  "recipeIngredientEditUnit": "Unit",
+  "recipeIngredientEditQuantityInvalid": "Enter a quantity greater than 0.",
+  "recipeIngredientEditLinkTitle": "Link to pantry",
+  "recipeIngredientEditUnlinkedHelp": "Not linked. Recipe readiness will indicate that linking is needed.",
+  "recipeIngredientEditNoItemSelected": "No item selected",
+  "recipeIngredientEditPick": "Pick",
+  "recipeIngredientEditChange": "Change",
+  "recipeIngredientEditSaveFailed": "Could not save the ingredient. Try again.",
+  "recipeIngredientEditLinkFoodTitle": "Link food item",
+  "recipeIngredientEditLinkSuppliesTitle": "Link supply item",
+  "recipeIngredientEditSearchFoodHint": "Search food items…",
+  "recipeIngredientEditSearchSuppliesHint": "Search supplies…",
+  "recipeIngredientEditClearSearch": "Clear search",
+  "recipeIngredientEditSearchFailed": "Could not search pantry items.",
+  "recipeIngredientEditNoMatches": "No matching items found.",
+  "recipeIngredientEditSearchPrompt": "Enter a name to search pantry items.",
+  "recipeIngredientAvailabilityAvailable": "Available",
+  "recipeIngredientAvailabilityPartial": "Partially available",
+  "recipeIngredientAvailabilityMissing": "Missing",
+  "recipeStepEditTitleAdd": "Add step",
+  "recipeStepEditTitleEdit": "Edit step",
+  "recipeStepEditTitleOptional": "Title (optional)",
+  "recipeStepEditInstructions": "Instructions or sub-steps",
+  "recipeStepEditDuration": "Duration (minutes)",
+  "recipeStepEditSubSteps": "Sub-steps",
+  "recipeStepEditSubStepsEmpty": "No sub-steps added.",
+  "recipeStepEditRemoveSubStep": "Remove sub-step",
+  "recipeStepEditSaveFailed": "Could not save the step. Try again.",
+  "recipeStepEditNoPhoto": "No step photo attached.",
+  "recipeStepEditPhotoAttached": "Step photo attached.",
+  "recipeStepEditPhotoUploaded": "Step photo uploaded.",
+  "recipeStepEditPhotoUploadFailed": "Could not upload the step photo.",
+  "recipeGalleryUploadFailed": "Could not upload the photo.",
+  "recipeGalleryReplaceSuccess": "Photo replaced.",
+  "recipeGalleryReplaceFailed": "Could not replace the photo.",
+  "recipeGalleryCaptionSaveFailed": "Could not save the photo caption.",
+  "recipeGalleryDeleteFailed": "Could not delete the photo.",
+  "recipeGallerySetCoverFailed": "Could not set the cover photo.",
+  "recipeGalleryMovePrevious": "Move photo backward",
+  "recipeGalleryMoveNext": "Move photo forward",
+  "recipeGalleryPhotoSemantics": "Recipe photo {index}",
+  "@recipeGalleryPhotoSemantics": {
+    "description": "Screen-reader label for a recipe gallery photo.",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeIngredientsTitle": "Zutaten",
+  "recipeStepsTitle": "Schritte",
+  "recipeGalleryTitle": "Galerie",
+  "recipeGalleryAdd": "Foto hinzufügen",
+  "recipeGallerySetCover": "Als Titelbild festlegen",
+  "recipeGalleryEditCaption": "Bildunterschrift bearbeiten",
+  "recipeGalleryReplaceImage": "Bild ersetzen",
+  "recipeGalleryDelete": "Foto löschen",
+  "recipeGalleryConfirmDeleteTitle": "Foto löschen?",
+  "recipeGalleryConfirmDeleteBody": "Dieses Foto wird aus der Rezeptgalerie entfernt.",
+  "recipeGalleryCaptionHint": "Bildunterschrift (optional)",
+  "recipeGalleryCover": "Titelbild",
+  "recipeGalleryReorderHint": "Für das Menü lange drücken; mit den Pfeilen neu anordnen",
+  "recipeGallerySave": "Speichern",
+  "recipeGalleryCancel": "Abbrechen",
+  "recipeStepAddSubStep": "Teilschritt hinzufügen",
+  "recipeStepSubStepHint": "Text des Teilschritts",
+  "recipeStepUploadPhoto": "Foto hochladen",
+  "recipeStepEditCancel": "Abbrechen",
+  "recipeStepEditProvideInstructions": "Gib eine Anleitung oder Teilschritte an.",
+  "recipeStepEditSaveAndAddAnother": "Speichern und weitere hinzufügen",
+  "recipeIngredientEditUnlink": "Verknüpfung lösen",
+  "recipeIngredientEditOptional": "Optional",
+  "recipeIngredientEditCancel": "Abbrechen",
+  "recipeIngredientEditSaveAndAddAnother": "Speichern und weitere hinzufügen",
+  "recipeIngredientEditNone": "Keine",
+  "recipeIngredientEditFood": "Lebensmittel",
+  "recipeIngredientEditSupplies": "Vorräte",
+  "recipeCreateTitle": "Neues Rezept",
+  "recipeEditTitle": "Rezept bearbeiten",
+  "recipeCreateTabManual": "Manuell",
+  "recipeCreateTabImportUrl": "URL importieren",
+  "recipeCreateTabImportJson": "JSON importieren",
+  "recipeCreateFieldName": "Name",
+  "recipeCreateFieldDescription": "Beschreibung",
+  "recipeCreateFieldInstructions": "Anleitung",
+  "recipeCreateFieldInstructionsHint": "Schrittweise Kochanleitung…",
+  "recipeCreateFieldServings": "Portionen",
+  "recipeCreateFieldPrep": "Vorbereitungszeit (Min.)",
+  "recipeCreateFieldCook": "Kochzeit (Min.)",
+  "recipeCreateFieldCuisine": "Küche",
+  "recipeCreateFieldCuisineHint": "z. B. italienisch",
+  "recipeCreateFieldCalories": "Kalorien (kcal)",
+  "recipeCreateFieldCaloriesHint": "z. B. 450",
+  "recipeCreateFieldNutrition": "Nährwerte (pro Portion)",
+  "recipeCreateFieldNotes": "Notizen und Tipps",
+  "recipeCreateFieldNotesHint": "Notizen, Ersatztipps oder Varianten hinzufügen…",
+  "recipeCreateSave": "Rezept speichern",
+  "recipeCreateCancel": "Abbrechen",
+  "recipeCreateRequired": "Erforderlich",
+  "recipeCreateImportUrl": "Rezept-URL",
+  "recipeCreateImportUrlHint": "Rezept-URL einfügen…",
+  "recipeCreateImportPreview": "Vorschau",
+  "recipeCreateImportRecipe": "Rezept importieren",
+  "recipeCreateImporting": "Wird importiert…",
+  "recipeCreateImportJsonHint": "Rezept-JSON hier einfügen…",
+  "recipeCreateImportJsonAction": "Importieren",
+  "recipeCreatePreviewPartialWarning": "Unvollständige Erkennung – bitte sorgfältig prüfen",
+  "recipeCreatePreviewPartialBody": "Titel und Bild konnten automatisch erkannt werden. Ergänze unten Zutaten und Schritte.",
+  "recipeCreateScrapeFailed": "Das Rezept konnte über diese URL nicht geladen werden. Prüfe die URL und versuche es erneut.",
+  "recipeCreateImportFailed": "Import fehlgeschlagen. Versuche es erneut.",
+  "recipeCreateSaveFailed": "Änderungen konnten nicht gespeichert werden. Versuche es erneut.",
+  "recipeCreatePickIngredient": "Zutat hinzufügen",
+  "recipeCreateIngredientName": "Name",
+  "recipeCreateIngredientQty": "Menge",
+  "recipeCreateIngredientUnit": "Einheit",
+  "recipeCreateRemoveIngredient": "Zutat entfernen",
+  "recipeCreateTagChip": "Tags",
+  "recipeCreateTagAdd": "Tag hinzufügen…",
+  "recipeCreateInstructionsRequired": "Eine Anleitung ist erforderlich.",
+  "recipeDetailLoading": "Rezept wird geladen…",
+  "recipeDetailError": "Das Rezept konnte nicht geladen werden.",
+  "recipeDetailRetry": "Erneut versuchen",
+  "recipeDetailIngredientsEmpty": "Noch keine Zutaten.",
+  "recipeDetailAdd": "Hinzufügen",
+  "recipeDetailSave": "Speichern",
+  "recipeDetailProtein": "Protein (g)",
+  "recipeDetailFat": "Fett (g)",
+  "recipeDetailCarbs": "Kohlenhydrate (g)",
+  "recipeDetailFiber": "Ballaststoffe (g)",
+  "recipeDetailSugar": "Zucker (g)",
+  "recipeDetailSodium": "Natrium (mg)",
+  "recipeMinutesShort": "{n} Min.",
+  "recipeCreateSubtitle": "Erstelle ein Rezept manuell oder importiere es aus einer anderen Quelle.",
+  "recipeCreateEditSubtitle": "Aktualisiere die Rezeptdaten und verwalte Zutaten, Schritte und Fotos.",
+  "recipeCreateEditSuccess": "Rezept aktualisiert.",
+  "recipeCreateUrlSectionTitle": "Von einer Website importieren",
+  "recipeCreateUrlSectionBody": "Füge eine öffentliche Rezept-URL ein, prüfe die erkannten Angaben und importiere das Rezept.",
+  "recipeCreateJsonSectionTitle": "Rezept-JSON importieren",
+  "recipeCreateJsonSectionBody": "Füge ein gültiges exportiertes Rezeptobjekt ein. Ungültige oder nicht unterstützte Daten werden nicht importiert.",
+  "recipeCreateJsonLabel": "Rezept-JSON",
+  "recipeCreateJsonEmpty": "Füge ein JSON-Objekt zum Importieren ein.",
+  "recipeCreateJsonInvalid": "Das JSON ist ungültig oder entspricht nicht dem Rezeptformat.",
+  "recipeCreateImportUrlInvalid": "Gib eine gültige HTTP- oder HTTPS-URL ein.",
+  "recipeCreateStepsEmpty": "Noch keine Schritte.",
+  "recipeCreateKeep": "Behalten",
+  "recipeCreateDeleteIngredientTitle": "Zutat löschen?",
+  "recipeCreateDeleteIngredientBody": "Diese Zutat wird aus dem Rezept entfernt.",
+  "recipeCreateDeleteIngredientAction": "Zutat löschen",
+  "recipeCreateDeleteIngredientTooltip": "Zutat löschen",
+  "recipeCreateEditIngredientTooltip": "Zutat bearbeiten",
+  "recipeCreateDeleteStepTitle": "Schritt löschen?",
+  "recipeCreateDeleteStepBody": "Dieser Schritt wird aus dem Rezept entfernt.",
+  "recipeCreateDeleteStepAction": "Schritt löschen",
+  "recipeCreateDeleteStepTooltip": "Schritt löschen",
+  "recipeCreateEditStepTooltip": "Schritt bearbeiten",
+  "recipeCreateReorderStepTooltip": "Ziehen, um den Schritt neu anzuordnen",
+  "recipeCreateSectionBasics": "Rezeptdetails",
+  "recipeCreateSectionBasicsBody": "Füge Name, Beschreibung und Kochanleitung hinzu.",
+  "recipeCreateSectionTiming": "Menge und Zeiten",
+  "recipeCreateSectionTimingBody": "Lege Portionen sowie Vorbereitungs- und Kochzeit fest.",
+  "recipeCreateSectionClassification": "Einordnung",
+  "recipeCreateSectionClassificationBody": "Ordne das Rezept nach Kategorie und Küche ein.",
+  "recipeCreateSectionNutritionBody": "Optionale Nährwerte pro Portion.",
+  "recipeCreateSectionNotesBody": "Füge Ersatzmöglichkeiten, Varianten oder andere hilfreiche Hinweise hinzu.",
+  "recipeCreateFieldCategory": "Kategorie",
+  "recipeCreateCategoryNone": "Keine Kategorie",
+  "recipeCreateCategoryUnavailable": "Aktuelle Kategorie",
+  "recipeCreateCategoryLoadFailed": "Kategorien konnten nicht geladen werden. Die aktuelle Auswahl bleibt erhalten.",
+  "recipeCreateValidationPositiveWholeNumber": "Gib eine ganze Zahl größer als 0 ein.",
+  "recipeCreateValidationNonNegativeWholeNumber": "Gib eine ganze Zahl ab 0 ein.",
+  "recipeCreateValidationNonNegativeNumber": "Gib eine Zahl ab 0 ein.",
+  "recipeCreateRequiredFieldSemantics": "Pflichtfeld",
+  "recipeCreateTagAddAction": "Tag hinzufügen",
+  "recipeIngredientEditTitleAdd": "Zutat hinzufügen",
+  "recipeIngredientEditTitleEdit": "Zutat bearbeiten",
+  "recipeIngredientEditName": "Name",
+  "recipeIngredientEditQuantity": "Menge",
+  "recipeIngredientEditUnit": "Einheit",
+  "recipeIngredientEditQuantityInvalid": "Gib eine Menge größer als 0 ein.",
+  "recipeIngredientEditLinkTitle": "Mit Vorrat verknüpfen",
+  "recipeIngredientEditUnlinkedHelp": "Nicht verknüpft. Die Rezeptbereitschaft zeigt an, dass eine Verknüpfung erforderlich ist.",
+  "recipeIngredientEditNoItemSelected": "Kein Eintrag ausgewählt",
+  "recipeIngredientEditPick": "Auswählen",
+  "recipeIngredientEditChange": "Ändern",
+  "recipeIngredientEditSaveFailed": "Die Zutat konnte nicht gespeichert werden. Versuche es erneut.",
+  "recipeIngredientEditLinkFoodTitle": "Lebensmittel verknüpfen",
+  "recipeIngredientEditLinkSuppliesTitle": "Vorratsartikel verknüpfen",
+  "recipeIngredientEditSearchFoodHint": "Lebensmittel suchen…",
+  "recipeIngredientEditSearchSuppliesHint": "Vorräte suchen…",
+  "recipeIngredientEditClearSearch": "Suche löschen",
+  "recipeIngredientEditSearchFailed": "Vorratseinträge konnten nicht durchsucht werden.",
+  "recipeIngredientEditNoMatches": "Keine passenden Einträge gefunden.",
+  "recipeIngredientEditSearchPrompt": "Gib einen Namen ein, um Vorratseinträge zu suchen.",
+  "recipeIngredientAvailabilityAvailable": "Verfügbar",
+  "recipeIngredientAvailabilityPartial": "Teilweise verfügbar",
+  "recipeIngredientAvailabilityMissing": "Fehlt",
+  "recipeStepEditTitleAdd": "Schritt hinzufügen",
+  "recipeStepEditTitleEdit": "Schritt bearbeiten",
+  "recipeStepEditTitleOptional": "Titel (optional)",
+  "recipeStepEditInstructions": "Anleitung oder Teilschritte",
+  "recipeStepEditDuration": "Dauer (Minuten)",
+  "recipeStepEditSubSteps": "Teilschritte",
+  "recipeStepEditSubStepsEmpty": "Noch keine Teilschritte.",
+  "recipeStepEditRemoveSubStep": "Teilschritt entfernen",
+  "recipeStepEditSaveFailed": "Der Schritt konnte nicht gespeichert werden. Versuche es erneut.",
+  "recipeStepEditNoPhoto": "Kein Foto für den Schritt angehängt.",
+  "recipeStepEditPhotoAttached": "Foto für den Schritt angehängt.",
+  "recipeStepEditPhotoUploaded": "Foto für den Schritt hochgeladen.",
+  "recipeStepEditPhotoUploadFailed": "Das Foto für den Schritt konnte nicht hochgeladen werden.",
+  "recipeGalleryUploadFailed": "Das Foto konnte nicht hochgeladen werden.",
+  "recipeGalleryReplaceSuccess": "Foto ersetzt.",
+  "recipeGalleryReplaceFailed": "Das Foto konnte nicht ersetzt werden.",
+  "recipeGalleryCaptionSaveFailed": "Die Bildunterschrift konnte nicht gespeichert werden.",
+  "recipeGalleryDeleteFailed": "Das Foto konnte nicht gelöscht werden.",
+  "recipeGallerySetCoverFailed": "Das Titelbild konnte nicht festgelegt werden.",
+  "recipeGalleryMovePrevious": "Foto nach hinten verschieben",
+  "recipeGalleryMoveNext": "Foto nach vorne verschieben",
+  "recipeGalleryPhotoSemantics": "Rezeptfoto {index}",
+  "@recipeGalleryPhotoSemantics": {
+    "description": "Screen-reader label for a recipe gallery photo.",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "mealPlanTitle": "Essensplan",
+  "@mealPlanTitle": {
+    "description": "Title of the meal plan calendar screen."
+  },
+  "mealPlanSubtitle": "Plane Mahlzeiten nach Tagen und übertrage benötigte Rezepte anschließend in eine Einkaufsliste.",
+  "@mealPlanSubtitle": {
+    "description": "Supporting text below the meal plan title."
+  },
+  "mealPlanToday": "Heute",
+  "@mealPlanToday": {
+    "description": "Action that returns the calendar to today."
+  },
+  "mealPlanPreviousMonth": "Vorheriger Monat",
+  "@mealPlanPreviousMonth": {
+    "description": "Tooltip for moving to the previous month."
+  },
+  "mealPlanNextMonth": "Nächster Monat",
+  "@mealPlanNextMonth": {
+    "description": "Tooltip for moving to the next month."
+  },
+  "mealPlanLoading": "Essensplan wird geladen",
+  "@mealPlanLoading": {
+    "description": "Screen-reader label while the meal plan month is loading."
+  },
+  "mealPlanLegendTitle": "Mahlzeiten",
+  "@mealPlanLegendTitle": {
+    "description": "Screen-reader label for the meal-slot color legend."
+  },
+  "mealPlanLoadErrorTitle": "Dieser Monat konnte nicht geladen werden",
+  "@mealPlanLoadErrorTitle": {
+    "description": "Title shown when the current meal-plan month fails to load."
+  },
+  "mealPlanLoadErrorBody": "Der Kalender bleibt verfügbar. Prüfe deine Verbindung und versuche es erneut.",
+  "@mealPlanLoadErrorBody": {
+    "description": "Explanation shown when the current meal-plan month fails to load."
+  },
+  "mealPlanRetry": "Erneut versuchen",
+  "@mealPlanRetry": {
+    "description": "Retry action for meal-plan loading failures."
+  },
+  "mealPlanNoMealsThisMonth": "Für diesen Monat sind keine Mahlzeiten geplant",
+  "@mealPlanNoMealsThisMonth": {
+    "description": "Empty-state title when a month has no planned meals."
+  },
+  "mealPlanNoMealsThisMonthBody": "Wähle einen Tag im Kalender aus, um die erste Mahlzeit hinzuzufügen.",
+  "@mealPlanNoMealsThisMonthBody": {
+    "description": "Empty-state guidance when a month has no planned meals."
+  },
+  "mealPlanMoreMealsShort": "+{count}",
+  "@mealPlanMoreMealsShort": {
+    "description": "Compact count for additional meals hidden from a calendar cell.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mealPlanDaySheetRouteName": "Tag im Essensplan",
+  "@mealPlanDaySheetRouteName": {
+    "description": "Accessibility route name for the day details bottom sheet."
+  },
+  "mealPlanBulkTitle": "Geplante Rezepte zu einer Liste hinzufügen",
+  "@mealPlanBulkTitle": {
+    "description": "Title of the bulk add-to-shopping-list section."
+  },
+  "mealPlanBulkBody": "Wähle einen Zeitraum aus. Jedes Rezept wird einmal hinzugefügt.",
+  "@mealPlanBulkBody": {
+    "description": "Explanation of the bulk add-to-shopping-list behavior."
+  },
+  "mealPlanRangeFrom": "Von",
+  "@mealPlanRangeFrom": {
+    "description": "Label for the start of the meal-plan date range."
+  },
+  "mealPlanRangeTo": "Bis",
+  "@mealPlanRangeTo": {
+    "description": "Label for the end of the meal-plan date range."
+  },
+  "mealPlanPickStartDate": "Startdatum auswählen",
+  "@mealPlanPickStartDate": {
+    "description": "Tooltip for choosing the bulk-action start date."
+  },
+  "mealPlanPickEndDate": "Enddatum auswählen",
+  "@mealPlanPickEndDate": {
+    "description": "Tooltip for choosing the bulk-action end date."
+  },
+  "mealPlanEmptyInRange": "In diesem Zeitraum sind keine Rezepte geplant.",
+  "@mealPlanEmptyInRange": {
+    "description": "Message when the selected range contains no planned recipes."
+  },
+  "mealPlanNoActiveList": "Erstelle zuerst eine Einkaufsliste.",
+  "@mealPlanNoActiveList": {
+    "description": "Message when no shopping list can receive planned recipes."
+  },
+  "mealPlanBulkProgress": "{done} von {total}",
+  "@mealPlanBulkProgress": {
+    "description": "Progress while recipes are added to a shopping list.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "mealPlanBulkDone": "{count, plural, =1 {1 Rezept verarbeitet} other {{count} Rezepte verarbeitet}}: {created} Artikel hinzugefügt, {skipped} übersprungen.",
+  "@mealPlanBulkDone": {
+    "description": "Summary after processing planned recipes for a shopping list.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "created": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "mealPlanBulkFailed": "{count, plural, =1 {1 Rezept konnte nicht hinzugefügt werden.} other {{count} Rezepte konnten nicht hinzugefügt werden.}}",
+  "@mealPlanBulkFailed": {
+    "description": "Additional warning when one or more recipe requests fail.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mealPlanRecipesInRange": "{count, plural, =1 {1 Rezept in diesem Zeitraum} other {{count} Rezepte in diesem Zeitraum}}",
+  "@mealPlanRecipesInRange": {
+    "description": "Count of unique recipes in the selected date range.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mealPlanAddToShoppingButton": "{count, plural, =1 {1 Rezept zur Einkaufsliste hinzufügen} other {{count} Rezepte zur Einkaufsliste hinzufügen}}",
+  "@mealPlanAddToShoppingButton": {
+    "description": "Button for adding unique planned recipes to a shopping list.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mealPlanMealsForDate": "Mahlzeiten für {date}",
+  "@mealPlanMealsForDate": {
+    "description": "Title of the day sheet for the selected localized date.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "mealPlanDaySheetSubtitle": "Prüfe den Tag oder weise ein weiteres Rezept zu.",
+  "@mealPlanDaySheetSubtitle": {
+    "description": "Supporting text in the meal-plan day sheet."
+  },
+  "mealPlanPlannedMeals": "Geplante Mahlzeiten",
+  "@mealPlanPlannedMeals": {
+    "description": "Heading above meals already assigned to a day."
+  },
+  "mealPlanNoMealsForDay": "Für diesen Tag sind keine Mahlzeiten geplant.",
+  "@mealPlanNoMealsForDay": {
+    "description": "Empty state when the selected day has no meals."
+  },
+  "mealPlanDaySheetAddMeal": "Mahlzeit hinzufügen",
+  "@mealPlanDaySheetAddMeal": {
+    "description": "Heading above controls for assigning a meal."
+  },
+  "mealPlanDaySheetAssign": "Mahlzeit zuweisen",
+  "@mealPlanDaySheetAssign": {
+    "description": "Action that assigns the selected recipe and meal slot."
+  },
+  "mealPlanRecipeLabel": "Rezept",
+  "@mealPlanRecipeLabel": {
+    "description": "Label for the recipe selector."
+  },
+  "mealPlanRecipeRequired": "Wähle ein Rezept aus.",
+  "@mealPlanRecipeRequired": {
+    "description": "Validation message when no recipe is selected."
+  },
+  "mealPlanMealTypeLabel": "Mahlzeit",
+  "@mealPlanMealTypeLabel": {
+    "description": "Label for the meal-slot selector."
+  },
+  "mealPlanRecipesLoading": "Rezepte werden geladen…",
+  "@mealPlanRecipesLoading": {
+    "description": "Message while recipes are loading in the day sheet."
+  },
+  "mealPlanRecipesLoadFailure": "Rezepte konnten nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.",
+  "@mealPlanRecipesLoadFailure": {
+    "description": "Message when recipes fail to load in the day sheet."
+  },
+  "mealPlanNoRecipes": "Erstelle ein Rezept, bevor du es zum Essensplan hinzufügst.",
+  "@mealPlanNoRecipes": {
+    "description": "Message when no recipes exist to assign."
+  },
+  "mealPlanAssignSuccess": "Mahlzeit zum Essensplan hinzugefügt.",
+  "@mealPlanAssignSuccess": {
+    "description": "Confirmation after a meal is assigned."
+  },
+  "mealPlanAssignFailure": "Die Mahlzeit konnte nicht hinzugefügt werden. Versuche es erneut.",
+  "@mealPlanAssignFailure": {
+    "description": "Failure message when a meal cannot be assigned."
+  },
+  "mealPlanRemoveTitle": "Geplante Mahlzeit entfernen?",
+  "@mealPlanRemoveTitle": {
+    "description": "Title of the confirmation dialog for removing a planned meal."
+  },
+  "mealPlanRemoveBody": "{recipeName} von diesem Tag entfernen?",
+  "@mealPlanRemoveBody": {
+    "description": "Confirmation text naming the recipe to remove.",
+    "placeholders": {
+      "recipeName": {
+        "type": "String"
+      }
+    }
+  },
+  "mealPlanRemoveAction": "Mahlzeit entfernen",
+  "@mealPlanRemoveAction": {
+    "description": "Destructive action that removes a planned meal."
+  },
+  "mealPlanRemoveTooltip": "{recipeName} entfernen",
+  "@mealPlanRemoveTooltip": {
+    "description": "Tooltip for removing a named planned recipe.",
+    "placeholders": {
+      "recipeName": {
+        "type": "String"
+      }
+    }
+  },
+  "mealSlotBreakfast": "Frühstück",
+  "mealSlotLunch": "Mittagessen",
+  "mealSlotDinner": "Abendessen",
+  "mealSlotSnack": "Snack",
+  "cancel": "Abbrechen",
+  "recipeAddToShoppingList": "Zur Einkaufsliste hinzufügen",
+  "mealPlanRemoveSuccess": "Mahlzeit aus dem Essensplan entfernt.",
+  "@mealPlanRemoveSuccess": {
+    "description": "Confirmation after a planned meal is removed."
+  },
+  "mealPlanRemoveFailure": "Die Mahlzeit konnte nicht entfernt werden. Versuche es erneut.",
+  "@mealPlanRemoveFailure": {
+    "description": "Failure message when a planned meal cannot be removed."
   }
 }

@@ -5026,7 +5026,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get recipesCategoriesTitle => 'فئات الوصفات';
 
   @override
-  String get recipesTagsTitle => 'وسوم الوصفات';
+  String get recipesTagsTitle => 'Rezept-Tags';
 
   @override
   String get recipeIngredientsTitle => 'المكونات';
@@ -5047,7 +5047,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get recipeGallerySetCover => 'تعيين كغلاف';
 
   @override
-  String get recipeGalleryEditCaption => 'تعديل الوصف';
+  String get recipeGalleryEditCaption => 'تعديل وصف الصورة';
 
   @override
   String get recipeGalleryReplaceImage => 'استبدال الصورة';
@@ -5060,17 +5060,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get recipeGalleryConfirmDeleteBody =>
-      'سيتم حذف هذه الصورة من معرض الوصفة.';
+      'ستتم إزالة هذه الصورة من معرض الوصفة.';
 
   @override
   String get recipeGalleryCaptionHint => 'وصف الصورة (اختياري)';
 
   @override
-  String get recipeGalleryCover => 'غلاف';
+  String get recipeGalleryCover => 'الغلاف';
 
   @override
   String get recipeGalleryReorderHint =>
-      'اضغط مطولاً للقائمة، استخدم الأسهم للترتيب';
+      'اضغط مطولًا لفتح القائمة واستخدم الأسهم لإعادة الترتيب';
 
   @override
   String get recipeLinksAdd => 'إضافة رابط';
@@ -5106,13 +5106,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get recipeReadinessReady => 'جاهز للطهي';
 
   @override
-  String get recipeReadinessPartial => 'جاهز جزئياً';
+  String get recipeReadinessPartial => 'جاهز جزئيًا';
 
   @override
   String get recipeReadinessMissing => 'مكونات مفقودة';
 
   @override
-  String get recipeReadinessNeedsLinking => 'يحتاج ربطاً';
+  String get recipeReadinessNeedsLinking => 'يحتاج إلى ربط';
 
   @override
   String get recipeAddToShoppingList => 'إضافة إلى قائمة التسوق';
@@ -9167,10 +9167,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get imageViewerEditConfirm => 'Done';
 
   @override
-  String get imageViewerEditSynced => 'Image updated';
+  String get imageViewerEditSynced => 'تم حفظ تعديلات الصورة';
 
   @override
-  String get imageViewerEditSyncFailed => 'Couldn\'t sync edits';
+  String get imageViewerEditSyncFailed => 'تعذر حفظ تعديلات الصورة';
 
   @override
   String imageViewerPageLabel(int index, int total) {
@@ -10812,7 +10812,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get recipeListEmpty => 'No recipes yet';
 
   @override
-  String get recipeListEmptyBody => 'Tap + to add your first recipe.';
+  String get recipeListEmptyBody => 'Add your first recipe to get started.';
 
   @override
   String get recipeListEmptyCta => 'Add recipe';
@@ -10821,10 +10821,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get recipeListFilteredEmpty => 'No matches';
 
   @override
-  String get recipeListFilteredEmptyBody => 'Try adjusting your filters.';
+  String get recipeListFilteredEmptyBody =>
+      'Try changing your search or filters.';
 
   @override
-  String get recipeListFilteredEmptyCta => 'Clear filters';
+  String get recipeListFilteredEmptyCta => 'Clear search and filters';
 
   @override
   String get recipeListFilterTitle => 'Filter recipes';
@@ -10851,10 +10852,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get recipeListFilterSort => 'Sort';
 
   @override
-  String get recipeListFilterSortRecent => 'Most Recent';
+  String get recipeListFilterSortRecent => 'Most recent';
 
   @override
-  String get recipeListFilterSortStocked => 'Best Stocked';
+  String get recipeListFilterSortStocked => 'Best stocked';
 
   @override
   String get recipeListFilterFavorites => 'Favorites only';
@@ -10881,7 +10882,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String recipeMissingLabel(int count) {
-    return '$count missing';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count missing',
+      one: '1 missing',
+      zero: 'None missing',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -10891,7 +10899,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String recipeMinutesShort(int n) {
-    return '$n min';
+    return '$n د';
   }
 
   @override
@@ -10905,172 +10913,170 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get recipeCreateTitle => 'New Recipe';
+  String get recipeCreateTitle => 'وصفة جديدة';
 
   @override
-  String get recipeEditTitle => 'Edit Recipe';
+  String get recipeEditTitle => 'تعديل الوصفة';
 
   @override
-  String get recipeCreateTabManual => 'Manual';
+  String get recipeCreateTabManual => 'يدوي';
 
   @override
-  String get recipeCreateTabImportUrl => 'Import URL';
+  String get recipeCreateTabImportUrl => 'استيراد رابط';
 
   @override
-  String get recipeCreateTabImportJson => 'Import JSON';
+  String get recipeCreateTabImportJson => 'استيراد JSON';
 
   @override
-  String get recipeCreateFieldName => 'Name';
+  String get recipeCreateFieldName => 'الاسم';
 
   @override
-  String get recipeCreateFieldDescription => 'Description';
+  String get recipeCreateFieldDescription => 'الوصف';
 
   @override
-  String get recipeCreateFieldInstructions => 'Instructions';
+  String get recipeCreateFieldInstructions => 'التعليمات';
 
   @override
-  String get recipeCreateFieldInstructionsHint =>
-      'Step-by-step cooking instructions...';
+  String get recipeCreateFieldInstructionsHint => 'تعليمات الطهي خطوة بخطوة…';
 
   @override
-  String get recipeCreateFieldServings => 'Servings';
+  String get recipeCreateFieldServings => 'الحصص';
 
   @override
-  String get recipeCreateFieldPrep => 'Prep time (min)';
+  String get recipeCreateFieldPrep => 'وقت التحضير (دقيقة)';
 
   @override
-  String get recipeCreateFieldCook => 'Cook time (min)';
+  String get recipeCreateFieldCook => 'وقت الطهي (دقيقة)';
 
   @override
-  String get recipeCreateFieldCuisine => 'Cuisine';
+  String get recipeCreateFieldCuisine => 'المطبخ';
 
   @override
-  String get recipeCreateFieldCuisineHint => 'e.g. Italian';
+  String get recipeCreateFieldCuisineHint => 'مثل: إيطالي';
 
   @override
-  String get recipeCreateFieldCalories => 'Calories (kcal)';
+  String get recipeCreateFieldCalories => 'السعرات الحرارية (كيلوكالوري)';
 
   @override
-  String get recipeCreateFieldCaloriesHint => 'e.g. 450';
+  String get recipeCreateFieldCaloriesHint => 'مثل: 450';
 
   @override
-  String get recipeCreateFieldNutrition => 'Nutrition (per serving)';
+  String get recipeCreateFieldNutrition => 'القيم الغذائية (لكل حصة)';
 
   @override
-  String get recipeCreateFieldNotes => 'Notes & Tips';
+  String get recipeCreateFieldNotes => 'ملاحظات ونصائح';
 
   @override
-  String get recipeCreateFieldNotesHint =>
-      'Add notes, substitution tips, or variations…';
+  String get recipeCreateFieldNotesHint => 'أضف ملاحظات أو بدائل أو تنويعات…';
 
   @override
-  String get recipeCreateSave => 'Save Recipe';
+  String get recipeCreateSave => 'حفظ الوصفة';
 
   @override
-  String get recipeCreateCancel => 'Cancel';
+  String get recipeCreateCancel => 'إلغاء';
 
   @override
-  String get recipeCreateRequired => 'Required';
+  String get recipeCreateRequired => 'مطلوب';
 
   @override
-  String get recipeCreateImportUrl => 'Recipe URL';
+  String get recipeCreateImportUrl => 'رابط الوصفة';
 
   @override
-  String get recipeCreateImportUrlHint => 'Paste a recipe URL…';
+  String get recipeCreateImportUrlHint => 'ألصق رابط الوصفة…';
 
   @override
-  String get recipeCreateImportPreview => 'Preview';
+  String get recipeCreateImportPreview => 'معاينة';
 
   @override
-  String get recipeCreateImportRecipe => 'Import Recipe';
+  String get recipeCreateImportRecipe => 'استيراد الوصفة';
 
   @override
-  String get recipeCreateImporting => 'Importing…';
+  String get recipeCreateImporting => 'جارٍ الاستيراد…';
 
   @override
-  String get recipeCreateImportJsonHint => 'Paste recipe JSON here…';
+  String get recipeCreateImportJsonHint => 'ألصق JSON الوصفة هنا…';
 
   @override
-  String get recipeCreateImportJsonAction => 'Import';
+  String get recipeCreateImportJsonAction => 'استيراد';
 
   @override
-  String get recipeCreatePreviewPartialWarning =>
-      'Partial extraction — review carefully';
+  String get recipeCreatePreviewPartialWarning => 'استخراج جزئي — راجع بعناية';
 
   @override
   String get recipeCreatePreviewPartialBody =>
-      'We could only pull the title and image automatically. Fill in the ingredients and steps below.';
+      'تمكنا من استخراج العنوان والصورة فقط تلقائيًا. أكمل المكونات والخطوات أدناه.';
 
   @override
   String get recipeCreateScrapeFailed =>
-      'Could not fetch recipe from that URL. Check the URL and try again.';
+      'تعذر جلب الوصفة من هذا الرابط. تحقق من الرابط وحاول مرة أخرى.';
 
   @override
-  String get recipeCreateImportFailed => 'Import failed. Try again.';
+  String get recipeCreateImportFailed => 'فشل الاستيراد. حاول مرة أخرى.';
 
   @override
-  String get recipeCreateSaveFailed => 'Could not save changes. Try again.';
+  String get recipeCreateSaveFailed => 'تعذر حفظ التغييرات. حاول مرة أخرى.';
 
   @override
-  String get recipeCreatePickIngredient => 'Add ingredient';
+  String get recipeCreatePickIngredient => 'إضافة مكوّن';
 
   @override
-  String get recipeCreateIngredientName => 'Name';
+  String get recipeCreateIngredientName => 'الاسم';
 
   @override
-  String get recipeCreateIngredientQty => 'Qty';
+  String get recipeCreateIngredientQty => 'الكمية';
 
   @override
-  String get recipeCreateIngredientUnit => 'Unit';
+  String get recipeCreateIngredientUnit => 'الوحدة';
 
   @override
-  String get recipeCreateRemoveIngredient => 'Remove ingredient';
+  String get recipeCreateRemoveIngredient => 'إزالة المكوّن';
 
   @override
-  String get recipeCreateTagChip => 'Tags';
+  String get recipeCreateTagChip => 'الوسوم';
 
   @override
-  String get recipeCreateTagAdd => 'Add tag…';
+  String get recipeCreateTagAdd => 'إضافة وسم…';
 
   @override
-  String get recipeDetailEditNotes => 'Edit notes';
+  String get recipeDetailEditNotes => 'تعديل الملاحظات';
 
   @override
-  String get recipeDetailSaveNotes => 'Save notes';
+  String get recipeDetailSaveNotes => 'حفظ الملاحظات';
 
   @override
-  String get recipeDetailNotesEmpty => 'No notes added yet.';
+  String get recipeDetailNotesEmpty => 'لا توجد ملاحظات بعد.';
 
   @override
-  String get recipeDetailNutritionFacts => 'Nutrition Facts';
+  String get recipeDetailNutritionFacts => 'القيم الغذائية';
 
   @override
-  String get recipeDetailAddToPlan => 'Add to plan';
+  String get recipeDetailAddToPlan => 'إضافة إلى خطة الوجبات';
 
   @override
-  String get recipeDetailAddToPlanDialogTitle => 'Add to Meal Plan';
+  String get recipeDetailAddToPlanDialogTitle => 'إضافة إلى خطة الوجبات';
 
   @override
   String get recipeDetailAddToPlanDialogDesc =>
-      'Schedule this recipe for a specific date and meal.';
+      'جدول هذه الوصفة لتاريخ ووجبة محددين.';
 
   @override
-  String get recipeDetailMealPlanDate => 'Date';
+  String get recipeDetailMealPlanDate => 'التاريخ';
 
   @override
-  String get recipeDetailMealPlanMeal => 'Meal';
+  String get recipeDetailMealPlanMeal => 'الوجبة';
 
   @override
-  String get recipeDetailMealPlanNotes => 'Notes (optional)';
+  String get recipeDetailMealPlanNotes => 'ملاحظات (اختياري)';
 
   @override
-  String get recipeDetailMealPlanNotesHint => 'e.g. use leftover chicken';
+  String get recipeDetailMealPlanNotesHint => 'مثال: استخدام بقايا الدجاج';
 
   @override
-  String get recipeDetailAddToPlanSuccess => 'Added to meal plan';
+  String get recipeDetailAddToPlanSuccess => 'تمت الإضافة إلى خطة الوجبات';
 
   @override
-  String get recipeDetailAddToPlanError => 'Failed to add to meal plan';
+  String get recipeDetailAddToPlanError =>
+      'تعذرت إضافة الوصفة إلى خطة الوجبات. حاول مرة أخرى.';
 
   @override
   String get recipeDetailIngredientLinkFood => 'Linked to food';
@@ -11079,42 +11085,61 @@ class AppLocalizationsAr extends AppLocalizations {
   String get recipeDetailIngredientLinkSupplies => 'Linked to supplies';
 
   @override
-  String get recipeDetailIngredientOptional => 'Optional';
+  String get recipeDetailIngredientOptional => 'اختياري';
 
   @override
-  String get recipeDetailStatCuisine => 'Cuisine';
+  String get recipeDetailStatCuisine => 'المطبخ';
 
   @override
-  String get recipeDetailStatCalories => 'kcal';
+  String get recipeDetailStatCalories => 'سعرة';
 
   @override
-  String get recipeDetailStatTotalTime => 'Total Time';
+  String get recipeDetailStatTotalTime => 'الوقت الإجمالي';
 
   @override
   String mealPlanAddToShoppingButton(int count) {
-    return 'Add to Shopping List ($count)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'إضافة $count وصفة إلى قائمة التسوق',
+      many: 'إضافة $count وصفة إلى قائمة التسوق',
+      few: 'إضافة $count وصفات إلى قائمة التسوق',
+      two: 'إضافة وصفتين إلى قائمة التسوق',
+      one: 'إضافة وصفة واحدة إلى قائمة التسوق',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get mealPlanRangeFrom => 'From';
+  String get mealPlanRangeFrom => 'من';
 
   @override
-  String get mealPlanRangeTo => 'To';
+  String get mealPlanRangeTo => 'إلى';
 
   @override
-  String get mealPlanEmptyInRange => 'No meals in range.';
+  String get mealPlanEmptyInRange => 'لا توجد وصفات مخططة ضمن هذا النطاق.';
 
   @override
-  String get mealPlanNoActiveList => 'Create a shopping list first.';
+  String get mealPlanNoActiveList => 'أنشئ قائمة تسوق أولًا.';
 
   @override
   String mealPlanBulkProgress(int done, int total) {
-    return '$done / $total';
+    return '$done من $total';
   }
 
   @override
   String mealPlanBulkDone(int count, int created, int skipped) {
-    return 'Added $count recipe(s) ($created items, $skipped skipped)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تمت معالجة $count وصفة',
+      many: 'تمت معالجة $count وصفة',
+      few: 'تمت معالجة $count وصفات',
+      two: 'تمت معالجة وصفتين',
+      one: 'تمت معالجة وصفة واحدة',
+      zero: 'لم تتم معالجة أي وصفة',
+    );
+    return '$_temp0: تمت إضافة $created عنصر، وتخطي $skipped.';
   }
 
   @override
@@ -11477,170 +11502,169 @@ class AppLocalizationsAr extends AppLocalizations {
   String get recipeListFilterTooltip => 'تصفية';
 
   @override
-  String get recipeDetailDeleteRecipe => '[AR] Delete Recipe';
+  String get recipeDetailDeleteRecipe => 'حذف الوصفة';
 
   @override
   String get recipeDetailDeleteRecipeBody =>
-      '[AR] This will permanently delete the recipe and all its data. This cannot be undone.';
+      'سيؤدي هذا إلى حذف الوصفة وجميع بياناتها نهائيًا. لا يمكن التراجع عن ذلك.';
 
   @override
-  String get recipeDetailDeleteRecipeConfirm => '[AR] Delete Recipe';
+  String get recipeDetailDeleteRecipeConfirm => 'حذف الوصفة';
 
   @override
-  String get recipeDetailDeleteRecipeKeep => '[AR] Keep';
+  String get recipeDetailDeleteRecipeKeep => 'الاحتفاظ بالوصفة';
 
   @override
-  String get recipeDetailDeletedSuccess => '[AR] Recipe deleted';
+  String get recipeDetailDeletedSuccess => 'تم حذف الوصفة';
 
   @override
-  String get recipeDetailLoading => '[AR] Loading recipe…';
+  String get recipeDetailLoading => 'جارٍ تحميل الوصفة…';
 
   @override
-  String get recipeDetailError => '[AR] Could not load recipe.';
+  String get recipeDetailError => 'تعذر تحميل الوصفة.';
 
   @override
-  String get recipeDetailRetry => '[AR] Retry';
+  String get recipeDetailRetry => 'إعادة المحاولة';
 
   @override
-  String get recipeDetailEdit => '[AR] Edit';
+  String get recipeDetailEdit => 'تعديل';
 
   @override
-  String get recipeDetailDelete => '[AR] Delete';
+  String get recipeDetailDelete => 'حذف';
 
   @override
-  String get recipeDetailSourceImported => '[AR] Imported';
+  String get recipeDetailSourceImported => 'مستوردة';
 
   @override
-  String get recipeDetailSourceUrl => '[AR] From URL';
+  String get recipeDetailSourceUrl => 'من رابط';
 
   @override
-  String get recipeDetailSourceManual => '[AR] Manual';
+  String get recipeDetailSourceManual => 'يدوية';
 
   @override
-  String get recipeDetailServings => '[AR] Servings';
+  String get recipeDetailServings => 'الحصص';
 
   @override
-  String get recipeDetailPrep => '[AR] Prep';
+  String get recipeDetailPrep => 'التحضير';
 
   @override
-  String get recipeDetailCook => '[AR] Cook';
+  String get recipeDetailCook => 'الطهي';
 
   @override
-  String get recipeDetailInstructions => '[AR] Instructions';
+  String get recipeDetailInstructions => 'التعليمات';
 
   @override
-  String get recipeDetailIngredients => '[AR] Ingredients';
+  String get recipeDetailIngredients => 'المكونات';
 
   @override
-  String get recipeDetailIngredientsEmpty => '[AR] No ingredients yet.';
+  String get recipeDetailIngredientsEmpty => 'لا توجد مكونات بعد.';
 
   @override
-  String get recipeDetailSteps => '[AR] Steps';
+  String get recipeDetailSteps => 'الخطوات';
 
   @override
-  String get recipeDetailNotes => '[AR] Notes & Tips';
+  String get recipeDetailNotes => 'ملاحظات ونصائح';
 
   @override
-  String get recipeDetailTags => '[AR] Tags';
+  String get recipeDetailTags => 'الوسوم';
 
   @override
-  String get recipeDetailRelatedRecipes => '[AR] Related Recipes';
+  String get recipeDetailRelatedRecipes => 'وصفات مرتبطة';
 
   @override
-  String get recipeDetailProtein => '[AR] Protein (g)';
+  String get recipeDetailProtein => 'البروتين (غ)';
 
   @override
-  String get recipeDetailFat => '[AR] Fat (g)';
+  String get recipeDetailFat => 'الدهون (غ)';
 
   @override
-  String get recipeDetailCarbs => '[AR] Carbs (g)';
+  String get recipeDetailCarbs => 'الكربوهيدرات (غ)';
 
   @override
-  String get recipeDetailFiber => '[AR] Fiber (g)';
+  String get recipeDetailFiber => 'الألياف (غ)';
 
   @override
-  String get recipeDetailSugar => '[AR] Sugar (g)';
+  String get recipeDetailSugar => 'السكر (غ)';
 
   @override
-  String get recipeDetailSodium => '[AR] Sodium (mg)';
+  String get recipeDetailSodium => 'الصوديوم (ملغ)';
 
   @override
-  String get recipeDetailAdd => '[AR] Add';
+  String get recipeDetailAdd => 'إضافة';
 
   @override
-  String get recipeDetailCancel => '[AR] Cancel';
+  String get recipeDetailCancel => 'إلغاء';
 
   @override
-  String get recipeDetailSave => '[AR] Save';
+  String get recipeDetailSave => 'حفظ';
 
   @override
-  String get mealPlanDaySheetAddMeal => '[AR] Add Meal';
+  String get mealPlanDaySheetAddMeal => 'إضافة وجبة';
 
   @override
-  String get mealPlanDaySheetAssign => '[AR] Assign';
+  String get mealPlanDaySheetAssign => 'تعيين الوجبة';
 
   @override
-  String get recipeAddToListAll => '[AR] All';
+  String get recipeAddToListAll => 'كل المكونات';
 
   @override
-  String get recipeAddToListSelected => '[AR] Selected';
+  String get recipeAddToListSelected => 'المحددة فقط';
 
   @override
-  String get recipeAddToListMissing => '[AR] Missing';
+  String get recipeAddToListMissing => 'المفقودة فقط';
 
   @override
-  String get recipeAddToListAction => '[AR] Add to List';
+  String get recipeAddToListAction => 'إضافة إلى القائمة';
 
   @override
   String recipeAddToListSummary(int created, int skipped) {
-    return '[AR] Added $created, skipped $skipped';
+    return 'تمت إضافة $created وتخطي $skipped';
   }
 
   @override
-  String get recipeStepEditCancel => '[AR] Cancel';
+  String get recipeStepEditCancel => 'إلغاء';
 
   @override
   String get recipeStepEditProvideInstructions =>
-      '[AR] Provide instructions or sub-steps';
+      'أدخل تعليمات أو خطوات فرعية.';
 
   @override
-  String get recipeStepEditSaveAndAddAnother => '[AR] Save & add another';
+  String get recipeStepEditSaveAndAddAnother => 'حفظ وإضافة أخرى';
 
   @override
   String recipeReadinessBadgeText(int availableCount, int requiredCount) {
-    return '[AR] Readiness: $availableCount of $requiredCount ingredients available';
+    return 'الجاهزية: يتوفر $availableCount من أصل $requiredCount من المكونات';
   }
 
   @override
-  String get recipeIngredientEditUnlink => '[AR] Unlink';
+  String get recipeIngredientEditUnlink => 'إلغاء الربط';
 
   @override
-  String get recipeIngredientEditOptional => '[AR] Optional';
+  String get recipeIngredientEditOptional => 'اختياري';
 
   @override
-  String get recipeIngredientEditCancel => '[AR] Cancel';
+  String get recipeIngredientEditCancel => 'إلغاء';
 
   @override
-  String get recipeIngredientEditSaveAndAddAnother => '[AR] Save & add another';
+  String get recipeIngredientEditSaveAndAddAnother => 'حفظ وإضافة أخرى';
 
   @override
-  String get recipeIngredientEditNone => '[AR] None';
+  String get recipeIngredientEditNone => 'بدون';
 
   @override
-  String get recipeIngredientEditFood => '[AR] Food';
+  String get recipeIngredientEditFood => 'مواد غذائية';
 
   @override
-  String get recipeIngredientEditSupplies => '[AR] Supplies';
+  String get recipeIngredientEditSupplies => 'مستلزمات';
 
   @override
-  String get recipeCreateInstructionsRequired =>
-      '[AR] Instructions are required';
+  String get recipeCreateInstructionsRequired => 'التعليمات مطلوبة.';
 
   @override
-  String get recipeGallerySave => '[AR] Save';
+  String get recipeGallerySave => 'حفظ';
 
   @override
-  String get recipeGalleryCancel => '[AR] Cancel';
+  String get recipeGalleryCancel => 'إلغاء';
 
   @override
   String get utilitiesFilterTooltip => 'Filter Utilities';
@@ -13978,4 +14002,1013 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shoppingUnitRequired => 'أدخل وحدة.';
+
+  @override
+  String get recipeTagsDescription =>
+      'Erstelle und verwalte Tags, um Rezepte zu ordnen und schneller zu finden.';
+
+  @override
+  String get recipeTagsAdd => 'Tag hinzufügen';
+
+  @override
+  String recipeTagsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Tags',
+      one: '1 Tag',
+      zero: 'Keine Tags',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recipeTagsListHeading => 'Deine Tags';
+
+  @override
+  String recipeTagsRecipeCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'In $count Rezepten verwendet',
+      one: 'In 1 Rezept verwendet',
+      zero: 'In keinem Rezept verwendet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recipeTagsEmptyTitle => 'Keine Rezept-Tags';
+
+  @override
+  String get recipeTagsEmptyBody =>
+      'Füge ein Tag hinzu, um deine Rezepte zu organisieren.';
+
+  @override
+  String get recipeTagsLoading => 'Rezept-Tags werden geladen…';
+
+  @override
+  String get recipeTagsLoadError =>
+      'Rezept-Tags konnten nicht geladen werden. Versuche es erneut.';
+
+  @override
+  String recipeTagsMoreActions(String name) {
+    return 'Weitere Aktionen für $name';
+  }
+
+  @override
+  String get recipeTagsRename => 'Umbenennen';
+
+  @override
+  String get recipeTagsDelete => 'Löschen';
+
+  @override
+  String get recipeTagsNewTitle => 'Neues Tag';
+
+  @override
+  String get recipeTagsNewHelper =>
+      'Verwende einen kurzen, eindeutigen Namen, der in Rezeptfiltern verständlich ist.';
+
+  @override
+  String get recipeTagsEditTitle => 'Tag umbenennen';
+
+  @override
+  String get recipeTagsEditHelper =>
+      'Die Namensänderung wird überall übernommen, wo dieses Tag verwendet wird.';
+
+  @override
+  String get recipeTagsNameLabel => 'Tag-Name';
+
+  @override
+  String get recipeTagsNameHint => 'Zum Beispiel: Unter der Woche';
+
+  @override
+  String get recipeTagsNameRequired => 'Gib einen Tag-Namen ein.';
+
+  @override
+  String get recipeTagsCreateAction => 'Erstellen';
+
+  @override
+  String get recipeTagsSaveAction => 'Speichern';
+
+  @override
+  String get recipeTagsCreateError =>
+      'Das Tag konnte nicht erstellt werden. Versuche es erneut.';
+
+  @override
+  String get recipeTagsRenameError =>
+      'Das Tag konnte nicht umbenannt werden. Versuche es erneut.';
+
+  @override
+  String recipeTagsDeleteTitle(String name) {
+    return '„$name“ löschen?';
+  }
+
+  @override
+  String recipeTagsDeleteBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Dieses Tag wird aus $count Rezepten entfernt. Die Rezepte werden nicht gelöscht.',
+      one:
+          'Dieses Tag wird aus 1 Rezept entfernt. Das Rezept wird nicht gelöscht.',
+      zero:
+          'Dieses Tag wird von keinem Rezept verwendet. Das Löschen kann nicht rückgängig gemacht werden.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recipeTagsDeleteConfirm => 'Tag löschen';
+
+  @override
+  String get recipeTagsDeleteKeep => 'Tag behalten';
+
+  @override
+  String get recipeTagsDeleteError =>
+      'Das Tag konnte nicht gelöscht werden. Versuche es erneut.';
+
+  @override
+  String recipeTagsCreated(String name) {
+    return '„$name“ wurde erstellt.';
+  }
+
+  @override
+  String recipeTagsRenamed(String name) {
+    return 'In „$name“ umbenannt.';
+  }
+
+  @override
+  String recipeTagsDeleted(String name) {
+    return '„$name“ wurde gelöscht.';
+  }
+
+  @override
+  String recipeTagsUpdatingSemantics(String name) {
+    return '$name wird aktualisiert';
+  }
+
+  @override
+  String get recipeListSubtitle =>
+      'Find a recipe, plan ahead, and start cooking.';
+
+  @override
+  String recipeListResultsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count recipes',
+      one: '1 recipe',
+      zero: 'No recipes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recipeListRefreshing => 'Refreshing recipes…';
+
+  @override
+  String get recipeListRefreshFailed =>
+      'Recipes could not be refreshed. The previous results are still shown.';
+
+  @override
+  String get recipeListLoadFailed =>
+      'Could not load recipes. Check your connection and try again.';
+
+  @override
+  String get recipeListQueryFailed =>
+      'The search or filters could not be updated.';
+
+  @override
+  String get recipeListClearSearch => 'Clear search';
+
+  @override
+  String get recipeListTagsTooltip => 'Manage recipe tags';
+
+  @override
+  String get recipeListMealPlanTooltip => 'Open meal plan';
+
+  @override
+  String recipeCardSemanticsWithoutReadiness(String name) {
+    return '$name.';
+  }
+
+  @override
+  String recipeCardSemantics(
+    String name,
+    String readiness,
+    String coverage,
+    String missing,
+  ) {
+    return '$name. $readiness. $coverage. $missing.';
+  }
+
+  @override
+  String get recipeListFilterClose => 'Close filters';
+
+  @override
+  String get recipeListFilterApplying => 'Applying…';
+
+  @override
+  String get recipeListFilterApplyFailed =>
+      'Could not apply the filters. Try again.';
+
+  @override
+  String get recipeListFilterCategoriesLoading => 'Loading categories…';
+
+  @override
+  String get recipeListFilterCategoriesFailed => 'Could not load categories.';
+
+  @override
+  String get recipeListFilterTagsLoading => 'Loading tags…';
+
+  @override
+  String get recipeListFilterTagsFailed => 'Could not load tags.';
+
+  @override
+  String get recipeListFilterTagsEmpty => 'No tags available.';
+
+  @override
+  String get recipeCreateSubtitle =>
+      'أنشئ وصفة يدويًا أو استوردها من مصدر آخر.';
+
+  @override
+  String get recipeEditSubtitle =>
+      'حدّث تفاصيل الوصفة وأدر مكوناتها وخطواتها ومعرض صورها.';
+
+  @override
+  String get recipeCreateSectionDetails => 'تفاصيل الوصفة';
+
+  @override
+  String get recipeCreateSectionTiming => 'الكمية والوقت';
+
+  @override
+  String get recipeCreateFieldCategory => 'الفئة';
+
+  @override
+  String get recipeCreateFieldNoCategory => 'بلا فئة';
+
+  @override
+  String get recipeCreateCategoryLoading => 'جارٍ تحميل الفئات…';
+
+  @override
+  String get recipeCreateCategoryLoadFailed =>
+      'تعذر تحميل الفئات. تم الاحتفاظ بالاختيار الحالي.';
+
+  @override
+  String get recipeCreateFieldProtein => 'البروتين (غ)';
+
+  @override
+  String get recipeCreateFieldFat => 'الدهون (غ)';
+
+  @override
+  String get recipeCreateFieldCarbs => 'الكربوهيدرات (غ)';
+
+  @override
+  String get recipeCreateFieldFiber => 'الألياف (غ)';
+
+  @override
+  String get recipeCreateFieldSugar => 'السكر (غ)';
+
+  @override
+  String get recipeCreateFieldSodium => 'الصوديوم (ملغ)';
+
+  @override
+  String get recipeCreateValidationWholeNumber => 'أدخل عددًا صحيحًا.';
+
+  @override
+  String get recipeCreateValidationNumber => 'أدخل رقمًا صالحًا.';
+
+  @override
+  String get recipeCreateValidationPositive => 'أدخل رقمًا أكبر من صفر.';
+
+  @override
+  String get recipeCreateValidationNonNegative => 'أدخل صفرًا أو رقمًا موجبًا.';
+
+  @override
+  String get recipeCreateSaving => 'جارٍ الحفظ…';
+
+  @override
+  String get recipeCreatePreviewing => 'جارٍ جلب المعاينة…';
+
+  @override
+  String get recipeCreateUpdatedSuccess => 'تم تحديث الوصفة.';
+
+  @override
+  String get recipeCreateEditSubtitle =>
+      'حدّث تفاصيل الوصفة وأدر مكوناتها وخطواتها وصورها.';
+
+  @override
+  String get recipeCreateUrlSectionTitle => 'الاستيراد من موقع ويب';
+
+  @override
+  String get recipeCreateUrlSectionBody =>
+      'ألصق رابط وصفة عامًا، وراجع التفاصيل المستخرجة، ثم استورد الوصفة.';
+
+  @override
+  String get recipeCreateUrlInvalid => 'أدخل رابط HTTP أو HTTPS صالحًا.';
+
+  @override
+  String get recipeCreateJsonSectionTitle => 'استيراد JSON للوصفة';
+
+  @override
+  String get recipeCreateJsonSectionBody =>
+      'ألصق كائن وصفة صالحًا تم تصديره. لن يتم استيراد البيانات غير الصالحة أو غير المدعومة.';
+
+  @override
+  String get recipeCreateJsonLabel => 'JSON الوصفة';
+
+  @override
+  String get recipeCreateJsonEmpty => 'ألصق كائن JSON لاستيراده.';
+
+  @override
+  String get recipeCreateJsonInvalid =>
+      'ملف JSON غير صالح أو لا يطابق تنسيق الوصفة.';
+
+  @override
+  String get recipeCreateStepsEmpty => 'لا توجد خطوات بعد.';
+
+  @override
+  String get recipeCreateDeleteIngredientTitle => 'حذف المكوّن؟';
+
+  @override
+  String get recipeCreateDeleteIngredientBody =>
+      'ستتم إزالة هذا المكوّن من الوصفة.';
+
+  @override
+  String get recipeCreateDeleteStepTitle => 'حذف الخطوة؟';
+
+  @override
+  String get recipeCreateDeleteStepBody => 'ستتم إزالة هذه الخطوة من الوصفة.';
+
+  @override
+  String get recipeCreateEditIngredientTooltip => 'تعديل المكوّن';
+
+  @override
+  String get recipeCreateDeleteIngredientTooltip => 'حذف المكوّن';
+
+  @override
+  String get recipeCreateEditStepTooltip => 'تعديل الخطوة';
+
+  @override
+  String get recipeCreateDeleteStepTooltip => 'حذف الخطوة';
+
+  @override
+  String get recipeCreateReorderStepTooltip => 'اسحب لإعادة ترتيب الخطوة';
+
+  @override
+  String get recipeCreateMoreActions => 'إجراءات إضافية';
+
+  @override
+  String get recipeDetailActions => 'إجراءات الوصفة';
+
+  @override
+  String get recipeDetailCoverPlaceholder => 'لا توجد صورة غلاف';
+
+  @override
+  String get recipeDetailDeleteFailed => 'تعذر حذف الوصفة. حاول مرة أخرى.';
+
+  @override
+  String recipeDetailDeleteIngredientBody(String name) {
+    return 'ستتم إزالة «$name» من هذه الوصفة.';
+  }
+
+  @override
+  String get recipeDetailDeleteIngredientConfirm => 'حذف المكوّن';
+
+  @override
+  String recipeDetailDeleteIngredientTitle(String name) {
+    return 'حذف «$name»؟';
+  }
+
+  @override
+  String recipeDetailDeleteIngredientTooltip(String name) {
+    return 'حذف $name';
+  }
+
+  @override
+  String recipeDetailDeleteStepBody(int number) {
+    return 'ستتم إزالة الخطوة $number من هذه الوصفة.';
+  }
+
+  @override
+  String get recipeDetailDeleteStepConfirm => 'حذف الخطوة';
+
+  @override
+  String recipeDetailDeleteStepTitle(int number) {
+    return 'حذف الخطوة $number؟';
+  }
+
+  @override
+  String recipeDetailDeleteStepTooltip(int number) {
+    return 'حذف الخطوة $number';
+  }
+
+  @override
+  String recipeDetailDragStep(int number) {
+    return 'إعادة ترتيب الخطوة $number';
+  }
+
+  @override
+  String recipeDetailEditIngredientTooltip(String name) {
+    return 'تعديل $name';
+  }
+
+  @override
+  String recipeDetailEditStepTooltip(int number) {
+    return 'تعديل الخطوة $number';
+  }
+
+  @override
+  String get recipeDetailFavoriteAdd => 'إضافة إلى المفضلة';
+
+  @override
+  String get recipeDetailFavoriteRemove => 'إزالة من المفضلة';
+
+  @override
+  String get recipeDetailIngredientAvailable => 'متوفر';
+
+  @override
+  String get recipeDetailIngredientMissing => 'مفقود';
+
+  @override
+  String get recipeDetailIngredientPartial => 'متوفر جزئيًا';
+
+  @override
+  String get recipeDetailKeep => 'إبقاء';
+
+  @override
+  String get recipeDetailNotesSaveFailed =>
+      'تعذر حفظ الملاحظات. ما زالت تعديلاتك موجودة.';
+
+  @override
+  String get recipeDetailNotesSaveSuccess => 'تم حفظ الملاحظات';
+
+  @override
+  String get recipeDetailOpenCoverPhoto => 'فتح صورة الغلاف';
+
+  @override
+  String recipeDetailOpenRelatedRecipe(String name) {
+    return 'فتح الوصفة المرتبطة $name';
+  }
+
+  @override
+  String recipeDetailOpenStepPhoto(int number) {
+    return 'فتح صورة الخطوة $number';
+  }
+
+  @override
+  String get recipeDetailRefreshError =>
+      'تعذر تحديث بعض بيانات الوصفة. ما زالت المعلومات المحمّلة سابقًا معروضة.';
+
+  @override
+  String get recipeDetailRelatedEmpty => 'لا توجد وصفات مرتبطة بعد.';
+
+  @override
+  String recipeDetailStepNumber(int number) {
+    return 'الخطوة $number';
+  }
+
+  @override
+  String get recipeDetailStepsEmpty => 'لا توجد خطوات بعد.';
+
+  @override
+  String get recipeLinksSearchError => 'تعذر البحث في الوصفات. حاول مرة أخرى.';
+
+  @override
+  String get recipeLinksLinkError => 'تعذر ربط هذه الوصفة. حاول مرة أخرى.';
+
+  @override
+  String get recipeLinksClearSearch => 'مسح البحث';
+
+  @override
+  String get recipeLinksSearching => 'جارٍ البحث في الوصفات';
+
+  @override
+  String get recipeLinksSearchPrompt => 'ابحث باسم الوصفة لإضافة رابط.';
+
+  @override
+  String get recipeAddToListTitle => 'إضافة المكونات إلى قائمة تسوق';
+
+  @override
+  String get recipeAddToListNoActiveLists =>
+      'لا توجد قوائم تسوق نشطة. أنشئ قائمة أولًا.';
+
+  @override
+  String get recipeAddToListShoppingListLabel => 'قائمة التسوق';
+
+  @override
+  String get recipeAddToListServingsLabel => 'الحصص';
+
+  @override
+  String get recipeAddToListServingsInvalid => 'أدخل عددًا صحيحًا أكبر من صفر.';
+
+  @override
+  String get recipeAddToListModeLabel => 'ما الذي تريد إضافته؟';
+
+  @override
+  String get recipeAddToListIngredientsLabel => 'المكونات';
+
+  @override
+  String get recipeAddToListQuantityLabel => 'الكمية';
+
+  @override
+  String get recipeAddToListQuantityInvalid => 'أدخل صفرًا أو رقمًا موجبًا.';
+
+  @override
+  String get recipeAddToListFailure =>
+      'تعذرت إضافة المكونات. راجع القيم وحاول مرة أخرى.';
+
+  @override
+  String get recipeIngredientAdd => 'إضافة';
+
+  @override
+  String get recipeIngredientAddTitle => 'إضافة مكوّن';
+
+  @override
+  String get recipeIngredientChangeLink => 'تغيير';
+
+  @override
+  String get recipeIngredientEditTitle => 'تعديل المكوّن';
+
+  @override
+  String get recipeIngredientLinkFoodTitle => 'ربط عنصر غذائي';
+
+  @override
+  String get recipeIngredientLinkNoMatches => 'لا توجد عناصر مطابقة.';
+
+  @override
+  String get recipeIngredientLinkSearchPrompt => 'ابحث باسم العنصر.';
+
+  @override
+  String get recipeIngredientLinkSearching => 'جارٍ البحث في العناصر';
+
+  @override
+  String get recipeIngredientLinkSuppliesTitle => 'ربط عنصر من المستلزمات';
+
+  @override
+  String get recipeIngredientLinkTitle => 'الربط بالمخزون';
+
+  @override
+  String get recipeIngredientNameLabel => 'الاسم';
+
+  @override
+  String get recipeIngredientNameRequired => 'أدخل اسم المكوّن.';
+
+  @override
+  String get recipeIngredientNoLinkedItem => 'لم يتم اختيار عنصر';
+
+  @override
+  String get recipeIngredientPickLink => 'اختيار';
+
+  @override
+  String get recipeIngredientQuantityInvalid => 'أدخل صفرًا أو رقمًا موجبًا.';
+
+  @override
+  String get recipeIngredientQuantityLabel => 'الكمية';
+
+  @override
+  String get recipeIngredientSave => 'حفظ';
+
+  @override
+  String get recipeIngredientSaveFailed => 'تعذر حفظ المكوّن. حاول مرة أخرى.';
+
+  @override
+  String get recipeIngredientSearchFoodHint => 'البحث في المواد الغذائية…';
+
+  @override
+  String get recipeIngredientSearchSuppliesHint => 'البحث في المستلزمات…';
+
+  @override
+  String get recipeIngredientUnitLabel => 'الوحدة';
+
+  @override
+  String get recipeIngredientUnlinkedHelp =>
+      'هذا المكوّن غير مرتبط بالمخزون، لذلك قد تتطلب الجاهزية مراجعة يدوية.';
+
+  @override
+  String get recipeIngredientLinkSearchFailed =>
+      'تعذر البحث في عناصر المخزون. حاول مرة أخرى.';
+
+  @override
+  String get recipeStepAdd => 'إضافة';
+
+  @override
+  String get recipeStepAddTitle => 'إضافة خطوة';
+
+  @override
+  String get recipeStepDurationInvalid => 'أدخل صفرًا أو عددًا صحيحًا موجبًا.';
+
+  @override
+  String get recipeStepDurationLabel => 'المدة (بالدقائق)';
+
+  @override
+  String get recipeStepEditTitle => 'تعديل الخطوة';
+
+  @override
+  String get recipeStepInstructionsHelp =>
+      'اختياري عند إضافة خطوة فرعية واحدة على الأقل.';
+
+  @override
+  String get recipeStepInstructionsLabel => 'التعليمات';
+
+  @override
+  String get recipeStepPhotoAttached => 'توجد صورة مرفقة بهذه الخطوة.';
+
+  @override
+  String get recipeStepPhotoUploadFailed =>
+      'تعذر رفع صورة الخطوة. حاول مرة أخرى.';
+
+  @override
+  String get recipeStepPhotoUploadSuccess => 'تم رفع صورة الخطوة';
+
+  @override
+  String recipeStepRemoveSubStep(int number) {
+    return 'إزالة الخطوة الفرعية $number';
+  }
+
+  @override
+  String get recipeStepSave => 'حفظ';
+
+  @override
+  String get recipeStepSaveFailed => 'تعذر حفظ الخطوة. حاول مرة أخرى.';
+
+  @override
+  String recipeStepSubStepNumber(int number) {
+    return 'الخطوة الفرعية $number';
+  }
+
+  @override
+  String get recipeStepSubStepsTitle => 'الخطوات الفرعية';
+
+  @override
+  String get recipeStepTitleLabel => 'العنوان (اختياري)';
+
+  @override
+  String get recipeGalleryCaptionSaveFailed => 'تعذر حفظ وصف الصورة.';
+
+  @override
+  String get recipeGalleryDeleteFailed => 'تعذر حذف الصورة.';
+
+  @override
+  String get recipeGalleryMoveEarlier => 'نقل إلى موضع أسبق';
+
+  @override
+  String get recipeGalleryMoveLater => 'نقل إلى موضع لاحق';
+
+  @override
+  String get recipeGalleryPhotoActions => 'إجراءات الصورة';
+
+  @override
+  String recipeGalleryPhotoLabel(int number) {
+    return 'صورة الوصفة $number';
+  }
+
+  @override
+  String get recipeGalleryReplaceFailed => 'تعذر استبدال الصورة.';
+
+  @override
+  String get recipeGalleryReplaceSuccess => 'تم استبدال الصورة.';
+
+  @override
+  String get recipeGalleryUploadFailed => 'تعذر رفع الصورة.';
+
+  @override
+  String get recipeGalleryUploadSuccess => 'تم رفع الصورة';
+
+  @override
+  String get recipeCreateEditSuccess => 'تم تحديث الوصفة.';
+
+  @override
+  String get recipeCreateImportUrlInvalid => 'أدخل رابط HTTP أو HTTPS صالحًا.';
+
+  @override
+  String get recipeCreateKeep => 'إبقاء';
+
+  @override
+  String get recipeCreateDeleteIngredientAction => 'حذف المكوّن';
+
+  @override
+  String get recipeCreateDeleteStepAction => 'حذف الخطوة';
+
+  @override
+  String get recipeCreateSectionBasics => 'تفاصيل الوصفة';
+
+  @override
+  String get recipeCreateSectionBasicsBody =>
+      'أضف الاسم والوصف وتعليمات الطهي.';
+
+  @override
+  String get recipeCreateSectionTimingBody =>
+      'حدّد عدد الحصص ووقت التحضير ووقت الطهي.';
+
+  @override
+  String get recipeCreateSectionClassification => 'التصنيف';
+
+  @override
+  String get recipeCreateSectionClassificationBody =>
+      'نظّم الوصفة حسب الفئة والمطبخ.';
+
+  @override
+  String get recipeCreateSectionNutritionBody => 'قيم غذائية اختيارية لكل حصة.';
+
+  @override
+  String get recipeCreateSectionNotesBody =>
+      'أضف البدائل أو التنويعات أو أي ملاحظات مفيدة.';
+
+  @override
+  String get recipeCreateCategoryNone => 'بدون فئة';
+
+  @override
+  String get recipeCreateCategoryUnavailable => 'الفئة الحالية';
+
+  @override
+  String get recipeCreateValidationPositiveWholeNumber =>
+      'أدخل عددًا صحيحًا أكبر من 0.';
+
+  @override
+  String get recipeCreateValidationNonNegativeWholeNumber =>
+      'أدخل عددًا صحيحًا يساوي 0 أو أكثر.';
+
+  @override
+  String get recipeCreateValidationNonNegativeNumber =>
+      'أدخل رقمًا يساوي 0 أو أكثر.';
+
+  @override
+  String get recipeCreateRequiredFieldSemantics => 'حقل مطلوب';
+
+  @override
+  String get recipeCreateTagAddAction => 'إضافة وسم';
+
+  @override
+  String get recipeIngredientEditTitleAdd => 'إضافة مكوّن';
+
+  @override
+  String get recipeIngredientEditTitleEdit => 'تعديل المكوّن';
+
+  @override
+  String get recipeIngredientEditName => 'الاسم';
+
+  @override
+  String get recipeIngredientEditQuantity => 'الكمية';
+
+  @override
+  String get recipeIngredientEditUnit => 'الوحدة';
+
+  @override
+  String get recipeIngredientEditQuantityInvalid => 'أدخل كمية أكبر من 0.';
+
+  @override
+  String get recipeIngredientEditLinkTitle => 'الربط بالمخزون';
+
+  @override
+  String get recipeIngredientEditUnlinkedHelp =>
+      'غير مرتبط. ستوضح جاهزية الوصفة أن الربط مطلوب.';
+
+  @override
+  String get recipeIngredientEditNoItemSelected => 'لم يتم تحديد عنصر';
+
+  @override
+  String get recipeIngredientEditPick => 'اختيار';
+
+  @override
+  String get recipeIngredientEditChange => 'تغيير';
+
+  @override
+  String get recipeIngredientEditSaveFailed =>
+      'تعذر حفظ المكوّن. حاول مرة أخرى.';
+
+  @override
+  String get recipeIngredientEditLinkFoodTitle => 'ربط عنصر غذائي';
+
+  @override
+  String get recipeIngredientEditLinkSuppliesTitle => 'ربط عنصر من المستلزمات';
+
+  @override
+  String get recipeIngredientEditSearchFoodHint => 'ابحث في المواد الغذائية…';
+
+  @override
+  String get recipeIngredientEditSearchSuppliesHint => 'ابحث في المستلزمات…';
+
+  @override
+  String get recipeIngredientEditClearSearch => 'مسح البحث';
+
+  @override
+  String get recipeIngredientEditSearchFailed => 'تعذر البحث في عناصر المخزون.';
+
+  @override
+  String get recipeIngredientEditNoMatches => 'لم يتم العثور على عناصر مطابقة.';
+
+  @override
+  String get recipeIngredientEditSearchPrompt =>
+      'أدخل اسمًا للبحث في عناصر المخزون.';
+
+  @override
+  String get recipeIngredientAvailabilityAvailable => 'متوفر';
+
+  @override
+  String get recipeIngredientAvailabilityPartial => 'متوفر جزئيًا';
+
+  @override
+  String get recipeIngredientAvailabilityMissing => 'غير متوفر';
+
+  @override
+  String get recipeStepEditTitleAdd => 'إضافة خطوة';
+
+  @override
+  String get recipeStepEditTitleEdit => 'تعديل الخطوة';
+
+  @override
+  String get recipeStepEditTitleOptional => 'العنوان (اختياري)';
+
+  @override
+  String get recipeStepEditInstructions => 'التعليمات أو الخطوات الفرعية';
+
+  @override
+  String get recipeStepEditDuration => 'المدة (بالدقائق)';
+
+  @override
+  String get recipeStepEditSubSteps => 'الخطوات الفرعية';
+
+  @override
+  String get recipeStepEditSubStepsEmpty => 'لم تتم إضافة خطوات فرعية.';
+
+  @override
+  String get recipeStepEditRemoveSubStep => 'إزالة الخطوة الفرعية';
+
+  @override
+  String get recipeStepEditSaveFailed => 'تعذر حفظ الخطوة. حاول مرة أخرى.';
+
+  @override
+  String get recipeStepEditNoPhoto => 'لا توجد صورة مرفقة بالخطوة.';
+
+  @override
+  String get recipeStepEditPhotoAttached => 'توجد صورة مرفقة بالخطوة.';
+
+  @override
+  String get recipeStepEditPhotoUploaded => 'تم رفع صورة الخطوة.';
+
+  @override
+  String get recipeStepEditPhotoUploadFailed => 'تعذر رفع صورة الخطوة.';
+
+  @override
+  String get recipeGallerySetCoverFailed => 'تعذر تعيين صورة الغلاف.';
+
+  @override
+  String get recipeGalleryMovePrevious => 'نقل الصورة إلى الخلف';
+
+  @override
+  String get recipeGalleryMoveNext => 'نقل الصورة إلى الأمام';
+
+  @override
+  String recipeGalleryPhotoSemantics(int index) {
+    return 'صورة الوصفة $index';
+  }
+
+  @override
+  String get mealPlanSubtitle =>
+      'خطط للوجبات حسب اليوم، ثم أضف الوصفات التي تحتاجها إلى قائمة التسوق.';
+
+  @override
+  String get mealPlanToday => 'اليوم';
+
+  @override
+  String get mealPlanPreviousMonth => 'الشهر السابق';
+
+  @override
+  String get mealPlanNextMonth => 'الشهر التالي';
+
+  @override
+  String get mealPlanLoading => 'جارٍ تحميل خطة الوجبات';
+
+  @override
+  String get mealPlanLegendTitle => 'أنواع الوجبات';
+
+  @override
+  String get mealPlanLoadErrorTitle => 'تعذّر تحميل هذا الشهر';
+
+  @override
+  String get mealPlanLoadErrorBody =>
+      'لا يزال التقويم متاحًا. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get mealPlanRetry => 'حاول مرة أخرى';
+
+  @override
+  String get mealPlanNoMealsThisMonth => 'لا توجد وجبات مخططة لهذا الشهر';
+
+  @override
+  String get mealPlanNoMealsThisMonthBody =>
+      'اختر يومًا من التقويم لإضافة أول وجبة.';
+
+  @override
+  String mealPlanMoreMealsShort(int count) {
+    return '+$count';
+  }
+
+  @override
+  String get mealPlanDaySheetRouteName => 'يوم في خطة الوجبات';
+
+  @override
+  String get mealPlanBulkTitle => 'إضافة الوصفات المخططة إلى قائمة';
+
+  @override
+  String get mealPlanBulkBody => 'اختر نطاقًا زمنيًا. تُضاف كل وصفة مرة واحدة.';
+
+  @override
+  String get mealPlanPickStartDate => 'اختيار تاريخ البدء';
+
+  @override
+  String get mealPlanPickEndDate => 'اختيار تاريخ الانتهاء';
+
+  @override
+  String mealPlanBulkFailed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تعذّرت إضافة $count وصفة.',
+      many: 'تعذّرت إضافة $count وصفة.',
+      few: 'تعذّرت إضافة $count وصفات.',
+      two: 'تعذّرت إضافة وصفتين.',
+      one: 'تعذّرت إضافة وصفة واحدة.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mealPlanRecipesInRange(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count وصفة في هذا النطاق',
+      many: '$count وصفة في هذا النطاق',
+      few: '$count وصفات في هذا النطاق',
+      two: 'وصفتان في هذا النطاق',
+      one: 'وصفة واحدة في هذا النطاق',
+      zero: 'لا توجد وصفات في هذا النطاق',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mealPlanMealsForDate(String date) {
+    return 'وجبات $date';
+  }
+
+  @override
+  String get mealPlanDaySheetSubtitle => 'راجع اليوم أو أضف وصفة أخرى.';
+
+  @override
+  String get mealPlanPlannedMeals => 'الوجبات المخططة';
+
+  @override
+  String get mealPlanNoMealsForDay => 'لا توجد وجبات مخططة لهذا اليوم.';
+
+  @override
+  String get mealPlanRecipeLabel => 'الوصفة';
+
+  @override
+  String get mealPlanRecipeRequired => 'اختر وصفة.';
+
+  @override
+  String get mealPlanMealTypeLabel => 'نوع الوجبة';
+
+  @override
+  String get mealPlanRecipesLoading => 'جارٍ تحميل الوصفات…';
+
+  @override
+  String get mealPlanRecipesLoadFailure =>
+      'تعذّر تحميل الوصفات. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get mealPlanNoRecipes => 'أنشئ وصفة قبل إضافتها إلى خطة الوجبات.';
+
+  @override
+  String get mealPlanAssignSuccess => 'تمت إضافة الوجبة إلى الخطة.';
+
+  @override
+  String get mealPlanAssignFailure => 'تعذّرت إضافة الوجبة. حاول مرة أخرى.';
+
+  @override
+  String get mealPlanRemoveTitle => 'إزالة الوجبة المخططة؟';
+
+  @override
+  String mealPlanRemoveBody(String recipeName) {
+    return 'هل تريد إزالة $recipeName من هذا اليوم؟';
+  }
+
+  @override
+  String get mealPlanRemoveAction => 'إزالة الوجبة';
+
+  @override
+  String mealPlanRemoveTooltip(String recipeName) {
+    return 'إزالة $recipeName';
+  }
+
+  @override
+  String get mealPlanRemoveSuccess => 'تمت إزالة الوجبة من الخطة.';
+
+  @override
+  String get mealPlanRemoveFailure => 'تعذّرت إزالة الوجبة. حاول مرة أخرى.';
 }

@@ -198,8 +198,8 @@ final Map<String, ScreenFactory> screenFactories = {
     listId: s.pathParameters['id']!,
     storeId: s.uri.queryParameters['storeId'], showAppBar: true
   ),
-  'recipesRoot': (c, s) => const RecipesScreen(),
-  'recipesNew': (c, s) => const RecipeCreateScreen(),
+  'recipesRoot': (c, s) => const RecipesScreen(showAppBar: false),
+  'recipesNew': (c, s) => const RecipeCreateScreen(showAppBar: true),
   'recipesCategories': (c, s) {
     final l10n = AppLocalizations.of(c)!;
     return Scaffold(
@@ -212,12 +212,12 @@ final Map<String, ScreenFactory> screenFactories = {
       ),
     );
   },
-  'recipesTags': (c, s) => const RecipeTagsScreen(),
-  'recipesMealPlan': (c, s) => const MealPlanCalendarScreen(),
+  'recipesTags': (c, s) => const RecipeTagsScreen(showAppBar: true),
+  'recipesMealPlan': (c, s) => const MealPlanCalendarScreen(showAppBar: true),
   'recipesDetail': (c, s) =>
-      RecipeDetailScreen(recipeId: s.pathParameters['id']!),
+      RecipeDetailScreen(recipeId: s.pathParameters['id']!, showAppBar: true),
   'recipesDetailEdit': (c, s) =>
-      RecipeCreateScreen(recipeId: s.pathParameters['id']!),
+      RecipeCreateScreen(recipeId: s.pathParameters['id']!, showAppBar: true),
   'printingRoot': (c, s) => const PrintingDashboardScreen(),
   'printingCreate': (c, s) => const PrintingSpoolCreateScreen(),
   'printingSpoolEdit': (c, s) => PrintingSpoolCreateScreen(spoolId: s.pathParameters['id']),

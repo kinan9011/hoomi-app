@@ -9439,13 +9439,13 @@ abstract class AppLocalizations {
   /// No description provided for @recipeGalleryCover.
   ///
   /// In en, this message translates to:
-  /// **'Cover'**
+  /// **'Cover photo'**
   String get recipeGalleryCover;
 
   /// No description provided for @recipeGalleryReorderHint.
   ///
   /// In en, this message translates to:
-  /// **'Long-press for menu, use arrows to reorder'**
+  /// **'Use each photo menu to reorder or edit it.'**
   String get recipeGalleryReorderHint;
 
   /// No description provided for @recipeLinksAdd.
@@ -9535,7 +9535,7 @@ abstract class AppLocalizations {
   /// No description provided for @recipeAddToShoppingList.
   ///
   /// In en, this message translates to:
-  /// **'Add to Shopping List'**
+  /// **'Add to shopping list'**
   String get recipeAddToShoppingList;
 
   /// No description provided for @recipeScrapeSaveButton.
@@ -9544,7 +9544,7 @@ abstract class AppLocalizations {
   /// **'Save Recipe'**
   String get recipeScrapeSaveButton;
 
-  /// No description provided for @mealPlanTitle.
+  /// Title of the meal plan calendar screen.
   ///
   /// In en, this message translates to:
   /// **'Meal Plan'**
@@ -16973,13 +16973,13 @@ abstract class AppLocalizations {
   /// Snackbar text when a cropped image is saved to the server
   ///
   /// In en, this message translates to:
-  /// **'Image updated'**
+  /// **'Image changes saved'**
   String get imageViewerEditSynced;
 
   /// Snackbar text when the cropped image could not be pushed to the server; the original bytes are restored locally
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t sync edits'**
+  /// **'Could not save image changes'**
   String get imageViewerEditSyncFailed;
 
   /// Semantic label describing the current image in the viewer
@@ -19955,7 +19955,7 @@ abstract class AppLocalizations {
   /// No description provided for @recipeListEmptyBody.
   ///
   /// In en, this message translates to:
-  /// **'Tap + to add your first recipe.'**
+  /// **'Add your first recipe to get started.'**
   String get recipeListEmptyBody;
 
   /// No description provided for @recipeListEmptyCta.
@@ -19973,13 +19973,13 @@ abstract class AppLocalizations {
   /// No description provided for @recipeListFilteredEmptyBody.
   ///
   /// In en, this message translates to:
-  /// **'Try adjusting your filters.'**
+  /// **'Try changing your search or filters.'**
   String get recipeListFilteredEmptyBody;
 
   /// No description provided for @recipeListFilteredEmptyCta.
   ///
   /// In en, this message translates to:
-  /// **'Clear filters'**
+  /// **'Clear search and filters'**
   String get recipeListFilteredEmptyCta;
 
   /// No description provided for @recipeListFilterTitle.
@@ -20033,13 +20033,13 @@ abstract class AppLocalizations {
   /// No description provided for @recipeListFilterSortRecent.
   ///
   /// In en, this message translates to:
-  /// **'Most Recent'**
+  /// **'Most recent'**
   String get recipeListFilterSortRecent;
 
   /// No description provided for @recipeListFilterSortStocked.
   ///
   /// In en, this message translates to:
-  /// **'Best Stocked'**
+  /// **'Best stocked'**
   String get recipeListFilterSortStocked;
 
   /// No description provided for @recipeListFilterFavorites.
@@ -20087,7 +20087,7 @@ abstract class AppLocalizations {
   /// No description provided for @recipeMissingLabel.
   ///
   /// In en, this message translates to:
-  /// **'{count} missing'**
+  /// **'{count, plural, =0{None missing} =1{1 missing} other{{count} missing}}'**
   String recipeMissingLabel(int count);
 
   /// No description provided for @recipeServingsShort.
@@ -20099,7 +20099,7 @@ abstract class AppLocalizations {
   /// No description provided for @recipeMinutesShort.
   ///
   /// In en, this message translates to:
-  /// **'{n} min'**
+  /// **'{n, plural, =0 {0 min} =1 {1 min} other {{n} min}}'**
   String recipeMinutesShort(int n);
 
   /// No description provided for @recipeStepsShort.
@@ -20381,7 +20381,7 @@ abstract class AppLocalizations {
   /// No description provided for @recipeDetailNutritionFacts.
   ///
   /// In en, this message translates to:
-  /// **'Nutrition Facts'**
+  /// **'Nutrition facts'**
   String get recipeDetailNutritionFacts;
 
   /// No description provided for @recipeDetailAddToPlan.
@@ -20393,7 +20393,7 @@ abstract class AppLocalizations {
   /// No description provided for @recipeDetailAddToPlanDialogTitle.
   ///
   /// In en, this message translates to:
-  /// **'Add to Meal Plan'**
+  /// **'Add to meal plan'**
   String get recipeDetailAddToPlanDialogTitle;
 
   /// No description provided for @recipeDetailAddToPlanDialogDesc.
@@ -20423,7 +20423,7 @@ abstract class AppLocalizations {
   /// No description provided for @recipeDetailMealPlanNotesHint.
   ///
   /// In en, this message translates to:
-  /// **'e.g. use leftover chicken'**
+  /// **'For example, use leftover chicken'**
   String get recipeDetailMealPlanNotesHint;
 
   /// No description provided for @recipeDetailAddToPlanSuccess.
@@ -20435,7 +20435,7 @@ abstract class AppLocalizations {
   /// No description provided for @recipeDetailAddToPlanError.
   ///
   /// In en, this message translates to:
-  /// **'Failed to add to meal plan'**
+  /// **'Could not add this recipe to the meal plan. Try again.'**
   String get recipeDetailAddToPlanError;
 
   /// No description provided for @recipeDetailIngredientLinkFood.
@@ -20471,49 +20471,49 @@ abstract class AppLocalizations {
   /// No description provided for @recipeDetailStatTotalTime.
   ///
   /// In en, this message translates to:
-  /// **'Total Time'**
+  /// **'Total time'**
   String get recipeDetailStatTotalTime;
 
-  /// No description provided for @mealPlanAddToShoppingButton.
+  /// Button for adding unique planned recipes to a shopping list.
   ///
   /// In en, this message translates to:
-  /// **'Add to Shopping List ({count})'**
+  /// **'{count, plural, =1 {Add 1 recipe to shopping list} other {Add {count} recipes to shopping list}}'**
   String mealPlanAddToShoppingButton(int count);
 
-  /// No description provided for @mealPlanRangeFrom.
+  /// Label for the start of the meal-plan date range.
   ///
   /// In en, this message translates to:
   /// **'From'**
   String get mealPlanRangeFrom;
 
-  /// No description provided for @mealPlanRangeTo.
+  /// Label for the end of the meal-plan date range.
   ///
   /// In en, this message translates to:
   /// **'To'**
   String get mealPlanRangeTo;
 
-  /// No description provided for @mealPlanEmptyInRange.
+  /// Message when the selected range contains no planned recipes.
   ///
   /// In en, this message translates to:
-  /// **'No meals in range.'**
+  /// **'No planned recipes in this range.'**
   String get mealPlanEmptyInRange;
 
-  /// No description provided for @mealPlanNoActiveList.
+  /// Message when no shopping list can receive planned recipes.
   ///
   /// In en, this message translates to:
   /// **'Create a shopping list first.'**
   String get mealPlanNoActiveList;
 
-  /// No description provided for @mealPlanBulkProgress.
+  /// Progress while recipes are added to a shopping list.
   ///
   /// In en, this message translates to:
-  /// **'{done} / {total}'**
+  /// **'{done} of {total}'**
   String mealPlanBulkProgress(int done, int total);
 
-  /// No description provided for @mealPlanBulkDone.
+  /// Summary after processing planned recipes for a shopping list.
   ///
   /// In en, this message translates to:
-  /// **'Added {count} recipe(s) ({created} items, {skipped} skipped)'**
+  /// **'{count, plural, =1 {Processed 1 recipe} other {Processed {count} recipes}}: {created} items added, {skipped} skipped.'**
   String mealPlanBulkDone(int count, int created, int skipped);
 
   /// No description provided for @shoppingListTabActive.
@@ -21119,7 +21119,7 @@ abstract class AppLocalizations {
   /// No description provided for @recipeDetailDeleteRecipe.
   ///
   /// In en, this message translates to:
-  /// **'Delete Recipe'**
+  /// **'Delete recipe'**
   String get recipeDetailDeleteRecipe;
 
   /// No description provided for @recipeDetailDeleteRecipeBody.
@@ -21131,13 +21131,13 @@ abstract class AppLocalizations {
   /// No description provided for @recipeDetailDeleteRecipeConfirm.
   ///
   /// In en, this message translates to:
-  /// **'Delete Recipe'**
+  /// **'Delete recipe'**
   String get recipeDetailDeleteRecipeConfirm;
 
   /// No description provided for @recipeDetailDeleteRecipeKeep.
   ///
   /// In en, this message translates to:
-  /// **'Keep'**
+  /// **'Keep recipe'**
   String get recipeDetailDeleteRecipeKeep;
 
   /// No description provided for @recipeDetailDeletedSuccess.
@@ -21239,7 +21239,7 @@ abstract class AppLocalizations {
   /// No description provided for @recipeDetailNotes.
   ///
   /// In en, this message translates to:
-  /// **'Notes & Tips'**
+  /// **'Notes & tips'**
   String get recipeDetailNotes;
 
   /// No description provided for @recipeDetailTags.
@@ -21251,7 +21251,7 @@ abstract class AppLocalizations {
   /// No description provided for @recipeDetailRelatedRecipes.
   ///
   /// In en, this message translates to:
-  /// **'Related Recipes'**
+  /// **'Related recipes'**
   String get recipeDetailRelatedRecipes;
 
   /// No description provided for @recipeDetailProtein.
@@ -21308,40 +21308,40 @@ abstract class AppLocalizations {
   /// **'Save'**
   String get recipeDetailSave;
 
-  /// No description provided for @mealPlanDaySheetAddMeal.
+  /// Heading above controls for assigning a meal.
   ///
   /// In en, this message translates to:
-  /// **'Add Meal'**
+  /// **'Add meal'**
   String get mealPlanDaySheetAddMeal;
 
-  /// No description provided for @mealPlanDaySheetAssign.
+  /// Action that assigns the selected recipe and meal slot.
   ///
   /// In en, this message translates to:
-  /// **'Assign'**
+  /// **'Assign meal'**
   String get mealPlanDaySheetAssign;
 
   /// No description provided for @recipeAddToListAll.
   ///
   /// In en, this message translates to:
-  /// **'All'**
+  /// **'All ingredients'**
   String get recipeAddToListAll;
 
   /// No description provided for @recipeAddToListSelected.
   ///
   /// In en, this message translates to:
-  /// **'Selected'**
+  /// **'Selected only'**
   String get recipeAddToListSelected;
 
   /// No description provided for @recipeAddToListMissing.
   ///
   /// In en, this message translates to:
-  /// **'Missing'**
+  /// **'Missing only'**
   String get recipeAddToListMissing;
 
   /// No description provided for @recipeAddToListAction.
   ///
   /// In en, this message translates to:
-  /// **'Add to List'**
+  /// **'Add to list'**
   String get recipeAddToListAction;
 
   /// No description provided for @recipeAddToListSummary.
@@ -21359,7 +21359,7 @@ abstract class AppLocalizations {
   /// No description provided for @recipeStepEditProvideInstructions.
   ///
   /// In en, this message translates to:
-  /// **'Provide instructions or sub-steps'**
+  /// **'Add instructions or at least one sub-step.'**
   String get recipeStepEditProvideInstructions;
 
   /// No description provided for @recipeStepEditSaveAndAddAnother.
@@ -25225,6 +25225,1697 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter a unit.'**
   String get shoppingUnitRequired;
+
+  /// Supporting text for the recipe tags screen
+  ///
+  /// In en, this message translates to:
+  /// **'Create and manage tags to organize recipes and find them faster.'**
+  String get recipeTagsDescription;
+
+  /// Primary action to create a recipe tag
+  ///
+  /// In en, this message translates to:
+  /// **'Add tag'**
+  String get recipeTagsAdd;
+
+  /// Number of recipe tags
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No tags} one{1 tag} other{{count} tags}}'**
+  String recipeTagsCount(int count);
+
+  /// Heading above the recipe tag list
+  ///
+  /// In en, this message translates to:
+  /// **'Your tags'**
+  String get recipeTagsListHeading;
+
+  /// Number of recipes using a tag
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Not used by any recipes} one{Used by 1 recipe} other{Used by {count} recipes}}'**
+  String recipeTagsRecipeCount(int count);
+
+  /// Empty-state title for recipe tags
+  ///
+  /// In en, this message translates to:
+  /// **'No recipe tags'**
+  String get recipeTagsEmptyTitle;
+
+  /// Empty-state description for recipe tags
+  ///
+  /// In en, this message translates to:
+  /// **'Add a tag to start organizing your recipes.'**
+  String get recipeTagsEmptyBody;
+
+  /// Loading message for recipe tags
+  ///
+  /// In en, this message translates to:
+  /// **'Loading recipe tags…'**
+  String get recipeTagsLoading;
+
+  /// Safe error message when recipe tags cannot be loaded
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load recipe tags. Try again.'**
+  String get recipeTagsLoadError;
+
+  /// Tooltip for a recipe tag overflow menu
+  ///
+  /// In en, this message translates to:
+  /// **'More actions for {name}'**
+  String recipeTagsMoreActions(String name);
+
+  /// Action to rename a recipe tag
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get recipeTagsRename;
+
+  /// Action to delete a recipe tag
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get recipeTagsDelete;
+
+  /// Title of the create recipe tag editor
+  ///
+  /// In en, this message translates to:
+  /// **'New tag'**
+  String get recipeTagsNewTitle;
+
+  /// Helper text in the create recipe tag editor
+  ///
+  /// In en, this message translates to:
+  /// **'Use a short, clear name that will make sense in recipe filters.'**
+  String get recipeTagsNewHelper;
+
+  /// Title of the rename recipe tag editor
+  ///
+  /// In en, this message translates to:
+  /// **'Rename tag'**
+  String get recipeTagsEditTitle;
+
+  /// Helper text in the rename recipe tag editor
+  ///
+  /// In en, this message translates to:
+  /// **'Changing the name updates this tag wherever it is used.'**
+  String get recipeTagsEditHelper;
+
+  /// Label for the recipe tag name field
+  ///
+  /// In en, this message translates to:
+  /// **'Tag name'**
+  String get recipeTagsNameLabel;
+
+  /// Example hint for the recipe tag name field
+  ///
+  /// In en, this message translates to:
+  /// **'For example, Weeknight'**
+  String get recipeTagsNameHint;
+
+  /// Validation message for an empty recipe tag name
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a tag name.'**
+  String get recipeTagsNameRequired;
+
+  /// Submit action for creating a recipe tag
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get recipeTagsCreateAction;
+
+  /// Submit action for renaming a recipe tag
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get recipeTagsSaveAction;
+
+  /// Safe error shown when creating a recipe tag fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not create the tag. Try again.'**
+  String get recipeTagsCreateError;
+
+  /// Safe error shown when renaming a recipe tag fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not rename the tag. Try again.'**
+  String get recipeTagsRenameError;
+
+  /// Delete confirmation title for a recipe tag
+  ///
+  /// In en, this message translates to:
+  /// **'Delete “{name}”?'**
+  String recipeTagsDeleteTitle(String name);
+
+  /// Delete confirmation body explaining recipe impact
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{This tag is not used by any recipes. Deleting it cannot be undone.} one{This removes the tag from 1 recipe. The recipe will not be deleted.} other{This removes the tag from {count} recipes. The recipes will not be deleted.}}'**
+  String recipeTagsDeleteBody(int count);
+
+  /// Destructive confirmation action for deleting a recipe tag
+  ///
+  /// In en, this message translates to:
+  /// **'Delete tag'**
+  String get recipeTagsDeleteConfirm;
+
+  /// Cancel action in recipe tag delete confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Keep tag'**
+  String get recipeTagsDeleteKeep;
+
+  /// Safe error shown when deleting a recipe tag fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete the tag. Try again.'**
+  String get recipeTagsDeleteError;
+
+  /// Success message after creating a recipe tag
+  ///
+  /// In en, this message translates to:
+  /// **'“{name}” created.'**
+  String recipeTagsCreated(String name);
+
+  /// Success message after renaming a recipe tag
+  ///
+  /// In en, this message translates to:
+  /// **'Renamed to “{name}”.'**
+  String recipeTagsRenamed(String name);
+
+  /// Success message after deleting a recipe tag
+  ///
+  /// In en, this message translates to:
+  /// **'“{name}” deleted.'**
+  String recipeTagsDeleted(String name);
+
+  /// Screen-reader label while a recipe tag mutation is in progress
+  ///
+  /// In en, this message translates to:
+  /// **'Updating {name}'**
+  String recipeTagsUpdatingSemantics(String name);
+
+  /// No description provided for @recipeListSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a recipe, plan ahead, and start cooking.'**
+  String get recipeListSubtitle;
+
+  /// No description provided for @recipeListResultsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No recipes} =1{1 recipe} other{{count} recipes}}'**
+  String recipeListResultsCount(int count);
+
+  /// No description provided for @recipeListRefreshing.
+  ///
+  /// In en, this message translates to:
+  /// **'Refreshing recipes…'**
+  String get recipeListRefreshing;
+
+  /// No description provided for @recipeListRefreshFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipes could not be refreshed. The previous results are still shown.'**
+  String get recipeListRefreshFailed;
+
+  /// No description provided for @recipeListLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load recipes. Check your connection and try again.'**
+  String get recipeListLoadFailed;
+
+  /// No description provided for @recipeListQueryFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The search or filters could not be updated.'**
+  String get recipeListQueryFailed;
+
+  /// No description provided for @recipeListClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get recipeListClearSearch;
+
+  /// No description provided for @recipeListTagsTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage recipe tags'**
+  String get recipeListTagsTooltip;
+
+  /// No description provided for @recipeListMealPlanTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Open meal plan'**
+  String get recipeListMealPlanTooltip;
+
+  /// No description provided for @recipeCardSemanticsWithoutReadiness.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}.'**
+  String recipeCardSemanticsWithoutReadiness(String name);
+
+  /// No description provided for @recipeCardSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}. {readiness}. {coverage}. {missing}.'**
+  String recipeCardSemantics(
+    String name,
+    String readiness,
+    String coverage,
+    String missing,
+  );
+
+  /// No description provided for @recipeListFilterClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close filters'**
+  String get recipeListFilterClose;
+
+  /// No description provided for @recipeListFilterApplying.
+  ///
+  /// In en, this message translates to:
+  /// **'Applying…'**
+  String get recipeListFilterApplying;
+
+  /// No description provided for @recipeListFilterApplyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not apply the filters. Try again.'**
+  String get recipeListFilterApplyFailed;
+
+  /// No description provided for @recipeListFilterCategoriesLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading categories…'**
+  String get recipeListFilterCategoriesLoading;
+
+  /// No description provided for @recipeListFilterCategoriesFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load categories.'**
+  String get recipeListFilterCategoriesFailed;
+
+  /// No description provided for @recipeListFilterTagsLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading tags…'**
+  String get recipeListFilterTagsLoading;
+
+  /// No description provided for @recipeListFilterTagsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load tags.'**
+  String get recipeListFilterTagsFailed;
+
+  /// No description provided for @recipeListFilterTagsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No tags available.'**
+  String get recipeListFilterTagsEmpty;
+
+  /// No description provided for @recipeCreateSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create manually or import a recipe from another source.'**
+  String get recipeCreateSubtitle;
+
+  /// No description provided for @recipeEditSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update the recipe details and manage its ingredients, steps, and gallery.'**
+  String get recipeEditSubtitle;
+
+  /// No description provided for @recipeCreateSectionDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe details'**
+  String get recipeCreateSectionDetails;
+
+  /// No description provided for @recipeCreateSectionTiming.
+  ///
+  /// In en, this message translates to:
+  /// **'Yield and timing'**
+  String get recipeCreateSectionTiming;
+
+  /// No description provided for @recipeCreateFieldCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get recipeCreateFieldCategory;
+
+  /// No description provided for @recipeCreateFieldNoCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'No category'**
+  String get recipeCreateFieldNoCategory;
+
+  /// No description provided for @recipeCreateCategoryLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading categories…'**
+  String get recipeCreateCategoryLoading;
+
+  /// No description provided for @recipeCreateCategoryLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories could not be loaded. The current selection is preserved.'**
+  String get recipeCreateCategoryLoadFailed;
+
+  /// No description provided for @recipeCreateFieldProtein.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein (g)'**
+  String get recipeCreateFieldProtein;
+
+  /// No description provided for @recipeCreateFieldFat.
+  ///
+  /// In en, this message translates to:
+  /// **'Fat (g)'**
+  String get recipeCreateFieldFat;
+
+  /// No description provided for @recipeCreateFieldCarbs.
+  ///
+  /// In en, this message translates to:
+  /// **'Carbs (g)'**
+  String get recipeCreateFieldCarbs;
+
+  /// No description provided for @recipeCreateFieldFiber.
+  ///
+  /// In en, this message translates to:
+  /// **'Fiber (g)'**
+  String get recipeCreateFieldFiber;
+
+  /// No description provided for @recipeCreateFieldSugar.
+  ///
+  /// In en, this message translates to:
+  /// **'Sugar (g)'**
+  String get recipeCreateFieldSugar;
+
+  /// No description provided for @recipeCreateFieldSodium.
+  ///
+  /// In en, this message translates to:
+  /// **'Sodium (mg)'**
+  String get recipeCreateFieldSodium;
+
+  /// No description provided for @recipeCreateValidationWholeNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number.'**
+  String get recipeCreateValidationWholeNumber;
+
+  /// No description provided for @recipeCreateValidationNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid number.'**
+  String get recipeCreateValidationNumber;
+
+  /// No description provided for @recipeCreateValidationPositive.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number greater than zero.'**
+  String get recipeCreateValidationPositive;
+
+  /// No description provided for @recipeCreateValidationNonNegative.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter zero or a positive number.'**
+  String get recipeCreateValidationNonNegative;
+
+  /// No description provided for @recipeCreateSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get recipeCreateSaving;
+
+  /// No description provided for @recipeCreatePreviewing.
+  ///
+  /// In en, this message translates to:
+  /// **'Fetching preview…'**
+  String get recipeCreatePreviewing;
+
+  /// No description provided for @recipeCreateUpdatedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe updated.'**
+  String get recipeCreateUpdatedSuccess;
+
+  /// No description provided for @recipeCreateEditSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update the recipe details and manage its ingredients, steps, and photos.'**
+  String get recipeCreateEditSubtitle;
+
+  /// No description provided for @recipeCreateUrlSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import from a website'**
+  String get recipeCreateUrlSectionTitle;
+
+  /// No description provided for @recipeCreateUrlSectionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a public recipe URL, review the extracted details, then import it.'**
+  String get recipeCreateUrlSectionBody;
+
+  /// No description provided for @recipeCreateUrlInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid HTTP or HTTPS URL.'**
+  String get recipeCreateUrlInvalid;
+
+  /// No description provided for @recipeCreateJsonSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import recipe JSON'**
+  String get recipeCreateJsonSectionTitle;
+
+  /// No description provided for @recipeCreateJsonSectionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a valid exported recipe object. Invalid or unsupported data will not be imported.'**
+  String get recipeCreateJsonSectionBody;
+
+  /// No description provided for @recipeCreateJsonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe JSON'**
+  String get recipeCreateJsonLabel;
+
+  /// No description provided for @recipeCreateJsonEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a JSON object to import.'**
+  String get recipeCreateJsonEmpty;
+
+  /// No description provided for @recipeCreateJsonInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The JSON is invalid or does not match the recipe format.'**
+  String get recipeCreateJsonInvalid;
+
+  /// No description provided for @recipeCreateStepsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No steps yet.'**
+  String get recipeCreateStepsEmpty;
+
+  /// No description provided for @recipeCreateDeleteIngredientTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete ingredient?'**
+  String get recipeCreateDeleteIngredientTitle;
+
+  /// No description provided for @recipeCreateDeleteIngredientBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This ingredient will be removed from the recipe.'**
+  String get recipeCreateDeleteIngredientBody;
+
+  /// No description provided for @recipeCreateDeleteStepTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete step?'**
+  String get recipeCreateDeleteStepTitle;
+
+  /// No description provided for @recipeCreateDeleteStepBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This step will be removed from the recipe.'**
+  String get recipeCreateDeleteStepBody;
+
+  /// No description provided for @recipeCreateEditIngredientTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit ingredient'**
+  String get recipeCreateEditIngredientTooltip;
+
+  /// No description provided for @recipeCreateDeleteIngredientTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete ingredient'**
+  String get recipeCreateDeleteIngredientTooltip;
+
+  /// No description provided for @recipeCreateEditStepTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit step'**
+  String get recipeCreateEditStepTooltip;
+
+  /// No description provided for @recipeCreateDeleteStepTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete step'**
+  String get recipeCreateDeleteStepTooltip;
+
+  /// No description provided for @recipeCreateReorderStepTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to reorder step'**
+  String get recipeCreateReorderStepTooltip;
+
+  /// No description provided for @recipeCreateMoreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get recipeCreateMoreActions;
+
+  /// No description provided for @recipeDetailActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe actions'**
+  String get recipeDetailActions;
+
+  /// No description provided for @recipeDetailCoverPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'No cover photo'**
+  String get recipeDetailCoverPlaceholder;
+
+  /// No description provided for @recipeDetailDeleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete the recipe. Try again.'**
+  String get recipeDetailDeleteFailed;
+
+  /// No description provided for @recipeDetailDeleteIngredientBody.
+  ///
+  /// In en, this message translates to:
+  /// **'“{name}” will be removed from this recipe.'**
+  String recipeDetailDeleteIngredientBody(String name);
+
+  /// No description provided for @recipeDetailDeleteIngredientConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete ingredient'**
+  String get recipeDetailDeleteIngredientConfirm;
+
+  /// No description provided for @recipeDetailDeleteIngredientTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete “{name}”?'**
+  String recipeDetailDeleteIngredientTitle(String name);
+
+  /// No description provided for @recipeDetailDeleteIngredientTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}'**
+  String recipeDetailDeleteIngredientTooltip(String name);
+
+  /// No description provided for @recipeDetailDeleteStepBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {number} will be removed from this recipe.'**
+  String recipeDetailDeleteStepBody(int number);
+
+  /// No description provided for @recipeDetailDeleteStepConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete step'**
+  String get recipeDetailDeleteStepConfirm;
+
+  /// No description provided for @recipeDetailDeleteStepTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete step {number}?'**
+  String recipeDetailDeleteStepTitle(int number);
+
+  /// No description provided for @recipeDetailDeleteStepTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete step {number}'**
+  String recipeDetailDeleteStepTooltip(int number);
+
+  /// No description provided for @recipeDetailDragStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Reorder step {number}'**
+  String recipeDetailDragStep(int number);
+
+  /// No description provided for @recipeDetailEditIngredientTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {name}'**
+  String recipeDetailEditIngredientTooltip(String name);
+
+  /// No description provided for @recipeDetailEditStepTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit step {number}'**
+  String recipeDetailEditStepTooltip(int number);
+
+  /// No description provided for @recipeDetailFavoriteAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to favorites'**
+  String get recipeDetailFavoriteAdd;
+
+  /// No description provided for @recipeDetailFavoriteRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favorites'**
+  String get recipeDetailFavoriteRemove;
+
+  /// No description provided for @recipeDetailIngredientAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get recipeDetailIngredientAvailable;
+
+  /// No description provided for @recipeDetailIngredientMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing'**
+  String get recipeDetailIngredientMissing;
+
+  /// No description provided for @recipeDetailIngredientPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly available'**
+  String get recipeDetailIngredientPartial;
+
+  /// No description provided for @recipeDetailKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep'**
+  String get recipeDetailKeep;
+
+  /// No description provided for @recipeDetailNotesSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save notes. Your changes are still here.'**
+  String get recipeDetailNotesSaveFailed;
+
+  /// No description provided for @recipeDetailNotesSaveSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes saved'**
+  String get recipeDetailNotesSaveSuccess;
+
+  /// No description provided for @recipeDetailOpenCoverPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Open cover photo'**
+  String get recipeDetailOpenCoverPhoto;
+
+  /// No description provided for @recipeDetailOpenRelatedRecipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Open related recipe {name}'**
+  String recipeDetailOpenRelatedRecipe(String name);
+
+  /// No description provided for @recipeDetailOpenStepPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Open photo for step {number}'**
+  String recipeDetailOpenStepPhoto(int number);
+
+  /// No description provided for @recipeDetailRefreshError.
+  ///
+  /// In en, this message translates to:
+  /// **'Some recipe data could not be refreshed. Previously loaded information is still shown.'**
+  String get recipeDetailRefreshError;
+
+  /// No description provided for @recipeDetailRelatedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No related recipes yet.'**
+  String get recipeDetailRelatedEmpty;
+
+  /// No description provided for @recipeDetailStepNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {number}'**
+  String recipeDetailStepNumber(int number);
+
+  /// No description provided for @recipeDetailStepsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No steps yet.'**
+  String get recipeDetailStepsEmpty;
+
+  /// No description provided for @recipeLinksSearchError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not search recipes. Try again.'**
+  String get recipeLinksSearchError;
+
+  /// No description provided for @recipeLinksLinkError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not link this recipe. Try again.'**
+  String get recipeLinksLinkError;
+
+  /// No description provided for @recipeLinksClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get recipeLinksClearSearch;
+
+  /// No description provided for @recipeLinksSearching.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching recipes'**
+  String get recipeLinksSearching;
+
+  /// No description provided for @recipeLinksSearchPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by recipe name to add a link.'**
+  String get recipeLinksSearchPrompt;
+
+  /// No description provided for @recipeAddToListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add ingredients to a shopping list'**
+  String get recipeAddToListTitle;
+
+  /// No description provided for @recipeAddToListNoActiveLists.
+  ///
+  /// In en, this message translates to:
+  /// **'No active shopping lists. Create one before adding ingredients.'**
+  String get recipeAddToListNoActiveLists;
+
+  /// No description provided for @recipeAddToListShoppingListLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping list'**
+  String get recipeAddToListShoppingListLabel;
+
+  /// No description provided for @recipeAddToListServingsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Servings'**
+  String get recipeAddToListServingsLabel;
+
+  /// No description provided for @recipeAddToListServingsInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number greater than zero.'**
+  String get recipeAddToListServingsInvalid;
+
+  /// No description provided for @recipeAddToListModeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'What to add'**
+  String get recipeAddToListModeLabel;
+
+  /// No description provided for @recipeAddToListIngredientsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients'**
+  String get recipeAddToListIngredientsLabel;
+
+  /// No description provided for @recipeAddToListQuantityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get recipeAddToListQuantityLabel;
+
+  /// No description provided for @recipeAddToListQuantityInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter zero or a positive number.'**
+  String get recipeAddToListQuantityInvalid;
+
+  /// No description provided for @recipeAddToListFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not add the ingredients. Review the values and try again.'**
+  String get recipeAddToListFailure;
+
+  /// No description provided for @recipeIngredientAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get recipeIngredientAdd;
+
+  /// No description provided for @recipeIngredientAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add ingredient'**
+  String get recipeIngredientAddTitle;
+
+  /// No description provided for @recipeIngredientChangeLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get recipeIngredientChangeLink;
+
+  /// No description provided for @recipeIngredientEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit ingredient'**
+  String get recipeIngredientEditTitle;
+
+  /// No description provided for @recipeIngredientLinkFoodTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Link a food item'**
+  String get recipeIngredientLinkFoodTitle;
+
+  /// No description provided for @recipeIngredientLinkNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching items found.'**
+  String get recipeIngredientLinkNoMatches;
+
+  /// No description provided for @recipeIngredientLinkSearchPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by item name.'**
+  String get recipeIngredientLinkSearchPrompt;
+
+  /// No description provided for @recipeIngredientLinkSearching.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching items'**
+  String get recipeIngredientLinkSearching;
+
+  /// No description provided for @recipeIngredientLinkSuppliesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Link a supply item'**
+  String get recipeIngredientLinkSuppliesTitle;
+
+  /// No description provided for @recipeIngredientLinkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Link to pantry'**
+  String get recipeIngredientLinkTitle;
+
+  /// No description provided for @recipeIngredientNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get recipeIngredientNameLabel;
+
+  /// No description provided for @recipeIngredientNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an ingredient name.'**
+  String get recipeIngredientNameRequired;
+
+  /// No description provided for @recipeIngredientNoLinkedItem.
+  ///
+  /// In en, this message translates to:
+  /// **'No item selected'**
+  String get recipeIngredientNoLinkedItem;
+
+  /// No description provided for @recipeIngredientPickLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose'**
+  String get recipeIngredientPickLink;
+
+  /// No description provided for @recipeIngredientQuantityInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter zero or a positive number.'**
+  String get recipeIngredientQuantityInvalid;
+
+  /// No description provided for @recipeIngredientQuantityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get recipeIngredientQuantityLabel;
+
+  /// No description provided for @recipeIngredientSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get recipeIngredientSave;
+
+  /// No description provided for @recipeIngredientSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the ingredient. Try again.'**
+  String get recipeIngredientSaveFailed;
+
+  /// No description provided for @recipeIngredientSearchFoodHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search food items…'**
+  String get recipeIngredientSearchFoodHint;
+
+  /// No description provided for @recipeIngredientSearchSuppliesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search supplies…'**
+  String get recipeIngredientSearchSuppliesHint;
+
+  /// No description provided for @recipeIngredientUnitLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get recipeIngredientUnitLabel;
+
+  /// No description provided for @recipeIngredientUnlinkedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'This ingredient is not linked to pantry inventory, so readiness may require manual review.'**
+  String get recipeIngredientUnlinkedHelp;
+
+  /// No description provided for @recipeIngredientLinkSearchFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not search pantry items. Try again.'**
+  String get recipeIngredientLinkSearchFailed;
+
+  /// No description provided for @recipeStepAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get recipeStepAdd;
+
+  /// No description provided for @recipeStepAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add step'**
+  String get recipeStepAddTitle;
+
+  /// No description provided for @recipeStepDurationInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter zero or a positive whole number.'**
+  String get recipeStepDurationInvalid;
+
+  /// No description provided for @recipeStepDurationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration (minutes)'**
+  String get recipeStepDurationLabel;
+
+  /// No description provided for @recipeStepEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit step'**
+  String get recipeStepEditTitle;
+
+  /// No description provided for @recipeStepInstructionsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional when at least one sub-step is provided.'**
+  String get recipeStepInstructionsHelp;
+
+  /// No description provided for @recipeStepInstructionsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Instructions'**
+  String get recipeStepInstructionsLabel;
+
+  /// No description provided for @recipeStepPhotoAttached.
+  ///
+  /// In en, this message translates to:
+  /// **'A photo is attached to this step.'**
+  String get recipeStepPhotoAttached;
+
+  /// No description provided for @recipeStepPhotoUploadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not upload the step photo. Try again.'**
+  String get recipeStepPhotoUploadFailed;
+
+  /// No description provided for @recipeStepPhotoUploadSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Step photo uploaded'**
+  String get recipeStepPhotoUploadSuccess;
+
+  /// No description provided for @recipeStepRemoveSubStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove sub-step {number}'**
+  String recipeStepRemoveSubStep(int number);
+
+  /// No description provided for @recipeStepSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get recipeStepSave;
+
+  /// No description provided for @recipeStepSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the step. Try again.'**
+  String get recipeStepSaveFailed;
+
+  /// No description provided for @recipeStepSubStepNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Sub-step {number}'**
+  String recipeStepSubStepNumber(int number);
+
+  /// No description provided for @recipeStepSubStepsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sub-steps'**
+  String get recipeStepSubStepsTitle;
+
+  /// No description provided for @recipeStepTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Title (optional)'**
+  String get recipeStepTitleLabel;
+
+  /// No description provided for @recipeGalleryCaptionSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the photo caption.'**
+  String get recipeGalleryCaptionSaveFailed;
+
+  /// No description provided for @recipeGalleryDeleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete the photo.'**
+  String get recipeGalleryDeleteFailed;
+
+  /// No description provided for @recipeGalleryMoveEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'Move earlier'**
+  String get recipeGalleryMoveEarlier;
+
+  /// No description provided for @recipeGalleryMoveLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Move later'**
+  String get recipeGalleryMoveLater;
+
+  /// No description provided for @recipeGalleryPhotoActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo actions'**
+  String get recipeGalleryPhotoActions;
+
+  /// No description provided for @recipeGalleryPhotoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe photo {number}'**
+  String recipeGalleryPhotoLabel(int number);
+
+  /// No description provided for @recipeGalleryReplaceFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not replace the photo.'**
+  String get recipeGalleryReplaceFailed;
+
+  /// No description provided for @recipeGalleryReplaceSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo replaced.'**
+  String get recipeGalleryReplaceSuccess;
+
+  /// No description provided for @recipeGalleryUploadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not upload the photo.'**
+  String get recipeGalleryUploadFailed;
+
+  /// No description provided for @recipeGalleryUploadSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo uploaded'**
+  String get recipeGalleryUploadSuccess;
+
+  /// No description provided for @recipeCreateEditSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe updated.'**
+  String get recipeCreateEditSuccess;
+
+  /// No description provided for @recipeCreateImportUrlInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid HTTP or HTTPS URL.'**
+  String get recipeCreateImportUrlInvalid;
+
+  /// No description provided for @recipeCreateKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep'**
+  String get recipeCreateKeep;
+
+  /// No description provided for @recipeCreateDeleteIngredientAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete ingredient'**
+  String get recipeCreateDeleteIngredientAction;
+
+  /// No description provided for @recipeCreateDeleteStepAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete step'**
+  String get recipeCreateDeleteStepAction;
+
+  /// No description provided for @recipeCreateSectionBasics.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe details'**
+  String get recipeCreateSectionBasics;
+
+  /// No description provided for @recipeCreateSectionBasicsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the name, description, and cooking instructions.'**
+  String get recipeCreateSectionBasicsBody;
+
+  /// No description provided for @recipeCreateSectionTimingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the number of servings and the preparation and cooking times.'**
+  String get recipeCreateSectionTimingBody;
+
+  /// No description provided for @recipeCreateSectionClassification.
+  ///
+  /// In en, this message translates to:
+  /// **'Classification'**
+  String get recipeCreateSectionClassification;
+
+  /// No description provided for @recipeCreateSectionClassificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Organize the recipe by category and cuisine.'**
+  String get recipeCreateSectionClassificationBody;
+
+  /// No description provided for @recipeCreateSectionNutritionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional nutrition values per serving.'**
+  String get recipeCreateSectionNutritionBody;
+
+  /// No description provided for @recipeCreateSectionNotesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add substitutions, variations, or other useful notes.'**
+  String get recipeCreateSectionNotesBody;
+
+  /// No description provided for @recipeCreateCategoryNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No category'**
+  String get recipeCreateCategoryNone;
+
+  /// No description provided for @recipeCreateCategoryUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Current category'**
+  String get recipeCreateCategoryUnavailable;
+
+  /// No description provided for @recipeCreateValidationPositiveWholeNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number greater than 0.'**
+  String get recipeCreateValidationPositiveWholeNumber;
+
+  /// No description provided for @recipeCreateValidationNonNegativeWholeNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number of 0 or more.'**
+  String get recipeCreateValidationNonNegativeWholeNumber;
+
+  /// No description provided for @recipeCreateValidationNonNegativeNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number of 0 or more.'**
+  String get recipeCreateValidationNonNegativeNumber;
+
+  /// No description provided for @recipeCreateRequiredFieldSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Required field'**
+  String get recipeCreateRequiredFieldSemantics;
+
+  /// No description provided for @recipeCreateTagAddAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add tag'**
+  String get recipeCreateTagAddAction;
+
+  /// No description provided for @recipeIngredientEditTitleAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add ingredient'**
+  String get recipeIngredientEditTitleAdd;
+
+  /// No description provided for @recipeIngredientEditTitleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit ingredient'**
+  String get recipeIngredientEditTitleEdit;
+
+  /// No description provided for @recipeIngredientEditName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get recipeIngredientEditName;
+
+  /// No description provided for @recipeIngredientEditQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get recipeIngredientEditQuantity;
+
+  /// No description provided for @recipeIngredientEditUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get recipeIngredientEditUnit;
+
+  /// No description provided for @recipeIngredientEditQuantityInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a quantity greater than 0.'**
+  String get recipeIngredientEditQuantityInvalid;
+
+  /// No description provided for @recipeIngredientEditLinkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Link to pantry'**
+  String get recipeIngredientEditLinkTitle;
+
+  /// No description provided for @recipeIngredientEditUnlinkedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Not linked. Recipe readiness will indicate that linking is needed.'**
+  String get recipeIngredientEditUnlinkedHelp;
+
+  /// No description provided for @recipeIngredientEditNoItemSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'No item selected'**
+  String get recipeIngredientEditNoItemSelected;
+
+  /// No description provided for @recipeIngredientEditPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick'**
+  String get recipeIngredientEditPick;
+
+  /// No description provided for @recipeIngredientEditChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get recipeIngredientEditChange;
+
+  /// No description provided for @recipeIngredientEditSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the ingredient. Try again.'**
+  String get recipeIngredientEditSaveFailed;
+
+  /// No description provided for @recipeIngredientEditLinkFoodTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Link food item'**
+  String get recipeIngredientEditLinkFoodTitle;
+
+  /// No description provided for @recipeIngredientEditLinkSuppliesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Link supply item'**
+  String get recipeIngredientEditLinkSuppliesTitle;
+
+  /// No description provided for @recipeIngredientEditSearchFoodHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search food items…'**
+  String get recipeIngredientEditSearchFoodHint;
+
+  /// No description provided for @recipeIngredientEditSearchSuppliesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search supplies…'**
+  String get recipeIngredientEditSearchSuppliesHint;
+
+  /// No description provided for @recipeIngredientEditClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get recipeIngredientEditClearSearch;
+
+  /// No description provided for @recipeIngredientEditSearchFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not search pantry items.'**
+  String get recipeIngredientEditSearchFailed;
+
+  /// No description provided for @recipeIngredientEditNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching items found.'**
+  String get recipeIngredientEditNoMatches;
+
+  /// No description provided for @recipeIngredientEditSearchPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name to search pantry items.'**
+  String get recipeIngredientEditSearchPrompt;
+
+  /// No description provided for @recipeIngredientAvailabilityAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get recipeIngredientAvailabilityAvailable;
+
+  /// No description provided for @recipeIngredientAvailabilityPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Partially available'**
+  String get recipeIngredientAvailabilityPartial;
+
+  /// No description provided for @recipeIngredientAvailabilityMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing'**
+  String get recipeIngredientAvailabilityMissing;
+
+  /// No description provided for @recipeStepEditTitleAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add step'**
+  String get recipeStepEditTitleAdd;
+
+  /// No description provided for @recipeStepEditTitleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit step'**
+  String get recipeStepEditTitleEdit;
+
+  /// No description provided for @recipeStepEditTitleOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Title (optional)'**
+  String get recipeStepEditTitleOptional;
+
+  /// No description provided for @recipeStepEditInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Instructions or sub-steps'**
+  String get recipeStepEditInstructions;
+
+  /// No description provided for @recipeStepEditDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration (minutes)'**
+  String get recipeStepEditDuration;
+
+  /// No description provided for @recipeStepEditSubSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Sub-steps'**
+  String get recipeStepEditSubSteps;
+
+  /// No description provided for @recipeStepEditSubStepsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No sub-steps added.'**
+  String get recipeStepEditSubStepsEmpty;
+
+  /// No description provided for @recipeStepEditRemoveSubStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove sub-step'**
+  String get recipeStepEditRemoveSubStep;
+
+  /// No description provided for @recipeStepEditSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the step. Try again.'**
+  String get recipeStepEditSaveFailed;
+
+  /// No description provided for @recipeStepEditNoPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'No step photo attached.'**
+  String get recipeStepEditNoPhoto;
+
+  /// No description provided for @recipeStepEditPhotoAttached.
+  ///
+  /// In en, this message translates to:
+  /// **'Step photo attached.'**
+  String get recipeStepEditPhotoAttached;
+
+  /// No description provided for @recipeStepEditPhotoUploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Step photo uploaded.'**
+  String get recipeStepEditPhotoUploaded;
+
+  /// No description provided for @recipeStepEditPhotoUploadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not upload the step photo.'**
+  String get recipeStepEditPhotoUploadFailed;
+
+  /// No description provided for @recipeGallerySetCoverFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not set the cover photo.'**
+  String get recipeGallerySetCoverFailed;
+
+  /// No description provided for @recipeGalleryMovePrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Move photo backward'**
+  String get recipeGalleryMovePrevious;
+
+  /// No description provided for @recipeGalleryMoveNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Move photo forward'**
+  String get recipeGalleryMoveNext;
+
+  /// Screen-reader label for a recipe gallery photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe photo {index}'**
+  String recipeGalleryPhotoSemantics(int index);
+
+  /// Supporting text below the meal plan title.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan meals by day, then move the recipes you need to a shopping list.'**
+  String get mealPlanSubtitle;
+
+  /// Action that returns the calendar to today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get mealPlanToday;
+
+  /// Tooltip for moving to the previous month.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get mealPlanPreviousMonth;
+
+  /// Tooltip for moving to the next month.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get mealPlanNextMonth;
+
+  /// Screen-reader label while the meal plan month is loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading meal plan'**
+  String get mealPlanLoading;
+
+  /// Screen-reader label for the meal-slot color legend.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal types'**
+  String get mealPlanLegendTitle;
+
+  /// Title shown when the current meal-plan month fails to load.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this month'**
+  String get mealPlanLoadErrorTitle;
+
+  /// Explanation shown when the current meal-plan month fails to load.
+  ///
+  /// In en, this message translates to:
+  /// **'The calendar is still available. Check your connection and try again.'**
+  String get mealPlanLoadErrorBody;
+
+  /// Retry action for meal-plan loading failures.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get mealPlanRetry;
+
+  /// Empty-state title when a month has no planned meals.
+  ///
+  /// In en, this message translates to:
+  /// **'No meals planned this month'**
+  String get mealPlanNoMealsThisMonth;
+
+  /// Empty-state guidance when a month has no planned meals.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a day in the calendar to add your first meal.'**
+  String get mealPlanNoMealsThisMonthBody;
+
+  /// Compact count for additional meals hidden from a calendar cell.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count}'**
+  String mealPlanMoreMealsShort(int count);
+
+  /// Accessibility route name for the day details bottom sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal plan day'**
+  String get mealPlanDaySheetRouteName;
+
+  /// Title of the bulk add-to-shopping-list section.
+  ///
+  /// In en, this message translates to:
+  /// **'Add planned recipes to a list'**
+  String get mealPlanBulkTitle;
+
+  /// Explanation of the bulk add-to-shopping-list behavior.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date range. Each recipe is added once.'**
+  String get mealPlanBulkBody;
+
+  /// Tooltip for choosing the bulk-action start date.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose start date'**
+  String get mealPlanPickStartDate;
+
+  /// Tooltip for choosing the bulk-action end date.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose end date'**
+  String get mealPlanPickEndDate;
+
+  /// Additional warning when one or more recipe requests fail.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {1 recipe could not be added.} other {{count} recipes could not be added.}}'**
+  String mealPlanBulkFailed(int count);
+
+  /// Count of unique recipes in the selected date range.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {1 recipe in this range} other {{count} recipes in this range}}'**
+  String mealPlanRecipesInRange(int count);
+
+  /// Title of the day sheet for the selected localized date.
+  ///
+  /// In en, this message translates to:
+  /// **'Meals for {date}'**
+  String mealPlanMealsForDate(String date);
+
+  /// Supporting text in the meal-plan day sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Review the day or assign another recipe.'**
+  String get mealPlanDaySheetSubtitle;
+
+  /// Heading above meals already assigned to a day.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned meals'**
+  String get mealPlanPlannedMeals;
+
+  /// Empty state when the selected day has no meals.
+  ///
+  /// In en, this message translates to:
+  /// **'No meals are planned for this day.'**
+  String get mealPlanNoMealsForDay;
+
+  /// Label for the recipe selector.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe'**
+  String get mealPlanRecipeLabel;
+
+  /// Validation message when no recipe is selected.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a recipe.'**
+  String get mealPlanRecipeRequired;
+
+  /// Label for the meal-slot selector.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal type'**
+  String get mealPlanMealTypeLabel;
+
+  /// Message while recipes are loading in the day sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading recipes…'**
+  String get mealPlanRecipesLoading;
+
+  /// Message when recipes fail to load in the day sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load recipes. Check your connection and try again.'**
+  String get mealPlanRecipesLoadFailure;
+
+  /// Message when no recipes exist to assign.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a recipe before adding it to the meal plan.'**
+  String get mealPlanNoRecipes;
+
+  /// Confirmation after a meal is assigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal added to the plan.'**
+  String get mealPlanAssignSuccess;
+
+  /// Failure message when a meal cannot be assigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t add the meal. Try again.'**
+  String get mealPlanAssignFailure;
+
+  /// Title of the confirmation dialog for removing a planned meal.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove planned meal?'**
+  String get mealPlanRemoveTitle;
+
+  /// Confirmation text naming the recipe to remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {recipeName} from this day?'**
+  String mealPlanRemoveBody(String recipeName);
+
+  /// Destructive action that removes a planned meal.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove meal'**
+  String get mealPlanRemoveAction;
+
+  /// Tooltip for removing a named planned recipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {recipeName}'**
+  String mealPlanRemoveTooltip(String recipeName);
+
+  /// Confirmation after a planned meal is removed.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal removed from the plan.'**
+  String get mealPlanRemoveSuccess;
+
+  /// Failure message when a planned meal cannot be removed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t remove the meal. Try again.'**
+  String get mealPlanRemoveFailure;
 }
 
 class _AppLocalizationsDelegate

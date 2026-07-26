@@ -4875,5 +4875,1107 @@
         "type": "int"
       }
     }
+  },
+  "recipesTagsTitle": "Rezept-Tags",
+  "recipeTagsDescription": "Erstelle und verwalte Tags, um Rezepte zu ordnen und schneller zu finden.",
+  "@recipeTagsDescription": {
+    "description": "Supporting text for the recipe tags screen"
+  },
+  "recipeTagsAdd": "Tag hinzufügen",
+  "@recipeTagsAdd": {
+    "description": "Primary action to create a recipe tag"
+  },
+  "recipeTagsCount": "{count, plural, =0{Keine Tags} one{1 Tag} other{{count} Tags}}",
+  "@recipeTagsCount": {
+    "description": "Number of recipe tags",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeTagsListHeading": "Deine Tags",
+  "@recipeTagsListHeading": {
+    "description": "Heading above the recipe tag list"
+  },
+  "recipeTagsRecipeCount": "{count, plural, =0{In keinem Rezept verwendet} one{In 1 Rezept verwendet} other{In {count} Rezepten verwendet}}",
+  "@recipeTagsRecipeCount": {
+    "description": "Number of recipes using a tag",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeTagsEmptyTitle": "Keine Rezept-Tags",
+  "@recipeTagsEmptyTitle": {
+    "description": "Empty-state title for recipe tags"
+  },
+  "recipeTagsEmptyBody": "Füge ein Tag hinzu, um deine Rezepte zu organisieren.",
+  "@recipeTagsEmptyBody": {
+    "description": "Empty-state description for recipe tags"
+  },
+  "recipeTagsLoading": "Rezept-Tags werden geladen…",
+  "@recipeTagsLoading": {
+    "description": "Loading message for recipe tags"
+  },
+  "recipeTagsLoadError": "Rezept-Tags konnten nicht geladen werden. Versuche es erneut.",
+  "@recipeTagsLoadError": {
+    "description": "Safe error message when recipe tags cannot be loaded"
+  },
+  "recipeTagsMoreActions": "Weitere Aktionen für {name}",
+  "@recipeTagsMoreActions": {
+    "description": "Tooltip for a recipe tag overflow menu",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeTagsRename": "Umbenennen",
+  "@recipeTagsRename": {
+    "description": "Action to rename a recipe tag"
+  },
+  "recipeTagsDelete": "Löschen",
+  "@recipeTagsDelete": {
+    "description": "Action to delete a recipe tag"
+  },
+  "recipeTagsNewTitle": "Neues Tag",
+  "@recipeTagsNewTitle": {
+    "description": "Title of the create recipe tag editor"
+  },
+  "recipeTagsNewHelper": "Verwende einen kurzen, eindeutigen Namen, der in Rezeptfiltern verständlich ist.",
+  "@recipeTagsNewHelper": {
+    "description": "Helper text in the create recipe tag editor"
+  },
+  "recipeTagsEditTitle": "Tag umbenennen",
+  "@recipeTagsEditTitle": {
+    "description": "Title of the rename recipe tag editor"
+  },
+  "recipeTagsEditHelper": "Die Namensänderung wird überall übernommen, wo dieses Tag verwendet wird.",
+  "@recipeTagsEditHelper": {
+    "description": "Helper text in the rename recipe tag editor"
+  },
+  "recipeTagsNameLabel": "Tag-Name",
+  "@recipeTagsNameLabel": {
+    "description": "Label for the recipe tag name field"
+  },
+  "recipeTagsNameHint": "Zum Beispiel: Unter der Woche",
+  "@recipeTagsNameHint": {
+    "description": "Example hint for the recipe tag name field"
+  },
+  "recipeTagsNameRequired": "Gib einen Tag-Namen ein.",
+  "@recipeTagsNameRequired": {
+    "description": "Validation message for an empty recipe tag name"
+  },
+  "recipeTagsCreateAction": "Erstellen",
+  "@recipeTagsCreateAction": {
+    "description": "Submit action for creating a recipe tag"
+  },
+  "recipeTagsSaveAction": "Speichern",
+  "@recipeTagsSaveAction": {
+    "description": "Submit action for renaming a recipe tag"
+  },
+  "recipeTagsCreateError": "Das Tag konnte nicht erstellt werden. Versuche es erneut.",
+  "@recipeTagsCreateError": {
+    "description": "Safe error shown when creating a recipe tag fails"
+  },
+  "recipeTagsRenameError": "Das Tag konnte nicht umbenannt werden. Versuche es erneut.",
+  "@recipeTagsRenameError": {
+    "description": "Safe error shown when renaming a recipe tag fails"
+  },
+  "recipeTagsDeleteTitle": "„{name}“ löschen?",
+  "@recipeTagsDeleteTitle": {
+    "description": "Delete confirmation title for a recipe tag",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeTagsDeleteBody": "{count, plural, =0{Dieses Tag wird von keinem Rezept verwendet. Das Löschen kann nicht rückgängig gemacht werden.} one{Dieses Tag wird aus 1 Rezept entfernt. Das Rezept wird nicht gelöscht.} other{Dieses Tag wird aus {count} Rezepten entfernt. Die Rezepte werden nicht gelöscht.}}",
+  "@recipeTagsDeleteBody": {
+    "description": "Delete confirmation body explaining recipe impact",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeTagsDeleteConfirm": "Tag löschen",
+  "@recipeTagsDeleteConfirm": {
+    "description": "Destructive confirmation action for deleting a recipe tag"
+  },
+  "recipeTagsDeleteKeep": "Tag behalten",
+  "@recipeTagsDeleteKeep": {
+    "description": "Cancel action in recipe tag delete confirmation"
+  },
+  "recipeTagsDeleteError": "Das Tag konnte nicht gelöscht werden. Versuche es erneut.",
+  "@recipeTagsDeleteError": {
+    "description": "Safe error shown when deleting a recipe tag fails"
+  },
+  "recipeTagsCreated": "„{name}“ wurde erstellt.",
+  "@recipeTagsCreated": {
+    "description": "Success message after creating a recipe tag",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeTagsRenamed": "In „{name}“ umbenannt.",
+  "@recipeTagsRenamed": {
+    "description": "Success message after renaming a recipe tag",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeTagsDeleted": "„{name}“ wurde gelöscht.",
+  "@recipeTagsDeleted": {
+    "description": "Success message after deleting a recipe tag",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeTagsUpdatingSemantics": "{name} wird aktualisiert",
+  "@recipeTagsUpdatingSemantics": {
+    "description": "Screen-reader label while a recipe tag mutation is in progress",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeCardSemantics": "{name}. {readiness}. {coverage}. {missing}.",
+  "@recipeCardSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "readiness": {
+        "type": "String"
+      },
+      "coverage": {
+        "type": "String"
+      },
+      "missing": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeCardSemanticsWithoutReadiness": "{name}.",
+  "@recipeCardSemanticsWithoutReadiness": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+},
+  "recipeCreateTitle": "وصفة جديدة",
+  "recipeEditTitle": "تعديل الوصفة",
+  "recipeCreateSubtitle": "أضف المعلومات الأساسية أولًا، ثم حسّن المكونات والخطوات والصور لاحقًا.",
+  "recipeEditSubtitle": "حدّث تفاصيل الوصفة وأدر مكوناتها وخطواتها ومعرض صورها.",
+  "recipeCreateTabManual": "إدخال يدوي",
+  "recipeCreateTabImportUrl": "استيراد من رابط",
+  "recipeCreateTabImportJson": "استيراد JSON",
+  "recipeCreateSectionDetails": "تفاصيل الوصفة",
+  "recipeCreateSectionTiming": "الحصص والوقت",
+  "recipeCreateFieldName": "الاسم",
+  "recipeCreateFieldDescription": "الوصف",
+  "recipeCreateFieldInstructions": "طريقة التحضير",
+  "recipeCreateFieldInstructionsHint": "اكتب خطوات التحضير بالتفصيل…",
+  "recipeCreateFieldServings": "عدد الحصص",
+  "recipeCreateFieldPrep": "وقت التحضير (دقيقة)",
+  "recipeCreateFieldCook": "وقت الطهي (دقيقة)",
+  "recipeCreateFieldCategory": "الفئة",
+  "recipeCreateFieldNoCategory": "بلا فئة",
+  "recipeCreateCategoryLoading": "جارٍ تحميل الفئات…",
+  "recipeCreateCategoryLoadFailed": "تعذر تحميل الفئات. سيبقى اختيارك الحالي محفوظًا.",
+  "recipeCreateFieldCuisine": "المطبخ",
+  "recipeCreateFieldCuisineHint": "مثل: إيطالي",
+  "recipeCreateFieldCalories": "السعرات الحرارية (كيلوكالوري)",
+  "recipeCreateFieldCaloriesHint": "مثل: 450",
+  "recipeCreateFieldNutrition": "القيم الغذائية (لكل حصة)",
+  "recipeCreateFieldProtein": "البروتين (غ)",
+  "recipeCreateFieldFat": "الدهون (غ)",
+  "recipeCreateFieldCarbs": "الكربوهيدرات (غ)",
+  "recipeCreateFieldFiber": "الألياف (غ)",
+  "recipeCreateFieldSugar": "السكر (غ)",
+  "recipeCreateFieldSodium": "الصوديوم (ملغ)",
+  "recipeCreateFieldNotes": "ملاحظات ونصائح",
+  "recipeCreateFieldNotesHint": "أضف ملاحظات أو بدائل أو تنويعات…",
+  "recipeCreateSave": "حفظ الوصفة",
+  "recipeCreateSaving": "جارٍ الحفظ…",
+  "recipeCreateCancel": "إلغاء",
+  "recipeCreateRequired": "مطلوب",
+  "recipeCreateValidationWholeNumber": "أدخل عددًا صحيحًا.",
+  "recipeCreateValidationNumber": "أدخل رقمًا صالحًا.",
+  "recipeCreateValidationPositive": "أدخل رقمًا أكبر من صفر.",
+  "recipeCreateValidationNonNegative": "أدخل صفرًا أو رقمًا موجبًا.",
+  "recipeCreateImportUrl": "رابط الوصفة",
+  "recipeCreateImportUrlHint": "ألصق رابط الوصفة…",
+  "recipeCreateImportPreview": "معاينة",
+  "recipeCreatePreviewing": "جارٍ جلب المعاينة…",
+  "recipeCreateImportRecipe": "استيراد الوصفة",
+  "recipeCreateImporting": "جارٍ الاستيراد…",
+  "recipeCreateImportJsonHint": "ألصق بيانات JSON للوصفة هنا…",
+  "recipeCreateImportJsonAction": "استيراد",
+  "recipeCreateUrlSectionTitle": "الاستيراد من صفحة وصفة",
+  "recipeCreateUrlSectionBody": "ألصق رابط وصفة عامًا، وراجع التفاصيل المستخرجة، ثم استورد الوصفة.",
+  "recipeCreateUrlInvalid": "أدخل رابط HTTP أو HTTPS صالحًا.",
+  "recipeCreateJsonSectionTitle": "استيراد بيانات وصفة منظمة",
+  "recipeCreateJsonSectionBody": "ألصق كائن استيراد وصفة يطابق عقد الخادم الحالي.",
+  "recipeCreateJsonLabel": "JSON الوصفة",
+  "recipeCreateJsonEmpty": "ألصق بيانات JSON للوصفة قبل الاستيراد.",
+  "recipeCreateJsonInvalid": "بيانات JSON غير صالحة أو لا تطابق تنسيق استيراد الوصفة.",
+  "recipeCreatePreviewPartialWarning": "استخراج جزئي — راجع بعناية",
+  "recipeCreatePreviewPartialBody": "تمكنا من جلب العنوان والصورة فقط تلقائيًا. أكمل المكونات والخطوات أدناه.",
+  "recipeCreateScrapeFailed": "تعذر جلب الوصفة من هذا الرابط. تحقق من الرابط وحاول مرة أخرى.",
+  "recipeCreateImportFailed": "فشل الاستيراد. حاول مرة أخرى.",
+  "recipeCreateSaveFailed": "تعذر حفظ التغييرات. حاول مرة أخرى.",
+  "recipeCreateUpdatedSuccess": "تم تحديث الوصفة.",
+  "recipeCreatePickIngredient": "إضافة مكوّن",
+  "recipeCreateIngredientName": "الاسم",
+  "recipeCreateIngredientQty": "الكمية",
+  "recipeCreateIngredientUnit": "الوحدة",
+  "recipeCreateRemoveIngredient": "إزالة المكوّن",
+  "recipeCreateTagChip": "الوسوم",
+  "recipeCreateTagAdd": "إضافة وسم…",
+  "recipeCreateStepsEmpty": "لا توجد خطوات بعد.",
+  "recipeCreateDeleteIngredientTitle": "حذف المكوّن؟",
+  "recipeCreateDeleteIngredientBody": "سيُزال هذا المكوّن من الوصفة. لا يمكن التراجع عن ذلك.",
+  "recipeCreateDeleteStepTitle": "حذف الخطوة؟",
+  "recipeCreateDeleteStepBody": "ستُزال هذه الخطوة من الوصفة. لا يمكن التراجع عن ذلك.",
+  "recipeCreateEditIngredientTooltip": "تعديل المكوّن",
+  "recipeCreateDeleteIngredientTooltip": "حذف المكوّن",
+  "recipeCreateEditStepTooltip": "تعديل الخطوة",
+  "recipeCreateDeleteStepTooltip": "حذف الخطوة",
+  "recipeCreateReorderStepTooltip": "اسحب لإعادة ترتيب الخطوة",
+  "recipeCreateMoreActions": "إجراءات إضافية",
+  "recipeDetailIngredientOptional": "اختياري",
+  "recipeMinutesShort": "{n} د",
+  "@recipeMinutesShort": {"placeholders": {"n": {"type": "int"}}},
+  "@foodUnitName": {"placeholders": {"unit": {"type": "String"}}},
+  "recipeGalleryConfirmDeleteBody": "ستتم إزالة هذه الصورة من معرض الوصفة.",
+  "recipeGalleryCover": "صورة الغلاف",
+  "recipeGalleryReorderHint": "استخدم قائمة كل صورة لإعادة ترتيبها أو تعديلها.",
+  "recipeReadinessPartial": "جاهز جزئيًا",
+  "recipeReadinessNeedsLinking": "يحتاج إلى ربط",
+  "mealSlotBreakfast": "الفطور",
+  "recipeDetailDeleteRecipe": "حذف الوصفة",
+  "recipeDetailDeleteRecipeBody": "سيؤدي هذا إلى حذف الوصفة وجميع بياناتها نهائيًا. لا يمكن التراجع عن ذلك.",
+  "recipeDetailDeleteRecipeConfirm": "حذف الوصفة",
+  "recipeDetailDeleteRecipeKeep": "الاحتفاظ بالوصفة",
+  "recipeDetailDeletedSuccess": "تم حذف الوصفة",
+  "recipeDetailLoading": "جارٍ تحميل الوصفة…",
+  "recipeDetailError": "تعذر تحميل الوصفة.",
+  "recipeDetailRetry": "إعادة المحاولة",
+  "recipeDetailEdit": "تعديل",
+  "recipeDetailDelete": "حذف",
+  "recipeDetailSourceImported": "مستوردة",
+  "recipeDetailSourceUrl": "من رابط",
+  "recipeDetailSourceManual": "يدوية",
+  "recipeDetailServings": "الحصص",
+  "recipeDetailPrep": "التحضير",
+  "recipeDetailCook": "الطهي",
+  "recipeDetailInstructions": "التعليمات",
+  "recipeDetailIngredients": "المكونات",
+  "recipeDetailIngredientsEmpty": "لا توجد مكونات بعد.",
+  "recipeDetailSteps": "الخطوات",
+  "recipeDetailNotes": "ملاحظات ونصائح",
+  "recipeDetailTags": "الوسوم",
+  "recipeDetailRelatedRecipes": "وصفات مرتبطة",
+  "recipeDetailProtein": "البروتين (غ)",
+  "recipeDetailFat": "الدهون (غ)",
+  "recipeDetailCarbs": "الكربوهيدرات (غ)",
+  "recipeDetailFiber": "الألياف (غ)",
+  "recipeDetailSugar": "السكر (غ)",
+  "recipeDetailSodium": "الصوديوم (ملغ)",
+  "recipeDetailAdd": "إضافة",
+  "recipeDetailCancel": "إلغاء",
+  "recipeAddToListAll": "كل المكونات",
+  "recipeAddToListSelected": "المحددة فقط",
+  "recipeAddToListMissing": "المفقودة فقط",
+  "recipeAddToListAction": "إضافة إلى القائمة",
+  "recipeAddToListSummary": "تمت إضافة {created} وتخطي {skipped}",
+  "@recipeAddToListSummary": {
+    "placeholders": {
+      "created": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeStepEditCancel": "إلغاء",
+  "recipeStepEditProvideInstructions": "أضف تعليمات أو خطوة فرعية واحدة على الأقل.",
+  "recipeStepEditSaveAndAddAnother": "حفظ وإضافة أخرى",
+  "recipeReadinessBadgeText": "الجاهزية: يتوفر {availableCount} من أصل {requiredCount} من المكونات",
+  "@recipeReadinessBadgeText": {
+    "placeholders": {
+      "availableCount": {
+        "type": "int"
+      },
+      "requiredCount": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeIngredientEditUnlink": "إلغاء الربط",
+  "recipeIngredientEditOptional": "اختياري",
+  "recipeIngredientEditCancel": "إلغاء",
+  "recipeIngredientEditSaveAndAddAnother": "حفظ وإضافة آخر",
+  "recipeIngredientEditNone": "بدون",
+  "recipeIngredientEditFood": "طعام",
+  "recipeIngredientEditSupplies": "مستلزمات",
+  "recipeGallerySave": "حفظ",
+  "recipeGalleryCancel": "إلغاء",
+  "imageViewerEditSynced": "تم حفظ تعديلات الصورة",
+  "imageViewerEditSyncFailed": "تعذر حفظ تعديلات الصورة",
+  "recipeDetailActions": "إجراءات الوصفة",
+  "recipeDetailAddToPlan": "إضافة إلى خطة الوجبات",
+  "recipeDetailAddToPlanDialogDesc": "جدول هذه الوصفة لتاريخ ووجبة محددين.",
+  "recipeDetailAddToPlanDialogTitle": "إضافة إلى خطة الوجبات",
+  "recipeDetailAddToPlanError": "تعذرت إضافة الوصفة إلى خطة الوجبات. حاول مرة أخرى.",
+  "recipeDetailAddToPlanSuccess": "تمت الإضافة إلى خطة الوجبات",
+  "recipeDetailCoverPlaceholder": "لا توجد صورة غلاف",
+  "recipeDetailDeleteFailed": "تعذر حذف الوصفة. حاول مرة أخرى.",
+  "recipeDetailDeleteIngredientBody": "ستتم إزالة «{name}» من هذه الوصفة.",
+  "@recipeDetailDeleteIngredientBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeDetailDeleteIngredientConfirm": "حذف المكوّن",
+  "recipeDetailDeleteIngredientTitle": "حذف «{name}»؟",
+  "@recipeDetailDeleteIngredientTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeDetailDeleteIngredientTooltip": "حذف {name}",
+  "@recipeDetailDeleteIngredientTooltip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeDetailDeleteStepBody": "ستتم إزالة الخطوة {number} من هذه الوصفة.",
+  "@recipeDetailDeleteStepBody": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeDetailDeleteStepConfirm": "حذف الخطوة",
+  "recipeDetailDeleteStepTitle": "حذف الخطوة {number}؟",
+  "@recipeDetailDeleteStepTitle": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeDetailDeleteStepTooltip": "حذف الخطوة {number}",
+  "@recipeDetailDeleteStepTooltip": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeDetailDragStep": "إعادة ترتيب الخطوة {number}",
+  "@recipeDetailDragStep": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeDetailEditIngredientTooltip": "تعديل {name}",
+  "@recipeDetailEditIngredientTooltip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeDetailEditNotes": "تعديل الملاحظات",
+  "recipeDetailEditStepTooltip": "تعديل الخطوة {number}",
+  "@recipeDetailEditStepTooltip": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeDetailFavoriteAdd": "إضافة إلى المفضلة",
+  "recipeDetailFavoriteRemove": "إزالة من المفضلة",
+  "recipeDetailIngredientAvailable": "متوفر",
+  "recipeDetailIngredientMissing": "مفقود",
+  "recipeDetailIngredientOptional": "اختياري",
+  "recipeDetailIngredientPartial": "متوفر جزئيًا",
+  "recipeDetailKeep": "إبقاء",
+  "recipeDetailMealPlanDate": "التاريخ",
+  "recipeDetailMealPlanMeal": "الوجبة",
+  "recipeDetailMealPlanNotes": "ملاحظات (اختياري)",
+  "recipeDetailMealPlanNotesHint": "مثال: استخدام بقايا الدجاج",
+  "recipeDetailNotesEmpty": "لا توجد ملاحظات بعد.",
+  "recipeDetailNotesSaveFailed": "تعذر حفظ الملاحظات. ما زالت تعديلاتك موجودة.",
+  "recipeDetailNotesSaveSuccess": "تم حفظ الملاحظات",
+  "recipeDetailNutritionFacts": "القيم الغذائية",
+  "recipeDetailOpenCoverPhoto": "فتح صورة الغلاف",
+  "recipeDetailOpenRelatedRecipe": "فتح الوصفة المرتبطة {name}",
+  "@recipeDetailOpenRelatedRecipe": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeDetailOpenStepPhoto": "فتح صورة الخطوة {number}",
+  "@recipeDetailOpenStepPhoto": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeDetailRefreshError": "تعذر تحديث بعض بيانات الوصفة. ما زالت المعلومات المحمّلة سابقًا معروضة.",
+  "recipeDetailRelatedEmpty": "لا توجد وصفات مرتبطة بعد.",
+  "recipeDetailSaveNotes": "حفظ الملاحظات",
+  "recipeDetailStatCalories": "سعرة",
+  "recipeDetailStatCuisine": "المطبخ",
+  "recipeDetailStatTotalTime": "الوقت الإجمالي",
+  "recipeDetailStepNumber": "الخطوة {number}",
+  "@recipeDetailStepNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeDetailStepsEmpty": "لا توجد خطوات بعد.",
+  "recipeMinutesShort": "{n, plural, =0 {0 د} =1 {دقيقة واحدة} =2 {دقيقتان} few {{n} دقائق} many {{n} دقيقة} other {{n} دقيقة}}",
+  "@recipeMinutesShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeLinksSearchError": "تعذر البحث في الوصفات. حاول مرة أخرى.",
+  "recipeLinksLinkError": "تعذر ربط هذه الوصفة. حاول مرة أخرى.",
+  "recipeLinksClearSearch": "مسح البحث",
+  "recipeLinksSearching": "جارٍ البحث في الوصفات",
+  "recipeLinksSearchPrompt": "ابحث باسم الوصفة لإضافة رابط.",
+  "recipeAddToListTitle": "إضافة المكونات إلى قائمة تسوق",
+  "recipeAddToListNoActiveLists": "لا توجد قوائم تسوق نشطة. أنشئ قائمة أولًا.",
+  "recipeAddToListShoppingListLabel": "قائمة التسوق",
+  "recipeAddToListServingsLabel": "الحصص",
+  "recipeAddToListServingsInvalid": "أدخل عددًا صحيحًا أكبر من صفر.",
+  "recipeAddToListModeLabel": "ما الذي تريد إضافته؟",
+  "recipeAddToListIngredientsLabel": "المكونات",
+  "recipeAddToListQuantityLabel": "الكمية",
+  "recipeAddToListQuantityInvalid": "أدخل صفرًا أو رقمًا موجبًا.",
+  "recipeAddToListFailure": "تعذرت إضافة المكونات. راجع القيم وحاول مرة أخرى.",
+  "recipeIngredientAdd": "إضافة",
+  "recipeIngredientAddTitle": "إضافة مكوّن",
+  "recipeIngredientChangeLink": "تغيير",
+  "recipeIngredientEditTitle": "تعديل المكوّن",
+  "recipeIngredientLinkFoodTitle": "ربط عنصر غذائي",
+  "recipeIngredientLinkNoMatches": "لا توجد عناصر مطابقة.",
+  "recipeIngredientLinkSearchPrompt": "ابحث باسم العنصر.",
+  "recipeIngredientLinkSearching": "جارٍ البحث في العناصر",
+  "recipeIngredientLinkSuppliesTitle": "ربط عنصر من المستلزمات",
+  "recipeIngredientLinkTitle": "الربط بالمخزون",
+  "recipeIngredientNameLabel": "الاسم",
+  "recipeIngredientNameRequired": "أدخل اسم المكوّن.",
+  "recipeIngredientNoLinkedItem": "لم يتم اختيار عنصر",
+  "recipeIngredientPickLink": "اختيار",
+  "recipeIngredientQuantityInvalid": "أدخل صفرًا أو رقمًا موجبًا.",
+  "recipeIngredientQuantityLabel": "الكمية",
+  "recipeIngredientSave": "حفظ",
+  "recipeIngredientSaveFailed": "تعذر حفظ المكوّن. حاول مرة أخرى.",
+  "recipeIngredientSearchFoodHint": "البحث في المواد الغذائية…",
+  "recipeIngredientSearchSuppliesHint": "البحث في المستلزمات…",
+  "recipeIngredientUnitLabel": "الوحدة",
+  "recipeIngredientUnlinkedHelp": "هذا المكوّن غير مرتبط بالمخزون، لذلك قد تتطلب الجاهزية مراجعة يدوية.",
+  "recipeIngredientLinkSearchFailed": "تعذر البحث في عناصر المخزون. حاول مرة أخرى.",
+  "recipeStepAdd": "إضافة",
+  "recipeStepAddTitle": "إضافة خطوة",
+  "recipeStepDurationInvalid": "أدخل صفرًا أو عددًا صحيحًا موجبًا.",
+  "recipeStepDurationLabel": "المدة (بالدقائق)",
+  "recipeStepEditTitle": "تعديل الخطوة",
+  "recipeStepInstructionsHelp": "اختياري عند إضافة خطوة فرعية واحدة على الأقل.",
+  "recipeStepInstructionsLabel": "التعليمات",
+  "recipeStepPhotoAttached": "توجد صورة مرفقة بهذه الخطوة.",
+  "recipeStepPhotoUploadFailed": "تعذر رفع صورة الخطوة. حاول مرة أخرى.",
+  "recipeStepPhotoUploadSuccess": "تم رفع صورة الخطوة",
+  "recipeStepRemoveSubStep": "إزالة الخطوة الفرعية {number}",
+  "@recipeStepRemoveSubStep": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeStepSave": "حفظ",
+  "recipeStepSaveFailed": "تعذر حفظ الخطوة. حاول مرة أخرى.",
+  "recipeStepSubStepNumber": "الخطوة الفرعية {number}",
+  "@recipeStepSubStepNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeStepSubStepsTitle": "الخطوات الفرعية",
+  "recipeStepTitleLabel": "العنوان (اختياري)",
+  "recipeGalleryCaptionSaveFailed": "تعذر حفظ وصف الصورة. حاول مرة أخرى.",
+  "recipeGalleryDeleteFailed": "تعذر حذف الصورة. حاول مرة أخرى.",
+  "recipeGalleryMoveEarlier": "نقل إلى موضع أسبق",
+  "recipeGalleryMoveLater": "نقل إلى موضع لاحق",
+  "recipeGalleryPhotoActions": "إجراءات الصورة",
+  "recipeGalleryPhotoLabel": "صورة الوصفة {number}",
+  "@recipeGalleryPhotoLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeGalleryReplaceFailed": "تعذر استبدال الصورة. حاول مرة أخرى.",
+  "recipeGalleryReplaceSuccess": "تم استبدال الصورة",
+  "recipeGalleryUploadFailed": "تعذر رفع الصورة. حاول مرة أخرى.",
+  "recipeGalleryUploadSuccess": "تم رفع الصورة",
+  "recipeMinutesShort": "{n} د",
+  "recipeCreateSubtitle": "أنشئ وصفة يدويًا أو استوردها من مصدر آخر.",
+  "recipeCreateEditSubtitle": "حدّث تفاصيل الوصفة وأدر مكوناتها وخطواتها وصورها.",
+  "recipeCreateEditSuccess": "تم تحديث الوصفة.",
+  "recipeCreateUrlSectionTitle": "الاستيراد من موقع ويب",
+  "recipeCreateUrlSectionBody": "ألصق رابط وصفة عامًا، وراجع التفاصيل المستخرجة، ثم استورد الوصفة.",
+  "recipeCreateJsonSectionTitle": "استيراد JSON للوصفة",
+  "recipeCreateJsonSectionBody": "ألصق كائن وصفة صالحًا تم تصديره. لن يتم استيراد البيانات غير الصالحة أو غير المدعومة.",
+  "recipeCreateJsonLabel": "JSON الوصفة",
+  "recipeCreateJsonEmpty": "ألصق كائن JSON لاستيراده.",
+  "recipeCreateJsonInvalid": "ملف JSON غير صالح أو لا يطابق تنسيق الوصفة.",
+  "recipeCreateImportUrlInvalid": "أدخل رابط HTTP أو HTTPS صالحًا.",
+  "recipeCreateStepsEmpty": "لا توجد خطوات بعد.",
+  "recipeCreateKeep": "إبقاء",
+  "recipeCreateDeleteIngredientTitle": "حذف المكوّن؟",
+  "recipeCreateDeleteIngredientBody": "ستتم إزالة هذا المكوّن من الوصفة.",
+  "recipeCreateDeleteIngredientAction": "حذف المكوّن",
+  "recipeCreateDeleteIngredientTooltip": "حذف المكوّن",
+  "recipeCreateEditIngredientTooltip": "تعديل المكوّن",
+  "recipeCreateDeleteStepTitle": "حذف الخطوة؟",
+  "recipeCreateDeleteStepBody": "ستتم إزالة هذه الخطوة من الوصفة.",
+  "recipeCreateDeleteStepAction": "حذف الخطوة",
+  "recipeCreateDeleteStepTooltip": "حذف الخطوة",
+  "recipeCreateEditStepTooltip": "تعديل الخطوة",
+  "recipeCreateReorderStepTooltip": "اسحب لإعادة ترتيب الخطوة",
+  "recipeCreateSectionBasics": "تفاصيل الوصفة",
+  "recipeCreateSectionBasicsBody": "أضف الاسم والوصف وتعليمات الطهي.",
+  "recipeCreateSectionTiming": "الكمية والوقت",
+  "recipeCreateSectionTimingBody": "حدّد عدد الحصص ووقت التحضير ووقت الطهي.",
+  "recipeCreateSectionClassification": "التصنيف",
+  "recipeCreateSectionClassificationBody": "نظّم الوصفة حسب الفئة والمطبخ.",
+  "recipeCreateSectionNutritionBody": "قيم غذائية اختيارية لكل حصة.",
+  "recipeCreateSectionNotesBody": "أضف البدائل أو التنويعات أو أي ملاحظات مفيدة.",
+  "recipeCreateFieldCategory": "الفئة",
+  "recipeCreateCategoryNone": "بدون فئة",
+  "recipeCreateCategoryUnavailable": "الفئة الحالية",
+  "recipeCreateCategoryLoadFailed": "تعذر تحميل الفئات. تم الاحتفاظ بالاختيار الحالي.",
+  "recipeCreateValidationPositiveWholeNumber": "أدخل عددًا صحيحًا أكبر من 0.",
+  "recipeCreateValidationNonNegativeWholeNumber": "أدخل عددًا صحيحًا يساوي 0 أو أكثر.",
+  "recipeCreateValidationNonNegativeNumber": "أدخل رقمًا يساوي 0 أو أكثر.",
+  "recipeCreateRequiredFieldSemantics": "حقل مطلوب",
+  "recipeCreateTagAddAction": "إضافة وسم",
+  "recipeIngredientEditTitleAdd": "إضافة مكوّن",
+  "recipeIngredientEditTitleEdit": "تعديل المكوّن",
+  "recipeIngredientEditName": "الاسم",
+  "recipeIngredientEditQuantity": "الكمية",
+  "recipeIngredientEditUnit": "الوحدة",
+  "recipeIngredientEditQuantityInvalid": "أدخل كمية أكبر من 0.",
+  "recipeIngredientEditLinkTitle": "الربط بالمخزون",
+  "recipeIngredientEditUnlinkedHelp": "غير مرتبط. ستوضح جاهزية الوصفة أن الربط مطلوب.",
+  "recipeIngredientEditNoItemSelected": "لم يتم تحديد عنصر",
+  "recipeIngredientEditPick": "اختيار",
+  "recipeIngredientEditChange": "تغيير",
+  "recipeIngredientEditSaveFailed": "تعذر حفظ المكوّن. حاول مرة أخرى.",
+  "recipeIngredientEditLinkFoodTitle": "ربط عنصر غذائي",
+  "recipeIngredientEditLinkSuppliesTitle": "ربط عنصر من المستلزمات",
+  "recipeIngredientEditSearchFoodHint": "ابحث في المواد الغذائية…",
+  "recipeIngredientEditSearchSuppliesHint": "ابحث في المستلزمات…",
+  "recipeIngredientEditClearSearch": "مسح البحث",
+  "recipeIngredientEditSearchFailed": "تعذر البحث في عناصر المخزون.",
+  "recipeIngredientEditNoMatches": "لم يتم العثور على عناصر مطابقة.",
+  "recipeIngredientEditSearchPrompt": "أدخل اسمًا للبحث في عناصر المخزون.",
+  "recipeIngredientAvailabilityAvailable": "متوفر",
+  "recipeIngredientAvailabilityPartial": "متوفر جزئيًا",
+  "recipeIngredientAvailabilityMissing": "غير متوفر",
+  "recipeStepEditTitleAdd": "إضافة خطوة",
+  "recipeStepEditTitleEdit": "تعديل الخطوة",
+  "recipeStepEditTitleOptional": "العنوان (اختياري)",
+  "recipeStepEditInstructions": "التعليمات أو الخطوات الفرعية",
+  "recipeStepEditDuration": "المدة (بالدقائق)",
+  "recipeStepEditSubSteps": "الخطوات الفرعية",
+  "recipeStepEditSubStepsEmpty": "لم تتم إضافة خطوات فرعية.",
+  "recipeStepEditRemoveSubStep": "إزالة الخطوة الفرعية",
+  "recipeStepEditSaveFailed": "تعذر حفظ الخطوة. حاول مرة أخرى.",
+  "recipeStepEditNoPhoto": "لا توجد صورة مرفقة بالخطوة.",
+  "recipeStepEditPhotoAttached": "توجد صورة مرفقة بالخطوة.",
+  "recipeStepEditPhotoUploaded": "تم رفع صورة الخطوة.",
+  "recipeStepEditPhotoUploadFailed": "تعذر رفع صورة الخطوة.",
+  "recipeGalleryUploadFailed": "تعذر رفع الصورة.",
+  "recipeGalleryReplaceSuccess": "تم استبدال الصورة.",
+  "recipeGalleryReplaceFailed": "تعذر استبدال الصورة.",
+  "recipeGalleryCaptionSaveFailed": "تعذر حفظ وصف الصورة.",
+  "recipeGalleryDeleteFailed": "تعذر حذف الصورة.",
+  "recipeGallerySetCoverFailed": "تعذر تعيين صورة الغلاف.",
+  "recipeGalleryMovePrevious": "نقل الصورة إلى الخلف",
+  "recipeGalleryMoveNext": "نقل الصورة إلى الأمام",
+  "recipeGalleryPhotoSemantics": "صورة الوصفة {index}",
+  "@recipeGalleryPhotoSemantics": {
+    "description": "Screen-reader label for a recipe gallery photo.",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeIngredientsTitle": "المكونات",
+  "recipeStepsTitle": "الخطوات",
+  "recipeGalleryTitle": "المعرض",
+  "recipeGalleryAdd": "إضافة صورة",
+  "recipeGallerySetCover": "تعيين كغلاف",
+  "recipeGalleryEditCaption": "تعديل وصف الصورة",
+  "recipeGalleryReplaceImage": "استبدال الصورة",
+  "recipeGalleryDelete": "حذف الصورة",
+  "recipeGalleryConfirmDeleteTitle": "حذف الصورة؟",
+  "recipeGalleryConfirmDeleteBody": "ستتم إزالة هذه الصورة من معرض الوصفة.",
+  "recipeGalleryCaptionHint": "وصف الصورة (اختياري)",
+  "recipeGalleryCover": "الغلاف",
+  "recipeGalleryReorderHint": "اضغط مطولًا لفتح القائمة واستخدم الأسهم لإعادة الترتيب",
+  "recipeGallerySave": "حفظ",
+  "recipeGalleryCancel": "إلغاء",
+  "recipeStepAddSubStep": "إضافة خطوة فرعية",
+  "recipeStepSubStepHint": "نص الخطوة الفرعية",
+  "recipeStepUploadPhoto": "رفع صورة",
+  "recipeStepEditCancel": "إلغاء",
+  "recipeStepEditProvideInstructions": "أدخل تعليمات أو خطوات فرعية.",
+  "recipeStepEditSaveAndAddAnother": "حفظ وإضافة أخرى",
+  "recipeIngredientEditUnlink": "إلغاء الربط",
+  "recipeIngredientEditOptional": "اختياري",
+  "recipeIngredientEditCancel": "إلغاء",
+  "recipeIngredientEditSaveAndAddAnother": "حفظ وإضافة أخرى",
+  "recipeIngredientEditNone": "بدون",
+  "recipeIngredientEditFood": "مواد غذائية",
+  "recipeIngredientEditSupplies": "مستلزمات",
+  "recipeCreateTitle": "وصفة جديدة",
+  "recipeEditTitle": "تعديل الوصفة",
+  "recipeCreateTabManual": "يدوي",
+  "recipeCreateTabImportUrl": "استيراد رابط",
+  "recipeCreateTabImportJson": "استيراد JSON",
+  "recipeCreateFieldName": "الاسم",
+  "recipeCreateFieldDescription": "الوصف",
+  "recipeCreateFieldInstructions": "التعليمات",
+  "recipeCreateFieldInstructionsHint": "تعليمات الطهي خطوة بخطوة…",
+  "recipeCreateFieldServings": "الحصص",
+  "recipeCreateFieldPrep": "وقت التحضير (دقيقة)",
+  "recipeCreateFieldCook": "وقت الطهي (دقيقة)",
+  "recipeCreateFieldCuisine": "المطبخ",
+  "recipeCreateFieldCuisineHint": "مثل: إيطالي",
+  "recipeCreateFieldCalories": "السعرات الحرارية (كيلوكالوري)",
+  "recipeCreateFieldCaloriesHint": "مثل: 450",
+  "recipeCreateFieldNutrition": "القيم الغذائية (لكل حصة)",
+  "recipeCreateFieldNotes": "ملاحظات ونصائح",
+  "recipeCreateFieldNotesHint": "أضف ملاحظات أو بدائل أو تنويعات…",
+  "recipeCreateSave": "حفظ الوصفة",
+  "recipeCreateCancel": "إلغاء",
+  "recipeCreateRequired": "مطلوب",
+  "recipeCreateImportUrl": "رابط الوصفة",
+  "recipeCreateImportUrlHint": "ألصق رابط الوصفة…",
+  "recipeCreateImportPreview": "معاينة",
+  "recipeCreateImportRecipe": "استيراد الوصفة",
+  "recipeCreateImporting": "جارٍ الاستيراد…",
+  "recipeCreateImportJsonHint": "ألصق JSON الوصفة هنا…",
+  "recipeCreateImportJsonAction": "استيراد",
+  "recipeCreatePreviewPartialWarning": "استخراج جزئي — راجع بعناية",
+  "recipeCreatePreviewPartialBody": "تمكنا من استخراج العنوان والصورة فقط تلقائيًا. أكمل المكونات والخطوات أدناه.",
+  "recipeCreateScrapeFailed": "تعذر جلب الوصفة من هذا الرابط. تحقق من الرابط وحاول مرة أخرى.",
+  "recipeCreateImportFailed": "فشل الاستيراد. حاول مرة أخرى.",
+  "recipeCreateSaveFailed": "تعذر حفظ التغييرات. حاول مرة أخرى.",
+  "recipeCreatePickIngredient": "إضافة مكوّن",
+  "recipeCreateIngredientName": "الاسم",
+  "recipeCreateIngredientQty": "الكمية",
+  "recipeCreateIngredientUnit": "الوحدة",
+  "recipeCreateRemoveIngredient": "إزالة المكوّن",
+  "recipeCreateTagChip": "الوسوم",
+  "recipeCreateTagAdd": "إضافة وسم…",
+  "recipeCreateInstructionsRequired": "التعليمات مطلوبة.",
+  "recipeDetailLoading": "جارٍ تحميل الوصفة…",
+  "recipeDetailError": "تعذر تحميل الوصفة.",
+  "recipeDetailRetry": "إعادة المحاولة",
+  "recipeDetailIngredientsEmpty": "لا توجد مكونات بعد.",
+  "recipeDetailAdd": "إضافة",
+  "recipeDetailSave": "حفظ",
+  "recipeDetailProtein": "البروتين (غ)",
+  "recipeDetailFat": "الدهون (غ)",
+  "recipeDetailCarbs": "الكربوهيدرات (غ)",
+  "recipeDetailFiber": "الألياف (غ)",
+  "recipeDetailSugar": "السكر (غ)",
+  "recipeDetailSodium": "الصوديوم (ملغ)",
+  "recipeMinutesShort": "{n} د",
+  "recipeCreateSubtitle": "أنشئ وصفة يدويًا أو استوردها من مصدر آخر.",
+  "recipeCreateEditSubtitle": "حدّث تفاصيل الوصفة وأدر مكوناتها وخطواتها وصورها.",
+  "recipeCreateEditSuccess": "تم تحديث الوصفة.",
+  "recipeCreateUrlSectionTitle": "الاستيراد من موقع ويب",
+  "recipeCreateUrlSectionBody": "ألصق رابط وصفة عامًا، وراجع التفاصيل المستخرجة، ثم استورد الوصفة.",
+  "recipeCreateJsonSectionTitle": "استيراد JSON للوصفة",
+  "recipeCreateJsonSectionBody": "ألصق كائن وصفة صالحًا تم تصديره. لن يتم استيراد البيانات غير الصالحة أو غير المدعومة.",
+  "recipeCreateJsonLabel": "JSON الوصفة",
+  "recipeCreateJsonEmpty": "ألصق كائن JSON لاستيراده.",
+  "recipeCreateJsonInvalid": "ملف JSON غير صالح أو لا يطابق تنسيق الوصفة.",
+  "recipeCreateImportUrlInvalid": "أدخل رابط HTTP أو HTTPS صالحًا.",
+  "recipeCreateStepsEmpty": "لا توجد خطوات بعد.",
+  "recipeCreateKeep": "إبقاء",
+  "recipeCreateDeleteIngredientTitle": "حذف المكوّن؟",
+  "recipeCreateDeleteIngredientBody": "ستتم إزالة هذا المكوّن من الوصفة.",
+  "recipeCreateDeleteIngredientAction": "حذف المكوّن",
+  "recipeCreateDeleteIngredientTooltip": "حذف المكوّن",
+  "recipeCreateEditIngredientTooltip": "تعديل المكوّن",
+  "recipeCreateDeleteStepTitle": "حذف الخطوة؟",
+  "recipeCreateDeleteStepBody": "ستتم إزالة هذه الخطوة من الوصفة.",
+  "recipeCreateDeleteStepAction": "حذف الخطوة",
+  "recipeCreateDeleteStepTooltip": "حذف الخطوة",
+  "recipeCreateEditStepTooltip": "تعديل الخطوة",
+  "recipeCreateReorderStepTooltip": "اسحب لإعادة ترتيب الخطوة",
+  "recipeCreateSectionBasics": "تفاصيل الوصفة",
+  "recipeCreateSectionBasicsBody": "أضف الاسم والوصف وتعليمات الطهي.",
+  "recipeCreateSectionTiming": "الكمية والوقت",
+  "recipeCreateSectionTimingBody": "حدّد عدد الحصص ووقت التحضير ووقت الطهي.",
+  "recipeCreateSectionClassification": "التصنيف",
+  "recipeCreateSectionClassificationBody": "نظّم الوصفة حسب الفئة والمطبخ.",
+  "recipeCreateSectionNutritionBody": "قيم غذائية اختيارية لكل حصة.",
+  "recipeCreateSectionNotesBody": "أضف البدائل أو التنويعات أو أي ملاحظات مفيدة.",
+  "recipeCreateFieldCategory": "الفئة",
+  "recipeCreateCategoryNone": "بدون فئة",
+  "recipeCreateCategoryUnavailable": "الفئة الحالية",
+  "recipeCreateCategoryLoadFailed": "تعذر تحميل الفئات. تم الاحتفاظ بالاختيار الحالي.",
+  "recipeCreateValidationPositiveWholeNumber": "أدخل عددًا صحيحًا أكبر من 0.",
+  "recipeCreateValidationNonNegativeWholeNumber": "أدخل عددًا صحيحًا يساوي 0 أو أكثر.",
+  "recipeCreateValidationNonNegativeNumber": "أدخل رقمًا يساوي 0 أو أكثر.",
+  "recipeCreateRequiredFieldSemantics": "حقل مطلوب",
+  "recipeCreateTagAddAction": "إضافة وسم",
+  "recipeIngredientEditTitleAdd": "إضافة مكوّن",
+  "recipeIngredientEditTitleEdit": "تعديل المكوّن",
+  "recipeIngredientEditName": "الاسم",
+  "recipeIngredientEditQuantity": "الكمية",
+  "recipeIngredientEditUnit": "الوحدة",
+  "recipeIngredientEditQuantityInvalid": "أدخل كمية أكبر من 0.",
+  "recipeIngredientEditLinkTitle": "الربط بالمخزون",
+  "recipeIngredientEditUnlinkedHelp": "غير مرتبط. ستوضح جاهزية الوصفة أن الربط مطلوب.",
+  "recipeIngredientEditNoItemSelected": "لم يتم تحديد عنصر",
+  "recipeIngredientEditPick": "اختيار",
+  "recipeIngredientEditChange": "تغيير",
+  "recipeIngredientEditSaveFailed": "تعذر حفظ المكوّن. حاول مرة أخرى.",
+  "recipeIngredientEditLinkFoodTitle": "ربط عنصر غذائي",
+  "recipeIngredientEditLinkSuppliesTitle": "ربط عنصر من المستلزمات",
+  "recipeIngredientEditSearchFoodHint": "ابحث في المواد الغذائية…",
+  "recipeIngredientEditSearchSuppliesHint": "ابحث في المستلزمات…",
+  "recipeIngredientEditClearSearch": "مسح البحث",
+  "recipeIngredientEditSearchFailed": "تعذر البحث في عناصر المخزون.",
+  "recipeIngredientEditNoMatches": "لم يتم العثور على عناصر مطابقة.",
+  "recipeIngredientEditSearchPrompt": "أدخل اسمًا للبحث في عناصر المخزون.",
+  "recipeIngredientAvailabilityAvailable": "متوفر",
+  "recipeIngredientAvailabilityPartial": "متوفر جزئيًا",
+  "recipeIngredientAvailabilityMissing": "غير متوفر",
+  "recipeStepEditTitleAdd": "إضافة خطوة",
+  "recipeStepEditTitleEdit": "تعديل الخطوة",
+  "recipeStepEditTitleOptional": "العنوان (اختياري)",
+  "recipeStepEditInstructions": "التعليمات أو الخطوات الفرعية",
+  "recipeStepEditDuration": "المدة (بالدقائق)",
+  "recipeStepEditSubSteps": "الخطوات الفرعية",
+  "recipeStepEditSubStepsEmpty": "لم تتم إضافة خطوات فرعية.",
+  "recipeStepEditRemoveSubStep": "إزالة الخطوة الفرعية",
+  "recipeStepEditSaveFailed": "تعذر حفظ الخطوة. حاول مرة أخرى.",
+  "recipeStepEditNoPhoto": "لا توجد صورة مرفقة بالخطوة.",
+  "recipeStepEditPhotoAttached": "توجد صورة مرفقة بالخطوة.",
+  "recipeStepEditPhotoUploaded": "تم رفع صورة الخطوة.",
+  "recipeStepEditPhotoUploadFailed": "تعذر رفع صورة الخطوة.",
+  "recipeGalleryUploadFailed": "تعذر رفع الصورة.",
+  "recipeGalleryReplaceSuccess": "تم استبدال الصورة.",
+  "recipeGalleryReplaceFailed": "تعذر استبدال الصورة.",
+  "recipeGalleryCaptionSaveFailed": "تعذر حفظ وصف الصورة.",
+  "recipeGalleryDeleteFailed": "تعذر حذف الصورة.",
+  "recipeGallerySetCoverFailed": "تعذر تعيين صورة الغلاف.",
+  "recipeGalleryMovePrevious": "نقل الصورة إلى الخلف",
+  "recipeGalleryMoveNext": "نقل الصورة إلى الأمام",
+  "recipeGalleryPhotoSemantics": "صورة الوصفة {index}",
+  "@recipeGalleryPhotoSemantics": {
+    "description": "Screen-reader label for a recipe gallery photo.",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "mealPlanTitle": "خطة الوجبات",
+  "@mealPlanTitle": {
+    "description": "Title of the meal plan calendar screen."
+  },
+  "mealPlanSubtitle": "خطط للوجبات حسب اليوم، ثم أضف الوصفات التي تحتاجها إلى قائمة التسوق.",
+  "@mealPlanSubtitle": {
+    "description": "Supporting text below the meal plan title."
+  },
+  "mealPlanToday": "اليوم",
+  "@mealPlanToday": {
+    "description": "Action that returns the calendar to today."
+  },
+  "mealPlanPreviousMonth": "الشهر السابق",
+  "@mealPlanPreviousMonth": {
+    "description": "Tooltip for moving to the previous month."
+  },
+  "mealPlanNextMonth": "الشهر التالي",
+  "@mealPlanNextMonth": {
+    "description": "Tooltip for moving to the next month."
+  },
+  "mealPlanLoading": "جارٍ تحميل خطة الوجبات",
+  "@mealPlanLoading": {
+    "description": "Screen-reader label while the meal plan month is loading."
+  },
+  "mealPlanLegendTitle": "أنواع الوجبات",
+  "@mealPlanLegendTitle": {
+    "description": "Screen-reader label for the meal-slot color legend."
+  },
+  "mealPlanLoadErrorTitle": "تعذّر تحميل هذا الشهر",
+  "@mealPlanLoadErrorTitle": {
+    "description": "Title shown when the current meal-plan month fails to load."
+  },
+  "mealPlanLoadErrorBody": "لا يزال التقويم متاحًا. تحقق من الاتصال وحاول مرة أخرى.",
+  "@mealPlanLoadErrorBody": {
+    "description": "Explanation shown when the current meal-plan month fails to load."
+  },
+  "mealPlanRetry": "حاول مرة أخرى",
+  "@mealPlanRetry": {
+    "description": "Retry action for meal-plan loading failures."
+  },
+  "mealPlanNoMealsThisMonth": "لا توجد وجبات مخططة لهذا الشهر",
+  "@mealPlanNoMealsThisMonth": {
+    "description": "Empty-state title when a month has no planned meals."
+  },
+  "mealPlanNoMealsThisMonthBody": "اختر يومًا من التقويم لإضافة أول وجبة.",
+  "@mealPlanNoMealsThisMonthBody": {
+    "description": "Empty-state guidance when a month has no planned meals."
+  },
+  "mealPlanMoreMealsShort": "+{count}",
+  "@mealPlanMoreMealsShort": {
+    "description": "Compact count for additional meals hidden from a calendar cell.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mealPlanDaySheetRouteName": "يوم في خطة الوجبات",
+  "@mealPlanDaySheetRouteName": {
+    "description": "Accessibility route name for the day details bottom sheet."
+  },
+  "mealPlanBulkTitle": "إضافة الوصفات المخططة إلى قائمة",
+  "@mealPlanBulkTitle": {
+    "description": "Title of the bulk add-to-shopping-list section."
+  },
+  "mealPlanBulkBody": "اختر نطاقًا زمنيًا. تُضاف كل وصفة مرة واحدة.",
+  "@mealPlanBulkBody": {
+    "description": "Explanation of the bulk add-to-shopping-list behavior."
+  },
+  "mealPlanRangeFrom": "من",
+  "@mealPlanRangeFrom": {
+    "description": "Label for the start of the meal-plan date range."
+  },
+  "mealPlanRangeTo": "إلى",
+  "@mealPlanRangeTo": {
+    "description": "Label for the end of the meal-plan date range."
+  },
+  "mealPlanPickStartDate": "اختيار تاريخ البدء",
+  "@mealPlanPickStartDate": {
+    "description": "Tooltip for choosing the bulk-action start date."
+  },
+  "mealPlanPickEndDate": "اختيار تاريخ الانتهاء",
+  "@mealPlanPickEndDate": {
+    "description": "Tooltip for choosing the bulk-action end date."
+  },
+  "mealPlanEmptyInRange": "لا توجد وصفات مخططة ضمن هذا النطاق.",
+  "@mealPlanEmptyInRange": {
+    "description": "Message when the selected range contains no planned recipes."
+  },
+  "mealPlanNoActiveList": "أنشئ قائمة تسوق أولًا.",
+  "@mealPlanNoActiveList": {
+    "description": "Message when no shopping list can receive planned recipes."
+  },
+  "mealPlanBulkProgress": "{done} من {total}",
+  "@mealPlanBulkProgress": {
+    "description": "Progress while recipes are added to a shopping list.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "mealPlanBulkDone": "{count, plural, =0 {لم تتم معالجة أي وصفة} =1 {تمت معالجة وصفة واحدة} =2 {تمت معالجة وصفتين} few {تمت معالجة {count} وصفات} many {تمت معالجة {count} وصفة} other {تمت معالجة {count} وصفة}}: تمت إضافة {created} عنصر، وتخطي {skipped}.",
+  "@mealPlanBulkDone": {
+    "description": "Summary after processing planned recipes for a shopping list.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "created": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "mealPlanBulkFailed": "{count, plural, =1 {تعذّرت إضافة وصفة واحدة.} =2 {تعذّرت إضافة وصفتين.} few {تعذّرت إضافة {count} وصفات.} many {تعذّرت إضافة {count} وصفة.} other {تعذّرت إضافة {count} وصفة.}}",
+  "@mealPlanBulkFailed": {
+    "description": "Additional warning when one or more recipe requests fail.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mealPlanRecipesInRange": "{count, plural, =0 {لا توجد وصفات في هذا النطاق} =1 {وصفة واحدة في هذا النطاق} =2 {وصفتان في هذا النطاق} few {{count} وصفات في هذا النطاق} many {{count} وصفة في هذا النطاق} other {{count} وصفة في هذا النطاق}}",
+  "@mealPlanRecipesInRange": {
+    "description": "Count of unique recipes in the selected date range.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mealPlanAddToShoppingButton": "{count, plural, =1 {إضافة وصفة واحدة إلى قائمة التسوق} =2 {إضافة وصفتين إلى قائمة التسوق} few {إضافة {count} وصفات إلى قائمة التسوق} many {إضافة {count} وصفة إلى قائمة التسوق} other {إضافة {count} وصفة إلى قائمة التسوق}}",
+  "@mealPlanAddToShoppingButton": {
+    "description": "Button for adding unique planned recipes to a shopping list.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mealPlanMealsForDate": "وجبات {date}",
+  "@mealPlanMealsForDate": {
+    "description": "Title of the day sheet for the selected localized date.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "mealPlanDaySheetSubtitle": "راجع اليوم أو أضف وصفة أخرى.",
+  "@mealPlanDaySheetSubtitle": {
+    "description": "Supporting text in the meal-plan day sheet."
+  },
+  "mealPlanPlannedMeals": "الوجبات المخططة",
+  "@mealPlanPlannedMeals": {
+    "description": "Heading above meals already assigned to a day."
+  },
+  "mealPlanNoMealsForDay": "لا توجد وجبات مخططة لهذا اليوم.",
+  "@mealPlanNoMealsForDay": {
+    "description": "Empty state when the selected day has no meals."
+  },
+  "mealPlanDaySheetAddMeal": "إضافة وجبة",
+  "@mealPlanDaySheetAddMeal": {
+    "description": "Heading above controls for assigning a meal."
+  },
+  "mealPlanDaySheetAssign": "تعيين الوجبة",
+  "@mealPlanDaySheetAssign": {
+    "description": "Action that assigns the selected recipe and meal slot."
+  },
+  "mealPlanRecipeLabel": "الوصفة",
+  "@mealPlanRecipeLabel": {
+    "description": "Label for the recipe selector."
+  },
+  "mealPlanRecipeRequired": "اختر وصفة.",
+  "@mealPlanRecipeRequired": {
+    "description": "Validation message when no recipe is selected."
+  },
+  "mealPlanMealTypeLabel": "نوع الوجبة",
+  "@mealPlanMealTypeLabel": {
+    "description": "Label for the meal-slot selector."
+  },
+  "mealPlanRecipesLoading": "جارٍ تحميل الوصفات…",
+  "@mealPlanRecipesLoading": {
+    "description": "Message while recipes are loading in the day sheet."
+  },
+  "mealPlanRecipesLoadFailure": "تعذّر تحميل الوصفات. تحقق من الاتصال وحاول مرة أخرى.",
+  "@mealPlanRecipesLoadFailure": {
+    "description": "Message when recipes fail to load in the day sheet."
+  },
+  "mealPlanNoRecipes": "أنشئ وصفة قبل إضافتها إلى خطة الوجبات.",
+  "@mealPlanNoRecipes": {
+    "description": "Message when no recipes exist to assign."
+  },
+  "mealPlanAssignSuccess": "تمت إضافة الوجبة إلى الخطة.",
+  "@mealPlanAssignSuccess": {
+    "description": "Confirmation after a meal is assigned."
+  },
+  "mealPlanAssignFailure": "تعذّرت إضافة الوجبة. حاول مرة أخرى.",
+  "@mealPlanAssignFailure": {
+    "description": "Failure message when a meal cannot be assigned."
+  },
+  "mealPlanRemoveTitle": "إزالة الوجبة المخططة؟",
+  "@mealPlanRemoveTitle": {
+    "description": "Title of the confirmation dialog for removing a planned meal."
+  },
+  "mealPlanRemoveBody": "هل تريد إزالة {recipeName} من هذا اليوم؟",
+  "@mealPlanRemoveBody": {
+    "description": "Confirmation text naming the recipe to remove.",
+    "placeholders": {
+      "recipeName": {
+        "type": "String"
+      }
+    }
+  },
+  "mealPlanRemoveAction": "إزالة الوجبة",
+  "@mealPlanRemoveAction": {
+    "description": "Destructive action that removes a planned meal."
+  },
+  "mealPlanRemoveTooltip": "إزالة {recipeName}",
+  "@mealPlanRemoveTooltip": {
+    "description": "Tooltip for removing a named planned recipe.",
+    "placeholders": {
+      "recipeName": {
+        "type": "String"
+      }
+    }
+  },
+  "mealSlotBreakfast": "الإفطار",
+  "mealSlotLunch": "الغداء",
+  "mealSlotDinner": "العشاء",
+  "mealSlotSnack": "وجبة خفيفة",
+  "mealPlanRemoveSuccess": "تمت إزالة الوجبة من الخطة.",
+  "@mealPlanRemoveSuccess": {
+    "description": "Confirmation after a planned meal is removed."
+  },
+  "mealPlanRemoveFailure": "تعذّرت إزالة الوجبة. حاول مرة أخرى.",
+  "@mealPlanRemoveFailure": {
+    "description": "Failure message when a planned meal cannot be removed."
   }
 }

@@ -33,85 +33,134 @@ class _RecipeGalleryManagerState extends ConsumerState<RecipeGalleryManager> {
   bool _uploading = false;
 
   Future<void> _pickAndUpload() async {
-    final picker = ImagePicker();
-    final file = await picker.pickImage(
+    final file = await ImagePicker().pickImage(
       source: ImageSource.gallery,
       imageQuality: 85,
     );
     if (file == null || !mounted) return;
+
     setState(() => _uploading = true);
-    final controller = ref.read(
-      recipeDetailControllerProvider(widget.recipeId).notifier,
-    );
-    final bytes = await file.readAsBytes();
-    final formData = FormData.fromMap({
-      'file': MultipartFile.fromBytes(bytes, filename: file.name),
-    });
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
     try {
-      await controller.uploadPhoto(formData);
+      final bytes = await file.readAsBytes();
+      if (!mounted) return;
+      final formData = FormData.fromMap({
+        'file': MultipartFile.fromBytes(bytes, filename: file.name),
+      });
+      await ref
+          .read(recipeDetailControllerProvider(widget.recipeId).notifier)
+          .uploadPhoto(formData);
+      if (!mounted) return;
+      messenger
+        ..clearSnackBars()
+        ..showSnackBar(
+          SnackBar(content: Text(l10n.recipeGalleryUploadSuccess)),
+        );
+    } catch (_) {
+      if (!mounted) return;
+      messenger
+        ..clearSnackBars()
+        ..showSnackBar(
+          SnackBar(content: Text(l10n.recipeGalleryUploadFailed)),
+        );
     } finally {
       if (mounted) setState(() => _uploading = false);
     }
   }
 
   Future<void> _pickAndReplace(RecipePhotoOut photo) async {
-    final picker = ImagePicker();
-    final file = await picker.pickImage(
+    final file = await ImagePicker().pickImage(
       source: ImageSource.gallery,
       imageQuality: 85,
     );
     if (file == null || !mounted) return;
-    final controller = ref.read(
-      recipeDetailControllerProvider(widget.recipeId).notifier,
-    );
-    final bytes = await file.readAsBytes();
-    final ok = await controller.replacePhotoBytes(
-      photo.id,
-      caption: photo.caption,
-      bytes: bytes,
-      filename: file.name,
-    );
-    if (!mounted) return;
+
+    final l10n = AppLocalizations.of(context)!;
     final messenger = ScaffoldMessenger.of(context);
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    messenger.clearSnackBars();
-    messenger.showSnackBar(
-      SnackBar(
-        content: Text(ok ? 'Photo replaced' : 'Photo replace failed'),
-        backgroundColor: ok ? null : colors.danger,
-      ),
-    );
+    try {
+      final bytes = await file.readAsBytes();
+      if (!mounted) return;
+      final succeeded = await ref
+          .read(recipeDetailControllerProvider(widget.recipeId).notifier)
+          .replacePhotoBytes(
+        photo.id,
+        caption: photo.caption,
+        bytes: bytes,
+        filename: file.name,
+      );
+      if (!mounted) return;
+      messenger
+        ..clearSnackBars()
+        ..showSnackBar(
+          SnackBar(
+            content: Text(
+              succeeded
+                  ? l10n.recipeGalleryReplaceSuccess
+                  : l10n.recipeGalleryReplaceFailed,
+            ),
+          ),
+        );
+    } catch (_) {
+      if (!mounted) return;
+      messenger
+        ..clearSnackBars()
+        ..showSnackBar(
+          SnackBar(content: Text(l10n.recipeGalleryReplaceFailed)),
+        );
+    }
   }
 
   Future<void> _editCaption(RecipePhotoOut photo) async {
     final l10n = AppLocalizations.of(context)!;
-    final ctrl = TextEditingController(text: photo.caption ?? '');
+    final controller = TextEditingController(text: photo.caption ?? '');
     final result = await showDialog<String?>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(AppLocalizations.of(context)!.recipeGalleryEditCaption),
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.recipeGalleryEditCaption),
         content: TextField(
-          controller: ctrl,
-          decoration: InputDecoration(labelText: l10n.recipeGalleryCaptionHint),
+          controller: controller,
           autofocus: true,
+          maxLines: 3,
+          textInputAction: TextInputAction.done,
+          decoration: InputDecoration(
+            labelText: l10n.recipeGalleryCaptionHint,
+          ),
+          onSubmitted: (value) => Navigator.pop(
+            dialogContext,
+            value.trim(),
+          ),
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: Text(AppLocalizations.of(context)!.recipeGalleryCancel),
+            onPressed: () => Navigator.pop(dialogContext),
+            child: Text(l10n.recipeGalleryCancel),
           ),
           FilledButton(
-            onPressed: () => Navigator.pop(ctx, ctrl.text.trim()),
-            child: Text(AppLocalizations.of(context)!.recipeGallerySave),
+            onPressed: () => Navigator.pop(
+              dialogContext,
+              controller.text.trim(),
+            ),
+            child: Text(l10n.recipeGallerySave),
           ),
         ],
       ),
     );
+    controller.dispose();
     if (result == null || !mounted) return;
-    final caption = result.isEmpty ? null : result;
-    await ref
-        .read(recipeDetailControllerProvider(widget.recipeId).notifier)
-        .updatePhotoCaption(photo.id, caption);
+
+    try {
+      await ref
+          .read(recipeDetailControllerProvider(widget.recipeId).notifier)
+          .updatePhotoCaption(photo.id, result.isEmpty ? null : result);
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(
+          SnackBar(content: Text(l10n.recipeGalleryCaptionSaveFailed)),
+        );
+    }
   }
 
   Future<void> _deletePhoto(RecipePhotoOut photo) async {
@@ -119,23 +168,35 @@ class _RecipeGalleryManagerState extends ConsumerState<RecipeGalleryManager> {
     final confirmed = await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
+      constraints: const BoxConstraints(maxWidth: 560),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(HoomiSpacing.radiusXl),
         ),
       ),
-      builder: (ctx) => ConfirmDeleteSheet(
+      builder: (sheetContext) => ConfirmDeleteSheet(
         icon: Icons.delete_outline_rounded,
         title: l10n.recipeGalleryConfirmDeleteTitle,
         description: l10n.recipeGalleryConfirmDeleteBody,
         destructiveLabel: l10n.recipeGalleryDelete,
-        onConfirm: () => Navigator.pop(ctx, true),
+        keepLabel: l10n.recipeDetailKeep,
+        onConfirm: () => Navigator.pop(sheetContext, true),
       ),
     );
     if (confirmed != true || !mounted) return;
-    await ref
-        .read(recipeDetailControllerProvider(widget.recipeId).notifier)
-        .deletePhoto(photo.id);
+
+    try {
+      await ref
+          .read(recipeDetailControllerProvider(widget.recipeId).notifier)
+          .deletePhoto(photo.id);
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(
+          SnackBar(content: Text(l10n.recipeGalleryDeleteFailed)),
+        );
+    }
   }
 
   void _setCover(RecipePhotoOut photo) {
@@ -144,63 +205,85 @@ class _RecipeGalleryManagerState extends ConsumerState<RecipeGalleryManager> {
         .setPhotoCover(photo.id);
   }
 
-  void _showOverflowMenu(RecipePhotoOut photo) {
+  void _showPhotoActions(RecipePhotoOut photo, int index) {
     final l10n = AppLocalizations.of(context)!;
     showModalBottomSheet<void>(
       context: context,
+      isScrollControlled: true,
+      constraints: const BoxConstraints(maxWidth: 560),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(HoomiSpacing.radiusXl),
         ),
       ),
-      builder: (ctx) {
+      builder: (sheetContext) {
+        final colors = Theme.of(sheetContext).extension<HoomiColors>()!;
         return SafeArea(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (!photo.isCover)
+          top: false,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (!photo.isCover)
+                  ListTile(
+                    leading: const Icon(Icons.star_outline_rounded),
+                    title: Text(l10n.recipeGallerySetCover),
+                    onTap: () {
+                      Navigator.pop(sheetContext);
+                      _setCover(photo);
+                    },
+                  ),
                 ListTile(
-                  leading: const Icon(Icons.star_outline_rounded),
-                  title: Text(l10n.recipeGallerySetCover),
+                  leading: const Icon(Icons.edit_outlined),
+                  title: Text(l10n.recipeGalleryEditCaption),
                   onTap: () {
-                    Navigator.pop(ctx);
-                    _setCover(photo);
+                    Navigator.pop(sheetContext);
+                    _editCaption(photo);
                   },
                 ),
-              ListTile(
-                leading: const Icon(Icons.edit_outlined),
-                title: Text(l10n.recipeGalleryEditCaption),
-                onTap: () {
-                  Navigator.pop(ctx);
-                  _editCaption(photo);
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.image_outlined),
-                title: Text(l10n.recipeGalleryReplaceImage),
-                onTap: () {
-                  Navigator.pop(ctx);
-                  _pickAndReplace(photo);
-                },
-              ),
-              const Divider(height: 1),
-              ListTile(
-                leading: Icon(
-                  Icons.delete_outline_rounded,
-                  color: Theme.of(ctx).extension<HoomiColors>()!.danger,
+                ListTile(
+                  leading: const Icon(Icons.image_outlined),
+                  title: Text(l10n.recipeGalleryReplaceImage),
+                  onTap: () {
+                    Navigator.pop(sheetContext);
+                    _pickAndReplace(photo);
+                  },
                 ),
-                title: Text(
-                  l10n.recipeGalleryDelete,
-                  style: TextStyle(
-                    color: Theme.of(ctx).extension<HoomiColors>()!.danger,
+                if (index > 0)
+                  ListTile(
+                    leading: const Icon(Icons.arrow_upward_rounded),
+                    title: Text(l10n.recipeGalleryMoveEarlier),
+                    onTap: () {
+                      Navigator.pop(sheetContext);
+                      _movePhoto(index, index - 1);
+                    },
                   ),
+                if (index < widget.photos.length - 1)
+                  ListTile(
+                    leading: const Icon(Icons.arrow_downward_rounded),
+                    title: Text(l10n.recipeGalleryMoveLater),
+                    onTap: () {
+                      Navigator.pop(sheetContext);
+                      _movePhoto(index, index + 1);
+                    },
+                  ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: Icon(
+                    Icons.delete_outline_rounded,
+                    color: colors.danger,
+                  ),
+                  title: Text(
+                    l10n.recipeGalleryDelete,
+                    style: TextStyle(color: colors.danger),
+                  ),
+                  onTap: () {
+                    Navigator.pop(sheetContext);
+                    _deletePhoto(photo);
+                  },
                 ),
-                onTap: () {
-                  Navigator.pop(ctx);
-                  _deletePhoto(photo);
-                },
-              ),
-            ],
+              ],
+            ),
           ),
         );
       },
@@ -210,10 +293,10 @@ class _RecipeGalleryManagerState extends ConsumerState<RecipeGalleryManager> {
   void _openViewer(int index) {
     final token = ref.read(activeAuthTokenProvider);
     final images = [
-      for (final p in widget.photos)
+      for (final photo in widget.photos)
         ViewerImage.url(
-          p.fileUrl,
-          heroTag: 'recipe-photo-${p.id}',
+          photo.fileUrl,
+          heroTag: 'recipe-photo-${photo.id}',
           accessToken: token,
         ),
     ];
@@ -221,11 +304,14 @@ class _RecipeGalleryManagerState extends ConsumerState<RecipeGalleryManager> {
   }
 
   void _movePhoto(int oldIndex, int newIndex) {
-    if (newIndex > oldIndex) newIndex--;
-    if (oldIndex == newIndex) return;
-    final ids = widget.photos.map((p) => p.id).toList();
-    final id = ids.removeAt(oldIndex);
-    ids.insert(newIndex, id);
+    if (oldIndex == newIndex ||
+        newIndex < 0 ||
+        newIndex >= widget.photos.length) {
+      return;
+    }
+    final ids = widget.photos.map((photo) => photo.id).toList();
+    final movedId = ids.removeAt(oldIndex);
+    ids.insert(newIndex, movedId);
     ref
         .read(recipeDetailControllerProvider(widget.recipeId).notifier)
         .reorderPhotos(ids);
@@ -240,9 +326,14 @@ class _RecipeGalleryManagerState extends ConsumerState<RecipeGalleryManager> {
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
         child: OutlinedButton.icon(
-          icon: const Icon(Icons.add_a_photo_outlined),
-          label: Text(l10n.recipeGalleryAdd),
           onPressed: _uploading ? null : _pickAndUpload,
+          icon: _uploading
+              ? const SizedBox.square(
+            dimension: 18,
+            child: CircularProgressIndicator(strokeWidth: 2),
+          )
+              : const Icon(Icons.add_a_photo_outlined),
+          label: Text(l10n.recipeGalleryAdd),
         ),
       );
     }
@@ -260,41 +351,46 @@ class _RecipeGalleryManagerState extends ConsumerState<RecipeGalleryManager> {
                 ).textTheme.bodySmall?.copyWith(color: colors.inkSoft),
               ),
             ),
-            if (_uploading)
-              const SizedBox(
-                width: 16,
-                height: 16,
+            IconButton(
+              icon: _uploading
+                  ? const SizedBox.square(
+                dimension: 18,
                 child: CircularProgressIndicator(strokeWidth: 2),
               )
-            else
-              IconButton(
-                icon: const Icon(Icons.add_a_photo_outlined),
-                tooltip: l10n.recipeGalleryAdd,
-                onPressed: _pickAndUpload,
-              ),
+                  : const Icon(Icons.add_a_photo_outlined),
+              tooltip: l10n.recipeGalleryAdd,
+              onPressed: _uploading ? null : _pickAndUpload,
+            ),
           ],
         ),
         const SizedBox(height: HoomiSpacing.sm),
-        GridView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 3,
-            mainAxisSpacing: HoomiSpacing.sm,
-            crossAxisSpacing: HoomiSpacing.sm,
-            childAspectRatio: 1,
-          ),
-          itemCount: widget.photos.length,
-          itemBuilder: (context, i) {
-            final photo = widget.photos[i];
-            return _GalleryCell(
-              photo: photo,
-              onTap: () => _openViewer(i),
-              onLongPress: () => _showOverflowMenu(photo),
-              onMoveLeft: i == 0 ? null : () => _movePhoto(i, i - 1),
-              onMoveRight: i == widget.photos.length - 1
-                  ? null
-                  : () => _movePhoto(i, i + 1),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final columnCount = constraints.maxWidth < 360
+                ? 2
+                : constraints.maxWidth < 640
+                ? 3
+                : 4;
+            return GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: columnCount,
+                mainAxisSpacing: HoomiSpacing.sm,
+                crossAxisSpacing: HoomiSpacing.sm,
+              ),
+              itemCount: widget.photos.length,
+              itemBuilder: (context, index) {
+                final photo = widget.photos[index];
+                return _GalleryCell(
+                  photo: photo,
+                  semanticLabel: l10n.recipeGalleryPhotoLabel(index + 1),
+                  coverLabel: l10n.recipeGalleryCover,
+                  actionsLabel: l10n.recipeGalleryPhotoActions,
+                  onTap: () => _openViewer(index),
+                  onActions: () => _showPhotoActions(photo, index),
+                );
+              },
             );
           },
         ),
@@ -306,85 +402,80 @@ class _RecipeGalleryManagerState extends ConsumerState<RecipeGalleryManager> {
 class _GalleryCell extends StatelessWidget {
   const _GalleryCell({
     required this.photo,
+    required this.semanticLabel,
+    required this.coverLabel,
+    required this.actionsLabel,
     required this.onTap,
-    required this.onLongPress,
-    this.onMoveLeft,
-    this.onMoveRight,
+    required this.onActions,
   });
 
   final RecipePhotoOut photo;
+  final String semanticLabel;
+  final String coverLabel;
+  final String actionsLabel;
   final VoidCallback onTap;
-  final VoidCallback onLongPress;
-  final VoidCallback? onMoveLeft;
-  final VoidCallback? onMoveRight;
+  final VoidCallback onActions;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    return GestureDetector(
-      onTap: onTap,
-      onLongPress: onLongPress,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-            child: HoomiNetworkImage(url: photo.fileUrl, thumbWidth: 320),
+    return Semantics(
+      button: true,
+      label: semanticLabel,
+      child: Material(
+        color: colors.surfaceAlt,
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              HoomiNetworkImage(url: photo.fileUrl, thumbWidth: 360),
+              if (photo.isCover)
+                PositionedDirectional(
+                  top: HoomiSpacing.xs,
+                  start: HoomiSpacing.xs,
+                  child: Semantics(
+                    label: coverLabel,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: colors.surface.withValues(alpha: 0.9),
+                        borderRadius: BorderRadius.circular(
+                          HoomiSpacing.radiusFull,
+                        ),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(HoomiSpacing.xs),
+                        child: Icon(
+                          Icons.star_rounded,
+                          color: colors.warning,
+                          size: 20,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              PositionedDirectional(
+                top: 0,
+                end: 0,
+                child: IconButton(
+                  tooltip: actionsLabel,
+                  onPressed: onActions,
+                  icon: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: colors.surface.withValues(alpha: 0.9),
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Padding(
+                      padding: EdgeInsets.all(HoomiSpacing.xs),
+                      child: Icon(Icons.more_vert_rounded, size: 20),
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
-          if (photo.isCover)
-            Positioned(
-              top: 4,
-              left: 4,
-              child: Container(
-                decoration: BoxDecoration(
-                  color: colors.surface.withValues(alpha: 0.85),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                padding: const EdgeInsets.all(2),
-                child: Icon(
-                  Icons.star_rounded,
-                  color: colors.warning,
-                  size: 18,
-                ),
-              ),
-            ),
-          if (onMoveLeft != null || onMoveRight != null)
-            Positioned(
-              bottom: 4,
-              right: 4,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (onMoveLeft != null)
-                    _MoveChip(icon: Icons.chevron_left, onTap: onMoveLeft!),
-                  if (onMoveRight != null)
-                    _MoveChip(icon: Icons.chevron_right, onTap: onMoveRight!),
-                ],
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-class _MoveChip extends StatelessWidget {
-  const _MoveChip({required this.icon, required this.onTap});
-  final IconData icon;
-  final VoidCallback onTap;
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: Theme.of(
-        context,
-      ).extension<HoomiColors>()!.surface.withValues(alpha: 0.85),
-      shape: const CircleBorder(),
-      child: InkWell(
-        customBorder: const CircleBorder(),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(4),
-          child: Icon(icon, size: 16),
         ),
       ),
     );
