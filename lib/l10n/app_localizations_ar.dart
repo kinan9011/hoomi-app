@@ -9753,36 +9753,36 @@ class AppLocalizationsAr extends AppLocalizations {
       'لا توجد فئات للربط. أضف فئات أولًا.';
 
   @override
-  String get shoppingSseLive => 'Live';
+  String get shoppingSseLive => 'مباشر';
 
   @override
-  String get shoppingSseConnecting => 'Connecting';
+  String get shoppingSseConnecting => 'جارٍ الاتصال';
 
   @override
   String shoppingSseOnline(int count) {
-    return '$count online';
+    return '$count متصل';
   }
 
   @override
-  String get shoppingListEmpty => 'List is empty';
+  String get shoppingListEmpty => 'القائمة فارغة';
 
   @override
-  String get shoppingListEmptySubtitle => 'Tap + to add your first item.';
+  String get shoppingListEmptySubtitle => 'اضغط على + لإضافة أول عنصر.';
 
   @override
-  String get shoppingStartTripTooltip => 'Start trip';
+  String get shoppingStartTripTooltip => 'بدء رحلة التسوق';
 
   @override
-  String get shoppingAddItemTooltip => 'Add item';
+  String get shoppingAddItemTooltip => 'إضافة عنصر';
 
   @override
-  String get shoppingCompleteListAction => 'Complete list';
+  String get shoppingCompleteListAction => 'إكمال القائمة';
 
   @override
-  String get shoppingDeleteListAction => 'Delete list';
+  String get shoppingDeleteListAction => 'حذف القائمة';
 
   @override
-  String get shoppingLoadFailure => 'Could not load list. Pull to refresh.';
+  String get shoppingLoadFailure => 'تعذر تحميل القائمة. اسحب للأسفل للتحديث.';
 
   @override
   String get foodAuditTitle => 'سجل تدقيق الطعام';
@@ -10760,19 +10760,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pantrySuppliesLocationsLoading => 'جارٍ تحميل المواقع…';
 
   @override
-  String get shoppingArchiveAction => 'Archive';
+  String get shoppingArchiveAction => 'أرشفة';
 
   @override
-  String get shoppingShareHeading => 'Share…';
+  String get shoppingShareHeading => 'مشاركة…';
 
   @override
-  String get shoppingShareText => 'Copy as text';
+  String get shoppingShareText => 'مشاركة كنص';
 
   @override
-  String get shoppingShareCsv => 'Copy as CSV';
+  String get shoppingShareCsv => 'مشاركة بصيغة CSV';
 
   @override
-  String get shoppingShareJson => 'Copy as JSON';
+  String get shoppingShareJson => 'مشاركة بصيغة JSON';
 
   @override
   String get shoppingLoadingStores => 'جارٍ تحميل المتاجر…';
@@ -10788,10 +10788,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'أضف متجرًا لاستخدام وضع التسوق وتجميع العناصر حسب الممر.';
 
   @override
-  String get shoppingLoadingList => 'Loading list…';
+  String get shoppingLoadingList => 'جارٍ تحميل القائمة…';
 
   @override
-  String get shoppingLoadingTrip => 'Loading trip…';
+  String get shoppingLoadingTrip => 'جارٍ تحميل رحلة التسوق…';
 
   @override
   String get shoppingLoadingStore => 'جارٍ تحميل المتجر…';
@@ -11236,7 +11236,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shoppingStoresLoadFailure =>
-      'تعذّر تحميل المتاجر. تحقّق من الاتصال وحاول مرة أخرى.';
+      'تعذر تحميل المتاجر. تحقق من الاتصال وحاول مرة أخرى.';
 
   @override
   String get shoppingStoreTitle => 'المتجر';
@@ -11343,17 +11343,17 @@ class AppLocalizationsAr extends AppLocalizations {
       few: '$count ممرات',
       two: 'ممران',
       one: 'ممر واحد',
-      zero: '0 ممر',
+      zero: '0 ممرات',
     );
     return '$_temp0';
   }
 
   @override
   String get shoppingAisleMappingDescription =>
-      'اضغط على فئة لربطها بممر واحد فقط.';
+      'اضغط على فئة لتعيينها إلى ممر واحد.';
 
   @override
-  String get shoppingNoAislesToMap => 'لا توجد ممرات للربط. أضف ممرات أولًا.';
+  String get shoppingNoAislesToMap => 'لا توجد ممرات للربط. أضف بعضها أولًا.';
 
   @override
   String get shoppingSaveMapping => 'حفظ الربط';
@@ -11362,32 +11362,34 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shoppingMappingSaved => 'تم حفظ الربط.';
 
   @override
-  String get shoppingMappingSaveFailed => 'تعذّر حفظ الربط.';
+  String get shoppingMappingSaveFailed => 'تعذر حفظ الربط.';
 
   @override
-  String get shoppingListArchiveFailure => 'Could not archive. Try again.';
+  String get shoppingListArchiveFailure =>
+      'تعذرت أرشفة القائمة. حاول مرة أخرى.';
 
   @override
-  String get shoppingListArchived => 'List archived';
+  String get shoppingListArchived => 'تمت أرشفة القائمة';
 
   @override
   String get shoppingListCompleteFailure =>
-      'Could not complete list. Try again.';
+      'تعذر إكمال القائمة. حاول مرة أخرى.';
 
   @override
   String shoppingListSaveTemplateSuccess(String templateName) {
-    return 'Saved as \"$templateName\". Open Templates to rename.';
+    return 'تم الحفظ باسم «$templateName». افتح القوالب لإعادة التسمية.';
   }
 
   @override
   String get shoppingListSaveTemplateFailure =>
-      'Could not save template. Try again.';
+      'تعذر حفظ القالب. حاول مرة أخرى.';
 
   @override
-  String get shoppingListSyncNoNewItems => 'No new items to sync.';
+  String get shoppingListSyncNoNewItems => 'لا توجد عناصر جديدة للمزامنة.';
 
   @override
-  String get shoppingListSyncFailure => 'Could not load new items. Try again.';
+  String get shoppingListSyncFailure =>
+      'تعذر تحميل العناصر الجديدة. حاول مرة أخرى.';
 
   @override
   String shoppingShareReady(String format, int chars) {
@@ -11396,80 +11398,80 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String shoppingListDeleteConfirmTitle(String listName) {
-    return 'Delete \"$listName\"?';
+    return 'حذف «$listName»؟';
   }
 
   @override
-  String get shoppingListDeleteConfirmBody => 'This cannot be undone.';
+  String get shoppingListDeleteConfirmBody => 'لا يمكن التراجع عن هذا الإجراء.';
 
   @override
-  String get shoppingListDeleted => 'List deleted';
+  String get shoppingListDeleted => 'تم حذف القائمة';
 
   @override
-  String get shoppingFilterAllCategories => 'All categories';
+  String get shoppingFilterAllCategories => 'كل الفئات';
 
   @override
-  String get shoppingFilterAllStores => 'All stores';
+  String get shoppingFilterAllStores => 'كل المتاجر';
 
   @override
   String get shoppingFilterStore => 'Store';
 
   @override
-  String get shoppingFilterSort => 'Sort';
+  String get shoppingFilterSort => 'ترتيب';
 
   @override
-  String get shoppingFilterSortName => 'Name';
+  String get shoppingFilterSortName => 'الاسم';
 
   @override
-  String get shoppingFilterSortQty => 'Quantity';
+  String get shoppingFilterSortQty => 'الكمية';
 
   @override
-  String get shoppingFilterSortOrigin => 'Origin';
+  String get shoppingFilterSortOrigin => 'المصدر';
 
   @override
-  String get shoppingFilterSortCustom => 'Custom Order';
+  String get shoppingFilterSortCustom => 'ترتيب مخصص';
 
   @override
-  String get shoppingInlineAddHint => 'Add to list…';
+  String get shoppingInlineAddHint => 'إضافة إلى القائمة…';
 
   @override
-  String get shoppingInlineAddTooltip => 'Add';
+  String get shoppingInlineAddTooltip => 'إضافة';
 
   @override
-  String get shoppingItemMenuEdit => 'Edit';
+  String get shoppingItemMenuEdit => 'تعديل';
 
   @override
-  String get shoppingItemMenuMove => 'Move';
+  String get shoppingItemMenuMove => 'نقل';
 
   @override
-  String get shoppingItemMenuPhoto => 'Photo';
+  String get shoppingItemMenuPhoto => 'صورة';
 
   @override
-  String get shoppingItemMenuDelete => 'Delete';
+  String get shoppingItemMenuDelete => 'حذف';
 
   @override
   String shoppingHeaderCheckedCount(int checkedCount, int itemCount) {
-    return '$checkedCount / $itemCount checked';
+    return 'تم تحديد $checkedCount من $itemCount';
   }
 
   @override
   String shoppingSeasonalInSeason(String items) {
-    return 'In season: $items';
+    return 'في الموسم: $items';
   }
 
   @override
   String shoppingShopAtStore(String storeName) {
-    return 'Shop at $storeName';
+    return 'التسوق في $storeName';
   }
 
   @override
   String get shoppingActionRetry => 'Retry';
 
   @override
-  String get shoppingActionCancel => 'Cancel';
+  String get shoppingActionCancel => 'إلغاء';
 
   @override
-  String get shoppingActionDelete => 'Delete';
+  String get shoppingActionDelete => 'حذف';
 
   @override
   String get recipeListFilterTooltip => 'تصفية';
@@ -13192,4 +13194,788 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get shoppingAisleMappingLoadFailed =>
       'تعذّر تحميل الفئات. حاول مرة أخرى.';
+
+  @override
+  String get shoppingAnalyticsSubtitle =>
+      'اطّلع على أنماط الإنفاق والمشتريات المتكررة والعناصر الموسمية بسرعة.';
+
+  @override
+  String get shoppingAnalyticsLoading => 'جارٍ تحميل تحليلات التسوق...';
+
+  @override
+  String get shoppingAnalyticsRefreshing => 'جارٍ تحديث تحليلات التسوق';
+
+  @override
+  String get shoppingAnalyticsPeriodLabel => 'فترة التحليل';
+
+  @override
+  String get shoppingAnalyticsPeriodWeek => 'أسبوع';
+
+  @override
+  String get shoppingAnalyticsPeriodMonth => 'شهر';
+
+  @override
+  String get shoppingAnalyticsPeriodYear => 'سنة';
+
+  @override
+  String get shoppingAnalyticsSpendingSection => 'الإنفاق';
+
+  @override
+  String get shoppingAnalyticsTotalsTitle => 'اتجاه الإنفاق';
+
+  @override
+  String get shoppingAnalyticsStoreBreakdownTitle => 'حسب المتجر';
+
+  @override
+  String get shoppingAnalyticsTopItemsTitle => 'أكثر العناصر شراءً';
+
+  @override
+  String get shoppingAnalyticsNoTotals =>
+      'لا تتوفر إجماليات إنفاق لهذه الفترة.';
+
+  @override
+  String get shoppingAnalyticsNoStores =>
+      'لا يتوفر توزيع للإنفاق حسب المتجر لهذه الفترة.';
+
+  @override
+  String get shoppingAnalyticsNoTopItems =>
+      'لا تتوفر بيانات لأكثر العناصر شراءً لهذه الفترة.';
+
+  @override
+  String get shoppingAnalyticsPurchaseFrequencyTitle => 'تكرار الشراء';
+
+  @override
+  String get shoppingAnalyticsNoFrequency =>
+      'لا تتوفر بيانات للمشتريات المتكررة بعد.';
+
+  @override
+  String get shoppingAnalyticsFrequencyItemColumn => 'العنصر';
+
+  @override
+  String get shoppingAnalyticsFrequencyCountColumn => 'المشتريات';
+
+  @override
+  String get shoppingAnalyticsFrequencyAverageDaysColumn => 'متوسط الأيام';
+
+  @override
+  String get shoppingAnalyticsFrequencyPredictionColumn => 'الشراء التالي';
+
+  @override
+  String shoppingAnalyticsPurchasesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عملية شراء',
+      many: '$count عملية شراء',
+      few: '$count عمليات شراء',
+      two: 'عمليتا شراء',
+      one: 'عملية شراء واحدة',
+      zero: 'لا توجد مشتريات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shoppingAnalyticsAverageDays(String days) {
+    return 'بمتوسط مرة كل $days يومًا';
+  }
+
+  @override
+  String get shoppingAnalyticsPredictionUnknown => 'غير معروف';
+
+  @override
+  String get shoppingAnalyticsPredictionOverdue => 'متأخر';
+
+  @override
+  String get shoppingAnalyticsPredictionToday => 'اليوم';
+
+  @override
+  String shoppingAnalyticsPredictionInDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'خلال $days يوم',
+      many: 'خلال $days يومًا',
+      few: 'خلال $days أيام',
+      two: 'خلال يومين',
+      one: 'خلال يوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shoppingAnalyticsPredictionWithDate(String status, String date) {
+    return '$status · $date';
+  }
+
+  @override
+  String get shoppingAnalyticsSeasonalTitle => 'اقتراحات موسمية';
+
+  @override
+  String get shoppingAnalyticsNoSeasonal =>
+      'لا تتوفر اقتراحات موسمية لهذا الشهر.';
+
+  @override
+  String get shoppingAnalyticsLastBoughtUnknown => 'تاريخ آخر شراء غير معروف';
+
+  @override
+  String shoppingAnalyticsLastBoughtOn(String date) {
+    return 'آخر شراء في $date';
+  }
+
+  @override
+  String shoppingAnalyticsYearsBought(int years) {
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: 'تم شراؤه في $years سنة',
+      many: 'تم شراؤه في $years سنة',
+      few: 'تم شراؤه في $years سنوات',
+      two: 'تم شراؤه في سنتين',
+      one: 'تم شراؤه في سنة واحدة',
+      zero: 'لا يوجد سجل سنوي',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shoppingAnalyticsSeasonalHistory(
+    String lastBought,
+    String yearsBought,
+  ) {
+    return '$lastBought · $yearsBought';
+  }
+
+  @override
+  String get shoppingAnalyticsSectionLoadError =>
+      'تعذر تحميل هذا القسم. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get shoppingAnalyticsRetry => 'إعادة المحاولة';
+
+  @override
+  String shoppingAnalyticsSemanticValue(String label, String value) {
+    return '$label، $value';
+  }
+
+  @override
+  String shoppingAnalyticsLineChartSemantics(String summary) {
+    return 'مخطط اتجاه الإنفاق. $summary';
+  }
+
+  @override
+  String get shoppingAnalyticsSemanticSeparator => '، ';
+
+  @override
+  String get shoppingAnalyticsDonutChartLabel => 'مخطط الإنفاق حسب المتجر';
+
+  @override
+  String shoppingAnalyticsRankedItemSemantics(
+    String rank,
+    String label,
+    String amount,
+  ) {
+    return 'الترتيب $rank: $label، $amount';
+  }
+
+  @override
+  String get shoppingAnalyticsStaleDataError =>
+      'تعذر تحميل أحدث البيانات. يتم عرض النتائج السابقة.';
+
+  @override
+  String get shoppingAnalyticsRefresh => 'تحديث الكل';
+
+  @override
+  String get shoppingTripDefaultListName => 'قائمة التسوق';
+
+  @override
+  String get shoppingTripDone => 'تم';
+
+  @override
+  String get shoppingTripChooseStoreTitle => 'اختر متجرًا';
+
+  @override
+  String get shoppingTripChooseStoreSubtitle =>
+      'اختر متجرًا لترتيب هذه الرحلة حسب الممرات.';
+
+  @override
+  String get shoppingTripNoStores =>
+      'لا توجد متاجر محفوظة. أضف متجرًا قبل بدء رحلة التسوق.';
+
+  @override
+  String get shoppingTripLoadFailure =>
+      'تعذر تحميل رحلة التسوق. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get shoppingTripStoreLoadFailure => 'تعذر تحميل المتجر المحدد.';
+
+  @override
+  String get shoppingTripEmptyTitle => 'لا توجد عناصر في قائمتك';
+
+  @override
+  String get shoppingTripEmptySubtitle =>
+      'أضف عناصر إلى هذه القائمة قبل بدء رحلة التسوق.';
+
+  @override
+  String get shoppingTripRefreshFailure =>
+      'تعذر تحديث رحلة التسوق. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get shoppingTripScanBarcode => 'مسح الرمز الشريطي';
+
+  @override
+  String get shoppingTripScanInProgress => 'جارٍ إضافة العنصر…';
+
+  @override
+  String get shoppingTripScanAddFailure =>
+      'تعذر إضافة العنصر الممسوح. حاول مرة أخرى.';
+
+  @override
+  String shoppingTripAisleItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عنصر',
+      many: '$count عنصرًا',
+      few: '$count عناصر',
+      two: 'عنصران',
+      one: 'عنصر واحد',
+      zero: 'لا توجد عناصر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shoppingTripTotalAmount(String amount) {
+    return 'الإجمالي: $amount';
+  }
+
+  @override
+  String shoppingTripBudgetProgress(String spent, String budget) {
+    return 'تم إنفاق $spent من $budget';
+  }
+
+  @override
+  String shoppingTripItemQuantity(String quantity, String unit) {
+    return '$quantity $unit';
+  }
+
+  @override
+  String shoppingTripItemSemantic(String name, String quantity) {
+    return '$name، $quantity';
+  }
+
+  @override
+  String get shoppingTripItemUpdating => 'جارٍ تحديث العنصر…';
+
+  @override
+  String get shoppingTripToggleFailure => 'تعذر تحديث العنصر. حاول مرة أخرى.';
+
+  @override
+  String get shoppingTripChangeStore => 'تغيير المتجر';
+
+  @override
+  String shoppingActiveListsSummary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count قائمة نشطة',
+      many: '$count قائمة نشطة',
+      few: '$count قوائم نشطة',
+      two: 'قائمتان نشطتان',
+      one: 'قائمة نشطة واحدة',
+      zero: 'لا توجد قوائم نشطة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shoppingActualTotal => 'الفعلي';
+
+  @override
+  String shoppingActualUnitLabel(String unit) {
+    return 'الوحدة: $unit';
+  }
+
+  @override
+  String get shoppingBudgetInvalid => 'أدخل ميزانية صالحة.';
+
+  @override
+  String get shoppingBudgetNonNegative => 'لا يمكن أن تكون الميزانية سالبة.';
+
+  @override
+  String get shoppingBudgetOptionalLabel => 'الميزانية (اختياري)';
+
+  @override
+  String shoppingBudgetProgressSemantics(String spent, String budget) {
+    return 'تم إنفاق $spent من $budget';
+  }
+
+  @override
+  String shoppingBudgetSpentOf(String spent, String budget) {
+    return '$spent من $budget';
+  }
+
+  @override
+  String get shoppingCaptureActualsFailure =>
+      'تعذر حفظ الكمية والسعر الفعليين. حاول مرة أخرى.';
+
+  @override
+  String get shoppingCategoriesLoadFailure =>
+      'تعذر تحميل الفئات. حاول مرة أخرى.';
+
+  @override
+  String get shoppingCategoryFood => 'طعام';
+
+  @override
+  String get shoppingCategoryMixed => 'مختلط';
+
+  @override
+  String get shoppingCategorySupplies => 'مستلزمات';
+
+  @override
+  String get shoppingChooseStoreSubtitle =>
+      'اختر متجرًا لتجميع العناصر حسب الممر.';
+
+  @override
+  String get shoppingChooseStoreTitle => 'اختر متجرًا';
+
+  @override
+  String get shoppingClearFilters => 'مسح عوامل التصفية';
+
+  @override
+  String get shoppingClearSearch => 'مسح البحث';
+
+  @override
+  String get shoppingClearSelection => 'مسح التحديد';
+
+  @override
+  String get shoppingCompleteAnyway => 'إكمال على أي حال';
+
+  @override
+  String get shoppingCompleteListReady =>
+      'تم تحديد جميع العناصر. القائمة جاهزة للإكمال.';
+
+  @override
+  String shoppingCompleteListUncheckedWarning(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'لا يزال $count عنصر غير محدد. ستبقى غير محددة عند الإكمال الآن.',
+      many: 'لا يزال $count عنصرًا غير محدد. ستبقى غير محددة عند الإكمال الآن.',
+      few: 'لا تزال $count عناصر غير محددة. ستبقى غير محددة عند الإكمال الآن.',
+      two: 'لا يزال عنصران غير محددين. سيبقيان غير محددين عند الإكمال الآن.',
+      one: 'لا يزال عنصر واحد غير محدد. سيبقى غير محدد عند الإكمال الآن.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shoppingCompletionTitle => 'اكتملت القائمة';
+
+  @override
+  String get shoppingContinue => 'متابعة';
+
+  @override
+  String shoppingContinuedListName(String name) {
+    return '$name (متابعة)';
+  }
+
+  @override
+  String get shoppingCreateListSubtitle =>
+      'سمِّ القائمة وحدد ميزانية اختيارية أو ابدأ من قالب.';
+
+  @override
+  String get shoppingCreateListTitle => 'قائمة تسوق جديدة';
+
+  @override
+  String get shoppingDefaultCategoryLabel => 'فئة العناصر الافتراضية (اختياري)';
+
+  @override
+  String get shoppingDescriptionHint => 'مثال: طعام لعطلة نهاية الأسبوع';
+
+  @override
+  String get shoppingDescriptionOptionalLabel => 'الوصف (اختياري)';
+
+  @override
+  String get shoppingDetailShowingCachedData =>
+      'تعذر تحديث هذه القائمة. يتم عرض آخر بيانات تم تحميلها.';
+
+  @override
+  String get shoppingDone => 'تم';
+
+  @override
+  String get shoppingEditItemTitle => 'تعديل العنصر';
+
+  @override
+  String get shoppingEstimatedPriceLabel => 'السعر التقديري (اختياري)';
+
+  @override
+  String get shoppingEstimatedTotal => 'التقديري';
+
+  @override
+  String get shoppingItemAddFailure => 'تعذر إضافة العنصر. حاول مرة أخرى.';
+
+  @override
+  String get shoppingItemAdded => 'تمت إضافة العنصر';
+
+  @override
+  String get shoppingItemCategoryLabel => 'الفئة';
+
+  @override
+  String get shoppingItemDeleteConfirmBody => 'سيتم حذف العنصر من القائمة.';
+
+  @override
+  String shoppingItemDeleteConfirmTitle(String itemName) {
+    return 'حذف «$itemName»؟';
+  }
+
+  @override
+  String get shoppingItemDeleteFailure => 'تعذر حذف العنصر. حاول مرة أخرى.';
+
+  @override
+  String get shoppingItemDeleted => 'تم حذف العنصر';
+
+  @override
+  String get shoppingItemLinkSearchFailure =>
+      'تعذر البحث في عناصر المخزون. حاول مرة أخرى.';
+
+  @override
+  String shoppingItemMoreActions(String itemName) {
+    return 'إجراءات إضافية للعنصر $itemName';
+  }
+
+  @override
+  String get shoppingItemNameHint => 'مثال: حليب';
+
+  @override
+  String get shoppingItemNameLabel => 'اسم العنصر';
+
+  @override
+  String get shoppingItemNameRequired => 'أدخل اسم العنصر.';
+
+  @override
+  String get shoppingItemPhotoTitle => 'صورة العنصر';
+
+  @override
+  String get shoppingItemToggleFailure =>
+      'تعذر تحديث حالة العنصر. حاول مرة أخرى.';
+
+  @override
+  String get shoppingItemUpdateFailure => 'تعذر تحديث العنصر. حاول مرة أخرى.';
+
+  @override
+  String get shoppingItemUpdated => 'تم تحديث العنصر';
+
+  @override
+  String get shoppingKeepEditing => 'متابعة التعديل';
+
+  @override
+  String get shoppingLinkItemSubtitle =>
+      'اختر عنصرًا موجودًا في المخزون لربطه.';
+
+  @override
+  String get shoppingLinkToFoodItem => 'ربط بعنصر طعام';
+
+  @override
+  String get shoppingLinkToSuppliesItem => 'ربط بعنصر مستلزمات';
+
+  @override
+  String shoppingListCardSemantics(
+    String listName,
+    String status,
+    int checkedCount,
+    int itemCount,
+  ) {
+    return '$listName، $status، تم تحديد $checkedCount من $itemCount';
+  }
+
+  @override
+  String get shoppingListCreateFailure => 'تعذر إنشاء القائمة. حاول مرة أخرى.';
+
+  @override
+  String get shoppingListCreated => 'تم إنشاء القائمة';
+
+  @override
+  String get shoppingListDeleteFailure => 'تعذر حذف القائمة. حاول مرة أخرى.';
+
+  @override
+  String shoppingListItemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عنصر',
+      many: '$count عنصرًا',
+      few: '$count عناصر',
+      two: 'عنصران',
+      one: 'عنصر واحد',
+      zero: 'لا توجد عناصر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shoppingListMarkedComplete => 'تم وضع علامة مكتملة على القائمة';
+
+  @override
+  String get shoppingListNameHint => 'مثال: مشتريات الأسبوع';
+
+  @override
+  String get shoppingListNameLabel => 'اسم القائمة';
+
+  @override
+  String get shoppingListNameRequired => 'أدخل اسم القائمة.';
+
+  @override
+  String get shoppingListsShowingCachedData =>
+      'تعذر تحديث القوائم. يتم عرض آخر بيانات تم تحميلها.';
+
+  @override
+  String get shoppingMoneyInputHelper =>
+      'أدخل المبلغ بالوحدة الأساسية، مثل 12.50.';
+
+  @override
+  String get shoppingMoreActions => 'إجراءات إضافية';
+
+  @override
+  String get shoppingMoveItemFailure => 'تعذر نقل العنصر. حاول مرة أخرى.';
+
+  @override
+  String get shoppingMoveItemSubtitle => 'اختر قائمة نشطة أخرى لهذا العنصر.';
+
+  @override
+  String shoppingMovedToList(String listName) {
+    return 'تم النقل إلى «$listName».';
+  }
+
+  @override
+  String get shoppingNewItemsSyncFailure =>
+      'تعذرت مزامنة العناصر المحددة. حاول مرة أخرى.';
+
+  @override
+  String shoppingNewItemsSynced(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تمت مزامنة $count عنصر مع القالب',
+      many: 'تمت مزامنة $count عنصرًا مع القالب',
+      few: 'تمت مزامنة $count عناصر مع القالب',
+      two: 'تمت مزامنة عنصرين مع القالب',
+      one: 'تمت مزامنة عنصر واحد مع القالب',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shoppingNoFoodItemsFound => 'لم يتم العثور على عناصر طعام.';
+
+  @override
+  String get shoppingNoItemsMatchFilters => 'لا توجد عناصر تطابق عوامل التصفية';
+
+  @override
+  String get shoppingNoItemsMatchFiltersSubtitle =>
+      'امسح عامل تصفية واحدًا أو أكثر لرؤية بقية القائمة.';
+
+  @override
+  String get shoppingNoMatchingLists => 'لا توجد قوائم تطابق البحث.';
+
+  @override
+  String get shoppingNoNewItemsToSync => 'لا توجد عناصر جديدة للمزامنة.';
+
+  @override
+  String get shoppingNoStoresSaved => 'لا توجد متاجر محفوظة.';
+
+  @override
+  String get shoppingNoSuppliesItemsFound =>
+      'لم يتم العثور على عناصر مستلزمات.';
+
+  @override
+  String get shoppingNotesOptionalLabel => 'ملاحظات (اختياري)';
+
+  @override
+  String get shoppingPhotoDeleteFailure => 'تعذر حذف الصورة. حاول مرة أخرى.';
+
+  @override
+  String get shoppingPhotoDeleted => 'تم حذف الصورة';
+
+  @override
+  String get shoppingPhotoRequirements =>
+      'اختر صورة JPG أو PNG أو WebP أو HEIC أو HEIF بحجم لا يتجاوز 10 م.ب.';
+
+  @override
+  String get shoppingPhotoTooLarge =>
+      'الصورة كبيرة جدًا. الحد الأقصى للحجم هو 10 م.ب.';
+
+  @override
+  String get shoppingPhotoUnsupportedType => 'اختر ملف صورة مدعومًا.';
+
+  @override
+  String get shoppingPhotoUploadFailure => 'تعذر رفع الصورة. حاول مرة أخرى.';
+
+  @override
+  String get shoppingPhotoUploaded => 'تم رفع الصورة';
+
+  @override
+  String get shoppingPriceInvalid => 'أدخل سعرًا صالحًا.';
+
+  @override
+  String get shoppingPriceNonNegative => 'لا يمكن أن يكون السعر سالبًا.';
+
+  @override
+  String get shoppingQuantityInvalid => 'أدخل عددًا صحيحًا.';
+
+  @override
+  String get shoppingQuantityLabel => 'الكمية';
+
+  @override
+  String get shoppingQuantityMustBePositive =>
+      'يجب أن تكون الكمية أكبر من صفر.';
+
+  @override
+  String get shoppingQuantityNonNegative => 'لا يمكن أن تكون الكمية سالبة.';
+
+  @override
+  String get shoppingReorderItem => 'إعادة ترتيب العنصر';
+
+  @override
+  String get shoppingResolveAddToFood => 'إضافة إلى الطعام';
+
+  @override
+  String get shoppingResolveAddToSupplies => 'إضافة إلى المستلزمات';
+
+  @override
+  String get shoppingResolveLinkExisting => 'ربط بموجود';
+
+  @override
+  String shoppingResolveRemainingItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'عالج $count عنصر إضافي للمتابعة.',
+      many: 'عالج $count عنصرًا إضافيًا للمتابعة.',
+      few: 'عالج $count عناصر إضافية للمتابعة.',
+      two: 'عالج عنصرين إضافيين للمتابعة.',
+      one: 'عالج عنصرًا واحدًا إضافيًا للمتابعة.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shoppingResolveSkip => 'تخطي';
+
+  @override
+  String get shoppingSearchFoodItems => 'البحث في عناصر الطعام…';
+
+  @override
+  String get shoppingSearchListsHint => 'البحث في القوائم…';
+
+  @override
+  String get shoppingSearchSuppliesItems => 'البحث في عناصر المستلزمات…';
+
+  @override
+  String get shoppingSelectAll => 'تحديد الكل';
+
+  @override
+  String get shoppingSelectTemplate => 'اختيار قالب';
+
+  @override
+  String shoppingSelectedItemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم تحديد $count عنصر',
+      many: 'تم تحديد $count عنصرًا',
+      few: 'تم تحديد $count عناصر',
+      two: 'تم تحديد عنصرين',
+      one: 'تم تحديد عنصر واحد',
+      zero: 'لم يتم تحديد عناصر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shoppingShareFailure => 'تعذرت مشاركة هذه القائمة. حاول مرة أخرى.';
+
+  @override
+  String get shoppingSseStatusConnecting => 'جارٍ توصيل التحديثات المباشرة';
+
+  @override
+  String get shoppingSseStatusLive => 'التحديثات المباشرة متصلة';
+
+  @override
+  String get shoppingStartFromTemplate => 'البدء من قالب';
+
+  @override
+  String get shoppingStartFromTemplateSubtitle =>
+      'نسخ عناصر القالب إلى هذه القائمة الجديدة.';
+
+  @override
+  String shoppingStoreCardSemantics(String storeName, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ممر',
+      many: '$count ممرًا',
+      few: '$count ممرات',
+      two: 'ممران',
+      one: 'ممر واحد',
+      zero: 'لا توجد ممرات',
+    );
+    return '$storeName، $_temp0';
+  }
+
+  @override
+  String get shoppingStoresOptionalLabel => 'المتاجر (اختياري)';
+
+  @override
+  String get shoppingTemplateRequired => 'اختر قالبًا.';
+
+  @override
+  String get shoppingTemplatesLoadFailure =>
+      'تعذر تحميل القوالب. حاول مرة أخرى.';
+
+  @override
+  String get shoppingUncheckedCheckAll => 'تحديد الكل';
+
+  @override
+  String get shoppingUncheckedCheckAllSubtitle =>
+      'وضع علامة محدد على كل العناصر المتبقية.';
+
+  @override
+  String get shoppingUncheckedIgnore => 'تركها غير محددة';
+
+  @override
+  String get shoppingUncheckedIgnoreSubtitle =>
+      'إكمال القائمة دون تغيير هذه العناصر.';
+
+  @override
+  String shoppingUncheckedItemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'لا يزال $count عنصر غير محدد',
+      many: 'لا يزال $count عنصرًا غير محدد',
+      few: 'لا تزال $count عناصر غير محددة',
+      two: 'لا يزال عنصران غير محددين',
+      one: 'لا يزال عنصر واحد غير محدد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shoppingUncheckedItemsSubtitle =>
+      'اختر ما يجب أن يحدث قبل إكمال القائمة.';
+
+  @override
+  String get shoppingUncheckedMoveToNew => 'نقل إلى قائمة جديدة';
+
+  @override
+  String get shoppingUncheckedMoveToNewSubtitle =>
+      'إنشاء قائمة متابعة تحتوي على العناصر غير المحددة.';
+
+  @override
+  String get shoppingUnitLabel => 'الوحدة';
+
+  @override
+  String get shoppingUnitRequired => 'أدخل وحدة.';
 }

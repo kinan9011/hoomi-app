@@ -9344,5 +9344,450 @@
       }
     }
   },
-  "shoppingAisleMappingLoadFailed": "Could not load categories. Try again."
+  "shoppingAisleMappingLoadFailed": "Could not load categories. Try again.",
+  "shoppingAnalyticsSubtitle": "See spending patterns, repeat purchases, and seasonal items at a glance.",
+  "shoppingAnalyticsLoading": "Loading shopping analytics...",
+  "shoppingAnalyticsRefreshing": "Refreshing shopping analytics",
+  "shoppingAnalyticsPeriodLabel": "Analytics period",
+  "shoppingAnalyticsPeriodWeek": "Week",
+  "shoppingAnalyticsPeriodMonth": "Month",
+  "shoppingAnalyticsPeriodYear": "Year",
+  "shoppingAnalyticsSpendingSection": "Spending",
+  "shoppingAnalyticsTotalsTitle": "Spending trend",
+  "shoppingAnalyticsStoreBreakdownTitle": "By store",
+  "shoppingAnalyticsTopItemsTitle": "Top items",
+  "shoppingAnalyticsNoTotals": "No spending totals are available for this period.",
+  "shoppingAnalyticsNoStores": "No store breakdown is available for this period.",
+  "shoppingAnalyticsNoTopItems": "No top-item data is available for this period.",
+  "shoppingAnalyticsPurchaseFrequencyTitle": "Purchase frequency",
+  "shoppingAnalyticsNoFrequency": "No repeat-purchase data is available yet.",
+  "shoppingAnalyticsFrequencyItemColumn": "Item",
+  "shoppingAnalyticsFrequencyCountColumn": "Purchases",
+  "shoppingAnalyticsFrequencyAverageDaysColumn": "Average days",
+  "shoppingAnalyticsFrequencyPredictionColumn": "Next purchase",
+  "shoppingAnalyticsPurchasesCount": "{count, plural, =0 {No purchases} =1 {1 purchase} other {{count} purchases}}",
+  "@shoppingAnalyticsPurchasesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingAnalyticsAverageDays": "Every {days} days on average",
+  "@shoppingAnalyticsAverageDays": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingAnalyticsPredictionUnknown": "Unknown",
+  "shoppingAnalyticsPredictionOverdue": "Overdue",
+  "shoppingAnalyticsPredictionToday": "Today",
+  "shoppingAnalyticsPredictionInDays": "{days, plural, =1 {In 1 day} other {In {days} days}}",
+  "@shoppingAnalyticsPredictionInDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingAnalyticsPredictionWithDate": "{status} · {date}",
+  "@shoppingAnalyticsPredictionWithDate": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingAnalyticsSeasonalTitle": "Seasonal suggestions",
+  "shoppingAnalyticsNoSeasonal": "No seasonal suggestions are available for this month.",
+  "shoppingAnalyticsLastBoughtUnknown": "Last purchase unknown",
+  "shoppingAnalyticsLastBoughtOn": "Last bought {date}",
+  "@shoppingAnalyticsLastBoughtOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingAnalyticsYearsBought": "{years, plural, =0 {No yearly history} =1 {Bought in 1 year} other {Bought in {years} years}}",
+  "@shoppingAnalyticsYearsBought": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingAnalyticsSeasonalHistory": "{lastBought} · {yearsBought}",
+  "@shoppingAnalyticsSeasonalHistory": {
+    "placeholders": {
+      "lastBought": {
+        "type": "String"
+      },
+      "yearsBought": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingAnalyticsSectionLoadError": "This section could not be loaded. Check the connection and try again.",
+  "shoppingAnalyticsRetry": "Retry",
+  "shoppingAnalyticsSemanticValue": "{label}, {value}",
+  "@shoppingAnalyticsSemanticValue": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingAnalyticsLineChartSemantics": "Spending trend chart. {summary}",
+  "@shoppingAnalyticsLineChartSemantics": {
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingAnalyticsSemanticSeparator": "; ",
+  "shoppingAnalyticsDonutChartLabel": "Spending by store chart",
+  "shoppingAnalyticsRankedItemSemantics": "Rank {rank}: {label}, {amount}",
+  "@shoppingAnalyticsRankedItemSemantics": {
+    "placeholders": {
+      "rank": {
+        "type": "String"
+      },
+      "label": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingAnalyticsStaleDataError": "Latest data could not be loaded. Showing the previous results.",
+  "shoppingAnalyticsRefresh": "Refresh all",
+  "shoppingTripDefaultListName": "Shopping list",
+  "shoppingTripDone": "Done",
+  "shoppingTripChooseStoreTitle": "Choose a store",
+  "shoppingTripChooseStoreSubtitle": "Select a store to organize this trip by aisle.",
+  "shoppingTripNoStores": "No stores saved. Add a store before starting a trip.",
+  "shoppingTripLoadFailure": "Could not load the shopping trip. Check your connection and try again.",
+  "shoppingTripStoreLoadFailure": "Could not load the selected store.",
+  "shoppingTripEmptyTitle": "Nothing on your list",
+  "shoppingTripEmptySubtitle": "Add items to this list before starting a shopping trip.",
+  "shoppingTripRefreshFailure": "Could not refresh the shopping trip. Check your connection and try again.",
+  "shoppingTripScanBarcode": "Scan barcode",
+  "shoppingTripScanInProgress": "Adding item…",
+  "shoppingTripScanAddFailure": "Could not add the scanned item. Try again.",
+  "shoppingTripAisleItems": "{count, plural, =0{No items} =1{1 item} other{{count} items}}",
+  "@shoppingTripAisleItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingTripTotalAmount": "Total: {amount}",
+  "@shoppingTripTotalAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingTripBudgetProgress": "{spent} of {budget}",
+  "@shoppingTripBudgetProgress": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingTripItemQuantity": "{quantity} {unit}",
+  "@shoppingTripItemQuantity": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingTripItemSemantic": "{name}, {quantity}",
+  "@shoppingTripItemSemantic": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingTripItemUpdating": "Updating item…",
+  "shoppingTripToggleFailure": "Could not update the item. Try again.",
+  "shoppingTripChangeStore": "Change store",
+  "shoppingActiveListsSummary": "{count, plural, =0{No active lists} =1{1 active list} other{{count} active lists}}",
+  "shoppingActualTotal": "Actual",
+  "shoppingActualUnitLabel": "Unit: {unit}",
+  "shoppingBudgetInvalid": "Enter a valid budget.",
+  "shoppingBudgetNonNegative": "Budget cannot be negative.",
+  "shoppingBudgetOptionalLabel": "Budget (optional)",
+  "shoppingBudgetProgressSemantics": "{spent} spent out of {budget}",
+  "shoppingBudgetSpentOf": "{spent} of {budget}",
+  "shoppingCaptureActualsFailure": "Could not save the actual quantity and price. Try again.",
+  "shoppingCategoriesLoadFailure": "Could not load categories. Try again.",
+  "shoppingCategoryFood": "Food",
+  "shoppingCategoryMixed": "Mixed",
+  "shoppingCategorySupplies": "Supplies",
+  "shoppingChooseStoreSubtitle": "Select a store to group items by aisle.",
+  "shoppingChooseStoreTitle": "Choose a store",
+  "shoppingClearFilters": "Clear filters",
+  "shoppingClearSearch": "Clear search",
+  "shoppingClearSelection": "Clear selection",
+  "shoppingCompleteAnyway": "Complete anyway",
+  "shoppingCompleteListReady": "All items are checked. This list is ready to complete.",
+  "shoppingCompleteListUncheckedWarning": "{count, plural, =1{1 item is still unchecked. Completing now will leave it unchecked.} other{{count} items are still unchecked. Completing now will leave them unchecked.}}",
+  "shoppingCompletionTitle": "List complete",
+  "shoppingContinue": "Continue",
+  "shoppingContinuedListName": "{name} (continued)",
+  "shoppingCreateListSubtitle": "Name the list, set an optional budget, or start from a template.",
+  "shoppingCreateListTitle": "New shopping list",
+  "shoppingDefaultCategoryLabel": "Default item category (optional)",
+  "shoppingDescriptionHint": "e.g. Food for the weekend",
+  "shoppingDescriptionOptionalLabel": "Description (optional)",
+  "shoppingDetailShowingCachedData": "Could not refresh this list. Showing the last loaded data.",
+  "shoppingDone": "Done",
+  "shoppingEditItemTitle": "Edit item",
+  "shoppingEstimatedPriceLabel": "Estimated price (optional)",
+  "shoppingEstimatedTotal": "Estimated",
+  "shoppingItemAddFailure": "Could not add item. Try again.",
+  "shoppingItemAdded": "Item added",
+  "shoppingItemCategoryLabel": "Category",
+  "shoppingItemDeleteConfirmBody": "This removes the item from the list.",
+  "shoppingItemDeleteConfirmTitle": "Delete \"{itemName}\"?",
+  "shoppingItemDeleteFailure": "Could not delete item. Try again.",
+  "shoppingItemDeleted": "Item deleted",
+  "shoppingItemLinkSearchFailure": "Could not search pantry items. Try again.",
+  "shoppingItemMoreActions": "More actions for {itemName}",
+  "shoppingItemNameHint": "e.g. Milk",
+  "shoppingItemNameLabel": "Item name",
+  "shoppingItemNameRequired": "Enter an item name.",
+  "shoppingItemPhotoTitle": "Item photo",
+  "shoppingItemToggleFailure": "Could not update item status. Try again.",
+  "shoppingItemUpdateFailure": "Could not update item. Try again.",
+  "shoppingItemUpdated": "Item updated",
+  "shoppingKeepEditing": "Keep editing",
+  "shoppingLinkItemSubtitle": "Choose an existing pantry item to link.",
+  "shoppingLinkToFoodItem": "Link to food item",
+  "shoppingLinkToSuppliesItem": "Link to supplies item",
+  "shoppingListCardSemantics": "{listName}, {status}, {checkedCount} of {itemCount} checked",
+  "shoppingListCreateFailure": "Could not create list. Try again.",
+  "shoppingListCreated": "List created",
+  "shoppingListDeleteFailure": "Could not delete list. Try again.",
+  "shoppingListItemsCount": "{count, plural, =0{No items} =1{1 item} other{{count} items}}",
+  "shoppingListMarkedComplete": "List marked complete",
+  "shoppingListNameHint": "e.g. Weekly groceries",
+  "shoppingListNameLabel": "List name",
+  "shoppingListNameRequired": "Enter a list name.",
+  "shoppingListsShowingCachedData": "Could not refresh lists. Showing the last loaded data.",
+  "shoppingMoneyInputHelper": "Enter the amount in major units, for example 12.50.",
+  "shoppingMoreActions": "More actions",
+  "shoppingMoveItemFailure": "Could not move item. Try again.",
+  "shoppingMoveItemSubtitle": "Choose another active list for this item.",
+  "shoppingMovedToList": "Moved to \"{listName}\".",
+  "shoppingNewItemsSyncFailure": "Could not sync the selected items. Try again.",
+  "shoppingNewItemsSynced": "{count, plural, =1{1 item synced to the template} other{{count} items synced to the template}}",
+  "shoppingNoFoodItemsFound": "No food items found.",
+  "shoppingNoItemsMatchFilters": "No items match these filters",
+  "shoppingNoItemsMatchFiltersSubtitle": "Clear one or more filters to see the rest of the list.",
+  "shoppingNoMatchingLists": "No lists match your search.",
+  "shoppingNoNewItemsToSync": "No new items to sync.",
+  "shoppingNoStoresSaved": "No stores saved.",
+  "shoppingNoSuppliesItemsFound": "No supplies items found.",
+  "shoppingNotesOptionalLabel": "Notes (optional)",
+  "shoppingPhotoDeleteFailure": "Could not delete photo. Try again.",
+  "shoppingPhotoDeleted": "Photo deleted",
+  "shoppingPhotoRequirements": "Choose a JPG, PNG, WebP, HEIC, or HEIF image up to 10 MB.",
+  "shoppingPhotoTooLarge": "Photo is too large. The maximum size is 10 MB.",
+  "shoppingPhotoUnsupportedType": "Choose a supported image file.",
+  "shoppingPhotoUploadFailure": "Could not upload photo. Try again.",
+  "shoppingPhotoUploaded": "Photo uploaded",
+  "shoppingPriceInvalid": "Enter a valid price.",
+  "shoppingPriceNonNegative": "Price cannot be negative.",
+  "shoppingQuantityInvalid": "Enter a whole number.",
+  "shoppingQuantityLabel": "Quantity",
+  "shoppingQuantityMustBePositive": "Quantity must be greater than zero.",
+  "shoppingQuantityNonNegative": "Quantity cannot be negative.",
+  "shoppingReorderItem": "Reorder item",
+  "shoppingResolveAddToFood": "Add to food",
+  "shoppingResolveAddToSupplies": "Add to supplies",
+  "shoppingResolveLinkExisting": "Link existing",
+  "shoppingResolveRemainingItems": "{count, plural, =1{Resolve 1 more item to continue.} other{Resolve {count} more items to continue.}}",
+  "shoppingResolveSkip": "Skip",
+  "shoppingSearchFoodItems": "Search food items…",
+  "shoppingSearchListsHint": "Search lists…",
+  "shoppingSearchSuppliesItems": "Search supplies items…",
+  "shoppingSelectAll": "Select all",
+  "shoppingSelectTemplate": "Select template",
+  "shoppingSelectedItemsCount": "{count, plural, =0{No items selected} =1{1 item selected} other{{count} items selected}}",
+  "shoppingShareFailure": "Could not share this list. Try again.",
+  "shoppingSseStatusConnecting": "Live updates are connecting",
+  "shoppingSseStatusLive": "Live updates are connected",
+  "shoppingStartFromTemplate": "Start from a template",
+  "shoppingStartFromTemplateSubtitle": "Copy the template items into this new list.",
+  "shoppingStoreCardSemantics": "{storeName}, {count, plural, =0{no aisles} =1{1 aisle} other{{count} aisles}}",
+  "shoppingStoresOptionalLabel": "Stores (optional)",
+  "shoppingTemplateRequired": "Select a template.",
+  "shoppingTemplatesLoadFailure": "Could not load templates. Try again.",
+  "shoppingUncheckedCheckAll": "Check all",
+  "shoppingUncheckedCheckAllSubtitle": "Mark every remaining item as checked.",
+  "shoppingUncheckedIgnore": "Leave unchecked",
+  "shoppingUncheckedIgnoreSubtitle": "Complete the list without changing these items.",
+  "shoppingUncheckedItemsCount": "{count, plural, =1{1 item is still unchecked} other{{count} items are still unchecked}}",
+  "shoppingUncheckedItemsSubtitle": "Choose what should happen before the list is completed.",
+  "shoppingUncheckedMoveToNew": "Move to a new list",
+  "shoppingUncheckedMoveToNewSubtitle": "Create a continuation list with the unchecked items.",
+  "shoppingUnitLabel": "Unit",
+  "shoppingUnitRequired": "Enter a unit.",
+  "@shoppingActiveListsSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@shoppingActualUnitLabel": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "@shoppingBudgetProgressSemantics": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "@shoppingBudgetSpentOf": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "@shoppingCompleteListUncheckedWarning": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@shoppingContinuedListName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@shoppingItemDeleteConfirmTitle": {
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      }
+    }
+  },
+  "@shoppingItemMoreActions": {
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      }
+    }
+  },
+  "@shoppingListCardSemantics": {
+    "placeholders": {
+      "listName": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      },
+      "checkedCount": {
+        "type": "int"
+      },
+      "itemCount": {
+        "type": "int"
+      }
+    }
+  },
+  "@shoppingListItemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@shoppingMovedToList": {
+    "placeholders": {
+      "listName": {
+        "type": "String"
+      }
+    }
+  },
+  "@shoppingNewItemsSynced": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@shoppingResolveRemainingItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@shoppingSelectedItemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@shoppingStoreCardSemantics": {
+    "placeholders": {
+      "storeName": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@shoppingUncheckedItemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

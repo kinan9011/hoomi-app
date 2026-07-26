@@ -1,12 +1,15 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../food/data/food_repository.dart';
 import '../../../food/models/food_models.dart';
 import '../../../supplies/data/supplies_repository.dart';
 import '../../../supplies/models/supplies_models.dart';
+import 'shopping_ui_helpers.dart';
 
 class ShoppingItemLinkResult {
   const ShoppingItemLinkResult({
@@ -32,9 +35,15 @@ class ShoppingItemLinkSheet extends ConsumerStatefulWidget {
 
 class _ShoppingItemLinkSheetState extends ConsumerState<ShoppingItemLinkSheet> {
   final _searchController = TextEditingController();
-  List<_LinkCandidate> _results = [];
+  final _searchFocus = FocusNode();
+  Timer? _debounce;
+  List<_LinkCandidate> _results = const [];
   bool _loading = false;
   bool _searched = false;
+  bool _failed = false;
+  int _requestSerial = 0;
+
+  bool get _isFood => widget.category != 'supplies';
 
   @override
   void initState() {
@@ -44,148 +53,245 @@ class _ShoppingItemLinkSheetState extends ConsumerState<ShoppingItemLinkSheet> {
 
   @override
   void dispose() {
+    _debounce?.cancel();
     _searchController.dispose();
+    _searchFocus.dispose();
     super.dispose();
   }
 
-  bool get _isFood => widget.category != 'supplies';
+  void _onQueryChanged(String value) {
+    _debounce?.cancel();
+    setState(() {});
+    _debounce = Timer(const Duration(milliseconds: 350), () {
+      _doSearch(value.trim());
+    });
+  }
 
   Future<void> _doSearch(String query) async {
-    setState(() => _loading = true);
+    final requestId = ++_requestSerial;
+    if (mounted) {
+      setState(() {
+        _loading = true;
+        _failed = false;
+      });
+    }
+
     try {
+      final List<_LinkCandidate> results;
       if (_isFood) {
-        final repo = ref.read(foodRepositoryProvider);
-        final result = await repo.fetchFoodItems(
-          FoodItemQuery(q: query, limit: 50),
-        );
-        _results = result.items
+        final response = await ref
+            .read(foodRepositoryProvider)
+            .fetchFoodItems(FoodItemQuery(q: query, limit: 50));
+        results = response.items
             .map(
-              (e) => _LinkCandidate(
-                id: e.id,
-                name: e.name,
-                subtitle: '${e.quantity} ${e.unit.toJson()}',
-                isFoodItem: true,
-              ),
-            )
-            .toList();
+              (item) => _LinkCandidate(
+            id: item.id,
+            name: item.name,
+            subtitle: '${item.quantity} ${item.unit.toJson()}'.trim(),
+            isFoodItem: true,
+          ),
+        )
+            .toList(growable: false);
       } else {
-        final repo = ref.read(suppliesRepositoryProvider);
-        final result = await repo.fetchSupplyItems(
-          SupplyItemQuery(search: query),
-        );
-        _results = result.items
+        final response = await ref
+            .read(suppliesRepositoryProvider)
+            .fetchSupplyItems(SupplyItemQuery(search: query));
+        results = response.items
             .map(
-              (e) => _LinkCandidate(
-                id: e.id,
-                name: e.name,
-                subtitle: '${e.quantity} ${e.unit.toJson()}',
-                isFoodItem: false,
-              ),
-            )
-            .toList();
+              (item) => _LinkCandidate(
+            id: item.id,
+            name: item.name,
+            subtitle: '${item.quantity} ${item.unit.toJson()}'.trim(),
+            isFoodItem: false,
+          ),
+        )
+            .toList(growable: false);
       }
+
+      if (!mounted || requestId != _requestSerial) return;
+      setState(() {
+        _results = results;
+        _loading = false;
+        _searched = true;
+        _failed = false;
+      });
     } catch (_) {
-      _results = [];
-    } finally {
-      if (mounted)
-        setState(() {
-          _loading = false;
-          _searched = true;
-        });
+      if (!mounted || requestId != _requestSerial) return;
+      setState(() {
+        _loading = false;
+        _searched = true;
+        _failed = true;
+      });
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final textTheme = Theme.of(context).textTheme;
-    final label = _isFood ? 'food' : 'supplies';
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final listHeight = (MediaQuery.sizeOf(context).height * 0.5).clamp(
+      220.0,
+      440.0,
+    );
 
     return SafeArea(
-      child: Padding(
-        padding: EdgeInsets.only(
-          left: HoomiSpacing.lg,
-          right: HoomiSpacing.lg,
-          top: HoomiSpacing.lg,
-          bottom: MediaQuery.viewInsetsOf(context).bottom + HoomiSpacing.md,
+      child: Align(
+        alignment: AlignmentDirectional.bottomCenter,
+        child: ConstrainedBox(
+          constraints: shoppingModalConstraints(context),
+          child: SingleChildScrollView(
+            padding: EdgeInsetsDirectional.fromSTEB(
+              HoomiSpacing.lg,
+              HoomiSpacing.sm,
+              HoomiSpacing.lg,
+              MediaQuery.viewInsetsOf(context).bottom + HoomiSpacing.lg,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  _isFood
+                      ? l10n.shoppingLinkToFoodItem
+                      : l10n.shoppingLinkToSuppliesItem,
+                  style: theme.textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: HoomiSpacing.xs),
+                Text(
+                  l10n.shoppingLinkItemSubtitle,
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(height: HoomiSpacing.md),
+                TextField(
+                  controller: _searchController,
+                  focusNode: _searchFocus,
+                  autofocus: true,
+                  textInputAction: TextInputAction.search,
+                  decoration: InputDecoration(
+                    hintText: _isFood
+                        ? l10n.shoppingSearchFoodItems
+                        : l10n.shoppingSearchSuppliesItems,
+                    prefixIcon: const Icon(Icons.search),
+                    suffixIcon: _searchController.text.isEmpty
+                        ? null
+                        : IconButton(
+                      tooltip: l10n.shoppingClearSearch,
+                      onPressed: () {
+                        _debounce?.cancel();
+                        _searchController.clear();
+                        setState(() {});
+                        _doSearch('');
+                        _searchFocus.requestFocus();
+                      },
+                      icon: const Icon(Icons.clear),
+                    ),
+                  ),
+                  onChanged: _onQueryChanged,
+                  onSubmitted: (value) {
+                    _debounce?.cancel();
+                    _doSearch(value.trim());
+                  },
+                ),
+                const SizedBox(height: HoomiSpacing.sm),
+                SizedBox(
+                  height: listHeight,
+                  child: AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 180),
+                    child: _buildResults(context),
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
+      ),
+    );
+  }
+
+  Widget _buildResults(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+
+    if (_loading && !_searched) {
+      return const Center(
+        key: ValueKey('loading'),
+        child: CircularProgressIndicator(),
+      );
+    }
+
+    if (_failed) {
+      return Center(
+        key: const ValueKey('error'),
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Center(
-              child: Container(
-                width: 32,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: colors.surfaceAlt,
-                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
-                ),
-              ),
+            Icon(
+              Icons.cloud_off_outlined,
+              color: theme.colorScheme.onSurfaceVariant,
             ),
-            const SizedBox(height: HoomiSpacing.md),
+            const SizedBox(height: HoomiSpacing.sm),
             Text(
-              'Link to $label item',
-              style: textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
+              l10n.shoppingItemLinkSearchFailure,
+              textAlign: TextAlign.center,
             ),
             const SizedBox(height: HoomiSpacing.sm),
-            TextField(
-              controller: _searchController,
-              autofocus: true,
-              decoration: InputDecoration(
-                hintText: 'Search $label items...',
-                prefixIcon: const Icon(Icons.search, size: 20),
-                suffixIcon: _searchController.text.isNotEmpty
-                    ? IconButton(
-                        icon: const Icon(Icons.clear, size: 18),
-                        onPressed: () {
-                          _searchController.clear();
-                          _doSearch('');
-                        },
-                      )
-                    : null,
-              ),
-              onChanged: (v) => _doSearch(v),
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            SizedBox(
-              height: 280,
-              child: _loading
-                  ? const Center(child: CircularProgressIndicator())
-                  : _searched && _results.isEmpty
-                  ? Center(
-                      child: Text(
-                        'No $label items found',
-                        style: textTheme.bodyMedium?.copyWith(
-                          color: colors.inkMuted,
-                        ),
-                      ),
-                    )
-                  : ListView.builder(
-                      itemCount: _results.length,
-                      itemBuilder: (context, index) {
-                        final item = _results[index];
-                        return ListTile(
-                          dense: true,
-                          title: Text(item.name),
-                          subtitle: Text(item.subtitle),
-                          trailing: const Icon(Icons.chevron_right, size: 18),
-                          onTap: () => Navigator.of(context).pop(
-                            ShoppingItemLinkResult(
-                              id: item.id,
-                              name: item.name,
-                              isFoodItem: item.isFoodItem,
-                            ),
-                          ),
-                        );
-                      },
-                    ),
+            OutlinedButton.icon(
+              onPressed: () => _doSearch(_searchController.text.trim()),
+              icon: const Icon(Icons.refresh),
+              label: Text(l10n.shoppingRetry),
             ),
           ],
         ),
-      ),
+      );
+    }
+
+    if (_searched && _results.isEmpty) {
+      return Center(
+        key: const ValueKey('empty'),
+        child: Text(
+          _isFood
+              ? l10n.shoppingNoFoodItemsFound
+              : l10n.shoppingNoSuppliesItemsFound,
+          textAlign: TextAlign.center,
+          style: theme.textTheme.bodyLarge?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
+      );
+    }
+
+    return Stack(
+      key: const ValueKey('results'),
+      children: [
+        ListView.separated(
+          itemCount: _results.length,
+          separatorBuilder: (_, __) => const Divider(height: 1),
+          itemBuilder: (context, index) {
+            final item = _results[index];
+            return ListTile(
+              title: Text(item.name),
+              subtitle: item.subtitle.isEmpty ? null : Text(item.subtitle),
+              trailing: Icon(shoppingForwardIcon(context)),
+              onTap: () => Navigator.of(context).pop(
+                ShoppingItemLinkResult(
+                  id: item.id,
+                  name: item.name,
+                  isFoodItem: item.isFoodItem,
+                ),
+              ),
+            );
+          },
+        ),
+        if (_loading)
+          const Align(
+            alignment: Alignment.topCenter,
+            child: LinearProgressIndicator(),
+          ),
+      ],
     );
   }
 }

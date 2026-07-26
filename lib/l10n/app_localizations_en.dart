@@ -13203,4 +13203,756 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get shoppingAisleMappingLoadFailed =>
       'Could not load categories. Try again.';
+
+  @override
+  String get shoppingAnalyticsSubtitle =>
+      'See spending patterns, repeat purchases, and seasonal items at a glance.';
+
+  @override
+  String get shoppingAnalyticsLoading => 'Loading shopping analytics...';
+
+  @override
+  String get shoppingAnalyticsRefreshing => 'Refreshing shopping analytics';
+
+  @override
+  String get shoppingAnalyticsPeriodLabel => 'Analytics period';
+
+  @override
+  String get shoppingAnalyticsPeriodWeek => 'Week';
+
+  @override
+  String get shoppingAnalyticsPeriodMonth => 'Month';
+
+  @override
+  String get shoppingAnalyticsPeriodYear => 'Year';
+
+  @override
+  String get shoppingAnalyticsSpendingSection => 'Spending';
+
+  @override
+  String get shoppingAnalyticsTotalsTitle => 'Spending trend';
+
+  @override
+  String get shoppingAnalyticsStoreBreakdownTitle => 'By store';
+
+  @override
+  String get shoppingAnalyticsTopItemsTitle => 'Top items';
+
+  @override
+  String get shoppingAnalyticsNoTotals =>
+      'No spending totals are available for this period.';
+
+  @override
+  String get shoppingAnalyticsNoStores =>
+      'No store breakdown is available for this period.';
+
+  @override
+  String get shoppingAnalyticsNoTopItems =>
+      'No top-item data is available for this period.';
+
+  @override
+  String get shoppingAnalyticsPurchaseFrequencyTitle => 'Purchase frequency';
+
+  @override
+  String get shoppingAnalyticsNoFrequency =>
+      'No repeat-purchase data is available yet.';
+
+  @override
+  String get shoppingAnalyticsFrequencyItemColumn => 'Item';
+
+  @override
+  String get shoppingAnalyticsFrequencyCountColumn => 'Purchases';
+
+  @override
+  String get shoppingAnalyticsFrequencyAverageDaysColumn => 'Average days';
+
+  @override
+  String get shoppingAnalyticsFrequencyPredictionColumn => 'Next purchase';
+
+  @override
+  String shoppingAnalyticsPurchasesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count purchases',
+      one: '1 purchase',
+      zero: 'No purchases',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shoppingAnalyticsAverageDays(String days) {
+    return 'Every $days days on average';
+  }
+
+  @override
+  String get shoppingAnalyticsPredictionUnknown => 'Unknown';
+
+  @override
+  String get shoppingAnalyticsPredictionOverdue => 'Overdue';
+
+  @override
+  String get shoppingAnalyticsPredictionToday => 'Today';
+
+  @override
+  String shoppingAnalyticsPredictionInDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'In $days days',
+      one: 'In 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shoppingAnalyticsPredictionWithDate(String status, String date) {
+    return '$status · $date';
+  }
+
+  @override
+  String get shoppingAnalyticsSeasonalTitle => 'Seasonal suggestions';
+
+  @override
+  String get shoppingAnalyticsNoSeasonal =>
+      'No seasonal suggestions are available for this month.';
+
+  @override
+  String get shoppingAnalyticsLastBoughtUnknown => 'Last purchase unknown';
+
+  @override
+  String shoppingAnalyticsLastBoughtOn(String date) {
+    return 'Last bought $date';
+  }
+
+  @override
+  String shoppingAnalyticsYearsBought(int years) {
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: 'Bought in $years years',
+      one: 'Bought in 1 year',
+      zero: 'No yearly history',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shoppingAnalyticsSeasonalHistory(
+    String lastBought,
+    String yearsBought,
+  ) {
+    return '$lastBought · $yearsBought';
+  }
+
+  @override
+  String get shoppingAnalyticsSectionLoadError =>
+      'This section could not be loaded. Check the connection and try again.';
+
+  @override
+  String get shoppingAnalyticsRetry => 'Retry';
+
+  @override
+  String shoppingAnalyticsSemanticValue(String label, String value) {
+    return '$label, $value';
+  }
+
+  @override
+  String shoppingAnalyticsLineChartSemantics(String summary) {
+    return 'Spending trend chart. $summary';
+  }
+
+  @override
+  String get shoppingAnalyticsSemanticSeparator => '; ';
+
+  @override
+  String get shoppingAnalyticsDonutChartLabel => 'Spending by store chart';
+
+  @override
+  String shoppingAnalyticsRankedItemSemantics(
+    String rank,
+    String label,
+    String amount,
+  ) {
+    return 'Rank $rank: $label, $amount';
+  }
+
+  @override
+  String get shoppingAnalyticsStaleDataError =>
+      'Latest data could not be loaded. Showing the previous results.';
+
+  @override
+  String get shoppingAnalyticsRefresh => 'Refresh all';
+
+  @override
+  String get shoppingTripDefaultListName => 'Shopping list';
+
+  @override
+  String get shoppingTripDone => 'Done';
+
+  @override
+  String get shoppingTripChooseStoreTitle => 'Choose a store';
+
+  @override
+  String get shoppingTripChooseStoreSubtitle =>
+      'Select a store to organize this trip by aisle.';
+
+  @override
+  String get shoppingTripNoStores =>
+      'No stores saved. Add a store before starting a trip.';
+
+  @override
+  String get shoppingTripLoadFailure =>
+      'Could not load the shopping trip. Check your connection and try again.';
+
+  @override
+  String get shoppingTripStoreLoadFailure =>
+      'Could not load the selected store.';
+
+  @override
+  String get shoppingTripEmptyTitle => 'Nothing on your list';
+
+  @override
+  String get shoppingTripEmptySubtitle =>
+      'Add items to this list before starting a shopping trip.';
+
+  @override
+  String get shoppingTripRefreshFailure =>
+      'Could not refresh the shopping trip. Check your connection and try again.';
+
+  @override
+  String get shoppingTripScanBarcode => 'Scan barcode';
+
+  @override
+  String get shoppingTripScanInProgress => 'Adding item…';
+
+  @override
+  String get shoppingTripScanAddFailure =>
+      'Could not add the scanned item. Try again.';
+
+  @override
+  String shoppingTripAisleItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+      zero: 'No items',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shoppingTripTotalAmount(String amount) {
+    return 'Total: $amount';
+  }
+
+  @override
+  String shoppingTripBudgetProgress(String spent, String budget) {
+    return '$spent of $budget';
+  }
+
+  @override
+  String shoppingTripItemQuantity(String quantity, String unit) {
+    return '$quantity $unit';
+  }
+
+  @override
+  String shoppingTripItemSemantic(String name, String quantity) {
+    return '$name, $quantity';
+  }
+
+  @override
+  String get shoppingTripItemUpdating => 'Updating item…';
+
+  @override
+  String get shoppingTripToggleFailure =>
+      'Could not update the item. Try again.';
+
+  @override
+  String get shoppingTripChangeStore => 'Change store';
+
+  @override
+  String shoppingActiveListsSummary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count active lists',
+      one: '1 active list',
+      zero: 'No active lists',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shoppingActualTotal => 'Actual';
+
+  @override
+  String shoppingActualUnitLabel(String unit) {
+    return 'Unit: $unit';
+  }
+
+  @override
+  String get shoppingBudgetInvalid => 'Enter a valid budget.';
+
+  @override
+  String get shoppingBudgetNonNegative => 'Budget cannot be negative.';
+
+  @override
+  String get shoppingBudgetOptionalLabel => 'Budget (optional)';
+
+  @override
+  String shoppingBudgetProgressSemantics(String spent, String budget) {
+    return '$spent spent out of $budget';
+  }
+
+  @override
+  String shoppingBudgetSpentOf(String spent, String budget) {
+    return '$spent of $budget';
+  }
+
+  @override
+  String get shoppingCaptureActualsFailure =>
+      'Could not save the actual quantity and price. Try again.';
+
+  @override
+  String get shoppingCategoriesLoadFailure =>
+      'Could not load categories. Try again.';
+
+  @override
+  String get shoppingCategoryFood => 'Food';
+
+  @override
+  String get shoppingCategoryMixed => 'Mixed';
+
+  @override
+  String get shoppingCategorySupplies => 'Supplies';
+
+  @override
+  String get shoppingChooseStoreSubtitle =>
+      'Select a store to group items by aisle.';
+
+  @override
+  String get shoppingChooseStoreTitle => 'Choose a store';
+
+  @override
+  String get shoppingClearFilters => 'Clear filters';
+
+  @override
+  String get shoppingClearSearch => 'Clear search';
+
+  @override
+  String get shoppingClearSelection => 'Clear selection';
+
+  @override
+  String get shoppingCompleteAnyway => 'Complete anyway';
+
+  @override
+  String get shoppingCompleteListReady =>
+      'All items are checked. This list is ready to complete.';
+
+  @override
+  String shoppingCompleteListUncheckedWarning(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count items are still unchecked. Completing now will leave them unchecked.',
+      one: '1 item is still unchecked. Completing now will leave it unchecked.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shoppingCompletionTitle => 'List complete';
+
+  @override
+  String get shoppingContinue => 'Continue';
+
+  @override
+  String shoppingContinuedListName(String name) {
+    return '$name (continued)';
+  }
+
+  @override
+  String get shoppingCreateListSubtitle =>
+      'Name the list, set an optional budget, or start from a template.';
+
+  @override
+  String get shoppingCreateListTitle => 'New shopping list';
+
+  @override
+  String get shoppingDefaultCategoryLabel => 'Default item category (optional)';
+
+  @override
+  String get shoppingDescriptionHint => 'e.g. Food for the weekend';
+
+  @override
+  String get shoppingDescriptionOptionalLabel => 'Description (optional)';
+
+  @override
+  String get shoppingDetailShowingCachedData =>
+      'Could not refresh this list. Showing the last loaded data.';
+
+  @override
+  String get shoppingDone => 'Done';
+
+  @override
+  String get shoppingEditItemTitle => 'Edit item';
+
+  @override
+  String get shoppingEstimatedPriceLabel => 'Estimated price (optional)';
+
+  @override
+  String get shoppingEstimatedTotal => 'Estimated';
+
+  @override
+  String get shoppingItemAddFailure => 'Could not add item. Try again.';
+
+  @override
+  String get shoppingItemAdded => 'Item added';
+
+  @override
+  String get shoppingItemCategoryLabel => 'Category';
+
+  @override
+  String get shoppingItemDeleteConfirmBody =>
+      'This removes the item from the list.';
+
+  @override
+  String shoppingItemDeleteConfirmTitle(String itemName) {
+    return 'Delete \"$itemName\"?';
+  }
+
+  @override
+  String get shoppingItemDeleteFailure => 'Could not delete item. Try again.';
+
+  @override
+  String get shoppingItemDeleted => 'Item deleted';
+
+  @override
+  String get shoppingItemLinkSearchFailure =>
+      'Could not search pantry items. Try again.';
+
+  @override
+  String shoppingItemMoreActions(String itemName) {
+    return 'More actions for $itemName';
+  }
+
+  @override
+  String get shoppingItemNameHint => 'e.g. Milk';
+
+  @override
+  String get shoppingItemNameLabel => 'Item name';
+
+  @override
+  String get shoppingItemNameRequired => 'Enter an item name.';
+
+  @override
+  String get shoppingItemPhotoTitle => 'Item photo';
+
+  @override
+  String get shoppingItemToggleFailure =>
+      'Could not update item status. Try again.';
+
+  @override
+  String get shoppingItemUpdateFailure => 'Could not update item. Try again.';
+
+  @override
+  String get shoppingItemUpdated => 'Item updated';
+
+  @override
+  String get shoppingKeepEditing => 'Keep editing';
+
+  @override
+  String get shoppingLinkItemSubtitle =>
+      'Choose an existing pantry item to link.';
+
+  @override
+  String get shoppingLinkToFoodItem => 'Link to food item';
+
+  @override
+  String get shoppingLinkToSuppliesItem => 'Link to supplies item';
+
+  @override
+  String shoppingListCardSemantics(
+    String listName,
+    String status,
+    int checkedCount,
+    int itemCount,
+  ) {
+    return '$listName, $status, $checkedCount of $itemCount checked';
+  }
+
+  @override
+  String get shoppingListCreateFailure => 'Could not create list. Try again.';
+
+  @override
+  String get shoppingListCreated => 'List created';
+
+  @override
+  String get shoppingListDeleteFailure => 'Could not delete list. Try again.';
+
+  @override
+  String shoppingListItemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+      zero: 'No items',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shoppingListMarkedComplete => 'List marked complete';
+
+  @override
+  String get shoppingListNameHint => 'e.g. Weekly groceries';
+
+  @override
+  String get shoppingListNameLabel => 'List name';
+
+  @override
+  String get shoppingListNameRequired => 'Enter a list name.';
+
+  @override
+  String get shoppingListsShowingCachedData =>
+      'Could not refresh lists. Showing the last loaded data.';
+
+  @override
+  String get shoppingMoneyInputHelper =>
+      'Enter the amount in major units, for example 12.50.';
+
+  @override
+  String get shoppingMoreActions => 'More actions';
+
+  @override
+  String get shoppingMoveItemFailure => 'Could not move item. Try again.';
+
+  @override
+  String get shoppingMoveItemSubtitle =>
+      'Choose another active list for this item.';
+
+  @override
+  String shoppingMovedToList(String listName) {
+    return 'Moved to \"$listName\".';
+  }
+
+  @override
+  String get shoppingNewItemsSyncFailure =>
+      'Could not sync the selected items. Try again.';
+
+  @override
+  String shoppingNewItemsSynced(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items synced to the template',
+      one: '1 item synced to the template',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shoppingNoFoodItemsFound => 'No food items found.';
+
+  @override
+  String get shoppingNoItemsMatchFilters => 'No items match these filters';
+
+  @override
+  String get shoppingNoItemsMatchFiltersSubtitle =>
+      'Clear one or more filters to see the rest of the list.';
+
+  @override
+  String get shoppingNoMatchingLists => 'No lists match your search.';
+
+  @override
+  String get shoppingNoNewItemsToSync => 'No new items to sync.';
+
+  @override
+  String get shoppingNoStoresSaved => 'No stores saved.';
+
+  @override
+  String get shoppingNoSuppliesItemsFound => 'No supplies items found.';
+
+  @override
+  String get shoppingNotesOptionalLabel => 'Notes (optional)';
+
+  @override
+  String get shoppingPhotoDeleteFailure => 'Could not delete photo. Try again.';
+
+  @override
+  String get shoppingPhotoDeleted => 'Photo deleted';
+
+  @override
+  String get shoppingPhotoRequirements =>
+      'Choose a JPG, PNG, WebP, HEIC, or HEIF image up to 10 MB.';
+
+  @override
+  String get shoppingPhotoTooLarge =>
+      'Photo is too large. The maximum size is 10 MB.';
+
+  @override
+  String get shoppingPhotoUnsupportedType => 'Choose a supported image file.';
+
+  @override
+  String get shoppingPhotoUploadFailure => 'Could not upload photo. Try again.';
+
+  @override
+  String get shoppingPhotoUploaded => 'Photo uploaded';
+
+  @override
+  String get shoppingPriceInvalid => 'Enter a valid price.';
+
+  @override
+  String get shoppingPriceNonNegative => 'Price cannot be negative.';
+
+  @override
+  String get shoppingQuantityInvalid => 'Enter a whole number.';
+
+  @override
+  String get shoppingQuantityLabel => 'Quantity';
+
+  @override
+  String get shoppingQuantityMustBePositive =>
+      'Quantity must be greater than zero.';
+
+  @override
+  String get shoppingQuantityNonNegative => 'Quantity cannot be negative.';
+
+  @override
+  String get shoppingReorderItem => 'Reorder item';
+
+  @override
+  String get shoppingResolveAddToFood => 'Add to food';
+
+  @override
+  String get shoppingResolveAddToSupplies => 'Add to supplies';
+
+  @override
+  String get shoppingResolveLinkExisting => 'Link existing';
+
+  @override
+  String shoppingResolveRemainingItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Resolve $count more items to continue.',
+      one: 'Resolve 1 more item to continue.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shoppingResolveSkip => 'Skip';
+
+  @override
+  String get shoppingSearchFoodItems => 'Search food items…';
+
+  @override
+  String get shoppingSearchListsHint => 'Search lists…';
+
+  @override
+  String get shoppingSearchSuppliesItems => 'Search supplies items…';
+
+  @override
+  String get shoppingSelectAll => 'Select all';
+
+  @override
+  String get shoppingSelectTemplate => 'Select template';
+
+  @override
+  String shoppingSelectedItemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items selected',
+      one: '1 item selected',
+      zero: 'No items selected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shoppingShareFailure => 'Could not share this list. Try again.';
+
+  @override
+  String get shoppingSseStatusConnecting => 'Live updates are connecting';
+
+  @override
+  String get shoppingSseStatusLive => 'Live updates are connected';
+
+  @override
+  String get shoppingStartFromTemplate => 'Start from a template';
+
+  @override
+  String get shoppingStartFromTemplateSubtitle =>
+      'Copy the template items into this new list.';
+
+  @override
+  String shoppingStoreCardSemantics(String storeName, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count aisles',
+      one: '1 aisle',
+      zero: 'no aisles',
+    );
+    return '$storeName, $_temp0';
+  }
+
+  @override
+  String get shoppingStoresOptionalLabel => 'Stores (optional)';
+
+  @override
+  String get shoppingTemplateRequired => 'Select a template.';
+
+  @override
+  String get shoppingTemplatesLoadFailure =>
+      'Could not load templates. Try again.';
+
+  @override
+  String get shoppingUncheckedCheckAll => 'Check all';
+
+  @override
+  String get shoppingUncheckedCheckAllSubtitle =>
+      'Mark every remaining item as checked.';
+
+  @override
+  String get shoppingUncheckedIgnore => 'Leave unchecked';
+
+  @override
+  String get shoppingUncheckedIgnoreSubtitle =>
+      'Complete the list without changing these items.';
+
+  @override
+  String shoppingUncheckedItemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items are still unchecked',
+      one: '1 item is still unchecked',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shoppingUncheckedItemsSubtitle =>
+      'Choose what should happen before the list is completed.';
+
+  @override
+  String get shoppingUncheckedMoveToNew => 'Move to a new list';
+
+  @override
+  String get shoppingUncheckedMoveToNewSubtitle =>
+      'Create a continuation list with the unchecked items.';
+
+  @override
+  String get shoppingUnitLabel => 'Unit';
+
+  @override
+  String get shoppingUnitRequired => 'Enter a unit.';
 }

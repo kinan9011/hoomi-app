@@ -19,61 +19,63 @@ class ShoppingSSEIndicator extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
-    final showOnlineCount = isSseConnected && connectedUsers > 1;
+    final statusLabel = isSseConnected
+        ? l10n.shoppingSseLive
+        : l10n.shoppingSseConnecting;
+    final semanticsLabel = isSseConnected
+        ? l10n.shoppingSseStatusLive
+        : l10n.shoppingSseStatusConnecting;
 
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (showOnlineCount)
-          Padding(
-            padding: const EdgeInsets.only(right: HoomiSpacing.xs),
-            child: Semantics(
-              label: l10n.shoppingSseOnline(connectedUsers),
-              child: Chip(
-                avatar: Icon(
-                  Icons.group_outlined,
-                  size: 14,
-                  color: colors.accent,
+    return Semantics(
+      container: true,
+      label: semanticsLabel,
+      child: ExcludeSemantics(
+        child: Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: HoomiSpacing.xs,
+          runSpacing: HoomiSpacing.xs,
+          children: [
+            if (isSseConnected && connectedUsers > 1)
+              Tooltip(
+                message: l10n.shoppingSseOnline(connectedUsers),
+                child: Chip(
+                  avatar: Icon(
+                    Icons.group_outlined,
+                    size: 16,
+                    color: theme.colorScheme.primary,
+                  ),
+                  label: Text(l10n.shoppingSseOnline(connectedUsers)),
+                  backgroundColor: theme.colorScheme.primaryContainer,
+                  labelStyle: theme.textTheme.labelMedium?.copyWith(
+                    color: theme.colorScheme.onPrimaryContainer,
+                    fontWeight: FontWeight.w700,
+                  ),
+                  visualDensity: VisualDensity.compact,
                 ),
-                label: Text(
-                  l10n.shoppingSseOnline(connectedUsers),
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: colors.accent,
-                    fontWeight: FontWeight.w600,
+              ),
+            Tooltip(
+              message: semanticsLabel,
+              child: Chip(
+                avatar: Container(
+                  width: 9,
+                  height: 9,
+                  decoration: BoxDecoration(
+                    color: isSseConnected ? colors.success : colors.inkMuted,
+                    shape: BoxShape.circle,
                   ),
                 ),
-                backgroundColor: colors.surfaceAlt,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: HoomiSpacing.xs,
+                label: Text(statusLabel),
+                backgroundColor: theme.colorScheme.surfaceContainerHigh,
+                labelStyle: theme.textTheme.labelMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                  fontWeight: FontWeight.w600,
                 ),
                 visualDensity: VisualDensity.compact,
               ),
             ),
-          ),
-        Semantics(
-          label: isSseConnected ? 'SSE status: live' : 'SSE status: connecting',
-          child: Chip(
-            avatar: Container(
-              width: 8,
-              height: 8,
-              decoration: BoxDecoration(
-                color: isSseConnected ? Colors.green : Colors.grey,
-                shape: BoxShape.circle,
-              ),
-            ),
-            label: Text(
-              isSseConnected
-                  ? l10n.shoppingSseLive
-                  : l10n.shoppingSseConnecting,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: colors.inkMuted,
-              ),
-            ),
-            backgroundColor: colors.surfaceAlt,
-            padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.xs),
-          ),
+          ],
         ),
-      ],
+      ),
     );
   }
 }

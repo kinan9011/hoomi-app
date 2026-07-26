@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../data/shopping_lists_controller.dart';
 import '../../models/shopping_models.dart';
-import 'shopping_complete_item_row.dart';
+import 'shopping_ui_helpers.dart';
 
 class ShoppingCompleteSheet extends ConsumerStatefulWidget {
   const ShoppingCompleteSheet({
@@ -23,12 +23,11 @@ class ShoppingCompleteSheet extends ConsumerStatefulWidget {
 }
 
 class _ShoppingCompleteSheetState extends ConsumerState<ShoppingCompleteSheet> {
-  final Map<String, CompleteAction> _resolutions = {};
   bool _submitting = false;
 
-  bool get allResolved => _resolutions.length == widget.uncheckedItems.length;
-
   Future<void> _submit() async {
+    if (_submitting) return;
+    final l10n = AppLocalizations.of(context)!;
     setState(() => _submitting = true);
     try {
       await ref
@@ -36,113 +35,112 @@ class _ShoppingCompleteSheetState extends ConsumerState<ShoppingCompleteSheet> {
           .completeList(widget.listId);
       if (!mounted) return;
       Navigator.of(context).pop();
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('List marked complete')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.shoppingListMarkedComplete)),
+      );
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not complete list. Try again.')),
+        SnackBar(content: Text(l10n.shoppingListCompleteFailure)),
       );
-    } finally {
-      if (mounted) setState(() => _submitting = false);
+      setState(() => _submitting = false);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final textTheme = Theme.of(context).textTheme;
+    final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
+    final listHeight = (MediaQuery.sizeOf(context).height * 0.36).clamp(
+      160.0,
+      360.0,
+    );
 
     return SafeArea(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // Drag handle
-          Center(
-            child: Container(
-              margin: const EdgeInsets.only(top: HoomiSpacing.sm),
-              width: 32,
-              height: 4,
-              decoration: BoxDecoration(
-                color: colors.surfaceAlt,
-                borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
-              ),
+      child: Align(
+        alignment: AlignmentDirectional.bottomCenter,
+        child: ConstrainedBox(
+          constraints: shoppingModalConstraints(context),
+          child: Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(
+              HoomiSpacing.lg,
+              HoomiSpacing.sm,
+              HoomiSpacing.lg,
+              HoomiSpacing.lg,
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(HoomiSpacing.lg),
-            child: Text(
-              'Complete List',
-              style: textTheme.headlineLarge?.copyWith(
-                fontSize: 20,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
-            child: Text(
-              'Resolve unchecked items before completing.',
-              style: textTheme.bodySmall,
-            ),
-          ),
-          const SizedBox(height: HoomiSpacing.md),
-          if (widget.uncheckedItems.isEmpty)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
-              child: Text(
-                'All items resolved. Ready to complete.',
-                style: textTheme.bodySmall?.copyWith(color: colors.success),
-              ),
-            )
-          else
-            Flexible(
-              child: ListView(
-                shrinkWrap: true,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: HoomiSpacing.md,
-                ),
-                children: widget.uncheckedItems
-                    .map(
-                      (item) => ShoppingCompleteItemRow(
-                        item: item,
-                        onResolved: (action) {
-                          setState(() => _resolutions[item.id] = action);
-                        },
-                      ),
-                    )
-                    .toList(),
-              ),
-            ),
-          const SizedBox(height: HoomiSpacing.lg),
-          Padding(
-            padding: const EdgeInsets.all(HoomiSpacing.md),
-            child: Row(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                OutlinedButton(
-                  onPressed: () => Navigator.of(context).pop(),
-                  child: const Text('Keep editing'),
+                Text(
+                  l10n.shoppingCompleteListAction,
+                  style: theme.textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
-                const SizedBox(width: HoomiSpacing.sm),
-                FilledButton(
-                  onPressed:
-                      (allResolved || widget.uncheckedItems.isEmpty) &&
-                          !_submitting
-                      ? _submit
-                      : null,
-                  child: _submitting
-                      ? const SizedBox(
-                          width: 16,
-                          height: 16,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : const Text('Mark complete'),
+                const SizedBox(height: HoomiSpacing.xs),
+                Text(
+                  widget.uncheckedItems.isEmpty
+                      ? l10n.shoppingCompleteListReady
+                      : l10n.shoppingCompleteListUncheckedWarning(
+                    widget.uncheckedItems.length,
+                  ),
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                if (widget.uncheckedItems.isNotEmpty) ...[
+                  const SizedBox(height: HoomiSpacing.md),
+                  SizedBox(
+                    height: listHeight,
+                    child: ListView.separated(
+                      itemCount: widget.uncheckedItems.length,
+                      separatorBuilder: (_, __) => const Divider(height: 1),
+                      itemBuilder: (context, index) {
+                        final item = widget.uncheckedItems[index];
+                        return ListTile(
+                          leading: const Icon(Icons.radio_button_unchecked),
+                          title: Text(item.name),
+                          subtitle: Text(
+                            '${item.quantity} ${item.unit}'.trim(),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ],
+                const SizedBox(height: HoomiSpacing.lg),
+                OverflowBar(
+                  alignment: MainAxisAlignment.end,
+                  spacing: HoomiSpacing.sm,
+                  overflowSpacing: HoomiSpacing.sm,
+                  children: [
+                    OutlinedButton(
+                      onPressed: _submitting
+                          ? null
+                          : () => Navigator.of(context).pop(),
+                      child: Text(l10n.shoppingKeepEditing),
+                    ),
+                    FilledButton.icon(
+                      onPressed: _submitting ? null : _submit,
+                      icon: _submitting
+                          ? const SizedBox.square(
+                        dimension: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                          : const Icon(Icons.task_alt_outlined),
+                      label: Text(
+                        widget.uncheckedItems.isEmpty
+                            ? l10n.shoppingCompleteListAction
+                            : l10n.shoppingCompleteAnyway,
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
           ),
-        ],
+        ),
       ),
     );
   }

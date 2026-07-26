@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../data/shopping_detail_controller.dart';
 import '../../data/shopping_lists_controller.dart' show ShoppingMutationStatus;
 import '../../data/shopping_repository.dart';
 import '../../models/shopping_models.dart';
+import 'shopping_ui_helpers.dart';
 
 class ShoppingAddItemSheet extends ConsumerStatefulWidget {
   const ShoppingAddItemSheet({
@@ -23,13 +25,20 @@ class ShoppingAddItemSheet extends ConsumerStatefulWidget {
 }
 
 class _ShoppingAddItemSheetState extends ConsumerState<ShoppingAddItemSheet> {
+  final _formKey = GlobalKey<FormState>();
   late final TextEditingController _nameController;
   late final TextEditingController _quantityController;
+  late final TextEditingController _unitController;
   late final TextEditingController _notesController;
   late final TextEditingController _priceController;
-  String _selectedUnit = 'pieces';
+  late final FocusNode _quantityFocus;
+  late final FocusNode _unitFocus;
+  late final FocusNode _priceFocus;
+  late final FocusNode _notesFocus;
+
   String _selectedCategory = 'food';
-  List<String> _selectedStoreIds = [];
+  List<String> _selectedStoreIds = <String>[];
+  bool _submitting = false;
 
   bool get _isEditing => widget.existingItem != null;
 
@@ -39,18 +48,23 @@ class _ShoppingAddItemSheetState extends ConsumerState<ShoppingAddItemSheet> {
     final item = widget.existingItem;
     _nameController = TextEditingController(text: item?.name ?? '');
     _quantityController = TextEditingController(
-      text: item != null ? item.quantity.toString() : '',
+      text: item != null ? item.quantity.toString() : '1',
     );
+    _unitController = TextEditingController(text: item?.unit ?? 'pieces');
     _notesController = TextEditingController(text: item?.notes ?? '');
     _priceController = TextEditingController(
       text: item == null || item.estimatedPrice == 0
           ? ''
-          : item.estimatedPrice.toString(),
+          : (item.estimatedPrice / 100).toStringAsFixed(2),
     );
+    _quantityFocus = FocusNode();
+    _unitFocus = FocusNode();
+    _priceFocus = FocusNode();
+    _notesFocus = FocusNode();
+
     if (item != null) {
-      _selectedUnit = item.unit;
       _selectedCategory = item.category;
-      _selectedStoreIds = item.stores.map((s) => s.id).toList();
+      _selectedStoreIds = item.stores.map((store) => store.id).toList();
     }
   }
 
@@ -58,152 +72,354 @@ class _ShoppingAddItemSheetState extends ConsumerState<ShoppingAddItemSheet> {
   void dispose() {
     _nameController.dispose();
     _quantityController.dispose();
+    _unitController.dispose();
     _notesController.dispose();
     _priceController.dispose();
+    _quantityFocus.dispose();
+    _unitFocus.dispose();
+    _priceFocus.dispose();
+    _notesFocus.dispose();
     super.dispose();
   }
 
   Future<void> _submit() async {
-    final name = _nameController.text.trim();
-    if (name.isEmpty) return;
+    if (_submitting || !(_formKey.currentState?.validate() ?? false)) return;
 
-    final quantity = int.tryParse(_quantityController.text.trim()) ?? 1;
-    final estimatedPrice = int.tryParse(_priceController.text.trim());
-    final notes = _notesController.text.trim();
+    final l10n = AppLocalizations.of(context)!;
+    final quantity = int.parse(_quantityController.text.trim());
+    final unit = _unitController.text.trim();
+    final priceRaw = _priceController.text.trim();
+    final estimatedPrice = priceRaw.isEmpty
+        ? null
+        : parseShoppingMajorAmountToMinorUnits(
+      priceRaw,
+      Localizations.localeOf(context),
+    );
     final notifier = ref.read(
       shoppingDetailControllerProvider(widget.listId).notifier,
     );
 
-    if (_isEditing) {
-      final existing = widget.existingItem!;
-      // ponytail: edit sends full state — never emit nulls the backend
-      // interprets as zeros for storeIds/foodItemId/suppliesItemId.
-      await notifier.updateItem(
-        existing.id,
-        ShoppingItemUpdate(
-          name: name,
-          quantity: quantity,
-          unit: _selectedUnit,
-          notes: notes,
-          category: _selectedCategory,
-          storeIds: _selectedStoreIds,
-          foodItemId: existing.foodItem?.id,
-          suppliesItemId: existing.suppliesItem?.id,
-          estimatedPrice: estimatedPrice,
-        ),
-      );
-    } else {
-      await notifier.addItem(
-        ShoppingItemCreate(
-          name: name,
-          quantity: quantity,
-          unit: _selectedUnit,
-          notes: notes.isEmpty ? '' : notes,
-          category: _selectedCategory,
-          storeIds: _selectedStoreIds,
-          estimatedPrice: estimatedPrice,
-        ),
-      );
-    }
+    setState(() => _submitting = true);
+    try {
+      if (_isEditing) {
+        final existing = widget.existingItem!;
+        await notifier.updateItem(
+          existing.id,
+          ShoppingItemUpdate(
+            name: _nameController.text.trim(),
+            quantity: quantity,
+            unit: unit,
+            notes: _notesController.text.trim(),
+            category: _selectedCategory,
+            storeIds: _selectedStoreIds,
+            foodItemId: existing.foodItem?.id,
+            suppliesItemId: existing.suppliesItem?.id,
+            estimatedPrice: estimatedPrice,
+          ),
+        );
+      } else {
+        await notifier.addItem(
+          ShoppingItemCreate(
+            name: _nameController.text.trim(),
+            quantity: quantity,
+            unit: unit,
+            notes: _notesController.text.trim(),
+            category: _selectedCategory,
+            storeIds: _selectedStoreIds,
+            estimatedPrice: estimatedPrice,
+          ),
+        );
+      }
 
-    if (!mounted) return;
-    final state = ref.read(shoppingDetailControllerProvider(widget.listId));
-    if (state.itemMutationStatus == ShoppingMutationStatus.failure) {
+      if (!mounted) return;
+      final state = ref.read(shoppingDetailControllerProvider(widget.listId));
+      if (state.itemMutationStatus == ShoppingMutationStatus.failure) {
+        _showMessage(
+          _isEditing
+              ? l10n.shoppingItemUpdateFailure
+              : l10n.shoppingItemAddFailure,
+        );
+        return;
+      }
+
+      Navigator.of(context).pop();
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            _isEditing
-                ? 'Could not update item. Try again.'
-                : 'Could not add item. Try again.',
+            _isEditing ? l10n.shoppingItemUpdated : l10n.shoppingItemAdded,
           ),
         ),
       );
-    } else {
-      Navigator.of(context).pop();
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(_isEditing ? 'Item updated' : 'Item added')),
+    } catch (_) {
+      if (!mounted) return;
+      _showMessage(
+        _isEditing
+            ? l10n.shoppingItemUpdateFailure
+            : l10n.shoppingItemAddFailure,
       );
+    } finally {
+      if (mounted) setState(() => _submitting = false);
     }
+  }
+
+  void _showMessage(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message)),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final stores = ref.watch(_addItemStoresProvider);
+    final theme = Theme.of(context);
 
     return SafeArea(
-      child: Padding(
-        padding: EdgeInsets.only(
-          left: HoomiSpacing.lg,
-          right: HoomiSpacing.lg,
-          top: HoomiSpacing.lg,
-          bottom: MediaQuery.viewInsetsOf(context).bottom + HoomiSpacing.lg,
-        ),
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              TextField(
-                controller: _nameController,
-                decoration: const InputDecoration(labelText: 'Item name'),
-              ),
-              const SizedBox(height: HoomiSpacing.md),
-              TextField(
-                controller: _quantityController,
-                keyboardType: TextInputType.number,
-                decoration: const InputDecoration(labelText: 'Quantity'),
-              ),
-              const SizedBox(height: HoomiSpacing.md),
-              TextField(
-                controller: _priceController,
-                keyboardType: TextInputType.number,
-                decoration: const InputDecoration(labelText: 'Estimated price'),
-              ),
-              const SizedBox(height: HoomiSpacing.md),
-              TextField(
-                controller: _notesController,
-                maxLines: 2,
-                decoration: const InputDecoration(labelText: 'Notes'),
-              ),
-              stores.when(
-                data: (list) {
-                  if (list.isEmpty) return const SizedBox.shrink();
-                  return Wrap(
-                    spacing: HoomiSpacing.xs,
-                    children: list.map((store) {
-                      final selected = _selectedStoreIds.contains(store.id);
-                      return FilterChip(
-                        label: Text(store.name),
-                        selected: selected,
-                        onSelected: (_) => setState(() {
-                          if (selected) {
-                            _selectedStoreIds.remove(store.id);
-                          } else {
-                            _selectedStoreIds.add(store.id);
-                          }
-                        }),
-                      );
-                    }).toList(),
-                  );
-                },
-                loading: () => const SizedBox.shrink(),
-                error: (_, _) => const SizedBox.shrink(),
-              ),
-              const SizedBox(height: HoomiSpacing.lg),
-              Row(
+      child: Align(
+        alignment: AlignmentDirectional.bottomCenter,
+        child: ConstrainedBox(
+          constraints: shoppingModalConstraints(context),
+          child: SingleChildScrollView(
+            padding: EdgeInsetsDirectional.fromSTEB(
+              HoomiSpacing.lg,
+              HoomiSpacing.sm,
+              HoomiSpacing.lg,
+              MediaQuery.viewInsetsOf(context).bottom + HoomiSpacing.lg,
+            ),
+            child: Form(
+              key: _formKey,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  OutlinedButton(
-                    onPressed: () => Navigator.of(context).pop(),
-                    child: const Text('Dismiss'),
+                  Text(
+                    _isEditing
+                        ? l10n.shoppingEditItemTitle
+                        : l10n.shoppingAddItem,
+                    style: theme.textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
-                  const SizedBox(width: HoomiSpacing.sm),
-                  FilledButton(
-                    onPressed: _submit,
-                    child: Text(_isEditing ? 'Save' : 'Add item'),
+                  const SizedBox(height: HoomiSpacing.lg),
+                  TextFormField(
+                    controller: _nameController,
+                    autofocus: true,
+                    textInputAction: TextInputAction.next,
+                    onFieldSubmitted: (_) => _quantityFocus.requestFocus(),
+                    decoration: InputDecoration(
+                      labelText: l10n.shoppingItemNameLabel,
+                      hintText: l10n.shoppingItemNameHint,
+                    ),
+                    validator: (value) => value == null || value.trim().isEmpty
+                        ? l10n.shoppingItemNameRequired
+                        : null,
+                  ),
+                  const SizedBox(height: HoomiSpacing.md),
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      final stack = constraints.maxWidth < 420;
+                      final quantityField = TextFormField(
+                        controller: _quantityController,
+                        focusNode: _quantityFocus,
+                        keyboardType: TextInputType.number,
+                        textInputAction: TextInputAction.next,
+                        onFieldSubmitted: (_) => _unitFocus.requestFocus(),
+                        decoration: InputDecoration(
+                          labelText: l10n.shoppingQuantityLabel,
+                        ),
+                        validator: (value) {
+                          final parsed = int.tryParse(value?.trim() ?? '');
+                          if (parsed == null) {
+                            return l10n.shoppingQuantityInvalid;
+                          }
+                          if (parsed <= 0) {
+                            return l10n.shoppingQuantityMustBePositive;
+                          }
+                          return null;
+                        },
+                      );
+                      final unitField = TextFormField(
+                        controller: _unitController,
+                        focusNode: _unitFocus,
+                        textInputAction: TextInputAction.next,
+                        onFieldSubmitted: (_) => _priceFocus.requestFocus(),
+                        decoration: InputDecoration(
+                          labelText: l10n.shoppingUnitLabel,
+                        ),
+                        validator: (value) =>
+                        value == null || value.trim().isEmpty
+                            ? l10n.shoppingUnitRequired
+                            : null,
+                      );
+
+                      if (stack) {
+                        return Column(
+                          children: [
+                            quantityField,
+                            const SizedBox(height: HoomiSpacing.md),
+                            unitField,
+                          ],
+                        );
+                      }
+                      return Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(child: quantityField),
+                          const SizedBox(width: HoomiSpacing.md),
+                          Expanded(child: unitField),
+                        ],
+                      );
+                    },
+                  ),
+                  const SizedBox(height: HoomiSpacing.md),
+                  DropdownButtonFormField<String>(
+                    initialValue: _selectedCategory,
+                    decoration: InputDecoration(
+                      labelText: l10n.shoppingItemCategoryLabel,
+                    ),
+                    items: [
+                      DropdownMenuItem(
+                        value: 'food',
+                        child: Text(l10n.shoppingCategoryFood),
+                      ),
+                      DropdownMenuItem(
+                        value: 'supplies',
+                        child: Text(l10n.shoppingCategorySupplies),
+                      ),
+                    ],
+                    onChanged: _submitting
+                        ? null
+                        : (value) {
+                      if (value != null) {
+                        setState(() => _selectedCategory = value);
+                      }
+                    },
+                  ),
+                  const SizedBox(height: HoomiSpacing.md),
+                  TextFormField(
+                    controller: _priceController,
+                    focusNode: _priceFocus,
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
+                    textInputAction: TextInputAction.next,
+                    onFieldSubmitted: (_) => _notesFocus.requestFocus(),
+                    decoration: InputDecoration(
+                      labelText: l10n.shoppingEstimatedPriceLabel,
+                      helperText: l10n.shoppingMoneyInputHelper,
+                    ),
+                    validator: (value) {
+                      final raw = value?.trim() ?? '';
+                      if (raw.isEmpty) return null;
+                      final parsed = parseShoppingMajorAmountToMinorUnits(
+                        raw,
+                        Localizations.localeOf(context),
+                      );
+                      if (parsed == null) return l10n.shoppingPriceInvalid;
+                      if (parsed < 0) return l10n.shoppingPriceNonNegative;
+                      return null;
+                    },
+                  ),
+                  const SizedBox(height: HoomiSpacing.md),
+                  TextFormField(
+                    controller: _notesController,
+                    focusNode: _notesFocus,
+                    minLines: 2,
+                    maxLines: 4,
+                    textInputAction: TextInputAction.newline,
+                    decoration: InputDecoration(
+                      labelText: l10n.shoppingNotesOptionalLabel,
+                    ),
+                  ),
+                  const SizedBox(height: HoomiSpacing.md),
+                  Text(
+                    l10n.shoppingStoresOptionalLabel,
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: HoomiSpacing.xs),
+                  stores.when(
+                    data: (list) {
+                      if (list.isEmpty) {
+                        return Text(
+                          l10n.shoppingNoStoresSaved,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        );
+                      }
+                      return Wrap(
+                        spacing: HoomiSpacing.xs,
+                        runSpacing: HoomiSpacing.xs,
+                        children: [
+                          for (final store in list)
+                            FilterChip(
+                              label: Text(store.name),
+                              selected: _selectedStoreIds.contains(store.id),
+                              onSelected: _submitting
+                                  ? null
+                                  : (selected) {
+                                setState(() {
+                                  if (selected) {
+                                    _selectedStoreIds.add(store.id);
+                                  } else {
+                                    _selectedStoreIds.remove(store.id);
+                                  }
+                                });
+                              },
+                            ),
+                        ],
+                      );
+                    },
+                    loading: () => const LinearProgressIndicator(),
+                    error: (_, __) => Row(
+                      children: [
+                        Expanded(
+                          child: Text(l10n.shoppingStoresLoadFailure),
+                        ),
+                        TextButton(
+                          onPressed: () => ref.invalidate(
+                            _addItemStoresProvider,
+                          ),
+                          child: Text(l10n.shoppingRetry),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: HoomiSpacing.lg),
+                  OverflowBar(
+                    alignment: MainAxisAlignment.end,
+                    spacing: HoomiSpacing.sm,
+                    overflowSpacing: HoomiSpacing.sm,
+                    children: [
+                      OutlinedButton(
+                        onPressed: _submitting
+                            ? null
+                            : () => Navigator.of(context).pop(),
+                        child: Text(l10n.shoppingDismiss),
+                      ),
+                      FilledButton.icon(
+                        onPressed: _submitting ? null : _submit,
+                        icon: _submitting
+                            ? const SizedBox.square(
+                          dimension: 18,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                          ),
+                        )
+                            : Icon(_isEditing ? Icons.save_outlined : Icons.add),
+                        label: Text(
+                          _isEditing
+                              ? l10n.shoppingSave
+                              : l10n.shoppingAddItem,
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
-            ],
+            ),
           ),
         ),
       ),
@@ -211,8 +427,6 @@ class _ShoppingAddItemSheetState extends ConsumerState<ShoppingAddItemSheet> {
   }
 }
 
-final _addItemStoresProvider = FutureProvider.autoDispose<List<StoreOut>>((
-  ref,
-) {
+final _addItemStoresProvider = FutureProvider.autoDispose<List<StoreOut>>((ref) {
   return ref.read(shoppingRepositoryProvider).fetchStores();
 });

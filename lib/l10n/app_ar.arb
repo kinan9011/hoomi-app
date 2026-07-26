@@ -4193,5 +4193,687 @@
       }
     }
   },
-  "shoppingAisleMappingLoadFailed": "\u062a\u0639\u0630\u0651\u0631 \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0641\u0626\u0627\u062a. \u062d\u0627\u0648\u0644 \u0645\u0631\u0629 \u0623\u062e\u0631\u0649."
+  "shoppingAisleMappingLoadFailed": "\u062a\u0639\u0630\u0651\u0631 \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0641\u0626\u0627\u062a. \u062d\u0627\u0648\u0644 \u0645\u0631\u0629 \u0623\u062e\u0631\u0649.",
+  "shoppingAnalyticsSubtitle": "اطّلع على أنماط الإنفاق والمشتريات المتكررة والعناصر الموسمية بسرعة.",
+  "shoppingAnalyticsLoading": "جارٍ تحميل تحليلات التسوق...",
+  "shoppingAnalyticsRefreshing": "جارٍ تحديث تحليلات التسوق",
+  "shoppingAnalyticsPeriodLabel": "فترة التحليل",
+  "shoppingAnalyticsPeriodWeek": "أسبوع",
+  "shoppingAnalyticsPeriodMonth": "شهر",
+  "shoppingAnalyticsPeriodYear": "سنة",
+  "shoppingAnalyticsSpendingSection": "الإنفاق",
+  "shoppingAnalyticsTotalsTitle": "اتجاه الإنفاق",
+  "shoppingAnalyticsStoreBreakdownTitle": "حسب المتجر",
+  "shoppingAnalyticsTopItemsTitle": "أكثر العناصر شراءً",
+  "shoppingAnalyticsNoTotals": "لا تتوفر إجماليات إنفاق لهذه الفترة.",
+  "shoppingAnalyticsNoStores": "لا يتوفر توزيع للإنفاق حسب المتجر لهذه الفترة.",
+  "shoppingAnalyticsNoTopItems": "لا تتوفر بيانات لأكثر العناصر شراءً لهذه الفترة.",
+  "shoppingAnalyticsPurchaseFrequencyTitle": "تكرار الشراء",
+  "shoppingAnalyticsNoFrequency": "لا تتوفر بيانات للمشتريات المتكررة بعد.",
+  "shoppingAnalyticsFrequencyItemColumn": "العنصر",
+  "shoppingAnalyticsFrequencyCountColumn": "المشتريات",
+  "shoppingAnalyticsFrequencyAverageDaysColumn": "متوسط الأيام",
+  "shoppingAnalyticsFrequencyPredictionColumn": "الشراء التالي",
+  "shoppingAnalyticsPurchasesCount": "{count, plural, =0 {لا توجد مشتريات} =1 {عملية شراء واحدة} =2 {عمليتا شراء} few {{count} عمليات شراء} many {{count} عملية شراء} other {{count} عملية شراء}}",
+  "@shoppingAnalyticsPurchasesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingAnalyticsAverageDays": "بمتوسط مرة كل {days} يومًا",
+  "@shoppingAnalyticsAverageDays": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingAnalyticsPredictionUnknown": "غير معروف",
+  "shoppingAnalyticsPredictionOverdue": "متأخر",
+  "shoppingAnalyticsPredictionToday": "اليوم",
+  "shoppingAnalyticsPredictionInDays": "{days, plural, =1 {خلال يوم واحد} =2 {خلال يومين} few {خلال {days} أيام} many {خلال {days} يومًا} other {خلال {days} يوم}}",
+  "@shoppingAnalyticsPredictionInDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingAnalyticsPredictionWithDate": "{status} · {date}",
+  "@shoppingAnalyticsPredictionWithDate": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingAnalyticsSeasonalTitle": "اقتراحات موسمية",
+  "shoppingAnalyticsNoSeasonal": "لا تتوفر اقتراحات موسمية لهذا الشهر.",
+  "shoppingAnalyticsLastBoughtUnknown": "تاريخ آخر شراء غير معروف",
+  "shoppingAnalyticsLastBoughtOn": "آخر شراء في {date}",
+  "@shoppingAnalyticsLastBoughtOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingAnalyticsYearsBought": "{years, plural, =0 {لا يوجد سجل سنوي} =1 {تم شراؤه في سنة واحدة} =2 {تم شراؤه في سنتين} few {تم شراؤه في {years} سنوات} many {تم شراؤه في {years} سنة} other {تم شراؤه في {years} سنة}}",
+  "@shoppingAnalyticsYearsBought": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingAnalyticsSeasonalHistory": "{lastBought} · {yearsBought}",
+  "@shoppingAnalyticsSeasonalHistory": {
+    "placeholders": {
+      "lastBought": {
+        "type": "String"
+      },
+      "yearsBought": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingAnalyticsSectionLoadError": "تعذر تحميل هذا القسم. تحقق من الاتصال وحاول مرة أخرى.",
+  "shoppingAnalyticsRetry": "إعادة المحاولة",
+  "shoppingAnalyticsSemanticValue": "{label}، {value}",
+  "@shoppingAnalyticsSemanticValue": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingAnalyticsLineChartSemantics": "مخطط اتجاه الإنفاق. {summary}",
+  "@shoppingAnalyticsLineChartSemantics": {
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingAnalyticsSemanticSeparator": "، ",
+  "shoppingAnalyticsDonutChartLabel": "مخطط الإنفاق حسب المتجر",
+  "shoppingAnalyticsRankedItemSemantics": "الترتيب {rank}: {label}، {amount}",
+  "@shoppingAnalyticsRankedItemSemantics": {
+    "placeholders": {
+      "rank": {
+        "type": "String"
+      },
+      "label": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingAnalyticsStaleDataError": "تعذر تحميل أحدث البيانات. يتم عرض النتائج السابقة.",
+  "shoppingAnalyticsRefresh": "تحديث الكل",
+  "shoppingLoadingStores": "جارٍ تحميل المتاجر…",
+  "shoppingLoadingStore": "جارٍ تحميل المتجر…",
+  "shoppingLoadingTrip": "جارٍ تحميل رحلة التسوق…",
+  "shoppingHeaderCheckedCount": "تم تحديد {checkedCount} من {itemCount}",
+  "@shoppingHeaderCheckedCount": {
+    "placeholders": {
+      "checkedCount": {
+        "type": "int"
+      },
+      "itemCount": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingTripDefaultListName": "قائمة التسوق",
+  "shoppingTripDone": "تم",
+  "shoppingTripChooseStoreTitle": "اختر متجرًا",
+  "shoppingTripChooseStoreSubtitle": "اختر متجرًا لترتيب هذه الرحلة حسب الممرات.",
+  "shoppingTripNoStores": "لا توجد متاجر محفوظة. أضف متجرًا قبل بدء رحلة التسوق.",
+  "shoppingTripLoadFailure": "تعذر تحميل رحلة التسوق. تحقق من الاتصال وحاول مرة أخرى.",
+  "shoppingTripStoreLoadFailure": "تعذر تحميل المتجر المحدد.",
+  "shoppingTripEmptyTitle": "لا توجد عناصر في قائمتك",
+  "shoppingTripEmptySubtitle": "أضف عناصر إلى هذه القائمة قبل بدء رحلة التسوق.",
+  "shoppingTripRefreshFailure": "تعذر تحديث رحلة التسوق. تحقق من الاتصال وحاول مرة أخرى.",
+  "shoppingTripScanBarcode": "مسح الرمز الشريطي",
+  "shoppingTripScanInProgress": "جارٍ إضافة العنصر…",
+  "shoppingTripScanAddFailure": "تعذر إضافة العنصر الممسوح. حاول مرة أخرى.",
+  "shoppingTripAisleItems": "{count, plural, =0{لا توجد عناصر} =1{عنصر واحد} =2{عنصران} few{{count} عناصر} many{{count} عنصرًا} other{{count} عنصر}}",
+  "@shoppingTripAisleItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingTripTotalAmount": "الإجمالي: {amount}",
+  "@shoppingTripTotalAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingTripBudgetProgress": "تم إنفاق {spent} من {budget}",
+  "@shoppingTripBudgetProgress": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingTripItemQuantity": "{quantity} {unit}",
+  "@shoppingTripItemQuantity": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingTripItemSemantic": "{name}، {quantity}",
+  "@shoppingTripItemSemantic": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingTripItemUpdating": "جارٍ تحديث العنصر…",
+  "shoppingTripToggleFailure": "تعذر تحديث العنصر. حاول مرة أخرى.",
+  "shoppingTripChangeStore": "تغيير المتجر",
+  "shoppingStoreAislesCount": "{count, plural, =0{لا توجد ممرات} =1{ممر واحد} =2{ممران} few{{count} ممرات} many{{count} ممرًا} other{{count} ممر}}",
+  "@shoppingStoreAislesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingActionCancel": "إلغاء",
+  "shoppingActionDelete": "حذف",
+  "shoppingActiveListsSummary": "{count, plural, =0{لا توجد قوائم نشطة} =1{قائمة نشطة واحدة} =2{قائمتان نشطتان} few{{count} قوائم نشطة} many{{count} قائمة نشطة} other{{count} قائمة نشطة}}",
+  "shoppingActualTotal": "الفعلي",
+  "shoppingActualUnitLabel": "الوحدة: {unit}",
+  "shoppingAddItemTooltip": "إضافة عنصر",
+  "shoppingAisleMappingDescription": "اضغط على فئة لتعيينها إلى ممر واحد.",
+  "shoppingAisleMappingTitle": "ربط الفئة بالممر",
+  "shoppingAislesCount": "{count, plural, =0{0 ممرات} =1{ممر واحد} =2{ممران} few{{count} ممرات} many{{count} ممرًا} other{{count} ممر}}",
+  "shoppingArchiveAction": "أرشفة",
+  "shoppingBudgetInvalid": "أدخل ميزانية صالحة.",
+  "shoppingBudgetNonNegative": "لا يمكن أن تكون الميزانية سالبة.",
+  "shoppingBudgetOptionalLabel": "الميزانية (اختياري)",
+  "shoppingBudgetProgressSemantics": "تم إنفاق {spent} من {budget}",
+  "shoppingBudgetSpentOf": "{spent} من {budget}",
+  "shoppingCancel": "إلغاء",
+  "shoppingCaptureActualsFailure": "تعذر حفظ الكمية والسعر الفعليين. حاول مرة أخرى.",
+  "shoppingCategoriesLoadFailure": "تعذر تحميل الفئات. حاول مرة أخرى.",
+  "shoppingCategoryFood": "طعام",
+  "shoppingCategoryMixed": "مختلط",
+  "shoppingCategorySupplies": "مستلزمات",
+  "shoppingChooseStoreSubtitle": "اختر متجرًا لتجميع العناصر حسب الممر.",
+  "shoppingChooseStoreTitle": "اختر متجرًا",
+  "shoppingClearFilters": "مسح عوامل التصفية",
+  "shoppingClearSearch": "مسح البحث",
+  "shoppingClearSelection": "مسح التحديد",
+  "shoppingCompleteAnyway": "إكمال على أي حال",
+  "shoppingCompleteListAction": "إكمال القائمة",
+  "shoppingCompleteListReady": "تم تحديد جميع العناصر. القائمة جاهزة للإكمال.",
+  "shoppingCompleteListUncheckedWarning": "{count, plural, =1{لا يزال عنصر واحد غير محدد. سيبقى غير محدد عند الإكمال الآن.} =2{لا يزال عنصران غير محددين. سيبقيان غير محددين عند الإكمال الآن.} few{لا تزال {count} عناصر غير محددة. ستبقى غير محددة عند الإكمال الآن.} many{لا يزال {count} عنصرًا غير محدد. ستبقى غير محددة عند الإكمال الآن.} other{لا يزال {count} عنصر غير محدد. ستبقى غير محددة عند الإكمال الآن.}}",
+  "shoppingCompletionTitle": "اكتملت القائمة",
+  "shoppingContinue": "متابعة",
+  "shoppingContinuedListName": "{name} (متابعة)",
+  "shoppingCreateListSubtitle": "سمِّ القائمة وحدد ميزانية اختيارية أو ابدأ من قالب.",
+  "shoppingCreateListTitle": "قائمة تسوق جديدة",
+  "shoppingDefaultCategoryLabel": "فئة العناصر الافتراضية (اختياري)",
+  "shoppingDeleteListAction": "حذف القائمة",
+  "shoppingDescriptionHint": "مثال: طعام لعطلة نهاية الأسبوع",
+  "shoppingDescriptionOptionalLabel": "الوصف (اختياري)",
+  "shoppingDetailShowingCachedData": "تعذر تحديث هذه القائمة. يتم عرض آخر بيانات تم تحميلها.",
+  "shoppingDismiss": "إغلاق",
+  "shoppingDone": "تم",
+  "shoppingEditItemTitle": "تعديل العنصر",
+  "shoppingEstimatedPriceLabel": "السعر التقديري (اختياري)",
+  "shoppingEstimatedTotal": "التقديري",
+  "shoppingFilterAllCategories": "كل الفئات",
+  "shoppingFilterAllStores": "كل المتاجر",
+  "shoppingFilterSort": "ترتيب",
+  "shoppingFilterSortCustom": "ترتيب مخصص",
+  "shoppingFilterSortName": "الاسم",
+  "shoppingFilterSortOrigin": "المصدر",
+  "shoppingFilterSortQty": "الكمية",
+  "shoppingHeaderCheckedCount": "تم تحديد {checkedCount} من {itemCount}",
+  "shoppingInlineAddHint": "إضافة إلى القائمة…",
+  "shoppingInlineAddTooltip": "إضافة",
+  "shoppingItemAddFailure": "تعذر إضافة العنصر. حاول مرة أخرى.",
+  "shoppingItemAdded": "تمت إضافة العنصر",
+  "shoppingItemCategoryLabel": "الفئة",
+  "shoppingItemDeleteConfirmBody": "سيتم حذف العنصر من القائمة.",
+  "shoppingItemDeleteConfirmTitle": "حذف «{itemName}»؟",
+  "shoppingItemDeleteFailure": "تعذر حذف العنصر. حاول مرة أخرى.",
+  "shoppingItemDeleted": "تم حذف العنصر",
+  "shoppingItemLinkSearchFailure": "تعذر البحث في عناصر المخزون. حاول مرة أخرى.",
+  "shoppingItemMenuDelete": "حذف",
+  "shoppingItemMenuEdit": "تعديل",
+  "shoppingItemMenuMove": "نقل",
+  "shoppingItemMenuPhoto": "صورة",
+  "shoppingItemMoreActions": "إجراءات إضافية للعنصر {itemName}",
+  "shoppingItemNameHint": "مثال: حليب",
+  "shoppingItemNameLabel": "اسم العنصر",
+  "shoppingItemNameRequired": "أدخل اسم العنصر.",
+  "shoppingItemPhotoTitle": "صورة العنصر",
+  "shoppingItemToggleFailure": "تعذر تحديث حالة العنصر. حاول مرة أخرى.",
+  "shoppingItemUpdateFailure": "تعذر تحديث العنصر. حاول مرة أخرى.",
+  "shoppingItemUpdated": "تم تحديث العنصر",
+  "shoppingKeepEditing": "متابعة التعديل",
+  "shoppingLinkItemSubtitle": "اختر عنصرًا موجودًا في المخزون لربطه.",
+  "shoppingLinkToFoodItem": "ربط بعنصر طعام",
+  "shoppingLinkToSuppliesItem": "ربط بعنصر مستلزمات",
+  "shoppingListArchiveFailure": "تعذرت أرشفة القائمة. حاول مرة أخرى.",
+  "shoppingListArchived": "تمت أرشفة القائمة",
+  "shoppingListCardSemantics": "{listName}، {status}، تم تحديد {checkedCount} من {itemCount}",
+  "shoppingListCompleteFailure": "تعذر إكمال القائمة. حاول مرة أخرى.",
+  "shoppingListCreateFailure": "تعذر إنشاء القائمة. حاول مرة أخرى.",
+  "shoppingListCreated": "تم إنشاء القائمة",
+  "shoppingListDeleteConfirmBody": "لا يمكن التراجع عن هذا الإجراء.",
+  "shoppingListDeleteConfirmTitle": "حذف «{listName}»؟",
+  "shoppingListDeleteFailure": "تعذر حذف القائمة. حاول مرة أخرى.",
+  "shoppingListDeleted": "تم حذف القائمة",
+  "shoppingListEmpty": "القائمة فارغة",
+  "shoppingListEmptySubtitle": "اضغط على + لإضافة أول عنصر.",
+  "shoppingListItemsCount": "{count, plural, =0{لا توجد عناصر} =1{عنصر واحد} =2{عنصران} few{{count} عناصر} many{{count} عنصرًا} other{{count} عنصر}}",
+  "shoppingListMarkedComplete": "تم وضع علامة مكتملة على القائمة",
+  "shoppingListNameHint": "مثال: مشتريات الأسبوع",
+  "shoppingListNameLabel": "اسم القائمة",
+  "shoppingListNameRequired": "أدخل اسم القائمة.",
+  "shoppingListSaveTemplateFailure": "تعذر حفظ القالب. حاول مرة أخرى.",
+  "shoppingListSaveTemplateSuccess": "تم الحفظ باسم «{templateName}». افتح القوالب لإعادة التسمية.",
+  "shoppingListSyncFailure": "تعذر تحميل العناصر الجديدة. حاول مرة أخرى.",
+  "shoppingListSyncNoNewItems": "لا توجد عناصر جديدة للمزامنة.",
+  "shoppingListsShowingCachedData": "تعذر تحديث القوائم. يتم عرض آخر بيانات تم تحميلها.",
+  "shoppingLoadFailure": "تعذر تحميل القائمة. اسحب للأسفل للتحديث.",
+  "shoppingLoadingList": "جارٍ تحميل القائمة…",
+  "shoppingMappingSaveFailed": "تعذر حفظ الربط.",
+  "shoppingMappingSaved": "تم حفظ الربط.",
+  "shoppingMoneyInputHelper": "أدخل المبلغ بالوحدة الأساسية، مثل 12.50.",
+  "shoppingMoreActions": "إجراءات إضافية",
+  "shoppingMoveItemFailure": "تعذر نقل العنصر. حاول مرة أخرى.",
+  "shoppingMoveItemSubtitle": "اختر قائمة نشطة أخرى لهذا العنصر.",
+  "shoppingMovedToList": "تم النقل إلى «{listName}».",
+  "shoppingNewItemsSyncFailure": "تعذرت مزامنة العناصر المحددة. حاول مرة أخرى.",
+  "shoppingNewItemsSynced": "{count, plural, =1{تمت مزامنة عنصر واحد مع القالب} =2{تمت مزامنة عنصرين مع القالب} few{تمت مزامنة {count} عناصر مع القالب} many{تمت مزامنة {count} عنصرًا مع القالب} other{تمت مزامنة {count} عنصر مع القالب}}",
+  "shoppingNoAislesToMap": "لا توجد ممرات للربط. أضف بعضها أولًا.",
+  "shoppingNoFoodItemsFound": "لم يتم العثور على عناصر طعام.",
+  "shoppingNoItemsMatchFilters": "لا توجد عناصر تطابق عوامل التصفية",
+  "shoppingNoItemsMatchFiltersSubtitle": "امسح عامل تصفية واحدًا أو أكثر لرؤية بقية القائمة.",
+  "shoppingNoMatchingLists": "لا توجد قوائم تطابق البحث.",
+  "shoppingNoNewItemsToSync": "لا توجد عناصر جديدة للمزامنة.",
+  "shoppingNoStoresSaved": "لا توجد متاجر محفوظة.",
+  "shoppingNoSuppliesItemsFound": "لم يتم العثور على عناصر مستلزمات.",
+  "shoppingNotesOptionalLabel": "ملاحظات (اختياري)",
+  "shoppingPhotoDeleteFailure": "تعذر حذف الصورة. حاول مرة أخرى.",
+  "shoppingPhotoDeleted": "تم حذف الصورة",
+  "shoppingPhotoRequirements": "اختر صورة JPG أو PNG أو WebP أو HEIC أو HEIF بحجم لا يتجاوز 10 م.ب.",
+  "shoppingPhotoTooLarge": "الصورة كبيرة جدًا. الحد الأقصى للحجم هو 10 م.ب.",
+  "shoppingPhotoUnsupportedType": "اختر ملف صورة مدعومًا.",
+  "shoppingPhotoUploadFailure": "تعذر رفع الصورة. حاول مرة أخرى.",
+  "shoppingPhotoUploaded": "تم رفع الصورة",
+  "shoppingPriceInvalid": "أدخل سعرًا صالحًا.",
+  "shoppingPriceNonNegative": "لا يمكن أن يكون السعر سالبًا.",
+  "shoppingQuantityInvalid": "أدخل عددًا صحيحًا.",
+  "shoppingQuantityLabel": "الكمية",
+  "shoppingQuantityMustBePositive": "يجب أن تكون الكمية أكبر من صفر.",
+  "shoppingQuantityNonNegative": "لا يمكن أن تكون الكمية سالبة.",
+  "shoppingReorderItem": "إعادة ترتيب العنصر",
+  "shoppingResolveAddToFood": "إضافة إلى الطعام",
+  "shoppingResolveAddToSupplies": "إضافة إلى المستلزمات",
+  "shoppingResolveLinkExisting": "ربط بموجود",
+  "shoppingResolveRemainingItems": "{count, plural, =1{عالج عنصرًا واحدًا إضافيًا للمتابعة.} =2{عالج عنصرين إضافيين للمتابعة.} few{عالج {count} عناصر إضافية للمتابعة.} many{عالج {count} عنصرًا إضافيًا للمتابعة.} other{عالج {count} عنصر إضافي للمتابعة.}}",
+  "shoppingResolveSkip": "تخطي",
+  "shoppingSave": "حفظ",
+  "shoppingSaveMapping": "حفظ الربط",
+  "shoppingSearchFoodItems": "البحث في عناصر الطعام…",
+  "shoppingSearchListsHint": "البحث في القوائم…",
+  "shoppingSearchSuppliesItems": "البحث في عناصر المستلزمات…",
+  "shoppingSeasonalInSeason": "في الموسم: {items}",
+  "shoppingSelectAll": "تحديد الكل",
+  "shoppingSelectTemplate": "اختيار قالب",
+  "shoppingSelectedItemsCount": "{count, plural, =0{لم يتم تحديد عناصر} =1{تم تحديد عنصر واحد} =2{تم تحديد عنصرين} few{تم تحديد {count} عناصر} many{تم تحديد {count} عنصرًا} other{تم تحديد {count} عنصر}}",
+  "shoppingShareCsv": "مشاركة بصيغة CSV",
+  "shoppingShareFailure": "تعذرت مشاركة هذه القائمة. حاول مرة أخرى.",
+  "shoppingShareHeading": "مشاركة…",
+  "shoppingShareJson": "مشاركة بصيغة JSON",
+  "shoppingShareText": "مشاركة كنص",
+  "shoppingShopAtStore": "التسوق في {storeName}",
+  "shoppingSseConnecting": "جارٍ الاتصال",
+  "shoppingSseLive": "مباشر",
+  "shoppingSseOnline": "{count} متصل",
+  "shoppingSseStatusConnecting": "جارٍ توصيل التحديثات المباشرة",
+  "shoppingSseStatusLive": "التحديثات المباشرة متصلة",
+  "shoppingStartFromTemplate": "البدء من قالب",
+  "shoppingStartFromTemplateSubtitle": "نسخ عناصر القالب إلى هذه القائمة الجديدة.",
+  "shoppingStartTripTooltip": "بدء رحلة التسوق",
+  "shoppingStoreAislesCount": "{count, plural, =0{لا توجد ممرات} =1{ممر واحد} =2{ممران} few{{count} ممرات} many{{count} ممرًا} other{{count} ممر}}",
+  "shoppingStoreCardSemantics": "{storeName}، {count, plural, =0{لا توجد ممرات} =1{ممر واحد} =2{ممران} few{{count} ممرات} many{{count} ممرًا} other{{count} ممر}}",
+  "shoppingStoresLoadFailure": "تعذر تحميل المتاجر. تحقق من الاتصال وحاول مرة أخرى.",
+  "shoppingStoresOptionalLabel": "المتاجر (اختياري)",
+  "shoppingTemplateRequired": "اختر قالبًا.",
+  "shoppingTemplatesLoadFailure": "تعذر تحميل القوالب. حاول مرة أخرى.",
+  "shoppingUncheckedCheckAll": "تحديد الكل",
+  "shoppingUncheckedCheckAllSubtitle": "وضع علامة محدد على كل العناصر المتبقية.",
+  "shoppingUncheckedIgnore": "تركها غير محددة",
+  "shoppingUncheckedIgnoreSubtitle": "إكمال القائمة دون تغيير هذه العناصر.",
+  "shoppingUncheckedItemsCount": "{count, plural, =1{لا يزال عنصر واحد غير محدد} =2{لا يزال عنصران غير محددين} few{لا تزال {count} عناصر غير محددة} many{لا يزال {count} عنصرًا غير محدد} other{لا يزال {count} عنصر غير محدد}}",
+  "shoppingUncheckedItemsSubtitle": "اختر ما يجب أن يحدث قبل إكمال القائمة.",
+  "shoppingUncheckedMoveToNew": "نقل إلى قائمة جديدة",
+  "shoppingUncheckedMoveToNewSubtitle": "إنشاء قائمة متابعة تحتوي على العناصر غير المحددة.",
+  "shoppingUnitLabel": "الوحدة",
+  "shoppingUnitRequired": "أدخل وحدة.",
+  "@shoppingSseLive": {
+    "description": "SSE indicator status when stream is connected"
+  },
+  "@shoppingDeleteListAction": {
+    "description": "Popup menu action that deletes the current shopping list"
+  },
+  "@shoppingItemMoreActions": {
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      }
+    }
+  },
+  "@shoppingSseOnline": {
+    "description": "SSE indicator showing how many users are viewing this list",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@shoppingContinuedListName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@shoppingCaptureSkip": {
+    "description": "Skip capture actuals"
+  },
+  "@shoppingListCardSemantics": {
+    "placeholders": {
+      "listName": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      },
+      "checkedCount": {
+        "type": "int"
+      },
+      "itemCount": {
+        "type": "int"
+      }
+    }
+  },
+  "@shoppingListEmptySubtitle": {
+    "description": "Empty state subtitle for shopping list detail"
+  },
+  "@shoppingSyncToTemplate": {
+    "description": "Push newly added items back to source template"
+  },
+  "@shoppingHeaderCheckedCount": {
+    "placeholders": {
+      "checkedCount": {
+        "type": "int"
+      },
+      "itemCount": {
+        "type": "int"
+      }
+    }
+  },
+  "@shoppingCompleteListAction": {
+    "description": "Popup menu action that completes the current shopping list"
+  },
+  "@shoppingDeletePhotoConfirmTitle": {
+    "description": "Confirm delete photo title"
+  },
+  "@shoppingListEmpty": {
+    "description": "Empty state title for shopping list detail"
+  },
+  "@shoppingNewItemsSynced": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@shoppingUnlinkedItemsSave": {
+    "description": "Save resolutions for unlinked items"
+  },
+  "@shoppingStoreAislesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@shoppingCompleteListUncheckedWarning": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@shoppingUnlinkedItemsSkipAll": {
+    "description": "Skip all unlinked items"
+  },
+  "@shoppingActualPrice": {
+    "description": "Actual price label"
+  },
+  "@shoppingStartTripTooltip": {
+    "description": "Tooltip for the trip action in shopping list detail"
+  },
+  "@shoppingSelectedItemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@shoppingAddItemTooltip": {
+    "description": "Tooltip for the FAB that opens the add-item sheet"
+  },
+  "@shoppingSeasonalInSeason": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "@shoppingResolveRemainingItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@shoppingNoOtherLists": {
+    "description": "Empty state for move-to-list sheet"
+  },
+  "@shoppingUncheckedItemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@shoppingNewItemsSync": {
+    "description": "Sync selected items back to source template"
+  },
+  "@shoppingCaptureActualsTitle": {
+    "description": "Title for capture-actuals dialog on check-on"
+  },
+  "@shoppingMoveToList": {
+    "description": "Move shopping item to another list"
+  },
+  "@shoppingAislesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@shoppingBudgetProgressSemantics": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "@shoppingDeletePhotoConfirmBody": {
+    "description": "Confirm delete photo body"
+  },
+  "@shoppingActualQuantity": {
+    "description": "Actual quantity label"
+  },
+  "@shoppingListDeleteConfirmTitle": {
+    "placeholders": {
+      "listName": {
+        "type": "String"
+      }
+    }
+  },
+  "@shoppingSaveAsTemplate": {
+    "description": "Save current shopping list as a reusable template"
+  },
+  "@shoppingUploadPhoto": {
+    "description": "Upload a photo for a shopping item"
+  },
+  "@shoppingBudgetSpentOf": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "@shoppingActiveListsSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@shoppingMovedToList": {
+    "placeholders": {
+      "listName": {
+        "type": "String"
+      }
+    }
+  },
+  "@shoppingReplacePhoto": {
+    "description": "Replace existing photo"
+  },
+  "@shoppingItemDeleteConfirmTitle": {
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      }
+    }
+  },
+  "@shoppingLoadFailure": {
+    "description": "Failure message when initial shopping list fetch errors"
+  },
+  "@shoppingDeletePhoto": {
+    "description": "Delete shopping item photo"
+  },
+  "@shoppingShopAtStore": {
+    "placeholders": {
+      "storeName": {
+        "type": "String"
+      }
+    }
+  },
+  "@shoppingNewItemsBody": {
+    "description": "Body for new-items sheet"
+  },
+  "@shoppingActualUnitLabel": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "@shoppingCaptureSave": {
+    "description": "Save capture actuals"
+  },
+  "@shoppingListItemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@shoppingSseConnecting": {
+    "description": "SSE indicator status while stream is opening"
+  },
+  "@shoppingStoreCardSemantics": {
+    "placeholders": {
+      "storeName": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@shoppingUnlinkedItemsBody": {
+    "description": "Body for unlinked-items sheet"
+  },
+  "@shoppingNewItemsTitle": {
+    "description": "Title for new-items sheet"
+  },
+  "@shoppingListSaveTemplateSuccess": {
+    "placeholders": {
+      "templateName": {
+        "type": "String"
+      }
+    }
+  },
+  "@shoppingUnlinkedItemsTitle": {
+    "description": "Title for unlinked-items sheet"
+  },
+  "shoppingDelete": "حذف",
+  "shoppingAislePositionLabel": "الموضع {position}",
+  "@shoppingAislePositionLabel": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  }
 }

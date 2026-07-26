@@ -2,55 +2,81 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../models/shopping_models.dart';
+import 'shopping_ui_helpers.dart';
 
 class ShoppingBudgetBar extends StatelessWidget {
   const ShoppingBudgetBar({super.key, required this.list});
+
   final ShoppingListOut list;
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final textTheme = Theme.of(context).textTheme;
     final budget = list.budget;
     if (budget <= 0) return const SizedBox.shrink();
+
+    final theme = Theme.of(context);
+    final colors = theme.extension<HoomiColors>()!;
+    final l10n = AppLocalizations.of(context)!;
     final spent = list.actualTotal > 0 ? list.actualTotal : list.estimatedTotal;
-    final ratio = budget == 0 ? 0.0 : (spent / budget).clamp(0.0, 1.0);
-    final color = ratio >= 1.0
+    final rawRatio = spent / budget;
+    final progress = rawRatio.clamp(0.0, 1.0);
+    final progressColor = rawRatio >= 1.0
         ? colors.danger
-        : ratio >= 0.8
+        : rawRatio >= 0.8
         ? colors.warning
         : colors.success;
-    return Padding(
-      padding: const EdgeInsets.all(HoomiSpacing.md),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'Budget',
-                style: textTheme.labelSmall?.copyWith(color: colors.inkMuted),
-              ),
-              Text(
-                '${(spent / 100).toStringAsFixed(2)} / '
-                '${(budget / 100).toStringAsFixed(2)}',
-                style: textTheme.labelSmall?.copyWith(color: colors.ink),
-              ),
-            ],
-          ),
-          const SizedBox(height: HoomiSpacing.xs),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(HoomiSpacing.xs),
-            child: LinearProgressIndicator(
-              value: ratio,
-              minHeight: 8,
-              backgroundColor: colors.surfaceAlt,
-              valueColor: AlwaysStoppedAnimation<Color>(color),
+    final spentLabel = formatShoppingMinorAmount(context, spent);
+    final budgetLabel = formatShoppingMinorAmount(context, budget);
+
+    return Semantics(
+      label: l10n.shoppingBudgetProgressSemantics(spentLabel, budgetLabel),
+      value: '${(progress * 100).round()}%',
+      child: Padding(
+        padding: const EdgeInsetsDirectional.fromSTEB(
+          HoomiSpacing.md,
+          HoomiSpacing.sm,
+          HoomiSpacing.md,
+          HoomiSpacing.xs,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Text(
+                  l10n.shoppingBudgetLabel,
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: colors.inkMuted,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const Spacer(),
+                Flexible(
+                  child: Text(
+                    l10n.shoppingBudgetSpentOf(spentLabel, budgetLabel),
+                    textAlign: TextAlign.end,
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      color: colors.ink,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ],
             ),
-          ),
-        ],
+            const SizedBox(height: HoomiSpacing.xs),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
+              child: LinearProgressIndicator(
+                value: progress,
+                minHeight: 8,
+                backgroundColor: theme.colorScheme.surfaceContainerHighest,
+                valueColor: AlwaysStoppedAnimation<Color>(progressColor),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -186,9 +186,9 @@ final Map<String, ScreenFactory> screenFactories = {
     final showCreate = s.uri.queryParameters['showCreate'] == 'true';
     return ShoppingListsScreen(showCreateSheet: showCreate);
   },
-  'shoppingStores': (c, s) => const ShoppingStoresScreen(),
+  'shoppingStores': (c, s) => const ShoppingStoresScreen(showAppBar: true,),
   'shoppingStoreDetail': (c, s) =>
-      ShoppingStoreDetailScreen(storeId: s.pathParameters['id']!),
+      ShoppingStoreDetailScreen(storeId: s.pathParameters['id']!, showAppBar: true,),
   'shoppingAnalytics': (c, s) => const ShoppingAnalyticsScreen(),
   'shoppingTemplates': (c, s) => const ShoppingTemplatesScreen(),
   'shoppingListDetail': (c, s) =>

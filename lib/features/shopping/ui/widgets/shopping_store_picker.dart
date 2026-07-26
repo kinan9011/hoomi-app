@@ -1,80 +1,162 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../data/shopping_stores_controller.dart';
-import '../../models/shopping_models.dart';
+import 'shopping_store_card.dart';
 
 class ShoppingStorePicker extends ConsumerWidget {
-  const ShoppingStorePicker({super.key, required this.onSelected});
+  const ShoppingStorePicker({
+    super.key,
+    required this.onSelected,
+    this.isSelecting = false,
+  });
 
   final void Function(String storeId) onSelected;
-
-  Color _storeColor(StoreOut store, HoomiColors colors) {
-    return colors.surfaceAlt;
-  }
+  final bool isSelecting;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(shoppingStoresControllerProvider);
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final textTheme = Theme.of(context).textTheme;
+    final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
+    final isLoading = state.status == ShoppingStoresStatus.initial ||
+        state.status == ShoppingStoresStatus.loading;
 
-    return Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(HoomiSpacing.lg),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.store_outlined, size: 64, color: colors.inkMuted),
-            const SizedBox(height: HoomiSpacing.lg),
-            Text(
-              'Choose a store',
-              style: textTheme.headlineLarge?.copyWith(
-                fontSize: 20,
-                fontWeight: FontWeight.w600,
-                color: colors.ink,
+    if (isLoading && state.stores.isEmpty) {
+      return Center(
+        child: Semantics(
+          excludeSemantics: true,
+          label: l10n.shoppingLoadingStores,
+          child: const CircularProgressIndicator(),
+        ),
+      );
+    }
+
+    if (state.stores.isEmpty) {
+      return CustomScrollView(
+        primary: false,
+        physics: const AlwaysScrollableScrollPhysics(),
+        slivers: [
+          SliverFillRemaining(
+            hasScrollBody: false,
+            child: Center(
+              child: Padding(
+                padding: const EdgeInsets.all(HoomiSpacing.xl),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 480),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.storefront_outlined,
+                        size: 56,
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                      const SizedBox(height: HoomiSpacing.lg),
+                      Text(
+                        l10n.shoppingTripChooseStoreTitle,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.headlineSmall?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: HoomiSpacing.sm),
+                      Text(
+                        l10n.shoppingTripNoStores,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.bodyLarge?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
             ),
-            const SizedBox(height: HoomiSpacing.sm),
-            Text(
-              'Select a store to group items by aisle.',
-              style: textTheme.bodySmall?.copyWith(
-                fontSize: 13,
-                fontWeight: FontWeight.w400,
-                color: colors.inkMuted,
+          ),
+        ],
+      );
+    }
+
+    return AbsorbPointer(
+      absorbing: isSelecting,
+      child: AnimatedOpacity(
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : const Duration(milliseconds: 160),
+        opacity: isSelecting ? 0.65 : 1,
+        child: CustomScrollView(
+          primary: false,
+          physics: const AlwaysScrollableScrollPhysics(),
+          slivers: [
+            SliverPadding(
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                HoomiSpacing.lg,
+                HoomiSpacing.xl,
+                HoomiSpacing.lg,
+                HoomiSpacing.lg,
+              ),
+              sliver: SliverToBoxAdapter(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 680),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        Icons.storefront_outlined,
+                        size: 44,
+                        color: theme.colorScheme.primary,
+                      ),
+                      const SizedBox(height: HoomiSpacing.md),
+                      Text(
+                        l10n.shoppingTripChooseStoreTitle,
+                        style: theme.textTheme.headlineSmall?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: HoomiSpacing.xs),
+                      Text(
+                        l10n.shoppingTripChooseStoreSubtitle,
+                        style: theme.textTheme.bodyLarge?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                      if (isSelecting) ...[
+                        const SizedBox(height: HoomiSpacing.md),
+                        Semantics(
+                          excludeSemantics: true,
+                          label: l10n.shoppingLoadingStore,
+                          child: const LinearProgressIndicator(),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
               ),
             ),
-            const SizedBox(height: HoomiSpacing.lg),
-            if (state.status == ShoppingStoresStatus.loading)
-              const CircularProgressIndicator()
-            else if (state.stores.isEmpty)
-              Text(
-                'No stores saved.',
-                style: textTheme.bodySmall?.copyWith(color: colors.inkMuted),
-              )
-            else
-              ListView.separated(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: state.stores.length,
-                separatorBuilder: (_, __) =>
-                    Divider(height: 1, color: colors.hairlineSoft),
-                itemBuilder: (_, i) {
-                  final store = state.stores[i];
-                  return ListTile(
-                    leading: CircleAvatar(
-                      radius: 22,
-                      backgroundColor: _storeColor(store, colors),
-                      child: Text(store.name[0].toUpperCase()),
-                    ),
-                    title: Text(store.name, style: textTheme.titleLarge),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => onSelected(store.id),
+            SliverPadding(
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                HoomiSpacing.lg,
+                0,
+                HoomiSpacing.lg,
+                HoomiSpacing.xl,
+              ),
+              sliver: SliverList(
+                delegate: SliverChildBuilderDelegate((context, index) {
+                  if (index.isOdd) {
+                    return const SizedBox(height: HoomiSpacing.sm);
+                  }
+                  final store = state.stores[index ~/ 2];
+                  return ShoppingStoreCard(
+                    key: ValueKey(store.id),
+                    store: store,
+                    onTap: isSelecting ? null : () => onSelected(store.id),
                   );
-                },
+                }, childCount: state.stores.length * 2 - 1),
               ),
+            ),
           ],
         ),
       ),

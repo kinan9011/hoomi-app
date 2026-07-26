@@ -1,28 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../l10n/app_localizations.dart';
 import '../../../../core/pantry/pantry_enums.dart';
+import '../../../../core/theme/appearance_notifier.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
-import '../../../../core/theme/appearance_notifier.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../models/shopping_models.dart';
+import 'shopping_ui_helpers.dart';
 
 class ShoppingListCard extends ConsumerWidget {
   const ShoppingListCard({super.key, required this.list, this.onTap});
+
   final ShoppingListOut list;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final theme = Theme.of(context);
+    final colors = theme.extension<HoomiColors>()!;
     final density = ref.watch(appearanceNotifierProvider).density;
-    final textTheme = Theme.of(context).textTheme;
     final l10n = AppLocalizations.of(context)!;
-    
     final progress = list.itemCount == 0
         ? 0.0
-        : list.checkedCount / list.itemCount;
+        : (list.checkedCount / list.itemCount).clamp(0.0, 1.0);
 
     final statusColor = switch (list.status) {
       ShoppingListStatus.active => colors.success,
@@ -35,100 +36,148 @@ class ShoppingListCard extends ConsumerWidget {
       ShoppingListStatus.archived => l10n.shoppingListTabArchived,
     };
 
-    return Card(
-      elevation: 0,
-      margin: EdgeInsets.zero,
-      clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(HoomiSpacing.md),
-        side: BorderSide(color: colors.hairlineSoft),
+    return Semantics(
+      button: onTap != null,
+      label: l10n.shoppingListCardSemantics(
+        list.name,
+        statusLabel,
+        list.checkedCount,
+        list.itemCount,
       ),
-      child: InkWell(
-        onTap: onTap,
-        hoverColor: colors.surfaceAlt.withValues(alpha: 0.5),
-        focusColor: colors.surfaceAlt.withValues(alpha: 0.5),
-        child: Padding(
-          padding: EdgeInsets.all(density.cardPad),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
+      child: Card(
+        elevation: 0,
+        margin: EdgeInsets.zero,
+        clipBehavior: Clip.antiAlias,
+        color: theme.colorScheme.surfaceContainerLow,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
+          side: BorderSide(color: colors.hairlineSoft),
+        ),
+        child: InkWell(
+          onTap: onTap,
+          hoverColor: theme.colorScheme.surfaceContainerHighest.withValues(
+            alpha: 0.45,
+          ),
+          focusColor: theme.colorScheme.surfaceContainerHighest.withValues(
+            alpha: 0.55,
+          ),
+          child: Padding(
+            padding: EdgeInsets.all(density.cardPad),
+            child: ExcludeSemantics(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(
-                    child: Text(
-                      list.name,
-                      style: textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          list.name,
+                          style: theme.textTheme.titleLarge?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
+                      const SizedBox(width: HoomiSpacing.sm),
+                      _StatusPill(label: statusLabel, color: statusColor),
+                    ],
                   ),
-                  const SizedBox(width: HoomiSpacing.sm),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: HoomiSpacing.sm,
-                      vertical: 2,
-                    ),
-                    decoration: BoxDecoration(
-                      color: statusColor.withValues(alpha: 0.15),
-                      borderRadius: BorderRadius.circular(
-                        HoomiSpacing.radiusFull,
-                      ),
-                    ),
-                    child: Text(
-                      statusLabel,
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w600,
-                        color: statusColor,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              if (list.description.isNotEmpty) ...[
-                const SizedBox(height: HoomiSpacing.xs),
-                Text(
-                  list.description,
-                  style: textTheme.bodySmall?.copyWith(color: colors.inkMuted),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ],
-              const SizedBox(height: HoomiSpacing.sm),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(HoomiSpacing.xs),
-                child: LinearProgressIndicator(
-                  value: progress,
-                  minHeight: 6,
-                  backgroundColor: colors.surfaceAlt,
-                  valueColor: AlwaysStoppedAnimation<Color>(colors.accent),
-                ),
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              Row(
-                children: [
-                  Text(
-                    '${list.checkedCount} / ${list.itemCount}',
-                    style: textTheme.labelMedium?.copyWith(
-                      color: colors.inkMuted,
-                    ),
-                  ),
-                  const SizedBox(width: HoomiSpacing.sm),
-                  if (list.budget > 0)
+                  if (list.description.isNotEmpty) ...[
+                    const SizedBox(height: HoomiSpacing.xs),
                     Text(
-                      l10n.shoppingBudgetPrefix((list.budget / 100).toStringAsFixed(0)),
-                      style: textTheme.labelSmall?.copyWith(
+                      list.description,
+                      style: theme.textTheme.bodyMedium?.copyWith(
                         color: colors.inkMuted,
                       ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                     ),
+                  ],
                   const Spacer(),
-                  Icon(Icons.chevron_right, color: colors.inkMuted),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
+                    child: LinearProgressIndicator(
+                      value: progress,
+                      minHeight: 6,
+                      backgroundColor: theme.colorScheme.surfaceContainerHighest,
+                      valueColor: AlwaysStoppedAnimation<Color>(
+                        theme.colorScheme.primary,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: HoomiSpacing.sm),
+                  Row(
+                    children: [
+                      Flexible(
+                        child: Text(
+                          l10n.shoppingHeaderCheckedCount(
+                            list.checkedCount,
+                            list.itemCount,
+                          ),
+                          style: theme.textTheme.labelLarge?.copyWith(
+                            color: colors.inkMuted,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      if (list.budget > 0) ...[
+                        const SizedBox(width: HoomiSpacing.sm),
+                        Flexible(
+                          child: Text(
+                            l10n.shoppingBudgetPrefix(
+                              formatShoppingMinorAmount(context, list.budget),
+                            ),
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              color: colors.inkMuted,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ],
+                      const Spacer(),
+                      Icon(
+                        shoppingForwardIcon(context),
+                        color: colors.inkMuted,
+                      ),
+                    ],
+                  ),
                 ],
               ),
-            ],
+            ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _StatusPill extends StatelessWidget {
+  const _StatusPill({required this.label, required this.color});
+
+  final String label;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: HoomiSpacing.sm,
+        vertical: HoomiSpacing.xs,
+      ),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
+        border: Border.all(color: color.withValues(alpha: 0.26)),
+      ),
+      child: Text(
+        label,
+        style: Theme.of(context).textTheme.labelMedium?.copyWith(
+          color: color,
+          fontWeight: FontWeight.w700,
         ),
       ),
     );

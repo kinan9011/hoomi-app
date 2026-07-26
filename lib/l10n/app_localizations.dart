@@ -24097,6 +24097,1134 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not load categories. Try again.'**
   String get shoppingAisleMappingLoadFailed;
+
+  /// No description provided for @shoppingAnalyticsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'See spending patterns, repeat purchases, and seasonal items at a glance.'**
+  String get shoppingAnalyticsSubtitle;
+
+  /// No description provided for @shoppingAnalyticsLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading shopping analytics...'**
+  String get shoppingAnalyticsLoading;
+
+  /// No description provided for @shoppingAnalyticsRefreshing.
+  ///
+  /// In en, this message translates to:
+  /// **'Refreshing shopping analytics'**
+  String get shoppingAnalyticsRefreshing;
+
+  /// No description provided for @shoppingAnalyticsPeriodLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Analytics period'**
+  String get shoppingAnalyticsPeriodLabel;
+
+  /// No description provided for @shoppingAnalyticsPeriodWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get shoppingAnalyticsPeriodWeek;
+
+  /// No description provided for @shoppingAnalyticsPeriodMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get shoppingAnalyticsPeriodMonth;
+
+  /// No description provided for @shoppingAnalyticsPeriodYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get shoppingAnalyticsPeriodYear;
+
+  /// No description provided for @shoppingAnalyticsSpendingSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending'**
+  String get shoppingAnalyticsSpendingSection;
+
+  /// No description provided for @shoppingAnalyticsTotalsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending trend'**
+  String get shoppingAnalyticsTotalsTitle;
+
+  /// No description provided for @shoppingAnalyticsStoreBreakdownTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'By store'**
+  String get shoppingAnalyticsStoreBreakdownTitle;
+
+  /// No description provided for @shoppingAnalyticsTopItemsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Top items'**
+  String get shoppingAnalyticsTopItemsTitle;
+
+  /// No description provided for @shoppingAnalyticsNoTotals.
+  ///
+  /// In en, this message translates to:
+  /// **'No spending totals are available for this period.'**
+  String get shoppingAnalyticsNoTotals;
+
+  /// No description provided for @shoppingAnalyticsNoStores.
+  ///
+  /// In en, this message translates to:
+  /// **'No store breakdown is available for this period.'**
+  String get shoppingAnalyticsNoStores;
+
+  /// No description provided for @shoppingAnalyticsNoTopItems.
+  ///
+  /// In en, this message translates to:
+  /// **'No top-item data is available for this period.'**
+  String get shoppingAnalyticsNoTopItems;
+
+  /// No description provided for @shoppingAnalyticsPurchaseFrequencyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase frequency'**
+  String get shoppingAnalyticsPurchaseFrequencyTitle;
+
+  /// No description provided for @shoppingAnalyticsNoFrequency.
+  ///
+  /// In en, this message translates to:
+  /// **'No repeat-purchase data is available yet.'**
+  String get shoppingAnalyticsNoFrequency;
+
+  /// No description provided for @shoppingAnalyticsFrequencyItemColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Item'**
+  String get shoppingAnalyticsFrequencyItemColumn;
+
+  /// No description provided for @shoppingAnalyticsFrequencyCountColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases'**
+  String get shoppingAnalyticsFrequencyCountColumn;
+
+  /// No description provided for @shoppingAnalyticsFrequencyAverageDaysColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Average days'**
+  String get shoppingAnalyticsFrequencyAverageDaysColumn;
+
+  /// No description provided for @shoppingAnalyticsFrequencyPredictionColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Next purchase'**
+  String get shoppingAnalyticsFrequencyPredictionColumn;
+
+  /// No description provided for @shoppingAnalyticsPurchasesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0 {No purchases} =1 {1 purchase} other {{count} purchases}}'**
+  String shoppingAnalyticsPurchasesCount(int count);
+
+  /// No description provided for @shoppingAnalyticsAverageDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {days} days on average'**
+  String shoppingAnalyticsAverageDays(String days);
+
+  /// No description provided for @shoppingAnalyticsPredictionUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get shoppingAnalyticsPredictionUnknown;
+
+  /// No description provided for @shoppingAnalyticsPredictionOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get shoppingAnalyticsPredictionOverdue;
+
+  /// No description provided for @shoppingAnalyticsPredictionToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get shoppingAnalyticsPredictionToday;
+
+  /// No description provided for @shoppingAnalyticsPredictionInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1 {In 1 day} other {In {days} days}}'**
+  String shoppingAnalyticsPredictionInDays(int days);
+
+  /// No description provided for @shoppingAnalyticsPredictionWithDate.
+  ///
+  /// In en, this message translates to:
+  /// **'{status} · {date}'**
+  String shoppingAnalyticsPredictionWithDate(String status, String date);
+
+  /// No description provided for @shoppingAnalyticsSeasonalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Seasonal suggestions'**
+  String get shoppingAnalyticsSeasonalTitle;
+
+  /// No description provided for @shoppingAnalyticsNoSeasonal.
+  ///
+  /// In en, this message translates to:
+  /// **'No seasonal suggestions are available for this month.'**
+  String get shoppingAnalyticsNoSeasonal;
+
+  /// No description provided for @shoppingAnalyticsLastBoughtUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Last purchase unknown'**
+  String get shoppingAnalyticsLastBoughtUnknown;
+
+  /// No description provided for @shoppingAnalyticsLastBoughtOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Last bought {date}'**
+  String shoppingAnalyticsLastBoughtOn(String date);
+
+  /// No description provided for @shoppingAnalyticsYearsBought.
+  ///
+  /// In en, this message translates to:
+  /// **'{years, plural, =0 {No yearly history} =1 {Bought in 1 year} other {Bought in {years} years}}'**
+  String shoppingAnalyticsYearsBought(int years);
+
+  /// No description provided for @shoppingAnalyticsSeasonalHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'{lastBought} · {yearsBought}'**
+  String shoppingAnalyticsSeasonalHistory(
+    String lastBought,
+    String yearsBought,
+  );
+
+  /// No description provided for @shoppingAnalyticsSectionLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'This section could not be loaded. Check the connection and try again.'**
+  String get shoppingAnalyticsSectionLoadError;
+
+  /// No description provided for @shoppingAnalyticsRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get shoppingAnalyticsRetry;
+
+  /// No description provided for @shoppingAnalyticsSemanticValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}, {value}'**
+  String shoppingAnalyticsSemanticValue(String label, String value);
+
+  /// No description provided for @shoppingAnalyticsLineChartSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending trend chart. {summary}'**
+  String shoppingAnalyticsLineChartSemantics(String summary);
+
+  /// No description provided for @shoppingAnalyticsSemanticSeparator.
+  ///
+  /// In en, this message translates to:
+  /// **'; '**
+  String get shoppingAnalyticsSemanticSeparator;
+
+  /// No description provided for @shoppingAnalyticsDonutChartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending by store chart'**
+  String get shoppingAnalyticsDonutChartLabel;
+
+  /// No description provided for @shoppingAnalyticsRankedItemSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Rank {rank}: {label}, {amount}'**
+  String shoppingAnalyticsRankedItemSemantics(
+    String rank,
+    String label,
+    String amount,
+  );
+
+  /// No description provided for @shoppingAnalyticsStaleDataError.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest data could not be loaded. Showing the previous results.'**
+  String get shoppingAnalyticsStaleDataError;
+
+  /// No description provided for @shoppingAnalyticsRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh all'**
+  String get shoppingAnalyticsRefresh;
+
+  /// No description provided for @shoppingTripDefaultListName.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping list'**
+  String get shoppingTripDefaultListName;
+
+  /// No description provided for @shoppingTripDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get shoppingTripDone;
+
+  /// No description provided for @shoppingTripChooseStoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a store'**
+  String get shoppingTripChooseStoreTitle;
+
+  /// No description provided for @shoppingTripChooseStoreSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a store to organize this trip by aisle.'**
+  String get shoppingTripChooseStoreSubtitle;
+
+  /// No description provided for @shoppingTripNoStores.
+  ///
+  /// In en, this message translates to:
+  /// **'No stores saved. Add a store before starting a trip.'**
+  String get shoppingTripNoStores;
+
+  /// No description provided for @shoppingTripLoadFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the shopping trip. Check your connection and try again.'**
+  String get shoppingTripLoadFailure;
+
+  /// No description provided for @shoppingTripStoreLoadFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the selected store.'**
+  String get shoppingTripStoreLoadFailure;
+
+  /// No description provided for @shoppingTripEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing on your list'**
+  String get shoppingTripEmptyTitle;
+
+  /// No description provided for @shoppingTripEmptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add items to this list before starting a shopping trip.'**
+  String get shoppingTripEmptySubtitle;
+
+  /// No description provided for @shoppingTripRefreshFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not refresh the shopping trip. Check your connection and try again.'**
+  String get shoppingTripRefreshFailure;
+
+  /// No description provided for @shoppingTripScanBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan barcode'**
+  String get shoppingTripScanBarcode;
+
+  /// No description provided for @shoppingTripScanInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding item…'**
+  String get shoppingTripScanInProgress;
+
+  /// No description provided for @shoppingTripScanAddFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not add the scanned item. Try again.'**
+  String get shoppingTripScanAddFailure;
+
+  /// No description provided for @shoppingTripAisleItems.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No items} =1{1 item} other{{count} items}}'**
+  String shoppingTripAisleItems(int count);
+
+  /// No description provided for @shoppingTripTotalAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Total: {amount}'**
+  String shoppingTripTotalAmount(String amount);
+
+  /// No description provided for @shoppingTripBudgetProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{spent} of {budget}'**
+  String shoppingTripBudgetProgress(String spent, String budget);
+
+  /// No description provided for @shoppingTripItemQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} {unit}'**
+  String shoppingTripItemQuantity(String quantity, String unit);
+
+  /// No description provided for @shoppingTripItemSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {quantity}'**
+  String shoppingTripItemSemantic(String name, String quantity);
+
+  /// No description provided for @shoppingTripItemUpdating.
+  ///
+  /// In en, this message translates to:
+  /// **'Updating item…'**
+  String get shoppingTripItemUpdating;
+
+  /// No description provided for @shoppingTripToggleFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update the item. Try again.'**
+  String get shoppingTripToggleFailure;
+
+  /// No description provided for @shoppingTripChangeStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Change store'**
+  String get shoppingTripChangeStore;
+
+  /// No description provided for @shoppingActiveListsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No active lists} =1{1 active list} other{{count} active lists}}'**
+  String shoppingActiveListsSummary(int count);
+
+  /// No description provided for @shoppingActualTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Actual'**
+  String get shoppingActualTotal;
+
+  /// No description provided for @shoppingActualUnitLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit: {unit}'**
+  String shoppingActualUnitLabel(String unit);
+
+  /// No description provided for @shoppingBudgetInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid budget.'**
+  String get shoppingBudgetInvalid;
+
+  /// No description provided for @shoppingBudgetNonNegative.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget cannot be negative.'**
+  String get shoppingBudgetNonNegative;
+
+  /// No description provided for @shoppingBudgetOptionalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget (optional)'**
+  String get shoppingBudgetOptionalLabel;
+
+  /// No description provided for @shoppingBudgetProgressSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{spent} spent out of {budget}'**
+  String shoppingBudgetProgressSemantics(String spent, String budget);
+
+  /// No description provided for @shoppingBudgetSpentOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{spent} of {budget}'**
+  String shoppingBudgetSpentOf(String spent, String budget);
+
+  /// No description provided for @shoppingCaptureActualsFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the actual quantity and price. Try again.'**
+  String get shoppingCaptureActualsFailure;
+
+  /// No description provided for @shoppingCategoriesLoadFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load categories. Try again.'**
+  String get shoppingCategoriesLoadFailure;
+
+  /// No description provided for @shoppingCategoryFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get shoppingCategoryFood;
+
+  /// No description provided for @shoppingCategoryMixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Mixed'**
+  String get shoppingCategoryMixed;
+
+  /// No description provided for @shoppingCategorySupplies.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplies'**
+  String get shoppingCategorySupplies;
+
+  /// No description provided for @shoppingChooseStoreSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a store to group items by aisle.'**
+  String get shoppingChooseStoreSubtitle;
+
+  /// No description provided for @shoppingChooseStoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a store'**
+  String get shoppingChooseStoreTitle;
+
+  /// No description provided for @shoppingClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get shoppingClearFilters;
+
+  /// No description provided for @shoppingClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get shoppingClearSearch;
+
+  /// No description provided for @shoppingClearSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear selection'**
+  String get shoppingClearSelection;
+
+  /// No description provided for @shoppingCompleteAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete anyway'**
+  String get shoppingCompleteAnyway;
+
+  /// No description provided for @shoppingCompleteListReady.
+  ///
+  /// In en, this message translates to:
+  /// **'All items are checked. This list is ready to complete.'**
+  String get shoppingCompleteListReady;
+
+  /// No description provided for @shoppingCompleteListUncheckedWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item is still unchecked. Completing now will leave it unchecked.} other{{count} items are still unchecked. Completing now will leave them unchecked.}}'**
+  String shoppingCompleteListUncheckedWarning(int count);
+
+  /// No description provided for @shoppingCompletionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'List complete'**
+  String get shoppingCompletionTitle;
+
+  /// No description provided for @shoppingContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get shoppingContinue;
+
+  /// No description provided for @shoppingContinuedListName.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (continued)'**
+  String shoppingContinuedListName(String name);
+
+  /// No description provided for @shoppingCreateListSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Name the list, set an optional budget, or start from a template.'**
+  String get shoppingCreateListSubtitle;
+
+  /// No description provided for @shoppingCreateListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New shopping list'**
+  String get shoppingCreateListTitle;
+
+  /// No description provided for @shoppingDefaultCategoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Default item category (optional)'**
+  String get shoppingDefaultCategoryLabel;
+
+  /// No description provided for @shoppingDescriptionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Food for the weekend'**
+  String get shoppingDescriptionHint;
+
+  /// No description provided for @shoppingDescriptionOptionalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (optional)'**
+  String get shoppingDescriptionOptionalLabel;
+
+  /// No description provided for @shoppingDetailShowingCachedData.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not refresh this list. Showing the last loaded data.'**
+  String get shoppingDetailShowingCachedData;
+
+  /// No description provided for @shoppingDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get shoppingDone;
+
+  /// No description provided for @shoppingEditItemTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit item'**
+  String get shoppingEditItemTitle;
+
+  /// No description provided for @shoppingEstimatedPriceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated price (optional)'**
+  String get shoppingEstimatedPriceLabel;
+
+  /// No description provided for @shoppingEstimatedTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated'**
+  String get shoppingEstimatedTotal;
+
+  /// No description provided for @shoppingItemAddFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not add item. Try again.'**
+  String get shoppingItemAddFailure;
+
+  /// No description provided for @shoppingItemAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Item added'**
+  String get shoppingItemAdded;
+
+  /// No description provided for @shoppingItemCategoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get shoppingItemCategoryLabel;
+
+  /// No description provided for @shoppingItemDeleteConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This removes the item from the list.'**
+  String get shoppingItemDeleteConfirmBody;
+
+  /// No description provided for @shoppingItemDeleteConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{itemName}\"?'**
+  String shoppingItemDeleteConfirmTitle(String itemName);
+
+  /// No description provided for @shoppingItemDeleteFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete item. Try again.'**
+  String get shoppingItemDeleteFailure;
+
+  /// No description provided for @shoppingItemDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Item deleted'**
+  String get shoppingItemDeleted;
+
+  /// No description provided for @shoppingItemLinkSearchFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not search pantry items. Try again.'**
+  String get shoppingItemLinkSearchFailure;
+
+  /// No description provided for @shoppingItemMoreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions for {itemName}'**
+  String shoppingItemMoreActions(String itemName);
+
+  /// No description provided for @shoppingItemNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Milk'**
+  String get shoppingItemNameHint;
+
+  /// No description provided for @shoppingItemNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Item name'**
+  String get shoppingItemNameLabel;
+
+  /// No description provided for @shoppingItemNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an item name.'**
+  String get shoppingItemNameRequired;
+
+  /// No description provided for @shoppingItemPhotoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Item photo'**
+  String get shoppingItemPhotoTitle;
+
+  /// No description provided for @shoppingItemToggleFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update item status. Try again.'**
+  String get shoppingItemToggleFailure;
+
+  /// No description provided for @shoppingItemUpdateFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update item. Try again.'**
+  String get shoppingItemUpdateFailure;
+
+  /// No description provided for @shoppingItemUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Item updated'**
+  String get shoppingItemUpdated;
+
+  /// No description provided for @shoppingKeepEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get shoppingKeepEditing;
+
+  /// No description provided for @shoppingLinkItemSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an existing pantry item to link.'**
+  String get shoppingLinkItemSubtitle;
+
+  /// No description provided for @shoppingLinkToFoodItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Link to food item'**
+  String get shoppingLinkToFoodItem;
+
+  /// No description provided for @shoppingLinkToSuppliesItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Link to supplies item'**
+  String get shoppingLinkToSuppliesItem;
+
+  /// No description provided for @shoppingListCardSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{listName}, {status}, {checkedCount} of {itemCount} checked'**
+  String shoppingListCardSemantics(
+    String listName,
+    String status,
+    int checkedCount,
+    int itemCount,
+  );
+
+  /// No description provided for @shoppingListCreateFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not create list. Try again.'**
+  String get shoppingListCreateFailure;
+
+  /// No description provided for @shoppingListCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'List created'**
+  String get shoppingListCreated;
+
+  /// No description provided for @shoppingListDeleteFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete list. Try again.'**
+  String get shoppingListDeleteFailure;
+
+  /// No description provided for @shoppingListItemsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No items} =1{1 item} other{{count} items}}'**
+  String shoppingListItemsCount(int count);
+
+  /// No description provided for @shoppingListMarkedComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'List marked complete'**
+  String get shoppingListMarkedComplete;
+
+  /// No description provided for @shoppingListNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Weekly groceries'**
+  String get shoppingListNameHint;
+
+  /// No description provided for @shoppingListNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'List name'**
+  String get shoppingListNameLabel;
+
+  /// No description provided for @shoppingListNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a list name.'**
+  String get shoppingListNameRequired;
+
+  /// No description provided for @shoppingListsShowingCachedData.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not refresh lists. Showing the last loaded data.'**
+  String get shoppingListsShowingCachedData;
+
+  /// No description provided for @shoppingMoneyInputHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the amount in major units, for example 12.50.'**
+  String get shoppingMoneyInputHelper;
+
+  /// No description provided for @shoppingMoreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get shoppingMoreActions;
+
+  /// No description provided for @shoppingMoveItemFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not move item. Try again.'**
+  String get shoppingMoveItemFailure;
+
+  /// No description provided for @shoppingMoveItemSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another active list for this item.'**
+  String get shoppingMoveItemSubtitle;
+
+  /// No description provided for @shoppingMovedToList.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to \"{listName}\".'**
+  String shoppingMovedToList(String listName);
+
+  /// No description provided for @shoppingNewItemsSyncFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not sync the selected items. Try again.'**
+  String get shoppingNewItemsSyncFailure;
+
+  /// No description provided for @shoppingNewItemsSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item synced to the template} other{{count} items synced to the template}}'**
+  String shoppingNewItemsSynced(int count);
+
+  /// No description provided for @shoppingNoFoodItemsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No food items found.'**
+  String get shoppingNoFoodItemsFound;
+
+  /// No description provided for @shoppingNoItemsMatchFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'No items match these filters'**
+  String get shoppingNoItemsMatchFilters;
+
+  /// No description provided for @shoppingNoItemsMatchFiltersSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear one or more filters to see the rest of the list.'**
+  String get shoppingNoItemsMatchFiltersSubtitle;
+
+  /// No description provided for @shoppingNoMatchingLists.
+  ///
+  /// In en, this message translates to:
+  /// **'No lists match your search.'**
+  String get shoppingNoMatchingLists;
+
+  /// No description provided for @shoppingNoNewItemsToSync.
+  ///
+  /// In en, this message translates to:
+  /// **'No new items to sync.'**
+  String get shoppingNoNewItemsToSync;
+
+  /// No description provided for @shoppingNoStoresSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'No stores saved.'**
+  String get shoppingNoStoresSaved;
+
+  /// No description provided for @shoppingNoSuppliesItemsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No supplies items found.'**
+  String get shoppingNoSuppliesItemsFound;
+
+  /// No description provided for @shoppingNotesOptionalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get shoppingNotesOptionalLabel;
+
+  /// No description provided for @shoppingPhotoDeleteFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete photo. Try again.'**
+  String get shoppingPhotoDeleteFailure;
+
+  /// No description provided for @shoppingPhotoDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo deleted'**
+  String get shoppingPhotoDeleted;
+
+  /// No description provided for @shoppingPhotoRequirements.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a JPG, PNG, WebP, HEIC, or HEIF image up to 10 MB.'**
+  String get shoppingPhotoRequirements;
+
+  /// No description provided for @shoppingPhotoTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo is too large. The maximum size is 10 MB.'**
+  String get shoppingPhotoTooLarge;
+
+  /// No description provided for @shoppingPhotoUnsupportedType.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a supported image file.'**
+  String get shoppingPhotoUnsupportedType;
+
+  /// No description provided for @shoppingPhotoUploadFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not upload photo. Try again.'**
+  String get shoppingPhotoUploadFailure;
+
+  /// No description provided for @shoppingPhotoUploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo uploaded'**
+  String get shoppingPhotoUploaded;
+
+  /// No description provided for @shoppingPriceInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid price.'**
+  String get shoppingPriceInvalid;
+
+  /// No description provided for @shoppingPriceNonNegative.
+  ///
+  /// In en, this message translates to:
+  /// **'Price cannot be negative.'**
+  String get shoppingPriceNonNegative;
+
+  /// No description provided for @shoppingQuantityInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number.'**
+  String get shoppingQuantityInvalid;
+
+  /// No description provided for @shoppingQuantityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get shoppingQuantityLabel;
+
+  /// No description provided for @shoppingQuantityMustBePositive.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity must be greater than zero.'**
+  String get shoppingQuantityMustBePositive;
+
+  /// No description provided for @shoppingQuantityNonNegative.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity cannot be negative.'**
+  String get shoppingQuantityNonNegative;
+
+  /// No description provided for @shoppingReorderItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Reorder item'**
+  String get shoppingReorderItem;
+
+  /// No description provided for @shoppingResolveAddToFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to food'**
+  String get shoppingResolveAddToFood;
+
+  /// No description provided for @shoppingResolveAddToSupplies.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to supplies'**
+  String get shoppingResolveAddToSupplies;
+
+  /// No description provided for @shoppingResolveLinkExisting.
+  ///
+  /// In en, this message translates to:
+  /// **'Link existing'**
+  String get shoppingResolveLinkExisting;
+
+  /// No description provided for @shoppingResolveRemainingItems.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Resolve 1 more item to continue.} other{Resolve {count} more items to continue.}}'**
+  String shoppingResolveRemainingItems(int count);
+
+  /// No description provided for @shoppingResolveSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get shoppingResolveSkip;
+
+  /// No description provided for @shoppingSearchFoodItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Search food items…'**
+  String get shoppingSearchFoodItems;
+
+  /// No description provided for @shoppingSearchListsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search lists…'**
+  String get shoppingSearchListsHint;
+
+  /// No description provided for @shoppingSearchSuppliesItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Search supplies items…'**
+  String get shoppingSearchSuppliesItems;
+
+  /// No description provided for @shoppingSelectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all'**
+  String get shoppingSelectAll;
+
+  /// No description provided for @shoppingSelectTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'Select template'**
+  String get shoppingSelectTemplate;
+
+  /// No description provided for @shoppingSelectedItemsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No items selected} =1{1 item selected} other{{count} items selected}}'**
+  String shoppingSelectedItemsCount(int count);
+
+  /// No description provided for @shoppingShareFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not share this list. Try again.'**
+  String get shoppingShareFailure;
+
+  /// No description provided for @shoppingSseStatusConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Live updates are connecting'**
+  String get shoppingSseStatusConnecting;
+
+  /// No description provided for @shoppingSseStatusLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live updates are connected'**
+  String get shoppingSseStatusLive;
+
+  /// No description provided for @shoppingStartFromTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from a template'**
+  String get shoppingStartFromTemplate;
+
+  /// No description provided for @shoppingStartFromTemplateSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the template items into this new list.'**
+  String get shoppingStartFromTemplateSubtitle;
+
+  /// No description provided for @shoppingStoreCardSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{storeName}, {count, plural, =0{no aisles} =1{1 aisle} other{{count} aisles}}'**
+  String shoppingStoreCardSemantics(String storeName, int count);
+
+  /// No description provided for @shoppingStoresOptionalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Stores (optional)'**
+  String get shoppingStoresOptionalLabel;
+
+  /// No description provided for @shoppingTemplateRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a template.'**
+  String get shoppingTemplateRequired;
+
+  /// No description provided for @shoppingTemplatesLoadFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load templates. Try again.'**
+  String get shoppingTemplatesLoadFailure;
+
+  /// No description provided for @shoppingUncheckedCheckAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Check all'**
+  String get shoppingUncheckedCheckAll;
+
+  /// No description provided for @shoppingUncheckedCheckAllSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark every remaining item as checked.'**
+  String get shoppingUncheckedCheckAllSubtitle;
+
+  /// No description provided for @shoppingUncheckedIgnore.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave unchecked'**
+  String get shoppingUncheckedIgnore;
+
+  /// No description provided for @shoppingUncheckedIgnoreSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete the list without changing these items.'**
+  String get shoppingUncheckedIgnoreSubtitle;
+
+  /// No description provided for @shoppingUncheckedItemsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item is still unchecked} other{{count} items are still unchecked}}'**
+  String shoppingUncheckedItemsCount(int count);
+
+  /// No description provided for @shoppingUncheckedItemsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what should happen before the list is completed.'**
+  String get shoppingUncheckedItemsSubtitle;
+
+  /// No description provided for @shoppingUncheckedMoveToNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to a new list'**
+  String get shoppingUncheckedMoveToNew;
+
+  /// No description provided for @shoppingUncheckedMoveToNewSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a continuation list with the unchecked items.'**
+  String get shoppingUncheckedMoveToNewSubtitle;
+
+  /// No description provided for @shoppingUnitLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get shoppingUnitLabel;
+
+  /// No description provided for @shoppingUnitRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a unit.'**
+  String get shoppingUnitRequired;
 }
 
 class _AppLocalizationsDelegate
