@@ -9,921 +9,422 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appTitle => 'هومي';
+  String get aboutTitle => 'حول';
 
   @override
-  String get setupCompleteTitle => 'هومي جاهز';
-
-  @override
-  String get setupCompleteBody =>
-      'تم إعداد أساس التطبيق. ستظهر ميزات المخزون عند إضافتها.';
-
-  @override
-  String get setupStatusAction => 'تحقق من حالة الإعداد';
-
-  @override
-  String get settingUpHoomi => 'جاري إعداد هومي...';
-
-  @override
-  String get emptyInventoryScreensTitle => 'لا توجد شاشات مخزون بعد';
-
-  @override
-  String get emptyInventoryScreensBody =>
-      'الأساس جاهز. ستظهر شاشات الميزات في المراحل التالية.';
-
-  @override
-  String get setupScreenError =>
-      'تعذر على هومي تحميل شاشة الإعداد. حاول مرة أخرى.';
-
-  @override
-  String get tryLoadingAgain => 'حاول التحميل مرة أخرى';
-
-  @override
-  String get signIn => 'تسجيل الدخول';
-
-  @override
-  String get signUp => 'إنشاء حساب';
-
-  @override
-  String get email => 'البريد الإلكتروني';
-
-  @override
-  String get password => 'كلمة المرور';
-
-  @override
-  String get forgotPassword => 'هل نسيت كلمة المرور؟';
-
-  @override
-  String get keepMeSignedIn => 'إبقني مسجلاً للدخول';
-
-  @override
-  String get serverUrl => 'رابط الخادم';
-
-  @override
-  String get serverUrlHelper =>
-      'استخدم رابط هومي السحابي أو رابط خادمك المستضاف ذاتيًا.';
-
-  @override
-  String get checkServerConnection => 'تحقق من اتصال الخادم';
-
-  @override
-  String get connectionChecking => 'جارٍ التحقق من اتصال الخادم...';
-
-  @override
-  String get connected => 'متصل';
-
-  @override
-  String get serverNotReachable => 'الخادم غير متاح';
-
-  @override
-  String get invalidServerUrlError =>
-      'أدخل رابط خادم صالحًا يبدأ بـ http:// أو https://.';
-
-  @override
-  String get insecureHttpWarning =>
-      'يستخدم هذا الخادم HTTP. استخدمه فقط مع خوادم التطوير المحلية أو الموثوقة.';
-
-  @override
-  String get noAccount => 'ليس لديك حساب؟';
-
-  @override
-  String get alreadyHaveAccount => 'لديك حساب بالفعل؟';
-
-  @override
-  String get twoFactorTitle => 'التحقق بخطوتين';
-
-  @override
-  String get twoFactorSubtitle =>
-      'أدخل الرمز المكون من 6 أرقام من تطبيق المصادقة.';
-
-  @override
-  String get verifyCode => 'تحقق من الرمز';
-
-  @override
-  String get showPassword => 'إظهار كلمة المرور';
-
-  @override
-  String get hidePassword => 'إخفاء كلمة المرور';
-
-  @override
-  String get resetPassword => 'إعادة تعيين كلمة المرور';
-
-  @override
-  String get signInToHoomi => 'سجّل الدخول إلى هومي';
-
-  @override
-  String get newToHoomi => 'جديد على هومي؟';
-
-  @override
-  String get createAccount => 'إنشاء حساب';
-
-  @override
-  String get signingIn => 'جارٍ تسجيل الدخول...';
-
-  @override
-  String get loginHeading => 'مرحبًا بعودتك';
-
-  @override
-  String get loginBody =>
-      'سجّل الدخول إلى خادم هومي الخاص بك. تبقى بياناتك في مكان استضافتها.';
-
-  @override
-  String get loginBackendError =>
-      'تعذر على هومي تسجيل دخولك. تحقق من بياناتك وحاول مرة أخرى.';
-
-  @override
-  String get registerHeading => 'أنشئ حساب هومي الخاص بك';
-
-  @override
-  String get registerBody => 'قم بإعداد الوصول إلى خادم جرد المنزل الخاص بك.';
-
-  @override
-  String get nameLabel => 'الاسم';
-
-  @override
-  String get groupTokenLabel => 'رمز المجموعة';
-
-  @override
-  String get groupTokenHelper => 'رمز دعوة اختياري من أسرتك.';
-
-  @override
-  String get createAccountCta => 'إنشاء حساب';
-
-  @override
-  String get registerLoading => 'جارٍ إنشاء الحساب...';
-
-  @override
-  String get registerSuccess => 'تم إنشاء الحساب. سجّل الدخول للمتابعة.';
-
-  @override
-  String get registerBackendError =>
-      'تعذر على هومي إنشاء الحساب. راجع الحقول المميزة وحاول مرة أخرى.';
-
-  @override
-  String get alreadyHaveAccountPrompt => 'لديك حساب بالفعل؟';
-
-  @override
-  String get signInInstead => 'العودة لتسجيل الدخول';
-
-  @override
-  String get twoFactorCodeLabel => 'رمز المصادقة';
-
-  @override
-  String get useRecoveryCode => 'استخدم رمز الاسترداد';
-
-  @override
-  String get useAuthenticatorCode => 'استخدم رمز تطبيق المصادقة';
-
-  @override
-  String get recoveryCodeLabel => 'رمز الاسترداد';
-
-  @override
-  String get verifyLoginCode => 'تحقق من رمز الدخول';
-
-  @override
-  String get twoFactorLoading => 'جارٍ التحقق من الرمز...';
-
-  @override
-  String get twoFactorBackendError =>
-      'تعذر على هومي التحقق من هذا الرمز. افحصه وحاول مرة أخرى.';
-
-  @override
-  String get sessionLoading => 'جارٍ التحقق من جلسة هومي الخاصة بك...';
-
-  @override
-  String get authenticatedHeading => 'تم تسجيل دخولك';
-
-  @override
-  String get authenticatedBody =>
-      'تم ربط حساب هومي الخاص بك. ستصل شاشات الجرد في المرحلة التالية.';
-
-  @override
-  String get signOutOfHoomi => 'تسجيل الخروج من هومي';
-
-  @override
-  String get dashboard => 'لوحة التحكم';
-
-  @override
-  String get items => 'العناصر';
-
-  @override
-  String get scan => 'المسح';
-
-  @override
-  String get analytics => 'التحليلات';
-
-  @override
-  String get profile => 'الملف الشخصي';
-
-  @override
-  String get home => 'الرئيسية';
-
-  @override
-  String get more => 'المزيد';
-
-  @override
-  String get appearance => 'المظهر';
-
-  @override
-  String get homeSettings => 'إعدادات المنزل';
-
-  @override
-  String get peopleAndRoles => 'الأشخاص والأدوار';
-
-  @override
-  String get appearanceAccentPalette => 'لون التمييز';
-
-  @override
-  String get appearanceCardStyle => 'نمط البطاقة';
-
-  @override
-  String get appearanceDensity => 'الكثافة';
-
-  @override
-  String get appearancePaletteTerracotta => 'تراكوتا';
-
-  @override
-  String get appearancePaletteForest => 'غابة';
-
-  @override
-  String get appearancePaletteIndigo => 'نيلي';
-
-  @override
-  String get appearancePaletteGraphite => 'جرافيت';
-
-  @override
-  String get appearancePaletteTan => 'بيج';
-
-  @override
-  String get appearanceCardFlat => 'مسطح';
-
-  @override
-  String get appearanceCardOutlined => 'محدد';
-
-  @override
-  String get appearanceCardElevated => 'مرتفع';
-
-  @override
-  String get appearanceDensityCompact => 'مضغوط';
-
-  @override
-  String get appearanceDensityComfortable => 'مريح';
-
-  @override
-  String get appearanceDensityCozy => 'دافئ';
-
-  @override
-  String get settings => 'الإعدادات';
-
-  @override
-  String get signOut => 'تسجيل الخروج';
-
-  @override
-  String get profileTitle => 'الملف الشخصي';
-
-  @override
-  String get editProfileTitle => 'تعديل الملف الشخصي';
-
-  @override
-  String get editProfileAction => 'تعديل';
-
-  @override
-  String get saveProfileChanges => 'حفظ التغييرات';
-
-  @override
-  String get profileLoading => 'جارٍ تحميل الملف الشخصي...';
-
-  @override
-  String get profileError =>
-      'تعذّر على هومي تحميل ملفك الشخصي. تحقق من الاتصال وحاول مرة أخرى.';
-
-  @override
-  String get profileRetry => 'إعادة تحميل الملف الشخصي';
-
-  @override
-  String get profileSavedNote => 'تم تحديث الملف الشخصي بنجاح.';
-
-  @override
-  String get displayNameLabel => 'الاسم المعروض';
-
-  @override
-  String get emailAddressLabel => 'البريد الإلكتروني';
-
-  @override
-  String get editProfileError =>
-      'تعذّر على هومي تحديث ملفك الشخصي. تحقق من الاتصال وحاول مرة أخرى.';
-
-  @override
-  String get openModuleDrawer => 'افتح درج الوحدات';
-
-  @override
-  String get pinnedModules => 'الوحدات المثبتة';
-
-  @override
-  String get allModules => 'كل الوحدات';
-
-  @override
-  String get comingSoon => 'قريبًا';
-
-  @override
-  String get returnToDashboard => 'العودة إلى لوحة التحكم';
-
-  @override
-  String get routeOpenError => 'تعذر على هومي فتح هذا المسار الآن.';
-
-  @override
-  String get featureComingNext => 'الميزة قادمة لاحقًا';
-
-  @override
-  String get dashboardPlaceholderTitle => 'لوحة التحكم قريبًا';
-
-  @override
-  String get dashboardPlaceholderBody =>
-      'سيظهر ملخص مخزون منزلك هنا بعد مرحلة لوحة التحكم.';
-
-  @override
-  String get dashboardTitle => 'لوحة التحكم';
-
-  @override
-  String get dashboardWelcomeBack => 'مرحبًا بعودتك';
-
-  @override
-  String dashboardGreetingWithUser(String firstName) {
-    return 'صباح الخير، $firstName';
-  }
-
-  @override
-  String get dashboardGreetingWithoutUser => 'صباح الخير';
-
-  @override
-  String get dashboardHomeInventory => 'مخزون المنزل';
-
-  @override
-  String get dashboardHomePulse => 'نبض المنزل';
-
-  @override
-  String get dashboardInsuredValue => 'القيمة المؤمنة';
-
-  @override
-  String get dashboardRefresh => 'تحديث لوحة التحكم';
-
-  @override
-  String get dashboardRefreshing => 'جارٍ تحديث بيانات لوحة التحكم';
-
-  @override
-  String get dashboardInventorySnapshot => 'لقطة المخزون';
-
-  @override
-  String get dashboardTotalItems => 'إجمالي العناصر';
-
-  @override
-  String get dashboardTotalValue => 'القيمة الإجمالية';
-
-  @override
-  String get dashboardLocations => 'المواقع';
-
-  @override
-  String get dashboardMaintenanceDue => 'الصيانة المستحقة';
-
-  @override
-  String get dashboardRecentItems => 'العناصر الحديثة';
-
-  @override
-  String get dashboardRecentEmptyTitle => 'لا توجد عناصر حديثة بعد';
-
-  @override
-  String get dashboardRecentEmptyBody =>
-      'ستظهر عناصر المخزون الجديدة هنا بعد إضافتها.';
-
-  @override
-  String get dashboardRecentError =>
-      'تعذر تحميل العناصر الحديثة. حاول تحديث هذا القسم.';
-
-  @override
-  String get dashboardRecentRetry => 'إعادة تحميل العناصر الحديثة';
-
-  @override
-  String get dashboardMaintenanceEmptyTitle => 'لا توجد صيانة مستحقة';
-
-  @override
-  String get dashboardMaintenanceEmptyBody =>
-      'ستظهر العناصر التي تحتاج إلى صيانة هنا عندما يحين وقتها.';
-
-  @override
-  String get dashboardMaintenanceError =>
-      'تعذر تحميل تنبيهات الصيانة. حاول تحديث هذا القسم.';
-
-  @override
-  String get dashboardMaintenanceRetry => 'إعادة تحميل تنبيهات الصيانة';
-
-  @override
-  String get dashboardStatsError =>
-      'تعذر تحميل إحصاءات المخزون. حاول تحديث لوحة التحكم.';
-
-  @override
-  String get dashboardStatsRetry => 'إعادة تحميل إحصاءات لوحة التحكم';
-
-  @override
-  String get dashboardLoading => 'جارٍ تحميل لوحة التحكم...';
-
-  @override
-  String get dashboardError =>
-      'تعذر على هومي تحميل لوحة التحكم. تحقق من الاتصال وحاول مرة أخرى.';
-
-  @override
-  String get dashboardRetry => 'إعادة تحميل لوحة التحكم';
-
-  @override
-  String get dashboardComingSoon => 'قريبًا';
-
-  @override
-  String get itemsPlaceholderTitle => 'العناصر قريبًا';
-
-  @override
-  String get itemsPlaceholderBody =>
-      'سيظهر البحث والفلاتر وقوائم المخزون هنا بعد مرحلة العناصر.';
-
-  @override
-  String get itemsInventoryTitle => 'المخزون';
-
-  @override
-  String get itemsLoading => 'جارٍ تحميل المخزون...';
-
-  @override
-  String get itemsRefreshing => 'جارٍ تحديث المخزون';
-
-  @override
-  String get itemsError =>
-      'تعذر على هومي تحميل المخزون. تحقق من الاتصال وحاول مرة أخرى.';
-
-  @override
-  String get itemsRetry => 'إعادة تحميل المخزون';
-
-  @override
-  String get itemsQueryError =>
-      'تعذر تحديث نتائج المخزون. لا تزال النتائج الحالية متاحة.';
+  String get actions => 'الإجراءات';
 
   @override
   String get actionSearch => 'بحث...';
 
   @override
-  String get itemsSearchHint => 'البحث في العناصر، العلامات، المواقع';
+  String get activeShoppingListEmpty => 'No active shopping list';
 
   @override
-  String get itemsClearSearch => 'مسح بحث العناصر';
+  String get activeShoppingListTitle => 'Shopping List';
 
   @override
-  String get itemsFilterTooltip => 'فتح فلاتر العناصر';
+  String get activityAllLoaded => 'تم تحميل جميع النشاط.';
 
   @override
-  String get itemsSortTooltip => 'ترتيب نتائج المخزون';
+  String get activityEmptyBody =>
+      'ستظهر هنا الإجراءات المتخذة على هذا العنصر بمرور الوقت.';
 
   @override
-  String get itemsFilterTitle => 'تطبيق فلاتر العناصر';
+  String get activityEmptyTitle => 'لا يوجد نشاط بعد';
 
   @override
-  String get itemsLocationIdsLabel => 'المواقع';
+  String get activityFilterAll => 'الكل';
 
   @override
-  String get itemsTagIdsLabel => 'الوسوم';
+  String get activityFilterConditionChanges => 'تغييرات الحالة';
 
   @override
-  String get itemsIncludeArchived => 'تضمين العناصر المؤرشفة';
+  String get activityFilterFieldChanges => 'تغييرات الحقول';
 
   @override
-  String get itemsPhotoFilterLabel => 'وجود صور';
+  String get activityFilterMoves => 'التنقلات';
 
   @override
-  String get itemsPhotoFilterAny => 'الكل';
+  String get activityLoadError =>
+      'تعذر على هومي تحميل النشاط. تحقق من الاتصال وحاول مرة أخرى.';
 
   @override
-  String get itemsHasPhotos => 'تحتوي على صور';
+  String get activityLoadingMore => 'جارٍ تحميل المزيد من النشاط...';
 
   @override
-  String get itemsWithoutPhotos => 'بدون صور';
+  String get activityLoadMoreAction => 'تحميل المزيد من النشاط';
 
   @override
-  String get itemsPerPageLabel => 'عدد العناصر في الصفحة';
+  String get activityReloadAction => 'إعادة تحميل النشاط';
 
   @override
-  String get itemsApplyFilters => 'تطبيق فلاتر العناصر';
+  String get addCategory => 'Add category';
 
   @override
-  String get itemsAddFilterValue => 'إضافة';
+  String get addFoodItemTooltip => 'Add food item';
 
   @override
-  String get itemsInvalidId => 'أدخل معرفًا صالحًا قبل إضافة هذا الفلتر.';
+  String get addItemAttachmentTooltip => 'إضافة مرفق';
 
   @override
-  String get itemsClearAllFilters => 'مسح الكل';
+  String get addItemPhoto => 'إضافة صورة للعنصر';
 
   @override
-  String get itemsLocationChipPrefix => 'موقع';
+  String get addItemPhotoTooltip => 'إضافة صورة';
 
   @override
-  String get itemsTagChipPrefix => 'وسم';
+  String get addSupplyCategory => 'Add category';
 
   @override
-  String get itemsSortNewest => 'الأحدث';
+  String get addSupplyCategoryTooltip => 'Add supply category';
 
   @override
-  String get itemsSortUpdated => 'المحدثة مؤخرًا';
+  String get addSupplyItemTooltip => 'Add supply item';
 
   @override
-  String get itemsSortName => 'الاسم';
+  String get adminAddTier => 'إضافة مستوى';
 
   @override
-  String get itemsSortValueHigh => 'القيمة: من الأعلى إلى الأقل';
+  String get adminAiLoadError => 'فشل تحميل إعدادات الذكاء الاصطناعي.';
 
   @override
-  String get itemsSortValueLow => 'القيمة: من الأقل إلى الأعلى';
+  String get adminAiTitle => 'الذكاء الاصطناعي / MCP';
 
   @override
-  String get itemsNoResultsTitle => 'لا توجد عناصر مخزون مطابقة';
+  String get adminApply => 'تطبيق';
 
   @override
-  String get conflictResolvedBadge => 'Conflict resolved';
+  String get adminAppName => 'اسم التطبيق';
 
   @override
-  String unreviewedConflictsBanner(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count unreviewed conflicts',
-      one: '1 unreviewed conflict',
-    );
-    return '$_temp0';
-  }
+  String get adminApprove => 'موافقة';
 
   @override
-  String get conflictReviewSheetTitle => 'Conflict review';
+  String get adminAssign => 'تعيين';
 
   @override
-  String get conflictReviewSheetError =>
-      'Could not load conflicts. Reopen to retry.';
+  String get adminAssignRoleTitle => 'تعيين دور';
 
   @override
-  String get conflictReviewSheetEmptyTitle => 'No unreviewed conflicts';
+  String get adminAssignTier => 'تعيين المستوى';
 
   @override
-  String get conflictReviewSheetEmptyBody =>
-      'Sync is up to date. You\'re all caught up.';
+  String get adminAuthAddProvider => 'إضافة موفر';
 
   @override
-  String get conflictReviewMarkReviewed => 'Mark reviewed';
+  String get adminAuthDeleteBody =>
+      'سيؤدي هذا إلى إزالة موفر OIDC. لن يتمكن المستخدمون الذين سجلوا دخولهم عبر هذا الموفر من تسجيل الدخول.';
 
   @override
-  String get conflictKindLwwServerNewer => 'Server was newer';
+  String get adminAuthDeleteTitle => 'حذف الموفر؟';
 
   @override
-  String get conflictKindLwwLocalNewer => 'Local was newer';
+  String get adminAuthEditProvider => 'تعديل الموفر';
 
   @override
-  String get conflictKindServerDeletedLocalEdited =>
-      'Server deleted, local edited';
+  String get adminAuthEmptyBody => 'أضف موفر OIDC لتفعيل تسجيل الدخول الموحد.';
 
   @override
-  String get conflictKindLocalDeletedServerEdited =>
-      'Local deleted, server edited';
+  String get adminAuthEmptyHeading => 'لا يوجد موفرو مصادقة';
 
   @override
-  String get conflictKindAdditiveMerge => 'Additive merge';
+  String get adminAuthEnabled => 'مفعّل';
 
   @override
-  String get conflictReviewWinnerLabel => 'Winner';
+  String get adminAuthLoadError => 'فشل تحميل موفري المصادقة.';
 
   @override
-  String get conflictReviewLocalLabel => 'Local';
+  String get adminAuthTitle => 'موفرو المصادقة';
 
   @override
-  String get conflictReviewServerLabel => 'Server';
+  String get adminBackupAddSchedule => 'إضافة جدول';
 
   @override
-  String get conflictReviewResolvedLabel => 'Resolved';
+  String get adminBackupDeleteBody =>
+      'سيتم حذف ملف النسخة الاحتياطية هذا نهائياً.';
 
   @override
-  String get conflictReviewOutboxKeyLabel => 'Outbox key';
+  String get adminBackupDeleteScheduleBody =>
+      'سيتم إزالة هذه النسخة الاحتياطية المجدولة.';
 
   @override
-  String get conflictReviewShowMore => 'Show more';
+  String get adminBackupDeleteScheduleTitle => 'حذف الجدول؟';
 
   @override
-  String get conflictReviewSnapshotDialogTitle => 'Conflict trace';
+  String get adminBackupDeleteTitle => 'حذف النسخة الاحتياطية؟';
 
   @override
-  String get itemsNoResultsBody =>
-      'جرّب تغيير البحث أو الفلاتر أو الترتيب لرؤية المزيد من المخزون.';
+  String get adminBackupDownload => 'تنزيل';
 
   @override
-  String get itemsEmptyTitle => 'لا يوجد مخزون بعد';
+  String get adminBackupEditSchedule => 'تعديل الجدول';
 
   @override
-  String get itemsEmptyBody => 'ستظهر عناصر المخزون هنا بعد إضافتها.';
+  String get adminBackupEmptyBody => 'قم بتصدير نسخة احتياطية لإنشاء أول لقطة.';
 
   @override
-  String get itemsNoLocation => 'لا يوجد موقع';
+  String get adminBackupEmptyHeading => 'لا توجد نسخ احتياطية بعد';
 
   @override
-  String get itemsNoLocations => 'لم يتم تحديد مواقع';
+  String get adminBackupExport => 'تصدير نسخة احتياطية';
 
   @override
-  String get itemsNoValue => 'لا توجد قيمة';
+  String get adminBackupExporting => 'جاري التصدير…';
 
   @override
-  String get itemsNoTags => 'لا توجد وسوم';
+  String get adminBackupFilesTab => 'الملفات';
 
   @override
-  String get itemsTaxonomyFiltersUpdated =>
-      'تمت إزالة بعض فلاتر التصنيف المحفوظة لأنها لم تعد موجودة.';
+  String get adminBackupImport => 'استيراد نسخة احتياطية';
 
   @override
-  String get itemsQuantityFieldLabel => 'الكمية';
+  String get adminBackupImportBody =>
+      'حدد ملف النسخة الاحتياطية واختر استراتيجية الاستعادة.';
 
   @override
-  String get itemsQuantityFieldHelper =>
-      'حقل التخصيص المدعوم في المرحلة 5 هو quantity فقط.';
+  String get adminBackupImportTitle => 'استيراد نسخة احتياطية';
 
   @override
-  String itemsQuantityValue(int count) {
-    return 'الكمية: $count';
-  }
+  String get adminBackupSchedulesTab => 'الجداول الزمنية';
 
   @override
-  String itemsShownCount(int shownCount, int totalCount) {
-    return 'تم عرض $shownCount من أصل $totalCount عنصر';
-  }
+  String get adminBackupSelectFile => 'اختر ملفاً…';
 
   @override
-  String get itemsLoadMore => 'تحميل المزيد من العناصر';
+  String get adminBackupStartImport => 'بدء الاستيراد';
 
   @override
-  String get itemsLoadingMore => 'جارٍ تحميل المزيد من عناصر المخزون...';
+  String get adminBackupStrategy => 'استراتيجية الاستعادة';
 
   @override
-  String get itemsAppendError =>
-      'تعذر تحميل المزيد من عناصر المخزون. لا تزال النتائج الحالية متاحة.';
+  String get adminBackupTitle => 'النسخ الاحتياطي';
 
   @override
-  String get itemsRetryLoadMore => 'إعادة محاولة تحميل المزيد';
+  String get adminBlock => 'حظر';
 
   @override
-  String get itemsAllShown => 'تم عرض جميع عناصر المخزون المطابقة';
+  String get adminBlockUserBody => 'سيفقد الوصول حتى يتم رفع الحظر.';
 
   @override
-  String itemsSelectedCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'تم تحديد $count عنصر',
-      many: 'تم تحديد $count عنصرًا',
-      few: 'تم تحديد $count عناصر',
-      two: 'تم تحديد عنصرين',
-      one: 'تم تحديد عنصر واحد',
-      zero: 'لا توجد عناصر محددة',
-    );
-    return '$_temp0';
-  }
+  String get adminBlockUserTitle => 'حظر هذا المستخدم؟';
 
   @override
-  String get itemsClearSelection => 'مسح تحديد العناصر';
+  String get adminBrandingTitle => 'العلامة التجارية';
 
   @override
-  String get itemsBulkChooseAction => 'اختر إجراء التعديل الجماعي';
+  String get adminBulkAssign => 'تعيين مجمّع';
 
   @override
-  String get itemsBulkActionTitle => 'تعديل العناصر جماعيًا';
+  String get adminCollectionsEmptyBody =>
+      'ستظهر هنا المجموعات التي أنشأها المستخدمون.';
 
   @override
-  String get itemsBulkSetLocation => 'تعيين موقع العنصر';
+  String get adminCollectionsEmptyHeading => 'لا توجد مجموعات';
 
   @override
-  String get itemsBulkAddTags => 'إضافة وسوم إلى العناصر';
+  String get adminCollectionsTitle => 'المجموعات';
 
   @override
-  String get itemsBulkRemoveTags => 'إزالة وسوم من العناصر';
+  String get adminDelete => 'حذف';
 
   @override
-  String get itemsBulkSetField => 'تعيين حقل مخصص';
+  String get adminDeleteCollection => 'حذف المجموعة';
 
   @override
-  String get itemsBulkApply => 'تطبيق التعديل الجماعي';
+  String get adminDeleteCollectionConfirm =>
+      'ستُحذف هذه المجموعة وجميع بياناتها نهائيًا.';
 
   @override
-  String get itemsBulkSubmitting => 'جارٍ تطبيق التعديل الجماعي...';
+  String get adminDeleteLogo => 'حذف الشعار';
 
   @override
-  String get itemsBulkFailure => 'تعذر إكمال التعديل الجماعي.';
+  String get adminDeleteTier => 'حذف المستوى';
 
   @override
-  String itemsBulkSuccess(int updatedCount) {
-    String _temp0 = intl.Intl.pluralLogic(
-      updatedCount,
-      locale: localeName,
-      other: 'تم تحديث $updatedCount عنصر بنجاح',
-      many: 'تم تحديث $updatedCount عنصرًا بنجاح',
-      few: 'تم تحديث $updatedCount عناصر بنجاح',
-      two: 'تم تحديث عنصرين بنجاح',
-      one: 'تم تحديث عنصر واحد بنجاح',
-      zero: 'لم يتم تحديث أي عنصر',
-    );
-    return '$_temp0';
-  }
+  String get adminDeleteTierConfirm => 'سيتم حذف هذا المستوى نهائيًا.';
 
   @override
-  String itemsBulkPartialSuccess(int updatedCount) {
-    String _temp0 = intl.Intl.pluralLogic(
-      updatedCount,
-      locale: localeName,
-      other: 'تم تحديث $updatedCount عنصر مع بعض الأخطاء',
-      many: 'تم تحديث $updatedCount عنصرًا مع بعض الأخطاء',
-      few: 'تم تحديث $updatedCount عناصر مع بعض الأخطاء',
-      two: 'تم تحديث عنصرين مع بعض الأخطاء',
-      one: 'تم تحديث عنصر واحد مع بعض الأخطاء',
-      zero: 'اكتمل التعديل الجماعي مع أخطاء',
-    );
-    return '$_temp0';
-  }
+  String get adminDeleteUserBody => 'لا يمكن التراجع عن هذا الإجراء.';
 
   @override
-  String get itemsExcludeSelectedTags => 'Exclude selected tags';
+  String get adminDeleteUserTitle => 'حذف هذا المستخدم؟';
 
   @override
-  String get itemsCustomFieldName => 'Custom field';
+  String get adminDeny => 'رفض';
 
   @override
-  String get utilitiesStatsGranularityAuto => 'Auto';
+  String get adminDenyTitle => 'رفض طلب رفع الحظر';
 
   @override
-  String get utilitiesStatsAnomalyPlusMinus => '±';
+  String get adminDiscard => 'تجاهل';
 
   @override
-  String get utilitiesStatsAnomalySigma => 'σ';
+  String get adminDrawerLabel => 'الإدارة';
 
   @override
-  String get utilitiesStatsInstructionGranularity =>
-      'Configure your chart\'s period and data grouping (granularity). Adjusting granularity changes how the data is grouped (e.g. daily vs monthly bars).';
+  String get adminEditTier => 'تعديل المستوى';
 
   @override
-  String get utilitiesStatsInstructionCompare =>
-      'Enable \'Compare to prior period\' to see how your current consumption and costs stack up against the preceding date range.';
+  String get adminLandingPageHtmlHelper =>
+      'أدخل كود HTML للصفحة الرئيسية العامة. يمكن معاينتها على الواجهة الأمامية.';
 
   @override
-  String get utilitiesStatsInstructionCost =>
-      'Enable \'Show cost\' to display your estimated monetary cost alongside your consumption usage.';
+  String get adminLandingPageHtmlLabel => 'محتوى HTML';
 
   @override
-  String get utilitiesStatsFilterTitle => 'Chart Settings';
+  String get adminLandingPageLoadError =>
+      'فشل تحميل الصفحة الرئيسية. اسحب للمحاولة مجدداً.';
 
   @override
-  String get utilitiesStatsIsCumulative => 'Cumulative Chart';
+  String get adminLandingPageTitle => 'الصفحة الرئيسية';
 
   @override
-  String get utilitiesStatsInstructionCumulative =>
-      'Show a running total that always goes up, instead of delta spikes.';
+  String get adminModulesEmptyBody => 'لا توجد وحدات قابلة للتكوين.';
 
   @override
-  String get itemsCustomFieldValue => 'Value';
+  String get adminModulesEmptyHeading => 'لا توجد وحدات';
 
   @override
-  String get itemsAddCustomFieldFilter => 'Add field filter';
+  String get adminModulesLoadError => 'فشل تحميل الوحدات.';
 
   @override
-  String get itemsBulkExportSelected => 'Export selected';
+  String get adminModulesTitle => 'الوحدات';
 
   @override
-  String itemsPerPageValue(int count) {
-    return '$count لكل صفحة';
-  }
+  String get adminPanelTitle => 'لوحة الإدارة';
 
   @override
-  String get scannerPlaceholderTitle => 'الماسح قريبًا';
+  String get adminPrivacyUrl => 'رابط الخصوصية';
 
   @override
-  String get scannerPlaceholderBody =>
-      'سيظهر مسح الباركود ورموز QR هنا بعد مرحلة الماسح.';
+  String get adminSave => 'حفظ';
 
   @override
-  String get scanTitle => 'المسح';
+  String get adminSaveChanges => 'حفظ التغييرات';
 
   @override
-  String get scanInstruction => 'وجّه الكاميرا إلى رمز QR أو باركود';
+  String get adminSubscriptionsTitle => 'الاشتراكات';
 
   @override
-  String get scanUnknownCode => 'رمز غير معروف - ليس عنصرًا من هومي';
+  String get adminSupportUrl => 'رابط الدعم';
 
   @override
-  String get scanNotFoundTitle => 'العنصر غير موجود';
+  String get adminTierLimits => 'الحدود (JSON)';
 
   @override
-  String get scanNotFoundScannedCodeLabel => 'الرمز الممسوح';
+  String get adminTierName => 'الاسم';
 
   @override
-  String get scanNotFoundBody =>
-      'تعذر على هومي مطابقة هذا الرمز مع عنصر موجود.';
+  String get adminTierPrice => 'السعر';
 
   @override
-  String get scanAddItemButton => 'إضافة عنصر';
+  String get adminTiersEmptyBody => 'أضف مستوى للبدء.';
 
   @override
-  String get generateQrLabel => 'إنشاء ملصق QR';
+  String get adminTiersEmptyHeading => 'لا توجد مستويات اشتراك';
 
   @override
-  String get qrLabelTitle => 'ملصق QR';
+  String get adminTiersTab => 'المستويات';
 
   @override
-  String get qrLabelSaveToGallery => 'حفظ في المعرض';
+  String get adminTierStripeLink => 'رابط Stripe';
 
   @override
-  String get qrLabelShare => 'مشاركة';
+  String get adminUnblock => 'رفع الحظر';
 
   @override
-  String get qrLabelSaveSuccess => 'تم حفظ ملصق QR في المعرض';
+  String get adminUnblockEmptyBody => 'تمت معالجة جميع طلبات رفع الحظر.';
 
   @override
-  String get qrLabelSaveError => 'تعذر حفظ الملصق. تحقّق من أذونات التخزين.';
+  String get adminUnblockEmptyHeading => 'لا توجد طلبات معلّقة';
 
   @override
-  String get qrLabelShareError => 'تعذر مشاركة الملصق.';
+  String get adminUnblockLoadError =>
+      'فشل تحميل الطلبات. اسحب للمحاولة مجدداً.';
 
   @override
-  String get cameraPermissionTitle => 'يلزم الوصول إلى الكاميرا';
+  String get adminUnblockTitle => 'طلبات رفع الحظر';
 
   @override
-  String get cameraPermissionBody =>
-      'يحتاج هومي إلى الوصول إلى الكاميرا لمسح الرموز. امنح الإذن من الإعدادات.';
+  String get adminUnsavedBody =>
+      'لديك تغييرات غير محفوظة. هل تريد المغادرة دون حفظ؟';
 
   @override
-  String get cameraPermissionCta => 'فتح الإعدادات';
+  String get adminUnsavedTitle => 'تغييرات غير محفوظة';
 
   @override
-  String get desktopScannerTitle => 'المسح بالكاميرا متاح على الأجهزة المحمولة';
+  String get adminUploadLogo => 'رفع الشعار';
 
   @override
-  String get desktopScannerBody =>
-      'استخدم البحث اليدوي على سطح المكتب بإدخال قيمة باركود أو QR.';
+  String get adminUsersEmptyBody => 'جرّب كلمة بحث مختلفة.';
 
   @override
-  String get desktopLookupButton => 'بحث';
+  String get adminUsersEmptyHeading => 'لا يوجد مستخدمون';
 
   @override
-  String get desktopLookupEmptyValidation => 'أدخل قيمة باركود أو QR للمتابعة.';
+  String get adminUsersLoadError =>
+      'فشل تحميل المستخدمين. اسحب للمحاولة مجدداً.';
 
   @override
-  String get desktopLookupNoMatch => 'لم يتم العثور على عنصر مطابق لهذا الرمز.';
+  String get adminUsersSearch => 'ابحث عن مستخدمين...';
 
   @override
-  String get torchToggleSemanticOn => 'تشغيل المصباح';
+  String get adminUsersTab => 'المستخدمون';
 
   @override
-  String get torchToggleSemanticOff => 'إيقاف المصباح';
+  String get adminUsersTabEmptyBody => 'لم يتم تعيين أي اشتراكات.';
 
   @override
-  String get closeScannerSemantic => 'إغلاق الماسح';
+  String get adminUsersTabEmptyHeading => 'لا توجد اشتراكات للمستخدمين';
 
   @override
-  String qrCodeSemantic(String itemName) {
-    return 'رمز QR لـ $itemName';
-  }
+  String get adminUsersTitle => 'المستخدمون';
 
   @override
-  String get analyticsPlaceholderTitle => 'التحليلات قريبًا';
+  String get all => 'الكل';
 
   @override
-  String get analyticsPlaceholderBody =>
-      'ستظهر المخططات ورؤى المخزون هنا بعد اكتمال عمل التحليلات.';
+  String get allFood => 'كل المواد الغذائية';
 
   @override
-  String get analyticsTitle => 'التحليلات';
+  String get allModules => 'كل الوحدات';
+
+  @override
+  String get alreadyHaveAccount => 'لديك حساب بالفعل؟';
+
+  @override
+  String get alreadyHaveAccountPrompt => 'لديك حساب بالفعل؟';
+
+  @override
+  String get analytics => 'التحليلات';
+
+  @override
+  String get analyticsCategoryEmpty => 'لا توجد بيانات';
 
   @override
   String get analyticsCategoryValueTitle => 'القيمة حسب الفئة';
 
   @override
+  String get analyticsLentItemsTitle => 'العناصر المُعارة';
+
+  @override
+  String get analyticsLocationEmpty => 'لا توجد بيانات';
+
+  @override
   String get analyticsLocationValueTitle => 'القيمة حسب الموقع';
 
   @override
-  String get analyticsTotalValueOverTimeTitle => 'إجمالي القيمة عبر الزمن';
+  String get analyticsMaintenanceCostsEmpty => 'لا توجد تكاليف صيانة مسجّلة';
 
   @override
   String get analyticsMaintenanceCostsTitle => 'تكاليف الصيانة';
 
   @override
-  String get analyticsTopItemsTitle => 'أغلى العناصر';
-
-  @override
-  String get analyticsWarrantyExpiringTitle => 'الضمانات القادمة';
-
-  @override
-  String get analyticsWarrantyExpiringSubtitle => 'تنتهي خلال 30 يومًا';
-
-  @override
-  String get analyticsLentItemsTitle => 'العناصر المُعارة';
-
-  @override
-  String get analyticsTotalLabel => 'الإجمالي';
-
-  @override
   String get analyticsPeriod1M => 'شهر';
+
+  @override
+  String get analyticsPeriod1Y => 'سنة';
 
   @override
   String get analyticsPeriod3M => '3 أشهر';
@@ -932,13 +433,17 @@ class AppLocalizationsAr extends AppLocalizations {
   String get analyticsPeriod6M => '6 أشهر';
 
   @override
-  String get analyticsPeriod1Y => 'سنة';
-
-  @override
   String get analyticsPeriodAll => 'الكل';
 
   @override
-  String get analyticsViewAllLent => 'عرض الكل';
+  String get analyticsPlaceholderBody =>
+      'ستظهر المخططات ورؤى المخزون هنا بعد اكتمال عمل التحليلات.';
+
+  @override
+  String get analyticsPlaceholderTitle => 'التحليلات قريبًا';
+
+  @override
+  String get analyticsRefreshing => 'جارٍ تحديث التحليلات';
 
   @override
   String get analyticsSectionError => 'تعذّر تحميل هذا القسم';
@@ -947,1735 +452,195 @@ class AppLocalizationsAr extends AppLocalizations {
   String get analyticsSectionRetry => 'إعادة المحاولة';
 
   @override
-  String get analyticsCategoryEmpty => 'لا توجد بيانات';
-
-  @override
-  String get analyticsLocationEmpty => 'لا توجد بيانات';
-
-  @override
-  String get analyticsValueOverTimeEmpty => 'لا توجد بيانات لهذه الفترة';
-
-  @override
-  String get analyticsMaintenanceCostsEmpty => 'لا توجد تكاليف صيانة مسجّلة';
+  String get analyticsTitle => 'التحليلات';
 
   @override
   String get analyticsTopItemsEmpty => 'لا توجد عناصر';
 
   @override
+  String get analyticsTopItemsTitle => 'أغلى العناصر';
+
+  @override
+  String get analyticsTotalLabel => 'الإجمالي';
+
+  @override
+  String get analyticsTotalValueOverTimeTitle => 'إجمالي القيمة عبر الزمن';
+
+  @override
+  String get analyticsValueOverTimeEmpty => 'لا توجد بيانات لهذه الفترة';
+
+  @override
+  String get analyticsViewAllLent => 'عرض الكل';
+
+  @override
   String get analyticsWarrantyExpiringEmpty => 'لا توجد ضمانات تنتهي قريبًا';
 
   @override
-  String get analyticsRefreshing => 'جارٍ تحديث التحليلات';
+  String get analyticsWarrantyExpiringSubtitle => 'تنتهي خلال 30 يومًا';
 
   @override
-  String get profilePlaceholderTitle => 'الملف الشخصي قريبًا';
+  String get analyticsWarrantyExpiringTitle => 'الضمانات القادمة';
 
   @override
-  String get profilePlaceholderBody =>
-      'ستظهر تفاصيل الملف الشخصي وعناصر التحكم بالحساب هنا بعد مرحلة الملف الشخصي.';
+  String get apiKeyCopiedHint =>
+      'احتفظ بهذا المفتاح سرًّا — تعامل معه كلمة مرور.';
 
   @override
-  String get settingsPlaceholderTitle => 'الإعدادات قريبًا';
+  String get apiKeyCopyAndClose => 'نسخ وإغلاق';
 
   @override
-  String get settingsPlaceholderBody =>
-      'ستظهر إعدادات التطبيق وتفضيلات الحساب هنا بعد مرحلة الإعدادات.';
+  String get apiKeyCreate => 'إنشاء مفتاح API';
 
   @override
-  String get modulePlaceholderTitle => 'الوحدة قريبًا';
+  String get apiKeyCreatedBody => 'انسخ هذا المفتاح الآن — لن يُعرض مرة أخرى.';
 
   @override
-  String get modulePlaceholderBody =>
-      'مسار هذه الوحدة جاهز الآن، وستصل تجربتها الكاملة في مرحلة لاحقة.';
+  String get apiKeyCreatedTitle => 'تم إنشاء مفتاح API';
 
   @override
-  String get inventoryModule => 'المخزون';
+  String get apiKeyCreateError => 'تعذّر إنشاء مفتاح API. حاول مرة أخرى.';
 
   @override
-  String get locationsModule => 'المواقع';
+  String get apiKeyCreateTitle => 'مفتاح API جديد';
 
   @override
-  String get pantryModule => 'المؤن';
+  String get apiKeyDeleteBody =>
+      'سيتوقف هذا المفتاح عن العمل فورًا. لا يمكن التراجع عن هذا الإجراء.';
 
   @override
-  String get shoppingModule => 'التسوق';
+  String get apiKeyDeleteConfirm => 'حذف';
 
   @override
-  String get recipesModule => 'الوصفات';
+  String get apiKeyDeleteError => 'تعذّر حذف هذا المفتاح. حاول مرة أخرى.';
 
   @override
-  String get threeDPrintingModule => 'الطباعة ثلاثية الأبعاد';
+  String get apiKeyDeleteTitle => 'حذف مفتاح API؟';
 
   @override
-  String get printingAdjustWeight => 'تعديل الوزن';
+  String get apiKeyEmptyBody => 'أنشئ مفتاح API للتكامل مع الخدمات الخارجية.';
 
   @override
-  String get printingAddJob => 'إضافة مهمة طباعة';
+  String get apiKeyEmptyTitle => 'لا توجد مفاتيح API بعد';
 
   @override
-  String get printingAnalytics => 'التحليلات';
-
-  @override
-  String get printingBedTempMax => 'أقصى حرارة السرير (°م)';
-
-  @override
-  String get printingBedTempMin => 'أدنى حرارة السرير (°م)';
-
-  @override
-  String get printingBottomExposureTime => 'تعريض القاعدة (ث)';
-
-  @override
-  String get printingCompletedJobs => 'مكتملة';
-
-  @override
-  String get printingConsumption => 'الاستهلاك';
-
-  @override
-  String get printingCreateSpool => 'إضافة بكرة';
-
-  @override
-  String get printingDashboard => 'لوحة الطباعة';
-
-  @override
-  String get printingExposureTime => 'وقت التعريض (ث)';
-
-  @override
-  String get printingFailedJobs => 'فاشلة';
-
-  @override
-  String get printingFilamentColor => 'اللون';
-
-  @override
-  String get printingFilamentColorHex => 'كود اللون';
-
-  @override
-  String get printingFilamentDensity => 'الكثافة (غ/سم3)';
-
-  @override
-  String get printingFilamentDiameter => 'القطر (مم)';
-
-  @override
-  String get printingFilamentManufacturer => 'الشركة المصنعة';
-
-  @override
-  String get printingFilamentMaterial => 'نوع المادة';
-
-  @override
-  String get printingFilamentName => 'اسم المادة';
-
-  @override
-  String get printingFilamentType => 'النوع';
-
-  @override
-  String get printingFilamentTypeFilament => 'فيلامنت';
-
-  @override
-  String get printingFilamentTypeResin => 'راتنج';
-
-  @override
-  String get printingJobDuration => 'المدة (دقيقة)';
-
-  @override
-  String get printingJobName => 'اسم المهمة';
-
-  @override
-  String get printingJobPrintedAt => 'طُبعت في';
-
-  @override
-  String get printingJobPrinterName => 'اسم الطابعة';
-
-  @override
-  String get printingJobStatus => 'الحالة';
-
-  @override
-  String get printingJobStatusCancelled => 'ملغاة';
-
-  @override
-  String get printingJobStatusCompleted => 'مكتملة';
-
-  @override
-  String get printingJobStatusFailed => 'فاشلة';
-
-  @override
-  String get printingJobWeight => 'الوزن المستخدم (غ)';
-
-  @override
-  String get printingJobs => 'مهام الطباعة';
-
-  @override
-  String get printingMaterialBreakdown => 'تفصيل المواد';
-
-  @override
-  String get printingMaterials => 'المواد';
-
-  @override
-  String get printingPrintLabel => 'طباعة الملصق';
-
-  @override
-  String get printingPrintTempMax => 'أقصى حرارة طباعة (°م)';
-
-  @override
-  String get printingPrintTempMin => 'أدنى حرارة طباعة (°م)';
-
-  @override
-  String get printingSpendByQuarter => 'الإنفاق بالربع';
-
-  @override
-  String get printingSpoolArchived => 'مؤرشفة';
-
-  @override
-  String get printingSpoolDetail => 'تفاصيل البكرة';
-
-  @override
-  String get printingSpoolLocation => 'الموقع';
-
-  @override
-  String get printingSpoolLotNumber => 'رقم الدفعة';
-
-  @override
-  String get printingSpoolLowStock => 'مخزون منخفض';
-
-  @override
-  String get printingSpoolNotes => 'ملاحظات';
-
-  @override
-  String get printingSpoolOpenedAt => 'تاريخ الفتح';
-
-  @override
-  String get printingSpoolPercentRemaining => 'المتبقي';
-
-  @override
-  String get printingSpoolPrice => 'السعر';
-
-  @override
-  String get printingSpoolPurchaseDate => 'تاريخ الشراء';
-
-  @override
-  String get printingSpoolVolume => 'الحجم (مل)';
-
-  @override
-  String get printingSpoolWeight => 'الوزن الإجمالي (غ)';
-
-  @override
-  String get printingSpoolWeightRemaining => 'الوزن المتبقي (غ)';
-
-  @override
-  String get printingSpoolWeightUsed => 'الوزن المستخدم (غ)';
-
-  @override
-  String get printingSpools => 'البكرات';
-
-  @override
-  String get printingSuccessRate => 'نسبة النجاح';
-
-  @override
-  String get printingTotalJobs => 'إجمالي المهام';
-
-  @override
-  String get printingTotalSpend => 'إجمالي الإنفاق';
-
-  @override
-  String get printingViscosity => 'اللزوجة';
-
-  @override
-  String get printingWavelength => 'الطول الموجي (نم)';
-
-  @override
-  String get printingMetadataSection => 'Metadata';
-
-  @override
-  String get printingMultiColorDirection => 'Multi-Color Direction';
-
-  @override
-  String get printingMultiColorDirectionCoaxial => 'Coaxial';
-
-  @override
-  String get printingMultiColorDirectionLongitudinal => 'Longitudinal';
-
-  @override
-  String get printingMultiColorDirectionTooltip => 'Requires ≥ 2 colors';
-
-  @override
-  String get printingFinish => 'Finish';
-
-  @override
-  String get printingFinishMatte => 'Matte';
-
-  @override
-  String get printingFinishGlossy => 'Glossy';
-
-  @override
-  String get printingPattern => 'Pattern';
-
-  @override
-  String get printingPatternMarble => 'Marble';
-
-  @override
-  String get printingPatternSparkle => 'Sparkle';
-
-  @override
-  String get printingTranslucent => 'Translucent';
-
-  @override
-  String get printingGlow => 'Glow';
-
-  @override
-  String get printingTriStateNotSet => 'Not specified';
-
-  @override
-  String get printingExternalId => 'External ID';
-
-  @override
-  String get printingExternalIdHint => 'Catalog reference (optional)';
-
-  @override
-  String get printingExternalIdTooLong => 'Max 255 characters';
-
-  @override
-  String get printingExternalIdDuplicate => 'Already used in this group';
-
-  @override
-  String get subscriptionsModule => 'الاشتراكات';
-
-  @override
-  String get expensesModule => 'المصروفات';
-
-  @override
-  String get choresModule => 'المهام المنزلية';
-
-  @override
-  String get equipmentModule => 'المعدات';
-
-  @override
-  String get backupsModule => 'النسخ الاحتياطية';
-
-  @override
-  String get notificationsModule => 'الإشعارات';
-
-  @override
-  String get collectionsModule => 'المجموعات';
-
-  @override
-  String get drawerSubOverview => 'نظرة عامة';
-
-  @override
-  String get drawerSubTransactions => 'المعاملات';
-
-  @override
-  String get drawerSubAccounts => 'الحسابات';
-
-  @override
-  String get drawerSubCategories => 'الفئات';
-
-  @override
-  String get drawerSubStatistics => 'الإحصائيات';
-
-  @override
-  String get drawerSubMap => 'الخريطة';
-
-  @override
-  String get drawerSubSettings => 'الإعدادات';
-
-  @override
-  String get drawerSubSpools => 'البكرات / الزجاجات';
-
-  @override
-  String get drawerSubPrinters => 'الطابعات';
-
-  @override
-  String get drawerSubLocations => 'المواقع';
-
-  @override
-  String get drawerSubMaterials => 'المواد';
-
-  @override
-  String get drawerSubManufacturers => 'المصنعون';
-
-  @override
-  String get drawerSubSubscriptions => 'الاشتراكات';
-
-  @override
-  String get drawerSubExpensesSub => 'المصروفات';
-
-  @override
-  String get drawerSubBudgets => 'الميزانيات';
-
-  @override
-  String get drawerSubTags => 'الوسوم';
-
-  @override
-  String get drawerSubTemplates => 'القوالب';
-
-  @override
-  String get drawerSubFormat => 'التنسيق';
-
-  @override
-  String get expensesTransactionsTitle => 'كل المعاملات';
-
-  @override
-  String get printingInventoryTitle => 'البكرات / الزجاجات';
-
-  @override
-  String get printingInventorySearchHint =>
-      'ابحث في البكرات أو المواد أو الملاحظات…';
-
-  @override
-  String get printingInventoryChipAll => 'الكل';
-
-  @override
-  String get printingInventoryChipSpools => 'البكرات';
-
-  @override
-  String get printingInventoryChipBottles => 'الزجاجات';
-
-  @override
-  String get printingInventoryChipLow => 'مخزون منخفض';
-
-  @override
-  String get printingInventoryClearFilters => 'مسح الفلاتر';
-
-  @override
-  String get printingInventoryEmptyFiltered =>
-      'لا توجد بكرات تطابق الفلاتر الحالية.';
-
-  @override
-  String printingInventoryArchivedSection(int count) {
-    return 'مؤرشفة ($count)';
+  String apiKeyLastUsed(String date) {
+    return 'آخر استخدام $date';
   }
 
   @override
-  String get printingInventoryArchivedEmpty => 'لا توجد بكرات مؤرشفة.';
+  String get apiKeyLastUsedNever => 'لم يُستخدم قط';
 
   @override
-  String printingInventoryCountOf(int visible, int total) {
-    return 'عرض $visible من $total';
-  }
+  String get apiKeyLoadError => 'تعذّر تحميل مفاتيح API. حاول مرة أخرى.';
 
   @override
-  String get printingInventoryStatTotal => 'الإجمالي';
+  String get apiKeyNameHint => 'مثال: تكامل تطبيقي';
 
   @override
-  String get printingInventoryStatActive => 'نشطة';
+  String get apiKeyNameLabel => 'اسم المفتاح';
 
   @override
-  String get printingInventoryStatLow => 'منخفض';
+  String get apiKeyNameRequired => 'اسم المفتاح مطلوب';
 
   @override
-  String get printingInventoryStatWeight => 'المتبقي';
+  String get apiKeyScreenTitle => 'مفاتيح API';
 
   @override
-  String printingInventoryArchiveSnackbarAll(int count) {
-    return 'تمت أرشفة $count بكرة';
-  }
+  String get apiKeySettingsTile => 'مفاتيح API';
 
   @override
-  String printingInventoryArchiveSnackbarPartial(int affected, int total) {
-    return 'تمت أرشفة $affected من $total';
-  }
+  String get apiKeySettingsTileSubtitle =>
+      'إدارة مفاتيح API للتكاملات الخارجية';
 
   @override
-  String printingInventoryUnarchiveSnackbarAll(int count) {
-    return 'تم إلغاء أرشفة $count بكرة';
-  }
+  String get appearance => 'المظهر';
 
   @override
-  String printingInventoryUnarchiveSnackbarPartial(int affected, int total) {
-    return 'تم إلغاء أرشفة $affected من $total';
-  }
+  String get appearanceAccentPalette => 'لون التمييز';
 
   @override
-  String get printingLocationsTitle => 'المواقع';
+  String get appearanceCardElevated => 'مرتفع';
 
   @override
-  String printingSpoolCardSemanticsRemaining(Object name, Object remaining) {
-    return '$name، $remainingغ متبقية';
-  }
+  String get appearanceCardFlat => 'مسطح';
 
   @override
-  String get printingMaterialDonutGramsTotal => 'غ الإجمالي';
+  String get appearanceCardOutlined => 'محدد';
 
   @override
-  String get cancel => 'إلغاء';
+  String get appearanceCardStyle => 'نمط البطاقة';
 
   @override
-  String get save => 'حفظ';
+  String get appearanceCustomAccentDefault => 'Default palette';
 
   @override
-  String get delete => 'حذف';
+  String get appearanceCustomAccentReset => 'Reset';
 
   @override
-  String get retry => 'إعادة المحاولة';
+  String get appearanceCustomAccentTitle => 'Custom accent color';
 
   @override
-  String get commonRetry => 'إعادة المحاولة';
+  String get appearanceDensity => 'الكثافة';
 
   @override
-  String get commonLoading => 'جارٍ التحميل...';
+  String get appearanceDensityComfortable => 'مريح';
 
   @override
-  String get currenciesBootstrapLoading => 'جارٍ تحميل العملات...';
+  String get appearanceDensityCompact => 'مضغوط';
 
   @override
-  String get currenciesBootstrapErrorTitle => 'تعذّر تحميل العملات';
+  String get appearanceDensityCozy => 'دافئ';
 
   @override
-  String get currenciesBootstrapErrorBody =>
-      'نحتاج إلى تحميل قائمة العملات قبل المتابعة. تحقّق من اتصالك وحاول مرة أخرى.';
+  String get appearancePaletteForest => 'غابة';
 
   @override
-  String get dismiss => 'إخفاء';
+  String get appearancePaletteGraphite => 'جرافيت';
 
   @override
-  String get itemDetailLoading => 'جارٍ تحميل تفاصيل العنصر...';
+  String get appearancePaletteIndigo => 'نيلي';
 
   @override
-  String get itemDetailNotFoundTitle => 'العنصر غير موجود';
+  String get appearancePaletteTan => 'بيج';
 
   @override
-  String get itemDetailNotFoundBody => 'لم يعد هذا العنصر متاحًا.';
+  String get appearancePaletteTerracotta => 'تراكوتا';
 
   @override
-  String get itemBackToInventory => 'العودة إلى المخزون';
+  String get apply => 'تطبيق';
 
   @override
-  String get itemDetailLoadError => 'تعذر على هومي تحميل هذا العنصر.';
-
-  @override
-  String get itemDetailRetry => 'إعادة تحميل تفاصيل العنصر';
-
-  @override
-  String get itemDetailStaleWarning =>
-      'قد تكون تفاصيل العنصر غير محدثة. اسحب للتحديث مرة أخرى.';
-
-  @override
-  String get itemMediaMutationFailure =>
-      'فشلت تغييرات الوسائط، لكن تفاصيل العنصر المحفوظة لا تزال ظاهرة.';
-
-  @override
-  String get itemShareTooltip => 'مشاركة العنصر';
-
-  @override
-  String get itemEditTooltip => 'تعديل العنصر';
-
-  @override
-  String get itemDeleteTooltip => 'حذف العنصر';
-
-  @override
-  String itemQuantityChip(int count) {
-    return 'الكمية $count';
-  }
-
-  @override
-  String get itemDetailsNoValue => 'لا توجد قيمة';
-
-  @override
-  String get itemDetailsNoLocation => 'لا يوجد موقع';
-
-  @override
-  String itemAssetId(String assetId) {
-    return 'معرّف الأصل: $assetId';
-  }
-
-  @override
-  String get itemTagsSection => 'Item Tags';
-
-  @override
-  String get itemLocationSection => 'موقع العنصر';
-
-  @override
-  String get itemInformationSection => 'معلومات العنصر';
-
-  @override
-  String itemSerialLabel(String value) {
-    return 'الرقم التسلسلي: $value';
-  }
-
-  @override
-  String itemModelLabel(String value) {
-    return 'الطراز: $value';
-  }
-
-  @override
-  String itemManufacturerLabel(String value) {
-    return 'الشركة المصنّعة: $value';
-  }
-
-  @override
-  String get purchaseSection => 'الشراء';
-
-  @override
-  String get warrantySection => 'الضمان';
-
-  @override
-  String get insuranceSection => 'التأمين';
-
-  @override
-  String get customFieldsSection => 'الحقول المخصصة';
-
-  @override
-  String get notesAttachmentsSection => 'الملاحظات والمرفقات';
-
-  @override
-  String itemValueLabel(String value) {
-    return 'القيمة: $value';
-  }
-
-  @override
-  String itemPurchaseFromLabel(String value) {
-    return 'من: $value';
-  }
-
-  @override
-  String itemInsuranceProviderLabel(String value) {
-    return 'المزوّد: $value';
-  }
-
-  @override
-  String itemInsuranceCoverageLabel(String value) {
-    return 'التغطية: $value';
-  }
-
-  @override
-  String get noCustomFields => 'لا توجد حقول مخصصة';
-
-  @override
-  String get noAttachments => 'لا توجد مرفقات';
-
-  @override
-  String get maintenanceHistoryTitle => 'سجل الصيانة';
-
-  @override
-  String get noMaintenanceHistoryTitle => 'لا يوجد سجل صيانة بعد';
-
-  @override
-  String get noMaintenanceHistoryBody => 'ستظهر سجلات الصيانة لهذا العنصر هنا.';
-
-  @override
-  String get noDate => 'لا يوجد تاريخ';
-
-  @override
-  String deleteItemTitle(String itemName) {
-    return 'حذف $itemName';
-  }
-
-  @override
-  String get deleteItemBody =>
-      'هل تريد حذف هذا العنصر من مخزونك؟ لا يمكن التراجع عن هذا الإجراء.';
-
-  @override
-  String get deleteItemAction => 'حذف العنصر';
-
-  @override
-  String get deleteItemSuccess => 'تم حذف العنصر';
-
-  @override
-  String get deleteItemError => 'تعذر حذف العنصر';
-
-  @override
-  String get itemPhotosSection => 'صور العنصر';
-
-  @override
-  String get noItemPhotosYet => 'لا توجد صور لهذا العنصر بعد';
-
-  @override
-  String get addItemPhoto => 'إضافة صورة للعنصر';
-
-  @override
-  String get changeItemPhoto => 'تغيير صورة العنصر';
-
-  @override
-  String get primaryPhoto => 'الصورة الأساسية';
-
-  @override
-  String get primaryPhotoTooltip => 'الصورة الأساسية';
-
-  @override
-  String get setPrimaryPhotoTooltip => 'تعيين كصورة أساسية';
-
-  @override
-  String get primaryPhotoAlreadySet => 'هي الصورة الأساسية بالفعل';
-
-  @override
-  String itemPhotosQueued(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count صورة في الانتظار',
-      many: '$count صورة في الانتظار',
-      few: '$count صور في الانتظار',
-      two: 'صورتان في الانتظار',
-      one: 'صورة واحدة في الانتظار',
-      zero: 'لا توجد صور في الانتظار',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get saveItemToUploadMedia =>
-      'احفظ العنصر لرفع الوسائط الموجودة في الانتظار.';
-
-  @override
-  String get attachmentsTitle => 'المرفقات';
-
-  @override
-  String get closeAttachments => 'إغلاق المرفقات';
-
-  @override
-  String get attachmentsEmptyBody =>
-      'أضف مرفقًا من نموذج العنصر أو من إجراءات الوسائط في شاشة التفاصيل.';
-
-  @override
-  String get previewAttachment => 'معاينة المرفق';
-
-  @override
-  String get downloadAttachment => 'تنزيل المرفق';
-
-  @override
-  String get deleteAttachment => 'حذف المرفق';
-
-  @override
-  String get itemFormLoading => 'جارٍ تحميل نموذج العنصر...';
-
-  @override
-  String get itemFormLoadError => 'تعذر على هومي تحميل نموذج هذا العنصر.';
-
-  @override
-  String get itemFormTitleCreate => 'إنشاء عنصر';
-
-  @override
-  String get itemFormTitleEdit => 'تعديل العنصر';
-
-  @override
-  String get saveItemChanges => 'حفظ تغييرات العنصر';
-
-  @override
-  String get itemSaveFailure => 'تعذر حفظ العنصر. لا تزال تغييراتك موجودة.';
-
-  @override
-  String get itemPartialMediaFailure =>
-      'تم حفظ العنصر، لكن بعض الوسائط ما زالت بحاجة إلى معالجة.';
-
-  @override
-  String get itemNameLabel => 'اسم العنصر';
-
-  @override
-  String get itemFormLocationLabel => 'الموقع';
-
-  @override
-  String get itemFormNoLocationSelected => 'لم يتم تحديد موقع';
-
-  @override
-  String get itemFormQuantityLabel => 'الكمية';
-
-  @override
-  String get itemFormValueLabel => 'القيمة';
-
-  @override
-  String get itemFormTagsLabel => 'الوسوم';
-
-  @override
-  String get itemFormNoTagsSelected => 'لم يتم تحديد وسوم';
-
-  @override
-  String get itemFormConditionLabel => 'الحالة';
-
-  @override
-  String get itemFormDescriptionLabel => 'الوصف';
-
-  @override
-  String get description => 'Description';
-
-  @override
-  String get itemFormBarcodeLabel => 'الباركود';
-
-  @override
-  String get itemFormSerialNumberLabel => 'الرقم التسلسلي';
-
-  @override
-  String get itemFormModelNumberLabel => 'رقم الطراز';
-
-  @override
-  String get itemFormManufacturerLabel => 'الشركة المصنّعة';
-
-  @override
-  String get itemFormTypeLabel => 'نوع العنصر';
-
-  @override
-  String get itemFormTypeNone => 'بلا';
-
-  @override
-  String get itemFormTypeDurable => 'متين';
-
-  @override
-  String get itemFormTypeConsumable => 'مستهلك';
-
-  @override
-  String get itemFormLowStockThresholdLabel => 'حد انخفاض المخزون';
-
-  @override
-  String get itemFormPurchaseFromLabel => 'تم الشراء من';
-
-  @override
-  String get itemFormLifetimeWarrantyLabel => 'ضمان مدى الحياة';
-
-  @override
-  String get itemFormWarrantyDetailsLabel => 'تفاصيل الضمان';
-
-  @override
-  String get itemFormWarrantyExpiresLabel => 'انتهاء الضمان';
-
-  @override
-  String get itemFormWarrantyExpiresHint => 'اختر تاريخ الانتهاء';
-
-  @override
-  String get itemFormInsuredLabel => 'مؤمَّن';
-
-  @override
-  String get itemFormInsuranceProviderLabel => 'مزوّد التأمين';
-
-  @override
-  String get itemFormPolicyNumberLabel => 'رقم الوثيقة';
-
-  @override
-  String get itemFormInsuranceValueLabel => 'قيمة التأمين';
-
-  @override
-  String get itemFormInsuranceNotesLabel => 'ملاحظات التأمين';
-
-  @override
-  String get itemFormCustomFieldEditingSoon =>
-      'سيظهر تعديل الحقول المخصصة هنا.';
-
-  @override
-  String get itemFormNotesLabel => 'الملاحظات';
-
-  @override
-  String get itemFormAttachmentsHelp =>
-      'تُفتح المرفقات من ورقة وسائط التفاصيل.';
-
-  @override
-  String get itemValidationNameRequired => 'أدخل اسم العنصر قبل الحفظ.';
-
-  @override
-  String get itemValidationLocationRequired =>
-      'اختر موقعًا قبل حفظ هذا العنصر.';
-
-  @override
-  String get itemValidationQuantityRequired => 'أدخل كمية قبل حفظ هذا العنصر.';
-
-  @override
-  String get itemValidationValueRequired => 'أدخل قيمة قبل حفظ هذا العنصر.';
-
-  @override
-  String get edit => 'تعديل';
-
-  @override
-  String get search => 'بحث';
-
-  @override
-  String get filter => 'تصفية';
-
-  @override
-  String get sort => 'ترتيب';
-
-  @override
-  String get all => 'الكل';
-
-  @override
-  String get noResults => 'لا توجد نتائج';
-
-  @override
-  String totalItems(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count عنصر',
-      many: '$count عنصرًا',
-      few: '$count عناصر',
-      two: 'عنصران',
-      one: 'عنصر واحد',
-      zero: 'لا توجد عناصر',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String totalValue(String value) {
-    return 'القيمة الإجمالية: $value';
-  }
-
-  @override
-  String get changePasswordTitle => 'تغيير كلمة المرور';
-
-  @override
-  String get changePasswordAction => 'تغيير كلمة المرور';
-
-  @override
-  String get updatePassword => 'تحديث كلمة المرور';
-
-  @override
-  String get currentPasswordLabel => 'كلمة المرور الحالية';
-
-  @override
-  String get newPasswordLabel => 'كلمة المرور الجديدة';
-
-  @override
-  String get confirmNewPasswordLabel => 'تأكيد كلمة المرور الجديدة';
-
-  @override
-  String get passwordMismatchError =>
-      'كلمة المرور الجديدة وتأكيدها غير متطابقتين.';
-
-  @override
-  String get passwordUpdatedNote => 'تم تغيير كلمة المرور بنجاح.';
-
-  @override
-  String get changePasswordError =>
-      'تعذر على هومي تغيير كلمة مرورك. تحقق من كلمة مرورك الحالية وحاول مرة أخرى.';
-
-  @override
-  String get requiredDisplayNameError => 'أدخل اسمًا معروضًا قبل الحفظ.';
-
-  @override
-  String get requiredCurrentPasswordError => 'أدخل كلمة مرورك الحالية.';
-
-  @override
-  String get requiredNewPasswordError => 'أدخل كلمة مرور جديدة.';
-
-  @override
-  String get requiredConfirmPasswordError => 'أكّد كلمة مرورك الجديدة.';
-
-  @override
-  String get settingsTitle => 'الإعدادات';
-
-  @override
-  String get settingsSectionAccount => 'الحساب';
-
-  @override
-  String get settingsSectionAppearance => 'المظهر';
-
-  @override
-  String get settingsSectionNotifications => 'الإشعارات';
-
-  @override
-  String get settingsSectionServer => 'الخادم';
-
-  @override
-  String get changePasswordTileLabel => 'تغيير كلمة المرور';
-
-  @override
-  String get themeLabel => 'المظهر';
-
-  @override
-  String get themeLight => 'فاتح';
-
-  @override
-  String get themeDark => 'داكن';
-
-  @override
-  String get themeSystem => 'النظام';
-
-  @override
-  String get languageLabel => 'اللغة';
-
-  @override
-  String get languageEnglish => 'الإنجليزية';
-
-  @override
-  String get languageArabic => 'العربية';
-
-  @override
-  String get notificationsToggleLabel => 'الإشعارات الفورية';
-
-  @override
-  String get notificationsToggleDescription =>
-      'تلقي تنبيهات للصيانة والتحديثات والنشاط.';
-
-  @override
-  String get serverUrlStubCaption =>
-      'يتطلب خطة استضافة ذاتية. قم بالترقية لتهيئة خادم مخصص.';
-
-  @override
-  String get serverUrlSaved => 'تم حفظ عنوان الخادم.';
-
-  @override
-  String get serverUrlInvalidFormat =>
-      'يجب أن يبدأ الرابط بـ http:// أو https://';
-
-  @override
-  String get payGuardUpgrade => 'ترقية';
-
-  @override
-  String get payGuardLockIconSemantic => 'الميزة مقفلة';
-
-  @override
-  String payGuardUpgradeSemantics(String tier, String featureName) {
-    return 'ترقِّ إلى $tier للوصول إلى $featureName';
-  }
-
-  @override
-  String get payChoosePlan => 'اختر خطتك';
-
-  @override
-  String get payPaywallSubheading =>
-      'اختر الاشتراك الذي يناسب طريقة إدارتك لمخزون المنزل.';
-
-  @override
-  String get payTierFree => 'مجاني';
-
-  @override
-  String get payTierPremium => 'بريميوم';
-
-  @override
-  String get payTierSelfHost => 'استضافة ذاتية';
-
-  @override
-  String get payTierPriceFree => 'مجاني دائماً';
-
-  @override
-  String get payTierPricePremium => '4.99\$ / شهرياً';
-
-  @override
-  String get payTierPriceSelfHostOnetime => '149\$ دفعة واحدة';
-
-  @override
-  String get payTierRecommended => 'موصى به';
-
-  @override
-  String get payTierCtaCurrentPlan => 'الخطة الحالية';
-
-  @override
-  String get payTierCtaFreeGetStarted => 'ابدأ الآن';
-
-  @override
-  String get payTierCtaPremiumGet => 'احصل على بريميوم';
-
-  @override
-  String get payTierCtaSelfHostGet => 'احصل على الاستضافة الذاتية';
-
-  @override
-  String get payRestoreAction => 'استعادة المشتريات';
-
-  @override
-  String get payRestoreLoading => 'جارٍ الاستعادة...';
-
-  @override
-  String get payRestoreSuccess => 'تمت استعادة المشتريات.';
-
-  @override
-  String get payRestoreError => 'تعذر على هومي استعادة المشتريات الآن.';
-
-  @override
-  String get payPurchaseError =>
-      'تعذر بدء عملية الشراء. حاول مرة أخرى بعد قليل.';
-
-  @override
-  String get payPaywallError => 'تعذر على هومي تحميل خطط الاشتراك.';
-
-  @override
-  String get payPaywallRetry => 'إعادة المحاولة';
-
-  @override
-  String get payPaywallLoading => 'جارٍ تحميل الخطط...';
-
-  @override
-  String get payFeatureIncludedSemantic => 'ميزة متاحة';
-
-  @override
-  String get payFeatureNotIncludedSemantic => 'ميزة غير متاحة';
-
-  @override
-  String get payFeatureInventory => 'إدارة المخزون';
-
-  @override
-  String get payFeatureDashboard => 'رؤى لوحة التحكم';
-
-  @override
-  String get payFeaturePremiumModules => 'الوحدات المميزة';
-
-  @override
-  String get payFeatureRestorePurchases => 'استعادة المشتريات';
-
-  @override
-  String get payFeatureCustomServer => 'اتصال بخادم مخصص';
-
-  @override
-  String get payFeatureServerUrl => 'خادم مخصص';
-
-  @override
-  String get payFeatureModules => 'الوحدات';
-
-  @override
-  String payDeepLinkSuccessToast(String tier) {
-    return 'تم الشراء بنجاح. مرحباً بك في $tier!';
-  }
-
-  @override
-  String get payWizardTitle => 'إعداد الاستضافة الذاتية';
-
-  @override
-  String get payWizardStep1Label => 'اشترِ ترخيص الاستضافة الذاتية';
-
-  @override
-  String get payWizardStep2Label => 'أدخل رابط الخادم';
-
-  @override
-  String get payWizardStep3Label => 'تحقق من الخادم';
-
-  @override
-  String get payWizardStep1CtaMobile => 'شراء ترخيص الاستضافة الذاتية';
-
-  @override
-  String get payWizardStep1CtaDesktop => 'افتح صفحة الدفع';
-
-  @override
-  String get payWizardStep1Error => 'تعذر بدء شراء الاستضافة الذاتية.';
-
-  @override
-  String get payWizardStep2FieldLabel => 'رابط الخادم';
-
-  @override
-  String get payWizardStep2FieldHelper =>
-      'استخدم العنوان الكامل متضمناً http:// أو https://';
-
-  @override
-  String get payWizardStep2ErrorEmpty => 'أدخل رابط الخادم قبل المتابعة.';
-
-  @override
-  String get payWizardStep2ErrorFormat =>
-      'يجب أن يبدأ الرابط بـ http:// أو https://';
-
-  @override
-  String get payWizardStep2Cta => 'متابعة';
-
-  @override
-  String get payWizardStep3Checking => 'جارٍ التحقق من الخادم...';
-
-  @override
-  String get payWizardStep3SuccessMsg =>
-      'الخادم متاح الآن. يمكنك إكمال الإعداد.';
-
-  @override
-  String get payWizardStep3Finish => 'إنهاء';
-
-  @override
-  String get payWizardStep3FailureMsg => 'تعذر على هومي الوصول إلى هذا الخادم.';
-
-  @override
-  String get payWizardStep3Retry => 'إعادة المحاولة';
-
-  @override
-  String get payWizardStep3Back => 'رجوع';
-
-  @override
-  String get payWizardFinishSuccessNote =>
-      'تم حفظ خادم الاستضافة الذاتية بنجاح.';
-
-  @override
-  String get aboutTitle => 'حول';
-
-  @override
-  String get forceOfflineTileLabel => 'فرض وضع التغيب عن الإنترنت (developer)';
-
-  @override
-  String get forceOfflineTileSubtitle =>
-      'تجاوز المطور: تصرف كأن الجهاز غير متصل. استخدمه لاختبار سلوك التغيب عن الإنترنت.';
+  String get appTitle => 'هومي';
 
   @override
   String get appVersionLabel => 'الإصدار';
 
   @override
-  String get openSourceLicensesLabel => 'تراخيص المصدر المفتوح';
-
-  @override
-  String get privacyPolicyLabel => 'سياسة الخصوصية';
-
-  @override
-  String get termsOfServiceLabel => 'شروط الخدمة';
-
-  @override
-  String get tabDetails => 'التفاصيل';
-
-  @override
-  String get tabMaintenance => 'الصيانة';
-
-  @override
-  String get tabLending => 'الإعارة';
-
-  @override
-  String get tabActivity => 'النشاط';
-
-  @override
-  String get tabConditionHistory => 'سجل الحالة';
-
-  @override
-  String get maintenanceAddAction => 'إضافة صيانة';
-
-  @override
-  String get maintenanceEditAction => 'تعديل الصيانة';
-
-  @override
-  String get maintenanceDeleteAction => 'حذف الصيانة';
-
-  @override
-  String get maintenanceMarkCompleteAction => 'تمييز كمكتملة';
-
-  @override
-  String get maintenanceSheetTitleCreate => 'إضافة سجل صيانة';
-
-  @override
-  String get maintenanceSheetTitleEdit => 'تعديل سجل الصيانة';
-
-  @override
-  String get maintenanceSaveAction => 'حفظ الصيانة';
-
-  @override
-  String get maintenanceNameLabel => 'اسم الصيانة';
-
-  @override
-  String get maintenanceNameRequired => 'أدخل اسم الصيانة قبل الحفظ.';
-
-  @override
-  String get maintenanceScheduledDateLabel => 'التاريخ المجدول';
-
-  @override
-  String get maintenanceCostLabel => 'التكلفة';
-
-  @override
-  String get maintenanceNotesLabel => 'ملاحظات';
-
-  @override
-  String get maintenanceCompletedToggleLabel => 'تمييز كمكتملة';
-
-  @override
-  String get maintenanceEmptyTitle => 'لا توجد سجلات صيانة بعد';
-
-  @override
-  String get maintenanceEmptyBody =>
-      'جدول وتتبع صيانة هذا العنصر. اضغط على إضافة صيانة للبدء.';
-
-  @override
-  String get maintenanceLoadError =>
-      'تعذر على هومي تحميل سجلات الصيانة. تحقق من الاتصال وحاول مرة أخرى.';
-
-  @override
-  String get maintenanceReloadAction => 'إعادة تحميل الصيانة';
-
-  @override
-  String get maintenanceDeleteDialogTitle => 'حذف الصيانة';
-
-  @override
-  String maintenanceDeleteDialogBody(String maintenanceName) {
-    return 'حذف $maintenanceName؟ سيتم إزالة هذا السجل نهائياً.';
-  }
-
-  @override
-  String get maintenanceDeleteConfirmAction => 'حذف الصيانة';
-
-  @override
-  String get maintenanceDeleteError =>
-      'تعذر على هومي حذف سجل الصيانة. حاول مرة أخرى.';
-
-  @override
-  String get maintenanceSaveError =>
-      'تعذر على هومي حفظ سجل الصيانة. راجع الحقول وحاول مرة أخرى.';
-
-  @override
-  String get maintenanceMarkCompleteSuccess => 'تم التمييز كمكتملة.';
-
-  @override
-  String get maintenanceMarkCompleteError =>
-      'تعذر على هومي تحديث هذا السجل. حاول مرة أخرى.';
-
-  @override
-  String get maintenanceStatusPending => 'معلق';
-
-  @override
-  String get maintenanceStatusCompleted => 'مكتمل';
-
-  @override
-  String get lendingLendAction => 'إعارة العنصر';
-
-  @override
-  String get lendingSheetTitle => 'إعارة هذا العنصر';
-
-  @override
-  String get lendingSaveAction => 'حفظ الإعارة';
-
-  @override
-  String get lendingBorrowerNameLabel => 'اسم المستعير';
-
-  @override
-  String get lendingBorrowerNameRequired => 'أدخل اسم المستعير قبل الحفظ.';
-
-  @override
-  String get lendingLentDateLabel => 'تاريخ الإعارة';
-
-  @override
-  String get lendingLentDateRequired => 'أدخل تاريخ الإعارة قبل الحفظ.';
-
-  @override
-  String get lendingExpectedReturnLabel => 'تاريخ الإعادة المتوقع';
-
-  @override
-  String get lendingNotesLabel => 'ملاحظات';
-
-  @override
-  String get lendingStatusActive => 'نشط';
-
-  @override
-  String get lendingStatusReturned => 'مُعاد';
-
-  @override
-  String get lendingMarkReturnedAction => 'تمييز كمُعاد';
-
-  @override
-  String get lendingDeleteAction => 'حذف سجل الإعارة';
-
-  @override
-  String get lendingEmptyTitle => 'لا توجد سجلات إعارة بعد';
-
-  @override
-  String get lendingEmptyBody =>
-      'تتبع من استعار هذا العنصر. اضغط على إعارة العنصر لتسجيل إعارة.';
-
-  @override
-  String get lendingLoadError =>
-      'تعذر على هومي تحميل سجلات الإعارة. تحقق من الاتصال وحاول مرة أخرى.';
-
-  @override
-  String get lendingReloadAction => 'إعادة تحميل الإعارة';
-
-  @override
-  String get lendingDeleteDialogTitle => 'حذف سجل الإعارة';
-
-  @override
-  String lendingDeleteDialogBody(String borrowerName) {
-    return 'حذف سجل الإعارة الخاص بـ $borrowerName؟ لا يمكن التراجع عن هذا.';
-  }
-
-  @override
-  String get lendingDeleteConfirmAction => 'حذف سجل الإعارة';
-
-  @override
-  String get lendingDeleteError =>
-      'تعذر على هومي حذف سجل الإعارة. حاول مرة أخرى.';
-
-  @override
-  String get lendingSaveError =>
-      'تعذر على هومي حفظ سجل الإعارة. راجع الحقول وحاول مرة أخرى.';
-
-  @override
-  String get lendingReturnSuccess => 'تم التمييز كمُعاد.';
-
-  @override
-  String get lendingReturnError =>
-      'تعذر على هومي تمييز هذا العنصر كمُعاد. حاول مرة أخرى.';
-
-  @override
-  String get activityFilterAll => 'الكل';
-
-  @override
-  String get activityFilterMoves => 'التنقلات';
-
-  @override
-  String get activityFilterFieldChanges => 'تغييرات الحقول';
-
-  @override
-  String get activityFilterConditionChanges => 'تغييرات الحالة';
-
-  @override
-  String get activityLoadMoreAction => 'تحميل المزيد من النشاط';
-
-  @override
-  String get activityLoadingMore => 'جارٍ تحميل المزيد من النشاط...';
-
-  @override
-  String get activityAllLoaded => 'تم تحميل جميع النشاط.';
-
-  @override
-  String get activityEmptyTitle => 'لا يوجد نشاط بعد';
-
-  @override
-  String get activityEmptyBody =>
-      'ستظهر هنا الإجراءات المتخذة على هذا العنصر بمرور الوقت.';
-
-  @override
-  String get activityLoadError =>
-      'تعذر على هومي تحميل النشاط. تحقق من الاتصال وحاول مرة أخرى.';
-
-  @override
-  String get activityReloadAction => 'إعادة تحميل النشاط';
-
-  @override
-  String get conditionNew => 'جديد';
-
-  @override
-  String get conditionGood => 'جيد';
-
-  @override
-  String get conditionFair => 'مقبول';
-
-  @override
-  String get conditionPoor => 'سيئ';
-
-  @override
-  String get conditionHistoryEmptyTitle => 'لا يوجد سجل للحالة بعد';
-
-  @override
-  String get conditionHistoryEmptyBody =>
-      'ستظهر هنا تغييرات حالة هذا العنصر عند تسجيلها.';
-
-  @override
-  String get conditionHistoryLoadError =>
-      'تعذر على هومي تحميل سجل الحالة. تحقق من الاتصال وحاول مرة أخرى.';
-
-  @override
-  String get conditionHistoryReloadAction => 'إعادة تحميل سجل الحالة';
-
-  @override
-  String get soldDetailsSection => 'تفاصيل البيع';
-
-  @override
-  String get soldDateLabel => 'تاريخ البيع';
-
-  @override
-  String get soldToLabel => 'بيع إلى';
-
-  @override
-  String get soldPriceLabel => 'سعر البيع';
-
-  @override
-  String get soldNotesLabel => 'ملاحظات البيع';
-
-  @override
-  String get purchaseDateLabel => 'تاريخ الشراء';
-
-  @override
-  String get insuranceCoverageStartLabel => 'بداية التغطية';
-
-  @override
-  String get insuranceCoverageEndLabel => 'نهاية التغطية';
-
-  @override
-  String get attachmentSectionPhotos => 'الصور';
-
-  @override
-  String get attachmentSectionWarranty => 'الضمان';
-
-  @override
-  String get attachmentSectionManuals => 'الأدلة';
-
-  @override
-  String get attachmentSectionReceipts => 'الإيصالات';
-
-  @override
-  String get attachmentSectionOther => 'أخرى';
-
-  @override
-  String get nullFieldPlaceholder => '—';
-
-  @override
-  String get duplicateItemDialogTitle => 'تكرار العنصر';
-
-  @override
-  String get duplicateItemDialogBody => 'اختر ما تريد نسخه إلى العنصر الجديد.';
-
-  @override
-  String get duplicateItemCopyMaintenance => 'نسخ سجلات الصيانة';
-
-  @override
-  String get duplicateItemCopyAttachments => 'نسخ المرفقات';
-
-  @override
-  String get duplicateItemCopyCustomFields => 'نسخ الحقول المخصصة';
-
-  @override
-  String get duplicateItemCopyChildren => 'نسخ العناصر الفرعية';
-
-  @override
-  String get duplicateItemNameSuffix => 'لاحقة الاسم';
-
-  @override
-  String get duplicateItemQuantityBehavior => 'الكمية';
-
-  @override
-  String get duplicateItemQuantityKeep => 'الاحتفاظ بالكمية الأصلية';
-
-  @override
-  String get duplicateItemQuantityReset => 'إعادة الضبط إلى 1';
-
-  @override
-  String get duplicateItemKeepOriginal => 'الاحتفاظ بالأصل';
-
-  @override
-  String get duplicateItemConfirm => 'تكرار';
-
-  @override
-  String get lifetimeWarrantyLabel => 'ضمان مدى الحياة';
-
-  @override
-  String get warrantyExpiresLabel => 'انتهاء الضمان';
-
-  @override
-  String get insurancePolicyNumberLabel => 'رقم الوثيقة';
-
-  @override
-  String get insuranceNotesLabel => 'ملاحظات التأمين';
-
-  @override
-  String get hideEmptyFieldsTooltip => 'إخفاء الحقول الفارغة';
-
-  @override
-  String get showAllFieldsTooltip => 'عرض جميع الحقول';
-
-  @override
-  String get duplicateItemMenuLabel => 'تكرار العنصر';
-
-  @override
-  String get createSubItemMenuLabel => 'إنشاء عنصر فرعي';
-
-  @override
-  String get saveAsTemplateMenuLabel => 'حفظ كقالب';
-
-  @override
-  String get saveAsTemplateSuccess => 'تم حفظ القالب.';
-
-  @override
-  String get saveAsTemplateError =>
-      'تعذر على هومي حفظ هذا القالب. حاول مرة أخرى.';
-
-  @override
-  String get saveAsTemplateRetry => 'إعادة المحاولة';
-
-  @override
-  String get itemFormAssetIdLabel => 'معرف الأصل';
-
-  @override
-  String get itemFormAssetIdHint => 'مثال: SN-00123';
-
-  @override
-  String get itemConditionNew => 'جديد';
-
-  @override
-  String get itemConditionGood => 'جيد';
-
-  @override
-  String get itemConditionFair => 'مقبول';
-
-  @override
-  String get itemConditionPoor => 'رديء';
-
-  @override
-  String get itemFormParentItemLabel => 'العنصر الأب';
-
-  @override
-  String get itemFormParentItemHint => 'لا يوجد عنصر أب';
-
-  @override
-  String get itemFormParentItemClearTooltip => 'إزالة العنصر الأب';
-
-  @override
-  String get itemFormParentItemTapHint => 'انقر للاختيار';
-
-  @override
-  String get itemFormSyncChildLocationsLabel => 'مزامنة مواقع العناصر الفرعية';
-
-  @override
-  String get itemFormSyncChildLocationsSubtitle =>
-      'تحديث العناصر الفرعية عند تغيير موقع هذا العنصر';
-
-  @override
-  String get itemFormSelectParentTitle => 'اختر العنصر الأب';
-
-  @override
-  String get itemFormParentSearchHint => 'ابحث عن عناصر…';
-
-  @override
-  String get itemFormParentSearchEmpty => 'لم يتم العثور على عناصر.';
-
-  @override
-  String get itemFormParentSearchEmptyBody => 'جرب مصطلح بحث مختلف.';
-
-  @override
-  String itemFormLockedParentBanner(String parentItemName) {
-    return 'عنصر فرعي من: $parentItemName';
-  }
-
-  @override
-  String get itemFormStatusSection => 'الحالة';
-
-  @override
-  String get itemFormArchivedLabel => 'مؤرشف';
-
-  @override
-  String get itemFormArchivedSubtitle => 'إخفاء هذا العنصر من المخزون النشط';
-
-  @override
-  String get itemFormPurchaseDateLabel => 'تاريخ الشراء';
-
-  @override
-  String get itemFormPurchaseDateHint => 'اختر تاريخاً';
-
-  @override
-  String get itemFormCoverageStartLabel => 'بداية التغطية';
-
-  @override
-  String get itemFormCoverageStartHint => 'اختر تاريخاً';
-
-  @override
-  String get itemFormCoverageEndLabel => 'نهاية التغطية';
-
-  @override
-  String get itemFormCoverageEndHint => 'اختر تاريخاً';
-
-  @override
-  String get itemFormSoldDetailsSection => 'تفاصيل البيع';
-
-  @override
-  String get itemFormSoldToLabel => 'بيع إلى';
-
-  @override
-  String get itemFormSoldToHint => 'اسم المشتري أو الجهة';
-
-  @override
-  String get itemFormSoldPriceLabel => 'سعر البيع';
-
-  @override
-  String get itemFormSoldPriceHint => '0.00';
-
-  @override
-  String get itemFormSoldDateLabel => 'تاريخ البيع';
-
-  @override
-  String get itemFormSoldDateHint => 'اختر تاريخاً';
-
-  @override
-  String get itemFormSoldNotesLabel => 'ملاحظات البيع';
-
-  @override
-  String get itemFormSoldNotesHint => 'أي ملاحظات حول عملية البيع';
-
-  @override
-  String get itemFormCustomFieldsSection => 'الحقول المخصصة';
-
-  @override
-  String get itemFormCustomFieldsEmpty => 'لا توجد حقول مخصصة بعد.';
-
-  @override
-  String get itemFormAddField => 'إضافة حقل';
-
-  @override
-  String get itemFormFieldNameLabel => 'اسم الحقل';
-
-  @override
-  String get itemFormFieldNameHint => 'مثال: الرقم التسلسلي';
-
-  @override
-  String get itemFormFieldValueLabel => 'القيمة';
-
-  @override
-  String get itemFormFieldValueHintText => 'أدخل قيمة';
-
-  @override
-  String get itemFormFieldValueHintNumber => '0';
-
-  @override
-  String get itemFormFieldTypeLabel => 'النوع';
-
-  @override
-  String get itemFormFieldTypeText => 'نص';
-
-  @override
-  String get itemFormFieldTypeNumber => 'رقم';
-
-  @override
-  String get itemFormFieldDone => 'تم';
-
-  @override
-  String get itemFormCustomFieldRemoved => 'تمت إزالة الحقل المخصص.';
-
-  @override
-  String get itemFormCustomFieldUndo => 'تراجع';
-
-  @override
-  String get itemForm409Conflict => 'يوجد عنصر بهذا المعرف بالفعل.';
-
-  @override
-  String get itemForm409ViewItem => 'عرض العنصر';
-
-  @override
-  String get itemFormSaveError =>
-      'تعذر على Hoomi حفظ هذا العنصر. حاول مرة أخرى.';
-
-  @override
-  String get itemFormSaveRetry => 'إعادة المحاولة';
-
-  @override
-  String get itemFormDateClearTooltip => 'مسح التاريخ';
-
-  @override
-  String get itemFormAddAttachment => 'إضافة مرفق';
-
-  @override
-  String get attachmentCategorySheetTitle => 'اختر الفئة';
-
-  @override
-  String get attachmentCategoryPhoto => 'صورة';
-
-  @override
-  String get attachmentCategoryWarranty => 'ضمان';
+  String get attachmentCategoryAttachment => 'مرفق';
 
   @override
   String get attachmentCategoryManual => 'دليل الاستخدام';
 
   @override
-  String get attachmentCategoryAttachment => 'مرفق';
+  String get attachmentCategoryPhoto => 'صورة';
 
   @override
   String get attachmentCategoryReceipt => 'إيصال';
 
   @override
-  String attachmentSourceSheetTitle(String categoryName) {
-    return 'إضافة $categoryName';
-  }
+  String get attachmentCategorySheetTitle => 'اختر الفئة';
 
   @override
-  String get attachmentSourceCamera => 'التقاط صورة';
+  String get attachmentCategoryWarranty => 'ضمان';
 
   @override
-  String get attachmentSourceGallery => 'الاختيار من المعرض';
-
-  @override
-  String get attachmentSourceFile => 'اختيار ملف';
-
-  @override
-  String get attachmentPendingBadge => 'في الانتظار';
-
-  @override
-  String get attachmentRenameHint => 'اسم الملف';
+  String get attachmentDeleteError => 'تعذر حذف المرفق. حاول مجدداً.';
 
   @override
   String get attachmentDeleteTooltip => 'حذف المرفق';
 
   @override
-  String get attachmentReorderTooltip => 'إعادة الترتيب';
-
-  @override
-  String get attachmentUploadFailedHint => 'فشل الرفع — انقر للمحاولة مجدداً';
-
-  @override
-  String get ocrSuccessBannerText => 'تم مسح الإيصال — تم ملء الحقول تلقائياً.';
-
-  @override
-  String get ocrSuccessBannerUndo => 'تراجع';
-
-  @override
-  String get ocrSuccessBannerDismiss => 'إغلاق';
-
-  @override
-  String get ocrFailureSnackbar =>
-      'تعذر قراءة الإيصال — يرجى ملء الحقول يدوياً.';
+  String get attachmentPendingBadge => 'في الانتظار';
 
   @override
   String get attachmentRemovedSnackbar => 'تمت إزالة المرفق.';
@@ -2687,8 +652,53 @@ class AppLocalizationsAr extends AppLocalizations {
   String get attachmentRenameError => 'تعذر إعادة تسمية المرفق. حاول مجدداً.';
 
   @override
+  String get attachmentRenameHint => 'اسم الملف';
+
+  @override
+  String get attachmentReorderTooltip => 'إعادة الترتيب';
+
+  @override
+  String get attachmentSectionManuals => 'الأدلة';
+
+  @override
+  String get attachmentSectionOther => 'أخرى';
+
+  @override
+  String get attachmentSectionPhotos => 'الصور';
+
+  @override
+  String get attachmentSectionReceipts => 'الإيصالات';
+
+  @override
+  String get attachmentSectionWarranty => 'الضمان';
+
+  @override
+  String get attachmentsEmptyBody =>
+      'أضف مرفقًا من نموذج العنصر أو من إجراءات الوسائط في شاشة التفاصيل.';
+
+  @override
   String get attachmentsEmptySection =>
       'لا توجد مرفقات بعد. انقر على \"إضافة مرفق\" لرفع الصور والإيصالات أو المستندات.';
+
+  @override
+  String get attachmentSourceCamera => 'التقاط صورة';
+
+  @override
+  String get attachmentSourceFile => 'اختيار ملف';
+
+  @override
+  String get attachmentSourceGallery => 'الاختيار من المعرض';
+
+  @override
+  String attachmentSourceSheetTitle(String categoryName) {
+    return 'إضافة $categoryName';
+  }
+
+  @override
+  String get attachmentsSection => 'المرفقات';
+
+  @override
+  String get attachmentsTitle => 'المرفقات';
 
   @override
   String attachmentUploadError(String filename) {
@@ -2696,1495 +706,46 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get attachmentDeleteError => 'تعذر حذف المرفق. حاول مجدداً.';
+  String get attachmentUploadFailedHint => 'فشل الرفع — انقر للمحاولة مجدداً';
 
   @override
-  String get attachmentsSection => 'المرفقات';
+  String get auditLog => 'سجل التغييرات';
 
   @override
-  String get itemsImportCsv => 'استيراد CSV';
+  String get authenticatedBody =>
+      'تم ربط حساب هومي الخاص بك. ستصل شاشات الجرد في المرحلة التالية.';
 
   @override
-  String get itemsExportCsv => 'تصدير CSV';
+  String get authenticatedHeading => 'تم تسجيل دخولك';
 
   @override
-  String get itemsImporting => 'جارٍ الاستيراد…';
+  String get backupsModule => 'النسخ الاحتياطية';
 
   @override
-  String itemsImportSuccess(int count) {
-    return 'اكتمل الاستيراد — تمت إضافة $count عنصر';
+  String get blockedBody =>
+      'تم حظر حسابك. أرسل طلبًا إلى المسؤول لاستعادة الوصول.';
+
+  @override
+  String blockedDeniedBody(String reason) {
+    return 'Your request was denied: $reason\n\nYou may submit a new request below.';
   }
 
   @override
-  String get itemsImportError =>
-      'فشل الاستيراد. تحقق من تنسيق ملف CSV وأعد المحاولة.';
+  String get blockedDeniedTitle => 'Request denied';
 
   @override
-  String get itemsExportError => 'فشل التصدير. تحقق من اتصالك وأعد المحاولة.';
-
-  @override
-  String itemsAssetIdNotFound(String id) {
-    return 'لم يتم العثور على عنصر بمعرف الأصل #$id';
-  }
-
-  @override
-  String get itemsViewToggleGrid => 'عرض الشبكة';
-
-  @override
-  String get itemsViewToggleTable => 'عرض الجدول';
-
-  @override
-  String get itemsSearchTipsTitle => 'نصائح البحث';
-
-  @override
-  String get itemsSearchTipsKeyword =>
-      'اكتب أي كلمة للبحث بالاسم أو الملاحظات أو الوصف';
-
-  @override
-  String get itemsSearchTipsFilter =>
-      'اضغط على أيقونة التصفية للتصفية حسب الموقع أو الفئة أو العلامة';
-
-  @override
-  String get itemsSearchTipsAssetId =>
-      'ابدأ بـ # للانتقال مباشرة إلى عنصر عبر معرف الأصل — مثال: #ABC-001';
-
-  @override
-  String get itemsTableColName => 'الاسم';
-
-  @override
-  String get itemsTableColCategory => 'الفئة';
-
-  @override
-  String get itemsTableColLocation => 'الموقع';
-
-  @override
-  String get itemsTableColValue => 'القيمة';
-
-  @override
-  String get itemsTableColCondition => 'الحالة';
-
-  @override
-  String get maintenanceModule => 'الصيانة';
-
-  @override
-  String get maintenanceTabScheduled => 'مجدولة';
-
-  @override
-  String get maintenanceTabCompleted => 'مكتملة';
-
-  @override
-  String get maintenanceStatusScheduled => 'مجدولة';
-
-  @override
-  String get maintenanceEmptyScheduledTitle => 'لا يوجد صيانة مجدولة';
-
-  @override
-  String get maintenanceEmptyScheduledBody =>
-      'أضف مهام الصيانة من شاشة تفاصيل العنصر.';
-
-  @override
-  String get maintenanceEmptyCompletedTitle => 'لا توجد صيانة مكتملة';
-
-  @override
-  String get maintenanceEmptyCompletedBody => 'ستظهر الإدخالات المكتملة هنا.';
-
-  @override
-  String get maintenanceDeleteConfirmTitle => 'حذف إدخال الصيانة؟';
-
-  @override
-  String maintenanceDeleteConfirmBody(String name) {
-    return 'سيتم حذف \"$name\" نهائياً.';
-  }
-
-  @override
-  String get maintenanceDeleteConfirmCancel => 'الاحتفاظ بالإدخال';
-
-  @override
-  String get maintenanceMarkedCompleteSnackbar => 'تم وضع علامة مكتمل';
-
-  @override
-  String get maintenanceDeletedSnackbar => 'تم حذف الإدخال';
-
-  @override
-  String get maintenanceDeleteErrorSnackbar =>
-      'تعذّر حذف الإدخال. حاول مرة أخرى.';
-
-  @override
-  String get maintenanceMarkCompleteErrorSnackbar =>
-      'تعذّر وضع علامة مكتمل. حاول مرة أخرى.';
-
-  @override
-  String get locationsMoreOptions => 'المزيد من الخيارات';
-
-  @override
-  String get locationsExpandAll => 'توسيع الكل';
-
-  @override
-  String get locationsCollapseAll => 'طي الكل';
-
-  @override
-  String get locationsShowItems => 'إظهار العناصر';
-
-  @override
-  String get locationsFloorPlan => 'مخطط الطابق';
-
-  @override
-  String locationsFloorPlanTitle(String locationName) {
-    return '$locationName — مخطط الطابق';
-  }
-
-  @override
-  String get locationsFloorPlanFallbackTitle => 'مخطط الطابق';
-
-  @override
-  String get locationsDeleteFloorPlan => 'حذف مخطط الطابق';
-
-  @override
-  String get locationsFloorPlanLoadError =>
-      'تعذّر على هومي تحميل مخطط الطابق. تحقق من الاتصال وأعد المحاولة.';
-
-  @override
-  String get locationsFloorPlanEmpty => 'لا يوجد مخطط طابق بعد';
-
-  @override
-  String get locationsFloorPlanEmptyBody =>
-      'قم بتحميل صورة لتحديد أماكن وجود العناصر في هذا الموقع.';
-
-  @override
-  String get locationsUploadFloorPlan => 'تحميل مخطط الطابق';
-
-  @override
-  String get locationsAddMarker => 'إضافة علامة';
-
-  @override
-  String get locationsMarkerPlacementHint =>
-      'انقر في أي مكان على مخطط الطابق لوضع علامة.';
-
-  @override
-  String get locationsItemSearchTitle => 'اختر عنصراً';
-
-  @override
-  String get locationsItemSearchHint => 'البحث في العناصر...';
-
-  @override
-  String get locationsItemSearchEmpty =>
-      'لا توجد عناصر تطابق بحثك — جرّب مصطلحاً مختلفاً.';
-
-  @override
-  String get locationsRemoveMarkerTitle => 'إزالة العلامة؟';
-
-  @override
-  String locationsRemoveMarkerBody(String itemName) {
-    return 'سيؤدي هذا إلى إزالة علامة \"$itemName\" من مخطط الطابق.';
-  }
-
-  @override
-  String get locationsRemoveMarkerConfirm => 'إزالة';
-
-  @override
-  String get locationsRemoveMarkerDismiss => 'الاحتفاظ بالعلامة';
-
-  @override
-  String get locationsDeleteFloorPlanTitle => 'حذف مخطط الطابق؟';
-
-  @override
-  String get locationsDeleteFloorPlanBody =>
-      'سيؤدي هذا إلى حذف صورة مخطط الطابق وجميع العلامات نهائياً.';
-
-  @override
-  String get locationsDeleteFloorPlanConfirm => 'حذف';
-
-  @override
-  String get locationsDeleteFloorPlanDismiss => 'الاحتفاظ بمخطط الطابق';
-
-  @override
-  String get locationsFloorPlanUploadError =>
-      'تعذّر على هومي تحميل مخطط الطابق. تحقق من الاتصال وأعد المحاولة.';
-
-  @override
-  String get locationsFloorPlanSaveError =>
-      'تعذّر على هومي حفظ تغييرات العلامات. أعد المحاولة.';
-
-  @override
-  String get templatesModule => 'القوالب';
-
-  @override
-  String get templatesCreateAction => 'إنشاء قالب';
-
-  @override
-  String get templatesEmptyTitle => 'لا توجد قوالب';
-
-  @override
-  String get templatesEmptyBody =>
-      'تظهر القوالب هنا. أنشئ قالباً لإعادة استخدام إعدادات العناصر.';
-
-  @override
-  String get templatesLoadError =>
-      'تعذّر تحميل القوالب. اسحب للأسفل للمحاولة مجدداً.';
-
-  @override
-  String get templatesCreateTitle => 'إنشاء قالب';
-
-  @override
-  String get templatesEditTitle => 'تعديل القالب';
-
-  @override
-  String get templatesFieldName => 'اسم القالب';
-
-  @override
-  String get templatesFieldNameRequired => 'اسم القالب مطلوب.';
-
-  @override
-  String get templatesFieldDescription => 'الوصف';
-
-  @override
-  String get templatesSaveAction => 'حفظ القالب';
-
-  @override
-  String get templatesEditAction => 'تعديل القالب';
-
-  @override
-  String get templatesDuplicateAction => 'تكرار القالب';
-
-  @override
-  String get templatesCreateItemAction => 'إنشاء عنصر';
-
-  @override
-  String get templatesDeleteAction => 'حذف القالب';
-
-  @override
-  String get templatesDeleteConfirmTitle => 'حذف القالب؟';
-
-  @override
-  String templatesDeleteConfirmBody(String name) {
-    return 'سيتم حذف \"$name\" نهائياً.';
-  }
-
-  @override
-  String get templatesDeleteConfirmAction => 'حذف القالب';
-
-  @override
-  String get templatesDeleteConfirmCancel => 'الاحتفاظ بالقالب';
-
-  @override
-  String templatesItemCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count عنصر',
-      many: '$count عنصرًا',
-      few: '$count عناصر',
-      two: 'عنصران',
-      one: 'عنصر واحد',
-      zero: 'لا توجد عناصر',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get templatesLocationPickerTitle => 'اختر موقعاً';
-
-  @override
-  String get templatesLocationPickerBody =>
-      'الموقع اختياري. تخطَّ هذه الخطوة لإنشاء العنصر بدون موقع.';
-
-  @override
-  String get templatesLocationPickerSkip => 'تخطّي، بدون موقع';
-
-  @override
-  String get templatesCreatedSnackbar => 'تم إنشاء القالب';
-
-  @override
-  String get templatesUpdatedSnackbar => 'تم تحديث القالب';
-
-  @override
-  String get templatesDeletedSnackbar => 'تم حذف القالب';
-
-  @override
-  String get templatesDuplicatedSnackbar => 'تم تكرار القالب';
-
-  @override
-  String get templatesItemCreatedSnackbar => 'تم إنشاء عنصر من القالب';
-
-  @override
-  String get templatesCreateError => 'تعذّر إنشاء القالب. أعد المحاولة.';
-
-  @override
-  String get templatesUpdateError => 'تعذّر تحديث القالب. أعد المحاولة.';
-
-  @override
-  String get templatesDeleteError => 'تعذّر حذف القالب. أعد المحاولة.';
-
-  @override
-  String get templatesDuplicateError => 'تعذّر تكرار القالب. أعد المحاولة.';
-
-  @override
-  String get templatesCreateItemError =>
-      'تعذّر إنشاء عنصر من القالب. أعد المحاولة.';
-
-  @override
-  String get calendarModule => 'التقويم';
-
-  @override
-  String get calendarLoadError => 'تعذّر تحميل أحداث التقويم';
-
-  @override
-  String get calendarRetry => 'حاول مجددًا';
-
-  @override
-  String get calendarEmptyTitle => 'لا شيء مجدول';
-
-  @override
-  String get calendarEmptyBody => 'لا توجد أحداث صيانة مجدولة لهذا الشهر';
-
-  @override
-  String calendarEventsForDay(String date) {
-    return 'الأحداث في $date';
-  }
-
-  @override
-  String calendarNoDayEvents(String date) {
-    return 'لا صيانة في $date';
-  }
-
-  @override
-  String securitySessionExpires(String date) {
-    return 'Expires $date';
-  }
-
-  @override
-  String get requiredEmailError => 'Enter an email address.';
-
-  @override
-  String get securityAuthenticatorApp => 'Authenticator App';
-
-  @override
-  String get securityRemoveAuthenticator => 'Remove Authenticator';
-
-  @override
-  String get securityPasskeyTitle => 'Passkey / WebAuthn';
-
-  @override
-  String securityPasskeysRegistered(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 's',
-      one: '',
-    );
-    return 'You have $count passkey$_temp0 registered.';
-  }
-
-  @override
-  String get securityNoPasskeys => 'No passkeys registered.';
-
-  @override
-  String get securityRegisterPasskey => 'Register passkey';
-
-  @override
-  String get securityRegisterPasskeyComingSoon =>
-      'Passkey registration requires device biometrics — full support coming in a future release.';
-
-  @override
-  String get securityManagePasskeys => 'Manage passkeys';
-
-  @override
-  String get securityManagePasskeysComingSoon =>
-      'Individual passkey management requires listing credentials — full support coming in a future release.';
-
-  @override
-  String securityDaysAgo(int days) {
-    return '${days}d ago';
-  }
-
-  @override
-  String securityHoursAgo(int hours) {
-    return '${hours}h ago';
-  }
-
-  @override
-  String securityMinutesAgo(int minutes) {
-    return '${minutes}m ago';
-  }
-
-  @override
-  String get securityActiveSessions => 'Active Sessions';
-
-  @override
-  String get securityFailedToLoadSessions => 'Failed to load sessions';
-
-  @override
-  String get securityNoActiveSessions => 'No active sessions found.';
-
-  @override
-  String get securityUnknownDevice => 'Unknown device';
-
-  @override
-  String get securityThisDevice => 'This device';
-
-  @override
-  String get securityRevoke => 'Revoke';
-
-  @override
-  String get securityRecentEvents => 'Recent Security Events';
-
-  @override
-  String get securityFailedToLoadEvents => 'Failed to load events';
-
-  @override
-  String get securityNoRecentEvents => 'No recent security events.';
-
-  @override
-  String get calendarSwitchToWeekView => 'التبديل إلى عرض الأسبوع';
-
-  @override
-  String get calendarSwitchToMonthView => 'التبديل إلى عرض الشهر';
-
-  @override
-  String get calendarLoading => 'جارٍ تحميل الأحداث';
-
-  @override
-  String get calendarEventCompleted => 'مكتمل';
-
-  @override
-  String get calendarEventScheduled => 'مجدول';
-
-  @override
-  String get reportsModule => 'التقارير';
-
-  @override
-  String get reportsTitle => 'التقارير';
-
-  @override
-  String get reportsInsuranceTitle => 'تقرير التأمين';
-
-  @override
-  String get reportsInsuranceDescription =>
-      'إنشاء تقرير PDF للعناصر المؤمنة مع التصفية حسب الموقع والعلامات.';
-
-  @override
-  String get reportsInsuranceLocationsLabel => 'المواقع';
-
-  @override
-  String get reportsInsuranceTagsLabel => 'العلامات';
-
-  @override
-  String get reportsInsuranceInsuredOnlyLabel => 'العناصر المؤمنة فقط';
-
-  @override
-  String get reportsInsuranceGenerate => 'إنشاء التقرير';
-
-  @override
-  String get reportsInsuranceGenerating => 'جارٍ الإنشاء…';
-
-  @override
-  String get reportsInsuranceError =>
-      'تعذّر إنشاء التقرير. تحقق من الاتصال وأعد المحاولة.';
-
-  @override
-  String get reportsInsuranceRetry => 'أعد المحاولة';
-
-  @override
-  String get reportsInsuranceAddFilter => '+ إضافة';
-
-  @override
-  String get reportsLabelTitle => 'ورقة الملصقات';
-
-  @override
-  String get reportsLabelDescription =>
-      'إنشاء ورقة PNG من ملصقات QR لنطاق من معرّفات الأصول.';
-
-  @override
-  String get reportsLabelFromId => 'من المعرّف';
-
-  @override
-  String get reportsLabelToId => 'إلى المعرّف';
-
-  @override
-  String get reportsLabelColumnsLabel => 'الأعمدة';
-
-  @override
-  String get reportsLabelGenerate => 'إنشاء الملصقات';
-
-  @override
-  String get reportsLabelGenerating => 'جارٍ الإنشاء…';
-
-  @override
-  String get reportsLabelError => 'تعذّر إنشاء ورقة الملصقات. أعد المحاولة.';
-
-  @override
-  String get reportsLabelValidationRequired => 'مطلوب';
-
-  @override
-  String get reportsLabelValidationRange => 'يجب أن يكون ≥ من المعرّف';
-
-  @override
-  String get reportsLabelValidationMaxRange => 'الحد الأقصى 100 ملصق لكل ورقة';
-
-  @override
-  String get reportsBomTitle => 'قائمة المواد';
-
-  @override
-  String get reportsBomDescription =>
-      'تنزيل ملف CSV شامل لجميع عناصر المخزون بما يشمل الكميات والقيم والمواقع.';
-
-  @override
-  String get reportsBomDownload => 'تنزيل CSV';
-
-  @override
-  String get reportsBomDownloading => 'جارٍ التنزيل…';
-
-  @override
-  String get reportsBomError =>
-      'تعذّر تنزيل الملف. تحقق من الاتصال وأعد المحاولة.';
-
-  @override
-  String get securityTitle => 'الأمان';
-
-  @override
-  String get securityLoadError => 'فشل تحميل إعدادات الأمان.';
-
-  @override
-  String get securityLoadRetry => 'إعادة المحاولة';
-
-  @override
-  String get securityTotpSection => 'المصادقة الثنائية';
-
-  @override
-  String get securityTotpDisabledBody =>
-      'المصادقة الثنائية غير مفعّلة. أضف طبقة حماية إضافية لحسابك.';
-
-  @override
-  String get securityTotpSetup => 'تفعيل المصادقة الثنائية';
-
-  @override
-  String get securityTotpEnabled => 'المصادقة الثنائية مفعّلة';
-
-  @override
-  String securityTotpRecoveryCodesRemaining(Object count) {
-    return '$count رمز استرداد متبقٍ';
-  }
-
-  @override
-  String get securityTotpRegenerate => 'إعادة إنشاء رموز الاسترداد';
-
-  @override
-  String get securityTotpDisable => 'تعطيل المصادقة الثنائية';
-
-  @override
-  String get securityTotpScan =>
-      'امسح رمز QR هذا بتطبيق المصادقة أو أدخل المفتاح السري يدويًا.';
-
-  @override
-  String get securityTotpEnable => 'إدخال الرمز';
-
-  @override
-  String get securityTotpEnterCode =>
-      'أدخل الرمز المكوّن من 6 أرقام من تطبيق المصادقة للتحقق من الإعداد.';
-
-  @override
-  String get securityTotpRecoveryCodesTitle => 'رموز الاسترداد';
-
-  @override
-  String get securityTotpCopyCode => 'نسخ الرمز';
-
-  @override
-  String get securityTotpCopyAll => 'نسخ الكل';
-
-  @override
-  String get securityWebAuthnSection => 'مفاتيح الأمان (WebAuthn)';
-
-  @override
-  String get securityWebAuthnComingSoon => 'تسجيل WebAuthn قريبًا';
-
-  @override
-  String securityWebAuthnCount(Object count) {
-    return '$count مفاتيح مسجّلة';
-  }
-
-  @override
-  String get securityLinkedAccountsSection => 'الحسابات المرتبطة';
-
-  @override
-  String get securityLinkedAccountsNone => 'لا توجد حسابات مرتبطة';
-
-  @override
-  String get securityLinkedAccountsUnlink => 'إلغاء الربط';
-
-  @override
-  String get securityLinkedAccountsAdd => 'إضافة حساب';
-
-  @override
-  String get securityLinkedAccountsUnlinkTitle => 'إلغاء ربط الحساب';
-
-  @override
-  String get securityLinkedAccountsUnlinkBody =>
-      'هل أنت متأكد أنك تريد إلغاء ربط هذا الحساب؟';
-
-  @override
-  String get securityDangerZone => 'منطقة الخطر';
-
-  @override
-  String get securityDeleteAccount => 'حذف الحساب';
-
-  @override
-  String get securityDeleteAccountBody =>
-      'حذف حسابك وجميع البيانات المرتبطة به نهائيًا. لا يمكن التراجع عن هذا الإجراء.';
-
-  @override
-  String get securityDeleteAccountTitle => 'حذف الحساب؟';
-
-  @override
-  String get securityDeleteAccountConfirmLabel =>
-      'اكتب عنوان بريدك الإلكتروني للتأكيد:';
-
-  @override
-  String get securityDeleteAccountConfirmHint => 'your@email.com';
-
-  @override
-  String get securityDeleteAccountConfirm => 'حذف الحساب';
-
-  @override
-  String get settingsSectionCollection => 'المجموعة';
-
-  @override
-  String get collectionSettingsTile => 'المجموعة';
-
-  @override
-  String get collectionSettingsTitle => 'إعدادات المجموعة';
-
-  @override
-  String get collectionNameLabel => 'اسم المجموعة';
-
-  @override
-  String get collectionCurrencyLabel => 'العملة';
-
-  @override
-  String get warrantyAlertDaysLabel => 'أيام تنبيه الضمان';
-
-  @override
-  String get days => 'أيام';
-
-  @override
-  String get collectionSaveButton => 'حفظ المجموعة';
-
-  @override
-  String get collectionSaveSuccess => 'تم حفظ إعدادات المجموعة.';
-
-  @override
-  String get membersTile => 'الأعضاء';
-
-  @override
-  String get membersTitle => 'الأعضاء';
-
-  @override
-  String get membersSearchHint => 'ابحث عن الأعضاء...';
-
-  @override
-  String get membersEmpty => 'لا يوجد أعضاء حتى الآن.';
-
-  @override
-  String get membersEmptyHint => 'ادعُ شخصاً من شاشة الدعوات.';
-
-  @override
-  String get memberRemove => 'إزالة العضو';
-
-  @override
-  String memberRemoveTitle(String name) {
-    return 'إزالة $name؟';
-  }
-
-  @override
-  String get memberRemoveBody => 'سيفقد هذا العضو الوصول إلى المجموعة.';
-
-  @override
-  String get memberRemoveConfirm => 'إزالة العضو';
-
-  @override
-  String get memberRemoveCancel => 'إلغاء';
-
-  @override
-  String get invitesTile => 'الدعوات';
-
-  @override
-  String get invitesTitle => 'الدعوات';
-
-  @override
-  String get invitesEmpty => 'لا توجد دعوات نشطة.';
-
-  @override
-  String get inviteCreate => 'إنشاء دعوة';
-
-  @override
-  String get inviteCreateTitle => 'دعوة جديدة';
-
-  @override
-  String get inviteCreateDiscard => 'إلغاء';
-
-  @override
-  String get inviteRole => 'الدور (اختياري)';
-
-  @override
-  String get inviteLinkCopied => 'تم نسخ رابط الدعوة.';
-
-  @override
-  String inviteExpiresIn(int days) {
-    return 'تنتهي خلال $days أيام';
-  }
-
-  @override
-  String get inviteExpired => 'منتهية الصلاحية';
-
-  @override
-  String get settingsSectionAccessControl => 'التحكم في الوصول';
-
-  @override
-  String get rolesTile => 'الأدوار';
-
-  @override
-  String get rolesTitle => 'الأدوار';
-
-  @override
-  String get rolesEmpty => 'لا توجد أدوار مخصصة بعد.';
-
-  @override
-  String get rolesEmptyHint => 'اضغط + لإنشاء دور مخصص.';
-
-  @override
-  String get roleCreate => 'إنشاء';
-
-  @override
-  String get roleCreateTitle => 'إنشاء دور';
-
-  @override
-  String get roleEditTitle => 'تعديل الدور';
-
-  @override
-  String get roleSave => 'حفظ';
-
-  @override
-  String get roleName => 'اسم الدور';
-
-  @override
-  String get roleDescription => 'الوصف';
-
-  @override
-  String get rolePermissions => 'الصلاحيات';
-
-  @override
-  String get notifiersTile => 'إشعارات الويب هوك';
-
-  @override
-  String get notifiersTitle => 'إشعارات الويب هوك';
-
-  @override
-  String get notifiersEmpty => 'لا توجد إشعارات ويب هوك بعد.';
-
-  @override
-  String get notifiersEmptyHint => 'اضغط + لإضافة إشعار.';
-
-  @override
-  String get notifierCreate => 'إضافة';
-
-  @override
-  String get notifierCreateTitle => 'إشعار جديد';
-
-  @override
-  String get notifierEditTitle => 'تعديل الإشعار';
-
-  @override
-  String get notifierSave => 'حفظ';
-
-  @override
-  String get notifierName => 'الاسم';
-
-  @override
-  String get notifierUrl => 'رابط Shoutrrr';
-
-  @override
-  String get notifierUrlHint => 'مثال: ntfy://topic';
-
-  @override
-  String get notifierIsActive => 'نشط';
-
-  @override
-  String get notifierTestSuccess => 'تم إرسال الإشعار التجريبي.';
-
-  @override
-  String get notifierTestFailed => 'فشل الاختبار.';
-
-  @override
-  String get notifierDelete => 'حذف';
-
-  @override
-  String get sharesTile => 'الروابط المشتركة';
-
-  @override
-  String get sharesTitle => 'الروابط المشتركة';
-
-  @override
-  String get sharesEmpty => 'لا توجد روابط مشتركة بعد.';
-
-  @override
-  String get sharesEmptyHint => 'اضغط + لإنشاء رابط مشترك.';
-
-  @override
-  String get shareCreate => 'إنشاء';
-
-  @override
-  String get shareRevoke => 'إلغاء';
-
-  @override
-  String get shareLinkCopied => 'تم نسخ الرابط إلى الحافظة.';
-
-  @override
-  String shareExpiresIn(int days) {
-    return 'تنتهي خلال $days أيام';
-  }
-
-  @override
-  String get shareExpired => 'منتهية الصلاحية';
-
-  @override
-  String get settingsSectionData => 'البيانات';
-
-  @override
-  String get toolsTile => 'الأدوات';
-
-  @override
-  String get trashTile => 'المهملات';
-
-  @override
-  String get importsTile => 'الاستيراد / التصدير';
-
-  @override
-  String get importsTitle => 'الاستيراد / التصدير';
-
-  @override
-  String get importsExportTitle => 'تصدير العناصر';
-
-  @override
-  String get importsExportDescription => 'حمّل عناصر كملف CSV.';
-
-  @override
-  String get importsExportAction => 'تصدير CSV';
-
-  @override
-  String get importsExportSuccess => 'تم تصدير العناصر.';
-
-  @override
-  String get importsExportError => 'فشل التصدير. حاول مرة أخرى.';
-
-  @override
-  String get importsImportTitle => 'استيراد العناصر';
-
-  @override
-  String get importsImportDescription =>
-      'ارفع ملف CSV لإضافة العناصر أو دمجها.';
-
-  @override
-  String get importsImportAction => 'اختر ملف CSV';
-
-  @override
-  String importsImportSuccess(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'تم استيراد $count عناصر.',
-      one: 'تم استيراد عنصر واحد.',
-      zero: 'لم يتم استيراد عناصر.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get importsImportError =>
-      'فشل الاستيراد. تحقق من الملف وحاول مرة أخرى.';
-
-  @override
-  String get importsHint =>
-      'تستخدم عملية الاستيراد نفس تنسيق CSV الخاص بالتصدير.';
-
-  @override
-  String get subscriptionTile => 'الاشتراك';
-
-  @override
-  String get toolsTitle => 'الأدوات';
-
-  @override
-  String get toolsSectionCsv => 'استيراد / تصدير CSV';
-
-  @override
-  String get toolsSectionBackup => 'النسخ الاحتياطي';
-
-  @override
-  String get toolsSectionUtilities => 'الأدوات المساعدة';
-
-  @override
-  String get toolsSectionDangerZone => 'منطقة الخطر';
-
-  @override
-  String get toolsBackupExport => 'تصدير نسخة احتياطية';
-
-  @override
-  String get toolsBackupImport => 'استيراد نسخة احتياطية';
-
-  @override
-  String get toolsBackupExporting => 'جارٍ التصدير…';
-
-  @override
-  String get toolsBackupImporting => 'جارٍ الاستيراد…';
-
-  @override
-  String get toolsBackupExportSuccess => 'تم تصدير النسخة الاحتياطية.';
-
-  @override
-  String get toolsBackupImportSuccess => 'تم استيراد النسخة الاحتياطية.';
-
-  @override
-  String get toolsBackupExportError =>
-      'فشل تصدير النسخة الاحتياطية. حاول مجددًا.';
-
-  @override
-  String get toolsBackupImportError =>
-      'فشل استيراد النسخة الاحتياطية. حاول مجددًا.';
-
-  @override
-  String get toolsBackupSelectModules => 'اختر الوحدات للتصدير';
-
-  @override
-  String get toolsBackupSelectAll => 'تحديد الكل';
-
-  @override
-  String get toolsBackupImportStrategy => 'استراتيجية الاستيراد';
-
-  @override
-  String get toolsBackupStrategyMerge => 'دمج (إضافة جديد، الاحتفاظ بالموجود)';
-
-  @override
-  String get toolsBackupStrategyReplace => 'استبدال (الكتابة فوق الموجود)';
-
-  @override
-  String get toolsBackupStrategySkip => 'تخطي المكررات';
-
-  @override
-  String get toolsBackupImportCta => 'استيراد';
-
-  @override
-  String get toolsUtilityEnsureAssetIds => 'ضمان معرّفات الأصول';
-
-  @override
-  String get toolsUtilitySetPrimaryPhotos => 'تعيين الصور الأساسية';
-
-  @override
-  String get toolsUtilityCreateThumbnails => 'إنشاء الصور المصغرة';
-
-  @override
-  String get toolsUtilityZeroDatetimes => 'إعادة ضبط التواريخ';
-
-  @override
-  String get toolsUtilityRunning => 'جارٍ التشغيل…';
-
-  @override
-  String get toolsUtilitySuccess => 'اكتملت الأداة المساعدة.';
-
-  @override
-  String get toolsUtilityError => 'فشلت الأداة المساعدة. حاول مجددًا.';
-
-  @override
-  String get toolsWipeTitle => 'مسح المخزون';
-
-  @override
-  String get toolsWipeBody =>
-      'سيؤدي هذا إلى حذف جميع العناصر والمواقع والبيانات ذات الصلة نهائيًا. لا يمكن التراجع عن هذا الإجراء.';
-
-  @override
-  String get toolsWipeConfirmLabel => 'اكتب DELETE للتأكيد';
-
-  @override
-  String get toolsWipeConfirm => 'مسح كل شيء';
-
-  @override
-  String get toolsWipeSuccess => 'تم مسح المخزون.';
-
-  @override
-  String get toolsWipeError => 'فشل المسح. حاول مجددًا.';
-
-  @override
-  String get subscriptionTitle => 'الاشتراك';
-
-  @override
-  String get subscriptionCurrentPlan => 'الخطة الحالية';
-
-  @override
-  String get subscriptionPlanFree => 'مجانية';
-
-  @override
-  String get subscriptionPlanPremium => 'مميزة';
-
-  @override
-  String get subscriptionPlanSelfHost => 'استضافة ذاتية';
-
-  @override
-  String get subscriptionActive => 'نشط';
-
-  @override
-  String get subscriptionInactive => 'غير نشط';
-
-  @override
-  String get subscriptionExpiresLabel => 'تنتهي في';
-
-  @override
-  String get subscriptionRenewsLabel => 'تجديد في';
-
-  @override
-  String get subscriptionCancelledLabel => 'ملغى في';
-
-  @override
-  String get subscriptionUsageSection => 'الاستخدام';
-
-  @override
-  String get subscriptionUsageItems => 'العناصر';
-
-  @override
-  String get subscriptionUsageStorage => 'التخزين';
-
-  @override
-  String get subscriptionUsageMembers => 'الأعضاء';
-
-  @override
-  String get subscriptionUsageUnlimited => 'غير محدود';
-
-  @override
-  String subscriptionUsageValue(Object used, Object max) {
-    return '$used / $max';
-  }
-
-  @override
-  String get subscriptionBillingSection => 'سجل الفواتير';
-
-  @override
-  String get subscriptionBillingEmpty => 'لا يوجد سجل فواتير.';
-
-  @override
-  String get subscriptionBillingViewAll => 'عرض الكل';
-
-  @override
-  String get subscriptionCancelTitle => 'إلغاء الاشتراك';
-
-  @override
-  String get subscriptionCancelBody =>
-      'هل أنت متأكد من رغبتك في الإلغاء؟ ستحتفظ بالوصول حتى نهاية دورة الفوترة.';
-
-  @override
-  String get subscriptionCancelConfirm => 'إلغاء الاشتراك';
-
-  @override
-  String get subscriptionCancelSuccess => 'تم إلغاء الاشتراك.';
-
-  @override
-  String get subscriptionCancelError => 'تعذّر إلغاء الاشتراك. حاول مجددًا.';
-
-  @override
-  String get subscriptionUpgradeCta => 'ترقية الخطة';
-
-  @override
-  String get subscriptionLoadError => 'تعذّر تحميل تفاصيل الاشتراك.';
-
-  @override
-  String get subscriptionRetry => 'إعادة المحاولة';
-
-  @override
-  String get trashTitle => 'المهملات';
-
-  @override
-  String get trashEmpty => 'المهملات فارغة.';
-
-  @override
-  String get trashEmptyHint => 'تظهر العناصر المحذوفة هنا ويمكن استعادتها.';
-
-  @override
-  String get trashRestore => 'استعادة';
-
-  @override
-  String get trashRestoreSuccess => 'تم استعادة العنصر.';
-
-  @override
-  String get trashRestoreError => 'تعذّرت استعادة العنصر. حاول مجددًا.';
-
-  @override
-  String get trashRestoreAll => 'استعادة الكل';
-
-  @override
-  String get trashRestoreAllConfirmTitle => 'استعادة جميع العناصر؟';
-
-  @override
-  String get trashRestoreAllConfirmBody =>
-      'سيتم استعادة جميع العناصر في المهملات إلى المخزون.';
-
-  @override
-  String get trashRestoreAllConfirm => 'استعادة الكل';
-
-  @override
-  String get trashLoadError => 'تعذّر تحميل المهملات.';
-
-  @override
-  String get trashRetry => 'إعادة المحاولة';
-
-  @override
-  String get trashViewBin => 'عرض المهملات';
-
-  @override
-  String get trashDeleteForever => 'حذف نهائي';
-
-  @override
-  String get trashDeleteForeverConfirmTitle => 'حذف نهائي؟';
-
-  @override
-  String get trashDeleteForeverConfirmBody =>
-      'سيُحذف هذا العنصر نهائيًا ولا يمكن استرجاعه.';
-
-  @override
-  String get trashDeleteForeverConfirm => 'حذف نهائي';
-
-  @override
-  String get trashDeleteForeverSuccess => 'تم الحذف النهائي للعنصر.';
-
-  @override
-  String get trashDeleteForeverError => 'تعذّر حذف العنصر. حاول مجددًا.';
-
-  @override
-  String get adminDrawerLabel => 'الإدارة';
-
-  @override
-  String get adminPanelTitle => 'لوحة الإدارة';
-
-  @override
-  String get adminUsersTitle => 'المستخدمون';
-
-  @override
-  String get adminUnblockTitle => 'طلبات رفع الحظر';
-
-  @override
-  String get adminUsersSearch => 'ابحث عن مستخدمين...';
-
-  @override
-  String get adminUsersEmptyHeading => 'لا يوجد مستخدمون';
-
-  @override
-  String get adminUsersEmptyBody => 'جرّب كلمة بحث مختلفة.';
-
-  @override
-  String get adminUsersLoadError =>
-      'فشل تحميل المستخدمين. اسحب للمحاولة مجدداً.';
-
-  @override
-  String get adminUnblockEmptyHeading => 'لا توجد طلبات معلّقة';
-
-  @override
-  String get adminUnblockEmptyBody => 'تمت معالجة جميع طلبات رفع الحظر.';
-
-  @override
-  String get adminUnblockLoadError =>
-      'فشل تحميل الطلبات. اسحب للمحاولة مجدداً.';
-
-  @override
-  String get adminBlockUserTitle => 'حظر هذا المستخدم؟';
-
-  @override
-  String get adminBlockUserBody => 'سيفقد الوصول حتى يتم رفع الحظر.';
-
-  @override
-  String get adminDeleteUserTitle => 'حذف هذا المستخدم؟';
-
-  @override
-  String get adminDeleteUserBody => 'لا يمكن التراجع عن هذا الإجراء.';
-
-  @override
-  String get adminDenyTitle => 'رفض طلب رفع الحظر';
-
-  @override
-  String get adminAssignRoleTitle => 'تعيين دور';
-
-  @override
-  String get adminApprove => 'موافقة';
-
-  @override
-  String get adminDeny => 'رفض';
-
-  @override
-  String get adminBlock => 'حظر';
-
-  @override
-  String get adminUnblock => 'رفع الحظر';
-
-  @override
-  String get adminDelete => 'حذف';
-
-  @override
-  String get adminAssign => 'تعيين';
-
-  @override
-  String get adminSubscriptionsTitle => 'الاشتراكات';
-
-  @override
-  String get adminTiersTab => 'المستويات';
-
-  @override
-  String get adminUsersTab => 'المستخدمون';
-
-  @override
-  String get adminAddTier => 'إضافة مستوى';
-
-  @override
-  String get adminEditTier => 'تعديل المستوى';
-
-  @override
-  String get adminTierName => 'الاسم';
-
-  @override
-  String get adminTierLimits => 'الحدود (JSON)';
-
-  @override
-  String get adminTierPrice => 'السعر';
-
-  @override
-  String get adminTierStripeLink => 'رابط Stripe';
-
-  @override
-  String get adminSaveChanges => 'حفظ التغييرات';
-
-  @override
-  String get adminDeleteTier => 'حذف المستوى';
-
-  @override
-  String get adminDeleteTierConfirm => 'سيتم حذف هذا المستوى نهائيًا.';
-
-  @override
-  String get adminAssignTier => 'تعيين المستوى';
-
-  @override
-  String get adminBulkAssign => 'تعيين مجمّع';
-
-  @override
-  String get adminApply => 'تطبيق';
-
-  @override
-  String get adminTiersEmptyHeading => 'لا توجد مستويات اشتراك';
-
-  @override
-  String get adminTiersEmptyBody => 'أضف مستوى للبدء.';
-
-  @override
-  String get adminUsersTabEmptyHeading => 'لا توجد اشتراكات للمستخدمين';
-
-  @override
-  String get adminUsersTabEmptyBody => 'لم يتم تعيين أي اشتراكات.';
-
-  @override
-  String get adminCollectionsTitle => 'المجموعات';
-
-  @override
-  String get adminDeleteCollection => 'حذف المجموعة';
-
-  @override
-  String get adminDeleteCollectionConfirm =>
-      'ستُحذف هذه المجموعة وجميع بياناتها نهائيًا.';
-
-  @override
-  String get adminCollectionsEmptyHeading => 'لا توجد مجموعات';
-
-  @override
-  String get adminCollectionsEmptyBody =>
-      'ستظهر هنا المجموعات التي أنشأها المستخدمون.';
-
-  @override
-  String get adminBrandingTitle => 'العلامة التجارية';
-
-  @override
-  String get adminAppName => 'اسم التطبيق';
-
-  @override
-  String get adminSupportUrl => 'رابط الدعم';
-
-  @override
-  String get adminPrivacyUrl => 'رابط الخصوصية';
-
-  @override
-  String get adminUploadLogo => 'رفع الشعار';
-
-  @override
-  String get adminDeleteLogo => 'حذف الشعار';
-
-  @override
-  String get adminLandingPageTitle => 'الصفحة الرئيسية';
-
-  @override
-  String get adminLandingPageHtmlLabel => 'محتوى HTML';
-
-  @override
-  String get adminLandingPageHtmlHelper =>
-      'أدخل كود HTML للصفحة الرئيسية العامة. يمكن معاينتها على الواجهة الأمامية.';
-
-  @override
-  String get adminLandingPageLoadError =>
-      'فشل تحميل الصفحة الرئيسية. اسحب للمحاولة مجدداً.';
-
-  @override
-  String get adminUnsavedTitle => 'تغييرات غير محفوظة';
-
-  @override
-  String get adminUnsavedBody =>
-      'لديك تغييرات غير محفوظة. هل تريد المغادرة دون حفظ؟';
-
-  @override
-  String get adminDiscard => 'تجاهل';
-
-  @override
-  String get adminAuthTitle => 'موفرو المصادقة';
-
-  @override
-  String get adminAuthAddProvider => 'إضافة موفر';
-
-  @override
-  String get adminAuthEditProvider => 'تعديل الموفر';
-
-  @override
-  String get adminAuthEnabled => 'مفعّل';
-
-  @override
-  String get adminAuthEmptyHeading => 'لا يوجد موفرو مصادقة';
-
-  @override
-  String get adminAuthEmptyBody => 'أضف موفر OIDC لتفعيل تسجيل الدخول الموحد.';
-
-  @override
-  String get adminAuthLoadError => 'فشل تحميل موفري المصادقة.';
-
-  @override
-  String get adminAuthDeleteTitle => 'حذف الموفر؟';
-
-  @override
-  String get adminAuthDeleteBody =>
-      'سيؤدي هذا إلى إزالة موفر OIDC. لن يتمكن المستخدمون الذين سجلوا دخولهم عبر هذا الموفر من تسجيل الدخول.';
-
-  @override
-  String get adminAiTitle => 'الذكاء الاصطناعي / MCP';
-
-  @override
-  String get adminAiLoadError => 'فشل تحميل إعدادات الذكاء الاصطناعي.';
-
-  @override
-  String get adminBackupTitle => 'النسخ الاحتياطي';
-
-  @override
-  String get adminBackupFilesTab => 'الملفات';
-
-  @override
-  String get adminBackupSchedulesTab => 'الجداول الزمنية';
-
-  @override
-  String get adminBackupExport => 'تصدير نسخة احتياطية';
-
-  @override
-  String get adminBackupImport => 'استيراد نسخة احتياطية';
-
-  @override
-  String get adminBackupExporting => 'جاري التصدير…';
-
-  @override
-  String get adminBackupDownload => 'تنزيل';
-
-  @override
-  String get adminBackupImportTitle => 'استيراد نسخة احتياطية';
-
-  @override
-  String get adminBackupImportBody =>
-      'حدد ملف النسخة الاحتياطية واختر استراتيجية الاستعادة.';
-
-  @override
-  String get adminBackupSelectFile => 'اختر ملفاً…';
-
-  @override
-  String get adminBackupStrategy => 'استراتيجية الاستعادة';
-
-  @override
-  String get adminBackupStartImport => 'بدء الاستيراد';
-
-  @override
-  String get adminBackupEmptyHeading => 'لا توجد نسخ احتياطية بعد';
-
-  @override
-  String get adminBackupEmptyBody => 'قم بتصدير نسخة احتياطية لإنشاء أول لقطة.';
-
-  @override
-  String get adminBackupDeleteTitle => 'حذف النسخة الاحتياطية؟';
-
-  @override
-  String get adminBackupDeleteBody =>
-      'سيتم حذف ملف النسخة الاحتياطية هذا نهائياً.';
-
-  @override
-  String get adminBackupAddSchedule => 'إضافة جدول';
-
-  @override
-  String get adminBackupEditSchedule => 'تعديل الجدول';
-
-  @override
-  String get adminBackupDeleteScheduleTitle => 'حذف الجدول؟';
-
-  @override
-  String get adminBackupDeleteScheduleBody =>
-      'سيتم إزالة هذه النسخة الاحتياطية المجدولة.';
-
-  @override
-  String get adminModulesTitle => 'الوحدات';
-
-  @override
-  String get adminModulesEmptyHeading => 'لا توجد وحدات';
-
-  @override
-  String get adminModulesEmptyBody => 'لا توجد وحدات قابلة للتكوين.';
-
-  @override
-  String get adminModulesLoadError => 'فشل تحميل الوحدات.';
-
-  @override
-  String get adminSave => 'حفظ';
-
-  @override
-  String get forgotPasswordHeading => 'هل نسيت كلمة المرور؟';
-
-  @override
-  String get forgotPasswordBody =>
-      'أدخل بريدك الإلكتروني وسنرسل لك رابط إعادة تعيين.';
-
-  @override
-  String get forgotPasswordSubmit => 'إرسال رابط إعادة التعيين';
-
-  @override
-  String get forgotPasswordSubmitting => 'جارٍ الإرسال…';
-
-  @override
-  String get forgotPasswordSuccessTitle => 'تحقق من بريدك الإلكتروني';
-
-  @override
-  String get forgotPasswordSuccessBody =>
-      'إذا كان هناك حساب مرتبط بهذا البريد، فقد أُرسل رابط إعادة تعيين.';
-
-  @override
-  String get forgotPasswordSendAgain => 'إرسال مجددًا';
-
-  @override
-  String get forgotPasswordError =>
-      'تعذّر على هومي إرسال رابط إعادة التعيين. تحقق من الاتصال وحاول مرة أخرى.';
+  String get blockedError =>
+      'تعذّر على هومي إرسال طلبك. تحقق من الاتصال وحاول مرة أخرى.';
 
   @override
   String get blockedHeading => 'الحساب محظور';
 
   @override
-  String get blockedBody =>
-      'تم حظر حسابك. أرسل طلبًا إلى المسؤول لاستعادة الوصول.';
+  String get blockedPendingBody =>
+      'Your unblock request is under review. We\'ll notify you once a decision has been made.';
+
+  @override
+  String get blockedPendingTitle => 'Request submitted';
 
   @override
   String get blockedReasonLabel => 'سبب طلب رفع الحظر';
@@ -4199,953 +760,2505 @@ class AppLocalizationsAr extends AppLocalizations {
   String get blockedSubmitting => 'جارٍ الإرسال…';
 
   @override
-  String get blockedSuccessTitle => 'تم إرسال الطلب';
-
-  @override
   String get blockedSuccessBody => 'تم إرسال طلب رفع الحظر. سيراجعه المسؤول.';
 
   @override
-  String get blockedError =>
-      'تعذّر على هومي إرسال طلبك. تحقق من الاتصال وحاول مرة أخرى.';
+  String get blockedSuccessTitle => 'تم إرسال الطلب';
 
   @override
-  String get blockedPendingTitle => 'Request submitted';
-
-  @override
-  String get blockedPendingBody =>
-      'Your unblock request is under review. We\'ll notify you once a decision has been made.';
-
-  @override
-  String get blockedDeniedTitle => 'Request denied';
-
-  @override
-  String blockedDeniedBody(String reason) {
-    return 'Your request was denied: $reason\n\nYou may submit a new request below.';
+  String cachedDataAsOf(String timestamp) {
+    return 'بيانات مخزنة — في $timestamp';
   }
 
   @override
-  String get loginEmailRequired => 'Email is required';
+  String get calendarEmptyBody => 'لا توجد أحداث صيانة مجدولة لهذا الشهر';
 
   @override
-  String get loginEmailInvalid => 'Enter a valid email address';
+  String get calendarEmptyTitle => 'لا شيء مجدول';
 
   @override
-  String get loginPasswordRequired => 'Password is required';
+  String get calendarEventCompleted => 'مكتمل';
 
   @override
-  String get registerNameRequired => 'Name is required';
+  String get calendarEventScheduled => 'مجدول';
 
   @override
-  String get registerEmailRequired => 'Email is required';
+  String calendarEventsForDay(String date) {
+    return 'الأحداث في $date';
+  }
 
   @override
-  String get registerEmailInvalid => 'Enter a valid email address';
+  String get calendarLoadError => 'تعذّر تحميل أحداث التقويم';
 
   @override
-  String get registerPasswordRequired => 'Password is required';
+  String get calendarLoading => 'جارٍ تحميل الأحداث';
 
   @override
-  String get registerConfirmPasswordRequired => 'Please confirm your password';
+  String get calendarModule => 'التقويم';
+
+  @override
+  String calendarNoDayEvents(String date) {
+    return 'لا صيانة في $date';
+  }
+
+  @override
+  String get calendarRetry => 'حاول مجددًا';
+
+  @override
+  String get calendarSwitchToMonthView => 'التبديل إلى عرض الشهر';
+
+  @override
+  String get calendarSwitchToWeekView => 'التبديل إلى عرض الأسبوع';
+
+  @override
+  String get cameraPermissionBody =>
+      'يحتاج هومي إلى الوصول إلى الكاميرا لمسح الرموز. امنح الإذن من الإعدادات.';
+
+  @override
+  String get cameraPermissionCta => 'فتح الإعدادات';
+
+  @override
+  String get cameraPermissionTitle => 'يلزم الوصول إلى الكاميرا';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get categories => 'التصنيفات';
+
+  @override
+  String get category => 'الفئة';
+
+  @override
+  String get changeItemPhoto => 'تغيير صورة العنصر';
+
+  @override
+  String get changePasswordAction => 'تغيير كلمة المرور';
+
+  @override
+  String get changePasswordError =>
+      'تعذر على هومي تغيير كلمة مرورك. تحقق من كلمة مرورك الحالية وحاول مرة أخرى.';
+
+  @override
+  String get changePasswordTileLabel => 'تغيير كلمة المرور';
+
+  @override
+  String get changePasswordTitle => 'تغيير كلمة المرور';
+
+  @override
+  String get checkServerConnection => 'تحقق من اتصال الخادم';
+
+  @override
+  String get choresModule => 'المهام المنزلية';
+
+  @override
+  String get closeAttachments => 'إغلاق المرفقات';
+
+  @override
+  String get closeScannerSemantic => 'إغلاق الماسح';
+
+  @override
+  String get collectionCurrencyLabel => 'العملة';
+
+  @override
+  String get collectionNameLabel => 'اسم المجموعة';
+
+  @override
+  String get collectionSaveButton => 'حفظ المجموعة';
+
+  @override
+  String get collectionSaveSuccess => 'تم حفظ إعدادات المجموعة.';
+
+  @override
+  String get collectionSettingsTile => 'المجموعة';
+
+  @override
+  String get collectionSettingsTitle => 'إعدادات المجموعة';
+
+  @override
+  String get collectionsModule => 'المجموعات';
+
+  @override
+  String get columns => 'Columns';
+
+  @override
+  String get comingSoon => 'قريبًا';
+
+  @override
+  String get commonCancel => 'إلغاء';
+
+  @override
+  String get commonClose => 'إغلاق';
+
+  @override
+  String get commonCopied => 'تم النسخ';
+
+  @override
+  String get commonCopy => 'نسخ';
+
+  @override
+  String get commonLoading => 'جارٍ التحميل...';
+
+  @override
+  String get commonMore => 'More';
+
+  @override
+  String get commonOptional => 'اختياري';
+
+  @override
+  String get commonRetry => 'إعادة المحاولة';
+
+  @override
+  String get commonSave => 'حفظ';
+
+  @override
+  String get conditionFair => 'مقبول';
+
+  @override
+  String get conditionGood => 'جيد';
+
+  @override
+  String get conditionHistoryEmptyBody =>
+      'ستظهر هنا تغييرات حالة هذا العنصر عند تسجيلها.';
+
+  @override
+  String get conditionHistoryEmptyTitle => 'لا يوجد سجل للحالة بعد';
+
+  @override
+  String get conditionHistoryLoadError =>
+      'تعذر على هومي تحميل سجل الحالة. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get conditionHistoryReloadAction => 'إعادة تحميل سجل الحالة';
+
+  @override
+  String get conditionNew => 'جديد';
+
+  @override
+  String get conditionPoor => 'سيئ';
+
+  @override
+  String get confirmNewPasswordLabel => 'تأكيد كلمة المرور الجديدة';
 
   @override
   String get confirmPasswordLabel => 'Confirm Password';
 
   @override
-  String get registerPasswordMismatch => 'Passwords do not match';
+  String get conflictKindAdditiveMerge => 'Additive merge';
 
   @override
-  String get registerTermsRequired =>
-      'You must accept the Terms of Service to continue';
+  String get conflictKindLocalDeletedServerEdited =>
+      'Local deleted, server edited';
 
   @override
-  String get registerTermsLabel => 'I agree to the Terms of Service';
+  String get conflictKindLwwLocalNewer => 'Local was newer';
 
   @override
-  String get registerTermsPrefix => 'I agree to the ';
+  String get conflictKindLwwServerNewer => 'Server was newer';
 
   @override
-  String get forgotPasswordEmailRequired => 'Email is required';
+  String get conflictKindServerDeletedLocalEdited =>
+      'Server deleted, local edited';
 
   @override
-  String get forgotPasswordEmailInvalid => 'Enter a valid email address';
+  String get conflictResolvedBadge => 'Conflict resolved';
 
   @override
-  String get twoFactorCodeRequired => 'Please enter your verification code';
+  String get conflictReviewLocalLabel => 'Local';
 
   @override
-  String get payActivating => 'Activating your subscription…';
+  String get conflictReviewMarkReviewed => 'Mark reviewed';
 
   @override
-  String get orContinueWith => 'أو تابع بـ';
+  String get conflictReviewOutboxKeyLabel => 'Outbox key';
 
   @override
-  String get notifBell => 'الإشعارات';
+  String get conflictReviewResolvedLabel => 'Resolved';
 
   @override
-  String get notifScreenTitle => 'الإشعارات';
+  String get conflictReviewServerLabel => 'Server';
 
   @override
-  String get notifMarkAllRead => 'تحديد الكل كمقروء';
+  String get conflictReviewSheetEmptyBody =>
+      'Sync is up to date. You\'re all caught up.';
 
   @override
-  String get notifMarkAllReadError => 'تعذّر تحديد الكل كمقروء. حاول مرة أخرى.';
+  String get conflictReviewSheetEmptyTitle => 'No unreviewed conflicts';
 
   @override
-  String get notifPreferencesTitle => 'تفضيلات الإشعارات';
+  String get conflictReviewSheetError =>
+      'Could not load conflicts. Reopen to retry.';
 
   @override
-  String get notifDeleteError => 'تعذّر حذف الإشعار. حاول مرة أخرى.';
+  String get conflictReviewSheetTitle => 'Conflict review';
 
   @override
-  String get notifEmptyTitle => 'لا يوجد جديد';
+  String get conflictReviewShowMore => 'Show more';
 
   @override
-  String get notifEmptyBody => 'لا توجد إشعارات حتى الآن. تحقق لاحقًا.';
+  String get conflictReviewSnapshotDialogTitle => 'Conflict trace';
 
   @override
-  String get notifLoadError => 'تعذّر تحميل الإشعارات. اسحب للتحديث.';
+  String get conflictReviewWinnerLabel => 'Winner';
 
   @override
-  String get notifPrefEmailLabel => 'إشعارات البريد الإلكتروني';
+  String get connected => 'متصل';
 
   @override
-  String get notifPrefPushLabel => 'الإشعارات الفورية';
-
-  @override
-  String get notifPrefInAppLabel => 'الإشعارات داخل التطبيق';
-
-  @override
-  String get groupSwitcherTitle => 'تبديل المجموعة';
-
-  @override
-  String get groupLoadError => 'تعذّر تحميل المجموعات. حاول مرة أخرى.';
-
-  @override
-  String groupSwitchedSuccess(String name) {
-    return 'تم التبديل إلى $name';
-  }
-
-  @override
-  String get groupNoOthers => 'لا توجد مجموعات أخرى';
-
-  @override
-  String get apiKeyScreenTitle => 'مفاتيح API';
-
-  @override
-  String get apiKeyCreate => 'إنشاء مفتاح API';
-
-  @override
-  String get apiKeyNameLabel => 'اسم المفتاح';
-
-  @override
-  String get apiKeyNameHint => 'مثال: تكامل تطبيقي';
-
-  @override
-  String get apiKeyNameRequired => 'اسم المفتاح مطلوب';
-
-  @override
-  String get apiKeyCreatedTitle => 'تم إنشاء مفتاح API';
-
-  @override
-  String get apiKeyCreatedBody => 'انسخ هذا المفتاح الآن — لن يُعرض مرة أخرى.';
-
-  @override
-  String get apiKeyCopyAndClose => 'نسخ وإغلاق';
-
-  @override
-  String get apiKeyEmptyTitle => 'لا توجد مفاتيح API بعد';
-
-  @override
-  String get apiKeyEmptyBody => 'أنشئ مفتاح API للتكامل مع الخدمات الخارجية.';
-
-  @override
-  String get apiKeyDeleteTitle => 'حذف مفتاح API؟';
-
-  @override
-  String get apiKeyDeleteBody =>
-      'سيتوقف هذا المفتاح عن العمل فورًا. لا يمكن التراجع عن هذا الإجراء.';
-
-  @override
-  String get apiKeyDeleteConfirm => 'حذف';
-
-  @override
-  String get apiKeyDeleteError => 'تعذّر حذف هذا المفتاح. حاول مرة أخرى.';
-
-  @override
-  String get apiKeyCreateError => 'تعذّر إنشاء مفتاح API. حاول مرة أخرى.';
-
-  @override
-  String get apiKeyLoadError => 'تعذّر تحميل مفاتيح API. حاول مرة أخرى.';
-
-  @override
-  String get apiKeyLastUsedNever => 'لم يُستخدم قط';
-
-  @override
-  String apiKeyLastUsed(String date) {
-    return 'آخر استخدام $date';
-  }
-
-  @override
-  String get apiKeyCopiedHint =>
-      'احتفظ بهذا المفتاح سرًّا — تعامل معه كلمة مرور.';
-
-  @override
-  String get apiKeyCreateTitle => 'مفتاح API جديد';
-
-  @override
-  String get apiKeySettingsTile => 'مفاتيح API';
-
-  @override
-  String get apiKeySettingsTileSubtitle =>
-      'إدارة مفاتيح API للتكاملات الخارجية';
-
-  @override
-  String get globalSearchTooltip => 'بحث';
-
-  @override
-  String get globalSearchHint => 'ابحث في مخزونك';
-
-  @override
-  String get globalSearchHintBody =>
-      'ابحث عن العناصر بالاسم أو الوصف أو رقم الأصل';
-
-  @override
-  String get globalSearchPlaceholder => 'ابحث عن عناصر...';
-
-  @override
-  String get globalSearchNoResults => 'لم يتم العثور على عناصر';
-
-  @override
-  String get globalSearchNoResultsBody => 'جرّب مصطلح بحث مختلف';
-
-  @override
-  String get globalSearchRecent => 'الأخيرة';
-
-  @override
-  String get globalSearchClearRecent => 'مسح الأخيرة';
-
-  @override
-  String get globalSearchError => 'تعذّر تحميل النتائج. حاول مجددًا.';
-
-  @override
-  String get quickCreateTitle => 'إنشاء جديد';
-
-  @override
-  String get quickCreateItem => 'عنصر جديد';
-
-  @override
-  String get quickCreateLocation => 'موقع جديد';
-
-  @override
-  String get quickCreateTag => 'وسم جديد';
-
-  @override
-  String get quickCreatePantryFood => 'طعام جديد';
-
-  @override
-  String get quickCreatePantrySupplies => 'مستلزمات جديدة';
-
-  @override
-  String get quickCreateShoppingList => 'قائمة تسوق جديدة';
-
-  @override
-  String get quickCreateRecipe => 'وصفة جديدة';
-
-  @override
-  String get wsReconnecting => 'جارٍ إعادة الاتصال...';
-
-  @override
-  String get wsDisconnected => 'انقطع الاتصال. قد تكون البيانات قديمة.';
-
-  @override
-  String get wsRetry => 'إعادة المحاولة';
-
-  @override
-  String get wsConnected => 'متصل';
-
-  @override
-  String get shortcutsTitle => 'اختصارات لوحة المفاتيح';
-
-  @override
-  String get shortcutsClose => 'إغلاق';
-
-  @override
-  String get shortcutsNew => 'إنشاء عنصر أو موقع أو وسم جديد';
-
-  @override
-  String get shortcutsSave => 'حفظ النموذج الحالي';
-
-  @override
-  String get shortcutsSearch => 'فتح البحث';
-
-  @override
-  String get shortcutsHelp => 'عرض اختصارات لوحة المفاتيح';
-
-  @override
-  String get shortcutsEscape => 'إغلاق النافذة المنبثقة أو الحوار';
-
-  @override
-  String get noSubItems => 'No sub-items';
-
-  @override
-  String get subItemsSectionLabel => 'Sub-items';
-
-  @override
-  String get itemQrCardPrintButton => 'Print';
-
-  @override
-  String get printQrTooltip => 'Print QR label';
-
-  @override
-  String get decreaseQuantityTooltip => 'تقليل الكمية';
-
-  @override
-  String get increaseQuantityTooltip => 'زيادة الكمية';
+  String get connectionChecking => 'جارٍ التحقق من اتصال الخادم...';
 
   @override
   String get copyItemLinkTooltip => 'Copy item link';
 
   @override
-  String get printLabelTooltip => 'Print label';
+  String get couldNotLoadCalendarEvents =>
+      'تعذّر تحميل أحداث التقويم. اسحب للتحديث.';
 
   @override
-  String get labelMakerDialogTitle => 'Print label';
+  String get couldNotLoadLocation => 'تعذّر تحميل الموقع. اسحب للتحديث.';
 
   @override
-  String get labelTabLabel => 'ملصق';
+  String get couldNotLoadTags => 'تعذّر تحميل الوسوم. اسحب للتحديث.';
 
   @override
-  String get labelMakerDialogDescription =>
-      'Preview the label, then download or print.';
+  String get couldNotLoadTemplate => 'تعذّر تحميل القالب. اسحب للتحديث.';
 
   @override
-  String get labelMakerDownloadAction => 'Download PNG';
+  String get createAccount => 'إنشاء حساب';
 
   @override
-  String get labelMakerPrintAction => 'Print';
-
-  @override
-  String get labelMakerServerPrintAction => 'Send to printer';
-
-  @override
-  String get labelMakerDownloadSuccess => 'Label saved.';
-
-  @override
-  String get labelMakerDownloadError => 'Could not save label.';
-
-  @override
-  String get labelMakerServerPrintSuccess => 'Sent to printer.';
-
-  @override
-  String get labelMakerServerPrintError => 'Could not send to printer.';
-
-  @override
-  String get labelMakerLoading => 'Loading label…';
-
-  @override
-  String get labelMakerLoadError => 'Could not load label.';
+  String get createAccountCta => 'إنشاء حساب';
 
   @override
   String get createdAt => 'Created';
 
   @override
-  String itemCreatedAt(String dateTime) {
-    return 'Created $dateTime';
+  String get createSubItemMenuLabel => 'إنشاء عنصر فرعي';
+
+  @override
+  String get currenciesBootstrapErrorBody =>
+      'نحتاج إلى تحميل قائمة العملات قبل المتابعة. تحقّق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get currenciesBootstrapErrorTitle => 'تعذّر تحميل العملات';
+
+  @override
+  String get currenciesBootstrapLoading => 'جارٍ تحميل العملات...';
+
+  @override
+  String get currentPasswordLabel => 'كلمة المرور الحالية';
+
+  @override
+  String get customFieldsSection => 'الحقول المخصصة';
+
+  @override
+  String get dashboard => 'لوحة التحكم';
+
+  @override
+  String get dashboardComingSoon => 'قريبًا';
+
+  @override
+  String get dashboardError =>
+      'تعذر على هومي تحميل لوحة التحكم. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get dashboardGreetingWithoutUser => 'صباح الخير';
+
+  @override
+  String dashboardGreetingWithUser(String firstName) {
+    return 'صباح الخير، $firstName';
   }
 
   @override
-  String get updatedAt => 'Updated';
+  String get dashboardHomeInventory => 'مخزون المنزل';
 
   @override
-  String itemUpdatedAt(String dateTime) {
-    return 'Updated $dateTime';
+  String get dashboardHomePulse => 'نبض المنزل';
+
+  @override
+  String get dashboardInsuredValue => 'القيمة المؤمنة';
+
+  @override
+  String get dashboardInventorySnapshot => 'لقطة المخزون';
+
+  @override
+  String get dashboardLoading => 'جارٍ تحميل لوحة التحكم...';
+
+  @override
+  String get dashboardLocations => 'المواقع';
+
+  @override
+  String dashboardMaintenanceAlertSemantics(String itemName, String status) {
+    return 'تنبيه صيانة لـ $itemName. الحالة: $status.';
   }
 
   @override
-  String get quantityPatchError =>
-      'Could not update quantity. Changes reverted.';
+  String get dashboardMaintenanceCostsLabel => 'تكاليف الصيانة';
 
   @override
-  String get qrPrintError => 'Could not open print dialog. Try again.';
+  String get dashboardMaintenanceDue => 'الصيانة المستحقة';
 
   @override
-  String get foodModule => 'الطعام';
+  String get dashboardMaintenanceEmptyBody =>
+      'ستظهر العناصر التي تحتاج إلى صيانة هنا عندما يحين وقتها.';
 
   @override
-  String get foodModuleDescription =>
-      'تتبع مخزون الطعام وتواريخ الانتهاء والاستهلاك';
+  String get dashboardMaintenanceEmptyTitle => 'لا توجد صيانة مستحقة';
 
   @override
-  String get foodItemsTitle => 'عناصر الطعام';
+  String get dashboardMaintenanceError =>
+      'تعذر تحميل تنبيهات الصيانة. حاول تحديث هذا القسم.';
 
   @override
-  String get foodCategoriesTitle => 'فئات الطعام';
+  String get dashboardMaintenanceRetry => 'إعادة تحميل تنبيهات الصيانة';
 
   @override
-  String get foodBatchesTitle => 'الدفعات';
+  String get dashboardMaintenanceTitle => 'تنبيهات الصيانة';
 
   @override
-  String get foodAddItem => 'إضافة عنصر طعام';
+  String get dashboardMoreActions => 'المزيد من الإجراءات';
 
   @override
-  String get foodCategoriesManage => 'Manage categories';
+  String get dashboardNoActiveShoppingList => 'لا توجد قائمة تسوق نشطة';
 
   @override
-  String get foodAddBatch => 'إضافة دفعة';
+  String get dashboardPantryExpiryTitle => 'صلاحية المؤن';
 
   @override
-  String get foodConsumeAction => 'استهلاك';
+  String get dashboardPlaceholderBody =>
+      'سيظهر ملخص مخزون منزلك هنا بعد مرحلة لوحة التحكم.';
 
   @override
-  String get foodExpiryLabel => 'تاريخ الانتهاء';
+  String get dashboardPlaceholderTitle => 'لوحة التحكم قريبًا';
 
   @override
-  String get foodLowStockWarning => 'مخزون منخفض';
+  String get dashboardRecentEmptyBody =>
+      'ستظهر عناصر المخزون الجديدة هنا بعد إضافتها.';
 
   @override
-  String get foodExpiredWarning => 'منتهي الصلاحية';
+  String get dashboardRecentEmptyTitle => 'لا توجد عناصر حديثة بعد';
 
   @override
-  String get foodExpiringWarning => 'ينتهي قريباً';
+  String get dashboardRecentError =>
+      'تعذر تحميل العناصر الحديثة. حاول تحديث هذا القسم.';
 
   @override
-  String get suppliesModule => 'المستلزمات';
+  String get dashboardRecentItems => 'العناصر الحديثة';
 
   @override
-  String get suppliesModuleDescription =>
-      'إدارة المستهلكات غير الغذائية ومستلزمات المنزل';
+  String get dashboardRecentRetry => 'إعادة تحميل العناصر الحديثة';
 
   @override
-  String get suppliesItemsTitle => 'عناصر المستلزمات';
+  String get dashboardRefresh => 'تحديث لوحة التحكم';
 
   @override
-  String get suppliesCategoriesTitle => 'فئات المستلزمات';
+  String get dashboardRefreshing => 'جارٍ تحديث بيانات لوحة التحكم';
 
   @override
-  String get suppliesAddItem => 'إضافة عنصر مستلزمات';
+  String get dashboardRetry => 'إعادة تحميل لوحة التحكم';
 
   @override
-  String get suppliesRestockAction => 'إعادة التخزين';
-
-  @override
-  String get pantrySuppliesTitle => 'Supplies';
-
-  @override
-  String get pantrySuppliesLoading => 'Loading supplies…';
-
-  @override
-  String get pantrySuppliesError =>
-      'Could not load supplies. Please try again.';
-
-  @override
-  String get pantrySuppliesEmpty => 'No supplies yet';
-
-  @override
-  String get pantrySuppliesEmptyBody =>
-      'Add your first supply item to start tracking stock.';
-
-  @override
-  String get pantrySuppliesFilteredEmpty => 'No items match your filters';
-
-  @override
-  String get pantrySuppliesFilteredEmptyBody =>
-      'Try clearing filters or adjusting your search.';
-
-  @override
-  String get pantrySuppliesSearchHint => 'Search supplies…';
-
-  @override
-  String get addSupplyItemTooltip => 'Add supply item';
-
-  @override
-  String get pantrySuppliesFilterTooltip => 'Filter supplies';
-
-  @override
-  String get pantrySuppliesCategoriesAction => 'Categories';
-
-  @override
-  String pantrySuppliesStatsTotalLabel(int count) {
-    return '$count items';
-  }
-
-  @override
-  String pantrySuppliesStatsLowStockLabel(int count) {
-    return '$count low';
-  }
-
-  @override
-  String get pantrySuppliesDetailLoading => 'Loading supply details…';
-
-  @override
-  String get pantrySuppliesDetailError =>
-      'Could not load this supply. Please try again.';
-
-  @override
-  String get pantrySuppliesDetailNotFound => 'Supply not found';
-
-  @override
-  String get pantrySuppliesDetailNotFoundBody =>
-      'This item may have been deleted.';
-
-  @override
-  String get pantrySuppliesDetailGoBack => 'Go back';
-
-  @override
-  String get pantrySuppliesDetailBatchesSection => 'Stock batches';
-
-  @override
-  String get pantrySuppliesDetailAddBatch => 'Add restock';
-
-  @override
-  String get pantrySuppliesDetailNoBatches => 'No stock batches recorded.';
-
-  @override
-  String get pantrySuppliesDeleteItemMenu => 'Delete item';
-
-  @override
-  String get pantrySuppliesDeleteItemTitle => 'Delete supply item?';
-
-  @override
-  String get pantrySuppliesDeleteItemDescription =>
-      'This will remove the item and all its stock history. This cannot be undone.';
-
-  @override
-  String get pantrySuppliesDeleteSuccess => 'Supply item deleted';
-
-  @override
-  String get pantrySuppliesRestockSuccess => 'Stock added';
-
-  @override
-  String get pantrySuppliesRestockError =>
-      'Could not add stock. Please try again.';
-
-  @override
-  String get pantrySuppliesRestockDialogTitle => 'Add stock';
-
-  @override
-  String get pantrySuppliesConsumeCta => 'استهلاك';
-
-  @override
-  String get pantrySuppliesConsumeQtyLabel => 'الكمية';
-
-  @override
-  String get pantrySuppliesConsumeQtyRequired => 'أدخل كمية صحيحة';
-
-  @override
-  String get pantrySuppliesConsumeQtyTooLarge => 'الكمية تتجاوز المخزون المتاح';
-
-  @override
-  String get pantrySuppliesConsumeSuccess => 'تم استهلاك المخزون';
-
-  @override
-  String get pantrySuppliesConsumeError => 'تعذر استهلاك المخزون';
-
-  @override
-  String get pantrySuppliesEditItemTitle => 'Edit supply';
-
-  @override
-  String get pantrySuppliesEditItemMenu => 'Edit item';
-
-  @override
-  String get pantrySuppliesLowStockChip => 'Low stock';
-
-  @override
-  String get pantrySuppliesCreateTitle => 'New supply';
-
-  @override
-  String get pantrySuppliesNameLabel => 'Name';
-
-  @override
-  String get pantrySuppliesDescriptionLabel => 'Description';
-
-  @override
-  String get pantrySuppliesCategoryLabel => 'Category';
-
-  @override
-  String get pantrySuppliesLocationLabel => 'Location';
-
-  @override
-  String get pantrySuppliesUnitLabel => 'Unit';
-
-  @override
-  String get pantrySuppliesLowStockThresholdLabel => 'Low stock threshold';
-
-  @override
-  String get pantrySuppliesNotesLabel => 'Notes';
-
-  @override
-  String get pantrySuppliesCreateBatchSection => 'Add initial stock (optional)';
-
-  @override
-  String get pantrySuppliesCreateCta => 'Add supply';
-
-  @override
-  String get pantrySuppliesCreateSuccess => 'Supply item added';
-
-  @override
-  String get pantrySuppliesCreateError =>
-      'Could not save supply. Please try again.';
-
-  @override
-  String get pantrySuppliesNameRequired => 'Name is required';
-
-  @override
-  String get pantrySuppliesTotalCategoryNone => 'None';
-
-  @override
-  String get pantrySuppliesQuantityLabel => 'Quantity';
-
-  @override
-  String get pantrySuppliesPriceLabel => 'Price';
-
-  @override
-  String get pantrySuppliesExpiryLabel => 'Expiry';
-
-  @override
-  String get pantryCategoriesTitle => 'Supply categories';
-
-  @override
-  String get pantryCategoriesLoading => 'Loading categories…';
-
-  @override
-  String get pantryCategoriesError =>
-      'Could not load categories. Please try again.';
-
-  @override
-  String get pantryCategoriesEmpty => 'No categories yet';
-
-  @override
-  String get pantryCategoriesEmptyBody =>
-      'Create a category to organise your supplies.';
-
-  @override
-  String get pantryCategoriesSearchHint => 'Search categories';
-
-  @override
-  String get pantryCategoriesSortByName => 'Sort by name';
-
-  @override
-  String get pantryCategoriesClearSearch => 'Clear search';
-
-  @override
-  String pantryCategoriesNoResults(String query) {
-    return 'No categories match \"$query\"';
-  }
-
-  @override
-  String get addSupplyCategory => 'Add category';
-
-  @override
-  String get addSupplyCategoryTooltip => 'Add supply category';
-
-  @override
-  String get pantryCategoryEdit => 'Edit category';
-
-  @override
-  String get pantryCategoryDeleteTitle => 'Delete category?';
-
-  @override
-  String pantryCategoryDeleteDescription(String name) {
-    return '\"$name\" will be removed. Items in this category will become uncategorised.';
-  }
-
-  @override
-  String get pantryCategoryDeleteSuccess => 'Category deleted';
-
-  @override
-  String get pantrySuppliesFilterTitle => 'Filters';
-
-  @override
-  String get pantrySuppliesFilterCategory => 'Category';
-
-  @override
-  String get pantrySuppliesFilterLocation => 'Location';
-
-  @override
-  String get pantrySuppliesFilterSortBy => 'Sort by';
-
-  @override
-  String get pantrySuppliesFilterSortName => 'Name';
-
-  @override
-  String get pantrySuppliesFilterSortQuantity => 'Quantity';
-
-  @override
-  String get pantrySuppliesFilterSortCategory => 'Category';
-
-  @override
-  String get pantrySuppliesFilterSortExpiry => 'Expiry';
-
-  @override
-  String get pantrySuppliesFilterSortPrice => 'Price';
-
-  @override
-  String get pantrySuppliesFilterSortLastRestocked => 'Last restocked';
-
-  @override
-  String get pantrySuppliesFilterLowStockOnly => 'Low stock only';
-
-  @override
-  String get pantrySuppliesFilterReset => 'Reset filters';
-
-  @override
-  String get pantrySuppliesFilterApply => 'Apply filters';
-
-  @override
-  String get pantryBatchFormAddTitle => 'إضافة مخزون';
-
-  @override
-  String get pantryBatchFormEditTitle => 'تعديل الدفعة';
-
-  @override
-  String get pantryBatchQtyLabel => 'الكمية';
-
-  @override
-  String get pantryBatchNotesLabel => 'ملاحظات';
-
-  @override
-  String get pantryBatchPurchaseDateLabel => 'تاريخ الشراء (اختياري)';
-
-  @override
-  String get pantryBatchPurchaseDateNotSet => 'غير محدد';
-
-  @override
-  String get pantryBatchEditAction => 'تعديل';
-
-  @override
-  String get pantryBatchDeleteAction => 'حذف';
-
-  @override
-  String get pantryBatchDeleteTitle => 'حذف الدفعة؟';
-
-  @override
-  String get pantryBatchDeleteDescription => 'ستُحذف هذه الدفعة نهائيًا.';
-
-  @override
-  String get pantryBatchDeleteSuccess => 'تم حذف الدفعة';
-
-  @override
-  String get pantryBatchQtyRequired => 'الكمية مطلوبة';
-
-  @override
-  String get pantryBatchQtyMustBePositive => 'يجب أن تكون الكمية أكبر من صفر';
-
-  @override
-  String get pantryBatchPriceInvalid => 'أدخل سعرًا صحيحًا';
-
-  @override
-  String get pantryBatchUpdated => 'تم تحديث الدفعة';
-
-  @override
-  String pantryBatchPurchasedOn(String date) {
-    return 'تم الشراء في $date';
-  }
-
-  @override
-  String pantrySuppliesDetailStockThreshold(int threshold, String unit) {
-    return 'تنبيه عند انخفاض المخزون عن $threshold $unit';
-  }
-
-  @override
-  String get pantrySuppliesDetailLastRestocked => 'آخر إعادة تخزين';
-
-  @override
-  String get pantrySuppliesDetailLastConsumed => 'آخر استهلاك';
-
-  @override
-  String get pantrySuppliesDetailNever => 'أبدًا';
-
-  @override
-  String get pantrySuppliesDetailNoLocation => 'بدون موقع';
-
-  @override
-  String get pantrySuppliesDetailNoNotes => 'بدون ملاحظات';
-
-  @override
-  String get pantrySuppliesDetailRefresh => 'تحديث تفاصيل العنصر';
-
-  @override
-  String get pantrySuppliesDetailStockActionsSection => 'إجراءات المخزون';
-
-  @override
-  String pantrySuppliesDetailTotalBatches(int count) {
+  String dashboardShoppingListItemsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count دفعات',
-      one: 'دفعة واحدة',
-      zero: 'لا توجد دفعات',
+      other: '$count عناصر',
+      one: 'عنصر واحد',
+      zero: 'لا توجد عناصر',
     );
     return '$_temp0';
   }
 
   @override
-  String get shoppingListsTitle => 'قوائم التسوق';
+  String get dashboardStatsError =>
+      'تعذر تحميل إحصاءات المخزون. حاول تحديث لوحة التحكم.';
 
   @override
-  String get shoppingListNew => 'قائمة جديدة';
+  String get dashboardStatsRetry => 'إعادة تحميل إحصاءات لوحة التحكم';
 
   @override
-  String get shoppingListComplete => 'إتمام التسوق';
+  String get dashboardTitle => 'لوحة التحكم';
 
   @override
-  String get shoppingListItemsTitle => 'عناصر القائمة';
+  String get dashboardTotalItems => 'إجمالي العناصر';
 
   @override
-  String get shoppingListNotFound =>
-      'لم يتم العثور على القائمة. ربما تم حذفها.';
+  String get dashboardTotalValue => 'القيمة الإجمالية';
 
   @override
-  String get shoppingAddItem => 'إضافة عنصر';
+  String get dashboardUpcomingMaintenanceLabel => 'الصيانة القادمة';
 
   @override
-  String get shoppingStoresTitle => 'المتاجر';
+  String get dashboardWelcomeBack => 'مرحبًا بعودتك';
 
   @override
-  String get shoppingStoreNew => 'متجر جديد';
+  String get days => 'أيام';
 
   @override
-  String get shoppingTemplatesTitle => 'قوالب القوائم';
+  String get decreaseQuantityTooltip => 'تقليل الكمية';
 
   @override
-  String get shoppingAnalyticsTitle => 'تحليلات التسوق';
+  String get delete => 'حذف';
 
   @override
-  String get shoppingBudgetLabel => 'الميزانية';
+  String get deleteAttachment => 'حذف المرفق';
 
   @override
-  String get shoppingTripTitle => 'رحلة التسوق';
+  String get deleteItemAction => 'حذف العنصر';
 
   @override
-  String get recipesTitle => 'الوصفات';
+  String get deleteItemBody =>
+      'هل تريد حذف هذا العنصر من مخزونك؟ لا يمكن التراجع عن هذا الإجراء.';
 
   @override
-  String get recipesNew => 'وصفة جديدة';
+  String get deleteItemError => 'تعذر حذف العنصر';
 
   @override
-  String get recipesCategoriesTitle => 'فئات الوصفات';
+  String get deleteItemSuccess => 'تم حذف العنصر';
 
   @override
-  String get recipesTagsTitle => 'Rezept-Tags';
+  String deleteItemTitle(String itemName) {
+    return 'حذف $itemName';
+  }
 
   @override
-  String get recipeIngredientsTitle => 'المكونات';
+  String get description => 'Description';
 
   @override
-  String get recipeStepsTitle => 'الخطوات';
+  String get desktopLookupButton => 'بحث';
 
   @override
-  String get recipePhotosTitle => 'الصور';
+  String get desktopLookupEmptyValidation => 'أدخل قيمة باركود أو QR للمتابعة.';
 
   @override
-  String get recipeGalleryTitle => 'المعرض';
+  String get desktopLookupNoMatch => 'لم يتم العثور على عنصر مطابق لهذا الرمز.';
 
   @override
-  String get recipeGalleryAdd => 'إضافة صورة';
+  String get desktopScannerBody =>
+      'استخدم البحث اليدوي على سطح المكتب بإدخال قيمة باركود أو QR.';
 
   @override
-  String get recipeGallerySetCover => 'تعيين كغلاف';
+  String get desktopScannerTitle => 'المسح بالكاميرا متاح على الأجهزة المحمولة';
 
   @override
-  String get recipeGalleryEditCaption => 'تعديل وصف الصورة';
+  String get dismiss => 'إخفاء';
 
   @override
-  String get recipeGalleryReplaceImage => 'استبدال الصورة';
+  String get displayNameLabel => 'الاسم المعروض';
 
   @override
-  String get recipeGalleryDelete => 'حذف الصورة';
+  String get downloadAttachment => 'تنزيل المرفق';
 
   @override
-  String get recipeGalleryConfirmDeleteTitle => 'حذف الصورة؟';
+  String get drawerSubAccounts => 'الحسابات';
 
   @override
-  String get recipeGalleryConfirmDeleteBody =>
-      'ستتم إزالة هذه الصورة من معرض الوصفة.';
+  String get drawerSubBudgets => 'الميزانيات';
 
   @override
-  String get recipeGalleryCaptionHint => 'وصف الصورة (اختياري)';
+  String get drawerSubCategories => 'الفئات';
 
   @override
-  String get recipeGalleryCover => 'الغلاف';
+  String get drawerSubExpensesSub => 'المصروفات';
 
   @override
-  String get recipeGalleryReorderHint =>
-      'اضغط مطولًا لفتح القائمة واستخدم الأسهم لإعادة الترتيب';
+  String get drawerSubFormat => 'التنسيق';
 
   @override
-  String get recipeLinksAdd => 'إضافة رابط';
+  String get drawerSubLocations => 'المواقع';
 
   @override
-  String get recipeLinksUnlink => 'إلغاء الربط';
+  String get drawerSubManufacturers => 'المصنعون';
 
   @override
-  String get recipeLinksPickerTitle => 'ربط وصفة أخرى';
+  String get drawerSubMap => 'الخريطة';
 
   @override
-  String get recipeLinksPickerSearchHint => 'بحث عن وصفات…';
+  String get drawerSubMaterials => 'المواد';
 
   @override
-  String get recipeLinksEmpty => 'لا توجد وصفات';
+  String get drawerSubOverview => 'نظرة عامة';
 
   @override
-  String get recipeStepAddSubStep => 'إضافة خطوة فرعية';
+  String get drawerSubPrinters => 'الطابعات';
 
   @override
-  String get recipeStepSubStepHint => 'نص الخطوة الفرعية';
+  String get drawerSubSettings => 'الإعدادات';
 
   @override
-  String get recipeStepUploadPhoto => 'رفع صورة';
+  String get drawerSubSpools => 'البكرات / الزجاجات';
 
   @override
-  String get recipeScrapePartialWarning => 'سحب جزئي — راجع بعناية';
+  String get drawerSubStatistics => 'الإحصائيات';
 
   @override
-  String get recipeFavoriteAction => 'المفضلة';
+  String get drawerSubSubscriptions => 'الاشتراكات';
 
   @override
-  String get recipeReadinessReady => 'جاهز للطهي';
+  String get drawerSubTags => 'الوسوم';
 
   @override
-  String get recipeReadinessPartial => 'جاهز جزئيًا';
+  String get drawerSubTemplates => 'القوالب';
 
   @override
-  String get recipeReadinessMissing => 'مكونات مفقودة';
+  String get drawerSubTransactions => 'المعاملات';
 
   @override
-  String get recipeReadinessNeedsLinking => 'يحتاج إلى ربط';
+  String get duplicateItemConfirm => 'تكرار';
 
   @override
-  String get recipeAddToShoppingList => 'إضافة إلى قائمة التسوق';
+  String get duplicateItemCopyAttachments => 'نسخ المرفقات';
 
   @override
-  String get recipeScrapeSaveButton => 'حفظ الوصفة';
+  String get duplicateItemCopyChildren => 'نسخ العناصر الفرعية';
 
   @override
-  String get mealPlanTitle => 'خطة الوجبات';
+  String get duplicateItemCopyCustomFields => 'نسخ الحقول المخصصة';
 
   @override
-  String get mealSlotBreakfast => 'الإفطار';
+  String get duplicateItemCopyMaintenance => 'نسخ سجلات الصيانة';
 
   @override
-  String get mealSlotLunch => 'الغداء';
+  String get duplicateItemDialogBody => 'اختر ما تريد نسخه إلى العنصر الجديد.';
 
   @override
-  String get mealSlotDinner => 'العشاء';
+  String get duplicateItemDialogTitle => 'تكرار العنصر';
 
   @override
-  String get mealSlotSnack => 'وجبة خفيفة';
+  String get duplicateItemKeepOriginal => 'الاحتفاظ بالأصل';
 
   @override
-  String get foodDashboardTitle => 'Pantry';
+  String get duplicateItemMenuLabel => 'تكرار العنصر';
 
   @override
-  String get foodDashboardLoading => 'Loading pantry...';
+  String get duplicateItemNameSuffix => 'لاحقة الاسم';
 
   @override
-  String get foodDashboardError => 'Could not load pantry. Try again.';
+  String get duplicateItemQuantityBehavior => 'الكمية';
 
   @override
-  String get foodDashboardRefreshing => 'Refreshing pantry';
+  String get duplicateItemQuantityKeep => 'الاحتفاظ بالكمية الأصلية';
+
+  @override
+  String get duplicateItemQuantityReset => 'إعادة الضبط إلى 1';
+
+  @override
+  String get edit => 'تعديل';
+
+  @override
+  String get editProfileAction => 'تعديل';
+
+  @override
+  String get editProfileError =>
+      'تعذّر على هومي تحديث ملفك الشخصي. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get editProfileTitle => 'تعديل الملف الشخصي';
+
+  @override
+  String get email => 'البريد الإلكتروني';
+
+  @override
+  String get emailAddressLabel => 'البريد الإلكتروني';
+
+  @override
+  String get emailInvalidFormat => 'أدخل عنوان بريد إلكتروني صالح';
+
+  @override
+  String get emptyInventoryScreensBody =>
+      'الأساس جاهز. ستظهر شاشات الميزات في المراحل التالية.';
+
+  @override
+  String get emptyInventoryScreensTitle => 'لا توجد شاشات مخزون بعد';
+
+  @override
+  String get equipmentModule => 'المعدات';
+
+  @override
+  String get error => 'Error';
+
+  @override
+  String get expensesAddCategoryCta => 'إضافة فئة';
+
+  @override
+  String get expensesAddCategoryTitle => 'إضافة فئة';
+
+  @override
+  String get expensesAddCategoryTooltip => 'إضافة فئة';
+
+  @override
+  String get expensesAddExplorerCta => 'مستكشف جديد';
+
+  @override
+  String get expensesAddTagCta => 'إضافة وسم';
+
+  @override
+  String get expensesAddTagGroupCta => 'إضافة مجموعة';
+
+  @override
+  String get expensesAddTemplateCta => 'إضافة قالب';
+
+  @override
+  String get expensesAddWalletCta => 'إضافة محفظة';
+
+  @override
+  String get expensesAddWalletTitle => 'إضافة محفظة';
+
+  @override
+  String get expensesAddWalletTooltip => 'إضافة محفظة';
+
+  @override
+  String get expensesArchivedBadge => 'مؤرشفة';
+
+  @override
+  String get expensesArchiveWalletBody =>
+      'المحافظ المؤرشفة مخفية من العروض النشطة. يمكنك إلغاء الأرشفة في أي وقت.';
+
+  @override
+  String get expensesArchiveWalletCancel => 'الاحتفاظ بالمحفظة';
+
+  @override
+  String get expensesArchiveWalletConfirm => 'أرشفة المحفظة';
+
+  @override
+  String get expensesArchiveWalletError => 'تعذّر أرشفة المحفظة. حاول مجدداً.';
+
+  @override
+  String get expensesArchiveWalletTitle => 'أرشفة المحفظة؟';
+
+  @override
+  String get expensesArchiveWalletTooltip => 'أرشفة المحفظة';
+
+  @override
+  String get expensesBudgetAddTitle => 'ميزانية جديدة';
+
+  @override
+  String get expensesBudgetAlertThresholdHint => 'مثال: 0.75 لـ 75%';
+
+  @override
+  String get expensesBudgetAlertThresholdLabel => 'تنبيه عند';
+
+  @override
+  String get expensesBudgetAmountInvalid => 'أدخل مبلغاً موجباً صحيحاً';
+
+  @override
+  String get expensesBudgetAmountLabel => 'المبلغ';
+
+  @override
+  String get expensesBudgetCategoryLabel => 'الفئة';
+
+  @override
+  String get expensesBudgetCategoryRequired => 'اختر فئة';
+
+  @override
+  String get expensesBudgetCurrencyLabel => 'العملة';
+
+  @override
+  String get expensesBudgetDeleteBody => 'سيؤدي ذلك إلى حذف الميزانية نهائياً.';
+
+  @override
+  String get expensesBudgetDeleteCancel => 'إبقاء';
+
+  @override
+  String get expensesBudgetDeleteConfirm => 'حذف';
+
+  @override
+  String get expensesBudgetDeletedSuccess => 'تم حذف الميزانية';
+
+  @override
+  String get expensesBudgetDeleteError => 'تعذّر حذف الميزانية. حاول مجدداً.';
+
+  @override
+  String get expensesBudgetDeleteTitle => 'حذف الميزانية';
+
+  @override
+  String get expensesBudgetEditTitle => 'تعديل الميزانية';
+
+  @override
+  String get expensesBudgetEndDateLabel => 'تاريخ النهاية';
+
+  @override
+  String get expensesBudgetLimitInvalid => 'أدخل مبلغاً صحيحاً وموجباً';
+
+  @override
+  String get expensesBudgetLimitLabel => 'حد الإنفاق';
+
+  @override
+  String get expensesBudgetLimitRequired => 'حد الإنفاق مطلوب';
+
+  @override
+  String get expensesBudgetListEmpty => 'لا توجد ميزانيات بعد';
+
+  @override
+  String get expensesBudgetListEmptyBody => 'أنشئ ميزانية لبدء تتبع إنفاقك.';
+
+  @override
+  String get expensesBudgetListLoadError =>
+      'تعذّر تحميل الميزانيات. حاول مجدداً.';
+
+  @override
+  String get expensesBudgetNameLabel => 'اسم الميزانية';
+
+  @override
+  String get expensesBudgetNameRequired => 'الاسم مطلوب';
+
+  @override
+  String get expensesBudgetPeriodCustom => 'مخصص';
+
+  @override
+  String get expensesBudgetPeriodEndLabel => 'نهاية الفترة (YYYY-MM-DD)';
+
+  @override
+  String get expensesBudgetPeriodLabel => 'الفترة';
+
+  @override
+  String get expensesBudgetPeriodMonthly => 'شهري';
+
+  @override
+  String get expensesBudgetPeriodStartLabel => 'بداية الفترة (YYYY-MM-DD)';
+
+  @override
+  String get expensesBudgetPeriodWeekly => 'أسبوعي';
+
+  @override
+  String expensesBudgetProgressLabel(String percent) {
+    return '$percent% مستخدم';
+  }
+
+  @override
+  String expensesBudgetProgressOf(String current, String limit) {
+    return '$current من $limit';
+  }
+
+  @override
+  String get expensesBudgetRepeatCycleLabel => 'التكرار';
+
+  @override
+  String get expensesBudgetRolloverLabel => 'ترحيل الميزانية غير المستخدمة';
+
+  @override
+  String get expensesBudgetSave => 'حفظ الميزانية';
+
+  @override
+  String get expensesBudgetSavedSuccess => 'تم حفظ الميزانية';
+
+  @override
+  String get expensesBudgetSaveError => 'تعذّر حفظ الميزانية. حاول مجدداً.';
+
+  @override
+  String get expensesBudgetsEmpty => 'No active budgets.';
+
+  @override
+  String get expensesBudgetsManage => 'Manage';
+
+  @override
+  String get expensesBudgetStartDateLabel => 'تاريخ البداية';
+
+  @override
+  String get expensesBudgetsTitle => 'Budgets';
+
+  @override
+  String get expensesBudgetTitle => 'الميزانيات';
+
+  @override
+  String get expensesBudgetUpdatedSuccess => 'تم تحديث الميزانية';
+
+  @override
+  String get expensesCalculatorConfirm => 'استخدام النتيجة';
+
+  @override
+  String get expensesCalculatorTitle => 'الحاسبة';
+
+  @override
+  String get expensesCategoriesEmpty => 'لا توجد فئات بعد';
+
+  @override
+  String get expensesCategoriesEmptyBody => 'أضف فئات لتنظيم نفقاتك.';
+
+  @override
+  String get expensesCategoriesLoadError => 'تعذّر تحميل الفئات. حاول مجدداً.';
+
+  @override
+  String get expensesCategoriesTitle => 'الفئات';
+
+  @override
+  String expensesCategoryChildCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count فئات فرعية',
+      one: 'فئة فرعية واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get expensesCategoryColorLabel => 'اللون';
+
+  @override
+  String get expensesCategoryIconLabel => 'الأيقونة';
+
+  @override
+  String get expensesCategoryInvalidParent =>
+      'لا يمكن تعيين هذه الفئة كفئة أم لنفسها';
+
+  @override
+  String get expensesCategoryNameHint => 'مثال: البقالة';
+
+  @override
+  String get expensesCategoryNameLabel => 'الاسم';
+
+  @override
+  String get expensesCategoryNameRequired => 'الاسم مطلوب';
+
+  @override
+  String get expensesCategoryNoParent => 'لا شيء (فئة رئيسية)';
+
+  @override
+  String get expensesCategoryParentLabel => 'الفئة الأم';
+
+  @override
+  String get expensesCategoryReorderEmpty => 'لا توجد فئات لإعادة ترتيبها';
+
+  @override
+  String get expensesCategoryReorderTitle => 'إعادة ترتيب الفئات';
+
+  @override
+  String get expensesCategoryResetDefaults => 'إعادة التعيين إلى الافتراضي';
+
+  @override
+  String get expensesCategoryResetDefaultsConfirm =>
+      'سيؤدي ذلك إلى استبدال جميع الفئات بالمجموعة الافتراضية. هل تريد المتابعة؟';
+
+  @override
+  String get expensesCategorySave => 'حفظ الفئة';
+
+  @override
+  String get expensesCategorySaveChanges => 'حفظ التغييرات';
+
+  @override
+  String get expensesCategorySavedSuccess => 'تم حفظ الفئة';
+
+  @override
+  String get expensesCategorySaveError => 'تعذّر حفظ الفئة. حاول مجدداً.';
+
+  @override
+  String get expensesCategoryUpdatedSuccess => 'تم حفظ التغييرات';
+
+  @override
+  String get expensesDashboardActiveBudgets => 'Budgets';
+
+  @override
+  String get expensesDashboardEmpty =>
+      'No expenses yet — tap + to add a transaction.';
+
+  @override
+  String get expensesDashboardLowestBalance => 'Lowest balance';
+
+  @override
+  String get expensesDashboardNetThisMonth => 'This month';
+
+  @override
+  String get expensesDashboardRetry => 'Retry';
+
+  @override
+  String get expensesDashboardSeeAll => 'See all';
+
+  @override
+  String get expensesDashboardTitle => 'Expenses';
+
+  @override
+  String get expensesDebtAddTitle => 'دين جديد';
+
+  @override
+  String get expensesDebtAmountInvalid => 'أدخل مبلغاً صحيحاً وموجباً';
+
+  @override
+  String get expensesDebtAmountLabel => 'المبلغ';
+
+  @override
+  String get expensesDebtAmountRequired => 'المبلغ مطلوب';
+
+  @override
+  String get expensesDebtCounterpartyHint => 'اسم الشخص أو المنظمة';
+
+  @override
+  String get expensesDebtCounterpartyLabel => 'الطرف المقابل';
+
+  @override
+  String get expensesDebtCounterpartyRequired => 'اسم الطرف المقابل مطلوب';
+
+  @override
+  String get expensesDebtCurrencyLabel => 'العملة';
+
+  @override
+  String get expensesDebtCurrencyRequired => 'العملة مطلوبة';
+
+  @override
+  String get expensesDebtDeleteBody => 'سيؤدي ذلك إلى حذف سجل الدين نهائياً.';
+
+  @override
+  String get expensesDebtDeleteConfirm => 'حذف';
+
+  @override
+  String get expensesDebtDeletedSuccess => 'تم حذف الدين';
+
+  @override
+  String get expensesDebtDeleteError => 'تعذّر حذف الدين. حاول مجدداً.';
+
+  @override
+  String get expensesDebtDeleteTitle => 'حذف الدين';
+
+  @override
+  String get expensesDebtDirectionIOwe => 'أنا مدين';
+
+  @override
+  String get expensesDebtDirectionLabel => 'الاتجاه';
+
+  @override
+  String get expensesDebtDirectionOwedToMe => 'مستحق لي';
+
+  @override
+  String get expensesDebtDueDateLabel => 'تاريخ الاستحقاق';
+
+  @override
+  String get expensesDebtEditTitle => 'تعديل الدين';
+
+  @override
+  String get expensesDebtListEmpty => 'لا توجد ديون مسجّلة';
+
+  @override
+  String get expensesDebtListEmptyBody =>
+      'تتبع الأموال التي تدين بها أو المستحقة لك.';
+
+  @override
+  String get expensesDebtListLoadError => 'تعذّر تحميل الديون. حاول مجدداً.';
+
+  @override
+  String get expensesDebtNotesLabel => 'ملاحظات';
+
+  @override
+  String get expensesDebtSave => 'حفظ الدين';
+
+  @override
+  String get expensesDebtSavedSuccess => 'تم حفظ الدين';
+
+  @override
+  String get expensesDebtSaveError => 'تعذّر حفظ الدين. حاول مجدداً.';
+
+  @override
+  String get expensesDebtSettleBody => 'تأكيد تسوية هذا الدين.';
+
+  @override
+  String get expensesDebtSettleCancel => 'إلغاء';
+
+  @override
+  String get expensesDebtSettleConfirm => 'تسوية';
+
+  @override
+  String get expensesDebtSettledSuccess => 'تم تسجيل تسوية الدين';
+
+  @override
+  String get expensesDebtSettleError => 'تعذّر تسوية الدين. حاول مجدداً.';
+
+  @override
+  String get expensesDebtSettleTitle => 'تسجيل التسوية';
+
+  @override
+  String get expensesDebtStatusOutstanding => 'قائم';
+
+  @override
+  String get expensesDebtStatusSettled => 'مسوّى';
+
+  @override
+  String get expensesDebtTitle => 'الديون';
+
+  @override
+  String get expensesDebtUpdatedSuccess => 'تم تحديث الدين';
+
+  @override
+  String get expensesDeleteCategoryBody => 'لا يمكن التراجع عن هذا.';
+
+  @override
+  String get expensesDeleteCategoryBodyWithTransactions =>
+      'لا يمكن التراجع عن هذا. ستصبح المعاملات الموجودة بدون فئة.';
+
+  @override
+  String get expensesDeleteCategoryCancel => 'الاحتفاظ بالفئة';
+
+  @override
+  String get expensesDeleteCategoryConfirm => 'حذف الفئة';
+
+  @override
+  String get expensesDeleteCategoryError => 'تعذّر حذف الفئة. حاول مجدداً.';
+
+  @override
+  String get expensesDeleteCategorySuccess => 'تم حذف الفئة';
+
+  @override
+  String get expensesDeleteCategoryTitle => 'حذف الفئة؟';
+
+  @override
+  String get expensesDeleteTagCancel => 'إبقاء الوسم';
+
+  @override
+  String get expensesDeleteTagConfirm => 'حذف الوسم';
+
+  @override
+  String get expensesDeleteTagGroupBody =>
+      'ستبقى الوسوم داخل المجموعة لكنها تصبح غير مرتبطة.';
+
+  @override
+  String get expensesDeleteTagGroupCancel => 'إبقاء المجموعة';
+
+  @override
+  String get expensesDeleteTagGroupConfirm => 'حذف المجموعة';
+
+  @override
+  String get expensesDeleteTagGroupTitle => 'حذف مجموعة الوسوم؟';
+
+  @override
+  String get expensesDeleteTagTitle => 'حذف الوسم؟';
+
+  @override
+  String get expensesDeleteWalletBody =>
+      'لا يمكن التراجع عن هذا. ستُحذف جميع بيانات المحفظة.';
+
+  @override
+  String get expensesDeleteWalletCancel => 'الاحتفاظ بالمحفظة';
+
+  @override
+  String get expensesDeleteWalletConfirm => 'حذف المحفظة';
+
+  @override
+  String get expensesDeleteWalletTitle => 'حذف المحفظة؟';
+
+  @override
+  String get expensesDeleteWalletTooltip => 'حذف المحفظة';
+
+  @override
+  String get expensesEditCategoryTitle => 'تعديل الفئة';
+
+  @override
+  String get expensesEditTemplateCta => 'تعديل القالب';
+
+  @override
+  String get expensesEditWalletTitle => 'تعديل المحفظة';
+
+  @override
+  String get expensesEditWalletTooltip => 'تعديل المحفظة';
+
+  @override
+  String get expensesEventAddTitle => 'حدث جديد';
+
+  @override
+  String get expensesEventDeleteBody =>
+      'سيتم حذف الحدث. لن تُحذف المعاملات المرتبطة به.';
+
+  @override
+  String get expensesEventDeleteConfirm => 'حذف';
+
+  @override
+  String get expensesEventDeletedSuccess => 'تم حذف الحدث';
+
+  @override
+  String get expensesEventDeleteError => 'تعذّر حذف الحدث. حاول مجدداً.';
+
+  @override
+  String get expensesEventDeleteTitle => 'حذف الحدث';
+
+  @override
+  String get expensesEventDescriptionLabel => 'الوصف';
+
+  @override
+  String get expensesEventEditTitle => 'تعديل الحدث';
+
+  @override
+  String get expensesEventEndDateLabel => 'تاريخ النهاية';
+
+  @override
+  String get expensesEventLinkedTransactionsEmpty =>
+      'لا توجد معاملات مرتبطة بعد';
+
+  @override
+  String get expensesEventLinkedTransactionsLabel => 'المعاملات المرتبطة';
+
+  @override
+  String get expensesEventLinkError => 'تعذّر ربط المعاملة. حاول مجدداً.';
+
+  @override
+  String get expensesEventLinkSuccess => 'تم ربط المعاملة';
+
+  @override
+  String get expensesEventLinkTransactionsDone => 'تم';
+
+  @override
+  String get expensesEventLinkTransactionsTitle => 'ربط المعاملات';
+
+  @override
+  String get expensesEventListEmpty => 'لا توجد أحداث بعد';
+
+  @override
+  String get expensesEventListEmptyBody =>
+      'أنشئ حدثاً لتجميع المعاملات ذات الصلة.';
+
+  @override
+  String get expensesEventListLoadError => 'تعذّر تحميل الأحداث. حاول مجدداً.';
+
+  @override
+  String get expensesEventNameLabel => 'اسم الحدث';
+
+  @override
+  String get expensesEventNameRequired => 'اسم الحدث مطلوب';
+
+  @override
+  String get expensesEventSave => 'حفظ الحدث';
+
+  @override
+  String get expensesEventSavedSuccess => 'تم حفظ الحدث';
+
+  @override
+  String get expensesEventSaveError => 'تعذّر حفظ الحدث. حاول مجدداً.';
+
+  @override
+  String get expensesEventStartDateLabel => 'تاريخ البداية';
+
+  @override
+  String get expensesEventTitle => 'الأحداث المالية';
+
+  @override
+  String get expensesEventTotalSpendLabel => 'إجمالي الإنفاق';
+
+  @override
+  String get expensesEventUnlinkError =>
+      'تعذّر إلغاء ربط المعاملة. حاول مجدداً.';
+
+  @override
+  String get expensesEventUnlinkSuccess => 'تم إلغاء ربط المعاملة';
+
+  @override
+  String get expensesEventUpdatedSuccess => 'تم تحديث الحدث';
+
+  @override
+  String get expensesExchangeRateHistoryCta => 'السجل';
+
+  @override
+  String get expensesExchangeRateHistoryEmpty => 'لا يوجد سجل بعد';
+
+  @override
+  String get expensesExchangeRateHistoryTitle => 'سعر الصرف السابق';
+
+  @override
+  String get expensesExchangeRateLoadError => 'تعذّر تحميل أسعار الصرف.';
+
+  @override
+  String get expensesExchangeRateRangeChip1Y => 'سنة';
+
+  @override
+  String get expensesExchangeRateRangeChip24H => '٢٤س';
+
+  @override
+  String get expensesExchangeRateRangeChip30D => '٣٠ي';
+
+  @override
+  String get expensesExchangeRateRangeChip7D => '٧ي';
+
+  @override
+  String get expensesExchangeRateRangeChip90D => '٩٠ي';
+
+  @override
+  String get expensesExchangeRateRefreshCta => 'تحديث';
+
+  @override
+  String get expensesExchangeRateRefreshError =>
+      'تعذّر التحديث من المصدر. حاول لاحقاً.';
+
+  @override
+  String expensesExchangeRateRefreshSuccess(int count, String s) {
+    return 'تم التحديث من $count مصدر$s';
+  }
+
+  @override
+  String get expensesExchangeRatesEmpty => 'لا توجد أسعار صرف بعد';
+
+  @override
+  String get expensesExchangeRatesEmptyBody =>
+      'حدّث الأسعار بعد إضافة حسابات بعملات مختلفة.';
+
+  @override
+  String get expensesExchangeRateSetCancel => 'إلغاء';
+
+  @override
+  String get expensesExchangeRateSetCta => 'تخصيص';
+
+  @override
+  String get expensesExchangeRateSetDialogTitle => 'تخصيص سعر الصرف';
+
+  @override
+  String get expensesExchangeRateSetFromLabel => 'من';
+
+  @override
+  String get expensesExchangeRateSetRateHint => 'مثال: 1.10';
+
+  @override
+  String get expensesExchangeRateSetRateLabel => 'السعر';
+
+  @override
+  String get expensesExchangeRateSetRequired => 'الحقول من وإلى والسعر مطلوبة.';
+
+  @override
+  String get expensesExchangeRateSetSave => 'حفظ';
+
+  @override
+  String get expensesExchangeRateSetSaved => 'تم حفظ السعر المخصص';
+
+  @override
+  String get expensesExchangeRateSetSaveError => 'تعذّر حفظ السعر المخصص.';
+
+  @override
+  String get expensesExchangeRateSetToLabel => 'إلى';
+
+  @override
+  String get expensesExchangeRateSourceCustom => 'مخصص';
+
+  @override
+  String get expensesExchangeRatesTitle => 'أسعار الصرف';
+
+  @override
+  String get expensesExplorerCancel => 'إلغاء';
+
+  @override
+  String get expensesExplorerChartTypeAsset => 'اتجاهات الأصول';
+
+  @override
+  String get expensesExplorerChartTypeCategory => 'توزيع الفئات';
+
+  @override
+  String get expensesExplorerChartTypeHeatmap => 'خريطة النشاط الحرارية';
+
+  @override
+  String get expensesExplorerChartTypeLabel => 'نوع الرسم البياني';
+
+  @override
+  String get expensesExplorerChartTypeSankey => 'تدفق الدخل → المصروف';
+
+  @override
+  String get expensesExplorerChartTypeTrend => 'الاتجاه الشهري';
+
+  @override
+  String get expensesExplorerDeleteConfirmBody =>
+      'سيؤدي ذلك إلى إزالة المستكشف ونتائجه نهائيًا.';
+
+  @override
+  String get expensesExplorerDeleteConfirmTitle => 'حذف المستكشف؟';
+
+  @override
+  String get expensesExplorerDeleteCta => 'حذف';
+
+  @override
+  String get expensesExplorerDescriptionLabel => 'الوصف (اختياري)';
+
+  @override
+  String get expensesExplorerDisplayOrderLabel => 'ترتيب العرض';
+
+  @override
+  String get expensesExplorerEndTimeLabel => 'تاريخ الانتهاء';
+
+  @override
+  String get expensesExplorerFavoriteLabel => 'وضع علامة كمفضلة';
+
+  @override
+  String get expensesExplorerFormCreateTitle => 'مستكشف جديد';
+
+  @override
+  String get expensesExplorerFormEditTitle => 'تعديل المستكشف';
+
+  @override
+  String get expensesExplorerNameLabel => 'الاسم';
+
+  @override
+  String get expensesExplorerPinnedLabel => 'تثبيت في الأعلى';
+
+  @override
+  String get expensesExplorerResultsColumnCount => 'العدد';
+
+  @override
+  String get expensesExplorerResultsColumnDimension => 'البُعد';
+
+  @override
+  String get expensesExplorerResultsColumnExpense => 'المصروف';
+
+  @override
+  String get expensesExplorerResultsColumnIncome => 'الدخل';
+
+  @override
+  String get expensesExplorerResultsColumnNet => 'الصافي';
+
+  @override
+  String get expensesExplorerResultsEmpty => 'لا توجد نتائج بعد';
+
+  @override
+  String get expensesExplorerResultsEmptyBody =>
+      'أعد تشغيل هذا المستكشف لملء الصفوف.';
+
+  @override
+  String get expensesExplorerResultsLoadError => 'تعذّر تحميل النتائج.';
+
+  @override
+  String get expensesExplorerResultsRerun => 'إعادة التشغيل';
+
+  @override
+  String get expensesExplorerResultsTitle => 'نتائج المستكشف';
+
+  @override
+  String get expensesExplorerSave => 'حفظ';
+
+  @override
+  String get expensesExplorerSaveError => 'تعذّر حفظ المستكشف.';
+
+  @override
+  String get expensesExplorersEmpty => 'لا توجد مستكشفات بعد';
+
+  @override
+  String get expensesExplorersEmptyBody =>
+      'احفظ استعلام إحصاءات كمستشف وأعد تشغيله من هنا في أي وقت.';
+
+  @override
+  String get expensesExplorersLoadError => 'تعذّر تحميل المستكشفات.';
+
+  @override
+  String get expensesExplorerStartTimeLabel => 'تاريخ البدء';
+
+  @override
+  String get expensesExplorersTitle => 'المستكشفات';
+
+  @override
+  String get expensesExplorerTypeLabel => 'نوع المعاملة';
+
+  @override
+  String get expensesFormatCalendarGregorian => 'ميلادي';
+
+  @override
+  String get expensesFormatCalendarJalali => 'هجري شمسي';
+
+  @override
+  String get expensesFormatCalendarLabel => 'نظام التقويم';
+
+  @override
+  String get expensesFormatCalendarLunar => 'تعليق قمري';
+
+  @override
+  String get expensesFormatDateFormatHelper => 'مثال: yyyy-MM-dd أو dd/MM/yyyy';
+
+  @override
+  String get expensesFormatDateFormatLabel => 'تنسيق التاريخ';
+
+  @override
+  String get expensesFormatDateSection => 'التاريخ والوقت';
+
+  @override
+  String get expensesFormatDecimalPrecisionLabel => 'دقة الكسور العشرية';
+
+  @override
+  String get expensesFormatFirstDayLabel => 'أول يوم في الأسبوع';
+
+  @override
+  String get expensesFormatFirstDayMonday => 'الإثنين';
+
+  @override
+  String get expensesFormatFirstDaySunday => 'الأحد';
+
+  @override
+  String get expensesFormatFiscalYearNone => 'غير محدد';
+
+  @override
+  String get expensesFormatFiscalYearSection => 'السنة المالية';
+
+  @override
+  String get expensesFormatFiscalYearStartLabel => 'شهر بداية السنة المالية';
+
+  @override
+  String get expensesFormatLoadError => 'تعذّر تحميل تفضيلات التنسيق.';
+
+  @override
+  String get expensesFormatNegativeFormatLabel => 'تنسيق الأرقام السالبة';
+
+  @override
+  String get expensesFormatNegativeMinus => '-10';
+
+  @override
+  String get expensesFormatNegativeNone => '10';
+
+  @override
+  String get expensesFormatNegativeParens => '(10)';
+
+  @override
+  String get expensesFormatNumberFormatHelper => 'مثال: 1,234.56';
+
+  @override
+  String get expensesFormatNumberFormatLabel => 'تنسيق الأرقام';
+
+  @override
+  String get expensesFormatNumberSection => 'الأرقام';
+
+  @override
+  String get expensesFormatSavedSuccess => 'تم حفظ تفضيلات التنسيق';
+
+  @override
+  String get expensesFormatSaveError => 'تعذّر حفظ تفضيلات التنسيق.';
+
+  @override
+  String get expensesFormatTime12h => '12 ساعة';
+
+  @override
+  String get expensesFormatTime24h => '24 ساعة';
+
+  @override
+  String get expensesFormatTimeFormatLabel => 'تنسيق الوقت';
+
+  @override
+  String get expensesFormatTitle => 'تفضيلات التنسيق';
+
+  @override
+  String get expensesImportAccountIdLabel => 'معرّف الحساب';
+
+  @override
+  String get expensesImportBatchesEmpty => 'لا توجد دفعات استيراد بعد.';
+
+  @override
+  String get expensesImportBatchesLoadError => 'تعذّر تحميل دفعات الاستيراد.';
+
+  @override
+  String get expensesImportConfirmError => 'تعذّر تنفيذ الاستيراد.';
+
+  @override
+  String get expensesImportEmptyPreview =>
+      'لا توجد معاينة بعد. اختر ملفاً ثم اضغط معاينة.';
+
+  @override
+  String get expensesImportFormatLabel => 'الصيغة';
+
+  @override
+  String get expensesImportPickFile => 'اختر ملفاً';
+
+  @override
+  String get expensesImportPickFileHint => 'اختر ملف CSV / OFX / QIF من جهازك.';
+
+  @override
+  String get expensesImportPreviewError => 'تعذّر معاينة الملف.';
+
+  @override
+  String expensesImportResultSummary(
+    Object failed,
+    Object inserted,
+    Object skipped,
+  ) {
+    return 'تم استيراد $inserted، تم تخطي $skipped، فشل $failed';
+  }
+
+  @override
+  String get expensesImportRollback => 'تراجع';
+
+  @override
+  String get expensesImportRollbackConfirm =>
+      'هل تريد التراجع عن هذه الدفعة؟ سيتم حذف كل المعاملات المستوردة.';
+
+  @override
+  String expensesImportRollbackDone(Object count) {
+    return 'تم التراجع عن $count معاملة.';
+  }
+
+  @override
+  String get expensesImportRuleCancel => 'إلغاء';
+
+  @override
+  String get expensesImportRuleCategoryLabel => 'معرّف التصنيف (اختياري)';
+
+  @override
+  String get expensesImportRuleDelete => 'حذف';
+
+  @override
+  String get expensesImportRuleDeleted => 'تم حذف القاعدة';
+
+  @override
+  String get expensesImportRuleEdit => 'تعديل القاعدة';
+
+  @override
+  String get expensesImportRuleNew => 'قاعدة جديدة';
+
+  @override
+  String get expensesImportRulePatternHint => 'مثال: *amazon*';
+
+  @override
+  String get expensesImportRulePatternLabel => 'نمط المستفيد';
+
+  @override
+  String get expensesImportRulePriorityLabel => 'الأولوية';
+
+  @override
+  String get expensesImportRuleSave => 'حفظ';
+
+  @override
+  String get expensesImportRuleSaved => 'تم حفظ القاعدة';
+
+  @override
+  String get expensesImportRuleSaveError => 'تعذّر حفظ القاعدة.';
+
+  @override
+  String get expensesImportRulesEmpty => 'لا توجد قواعد استيراد بعد.';
+
+  @override
+  String get expensesImportRulesLoadError => 'تعذّر تحميل قواعد الاستيراد.';
+
+  @override
+  String get expensesImportRunConfirm => 'تأكيد الاستيراد';
+
+  @override
+  String get expensesImportRunPreview => 'معاينة';
+
+  @override
+  String get expensesImportTabBatches => 'الدفعات';
+
+  @override
+  String get expensesImportTabPreview => 'معاينة';
+
+  @override
+  String get expensesImportTabRules => 'القواعد';
+
+  @override
+  String get expensesImportTemplateDownload => 'تنزيل قالب CSV';
+
+  @override
+  String get expensesImportTitle => 'استيراد';
+
+  @override
+  String get expensesLowBalanceTitle => 'Low balance';
+
+  @override
+  String get expensesMapLoadError => 'تعذّر تحميل نقاط الخريطة.';
+
+  @override
+  String get expensesMapOpenExternal => 'فتح في OpenStreetMap';
+
+  @override
+  String get expensesMapPointsEmpty => 'لا توجد معاملات جغرافية بعد.';
+
+  @override
+  String get expensesMapTitle => 'عرض الخريطة';
+
+  @override
+  String get expensesMcpCapabilitiesSection => 'الإمكانات';
+
+  @override
+  String get expensesMcpConnectHelpBody =>
+      'أرسل طلبات JSON-RPC 2.0 POST مع رمز Bearer في ترويسة Authorization. استخدم \'tools/list\' لاكتشاف الأدوات و\'tools/call\' لتنفيذها.';
+
+  @override
+  String get expensesMcpCopyEndpoint => 'نسخ نقطة النهاية';
+
+  @override
+  String get expensesMcpEndpointSection => 'نقطة النهاية';
+
+  @override
+  String get expensesMcpHowToConnectSection => 'كيفية الاتصال';
+
+  @override
+  String get expensesMcpNoTools => 'لا توجد أدوات يُبلّغ عنها الخادم.';
+
+  @override
+  String get expensesMcpProtocolSection => 'البروتوكول';
+
+  @override
+  String get expensesMcpProtocolVersion => 'إصدار JSON-RPC';
+
+  @override
+  String get expensesMcpSampleRequest => 'طلب نموذجي';
+
+  @override
+  String get expensesMcpTitle => 'MCP (مساعدو الذكاء الاصطناعي)';
+
+  @override
+  String get expensesModule => 'المصروفات';
+
+  @override
+  String get expensesPictureDeleteBody =>
+      'This picture will be permanently deleted.';
+
+  @override
+  String get expensesPictureDeleteCancel => 'Cancel';
+
+  @override
+  String get expensesPictureDeleteConfirm => 'Delete';
+
+  @override
+  String get expensesPictureDeleteError =>
+      'Could not delete picture. Try again.';
+
+  @override
+  String get expensesPictureDeleteTitle => 'Remove Picture';
+
+  @override
+  String get expensesPicturesAddCamera => 'Take Photo';
+
+  @override
+  String get expensesPicturesAddGallery => 'Add from Gallery';
+
+  @override
+  String get expensesPicturesEmpty => 'No pictures yet';
+
+  @override
+  String get expensesPicturesLoadError => 'Could not load pictures. Try again.';
+
+  @override
+  String get expensesPicturesTitle => 'Pictures';
+
+  @override
+  String get expensesPictureUploadError =>
+      'Could not upload picture. Try again.';
+
+  @override
+  String get expensesReceiptScan => 'Scan Receipt';
+
+  @override
+  String get expensesReceiptScanError => 'Could not read receipt. Try again.';
+
+  @override
+  String get expensesReceiptScanned => 'Receipt fields prefilled';
+
+  @override
+  String get expensesReceiptScanning => 'Reading receipt…';
+
+  @override
+  String get expensesRecentEmpty => 'No transactions yet.';
+
+  @override
+  String get expensesRecentTitle => 'Recent';
+
+  @override
+  String get expensesRecurringAddTitle => 'قاعدة جديدة';
+
+  @override
+  String get expensesRecurringAmountInvalid => 'أدخل مبلغاً صحيحاً وموجباً';
+
+  @override
+  String get expensesRecurringAmountLabel => 'المبلغ';
+
+  @override
+  String get expensesRecurringAmountRequired => 'المبلغ مطلوب';
+
+  @override
+  String get expensesRecurringCategoryLabel => 'الفئة';
+
+  @override
+  String get expensesRecurringDeleteBody =>
+      'سيؤدي ذلك إلى حذف القاعدة المتكررة نهائياً.';
+
+  @override
+  String get expensesRecurringDeleteConfirm => 'حذف';
+
+  @override
+  String get expensesRecurringDeletedSuccess => 'تم حذف القاعدة';
+
+  @override
+  String get expensesRecurringDeleteError => 'تعذّر حذف القاعدة. حاول مجدداً.';
+
+  @override
+  String get expensesRecurringDeleteTitle => 'حذف القاعدة';
+
+  @override
+  String get expensesRecurringEditTitle => 'تعديل القاعدة';
+
+  @override
+  String get expensesRecurringListEmpty => 'لا توجد قواعد متكررة بعد';
+
+  @override
+  String get expensesRecurringListEmptyBody =>
+      'أنشئ قاعدة لترحيل المعاملات تلقائياً وفق جدول زمني.';
+
+  @override
+  String get expensesRecurringListLoadError =>
+      'تعذّر تحميل القواعد المتكررة. حاول مجدداً.';
+
+  @override
+  String get expensesRecurringNextRunLabel => 'التشغيل التالي';
+
+  @override
+  String get expensesRecurringNotesLabel => 'ملاحظات';
+
+  @override
+  String get expensesRecurringPause => 'إيقاف مؤقت';
+
+  @override
+  String get expensesRecurringPausedSuccess => 'تم إيقاف القاعدة مؤقتاً';
+
+  @override
+  String get expensesRecurringPauseError =>
+      'تعذّر تحديث حالة القاعدة. حاول مجدداً.';
+
+  @override
+  String get expensesRecurringPayeeLabel => 'الدافع/المستفيد';
+
+  @override
+  String get expensesRecurringResume => 'استئناف';
+
+  @override
+  String get expensesRecurringResumedSuccess => 'تم استئناف القاعدة';
+
+  @override
+  String get expensesRecurringSave => 'حفظ القاعدة';
+
+  @override
+  String get expensesRecurringSavedSuccess => 'تم حفظ القاعدة';
+
+  @override
+  String get expensesRecurringSaveError => 'تعذّر حفظ القاعدة. حاول مجدداً.';
+
+  @override
+  String get expensesRecurringScheduleDaily => 'يومي';
+
+  @override
+  String get expensesRecurringScheduleLabel => 'الجدول الزمني';
+
+  @override
+  String get expensesRecurringScheduleMonthly => 'شهري';
+
+  @override
+  String get expensesRecurringScheduleWeekly => 'أسبوعي';
+
+  @override
+  String get expensesRecurringScheduleYearly => 'سنوي';
+
+  @override
+  String get expensesRecurringStatusActive => 'نشط';
+
+  @override
+  String get expensesRecurringStatusPaused => 'موقوف مؤقتاً';
+
+  @override
+  String get expensesRecurringTitle => 'القواعد المتكررة';
+
+  @override
+  String get expensesRecurringTypeLabel => 'نوع المعاملة';
+
+  @override
+  String get expensesRecurringUpdatedSuccess => 'تم تحديث القاعدة';
+
+  @override
+  String get expensesRecurringWalletLabel => 'المحفظة';
+
+  @override
+  String get expensesRecurringWalletRequired => 'اختر محفظة';
+
+  @override
+  String get expensesStatisticsAmountsEmpty =>
+      'لا توجد بيانات مبالغ لهذا التصفية.';
+
+  @override
+  String get expensesStatisticsAmountsTitle => 'المبالغ';
+
+  @override
+  String get expensesStatisticsAssetTrendsEmpty =>
+      'لا توجد بيانات اتجاه الأصول لهذا التصفية.';
+
+  @override
+  String get expensesStatisticsAssetTrendsTitle => 'اتجاه الأصول';
+
+  @override
+  String get expensesStatisticsCategoriesEmpty =>
+      'لا توجد بيانات فئات لهذا التصفية.';
+
+  @override
+  String get expensesStatisticsCategoriesTitle => 'حسب الفئة';
+
+  @override
+  String get expensesStatisticsGroupByAccount => 'حسب الحساب';
+
+  @override
+  String get expensesStatisticsGroupByCategory => 'حسب الفئة';
+
+  @override
+  String get expensesStatisticsGroupByTag => 'حسب الوسم';
+
+  @override
+  String get expensesStatisticsHeatmapEmpty =>
+      'لا توجد بيانات نشاط لهذا التصفية.';
+
+  @override
+  String get expensesStatisticsHeatmapTitle => 'خريطة النشاط الحرارية';
+
+  @override
+  String get expensesStatisticsLoadError => 'تعذّر تحميل الإحصاءات.';
+
+  @override
+  String get expensesStatisticsMonthlyEmpty =>
+      'لا توجد بيانات شهرية لهذا التصفية.';
+
+  @override
+  String get expensesStatisticsMonthlyLegendExpense => 'المصروف';
+
+  @override
+  String get expensesStatisticsMonthlyLegendIncome => 'الإيراد';
+
+  @override
+  String get expensesStatisticsMonthlyTitle => 'الاتجاه الشهري';
+
+  @override
+  String get expensesStatisticsSankeyEmpty =>
+      'لا توجد بيانات تدفق لهذا التصفية.';
+
+  @override
+  String get expensesStatisticsSankeyTitle => 'تدفق الإيرادات إلى المصروفات';
+
+  @override
+  String get expensesStatisticsTitle => 'الإحصاءات';
+
+  @override
+  String get expensesStatisticsTypeAll => 'كل الأنواع';
+
+  @override
+  String get expensesStatisticsTypeExpense => 'المصروفات';
+
+  @override
+  String get expensesStatisticsTypeIncome => 'الإيرادات';
+
+  @override
+  String get expensesStatisticsTypeTransfer => 'التحويلات';
+
+  @override
+  String get expensesTagColorLabel => 'اللون';
+
+  @override
+  String expensesTagCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count وسم',
+      many: '$count وسماً',
+      few: '$count وسوم',
+      two: 'وسمان',
+      one: 'وسم واحد',
+      zero: 'لا وسوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get expensesTagGroupNameLabel => 'اسم المجموعة';
+
+  @override
+  String get expensesTagGroupNameRequired => 'اسم المجموعة مطلوب';
+
+  @override
+  String get expensesTagGroupSaved => 'تم حفظ مجموعة الوسوم';
+
+  @override
+  String get expensesTagGroupSaveError =>
+      'تعذّر حفظ مجموعة الوسوم. حاول مجدداً.';
+
+  @override
+  String get expensesTagGroupsEmpty => 'لا توجد مجموعات وسوم';
+
+  @override
+  String get expensesTagGroupsEmptyBody =>
+      'اجمع الوسوم المتشابهة لتسهيل التصفية.';
+
+  @override
+  String get expensesTagGroupsLoadError =>
+      'تعذّر تحميل مجموعات الوسوم. حاول مجدداً.';
+
+  @override
+  String get expensesTagGroupsTitle => 'مجموعات الوسوم';
+
+  @override
+  String get expensesTagNameLabel => 'اسم الوسم';
+
+  @override
+  String get expensesTagNameRequired => 'اسم الوسم مطلوب';
+
+  @override
+  String get expensesTagSaved => 'تم حفظ الوسم';
+
+  @override
+  String get expensesTagSaveError => 'تعذّر حفظ الوسم. حاول مجدداً.';
+
+  @override
+  String get expensesTagsEmpty => 'لا توجد وسوم بعد';
+
+  @override
+  String get expensesTagsEmptyBody => 'أضف وسومًا لتنظيم معاملاتك وتصفيتها.';
+
+  @override
+  String get expensesTagsLoadError => 'تعذّر تحميل الوسوم. حاول مجدداً.';
+
+  @override
+  String get expensesTagsTitle => 'الوسوم';
+
+  @override
+  String get expensesTemplateAmountLabel => 'المبلغ';
+
+  @override
+  String get expensesTemplateCommentLabel => 'تعليق';
+
+  @override
+  String get expensesTemplateDeleteCancel => 'إلغاء';
+
+  @override
+  String get expensesTemplateDeleteConfirm => 'حذف';
+
+  @override
+  String get expensesTemplateDeleteTitle => 'حذف القالب؟';
+
+  @override
+  String expensesTemplateIntervalLabel(String unit) {
+    return 'كل $unit';
+  }
+
+  @override
+  String get expensesTemplateLoadError => 'تعذّر تحميل القوالب. حاول مجدداً.';
+
+  @override
+  String get expensesTemplateMatchEmpty => 'لا توجد قوالب مطابقة';
+
+  @override
+  String get expensesTemplateMatchHint => 'الصق اسم المستفيد أو الوصف';
+
+  @override
+  String get expensesTemplateMatchLoadError => 'تعذّر البحث في القوالب.';
+
+  @override
+  String get expensesTemplateMatchTitle => 'مطابقة قالب';
+
+  @override
+  String get expensesTemplateNameLabel => 'اسم القالب';
+
+  @override
+  String get expensesTemplateNameRequired => 'اسم القالب مطلوب';
+
+  @override
+  String get expensesTemplateSave => 'حفظ القالب';
+
+  @override
+  String get expensesTemplateSaved => 'تم حفظ القالب';
+
+  @override
+  String get expensesTemplateSaveError => 'تعذّر حفظ القالب. حاول مجدداً.';
+
+  @override
+  String get expensesTemplateScheduleLabel => 'الجدولة';
+
+  @override
+  String get expensesTemplatesEmpty => 'لا توجد قوالب';
+
+  @override
+  String get expensesTemplatesEmptyBody =>
+      'تساعدك القوالب على إنشاء معاملات متكررة بسرعة للإيجار أو الراتب.';
+
+  @override
+  String get expensesTemplatesTitle => 'القوالب';
+
+  @override
+  String get expensesTransactionAddTitle => 'إضافة معاملة';
+
+  @override
+  String get expensesTransactionAmountInvalid => 'أدخل مبلغاً صحيحاً وموجباً';
+
+  @override
+  String get expensesTransactionAmountLabel => 'المبلغ';
+
+  @override
+  String get expensesTransactionAmountRequired => 'المبلغ مطلوب';
+
+  @override
+  String get expensesTransactionAttachmentDeleteConfirm => 'إزالة المرفق';
+
+  @override
+  String get expensesTransactionAttachmentLabel => 'المرفق';
+
+  @override
+  String get expensesTransactionAttachmentPickCamera => 'التقط صورة';
+
+  @override
+  String get expensesTransactionAttachmentPickFile => 'اختر مستنداً';
+
+  @override
+  String get expensesTransactionAttachmentPickImage => 'اختر من المعرض';
+
+  @override
+  String get expensesTransactionAttachmentUploadError =>
+      'تعذّر رفع المرفق. حاول مجدداً.';
+
+  @override
+  String get expensesTransactionAttachmentUploading => 'جارٍ رفع الإيصال…';
+
+  @override
+  String get expensesTransactionCategoryLabel => 'الفئة';
+
+  @override
+  String get expensesTransactionCategoryOptional => 'الفئة (اختياري)';
+
+  @override
+  String get expensesTransactionDateLabel => 'التاريخ';
+
+  @override
+  String get expensesTransactionDeleteBody =>
+      'سيؤدي ذلك إلى حذف المعاملة نهائياً.';
+
+  @override
+  String get expensesTransactionDeleteCancel => 'إبقاء';
+
+  @override
+  String get expensesTransactionDeleteConfirm => 'حذف';
+
+  @override
+  String get expensesTransactionDeletedSuccess => 'تم حذف المعاملة';
+
+  @override
+  String get expensesTransactionDeleteError =>
+      'تعذّر حذف المعاملة. حاول مجدداً.';
+
+  @override
+  String get expensesTransactionDeleteTitle => 'حذف المعاملة';
+
+  @override
+  String get expensesTransactionDestWalletLabel => 'محفظة الوجهة';
+
+  @override
+  String get expensesTransactionDestWalletRequired => 'اختر محفظة الوجهة';
+
+  @override
+  String get expensesTransactionDetailTitle => 'تفاصيل المعاملة';
+
+  @override
+  String get expensesTransactionEditTitle => 'تعديل المعاملة';
+
+  @override
+  String get expensesTransactionFxAddTitle => 'تحويل عبر العملات';
+
+  @override
+  String get expensesTransactionFxDestAmount => 'مبلغ الوجهة';
+
+  @override
+  String expensesTransactionFxRateDisplay(
+    String source,
+    String rate,
+    String dest,
+  ) {
+    return '1 $source = $rate $dest';
+  }
+
+  @override
+  String get expensesTransactionFxRateHint => 'مثال: 3.67';
+
+  @override
+  String get expensesTransactionFxRateInvalid => 'أدخل سعراً صحيحاً وموجباً';
+
+  @override
+  String get expensesTransactionFxRateLabel => 'سعر الصرف';
+
+  @override
+  String get expensesTransactionFxRateRequired => 'سعر الصرف مطلوب';
+
+  @override
+  String get expensesTransactionFxSave => 'إنشاء تحويل العملات';
+
+  @override
+  String get expensesTransactionFxSavedSuccess => 'تم إنشاء تحويل العملات';
+
+  @override
+  String get expensesTransactionFxSaveError =>
+      'تعذّر إنشاء تحويل العملات. حاول مجدداً.';
+
+  @override
+  String get expensesTransactionFxSourceAmount => 'مبلغ المصدر';
+
+  @override
+  String get expensesTransactionListEmpty => 'لا توجد معاملات بعد';
+
+  @override
+  String get expensesTransactionListEmptyBody => 'سجّل معاملتك الأولى للبدء.';
+
+  @override
+  String get expensesTransactionListLoadError =>
+      'تعذّر تحميل المعاملات. حاول مجدداً.';
+
+  @override
+  String get expensesTransactionLoadError =>
+      'تعذّر تحميل المعاملة. حاول مجدداً.';
+
+  @override
+  String get expensesTransactionNotesHint => 'ملاحظات اختيارية';
+
+  @override
+  String get expensesTransactionNotesLabel => 'ملاحظات';
+
+  @override
+  String get expensesTransactionPayeeHint => 'من دفع أو استلم؟';
+
+  @override
+  String get expensesTransactionPayeeLabel => 'الدافع/المستفيد';
+
+  @override
+  String get expensesTransactionSave => 'حفظ المعاملة';
+
+  @override
+  String get expensesTransactionSaveChanges => 'حفظ التغييرات';
+
+  @override
+  String get expensesTransactionSavedSuccess => 'تم حفظ المعاملة';
+
+  @override
+  String get expensesTransactionSaveError => 'تعذّر حفظ المعاملة. حاول مجدداً.';
+
+  @override
+  String get expensesTransactionsTitle => 'كل المعاملات';
+
+  @override
+  String get expensesTransactionTitle => 'المعاملات';
+
+  @override
+  String get expensesTransactionToday => 'اليوم';
+
+  @override
+  String get expensesTransactionTypeExpense => 'مصروف';
+
+  @override
+  String get expensesTransactionTypeFxTransfer => 'تحويل عملات';
+
+  @override
+  String get expensesTransactionTypeIncome => 'دخل';
+
+  @override
+  String get expensesTransactionTypeLabel => 'النوع';
+
+  @override
+  String get expensesTransactionTypeTransfer => 'تحويل';
+
+  @override
+  String get expensesTransactionUpdatedSuccess => 'تم حفظ التغييرات';
+
+  @override
+  String get expensesTransactionViewTransactions => 'عرض المعاملات';
+
+  @override
+  String get expensesTransactionWalletLabel => 'المحفظة';
+
+  @override
+  String get expensesTransactionWalletRequired => 'اختر محفظة';
+
+  @override
+  String get expensesTransactionYesterday => 'أمس';
+
+  @override
+  String get expensesUnarchiveWalletTooltip => 'إلغاء أرشفة المحفظة';
+
+  @override
+  String get expensesWalletArchivedSuccess => 'تمت أرشفة المحفظة';
+
+  @override
+  String get expensesWalletBalanceLabel => 'الرصيد';
+
+  @override
+  String get expensesWalletCurrencyHint => 'USD، EUR، SYP…';
+
+  @override
+  String get expensesWalletCurrencyInvalid => 'أدخل رمز عملة صحيح من 3 أحرف';
+
+  @override
+  String get expensesWalletCurrencyLabel => 'العملة';
+
+  @override
+  String get expensesWalletDeletedSuccess => 'تم حذف المحفظة';
+
+  @override
+  String get expensesWalletDeleteError => 'تعذّر حذف المحفظة. حاول مجدداً.';
+
+  @override
+  String get expensesWalletLoadError => 'تعذّر تحميل المحفظة. حاول مجدداً.';
+
+  @override
+  String get expensesWalletNameHint => 'مثال: الحساب الرئيسي';
+
+  @override
+  String get expensesWalletNameLabel => 'الاسم';
+
+  @override
+  String get expensesWalletNameRequired => 'الاسم مطلوب';
+
+  @override
+  String get expensesWalletNotesHint => 'ملاحظات اختيارية';
+
+  @override
+  String get expensesWalletNotesLabel => 'ملاحظات';
+
+  @override
+  String get expensesWalletsArchivedEmpty => 'لا توجد محافظ مؤرشفة';
+
+  @override
+  String get expensesWalletsArchivedEmptyBody => 'ستظهر المحافظ المؤرشفة هنا.';
+
+  @override
+  String get expensesWalletSave => 'حفظ المحفظة';
+
+  @override
+  String get expensesWalletSaveChanges => 'حفظ التغييرات';
+
+  @override
+  String get expensesWalletSavedSuccess => 'تم حفظ المحفظة';
+
+  @override
+  String get expensesWalletSaveError => 'تعذّر حفظ المحفظة. حاول مجدداً.';
+
+  @override
+  String get expensesWalletsEmpty => 'لا توجد محافظ بعد';
+
+  @override
+  String get expensesWalletsEmptyBody => 'أضف محفظة لبدء تتبع أموالك.';
+
+  @override
+  String get expensesWalletsLoadError => 'تعذّر تحميل المحافظ. حاول مجدداً.';
+
+  @override
+  String get expensesWalletsTabActive => 'نشطة';
+
+  @override
+  String get expensesWalletsTabArchived => 'مؤرشفة';
+
+  @override
+  String get expensesWalletStatusLabel => 'الحالة';
+
+  @override
+  String get expensesWalletsTitle => 'المحافظ';
+
+  @override
+  String get expensesWalletUnarchivedSuccess => 'تم إلغاء أرشفة المحفظة';
+
+  @override
+  String get expensesWalletUpdatedSuccess => 'تم حفظ التغييرات';
+
+  @override
+  String get expiry => 'تاريخ الانتهاء';
+
+  @override
+  String get featureComingNext => 'الميزة قادمة لاحقًا';
+
+  @override
+  String get fileTooLargeAttachment => 'المرفق كبير جداً. حاول ملفاً أصغر.';
+
+  @override
+  String get fileTooLargeCsv =>
+      'ملف CSV كبير جداً. حاول تقسيمه إلى ملفات أصغر.';
+
+  @override
+  String get filter => 'تصفية';
+
+  @override
+  String foodActiveFiltersCount(int count) {
+    return '$count عوامل تصفية نشطة';
+  }
+
+  @override
+  String get foodAddBatch => 'إضافة دفعة';
+
+  @override
+  String get foodAddItem => 'إضافة عنصر طعام';
+
+  @override
+  String get foodAuditByLocation => 'حسب الموقع';
+
+  @override
+  String get foodAuditEmpty => 'لا توجد سجلات تدقيق بعد.';
+
+  @override
+  String get foodAuditGlobal => 'سجل التدقيق';
+
+  @override
+  String get foodAuditLoadMore => 'تحميل المزيد';
+
+  @override
+  String get foodAuditTitle => 'سجل تدقيق الطعام';
+
+  @override
+  String get foodBarcodeFilled => 'Item details filled from barcode';
+
+  @override
+  String get foodBarcodeHint => 'Scan or enter barcode';
+
+  @override
+  String get foodBarcodeManualEntry => 'Enter manually';
+
+  @override
+  String get foodBarcodeScanning => 'Point camera at barcode';
+
+  @override
+  String get foodBatchConsumed => 'مستهلكة';
+
+  @override
+  String get foodBatchesTitle => 'الدفعات';
+
+  @override
+  String get foodBatchExpired => 'منتهية الصلاحية';
+
+  @override
+  String foodBatchExpiresInDays(int count) {
+    return 'تنتهي خلال $count أيام';
+  }
+
+  @override
+  String foodBatchExpiresOn(String date) {
+    return 'تنتهي في $date';
+  }
+
+  @override
+  String get foodBatchExpiresToday => 'تنتهي اليوم';
+
+  @override
+  String get foodBatchExpiresTomorrow => 'تنتهي غدًا';
+
+  @override
+  String get foodBatchExpiryLabel => 'Expiry date';
+
+  @override
+  String get foodBatchFormAddTitle => 'إضافة دفعة غذائية';
+
+  @override
+  String get foodBatchFormEditTitle => 'تعديل دفعة غذائية';
+
+  @override
+  String get foodBatchLotLabel => 'Lot number';
+
+  @override
+  String get foodBatchManufacturerLabel => 'Manufacturer';
+
+  @override
+  String get foodBatchNotesLabel => 'Batch notes';
+
+  @override
+  String get foodBatchNumberLabel => 'Batch number';
+
+  @override
+  String get foodBatchPriceLabel => 'Price';
+
+  @override
+  String get foodBatchPurchaseDateLabel => 'Purchase date';
+
+  @override
+  String foodBatchPurchasedOn(String date) {
+    return 'تم الشراء في $date';
+  }
+
+  @override
+  String get foodBatchQuantityLabel => 'Quantity';
+
+  @override
+  String get foodBatchUnnamed => 'دفعة بلا اسم';
+
+  @override
+  String get foodByLocationEmpty => 'لا توجد مواقع مستخدمة بعد.';
+
+  @override
+  String get foodByLocationNoLocation => 'بدون موقع';
+
+  @override
+  String get foodByLocationTitle => 'عناصر حسب الموقع';
+
+  @override
+  String get foodCategoriesClearSearch => 'مسح البحث';
+
+  @override
+  String get foodCategoriesEmpty => 'No categories yet';
+
+  @override
+  String get foodCategoriesEmptyBody =>
+      'Add categories to organize your food items.';
+
+  @override
+  String get foodCategoriesError => 'Could not load categories.';
+
+  @override
+  String get foodCategoriesLoading => 'Loading categories...';
+
+  @override
+  String get foodCategoriesManage => 'Manage categories';
+
+  @override
+  String foodCategoriesNoResults(String query) {
+    return 'لا توجد فئات تطابق \"$query\"';
+  }
+
+  @override
+  String get foodCategoriesSearchHint => 'ابحث عن فئة';
+
+  @override
+  String get foodCategoriesSortByName => 'ترتيب حسب الاسم';
+
+  @override
+  String get foodCategoriesTitle => 'فئات الطعام';
+
+  @override
+  String get foodCategoryDelete => 'Delete category';
+
+  @override
+  String foodCategoryDeleteDescription(String name) {
+    return 'Delete \"$name\"? Items in this category will become uncategorized.';
+  }
+
+  @override
+  String get foodCategoryDeleteSuccess => 'Category deleted';
+
+  @override
+  String get foodCategoryDeleteTitle => 'Delete category';
+
+  @override
+  String get foodCategoryEdit => 'Edit';
+
+  @override
+  String get foodClearFilters => 'مسح البحث وإعادة ضبط عوامل التصفية';
+
+  @override
+  String get foodConsumeAction => 'استهلاك';
+
+  @override
+  String get foodConsumeCancel => 'Keep batch';
+
+  @override
+  String get foodConsumeCta => 'Confirm Consumption';
+
+  @override
+  String get foodConsumeError => 'تعذر تسجيل الاستهلاك. حاول مرة أخرى.';
+
+  @override
+  String get foodConsumeQuantityLabel => 'Quantity to consume';
+
+  @override
+  String get foodConsumeSuccess => 'تم استهلاك المخزون';
+
+  @override
+  String get foodConsumeTitle => 'Consume Batch';
+
+  @override
+  String foodConsumeValidationError(num available) {
+    return 'Enter a quantity between 1 and $available.';
+  }
+
+  @override
+  String get foodCreateBatchSection => 'First Batch (optional)';
+
+  @override
+  String get foodCreateCta => 'Add Food Item';
+
+  @override
+  String get foodCreateError => 'Could not add item. Please try again.';
+
+  @override
+  String get foodCreateSuccess => 'Food item added';
+
+  @override
+  String foodCreateSuccessWithWarnings(int count) {
+    return 'Item added — $count safety warning(s)';
+  }
+
+  @override
+  String get foodCreateTitle => 'Add Food Item';
 
   @override
   String get foodDashboardEmpty => 'Your pantry is empty';
@@ -5158,35 +3271,222 @@ class AppLocalizationsAr extends AppLocalizations {
   String get foodDashboardEmptyCta => 'Add food item';
 
   @override
+  String get foodDashboardError => 'Could not load pantry. Try again.';
+
+  @override
+  String get foodDashboardLoading => 'Loading pantry...';
+
+  @override
+  String get foodDashboardRefreshing => 'Refreshing pantry';
+
+  @override
+  String get foodDashboardTitle => 'Pantry';
+
+  @override
+  String get foodDeleteError => 'تعذر حذف العنصر. حاول مرة أخرى.';
+
+  @override
+  String get foodDeleteItemDescription =>
+      'هل تريد حذف هذا العنصر وكل دفعاته؟ لا يمكن التراجع عن ذلك.';
+
+  @override
+  String get foodDeleteItemMenu => 'Delete item';
+
+  @override
+  String get foodDeleteItemTitle => 'حذف العنصر الغذائي';
+
+  @override
+  String get foodDeleteSuccess => 'تم حذف العنصر الغذائي';
+
+  @override
+  String get foodDescriptionLabel => 'Description';
+
+  @override
+  String get foodDetailAddBatch => 'إضافة دفعة';
+
+  @override
+  String get foodDetailAddBatchSuccess => 'تمت إضافة الدفعة';
+
+  @override
+  String get foodDetailAddQuantityLabel => 'كمية الدفعة';
+
+  @override
+  String get foodDetailAddStock => 'إضافة مخزون';
+
+  @override
+  String get foodDetailBatchDeleteError => 'تعذر حذف الدفعة. حاول مرة أخرى.';
+
+  @override
+  String get foodDetailBatchesSection => 'الدفعات';
+
+  @override
+  String get foodDetailBatchSaveError => 'تعذر حفظ الدفعة. حاول مرة أخرى.';
+
+  @override
+  String get foodDetailConsumeQuantityLabel => 'الكمية المراد استهلاكها';
+
+  @override
+  String get foodDetailConsumeStock => 'استهلاك';
+
+  @override
+  String get foodDetailDeleteBatchSuccess => 'تم حذف الدفعة';
+
+  @override
+  String get foodDetailDeleteError => 'تعذر حذف العنصر. حاول مرة أخرى.';
+
+  @override
+  String get foodDetailDeleteItem => 'حذف العنصر';
+
+  @override
+  String get foodDetailEditItem => 'تعديل العنصر';
+
+  @override
+  String get foodDetailError => 'تعذر تحميل العنصر.';
+
+  @override
+  String get foodDetailGoBack => 'رجوع';
+
+  @override
+  String get foodDetailLoading => 'جارٍ تحميل العنصر…';
+
+  @override
+  String get foodDetailLowStock => 'المخزون منخفض';
+
+  @override
+  String get foodDetailNoBatches => 'لم تُسجل دفعات بعد.';
+
+  @override
+  String get foodDetailNoLocation => 'بدون موقع';
+
+  @override
+  String get foodDetailNoPriceHistory => 'لا يوجد سجل أسعار بعد.';
+
+  @override
+  String get foodDetailNoStockToConsume => 'أضف دفعة قبل استهلاك المخزون.';
+
+  @override
+  String get foodDetailNotFound => 'العنصر غير موجود';
+
+  @override
+  String get foodDetailNotFoundBody => 'ربما تم حذف هذا العنصر الغذائي.';
+
+  @override
+  String get foodDetailPriceHistory => 'سجل الأسعار';
+
+  @override
+  String get foodDetailQuantityLabel => 'الكمية';
+
+  @override
+  String get foodDetailQuantityRequired => 'أدخل كمية صحيحة';
+
+  @override
+  String get foodDetailQuantityTooLarge => 'الكمية تتجاوز المخزون المتاح';
+
+  @override
+  String get foodDetailRefreshError =>
+      'تعذر تحديث العنصر. اسحب لإعادة المحاولة.';
+
+  @override
+  String get foodDetailStockActionsSection => 'إجراءات المخزون';
+
+  @override
+  String foodDetailStockThreshold(int threshold, String unit) {
+    return 'تنبيه عند الانخفاض عن $threshold $unit';
+  }
+
+  @override
+  String foodDetailTotalBatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دفعات',
+      two: 'دفعتان',
+      one: 'دفعة واحدة',
+      zero: 'لا توجد دفعات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foodDetailTotalStock => 'إجمالي المخزون';
+
+  @override
+  String get foodDetailUpdateBatchSuccess => 'تم تحديث الدفعة';
+
+  @override
+  String get foodDetailViewHistory => 'عرض السجل';
+
+  @override
+  String get foodExpiredWarning => 'منتهي الصلاحية';
+
+  @override
   String get foodExpiringSoon => 'Expiring Soon';
 
   @override
-  String get foodRecentItems => 'Recent Items';
+  String get foodExpiringWarning => 'ينتهي قريباً';
 
   @override
-  String get foodSeeAll => 'See all';
+  String get foodExpiryLabel => 'تاريخ الانتهاء';
 
   @override
-  String get addFoodItemTooltip => 'Add food item';
+  String foodExpiryStatsExpired(int count) {
+    return 'منتهية: $count';
+  }
 
   @override
-  String get viewAllFoodItems => 'View all food items';
+  String foodExpiryStatsSoon(int count) {
+    return 'قريباً: $count';
+  }
 
   @override
-  String get foodItemsLoading => 'Loading food items...';
+  String get foodFilterAllLocations => 'All locations';
 
   @override
-  String get foodItemsError =>
-      'Could not load food items. Check your connection and try again.';
+  String get foodFilterApply => 'Apply Filters';
 
   @override
-  String get foodItemsSearchHint => 'Search food items...';
+  String get foodFilterApplyError => 'تعذر تطبيق عوامل التصفية. حاول مرة أخرى.';
+
+  @override
+  String get foodFilterCategory => 'Category';
+
+  @override
+  String get foodFilterClearError =>
+      'تم مسح البحث، ولكن تعذر إعادة ضبط عوامل التصفية.';
+
+  @override
+  String get foodFilterExpired => 'Expired';
+
+  @override
+  String get foodFilterExpiringSoon => 'Expiring Soon';
+
+  @override
+  String get foodFilterItemsTooltip => 'Filter food items';
+
+  @override
+  String get foodFilterLocation => 'Location';
+
+  @override
+  String get foodFilterLowStock => 'Low Stock';
+
+  @override
+  String get foodFilterReset => 'Reset Filters';
+
+  @override
+  String get foodFilterStatus => 'Status';
+
+  @override
+  String get foodFilterTitle => 'Filter Items';
 
   @override
   String get foodItemsEmpty => 'No food items yet';
 
   @override
   String get foodItemsEmptyBody => 'Tap + to add your first food item.';
+
+  @override
+  String get foodItemsError =>
+      'Could not load food items. Check your connection and try again.';
 
   @override
   String get foodItemsFilteredEmpty => 'No items match your filters';
@@ -5196,10 +3496,13 @@ class AppLocalizationsAr extends AppLocalizations {
       'Try adjusting or clearing your filters.';
 
   @override
-  String get foodFilterItemsTooltip => 'Filter food items';
+  String get foodItemsLoading => 'Loading food items...';
 
   @override
-  String get foodSortBy => 'Sort food items';
+  String get foodItemsSearchHint => 'Search food items...';
+
+  @override
+  String get foodItemsSearchLabel => 'البحث في المواد الغذائية';
 
   @override
   String foodItemsShowingCount(int shown, int total) {
@@ -5207,39 +3510,77 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get foodCreateTitle => 'Add Food Item';
+  String get foodItemsTitle => 'عناصر الطعام';
 
   @override
-  String get foodCreateCta => 'Add Food Item';
-
-  @override
-  String get foodCreateBatchSection => 'First Batch (optional)';
-
-  @override
-  String get foodBarcodeHint => 'Scan or enter barcode';
-
-  @override
-  String get foodBarcodeFilled => 'Item details filled from barcode';
-
-  @override
-  String get foodCreateSuccess => 'Food item added';
-
-  @override
-  String get foodCreateError => 'Could not add item. Please try again.';
-
-  @override
-  String foodCreateSuccessWithWarnings(int count) {
-    return 'Item added — $count safety warning(s)';
+  String foodItemsVisibleCount(int count) {
+    return '$count معروض';
   }
 
   @override
-  String get scanBarcode => 'Scan barcode';
+  String get foodLowStockThresholdLabel => 'Low stock threshold';
+
+  @override
+  String get foodLowStockWarning => 'مخزون منخفض';
+
+  @override
+  String get foodMarkConsumedError =>
+      'تعذر وضع علامة على العنصر كمستهلك. حاول مرة أخرى.';
+
+  @override
+  String get foodMarkConsumedSuccess => 'تم وضع علامة على العنصر كمستهلك.';
+
+  @override
+  String get foodModule => 'الطعام';
+
+  @override
+  String get foodModuleDescription =>
+      'تتبع مخزون الطعام وتواريخ الانتهاء والاستهلاك';
 
   @override
   String get foodNameLabel => 'Name';
 
   @override
-  String get foodDescriptionLabel => 'Description';
+  String get foodNoExpiryItems => 'لا توجد مواد غذائية لها تاريخ انتهاء.';
+
+  @override
+  String get foodNotesLabel => 'Notes';
+
+  @override
+  String get foodRecentItems => 'Recent Items';
+
+  @override
+  String get foodRefreshError => 'تعذر تحديث المواد الغذائية. حاول مرة أخرى.';
+
+  @override
+  String get foodRefreshTooltip => 'تحديث المواد الغذائية';
+
+  @override
+  String get foodRefreshWarnings => 'إعادة فحص التنبيهات';
+
+  @override
+  String get foodRefreshWarningsFailed => 'تعذر تحديث التنبيهات.';
+
+  @override
+  String get foodSearchClearTooltip => 'مسح البحث';
+
+  @override
+  String get foodSeeAll => 'See all';
+
+  @override
+  String get foodSortBy => 'Sort food items';
+
+  @override
+  String get foodStatsExpiringSoon => 'Expiring Soon';
+
+  @override
+  String get foodStatsHealthScore => 'Health Score';
+
+  @override
+  String get foodStatsStockValue => 'Stock Value';
+
+  @override
+  String get foodStatsTotalItems => 'Total Items';
 
   @override
   String get foodUnitLabel => 'Unit';
@@ -5274,316 +3615,25 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get foodLowStockThresholdLabel => 'Low stock threshold';
+  String get foodViewGrid => 'شبكة';
 
   @override
-  String get foodNotesLabel => 'Notes';
+  String get foodViewHistory => 'عرض السجل';
 
   @override
-  String get foodBatchQuantityLabel => 'Quantity';
+  String get foodViewList => 'قائمة';
 
   @override
-  String get foodBatchExpiryLabel => 'Expiry date';
-
-  @override
-  String get foodBatchPriceLabel => 'Price';
-
-  @override
-  String get foodBatchNumberLabel => 'Batch number';
-
-  @override
-  String get foodBatchLotLabel => 'Lot number';
-
-  @override
-  String get foodBatchManufacturerLabel => 'Manufacturer';
-
-  @override
-  String get foodBatchPurchaseDateLabel => 'Purchase date';
-
-  @override
-  String get foodBatchNotesLabel => 'Batch notes';
-
-  @override
-  String get foodDetailLoading => 'جارٍ تحميل العنصر…';
-
-  @override
-  String get foodDetailError => 'تعذر تحميل العنصر.';
-
-  @override
-  String get foodDetailNotFound => 'العنصر غير موجود';
-
-  @override
-  String get foodDetailNotFoundBody => 'ربما تم حذف هذا العنصر الغذائي.';
-
-  @override
-  String get foodDetailGoBack => 'رجوع';
-
-  @override
-  String get foodDetailBatchesSection => 'الدفعات';
-
-  @override
-  String get foodDetailAddBatch => 'إضافة دفعة';
-
-  @override
-  String get foodDetailNoBatches => 'لم تُسجل دفعات بعد.';
-
-  @override
-  String get foodDetailPriceHistory => 'سجل الأسعار';
-
-  @override
-  String get foodDetailNoPriceHistory => 'لا يوجد سجل أسعار بعد.';
-
-  @override
-  String get foodDeleteItemTitle => 'حذف العنصر الغذائي';
-
-  @override
-  String get foodDeleteItemDescription =>
-      'هل تريد حذف هذا العنصر وكل دفعاته؟ لا يمكن التراجع عن ذلك.';
-
-  @override
-  String get foodDeleteItemMenu => 'Delete item';
-
-  @override
-  String get foodDeleteSuccess => 'تم حذف العنصر الغذائي';
-
-  @override
-  String get foodDetailRefreshError =>
-      'تعذر تحديث العنصر. اسحب لإعادة المحاولة.';
-
-  @override
-  String get foodDetailViewHistory => 'عرض السجل';
-
-  @override
-  String get foodDetailEditItem => 'تعديل العنصر';
-
-  @override
-  String get foodDetailDeleteItem => 'حذف العنصر';
-
-  @override
-  String get foodDetailTotalStock => 'إجمالي المخزون';
-
-  @override
-  String get foodDetailLowStock => 'المخزون منخفض';
-
-  @override
-  String foodDetailStockThreshold(int threshold, String unit) {
-    return 'تنبيه عند الانخفاض عن $threshold $unit';
-  }
-
-  @override
-  String get foodDetailStockActionsSection => 'إجراءات المخزون';
-
-  @override
-  String get foodDetailAddStock => 'إضافة مخزون';
-
-  @override
-  String get foodDetailConsumeStock => 'استهلاك';
-
-  @override
-  String get foodDetailQuantityLabel => 'الكمية';
-
-  @override
-  String get foodDetailAddQuantityLabel => 'كمية الدفعة';
-
-  @override
-  String get foodDetailConsumeQuantityLabel => 'الكمية المراد استهلاكها';
-
-  @override
-  String get foodDetailQuantityRequired => 'أدخل كمية صحيحة';
-
-  @override
-  String get foodDetailQuantityTooLarge => 'الكمية تتجاوز المخزون المتاح';
-
-  @override
-  String get foodDetailNoStockToConsume => 'أضف دفعة قبل استهلاك المخزون.';
-
-  @override
-  String foodDetailTotalBatches(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count دفعات',
-      two: 'دفعتان',
-      one: 'دفعة واحدة',
-      zero: 'لا توجد دفعات',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get foodDetailNoLocation => 'بدون موقع';
-
-  @override
-  String get foodDetailAddBatchSuccess => 'تمت إضافة الدفعة';
-
-  @override
-  String get foodDetailUpdateBatchSuccess => 'تم تحديث الدفعة';
-
-  @override
-  String get foodDetailDeleteBatchSuccess => 'تم حذف الدفعة';
-
-  @override
-  String get foodDetailBatchSaveError => 'تعذر حفظ الدفعة. حاول مرة أخرى.';
-
-  @override
-  String get foodDetailBatchDeleteError => 'تعذر حذف الدفعة. حاول مرة أخرى.';
-
-  @override
-  String get foodDetailDeleteError => 'تعذر حذف العنصر. حاول مرة أخرى.';
-
-  @override
-  String get foodBatchFormAddTitle => 'إضافة دفعة غذائية';
-
-  @override
-  String get foodBatchFormEditTitle => 'تعديل دفعة غذائية';
-
-  @override
-  String get foodBatchUnnamed => 'دفعة بلا اسم';
-
-  @override
-  String get foodBatchConsumed => 'مستهلكة';
-
-  @override
-  String get foodBatchExpired => 'منتهية الصلاحية';
-
-  @override
-  String get foodBatchExpiresToday => 'تنتهي اليوم';
-
-  @override
-  String get foodBatchExpiresTomorrow => 'تنتهي غدًا';
-
-  @override
-  String foodBatchExpiresInDays(int count) {
-    return 'تنتهي خلال $count أيام';
-  }
-
-  @override
-  String foodBatchExpiresOn(String date) {
-    return 'تنتهي في $date';
-  }
-
-  @override
-  String foodBatchPurchasedOn(String date) {
-    return 'تم الشراء في $date';
-  }
+  String get foodViewTable => 'جدول';
 
   @override
   String get foodWarningRecheck => 'إعادة فحص التحذيرات';
 
   @override
-  String get foodConsumeTitle => 'Consume Batch';
-
-  @override
-  String get foodConsumeQuantityLabel => 'Quantity to consume';
-
-  @override
-  String get foodConsumeCancel => 'Keep batch';
-
-  @override
-  String get foodConsumeCta => 'Confirm Consumption';
-
-  @override
-  String get foodConsumeSuccess => 'تم استهلاك المخزون';
-
-  @override
-  String get foodConsumeError => 'تعذر تسجيل الاستهلاك. حاول مرة أخرى.';
-
-  @override
-  String foodConsumeValidationError(num available) {
-    return 'Enter a quantity between 1 and $available.';
-  }
-
-  @override
-  String get foodCategoriesLoading => 'Loading categories...';
-
-  @override
-  String get foodCategoriesError => 'Could not load categories.';
-
-  @override
-  String get foodCategoriesEmpty => 'No categories yet';
-
-  @override
-  String get foodCategoriesEmptyBody =>
-      'Add categories to organize your food items.';
-
-  @override
-  String get addCategory => 'Add category';
-
-  @override
-  String get foodCategoryEdit => 'Edit';
-
-  @override
-  String get foodCategoryDelete => 'Delete category';
-
-  @override
-  String get foodCategoryDeleteTitle => 'Delete category';
-
-  @override
-  String foodCategoryDeleteDescription(String name) {
-    return 'Delete \"$name\"? Items in this category will become uncategorized.';
-  }
-
-  @override
-  String get foodCategoryDeleteSuccess => 'Category deleted';
-
-  @override
-  String get foodCategoriesSearchHint => 'ابحث عن فئة';
-
-  @override
-  String get foodCategoriesSortByName => 'ترتيب حسب الاسم';
-
-  @override
-  String get foodCategoriesClearSearch => 'مسح البحث';
-
-  @override
-  String foodCategoriesNoResults(String query) {
-    return 'لا توجد فئات تطابق \"$query\"';
-  }
-
-  @override
-  String get foodFilterTitle => 'Filter Items';
-
-  @override
-  String get foodFilterCategory => 'Category';
-
-  @override
-  String get foodFilterLocation => 'Location';
-
-  @override
-  String get foodFilterAllLocations => 'All locations';
-
-  @override
-  String get foodFilterStatus => 'Status';
-
-  @override
-  String get foodFilterExpiringSoon => 'Expiring Soon';
-
-  @override
-  String get foodFilterExpired => 'Expired';
-
-  @override
-  String get foodFilterLowStock => 'Low Stock';
-
-  @override
-  String get foodFilterReset => 'Reset Filters';
-
-  @override
-  String get foodFilterApply => 'Apply Filters';
-
-  @override
-  String get foodStatsTotalItems => 'Total Items';
-
-  @override
-  String get foodStatsExpiringSoon => 'Expiring Soon';
-
-  @override
-  String get foodStatsStockValue => 'Stock Value';
-
-  @override
-  String get foodStatsHealthScore => 'Health Score';
-
-  @override
   String get foodWarningSafetyTitle => 'تحذير سلامة';
+
+  @override
+  String get foodWarningsRefreshError => 'تعذر تحديث تحذيرات المواد الغذائية.';
 
   @override
   String foodWarningViewAll(int count) {
@@ -5591,3417 +3641,1102 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get foodBarcodeScanning => 'Point camera at barcode';
+  String get forceOfflineTileLabel => 'فرض وضع التغيب عن الإنترنت (developer)';
 
   @override
-  String get foodBarcodeManualEntry => 'Enter manually';
+  String get forceOfflineTileSubtitle =>
+      'تجاوز المطور: تصرف كأن الجهاز غير متصل. استخدمه لاختبار سلوك التغيب عن الإنترنت.';
 
   @override
-  String get pantrySnapshotTitle => 'Pantry Snapshot';
+  String get forgotPassword => 'هل نسيت كلمة المرور؟';
 
   @override
-  String get pantryExpiryWidgetTitle => 'Expiring Soon';
+  String get forgotPasswordBody =>
+      'أدخل بريدك الإلكتروني وسنرسل لك رابط إعادة تعيين.';
 
   @override
-  String get pantryExpiryEmpty => 'No items expiring soon';
+  String get forgotPasswordEmailInvalid => 'Enter a valid email address';
 
   @override
-  String get activeShoppingListTitle => 'Shopping List';
+  String get forgotPasswordEmailRequired => 'Email is required';
 
   @override
-  String get activeShoppingListEmpty => 'No active shopping list';
+  String get forgotPasswordError =>
+      'تعذّر على هومي إرسال رابط إعادة التعيين. تحقق من الاتصال وحاول مرة أخرى.';
 
   @override
-  String get printingDashboardTitle => 'طباعة ثلاثية الأبعاد';
+  String get forgotPasswordHeading => 'هل نسيت كلمة المرور؟';
 
   @override
-  String get printingMaterialsTooltip => 'المواد';
+  String get forgotPasswordSendAgain => 'إرسال مجددًا';
 
   @override
-  String get printingAddSpoolTooltip => 'إضافة بكرة';
+  String get forgotPasswordSubmit => 'إرسال رابط إعادة التعيين';
 
   @override
-  String get printingFabTooltip => 'إضافة بكرة';
+  String get forgotPasswordSubmitting => 'جارٍ الإرسال…';
 
   @override
-  String get printingActiveSpoolsSection => 'البكرات النشطة';
+  String get forgotPasswordSuccessBody =>
+      'إذا كان هناك حساب مرتبط بهذا البريد، فقد أُرسل رابط إعادة تعيين.';
 
   @override
-  String get printingSeeAll => 'عرض الكل';
+  String get forgotPasswordSuccessTitle => 'تحقق من بريدك الإلكتروني';
 
   @override
-  String get printingConsumptionSection => 'الاستهلاك';
+  String get generateQrLabel => 'إنشاء ملصق QR';
 
   @override
-  String get printingSpendSection => 'الإنفاق';
+  String get globalSearchClearRecent => 'مسح الأخيرة';
 
   @override
-  String get printingByMaterialSection => 'حسب المادة';
+  String get globalSearchError => 'تعذّر تحميل النتائج. حاول مجددًا.';
 
   @override
-  String get printingLowStockSection => 'تنبيهات المخزون المنخفض';
+  String get globalSearchHint => 'ابحث في مخزونك';
 
   @override
-  String get printingLoadingSpools => 'جارٍ تحميل البكرات...';
+  String get globalSearchHintBody =>
+      'ابحث عن العناصر بالاسم أو الوصف أو رقم الأصل';
 
   @override
-  String get printingEmptyHeading => 'لا توجد بكرات بعد';
+  String get globalSearchNoResults => 'لم يتم العثور على عناصر';
 
   @override
-  String get printingEmptyBody => 'أضف أول بكرة لبدء تتبع استخدام الفتيل.';
+  String get globalSearchNoResultsBody => 'جرّب مصطلح بحث مختلف';
 
   @override
-  String get printingEmptyCta => 'إضافة بكرة';
+  String get globalSearchPlaceholder => 'ابحث عن عناصر...';
 
   @override
-  String get printingErrorState =>
-      'تعذّر تحميل بيانات الطباعة. اسحب لإعادة المحاولة.';
+  String get globalSearchRecent => 'الأخيرة';
 
   @override
-  String get printingNewSpoolTitle => 'بكرة جديدة';
+  String get globalSearchTooltip => 'بحث';
 
   @override
-  String get printingSaveSpoolAction => 'حفظ البكرة';
+  String get groupLoadError => 'تعذّر تحميل المجموعات. حاول مرة أخرى.';
 
   @override
-  String get printingMaterialFieldLabel => 'المادة / الفتيل';
+  String get groupNoOthers => 'لا توجد مجموعات أخرى';
 
   @override
-  String get printingInitialWeightLabel => 'الوزن الأولي (غ)';
-
-  @override
-  String get printingRemainingWeightLabel => 'الوزن المتبقي (غ)';
-
-  @override
-  String get printingRemainingWeightHint => 'للتحقق فقط — لا يُحفظ بشكل منفصل';
-
-  @override
-  String get printingPriceFieldLabel => 'السعر (اختياري)';
-
-  @override
-  String get printingPurchasedFieldLabel => 'تاريخ الشراء';
-
-  @override
-  String get printingOpenedFieldLabel => 'تاريخ الفتح';
-
-  @override
-  String get printingLocationFieldLabel => 'الموقع (اختياري)';
-
-  @override
-  String get printingNotesFieldLabel => 'ملاحظات (اختياري)';
-
-  @override
-  String get printingValidationNoMaterial => 'اختر فتيلاً';
-
-  @override
-  String get printingValidationNoWeight => 'أدخل الوزن الأولي';
-
-  @override
-  String get printingValidationWeightExceeds => 'يجب ألا يتجاوز الوزن الأولي';
-
-  @override
-  String get printingSpoolAddedSnackbar => 'تمت إضافة البكرة';
-
-  @override
-  String get printingSpoolSaveErrorSnackbar => 'تعذّر حفظ البكرة. حاول مجدداً.';
-
-  @override
-  String get printingSpoolDetailFallbackTitle => 'تفاصيل البكرة';
-
-  @override
-  String get printingAdjustWeightTooltip => 'ضبط الوزن';
-
-  @override
-  String get printingEditSpoolTooltip => 'تعديل البكرة';
-
-  @override
-  String get printingDeleteSpoolMenu => 'حذف البكرة';
-
-  @override
-  String get printingLoadingSpool => 'جارٍ تحميل البكرة...';
-
-  @override
-  String get printingSpoolNotFound => 'البكرة غير موجودة.';
-
-  @override
-  String get printingSpoolNotFoundAction => 'الرجوع';
-
-  @override
-  String get printingPrintJobsSection => 'مهام الطباعة';
-
-  @override
-  String get printingAddJobTooltip => 'إضافة مهمة';
-
-  @override
-  String get printingEmptyJobs => 'لا توجد مهام بعد. اضغط + للإضافة.';
-
-  @override
-  String get printingDeleteSpoolConfirm =>
-      'حذف هذه البكرة؟ لا يمكن التراجع عن هذا الإجراء.';
-
-  @override
-  String get printingSpoolDeletedSnackbar => 'تم حذف البكرة';
-
-  @override
-  String get printingDetailInitial => 'الأولي';
-
-  @override
-  String get printingDetailRemaining => 'المتبقي';
-
-  @override
-  String get printingDetailPrice => 'السعر';
-
-  @override
-  String get printingDetailLocation => 'الموقع';
-
-  @override
-  String get printingDetailPurchased => 'تاريخ الشراء';
-
-  @override
-  String get printingDetailOpened => 'تاريخ الفتح';
-
-  @override
-  String get printingMaterialsTitle => 'المواد';
-
-  @override
-  String get printingAddMaterialTooltip => 'إضافة مادة';
-
-  @override
-  String get printingAddMaterialFabTooltip => 'إضافة مادة';
-
-  @override
-  String get printingLoadingMaterials => 'جارٍ تحميل المواد...';
-
-  @override
-  String get printingMaterialsEmptyHeading => 'لا توجد مواد بعد';
-
-  @override
-  String get printingMaterialsEmptyBody =>
-      'أضف الفتائل والراتنجات للاستخدام عند إنشاء البكرات.';
-
-  @override
-  String get printingMaterialsEmptyCta => 'إضافة مادة';
-
-  @override
-  String get printingMaterialsErrorState => 'تعذّر تحميل المواد. حاول مجدداً.';
-
-  @override
-  String printingWeightGaugeSemantics(String remaining, String initial) {
-    return 'مقياس الوزن: $remainingغ من $initialغ متبقٍ';
+  String groupSwitchedSuccess(String name) {
+    return 'تم التبديل إلى $name';
   }
 
   @override
-  String get printingWeightRemaining => 'الوزن المتبقي';
+  String get groupSwitcherTitle => 'تبديل المجموعة';
 
   @override
-  String get printingWeightAdjustTitle => 'ضبط الوزن';
+  String get groupTokenHelper => 'رمز دعوة اختياري من أسرتك.';
 
   @override
-  String get printingWeightAdjustFieldLabel => 'الوزن الجديد (غ)';
+  String get groupTokenLabel => 'رمز المجموعة';
 
   @override
-  String get printingWeightAdjustNotesLabel => 'ملاحظات (اختياري)';
+  String get hideEmptyFieldsTooltip => 'إخفاء الحقول الفارغة';
 
   @override
-  String get printingWeightAdjustDismiss => 'إغلاق';
+  String get hidePassword => 'إخفاء كلمة المرور';
 
   @override
-  String get printingWeightAdjustSave => 'حفظ الوزن';
+  String get home => 'الرئيسية';
 
   @override
-  String get printingWeightAdjustSuccess => 'تم تحديث الوزن';
+  String get homeSettings => 'إعدادات المنزل';
 
   @override
-  String get printingWeightAdjustError => 'تعذّر تحديث الوزن. حاول مجدداً.';
+  String get imageViewerCloseTooltip => 'Close';
 
   @override
-  String get printingWeightAdjustValidationRequired => 'أدخل وزناً';
+  String get imageViewerDownloaded => 'Saved to gallery';
 
   @override
-  String get printingWeightAdjustValidationPositive => 'أدخل رقماً موجباً';
+  String get imageViewerDownloadFailed => 'Couldn’t save image';
 
   @override
-  String printingWeightAdjustValidationCap(
-    String max,
-    String used,
-    String total,
-  ) {
-    return 'الحد الأقصى $max غ (مستهلك $used من $total)';
+  String get imageViewerDownloadTooltip => 'Save to device';
+
+  @override
+  String get imageViewerEditConfirm => 'Done';
+
+  @override
+  String get imageViewerEditFailed => 'Couldn’t open editor';
+
+  @override
+  String get imageViewerEditSynced => 'تم حفظ تعديلات الصورة';
+
+  @override
+  String get imageViewerEditSyncFailed => 'تعذر حفظ تعديلات الصورة';
+
+  @override
+  String get imageViewerEditTooltip => 'Crop / rotate';
+
+  @override
+  String imageViewerPageLabel(int index, int total) {
+    return 'Image $index of $total';
   }
 
   @override
-  String printingWeightAdjustCapacityHint(
-    String max,
-    String total,
-    String used,
-  ) {
-    return 'السعة المتبقية: $max غ (من إجمالي $total غ، مستهلك $used غ)';
-  }
+  String get importsExportAction => 'تصدير CSV';
 
   @override
-  String printingWeightAdjustOverCapSnackbar(String max) {
-    return 'الوزن المتبقي الأقصى هو $max غ';
-  }
+  String get importsExportDescription => 'حمّل عناصر كملف CSV.';
 
   @override
-  String get printingWeightAdjustModeByWeight => 'بالوزن (مستخدم)';
+  String get importsExportError => 'فشل التصدير. حاول مرة أخرى.';
 
   @override
-  String get printingWeightAdjustModeByLength => 'بالطول';
+  String get importsExportSuccess => 'تم تصدير العناصر.';
 
   @override
-  String get printingWeightAdjustModeFromScale => 'من الميزان';
+  String get importsExportTitle => 'تصدير العناصر';
 
   @override
-  String get printingWeightAdjustFieldWeightUsed => 'الوزن المستخدم (غ)';
+  String get importsHint =>
+      'تستخدم عملية الاستيراد نفس تنسيق CSV الخاص بالتصدير.';
 
   @override
-  String get printingWeightAdjustFieldLengthUsed => 'الطول المستخدم (مم)';
+  String get importsImportAction => 'اختر ملف CSV';
 
   @override
-  String get printingWeightAdjustFieldGrossWeight => 'الوزن الإجمالي (غ)';
+  String get importsImportDescription =>
+      'ارفع ملف CSV لإضافة العناصر أو دمجها.';
 
   @override
-  String printingWeightAdjustSubmitUse(String mode) {
-    return 'استخدم $mode';
-  }
+  String get importsImportError =>
+      'فشل الاستيراد. تحقق من الملف وحاول مرة أخرى.';
 
   @override
-  String get printingWeightAdjustSubmitRecord => 'تسجيل القراءة';
-
-  @override
-  String printingWeightAdjustHelperDensity(String density, String diameter) {
-    return 'كثافة الفيلامنت: $density غ/سم³، القطر: $diameter مم';
-  }
-
-  @override
-  String printingWeightAdjustHelperTare(String tare) {
-    return 'وزن الملف الفارغ: $tare غ';
-  }
-
-  @override
-  String get printingWeightAdjustErrorChooseOne =>
-      'اختر واحدًا من: الوزن أو الطول';
-
-  @override
-  String get printingWeightAdjustErrorNegative =>
-      'يجب أن تكون القيمة غير سالبة';
-
-  @override
-  String get printingWeightAdjustErrorBelowTare =>
-      'يجب أن يتجاوز الوزن الإجمالي وزن الملف الفارغ';
-
-  @override
-  String get printingWeightAdjustErrorGeneric =>
-      'قيمة غير صالحة. تحقق من الإدخال وحاول مرة أخرى.';
-
-  @override
-  String get printingWeightAdjustErrorConflict =>
-      'تم تعديل الملف من قبل عملية أخرى. إعادة المحاولة؟';
-
-  @override
-  String get printingWeightAdjustRetry => 'إعادة المحاولة';
-
-  @override
-  String get printingWeightAdjustErrorConflictFinal =>
-      'تعذر تطبيق التغيير. أغلق الورقة وحاول مرة أخرى.';
-
-  @override
-  String get printingConsumptionFirstUsed => 'أول استخدام';
-
-  @override
-  String get printingConsumptionLastUsed => 'آخر استخدام';
-
-  @override
-  String get printingConsumptionNotYetUsed => 'لم يُستخدم بعد';
-
-  @override
-  String get printingJobFormTitleCreate => 'مهمة طباعة جديدة';
-
-  @override
-  String get printingJobFormTitleEdit => 'تعديل المهمة';
-
-  @override
-  String get printingJobFormNameLabel => 'اسم المهمة';
-
-  @override
-  String get printingJobFormWeightLabel => 'الوزن المستخدم (غ)';
-
-  @override
-  String get printingJobFormDurationLabel => 'المدة (دقائق)';
-
-  @override
-  String get printingJobFormNotesLabel => 'ملاحظات (اختياري)';
-
-  @override
-  String get printingJobFormDismiss => 'إغلاق';
-
-  @override
-  String get printingJobFormCtaCreate => 'إضافة مهمة';
-
-  @override
-  String get printingJobFormCtaEdit => 'حفظ المهمة';
-
-  @override
-  String get printingJobFormSuccessCreate => 'تمت إضافة المهمة';
-
-  @override
-  String get printingJobFormSuccessEdit => 'تم تحديث المهمة';
-
-  @override
-  String get printingJobFormError => 'تعذّر حفظ المهمة. حاول مجدداً.';
-
-  @override
-  String get printingJobFormStatusChangeTitle => 'تغيير حالة المهمة؟';
-
-  @override
-  String get printingJobFormStatusChangeBody =>
-      'تغيير الحالة من أو إلى \"مكتملة\" يُعدّل الوزن المستهلك للبكرة الأم. سيتطابق الوزن المتبقي للبكرة مع ذلك.';
-
-  @override
-  String get printingJobDeleteMenu => 'حذف المهمة';
-
-  @override
-  String get printingJobEditMenu => 'تعديل المهمة';
-
-  @override
-  String get printingJobDeleteConfirm =>
-      'حذف هذه المهمة؟ لا يمكن التراجع عن هذا الإجراء.';
-
-  @override
-  String get printingJobDeletedSnackbar => 'تم حذف المهمة';
-
-  @override
-  String get printingFilamentFormTitleCreate => 'مادة جديدة';
-
-  @override
-  String get printingFilamentFormTitleEdit => 'تعديل المادة';
-
-  @override
-  String get printingFilamentFormNameLabel => 'الاسم';
-
-  @override
-  String get printingFilamentFormTypeFilament => 'فتيل';
-
-  @override
-  String get printingFilamentFormTypeResin => 'راتنج';
-
-  @override
-  String get printingFilamentFormManufacturerLabel =>
-      'الشركة المصنعة (اختياري)';
-
-  @override
-  String get printingFilamentFormMaterialLabel => 'نوع المادة (مثال: PLA, ABS)';
-
-  @override
-  String get printingFilamentFormColorLabel => 'اللون (اختياري)';
-
-  @override
-  String get printingFilamentFormNotesLabel => 'ملاحظات (اختياري)';
-
-  @override
-  String get printingFilamentFormCancel => 'إغلاق';
-
-  @override
-  String get printingFilamentFormCtaCreate => 'إنشاء مادة';
-
-  @override
-  String get printingFilamentFormCtaEdit => 'حفظ المادة';
-
-  @override
-  String get printingFilamentFormSuccessCreate => 'تمت إضافة المادة';
-
-  @override
-  String get printingFilamentFormSuccessEdit => 'تم تحديث المادة';
-
-  @override
-  String get printingFilamentFormError => 'تعذّر حفظ المادة. حاول مجدداً.';
-
-  @override
-  String printingDeleteFilamentConfirm(String name) {
-    return 'حذف \"$name\"؟ لا يمكن التراجع عن هذا الإجراء.';
-  }
-
-  @override
-  String get printingFilamentDeletedSnackbar => 'تم حذف المادة';
-
-  @override
-  String get printingFilamentPickerTitle => 'اختر فتيلاً';
-
-  @override
-  String get printingFilamentPickerSearchHint => 'ابحث عن فتائل…';
-
-  @override
-  String get printingConsumptionChartTitle => 'الاستهلاك الشهري (غ)';
-
-  @override
-  String get printingConsumptionChartSemantics =>
-      'مخطط شريطي للاستهلاك الشهري للفتيل';
-
-  @override
-  String get printingSpendChartTitle => 'الإنفاق الفصلي';
-
-  @override
-  String get printingSpendChartSemantics => 'مخطط خطي للإنفاق الفصلي';
-
-  @override
-  String get printingMaterialDonutSemantics =>
-      'مخطط دائري للاستخدام حسب نوع المادة';
-
-  @override
-  String get printingSpoolsWidgetHeader => 'طباعة ثلاثية الأبعاد';
-
-  @override
-  String get printingSpoolsWidgetViewAll => 'عرض الكل';
-
-  @override
-  String get printingSpoolsWidgetEmpty => 'لا توجد بكرات نشطة.';
-
-  @override
-  String get printingStatsTotalSpools => 'إجمالي البكرات';
-
-  @override
-  String get printingStatsActive => 'نشط';
-
-  @override
-  String get printingStatsTotalSpend => 'إجمالي الإنفاق';
-
-  @override
-  String get printingStatsWeightUsed => 'الوزن المستخدم';
-
-  @override
-  String get printingStatsSuccessRate => 'معدل النجاح';
-
-  @override
-  String get printingPrintersTitle => 'الطابعات';
-
-  @override
-  String get printingPrintersTooltip => 'الطابعات';
-
-  @override
-  String get printingPrintersAddTooltip => 'إضافة طابعة';
-
-  @override
-  String get printingPrintersLoading => 'جاري تحميل الطابعات...';
-
-  @override
-  String get printingPrinterErrorState => 'تعذر تحميل الطابعات. حاول مرة أخرى.';
-
-  @override
-  String get printingPrintersEmptyHeading => 'لا توجد طابعات بعد';
-
-  @override
-  String get printingPrintersEmptyBody =>
-      'أضف طابعة Klipper/Moonraker لبدء تتبع المهام.';
-
-  @override
-  String get printingPrintersEmptyCta => 'إضافة طابعة';
-
-  @override
-  String get printingPrinterStatusReady => 'جاهزة';
-
-  @override
-  String get printingPrinterStatusDisconnected => 'غير متصلة';
-
-  @override
-  String get printingPrinterStatusConnecting => 'تتجه للاتصال';
-
-  @override
-  String get printingPrinterStatusPrinting => 'تطبع';
-
-  @override
-  String get printingPrinterStatusPaused => 'متوقفة';
-
-  @override
-  String get printingPrinterStatusError => 'خطأ';
-
-  @override
-  String get printingPrinterToggleFailedSnackbar =>
-      'تعذر تبديل المراقبة. حاول مرة أخرى.';
-
-  @override
-  String get printingPrinterDetailFallbackTitle => 'تفاصيل الطابعة';
-
-  @override
-  String get printingPrinterLoading => 'جاري تحميل الطابعة...';
-
-  @override
-  String get printingPrinterNotFound => 'الطابعة غير موجودة.';
-
-  @override
-  String get printingPrinterNotFoundAction => 'العودة';
-
-  @override
-  String get printingPrinterSectionConnection => 'الاتصال';
-
-  @override
-  String get printingPrinterSectionActiveSpool => 'البكرة النشطة';
-
-  @override
-  String get printingPrinterSectionMonitoring => 'المراقبة';
-
-  @override
-  String get printingPrinterSectionActions => 'الإجراءات';
-
-  @override
-  String get printingPrinterFieldName => 'الاسم';
-
-  @override
-  String get printingPrinterFieldUrl => 'رابط Moonraker';
-
-  @override
-  String get printingPrinterFieldApiKey => 'مفتاح API';
-
-  @override
-  String get printingPrinterFieldActiveSpool => 'البكرة النشطة';
-
-  @override
-  String get printingPrinterNoActiveSpool => 'لا توجد بكرة نشطة';
-
-  @override
-  String get printingPrinterToggleMonitoring => 'تفعيل المراقبة';
-
-  @override
-  String get printingPrinterApiKeyKeep => 'الاحتفاظ بالحالي';
-
-  @override
-  String get printingPrinterApiKeySet => 'تعيين مفتاح جديد';
-
-  @override
-  String get printingPrinterApiKeySetHint =>
-      'تعيين مفتاح API جديد (ترويسة X-Api-Key)';
-
-  @override
-  String get printingPrinterApiKeyClear => 'مسح';
-
-  @override
-  String get printingPrinterApiKeyClearConfirm =>
-      'هل تريد مسح مفتاح API الحالي؟';
-
-  @override
-  String get printingPrinterFormCreateTitle => 'إضافة طابعة';
-
-  @override
-  String get printingPrinterFormEditTitle => 'تعديل الطابعة';
-
-  @override
-  String get printingPrinterRestartBanner =>
-      'سيؤدي التعديل إلى إعادة تشغيل اتصال WebSocket.';
-
-  @override
-  String get printingPrinterTestConnectionButton => 'اختبار الاتصال';
-
-  @override
-  String get printingPrinterUnassignSpool => 'إلغاء تعيين البكرة';
-
-  @override
-  String get printingPrinterUnassignSpoolConfirm =>
-      'هل تريد إلغاء تعيين البكرة النشطة؟';
-
-  @override
-  String get printingPrinterEditTooltip => 'تعديل';
-
-  @override
-  String get printingPrinterTestTooltip => 'اختبار الاتصال';
-
-  @override
-  String get printingPrinterDeleteTooltip => 'حذف';
-
-  @override
-  String printingPrinterDeleteConfirm(String name) {
-    return 'حذف \"$name\"؟ سيؤدي ذلك إلى إيقاف goroutine المراقبة.';
-  }
-
-  @override
-  String printingPrinterTestSuccess(String version) {
-    return 'تم الاتصال بنجاح ($version)';
-  }
-
-  @override
-  String get printingPrinterTestSuccessNoVersion => 'تم الاتصال بنجاح';
-
-  @override
-  String get printingPrinterTestFailure => 'فشل الاختبار';
-
-  @override
-  String get printingPrinterDeletedSnackbar => 'تم حذف الطابعة';
-
-  @override
-  String get printingPrinterCreatedSnackbar => 'تمت إضافة الطابعة';
-
-  @override
-  String get printingPrinterUpdatedSnackbar => 'تم تحديث الطابعة';
-
-  @override
-  String get printingPrinterSaveErrorSnackbar =>
-      'تعذر حفظ الطابعة. حاول مرة أخرى.';
-
-  @override
-  String get printingPrinterNameRequired => 'الاسم مطلوب';
-
-  @override
-  String get printingPrinterUrlRequired => 'الرابط مطلوب';
-
-  @override
-  String get printingPrinterApiKeyStored => 'مخزّن';
-
-  @override
-  String get printingPrinterApiKeyNotSet => 'غير مضبوط';
-
-  @override
-  String get printingPrinterPickSpool => 'اختر بكرة';
-
-  @override
-  String get printingPrinterNoSpoolsAvailable => 'لا توجد بكرات متاحة';
-
-  @override
-  String get printingSettingsTooltip => 'الإعدادات';
-
-  @override
-  String get printingSettingsSheetTitle => 'إعدادات الطباعة';
-
-  @override
-  String get printingSettingsSheetSettingsEntry => 'إعدادات الوحدة';
-
-  @override
-  String get printingSettingsSheetDashboardEntry => 'عناصر لوحة المعلومات';
-
-  @override
-  String get printingSettingsTitle => 'إعدادات الطباعة';
-
-  @override
-  String get printingSettingsLoading => 'جارٍ تحميل الإعدادات…';
-
-  @override
-  String get printingSettingsError => 'تعذّر تحميل الإعدادات. حاول مجدداً.';
-
-  @override
-  String get printingSettingsFieldLowStock => 'حد المخزون المنخفض';
-
-  @override
-  String get printingSettingsLowStockHelper =>
-      'يتم وضع علامة «منخفض» على البكرات التي تنخفض عن هذه النسبة (يولّد تنبيه printing.spool.low).';
-
-  @override
-  String get printingSettingsFieldAnalyticsWindow =>
-      'نافذة التحليلات (بالأشهر)';
-
-  @override
-  String get printingSettingsFieldRetention => 'مدة الاحتفاظ بالسجل (بالأشهر)';
-
-  @override
-  String get printingSettingsMonthsRequired => 'أدخل عدد الأشهر';
-
-  @override
-  String get printingSettingsMonthsRange => 'أدخل قيمة بين 1 و 120';
-
-  @override
-  String get printingSettingsSave => 'حفظ';
-
-  @override
-  String get printingSettingsSavedSnackbar => 'تم حفظ الإعدادات';
-
-  @override
-  String get printingAutoArchiveEmpty => 'أرشفة الملفات الفارغة تلقائياً';
-
-  @override
-  String get printingAutoArchiveExplanation =>
-      'عند نفاد الملف، يتم أرشفته تلقائياً. يمكنك إلغاء الأرشفة يدوياً.';
-
-  @override
-  String get printingSpoolCardAutoArchived => 'مؤرشف تلقائياً';
-
-  @override
-  String get printingSpoolCardUserArchived => 'مؤرشف';
-
-  @override
-  String printingSpoolAutoArchivedSnackbar(String name) {
-    return 'الملف \"$name\" مؤرشف تلقائياً (فارغ)';
-  }
-
-  @override
-  String get printingSettingsSaveError => 'تعذّر حفظ الإعدادات. حاول مجدداً.';
-
-  @override
-  String get printingSettingsGeneralSectionStock => 'إدارة المخزون';
-
-  @override
-  String get printingSettingsGeneralSectionAnalytics => 'التحليلات والسجل';
-
-  @override
-  String get printingSettingsGeneralSectionIntegrations => 'التكاملات';
-
-  @override
-  String get printingSettingsQuickLinks => 'روابط سريعة';
-
-  @override
-  String get printingSettingsUnsavedBanner => 'لديك تغييرات غير محفوظة';
-
-  @override
-  String get printingSettingsUnsavedDiscard => 'تجاهل';
-
-  @override
-  String get printingSettingsDashboardHint =>
-      'اسحب العناصر لإعادة الترتيب. فعّل المفتاح للتحكم في الظهور.';
-
-  @override
-  String get printingSettingsBackupNote =>
-      'تشمل التصديرات جميع البكرات والخيوط والمصنّعين ووظائف الطباعة والحقول المخصصة والإعدادات.';
-
-  @override
-  String get printingDashboardConfigTitle => 'عناصر لوحة المعلومات';
-
-  @override
-  String get printingDashboardConfigLoading => 'جارٍ تحميل التخطيط…';
-
-  @override
-  String get printingDashboardConfigError =>
-      'تعذّر تحميل التخطيط. حاول مجدداً.';
-
-  @override
-  String get printingDashboardConfigSaveError =>
-      'تعذّر حفظ التخطيط. حاول مجدداً.';
-
-  @override
-  String get printingWidgetStatCardsTitle => 'إحصائيات ملخّصة';
-
-  @override
-  String get printingWidgetConsumptionTitle => 'الاستهلاك الشهري';
-
-  @override
-  String get printingWidgetSpendTitle => 'الإنفاق الفصلي';
-
-  @override
-  String get printingWidgetUsageByTypeTitle => 'البكرات حسب المادة';
-
-  @override
-  String get printingWidgetCostByMaterialTitle => 'تكلفة الغرام حسب المادة';
-
-  @override
-  String get printingWidgetTimeByMaterialTitle => 'وقت الطباعة حسب المادة';
-
-  @override
-  String get printingWidgetTimeByPrinterTitle => 'وقت الطباعة حسب الطابعة';
-
-  @override
-  String get printingWidgetTimeByPrinterNoPrinters =>
-      'لا توجد طابعات مسجلة بعد';
-
-  @override
-  String get printingWidgetTimeByPrinterNoCompleted =>
-      'لا توجد مطبوعات مكتملة بعد';
-
-  @override
-  String get printingAnalyticsMaterialsLabel => 'مواد';
-
-  @override
-  String get printingWeightHistoryTitle => 'سجل الوزن';
-
-  @override
-  String get printingWeightHistoryLoading => 'جارٍ تحميل السجل…';
-
-  @override
-  String get printingWeightHistoryError => 'تعذّر تحميل السجل. حاول مرة أخرى.';
-
-  @override
-  String get printingWeightHistoryEmpty =>
-      'لا توجد تغييرات في الوزن لهذه البكرة بعد.';
-
-  @override
-  String get printingWeightHistoryLoadMore => 'تحميل المزيد';
-
-  @override
-  String get printingWeightHistoryTooltip => 'سجل الوزن';
-
-  @override
-  String get printingWeightHistorySourceManual => 'يدوي';
-
-  @override
-  String get printingWeightHistorySourcePrintJob => 'مهمة طباعة';
-
-  @override
-  String get printingWeightHistorySourceAutoTrack => 'تتبع تلقائي';
-
-  @override
-  String printingWeightHistoryResultingWeight(String g) {
-    return '$g غ';
-  }
-
-  @override
-  String get printingBatchCreateTooltip => 'إنشاء دفعة';
-
-  @override
-  String get printingBatchCreateTitle => 'إنشاء بكرات دفعةً واحدة';
-
-  @override
-  String get printingBatchCreateAddRow => 'إضافة صف';
-
-  @override
-  String get printingBatchCreateRemoveRow => 'إزالة الصف';
-
-  @override
-  String get printingBatchCreateCapReached =>
-      'تم بلوغ الحد الأقصى وهو 50 صفًا.';
-
-  @override
-  String printingBatchCreateSubmitCta(int count) {
-    return 'إنشاء $count بكرة';
-  }
-
-  @override
-  String printingBatchCreateSuccess(int count) {
-    return 'تم إنشاء $count بكرة';
-  }
-
-  @override
-  String get printingBatchCreateError => 'تعذّر إنشاء البكرات. حاول مرة أخرى.';
-
-  @override
-  String get printingBatchSpoolWeightRequired => 'أدخل الوزن الابتدائي';
-
-  @override
-  String get printingBatchSpoolFilamentRequired => 'اختر فتيلاً';
-
-  @override
-  String printingBulkDeleteAction(int count) {
-    return 'حذف ($count)';
-  }
-
-  @override
-  String get printingBulkDeleteCancel => 'إلغاء';
-
-  @override
-  String printingBulkDeleteConfirm(int count) {
-    return 'حذف $count بكرة؟ لا يمكن التراجع.';
-  }
-
-  @override
-  String printingBulkDeleteSnackbarAll(int count) {
-    return 'تمت إزالة $count بكرة';
-  }
-
-  @override
-  String printingBulkDeleteSnackbarPartial(int affected, int total) {
-    return 'تمت إزالة $affected من $total';
-  }
-
-  @override
-  String get subTrackerModule => 'تتبع الاشتراكات';
-
-  @override
-  String get subTrackerDashboardTitle => 'الاشتراكات';
-
-  @override
-  String get subTrackerLastMonthTotal => 'الشهر الماضي';
-
-  @override
-  String get subTrackerActiveCount => 'نشط';
-
-  @override
-  String get subTrackerCancelledCount => 'ملغي';
-
-  @override
-  String get subTrackerUpcoming => 'التجديدات القادمة';
-
-  @override
-  String get subTrackerNoUpcoming => 'لا توجد تجديدات قادمة';
-
-  @override
-  String get subTrackerSpendByCategory => 'الإنفاق حسب الفئة';
-
-  @override
-  String get subTrackerByCurrency => 'حسب العملة';
-
-  @override
-  String get subTrackerMonthlyHistory => 'السجل الشهري';
-
-  @override
-  String get subTrackerViewAll => 'عرض الكل';
-
-  @override
-  String get subTrackerAllSubscriptions => 'جميع الاشتراكات';
-
-  @override
-  String get subTrackerSearchHint => 'البحث في الاشتراكات...';
-
-  @override
-  String get subTrackerFilterAll => 'الكل';
-
-  @override
-  String get subTrackerFilterActive => 'نشط';
-
-  @override
-  String get subTrackerFilterCancelled => 'ملغي';
-
-  @override
-  String get subTrackerFilterPaused => 'متوقف';
-
-  @override
-  String get subTrackerNoResults => 'لا توجد اشتراكات مطابقة';
-
-  @override
-  String get subTrackerCreateTitle => 'إضافة اشتراك';
-
-  @override
-  String get subTrackerEditTitle => 'تعديل الاشتراك';
-
-  @override
-  String get subTrackerName => 'الاسم';
-
-  @override
-  String get subTrackerProvider => 'المزود';
-
-  @override
-  String get subTrackerUrl => 'رابط الموقع';
-
-  @override
-  String get subTrackerCategory => 'الفئة';
-
-  @override
-  String get subTrackerAmount => 'المبلغ';
-
-  @override
-  String get subTrackerCurrency => 'العملة';
-
-  @override
-  String get subTrackerBillingCycle => 'دورة الفوترة';
-
-  @override
-  String get subTrackerNextBilling => 'تاريخ الفاتورة التالية';
-
-  @override
-  String get subTrackerStartedAt => 'تاريخ البدء';
-
-  @override
-  String get subTrackerPaymentMethod => 'طريقة الدفع';
-
-  @override
-  String get subTrackerNotes => 'ملاحظات';
-
-  @override
-  String get subTrackerAutoRenew => 'تجديد تلقائي';
-
-  @override
-  String get subTrackerCancelBy => 'إلغاء قبل';
-
-  @override
-  String get subTrackerContractDuration => 'مدة العقد';
-
-  @override
-  String get subTrackerCycleWeekly => 'أسبوعي';
-
-  @override
-  String get subTrackerCycleMonthly => 'شهري';
-
-  @override
-  String get subTrackerCycleQuarterly => 'ربع سنوي';
-
-  @override
-  String get subTrackerCycleYearly => 'سنوي';
-
-  @override
-  String get subTrackerCycleCustom => 'مخصص';
-
-  @override
-  String get subTrackerCancel => 'إلغاء الاشتراك';
-
-  @override
-  String get subTrackerReactivate => 'إعادة تفعيل';
-
-  @override
-  String get subTrackerPause => 'إيقاف الاشتراك';
-
-  @override
-  String get subTrackerResume => 'استئناف';
-
-  @override
-  String get subTrackerDelete => 'حذف الاشتراك';
-
-  @override
-  String get subTrackerPauseUntil => 'إيقاف حتى';
-
-  @override
-  String get subTrackerConfirmCancel =>
-      'هل أنت متأكد من رغبتك في إلغاء هذا الاشتراك؟';
-
-  @override
-  String get subTrackerConfirmDelete =>
-      'هل أنت متأكد من رغبتك في حذف هذا الاشتراك؟';
-
-  @override
-  String get subTrackerDetailTitle => 'تفاصيل الاشتراك';
-
-  @override
-  String get subTrackerPerMonth => '/شهر';
-
-  @override
-  String get subTrackerExpenses => 'المصاريف';
-
-  @override
-  String get subTrackerSaveSubscription => 'حفظ الاشتراك';
-
-  @override
-  String get subTrackerAddSubscription => 'إضافة اشتراك';
-
-  @override
-  String get subTrackerListTooltip => 'كل الاشتراكات';
-
-  @override
-  String get subTrackerExpensesTooltip => 'المصاريف';
-
-  @override
-  String get subTrackerLoadingSubscriptions => 'جارٍ تحميل الاشتراكات...';
-
-  @override
-  String get subTrackerLoadingExpenses => 'جارٍ تحميل المصاريف...';
-
-  @override
-  String get subTrackerLoadingDetail => 'جارٍ تحميل الاشتراك...';
-
-  @override
-  String get subTrackerEmptyBody => 'تتبّع مدفوعاتك المتكررة في مكان واحد.';
-
-  @override
-  String get subTrackerEmptyBodyList => 'أضف اشتراكك الأول للبدء.';
-
-  @override
-  String get subTrackerEmptyBodyFiltered => 'حاول تعديل الفلاتر.';
-
-  @override
-  String get subTrackerEmptyExpensesTitle => 'لا توجد بيانات مصاريف بعد';
-
-  @override
-  String get subTrackerEmptyExpensesBody =>
-      'أضف اشتراكات نشطة لعرض سجل إنفاقك.';
-
-  @override
-  String get subTrackerMonthlyTotal => 'الإجمالي الشهري';
-
-  @override
-  String get subTrackerYearlyTotal => 'الإجمالي السنوي';
-
-  @override
-  String get subTrackerNoSubscriptions => 'لا توجد اشتراكات بعد';
-
-  @override
-  String get subTrackerErrorDashboard =>
-      'تعذّر تحميل الاشتراكات. اسحب للتحديث.';
-
-  @override
-  String get subTrackerErrorList => 'تعذّر تحميل الاشتراكات. حاول مجدداً.';
-
-  @override
-  String get subTrackerErrorExpenses => 'تعذّر تحميل المصاريف. حاول مجدداً.';
-
-  @override
-  String get subTrackerErrorDetail => 'تعذّر تحميل الاشتراك. حاول مجدداً.';
-
-  @override
-  String get subTrackerSortName => 'الاسم أ–ي';
-
-  @override
-  String get subTrackerSortNextBilling => 'الفوترة التالية (الأقرب)';
-
-  @override
-  String get subTrackerSortAmount => 'المبلغ (الأعلى)';
-
-  @override
-  String get subTrackerActionsHeader => 'الإجراءات';
-
-  @override
-  String get subTrackerStatusActive => 'نشط';
-
-  @override
-  String get subTrackerStatusPaused => 'موقوف مؤقتاً';
-
-  @override
-  String get subTrackerStatusCancelled => 'ملغى';
-
-  @override
-  String get subTrackerSavedCreate => 'تمت إضافة الاشتراك';
-
-  @override
-  String get subTrackerSavedEdit => 'تم تحديث الاشتراك';
-
-  @override
-  String get subTrackerSaveError => 'تعذّر حفظ الاشتراك. حاول مجدداً.';
-
-  @override
-  String get subTrackerDeletedSuccess => 'تم حذف الاشتراك';
-
-  @override
-  String get subTrackerCancelledSuccess => 'تم إلغاء الاشتراك';
-
-  @override
-  String get subTrackerResumedSuccess => 'تم استئناف الاشتراك';
-
-  @override
-  String get subTrackerReactivatedSuccess => 'تم إعادة تفعيل الاشتراك';
-
-  @override
-  String get subTrackerNameLabel => 'اسم الاشتراك';
-
-  @override
-  String get subTrackerNameHint => 'مثال: Netflix';
-
-  @override
-  String get subTrackerProviderOptional => 'المزوّد (اختياري)';
-
-  @override
-  String get subTrackerProviderHint => 'مثال: Netflix Inc.';
-
-  @override
-  String get subTrackerNotesOptional => 'ملاحظات (اختياري)';
-
-  @override
-  String get subTrackerContractDurationOptional => 'مدة العقد (اختياري)';
-
-  @override
-  String get subTrackerResumeButton => 'استئناف الاشتراك';
-
-  @override
-  String get subTrackerReactivateButton => 'إعادة تفعيل الاشتراك';
-
-  @override
-  String get subTrackerCancelConfirmBody =>
-      'سيُعلَّم الاشتراك بأنه ملغى. يمكنك إعادة تفعيله لاحقاً.';
-
-  @override
-  String get subTrackerCancelConfirmCta => 'إلغاء الاشتراك';
-
-  @override
-  String get subTrackerPauseSubtitle => 'الإيقاف المؤقت يوقف تذكيرات الفوترة.';
-
-  @override
-  String get subTrackerPauseUntilToggle => 'إيقاف مؤقت حتى تاريخ';
-
-  @override
-  String get subTrackerResumeDate => 'الاستئناف في';
-
-  @override
-  String get subTrackerDismiss => 'تجاهل';
-
-  @override
-  String get subTrackerPauseCta => 'إيقاف الاشتراك مؤقتاً';
-
-  @override
-  String get subTrackerPauseSuccess => 'تم إيقاف الاشتراك مؤقتاً';
-
-  @override
-  String get subTrackerPauseError =>
-      'تعذّر إيقاف الاشتراك مؤقتاً. حاول مجدداً.';
-
-  @override
-  String get subTrackerAnnualProjection => 'التوقع السنوي:';
-
-  @override
-  String get subTrackerNextPaymentLabel => 'التالي:';
-
-  @override
-  String get subTrackerLastMonthsChart => 'آخر 12 شهراً';
-
-  @override
-  String get subTrackerPeriod6m => '6 Months';
-
-  @override
-  String get subTrackerPeriod1y => '1 Year';
-
-  @override
-  String get subTrackerPeriod2y => '2 Years';
-
-  @override
-  String get subTrackerEditTooltip => 'تعديل';
-
-  @override
-  String get subTrackerDeleteTooltip => 'حذف';
-
-  @override
-  String get subTrackerOpenTooltip => 'فتح';
-
-  @override
-  String get subTrackerMonthlyExpensesHeader => 'المصاريف الشهرية';
-
-  @override
-  String get subTrackerSubscriptionsHeader => 'الاشتراكات';
-
-  @override
-  String get subTrackerExportCsv => 'تصدير CSV';
-
-  @override
-  String get subTrackerExportJson => 'تصدير JSON';
-
-  @override
-  String get subTrackerExportPdf => 'تصدير PDF';
-
-  @override
-  String get subTrackerExportTooltip => 'تصدير';
-
-  @override
-  String get subTrackerPerMonthFull => '/ شهر';
-
-  @override
-  String get subTrackerWidgetTitle => 'الاشتراكات';
-
-  @override
-  String subTrackerCancelConfirmTitleParam(String name) {
-    return 'إلغاء \"$name\"؟';
-  }
-
-  @override
-  String subTrackerDeleteConfirmTitleParam(String name) {
-    return 'حذف \"$name\"؟ لا يمكن التراجع عن هذا.';
-  }
-
-  @override
-  String subTrackerRenewalInDays(int days) {
-    return 'Renewal in $days days';
-  }
-
-  @override
-  String get subTrackerInsightsHeader => 'Insights';
-
-  @override
-  String get subTrackerActivityHeader => 'Activity';
-
-  @override
-  String get subTrackerInsightsLabel => 'Insights';
-
-  @override
-  String get subTrackerActivityEmpty => 'No activity yet.';
-
-  @override
-  String subTrackerDocumentsCount(int count) {
+  String importsImportSuccess(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count documents',
-      one: '1 document',
+      other: 'تم استيراد $count عناصر.',
+      one: 'تم استيراد عنصر واحد.',
+      zero: 'لم يتم استيراد عناصر.',
     );
     return '$_temp0';
   }
 
   @override
-  String subTrackerCancelReminder(String date) {
-    return 'Cancel by $date';
+  String get importsImportTitle => 'استيراد العناصر';
+
+  @override
+  String get importsTile => 'الاستيراد / التصدير';
+
+  @override
+  String get importsTitle => 'الاستيراد / التصدير';
+
+  @override
+  String get increaseQuantityTooltip => 'زيادة الكمية';
+
+  @override
+  String get insecureHttpWarning =>
+      'يستخدم هذا الخادم HTTP. استخدمه فقط مع خوادم التطوير المحلية أو الموثوقة.';
+
+  @override
+  String get insuranceCoverageEndLabel => 'نهاية التغطية';
+
+  @override
+  String get insuranceCoverageStartLabel => 'بداية التغطية';
+
+  @override
+  String get insuranceNotesLabel => 'ملاحظات التأمين';
+
+  @override
+  String get insurancePolicyNumberLabel => 'رقم الوثيقة';
+
+  @override
+  String get insuranceSection => 'التأمين';
+
+  @override
+  String get invalidServerUrlError =>
+      'أدخل رابط خادم صالحًا يبدأ بـ http:// أو https://.';
+
+  @override
+  String get inventoryModule => 'المخزون';
+
+  @override
+  String get inviteCreate => 'إنشاء دعوة';
+
+  @override
+  String get inviteCreateDiscard => 'إلغاء';
+
+  @override
+  String get inviteCreateTitle => 'دعوة جديدة';
+
+  @override
+  String get inviteExpired => 'منتهية الصلاحية';
+
+  @override
+  String inviteExpiresIn(int days) {
+    return 'تنتهي خلال $days أيام';
   }
 
   @override
-  String subTrackerRenewalAmount(String amount) {
-    return '$amount / month';
+  String get inviteLinkCopied => 'تم نسخ رابط الدعوة.';
+
+  @override
+  String get inviteRole => 'الدور (اختياري)';
+
+  @override
+  String get invitesEmpty => 'لا توجد دعوات نشطة.';
+
+  @override
+  String get invitesTile => 'الدعوات';
+
+  @override
+  String get invitesTitle => 'الدعوات';
+
+  @override
+  String itemAssetId(String assetId) {
+    return 'معرّف الأصل: $assetId';
   }
 
   @override
-  String subTrackerPriceHistoryCurrency(String cycle, String currency) {
-    return '$cycle • $currency';
+  String get itemBackToInventory => 'العودة إلى المخزون';
+
+  @override
+  String get itemConditionFair => 'مقبول';
+
+  @override
+  String get itemConditionGood => 'جيد';
+
+  @override
+  String get itemConditionNew => 'جديد';
+
+  @override
+  String get itemConditionPoor => 'رديء';
+
+  @override
+  String itemCreatedAt(String dateTime) {
+    return 'Created $dateTime';
   }
 
   @override
-  String get subTrackerPriceHistoryHeader => 'Price History';
+  String get itemDeleteTooltip => 'حذف العنصر';
 
   @override
-  String get subTrackerDocumentsHeader => 'Documents';
+  String get itemDetailLoadError => 'تعذر على هومي تحميل هذا العنصر.';
 
   @override
-  String get subTrackerPaymentHealthHeader => 'Payment Health';
+  String get itemDetailLoading => 'جارٍ تحميل تفاصيل العنصر...';
 
   @override
-  String get subTrackerContractsEndingHeader => 'Contracts Ending';
+  String get itemDetailNotFoundBody => 'لم يعد هذا العنصر متاحًا.';
 
   @override
-  String get subTrackerAddDocument => 'Add Document';
+  String get itemDetailNotFoundTitle => 'العنصر غير موجود';
 
   @override
-  String get subTrackerDocumentTitle => 'Title';
+  String get itemDetailRetry => 'إعادة تحميل تفاصيل العنصر';
 
   @override
-  String get subTrackerDocumentUrl => 'URL';
+  String get itemDetailsNoLocation => 'لا يوجد موقع';
 
   @override
-  String get subTrackerDocumentNotes => 'Notes';
+  String get itemDetailsNoValue => 'لا توجد قيمة';
 
   @override
-  String get subTrackerBudgetsTitle => 'Budgets';
+  String get itemDetailStaleWarning =>
+      'قد تكون تفاصيل العنصر غير محدثة. اسحب للتحديث مرة أخرى.';
 
   @override
-  String get subTrackerBudgetsEmpty => 'No budgets yet';
+  String get itemEditTooltip => 'تعديل العنصر';
 
   @override
-  String get subTrackerBudgetAdd => 'Add Budget';
+  String get itemForm409Conflict => 'يوجد عنصر بهذا المعرف بالفعل.';
 
   @override
-  String get subTrackerBudgetMonthlyLimit => 'Monthly limit';
+  String get itemForm409ViewItem => 'عرض العنصر';
 
   @override
-  String get subTrackerBudgetSpent => 'Spent';
+  String get itemFormAddAttachment => 'إضافة مرفق';
 
   @override
-  String get subTrackerBudgetLimit => 'Limit';
+  String get itemFormAddField => 'إضافة حقل';
 
   @override
-  String get subTrackerBudgetSet => 'Set Budget';
+  String get itemFormArchivedLabel => 'مؤرشف';
 
   @override
-  String get subTrackerBudgetExceeded => 'Budget exceeded';
+  String get itemFormArchivedSubtitle => 'إخفاء هذا العنصر من المخزون النشط';
 
   @override
-  String get subTrackerBudgetClearConfirm => 'Clear all budgets?';
+  String get itemFormAssetIdHint => 'مثال: SN-00123';
 
   @override
-  String get subTrackerCalendarTitle => 'Renewal Calendar';
+  String get itemFormAssetIdLabel => 'معرف الأصل';
 
   @override
-  String get subTrackerCalendarEmpty => 'No renewals this month';
+  String get itemFormAttachmentsHelp =>
+      'تُفتح المرفقات من ورقة وسائط التفاصيل.';
 
   @override
-  String get subTrackerCalendarPrev => 'Previous Month';
+  String get itemFormBarcodeLabel => 'الباركود';
 
   @override
-  String get subTrackerCalendarNext => 'Next Month';
+  String get itemFormConditionLabel => 'الحالة';
 
   @override
-  String subTrackerCalendarItems(int count) {
+  String get itemFormCoverageEndHint => 'اختر تاريخاً';
+
+  @override
+  String get itemFormCoverageEndLabel => 'نهاية التغطية';
+
+  @override
+  String get itemFormCoverageStartHint => 'اختر تاريخاً';
+
+  @override
+  String get itemFormCoverageStartLabel => 'بداية التغطية';
+
+  @override
+  String get itemFormCustomFieldEditingSoon =>
+      'سيظهر تعديل الحقول المخصصة هنا.';
+
+  @override
+  String get itemFormCustomFieldRemoved => 'تمت إزالة الحقل المخصص.';
+
+  @override
+  String get itemFormCustomFieldsEmpty => 'لا توجد حقول مخصصة بعد.';
+
+  @override
+  String get itemFormCustomFieldsSection => 'الحقول المخصصة';
+
+  @override
+  String get itemFormCustomFieldUndo => 'تراجع';
+
+  @override
+  String get itemFormDateClearTooltip => 'مسح التاريخ';
+
+  @override
+  String get itemFormDescriptionLabel => 'الوصف';
+
+  @override
+  String get itemFormFieldDone => 'تم';
+
+  @override
+  String get itemFormFieldNameHint => 'مثال: الرقم التسلسلي';
+
+  @override
+  String get itemFormFieldNameLabel => 'اسم الحقل';
+
+  @override
+  String get itemFormFieldTypeLabel => 'النوع';
+
+  @override
+  String get itemFormFieldTypeNumber => 'رقم';
+
+  @override
+  String get itemFormFieldTypeText => 'نص';
+
+  @override
+  String get itemFormFieldValueHintNumber => '0';
+
+  @override
+  String get itemFormFieldValueHintText => 'أدخل قيمة';
+
+  @override
+  String get itemFormFieldValueLabel => 'القيمة';
+
+  @override
+  String get itemFormInsuranceNotesLabel => 'ملاحظات التأمين';
+
+  @override
+  String get itemFormInsuranceProviderLabel => 'مزوّد التأمين';
+
+  @override
+  String get itemFormInsuranceValueLabel => 'قيمة التأمين';
+
+  @override
+  String get itemFormInsuredLabel => 'مؤمَّن';
+
+  @override
+  String get itemFormLifetimeWarrantyLabel => 'ضمان مدى الحياة';
+
+  @override
+  String get itemFormLoadError => 'تعذر على هومي تحميل نموذج هذا العنصر.';
+
+  @override
+  String get itemFormLoading => 'جارٍ تحميل نموذج العنصر...';
+
+  @override
+  String get itemFormLocationLabel => 'الموقع';
+
+  @override
+  String itemFormLockedParentBanner(String parentItemName) {
+    return 'عنصر فرعي من: $parentItemName';
+  }
+
+  @override
+  String get itemFormLowStockThresholdLabel => 'حد انخفاض المخزون';
+
+  @override
+  String get itemFormManufacturerLabel => 'الشركة المصنّعة';
+
+  @override
+  String get itemFormModelNumberLabel => 'رقم الطراز';
+
+  @override
+  String get itemFormNoLocationSelected => 'لم يتم تحديد موقع';
+
+  @override
+  String get itemFormNoTagsSelected => 'لم يتم تحديد وسوم';
+
+  @override
+  String get itemFormNotesLabel => 'الملاحظات';
+
+  @override
+  String get itemFormParentItemClearTooltip => 'إزالة العنصر الأب';
+
+  @override
+  String get itemFormParentItemHint => 'لا يوجد عنصر أب';
+
+  @override
+  String get itemFormParentItemLabel => 'العنصر الأب';
+
+  @override
+  String get itemFormParentItemTapHint => 'انقر للاختيار';
+
+  @override
+  String get itemFormParentSearchEmpty => 'لم يتم العثور على عناصر.';
+
+  @override
+  String get itemFormParentSearchEmptyBody => 'جرب مصطلح بحث مختلف.';
+
+  @override
+  String get itemFormParentSearchHint => 'ابحث عن عناصر…';
+
+  @override
+  String get itemFormPolicyNumberLabel => 'رقم الوثيقة';
+
+  @override
+  String get itemFormPurchaseDateHint => 'اختر تاريخاً';
+
+  @override
+  String get itemFormPurchaseDateLabel => 'تاريخ الشراء';
+
+  @override
+  String get itemFormPurchaseFromLabel => 'تم الشراء من';
+
+  @override
+  String get itemFormQuantityLabel => 'الكمية';
+
+  @override
+  String get itemFormSaveError =>
+      'تعذر على Hoomi حفظ هذا العنصر. حاول مرة أخرى.';
+
+  @override
+  String get itemFormSaveRetry => 'إعادة المحاولة';
+
+  @override
+  String get itemFormSelectParentTitle => 'اختر العنصر الأب';
+
+  @override
+  String get itemFormSerialNumberLabel => 'الرقم التسلسلي';
+
+  @override
+  String get itemFormSoldDateHint => 'اختر تاريخاً';
+
+  @override
+  String get itemFormSoldDateLabel => 'تاريخ البيع';
+
+  @override
+  String get itemFormSoldDetailsSection => 'تفاصيل البيع';
+
+  @override
+  String get itemFormSoldNotesHint => 'أي ملاحظات حول عملية البيع';
+
+  @override
+  String get itemFormSoldNotesLabel => 'ملاحظات البيع';
+
+  @override
+  String get itemFormSoldPriceHint => '0.00';
+
+  @override
+  String get itemFormSoldPriceLabel => 'سعر البيع';
+
+  @override
+  String get itemFormSoldToHint => 'اسم المشتري أو الجهة';
+
+  @override
+  String get itemFormSoldToLabel => 'بيع إلى';
+
+  @override
+  String get itemFormStatusSection => 'الحالة';
+
+  @override
+  String get itemFormSyncChildLocationsLabel => 'مزامنة مواقع العناصر الفرعية';
+
+  @override
+  String get itemFormSyncChildLocationsSubtitle =>
+      'تحديث العناصر الفرعية عند تغيير موقع هذا العنصر';
+
+  @override
+  String get itemFormTagsLabel => 'الوسوم';
+
+  @override
+  String get itemFormTitleCreate => 'إنشاء عنصر';
+
+  @override
+  String get itemFormTitleEdit => 'تعديل العنصر';
+
+  @override
+  String get itemFormTypeConsumable => 'مستهلك';
+
+  @override
+  String get itemFormTypeDurable => 'متين';
+
+  @override
+  String get itemFormTypeLabel => 'نوع العنصر';
+
+  @override
+  String get itemFormTypeNone => 'بلا';
+
+  @override
+  String get itemFormValueLabel => 'القيمة';
+
+  @override
+  String get itemFormWarrantyDetailsLabel => 'تفاصيل الضمان';
+
+  @override
+  String get itemFormWarrantyExpiresHint => 'اختر تاريخ الانتهاء';
+
+  @override
+  String get itemFormWarrantyExpiresLabel => 'انتهاء الضمان';
+
+  @override
+  String get itemInformationSection => 'معلومات العنصر';
+
+  @override
+  String itemInsuranceCoverageLabel(String value) {
+    return 'التغطية: $value';
+  }
+
+  @override
+  String itemInsuranceProviderLabel(String value) {
+    return 'المزوّد: $value';
+  }
+
+  @override
+  String get itemLocationSection => 'موقع العنصر';
+
+  @override
+  String itemManufacturerLabel(String value) {
+    return 'الشركة المصنّعة: $value';
+  }
+
+  @override
+  String get itemMediaMutationFailure =>
+      'فشلت تغييرات الوسائط، لكن تفاصيل العنصر المحفوظة لا تزال ظاهرة.';
+
+  @override
+  String itemModelLabel(String value) {
+    return 'الطراز: $value';
+  }
+
+  @override
+  String get itemNameLabel => 'اسم العنصر';
+
+  @override
+  String get itemPartialMediaFailure =>
+      'تم حفظ العنصر، لكن بعض الوسائط ما زالت بحاجة إلى معالجة.';
+
+  @override
+  String itemPhotosQueued(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
-      one: '1 item',
+      other: '$count صورة في الانتظار',
+      many: '$count صورة في الانتظار',
+      few: '$count صور في الانتظار',
+      two: 'صورتان في الانتظار',
+      one: 'صورة واحدة في الانتظار',
+      zero: 'لا توجد صور في الانتظار',
     );
     return '$_temp0';
   }
 
   @override
-  String get subTrackerSavedViewsTitle => 'Saved Views';
+  String get itemPhotosSection => 'صور العنصر';
 
   @override
-  String get subTrackerSavedViewsSaveAs => 'Save current as…';
-
-  @override
-  String get subTrackerSavedViewsApply => 'Apply';
-
-  @override
-  String get subTrackerBulkReminderTitle => 'Bulk Reminder';
-
-  @override
-  String get subTrackerBulkReminderNote => 'Note (optional)';
-
-  @override
-  String get subTrackerBulkReminderApply => 'Stamp reminder';
-
-  @override
-  String get subTrackerImportTitle => 'Import CSV';
-
-  @override
-  String get subTrackerImportPickFile => 'Pick CSV file';
-
-  @override
-  String get subTrackerImportPreview => 'Preview mapping';
-
-  @override
-  String get subTrackerImportCommit => 'Commit import';
-
-  @override
-  String get subTrackerImportHeaderRow => 'CSV column';
-
-  @override
-  String get subTrackerImportFieldRow => 'Field';
-
-  @override
-  String get subTrackerImportFileTooLarge => 'File exceeds 5 MB';
-
-  @override
-  String get subTrackerExportTitle => 'Export';
-
-  @override
-  String get subTrackerExportFormat => 'Format';
-
-  @override
-  String get subTrackerExportScope => 'Scope';
-
-  @override
-  String get subTrackerExportScopeCurrent => 'Current view';
-
-  @override
-  String get subTrackerExportScopeSelected => 'Selected';
-
-  @override
-  String get subTrackerExportScopeAll => 'All (unbounded)';
-
-  @override
-  String get subTrackerExportShare => 'Share file';
-
-  @override
-  String get subTrackerVisibilityHome => 'Home';
-
-  @override
-  String get subTrackerVisibilityHidden => 'Hidden';
-
-  @override
-  String get subTrackerVisibilityShared => 'Shared';
-
-  @override
-  String get subTrackerTags => 'Tags';
-
-  @override
-  String get subTrackerTagAdd => 'Add tag';
-
-  @override
-  String get subTrackerDue => 'Due';
-
-  @override
-  String get subTrackerDue7d => 'Next 7 days';
-
-  @override
-  String get subTrackerDue30d => 'Next 30 days';
-
-  @override
-  String get subTrackerDueNone => 'Any time';
-
-  @override
-  String get subTrackerSortBy => 'Sort by';
-
-  @override
-  String get subTrackerClearCustomDaysNote =>
-      'Switching off custom cycle — change billing cycle too';
-
-  @override
-  String subTrackerImportRowError(int row, String message) {
-    return 'Row $row: $message';
+  String itemPurchaseFromLabel(String value) {
+    return 'من: $value';
   }
 
   @override
-  String get subTrackerUrlInvalid => 'URL must start with http:// or https://';
+  String get itemQrCardPrintButton => 'Print';
 
   @override
-  String get expensesWalletsTitle => 'المحافظ';
+  String itemQuantityChip(int count) {
+    return 'الكمية $count';
+  }
 
   @override
-  String get expensesWalletsTabActive => 'نشطة';
+  String get items => 'العناصر';
 
   @override
-  String get expensesWalletsTabArchived => 'مؤرشفة';
+  String get itemsAddCustomFieldFilter => 'Add field filter';
 
   @override
-  String get expensesWalletsEmpty => 'لا توجد محافظ بعد';
+  String get itemsAddFilterValue => 'إضافة';
 
   @override
-  String get expensesWalletsEmptyBody => 'أضف محفظة لبدء تتبع أموالك.';
+  String get itemsAllShown => 'تم عرض جميع عناصر المخزون المطابقة';
 
   @override
-  String get expensesWalletsArchivedEmpty => 'لا توجد محافظ مؤرشفة';
+  String get itemsAppendError =>
+      'تعذر تحميل المزيد من عناصر المخزون. لا تزال النتائج الحالية متاحة.';
 
   @override
-  String get expensesWalletsArchivedEmptyBody => 'ستظهر المحافظ المؤرشفة هنا.';
+  String get itemsApplyFilters => 'تطبيق فلاتر العناصر';
 
   @override
-  String get expensesAddWalletCta => 'إضافة محفظة';
+  String itemsAssetIdNotFound(String id) {
+    return 'لم يتم العثور على عنصر بمعرف الأصل #$id';
+  }
 
   @override
-  String get expensesAddWalletTooltip => 'إضافة محفظة';
+  String get itemSaveFailure => 'تعذر حفظ العنصر. لا تزال تغييراتك موجودة.';
 
   @override
-  String get expensesAddWalletTitle => 'إضافة محفظة';
+  String get itemsBulkActionTitle => 'تعديل العناصر جماعيًا';
 
   @override
-  String get expensesEditWalletTitle => 'تعديل المحفظة';
+  String get itemsBulkAddTags => 'إضافة وسوم إلى العناصر';
 
   @override
-  String get expensesEditWalletTooltip => 'تعديل المحفظة';
+  String get itemsBulkApply => 'تطبيق التعديل الجماعي';
 
   @override
-  String get expensesWalletNameLabel => 'الاسم';
+  String get itemsBulkChooseAction => 'اختر إجراء التعديل الجماعي';
 
   @override
-  String get expensesWalletNameHint => 'مثال: الحساب الرئيسي';
+  String get itemsBulkExportSelected => 'Export selected';
 
   @override
-  String get expensesWalletNameRequired => 'الاسم مطلوب';
+  String get itemsBulkFailure => 'تعذر إكمال التعديل الجماعي.';
 
   @override
-  String get expensesWalletCurrencyLabel => 'العملة';
-
-  @override
-  String get expensesWalletCurrencyHint => 'USD، EUR، SYP…';
-
-  @override
-  String get expensesWalletCurrencyInvalid => 'أدخل رمز عملة صحيح من 3 أحرف';
-
-  @override
-  String get expensesWalletNotesLabel => 'ملاحظات';
-
-  @override
-  String get expensesWalletNotesHint => 'ملاحظات اختيارية';
-
-  @override
-  String get expensesWalletBalanceLabel => 'الرصيد';
-
-  @override
-  String get expensesWalletStatusLabel => 'الحالة';
-
-  @override
-  String get expensesWalletSave => 'حفظ المحفظة';
-
-  @override
-  String get expensesWalletSaveChanges => 'حفظ التغييرات';
-
-  @override
-  String get expensesWalletSavedSuccess => 'تم حفظ المحفظة';
-
-  @override
-  String get expensesWalletUpdatedSuccess => 'تم حفظ التغييرات';
-
-  @override
-  String get expensesWalletSaveError => 'تعذّر حفظ المحفظة. حاول مجدداً.';
-
-  @override
-  String get expensesWalletLoadError => 'تعذّر تحميل المحفظة. حاول مجدداً.';
-
-  @override
-  String get expensesWalletsLoadError => 'تعذّر تحميل المحافظ. حاول مجدداً.';
-
-  @override
-  String get expensesArchivedBadge => 'مؤرشفة';
-
-  @override
-  String get expensesArchiveWalletTooltip => 'أرشفة المحفظة';
-
-  @override
-  String get expensesArchiveWalletTitle => 'أرشفة المحفظة؟';
-
-  @override
-  String get expensesArchiveWalletBody =>
-      'المحافظ المؤرشفة مخفية من العروض النشطة. يمكنك إلغاء الأرشفة في أي وقت.';
-
-  @override
-  String get expensesArchiveWalletConfirm => 'أرشفة المحفظة';
-
-  @override
-  String get expensesArchiveWalletCancel => 'الاحتفاظ بالمحفظة';
-
-  @override
-  String get expensesArchiveWalletError => 'تعذّر أرشفة المحفظة. حاول مجدداً.';
-
-  @override
-  String get expensesWalletArchivedSuccess => 'تمت أرشفة المحفظة';
-
-  @override
-  String get expensesUnarchiveWalletTooltip => 'إلغاء أرشفة المحفظة';
-
-  @override
-  String get expensesWalletUnarchivedSuccess => 'تم إلغاء أرشفة المحفظة';
-
-  @override
-  String get expensesDeleteWalletTooltip => 'حذف المحفظة';
-
-  @override
-  String get expensesDeleteWalletTitle => 'حذف المحفظة؟';
-
-  @override
-  String get expensesDeleteWalletBody =>
-      'لا يمكن التراجع عن هذا. ستُحذف جميع بيانات المحفظة.';
-
-  @override
-  String get expensesDeleteWalletConfirm => 'حذف المحفظة';
-
-  @override
-  String get expensesDeleteWalletCancel => 'الاحتفاظ بالمحفظة';
-
-  @override
-  String get expensesWalletDeletedSuccess => 'تم حذف المحفظة';
-
-  @override
-  String get expensesWalletDeleteError => 'تعذّر حذف المحفظة. حاول مجدداً.';
-
-  @override
-  String get expensesCategoriesTitle => 'الفئات';
-
-  @override
-  String get expensesCategoriesEmpty => 'لا توجد فئات بعد';
-
-  @override
-  String get expensesCategoriesEmptyBody => 'أضف فئات لتنظيم نفقاتك.';
-
-  @override
-  String get expensesAddCategoryCta => 'إضافة فئة';
-
-  @override
-  String get expensesAddCategoryTooltip => 'إضافة فئة';
-
-  @override
-  String get expensesAddCategoryTitle => 'إضافة فئة';
-
-  @override
-  String get expensesEditCategoryTitle => 'تعديل الفئة';
-
-  @override
-  String get expensesCategoryNameLabel => 'الاسم';
-
-  @override
-  String get expensesCategoryNameHint => 'مثال: البقالة';
-
-  @override
-  String get expensesCategoryNameRequired => 'الاسم مطلوب';
-
-  @override
-  String get expensesCategoryParentLabel => 'الفئة الأم';
-
-  @override
-  String get expensesCategoryNoParent => 'لا شيء (فئة رئيسية)';
-
-  @override
-  String get expensesCategoryInvalidParent =>
-      'لا يمكن تعيين هذه الفئة كفئة أم لنفسها';
-
-  @override
-  String get expensesCategoryColorLabel => 'اللون';
-
-  @override
-  String get expensesCategoryIconLabel => 'الأيقونة';
-
-  @override
-  String expensesCategoryChildCount(int count) {
+  String itemsBulkPartialSuccess(int updatedCount) {
     String _temp0 = intl.Intl.pluralLogic(
-      count,
+      updatedCount,
       locale: localeName,
-      other: '$count فئات فرعية',
-      one: 'فئة فرعية واحدة',
+      other: 'تم تحديث $updatedCount عنصر مع بعض الأخطاء',
+      many: 'تم تحديث $updatedCount عنصرًا مع بعض الأخطاء',
+      few: 'تم تحديث $updatedCount عناصر مع بعض الأخطاء',
+      two: 'تم تحديث عنصرين مع بعض الأخطاء',
+      one: 'تم تحديث عنصر واحد مع بعض الأخطاء',
+      zero: 'اكتمل التعديل الجماعي مع أخطاء',
     );
     return '$_temp0';
   }
 
   @override
-  String get expensesCategorySave => 'حفظ الفئة';
+  String get itemsBulkRemoveTags => 'إزالة وسوم من العناصر';
 
   @override
-  String get expensesCategorySaveChanges => 'حفظ التغييرات';
+  String get itemsBulkSetField => 'تعيين حقل مخصص';
 
   @override
-  String get expensesCategorySavedSuccess => 'تم حفظ الفئة';
+  String get itemsBulkSetLocation => 'تعيين موقع العنصر';
 
   @override
-  String get expensesCategoryUpdatedSuccess => 'تم حفظ التغييرات';
+  String get itemsBulkSubmitting => 'جارٍ تطبيق التعديل الجماعي...';
 
   @override
-  String get expensesCategorySaveError => 'تعذّر حفظ الفئة. حاول مجدداً.';
-
-  @override
-  String get expensesCategoriesLoadError => 'تعذّر تحميل الفئات. حاول مجدداً.';
-
-  @override
-  String get expensesDeleteCategoryTitle => 'حذف الفئة؟';
-
-  @override
-  String get expensesDeleteCategoryBody => 'لا يمكن التراجع عن هذا.';
-
-  @override
-  String get expensesDeleteCategoryBodyWithTransactions =>
-      'لا يمكن التراجع عن هذا. ستصبح المعاملات الموجودة بدون فئة.';
-
-  @override
-  String get expensesDeleteCategoryConfirm => 'حذف الفئة';
-
-  @override
-  String get expensesDeleteCategoryCancel => 'الاحتفاظ بالفئة';
-
-  @override
-  String get expensesDeleteCategorySuccess => 'تم حذف الفئة';
-
-  @override
-  String get expensesDeleteCategoryError => 'تعذّر حذف الفئة. حاول مجدداً.';
-
-  @override
-  String get expensesTransactionTitle => 'المعاملات';
-
-  @override
-  String get expensesTransactionListEmpty => 'لا توجد معاملات بعد';
-
-  @override
-  String get expensesTransactionListEmptyBody => 'سجّل معاملتك الأولى للبدء.';
-
-  @override
-  String get expensesTransactionListLoadError =>
-      'تعذّر تحميل المعاملات. حاول مجدداً.';
-
-  @override
-  String get expensesTransactionAddTitle => 'إضافة معاملة';
-
-  @override
-  String get expensesTransactionEditTitle => 'تعديل المعاملة';
-
-  @override
-  String get expensesTransactionSave => 'حفظ المعاملة';
-
-  @override
-  String get expensesTransactionSaveChanges => 'حفظ التغييرات';
-
-  @override
-  String get expensesTransactionSavedSuccess => 'تم حفظ المعاملة';
-
-  @override
-  String get expensesTransactionUpdatedSuccess => 'تم حفظ التغييرات';
-
-  @override
-  String get expensesTransactionSaveError => 'تعذّر حفظ المعاملة. حاول مجدداً.';
-
-  @override
-  String get expensesTransactionLoadError =>
-      'تعذّر تحميل المعاملة. حاول مجدداً.';
-
-  @override
-  String get expensesTransactionDeleteTitle => 'حذف المعاملة';
-
-  @override
-  String get expensesTransactionDeleteBody =>
-      'سيؤدي ذلك إلى حذف المعاملة نهائياً.';
-
-  @override
-  String get expensesTransactionDeleteConfirm => 'حذف';
-
-  @override
-  String get expensesTransactionDeleteCancel => 'إبقاء';
-
-  @override
-  String get expensesTransactionDeletedSuccess => 'تم حذف المعاملة';
-
-  @override
-  String get expensesTransactionDeleteError =>
-      'تعذّر حذف المعاملة. حاول مجدداً.';
-
-  @override
-  String get expensesTransactionTypeLabel => 'النوع';
-
-  @override
-  String get expensesTransactionTypeIncome => 'دخل';
-
-  @override
-  String get expensesTransactionTypeExpense => 'مصروف';
-
-  @override
-  String get expensesTransactionTypeTransfer => 'تحويل';
-
-  @override
-  String get expensesTransactionTypeFxTransfer => 'تحويل عملات';
-
-  @override
-  String get expensesTransactionAmountLabel => 'المبلغ';
-
-  @override
-  String get expensesTransactionAmountRequired => 'المبلغ مطلوب';
-
-  @override
-  String get expensesTransactionAmountInvalid => 'أدخل مبلغاً صحيحاً وموجباً';
-
-  @override
-  String get expensesTransactionCategoryLabel => 'الفئة';
-
-  @override
-  String get expensesTransactionCategoryOptional => 'الفئة (اختياري)';
-
-  @override
-  String get expensesTransactionPayeeLabel => 'الدافع/المستفيد';
-
-  @override
-  String get expensesTransactionPayeeHint => 'من دفع أو استلم؟';
-
-  @override
-  String get expensesTransactionNotesLabel => 'ملاحظات';
-
-  @override
-  String get expensesTransactionNotesHint => 'ملاحظات اختيارية';
-
-  @override
-  String get expensesTransactionDateLabel => 'التاريخ';
-
-  @override
-  String get expensesTransactionWalletLabel => 'المحفظة';
-
-  @override
-  String get expensesTransactionWalletRequired => 'اختر محفظة';
-
-  @override
-  String get expensesTransactionDestWalletLabel => 'محفظة الوجهة';
-
-  @override
-  String get expensesTransactionDestWalletRequired => 'اختر محفظة الوجهة';
-
-  @override
-  String get expensesTransactionToday => 'اليوم';
-
-  @override
-  String get expensesTransactionYesterday => 'أمس';
-
-  @override
-  String get expensesTransactionDetailTitle => 'تفاصيل المعاملة';
-
-  @override
-  String get expensesTransactionAttachmentLabel => 'المرفق';
-
-  @override
-  String get expensesTransactionAttachmentPickImage => 'اختر من المعرض';
-
-  @override
-  String get expensesTransactionAttachmentPickCamera => 'التقط صورة';
-
-  @override
-  String get expensesTransactionAttachmentPickFile => 'اختر مستنداً';
-
-  @override
-  String get expensesTransactionAttachmentUploading => 'جارٍ رفع الإيصال…';
-
-  @override
-  String get expensesTransactionAttachmentUploadError =>
-      'تعذّر رفع المرفق. حاول مجدداً.';
-
-  @override
-  String get expensesTransactionAttachmentDeleteConfirm => 'إزالة المرفق';
-
-  @override
-  String get expensesPicturesTitle => 'Pictures';
-
-  @override
-  String get expensesPicturesEmpty => 'No pictures yet';
-
-  @override
-  String get expensesPicturesLoadError => 'Could not load pictures. Try again.';
-
-  @override
-  String get expensesPicturesAddGallery => 'Add from Gallery';
-
-  @override
-  String get expensesPicturesAddCamera => 'Take Photo';
-
-  @override
-  String get expensesPictureUploadError =>
-      'Could not upload picture. Try again.';
-
-  @override
-  String get expensesPictureDeleteTitle => 'Remove Picture';
-
-  @override
-  String get expensesPictureDeleteBody =>
-      'This picture will be permanently deleted.';
-
-  @override
-  String get expensesPictureDeleteCancel => 'Cancel';
-
-  @override
-  String get expensesPictureDeleteConfirm => 'Delete';
-
-  @override
-  String get expensesPictureDeleteError =>
-      'Could not delete picture. Try again.';
-
-  @override
-  String get expensesReceiptScan => 'Scan Receipt';
-
-  @override
-  String get expensesReceiptScanning => 'Reading receipt…';
-
-  @override
-  String get expensesReceiptScanError => 'Could not read receipt. Try again.';
-
-  @override
-  String get expensesReceiptScanned => 'Receipt fields prefilled';
-
-  @override
-  String get expensesTransactionFxAddTitle => 'تحويل عبر العملات';
-
-  @override
-  String get expensesTransactionFxSourceAmount => 'مبلغ المصدر';
-
-  @override
-  String get expensesTransactionFxDestAmount => 'مبلغ الوجهة';
-
-  @override
-  String get expensesTransactionFxRateLabel => 'سعر الصرف';
-
-  @override
-  String get expensesTransactionFxRateHint => 'مثال: 3.67';
-
-  @override
-  String get expensesTransactionFxRateRequired => 'سعر الصرف مطلوب';
-
-  @override
-  String get expensesTransactionFxRateInvalid => 'أدخل سعراً صحيحاً وموجباً';
-
-  @override
-  String expensesTransactionFxRateDisplay(
-    String source,
-    String rate,
-    String dest,
-  ) {
-    return '1 $source = $rate $dest';
-  }
-
-  @override
-  String get expensesTransactionFxSave => 'إنشاء تحويل العملات';
-
-  @override
-  String get expensesTransactionFxSaveError =>
-      'تعذّر إنشاء تحويل العملات. حاول مجدداً.';
-
-  @override
-  String get expensesTransactionFxSavedSuccess => 'تم إنشاء تحويل العملات';
-
-  @override
-  String get expensesCalculatorTitle => 'الحاسبة';
-
-  @override
-  String get expensesCalculatorConfirm => 'استخدام النتيجة';
-
-  @override
-  String get expensesTransactionViewTransactions => 'عرض المعاملات';
-
-  @override
-  String get expensesBudgetTitle => 'الميزانيات';
-
-  @override
-  String get expensesBudgetListEmpty => 'لا توجد ميزانيات بعد';
-
-  @override
-  String get expensesBudgetListEmptyBody => 'أنشئ ميزانية لبدء تتبع إنفاقك.';
-
-  @override
-  String get expensesBudgetListLoadError =>
-      'تعذّر تحميل الميزانيات. حاول مجدداً.';
-
-  @override
-  String get expensesBudgetAddTitle => 'ميزانية جديدة';
-
-  @override
-  String get expensesBudgetEditTitle => 'تعديل الميزانية';
-
-  @override
-  String get expensesBudgetSave => 'حفظ الميزانية';
-
-  @override
-  String get expensesBudgetSavedSuccess => 'تم حفظ الميزانية';
-
-  @override
-  String get expensesBudgetUpdatedSuccess => 'تم تحديث الميزانية';
-
-  @override
-  String get expensesBudgetSaveError => 'تعذّر حفظ الميزانية. حاول مجدداً.';
-
-  @override
-  String get expensesBudgetDeleteTitle => 'حذف الميزانية';
-
-  @override
-  String get expensesBudgetDeleteBody => 'سيؤدي ذلك إلى حذف الميزانية نهائياً.';
-
-  @override
-  String get expensesBudgetDeleteConfirm => 'حذف';
-
-  @override
-  String get expensesBudgetDeleteCancel => 'إبقاء';
-
-  @override
-  String get expensesBudgetDeletedSuccess => 'تم حذف الميزانية';
-
-  @override
-  String get expensesBudgetDeleteError => 'تعذّر حذف الميزانية. حاول مجدداً.';
-
-  @override
-  String get expensesBudgetCategoryLabel => 'الفئة';
-
-  @override
-  String get expensesBudgetCategoryRequired => 'اختر فئة';
-
-  @override
-  String get expensesBudgetPeriodLabel => 'الفترة';
-
-  @override
-  String get expensesBudgetPeriodMonthly => 'شهري';
-
-  @override
-  String get expensesBudgetPeriodWeekly => 'أسبوعي';
-
-  @override
-  String get expensesBudgetPeriodCustom => 'مخصص';
-
-  @override
-  String get expensesBudgetLimitLabel => 'حد الإنفاق';
-
-  @override
-  String get expensesBudgetLimitRequired => 'حد الإنفاق مطلوب';
-
-  @override
-  String get expensesBudgetLimitInvalid => 'أدخل مبلغاً صحيحاً وموجباً';
-
-  @override
-  String get expensesBudgetAlertThresholdLabel => 'تنبيه عند';
-
-  @override
-  String get expensesBudgetAlertThresholdHint => 'مثال: 0.75 لـ 75%';
-
-  @override
-  String get expensesBudgetStartDateLabel => 'تاريخ البداية';
-
-  @override
-  String get expensesBudgetEndDateLabel => 'تاريخ النهاية';
-
-  @override
-  String expensesBudgetProgressLabel(String percent) {
-    return '$percent% مستخدم';
-  }
-
-  @override
-  String expensesBudgetProgressOf(String current, String limit) {
-    return '$current من $limit';
-  }
-
-  @override
-  String get expensesBudgetNameLabel => 'اسم الميزانية';
-
-  @override
-  String get expensesBudgetNameRequired => 'الاسم مطلوب';
-
-  @override
-  String get expensesBudgetAmountLabel => 'المبلغ';
-
-  @override
-  String get expensesBudgetAmountInvalid => 'أدخل مبلغاً موجباً صحيحاً';
-
-  @override
-  String get expensesBudgetCurrencyLabel => 'العملة';
-
-  @override
-  String get expensesBudgetPeriodStartLabel => 'بداية الفترة (YYYY-MM-DD)';
-
-  @override
-  String get expensesBudgetPeriodEndLabel => 'نهاية الفترة (YYYY-MM-DD)';
-
-  @override
-  String get expensesBudgetRepeatCycleLabel => 'التكرار';
-
-  @override
-  String get expensesBudgetRolloverLabel => 'ترحيل الميزانية غير المستخدمة';
-
-  @override
-  String get expensesCategoryReorderTitle => 'إعادة ترتيب الفئات';
-
-  @override
-  String get expensesCategoryReorderEmpty => 'لا توجد فئات لإعادة ترتيبها';
-
-  @override
-  String get expensesCategoryResetDefaults => 'إعادة التعيين إلى الافتراضي';
-
-  @override
-  String get expensesCategoryResetDefaultsConfirm =>
-      'سيؤدي ذلك إلى استبدال جميع الفئات بالمجموعة الافتراضية. هل تريد المتابعة؟';
-
-  @override
-  String get commonCancel => 'إلغاء';
-
-  @override
-  String get commonSave => 'حفظ';
-
-  @override
-  String get commonMore => 'More';
-
-  @override
-  String get expensesRecurringTitle => 'القواعد المتكررة';
-
-  @override
-  String get expensesRecurringListEmpty => 'لا توجد قواعد متكررة بعد';
-
-  @override
-  String get expensesRecurringListEmptyBody =>
-      'أنشئ قاعدة لترحيل المعاملات تلقائياً وفق جدول زمني.';
-
-  @override
-  String get expensesRecurringListLoadError =>
-      'تعذّر تحميل القواعد المتكررة. حاول مجدداً.';
-
-  @override
-  String get expensesRecurringAddTitle => 'قاعدة جديدة';
-
-  @override
-  String get expensesRecurringEditTitle => 'تعديل القاعدة';
-
-  @override
-  String get expensesRecurringSave => 'حفظ القاعدة';
-
-  @override
-  String get expensesRecurringSavedSuccess => 'تم حفظ القاعدة';
-
-  @override
-  String get expensesRecurringUpdatedSuccess => 'تم تحديث القاعدة';
-
-  @override
-  String get expensesRecurringSaveError => 'تعذّر حفظ القاعدة. حاول مجدداً.';
-
-  @override
-  String get expensesRecurringDeleteTitle => 'حذف القاعدة';
-
-  @override
-  String get expensesRecurringDeleteBody =>
-      'سيؤدي ذلك إلى حذف القاعدة المتكررة نهائياً.';
-
-  @override
-  String get expensesRecurringDeleteConfirm => 'حذف';
-
-  @override
-  String get expensesRecurringDeletedSuccess => 'تم حذف القاعدة';
-
-  @override
-  String get expensesRecurringDeleteError => 'تعذّر حذف القاعدة. حاول مجدداً.';
-
-  @override
-  String get expensesRecurringPause => 'إيقاف مؤقت';
-
-  @override
-  String get expensesRecurringResume => 'استئناف';
-
-  @override
-  String get expensesRecurringPauseError =>
-      'تعذّر تحديث حالة القاعدة. حاول مجدداً.';
-
-  @override
-  String get expensesRecurringPausedSuccess => 'تم إيقاف القاعدة مؤقتاً';
-
-  @override
-  String get expensesRecurringResumedSuccess => 'تم استئناف القاعدة';
-
-  @override
-  String get expensesRecurringScheduleLabel => 'الجدول الزمني';
-
-  @override
-  String get expensesRecurringScheduleDaily => 'يومي';
-
-  @override
-  String get expensesRecurringScheduleWeekly => 'أسبوعي';
-
-  @override
-  String get expensesRecurringScheduleMonthly => 'شهري';
-
-  @override
-  String get expensesRecurringScheduleYearly => 'سنوي';
-
-  @override
-  String get expensesRecurringAmountLabel => 'المبلغ';
-
-  @override
-  String get expensesRecurringAmountRequired => 'المبلغ مطلوب';
-
-  @override
-  String get expensesRecurringAmountInvalid => 'أدخل مبلغاً صحيحاً وموجباً';
-
-  @override
-  String get expensesRecurringWalletLabel => 'المحفظة';
-
-  @override
-  String get expensesRecurringWalletRequired => 'اختر محفظة';
-
-  @override
-  String get expensesRecurringTypeLabel => 'نوع المعاملة';
-
-  @override
-  String get expensesRecurringCategoryLabel => 'الفئة';
-
-  @override
-  String get expensesRecurringPayeeLabel => 'الدافع/المستفيد';
-
-  @override
-  String get expensesRecurringNotesLabel => 'ملاحظات';
-
-  @override
-  String get expensesRecurringNextRunLabel => 'التشغيل التالي';
-
-  @override
-  String get expensesRecurringStatusPaused => 'موقوف مؤقتاً';
-
-  @override
-  String get expensesRecurringStatusActive => 'نشط';
-
-  @override
-  String get expensesDebtTitle => 'الديون';
-
-  @override
-  String get expensesDebtListEmpty => 'لا توجد ديون مسجّلة';
-
-  @override
-  String get expensesDebtListEmptyBody =>
-      'تتبع الأموال التي تدين بها أو المستحقة لك.';
-
-  @override
-  String get expensesDebtListLoadError => 'تعذّر تحميل الديون. حاول مجدداً.';
-
-  @override
-  String get expensesDebtAddTitle => 'دين جديد';
-
-  @override
-  String get expensesDebtEditTitle => 'تعديل الدين';
-
-  @override
-  String get expensesDebtSave => 'حفظ الدين';
-
-  @override
-  String get expensesDebtSavedSuccess => 'تم حفظ الدين';
-
-  @override
-  String get expensesDebtUpdatedSuccess => 'تم تحديث الدين';
-
-  @override
-  String get expensesDebtSaveError => 'تعذّر حفظ الدين. حاول مجدداً.';
-
-  @override
-  String get expensesDebtDeleteTitle => 'حذف الدين';
-
-  @override
-  String get expensesDebtDeleteBody => 'سيؤدي ذلك إلى حذف سجل الدين نهائياً.';
-
-  @override
-  String get expensesDebtDeleteConfirm => 'حذف';
-
-  @override
-  String get expensesDebtDeletedSuccess => 'تم حذف الدين';
-
-  @override
-  String get expensesDebtDeleteError => 'تعذّر حذف الدين. حاول مجدداً.';
-
-  @override
-  String get expensesDebtSettleTitle => 'تسجيل التسوية';
-
-  @override
-  String get expensesDebtSettleBody => 'تأكيد تسوية هذا الدين.';
-
-  @override
-  String get expensesDebtSettleConfirm => 'تسوية';
-
-  @override
-  String get expensesDebtSettleCancel => 'إلغاء';
-
-  @override
-  String get expensesDebtSettledSuccess => 'تم تسجيل تسوية الدين';
-
-  @override
-  String get expensesDebtSettleError => 'تعذّر تسوية الدين. حاول مجدداً.';
-
-  @override
-  String get expensesDebtCounterpartyLabel => 'الطرف المقابل';
-
-  @override
-  String get expensesDebtCounterpartyHint => 'اسم الشخص أو المنظمة';
-
-  @override
-  String get expensesDebtCounterpartyRequired => 'اسم الطرف المقابل مطلوب';
-
-  @override
-  String get expensesDebtAmountLabel => 'المبلغ';
-
-  @override
-  String get expensesDebtAmountRequired => 'المبلغ مطلوب';
-
-  @override
-  String get expensesDebtAmountInvalid => 'أدخل مبلغاً صحيحاً وموجباً';
-
-  @override
-  String get expensesDebtCurrencyLabel => 'العملة';
-
-  @override
-  String get expensesDebtCurrencyRequired => 'العملة مطلوبة';
-
-  @override
-  String get expensesDebtDirectionLabel => 'الاتجاه';
-
-  @override
-  String get expensesDebtDirectionIOwe => 'أنا مدين';
-
-  @override
-  String get expensesDebtDirectionOwedToMe => 'مستحق لي';
-
-  @override
-  String get expensesDebtDueDateLabel => 'تاريخ الاستحقاق';
-
-  @override
-  String get expensesDebtNotesLabel => 'ملاحظات';
-
-  @override
-  String get expensesDebtStatusSettled => 'مسوّى';
-
-  @override
-  String get expensesDebtStatusOutstanding => 'قائم';
-
-  @override
-  String get expensesEventTitle => 'الأحداث المالية';
-
-  @override
-  String get expensesEventListEmpty => 'لا توجد أحداث بعد';
-
-  @override
-  String get expensesEventListEmptyBody =>
-      'أنشئ حدثاً لتجميع المعاملات ذات الصلة.';
-
-  @override
-  String get expensesEventListLoadError => 'تعذّر تحميل الأحداث. حاول مجدداً.';
-
-  @override
-  String get expensesEventAddTitle => 'حدث جديد';
-
-  @override
-  String get expensesEventEditTitle => 'تعديل الحدث';
-
-  @override
-  String get expensesEventSave => 'حفظ الحدث';
-
-  @override
-  String get expensesEventSavedSuccess => 'تم حفظ الحدث';
-
-  @override
-  String get expensesEventUpdatedSuccess => 'تم تحديث الحدث';
-
-  @override
-  String get expensesEventSaveError => 'تعذّر حفظ الحدث. حاول مجدداً.';
-
-  @override
-  String get expensesEventDeleteTitle => 'حذف الحدث';
-
-  @override
-  String get expensesEventDeleteBody =>
-      'سيتم حذف الحدث. لن تُحذف المعاملات المرتبطة به.';
-
-  @override
-  String get expensesEventDeleteConfirm => 'حذف';
-
-  @override
-  String get expensesEventDeletedSuccess => 'تم حذف الحدث';
-
-  @override
-  String get expensesEventDeleteError => 'تعذّر حذف الحدث. حاول مجدداً.';
-
-  @override
-  String get expensesEventNameLabel => 'اسم الحدث';
-
-  @override
-  String get expensesEventNameRequired => 'اسم الحدث مطلوب';
-
-  @override
-  String get expensesEventDescriptionLabel => 'الوصف';
-
-  @override
-  String get expensesEventStartDateLabel => 'تاريخ البداية';
-
-  @override
-  String get expensesEventEndDateLabel => 'تاريخ النهاية';
-
-  @override
-  String get expensesEventTotalSpendLabel => 'إجمالي الإنفاق';
-
-  @override
-  String get expensesEventLinkedTransactionsLabel => 'المعاملات المرتبطة';
-
-  @override
-  String get expensesEventLinkedTransactionsEmpty =>
-      'لا توجد معاملات مرتبطة بعد';
-
-  @override
-  String get expensesEventLinkTransactionsTitle => 'ربط المعاملات';
-
-  @override
-  String get expensesEventLinkTransactionsDone => 'تم';
-
-  @override
-  String get expensesEventLinkSuccess => 'تم ربط المعاملة';
-
-  @override
-  String get expensesEventLinkError => 'تعذّر ربط المعاملة. حاول مجدداً.';
-
-  @override
-  String get expensesEventUnlinkSuccess => 'تم إلغاء ربط المعاملة';
-
-  @override
-  String get expensesEventUnlinkError =>
-      'تعذّر إلغاء ربط المعاملة. حاول مجدداً.';
-
-  @override
-  String get printingBackupTitle => 'النسخ الاحتياطي';
-
-  @override
-  String get printingBackupExportSection => 'تصدير';
-
-  @override
-  String get printingBackupImportSection => 'استيراد';
-
-  @override
-  String get printingBackupExportButton => 'تصدير النسخة الاحتياطية';
-
-  @override
-  String get printingBackupImportButton => 'استيراد النسخة الاحتياطية';
-
-  @override
-  String get printingBackupExporting => 'جارٍ تصدير النسخة الاحتياطية…';
-
-  @override
-  String get printingBackupImporting => 'جارٍ استيراد النسخة الاحتياطية…';
-
-  @override
-  String get printingBackupExportSuccess => 'تم تصدير النسخة الاحتياطية';
-
-  @override
-  String get printingBackupImportConfirmTitle =>
-      'استيراد هذه النسخة الاحتياطية؟';
-
-  @override
-  String printingBackupImportConfirmBody(int count) {
-    return 'سيتم تجاهل العناصر المكررة (نفس المعرّف) بصمت. سيتم دمج $count عنصراً.';
-  }
-
-  @override
-  String get printingBackupImportCta => 'استيراد';
-
-  @override
-  String printingBackupImportSuccess(int imported) {
-    return 'تم دمج ما يقارب $imported عنصراً';
-  }
-
-  @override
-  String printingBackupImportSkipped(int skipped) {
-    return '$skipped تم تجاهلها';
-  }
-
-  @override
-  String printingBackupImportErrors(int count) {
-    return '$count أخطاء';
-  }
-
-  @override
-  String get printingBackupFileTooLarge =>
-      'الملف كبير جداً (الحد الأقصى 25 ميغابايت)';
-
-  @override
-  String printingBackupPreviewFilaments(int count) {
-    return 'الخيوط: $count';
-  }
-
-  @override
-  String printingBackupPreviewSpools(int count) {
-    return 'البكرات: $count';
-  }
-
-  @override
-  String printingBackupPreviewPrintJobs(int count) {
-    return 'مهام الطباعة: $count';
-  }
-
-  @override
-  String printingBackupPreviewManufacturers(int count) {
-    return 'المصنّعون: $count';
-  }
-
-  @override
-  String printingBackupPreviewExtraFieldDefs(int count) {
-    return 'حقول إضافية: $count';
-  }
-
-  @override
-  String get printingBackupPreviewSettings => 'الإعدادات مضمّنة';
-
-  @override
-  String get printingBackupSettingsSheetEntry => 'النسخ الاحتياطي والاستعادة';
-
-  @override
-  String get printingBackupImportFailed =>
-      'فشل استيراد النسخة الاحتياطية. حاول مجدداً.';
-
-  @override
-  String get printingBackupExportFailed =>
-      'فشل تصدير النسخة الاحتياطية. حاول مجدداً.';
-
-  @override
-  String get printingSpoolLabelMenu => 'ملصق البكرة';
-
-  @override
-  String get printingSpoolLabelTitle => 'ملصق البكرة';
-
-  @override
-  String get printingSpoolLabelSave => 'حفظ';
-
-  @override
-  String get printingSpoolLabelPrint => 'طباعة';
-
-  @override
-  String get printingSpoolLabelPrintSent => 'تم الإرسال إلى الطابعة الافتراضية';
-
-  @override
-  String get printingSpoolLabelPrintError => 'تعذّر الإرسال إلى الطابعة';
-
-  @override
-  String get printingSpoolLabelSaveError => 'تعذّر حفظ الملصق';
-
-  @override
-  String get printingSpoolLabelLoadError => 'تعذّر تحميل الملصق';
-
-  @override
-  String get printingSpoolLabelLoading => 'جارٍ تحميل الملصق…';
-
-  @override
-  String get printingEventSpoolLowTitle => 'البكرة منخفضة';
-
-  @override
-  String printingEventSpoolLowBody(String name, String percent) {
-    return '$name: $percent٪ متبقي';
-  }
-
-  @override
-  String get printingEventSpoolEmptyTitle => 'البكرة فارغة';
-
-  @override
-  String printingEventSpoolEmptyBody(String name) {
-    return '$name فارغة';
-  }
-
-  @override
-  String get utilities => 'المرافق';
-
-  @override
-  String get utilitiesTitle => 'المرافق';
-
-  @override
-  String get utilitiesWidgetSectionHeader => 'المرافق';
-
-  @override
-  String get utilitiesWidgetSummaryTitle => 'ملخص العدادات المتعددة';
-
-  @override
-  String get utilitiesWidgetTrendTitle => 'اتجاه الاستهلاك';
-
-  @override
-  String get utilitiesWidgetBreakdownTitle => 'تفصيل التكلفة';
-
-  @override
-  String get utilitiesWidgetHealthTitle => 'حالة الاستيراد';
-
-  @override
-  String get utilitiesWidgetNoData => 'لا توجد بيانات';
-
-  @override
-  String get utilitiesWidgetLastReading => 'آخر قراءة';
-
-  @override
-  String get utilitiesWidgetStale => 'قديمة > 24 ساعة';
-
-  @override
-  String get utilitiesWidgetFresh => 'حديثة';
-
-  @override
-  String get utilitiesNever => 'مطلقاً';
-
-  @override
-  String get utilitiesCostBreakdownBase => 'أساسي';
-
-  @override
-  String get utilitiesCostBreakdownOverage => 'زيادة';
-
-  @override
-  String get utilitiesCostBreakdownStanding => 'ثابت';
-
-  @override
-  String get utilitiesCostBreakdownTotal => 'الإجمالي';
-
-  @override
-  String get utilitiesEmptyHeading => 'لا توجد عدّادات بعد';
-
-  @override
-  String get utilitiesEmptyBody =>
-      'أضف عدّاداً لبدء تتبع استهلاك الكهرباء والغاز والماء والتدفئة.';
-
-  @override
-  String get utilitiesEmptyCta => 'إضافة عدّاد';
-
-  @override
-  String get utilitiesLoadingMeters => 'جارٍ تحميل العدّادات…';
-
-  @override
-  String get utilitiesErrorState => 'تعذّر تحميل المرافق. اسحب للتحديث.';
-
-  @override
-  String get utilitiesRefreshError => 'تعذّر تحديث المرافق. حاول مجدداً.';
-
-  @override
-  String get utilitiesAddMeterTooltip => 'إضافة عدّاد';
-
-  @override
-  String get utilitiesEditMeterTooltip => 'تعديل العدّاد';
-
-  @override
-  String get utilitiesDeleteMeterTooltip => 'حذف العدّاد';
-
-  @override
-  String get utilitiesSectionElectricity => 'الكهرباء';
-
-  @override
-  String get utilitiesSectionGas => 'الغاز';
-
-  @override
-  String get utilitiesSectionWater => 'الماء';
-
-  @override
-  String get utilitiesSectionHeating => 'التدفئة';
-
-  @override
-  String get utilitiesSectionOther => 'أخرى';
-
-  @override
-  String get utilitiesTypeElectricity => 'كهرباء';
-
-  @override
-  String get utilitiesTypeGas => 'غاز';
-
-  @override
-  String get utilitiesTypeWater => 'ماء';
-
-  @override
-  String get utilitiesTypeHeating => 'تدفئة';
-
-  @override
-  String get utilitiesTypeHeat => 'حرارة';
-
-  @override
-  String get utilitiesTypeSolar => 'طاقة شمسية';
-
-  @override
-  String get utilitiesTypeOther => 'أخرى';
-
-  @override
-  String get utilitiesAddMeterTitle => 'إضافة عدّاد';
-
-  @override
-  String get utilitiesEditMeterTitle => 'تعديل العدّاد';
-
-  @override
-  String get utilitiesSaveMeter => 'إضافة العدّاد';
-
-  @override
-  String get utilitiesSaveChanges => 'حفظ التغييرات';
-
-  @override
-  String get utilitiesMeterNameLabel => 'الاسم';
-
-  @override
-  String get utilitiesMeterNameHint => 'مثال: كهرباء المطبخ';
-
-  @override
-  String get utilitiesMeterNameRequired => 'أدخل اسم العدّاد';
-
-  @override
-  String get utilitiesMeterUnitLabel => 'الوحدة';
-
-  @override
-  String get utilitiesMeterUnitHint => 'مثال: كيلوواط/ساعة، م³، لتر';
-
-  @override
-  String get utilitiesMeterUnitRequired => 'أدخل الوحدة';
-
-  @override
-  String get utilitiesMeterTypeRequired => 'اختر نوع العدّاد';
-
-  @override
-  String get utilitiesMeterNotesLabel => 'ملاحظات (اختياري)';
-
-  @override
-  String get utilitiesMeterNotesHint =>
-      'أي ملاحظات تستحق التذكر عن هذا العدّاد';
-
-  @override
-  String get utilitiesMeterSavedSuccess => 'تم حفظ العدّاد';
-
-  @override
-  String get utilitiesMeterUpdatedSuccess => 'تم تحديث العدّاد';
-
-  @override
-  String get utilitiesMeterSaveError => 'تعذّر حفظ العدّاد. حاول مجدداً.';
-
-  @override
-  String get utilitiesDeleteMeterSuccess => 'تم حذف العدّاد';
-
-  @override
-  String get utilitiesDeleteMeterError => 'تعذّر حذف العدّاد. حاول مجدداً.';
-
-  @override
-  String get utilitiesDeleteMeterBody =>
-      'سيتم حذف هذا العدّاد وجميع قراءاته وأجهزته وعقوده نهائياً. لا يمكن التراجع.';
-
-  @override
-  String get utilitiesDeleteMeterConfirm => 'حذف العدّاد';
-
-  @override
-  String get utilitiesDeleteMeterCancel => 'إبقاء العدّاد';
-
-  @override
-  String get utilitiesMeterUnitDetailLabel => 'الوحدة';
-
-  @override
-  String get utilitiesMeterIconDetailLabel => 'النوع';
-
-  @override
-  String get utilitiesMeterNotesDetailLabel => 'ملاحظات';
-
-  @override
-  String get utilitiesHaSectionTitle => 'Home Assistant';
-
-  @override
-  String get utilitiesContractsRowLabel => 'العقود';
-
-  @override
-  String get utilitiesReadingsRowLabel => 'القراءات';
-
-  @override
-  String get utilitiesDevicesRowLabel => 'الأجهزة';
-
-  @override
-  String get utilitiesCostEngineRowLabel => 'محرك التكلفة';
-
-  @override
-  String get utilitiesStatsRowLabel => 'الإحصائيات';
-
-  @override
-  String get utilitiesSearchHint => 'Search meters';
-
-  @override
-  String get utilitiesClearSearchTooltip => 'Clear search';
-
-  @override
-  String get utilitiesNoMatchesTitle => 'No matching meters';
-
-  @override
-  String get utilitiesNoMatchesBody =>
-      'Try clearing filters or adjusting your search.';
-
-  @override
-  String get utilitiesClearFilters => 'Clear filters';
-
-  @override
-  String get utilitiesFilterByType => 'Filter by type';
-
-  @override
-  String utilitiesCardConsumed(String value, String unit) {
-    return '$value $unit';
-  }
-
-  @override
-  String utilitiesCardBalance(String value) {
-    return 'Balance $value';
-  }
-
-  @override
-  String get utilitiesCardBalanceOk => 'On track';
-
-  @override
-  String get utilitiesCardBalanceWarning => 'Low';
-
-  @override
-  String get utilitiesCardBalanceShortfall => 'Shortfall';
-
-  @override
-  String get utilitiesCardBalanceUnknown => '—';
-
-  @override
-  String utilitiesCardCostToDate(String value) {
-    return 'Cost $value';
-  }
-
-  @override
-  String get utilitiesCardLoadingStats => 'Loading stats…';
-
-  @override
-  String get utilitiesAddContractTitle => 'إضافة عقد';
-
-  @override
-  String get utilitiesEditContractTitle => 'تعديل العقد';
-
-  @override
-  String get utilitiesContractsTitle => 'العقود';
-
-  @override
-  String get utilitiesAddContractCta => 'إضافة عقد';
-
-  @override
-  String get utilitiesContractsEmpty => 'لا توجد عقود بعد';
-
-  @override
-  String get utilitiesContractsEmptyBody =>
-      'أضف عقداً لتتبع الأسعار والبدلات والرسوم الثابتة لهذا العدّاد.';
-
-  @override
-  String get utilitiesContractLoadError => 'تعذّر تحميل العقود. اسحب للتحديث.';
-
-  @override
-  String get utilitiesContractSave => 'حفظ';
-
-  @override
-  String get utilitiesContractSaveChanges => 'حفظ التغييرات';
-
-  @override
-  String get utilitiesContractSavedSuccess => 'تم حفظ العقد';
-
-  @override
-  String get utilitiesContractUpdatedSuccess => 'تم تحديث العقد';
-
-  @override
-  String get utilitiesContractSaveError => 'تعذّر حفظ العقد. حاول مجدداً.';
-
-  @override
-  String get utilitiesContractBillingCycle => 'دورة الفوترة';
-
-  @override
-  String get utilitiesContractBillingCycleRequired => 'اختر دورة فوترة';
-
-  @override
-  String get utilitiesContractBillingMonthly => 'شهري';
-
-  @override
-  String get utilitiesContractBillingQuarterly => 'ربعي';
-
-  @override
-  String get utilitiesContractBillingAnnual => 'سنوي';
-
-  @override
-  String get utilitiesContractBillingCustom => 'مخصص';
-
-  @override
-  String get utilitiesContractBillingModel => 'نموذج الفوترة';
-
-  @override
-  String get utilitiesContractBillingModelRequired => 'اختر نموذج الفوترة';
-
-  @override
-  String get utilitiesBillingModelPerUnit => 'لكل وحدة';
-
-  @override
-  String get utilitiesBillingModelAllowance => 'بدل';
-
-  @override
-  String get utilitiesBillingModelFlatRate => 'سعر موحّد';
-
-  @override
-  String get utilitiesContractProvider => 'المزوّد';
-
-  @override
-  String get utilitiesContractProviderRequired => 'أدخل اسم المزوّد';
-
-  @override
-  String get utilitiesContractNumber => 'رقم العقد';
-
-  @override
-  String get utilitiesContractCurrency => 'العملة';
-
-  @override
-  String get utilitiesContractCurrencyRequired => 'أدخل رمز العملة';
-
-  @override
-  String get utilitiesContractPeriodKind => 'دورة الفوترة';
-
-  @override
-  String get utilitiesContractPeriodKindRequired => 'اختر دورة الفوترة';
-
-  @override
-  String get utilitiesContractPeriodStart => 'بداية الدورة';
-
-  @override
-  String get utilitiesContractPeriodStartRequired => 'اختر تاريخ بداية الدورة';
-
-  @override
-  String get utilitiesContractValidFrom => 'صالح من';
-
-  @override
-  String get utilitiesContractValidFromRequired => 'اختر تاريخ السريان';
-
-  @override
-  String get utilitiesContractValidUntil => 'صالح حتى';
-
-  @override
-  String get utilitiesContractAutoRenew => 'تجديد تلقائي';
-
-  @override
-  String get utilitiesContractBasePrice => 'السعر الأساسي';
-
-  @override
-  String get utilitiesContractIncludedUnits => 'الوحدات المشمولة';
-
-  @override
-  String get utilitiesContractUnitRate => 'سعر الوحدة';
-
-  @override
-  String get utilitiesContractStandingChargeCycle => 'دورة الرسوم الثابتة';
-
-  @override
-  String get utilitiesContractPrepaymentCycle => 'دورة الدفع المسبق';
-
-  @override
-  String get utilitiesContractAllowanceWarnPercent => 'نسبة تنبيه البدل %';
-
-  @override
-  String get utilitiesContractNotes => 'ملاحظات';
-
-  @override
-  String get utilitiesStandingChargeCycleNone => 'بلا';
-
-  @override
-  String get utilitiesStandingChargeCycleDaily => 'يومي';
-
-  @override
-  String get utilitiesContractAllowanceAmount => 'البدل';
-
-  @override
-  String get utilitiesContractAllowanceAmountRequired => 'أدخل مبلغ البدل';
-
-  @override
-  String get utilitiesContractAllowanceUnit => 'الوحدة';
-
-  @override
-  String get utilitiesContractAllowanceHint =>
-      'الوحدات المشمولة في العقد (مثال: كيلوواط/ساعة، م³)';
-
-  @override
-  String get utilitiesContractStandingCharge => 'الرسوم الثابتة';
-
-  @override
-  String get utilitiesContractStandingChargeInvalid =>
-      'أدخل رسوماً ثابتة غير سالبة';
-
-  @override
-  String get utilitiesContractPrepayment => 'الدفع المسبق';
-
-  @override
-  String get utilitiesContractStartDate => 'تاريخ البدء';
-
-  @override
-  String get utilitiesContractEndDate => 'تاريخ الانتهاء';
-
-  @override
-  String get utilitiesContractEndDateInvalid =>
-      'يجب أن يكون تاريخ الانتهاء بعد تاريخ البدء';
-
-  @override
-  String get utilitiesContractCostTierRules => 'قواعد شرائح التكلفة';
-
-  @override
-  String get utilitiesDeleteContractTitle => 'حذف العقد؟';
-
-  @override
-  String get utilitiesDeleteContractBody => 'سيتم حذف هذا العقد نهائياً.';
-
-  @override
-  String get utilitiesDeleteContractConfirm => 'حذف العقد';
-
-  @override
-  String get utilitiesDeleteContractCancel => 'إبقاء العقد';
-
-  @override
-  String get utilitiesDeleteContractError => 'تعذّر حذف العقد. حاول مجدداً.';
-
-  @override
-  String get utilitiesReadingsTitle => 'القراءات';
-
-  @override
-  String get utilitiesAddReadingTooltip => 'إضافة قراءة';
-
-  @override
-  String get utilitiesReadingsEmpty => 'لا توجد قراءات بعد';
-
-  @override
-  String get utilitiesReadingsEmptyBody =>
-      'سجّل أول قراءة لبدء تتبع الاستهلاك لهذا العدّاد.';
-
-  @override
-  String get utilitiesReadingsLoadError => 'تعذّر تحميل القراءات. اسحب للتحدث.';
-
-  @override
-  String get utilitiesReadingsLoadingMore => 'تحميل المزيد';
-
-  @override
-  String get utilitiesCsvExportAction => 'تصدير CSV';
-
-  @override
-  String get utilitiesCsvExportError => 'تعذّر تصدير CSV. حاول مجدداً.';
-
-  @override
-  String get utilitiesAddReadingTitle => 'إضافة قراءة';
-
-  @override
-  String get utilitiesReadingMode => 'الوضع';
-
-  @override
-  String get utilitiesReadingSource => 'المصدر';
-
-  @override
-  String get utilitiesReadingModeCumulative => 'تراكمي';
-
-  @override
-  String get utilitiesReadingModeDelta => 'فارق';
-
-  @override
-  String get utilitiesReadingValue => 'القيمة';
-
-  @override
-  String get utilitiesReadingValueHint => '0.00';
-
-  @override
-  String get utilitiesReadingValueRequired => 'أدخل قيمة';
-
-  @override
-  String get utilitiesReadingTimestamp => 'التاريخ والوقت';
-
-  @override
-  String get utilitiesReadingNotes => 'ملاحظات (اختياري)';
-
-  @override
-  String get utilitiesReadingNotesHint =>
-      'أي ملاحظات تستحق التذكر عن هذه القراءة';
-
-  @override
-  String get utilitiesReadingSave => 'حفظ القراءة';
-
-  @override
-  String get utilitiesReadingSaveError => 'تعذّر حفظ القراءة. حاول مجدداً.';
-
-  @override
-  String get utilitiesDevicesTitle => 'الأجهزة';
-
-  @override
-  String get utilitiesAddDeviceTooltip => 'إضافة جهاز';
-
-  @override
-  String get utilitiesDevicesEmpty => 'لا توجد أجهزة بعد';
-
-  @override
-  String get utilitiesDevicesEmptyBody =>
-      'أضف الأجهزة المتصلة بهذا العدّاد لتتبع استهلاكها للطاقة.';
-
-  @override
-  String get utilitiesDevicesLoadError => 'تعذّر تحميل الأجهزة. اسحب للتحديث.';
-
-  @override
-  String get utilitiesDeviceSave => 'حفظ';
-
-  @override
-  String get utilitiesDeviceSaveError => 'تعذّر حفظ الجهاز. حاول مجدداً.';
-
-  @override
-  String get utilitiesDeviceAddTitle => 'إضافة جهاز';
-
-  @override
-  String get utilitiesDeviceRenameTitle => 'إعادة تسمية الجهاز';
-
-  @override
-  String get utilitiesDeviceNameLabel => 'الاسم';
-
-  @override
-  String get utilitiesDeviceNameHint => 'مثال: الثلاجة';
-
-  @override
-  String get utilitiesDeviceNameRequired => 'أدخل اسم الجهاز';
-
-  @override
-  String get utilitiesDeviceExternalIdLabel => 'المعرّف الخارجي';
-
-  @override
-  String get utilitiesDeviceExternalIdHint =>
-      'اختياري - معرّف كيان HomeAssistant مثلاً';
-
-  @override
-  String get utilitiesDeviceActiveLabel => 'نشِط';
-
-  @override
-  String get utilitiesDevicePowerLabel => 'القدرة (واط)';
-
-  @override
-  String get utilitiesDevicePowerHint => 'متوسط استهلاك الجهاز بالواط';
-
-  @override
-  String get utilitiesDeviceNotesLabel => 'ملاحظات (اختياري)';
-
-  @override
-  String get utilitiesDeviceNotesHint =>
-      'أي ملاحظات تستحق التذكر عن هذا الجهاز';
-
-  @override
-  String get utilitiesDeleteDeviceTitle => 'حذف الجهاز؟';
-
-  @override
-  String get utilitiesDeleteDeviceBody => 'سيتم حذف هذا الجهاز نهائياً.';
-
-  @override
-  String get utilitiesDeleteDeviceConfirm => 'حذف الجهاز';
-
-  @override
-  String get utilitiesDeleteDeviceCancel => 'إبقاء الجهاز';
-
-  @override
-  String get utilitiesDeleteDeviceError => 'تعذّر حذف الجهاز. حاول مجدداً.';
-
-  @override
-  String get utilitiesCostEngineTitle => 'محرك التكلفة';
-
-  @override
-  String get utilitiesCostEngineLoadError =>
-      'تعذّر تحميل محرك التكلفة. اسحب للتحديث.';
-
-  @override
-  String get utilitiesCostEngineConsumed => 'المستهلك';
-
-  @override
-  String get utilitiesCostEngineCost => 'التكلفة';
-
-  @override
-  String get utilitiesCostEnginePrepayBalance => 'رصيد الدفع المسبق';
-
-  @override
-  String get utilitiesCostEngineProjection => 'متوقع';
-
-  @override
-  String utilitiesCostEngineDaysRemaining(int days) {
-    return '~$days يوم متبقٍ';
-  }
-
-  @override
-  String utilitiesMeterCardSemantics(
-    String meterName,
-    String meterType,
-    String meterUnit,
-  ) {
-    return '$meterName، $meterType، $meterUnit';
-  }
-
-  @override
-  String utilitiesTypeIconSemantics(String meterType) {
-    return 'عداد $meterType';
-  }
-
-  @override
-  String get utilitiesStatsTitle => 'الإحصائيات';
-
-  @override
-  String get utilitiesStatsPeriod7d => '٧ أيام';
-
-  @override
-  String get utilitiesStatsPeriod1m => 'شهر';
-
-  @override
-  String get utilitiesStatsPeriod3m => '٣ أشهر';
-
-  @override
-  String get utilitiesStatsPeriod1y => 'سنة';
-
-  @override
-  String get utilitiesStatsPeriod1d => 'يوم';
-
-  @override
-  String get utilitiesStatsPeriodYear => 'سنة كاملة';
-
-  @override
-  String get utilitiesStatsPeriodMax => 'الحد الأقصى';
-
-  @override
-  String get utilitiesStatsPeriodCustom => 'مخصص';
-
-  @override
-  String utilitiesStatsGranularityLabel(String value) {
-    return 'الدقة: $value';
-  }
-
-  @override
-  String get utilitiesStatsGranularityDay => 'يوم';
-
-  @override
-  String get utilitiesStatsGranularityWeek => 'أسبوع';
-
-  @override
-  String get utilitiesStatsGranularityMonth => 'شهر';
-
-  @override
-  String get utilitiesStatsGranularityQuarter => 'ربع سنة';
-
-  @override
-  String get utilitiesStatsGranularityYear => 'سنة';
-
-  @override
-  String get utilitiesStatsCustomRangeTitle => 'نطاق تاريخ مخصص';
-
-  @override
-  String get utilitiesStatsCustomFrom => 'من';
-
-  @override
-  String get utilitiesStatsCustomTo => 'إلى';
-
-  @override
-  String get utilitiesStatsCustomApply => 'تطبيق';
-
-  @override
-  String get utilitiesStatsCustomInvalid =>
-      'يجب أن يكون \"من\" قبل \"إلى\" وليس في المستقبل';
-
-  @override
-  String get utilitiesStatsTotalUsage => 'إجمالي الاستهلاك';
-
-  @override
-  String get utilitiesStatsAverageBucket => 'متوسط الحصة';
-
-  @override
-  String get utilitiesStatsPeakUsage => 'ذروة الاستهلاك';
-
-  @override
-  String utilitiesStatsPeakOn(String value, String date) {
-    return 'ذروة: $value في $date';
-  }
-
-  @override
-  String get utilitiesStatsShowCost => 'إظهار التكلفة';
-
-  @override
-  String utilitiesStatsBucketCount(int count) {
+  String itemsBulkSuccess(int updatedCount) {
     String _temp0 = intl.Intl.pluralLogic(
-      count,
+      updatedCount,
       locale: localeName,
-      other: '$count حصة',
-      many: '$count حصة',
-      few: '$count حصص',
-      two: 'حِصَتان',
-      one: 'حصة واحدة',
-      zero: 'لا توجد حصص',
+      other: 'تم تحديث $updatedCount عنصر بنجاح',
+      many: 'تم تحديث $updatedCount عنصرًا بنجاح',
+      few: 'تم تحديث $updatedCount عناصر بنجاح',
+      two: 'تم تحديث عنصرين بنجاح',
+      one: 'تم تحديث عنصر واحد بنجاح',
+      zero: 'لم يتم تحديث أي عنصر',
     );
     return '$_temp0';
   }
 
   @override
-  String get utilitiesStatsDeviceBreakdown => 'تفصيل الأجهزة';
+  String get itemsClearAllFilters => 'مسح الكل';
 
   @override
-  String get utilitiesStatsNoDevices => 'لا يوجد تفصيل للأجهزة';
+  String get itemsClearSearch => 'مسح بحث العناصر';
 
   @override
-  String get utilitiesStatsComparePrior => 'المقارنة بالفترة السابقة';
+  String get itemsClearSelection => 'مسح تحديد العناصر';
 
   @override
-  String get utilitiesStatsDeltaConsumption => 'الاستهلاك مقارنة بالسابق';
+  String get itemsCustomFieldName => 'Custom field';
 
   @override
-  String get utilitiesStatsDeltaCost => 'التكلفة مقارنة بالسابق';
+  String get itemsCustomFieldValue => 'Value';
 
   @override
-  String utilitiesStatsAnomaliesBadge(int count) {
+  String get itemsEmptyBody => 'ستظهر عناصر المخزون هنا بعد إضافتها.';
+
+  @override
+  String get itemsEmptyTitle => 'لا يوجد مخزون بعد';
+
+  @override
+  String itemSerialLabel(String value) {
+    return 'الرقم التسلسلي: $value';
+  }
+
+  @override
+  String get itemsError =>
+      'تعذر على هومي تحميل المخزون. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get itemsExcludeSelectedTags => 'Exclude selected tags';
+
+  @override
+  String get itemsExportCsv => 'تصدير CSV';
+
+  @override
+  String get itemsExportError => 'فشل التصدير. تحقق من اتصالك وأعد المحاولة.';
+
+  @override
+  String get itemsFilterAssignedModulesLabel => 'الوحدات';
+
+  @override
+  String get itemsFilterItemTypesLabel => 'أنواع العناصر';
+
+  @override
+  String get itemsFilterTitle => 'تطبيق فلاتر العناصر';
+
+  @override
+  String get itemsFilterTooltip => 'فتح فلاتر العناصر';
+
+  @override
+  String get itemShareTooltip => 'مشاركة العنصر';
+
+  @override
+  String get itemsHasPhotos => 'تحتوي على صور';
+
+  @override
+  String get itemsImportCsv => 'استيراد CSV';
+
+  @override
+  String get itemsImportError =>
+      'فشل الاستيراد. تحقق من تنسيق ملف CSV وأعد المحاولة.';
+
+  @override
+  String get itemsImporting => 'جارٍ الاستيراد…';
+
+  @override
+  String itemsImportSuccess(int count) {
+    return 'اكتمل الاستيراد — تمت إضافة $count عنصر';
+  }
+
+  @override
+  String get itemsIncludeArchived => 'تضمين العناصر المؤرشفة';
+
+  @override
+  String get itemsInvalidId => 'أدخل معرفًا صالحًا قبل إضافة هذا الفلتر.';
+
+  @override
+  String get itemsInventoryTitle => 'المخزون';
+
+  @override
+  String get itemsLoading => 'جارٍ تحميل المخزون...';
+
+  @override
+  String get itemsLoadingMore => 'جارٍ تحميل المزيد من عناصر المخزون...';
+
+  @override
+  String get itemsLoadMore => 'تحميل المزيد من العناصر';
+
+  @override
+  String get itemsLocationChipPrefix => 'موقع';
+
+  @override
+  String get itemsLocationIdsLabel => 'المواقع';
+
+  @override
+  String get itemsNoLocation => 'لا يوجد موقع';
+
+  @override
+  String get itemsNoLocations => 'لم يتم تحديد مواقع';
+
+  @override
+  String get itemsNoResultsBody =>
+      'جرّب تغيير البحث أو الفلاتر أو الترتيب لرؤية المزيد من المخزون.';
+
+  @override
+  String get itemsNoResultsTitle => 'لا توجد عناصر مخزون مطابقة';
+
+  @override
+  String get itemsNoTags => 'لا توجد وسوم';
+
+  @override
+  String get itemsNoValue => 'لا توجد قيمة';
+
+  @override
+  String get itemsPerPageLabel => 'عدد العناصر في الصفحة';
+
+  @override
+  String itemsPerPageValue(int count) {
+    return '$count لكل صفحة';
+  }
+
+  @override
+  String get itemsPhotoFilterAny => 'الكل';
+
+  @override
+  String get itemsPhotoFilterLabel => 'وجود صور';
+
+  @override
+  String get itemsPlaceholderBody =>
+      'سيظهر البحث والفلاتر وقوائم المخزون هنا بعد مرحلة العناصر.';
+
+  @override
+  String get itemsPlaceholderTitle => 'العناصر قريبًا';
+
+  @override
+  String get itemsQuantityFieldHelper =>
+      'حقل التخصيص المدعوم في المرحلة 5 هو quantity فقط.';
+
+  @override
+  String get itemsQuantityFieldLabel => 'الكمية';
+
+  @override
+  String itemsQuantityValue(int count) {
+    return 'الكمية: $count';
+  }
+
+  @override
+  String get itemsQueryError =>
+      'تعذر تحديث نتائج المخزون. لا تزال النتائج الحالية متاحة.';
+
+  @override
+  String get itemsRefreshing => 'جارٍ تحديث المخزون';
+
+  @override
+  String get itemsRetry => 'إعادة تحميل المخزون';
+
+  @override
+  String get itemsRetryLoadMore => 'إعادة محاولة تحميل المزيد';
+
+  @override
+  String get itemsSearchHint => 'البحث في العناصر، العلامات، المواقع';
+
+  @override
+  String get itemsSearchTipsAssetId =>
+      'ابدأ بـ # للانتقال مباشرة إلى عنصر عبر معرف الأصل — مثال: #ABC-001';
+
+  @override
+  String get itemsSearchTipsFilter =>
+      'اضغط على أيقونة التصفية للتصفية حسب الموقع أو الفئة أو العلامة';
+
+  @override
+  String get itemsSearchTipsKeyword =>
+      'اكتب أي كلمة للبحث بالاسم أو الملاحظات أو الوصف';
+
+  @override
+  String get itemsSearchTipsTitle => 'نصائح البحث';
+
+  @override
+  String itemsSelectedCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count شذوذ',
-      many: '$count شذوذاً',
-      few: '$count شذوذات',
-      two: 'شذوذان',
-      one: 'شذوذ واحد',
-      zero: 'لا شذوذ',
+      other: 'تم تحديد $count عنصر',
+      many: 'تم تحديد $count عنصرًا',
+      few: 'تم تحديد $count عناصر',
+      two: 'تم تحديد عنصرين',
+      one: 'تم تحديد عنصر واحد',
+      zero: 'لا توجد عناصر محددة',
     );
     return '$_temp0';
   }
 
   @override
-  String get utilitiesStatsPeriodTabsSemantics => 'منتقي الفترة';
-
-  @override
-  String utilitiesStatsPeriodTabSemantics(String label) {
-    return 'فترة $label';
+  String itemsShownCount(int shownCount, int totalCount) {
+    return 'تم عرض $shownCount من أصل $totalCount عنصر';
   }
 
   @override
-  String get utilitiesStatsLoadError => 'تعذّر تحميل الإحصائيات. اسحب للتحديث.';
+  String get itemsSortName => 'الاسم';
 
   @override
-  String get utilitiesStatsEmpty => 'لا توجد قراءات في هذه الفترة';
+  String get itemsSortNewest => 'الأحدث';
 
   @override
-  String get utilitiesStatsAnomaliesHeading => 'الشذوذ';
+  String get itemsSortTooltip => 'ترتيب نتائج المخزون';
 
   @override
-  String get utilitiesStatsNoAnomalies => 'لم يتم اكتشاف شذوذ في هذه الفترة';
+  String get itemsSortUpdated => 'المحدثة مؤخرًا';
 
   @override
-  String get scannerManualEntryHint => 'أدخل رمز باركود أو QR';
+  String get itemsSortValueHigh => 'القيمة: من الأعلى إلى الأقل';
 
   @override
-  String get scannerManualEntrySubmit => 'بحث';
+  String get itemsSortValueLow => 'القيمة: من الأقل إلى الأعلى';
 
   @override
-  String get replaceLabelBrandingHint =>
-      'استبدل الملصق الحالي لتحديث علامته التجارية.';
+  String get itemsTableColCategory => 'الفئة';
 
   @override
-  String get emailInvalidFormat => 'أدخل عنوان بريد إلكتروني صالح';
+  String get itemsTableColCondition => 'الحالة';
 
   @override
-  String get passwordTooShort => 'يجب أن تكون كلمة المرور 8 أحرف على الأقل';
+  String get itemsTableColLocation => 'الموقع';
 
   @override
-  String get fileTooLargeCsv =>
-      'ملف CSV كبير جداً. حاول تقسيمه إلى ملفات أصغر.';
+  String get itemsTableColName => 'الاسم';
 
   @override
-  String get fileTooLargeAttachment => 'المرفق كبير جداً. حاول ملفاً أصغر.';
+  String get itemsTableColValue => 'القيمة';
 
   @override
-  String get couldNotLoadLocation => 'تعذّر تحميل الموقع. اسحب للتحديث.';
+  String get itemsTagChipPrefix => 'وسم';
 
   @override
-  String get couldNotLoadTags => 'تعذّر تحميل الوسوم. اسحب للتحديث.';
+  String get itemsTagIdsLabel => 'الوسوم';
 
   @override
-  String get couldNotLoadTemplate => 'تعذّر تحميل القالب. اسحب للتحديث.';
+  String get itemsTaxonomyFiltersUpdated =>
+      'تمت إزالة بعض فلاتر التصنيف المحفوظة لأنها لم تعد موجودة.';
 
   @override
-  String get couldNotLoadCalendarEvents =>
-      'تعذّر تحميل أحداث التقويم. اسحب للتحديث.';
+  String get itemsViewToggleGrid => 'عرض الشبكة';
 
   @override
-  String get semanticsBarChart => 'مخطط شريطي';
+  String get itemsViewToggleTable => 'عرض الجدول';
 
   @override
-  String get semanticsDonutChart => 'مخطط دائري';
+  String get itemsWithoutPhotos => 'بدون صور';
 
   @override
-  String get semanticsLineChart => 'مخطط خطي';
+  String get itemTagsSection => 'Item Tags';
 
   @override
-  String get semanticsOpenCalendarEvent => 'فتح حدث التقويم';
+  String itemUpdatedAt(String dateTime) {
+    return 'Updated $dateTime';
+  }
 
   @override
-  String get semanticsOpenActiveShoppingList => 'فتح قائمة التسوق النشطة';
+  String get itemValidationLocationRequired =>
+      'اختر موقعًا قبل حفظ هذا العنصر.';
 
   @override
-  String get semanticsOpenRecentItem => 'فتح العنصر الأخير';
+  String get itemValidationNameRequired => 'أدخل اسم العنصر قبل الحفظ.';
 
   @override
-  String get semanticsOpenStatCard => 'فتح بطاقة الإحصائية';
+  String get itemValidationQuantityRequired => 'أدخل كمية قبل حفظ هذا العنصر.';
 
   @override
-  String get semanticsSelectTag => 'اختر الوسم';
+  String get itemValidationValueRequired => 'أدخل قيمة قبل حفظ هذا العنصر.';
 
   @override
-  String get semanticsAddSpoolMaterial => 'إضافة مادة البكرة';
+  String itemValueLabel(String value) {
+    return 'القيمة: $value';
+  }
 
   @override
-  String get semanticsOpenMaintenanceEntry => 'فتح سجل الصيانة';
+  String get keepMeSignedIn => 'إبقني مسجلاً للدخول';
 
   @override
-  String get semanticsOpenShoppingItem => 'فتح عنصر التسوق';
+  String get labelMakerDialogDescription =>
+      'Preview the label, then download or print.';
 
   @override
-  String get semanticsOpenShoppingTemplate => 'فتح قالب التسوق';
+  String get labelMakerDialogTitle => 'Print label';
 
   @override
-  String get semanticsOpenSubscription => 'فتح الاشتراك';
+  String get labelMakerDownloadAction => 'Download PNG';
 
   @override
-  String get semanticsOpenTemplate => 'فتح القالب';
+  String get labelMakerDownloadError => 'Could not save label.';
 
   @override
-  String get semanticsPauseSubscription => 'إيقاف الاشتراك مؤقتاً';
+  String get labelMakerDownloadSuccess => 'Label saved.';
 
   @override
-  String get semanticsSwitchCollection => 'تبديل المجموعة';
+  String get labelMakerLoadError => 'Could not load label.';
 
   @override
-  String get lendingSectionActive => 'نشط';
+  String get labelMakerLoading => 'Loading label…';
 
   @override
-  String get lendingSectionHistory => 'السجل';
+  String get labelMakerPrintAction => 'Print';
+
+  @override
+  String get labelMakerServerPrintAction => 'Send to printer';
+
+  @override
+  String get labelMakerServerPrintError => 'Could not send to printer.';
+
+  @override
+  String get labelMakerServerPrintSuccess => 'Sent to printer.';
+
+  @override
+  String get labelTabLabel => 'ملصق';
+
+  @override
+  String get languageArabic => 'العربية';
+
+  @override
+  String get languageEnglish => 'الإنجليزية';
+
+  @override
+  String get languageLabel => 'اللغة';
+
+  @override
+  String get lendingBorrowerNameLabel => 'اسم المستعير';
+
+  @override
+  String get lendingBorrowerNameRequired => 'أدخل اسم المستعير قبل الحفظ.';
+
+  @override
+  String get lendingDeleteAction => 'حذف سجل الإعارة';
+
+  @override
+  String get lendingDeleteConfirmAction => 'حذف سجل الإعارة';
+
+  @override
+  String lendingDeleteDialogBody(String borrowerName) {
+    return 'حذف سجل الإعارة الخاص بـ $borrowerName؟ لا يمكن التراجع عن هذا.';
+  }
+
+  @override
+  String get lendingDeleteDialogTitle => 'حذف سجل الإعارة';
+
+  @override
+  String get lendingDeleteError =>
+      'تعذر على هومي حذف سجل الإعارة. حاول مرة أخرى.';
+
+  @override
+  String get lendingEmptyBody =>
+      'تتبع من استعار هذا العنصر. اضغط على إعارة العنصر لتسجيل إعارة.';
+
+  @override
+  String get lendingEmptyTitle => 'لا توجد سجلات إعارة بعد';
+
+  @override
+  String get lendingExpectedReturnLabel => 'تاريخ الإعادة المتوقع';
+
+  @override
+  String get lendingLendAction => 'إعارة العنصر';
+
+  @override
+  String get lendingLentDateLabel => 'تاريخ الإعارة';
+
+  @override
+  String get lendingLentDateRequired => 'أدخل تاريخ الإعارة قبل الحفظ.';
+
+  @override
+  String get lendingLoadError =>
+      'تعذر على هومي تحميل سجلات الإعارة. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get lendingMarkReturnedAction => 'تمييز كمُعاد';
 
   @override
   String get lendingNoActiveLoans => 'لا توجد إعارات نشطة';
@@ -9010,52 +4745,51 @@ class AppLocalizationsAr extends AppLocalizations {
   String get lendingNoHistory => 'لا يوجد سجل إعارات';
 
   @override
-  String get locationSearchHint => 'ابحث في عناصر هذا الموقع';
+  String get lendingNotesLabel => 'ملاحظات';
 
   @override
-  String get locationFilterTooltip => 'تصفية';
+  String get lendingReloadAction => 'إعادة تحميل الإعارة';
 
   @override
-  String get locationSortTooltip => 'ترتيب';
+  String get lendingReturnError =>
+      'تعذر على هومي تمييز هذا العنصر كمُعاد. حاول مرة أخرى.';
 
   @override
-  String get locationViewToggleGrid => 'عرض شبكي';
+  String get lendingReturnSuccess => 'تم التمييز كمُعاد.';
 
   @override
-  String get locationViewToggleTable => 'عرض جدولي';
+  String get lendingSaveAction => 'حفظ الإعارة';
 
   @override
-  String get locationLabelAction => 'طباعة ملصق الموقع';
+  String get lendingSaveError =>
+      'تعذر على هومي حفظ سجل الإعارة. راجع الحقول وحاول مرة أخرى.';
 
   @override
-  String get locationLabelDialogTitle => 'ملصق الموقع';
+  String get lendingSectionActive => 'نشط';
 
   @override
-  String get locationLabelShareAction => 'مشاركة';
+  String get lendingSectionHistory => 'السجل';
 
   @override
-  String get locationLabelPrintAction => 'طباعة';
+  String get lendingSheetTitle => 'إعارة هذا العنصر';
+
+  @override
+  String get lendingStatusActive => 'نشط';
+
+  @override
+  String get lendingStatusReturned => 'مُعاد';
+
+  @override
+  String get lifetimeWarrantyLabel => 'ضمان مدى الحياة';
+
+  @override
+  String get location => 'الموقع';
 
   @override
   String get locationBreadcrumbLabel => 'المسار';
 
   @override
-  String locationItemCountLabel(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count عناصر',
-      one: 'عنصر واحد',
-      zero: 'لا توجد عناصر',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get locationBulkMaintenanceTitle => 'إنشاء مهمة صيانة';
-
-  @override
-  String get locationBulkDuplicateTitle => 'تكرار العناصر';
+  String get locationBulkCancel => 'إلغاء';
 
   @override
   String locationBulkDeleteConfirm(int count) {
@@ -9073,14 +4807,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'سيؤدي ذلك إلى إزالة العناصر المحددة نهائيًا.';
 
   @override
-  String locationBulkProgressLabel(int done, int total) {
-    return '$done من $total';
-  }
-
-  @override
-  String get locationBulkCancel => 'إلغاء';
-
-  @override
   String locationBulkDone(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -9092,18 +4818,35 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String locationBulkPartial(int done, int failed) {
-    return 'نجح $done وفشل $failed';
+  String locationBulkDuplicateApply(int count) {
+    return 'تكرار $count عناصر';
   }
+
+  @override
+  String get locationBulkDuplicateCountLabel => 'كم نسخة لكل عنصر؟';
+
+  @override
+  String get locationBulkDuplicateDefaultSuffix => ' (نسخة)';
+
+  @override
+  String get locationBulkDuplicateSuffixLabel => 'لاحقة الاسم (اختياري)';
+
+  @override
+  String get locationBulkDuplicateTitle => 'تكرار العناصر';
 
   @override
   String get locationBulkFailed => 'تعذر إكمال الإجراء المجمع.';
 
   @override
-  String get locationBulkMaintenanceName => 'اسم المهمة';
+  String locationBulkMaintenanceApply(int count) {
+    return 'تطبيق على $count عناصر';
+  }
 
   @override
   String get locationBulkMaintenanceCost => 'التكلفة';
+
+  @override
+  String get locationBulkMaintenanceName => 'اسم المهمة';
 
   @override
   String get locationBulkMaintenanceNotes => 'ملاحظات';
@@ -9112,463 +4855,23 @@ class AppLocalizationsAr extends AppLocalizations {
   String get locationBulkMaintenanceScheduled => 'تاريخ الجدولة';
 
   @override
-  String locationBulkMaintenanceApply(int count) {
-    return 'تطبيق على $count عناصر';
+  String get locationBulkMaintenanceTitle => 'إنشاء مهمة صيانة';
+
+  @override
+  String locationBulkPartial(int done, int failed) {
+    return 'نجح $done وفشل $failed';
   }
 
   @override
-  String get locationBulkDuplicateCountLabel => 'كم نسخة لكل عنصر؟';
-
-  @override
-  String get locationBulkDuplicateSuffixLabel => 'لاحقة الاسم (اختياري)';
-
-  @override
-  String get locationBulkDuplicateDefaultSuffix => ' (نسخة)';
-
-  @override
-  String locationBulkDuplicateApply(int count) {
-    return 'تكرار $count عناصر';
+  String locationBulkProgressLabel(int done, int total) {
+    return '$done من $total';
   }
 
   @override
-  String get tagsNewTag => 'علامة جديدة';
+  String get locationFilterTooltip => 'تصفية';
 
   @override
-  String get tagsMenuEdit => 'تعديل العلامة';
-
-  @override
-  String get tagsMenuDelete => 'حذف العلامة';
-
-  @override
-  String get addItemPhotoTooltip => 'إضافة صورة';
-
-  @override
-  String get addItemAttachmentTooltip => 'إضافة مرفق';
-
-  @override
-  String get imageViewerCloseTooltip => 'Close';
-
-  @override
-  String get imageViewerDownloadTooltip => 'Save to device';
-
-  @override
-  String get imageViewerEditTooltip => 'Crop / rotate';
-
-  @override
-  String get imageViewerDownloaded => 'Saved to gallery';
-
-  @override
-  String get imageViewerDownloadFailed => 'Couldn’t save image';
-
-  @override
-  String get imageViewerEditFailed => 'Couldn’t open editor';
-
-  @override
-  String get imageViewerEditConfirm => 'Done';
-
-  @override
-  String get imageViewerEditSynced => 'تم حفظ تعديلات الصورة';
-
-  @override
-  String get imageViewerEditSyncFailed => 'تعذر حفظ تعديلات الصورة';
-
-  @override
-  String imageViewerPageLabel(int index, int total) {
-    return 'Image $index of $total';
-  }
-
-  @override
-  String get utilitiesContractCancel => 'إلغاء';
-
-  @override
-  String get utilitiesContractSaving => 'جارٍ الحفظ…';
-
-  @override
-  String get utilitiesContractNumberTooLong => 'الحد الأقصى 64 حرفاً';
-
-  @override
-  String get utilitiesContractNotesTooLong => 'الحد الأقصى 500 حرف';
-
-  @override
-  String get utilitiesContractActive => 'نشط';
-
-  @override
-  String get utilitiesContractInactive => 'غير نشط';
-
-  @override
-  String utilitiesContractActiveBadgeSemantics(
-    String provider,
-    String billingModel,
-    String cycle,
-  ) {
-    return '$provider، $billingModel، $cycle، نشط';
-  }
-
-  @override
-  String utilitiesContractInactiveBadgeSemantics(
-    String provider,
-    String billingModel,
-    String cycle,
-  ) {
-    return '$provider، $billingModel، $cycle، غير نشط';
-  }
-
-  @override
-  String get utilitiesBillingModelPerUnitDesc => 'فوترة لكل وحدة مستهلكة.';
-
-  @override
-  String get utilitiesBillingModelAllowanceDesc =>
-      'بدل ثابت مع رسوم على الزيادة فوق الحد المشمول.';
-
-  @override
-  String get utilitiesBillingModelFlatRateDesc => 'سعر موحّد لكامل الدورة.';
-
-  @override
-  String get utilitiesContractBasePriceDesc =>
-      'السعر الأساسي المتكرر لهذا العقد.';
-
-  @override
-  String get utilitiesContractIncludedUnitsDesc =>
-      'الوحدات المشمولة قبل احتساب الزيادة.';
-
-  @override
-  String get utilitiesContractUnitRateDesc =>
-      'تكلفة كل وحدة إضافية (فوق البدل).';
-
-  @override
-  String get utilitiesContractStandingChargeDesc =>
-      'رسم ثابت متكرر يفرضه المزوّد.';
-
-  @override
-  String get utilitiesContractPrepaymentDesc =>
-      'قيمة القسط (Abschlag) المدفوع في كل دورة.';
-
-  @override
-  String utilitiesContractAllowanceWarnDesc(int percent) {
-    return 'تنبيه عند استخدام $percent% من البدل.';
-  }
-
-  @override
-  String get utilitiesContractCurrencyEur => 'EUR — يورو';
-
-  @override
-  String get utilitiesContractCurrencyUsd => 'USD — دولار أمريكي';
-
-  @override
-  String get utilitiesContractCurrencyGbp => 'GBP — جنيه إسترليني';
-
-  @override
-  String get utilitiesContractCurrencyChf => 'CHF — فرنك سويسري';
-
-  @override
-  String get utilitiesContractCurrencyCustom => 'أخرى — أدخل رمزاً من 3 أحرف';
-
-  @override
-  String get utilitiesContractOverageRate => 'سعر الزيادة';
-
-  @override
-  String get utilitiesContractValidUntilInPastError =>
-      'لا يمكن أن يسبق تاريخ السريان';
-
-  @override
-  String get utilitiesContractValidFromFutureError =>
-      'لا يمكن أن يكون في المستقبل';
-
-  @override
-  String get utilitiesReadingSourceManual => 'Manual';
-
-  @override
-  String get utilitiesReadingSourceApi => 'API';
-
-  @override
-  String get utilitiesReadingSourceHomeAssistant => 'HomeAssistant';
-
-  @override
-  String get utilitiesReadingSourceImport => 'Import';
-
-  @override
-  String get utilitiesMeterHeaderDelete => 'Delete meter';
-
-  @override
-  String utilitiesMeterHeaderDeleteTitle(String name) {
-    return 'Delete $name?';
-  }
-
-  @override
-  String get utilitiesMeterDeleteBody =>
-      'This permanently removes the meter and all its readings, contracts, devices, prepayments, and payments.';
-
-  @override
-  String get utilitiesEditMeterLabel => 'Edit';
-
-  @override
-  String get utilitiesStatsSectionTitle => 'Stats';
-
-  @override
-  String get utilitiesStatsConsumedTile => 'Consumed';
-
-  @override
-  String get utilitiesStatsMtdCostTile => 'MTD cost';
-
-  @override
-  String get utilitiesStatsPrepaidTile => 'Prepaid-to-date';
-
-  @override
-  String get utilitiesStatsBalanceTile => 'Prepayment balance';
-
-  @override
-  String get utilitiesStatsProjectionTile => 'Projected settlement';
-
-  @override
-  String get utilitiesPriorPeriodStripTitle => 'vs prior period';
-
-  @override
-  String utilitiesComparisonDelta(Object percent) {
-    return '$percent';
-  }
-
-  @override
-  String get utilitiesUsageSectionTitle => 'Usage';
-
-  @override
-  String get utilitiesDevicesSectionTitle => 'Devices';
-
-  @override
-  String get utilitiesDevicesEmptyInline =>
-      'No devices yet — devices will appear once added.';
-
-  @override
-  String get utilitiesContractsSectionTitle => 'Contracts';
-
-  @override
-  String get utilitiesContractsEmptyInline =>
-      'No contracts attached to this meter.';
-
-  @override
-  String get utilitiesContractsManageCta => 'Manage contracts';
-
-  @override
-  String get utilitiesReadingsSectionTitle => 'Readings';
-
-  @override
-  String get utilitiesReadingsEmptyInline =>
-      'No readings recorded yet for this meter.';
-
-  @override
-  String utilitiesReadingsPagination(Object page, Object pages) {
-    return 'Page $page of $pages';
-  }
-
-  @override
-  String get utilitiesReadingsPagePrev => 'Previous';
-
-  @override
-  String get utilitiesReadingsPageNext => 'Next';
-
-  @override
-  String get utilitiesReadingRowEditTooltip => 'Edit reading';
-
-  @override
-  String get utilitiesReadingRowDeleteTooltip => 'Delete reading';
-
-  @override
-  String get utilitiesReadingDeleteTitle => 'Delete this reading?';
-
-  @override
-  String utilitiesReadingDeleteBody(String value, String date) {
-    return 'Reading value $value on $date will be removed permanently.';
-  }
-
-  @override
-  String get utilitiesReadingDeleteSuccess => 'Reading deleted';
-
-  @override
-  String get utilitiesReadingDeleteError =>
-      'Could not delete reading. Try again.';
-
-  @override
-  String get utilitiesReadingEditTitle => 'Edit reading';
-
-  @override
-  String get utilitiesReadingSaveChanges => 'Save changes';
-
-  @override
-  String get utilitiesReadingEditError =>
-      'Could not update reading. Try again.';
-
-  @override
-  String get utilitiesDownloadCsvAction => 'Download CSV';
-
-  @override
-  String get utilitiesImportCsvAction => 'Import CSV';
-
-  @override
-  String get utilitiesCsvImportTitle => 'Import CSV readings';
-
-  @override
-  String get utilitiesCsvImportHint =>
-      'Paste CSV with header row: readingAt,value,readingType,source,deviceId,note';
-
-  @override
-  String get utilitiesCsvImportPasteLabel => 'Paste CSV';
-
-  @override
-  String utilitiesCsvImportHeaderMissing(String columns) {
-    return 'Header is missing required column(s): $columns';
-  }
-
-  @override
-  String get utilitiesCsvImportHeaderValid => 'Header looks good';
-
-  @override
-  String get utilitiesCsvImportPreviewTitle => 'Preview (first 10 rows)';
-
-  @override
-  String utilitiesCsvImportRowSummary(int total) {
-    String _temp0 = intl.Intl.pluralLogic(
-      total,
-      locale: localeName,
-      other: '$total rows',
-      one: '1 row',
-      zero: 'No rows',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get utilitiesCsvImportSubmitAction => 'Import';
-
-  @override
-  String get utilitiesCsvImportCancelAction => 'Cancel';
-
-  @override
-  String get utilitiesCsvImportDownloadTemplate => 'Download template';
-
-  @override
-  String get utilitiesCsvImportSubmitting => 'Importing…';
-
-  @override
-  String get utilitiesCsvImportParsing => 'Validating…';
-
-  @override
-  String utilitiesCsvImportResultImported(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count rows imported',
-      one: '1 row imported',
-      zero: 'No rows imported',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String utilitiesCsvImportResultFailed(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count failed rows',
-      one: '1 failed row',
-      zero: 'No failures',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get utilitiesCsvImportResultErrorsTitle => 'Errors';
-
-  @override
-  String get utilitiesCsvImportSuccess => 'Readings imported';
-
-  @override
-  String get utilitiesCsvImportFailure => 'Could not import CSV. Try again.';
-
-  @override
-  String get utilitiesPrepaymentSectionTitle => 'Prepayment adjustments';
-
-  @override
-  String get utilitiesPrepaymentEmptyInline => 'No prepayment adjustments yet.';
-
-  @override
-  String get utilitiesPrepaymentAddCta => 'Add adjustment';
-
-  @override
-  String get utilitiesPrepaymentDeleteSuccess => 'Adjustment removed';
-
-  @override
-  String get utilitiesPrepaymentDeleteError =>
-      'Could not remove adjustment. Try again.';
-
-  @override
-  String get utilitiesPrepaymentAddError =>
-      'Could not add adjustment. Try again.';
-
-  @override
-  String get utilitiesPrepaymentUpdateError =>
-      'Could not update adjustment. Try again.';
-
-  @override
-  String get utilitiesPaymentSectionTitle => 'Manual payments';
-
-  @override
-  String get utilitiesPaymentEmptyInline => 'No manual payments yet.';
-
-  @override
-  String get utilitiesPaymentAddCta => 'Add payment';
-
-  @override
-  String get utilitiesPaymentTotalLabel => 'Total';
-
-  @override
-  String get utilitiesPaymentDeleteSuccess => 'Payment removed';
-
-  @override
-  String get utilitiesPaymentDeleteError =>
-      'Could not remove payment. Try again.';
-
-  @override
-  String get utilitiesPaymentAddError => 'Could not add payment. Try again.';
-
-  @override
-  String get utilitiesPaymentUpdateError =>
-      'Could not update payment. Try again.';
-
-  @override
-  String get utilitiesInlineEditTooltip => 'Edit';
-
-  @override
-  String get utilitiesInlineDeleteTooltip => 'Delete';
-
-  @override
-  String get utilitiesInlineAmountLabel => 'Amount';
-
-  @override
-  String get utilitiesInlineNoteLabel => 'Note';
-
-  @override
-  String get utilitiesInlineDateLabel => 'Date';
-
-  @override
-  String get utilitiesInlineAddAction => 'Add';
-
-  @override
-  String get utilitiesInlineCancelAction => 'Cancel';
-
-  @override
-  String get utilitiesDetailLoading => 'Loading…';
-
-  @override
-  String get utilitiesContractsNoContractSelected =>
-      'No contract selected — adjustments and payments are unavailable until you attach a contract.';
-
-  @override
-  String get dashboardPantryExpiryTitle => 'صلاحية المؤن';
-
-  @override
-  String get dashboardNoActiveShoppingList => 'لا توجد قائمة تسوق نشطة';
-
-  @override
-  String dashboardShoppingListItemsCount(int count) {
+  String locationItemCountLabel(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -9580,1021 +4883,333 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get dashboardMaintenanceTitle => 'تنبيهات الصيانة';
+  String get locationLabelAction => 'طباعة ملصق الموقع';
 
   @override
-  String get dashboardMaintenanceCostsLabel => 'تكاليف الصيانة';
+  String get locationLabelDialogTitle => 'ملصق الموقع';
 
   @override
-  String get dashboardUpcomingMaintenanceLabel => 'الصيانة القادمة';
+  String get locationLabelPrintAction => 'طباعة';
 
   @override
-  String dashboardMaintenanceAlertSemantics(String itemName, String status) {
-    return 'تنبيه صيانة لـ $itemName. الحالة: $status.';
+  String get locationLabelShareAction => 'مشاركة';
+
+  @override
+  String get locations => 'مواقع التخزين';
+
+  @override
+  String get locationsAddMarker => 'إضافة علامة';
+
+  @override
+  String get locationsAddTooltip => 'إضافة موقع';
+
+  @override
+  String get locationsCatalogEmptyHint => 'الكتالوج غير متوفر';
+
+  @override
+  String get locationsCatalogFilterAllLabel => 'الكل';
+
+  @override
+  String get locationsCatalogFilterItemTypesLabel => 'تصفية حسب نوع العنصر';
+
+  @override
+  String get locationsCatalogFilterModulesLabel => 'تصفية حسب الوحدة';
+
+  @override
+  String get locationsCatalogStoresLabel => 'ما يخزنه هذا الموقع';
+
+  @override
+  String get locationsCatalogTypeFoodHeader => 'طعام';
+
+  @override
+  String get locationsCatalogTypeOtherHeader => 'أخرى';
+
+  @override
+  String get locationsCatalogTypeSuppliesHeader => 'مستلزمات';
+
+  @override
+  String get locationsCatalogUsedByLabel => 'مستخدم من قبل الوحدات';
+
+  @override
+  String get locationsCollapseAll => 'طي الكل';
+
+  @override
+  String get locationsDeleteFloorPlan => 'حذف مخطط الطابق';
+
+  @override
+  String get locationsDeleteFloorPlanBody =>
+      'سيؤدي هذا إلى حذف صورة مخطط الطابق وجميع العلامات نهائياً.';
+
+  @override
+  String get locationsDeleteFloorPlanConfirm => 'حذف';
+
+  @override
+  String get locationsDeleteFloorPlanDismiss => 'الاحتفاظ بمخطط الطابق';
+
+  @override
+  String get locationsDeleteFloorPlanTitle => 'حذف مخطط الطابق؟';
+
+  @override
+  String get locationSearchHint => 'ابحث في عناصر هذا الموقع';
+
+  @override
+  String get locationsExpandAll => 'توسيع الكل';
+
+  @override
+  String get locationsFloorPlan => 'مخطط الطابق';
+
+  @override
+  String get locationsFloorPlanEmpty => 'لا يوجد مخطط طابق بعد';
+
+  @override
+  String get locationsFloorPlanEmptyBody =>
+      'قم بتحميل صورة لتحديد أماكن وجود العناصر في هذا الموقع.';
+
+  @override
+  String get locationsFloorPlanFallbackTitle => 'مخطط الطابق';
+
+  @override
+  String get locationsFloorPlanLoadError =>
+      'تعذّر على هومي تحميل مخطط الطابق. تحقق من الاتصال وأعد المحاولة.';
+
+  @override
+  String get locationsFloorPlanSaveError =>
+      'تعذّر على هومي حفظ تغييرات العلامات. أعد المحاولة.';
+
+  @override
+  String locationsFloorPlanTitle(String locationName) {
+    return '$locationName — مخطط الطابق';
   }
 
   @override
-  String get upgradeToUnlock => 'ترقية لفتح';
+  String get locationsFloorPlanUploadError =>
+      'تعذّر على هومي تحميل مخطط الطابق. تحقق من الاتصال وأعد المحاولة.';
 
   @override
-  String get navTags => 'العلامات';
+  String get locationsItemSearchEmpty =>
+      'لا توجد عناصر تطابق بحثك — جرّب مصطلحاً مختلفاً.';
 
   @override
-  String get locationsRefreshError => 'تعذر تحديث المواقع. تحقق من اتصالك.';
+  String get locationsItemSearchHint => 'البحث في العناصر...';
 
   @override
-  String get locationsLoading => 'جارٍ تحميل المواقع...';
+  String get locationsItemSearchTitle => 'اختر عنصراً';
 
   @override
   String get locationsLoadError =>
       'تعذر على Hoomi تحميل المواقع. تحقق من الاتصال وحاول مرة أخرى.';
 
   @override
+  String get locationsLoading => 'جارٍ تحميل المواقع...';
+
+  @override
+  String get locationsMarkerPlacementHint =>
+      'انقر في أي مكان على مخطط الطابق لوضع علامة.';
+
+  @override
+  String get locationsModule => 'المواقع';
+
+  @override
+  String get locationsMoreOptions => 'المزيد من الخيارات';
+
+  @override
+  String get locationSortTooltip => 'ترتيب';
+
+  @override
+  String get locationsRefreshError => 'تعذر تحديث المواقع. تحقق من اتصالك.';
+
+  @override
   String get locationsReloadAction => 'إعادة تحميل المواقع';
 
   @override
-  String get locationsAddTooltip => 'إضافة موقع';
-
-  @override
-  String get pantryBatchesTitle => 'الدفعات';
-
-  @override
-  String get pantryBatchesLoading => 'جارٍ تحميل الدفعات...';
-
-  @override
-  String get pantryBatchesError => 'تعذر تحميل الدفعات.';
-
-  @override
-  String get pantryBatchesEmptyTitle => 'لا توجد دفعات بعد';
-
-  @override
-  String get pantryBatchesEmptyBody => 'أضف دفعة لتتبع المخزون والصلاحية.';
-
-  @override
-  String get pantryBatchesEmptyCta => 'إضافة أول دفعة';
-
-  @override
-  String get pantryBatchLotLabel => 'التشغيلة';
-
-  @override
-  String get pantryBatchManufacturerLabel => 'المُصنِّع';
-
-  @override
-  String get pantryBatchPriceLabel => 'السعر';
-
-  @override
-  String get pantryBatchNumberLabel => 'رقم الدفعة';
-
-  @override
-  String get pantryBatchExpiryDateLabel => 'تاريخ انتهاء الصلاحية (اختياري)';
-
-  @override
-  String get pantryBatchExpiryDateNotSet => 'غير محدد';
-
-  @override
-  String get mealPlanNotesLabel => 'ملاحظات (اختياري)';
-
-  @override
-  String get shoppingSaveAsTemplate => 'حفظ كقالب';
-
-  @override
-  String get shoppingSyncToTemplate => 'مزامنة العناصر الجديدة مع القالب';
-
-  @override
-  String get shoppingMoveToList => 'نقل إلى قائمة';
-
-  @override
-  String get shoppingUploadPhoto => 'رفع صورة';
-
-  @override
-  String get shoppingReplacePhoto => 'استبدال الصورة';
-
-  @override
-  String get shoppingDeletePhoto => 'حذف الصورة';
-
-  @override
-  String get shoppingDeletePhotoConfirmTitle => 'حذف الصورة؟';
-
-  @override
-  String get shoppingDeletePhotoConfirmBody =>
-      'ستتم إزالة الصورة من هذا العنصر.';
-
-  @override
-  String get shoppingCaptureActualsTitle => 'تسجيل الكميات الفعلية';
-
-  @override
-  String get shoppingActualQuantity => 'الكمية الفعلية';
-
-  @override
-  String get shoppingActualPrice => 'السعر الفعلي';
-
-  @override
-  String get shoppingCaptureSkip => 'تخطي';
-
-  @override
-  String get shoppingCaptureSave => 'حفظ';
-
-  @override
-  String get shoppingMoveCurrentList => 'الحالية';
-
-  @override
-  String get shoppingNoOtherLists => 'لا توجد قوائم أخرى. أنشئ قائمة أولاً.';
-
-  @override
-  String get shoppingUnlinkedItemsTitle => 'عناصر غير مربوطة';
-
-  @override
-  String get shoppingUnlinkedItemsBody =>
-      'لم يتم ربط هذه العناصر بمخزونك. عالجها الآن.';
-
-  @override
-  String get shoppingUnlinkedItemsSkipAll => 'تخطي الكل';
-
-  @override
-  String get shoppingUnlinkedItemsSave => 'حفظ التحديدات';
-
-  @override
-  String get shoppingNewItemsTitle => 'عناصر جديدة منذ القالب';
-
-  @override
-  String get shoppingNewItemsBody =>
-      'لم تكن هذه العناصر في القالب الأصلي. هل تريد مزامنتها؟';
-
-  @override
-  String shoppingNewItemsSnackbar(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count عناصر جديدة منذ القالب',
-      two: 'عنصران جديدان منذ القالب',
-      one: 'عنصر جديد منذ القالب',
-      zero: 'لا توجد عناصر جديدة',
-    );
-    return '$_temp0';
+  String locationsRemoveMarkerBody(String itemName) {
+    return 'سيؤدي هذا إلى إزالة علامة \"$itemName\" من مخطط الطابق.';
   }
 
   @override
-  String get shoppingNewItemsSync => 'مزامنة مع القالب';
+  String get locationsRemoveMarkerConfirm => 'إزالة';
 
   @override
-  String get shoppingAisleCategoryMapTitle => 'ربط الفئة بالممر';
+  String get locationsRemoveMarkerDismiss => 'الاحتفاظ بالعلامة';
 
   @override
-  String get shoppingAisleCategoryMapEdit => 'تعديل';
+  String get locationsRemoveMarkerTitle => 'إزالة العلامة؟';
 
   @override
-  String get shoppingAisleCategoryMapNone => '(بدون)';
+  String get locationsShowItems => 'إظهار العناصر';
 
   @override
-  String get shoppingAisleCategoryMapSave => 'حفظ الربط';
+  String get locationsUploadFloorPlan => 'تحميل مخطط الطابق';
 
   @override
-  String get shoppingAisleCategoryMapEmpty =>
-      'لا توجد فئات للربط. أضف فئات أولًا.';
+  String get locationViewToggleGrid => 'عرض شبكي';
 
   @override
-  String get shoppingSseLive => 'مباشر';
+  String get locationViewToggleTable => 'عرض جدولي';
 
   @override
-  String get shoppingSseConnecting => 'جارٍ الاتصال';
+  String get loginBackendError =>
+      'تعذر على هومي تسجيل دخولك. تحقق من بياناتك وحاول مرة أخرى.';
 
   @override
-  String shoppingSseOnline(int count) {
-    return '$count متصل';
+  String get loginBody =>
+      'سجّل الدخول إلى خادم هومي الخاص بك. تبقى بياناتك في مكان استضافتها.';
+
+  @override
+  String get loginEmailInvalid => 'Enter a valid email address';
+
+  @override
+  String get loginEmailRequired => 'Email is required';
+
+  @override
+  String get loginHeading => 'مرحبًا بعودتك';
+
+  @override
+  String get loginPasswordRequired => 'Password is required';
+
+  @override
+  String get maintenanceAddAction => 'إضافة صيانة';
+
+  @override
+  String get maintenanceCompletedToggleLabel => 'تمييز كمكتملة';
+
+  @override
+  String get maintenanceCostLabel => 'التكلفة';
+
+  @override
+  String get maintenanceDeleteAction => 'حذف الصيانة';
+
+  @override
+  String get maintenanceDeleteConfirmAction => 'حذف الصيانة';
+
+  @override
+  String maintenanceDeleteConfirmBody(String name) {
+    return 'سيتم حذف \"$name\" نهائياً.';
   }
 
   @override
-  String get shoppingListEmpty => 'القائمة فارغة';
+  String get maintenanceDeleteConfirmCancel => 'الاحتفاظ بالإدخال';
 
   @override
-  String get shoppingListEmptySubtitle => 'اضغط على + لإضافة أول عنصر.';
+  String get maintenanceDeleteConfirmTitle => 'حذف إدخال الصيانة؟';
 
   @override
-  String get shoppingStartTripTooltip => 'بدء رحلة التسوق';
-
-  @override
-  String get shoppingAddItemTooltip => 'إضافة عنصر';
-
-  @override
-  String get shoppingCompleteListAction => 'إكمال القائمة';
-
-  @override
-  String get shoppingDeleteListAction => 'حذف القائمة';
-
-  @override
-  String get shoppingLoadFailure => 'تعذر تحميل القائمة. اسحب للأسفل للتحديث.';
-
-  @override
-  String get foodAuditTitle => 'سجل تدقيق الطعام';
-
-  @override
-  String get foodAuditLoadMore => 'تحميل المزيد';
-
-  @override
-  String get foodAuditEmpty => 'لا توجد سجلات تدقيق بعد.';
-
-  @override
-  String get foodRefreshWarnings => 'إعادة فحص التنبيهات';
-
-  @override
-  String get foodRefreshWarningsFailed => 'تعذر تحديث التنبيهات.';
-
-  @override
-  String foodExpiryStatsExpired(int count) {
-    return 'منتهية: $count';
+  String maintenanceDeleteDialogBody(String maintenanceName) {
+    return 'حذف $maintenanceName؟ سيتم إزالة هذا السجل نهائياً.';
   }
 
   @override
-  String foodExpiryStatsSoon(int count) {
-    return 'قريباً: $count';
-  }
+  String get maintenanceDeleteDialogTitle => 'حذف الصيانة';
 
   @override
-  String get foodByLocationTitle => 'عناصر حسب الموقع';
+  String get maintenanceDeletedSnackbar => 'تم حذف الإدخال';
 
   @override
-  String get foodByLocationEmpty => 'لا توجد مواقع مستخدمة بعد.';
+  String get maintenanceDeleteError =>
+      'تعذر على هومي حذف سجل الصيانة. حاول مرة أخرى.';
 
   @override
-  String get foodByLocationNoLocation => 'بدون موقع';
+  String get maintenanceDeleteErrorSnackbar =>
+      'تعذّر حذف الإدخال. حاول مرة أخرى.';
 
   @override
-  String get foodViewHistory => 'عرض السجل';
+  String get maintenanceEditAction => 'تعديل الصيانة';
 
   @override
-  String get foodAuditGlobal => 'سجل التدقيق';
+  String get maintenanceEmptyBody =>
+      'جدول وتتبع صيانة هذا العنصر. اضغط على إضافة صيانة للبدء.';
 
   @override
-  String get foodAuditByLocation => 'حسب الموقع';
+  String get maintenanceEmptyCompletedBody => 'ستظهر الإدخالات المكتملة هنا.';
 
   @override
-  String get expensesDashboardTitle => 'Expenses';
+  String get maintenanceEmptyCompletedTitle => 'لا توجد صيانة مكتملة';
 
   @override
-  String get expensesDashboardNetThisMonth => 'This month';
+  String get maintenanceEmptyScheduledBody =>
+      'أضف مهام الصيانة من شاشة تفاصيل العنصر.';
 
   @override
-  String get expensesDashboardActiveBudgets => 'Budgets';
+  String get maintenanceEmptyScheduledTitle => 'لا يوجد صيانة مجدولة';
 
   @override
-  String get expensesDashboardLowestBalance => 'Lowest balance';
+  String get maintenanceEmptyTitle => 'لا توجد سجلات صيانة بعد';
 
   @override
-  String get expensesDashboardEmpty =>
-      'No expenses yet — tap + to add a transaction.';
+  String get maintenanceHistoryTitle => 'سجل الصيانة';
 
   @override
-  String get expensesDashboardRetry => 'Retry';
+  String get maintenanceLoadError =>
+      'تعذر على هومي تحميل سجلات الصيانة. تحقق من الاتصال وحاول مرة أخرى.';
 
   @override
-  String get expensesDashboardSeeAll => 'See all';
+  String get maintenanceMarkCompleteAction => 'تمييز كمكتملة';
 
   @override
-  String get expensesRecentTitle => 'Recent';
+  String get maintenanceMarkCompleteError =>
+      'تعذر على هومي تحديث هذا السجل. حاول مرة أخرى.';
 
   @override
-  String get expensesRecentEmpty => 'No transactions yet.';
+  String get maintenanceMarkCompleteErrorSnackbar =>
+      'تعذّر وضع علامة مكتمل. حاول مرة أخرى.';
 
   @override
-  String get expensesBudgetsTitle => 'Budgets';
+  String get maintenanceMarkCompleteSuccess => 'تم التمييز كمكتملة.';
 
   @override
-  String get expensesBudgetsManage => 'Manage';
+  String get maintenanceMarkedCompleteSnackbar => 'تم وضع علامة مكتمل';
 
   @override
-  String get expensesBudgetsEmpty => 'No active budgets.';
+  String get maintenanceModule => 'الصيانة';
 
   @override
-  String get expensesLowBalanceTitle => 'Low balance';
+  String get maintenanceNameLabel => 'اسم الصيانة';
 
   @override
-  String get expensesTagsTitle => 'الوسوم';
+  String get maintenanceNameRequired => 'أدخل اسم الصيانة قبل الحفظ.';
 
   @override
-  String get expensesTagGroupsTitle => 'مجموعات الوسوم';
+  String get maintenanceNotesLabel => 'ملاحظات';
 
   @override
-  String get expensesTagsEmpty => 'لا توجد وسوم بعد';
+  String get maintenanceReloadAction => 'إعادة تحميل الصيانة';
 
   @override
-  String get expensesTagsEmptyBody => 'أضف وسومًا لتنظيم معاملاتك وتصفيتها.';
+  String get maintenanceSaveAction => 'حفظ الصيانة';
 
   @override
-  String get expensesTagGroupsEmpty => 'لا توجد مجموعات وسوم';
+  String get maintenanceSaveError =>
+      'تعذر على هومي حفظ سجل الصيانة. راجع الحقول وحاول مرة أخرى.';
 
   @override
-  String get expensesTagGroupsEmptyBody =>
-      'اجمع الوسوم المتشابهة لتسهيل التصفية.';
+  String get maintenanceScheduledDateLabel => 'التاريخ المجدول';
 
   @override
-  String get expensesAddTagGroupCta => 'إضافة مجموعة';
+  String get maintenanceSheetTitleCreate => 'إضافة سجل صيانة';
 
   @override
-  String get expensesAddTagCta => 'إضافة وسم';
+  String get maintenanceSheetTitleEdit => 'تعديل سجل الصيانة';
 
   @override
-  String get expensesTagGroupNameLabel => 'اسم المجموعة';
+  String get maintenanceStatusCompleted => 'مكتمل';
 
   @override
-  String get expensesTagGroupNameRequired => 'اسم المجموعة مطلوب';
+  String get maintenanceStatusPending => 'معلق';
 
   @override
-  String get expensesTagNameLabel => 'اسم الوسم';
+  String get maintenanceStatusScheduled => 'مجدولة';
 
   @override
-  String get expensesTagNameRequired => 'اسم الوسم مطلوب';
+  String get maintenanceTabCompleted => 'مكتملة';
 
   @override
-  String get expensesTagColorLabel => 'اللون';
+  String get maintenanceTabScheduled => 'مجدولة';
 
   @override
-  String get expensesDeleteTagGroupTitle => 'حذف مجموعة الوسوم؟';
+  String get markConsumed => 'تحديد كمستهلك';
 
   @override
-  String get expensesDeleteTagGroupBody =>
-      'ستبقى الوسوم داخل المجموعة لكنها تصبح غير مرتبطة.';
-
-  @override
-  String get expensesDeleteTagGroupConfirm => 'حذف المجموعة';
-
-  @override
-  String get expensesDeleteTagGroupCancel => 'إبقاء المجموعة';
-
-  @override
-  String get expensesDeleteTagTitle => 'حذف الوسم؟';
-
-  @override
-  String get expensesDeleteTagConfirm => 'حذف الوسم';
-
-  @override
-  String get expensesDeleteTagCancel => 'إبقاء الوسم';
-
-  @override
-  String get expensesTagGroupsLoadError =>
-      'تعذّر تحميل مجموعات الوسوم. حاول مجدداً.';
-
-  @override
-  String get expensesTagsLoadError => 'تعذّر تحميل الوسوم. حاول مجدداً.';
-
-  @override
-  String get expensesTagGroupSaved => 'تم حفظ مجموعة الوسوم';
-
-  @override
-  String get expensesTagSaved => 'تم حفظ الوسم';
-
-  @override
-  String get expensesTagGroupSaveError =>
-      'تعذّر حفظ مجموعة الوسوم. حاول مجدداً.';
-
-  @override
-  String get expensesTagSaveError => 'تعذّر حفظ الوسم. حاول مجدداً.';
-
-  @override
-  String expensesTagCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count وسم',
-      many: '$count وسماً',
-      few: '$count وسوم',
-      two: 'وسمان',
-      one: 'وسم واحد',
-      zero: 'لا وسوم',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get expensesTemplatesTitle => 'القوالب';
-
-  @override
-  String get expensesTemplatesEmpty => 'لا توجد قوالب';
-
-  @override
-  String get expensesTemplatesEmptyBody =>
-      'تساعدك القوالب على إنشاء معاملات متكررة بسرعة للإيجار أو الراتب.';
-
-  @override
-  String get expensesAddTemplateCta => 'إضافة قالب';
-
-  @override
-  String get expensesEditTemplateCta => 'تعديل القالب';
-
-  @override
-  String get expensesTemplateNameLabel => 'اسم القالب';
-
-  @override
-  String get expensesTemplateNameRequired => 'اسم القالب مطلوب';
-
-  @override
-  String get expensesTemplateAmountLabel => 'المبلغ';
-
-  @override
-  String get expensesTemplateCommentLabel => 'تعليق';
-
-  @override
-  String get expensesTemplateScheduleLabel => 'الجدولة';
-
-  @override
-  String expensesTemplateIntervalLabel(String unit) {
-    return 'كل $unit';
-  }
-
-  @override
-  String get expensesTemplateSave => 'حفظ القالب';
-
-  @override
-  String get expensesTemplateSaved => 'تم حفظ القالب';
-
-  @override
-  String get expensesTemplateSaveError => 'تعذّر حفظ القالب. حاول مجدداً.';
-
-  @override
-  String get expensesTemplateLoadError => 'تعذّر تحميل القوالب. حاول مجدداً.';
-
-  @override
-  String get expensesTemplateDeleteTitle => 'حذف القالب؟';
-
-  @override
-  String get expensesTemplateDeleteConfirm => 'حذف';
-
-  @override
-  String get expensesTemplateDeleteCancel => 'إلغاء';
-
-  @override
-  String get expensesTemplateMatchTitle => 'مطابقة قالب';
-
-  @override
-  String get expensesTemplateMatchHint => 'الصق اسم المستفيد أو الوصف';
-
-  @override
-  String get expensesTemplateMatchEmpty => 'لا توجد قوالب مطابقة';
-
-  @override
-  String get expensesTemplateMatchLoadError => 'تعذّر البحث في القوالب.';
-
-  @override
-  String get expensesExchangeRatesTitle => 'أسعار الصرف';
-
-  @override
-  String get expensesExchangeRatesEmpty => 'لا توجد أسعار صرف بعد';
-
-  @override
-  String get expensesExchangeRatesEmptyBody =>
-      'حدّث الأسعار بعد إضافة حسابات بعملات مختلفة.';
-
-  @override
-  String get expensesExchangeRateRefreshCta => 'تحديث';
-
-  @override
-  String get expensesExchangeRateSetCta => 'تخصيص';
-
-  @override
-  String get expensesExchangeRateHistoryCta => 'السجل';
-
-  @override
-  String get expensesExchangeRateLoadError => 'تعذّر تحميل أسعار الصرف.';
-
-  @override
-  String get expensesExchangeRateRefreshError =>
-      'تعذّر التحديث من المصدر. حاول لاحقاً.';
-
-  @override
-  String expensesExchangeRateRefreshSuccess(int count, String s) {
-    return 'تم التحديث من $count مصدر$s';
-  }
-
-  @override
-  String get expensesExchangeRateSetDialogTitle => 'تخصيص سعر الصرف';
-
-  @override
-  String get expensesExchangeRateSetFromLabel => 'من';
-
-  @override
-  String get expensesExchangeRateSetToLabel => 'إلى';
-
-  @override
-  String get expensesExchangeRateSetRateLabel => 'السعر';
-
-  @override
-  String get expensesExchangeRateSetRateHint => 'مثال: 1.10';
-
-  @override
-  String get expensesExchangeRateSetSave => 'حفظ';
-
-  @override
-  String get expensesExchangeRateSetCancel => 'إلغاء';
-
-  @override
-  String get expensesExchangeRateSetSaved => 'تم حفظ السعر المخصص';
-
-  @override
-  String get expensesExchangeRateSetSaveError => 'تعذّر حفظ السعر المخصص.';
-
-  @override
-  String get expensesExchangeRateSetRequired => 'الحقول من وإلى والسعر مطلوبة.';
-
-  @override
-  String get expensesExchangeRateSourceCustom => 'مخصص';
-
-  @override
-  String get expensesExchangeRateHistoryTitle => 'سعر الصرف السابق';
-
-  @override
-  String get expensesExchangeRateHistoryEmpty => 'لا يوجد سجل بعد';
-
-  @override
-  String get expensesExchangeRateRangeChip24H => '٢٤س';
-
-  @override
-  String get expensesExchangeRateRangeChip7D => '٧ي';
-
-  @override
-  String get expensesExchangeRateRangeChip30D => '٣٠ي';
-
-  @override
-  String get expensesExchangeRateRangeChip90D => '٩٠ي';
-
-  @override
-  String get expensesExchangeRateRangeChip1Y => 'سنة';
-
-  @override
-  String get expensesImportTitle => 'استيراد';
-
-  @override
-  String get expensesImportTabPreview => 'معاينة';
-
-  @override
-  String get expensesImportTabBatches => 'الدفعات';
-
-  @override
-  String get expensesImportTabRules => 'القواعد';
-
-  @override
-  String get expensesImportPickFile => 'اختر ملفاً';
-
-  @override
-  String get expensesImportPickFileHint => 'اختر ملف CSV / OFX / QIF من جهازك.';
-
-  @override
-  String get expensesImportFormatLabel => 'الصيغة';
-
-  @override
-  String get expensesImportAccountIdLabel => 'معرّف الحساب';
-
-  @override
-  String get expensesImportRunPreview => 'معاينة';
-
-  @override
-  String get expensesImportRunConfirm => 'تأكيد الاستيراد';
-
-  @override
-  String expensesImportResultSummary(
-    Object failed,
-    Object inserted,
-    Object skipped,
-  ) {
-    return 'تم استيراد $inserted، تم تخطي $skipped، فشل $failed';
-  }
-
-  @override
-  String get expensesImportEmptyPreview =>
-      'لا توجد معاينة بعد. اختر ملفاً ثم اضغط معاينة.';
-
-  @override
-  String get expensesImportPreviewError => 'تعذّر معاينة الملف.';
-
-  @override
-  String get expensesImportConfirmError => 'تعذّر تنفيذ الاستيراد.';
-
-  @override
-  String get expensesImportBatchesEmpty => 'لا توجد دفعات استيراد بعد.';
-
-  @override
-  String get expensesImportBatchesLoadError => 'تعذّر تحميل دفعات الاستيراد.';
-
-  @override
-  String get expensesImportRollback => 'تراجع';
-
-  @override
-  String get expensesImportRollbackConfirm =>
-      'هل تريد التراجع عن هذه الدفعة؟ سيتم حذف كل المعاملات المستوردة.';
-
-  @override
-  String expensesImportRollbackDone(Object count) {
-    return 'تم التراجع عن $count معاملة.';
-  }
-
-  @override
-  String get expensesImportRulesEmpty => 'لا توجد قواعد استيراد بعد.';
-
-  @override
-  String get expensesImportRulesLoadError => 'تعذّر تحميل قواعد الاستيراد.';
-
-  @override
-  String get expensesImportRuleNew => 'قاعدة جديدة';
-
-  @override
-  String get expensesImportRuleEdit => 'تعديل القاعدة';
-
-  @override
-  String get expensesImportRulePatternLabel => 'نمط المستفيد';
-
-  @override
-  String get expensesImportRulePatternHint => 'مثال: *amazon*';
-
-  @override
-  String get expensesImportRuleCategoryLabel => 'معرّف التصنيف (اختياري)';
-
-  @override
-  String get expensesImportRulePriorityLabel => 'الأولوية';
-
-  @override
-  String get expensesImportRuleSave => 'حفظ';
-
-  @override
-  String get expensesImportRuleCancel => 'إلغاء';
-
-  @override
-  String get expensesImportRuleSaved => 'تم حفظ القاعدة';
-
-  @override
-  String get expensesImportRuleSaveError => 'تعذّر حفظ القاعدة.';
-
-  @override
-  String get expensesImportRuleDelete => 'حذف';
-
-  @override
-  String get expensesImportRuleDeleted => 'تم حذف القاعدة';
-
-  @override
-  String get expensesImportTemplateDownload => 'تنزيل قالب CSV';
-
-  @override
-  String get expensesStatisticsTitle => 'الإحصاءات';
-
-  @override
-  String get expensesStatisticsLoadError => 'تعذّر تحميل الإحصاءات.';
-
-  @override
-  String get expensesStatisticsTypeAll => 'كل الأنواع';
-
-  @override
-  String get expensesStatisticsTypeExpense => 'المصروفات';
-
-  @override
-  String get expensesStatisticsTypeIncome => 'الإيرادات';
-
-  @override
-  String get expensesStatisticsTypeTransfer => 'التحويلات';
-
-  @override
-  String get expensesStatisticsGroupByAccount => 'حسب الحساب';
-
-  @override
-  String get expensesStatisticsGroupByCategory => 'حسب الفئة';
-
-  @override
-  String get expensesStatisticsGroupByTag => 'حسب الوسم';
-
-  @override
-  String get expensesStatisticsCategoriesTitle => 'حسب الفئة';
-
-  @override
-  String get expensesStatisticsCategoriesEmpty =>
-      'لا توجد بيانات فئات لهذا التصفية.';
-
-  @override
-  String get expensesStatisticsMonthlyTitle => 'الاتجاه الشهري';
-
-  @override
-  String get expensesStatisticsMonthlyEmpty =>
-      'لا توجد بيانات شهرية لهذا التصفية.';
-
-  @override
-  String get expensesStatisticsMonthlyLegendIncome => 'الإيراد';
-
-  @override
-  String get expensesStatisticsMonthlyLegendExpense => 'المصروف';
-
-  @override
-  String get expensesStatisticsAssetTrendsTitle => 'اتجاه الأصول';
-
-  @override
-  String get expensesStatisticsAssetTrendsEmpty =>
-      'لا توجد بيانات اتجاه الأصول لهذا التصفية.';
-
-  @override
-  String get expensesStatisticsSankeyTitle => 'تدفق الإيرادات إلى المصروفات';
-
-  @override
-  String get expensesStatisticsSankeyEmpty =>
-      'لا توجد بيانات تدفق لهذا التصفية.';
-
-  @override
-  String get expensesStatisticsHeatmapTitle => 'خريطة النشاط الحرارية';
-
-  @override
-  String get expensesStatisticsHeatmapEmpty =>
-      'لا توجد بيانات نشاط لهذا التصفية.';
-
-  @override
-  String get expensesStatisticsAmountsTitle => 'المبالغ';
-
-  @override
-  String get expensesStatisticsAmountsEmpty =>
-      'لا توجد بيانات مبالغ لهذا التصفية.';
-
-  @override
-  String get expensesExplorersTitle => 'المستكشفات';
-
-  @override
-  String get expensesExplorersLoadError => 'تعذّر تحميل المستكشفات.';
-
-  @override
-  String get expensesExplorersEmpty => 'لا توجد مستكشفات بعد';
-
-  @override
-  String get expensesExplorersEmptyBody =>
-      'احفظ استعلام إحصاءات كمستشف وأعد تشغيله من هنا في أي وقت.';
-
-  @override
-  String get expensesAddExplorerCta => 'مستكشف جديد';
-
-  @override
-  String get expensesExplorerFormCreateTitle => 'مستكشف جديد';
-
-  @override
-  String get expensesExplorerFormEditTitle => 'تعديل المستكشف';
-
-  @override
-  String get expensesExplorerNameLabel => 'الاسم';
-
-  @override
-  String get expensesExplorerChartTypeLabel => 'نوع الرسم البياني';
-
-  @override
-  String get expensesExplorerChartTypeCategory => 'توزيع الفئات';
-
-  @override
-  String get expensesExplorerChartTypeTrend => 'الاتجاه الشهري';
-
-  @override
-  String get expensesExplorerChartTypeAsset => 'اتجاهات الأصول';
-
-  @override
-  String get expensesExplorerChartTypeSankey => 'تدفق الدخل → المصروف';
-
-  @override
-  String get expensesExplorerChartTypeHeatmap => 'خريطة النشاط الحرارية';
-
-  @override
-  String get expensesExplorerDescriptionLabel => 'الوصف (اختياري)';
-
-  @override
-  String get expensesExplorerDisplayOrderLabel => 'ترتيب العرض';
-
-  @override
-  String get expensesExplorerStartTimeLabel => 'تاريخ البدء';
-
-  @override
-  String get expensesExplorerEndTimeLabel => 'تاريخ الانتهاء';
-
-  @override
-  String get expensesExplorerTypeLabel => 'نوع المعاملة';
-
-  @override
-  String get expensesExplorerFavoriteLabel => 'وضع علامة كمفضلة';
-
-  @override
-  String get expensesExplorerPinnedLabel => 'تثبيت في الأعلى';
-
-  @override
-  String get expensesExplorerSave => 'حفظ';
-
-  @override
-  String get expensesExplorerSaveError => 'تعذّر حفظ المستكشف.';
-
-  @override
-  String get expensesExplorerDeleteCta => 'حذف';
-
-  @override
-  String get expensesExplorerDeleteConfirmTitle => 'حذف المستكشف؟';
-
-  @override
-  String get expensesExplorerDeleteConfirmBody =>
-      'سيؤدي ذلك إلى إزالة المستكشف ونتائجه نهائيًا.';
-
-  @override
-  String get expensesExplorerCancel => 'إلغاء';
-
-  @override
-  String get expensesExplorerResultsTitle => 'نتائج المستكشف';
-
-  @override
-  String get expensesExplorerResultsColumnDimension => 'البُعد';
-
-  @override
-  String get expensesExplorerResultsColumnIncome => 'الدخل';
-
-  @override
-  String get expensesExplorerResultsColumnExpense => 'المصروف';
-
-  @override
-  String get expensesExplorerResultsColumnNet => 'الصافي';
-
-  @override
-  String get expensesExplorerResultsColumnCount => 'العدد';
-
-  @override
-  String get expensesExplorerResultsEmpty => 'لا توجد نتائج بعد';
-
-  @override
-  String get expensesExplorerResultsEmptyBody =>
-      'أعد تشغيل هذا المستكشف لملء الصفوف.';
-
-  @override
-  String get expensesExplorerResultsLoadError => 'تعذّر تحميل النتائج.';
-
-  @override
-  String get expensesExplorerResultsRerun => 'إعادة التشغيل';
-
-  @override
-  String get commonCopy => 'نسخ';
-
-  @override
-  String get commonCopied => 'تم النسخ';
-
-  @override
-  String get expensesFormatTitle => 'تفضيلات التنسيق';
-
-  @override
-  String get expensesFormatDateSection => 'التاريخ والوقت';
-
-  @override
-  String get expensesFormatDateFormatLabel => 'تنسيق التاريخ';
-
-  @override
-  String get expensesFormatDateFormatHelper => 'مثال: yyyy-MM-dd أو dd/MM/yyyy';
-
-  @override
-  String get expensesFormatTimeFormatLabel => 'تنسيق الوقت';
-
-  @override
-  String get expensesFormatTime12h => '12 ساعة';
-
-  @override
-  String get expensesFormatTime24h => '24 ساعة';
-
-  @override
-  String get expensesFormatFirstDayLabel => 'أول يوم في الأسبوع';
-
-  @override
-  String get expensesFormatFirstDaySunday => 'الأحد';
-
-  @override
-  String get expensesFormatFirstDayMonday => 'الإثنين';
-
-  @override
-  String get expensesFormatCalendarLabel => 'نظام التقويم';
-
-  @override
-  String get expensesFormatCalendarGregorian => 'ميلادي';
-
-  @override
-  String get expensesFormatCalendarJalali => 'هجري شمسي';
-
-  @override
-  String get expensesFormatCalendarLunar => 'تعليق قمري';
-
-  @override
-  String get expensesFormatNumberSection => 'الأرقام';
-
-  @override
-  String get expensesFormatNumberFormatLabel => 'تنسيق الأرقام';
-
-  @override
-  String get expensesFormatNumberFormatHelper => 'مثال: 1,234.56';
-
-  @override
-  String get expensesFormatDecimalPrecisionLabel => 'دقة الكسور العشرية';
-
-  @override
-  String get expensesFormatNegativeFormatLabel => 'تنسيق الأرقام السالبة';
-
-  @override
-  String get expensesFormatNegativeMinus => '-10';
-
-  @override
-  String get expensesFormatNegativeParens => '(10)';
-
-  @override
-  String get expensesFormatNegativeNone => '10';
-
-  @override
-  String get expensesFormatFiscalYearSection => 'السنة المالية';
-
-  @override
-  String get expensesFormatFiscalYearStartLabel => 'شهر بداية السنة المالية';
-
-  @override
-  String get expensesFormatFiscalYearNone => 'غير محدد';
-
-  @override
-  String get expensesFormatLoadError => 'تعذّر تحميل تفضيلات التنسيق.';
-
-  @override
-  String get expensesFormatSaveError => 'تعذّر حفظ تفضيلات التنسيق.';
-
-  @override
-  String get expensesFormatSavedSuccess => 'تم حفظ تفضيلات التنسيق';
-
-  @override
-  String get expensesMcpTitle => 'MCP (مساعدو الذكاء الاصطناعي)';
-
-  @override
-  String get expensesMcpEndpointSection => 'نقطة النهاية';
-
-  @override
-  String get expensesMcpCopyEndpoint => 'نسخ نقطة النهاية';
-
-  @override
-  String get expensesMcpCapabilitiesSection => 'الإمكانات';
-
-  @override
-  String get expensesMcpNoTools => 'لا توجد أدوات يُبلّغ عنها الخادم.';
-
-  @override
-  String get expensesMcpProtocolSection => 'البروتوكول';
-
-  @override
-  String get expensesMcpProtocolVersion => 'إصدار JSON-RPC';
-
-  @override
-  String get expensesMcpHowToConnectSection => 'كيفية الاتصال';
-
-  @override
-  String get expensesMcpConnectHelpBody =>
-      'أرسل طلبات JSON-RPC 2.0 POST مع رمز Bearer في ترويسة Authorization. استخدم \'tools/list\' لاكتشاف الأدوات و\'tools/call\' لتنفيذها.';
-
-  @override
-  String get expensesMcpSampleRequest => 'طلب نموذجي';
-
-  @override
-  String get expensesMapTitle => 'عرض الخريطة';
-
-  @override
-  String get expensesMapLoadError => 'تعذّر تحميل نقاط الخريطة.';
-
-  @override
-  String get expensesMapPointsEmpty => 'لا توجد معاملات جغرافية بعد.';
-
-  @override
-  String get expensesMapOpenExternal => 'فتح في OpenStreetMap';
-
-  @override
-  String get notificationLogExportCsv => 'تصدير CSV';
-
-  @override
-  String get notificationLogRetryFailed => 'إعادة محاولة الفاشلة';
-
-  @override
-  String notificationLogRetried(int count) {
-    return 'تمت إعادة محاولة $count إشعارات';
-  }
-
-  @override
-  String get notificationChannelsTitle => 'قنوات الإشعارات';
-
-  @override
-  String get notificationChannelsPushEnabled => 'الإشعارات الفورية';
-
-  @override
-  String get notificationChannelsEmailDigest => 'ملخص البريد الإلكتروني';
-
-  @override
-  String get notificationChannelsQuietHours => 'ساعات الصمت';
-
-  @override
-  String get notificationChannelsQuietHoursStart => 'البدء';
-
-  @override
-  String get notificationChannelsQuietHoursEnd => 'النهاية';
-
-  @override
-  String get notificationChannelsQuietHoursOff => 'إيقاف';
-
-  @override
-  String get notificationChannelsSaved => 'تم حفظ إعدادات القنوات';
-
-  @override
-  String get notificationChannelsLoadError => 'تعذّر تحميل إعدادات القنوات.';
-
-  @override
-  String get mcpConfigTitle => 'إعدادات MCP';
-
-  @override
-  String get mcpConfigEnabled => 'تفعيل MCP';
+  String get mcpConfigAccessAdmin => 'مسؤول';
 
   @override
   String get mcpConfigAccessLevel => 'مستوى الوصول';
@@ -10606,495 +5221,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mcpConfigAccessWrite => 'كتابة';
 
   @override
-  String get mcpConfigAccessAdmin => 'مسؤول';
-
-  @override
   String get mcpConfigAdminOperations => 'السماح بعمليات المسؤول';
 
   @override
-  String get mcpConfigSaved => 'تم حفظ إعدادات MCP';
+  String get mcpConfigEnabled => 'تفعيل MCP';
 
   @override
   String get mcpConfigLoadError => 'تعذّر تحميل إعدادات MCP.';
 
   @override
-  String get safeAsyncBoundaryErrorTitle => 'تعذّر تحميل هذا القسم';
+  String get mcpConfigSaved => 'تم حفظ إعدادات MCP';
 
   @override
-  String get safeAsyncBoundaryErrorSubtitle => 'اسحب للأسفل لإعادة المحاولة.';
-
-  @override
-  String get onboardingWelcomeTitle => 'مرحبًا بك في Hoomi';
-
-  @override
-  String get onboardingWelcomeBody => 'منزلك، منظَّم بطريقتك.';
-
-  @override
-  String get onboardingWelcomeCta => 'ابدأ';
-
-  @override
-  String get onboardingStepLanguageTitle => 'اختر لغتك';
-
-  @override
-  String get onboardingStepLanguageSubtitle => 'سنُترجم التطبيق بالكامل.';
-
-  @override
-  String get onboardingStepCurrencyTitle => 'اختر عملتك';
-
-  @override
-  String get onboardingStepCurrencySubtitle => 'تُستخدم للأسعار والتقارير.';
-
-  @override
-  String get onboardingStepModulesTitle => 'اختر ما ستتابعه';
-
-  @override
-  String get onboardingStepModulesSubtitle =>
-      'أطفئ ما لا تحتاجه — يمكنك التغيير لاحقًا.';
-
-  @override
-  String get onboardingStepModulesCoreLocked => 'مفعّل دائمًا';
-
-  @override
-  String get onboardingStepModulesSelectAll => 'اختر الكل (الاختياري)';
-
-  @override
-  String get onboardingStepModulesClear => 'إلغاء الاختياري';
-
-  @override
-  String onboardingStepModulesCount(int n, int total) {
-    return '$n من $total مختار';
-  }
-
-  @override
-  String get onboardingStepDashboardTitle => 'لوحتك';
-
-  @override
-  String get onboardingStepDashboardBody =>
-      'سنختار الأدوات بناءً على ما اخترت.';
-
-  @override
-  String get onboardingStepDashboardCta => 'استخدام الافتراضي';
-
-  @override
-  String get onboardingStepDashboardSkip => 'تخطّي';
-
-  @override
-  String get onboardingCommonNext => 'التالي';
-
-  @override
-  String get onboardingCommonBack => 'السابق';
-
-  @override
-  String get onboardingCommonFinish => 'إنهاء';
-
-  @override
-  String get toastModuleDisabled => 'تم تعطيل الوحدة في الإعدادات → الوحدات';
-
-  @override
-  String get settingsMenuModules => 'الوحدات';
-
-  @override
-  String get settingsModulesTitle => 'الوحدات';
-
-  @override
-  String get settingsModulesSubtitle =>
-      'فعّل الوحدات أو عطّلها. الوحدات الأساسية مفعّلة دائمًا.';
-
-  @override
-  String get settingsModulesSaveSuccess => 'تم الحفظ';
-
-  @override
-  String get settingsModulesSaveFailed => 'تعذّر الحفظ. اسحب لإعادة المحاولة.';
-
-  @override
-  String get settingsModulesRetry => 'إعادة المحاولة';
-
-  @override
-  String get name => 'الاسم';
-
-  @override
-  String get category => 'الفئة';
-
-  @override
-  String get quantity => 'الكمية';
-
-  @override
-  String get price => 'السعر';
-
-  @override
-  String get expiry => 'تاريخ الانتهاء';
-
-  @override
-  String get location => 'الموقع';
-
-  @override
-  String get actions => 'الإجراءات';
-
-  @override
-  String get markConsumed => 'تحديد كمستهلك';
-
-  @override
-  String get columns => 'Columns';
-
-  @override
-  String get pantrySuppliesTotalStock => 'إجمالي المخزون';
-
-  @override
-  String get commonClose => 'إغلاق';
-
-  @override
-  String get commonOptional => 'اختياري';
-
-  @override
-  String get pantrySuppliesCreateStockHint =>
-      'تُضاف الكميات من شاشة تفاصيل العنصر بعد إنشائه.';
-
-  @override
-  String get pantrySuppliesEditSuccess => 'تم تحديث العنصر';
-
-  @override
-  String get pantrySuppliesLowStockThresholdInvalid =>
-      'يجب أن تكون العتبة صفرًا أو أكبر';
-
-  @override
-  String get pantrySuppliesLocationsLoading => 'جارٍ تحميل المواقع…';
-
-  @override
-  String get shoppingArchiveAction => 'أرشفة';
-
-  @override
-  String get shoppingShareHeading => 'مشاركة…';
-
-  @override
-  String get shoppingShareText => 'مشاركة كنص';
-
-  @override
-  String get shoppingShareCsv => 'مشاركة بصيغة CSV';
-
-  @override
-  String get shoppingShareJson => 'مشاركة بصيغة JSON';
-
-  @override
-  String get shoppingLoadingStores => 'جارٍ تحميل المتاجر…';
-
-  @override
-  String get shoppingAddStore => 'إضافة متجر';
-
-  @override
-  String get shoppingNoStoresTitle => 'لا توجد متاجر محفوظة';
-
-  @override
-  String get shoppingNoStoresSubtitle =>
-      'أضف متجرًا لاستخدام وضع التسوق وتجميع العناصر حسب الممر.';
-
-  @override
-  String get shoppingLoadingList => 'جارٍ تحميل القائمة…';
-
-  @override
-  String get shoppingLoadingTrip => 'جارٍ تحميل رحلة التسوق…';
-
-  @override
-  String get shoppingLoadingStore => 'جارٍ تحميل المتجر…';
-
-  @override
-  String get shoppingLoadingRecipes => 'Loading recipes…';
-
-  @override
-  String get recipeListTitle => 'Recipes';
-
-  @override
-  String get recipeListSearchHint => 'Search recipes…';
-
-  @override
-  String get recipeListLoading => 'Loading recipes…';
-
-  @override
-  String get recipeListEmpty => 'No recipes yet';
-
-  @override
-  String get recipeListEmptyBody => 'Add your first recipe to get started.';
-
-  @override
-  String get recipeListEmptyCta => 'Add recipe';
-
-  @override
-  String get recipeListFilteredEmpty => 'No matches';
-
-  @override
-  String get recipeListFilteredEmptyBody =>
-      'Try changing your search or filters.';
-
-  @override
-  String get recipeListFilteredEmptyCta => 'Clear search and filters';
-
-  @override
-  String get recipeListFilterTitle => 'Filter recipes';
-
-  @override
-  String get recipeListViewGrid => 'Grid view';
-
-  @override
-  String get recipeListViewList => 'List view';
-
-  @override
-  String get recipeListFilterCategory => 'Category';
-
-  @override
-  String get recipeListFilterCategoryAll => 'All categories';
-
-  @override
-  String get recipeListFilterReadiness => 'Readiness';
-
-  @override
-  String get recipeListFilterReadinessAll => 'All readiness';
-
-  @override
-  String get recipeListFilterSort => 'Sort';
-
-  @override
-  String get recipeListFilterSortRecent => 'Most recent';
-
-  @override
-  String get recipeListFilterSortStocked => 'Best stocked';
-
-  @override
-  String get recipeListFilterFavorites => 'Favorites only';
-
-  @override
-  String get recipeListFilterReset => 'Reset';
-
-  @override
-  String get recipeListFilterApply => 'Apply';
-
-  @override
-  String get recipeSourceManual => 'Manual';
-
-  @override
-  String get recipeSourceImport => 'Imported';
-
-  @override
-  String get recipeSourceUrl => 'From URL';
-
-  @override
-  String recipeCoverageLabel(int percent) {
-    return '$percent% in pantry';
-  }
-
-  @override
-  String recipeMissingLabel(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count missing',
-      one: '1 missing',
-      zero: 'None missing',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String recipeServingsShort(int n) {
-    return '$n serv';
-  }
-
-  @override
-  String recipeMinutesShort(int n) {
-    return '$n د';
-  }
-
-  @override
-  String recipeStepsShort(int n) {
-    return '$n steps';
-  }
-
-  @override
-  String recipeIngredientsShort(int n) {
-    return '$n items';
-  }
-
-  @override
-  String get recipeCreateTitle => 'وصفة جديدة';
-
-  @override
-  String get recipeEditTitle => 'تعديل الوصفة';
-
-  @override
-  String get recipeCreateTabManual => 'يدوي';
-
-  @override
-  String get recipeCreateTabImportUrl => 'استيراد رابط';
-
-  @override
-  String get recipeCreateTabImportJson => 'استيراد JSON';
-
-  @override
-  String get recipeCreateFieldName => 'الاسم';
-
-  @override
-  String get recipeCreateFieldDescription => 'الوصف';
-
-  @override
-  String get recipeCreateFieldInstructions => 'التعليمات';
-
-  @override
-  String get recipeCreateFieldInstructionsHint => 'تعليمات الطهي خطوة بخطوة…';
-
-  @override
-  String get recipeCreateFieldServings => 'الحصص';
-
-  @override
-  String get recipeCreateFieldPrep => 'وقت التحضير (دقيقة)';
-
-  @override
-  String get recipeCreateFieldCook => 'وقت الطهي (دقيقة)';
-
-  @override
-  String get recipeCreateFieldCuisine => 'المطبخ';
-
-  @override
-  String get recipeCreateFieldCuisineHint => 'مثل: إيطالي';
-
-  @override
-  String get recipeCreateFieldCalories => 'السعرات الحرارية (كيلوكالوري)';
-
-  @override
-  String get recipeCreateFieldCaloriesHint => 'مثل: 450';
-
-  @override
-  String get recipeCreateFieldNutrition => 'القيم الغذائية (لكل حصة)';
-
-  @override
-  String get recipeCreateFieldNotes => 'ملاحظات ونصائح';
-
-  @override
-  String get recipeCreateFieldNotesHint => 'أضف ملاحظات أو بدائل أو تنويعات…';
-
-  @override
-  String get recipeCreateSave => 'حفظ الوصفة';
-
-  @override
-  String get recipeCreateCancel => 'إلغاء';
-
-  @override
-  String get recipeCreateRequired => 'مطلوب';
-
-  @override
-  String get recipeCreateImportUrl => 'رابط الوصفة';
-
-  @override
-  String get recipeCreateImportUrlHint => 'ألصق رابط الوصفة…';
-
-  @override
-  String get recipeCreateImportPreview => 'معاينة';
-
-  @override
-  String get recipeCreateImportRecipe => 'استيراد الوصفة';
-
-  @override
-  String get recipeCreateImporting => 'جارٍ الاستيراد…';
-
-  @override
-  String get recipeCreateImportJsonHint => 'ألصق JSON الوصفة هنا…';
-
-  @override
-  String get recipeCreateImportJsonAction => 'استيراد';
-
-  @override
-  String get recipeCreatePreviewPartialWarning => 'استخراج جزئي — راجع بعناية';
-
-  @override
-  String get recipeCreatePreviewPartialBody =>
-      'تمكنا من استخراج العنوان والصورة فقط تلقائيًا. أكمل المكونات والخطوات أدناه.';
-
-  @override
-  String get recipeCreateScrapeFailed =>
-      'تعذر جلب الوصفة من هذا الرابط. تحقق من الرابط وحاول مرة أخرى.';
-
-  @override
-  String get recipeCreateImportFailed => 'فشل الاستيراد. حاول مرة أخرى.';
-
-  @override
-  String get recipeCreateSaveFailed => 'تعذر حفظ التغييرات. حاول مرة أخرى.';
-
-  @override
-  String get recipeCreatePickIngredient => 'إضافة مكوّن';
-
-  @override
-  String get recipeCreateIngredientName => 'الاسم';
-
-  @override
-  String get recipeCreateIngredientQty => 'الكمية';
-
-  @override
-  String get recipeCreateIngredientUnit => 'الوحدة';
-
-  @override
-  String get recipeCreateRemoveIngredient => 'إزالة المكوّن';
-
-  @override
-  String get recipeCreateTagChip => 'الوسوم';
-
-  @override
-  String get recipeCreateTagAdd => 'إضافة وسم…';
-
-  @override
-  String get recipeDetailEditNotes => 'تعديل الملاحظات';
-
-  @override
-  String get recipeDetailSaveNotes => 'حفظ الملاحظات';
-
-  @override
-  String get recipeDetailNotesEmpty => 'لا توجد ملاحظات بعد.';
-
-  @override
-  String get recipeDetailNutritionFacts => 'القيم الغذائية';
-
-  @override
-  String get recipeDetailAddToPlan => 'إضافة إلى خطة الوجبات';
-
-  @override
-  String get recipeDetailAddToPlanDialogTitle => 'إضافة إلى خطة الوجبات';
-
-  @override
-  String get recipeDetailAddToPlanDialogDesc =>
-      'جدول هذه الوصفة لتاريخ ووجبة محددين.';
-
-  @override
-  String get recipeDetailMealPlanDate => 'التاريخ';
-
-  @override
-  String get recipeDetailMealPlanMeal => 'الوجبة';
-
-  @override
-  String get recipeDetailMealPlanNotes => 'ملاحظات (اختياري)';
-
-  @override
-  String get recipeDetailMealPlanNotesHint => 'مثال: استخدام بقايا الدجاج';
-
-  @override
-  String get recipeDetailAddToPlanSuccess => 'تمت الإضافة إلى خطة الوجبات';
-
-  @override
-  String get recipeDetailAddToPlanError =>
-      'تعذرت إضافة الوصفة إلى خطة الوجبات. حاول مرة أخرى.';
-
-  @override
-  String get recipeDetailIngredientLinkFood => 'Linked to food';
-
-  @override
-  String get recipeDetailIngredientLinkSupplies => 'Linked to supplies';
-
-  @override
-  String get recipeDetailIngredientOptional => 'اختياري';
-
-  @override
-  String get recipeDetailStatCuisine => 'المطبخ';
-
-  @override
-  String get recipeDetailStatCalories => 'سعرة';
-
-  @override
-  String get recipeDetailStatTotalTime => 'الوقت الإجمالي';
+  String get mcpConfigTitle => 'إعدادات MCP';
 
   @override
   String mealPlanAddToShoppingButton(int count) {
@@ -11111,21 +5250,13 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get mealPlanRangeFrom => 'من';
+  String get mealPlanAssignFailure => 'تعذّرت إضافة الوجبة. حاول مرة أخرى.';
 
   @override
-  String get mealPlanRangeTo => 'إلى';
+  String get mealPlanAssignSuccess => 'تمت إضافة الوجبة إلى الخطة.';
 
   @override
-  String get mealPlanEmptyInRange => 'لا توجد وصفات مخططة ضمن هذا النطاق.';
-
-  @override
-  String get mealPlanNoActiveList => 'أنشئ قائمة تسوق أولًا.';
-
-  @override
-  String mealPlanBulkProgress(int done, int total) {
-    return '$done من $total';
-  }
+  String get mealPlanBulkBody => 'اختر نطاقًا زمنيًا. تُضاف كل وصفة مرة واحدة.';
 
   @override
   String mealPlanBulkDone(int count, int created, int skipped) {
@@ -11143,460 +5274,26 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get shoppingListTabActive => 'Active';
-
-  @override
-  String get shoppingListTabCompleted => 'Completed';
-
-  @override
-  String get shoppingListTabArchived => 'Archived';
-
-  @override
-  String get shoppingListsLoading => 'Loading lists…';
-
-  @override
-  String get shoppingListsLoadFailure =>
-      'Could not load lists. Check your connection and try again.';
-
-  @override
-  String get shoppingNoActiveListsTitle => 'No active lists';
-
-  @override
-  String get shoppingNoActiveListsSubtitle =>
-      'Create a shopping list to get started.';
-
-  @override
-  String get shoppingNoCompletedListsTitle => 'No completed lists';
-
-  @override
-  String get shoppingNoCompletedListsSubtitle =>
-      'Completed lists will appear here.';
-
-  @override
-  String get shoppingNoArchivedListsTitle => 'No archived lists';
-
-  @override
-  String get shoppingNoArchivedListsSubtitle =>
-      'Archived lists will appear here.';
-
-  @override
-  String get shoppingCreateListTooltip => 'Create list';
-
-  @override
-  String get shoppingRetry => 'إعادة المحاولة';
-
-  @override
-  String shoppingBudgetPrefix(String amount) {
-    return 'budget $amount';
-  }
-
-  @override
-  String get shoppingStoreCreateError => 'تعذّر حفظ المتجر. حاول مرة أخرى.';
-
-  @override
-  String get shoppingStoreCreated => 'تم إنشاء المتجر.';
-
-  @override
-  String get shoppingStoreName => 'اسم المتجر';
-
-  @override
-  String get shoppingStoreNameHint => 'مثال: كارفور';
-
-  @override
-  String get shoppingStoreAddress => 'العنوان';
-
-  @override
-  String get shoppingStoreAddressHint => 'مثال: شارع الملك 123';
-
-  @override
-  String get shoppingStoreNotes => 'ملاحظات';
-
-  @override
-  String get shoppingStoreNotesHint => 'ملاحظات اختيارية';
-
-  @override
-  String get shoppingStoreColor => 'اللون';
-
-  @override
-  String get shoppingStoreAisles => 'الممرات';
-
-  @override
-  String get shoppingStoreAddAisle => 'إضافة';
-
-  @override
-  String get shoppingStoreNoAisles =>
-      'لا توجد ممرات بعد. اضغط على «إضافة» لإنشاء ممر.';
-
-  @override
-  String shoppingStoreAisleNumber(int number) {
-    return 'الممر $number';
-  }
-
-  @override
-  String get shoppingStoreAisleDelete => 'حذف';
-
-  @override
-  String get shoppingStoreSave => 'حفظ';
-
-  @override
-  String get shoppingStoreDismiss => 'إغلاق';
-
-  @override
-  String get shoppingStoreRequired => 'مطلوب';
-
-  @override
-  String shoppingStoreAislesCount(int count) {
+  String mealPlanBulkFailed(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count ممر',
-      many: '$count ممرًا',
-      few: '$count ممرات',
-      two: 'ممران',
-      one: 'ممر واحد',
-      zero: 'لا توجد ممرات',
+      other: 'تعذّرت إضافة $count وصفة.',
+      many: 'تعذّرت إضافة $count وصفة.',
+      few: 'تعذّرت إضافة $count وصفات.',
+      two: 'تعذّرت إضافة وصفتين.',
+      one: 'تعذّرت إضافة وصفة واحدة.',
     );
     return '$_temp0';
   }
 
   @override
-  String get shoppingStoresLoadFailure =>
-      'تعذر تحميل المتاجر. تحقق من الاتصال وحاول مرة أخرى.';
-
-  @override
-  String get shoppingStoreTitle => 'المتجر';
-
-  @override
-  String get shoppingStoreNotFound => 'لم يتم العثور على المتجر.';
-
-  @override
-  String get shoppingGoBack => 'رجوع';
-
-  @override
-  String get shoppingEditStore => 'تعديل المتجر';
-
-  @override
-  String get shoppingDeleteStore => 'حذف المتجر';
-
-  @override
-  String shoppingDeleteStoreTitle(String name) {
-    return 'حذف «$name»؟';
+  String mealPlanBulkProgress(int done, int total) {
+    return '$done من $total';
   }
 
   @override
-  String get shoppingDeleteStoreContent => 'لا يمكن التراجع عن هذا الإجراء.';
-
-  @override
-  String get shoppingCancel => 'إلغاء';
-
-  @override
-  String get shoppingDelete => 'حذف';
-
-  @override
-  String get shoppingAislesTitle => 'الممرات';
-
-  @override
-  String get shoppingNoAislesMessage =>
-      'لا توجد ممرات بعد. أضف ممرًا لتجميع العناصر حسب موقعها.';
-
-  @override
-  String get shoppingAisleMappingTitle => 'ربط الفئة بالممر';
-
-  @override
-  String get shoppingEdit => 'تعديل';
-
-  @override
-  String get shoppingEditStoreTitle => 'تعديل المتجر';
-
-  @override
-  String get shoppingStoreNameLabel => 'اسم المتجر';
-
-  @override
-  String get shoppingRequiredField => 'مطلوب';
-
-  @override
-  String get shoppingAddressLabel => 'العنوان';
-
-  @override
-  String get shoppingNotesLabel => 'ملاحظات';
-
-  @override
-  String get shoppingColorLabel => 'اللون';
-
-  @override
-  String get shoppingAdd => 'إضافة';
-
-  @override
-  String get shoppingNoAislesEditMessage =>
-      'لا توجد ممرات بعد. اضغط على «إضافة» لإنشاء ممر.';
-
-  @override
-  String shoppingAisleLabel(int position) {
-    return 'الممر $position';
-  }
-
-  @override
-  String get shoppingMoveUp => 'Move up';
-
-  @override
-  String get shoppingMoveDown => 'Move down';
-
-  @override
-  String get shoppingDismiss => 'إغلاق';
-
-  @override
-  String get shoppingSave => 'حفظ';
-
-  @override
-  String get shoppingStoreUpdated => 'تم تحديث المتجر.';
-
-  @override
-  String get shoppingStoreUpdateFailed => 'تعذّر تحديث المتجر. حاول مرة أخرى.';
-
-  @override
-  String shoppingAislePositionLabel(int position) {
-    return 'الموضع $position';
-  }
-
-  @override
-  String shoppingAislesCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count ممر',
-      many: '$count ممرًا',
-      few: '$count ممرات',
-      two: 'ممران',
-      one: 'ممر واحد',
-      zero: '0 ممرات',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get shoppingAisleMappingDescription =>
-      'اضغط على فئة لتعيينها إلى ممر واحد.';
-
-  @override
-  String get shoppingNoAislesToMap => 'لا توجد ممرات للربط. أضف بعضها أولًا.';
-
-  @override
-  String get shoppingSaveMapping => 'حفظ الربط';
-
-  @override
-  String get shoppingMappingSaved => 'تم حفظ الربط.';
-
-  @override
-  String get shoppingMappingSaveFailed => 'تعذر حفظ الربط.';
-
-  @override
-  String get shoppingListArchiveFailure =>
-      'تعذرت أرشفة القائمة. حاول مرة أخرى.';
-
-  @override
-  String get shoppingListArchived => 'تمت أرشفة القائمة';
-
-  @override
-  String get shoppingListCompleteFailure =>
-      'تعذر إكمال القائمة. حاول مرة أخرى.';
-
-  @override
-  String shoppingListSaveTemplateSuccess(String templateName) {
-    return 'تم الحفظ باسم «$templateName». افتح القوالب لإعادة التسمية.';
-  }
-
-  @override
-  String get shoppingListSaveTemplateFailure =>
-      'تعذر حفظ القالب. حاول مرة أخرى.';
-
-  @override
-  String get shoppingListSyncNoNewItems => 'لا توجد عناصر جديدة للمزامنة.';
-
-  @override
-  String get shoppingListSyncFailure =>
-      'تعذر تحميل العناصر الجديدة. حاول مرة أخرى.';
-
-  @override
-  String shoppingShareReady(String format, int chars) {
-    return '$format ready ($chars chars)';
-  }
-
-  @override
-  String shoppingListDeleteConfirmTitle(String listName) {
-    return 'حذف «$listName»؟';
-  }
-
-  @override
-  String get shoppingListDeleteConfirmBody => 'لا يمكن التراجع عن هذا الإجراء.';
-
-  @override
-  String get shoppingListDeleted => 'تم حذف القائمة';
-
-  @override
-  String get shoppingFilterAllCategories => 'كل الفئات';
-
-  @override
-  String get shoppingFilterAllStores => 'كل المتاجر';
-
-  @override
-  String get shoppingFilterStore => 'Store';
-
-  @override
-  String get shoppingFilterSort => 'ترتيب';
-
-  @override
-  String get shoppingFilterSortName => 'الاسم';
-
-  @override
-  String get shoppingFilterSortQty => 'الكمية';
-
-  @override
-  String get shoppingFilterSortOrigin => 'المصدر';
-
-  @override
-  String get shoppingFilterSortCustom => 'ترتيب مخصص';
-
-  @override
-  String get shoppingInlineAddHint => 'إضافة إلى القائمة…';
-
-  @override
-  String get shoppingInlineAddTooltip => 'إضافة';
-
-  @override
-  String get shoppingItemMenuEdit => 'تعديل';
-
-  @override
-  String get shoppingItemMenuMove => 'نقل';
-
-  @override
-  String get shoppingItemMenuPhoto => 'صورة';
-
-  @override
-  String get shoppingItemMenuDelete => 'حذف';
-
-  @override
-  String shoppingHeaderCheckedCount(int checkedCount, int itemCount) {
-    return 'تم تحديد $checkedCount من $itemCount';
-  }
-
-  @override
-  String shoppingSeasonalInSeason(String items) {
-    return 'في الموسم: $items';
-  }
-
-  @override
-  String shoppingShopAtStore(String storeName) {
-    return 'التسوق في $storeName';
-  }
-
-  @override
-  String get shoppingActionRetry => 'Retry';
-
-  @override
-  String get shoppingActionCancel => 'إلغاء';
-
-  @override
-  String get shoppingActionDelete => 'حذف';
-
-  @override
-  String get recipeListFilterTooltip => 'تصفية';
-
-  @override
-  String get recipeDetailDeleteRecipe => 'حذف الوصفة';
-
-  @override
-  String get recipeDetailDeleteRecipeBody =>
-      'سيؤدي هذا إلى حذف الوصفة وجميع بياناتها نهائيًا. لا يمكن التراجع عن ذلك.';
-
-  @override
-  String get recipeDetailDeleteRecipeConfirm => 'حذف الوصفة';
-
-  @override
-  String get recipeDetailDeleteRecipeKeep => 'الاحتفاظ بالوصفة';
-
-  @override
-  String get recipeDetailDeletedSuccess => 'تم حذف الوصفة';
-
-  @override
-  String get recipeDetailLoading => 'جارٍ تحميل الوصفة…';
-
-  @override
-  String get recipeDetailError => 'تعذر تحميل الوصفة.';
-
-  @override
-  String get recipeDetailRetry => 'إعادة المحاولة';
-
-  @override
-  String get recipeDetailEdit => 'تعديل';
-
-  @override
-  String get recipeDetailDelete => 'حذف';
-
-  @override
-  String get recipeDetailSourceImported => 'مستوردة';
-
-  @override
-  String get recipeDetailSourceUrl => 'من رابط';
-
-  @override
-  String get recipeDetailSourceManual => 'يدوية';
-
-  @override
-  String get recipeDetailServings => 'الحصص';
-
-  @override
-  String get recipeDetailPrep => 'التحضير';
-
-  @override
-  String get recipeDetailCook => 'الطهي';
-
-  @override
-  String get recipeDetailInstructions => 'التعليمات';
-
-  @override
-  String get recipeDetailIngredients => 'المكونات';
-
-  @override
-  String get recipeDetailIngredientsEmpty => 'لا توجد مكونات بعد.';
-
-  @override
-  String get recipeDetailSteps => 'الخطوات';
-
-  @override
-  String get recipeDetailNotes => 'ملاحظات ونصائح';
-
-  @override
-  String get recipeDetailTags => 'الوسوم';
-
-  @override
-  String get recipeDetailRelatedRecipes => 'وصفات مرتبطة';
-
-  @override
-  String get recipeDetailProtein => 'البروتين (غ)';
-
-  @override
-  String get recipeDetailFat => 'الدهون (غ)';
-
-  @override
-  String get recipeDetailCarbs => 'الكربوهيدرات (غ)';
-
-  @override
-  String get recipeDetailFiber => 'الألياف (غ)';
-
-  @override
-  String get recipeDetailSugar => 'السكر (غ)';
-
-  @override
-  String get recipeDetailSodium => 'الصوديوم (ملغ)';
-
-  @override
-  String get recipeDetailAdd => 'إضافة';
-
-  @override
-  String get recipeDetailCancel => 'إلغاء';
-
-  @override
-  String get recipeDetailSave => 'حفظ';
+  String get mealPlanBulkTitle => 'إضافة الوصفات المخططة إلى قائمة';
 
   @override
   String get mealPlanDaySheetAddMeal => 'إضافة وجبة';
@@ -11605,946 +5302,1263 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mealPlanDaySheetAssign => 'تعيين الوجبة';
 
   @override
-  String get recipeAddToListAll => 'كل المكونات';
+  String get mealPlanDaySheetRouteName => 'يوم في خطة الوجبات';
 
   @override
-  String get recipeAddToListSelected => 'المحددة فقط';
+  String get mealPlanDaySheetSubtitle => 'راجع اليوم أو أضف وصفة أخرى.';
 
   @override
-  String get recipeAddToListMissing => 'المفقودة فقط';
+  String get mealPlanEmptyInRange => 'لا توجد وصفات مخططة ضمن هذا النطاق.';
 
   @override
-  String get recipeAddToListAction => 'إضافة إلى القائمة';
+  String get mealPlanLegendTitle => 'أنواع الوجبات';
 
   @override
-  String recipeAddToListSummary(int created, int skipped) {
-    return 'تمت إضافة $created وتخطي $skipped';
+  String get mealPlanLoadErrorBody =>
+      'لا يزال التقويم متاحًا. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get mealPlanLoadErrorTitle => 'تعذّر تحميل هذا الشهر';
+
+  @override
+  String get mealPlanLoading => 'جارٍ تحميل خطة الوجبات';
+
+  @override
+  String mealPlanMealsForDate(String date) {
+    return 'وجبات $date';
   }
 
   @override
-  String get recipeStepEditCancel => 'إلغاء';
+  String get mealPlanMealTypeLabel => 'نوع الوجبة';
 
   @override
-  String get recipeStepEditProvideInstructions =>
-      'أدخل تعليمات أو خطوات فرعية.';
-
-  @override
-  String get recipeStepEditSaveAndAddAnother => 'حفظ وإضافة أخرى';
-
-  @override
-  String recipeReadinessBadgeText(int availableCount, int requiredCount) {
-    return 'الجاهزية: يتوفر $availableCount من أصل $requiredCount من المكونات';
+  String mealPlanMoreMealsShort(int count) {
+    return '+$count';
   }
 
   @override
-  String get recipeIngredientEditUnlink => 'إلغاء الربط';
+  String get mealPlanNextMonth => 'الشهر التالي';
 
   @override
-  String get recipeIngredientEditOptional => 'اختياري';
+  String get mealPlanNoActiveList => 'أنشئ قائمة تسوق أولًا.';
 
   @override
-  String get recipeIngredientEditCancel => 'إلغاء';
+  String get mealPlanNoMealsForDay => 'لا توجد وجبات مخططة لهذا اليوم.';
 
   @override
-  String get recipeIngredientEditSaveAndAddAnother => 'حفظ وإضافة أخرى';
+  String get mealPlanNoMealsThisMonth => 'لا توجد وجبات مخططة لهذا الشهر';
 
   @override
-  String get recipeIngredientEditNone => 'بدون';
+  String get mealPlanNoMealsThisMonthBody =>
+      'اختر يومًا من التقويم لإضافة أول وجبة.';
 
   @override
-  String get recipeIngredientEditFood => 'مواد غذائية';
+  String get mealPlanNoRecipes => 'أنشئ وصفة قبل إضافتها إلى خطة الوجبات.';
 
   @override
-  String get recipeIngredientEditSupplies => 'مستلزمات';
+  String get mealPlanNotesLabel => 'ملاحظات (اختياري)';
 
   @override
-  String get recipeCreateInstructionsRequired => 'التعليمات مطلوبة.';
+  String get mealPlanPickEndDate => 'اختيار تاريخ الانتهاء';
 
   @override
-  String get recipeGallerySave => 'حفظ';
+  String get mealPlanPickStartDate => 'اختيار تاريخ البدء';
 
   @override
-  String get recipeGalleryCancel => 'إلغاء';
+  String get mealPlanPlannedMeals => 'الوجبات المخططة';
 
   @override
-  String get utilitiesFilterTooltip => 'Filter Utilities';
+  String get mealPlanPreviousMonth => 'الشهر السابق';
 
   @override
-  String get utilitiesSortAscending => 'Ascending';
+  String get mealPlanRangeFrom => 'من';
 
   @override
-  String get utilitiesSortBy => 'Sort Utilities';
+  String get mealPlanRangeTo => 'إلى';
 
   @override
-  String get utilitiesRefreshAction => 'Refresh Utilities';
+  String get mealPlanRecipeLabel => 'الوصفة';
 
   @override
-  String get utilitiesTableConsumed => 'Consumed';
+  String get mealPlanRecipeRequired => 'اختر وصفة.';
 
   @override
-  String get utilitiesTableCost => 'Cost';
-
-  @override
-  String get utilitiesTableBalance => 'Balance';
-
-  @override
-  String get error => 'Error';
-
-  @override
-  String get utilitiesMeterNumberLabel => 'Meter Number';
-
-  @override
-  String get utilitiesMeterNumberHint => 'e.g. E-123456';
-
-  @override
-  String get utilitiesMeterNumberErrorLength =>
-      'Meter number must be 64 characters or less';
-
-  @override
-  String get utilitiesIconOverrideLabel => 'Icon Override';
-
-  @override
-  String get utilitiesIconOverrideHint => 'Emoji or icon key';
-
-  @override
-  String get utilitiesCreateAddAnother => 'Create and Add Another';
-
-  @override
-  String get utilitiesMeterColorLabel => 'Meter Color';
-
-  @override
-  String get utilitiesMeterSelectColor => 'Select Color';
-
-  @override
-  String get utilitiesMeterSelectIcon => 'Select Icon';
-
-  @override
-  String get utilitiesMeterEmojiPickerTitle => 'Pick an Emoji';
-
-  @override
-  String get utilitiesTypeLabel => 'Type';
-
-  @override
-  String get utilitiesColorPickerTitle => 'Pick a Color';
-
-  @override
-  String get utilitiesMeterIconHelp => 'Choose an icon or emoji for this meter';
-
-  @override
-  String get utilitiesContractSearchHint => 'البحث عن طريق المزود أو الرقم...';
-
-  @override
-  String get utilitiesContractSearchEmpty => 'لا توجد عقود تطابق بحثك';
-
-  @override
-  String get utilitiesContractSectionBasic => 'Basic Information';
-
-  @override
-  String get utilitiesContractSectionDates => 'Billing & Dates';
-
-  @override
-  String get utilitiesContractSectionRates => 'Rates & Allowances';
-
-  @override
-  String get utilitiesContractSectionOther => 'Other';
-
-  @override
-  String get utilitiesContractProviderHelp =>
-      'The name of the company supplying this utility. Example: \'Pacific Gas & Electric\' or \'Vodafone\'.';
-
-  @override
-  String get utilitiesContractNumberHelp =>
-      'Your account or contract number for this utility. Example: \'ACC-123456789\'.';
-
-  @override
-  String get utilitiesContractCurrencyHelp =>
-      'The currency used for billing. Example: \'USD\' or \'EUR\'.';
-
-  @override
-  String get utilitiesContractPeriodKindHelp =>
-      'How often you are billed. Example: Monthly, Quarterly, or Annually.';
-
-  @override
-  String get utilitiesContractPeriodStartHelp =>
-      'The date when this billing cycle starts. Example: If you are billed on the 15th of every month, pick the 15th.';
-
-  @override
-  String get utilitiesContractValidFromHelp =>
-      'The date this contract becomes active. Example: The day your service was installed.';
-
-  @override
-  String get utilitiesContractValidUntilHelp =>
-      'The date this contract expires. Example: Dec 31st, 2026. Leave empty if indefinite.';
-
-  @override
-  String get utilitiesContractAutoRenewHelp =>
-      'Whether this contract renews automatically when it expires. Example: Check if it automatically extends for another year.';
-
-  @override
-  String get utilitiesContractNotesHelp =>
-      'Any additional information or reminders regarding this contract. Example: \'Call support before renewal to get a discount\'.';
-
-  @override
-  String get utilitiesContractFieldHelpTitle => 'Help';
-
-  @override
-  String get utilitiesContractBasePriceHelp =>
-      'The fixed basic cost applied for the billing cycle regardless of usage. Example: A fixed 10 USD per month base fee.';
-
-  @override
-  String get utilitiesContractIncludedUnitsHelp =>
-      'The amount of usage already included in the base price for each billing cycle. Example: If your billing period is Annually, this might be 1000 kWh per year. If Monthly, 100 kWh per month.';
-
-  @override
-  String get utilitiesContractUnitRateHelp =>
-      'The cost per single unit of usage. Example: 0.15 per kWh.';
-
-  @override
-  String get utilitiesContractOverageRateHelp =>
-      'The cost per unit applied only after you exceed the included units. Example: 0.20 per kWh after the first 100 kWh.';
-
-  @override
-  String get utilitiesContractStandingChargeHelp =>
-      'A fixed fee you pay just to have the service active, regardless of how much you actually use. It\'s like a basic subscription or connection fee for the meter. Example: A fixed charge of 0.50 per day or 15 per month.';
-
-  @override
-  String get utilitiesContractStandingChargeCycleHelp =>
-      'How often the standing charge is calculated. Example: Daily or Monthly.';
-
-  @override
-  String get utilitiesContractPrepaymentHelp =>
-      'The estimated amount you pay in advance each cycle. Example: 50 USD paid every month.';
-
-  @override
-  String get utilitiesContractPrepaymentCycleHelp =>
-      'How often your prepayment is made. Example: Monthly or Quarterly.';
-
-  @override
-  String get subTrackerFilterByCategory => 'Filter by Category (AR)';
-
-  @override
-  String get subTrackerFilterByStatus => 'Filter by Status (AR)';
-
-  @override
-  String get subTrackerClearFilters => 'Clear filters (AR)';
-
-  @override
-  String get subTrackerFilterTooltip => 'Filter subscriptions (AR)';
-
-  @override
-  String get subTrackerNoMatchesTitle => 'No subscriptions found (AR)';
-
-  @override
-  String get subTrackerNoMatchesBody =>
-      'Try adjusting your search or filters. (AR)';
-
-  @override
-  String get subTrackerViewMode => 'View Mode (AR)';
-
-  @override
-  String get subTrackerColumns => 'Columns (AR)';
-
-  @override
-  String get subTrackerColumnName => 'Name (AR)';
-
-  @override
-  String get subTrackerColumnCategory => 'Category (AR)';
-
-  @override
-  String get subTrackerColumnAmount => 'Amount (AR)';
-
-  @override
-  String get subTrackerColumnNextBilling => 'Next Billing (AR)';
-
-  @override
-  String get subTrackerColumnStatus => 'Status (AR)';
-
-  @override
-  String get subTrackerCategoryStreaming => 'Streaming (AR)';
-
-  @override
-  String get subTrackerCategorySoftware => 'Software (AR)';
-
-  @override
-  String get subTrackerCategoryUtilities => 'Utilities (AR)';
-
-  @override
-  String get subTrackerCategoryInsurance => 'Insurance (AR)';
-
-  @override
-  String get subTrackerCategoryFitness => 'Fitness (AR)';
-
-  @override
-  String get subTrackerCategoryOther => 'Other (AR)';
-
-  @override
-  String get subTrackerErrorRequired => 'حقل مطلوب';
-
-  @override
-  String get subTrackerErrorInvalidNumber => 'الرجاء إدخال رقم صحيح';
-
-  @override
-  String get subTrackerCurrencyUSD => 'دولار أمريكي';
-
-  @override
-  String get subTrackerCurrencyEUR => 'يورو';
-
-  @override
-  String get subTrackerCurrencyGBP => 'جنيه إسترليني';
-
-  @override
-  String get subTrackerCurrencyAED => 'درهم إماراتي';
-
-  @override
-  String get subTrackerCurrencySAR => 'ريال سعودي';
-
-  @override
-  String get subTrackerCurrencyEGP => 'جنيه مصري';
-
-  @override
-  String get subTrackerCurrencyTRY => 'ليرة تركية';
-
-  @override
-  String get subTrackerCurrencyINR => 'روبية هندية';
-
-  @override
-  String get subTrackerCurrencyCNY => 'يوان صيني';
-
-  @override
-  String get subTrackerCurrencyJPY => 'ين ياباني';
-
-  @override
-  String get subTrackerContract2yr => 'سنتان';
-
-  @override
-  String get subTrackerContract3yr => '3 سنوات';
-
-  @override
-  String get subTrackerGeneralInfo => 'معلومات عامة';
-
-  @override
-  String get subTrackerBillingDetails => 'تفاصيل الفاتورة';
-
-  @override
-  String get subTrackerAdditionalInfo => 'معلومات إضافية';
-
-  @override
-  String get subscriptionsTitle => 'الاشتراكات';
-
-  @override
-  String get subscriptionsLoading => 'جاري تحميل الاشتراكات...';
-
-  @override
-  String get subscriptionsErrorRefresh =>
-      'تعذر تحميل الاشتراكات. اسحب للتحديث.';
-
-  @override
-  String get subscriptionsEmptyTitle => 'لا توجد اشتراكات بعد';
-
-  @override
-  String get subscriptionsEmptySubtitle =>
-      'تتبع مدفوعاتك المتكررة في مكان واحد.';
-
-  @override
-  String get subscriptionsAdd => 'إضافة اشتراك';
-
-  @override
-  String get subscriptionsAll => 'كل الاشتراكات';
-
-  @override
-  String get subscriptionsExpenses => 'المصروفات';
-
-  @override
-  String get subscriptionsSpendByCategory => 'الإنفاق حسب الفئة';
-
-  @override
-  String get subscriptionsUpcomingRenewals => 'التجديدات القادمة';
-
-  @override
-  String get subscriptionStatusCancelled => 'ملغى';
-
-  @override
-  String get subscriptionStatusPaused => 'متوقف مؤقتا';
-
-  @override
-  String get subscriptionStatusActive => 'نشط';
-
-  @override
-  String subscriptionNextBilling(String date) {
-    return 'التالي: $date';
+  String mealPlanRecipesInRange(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count وصفة في هذا النطاق',
+      many: '$count وصفة في هذا النطاق',
+      few: '$count وصفات في هذا النطاق',
+      two: 'وصفتان في هذا النطاق',
+      one: 'وصفة واحدة في هذا النطاق',
+      zero: 'لا توجد وصفات في هذا النطاق',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get settingsMenuNotificationLog => '[ar] Notification Log';
+  String get mealPlanRecipesLoadFailure =>
+      'تعذّر تحميل الوصفات. تحقق من الاتصال وحاول مرة أخرى.';
 
   @override
-  String get settingsMenuNotificationChannels => '[ar] Notification Channels';
+  String get mealPlanRecipesLoading => 'جارٍ تحميل الوصفات…';
 
   @override
-  String settingsStorageUsage(String used, String limit) {
-    return 'Storage: $used MB / $limit MB';
+  String get mealPlanRemoveAction => 'إزالة الوجبة';
+
+  @override
+  String mealPlanRemoveBody(String recipeName) {
+    return 'هل تريد إزالة $recipeName من هذا اليوم؟';
   }
 
   @override
-  String get appearanceCustomAccentTitle => '[ar] Custom accent color';
+  String get mealPlanRemoveFailure => 'تعذّرت إزالة الوجبة. حاول مرة أخرى.';
 
   @override
-  String get appearanceCustomAccentDefault => '[ar] Default palette';
+  String get mealPlanRemoveSuccess => 'تمت إزالة الوجبة من الخطة.';
 
   @override
-  String get appearanceCustomAccentReset => '[ar] Reset';
+  String get mealPlanRemoveTitle => 'إزالة الوجبة المخططة؟';
 
   @override
-  String get toolsBackupExportFailed => '[ar] Backup export failed.';
-
-  @override
-  String get toolsSelectModules => '[ar] Select Modules';
-
-  @override
-  String get toolsDeselectAll => '[ar] Deselect All';
-
-  @override
-  String get toolsSelectAll => '[ar] Select All';
-
-  @override
-  String get toolsExport => '[ar] Export';
-
-  @override
-  String get toolsImportStrategy => '[ar] Import Strategy';
-
-  @override
-  String get toolsImportStrategyMerge => '[ar] Merge — add new, keep existing';
-
-  @override
-  String get toolsImportStrategyReplace => '[ar] Replace — overwrite all data';
-
-  @override
-  String get toolsImportStrategySkip => '[ar] Skip duplicates — only add new';
-
-  @override
-  String get toolsContinue => '[ar] Continue';
-
-  @override
-  String get toolsImportFailed => '[ar] Import failed.';
-
-  @override
-  String get toolsOperationDone => '[ar] Done.';
-
-  @override
-  String get toolsOperationFailed => '[ar] Operation failed.';
-
-  @override
-  String get toolsWipeInventory => '[ar] Inventory wiped.';
-
-  @override
-  String get toolsWipeFailed => '[ar] Wipe failed.';
-
-  @override
-  String get printingCatalogTitle => '[ar] External catalog';
-
-  @override
-  String get printingCatalogSearchHint => '[ar] Search filaments or material';
-
-  @override
-  String get printingCatalogSearchClear => '[ar] Clear search';
-
-  @override
-  String get printingCatalogEmptyInitialTitle => '[ar] No catalog entries yet';
-
-  @override
-  String get printingCatalogEmptyInitialBody =>
-      '[ar] The cached external catalog is empty. Pull to refresh, then check back.';
-
-  @override
-  String get printingCatalogEmptyFilterTitle => '[ar] No matches';
-
-  @override
-  String printingCatalogEmptyFilterBody(String q) {
-    return '[ar] $q returned no catalog entries.';
+  String mealPlanRemoveTooltip(String recipeName) {
+    return 'إزالة $recipeName';
   }
 
   @override
-  String get printingCatalogLoading => '[ar] Loading catalog…';
+  String get mealPlanRetry => 'حاول مرة أخرى';
 
   @override
-  String get printingCatalogError =>
-      '[ar] Couldn\'t load catalog. Pull to refresh or retry.';
+  String get mealPlanSubtitle =>
+      'خطط للوجبات حسب اليوم، ثم أضف الوصفات التي تحتاجها إلى قائمة التسوق.';
 
   @override
-  String get printingCatalogRefreshSemantic => '[ar] Refresh catalog';
+  String get mealPlanTitle => 'خطة الوجبات';
 
   @override
-  String get printingCatalogPaginationPrev => '[ar] Previous page';
+  String get mealPlanToday => 'اليوم';
 
   @override
-  String get printingCatalogPaginationNext => '[ar] Next page';
+  String get mealSlotBreakfast => 'الإفطار';
 
   @override
-  String printingCatalogPageIndicator(int page, int totalPages) {
-    return '[ar] Page $page of $totalPages';
+  String get mealSlotDinner => 'العشاء';
+
+  @override
+  String get mealSlotLunch => 'الغداء';
+
+  @override
+  String get mealSlotSnack => 'وجبة خفيفة';
+
+  @override
+  String get memberRemove => 'إزالة العضو';
+
+  @override
+  String get memberRemoveBody => 'سيفقد هذا العضو الوصول إلى المجموعة.';
+
+  @override
+  String get memberRemoveCancel => 'إلغاء';
+
+  @override
+  String get memberRemoveConfirm => 'إزالة العضو';
+
+  @override
+  String memberRemoveTitle(String name) {
+    return 'إزالة $name؟';
   }
 
   @override
-  String get printingCatalogBrowseSemantic => '[ar] Browse catalog';
+  String get membersEmpty => 'لا يوجد أعضاء حتى الآن.';
 
   @override
-  String get printingCatalogFilterTitle => '[ar] Filter Catalog';
+  String get membersEmptyHint => 'ادعُ شخصاً من شاشة الدعوات.';
 
   @override
-  String get printingCatalogFilterMaterial => '[ar] Material';
+  String get membersSearchHint => 'ابحث عن الأعضاء...';
 
   @override
-  String get printingCatalogFilterManufacturer => '[ar] Manufacturer';
+  String get membersTile => 'الأعضاء';
 
   @override
-  String get printingCatalogFilterDiameter => '[ar] Diameter (mm)';
+  String get membersTitle => 'الأعضاء';
 
   @override
-  String get printingCatalogFilterClear => '[ar] Clear Filters';
+  String get modulePlaceholderBody =>
+      'مسار هذه الوحدة جاهز الآن، وستصل تجربتها الكاملة في مرحلة لاحقة.';
 
   @override
-  String get printingCatalogFilterApply => '[ar] Apply Filters';
+  String get modulePlaceholderTitle => 'الوحدة قريبًا';
 
   @override
-  String get printingCatalogViewList => '[ar] List view';
+  String get more => 'المزيد';
 
   @override
-  String get printingCatalogViewGrid => '[ar] Grid view';
+  String get name => 'الاسم';
 
   @override
-  String get printingCatalogViewTable => '[ar] Table view';
+  String get nameLabel => 'الاسم';
 
   @override
-  String get printingCatalogDiameterAny => '[ar] Any';
+  String get navTags => 'العلامات';
 
   @override
-  String get printingCatalogNoFilters => '[ar] No filters active';
+  String get newPasswordLabel => 'كلمة المرور الجديدة';
 
   @override
-  String get printingCatalogColumns => '[ar] Columns';
+  String get newToHoomi => 'جديد على هومي؟';
 
   @override
-  String get printingCatalogSelectAll => '[ar] Select all visible';
+  String get noAccount => 'ليس لديك حساب؟';
 
   @override
-  String get printingCatalogClearSelection => '[ar] Clear selection';
+  String get noAttachments => 'لا توجد مرفقات';
 
   @override
-  String get printingImportFromCatalog => '[ar] Import from catalog';
+  String get noCustomFields => 'لا توجد حقول مخصصة';
 
   @override
-  String get printingImportSheetTitle => '[ar] Import filament';
+  String get noDate => 'لا يوجد تاريخ';
 
   @override
-  String printingImportSheetSubtitle(String manufacturer, String material) {
-    return '[ar] From $manufacturer · $material';
+  String get noItemPhotosYet => 'لا توجد صور لهذا العنصر بعد';
+
+  @override
+  String get noMaintenanceHistoryBody => 'ستظهر سجلات الصيانة لهذا العنصر هنا.';
+
+  @override
+  String get noMaintenanceHistoryTitle => 'لا يوجد سجل صيانة بعد';
+
+  @override
+  String get noResults => 'لا توجد نتائج';
+
+  @override
+  String get noSubItems => 'No sub-items';
+
+  @override
+  String get notesAttachmentsSection => 'الملاحظات والمرفقات';
+
+  @override
+  String get notifBell => 'الإشعارات';
+
+  @override
+  String get notifDeleteError => 'تعذّر حذف الإشعار. حاول مرة أخرى.';
+
+  @override
+  String get notifEmptyBody => 'لا توجد إشعارات حتى الآن. تحقق لاحقًا.';
+
+  @override
+  String get notifEmptyTitle => 'لا يوجد جديد';
+
+  @override
+  String get notificationChannelsEmailDigest => 'ملخص البريد الإلكتروني';
+
+  @override
+  String get notificationChannelsLoadError => 'تعذّر تحميل إعدادات القنوات.';
+
+  @override
+  String get notificationChannelsPushEnabled => 'الإشعارات الفورية';
+
+  @override
+  String get notificationChannelsQuietHours => 'ساعات الصمت';
+
+  @override
+  String get notificationChannelsQuietHoursEnd => 'النهاية';
+
+  @override
+  String get notificationChannelsQuietHoursOff => 'إيقاف';
+
+  @override
+  String get notificationChannelsQuietHoursStart => 'البدء';
+
+  @override
+  String get notificationChannelsSaved => 'تم حفظ إعدادات القنوات';
+
+  @override
+  String get notificationChannelsTitle => 'قنوات الإشعارات';
+
+  @override
+  String get notificationLogExportCsv => 'تصدير CSV';
+
+  @override
+  String notificationLogRetried(int count) {
+    return 'تمت إعادة محاولة $count إشعارات';
   }
 
   @override
-  String get printingImportSheetPreviewLabel => '[ar] Catalog preview';
+  String get notificationLogRetryFailed => 'إعادة محاولة الفاشلة';
 
   @override
-  String get printingImportSheetOverrideHeader => '[ar] Override defaults';
+  String get notificationsModule => 'الإشعارات';
 
   @override
-  String get printingImportSheetOverrideHelper =>
-      '[ar] Leave fields empty to keep catalog values';
+  String get notificationsToggleDescription =>
+      'تلقي تنبيهات للصيانة والتحديثات والنشاط.';
 
   @override
-  String get printingImportSheetColorHelper =>
-      '[ar] Replace the catalog color — leave empty to keep it';
+  String get notificationsToggleLabel => 'الإشعارات الفورية';
 
   @override
-  String get printingImportSheetSubmit => '[ar] Import filament';
+  String get notifierCreate => 'إضافة';
 
   @override
-  String get printingImportSheetSubmitting => '[ar] Importing filament…';
+  String get notifierCreateTitle => 'إشعار جديد';
 
   @override
-  String get printingImportSheetCancel => '[ar] Discard import';
+  String get notifierDelete => 'حذف';
 
   @override
-  String printingImportSuccessSnackbar(String name) {
-    return '[ar] Imported $name';
+  String get notifierEditTitle => 'تعديل الإشعار';
+
+  @override
+  String get notifierIsActive => 'نشط';
+
+  @override
+  String get notifierName => 'الاسم';
+
+  @override
+  String get notifierSave => 'حفظ';
+
+  @override
+  String get notifiersEmpty => 'لا توجد إشعارات ويب هوك بعد.';
+
+  @override
+  String get notifiersEmptyHint => 'اضغط + لإضافة إشعار.';
+
+  @override
+  String get notifiersTile => 'إشعارات الويب هوك';
+
+  @override
+  String get notifiersTitle => 'إشعارات الويب هوك';
+
+  @override
+  String get notifierTestFailed => 'فشل الاختبار.';
+
+  @override
+  String get notifierTestSuccess => 'تم إرسال الإشعار التجريبي.';
+
+  @override
+  String get notifierUrl => 'رابط Shoutrrr';
+
+  @override
+  String get notifierUrlHint => 'مثال: ntfy://topic';
+
+  @override
+  String get notifLoadError => 'تعذّر تحميل الإشعارات. اسحب للتحديث.';
+
+  @override
+  String get notifMarkAllRead => 'تحديد الكل كمقروء';
+
+  @override
+  String get notifMarkAllReadError => 'تعذّر تحديد الكل كمقروء. حاول مرة أخرى.';
+
+  @override
+  String get notifPrefEmailLabel => 'إشعارات البريد الإلكتروني';
+
+  @override
+  String get notifPreferencesTitle => 'تفضيلات الإشعارات';
+
+  @override
+  String get notifPrefInAppLabel => 'الإشعارات داخل التطبيق';
+
+  @override
+  String get notifPrefPushLabel => 'الإشعارات الفورية';
+
+  @override
+  String get notifScreenTitle => 'الإشعارات';
+
+  @override
+  String get nullFieldPlaceholder => '—';
+
+  @override
+  String get ocrFailureSnackbar =>
+      'تعذر قراءة الإيصال — يرجى ملء الحقول يدوياً.';
+
+  @override
+  String get ocrSuccessBannerDismiss => 'إغلاق';
+
+  @override
+  String get ocrSuccessBannerText => 'تم مسح الإيصال — تم ملء الحقول تلقائياً.';
+
+  @override
+  String get ocrSuccessBannerUndo => 'تراجع';
+
+  @override
+  String get onboardingCommonBack => 'السابق';
+
+  @override
+  String get onboardingCommonFinish => 'إنهاء';
+
+  @override
+  String get onboardingCommonNext => 'التالي';
+
+  @override
+  String get onboardingStepCurrencySubtitle => 'تُستخدم للأسعار والتقارير.';
+
+  @override
+  String get onboardingStepCurrencyTitle => 'اختر عملتك';
+
+  @override
+  String get onboardingStepDashboardBody =>
+      'سنختار الأدوات بناءً على ما اخترت.';
+
+  @override
+  String get onboardingStepDashboardCta => 'استخدام الافتراضي';
+
+  @override
+  String get onboardingStepDashboardSkip => 'تخطّي';
+
+  @override
+  String get onboardingStepDashboardTitle => 'لوحتك';
+
+  @override
+  String get onboardingStepLanguageSubtitle => 'سنُترجم التطبيق بالكامل.';
+
+  @override
+  String get onboardingStepLanguageTitle => 'اختر لغتك';
+
+  @override
+  String get onboardingStepModulesClear => 'إلغاء الاختياري';
+
+  @override
+  String get onboardingStepModulesCoreLocked => 'مفعّل دائمًا';
+
+  @override
+  String onboardingStepModulesCount(int n, int total) {
+    return '$n من $total مختار';
   }
 
   @override
-  String get printingImportDuplicateProblem =>
-      '[ar] This catalog entry is already linked to a filament';
+  String get onboardingStepModulesSelectAll => 'اختر الكل (الاختياري)';
 
   @override
-  String get printingImportDuplicateSolution =>
-      '[ar] Open the existing material or choose another catalog entry.';
+  String get onboardingStepModulesSubtitle =>
+      'أطفئ ما لا تحتاجه — يمكنك التغيير لاحقًا.';
 
   @override
-  String get printingImportDuplicateCta => '[ar] View existing material';
+  String get onboardingStepModulesTitle => 'اختر ما ستتابعه';
 
   @override
-  String printingImportNameConflictTitle(String existingName) {
-    return '[ar] $existingName already exists in this group';
+  String get onboardingWelcomeBody => 'منزلك، منظَّم بطريقتك.';
+
+  @override
+  String get onboardingWelcomeCta => 'ابدأ';
+
+  @override
+  String get onboardingWelcomeTitle => 'مرحبًا بك في Hoomi';
+
+  @override
+  String get openModuleDrawer => 'افتح درج الوحدات';
+
+  @override
+  String get openSourceLicensesLabel => 'تراخيص المصدر المفتوح';
+
+  @override
+  String get orContinueWith => 'أو تابع بـ';
+
+  @override
+  String get pantryBatchDeleteAction => 'حذف';
+
+  @override
+  String get pantryBatchDeleteDescription => 'ستُحذف هذه الدفعة نهائيًا.';
+
+  @override
+  String get pantryBatchDeleteSuccess => 'تم حذف الدفعة';
+
+  @override
+  String get pantryBatchDeleteTitle => 'حذف الدفعة؟';
+
+  @override
+  String get pantryBatchEditAction => 'تعديل';
+
+  @override
+  String get pantryBatchesEmptyBody => 'أضف دفعة لتتبع المخزون والصلاحية.';
+
+  @override
+  String get pantryBatchesEmptyCta => 'إضافة أول دفعة';
+
+  @override
+  String get pantryBatchesEmptyTitle => 'لا توجد دفعات بعد';
+
+  @override
+  String get pantryBatchesError => 'تعذر تحميل الدفعات.';
+
+  @override
+  String get pantryBatchesLoading => 'جارٍ تحميل الدفعات...';
+
+  @override
+  String get pantryBatchesTitle => 'الدفعات';
+
+  @override
+  String get pantryBatchExpiryDateLabel => 'تاريخ انتهاء الصلاحية (اختياري)';
+
+  @override
+  String get pantryBatchExpiryDateNotSet => 'غير محدد';
+
+  @override
+  String get pantryBatchFormAddTitle => 'إضافة مخزون';
+
+  @override
+  String get pantryBatchFormEditTitle => 'تعديل الدفعة';
+
+  @override
+  String get pantryBatchLotLabel => 'التشغيلة';
+
+  @override
+  String get pantryBatchManufacturerLabel => 'المُصنِّع';
+
+  @override
+  String get pantryBatchNotesLabel => 'ملاحظات';
+
+  @override
+  String get pantryBatchNumberLabel => 'رقم الدفعة';
+
+  @override
+  String get pantryBatchPriceInvalid => 'أدخل سعرًا صحيحًا';
+
+  @override
+  String get pantryBatchPriceLabel => 'السعر';
+
+  @override
+  String get pantryBatchPurchaseDateLabel => 'تاريخ الشراء (اختياري)';
+
+  @override
+  String get pantryBatchPurchaseDateNotSet => 'غير محدد';
+
+  @override
+  String pantryBatchPurchasedOn(String date) {
+    return 'تم الشراء في $date';
   }
 
   @override
-  String get printingImportNameConflictBody =>
-      '[ar] This catalog entry has the same name as an existing filament. Open the existing filament or import this one with a different name.';
+  String get pantryBatchQtyLabel => 'الكمية';
 
   @override
-  String get printingImportNameConflictOpenExisting => '[ar] Open existing';
+  String get pantryBatchQtyMustBePositive => 'يجب أن تكون الكمية أكبر من صفر';
 
   @override
-  String get printingImportNameConflictImportAsNew => '[ar] Import as new';
+  String get pantryBatchQtyRequired => 'الكمية مطلوبة';
 
   @override
-  String get printingImportStaleProblem =>
-      '[ar] This catalog entry is no longer available';
+  String get pantryBatchUpdated => 'تم تحديث الدفعة';
 
   @override
-  String get printingImportStaleSolution =>
-      '[ar] Refresh the catalog and pick the entry again before importing.';
+  String get pantryCategoriesClearSearch => 'Clear search';
 
   @override
-  String get printingImportStaleCta => '[ar] Refresh catalog';
+  String get pantryCategoriesEmpty => 'No categories yet';
 
   @override
-  String get printingSettingsCatalogToggleLabel =>
-      '[ar] External catalog synchronization';
+  String get pantryCategoriesEmptyBody =>
+      'Create a category to organise your supplies.';
 
   @override
-  String get printingSettingsCatalogToggleHelper =>
-      '[ar] When on, the backend may refresh the cached catalog. Browsing and importing still work when off.';
+  String get pantryCategoriesError =>
+      'Could not load categories. Please try again.';
 
   @override
-  String get printingScanSpoolFabTooltip => '[ar] Scan spool';
+  String get pantryCategoriesLoading => 'Loading categories…';
 
   @override
-  String get printingScanSpoolTitle => '[ar] Scan spool QR';
-
-  @override
-  String get printingScanSpoolInstruction =>
-      '[ar] Point your camera at a Hoomi spool label';
-
-  @override
-  String get printingScanSpoolCloseSemantic => '[ar] Close scanner';
-
-  @override
-  String get printingScanSpoolManualHint => '[ar] Or paste a spool link';
-
-  @override
-  String get printingScanSpoolManualSubmit => '[ar] Look up spool';
-
-  @override
-  String get printingScanSpoolInvalidCode =>
-      '[ar] This code doesn\'t point to a Hoomi spool';
-
-  @override
-  String get printingScanSpoolInvalidCta => '[ar] Scan another spool';
-
-  @override
-  String get printingScanSpoolDesktopTitle => '[ar] Manual spool lookup';
-
-  @override
-  String printingScanSpoolDesktopHelper(Object id) {
-    return '[ar] Paste a Hoomi spool QR payload — `WEB+HOOMI:S-$id` or a /printing/spools/$id URL';
+  String pantryCategoriesNoResults(String query) {
+    return 'No categories match \"$query\"';
   }
 
   @override
-  String get printingScanSpoolFallbackAction => '[ar] Look up a Hoomi spool';
+  String get pantryCategoriesSearchHint => 'Search categories';
 
   @override
-  String get printingLabelPresetsTitle => '[ar] Label presets';
+  String get pantryCategoriesSortByName => 'Sort by name';
 
   @override
-  String get printingLabelPresetsSettingsLink => '[ar] Label presets';
+  String get pantryCategoriesTitle => 'Supply categories';
 
   @override
-  String get printingLabelPresetsNew => '[ar] New preset';
-
-  @override
-  String get printingLabelPresetsListEmpty =>
-      '[ar] No presets yet — create one to get started.';
-
-  @override
-  String get printingLabelPresetsListError =>
-      '[ar] Couldn\'t load label presets.';
-
-  @override
-  String get printingLabelPresetEdit => '[ar] Edit preset';
-
-  @override
-  String get printingLabelPresetNameLabel => '[ar] Name';
-
-  @override
-  String get printingLabelPresetNameRequired => '[ar] Name is required.';
-
-  @override
-  String get printingLabelPresetPaperSizeLabel => '[ar] Paper size';
-
-  @override
-  String get printingLabelPresetPaperSizeA4 => '[ar] A4';
-
-  @override
-  String get printingLabelPresetPaperSizeLetter => '[ar] Letter';
-
-  @override
-  String get printingLabelPresetPaperSize62mm => '[ar] 62 mm';
-
-  @override
-  String get printingLabelPresetPaperSizeCustom => '[ar] Custom';
-
-  @override
-  String get printingLabelPresetWidthMm => '[ar] Width (mm)';
-
-  @override
-  String get printingLabelPresetHeightMm => '[ar] Height (mm)';
-
-  @override
-  String get printingLabelPresetCustomDimsRequired =>
-      '[ar] Both width and height are required for custom paper size.';
-
-  @override
-  String get printingLabelPresetColumns => '[ar] Columns';
-
-  @override
-  String get printingLabelPresetRows => '[ar] Rows';
-
-  @override
-  String get printingLabelPresetMarginTop => '[ar] Top margin (mm)';
-
-  @override
-  String get printingLabelPresetMarginRight => '[ar] Right margin (mm)';
-
-  @override
-  String get printingLabelPresetMarginBottom => '[ar] Bottom margin (mm)';
-
-  @override
-  String get printingLabelPresetMarginLeft => '[ar] Left margin (mm)';
-
-  @override
-  String get printingLabelPresetMarginRequired => '[ar] Margin must be ≥ 0.';
-
-  @override
-  String get printingLabelPresetPerItemCopies => '[ar] Copies per item';
-
-  @override
-  String get printingLabelPresetTemplate => '[ar] Template';
-
-  @override
-  String get printingLabelPresetTemplateTooLong =>
-      '[ar] Template must be 50 characters or fewer.';
-
-  @override
-  String get printingLabelPresetQrModeLabel => '[ar] QR display mode';
-
-  @override
-  String get printingLabelPresetQrModeUrl => '[ar] URL';
-
-  @override
-  String get printingLabelPresetQrModeWebscheme => '[ar] Web scheme';
-
-  @override
-  String get printingLabelPresetQrModeBoth => '[ar] Both';
-
-  @override
-  String get printingLabelPresetQrModeNone => '[ar] None';
-
-  @override
-  String get printingLabelPresetDeleteTitle => '[ar] Delete preset?';
-
-  @override
-  String get printingLabelPresetDeleteBody =>
-      '[ar] This preset will be removed for everyone in this group. This can\'t be undone.';
-
-  @override
-  String get printingLabelPresetDeleteCta => '[ar] Delete preset';
-
-  @override
-  String get printingLabelPresetSaveError => '[ar] Couldn\'t save preset.';
-
-  @override
-  String get printingLabelPresetsCreated => '[ar] Preset created.';
-
-  @override
-  String get printingLabelPresetsUpdated => '[ar] Preset updated.';
-
-  @override
-  String get printingLabelPresetsDeleted => '[ar] Preset deleted.';
-
-  @override
-  String get printingQrMissingBaseUrl =>
-      '[ar] Configure server URL in Settings to render this QR.';
-
-  @override
-  String get printingLocationPickerTitle => '[ar] Pick a location';
-
-  @override
-  String get printingLocationPickerEmpty => '[ar] No locations yet';
-
-  @override
-  String get printingKanbanSearchHint => 'Search locations and items...';
-
-  @override
-  String get printingKanbanFilter => 'Filter';
-
-  @override
-  String get printingLocationPickerClear => '[ar] Clear location';
-
-  @override
-  String printingCatalogSelectedCount(Object count) {
-    return 'المحدد: $count';
+  String pantryCategoryDeleteDescription(String name) {
+    return '\"$name\" will be removed. Items in this category will become uncategorised.';
   }
 
   @override
-  String get printingCatalogBulkImport => 'استيراد المحدد';
+  String get pantryCategoryDeleteSuccess => 'Category deleted';
 
   @override
-  String get printingCatalogBulkResults => 'نتائج الاستيراد الجماعي';
+  String get pantryCategoryDeleteTitle => 'Delete category?';
 
   @override
-  String get printingCatalogJsonPreview => 'استيراد رابط JSON';
+  String get pantryCategoryEdit => 'Edit category';
 
   @override
-  String get printingCatalogDisabledTitle => 'كتالوج خارجي معطل';
+  String get pantryExpiryEmpty => 'No items expiring soon';
 
   @override
-  String get printingCatalogDisabledBody =>
-      'تصفّح SpoolmanDB واستورد المرشحين بعد تفعيل هذا من إعدادات الطباعة.';
+  String get pantryExpiryWidgetTitle => 'Expiring Soon';
 
   @override
-  String get printingCatalogDisabledEnable => 'افتح إعدادات الطباعة';
+  String get pantryModule => 'المؤن';
 
   @override
-  String get printingCatalogOptInTitle => 'تفعيل الكتالوج الخارجي؟';
+  String get pantrySnapshotTitle => 'Pantry Snapshot';
 
   @override
-  String get printingCatalogOptInBody =>
-      'هذا يزامن ذاكرة SpoolmanDB لهذه المجموعة. التصفح والاستيراد من الكتالوج العام يحتاجان اتصالاً بالشبكة.';
+  String get pantrySuppliesCategoriesAction => 'Categories';
 
   @override
-  String get printingCatalogOptInEnable => 'تفعيل ومزامنة';
+  String get pantrySuppliesCategoryLabel => 'Category';
 
   @override
-  String get printingCatalogOptInCancel => 'إلغاء';
+  String get pantrySuppliesConsumeCta => 'استهلاك';
 
   @override
-  String printingCatalogOptInSyncFailed(Object message) {
-    return 'فشل المزامنة: $message. الإعداد مفعّل — أعد المحاولة لاحقاً.';
+  String get pantrySuppliesConsumeError => 'تعذر استهلاك المخزون';
+
+  @override
+  String get pantrySuppliesConsumeQtyLabel => 'الكمية';
+
+  @override
+  String get pantrySuppliesConsumeQtyRequired => 'أدخل كمية صحيحة';
+
+  @override
+  String get pantrySuppliesConsumeQtyTooLarge => 'الكمية تتجاوز المخزون المتاح';
+
+  @override
+  String get pantrySuppliesConsumeSuccess => 'تم استهلاك المخزون';
+
+  @override
+  String get pantrySuppliesCreateBatchSection => 'Add initial stock (optional)';
+
+  @override
+  String get pantrySuppliesCreateCta => 'Add supply';
+
+  @override
+  String get pantrySuppliesCreateError =>
+      'Could not save supply. Please try again.';
+
+  @override
+  String get pantrySuppliesCreateStockHint =>
+      'تُضاف الكميات من شاشة تفاصيل العنصر بعد إنشائه.';
+
+  @override
+  String get pantrySuppliesCreateSuccess => 'Supply item added';
+
+  @override
+  String get pantrySuppliesCreateTitle => 'New supply';
+
+  @override
+  String get pantrySuppliesDeleteItemDescription =>
+      'This will remove the item and all its stock history. This cannot be undone.';
+
+  @override
+  String get pantrySuppliesDeleteItemMenu => 'Delete item';
+
+  @override
+  String get pantrySuppliesDeleteItemTitle => 'Delete supply item?';
+
+  @override
+  String get pantrySuppliesDeleteSuccess => 'Supply item deleted';
+
+  @override
+  String get pantrySuppliesDescriptionLabel => 'Description';
+
+  @override
+  String get pantrySuppliesDetailAddBatch => 'Add restock';
+
+  @override
+  String get pantrySuppliesDetailBatchesSection => 'Stock batches';
+
+  @override
+  String get pantrySuppliesDetailError =>
+      'Could not load this supply. Please try again.';
+
+  @override
+  String get pantrySuppliesDetailGoBack => 'Go back';
+
+  @override
+  String get pantrySuppliesDetailLastConsumed => 'آخر استهلاك';
+
+  @override
+  String get pantrySuppliesDetailLastRestocked => 'آخر إعادة تخزين';
+
+  @override
+  String get pantrySuppliesDetailLoading => 'Loading supply details…';
+
+  @override
+  String get pantrySuppliesDetailNever => 'أبدًا';
+
+  @override
+  String get pantrySuppliesDetailNoBatches => 'No stock batches recorded.';
+
+  @override
+  String get pantrySuppliesDetailNoLocation => 'بدون موقع';
+
+  @override
+  String get pantrySuppliesDetailNoNotes => 'بدون ملاحظات';
+
+  @override
+  String get pantrySuppliesDetailNotFound => 'Supply not found';
+
+  @override
+  String get pantrySuppliesDetailNotFoundBody =>
+      'This item may have been deleted.';
+
+  @override
+  String get pantrySuppliesDetailRefresh => 'تحديث تفاصيل العنصر';
+
+  @override
+  String get pantrySuppliesDetailStockActionsSection => 'إجراءات المخزون';
+
+  @override
+  String pantrySuppliesDetailStockThreshold(int threshold, String unit) {
+    return 'تنبيه عند انخفاض المخزون عن $threshold $unit';
   }
 
   @override
-  String get printingCatalogJsonPreviewTitle => 'استيراد رابط JSON';
-
-  @override
-  String get printingCatalogJsonPreviewUrlLabel => 'رابط JSON عام';
-
-  @override
-  String get printingCatalogJsonPreviewSubmit => 'معاينة المرشحين';
-
-  @override
-  String get printingCatalogJsonPreviewBack => 'العودة إلى الكتالوج الرسمي';
-
-  @override
-  String get printingCatalogJsonPreviewSource => 'معاينة';
-
-  @override
-  String get printingCatalogJsonPreviewInvalidUrl =>
-      'أدخل رابط HTTPS (بدون بيانات اعتماد وبدون مضيفي شبكات خاصة).';
-
-  @override
-  String printingCatalogJsonPreviewLoadFailed(Object message) {
-    return 'فشل المعاينة: $message';
+  String pantrySuppliesDetailTotalBatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دفعات',
+      one: 'دفعة واحدة',
+      zero: 'لا توجد دفعات',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get printingCatalogBulkResultImported => 'تم الاستيراد';
+  String get pantrySuppliesEditItemMenu => 'Edit item';
 
   @override
-  String get printingCatalogBulkResultSkipped => 'تم التجاوز';
+  String get pantrySuppliesEditItemTitle => 'Edit supply';
 
   @override
-  String get printingCatalogBulkResultErrors => 'أخطاء';
+  String get pantrySuppliesEditSuccess => 'تم تحديث العنصر';
 
   @override
-  String printingCatalogBulkResultTruncate(Object count) {
-    return 'عرض الكل ($count)';
+  String get pantrySuppliesEmpty => 'No supplies yet';
+
+  @override
+  String get pantrySuppliesEmptyBody =>
+      'Add your first supply item to start tracking stock.';
+
+  @override
+  String get pantrySuppliesError =>
+      'Could not load supplies. Please try again.';
+
+  @override
+  String get pantrySuppliesExpiryLabel => 'Expiry';
+
+  @override
+  String get pantrySuppliesFilterApply => 'Apply filters';
+
+  @override
+  String get pantrySuppliesFilterCategory => 'Category';
+
+  @override
+  String get pantrySuppliesFilteredEmpty => 'No items match your filters';
+
+  @override
+  String get pantrySuppliesFilteredEmptyBody =>
+      'Try clearing filters or adjusting your search.';
+
+  @override
+  String get pantrySuppliesFilterLocation => 'Location';
+
+  @override
+  String get pantrySuppliesFilterLowStockOnly => 'Low stock only';
+
+  @override
+  String get pantrySuppliesFilterReset => 'Reset filters';
+
+  @override
+  String get pantrySuppliesFilterSortBy => 'Sort by';
+
+  @override
+  String get pantrySuppliesFilterSortCategory => 'Category';
+
+  @override
+  String get pantrySuppliesFilterSortExpiry => 'Expiry';
+
+  @override
+  String get pantrySuppliesFilterSortLastRestocked => 'Last restocked';
+
+  @override
+  String get pantrySuppliesFilterSortName => 'Name';
+
+  @override
+  String get pantrySuppliesFilterSortPrice => 'Price';
+
+  @override
+  String get pantrySuppliesFilterSortQuantity => 'Quantity';
+
+  @override
+  String get pantrySuppliesFilterTitle => 'Filters';
+
+  @override
+  String get pantrySuppliesFilterTooltip => 'Filter supplies';
+
+  @override
+  String get pantrySuppliesLoading => 'Loading supplies…';
+
+  @override
+  String get pantrySuppliesLocationLabel => 'Location';
+
+  @override
+  String get pantrySuppliesLocationsLoading => 'جارٍ تحميل المواقع…';
+
+  @override
+  String get pantrySuppliesLowStockChip => 'Low stock';
+
+  @override
+  String get pantrySuppliesLowStockThresholdInvalid =>
+      'يجب أن تكون العتبة صفرًا أو أكبر';
+
+  @override
+  String get pantrySuppliesLowStockThresholdLabel => 'Low stock threshold';
+
+  @override
+  String get pantrySuppliesNameLabel => 'Name';
+
+  @override
+  String get pantrySuppliesNameRequired => 'Name is required';
+
+  @override
+  String get pantrySuppliesNotesLabel => 'Notes';
+
+  @override
+  String get pantrySuppliesPriceLabel => 'Price';
+
+  @override
+  String get pantrySuppliesQuantityLabel => 'Quantity';
+
+  @override
+  String get pantrySuppliesRestockDialogTitle => 'Add stock';
+
+  @override
+  String get pantrySuppliesRestockError =>
+      'Could not add stock. Please try again.';
+
+  @override
+  String get pantrySuppliesRestockSuccess => 'Stock added';
+
+  @override
+  String get pantrySuppliesSearchHint => 'Search supplies…';
+
+  @override
+  String pantrySuppliesStatsLowStockLabel(int count) {
+    return '$count low';
   }
 
   @override
-  String get printingCatalogBulkResultClose => 'تم';
-
-  @override
-  String get printingSettingsExtraFieldsLabel => 'حقول مخصصة';
-
-  @override
-  String get printingExtraFieldsNoDataTitle => 'لا توجد حقول مخصصة';
-
-  @override
-  String printingExtraFieldsNoDataSubtitle(String entity) {
-    return 'أضف حقولًا تظهر في نموذج $entity.';
+  String pantrySuppliesStatsTotalLabel(int count) {
+    return '$count items';
   }
 
   @override
-  String get printingExtraFieldsAddAction => 'إضافة حقل';
+  String get pantrySuppliesTitle => 'Supplies';
 
   @override
-  String get printingExtraFieldsEntityManufacturer => 'الشركات المصنعة';
+  String get pantrySuppliesTotalCategoryNone => 'None';
 
   @override
-  String get printingExtraFieldsEntityFilament => 'الخيوط';
+  String get pantrySuppliesTotalStock => 'إجمالي المخزون';
 
   @override
-  String get printingExtraFieldsEntitySpool => 'البكرات';
+  String get pantrySuppliesUnitLabel => 'Unit';
 
   @override
-  String printingExtraFieldsCountLabel(int count) {
-    return 'عرض $count';
+  String get password => 'كلمة المرور';
+
+  @override
+  String get passwordMismatchError =>
+      'كلمة المرور الجديدة وتأكيدها غير متطابقتين.';
+
+  @override
+  String get passwordTooShort => 'يجب أن تكون كلمة المرور 8 أحرف على الأقل';
+
+  @override
+  String get passwordUpdatedNote => 'تم تغيير كلمة المرور بنجاح.';
+
+  @override
+  String get payActivating => 'Activating your subscription…';
+
+  @override
+  String get payChoosePlan => 'اختر خطتك';
+
+  @override
+  String payDeepLinkSuccessToast(String tier) {
+    return 'تم الشراء بنجاح. مرحباً بك في $tier!';
   }
 
   @override
-  String get printingExtraFieldsEditAction => 'تعديل';
+  String get payFeatureCustomServer => 'اتصال بخادم مخصص';
 
   @override
-  String get printingExtraFieldsDeleteAction => 'حذف';
+  String get payFeatureDashboard => 'رؤى لوحة التحكم';
 
   @override
-  String get printingExtraFieldsDeleteConfirmTitle => 'حذف الحقل';
+  String get payFeatureIncludedSemantic => 'ميزة متاحة';
 
   @override
-  String printingExtraFieldsDeleteConfirmBody(String name) {
-    return 'هل تريد حذف \'$name\'؟ ستبقى القيم الحالية.';
+  String get payFeatureInventory => 'إدارة المخزون';
+
+  @override
+  String get payFeatureModules => 'الوحدات';
+
+  @override
+  String get payFeatureNotIncludedSemantic => 'ميزة غير متاحة';
+
+  @override
+  String get payFeaturePremiumModules => 'الوحدات المميزة';
+
+  @override
+  String get payFeatureRestorePurchases => 'استعادة المشتريات';
+
+  @override
+  String get payFeatureServerUrl => 'خادم مخصص';
+
+  @override
+  String get payGuardLockIconSemantic => 'الميزة مقفلة';
+
+  @override
+  String get payGuardUpgrade => 'ترقية';
+
+  @override
+  String payGuardUpgradeSemantics(String tier, String featureName) {
+    return 'ترقِّ إلى $tier للوصول إلى $featureName';
   }
 
   @override
-  String printingExtraFieldsDeleteSuccess(String name) {
-    return 'تم حذف الحقل \'$name\'.';
+  String get payPaywallError => 'تعذر على هومي تحميل خطط الاشتراك.';
+
+  @override
+  String get payPaywallLoading => 'جارٍ تحميل الخطط...';
+
+  @override
+  String get payPaywallRetry => 'إعادة المحاولة';
+
+  @override
+  String get payPaywallSubheading =>
+      'اختر الاشتراك الذي يناسب طريقة إدارتك لمخزون المنزل.';
+
+  @override
+  String get payPurchaseError =>
+      'تعذر بدء عملية الشراء. حاول مرة أخرى بعد قليل.';
+
+  @override
+  String get payRestoreAction => 'استعادة المشتريات';
+
+  @override
+  String get payRestoreError => 'تعذر على هومي استعادة المشتريات الآن.';
+
+  @override
+  String get payRestoreLoading => 'جارٍ الاستعادة...';
+
+  @override
+  String get payRestoreSuccess => 'تمت استعادة المشتريات.';
+
+  @override
+  String get payTierCtaCurrentPlan => 'الخطة الحالية';
+
+  @override
+  String get payTierCtaFreeGetStarted => 'ابدأ الآن';
+
+  @override
+  String get payTierCtaPremiumGet => 'احصل على بريميوم';
+
+  @override
+  String get payTierCtaSelfHostGet => 'احصل على الاستضافة الذاتية';
+
+  @override
+  String get payTierFree => 'مجاني';
+
+  @override
+  String get payTierPremium => 'بريميوم';
+
+  @override
+  String get payTierPriceFree => 'مجاني دائماً';
+
+  @override
+  String get payTierPricePremium => '4.99\$ / شهرياً';
+
+  @override
+  String get payTierPriceSelfHostOnetime => '149\$ دفعة واحدة';
+
+  @override
+  String get payTierRecommended => 'موصى به';
+
+  @override
+  String get payTierSelfHost => 'استضافة ذاتية';
+
+  @override
+  String get payWizardFinishSuccessNote =>
+      'تم حفظ خادم الاستضافة الذاتية بنجاح.';
+
+  @override
+  String get payWizardStep1CtaDesktop => 'افتح صفحة الدفع';
+
+  @override
+  String get payWizardStep1CtaMobile => 'شراء ترخيص الاستضافة الذاتية';
+
+  @override
+  String get payWizardStep1Error => 'تعذر بدء شراء الاستضافة الذاتية.';
+
+  @override
+  String get payWizardStep1Label => 'اشترِ ترخيص الاستضافة الذاتية';
+
+  @override
+  String get payWizardStep2Cta => 'متابعة';
+
+  @override
+  String get payWizardStep2ErrorEmpty => 'أدخل رابط الخادم قبل المتابعة.';
+
+  @override
+  String get payWizardStep2ErrorFormat =>
+      'يجب أن يبدأ الرابط بـ http:// أو https://';
+
+  @override
+  String get payWizardStep2FieldHelper =>
+      'استخدم العنوان الكامل متضمناً http:// أو https://';
+
+  @override
+  String get payWizardStep2FieldLabel => 'رابط الخادم';
+
+  @override
+  String get payWizardStep2Label => 'أدخل رابط الخادم';
+
+  @override
+  String get payWizardStep3Back => 'رجوع';
+
+  @override
+  String get payWizardStep3Checking => 'جارٍ التحقق من الخادم...';
+
+  @override
+  String get payWizardStep3FailureMsg => 'تعذر على هومي الوصول إلى هذا الخادم.';
+
+  @override
+  String get payWizardStep3Finish => 'إنهاء';
+
+  @override
+  String get payWizardStep3Label => 'تحقق من الخادم';
+
+  @override
+  String get payWizardStep3Retry => 'إعادة المحاولة';
+
+  @override
+  String get payWizardStep3SuccessMsg =>
+      'الخادم متاح الآن. يمكنك إكمال الإعداد.';
+
+  @override
+  String get payWizardTitle => 'إعداد الاستضافة الذاتية';
+
+  @override
+  String get peopleAndRoles => 'الأشخاص والأدوار';
+
+  @override
+  String get pinnedModules => 'الوحدات المثبتة';
+
+  @override
+  String get previewAttachment => 'معاينة المرفق';
+
+  @override
+  String get price => 'السعر';
+
+  @override
+  String get primaryPhoto => 'الصورة الأساسية';
+
+  @override
+  String get primaryPhotoAlreadySet => 'هي الصورة الأساسية بالفعل';
+
+  @override
+  String get primaryPhotoTooltip => 'الصورة الأساسية';
+
+  @override
+  String get printingActiveSpoolsSection => 'البكرات النشطة';
+
+  @override
+  String get printingAddJob => 'إضافة مهمة طباعة';
+
+  @override
+  String get printingAddJobTooltip => 'إضافة مهمة';
+
+  @override
+  String get printingAddMaterialFabTooltip => 'إضافة مادة';
+
+  @override
+  String get printingAddMaterialTooltip => 'إضافة مادة';
+
+  @override
+  String get printingAddSpoolTooltip => 'إضافة بكرة';
+
+  @override
+  String get printingAdjustWeight => 'تعديل الوزن';
+
+  @override
+  String get printingAdjustWeightTooltip => 'ضبط الوزن';
+
+  @override
+  String get printingAnalytics => 'التحليلات';
+
+  @override
+  String get printingAnalyticsMaterialsLabel => 'مواد';
+
+  @override
+  String get printingAutoArchiveEmpty => 'أرشفة الملفات الفارغة تلقائياً';
+
+  @override
+  String get printingAutoArchiveExplanation =>
+      'عند نفاد الملف، يتم أرشفته تلقائياً. يمكنك إلغاء الأرشفة يدوياً.';
+
+  @override
+  String get printingBackupExportButton => 'تصدير النسخة الاحتياطية';
+
+  @override
+  String get printingBackupExportFailed =>
+      'فشل تصدير النسخة الاحتياطية. حاول مجدداً.';
+
+  @override
+  String get printingBackupExporting => 'جارٍ تصدير النسخة الاحتياطية…';
+
+  @override
+  String get printingBackupExportSection => 'تصدير';
+
+  @override
+  String get printingBackupExportSuccess => 'تم تصدير النسخة الاحتياطية';
+
+  @override
+  String get printingBackupFileTooLarge =>
+      'الملف كبير جداً (الحد الأقصى 25 ميغابايت)';
+
+  @override
+  String get printingBackupImportButton => 'استيراد النسخة الاحتياطية';
+
+  @override
+  String printingBackupImportConfirmBody(int count) {
+    return 'سيتم تجاهل العناصر المكررة (نفس المعرّف) بصمت. سيتم دمج $count عنصراً.';
   }
 
   @override
-  String get printingExtraFieldsDeleteFailed => 'فشل في حذف الحقل.';
+  String get printingBackupImportConfirmTitle =>
+      'استيراد هذه النسخة الاحتياطية؟';
 
   @override
-  String printingExtraFieldsChoicesSuffix(int count) {
-    return '$count خيارات';
+  String get printingBackupImportCta => 'استيراد';
+
+  @override
+  String printingBackupImportErrors(int count) {
+    return '$count أخطاء';
   }
 
   @override
-  String get printingExtraFieldsLoading => 'جاري تحميل الحقول الإضافية...';
+  String get printingBackupImportFailed =>
+      'فشل استيراد النسخة الاحتياطية. حاول مجدداً.';
 
   @override
-  String get printingExtraFieldsError => 'تعذر تحميل الحقول الإضافية.';
+  String get printingBackupImporting => 'جارٍ استيراد النسخة الاحتياطية…';
 
   @override
-  String printingBulkActionsCount(int count) {
-    return 'إجراءات ($count)';
+  String get printingBackupImportSection => 'استيراد';
+
+  @override
+  String printingBackupImportSkipped(int skipped) {
+    return '$skipped تم تجاهلها';
   }
+
+  @override
+  String printingBackupImportSuccess(int imported) {
+    return 'تم دمج ما يقارب $imported عنصراً';
+  }
+
+  @override
+  String printingBackupPreviewExtraFieldDefs(int count) {
+    return 'حقول إضافية: $count';
+  }
+
+  @override
+  String printingBackupPreviewFilaments(int count) {
+    return 'الخيوط: $count';
+  }
+
+  @override
+  String printingBackupPreviewManufacturers(int count) {
+    return 'المصنّعون: $count';
+  }
+
+  @override
+  String printingBackupPreviewPrintJobs(int count) {
+    return 'مهام الطباعة: $count';
+  }
+
+  @override
+  String get printingBackupPreviewSettings => 'الإعدادات مضمّنة';
+
+  @override
+  String printingBackupPreviewSpools(int count) {
+    return 'البكرات: $count';
+  }
+
+  @override
+  String get printingBackupSettingsSheetEntry => 'النسخ الاحتياطي والاستعادة';
+
+  @override
+  String get printingBackupTitle => 'النسخ الاحتياطي';
+
+  @override
+  String get printingBatchCreateAddRow => 'إضافة صف';
+
+  @override
+  String get printingBatchCreateCapReached =>
+      'تم بلوغ الحد الأقصى وهو 50 صفًا.';
+
+  @override
+  String get printingBatchCreateError => 'تعذّر إنشاء البكرات. حاول مرة أخرى.';
+
+  @override
+  String get printingBatchCreateRemoveRow => 'إزالة الصف';
+
+  @override
+  String printingBatchCreateSubmitCta(int count) {
+    return 'إنشاء $count بكرة';
+  }
+
+  @override
+  String printingBatchCreateSuccess(int count) {
+    return 'تم إنشاء $count بكرة';
+  }
+
+  @override
+  String get printingBatchCreateTitle => 'إنشاء بكرات دفعةً واحدة';
+
+  @override
+  String get printingBatchCreateTooltip => 'إنشاء دفعة';
+
+  @override
+  String get printingBatchSpoolFilamentRequired => 'اختر فتيلاً';
+
+  @override
+  String get printingBatchSpoolWeightRequired => 'أدخل الوزن الابتدائي';
+
+  @override
+  String get printingBedTempMax => 'أقصى حرارة السرير (°م)';
+
+  @override
+  String get printingBedTempMin => 'أدنى حرارة السرير (°م)';
+
+  @override
+  String get printingBottomExposureTime => 'تعريض القاعدة (ث)';
 
   @override
   String get printingBulkActionArchive => 'أرشفة';
 
   @override
-  String get printingBulkActionUnarchive => 'إلغاء الأرشفة';
+  String get printingBulkActionDelete => 'حذف';
 
   @override
-  String get printingBulkActionDelete => 'حذف';
+  String get printingBulkActionPastArchive => 'أرشفة';
+
+  @override
+  String get printingBulkActionPastDelete => 'حذف';
+
+  @override
+  String get printingBulkActionPastUnarchive => 'إلغاء أرشفة';
 
   @override
   String printingBulkActionResult(String action, int affected, int total) {
@@ -12557,381 +6571,25 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get printingBulkActionPastArchive => 'أرشفة';
-
-  @override
-  String get printingBulkActionPastUnarchive => 'إلغاء أرشفة';
-
-  @override
-  String get printingBulkActionPastDelete => 'حذف';
-
-  @override
-  String get printingSpoolUnknownFilament => 'خيط غير معروف';
-
-  @override
-  String printingLowStockAmount(String amount) {
-    return '${amount}g متبقي قليل';
+  String printingBulkActionsCount(int count) {
+    return 'إجراءات ($count)';
   }
 
   @override
-  String get printingSpoolCardAutoArchivedTooltip =>
-      'تمت أرشفة البكرة تلقائياً عند نفاذها';
+  String get printingBulkActionUnarchive => 'إلغاء الأرشفة';
 
   @override
-  String get printingSpoolCardUserArchivedTooltip => 'تمت أرشفة البكرة يدوياً';
-
-  @override
-  String get dashboardMoreActions => 'المزيد من الإجراءات';
-
-  @override
-  String get printingSpoolEditMenu => 'Edit Spool';
-
-  @override
-  String get printingSpoolEditTooltip => 'Edit this spool';
-
-  @override
-  String get printingJobStatusInProgress => 'In Progress';
-
-  @override
-  String get printingSpoolUpdatedSnackbar => 'Spool updated';
-
-  @override
-  String get printingEditSpoolTitle => 'Edit Spool';
-
-  @override
-  String get printingFilamentPickerEmpty => 'لم يتم العثور على مواد';
-
-  @override
-  String printingCatalogBulkImportFailed(String error) {
-    return 'Bulk import failed: $error';
+  String printingBulkDeleteAction(int count) {
+    return 'حذف ($count)';
   }
 
   @override
-  String get locationsCatalogStoresLabel => 'ما يخزنه هذا الموقع';
+  String get printingBulkDeleteCancel => 'إلغاء';
 
   @override
-  String get locationsCatalogUsedByLabel => 'مستخدم من قبل الوحدات';
-
-  @override
-  String get locationsCatalogEmptyHint => 'الكتالوج غير متوفر';
-
-  @override
-  String get locationsCatalogFilterItemTypesLabel => 'تصفية حسب نوع العنصر';
-
-  @override
-  String get locationsCatalogFilterModulesLabel => 'تصفية حسب الوحدة';
-
-  @override
-  String get locationsCatalogFilterAllLabel => 'الكل';
-
-  @override
-  String get itemsFilterItemTypesLabel => 'أنواع العناصر';
-
-  @override
-  String get itemsFilterAssignedModulesLabel => 'الوحدات';
-
-  @override
-  String get locationsCatalogTypeFoodHeader => 'طعام';
-
-  @override
-  String get locationsCatalogTypeSuppliesHeader => 'مستلزمات';
-
-  @override
-  String get locationsCatalogTypeOtherHeader => 'أخرى';
-
-  @override
-  String get printingViewKanban => 'Kanban View';
-
-  @override
-  String get printingViewList => 'List View';
-
-  @override
-  String get printingLocationColor => 'Location Color';
-
-  @override
-  String get printingLocationIcon => 'Location Icon';
-
-  @override
-  String printingRemaining(Object percent) {
-    return '$percent% Remaining';
+  String printingBulkDeleteConfirm(int count) {
+    return 'حذف $count بكرة؟ لا يمكن التراجع.';
   }
-
-  @override
-  String get printingItemTypeFilament => 'Filament Spool';
-
-  @override
-  String get printingItemTypeBottle => 'Resin Bottle';
-
-  @override
-  String get printingUnknownMaterial => 'Unknown Material';
-
-  @override
-  String get printingEditLocation => 'Edit Location';
-
-  @override
-  String get printingManufacturersTitle => 'الشركات المصنعة';
-
-  @override
-  String get printingManufacturersSearchHint => 'البحث عن الشركات المصنعة...';
-
-  @override
-  String get printingManufacturersEmptyStateTitle => 'لا توجد شركات مصنعة بعد';
-
-  @override
-  String get printingManufacturersEmptyStateSubtitle =>
-      'أضف الشركات المصنعة للخيوط/الطابعات هنا. يمكن ربط البكرات بها.';
-
-  @override
-  String get printingManufacturersEmptySearchTitle => 'لم يتم العثور على نتائج';
-
-  @override
-  String printingManufacturersEmptySearchSubtitle(String query) {
-    return 'لم يتم العثور على شركات مصنعة تطابق \"$query\".';
-  }
-
-  @override
-  String get printingManufacturersAddTooltip => 'إضافة شركة مصنعة';
-
-  @override
-  String get printingManufacturersAddBtn => 'إضافة شركة مصنعة';
-
-  @override
-  String get printingManufacturersDeleteTitle => 'حذف الشركة المصنعة';
-
-  @override
-  String printingManufacturersDeleteConfirm(String name) {
-    return 'هل تريد حذف \"$name\"؟ يجب إزالة الخيوط المرتبطة أولاً.';
-  }
-
-  @override
-  String printingManufacturersDeleteSuccess(String name) {
-    return 'تم حذف الشركة المصنعة \"$name\".';
-  }
-
-  @override
-  String get printingManufacturersDeleteErrorLinked =>
-      'لا يمكن الحذف: لا تزال هناك خيوط تشير إلى هذه الشركة المصنعة.';
-
-  @override
-  String get printingManufacturersDeleteErrorGeneric =>
-      'فشل حذف الشركة المصنعة. حاول مرة أخرى.';
-
-  @override
-  String get printingManufacturersEdit => 'تعديل';
-
-  @override
-  String get printingManufacturersDelete => 'حذف';
-
-  @override
-  String get printingManufacturersLoading => 'جاري تحميل الشركات المصنعة...';
-
-  @override
-  String get printingManufacturersLoadError => 'تعذر تحميل الشركات المصنعة.';
-
-  @override
-  String get printingManufacturersViewList => 'عرض القائمة';
-
-  @override
-  String get printingManufacturersViewGrid => 'عرض الشبكة';
-
-  @override
-  String get printingManufacturersViewTable => 'عرض الجدول';
-
-  @override
-  String get printingManufacturersDialogEditTitle => 'تعديل الشركة المصنعة';
-
-  @override
-  String get printingManufacturersDialogCreateTitle => 'إنشاء شركة مصنعة';
-
-  @override
-  String get printingManufacturersDialogNameLabel => 'الاسم';
-
-  @override
-  String get printingManufacturersDialogNameRequired => 'الاسم مطلوب';
-
-  @override
-  String get printingManufacturersDialogCommentLabel => 'ملاحظة';
-
-  @override
-  String get printingManufacturersDialogWeightLabel =>
-      'وزن البكرة الفارغة (جرام، اختياري)';
-
-  @override
-  String get printingManufacturersDialogDismiss => 'إلغاء';
-
-  @override
-  String get printingManufacturersDialogSave => 'حفظ';
-
-  @override
-  String get printingManufacturersDialogCreate => 'إنشاء';
-
-  @override
-  String get printingManufacturersDialogUpdateSuccess =>
-      'تم تحديث الشركة المصنعة.';
-
-  @override
-  String get printingManufacturersDialogCreateSuccess =>
-      'تم إنشاء الشركة المصنعة.';
-
-  @override
-  String get printingManufacturersDialogUpdateError =>
-      'فشل تحديث الشركة المصنعة. حاول مرة أخرى.';
-
-  @override
-  String get printingManufacturersDialogCreateError =>
-      'فشل إنشاء الشركة المصنعة. حاول مرة أخرى.';
-
-  @override
-  String get printingManufacturersHeaderName => 'الاسم';
-
-  @override
-  String get printingManufacturersHeaderComment => 'الملاحظة';
-
-  @override
-  String get printingManufacturersHeaderActions => 'الإجراءات';
-
-  @override
-  String get printingMaterialsSearchHint => 'البحث عن المواد...';
-
-  @override
-  String get printingMaterialsViewList => 'عرض القائمة';
-
-  @override
-  String get printingMaterialsViewGrid => 'عرض الشبكة';
-
-  @override
-  String get printingMaterialsFilterType => 'النوع';
-
-  @override
-  String get printingMaterialsFilterMaterial => 'نوع المادة';
-
-  @override
-  String get printingMaterialsFilterManufacturer => 'الشركة المصنعة';
-
-  @override
-  String get printingMaterialsFilterTitle => 'تصفية المواد';
-
-  @override
-  String get printingMaterialsFilterClear => 'مسح الفلاتر';
-
-  @override
-  String get printingMaterialsEmptySearchTitle => 'لم يتم العثور على مواد';
-
-  @override
-  String printingMaterialsEmptySearchSubtitle(String query) {
-    return 'لا توجد مواد تطابق بحثك \"$query\".';
-  }
-
-  @override
-  String get printingMaterialsManufacturersTooltip => 'الشركات المصنعة';
-
-  @override
-  String get apply => 'تطبيق';
-
-  @override
-  String cachedDataAsOf(String timestamp) {
-    return 'بيانات مخزنة — في $timestamp';
-  }
-
-  @override
-  String get reportGenerateRequiresConnection =>
-      'لا يمكن إنشاء تقرير جديد أثناء غياب الاتصال. أعد الاتصال وحاول مرة أخرى.';
-
-  @override
-  String get requiresConnectionTitle => 'يلزم اتصال بالإنترنت';
-
-  @override
-  String get requiresConnectionBody =>
-      'هذه المنطقة تحتاج إلى اتصال بالإنترنت لتحميل بيانات حديثة من الخادم.';
-
-  @override
-  String get requiresConnectionRetry => 'إعادة المحاولة';
-
-  @override
-  String get quickActionsTitle => 'إجراءات سريعة';
-
-  @override
-  String get categories => 'التصنيفات';
-
-  @override
-  String get locations => 'مواقع التخزين';
-
-  @override
-  String get auditLog => 'سجل التغييرات';
-
-  @override
-  String get allFood => 'كل المواد الغذائية';
-
-  @override
-  String get foodNoExpiryItems => 'لا توجد مواد غذائية لها تاريخ انتهاء.';
-
-  @override
-  String get foodWarningsRefreshError => 'تعذر تحديث تحذيرات المواد الغذائية.';
-
-  @override
-  String get foodRefreshTooltip => 'تحديث المواد الغذائية';
-
-  @override
-  String get foodItemsSearchLabel => 'البحث في المواد الغذائية';
-
-  @override
-  String get foodSearchClearTooltip => 'مسح البحث';
-
-  @override
-  String foodItemsVisibleCount(int count) {
-    return '$count معروض';
-  }
-
-  @override
-  String foodActiveFiltersCount(int count) {
-    return '$count عوامل تصفية نشطة';
-  }
-
-  @override
-  String get foodClearFilters => 'مسح البحث وإعادة ضبط عوامل التصفية';
-
-  @override
-  String get foodFilterApplyError => 'تعذر تطبيق عوامل التصفية. حاول مرة أخرى.';
-
-  @override
-  String get foodFilterClearError =>
-      'تم مسح البحث، ولكن تعذر إعادة ضبط عوامل التصفية.';
-
-  @override
-  String get foodViewList => 'قائمة';
-
-  @override
-  String get foodViewGrid => 'شبكة';
-
-  @override
-  String get foodViewTable => 'جدول';
-
-  @override
-  String get foodRefreshError => 'تعذر تحديث المواد الغذائية. حاول مرة أخرى.';
-
-  @override
-  String get foodMarkConsumedSuccess => 'تم وضع علامة على العنصر كمستهلك.';
-
-  @override
-  String get foodMarkConsumedError =>
-      'تعذر وضع علامة على العنصر كمستهلك. حاول مرة أخرى.';
-
-  @override
-  String get foodDeleteError => 'تعذر حذف العنصر. حاول مرة أخرى.';
-
-  @override
-  String get printingDashboardOverviewDescription =>
-      'Manage spool inventory, monitor material usage, and access printing tools from one place.';
-
-  @override
-  String get printingQuickActionsSection => 'Quick actions';
-
-  @override
-  String get printingRefreshTooltip => 'Refresh printing dashboard';
-
-  @override
-  String get printingPartialErrorMessage =>
-      'Some printing data could not be updated. Previously loaded information is still shown.';
 
   @override
   String printingBulkDeleteDescription(int count) {
@@ -12946,111 +6604,921 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String printingSelectionModeSemantics(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Selection mode. $count spools selected.',
-      one: 'Selection mode. 1 spool selected.',
-    );
-    return '$_temp0';
+  String printingBulkDeleteSnackbarAll(int count) {
+    return 'تمت إزالة $count بكرة';
   }
 
   @override
-  String get subscriptionsDashboardSubtitle =>
-      'تتبّع المدفوعات المتكررة والتجديدات والإنفاق الشهري.';
-
-  @override
-  String get subscriptionsQuickActions => 'إجراءات سريعة';
-
-  @override
-  String get subscriptionsMonthlyTotalsByCurrency =>
-      'الإجماليات الشهرية حسب العملة';
-
-  @override
-  String get subscriptionsPartialErrorTitle => 'تعذر تحميل بعض البيانات';
-
-  @override
-  String get subscriptionsRefresh => 'تحديث';
-
-  @override
-  String get subscriptionsOverviewSemantics => 'نظرة عامة على الاشتراكات';
-
-  @override
-  String get subscriptionsSpendChartSemantics => 'مخطط الإنفاق حسب الفئة';
-
-  @override
-  String get subscriptionsUpcomingSemantics => 'تجديدات الاشتراكات القادمة';
-
-  @override
-  String get subscriptionsViewAll => 'عرض الكل';
-
-  @override
-  String get subscriptionsNoUpcomingTitle => 'لا توجد تجديدات قادمة';
-
-  @override
-  String get subscriptionsNoUpcomingSubtitle =>
-      'ستظهر تجديدات اشتراكاتك القادمة هنا.';
-
-  @override
-  String get printingLocationsSubtitle =>
-      'نظّم مواد الطباعة حسب الموقع وانقلها عند الحاجة.';
-
-  @override
-  String get printingLocationsSearchLabel => 'البحث في المواقع والمواد';
-
-  @override
-  String get printingLocationsSearchHint => 'ابحث باسم الموقع أو المادة';
-
-  @override
-  String get printingLocationsClearSearch => 'مسح البحث';
-
-  @override
-  String get printingLocationsRefresh => 'تحديث مواقع الطباعة';
-
-  @override
-  String get printingLocationsBack => 'رجوع';
-
-  @override
-  String printingLocationsFilterCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count فلتر مفعّل',
-      many: '$count فلترًا مفعّلًا',
-      few: '$count فلاتر مفعّلة',
-      two: 'فلتران مفعّلان',
-      one: 'فلتر واحد مفعّل',
-      zero: 'لا توجد فلاتر مفعّلة',
-    );
-    return '$_temp0';
+  String printingBulkDeleteSnackbarPartial(int affected, int total) {
+    return 'تمت إزالة $affected من $total';
   }
 
   @override
-  String printingLocationsResultsSummary(int locationCount, int itemCount) {
-    return '$locationCount مواقع · $itemCount عناصر';
+  String get printingByMaterialSection => 'حسب المادة';
+
+  @override
+  String get printingCatalogBrowseSemantic => 'Browse catalog';
+
+  @override
+  String get printingCatalogBulkImport => 'استيراد المحدد';
+
+  @override
+  String printingCatalogBulkImportFailed(String error) {
+    return 'Bulk import failed: $error';
   }
 
   @override
-  String get printingLocationsNoResultsTitle => 'لا توجد مواقع أو مواد مطابقة';
+  String get printingCatalogBulkResultClose => 'تم';
 
   @override
-  String get printingLocationsNoResultsDescription =>
-      'غيّر البحث أو امسح الفلاتر المفعّلة لعرض نتائج إضافية.';
+  String get printingCatalogBulkResultErrors => 'أخطاء';
 
   @override
-  String get printingLocationsClearFilters => 'مسح الفلاتر';
+  String get printingCatalogBulkResultImported => 'تم الاستيراد';
 
   @override
-  String get printingLocationsEmptyTitle => 'لا توجد مواقع طباعة بعد';
+  String get printingCatalogBulkResults => 'نتائج الاستيراد الجماعي';
 
   @override
-  String get printingLocationsEmptyDescription =>
-      'ستظهر المواقع هنا بعد إنشائها أو مزامنتها.';
+  String get printingCatalogBulkResultSkipped => 'تم التجاوز';
 
   @override
-  String get printingLocationsPartialLoadError =>
-      'قد تكون بعض بيانات المواقع قديمة لأن آخر عملية تحديث فشلت.';
+  String printingCatalogBulkResultTruncate(Object count) {
+    return 'عرض الكل ($count)';
+  }
+
+  @override
+  String get printingCatalogClearSelection => 'Clear selection';
+
+  @override
+  String get printingCatalogColumns => 'Columns';
+
+  @override
+  String get printingCatalogDiameterAny => 'Any';
+
+  @override
+  String get printingCatalogDisabledBody =>
+      'تصفّح SpoolmanDB واستورد المرشحين بعد تفعيل هذا من إعدادات الطباعة.';
+
+  @override
+  String get printingCatalogDisabledEnable => 'افتح إعدادات الطباعة';
+
+  @override
+  String get printingCatalogDisabledTitle => 'كتالوج خارجي معطل';
+
+  @override
+  String printingCatalogEmptyFilterBody(String q) {
+    return '$q returned no catalog entries.';
+  }
+
+  @override
+  String get printingCatalogEmptyFilterTitle => 'No matches';
+
+  @override
+  String get printingCatalogEmptyInitialBody =>
+      'The cached external catalog is empty. Pull to refresh, then check back.';
+
+  @override
+  String get printingCatalogEmptyInitialTitle => 'No catalog entries yet';
+
+  @override
+  String get printingCatalogError =>
+      'Couldn\'t load catalog. Pull to refresh or retry.';
+
+  @override
+  String get printingCatalogFilterApply => 'Apply Filters';
+
+  @override
+  String get printingCatalogFilterClear => 'Clear Filters';
+
+  @override
+  String get printingCatalogFilterDiameter => 'Diameter (mm)';
+
+  @override
+  String get printingCatalogFilterManufacturer => 'Manufacturer';
+
+  @override
+  String get printingCatalogFilterMaterial => 'Material';
+
+  @override
+  String get printingCatalogFilterTitle => 'Filter Catalog';
+
+  @override
+  String get printingCatalogJsonPreview => 'استيراد رابط JSON';
+
+  @override
+  String get printingCatalogJsonPreviewBack => 'العودة إلى الكتالوج الرسمي';
+
+  @override
+  String get printingCatalogJsonPreviewInvalidUrl =>
+      'أدخل رابط HTTPS (بدون بيانات اعتماد وبدون مضيفي شبكات خاصة).';
+
+  @override
+  String printingCatalogJsonPreviewLoadFailed(Object message) {
+    return 'فشل المعاينة: $message';
+  }
+
+  @override
+  String get printingCatalogJsonPreviewSource => 'معاينة';
+
+  @override
+  String get printingCatalogJsonPreviewSubmit => 'معاينة المرشحين';
+
+  @override
+  String get printingCatalogJsonPreviewTitle => 'استيراد رابط JSON';
+
+  @override
+  String get printingCatalogJsonPreviewUrlLabel => 'رابط JSON عام';
+
+  @override
+  String get printingCatalogLoading => 'Loading catalog…';
+
+  @override
+  String get printingCatalogNoFilters => 'No filters active';
+
+  @override
+  String get printingCatalogOptInBody =>
+      'هذا يزامن ذاكرة SpoolmanDB لهذه المجموعة. التصفح والاستيراد من الكتالوج العام يحتاجان اتصالاً بالشبكة.';
+
+  @override
+  String get printingCatalogOptInCancel => 'إلغاء';
+
+  @override
+  String get printingCatalogOptInEnable => 'تفعيل ومزامنة';
+
+  @override
+  String printingCatalogOptInSyncFailed(Object message) {
+    return 'فشل المزامنة: $message. الإعداد مفعّل — أعد المحاولة لاحقاً.';
+  }
+
+  @override
+  String get printingCatalogOptInTitle => 'تفعيل الكتالوج الخارجي؟';
+
+  @override
+  String printingCatalogPageIndicator(int page, int totalPages) {
+    return 'Page $page of $totalPages';
+  }
+
+  @override
+  String get printingCatalogPaginationNext => 'Next page';
+
+  @override
+  String get printingCatalogPaginationPrev => 'Previous page';
+
+  @override
+  String get printingCatalogRefreshSemantic => 'Refresh catalog';
+
+  @override
+  String get printingCatalogSearchClear => 'Clear search';
+
+  @override
+  String get printingCatalogSearchHint => 'Search filaments or material';
+
+  @override
+  String get printingCatalogSelectAll => 'Select all visible';
+
+  @override
+  String printingCatalogSelectedCount(Object count) {
+    return 'المحدد: $count';
+  }
+
+  @override
+  String get printingCatalogTitle => 'External catalog';
+
+  @override
+  String get printingCatalogViewGrid => 'Grid view';
+
+  @override
+  String get printingCatalogViewList => 'List view';
+
+  @override
+  String get printingCatalogViewTable => 'Table view';
+
+  @override
+  String get printingCompletedJobs => 'مكتملة';
+
+  @override
+  String get printingConsumption => 'الاستهلاك';
+
+  @override
+  String get printingConsumptionChartSemantics =>
+      'مخطط شريطي للاستهلاك الشهري للفتيل';
+
+  @override
+  String get printingConsumptionChartTitle => 'الاستهلاك الشهري (غ)';
+
+  @override
+  String get printingConsumptionFirstUsed => 'أول استخدام';
+
+  @override
+  String get printingConsumptionLastUsed => 'آخر استخدام';
+
+  @override
+  String get printingConsumptionNotYetUsed => 'لم يُستخدم بعد';
+
+  @override
+  String get printingConsumptionSection => 'الاستهلاك';
+
+  @override
+  String get printingCreateSpool => 'إضافة بكرة';
+
+  @override
+  String get printingDashboard => 'لوحة الطباعة';
+
+  @override
+  String get printingDashboardConfigError =>
+      'تعذّر تحميل التخطيط. حاول مجدداً.';
+
+  @override
+  String get printingDashboardConfigLoading => 'جارٍ تحميل التخطيط…';
+
+  @override
+  String get printingDashboardConfigSaveError =>
+      'تعذّر حفظ التخطيط. حاول مجدداً.';
+
+  @override
+  String get printingDashboardConfigTitle => 'عناصر لوحة المعلومات';
+
+  @override
+  String get printingDashboardOverviewDescription =>
+      'Manage spool inventory, monitor material usage, and access printing tools from one place.';
+
+  @override
+  String get printingDashboardTitle => 'طباعة ثلاثية الأبعاد';
+
+  @override
+  String printingDeleteFilamentConfirm(String name) {
+    return 'حذف \"$name\"؟ لا يمكن التراجع عن هذا الإجراء.';
+  }
+
+  @override
+  String get printingDeleteSpoolConfirm =>
+      'حذف هذه البكرة؟ لا يمكن التراجع عن هذا الإجراء.';
+
+  @override
+  String get printingDeleteSpoolMenu => 'حذف البكرة';
+
+  @override
+  String get printingDetailInitial => 'الأولي';
+
+  @override
+  String get printingDetailLocation => 'الموقع';
+
+  @override
+  String get printingDetailOpened => 'تاريخ الفتح';
+
+  @override
+  String get printingDetailPrice => 'السعر';
+
+  @override
+  String get printingDetailPurchased => 'تاريخ الشراء';
+
+  @override
+  String get printingDetailRemaining => 'المتبقي';
+
+  @override
+  String get printingEditLocation => 'Edit Location';
+
+  @override
+  String get printingEditSpoolTitle => 'Edit Spool';
+
+  @override
+  String get printingEditSpoolTooltip => 'تعديل البكرة';
+
+  @override
+  String get printingEmptyBody => 'أضف أول بكرة لبدء تتبع استخدام الفتيل.';
+
+  @override
+  String get printingEmptyCta => 'إضافة بكرة';
+
+  @override
+  String get printingEmptyHeading => 'لا توجد بكرات بعد';
+
+  @override
+  String get printingEmptyJobs => 'لا توجد مهام بعد. اضغط + للإضافة.';
+
+  @override
+  String get printingErrorState =>
+      'تعذّر تحميل بيانات الطباعة. اسحب لإعادة المحاولة.';
+
+  @override
+  String printingEventSpoolEmptyBody(String name) {
+    return '$name فارغة';
+  }
+
+  @override
+  String get printingEventSpoolEmptyTitle => 'البكرة فارغة';
+
+  @override
+  String printingEventSpoolLowBody(String name, String percent) {
+    return '$name: $percent٪ متبقي';
+  }
+
+  @override
+  String get printingEventSpoolLowTitle => 'البكرة منخفضة';
+
+  @override
+  String get printingExposureTime => 'وقت التعريض (ث)';
+
+  @override
+  String get printingExternalId => 'External ID';
+
+  @override
+  String get printingExternalIdDuplicate => 'Already used in this group';
+
+  @override
+  String get printingExternalIdHint => 'Catalog reference (optional)';
+
+  @override
+  String get printingExternalIdTooLong => 'Max 255 characters';
+
+  @override
+  String get printingExtraFieldsAddAction => 'إضافة حقل';
+
+  @override
+  String printingExtraFieldsChoicesSuffix(int count) {
+    return '$count خيارات';
+  }
+
+  @override
+  String printingExtraFieldsCountLabel(int count) {
+    return 'عرض $count';
+  }
+
+  @override
+  String get printingExtraFieldsDeleteAction => 'حذف';
+
+  @override
+  String printingExtraFieldsDeleteConfirmBody(String name) {
+    return 'هل تريد حذف \'$name\'؟ ستبقى القيم الحالية.';
+  }
+
+  @override
+  String get printingExtraFieldsDeleteConfirmTitle => 'حذف الحقل';
+
+  @override
+  String get printingExtraFieldsDeleteFailed => 'فشل في حذف الحقل.';
+
+  @override
+  String printingExtraFieldsDeleteSuccess(String name) {
+    return 'تم حذف الحقل \'$name\'.';
+  }
+
+  @override
+  String get printingExtraFieldsEditAction => 'تعديل';
+
+  @override
+  String get printingExtraFieldsEntityFilament => 'الخيوط';
+
+  @override
+  String get printingExtraFieldsEntityManufacturer => 'الشركات المصنعة';
+
+  @override
+  String get printingExtraFieldsEntitySpool => 'البكرات';
+
+  @override
+  String get printingExtraFieldsError => 'تعذر تحميل الحقول الإضافية.';
+
+  @override
+  String get printingExtraFieldsLoading => 'جاري تحميل الحقول الإضافية...';
+
+  @override
+  String printingExtraFieldsNoDataSubtitle(String entity) {
+    return 'أضف حقولًا تظهر في نموذج $entity.';
+  }
+
+  @override
+  String get printingExtraFieldsNoDataTitle => 'لا توجد حقول مخصصة';
+
+  @override
+  String get printingFabTooltip => 'إضافة بكرة';
+
+  @override
+  String get printingFailedJobs => 'فاشلة';
+
+  @override
+  String get printingFilamentColor => 'اللون';
+
+  @override
+  String get printingFilamentColorHex => 'كود اللون';
+
+  @override
+  String get printingFilamentDeletedSnackbar => 'تم حذف المادة';
+
+  @override
+  String get printingFilamentDensity => 'الكثافة (غ/سم3)';
+
+  @override
+  String get printingFilamentDiameter => 'القطر (مم)';
+
+  @override
+  String get printingFilamentFormCancel => 'إغلاق';
+
+  @override
+  String get printingFilamentFormColorLabel => 'اللون (اختياري)';
+
+  @override
+  String get printingFilamentFormCtaCreate => 'إنشاء مادة';
+
+  @override
+  String get printingFilamentFormCtaEdit => 'حفظ المادة';
+
+  @override
+  String get printingFilamentFormError => 'تعذّر حفظ المادة. حاول مجدداً.';
+
+  @override
+  String get printingFilamentFormManufacturerLabel =>
+      'الشركة المصنعة (اختياري)';
+
+  @override
+  String get printingFilamentFormMaterialLabel => 'نوع المادة (مثال: PLA, ABS)';
+
+  @override
+  String get printingFilamentFormNameLabel => 'الاسم';
+
+  @override
+  String get printingFilamentFormNotesLabel => 'ملاحظات (اختياري)';
+
+  @override
+  String get printingFilamentFormSuccessCreate => 'تمت إضافة المادة';
+
+  @override
+  String get printingFilamentFormSuccessEdit => 'تم تحديث المادة';
+
+  @override
+  String get printingFilamentFormTitleCreate => 'مادة جديدة';
+
+  @override
+  String get printingFilamentFormTitleEdit => 'تعديل المادة';
+
+  @override
+  String get printingFilamentFormTypeFilament => 'فتيل';
+
+  @override
+  String get printingFilamentFormTypeResin => 'راتنج';
+
+  @override
+  String get printingFilamentManufacturer => 'الشركة المصنعة';
+
+  @override
+  String get printingFilamentMaterial => 'نوع المادة';
+
+  @override
+  String get printingFilamentName => 'اسم المادة';
+
+  @override
+  String get printingFilamentPickerEmpty => 'لم يتم العثور على مواد';
+
+  @override
+  String get printingFilamentPickerSearchHint => 'ابحث عن فتائل…';
+
+  @override
+  String get printingFilamentPickerTitle => 'اختر فتيلاً';
+
+  @override
+  String get printingFilamentType => 'النوع';
+
+  @override
+  String get printingFilamentTypeFilament => 'فيلامنت';
+
+  @override
+  String get printingFilamentTypeResin => 'راتنج';
+
+  @override
+  String get printingFinish => 'Finish';
+
+  @override
+  String get printingFinishGlossy => 'Glossy';
+
+  @override
+  String get printingFinishMatte => 'Matte';
+
+  @override
+  String get printingGlow => 'Glow';
+
+  @override
+  String get printingImportDuplicateCta => 'View existing material';
+
+  @override
+  String get printingImportDuplicateProblem =>
+      'This catalog entry is already linked to a filament';
+
+  @override
+  String get printingImportDuplicateSolution =>
+      'Open the existing material or choose another catalog entry.';
+
+  @override
+  String get printingImportFromCatalog => 'Import from catalog';
+
+  @override
+  String get printingImportNameConflictBody =>
+      'This catalog entry has the same name as an existing filament. Open the existing filament or import this one with a different name.';
+
+  @override
+  String get printingImportNameConflictImportAsNew => 'Import as new';
+
+  @override
+  String get printingImportNameConflictOpenExisting => 'Open existing';
+
+  @override
+  String printingImportNameConflictTitle(String existingName) {
+    return '$existingName already exists in this group';
+  }
+
+  @override
+  String get printingImportSheetCancel => 'Discard import';
+
+  @override
+  String get printingImportSheetColorHelper =>
+      'Replace the catalog color — leave empty to keep it';
+
+  @override
+  String get printingImportSheetOverrideHeader => 'Override defaults';
+
+  @override
+  String get printingImportSheetOverrideHelper =>
+      'Leave fields empty to keep catalog values';
+
+  @override
+  String get printingImportSheetPreviewLabel => 'Catalog preview';
+
+  @override
+  String get printingImportSheetSubmit => 'Import filament';
+
+  @override
+  String get printingImportSheetSubmitting => 'Importing filament…';
+
+  @override
+  String printingImportSheetSubtitle(String manufacturer, String material) {
+    return 'From $manufacturer · $material';
+  }
+
+  @override
+  String get printingImportSheetTitle => 'Import filament';
+
+  @override
+  String get printingImportStaleCta => 'Refresh catalog';
+
+  @override
+  String get printingImportStaleProblem =>
+      'This catalog entry is no longer available';
+
+  @override
+  String get printingImportStaleSolution =>
+      'Refresh the catalog and pick the entry again before importing.';
+
+  @override
+  String printingImportSuccessSnackbar(String name) {
+    return 'Imported $name';
+  }
+
+  @override
+  String get printingInitialWeightLabel => 'الوزن الأولي (غ)';
+
+  @override
+  String get printingInventoryArchivedEmpty => 'لا توجد بكرات مؤرشفة.';
+
+  @override
+  String printingInventoryArchivedSection(int count) {
+    return 'مؤرشفة ($count)';
+  }
+
+  @override
+  String printingInventoryArchiveSnackbarAll(int count) {
+    return 'تمت أرشفة $count بكرة';
+  }
+
+  @override
+  String printingInventoryArchiveSnackbarPartial(int affected, int total) {
+    return 'تمت أرشفة $affected من $total';
+  }
+
+  @override
+  String get printingInventoryChipAll => 'الكل';
+
+  @override
+  String get printingInventoryChipBottles => 'الزجاجات';
+
+  @override
+  String get printingInventoryChipLow => 'مخزون منخفض';
+
+  @override
+  String get printingInventoryChipSpools => 'البكرات';
+
+  @override
+  String get printingInventoryClearFilters => 'مسح الفلاتر';
+
+  @override
+  String printingInventoryCountOf(int visible, int total) {
+    return 'عرض $visible من $total';
+  }
+
+  @override
+  String get printingInventoryEmptyFiltered =>
+      'لا توجد بكرات تطابق الفلاتر الحالية.';
+
+  @override
+  String get printingInventorySearchHint =>
+      'ابحث في البكرات أو المواد أو الملاحظات…';
+
+  @override
+  String get printingInventoryStatActive => 'نشطة';
+
+  @override
+  String get printingInventoryStatLow => 'منخفض';
+
+  @override
+  String get printingInventoryStatTotal => 'الإجمالي';
+
+  @override
+  String get printingInventoryStatWeight => 'المتبقي';
+
+  @override
+  String get printingInventoryTitle => 'البكرات / الزجاجات';
+
+  @override
+  String printingInventoryUnarchiveSnackbarAll(int count) {
+    return 'تم إلغاء أرشفة $count بكرة';
+  }
+
+  @override
+  String printingInventoryUnarchiveSnackbarPartial(int affected, int total) {
+    return 'تم إلغاء أرشفة $affected من $total';
+  }
+
+  @override
+  String printingItemDragLabel(String name) {
+    return 'اسحب $name إلى موقع آخر';
+  }
+
+  @override
+  String get printingItemMove => 'نقل العنصر';
+
+  @override
+  String printingItemMoveTo(String name) {
+    return 'نقل إلى $name';
+  }
+
+  @override
+  String printingItemOpenDetails(String name) {
+    return 'فتح تفاصيل $name';
+  }
+
+  @override
+  String get printingItemTypeBottle => 'Resin Bottle';
+
+  @override
+  String get printingItemTypeFilament => 'Filament Spool';
+
+  @override
+  String get printingJobDeleteConfirm =>
+      'حذف هذه المهمة؟ لا يمكن التراجع عن هذا الإجراء.';
+
+  @override
+  String get printingJobDeletedSnackbar => 'تم حذف المهمة';
+
+  @override
+  String get printingJobDeleteMenu => 'حذف المهمة';
+
+  @override
+  String get printingJobDuration => 'المدة (دقيقة)';
+
+  @override
+  String get printingJobEditMenu => 'تعديل المهمة';
+
+  @override
+  String get printingJobFormCtaCreate => 'إضافة مهمة';
+
+  @override
+  String get printingJobFormCtaEdit => 'حفظ المهمة';
+
+  @override
+  String get printingJobFormDismiss => 'إغلاق';
+
+  @override
+  String get printingJobFormDurationLabel => 'المدة (دقائق)';
+
+  @override
+  String get printingJobFormError => 'تعذّر حفظ المهمة. حاول مجدداً.';
+
+  @override
+  String get printingJobFormNameLabel => 'اسم المهمة';
+
+  @override
+  String get printingJobFormNotesLabel => 'ملاحظات (اختياري)';
+
+  @override
+  String get printingJobFormStatusChangeBody =>
+      'تغيير الحالة من أو إلى \"مكتملة\" يُعدّل الوزن المستهلك للبكرة الأم. سيتطابق الوزن المتبقي للبكرة مع ذلك.';
+
+  @override
+  String get printingJobFormStatusChangeTitle => 'تغيير حالة المهمة؟';
+
+  @override
+  String get printingJobFormSuccessCreate => 'تمت إضافة المهمة';
+
+  @override
+  String get printingJobFormSuccessEdit => 'تم تحديث المهمة';
+
+  @override
+  String get printingJobFormTitleCreate => 'مهمة طباعة جديدة';
+
+  @override
+  String get printingJobFormTitleEdit => 'تعديل المهمة';
+
+  @override
+  String get printingJobFormWeightLabel => 'الوزن المستخدم (غ)';
+
+  @override
+  String get printingJobName => 'اسم المهمة';
+
+  @override
+  String get printingJobPrintedAt => 'طُبعت في';
+
+  @override
+  String get printingJobPrinterName => 'اسم الطابعة';
+
+  @override
+  String get printingJobs => 'مهام الطباعة';
+
+  @override
+  String get printingJobStatus => 'الحالة';
+
+  @override
+  String get printingJobStatusCancelled => 'ملغاة';
+
+  @override
+  String get printingJobStatusCompleted => 'مكتملة';
+
+  @override
+  String get printingJobStatusFailed => 'فاشلة';
+
+  @override
+  String get printingJobStatusInProgress => 'In Progress';
+
+  @override
+  String get printingJobWeight => 'الوزن المستخدم (غ)';
+
+  @override
+  String get printingKanbanFilter => 'Filter';
+
+  @override
+  String get printingKanbanSearchHint => 'Search locations and items...';
+
+  @override
+  String get printingLabelPresetColumns => 'Columns';
+
+  @override
+  String get printingLabelPresetCustomDimsRequired =>
+      'Both width and height are required for custom paper size.';
+
+  @override
+  String get printingLabelPresetDeleteBody =>
+      'This preset will be removed for everyone in this group. This can\'t be undone.';
+
+  @override
+  String get printingLabelPresetDeleteCta => 'Delete preset';
+
+  @override
+  String get printingLabelPresetDeleteTitle => 'Delete preset?';
+
+  @override
+  String get printingLabelPresetEdit => 'Edit preset';
+
+  @override
+  String get printingLabelPresetHeightMm => 'Height (mm)';
+
+  @override
+  String get printingLabelPresetMarginBottom => 'Bottom margin (mm)';
+
+  @override
+  String get printingLabelPresetMarginLeft => 'Left margin (mm)';
+
+  @override
+  String get printingLabelPresetMarginRequired => 'Margin must be ≥ 0.';
+
+  @override
+  String get printingLabelPresetMarginRight => 'Right margin (mm)';
+
+  @override
+  String get printingLabelPresetMarginTop => 'Top margin (mm)';
+
+  @override
+  String get printingLabelPresetNameLabel => 'Name';
+
+  @override
+  String get printingLabelPresetNameRequired => 'Name is required.';
+
+  @override
+  String get printingLabelPresetPaperSize62mm => '62 mm';
+
+  @override
+  String get printingLabelPresetPaperSizeA4 => 'A4';
+
+  @override
+  String get printingLabelPresetPaperSizeCustom => 'Custom';
+
+  @override
+  String get printingLabelPresetPaperSizeLabel => 'Paper size';
+
+  @override
+  String get printingLabelPresetPaperSizeLetter => 'Letter';
+
+  @override
+  String get printingLabelPresetPerItemCopies => 'Copies per item';
+
+  @override
+  String get printingLabelPresetQrModeBoth => 'Both';
+
+  @override
+  String get printingLabelPresetQrModeLabel => 'QR display mode';
+
+  @override
+  String get printingLabelPresetQrModeNone => 'None';
+
+  @override
+  String get printingLabelPresetQrModeUrl => 'URL';
+
+  @override
+  String get printingLabelPresetQrModeWebscheme => 'Web scheme';
+
+  @override
+  String get printingLabelPresetRows => 'Rows';
+
+  @override
+  String get printingLabelPresetSaveError => 'Couldn\'t save preset.';
+
+  @override
+  String get printingLabelPresetsCreated => 'Preset created.';
+
+  @override
+  String get printingLabelPresetsDeleted => 'Preset deleted.';
+
+  @override
+  String get printingLabelPresetsListEmpty =>
+      'No presets yet — create one to get started.';
+
+  @override
+  String get printingLabelPresetsListError => 'Couldn\'t load label presets.';
+
+  @override
+  String get printingLabelPresetsNew => 'New preset';
+
+  @override
+  String get printingLabelPresetsSettingsLink => 'Label presets';
+
+  @override
+  String get printingLabelPresetsTitle => 'Label presets';
+
+  @override
+  String get printingLabelPresetsUpdated => 'Preset updated.';
+
+  @override
+  String get printingLabelPresetTemplate => 'Template';
+
+  @override
+  String get printingLabelPresetTemplateTooLong =>
+      'Template must be 50 characters or fewer.';
+
+  @override
+  String get printingLabelPresetWidthMm => 'Width (mm)';
+
+  @override
+  String get printingLoadingMaterials => 'جارٍ تحميل المواد...';
+
+  @override
+  String get printingLoadingSpool => 'جارٍ تحميل البكرة...';
+
+  @override
+  String get printingLoadingSpools => 'جارٍ تحميل البكرات...';
+
+  @override
+  String get printingLocationColor => 'Location Color';
+
+  @override
+  String printingLocationColorOption(int index) {
+    return 'خيار اللون $index';
+  }
+
+  @override
+  String printingLocationEditTooltip(String name) {
+    return 'تخصيص $name';
+  }
+
+  @override
+  String get printingLocationEmptyDescription =>
+      'لا توجد مواد في هذا الموقع. انقل عنصرًا إليه أو حدّث الصفحة.';
+
+  @override
+  String get printingLocationFieldLabel => 'الموقع (اختياري)';
+
+  @override
+  String get printingLocationIcon => 'Location Icon';
+
+  @override
+  String printingLocationIconOption(int index) {
+    return 'خيار الأيقونة $index';
+  }
 
   @override
   String printingLocationItemCount(int count) {
@@ -13068,13 +7536,13 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get printingLocationEmptyDescription =>
-      'لا توجد مواد في هذا الموقع. انقل عنصرًا إليه أو حدّث الصفحة.';
+  String get printingLocationPickerClear => 'Clear location';
 
   @override
-  String printingLocationEditTooltip(String name) {
-    return 'تخصيص $name';
-  }
+  String get printingLocationPickerEmpty => 'No locations yet';
+
+  @override
+  String get printingLocationPickerTitle => 'Pick a location';
 
   @override
   String printingLocationReorderTooltip(String name) {
@@ -13082,421 +7550,3263 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String printingLocationColorOption(int index) {
-    return 'خيار اللون $index';
-  }
-
-  @override
-  String printingLocationIconOption(int index) {
-    return 'خيار الأيقونة $index';
-  }
-
-  @override
   String get printingLocationResetCustomization => 'إعادة تعيين';
 
   @override
-  String printingItemOpenDetails(String name) {
-    return 'فتح تفاصيل $name';
+  String get printingLocationsBack => 'رجوع';
+
+  @override
+  String get printingLocationsClearFilters => 'مسح الفلاتر';
+
+  @override
+  String get printingLocationsClearSearch => 'مسح البحث';
+
+  @override
+  String get printingLocationsEmptyDescription =>
+      'ستظهر المواقع هنا بعد إنشائها أو مزامنتها.';
+
+  @override
+  String get printingLocationsEmptyTitle => 'لا توجد مواقع طباعة بعد';
+
+  @override
+  String printingLocationsFilterCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count فلتر مفعّل',
+      many: '$count فلترًا مفعّلًا',
+      few: '$count فلاتر مفعّلة',
+      two: 'فلتران مفعّلان',
+      one: 'فلتر واحد مفعّل',
+      zero: 'لا توجد فلاتر مفعّلة',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get printingItemMove => 'نقل العنصر';
+  String get printingLocationsNoResultsDescription =>
+      'غيّر البحث أو امسح الفلاتر المفعّلة لعرض نتائج إضافية.';
 
   @override
-  String printingItemMoveTo(String name) {
-    return 'نقل إلى $name';
+  String get printingLocationsNoResultsTitle => 'لا توجد مواقع أو مواد مطابقة';
+
+  @override
+  String get printingLocationsPartialLoadError =>
+      'قد تكون بعض بيانات المواقع قديمة لأن آخر عملية تحديث فشلت.';
+
+  @override
+  String get printingLocationsRefresh => 'تحديث مواقع الطباعة';
+
+  @override
+  String printingLocationsResultsSummary(int locationCount, int itemCount) {
+    return '$locationCount مواقع · $itemCount عناصر';
   }
 
   @override
-  String printingItemDragLabel(String name) {
-    return 'اسحب $name إلى موقع آخر';
-  }
+  String get printingLocationsSearchHint => 'ابحث باسم الموقع أو المادة';
+
+  @override
+  String get printingLocationsSearchLabel => 'البحث في المواقع والمواد';
+
+  @override
+  String get printingLocationsSubtitle =>
+      'نظّم مواد الطباعة حسب الموقع وانقلها عند الحاجة.';
+
+  @override
+  String get printingLocationsTitle => 'المواقع';
 
   @override
   String get printingLowStock => 'مخزون منخفض';
 
   @override
-  String get shoppingStoresDescription => 'نظّم المتاجر والممرات وربط الفئات.';
-
-  @override
-  String get shoppingTemplatesDescription =>
-      'أنشئ قوائم بداية قابلة لإعادة الاستخدام، ثم حوّل أي قالب إلى قائمة تسوق جديدة عند الحاجة.';
-
-  @override
-  String get shoppingTemplatesLoading => 'جارٍ تحميل القوالب…';
-
-  @override
-  String get shoppingTemplatesEmptyBody =>
-      'افتح أي قائمة تسوق واختر «حفظ كقالب» لإنشاء قوائم بداية قابلة لإعادة الاستخدام.';
-
-  @override
-  String get shoppingTemplatesUseAction => 'استخدام القالب';
-
-  @override
-  String get shoppingTemplatesCreatingAction => 'جارٍ إنشاء القائمة…';
-
-  @override
-  String shoppingTemplatesCreatedSnackbar(String name) {
-    return 'تم إنشاء قائمة جديدة من «$name».';
+  String printingLowStockAmount(String amount) {
+    return '${amount}g متبقي قليل';
   }
 
   @override
-  String get shoppingTemplatesCreateFailure =>
-      'تعذّر إنشاء قائمة من هذا القالب. حاول مرة أخرى.';
+  String get printingLowStockSection => 'تنبيهات المخزون المنخفض';
 
   @override
-  String shoppingTemplatesDeleteConfirmBody(String name) {
-    return 'سيتم حذف «$name» نهائيًا. لن تتغير القوائم التي أُنشئت منه سابقًا.';
+  String get printingManufacturersAddBtn => 'إضافة شركة مصنعة';
+
+  @override
+  String get printingManufacturersAddTooltip => 'إضافة شركة مصنعة';
+
+  @override
+  String get printingManufacturersDelete => 'حذف';
+
+  @override
+  String printingManufacturersDeleteConfirm(String name) {
+    return 'هل تريد حذف \"$name\"؟ يجب إزالة الخيوط المرتبطة أولاً.';
   }
 
   @override
-  String get shoppingTemplatesMoreActionsTooltip => 'المزيد من إجراءات القالب';
+  String get printingManufacturersDeleteErrorGeneric =>
+      'فشل حذف الشركة المصنعة. حاول مرة أخرى.';
 
   @override
-  String get shoppingTemplatesRefreshFailed =>
-      'قد لا تكون القوالب محدّثة. اسحب للأسفل للمحاولة مرة أخرى.';
+  String get printingManufacturersDeleteErrorLinked =>
+      'لا يمكن الحذف: لا تزال هناك خيوط تشير إلى هذه الشركة المصنعة.';
 
   @override
-  String shoppingTemplatesCount(int count) {
+  String printingManufacturersDeleteSuccess(String name) {
+    return 'تم حذف الشركة المصنعة \"$name\".';
+  }
+
+  @override
+  String get printingManufacturersDeleteTitle => 'حذف الشركة المصنعة';
+
+  @override
+  String get printingManufacturersDialogCommentLabel => 'ملاحظة';
+
+  @override
+  String get printingManufacturersDialogCreate => 'إنشاء';
+
+  @override
+  String get printingManufacturersDialogCreateError =>
+      'فشل إنشاء الشركة المصنعة. حاول مرة أخرى.';
+
+  @override
+  String get printingManufacturersDialogCreateSuccess =>
+      'تم إنشاء الشركة المصنعة.';
+
+  @override
+  String get printingManufacturersDialogCreateTitle => 'إنشاء شركة مصنعة';
+
+  @override
+  String get printingManufacturersDialogDismiss => 'إلغاء';
+
+  @override
+  String get printingManufacturersDialogEditTitle => 'تعديل الشركة المصنعة';
+
+  @override
+  String get printingManufacturersDialogNameLabel => 'الاسم';
+
+  @override
+  String get printingManufacturersDialogNameRequired => 'الاسم مطلوب';
+
+  @override
+  String get printingManufacturersDialogSave => 'حفظ';
+
+  @override
+  String get printingManufacturersDialogUpdateError =>
+      'فشل تحديث الشركة المصنعة. حاول مرة أخرى.';
+
+  @override
+  String get printingManufacturersDialogUpdateSuccess =>
+      'تم تحديث الشركة المصنعة.';
+
+  @override
+  String get printingManufacturersDialogWeightLabel =>
+      'وزن البكرة الفارغة (جرام، اختياري)';
+
+  @override
+  String get printingManufacturersEdit => 'تعديل';
+
+  @override
+  String printingManufacturersEmptySearchSubtitle(String query) {
+    return 'لم يتم العثور على شركات مصنعة تطابق \"$query\".';
+  }
+
+  @override
+  String get printingManufacturersEmptySearchTitle => 'لم يتم العثور على نتائج';
+
+  @override
+  String get printingManufacturersEmptyStateSubtitle =>
+      'أضف الشركات المصنعة للخيوط/الطابعات هنا. يمكن ربط البكرات بها.';
+
+  @override
+  String get printingManufacturersEmptyStateTitle => 'لا توجد شركات مصنعة بعد';
+
+  @override
+  String get printingManufacturersHeaderActions => 'الإجراءات';
+
+  @override
+  String get printingManufacturersHeaderComment => 'الملاحظة';
+
+  @override
+  String get printingManufacturersHeaderName => 'الاسم';
+
+  @override
+  String get printingManufacturersLoadError => 'تعذر تحميل الشركات المصنعة.';
+
+  @override
+  String get printingManufacturersLoading => 'جاري تحميل الشركات المصنعة...';
+
+  @override
+  String get printingManufacturersSearchHint => 'البحث عن الشركات المصنعة...';
+
+  @override
+  String get printingManufacturersTitle => 'الشركات المصنعة';
+
+  @override
+  String get printingManufacturersViewGrid => 'عرض الشبكة';
+
+  @override
+  String get printingManufacturersViewList => 'عرض القائمة';
+
+  @override
+  String get printingManufacturersViewTable => 'عرض الجدول';
+
+  @override
+  String get printingMaterialBreakdown => 'تفصيل المواد';
+
+  @override
+  String get printingMaterialDonutGramsTotal => 'غ الإجمالي';
+
+  @override
+  String get printingMaterialDonutSemantics =>
+      'مخطط دائري للاستخدام حسب نوع المادة';
+
+  @override
+  String get printingMaterialFieldLabel => 'المادة / الفتيل';
+
+  @override
+  String get printingMaterials => 'المواد';
+
+  @override
+  String get printingMaterialsEmptyBody =>
+      'أضف الفتائل والراتنجات للاستخدام عند إنشاء البكرات.';
+
+  @override
+  String get printingMaterialsEmptyCta => 'إضافة مادة';
+
+  @override
+  String get printingMaterialsEmptyHeading => 'لا توجد مواد بعد';
+
+  @override
+  String printingMaterialsEmptySearchSubtitle(String query) {
+    return 'لا توجد مواد تطابق بحثك \"$query\".';
+  }
+
+  @override
+  String get printingMaterialsEmptySearchTitle => 'لم يتم العثور على مواد';
+
+  @override
+  String get printingMaterialsErrorState => 'تعذّر تحميل المواد. حاول مجدداً.';
+
+  @override
+  String get printingMaterialsFilterClear => 'مسح الفلاتر';
+
+  @override
+  String get printingMaterialsFilterManufacturer => 'الشركة المصنعة';
+
+  @override
+  String get printingMaterialsFilterMaterial => 'نوع المادة';
+
+  @override
+  String get printingMaterialsFilterTitle => 'تصفية المواد';
+
+  @override
+  String get printingMaterialsFilterType => 'النوع';
+
+  @override
+  String get printingMaterialsManufacturersTooltip => 'الشركات المصنعة';
+
+  @override
+  String get printingMaterialsSearchHint => 'البحث عن المواد...';
+
+  @override
+  String get printingMaterialsTitle => 'المواد';
+
+  @override
+  String get printingMaterialsTooltip => 'المواد';
+
+  @override
+  String get printingMaterialsViewGrid => 'عرض الشبكة';
+
+  @override
+  String get printingMaterialsViewList => 'عرض القائمة';
+
+  @override
+  String get printingMetadataSection => 'Metadata';
+
+  @override
+  String get printingMultiColorDirection => 'Multi-Color Direction';
+
+  @override
+  String get printingMultiColorDirectionCoaxial => 'Coaxial';
+
+  @override
+  String get printingMultiColorDirectionLongitudinal => 'Longitudinal';
+
+  @override
+  String get printingMultiColorDirectionTooltip => 'Requires ≥ 2 colors';
+
+  @override
+  String get printingNewSpoolTitle => 'بكرة جديدة';
+
+  @override
+  String get printingNotesFieldLabel => 'ملاحظات (اختياري)';
+
+  @override
+  String get printingOpenedFieldLabel => 'تاريخ الفتح';
+
+  @override
+  String get printingPartialErrorMessage =>
+      'Some printing data could not be updated. Previously loaded information is still shown.';
+
+  @override
+  String get printingPattern => 'Pattern';
+
+  @override
+  String get printingPatternMarble => 'Marble';
+
+  @override
+  String get printingPatternSparkle => 'Sparkle';
+
+  @override
+  String get printingPriceFieldLabel => 'السعر (اختياري)';
+
+  @override
+  String get printingPrinterApiKeyClear => 'مسح';
+
+  @override
+  String get printingPrinterApiKeyClearConfirm =>
+      'هل تريد مسح مفتاح API الحالي؟';
+
+  @override
+  String get printingPrinterApiKeyKeep => 'الاحتفاظ بالحالي';
+
+  @override
+  String get printingPrinterApiKeyNotSet => 'غير مضبوط';
+
+  @override
+  String get printingPrinterApiKeySet => 'تعيين مفتاح جديد';
+
+  @override
+  String get printingPrinterApiKeySetHint =>
+      'تعيين مفتاح API جديد (ترويسة X-Api-Key)';
+
+  @override
+  String get printingPrinterApiKeyStored => 'مخزّن';
+
+  @override
+  String get printingPrinterCreatedSnackbar => 'تمت إضافة الطابعة';
+
+  @override
+  String printingPrinterDeleteConfirm(String name) {
+    return 'حذف \"$name\"؟ سيؤدي ذلك إلى إيقاف goroutine المراقبة.';
+  }
+
+  @override
+  String get printingPrinterDeletedSnackbar => 'تم حذف الطابعة';
+
+  @override
+  String get printingPrinterDeleteTooltip => 'حذف';
+
+  @override
+  String get printingPrinterDetailFallbackTitle => 'تفاصيل الطابعة';
+
+  @override
+  String get printingPrinterEditTooltip => 'تعديل';
+
+  @override
+  String get printingPrinterErrorState => 'تعذر تحميل الطابعات. حاول مرة أخرى.';
+
+  @override
+  String get printingPrinterFieldActiveSpool => 'البكرة النشطة';
+
+  @override
+  String get printingPrinterFieldApiKey => 'مفتاح API';
+
+  @override
+  String get printingPrinterFieldName => 'الاسم';
+
+  @override
+  String get printingPrinterFieldUrl => 'رابط Moonraker';
+
+  @override
+  String get printingPrinterFormCreateTitle => 'إضافة طابعة';
+
+  @override
+  String get printingPrinterFormEditTitle => 'تعديل الطابعة';
+
+  @override
+  String get printingPrinterLoading => 'جاري تحميل الطابعة...';
+
+  @override
+  String get printingPrinterNameRequired => 'الاسم مطلوب';
+
+  @override
+  String get printingPrinterNoActiveSpool => 'لا توجد بكرة نشطة';
+
+  @override
+  String get printingPrinterNoSpoolsAvailable => 'لا توجد بكرات متاحة';
+
+  @override
+  String get printingPrinterNotFound => 'الطابعة غير موجودة.';
+
+  @override
+  String get printingPrinterNotFoundAction => 'العودة';
+
+  @override
+  String get printingPrinterPickSpool => 'اختر بكرة';
+
+  @override
+  String get printingPrinterRestartBanner =>
+      'سيؤدي التعديل إلى إعادة تشغيل اتصال WebSocket.';
+
+  @override
+  String get printingPrintersAddTooltip => 'إضافة طابعة';
+
+  @override
+  String get printingPrinterSaveErrorSnackbar =>
+      'تعذر حفظ الطابعة. حاول مرة أخرى.';
+
+  @override
+  String get printingPrinterSectionActions => 'الإجراءات';
+
+  @override
+  String get printingPrinterSectionActiveSpool => 'البكرة النشطة';
+
+  @override
+  String get printingPrinterSectionConnection => 'الاتصال';
+
+  @override
+  String get printingPrinterSectionMonitoring => 'المراقبة';
+
+  @override
+  String get printingPrintersEmptyBody =>
+      'أضف طابعة Klipper/Moonraker لبدء تتبع المهام.';
+
+  @override
+  String get printingPrintersEmptyCta => 'إضافة طابعة';
+
+  @override
+  String get printingPrintersEmptyHeading => 'لا توجد طابعات بعد';
+
+  @override
+  String get printingPrintersLoading => 'جاري تحميل الطابعات...';
+
+  @override
+  String get printingPrinterStatusConnecting => 'تتجه للاتصال';
+
+  @override
+  String get printingPrinterStatusDisconnected => 'غير متصلة';
+
+  @override
+  String get printingPrinterStatusError => 'خطأ';
+
+  @override
+  String get printingPrinterStatusPaused => 'متوقفة';
+
+  @override
+  String get printingPrinterStatusPrinting => 'تطبع';
+
+  @override
+  String get printingPrinterStatusReady => 'جاهزة';
+
+  @override
+  String get printingPrintersTitle => 'الطابعات';
+
+  @override
+  String get printingPrintersTooltip => 'الطابعات';
+
+  @override
+  String get printingPrinterTestConnectionButton => 'اختبار الاتصال';
+
+  @override
+  String get printingPrinterTestFailure => 'فشل الاختبار';
+
+  @override
+  String printingPrinterTestSuccess(String version) {
+    return 'تم الاتصال بنجاح ($version)';
+  }
+
+  @override
+  String get printingPrinterTestSuccessNoVersion => 'تم الاتصال بنجاح';
+
+  @override
+  String get printingPrinterTestTooltip => 'اختبار الاتصال';
+
+  @override
+  String get printingPrinterToggleFailedSnackbar =>
+      'تعذر تبديل المراقبة. حاول مرة أخرى.';
+
+  @override
+  String get printingPrinterToggleMonitoring => 'تفعيل المراقبة';
+
+  @override
+  String get printingPrinterUnassignSpool => 'إلغاء تعيين البكرة';
+
+  @override
+  String get printingPrinterUnassignSpoolConfirm =>
+      'هل تريد إلغاء تعيين البكرة النشطة؟';
+
+  @override
+  String get printingPrinterUpdatedSnackbar => 'تم تحديث الطابعة';
+
+  @override
+  String get printingPrinterUrlRequired => 'الرابط مطلوب';
+
+  @override
+  String get printingPrintJobsSection => 'مهام الطباعة';
+
+  @override
+  String get printingPrintLabel => 'طباعة الملصق';
+
+  @override
+  String get printingPrintTempMax => 'أقصى حرارة طباعة (°م)';
+
+  @override
+  String get printingPrintTempMin => 'أدنى حرارة طباعة (°م)';
+
+  @override
+  String get printingPurchasedFieldLabel => 'تاريخ الشراء';
+
+  @override
+  String get printingQrMissingBaseUrl =>
+      'Configure server URL in Settings to render this QR.';
+
+  @override
+  String get printingQuickActionsSection => 'Quick actions';
+
+  @override
+  String get printingRefreshTooltip => 'Refresh printing dashboard';
+
+  @override
+  String printingRemaining(Object percent) {
+    return '$percent% Remaining';
+  }
+
+  @override
+  String get printingRemainingWeightHint => 'للتحقق فقط — لا يُحفظ بشكل منفصل';
+
+  @override
+  String get printingRemainingWeightLabel => 'الوزن المتبقي (غ)';
+
+  @override
+  String get printingSaveSpoolAction => 'حفظ البكرة';
+
+  @override
+  String get printingScanSpoolCloseSemantic => 'Close scanner';
+
+  @override
+  String printingScanSpoolDesktopHelper(Object id) {
+    return 'Paste a Hoomi spool QR payload — `WEB+HOOMI:S-$id` or a /printing/spools/$id URL';
+  }
+
+  @override
+  String get printingScanSpoolDesktopTitle => 'Manual spool lookup';
+
+  @override
+  String get printingScanSpoolFabTooltip => 'Scan spool';
+
+  @override
+  String get printingScanSpoolFallbackAction => 'Look up a Hoomi spool';
+
+  @override
+  String get printingScanSpoolInstruction =>
+      'Point your camera at a Hoomi spool label';
+
+  @override
+  String get printingScanSpoolInvalidCode =>
+      'This code doesn\'t point to a Hoomi spool';
+
+  @override
+  String get printingScanSpoolInvalidCta => 'Scan another spool';
+
+  @override
+  String get printingScanSpoolManualHint => 'Or paste a spool link';
+
+  @override
+  String get printingScanSpoolManualSubmit => 'Look up spool';
+
+  @override
+  String get printingScanSpoolTitle => 'Scan spool QR';
+
+  @override
+  String get printingSeeAll => 'عرض الكل';
+
+  @override
+  String printingSelectionModeSemantics(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count قالب',
-      many: '$count قالبًا',
-      few: '$count قوالب',
-      two: 'قالبان',
-      one: 'قالب واحد',
-      zero: 'لا توجد قوالب',
+      other: 'Selection mode. $count spools selected.',
+      one: 'Selection mode. 1 spool selected.',
     );
     return '$_temp0';
   }
 
   @override
-  String get shoppingStoreManageDescription =>
-      'رتّب الممرات حسب مسارك داخل المتجر.';
+  String get printingSettingsBackupNote =>
+      'تشمل التصديرات جميع البكرات والخيوط والمصنّعين ووظائف الطباعة والحقول المخصصة والإعدادات.';
 
   @override
-  String get shoppingStoreDeleted => 'تم حذف المتجر.';
+  String get printingSettingsCatalogToggleHelper =>
+      'When on, the backend may refresh the cached catalog. Browsing and importing still work when off.';
 
   @override
-  String get shoppingStoreDeleteFailed => 'تعذّر حذف المتجر. حاول مرة أخرى.';
+  String get printingSettingsCatalogToggleLabel =>
+      'External catalog synchronization';
 
   @override
-  String shoppingDeleteAisleTitle(String name) {
+  String get printingSettingsDashboardHint =>
+      'اسحب العناصر لإعادة الترتيب. فعّل المفتاح للتحكم في الظهور.';
+
+  @override
+  String get printingSettingsError => 'تعذّر تحميل الإعدادات. حاول مجدداً.';
+
+  @override
+  String get printingSettingsExtraFieldsLabel => 'حقول مخصصة';
+
+  @override
+  String get printingSettingsFieldAnalyticsWindow =>
+      'نافذة التحليلات (بالأشهر)';
+
+  @override
+  String get printingSettingsFieldLowStock => 'حد المخزون المنخفض';
+
+  @override
+  String get printingSettingsFieldRetention => 'مدة الاحتفاظ بالسجل (بالأشهر)';
+
+  @override
+  String get printingSettingsGeneralSectionAnalytics => 'التحليلات والسجل';
+
+  @override
+  String get printingSettingsGeneralSectionIntegrations => 'التكاملات';
+
+  @override
+  String get printingSettingsGeneralSectionStock => 'إدارة المخزون';
+
+  @override
+  String get printingSettingsLoading => 'جارٍ تحميل الإعدادات…';
+
+  @override
+  String get printingSettingsLowStockHelper =>
+      'يتم وضع علامة «منخفض» على البكرات التي تنخفض عن هذه النسبة (يولّد تنبيه printing.spool.low).';
+
+  @override
+  String get printingSettingsMonthsRange => 'أدخل قيمة بين 1 و 120';
+
+  @override
+  String get printingSettingsMonthsRequired => 'أدخل عدد الأشهر';
+
+  @override
+  String get printingSettingsQuickLinks => 'روابط سريعة';
+
+  @override
+  String get printingSettingsSave => 'حفظ';
+
+  @override
+  String get printingSettingsSavedSnackbar => 'تم حفظ الإعدادات';
+
+  @override
+  String get printingSettingsSaveError => 'تعذّر حفظ الإعدادات. حاول مجدداً.';
+
+  @override
+  String get printingSettingsSheetDashboardEntry => 'عناصر لوحة المعلومات';
+
+  @override
+  String get printingSettingsSheetSettingsEntry => 'إعدادات الوحدة';
+
+  @override
+  String get printingSettingsSheetTitle => 'إعدادات الطباعة';
+
+  @override
+  String get printingSettingsTitle => 'إعدادات الطباعة';
+
+  @override
+  String get printingSettingsTooltip => 'الإعدادات';
+
+  @override
+  String get printingSettingsUnsavedBanner => 'لديك تغييرات غير محفوظة';
+
+  @override
+  String get printingSettingsUnsavedDiscard => 'تجاهل';
+
+  @override
+  String get printingSpendByQuarter => 'الإنفاق بالربع';
+
+  @override
+  String get printingSpendChartSemantics => 'مخطط خطي للإنفاق الفصلي';
+
+  @override
+  String get printingSpendChartTitle => 'الإنفاق الفصلي';
+
+  @override
+  String get printingSpendSection => 'الإنفاق';
+
+  @override
+  String get printingSpoolAddedSnackbar => 'تمت إضافة البكرة';
+
+  @override
+  String get printingSpoolArchived => 'مؤرشفة';
+
+  @override
+  String printingSpoolAutoArchivedSnackbar(String name) {
+    return 'الملف \"$name\" مؤرشف تلقائياً (فارغ)';
+  }
+
+  @override
+  String get printingSpoolCardAutoArchived => 'مؤرشف تلقائياً';
+
+  @override
+  String get printingSpoolCardAutoArchivedTooltip =>
+      'تمت أرشفة البكرة تلقائياً عند نفاذها';
+
+  @override
+  String printingSpoolCardSemanticsRemaining(Object name, Object remaining) {
+    return '$name، $remainingغ متبقية';
+  }
+
+  @override
+  String get printingSpoolCardUserArchived => 'مؤرشف';
+
+  @override
+  String get printingSpoolCardUserArchivedTooltip => 'تمت أرشفة البكرة يدوياً';
+
+  @override
+  String get printingSpoolDeletedSnackbar => 'تم حذف البكرة';
+
+  @override
+  String get printingSpoolDetail => 'تفاصيل البكرة';
+
+  @override
+  String get printingSpoolDetailFallbackTitle => 'تفاصيل البكرة';
+
+  @override
+  String get printingSpoolEditMenu => 'Edit Spool';
+
+  @override
+  String get printingSpoolEditTooltip => 'Edit this spool';
+
+  @override
+  String get printingSpoolLabelLoadError => 'تعذّر تحميل الملصق';
+
+  @override
+  String get printingSpoolLabelLoading => 'جارٍ تحميل الملصق…';
+
+  @override
+  String get printingSpoolLabelMenu => 'ملصق البكرة';
+
+  @override
+  String get printingSpoolLabelPrint => 'طباعة';
+
+  @override
+  String get printingSpoolLabelPrintError => 'تعذّر الإرسال إلى الطابعة';
+
+  @override
+  String get printingSpoolLabelPrintSent => 'تم الإرسال إلى الطابعة الافتراضية';
+
+  @override
+  String get printingSpoolLabelSave => 'حفظ';
+
+  @override
+  String get printingSpoolLabelSaveError => 'تعذّر حفظ الملصق';
+
+  @override
+  String get printingSpoolLabelTitle => 'ملصق البكرة';
+
+  @override
+  String get printingSpoolLocation => 'الموقع';
+
+  @override
+  String get printingSpoolLotNumber => 'رقم الدفعة';
+
+  @override
+  String get printingSpoolLowStock => 'مخزون منخفض';
+
+  @override
+  String get printingSpoolNotes => 'ملاحظات';
+
+  @override
+  String get printingSpoolNotFound => 'البكرة غير موجودة.';
+
+  @override
+  String get printingSpoolNotFoundAction => 'الرجوع';
+
+  @override
+  String get printingSpoolOpenedAt => 'تاريخ الفتح';
+
+  @override
+  String get printingSpoolPercentRemaining => 'المتبقي';
+
+  @override
+  String get printingSpoolPrice => 'السعر';
+
+  @override
+  String get printingSpoolPurchaseDate => 'تاريخ الشراء';
+
+  @override
+  String get printingSpools => 'البكرات';
+
+  @override
+  String get printingSpoolSaveErrorSnackbar => 'تعذّر حفظ البكرة. حاول مجدداً.';
+
+  @override
+  String get printingSpoolsWidgetEmpty => 'لا توجد بكرات نشطة.';
+
+  @override
+  String get printingSpoolsWidgetHeader => 'طباعة ثلاثية الأبعاد';
+
+  @override
+  String get printingSpoolsWidgetViewAll => 'عرض الكل';
+
+  @override
+  String get printingSpoolUnknownFilament => 'خيط غير معروف';
+
+  @override
+  String get printingSpoolUpdatedSnackbar => 'Spool updated';
+
+  @override
+  String get printingSpoolVolume => 'الحجم (مل)';
+
+  @override
+  String get printingSpoolWeight => 'الوزن الإجمالي (غ)';
+
+  @override
+  String get printingSpoolWeightRemaining => 'الوزن المتبقي (غ)';
+
+  @override
+  String get printingSpoolWeightUsed => 'الوزن المستخدم (غ)';
+
+  @override
+  String get printingStatsActive => 'نشط';
+
+  @override
+  String get printingStatsSuccessRate => 'معدل النجاح';
+
+  @override
+  String get printingStatsTotalSpend => 'إجمالي الإنفاق';
+
+  @override
+  String get printingStatsTotalSpools => 'إجمالي البكرات';
+
+  @override
+  String get printingStatsWeightUsed => 'الوزن المستخدم';
+
+  @override
+  String get printingSuccessRate => 'نسبة النجاح';
+
+  @override
+  String get printingTotalJobs => 'إجمالي المهام';
+
+  @override
+  String get printingTotalSpend => 'إجمالي الإنفاق';
+
+  @override
+  String get printingTranslucent => 'Translucent';
+
+  @override
+  String get printingTriStateNotSet => 'Not specified';
+
+  @override
+  String get printingUnknownMaterial => 'Unknown Material';
+
+  @override
+  String get printingValidationNoMaterial => 'اختر فتيلاً';
+
+  @override
+  String get printingValidationNoWeight => 'أدخل الوزن الأولي';
+
+  @override
+  String get printingValidationWeightExceeds => 'يجب ألا يتجاوز الوزن الأولي';
+
+  @override
+  String get printingViewKanban => 'Kanban View';
+
+  @override
+  String get printingViewList => 'List View';
+
+  @override
+  String get printingViscosity => 'اللزوجة';
+
+  @override
+  String get printingWavelength => 'الطول الموجي (نم)';
+
+  @override
+  String printingWeightAdjustCapacityHint(
+    String max,
+    String total,
+    String used,
+  ) {
+    return 'السعة المتبقية: $max غ (من إجمالي $total غ، مستهلك $used غ)';
+  }
+
+  @override
+  String get printingWeightAdjustDismiss => 'إغلاق';
+
+  @override
+  String get printingWeightAdjustError => 'تعذّر تحديث الوزن. حاول مجدداً.';
+
+  @override
+  String get printingWeightAdjustErrorBelowTare =>
+      'يجب أن يتجاوز الوزن الإجمالي وزن الملف الفارغ';
+
+  @override
+  String get printingWeightAdjustErrorChooseOne =>
+      'اختر واحدًا من: الوزن أو الطول';
+
+  @override
+  String get printingWeightAdjustErrorConflict =>
+      'تم تعديل الملف من قبل عملية أخرى. إعادة المحاولة؟';
+
+  @override
+  String get printingWeightAdjustErrorConflictFinal =>
+      'تعذر تطبيق التغيير. أغلق الورقة وحاول مرة أخرى.';
+
+  @override
+  String get printingWeightAdjustErrorGeneric =>
+      'قيمة غير صالحة. تحقق من الإدخال وحاول مرة أخرى.';
+
+  @override
+  String get printingWeightAdjustErrorNegative =>
+      'يجب أن تكون القيمة غير سالبة';
+
+  @override
+  String get printingWeightAdjustFieldGrossWeight => 'الوزن الإجمالي (غ)';
+
+  @override
+  String get printingWeightAdjustFieldLabel => 'الوزن الجديد (غ)';
+
+  @override
+  String get printingWeightAdjustFieldLengthUsed => 'الطول المستخدم (مم)';
+
+  @override
+  String get printingWeightAdjustFieldWeightUsed => 'الوزن المستخدم (غ)';
+
+  @override
+  String printingWeightAdjustHelperDensity(String density, String diameter) {
+    return 'كثافة الفيلامنت: $density غ/سم³، القطر: $diameter مم';
+  }
+
+  @override
+  String printingWeightAdjustHelperTare(String tare) {
+    return 'وزن الملف الفارغ: $tare غ';
+  }
+
+  @override
+  String get printingWeightAdjustModeByLength => 'بالطول';
+
+  @override
+  String get printingWeightAdjustModeByWeight => 'بالوزن (مستخدم)';
+
+  @override
+  String get printingWeightAdjustModeFromScale => 'من الميزان';
+
+  @override
+  String get printingWeightAdjustNotesLabel => 'ملاحظات (اختياري)';
+
+  @override
+  String printingWeightAdjustOverCapSnackbar(String max) {
+    return 'الوزن المتبقي الأقصى هو $max غ';
+  }
+
+  @override
+  String get printingWeightAdjustRetry => 'إعادة المحاولة';
+
+  @override
+  String get printingWeightAdjustSave => 'حفظ الوزن';
+
+  @override
+  String get printingWeightAdjustSubmitRecord => 'تسجيل القراءة';
+
+  @override
+  String printingWeightAdjustSubmitUse(String mode) {
+    return 'استخدم $mode';
+  }
+
+  @override
+  String get printingWeightAdjustSuccess => 'تم تحديث الوزن';
+
+  @override
+  String get printingWeightAdjustTitle => 'ضبط الوزن';
+
+  @override
+  String printingWeightAdjustValidationCap(
+    String max,
+    String used,
+    String total,
+  ) {
+    return 'الحد الأقصى $max غ (مستهلك $used من $total)';
+  }
+
+  @override
+  String get printingWeightAdjustValidationPositive => 'أدخل رقماً موجباً';
+
+  @override
+  String get printingWeightAdjustValidationRequired => 'أدخل وزناً';
+
+  @override
+  String printingWeightGaugeSemantics(String remaining, String initial) {
+    return 'مقياس الوزن: $remainingغ من $initialغ متبقٍ';
+  }
+
+  @override
+  String get printingWeightHistoryEmpty =>
+      'لا توجد تغييرات في الوزن لهذه البكرة بعد.';
+
+  @override
+  String get printingWeightHistoryError => 'تعذّر تحميل السجل. حاول مرة أخرى.';
+
+  @override
+  String get printingWeightHistoryLoading => 'جارٍ تحميل السجل…';
+
+  @override
+  String get printingWeightHistoryLoadMore => 'تحميل المزيد';
+
+  @override
+  String printingWeightHistoryResultingWeight(String g) {
+    return '$g غ';
+  }
+
+  @override
+  String get printingWeightHistorySourceAutoTrack => 'تتبع تلقائي';
+
+  @override
+  String get printingWeightHistorySourceManual => 'يدوي';
+
+  @override
+  String get printingWeightHistorySourcePrintJob => 'مهمة طباعة';
+
+  @override
+  String get printingWeightHistoryTitle => 'سجل الوزن';
+
+  @override
+  String get printingWeightHistoryTooltip => 'سجل الوزن';
+
+  @override
+  String get printingWeightRemaining => 'الوزن المتبقي';
+
+  @override
+  String get printingWidgetConsumptionTitle => 'الاستهلاك الشهري';
+
+  @override
+  String get printingWidgetCostByMaterialTitle => 'تكلفة الغرام حسب المادة';
+
+  @override
+  String get printingWidgetSpendTitle => 'الإنفاق الفصلي';
+
+  @override
+  String get printingWidgetStatCardsTitle => 'إحصائيات ملخّصة';
+
+  @override
+  String get printingWidgetTimeByMaterialTitle => 'وقت الطباعة حسب المادة';
+
+  @override
+  String get printingWidgetTimeByPrinterNoCompleted =>
+      'لا توجد مطبوعات مكتملة بعد';
+
+  @override
+  String get printingWidgetTimeByPrinterNoPrinters =>
+      'لا توجد طابعات مسجلة بعد';
+
+  @override
+  String get printingWidgetTimeByPrinterTitle => 'وقت الطباعة حسب الطابعة';
+
+  @override
+  String get printingWidgetUsageByTypeTitle => 'البكرات حسب المادة';
+
+  @override
+  String get printLabelTooltip => 'Print label';
+
+  @override
+  String get printQrTooltip => 'Print QR label';
+
+  @override
+  String get privacyPolicyLabel => 'سياسة الخصوصية';
+
+  @override
+  String get profile => 'الملف الشخصي';
+
+  @override
+  String get profileError =>
+      'تعذّر على هومي تحميل ملفك الشخصي. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get profileLoading => 'جارٍ تحميل الملف الشخصي...';
+
+  @override
+  String get profilePlaceholderBody =>
+      'ستظهر تفاصيل الملف الشخصي وعناصر التحكم بالحساب هنا بعد مرحلة الملف الشخصي.';
+
+  @override
+  String get profilePlaceholderTitle => 'الملف الشخصي قريبًا';
+
+  @override
+  String get profileRetry => 'إعادة تحميل الملف الشخصي';
+
+  @override
+  String get profileSavedNote => 'تم تحديث الملف الشخصي بنجاح.';
+
+  @override
+  String get profileTitle => 'الملف الشخصي';
+
+  @override
+  String get purchaseDateLabel => 'تاريخ الشراء';
+
+  @override
+  String get purchaseSection => 'الشراء';
+
+  @override
+  String qrCodeSemantic(String itemName) {
+    return 'رمز QR لـ $itemName';
+  }
+
+  @override
+  String get qrLabelSaveError => 'تعذر حفظ الملصق. تحقّق من أذونات التخزين.';
+
+  @override
+  String get qrLabelSaveSuccess => 'تم حفظ ملصق QR في المعرض';
+
+  @override
+  String get qrLabelSaveToGallery => 'حفظ في المعرض';
+
+  @override
+  String get qrLabelShare => 'مشاركة';
+
+  @override
+  String get qrLabelShareError => 'تعذر مشاركة الملصق.';
+
+  @override
+  String get qrLabelTitle => 'ملصق QR';
+
+  @override
+  String get qrPrintError => 'Could not open print dialog. Try again.';
+
+  @override
+  String get quantity => 'الكمية';
+
+  @override
+  String get quantityPatchError =>
+      'Could not update quantity. Changes reverted.';
+
+  @override
+  String get quickActionsTitle => 'إجراءات سريعة';
+
+  @override
+  String get quickCreateItem => 'عنصر جديد';
+
+  @override
+  String get quickCreateLocation => 'موقع جديد';
+
+  @override
+  String get quickCreatePantryFood => 'طعام جديد';
+
+  @override
+  String get quickCreatePantrySupplies => 'مستلزمات جديدة';
+
+  @override
+  String get quickCreateRecipe => 'وصفة جديدة';
+
+  @override
+  String get quickCreateShoppingList => 'قائمة تسوق جديدة';
+
+  @override
+  String get quickCreateTag => 'وسم جديد';
+
+  @override
+  String get quickCreateTitle => 'إنشاء جديد';
+
+  @override
+  String get recipeAddToListAction => 'إضافة إلى القائمة';
+
+  @override
+  String get recipeAddToListAll => 'كل المكونات';
+
+  @override
+  String get recipeAddToListFailure =>
+      'تعذرت إضافة المكونات. راجع القيم وحاول مرة أخرى.';
+
+  @override
+  String get recipeAddToListIngredientsLabel => 'المكونات';
+
+  @override
+  String get recipeAddToListMissing => 'المفقودة فقط';
+
+  @override
+  String get recipeAddToListModeLabel => 'ما الذي تريد إضافته؟';
+
+  @override
+  String get recipeAddToListNoActiveLists =>
+      'لا توجد قوائم تسوق نشطة. أنشئ قائمة أولًا.';
+
+  @override
+  String get recipeAddToListQuantityInvalid => 'أدخل صفرًا أو رقمًا موجبًا.';
+
+  @override
+  String get recipeAddToListQuantityLabel => 'الكمية';
+
+  @override
+  String get recipeAddToListSelected => 'المحددة فقط';
+
+  @override
+  String get recipeAddToListServingsInvalid => 'أدخل عددًا صحيحًا أكبر من صفر.';
+
+  @override
+  String get recipeAddToListServingsLabel => 'الحصص';
+
+  @override
+  String get recipeAddToListShoppingListLabel => 'قائمة التسوق';
+
+  @override
+  String recipeAddToListSummary(int created, int skipped) {
+    return 'تمت إضافة $created وتخطي $skipped';
+  }
+
+  @override
+  String get recipeAddToListTitle => 'إضافة المكونات إلى قائمة تسوق';
+
+  @override
+  String get recipeAddToShoppingList => 'إضافة إلى قائمة التسوق';
+
+  @override
+  String recipeCardSemantics(
+    String name,
+    String readiness,
+    String coverage,
+    String missing,
+  ) {
+    return '$name. $readiness. $coverage. $missing.';
+  }
+
+  @override
+  String recipeCardSemanticsWithoutReadiness(String name) {
+    return '$name.';
+  }
+
+  @override
+  String recipeCoverageLabel(int percent) {
+    return '$percent% in pantry';
+  }
+
+  @override
+  String get recipeCreateCancel => 'إلغاء';
+
+  @override
+  String get recipeCreateCategoryLoadFailed =>
+      'تعذر تحميل الفئات. سيبقى اختيارك الحالي محفوظًا.';
+
+  @override
+  String get recipeCreateCategoryLoading => 'جارٍ تحميل الفئات…';
+
+  @override
+  String get recipeCreateCategoryNone => 'بدون فئة';
+
+  @override
+  String get recipeCreateCategoryUnavailable => 'الفئة الحالية';
+
+  @override
+  String get recipeCreateDeleteIngredientAction => 'حذف المكوّن';
+
+  @override
+  String get recipeCreateDeleteIngredientBody =>
+      'سيُزال هذا المكوّن من الوصفة. لا يمكن التراجع عن ذلك.';
+
+  @override
+  String get recipeCreateDeleteIngredientTitle => 'حذف المكوّن؟';
+
+  @override
+  String get recipeCreateDeleteIngredientTooltip => 'حذف المكوّن';
+
+  @override
+  String get recipeCreateDeleteStepAction => 'حذف الخطوة';
+
+  @override
+  String get recipeCreateDeleteStepBody =>
+      'ستُزال هذه الخطوة من الوصفة. لا يمكن التراجع عن ذلك.';
+
+  @override
+  String get recipeCreateDeleteStepTitle => 'حذف الخطوة؟';
+
+  @override
+  String get recipeCreateDeleteStepTooltip => 'حذف الخطوة';
+
+  @override
+  String get recipeCreateEditIngredientTooltip => 'تعديل المكوّن';
+
+  @override
+  String get recipeCreateEditStepTooltip => 'تعديل الخطوة';
+
+  @override
+  String get recipeCreateEditSubtitle =>
+      'حدّث تفاصيل الوصفة وأدر مكوناتها وخطواتها وصورها.';
+
+  @override
+  String get recipeCreateEditSuccess => 'تم تحديث الوصفة.';
+
+  @override
+  String get recipeCreateFieldCalories => 'السعرات الحرارية (كيلوكالوري)';
+
+  @override
+  String get recipeCreateFieldCaloriesHint => 'مثل: 450';
+
+  @override
+  String get recipeCreateFieldCarbs => 'الكربوهيدرات (غ)';
+
+  @override
+  String get recipeCreateFieldCategory => 'الفئة';
+
+  @override
+  String get recipeCreateFieldCook => 'وقت الطهي (دقيقة)';
+
+  @override
+  String get recipeCreateFieldCuisine => 'المطبخ';
+
+  @override
+  String get recipeCreateFieldCuisineHint => 'مثل: إيطالي';
+
+  @override
+  String get recipeCreateFieldDescription => 'الوصف';
+
+  @override
+  String get recipeCreateFieldFat => 'الدهون (غ)';
+
+  @override
+  String get recipeCreateFieldFiber => 'الألياف (غ)';
+
+  @override
+  String get recipeCreateFieldInstructions => 'طريقة التحضير';
+
+  @override
+  String get recipeCreateFieldInstructionsHint =>
+      'اكتب خطوات التحضير بالتفصيل…';
+
+  @override
+  String get recipeCreateFieldName => 'الاسم';
+
+  @override
+  String get recipeCreateFieldNoCategory => 'بلا فئة';
+
+  @override
+  String get recipeCreateFieldNotes => 'ملاحظات ونصائح';
+
+  @override
+  String get recipeCreateFieldNotesHint => 'أضف ملاحظات أو بدائل أو تنويعات…';
+
+  @override
+  String get recipeCreateFieldNutrition => 'القيم الغذائية (لكل حصة)';
+
+  @override
+  String get recipeCreateFieldPrep => 'وقت التحضير (دقيقة)';
+
+  @override
+  String get recipeCreateFieldProtein => 'البروتين (غ)';
+
+  @override
+  String get recipeCreateFieldServings => 'عدد الحصص';
+
+  @override
+  String get recipeCreateFieldSodium => 'الصوديوم (ملغ)';
+
+  @override
+  String get recipeCreateFieldSugar => 'السكر (غ)';
+
+  @override
+  String get recipeCreateImportFailed => 'فشل الاستيراد. حاول مرة أخرى.';
+
+  @override
+  String get recipeCreateImporting => 'جارٍ الاستيراد…';
+
+  @override
+  String get recipeCreateImportJsonAction => 'استيراد';
+
+  @override
+  String get recipeCreateImportJsonHint => 'ألصق بيانات JSON للوصفة هنا…';
+
+  @override
+  String get recipeCreateImportPreview => 'معاينة';
+
+  @override
+  String get recipeCreateImportRecipe => 'استيراد الوصفة';
+
+  @override
+  String get recipeCreateImportUrl => 'رابط الوصفة';
+
+  @override
+  String get recipeCreateImportUrlHint => 'ألصق رابط الوصفة…';
+
+  @override
+  String get recipeCreateImportUrlInvalid => 'أدخل رابط HTTP أو HTTPS صالحًا.';
+
+  @override
+  String get recipeCreateIngredientName => 'الاسم';
+
+  @override
+  String get recipeCreateIngredientQty => 'الكمية';
+
+  @override
+  String get recipeCreateIngredientUnit => 'الوحدة';
+
+  @override
+  String get recipeCreateInstructionsRequired => 'التعليمات مطلوبة.';
+
+  @override
+  String get recipeCreateJsonEmpty => 'ألصق بيانات JSON للوصفة قبل الاستيراد.';
+
+  @override
+  String get recipeCreateJsonInvalid =>
+      'بيانات JSON غير صالحة أو لا تطابق تنسيق استيراد الوصفة.';
+
+  @override
+  String get recipeCreateJsonLabel => 'JSON الوصفة';
+
+  @override
+  String get recipeCreateJsonSectionBody =>
+      'ألصق كائن استيراد وصفة يطابق عقد الخادم الحالي.';
+
+  @override
+  String get recipeCreateJsonSectionTitle => 'استيراد بيانات وصفة منظمة';
+
+  @override
+  String get recipeCreateKeep => 'إبقاء';
+
+  @override
+  String get recipeCreateMoreActions => 'إجراءات إضافية';
+
+  @override
+  String get recipeCreatePickIngredient => 'إضافة مكوّن';
+
+  @override
+  String get recipeCreatePreviewing => 'جارٍ جلب المعاينة…';
+
+  @override
+  String get recipeCreatePreviewPartialBody =>
+      'تمكنا من جلب العنوان والصورة فقط تلقائيًا. أكمل المكونات والخطوات أدناه.';
+
+  @override
+  String get recipeCreatePreviewPartialWarning => 'استخراج جزئي — راجع بعناية';
+
+  @override
+  String get recipeCreateRemoveIngredient => 'إزالة المكوّن';
+
+  @override
+  String get recipeCreateReorderStepTooltip => 'اسحب لإعادة ترتيب الخطوة';
+
+  @override
+  String get recipeCreateRequired => 'مطلوب';
+
+  @override
+  String get recipeCreateRequiredFieldSemantics => 'حقل مطلوب';
+
+  @override
+  String get recipeCreateSave => 'حفظ الوصفة';
+
+  @override
+  String get recipeCreateSaveFailed => 'تعذر حفظ التغييرات. حاول مرة أخرى.';
+
+  @override
+  String get recipeCreateSaving => 'جارٍ الحفظ…';
+
+  @override
+  String get recipeCreateScrapeFailed =>
+      'تعذر جلب الوصفة من هذا الرابط. تحقق من الرابط وحاول مرة أخرى.';
+
+  @override
+  String get recipeCreateSectionBasics => 'تفاصيل الوصفة';
+
+  @override
+  String get recipeCreateSectionBasicsBody =>
+      'أضف الاسم والوصف وتعليمات الطهي.';
+
+  @override
+  String get recipeCreateSectionClassification => 'التصنيف';
+
+  @override
+  String get recipeCreateSectionClassificationBody =>
+      'نظّم الوصفة حسب الفئة والمطبخ.';
+
+  @override
+  String get recipeCreateSectionDetails => 'تفاصيل الوصفة';
+
+  @override
+  String get recipeCreateSectionNotesBody =>
+      'أضف البدائل أو التنويعات أو أي ملاحظات مفيدة.';
+
+  @override
+  String get recipeCreateSectionNutritionBody => 'قيم غذائية اختيارية لكل حصة.';
+
+  @override
+  String get recipeCreateSectionTiming => 'الحصص والوقت';
+
+  @override
+  String get recipeCreateSectionTimingBody =>
+      'حدّد عدد الحصص ووقت التحضير ووقت الطهي.';
+
+  @override
+  String get recipeCreateStepsEmpty => 'لا توجد خطوات بعد.';
+
+  @override
+  String get recipeCreateSubtitle =>
+      'أضف المعلومات الأساسية أولًا، ثم حسّن المكونات والخطوات والصور لاحقًا.';
+
+  @override
+  String get recipeCreateTabImportJson => 'استيراد JSON';
+
+  @override
+  String get recipeCreateTabImportUrl => 'استيراد من رابط';
+
+  @override
+  String get recipeCreateTabManual => 'إدخال يدوي';
+
+  @override
+  String get recipeCreateTagAdd => 'إضافة وسم…';
+
+  @override
+  String get recipeCreateTagAddAction => 'إضافة وسم';
+
+  @override
+  String get recipeCreateTagChip => 'الوسوم';
+
+  @override
+  String get recipeCreateTitle => 'وصفة جديدة';
+
+  @override
+  String get recipeCreateUpdatedSuccess => 'تم تحديث الوصفة.';
+
+  @override
+  String get recipeCreateUrlInvalid => 'أدخل رابط HTTP أو HTTPS صالحًا.';
+
+  @override
+  String get recipeCreateUrlSectionBody =>
+      'ألصق رابط وصفة عامًا، وراجع التفاصيل المستخرجة، ثم استورد الوصفة.';
+
+  @override
+  String get recipeCreateUrlSectionTitle => 'الاستيراد من صفحة وصفة';
+
+  @override
+  String get recipeCreateValidationNonNegative => 'أدخل صفرًا أو رقمًا موجبًا.';
+
+  @override
+  String get recipeCreateValidationNonNegativeNumber =>
+      'أدخل رقمًا يساوي 0 أو أكثر.';
+
+  @override
+  String get recipeCreateValidationNonNegativeWholeNumber =>
+      'أدخل عددًا صحيحًا يساوي 0 أو أكثر.';
+
+  @override
+  String get recipeCreateValidationNumber => 'أدخل رقمًا صالحًا.';
+
+  @override
+  String get recipeCreateValidationPositive => 'أدخل رقمًا أكبر من صفر.';
+
+  @override
+  String get recipeCreateValidationPositiveWholeNumber =>
+      'أدخل عددًا صحيحًا أكبر من 0.';
+
+  @override
+  String get recipeCreateValidationWholeNumber => 'أدخل عددًا صحيحًا.';
+
+  @override
+  String get recipeDetailActions => 'إجراءات الوصفة';
+
+  @override
+  String get recipeDetailAdd => 'إضافة';
+
+  @override
+  String get recipeDetailAddToPlan => 'إضافة إلى خطة الوجبات';
+
+  @override
+  String get recipeDetailAddToPlanDialogDesc =>
+      'جدول هذه الوصفة لتاريخ ووجبة محددين.';
+
+  @override
+  String get recipeDetailAddToPlanDialogTitle => 'إضافة إلى خطة الوجبات';
+
+  @override
+  String get recipeDetailAddToPlanError =>
+      'تعذرت إضافة الوصفة إلى خطة الوجبات. حاول مرة أخرى.';
+
+  @override
+  String get recipeDetailAddToPlanSuccess => 'تمت الإضافة إلى خطة الوجبات';
+
+  @override
+  String get recipeDetailCancel => 'إلغاء';
+
+  @override
+  String get recipeDetailCarbs => 'الكربوهيدرات (غ)';
+
+  @override
+  String get recipeDetailCook => 'الطهي';
+
+  @override
+  String get recipeDetailCoverPlaceholder => 'لا توجد صورة غلاف';
+
+  @override
+  String get recipeDetailDelete => 'حذف';
+
+  @override
+  String get recipeDetailDeletedSuccess => 'تم حذف الوصفة';
+
+  @override
+  String get recipeDetailDeleteFailed => 'تعذر حذف الوصفة. حاول مرة أخرى.';
+
+  @override
+  String recipeDetailDeleteIngredientBody(String name) {
+    return 'ستتم إزالة «$name» من هذه الوصفة.';
+  }
+
+  @override
+  String get recipeDetailDeleteIngredientConfirm => 'حذف المكوّن';
+
+  @override
+  String recipeDetailDeleteIngredientTitle(String name) {
     return 'حذف «$name»؟';
   }
 
   @override
-  String get shoppingDeleteAisleContent =>
-      'لن تُجمع العناصر المرتبطة بهذا الممر هنا بعد الآن. لا يمكن التراجع عن هذا الإجراء.';
+  String recipeDetailDeleteIngredientTooltip(String name) {
+    return 'حذف $name';
+  }
 
   @override
-  String get shoppingAisleDeleted => 'تم حذف الممر.';
+  String get recipeDetailDeleteRecipe => 'حذف الوصفة';
 
   @override
-  String get shoppingAisleDeleteFailed => 'تعذّر حذف الممر. حاول مرة أخرى.';
+  String get recipeDetailDeleteRecipeBody =>
+      'سيؤدي هذا إلى حذف الوصفة وجميع بياناتها نهائيًا. لا يمكن التراجع عن ذلك.';
 
   @override
-  String get shoppingAisleReorderFailed =>
-      'تعذّر حفظ ترتيب الممرات. حاول مرة أخرى.';
+  String get recipeDetailDeleteRecipeConfirm => 'حذف الوصفة';
 
   @override
-  String shoppingMappedCategoriesCount(int count) {
+  String get recipeDetailDeleteRecipeKeep => 'الاحتفاظ بالوصفة';
+
+  @override
+  String recipeDetailDeleteStepBody(int number) {
+    return 'ستتم إزالة الخطوة $number من هذه الوصفة.';
+  }
+
+  @override
+  String get recipeDetailDeleteStepConfirm => 'حذف الخطوة';
+
+  @override
+  String recipeDetailDeleteStepTitle(int number) {
+    return 'حذف الخطوة $number؟';
+  }
+
+  @override
+  String recipeDetailDeleteStepTooltip(int number) {
+    return 'حذف الخطوة $number';
+  }
+
+  @override
+  String recipeDetailDragStep(int number) {
+    return 'إعادة ترتيب الخطوة $number';
+  }
+
+  @override
+  String get recipeDetailEdit => 'تعديل';
+
+  @override
+  String recipeDetailEditIngredientTooltip(String name) {
+    return 'تعديل $name';
+  }
+
+  @override
+  String get recipeDetailEditNotes => 'تعديل الملاحظات';
+
+  @override
+  String recipeDetailEditStepTooltip(int number) {
+    return 'تعديل الخطوة $number';
+  }
+
+  @override
+  String get recipeDetailError => 'تعذر تحميل الوصفة.';
+
+  @override
+  String get recipeDetailFat => 'الدهون (غ)';
+
+  @override
+  String get recipeDetailFavoriteAdd => 'إضافة إلى المفضلة';
+
+  @override
+  String get recipeDetailFavoriteRemove => 'إزالة من المفضلة';
+
+  @override
+  String get recipeDetailFiber => 'الألياف (غ)';
+
+  @override
+  String get recipeDetailIngredientAvailable => 'متوفر';
+
+  @override
+  String get recipeDetailIngredientLinkFood => 'Linked to food';
+
+  @override
+  String get recipeDetailIngredientLinkSupplies => 'Linked to supplies';
+
+  @override
+  String get recipeDetailIngredientMissing => 'مفقود';
+
+  @override
+  String get recipeDetailIngredientOptional => 'اختياري';
+
+  @override
+  String get recipeDetailIngredientPartial => 'متوفر جزئيًا';
+
+  @override
+  String get recipeDetailIngredients => 'المكونات';
+
+  @override
+  String get recipeDetailIngredientsEmpty => 'لا توجد مكونات بعد.';
+
+  @override
+  String get recipeDetailInstructions => 'التعليمات';
+
+  @override
+  String get recipeDetailKeep => 'إبقاء';
+
+  @override
+  String get recipeDetailLoading => 'جارٍ تحميل الوصفة…';
+
+  @override
+  String get recipeDetailMealPlanDate => 'التاريخ';
+
+  @override
+  String get recipeDetailMealPlanMeal => 'الوجبة';
+
+  @override
+  String get recipeDetailMealPlanNotes => 'ملاحظات (اختياري)';
+
+  @override
+  String get recipeDetailMealPlanNotesHint => 'مثال: استخدام بقايا الدجاج';
+
+  @override
+  String get recipeDetailNotes => 'ملاحظات ونصائح';
+
+  @override
+  String get recipeDetailNotesEmpty => 'لا توجد ملاحظات بعد.';
+
+  @override
+  String get recipeDetailNotesSaveFailed =>
+      'تعذر حفظ الملاحظات. ما زالت تعديلاتك موجودة.';
+
+  @override
+  String get recipeDetailNotesSaveSuccess => 'تم حفظ الملاحظات';
+
+  @override
+  String get recipeDetailNutritionFacts => 'القيم الغذائية';
+
+  @override
+  String get recipeDetailOpenCoverPhoto => 'فتح صورة الغلاف';
+
+  @override
+  String recipeDetailOpenRelatedRecipe(String name) {
+    return 'فتح الوصفة المرتبطة $name';
+  }
+
+  @override
+  String recipeDetailOpenStepPhoto(int number) {
+    return 'فتح صورة الخطوة $number';
+  }
+
+  @override
+  String get recipeDetailPrep => 'التحضير';
+
+  @override
+  String get recipeDetailProtein => 'البروتين (غ)';
+
+  @override
+  String get recipeDetailRefreshError =>
+      'تعذر تحديث بعض بيانات الوصفة. ما زالت المعلومات المحمّلة سابقًا معروضة.';
+
+  @override
+  String get recipeDetailRelatedEmpty => 'لا توجد وصفات مرتبطة بعد.';
+
+  @override
+  String get recipeDetailRelatedRecipes => 'وصفات مرتبطة';
+
+  @override
+  String get recipeDetailRetry => 'إعادة المحاولة';
+
+  @override
+  String get recipeDetailSave => 'حفظ';
+
+  @override
+  String get recipeDetailSaveNotes => 'حفظ الملاحظات';
+
+  @override
+  String get recipeDetailServings => 'الحصص';
+
+  @override
+  String get recipeDetailSodium => 'الصوديوم (ملغ)';
+
+  @override
+  String get recipeDetailSourceImported => 'مستوردة';
+
+  @override
+  String get recipeDetailSourceManual => 'يدوية';
+
+  @override
+  String get recipeDetailSourceUrl => 'من رابط';
+
+  @override
+  String get recipeDetailStatCalories => 'سعرة';
+
+  @override
+  String get recipeDetailStatCuisine => 'المطبخ';
+
+  @override
+  String get recipeDetailStatTotalTime => 'الوقت الإجمالي';
+
+  @override
+  String recipeDetailStepNumber(int number) {
+    return 'الخطوة $number';
+  }
+
+  @override
+  String get recipeDetailSteps => 'الخطوات';
+
+  @override
+  String get recipeDetailStepsEmpty => 'لا توجد خطوات بعد.';
+
+  @override
+  String get recipeDetailSugar => 'السكر (غ)';
+
+  @override
+  String get recipeDetailTags => 'الوسوم';
+
+  @override
+  String get recipeEditSubtitle =>
+      'حدّث تفاصيل الوصفة وأدر مكوناتها وخطواتها ومعرض صورها.';
+
+  @override
+  String get recipeEditTitle => 'تعديل الوصفة';
+
+  @override
+  String get recipeFavoriteAction => 'المفضلة';
+
+  @override
+  String get recipeGalleryAdd => 'إضافة صورة';
+
+  @override
+  String get recipeGalleryCancel => 'إلغاء';
+
+  @override
+  String get recipeGalleryCaptionHint => 'وصف الصورة (اختياري)';
+
+  @override
+  String get recipeGalleryCaptionSaveFailed =>
+      'تعذر حفظ وصف الصورة. حاول مرة أخرى.';
+
+  @override
+  String get recipeGalleryConfirmDeleteBody =>
+      'سيتم حذف هذه الصورة من معرض الوصفة.';
+
+  @override
+  String get recipeGalleryConfirmDeleteTitle => 'حذف الصورة؟';
+
+  @override
+  String get recipeGalleryCover => 'غلاف';
+
+  @override
+  String get recipeGalleryDelete => 'حذف الصورة';
+
+  @override
+  String get recipeGalleryDeleteFailed => 'تعذر حذف الصورة. حاول مرة أخرى.';
+
+  @override
+  String get recipeGalleryEditCaption => 'تعديل الوصف';
+
+  @override
+  String get recipeGalleryMoveEarlier => 'نقل إلى موضع أسبق';
+
+  @override
+  String get recipeGalleryMoveLater => 'نقل إلى موضع لاحق';
+
+  @override
+  String get recipeGalleryMoveNext => 'نقل الصورة إلى الأمام';
+
+  @override
+  String get recipeGalleryMovePrevious => 'نقل الصورة إلى الخلف';
+
+  @override
+  String get recipeGalleryPhotoActions => 'إجراءات الصورة';
+
+  @override
+  String recipeGalleryPhotoLabel(int number) {
+    return 'صورة الوصفة $number';
+  }
+
+  @override
+  String recipeGalleryPhotoSemantics(int index) {
+    return 'صورة الوصفة $index';
+  }
+
+  @override
+  String get recipeGalleryReorderHint =>
+      'اضغط مطولاً للقائمة، استخدم الأسهم للترتيب';
+
+  @override
+  String get recipeGalleryReplaceFailed =>
+      'تعذر استبدال الصورة. حاول مرة أخرى.';
+
+  @override
+  String get recipeGalleryReplaceImage => 'استبدال الصورة';
+
+  @override
+  String get recipeGalleryReplaceSuccess => 'تم استبدال الصورة';
+
+  @override
+  String get recipeGallerySave => 'حفظ';
+
+  @override
+  String get recipeGallerySetCover => 'تعيين كغلاف';
+
+  @override
+  String get recipeGallerySetCoverFailed => 'تعذر تعيين صورة الغلاف.';
+
+  @override
+  String get recipeGalleryTitle => 'المعرض';
+
+  @override
+  String get recipeGalleryUploadFailed => 'تعذر رفع الصورة. حاول مرة أخرى.';
+
+  @override
+  String get recipeGalleryUploadSuccess => 'تم رفع الصورة';
+
+  @override
+  String get recipeIngredientAdd => 'إضافة';
+
+  @override
+  String get recipeIngredientAddTitle => 'إضافة مكوّن';
+
+  @override
+  String get recipeIngredientAvailabilityAvailable => 'متوفر';
+
+  @override
+  String get recipeIngredientAvailabilityMissing => 'غير متوفر';
+
+  @override
+  String get recipeIngredientAvailabilityPartial => 'متوفر جزئيًا';
+
+  @override
+  String get recipeIngredientChangeLink => 'تغيير';
+
+  @override
+  String get recipeIngredientEditCancel => 'إلغاء';
+
+  @override
+  String get recipeIngredientEditChange => 'تغيير';
+
+  @override
+  String get recipeIngredientEditClearSearch => 'مسح البحث';
+
+  @override
+  String get recipeIngredientEditFood => 'طعام';
+
+  @override
+  String get recipeIngredientEditLinkFoodTitle => 'ربط عنصر غذائي';
+
+  @override
+  String get recipeIngredientEditLinkSuppliesTitle => 'ربط عنصر من المستلزمات';
+
+  @override
+  String get recipeIngredientEditLinkTitle => 'الربط بالمخزون';
+
+  @override
+  String get recipeIngredientEditName => 'الاسم';
+
+  @override
+  String get recipeIngredientEditNoItemSelected => 'لم يتم تحديد عنصر';
+
+  @override
+  String get recipeIngredientEditNoMatches => 'لم يتم العثور على عناصر مطابقة.';
+
+  @override
+  String get recipeIngredientEditNone => 'بدون';
+
+  @override
+  String get recipeIngredientEditOptional => 'اختياري';
+
+  @override
+  String get recipeIngredientEditPick => 'اختيار';
+
+  @override
+  String get recipeIngredientEditQuantity => 'الكمية';
+
+  @override
+  String get recipeIngredientEditQuantityInvalid => 'أدخل كمية أكبر من 0.';
+
+  @override
+  String get recipeIngredientEditSaveAndAddAnother => 'حفظ وإضافة آخر';
+
+  @override
+  String get recipeIngredientEditSaveFailed =>
+      'تعذر حفظ المكوّن. حاول مرة أخرى.';
+
+  @override
+  String get recipeIngredientEditSearchFailed => 'تعذر البحث في عناصر المخزون.';
+
+  @override
+  String get recipeIngredientEditSearchFoodHint => 'ابحث في المواد الغذائية…';
+
+  @override
+  String get recipeIngredientEditSearchPrompt =>
+      'أدخل اسمًا للبحث في عناصر المخزون.';
+
+  @override
+  String get recipeIngredientEditSearchSuppliesHint => 'ابحث في المستلزمات…';
+
+  @override
+  String get recipeIngredientEditSupplies => 'مستلزمات';
+
+  @override
+  String get recipeIngredientEditTitle => 'تعديل المكوّن';
+
+  @override
+  String get recipeIngredientEditTitleAdd => 'إضافة مكوّن';
+
+  @override
+  String get recipeIngredientEditTitleEdit => 'تعديل المكوّن';
+
+  @override
+  String get recipeIngredientEditUnit => 'الوحدة';
+
+  @override
+  String get recipeIngredientEditUnlink => 'إلغاء الربط';
+
+  @override
+  String get recipeIngredientEditUnlinkedHelp =>
+      'غير مرتبط. ستوضح جاهزية الوصفة أن الربط مطلوب.';
+
+  @override
+  String get recipeIngredientLinkFoodTitle => 'ربط عنصر غذائي';
+
+  @override
+  String get recipeIngredientLinkNoMatches => 'لا توجد عناصر مطابقة.';
+
+  @override
+  String get recipeIngredientLinkSearchFailed =>
+      'تعذر البحث في عناصر المخزون. حاول مرة أخرى.';
+
+  @override
+  String get recipeIngredientLinkSearching => 'جارٍ البحث في العناصر';
+
+  @override
+  String get recipeIngredientLinkSearchPrompt => 'ابحث باسم العنصر.';
+
+  @override
+  String get recipeIngredientLinkSuppliesTitle => 'ربط عنصر من المستلزمات';
+
+  @override
+  String get recipeIngredientLinkTitle => 'الربط بالمخزون';
+
+  @override
+  String get recipeIngredientNameLabel => 'الاسم';
+
+  @override
+  String get recipeIngredientNameRequired => 'أدخل اسم المكوّن.';
+
+  @override
+  String get recipeIngredientNoLinkedItem => 'لم يتم اختيار عنصر';
+
+  @override
+  String get recipeIngredientPickLink => 'اختيار';
+
+  @override
+  String get recipeIngredientQuantityInvalid => 'أدخل صفرًا أو رقمًا موجبًا.';
+
+  @override
+  String get recipeIngredientQuantityLabel => 'الكمية';
+
+  @override
+  String get recipeIngredientSave => 'حفظ';
+
+  @override
+  String get recipeIngredientSaveFailed => 'تعذر حفظ المكوّن. حاول مرة أخرى.';
+
+  @override
+  String get recipeIngredientSearchFoodHint => 'البحث في المواد الغذائية…';
+
+  @override
+  String get recipeIngredientSearchSuppliesHint => 'البحث في المستلزمات…';
+
+  @override
+  String recipeIngredientsShort(int n) {
+    return '$n items';
+  }
+
+  @override
+  String get recipeIngredientsTitle => 'المكونات';
+
+  @override
+  String get recipeIngredientUnitLabel => 'الوحدة';
+
+  @override
+  String get recipeIngredientUnlinkedHelp =>
+      'هذا المكوّن غير مرتبط بالمخزون، لذلك قد تتطلب الجاهزية مراجعة يدوية.';
+
+  @override
+  String get recipeLinksAdd => 'إضافة رابط';
+
+  @override
+  String get recipeLinksClearSearch => 'مسح البحث';
+
+  @override
+  String get recipeLinksEmpty => 'لا توجد وصفات';
+
+  @override
+  String get recipeLinksLinkError => 'تعذر ربط هذه الوصفة. حاول مرة أخرى.';
+
+  @override
+  String get recipeLinksPickerSearchHint => 'بحث عن وصفات…';
+
+  @override
+  String get recipeLinksPickerTitle => 'ربط وصفة أخرى';
+
+  @override
+  String get recipeLinksSearchError => 'تعذر البحث في الوصفات. حاول مرة أخرى.';
+
+  @override
+  String get recipeLinksSearching => 'جارٍ البحث في الوصفات';
+
+  @override
+  String get recipeLinksSearchPrompt => 'ابحث باسم الوصفة لإضافة رابط.';
+
+  @override
+  String get recipeLinksUnlink => 'إلغاء الربط';
+
+  @override
+  String get recipeListClearSearch => 'Clear search';
+
+  @override
+  String get recipeListEmpty => 'No recipes yet';
+
+  @override
+  String get recipeListEmptyBody => 'Add your first recipe to get started.';
+
+  @override
+  String get recipeListEmptyCta => 'Add recipe';
+
+  @override
+  String get recipeListFilterApply => 'Apply';
+
+  @override
+  String get recipeListFilterApplyFailed =>
+      'Could not apply the filters. Try again.';
+
+  @override
+  String get recipeListFilterApplying => 'Applying…';
+
+  @override
+  String get recipeListFilterCategoriesFailed => 'Could not load categories.';
+
+  @override
+  String get recipeListFilterCategoriesLoading => 'Loading categories…';
+
+  @override
+  String get recipeListFilterCategory => 'Category';
+
+  @override
+  String get recipeListFilterCategoryAll => 'All categories';
+
+  @override
+  String get recipeListFilterClose => 'Close filters';
+
+  @override
+  String get recipeListFilteredEmpty => 'No matches';
+
+  @override
+  String get recipeListFilteredEmptyBody =>
+      'Try changing your search or filters.';
+
+  @override
+  String get recipeListFilteredEmptyCta => 'Clear search and filters';
+
+  @override
+  String get recipeListFilterFavorites => 'Favorites only';
+
+  @override
+  String get recipeListFilterReadiness => 'Readiness';
+
+  @override
+  String get recipeListFilterReadinessAll => 'All readiness';
+
+  @override
+  String get recipeListFilterReset => 'Reset';
+
+  @override
+  String get recipeListFilterSort => 'Sort';
+
+  @override
+  String get recipeListFilterSortRecent => 'Most Recent';
+
+  @override
+  String get recipeListFilterSortStocked => 'Best Stocked';
+
+  @override
+  String get recipeListFilterTagsEmpty => 'No tags available.';
+
+  @override
+  String get recipeListFilterTagsFailed => 'Could not load tags.';
+
+  @override
+  String get recipeListFilterTagsLoading => 'Loading tags…';
+
+  @override
+  String get recipeListFilterTitle => 'Filter recipes';
+
+  @override
+  String get recipeListFilterTooltip => 'تصفية';
+
+  @override
+  String get recipeListLoadFailed =>
+      'Could not load recipes. Check your connection and try again.';
+
+  @override
+  String get recipeListLoading => 'Loading recipes…';
+
+  @override
+  String get recipeListMealPlanTooltip => 'Open meal plan';
+
+  @override
+  String get recipeListQueryFailed =>
+      'The search or filters could not be updated.';
+
+  @override
+  String get recipeListRefreshFailed =>
+      'Recipes could not be refreshed. The previous results are still shown.';
+
+  @override
+  String get recipeListRefreshing => 'Refreshing recipes…';
+
+  @override
+  String recipeListResultsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count فئة مرتبطة',
-      many: '$count فئة مرتبطة',
-      few: '$count فئات مرتبطة',
-      two: 'فئتان مرتبطتان',
-      one: 'فئة واحدة مرتبطة',
-      zero: 'لا توجد فئات مرتبطة',
+      other: '$count recipes',
+      one: '1 recipe',
+      zero: 'No recipes',
     );
     return '$_temp0';
   }
 
   @override
-  String get shoppingAisleMappingLoadFailed =>
-      'تعذّر تحميل الفئات. حاول مرة أخرى.';
+  String get recipeListSearchHint => 'Search recipes…';
 
   @override
-  String get shoppingAnalyticsSubtitle =>
-      'اطّلع على أنماط الإنفاق والمشتريات المتكررة والعناصر الموسمية بسرعة.';
+  String get recipeListSubtitle =>
+      'Find a recipe, plan ahead, and start cooking.';
 
   @override
-  String get shoppingAnalyticsLoading => 'جارٍ تحميل تحليلات التسوق...';
+  String get recipeListTagsTooltip => 'Manage recipe tags';
 
   @override
-  String get shoppingAnalyticsRefreshing => 'جارٍ تحديث تحليلات التسوق';
+  String get recipeListTitle => 'Recipes';
 
   @override
-  String get shoppingAnalyticsPeriodLabel => 'فترة التحليل';
+  String get recipeListViewGrid => 'Grid view';
 
   @override
-  String get shoppingAnalyticsPeriodWeek => 'أسبوع';
+  String get recipeListViewList => 'List view';
 
   @override
-  String get shoppingAnalyticsPeriodMonth => 'شهر';
+  String recipeMinutesShort(int n) {
+    return '$n د';
+  }
 
   @override
-  String get shoppingAnalyticsPeriodYear => 'سنة';
-
-  @override
-  String get shoppingAnalyticsSpendingSection => 'الإنفاق';
-
-  @override
-  String get shoppingAnalyticsTotalsTitle => 'اتجاه الإنفاق';
-
-  @override
-  String get shoppingAnalyticsStoreBreakdownTitle => 'حسب المتجر';
-
-  @override
-  String get shoppingAnalyticsTopItemsTitle => 'أكثر العناصر شراءً';
-
-  @override
-  String get shoppingAnalyticsNoTotals =>
-      'لا تتوفر إجماليات إنفاق لهذه الفترة.';
-
-  @override
-  String get shoppingAnalyticsNoStores =>
-      'لا يتوفر توزيع للإنفاق حسب المتجر لهذه الفترة.';
-
-  @override
-  String get shoppingAnalyticsNoTopItems =>
-      'لا تتوفر بيانات لأكثر العناصر شراءً لهذه الفترة.';
-
-  @override
-  String get shoppingAnalyticsPurchaseFrequencyTitle => 'تكرار الشراء';
-
-  @override
-  String get shoppingAnalyticsNoFrequency =>
-      'لا تتوفر بيانات للمشتريات المتكررة بعد.';
-
-  @override
-  String get shoppingAnalyticsFrequencyItemColumn => 'العنصر';
-
-  @override
-  String get shoppingAnalyticsFrequencyCountColumn => 'المشتريات';
-
-  @override
-  String get shoppingAnalyticsFrequencyAverageDaysColumn => 'متوسط الأيام';
-
-  @override
-  String get shoppingAnalyticsFrequencyPredictionColumn => 'الشراء التالي';
-
-  @override
-  String shoppingAnalyticsPurchasesCount(int count) {
+  String recipeMissingLabel(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count عملية شراء',
-      many: '$count عملية شراء',
-      few: '$count عمليات شراء',
-      two: 'عمليتا شراء',
-      one: 'عملية شراء واحدة',
-      zero: 'لا توجد مشتريات',
+      other: '$count missing',
+      one: '1 missing',
+      zero: 'None missing',
     );
     return '$_temp0';
   }
 
   @override
-  String shoppingAnalyticsAverageDays(String days) {
-    return 'بمتوسط مرة كل $days يومًا';
+  String get recipePhotosTitle => 'الصور';
+
+  @override
+  String recipeReadinessBadgeText(int availableCount, int requiredCount) {
+    return 'الجاهزية: يتوفر $availableCount من أصل $requiredCount من المكونات';
   }
 
   @override
-  String get shoppingAnalyticsPredictionUnknown => 'غير معروف';
+  String get recipeReadinessMissing => 'مكونات مفقودة';
 
   @override
-  String get shoppingAnalyticsPredictionOverdue => 'متأخر';
+  String get recipeReadinessNeedsLinking => 'يحتاج ربطاً';
 
   @override
-  String get shoppingAnalyticsPredictionToday => 'اليوم';
+  String get recipeReadinessPartial => 'جاهز جزئياً';
 
   @override
-  String shoppingAnalyticsPredictionInDays(int days) {
-    String _temp0 = intl.Intl.pluralLogic(
-      days,
-      locale: localeName,
-      other: 'خلال $days يوم',
-      many: 'خلال $days يومًا',
-      few: 'خلال $days أيام',
-      two: 'خلال يومين',
-      one: 'خلال يوم واحد',
-    );
-    return '$_temp0';
+  String get recipeReadinessReady => 'جاهز للطهي';
+
+  @override
+  String get recipesCategoriesTitle => 'فئات الوصفات';
+
+  @override
+  String get recipeScrapePartialWarning => 'سحب جزئي — راجع بعناية';
+
+  @override
+  String get recipeScrapeSaveButton => 'حفظ الوصفة';
+
+  @override
+  String recipeServingsShort(int n) {
+    return '$n serv';
   }
 
   @override
-  String shoppingAnalyticsPredictionWithDate(String status, String date) {
-    return '$status · $date';
+  String get recipesModule => 'الوصفات';
+
+  @override
+  String get recipesNew => 'وصفة جديدة';
+
+  @override
+  String get recipeSourceImport => 'Imported';
+
+  @override
+  String get recipeSourceManual => 'Manual';
+
+  @override
+  String get recipeSourceUrl => 'From URL';
+
+  @override
+  String get recipesTagsTitle => 'وسوم الوصفات';
+
+  @override
+  String get recipeStepAdd => 'إضافة';
+
+  @override
+  String get recipeStepAddSubStep => 'إضافة خطوة فرعية';
+
+  @override
+  String get recipeStepAddTitle => 'إضافة خطوة';
+
+  @override
+  String get recipeStepDurationInvalid => 'أدخل صفرًا أو عددًا صحيحًا موجبًا.';
+
+  @override
+  String get recipeStepDurationLabel => 'المدة (بالدقائق)';
+
+  @override
+  String get recipeStepEditCancel => 'إلغاء';
+
+  @override
+  String get recipeStepEditDuration => 'المدة (بالدقائق)';
+
+  @override
+  String get recipeStepEditInstructions => 'التعليمات أو الخطوات الفرعية';
+
+  @override
+  String get recipeStepEditNoPhoto => 'لا توجد صورة مرفقة بالخطوة.';
+
+  @override
+  String get recipeStepEditPhotoAttached => 'توجد صورة مرفقة بالخطوة.';
+
+  @override
+  String get recipeStepEditPhotoUploaded => 'تم رفع صورة الخطوة.';
+
+  @override
+  String get recipeStepEditPhotoUploadFailed => 'تعذر رفع صورة الخطوة.';
+
+  @override
+  String get recipeStepEditProvideInstructions =>
+      'أضف تعليمات أو خطوة فرعية واحدة على الأقل.';
+
+  @override
+  String get recipeStepEditRemoveSubStep => 'إزالة الخطوة الفرعية';
+
+  @override
+  String get recipeStepEditSaveAndAddAnother => 'حفظ وإضافة أخرى';
+
+  @override
+  String get recipeStepEditSaveFailed => 'تعذر حفظ الخطوة. حاول مرة أخرى.';
+
+  @override
+  String get recipeStepEditSubSteps => 'الخطوات الفرعية';
+
+  @override
+  String get recipeStepEditSubStepsEmpty => 'لم تتم إضافة خطوات فرعية.';
+
+  @override
+  String get recipeStepEditTitle => 'تعديل الخطوة';
+
+  @override
+  String get recipeStepEditTitleAdd => 'إضافة خطوة';
+
+  @override
+  String get recipeStepEditTitleEdit => 'تعديل الخطوة';
+
+  @override
+  String get recipeStepEditTitleOptional => 'العنوان (اختياري)';
+
+  @override
+  String get recipeStepInstructionsHelp =>
+      'اختياري عند إضافة خطوة فرعية واحدة على الأقل.';
+
+  @override
+  String get recipeStepInstructionsLabel => 'التعليمات';
+
+  @override
+  String get recipeStepPhotoAttached => 'توجد صورة مرفقة بهذه الخطوة.';
+
+  @override
+  String get recipeStepPhotoUploadFailed =>
+      'تعذر رفع صورة الخطوة. حاول مرة أخرى.';
+
+  @override
+  String get recipeStepPhotoUploadSuccess => 'تم رفع صورة الخطوة';
+
+  @override
+  String recipeStepRemoveSubStep(int number) {
+    return 'إزالة الخطوة الفرعية $number';
   }
 
   @override
-  String get shoppingAnalyticsSeasonalTitle => 'اقتراحات موسمية';
+  String get recipeStepSave => 'حفظ';
 
   @override
-  String get shoppingAnalyticsNoSeasonal =>
-      'لا تتوفر اقتراحات موسمية لهذا الشهر.';
+  String get recipeStepSaveFailed => 'تعذر حفظ الخطوة. حاول مرة أخرى.';
 
   @override
-  String get shoppingAnalyticsLastBoughtUnknown => 'تاريخ آخر شراء غير معروف';
-
-  @override
-  String shoppingAnalyticsLastBoughtOn(String date) {
-    return 'آخر شراء في $date';
+  String recipeStepsShort(int n) {
+    return '$n steps';
   }
 
   @override
-  String shoppingAnalyticsYearsBought(int years) {
-    String _temp0 = intl.Intl.pluralLogic(
-      years,
-      locale: localeName,
-      other: 'تم شراؤه في $years سنة',
-      many: 'تم شراؤه في $years سنة',
-      few: 'تم شراؤه في $years سنوات',
-      two: 'تم شراؤه في سنتين',
-      one: 'تم شراؤه في سنة واحدة',
-      zero: 'لا يوجد سجل سنوي',
-    );
-    return '$_temp0';
+  String get recipeStepsTitle => 'الخطوات';
+
+  @override
+  String get recipeStepSubStepHint => 'نص الخطوة الفرعية';
+
+  @override
+  String recipeStepSubStepNumber(int number) {
+    return 'الخطوة الفرعية $number';
   }
 
   @override
-  String shoppingAnalyticsSeasonalHistory(
-    String lastBought,
-    String yearsBought,
-  ) {
-    return '$lastBought · $yearsBought';
-  }
+  String get recipeStepSubStepsTitle => 'الخطوات الفرعية';
 
   @override
-  String get shoppingAnalyticsSectionLoadError =>
-      'تعذر تحميل هذا القسم. تحقق من الاتصال وحاول مرة أخرى.';
+  String get recipeStepTitleLabel => 'العنوان (اختياري)';
 
   @override
-  String get shoppingAnalyticsRetry => 'إعادة المحاولة';
+  String get recipeStepUploadPhoto => 'رفع صورة';
 
   @override
-  String shoppingAnalyticsSemanticValue(String label, String value) {
-    return '$label، $value';
-  }
+  String get recipesTitle => 'الوصفات';
 
   @override
-  String shoppingAnalyticsLineChartSemantics(String summary) {
-    return 'مخطط اتجاه الإنفاق. $summary';
-  }
+  String get recipeTagsAdd => 'Tag hinzufügen';
 
   @override
-  String get shoppingAnalyticsSemanticSeparator => '، ';
-
-  @override
-  String get shoppingAnalyticsDonutChartLabel => 'مخطط الإنفاق حسب المتجر';
-
-  @override
-  String shoppingAnalyticsRankedItemSemantics(
-    String rank,
-    String label,
-    String amount,
-  ) {
-    return 'الترتيب $rank: $label، $amount';
-  }
-
-  @override
-  String get shoppingAnalyticsStaleDataError =>
-      'تعذر تحميل أحدث البيانات. يتم عرض النتائج السابقة.';
-
-  @override
-  String get shoppingAnalyticsRefresh => 'تحديث الكل';
-
-  @override
-  String get shoppingTripDefaultListName => 'قائمة التسوق';
-
-  @override
-  String get shoppingTripDone => 'تم';
-
-  @override
-  String get shoppingTripChooseStoreTitle => 'اختر متجرًا';
-
-  @override
-  String get shoppingTripChooseStoreSubtitle =>
-      'اختر متجرًا لترتيب هذه الرحلة حسب الممرات.';
-
-  @override
-  String get shoppingTripNoStores =>
-      'لا توجد متاجر محفوظة. أضف متجرًا قبل بدء رحلة التسوق.';
-
-  @override
-  String get shoppingTripLoadFailure =>
-      'تعذر تحميل رحلة التسوق. تحقق من الاتصال وحاول مرة أخرى.';
-
-  @override
-  String get shoppingTripStoreLoadFailure => 'تعذر تحميل المتجر المحدد.';
-
-  @override
-  String get shoppingTripEmptyTitle => 'لا توجد عناصر في قائمتك';
-
-  @override
-  String get shoppingTripEmptySubtitle =>
-      'أضف عناصر إلى هذه القائمة قبل بدء رحلة التسوق.';
-
-  @override
-  String get shoppingTripRefreshFailure =>
-      'تعذر تحديث رحلة التسوق. تحقق من الاتصال وحاول مرة أخرى.';
-
-  @override
-  String get shoppingTripScanBarcode => 'مسح الرمز الشريطي';
-
-  @override
-  String get shoppingTripScanInProgress => 'جارٍ إضافة العنصر…';
-
-  @override
-  String get shoppingTripScanAddFailure =>
-      'تعذر إضافة العنصر الممسوح. حاول مرة أخرى.';
-
-  @override
-  String shoppingTripAisleItems(int count) {
+  String recipeTagsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count عنصر',
-      many: '$count عنصرًا',
-      few: '$count عناصر',
-      two: 'عنصران',
-      one: 'عنصر واحد',
-      zero: 'لا توجد عناصر',
+      other: '$count Tags',
+      one: '1 Tag',
+      zero: 'Keine Tags',
     );
     return '$_temp0';
   }
 
   @override
-  String shoppingTripTotalAmount(String amount) {
-    return 'الإجمالي: $amount';
+  String get recipeTagsCreateAction => 'Erstellen';
+
+  @override
+  String recipeTagsCreated(String name) {
+    return '„$name“ wurde erstellt.';
   }
 
   @override
-  String shoppingTripBudgetProgress(String spent, String budget) {
-    return 'تم إنفاق $spent من $budget';
+  String get recipeTagsCreateError =>
+      'Das Tag konnte nicht erstellt werden. Versuche es erneut.';
+
+  @override
+  String get recipeTagsDelete => 'Löschen';
+
+  @override
+  String recipeTagsDeleteBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Dieses Tag wird aus $count Rezepten entfernt. Die Rezepte werden nicht gelöscht.',
+      one:
+          'Dieses Tag wird aus 1 Rezept entfernt. Das Rezept wird nicht gelöscht.',
+      zero:
+          'Dieses Tag wird von keinem Rezept verwendet. Das Löschen kann nicht rückgängig gemacht werden.',
+    );
+    return '$_temp0';
   }
 
   @override
-  String shoppingTripItemQuantity(String quantity, String unit) {
-    return '$quantity $unit';
+  String get recipeTagsDeleteConfirm => 'Tag löschen';
+
+  @override
+  String recipeTagsDeleted(String name) {
+    return '„$name“ wurde gelöscht.';
   }
 
   @override
-  String shoppingTripItemSemantic(String name, String quantity) {
-    return '$name، $quantity';
+  String get recipeTagsDeleteError =>
+      'Das Tag konnte nicht gelöscht werden. Versuche es erneut.';
+
+  @override
+  String get recipeTagsDeleteKeep => 'Tag behalten';
+
+  @override
+  String recipeTagsDeleteTitle(String name) {
+    return '„$name“ löschen?';
   }
 
   @override
-  String get shoppingTripItemUpdating => 'جارٍ تحديث العنصر…';
+  String get recipeTagsDescription =>
+      'Erstelle und verwalte Tags, um Rezepte zu ordnen und schneller zu finden.';
 
   @override
-  String get shoppingTripToggleFailure => 'تعذر تحديث العنصر. حاول مرة أخرى.';
+  String get recipeTagsEditHelper =>
+      'Die Namensänderung wird überall übernommen, wo dieses Tag verwendet wird.';
 
   @override
-  String get shoppingTripChangeStore => 'تغيير المتجر';
+  String get recipeTagsEditTitle => 'Tag umbenennen';
+
+  @override
+  String get recipeTagsEmptyBody =>
+      'Füge ein Tag hinzu, um deine Rezepte zu organisieren.';
+
+  @override
+  String get recipeTagsEmptyTitle => 'Keine Rezept-Tags';
+
+  @override
+  String get recipeTagsListHeading => 'Deine Tags';
+
+  @override
+  String get recipeTagsLoadError =>
+      'Rezept-Tags konnten nicht geladen werden. Versuche es erneut.';
+
+  @override
+  String get recipeTagsLoading => 'Rezept-Tags werden geladen…';
+
+  @override
+  String recipeTagsMoreActions(String name) {
+    return 'Weitere Aktionen für $name';
+  }
+
+  @override
+  String get recipeTagsNameHint => 'Zum Beispiel: Unter der Woche';
+
+  @override
+  String get recipeTagsNameLabel => 'Tag-Name';
+
+  @override
+  String get recipeTagsNameRequired => 'Gib einen Tag-Namen ein.';
+
+  @override
+  String get recipeTagsNewHelper =>
+      'Verwende einen kurzen, eindeutigen Namen, der in Rezeptfiltern verständlich ist.';
+
+  @override
+  String get recipeTagsNewTitle => 'Neues Tag';
+
+  @override
+  String recipeTagsRecipeCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'In $count Rezepten verwendet',
+      one: 'In 1 Rezept verwendet',
+      zero: 'In keinem Rezept verwendet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recipeTagsRename => 'Umbenennen';
+
+  @override
+  String recipeTagsRenamed(String name) {
+    return 'In „$name“ umbenannt.';
+  }
+
+  @override
+  String get recipeTagsRenameError =>
+      'Das Tag konnte nicht umbenannt werden. Versuche es erneut.';
+
+  @override
+  String get recipeTagsSaveAction => 'Speichern';
+
+  @override
+  String recipeTagsUpdatingSemantics(String name) {
+    return '$name wird aktualisiert';
+  }
+
+  @override
+  String get recoveryCodeLabel => 'رمز الاسترداد';
+
+  @override
+  String get registerBackendError =>
+      'تعذر على هومي إنشاء الحساب. راجع الحقول المميزة وحاول مرة أخرى.';
+
+  @override
+  String get registerBody => 'قم بإعداد الوصول إلى خادم جرد المنزل الخاص بك.';
+
+  @override
+  String get registerConfirmPasswordRequired => 'Please confirm your password';
+
+  @override
+  String get registerEmailInvalid => 'Enter a valid email address';
+
+  @override
+  String get registerEmailRequired => 'Email is required';
+
+  @override
+  String get registerHeading => 'أنشئ حساب هومي الخاص بك';
+
+  @override
+  String get registerLoading => 'جارٍ إنشاء الحساب...';
+
+  @override
+  String get registerNameRequired => 'Name is required';
+
+  @override
+  String get registerPasswordMismatch => 'Passwords do not match';
+
+  @override
+  String get registerPasswordRequired => 'Password is required';
+
+  @override
+  String get registerSuccess => 'تم إنشاء الحساب. سجّل الدخول للمتابعة.';
+
+  @override
+  String get registerTermsLabel => 'I agree to the Terms of Service';
+
+  @override
+  String get registerTermsPrefix => 'I agree to the ';
+
+  @override
+  String get registerTermsRequired =>
+      'You must accept the Terms of Service to continue';
+
+  @override
+  String get replaceLabelBrandingHint =>
+      'استبدل الملصق الحالي لتحديث علامته التجارية.';
+
+  @override
+  String get reportGenerateRequiresConnection =>
+      'لا يمكن إنشاء تقرير جديد أثناء غياب الاتصال. أعد الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get reportsBomDescription =>
+      'تنزيل ملف CSV شامل لجميع عناصر المخزون بما يشمل الكميات والقيم والمواقع.';
+
+  @override
+  String get reportsBomDownload => 'تنزيل CSV';
+
+  @override
+  String get reportsBomDownloading => 'جارٍ التنزيل…';
+
+  @override
+  String get reportsBomError =>
+      'تعذّر تنزيل الملف. تحقق من الاتصال وأعد المحاولة.';
+
+  @override
+  String get reportsBomTitle => 'قائمة المواد';
+
+  @override
+  String get reportsInsuranceAddFilter => '+ إضافة';
+
+  @override
+  String get reportsInsuranceDescription =>
+      'إنشاء تقرير PDF للعناصر المؤمنة مع التصفية حسب الموقع والعلامات.';
+
+  @override
+  String get reportsInsuranceError =>
+      'تعذّر إنشاء التقرير. تحقق من الاتصال وأعد المحاولة.';
+
+  @override
+  String get reportsInsuranceGenerate => 'إنشاء التقرير';
+
+  @override
+  String get reportsInsuranceGenerating => 'جارٍ الإنشاء…';
+
+  @override
+  String get reportsInsuranceInsuredOnlyLabel => 'العناصر المؤمنة فقط';
+
+  @override
+  String get reportsInsuranceLocationsLabel => 'المواقع';
+
+  @override
+  String get reportsInsuranceRetry => 'أعد المحاولة';
+
+  @override
+  String get reportsInsuranceTagsLabel => 'العلامات';
+
+  @override
+  String get reportsInsuranceTitle => 'تقرير التأمين';
+
+  @override
+  String get reportsLabelColumnsLabel => 'الأعمدة';
+
+  @override
+  String get reportsLabelDescription =>
+      'إنشاء ورقة PNG من ملصقات QR لنطاق من معرّفات الأصول.';
+
+  @override
+  String get reportsLabelError => 'تعذّر إنشاء ورقة الملصقات. أعد المحاولة.';
+
+  @override
+  String get reportsLabelFromId => 'من المعرّف';
+
+  @override
+  String get reportsLabelGenerate => 'إنشاء الملصقات';
+
+  @override
+  String get reportsLabelGenerating => 'جارٍ الإنشاء…';
+
+  @override
+  String get reportsLabelTitle => 'ورقة الملصقات';
+
+  @override
+  String get reportsLabelToId => 'إلى المعرّف';
+
+  @override
+  String get reportsLabelValidationMaxRange => 'الحد الأقصى 100 ملصق لكل ورقة';
+
+  @override
+  String get reportsLabelValidationRange => 'يجب أن يكون ≥ من المعرّف';
+
+  @override
+  String get reportsLabelValidationRequired => 'مطلوب';
+
+  @override
+  String get reportsModule => 'التقارير';
+
+  @override
+  String get reportsTitle => 'التقارير';
+
+  @override
+  String get requiredConfirmPasswordError => 'أكّد كلمة مرورك الجديدة.';
+
+  @override
+  String get requiredCurrentPasswordError => 'أدخل كلمة مرورك الحالية.';
+
+  @override
+  String get requiredDisplayNameError => 'أدخل اسمًا معروضًا قبل الحفظ.';
+
+  @override
+  String get requiredEmailError => 'Enter an email address.';
+
+  @override
+  String get requiredNewPasswordError => 'أدخل كلمة مرور جديدة.';
+
+  @override
+  String get requiresConnectionBody =>
+      'هذه المنطقة تحتاج إلى اتصال بالإنترنت لتحميل بيانات حديثة من الخادم.';
+
+  @override
+  String get requiresConnectionRetry => 'إعادة المحاولة';
+
+  @override
+  String get requiresConnectionTitle => 'يلزم اتصال بالإنترنت';
+
+  @override
+  String get resetPassword => 'إعادة تعيين كلمة المرور';
+
+  @override
+  String get retry => 'إعادة المحاولة';
+
+  @override
+  String get returnToDashboard => 'العودة إلى لوحة التحكم';
+
+  @override
+  String get roleCreate => 'إنشاء';
+
+  @override
+  String get roleCreateTitle => 'إنشاء دور';
+
+  @override
+  String get roleDescription => 'الوصف';
+
+  @override
+  String get roleEditTitle => 'تعديل الدور';
+
+  @override
+  String get roleName => 'اسم الدور';
+
+  @override
+  String get rolePermissions => 'الصلاحيات';
+
+  @override
+  String get roleSave => 'حفظ';
+
+  @override
+  String get rolesEmpty => 'لا توجد أدوار مخصصة بعد.';
+
+  @override
+  String get rolesEmptyHint => 'اضغط + لإنشاء دور مخصص.';
+
+  @override
+  String get rolesTile => 'الأدوار';
+
+  @override
+  String get rolesTitle => 'الأدوار';
+
+  @override
+  String get routeOpenError => 'تعذر على هومي فتح هذا المسار الآن.';
+
+  @override
+  String get safeAsyncBoundaryErrorSubtitle => 'اسحب للأسفل لإعادة المحاولة.';
+
+  @override
+  String get safeAsyncBoundaryErrorTitle => 'تعذّر تحميل هذا القسم';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get saveAsTemplateError =>
+      'تعذر على هومي حفظ هذا القالب. حاول مرة أخرى.';
+
+  @override
+  String get saveAsTemplateMenuLabel => 'حفظ كقالب';
+
+  @override
+  String get saveAsTemplateRetry => 'إعادة المحاولة';
+
+  @override
+  String get saveAsTemplateSuccess => 'تم حفظ القالب.';
+
+  @override
+  String get saveItemChanges => 'حفظ تغييرات العنصر';
+
+  @override
+  String get saveItemToUploadMedia =>
+      'احفظ العنصر لرفع الوسائط الموجودة في الانتظار.';
+
+  @override
+  String get saveProfileChanges => 'حفظ التغييرات';
+
+  @override
+  String get scan => 'المسح';
+
+  @override
+  String get scanAddItemButton => 'إضافة عنصر';
+
+  @override
+  String get scanBarcode => 'Scan barcode';
+
+  @override
+  String get scanInstruction => 'وجّه الكاميرا إلى رمز QR أو باركود';
+
+  @override
+  String get scannerManualEntryHint => 'أدخل رمز باركود أو QR';
+
+  @override
+  String get scannerManualEntrySubmit => 'بحث';
+
+  @override
+  String get scannerPlaceholderBody =>
+      'سيظهر مسح الباركود ورموز QR هنا بعد مرحلة الماسح.';
+
+  @override
+  String get scannerPlaceholderTitle => 'الماسح قريبًا';
+
+  @override
+  String get scanNotFoundBody =>
+      'تعذر على هومي مطابقة هذا الرمز مع عنصر موجود.';
+
+  @override
+  String get scanNotFoundScannedCodeLabel => 'الرمز الممسوح';
+
+  @override
+  String get scanNotFoundTitle => 'العنصر غير موجود';
+
+  @override
+  String get scanTitle => 'المسح';
+
+  @override
+  String get scanUnknownCode => 'رمز غير معروف - ليس عنصرًا من هومي';
+
+  @override
+  String get search => 'بحث';
+
+  @override
+  String get securityActiveSessions => 'Active Sessions';
+
+  @override
+  String get securityAuthenticatorApp => 'Authenticator App';
+
+  @override
+  String get securityDangerZone => 'منطقة الخطر';
+
+  @override
+  String securityDaysAgo(int days) {
+    return '${days}d ago';
+  }
+
+  @override
+  String get securityDeleteAccount => 'حذف الحساب';
+
+  @override
+  String get securityDeleteAccountBody =>
+      'حذف حسابك وجميع البيانات المرتبطة به نهائيًا. لا يمكن التراجع عن هذا الإجراء.';
+
+  @override
+  String get securityDeleteAccountConfirm => 'حذف الحساب';
+
+  @override
+  String get securityDeleteAccountConfirmHint => 'your@email.com';
+
+  @override
+  String get securityDeleteAccountConfirmLabel =>
+      'اكتب عنوان بريدك الإلكتروني للتأكيد:';
+
+  @override
+  String get securityDeleteAccountTitle => 'حذف الحساب؟';
+
+  @override
+  String get securityFailedToLoadEvents => 'Failed to load events';
+
+  @override
+  String get securityFailedToLoadSessions => 'Failed to load sessions';
+
+  @override
+  String securityHoursAgo(int hours) {
+    return '${hours}h ago';
+  }
+
+  @override
+  String get securityLinkedAccountsAdd => 'إضافة حساب';
+
+  @override
+  String get securityLinkedAccountsNone => 'لا توجد حسابات مرتبطة';
+
+  @override
+  String get securityLinkedAccountsSection => 'الحسابات المرتبطة';
+
+  @override
+  String get securityLinkedAccountsUnlink => 'إلغاء الربط';
+
+  @override
+  String get securityLinkedAccountsUnlinkBody =>
+      'هل أنت متأكد أنك تريد إلغاء ربط هذا الحساب؟';
+
+  @override
+  String get securityLinkedAccountsUnlinkTitle => 'إلغاء ربط الحساب';
+
+  @override
+  String get securityLoadError => 'فشل تحميل إعدادات الأمان.';
+
+  @override
+  String get securityLoadRetry => 'إعادة المحاولة';
+
+  @override
+  String get securityManagePasskeys => 'Manage passkeys';
+
+  @override
+  String get securityManagePasskeysComingSoon =>
+      'Individual passkey management requires listing credentials — full support coming in a future release.';
+
+  @override
+  String securityMinutesAgo(int minutes) {
+    return '${minutes}m ago';
+  }
+
+  @override
+  String get securityNoActiveSessions => 'No active sessions found.';
+
+  @override
+  String get securityNoPasskeys => 'No passkeys registered.';
+
+  @override
+  String get securityNoRecentEvents => 'No recent security events.';
+
+  @override
+  String securityPasskeysRegistered(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 's',
+      one: '',
+    );
+    return 'You have $count passkey$_temp0 registered.';
+  }
+
+  @override
+  String get securityPasskeyTitle => 'Passkey / WebAuthn';
+
+  @override
+  String get securityRecentEvents => 'Recent Security Events';
+
+  @override
+  String get securityRegisterPasskey => 'Register passkey';
+
+  @override
+  String get securityRegisterPasskeyComingSoon =>
+      'Passkey registration requires device biometrics — full support coming in a future release.';
+
+  @override
+  String get securityRemoveAuthenticator => 'Remove Authenticator';
+
+  @override
+  String get securityRevoke => 'Revoke';
+
+  @override
+  String securitySessionExpires(String date) {
+    return 'Expires $date';
+  }
+
+  @override
+  String get securityThisDevice => 'This device';
+
+  @override
+  String get securityTitle => 'الأمان';
+
+  @override
+  String get securityTotpCopyAll => 'نسخ الكل';
+
+  @override
+  String get securityTotpCopyCode => 'نسخ الرمز';
+
+  @override
+  String get securityTotpDisable => 'تعطيل المصادقة الثنائية';
+
+  @override
+  String get securityTotpDisabledBody =>
+      'المصادقة الثنائية غير مفعّلة. أضف طبقة حماية إضافية لحسابك.';
+
+  @override
+  String get securityTotpEnable => 'إدخال الرمز';
+
+  @override
+  String get securityTotpEnabled => 'المصادقة الثنائية مفعّلة';
+
+  @override
+  String get securityTotpEnterCode =>
+      'أدخل الرمز المكوّن من 6 أرقام من تطبيق المصادقة للتحقق من الإعداد.';
+
+  @override
+  String securityTotpRecoveryCodesRemaining(Object count) {
+    return '$count رمز استرداد متبقٍ';
+  }
+
+  @override
+  String get securityTotpRecoveryCodesTitle => 'رموز الاسترداد';
+
+  @override
+  String get securityTotpRegenerate => 'إعادة إنشاء رموز الاسترداد';
+
+  @override
+  String get securityTotpScan =>
+      'امسح رمز QR هذا بتطبيق المصادقة أو أدخل المفتاح السري يدويًا.';
+
+  @override
+  String get securityTotpSection => 'المصادقة الثنائية';
+
+  @override
+  String get securityTotpSetup => 'تفعيل المصادقة الثنائية';
+
+  @override
+  String get securityUnknownDevice => 'Unknown device';
+
+  @override
+  String get securityWebAuthnComingSoon => 'تسجيل WebAuthn قريبًا';
+
+  @override
+  String securityWebAuthnCount(Object count) {
+    return '$count مفاتيح مسجّلة';
+  }
+
+  @override
+  String get securityWebAuthnSection => 'مفاتيح الأمان (WebAuthn)';
+
+  @override
+  String get semanticsAddSpoolMaterial => 'إضافة مادة البكرة';
+
+  @override
+  String get semanticsBarChart => 'مخطط شريطي';
+
+  @override
+  String get semanticsDonutChart => 'مخطط دائري';
+
+  @override
+  String get semanticsLineChart => 'مخطط خطي';
+
+  @override
+  String get semanticsOpenActiveShoppingList => 'فتح قائمة التسوق النشطة';
+
+  @override
+  String get semanticsOpenCalendarEvent => 'فتح حدث التقويم';
+
+  @override
+  String get semanticsOpenMaintenanceEntry => 'فتح سجل الصيانة';
+
+  @override
+  String get semanticsOpenRecentItem => 'فتح العنصر الأخير';
+
+  @override
+  String get semanticsOpenShoppingItem => 'فتح عنصر التسوق';
+
+  @override
+  String get semanticsOpenShoppingTemplate => 'فتح قالب التسوق';
+
+  @override
+  String get semanticsOpenStatCard => 'فتح بطاقة الإحصائية';
+
+  @override
+  String get semanticsOpenSubscription => 'فتح الاشتراك';
+
+  @override
+  String get semanticsOpenTemplate => 'فتح القالب';
+
+  @override
+  String get semanticsPauseSubscription => 'إيقاف الاشتراك مؤقتاً';
+
+  @override
+  String get semanticsSelectTag => 'اختر الوسم';
+
+  @override
+  String get semanticsSwitchCollection => 'تبديل المجموعة';
+
+  @override
+  String get serverNotReachable => 'الخادم غير متاح';
+
+  @override
+  String get serverUrl => 'رابط الخادم';
+
+  @override
+  String get serverUrlHelper =>
+      'استخدم رابط هومي السحابي أو رابط خادمك المستضاف ذاتيًا.';
+
+  @override
+  String get serverUrlInvalidFormat =>
+      'يجب أن يبدأ الرابط بـ http:// أو https://';
+
+  @override
+  String get serverUrlSaved => 'تم حفظ عنوان الخادم.';
+
+  @override
+  String get serverUrlStubCaption =>
+      'يتطلب خطة استضافة ذاتية. قم بالترقية لتهيئة خادم مخصص.';
+
+  @override
+  String get sessionLoading => 'جارٍ التحقق من جلسة هومي الخاصة بك...';
+
+  @override
+  String get setPrimaryPhotoTooltip => 'تعيين كصورة أساسية';
+
+  @override
+  String get settings => 'الإعدادات';
+
+  @override
+  String get settingsMenuModules => 'الوحدات';
+
+  @override
+  String get settingsMenuNotificationChannels => 'Notification Channels';
+
+  @override
+  String get settingsMenuNotificationLog => 'Notification Log';
+
+  @override
+  String get settingsModulesRetry => 'إعادة المحاولة';
+
+  @override
+  String get settingsModulesSaveFailed => 'تعذّر الحفظ. اسحب لإعادة المحاولة.';
+
+  @override
+  String get settingsModulesSaveSuccess => 'تم الحفظ';
+
+  @override
+  String get settingsModulesSubtitle =>
+      'فعّل الوحدات أو عطّلها. الوحدات الأساسية مفعّلة دائمًا.';
+
+  @override
+  String get settingsModulesTitle => 'الوحدات';
+
+  @override
+  String get settingsPlaceholderBody =>
+      'ستظهر إعدادات التطبيق وتفضيلات الحساب هنا بعد مرحلة الإعدادات.';
+
+  @override
+  String get settingsPlaceholderTitle => 'الإعدادات قريبًا';
+
+  @override
+  String get settingsSectionAccessControl => 'التحكم في الوصول';
+
+  @override
+  String get settingsSectionAccount => 'الحساب';
+
+  @override
+  String get settingsSectionAppearance => 'المظهر';
+
+  @override
+  String get settingsSectionCollection => 'المجموعة';
+
+  @override
+  String get settingsSectionData => 'البيانات';
+
+  @override
+  String get settingsSectionNotifications => 'الإشعارات';
+
+  @override
+  String get settingsSectionServer => 'الخادم';
+
+  @override
+  String settingsStorageUsage(String used, String limit) {
+    return 'Storage: $used MB / $limit MB';
+  }
+
+  @override
+  String get settingsTitle => 'الإعدادات';
+
+  @override
+  String get settingUpHoomi => 'جاري إعداد هومي...';
+
+  @override
+  String get setupCompleteBody =>
+      'تم إعداد أساس التطبيق. ستظهر ميزات المخزون عند إضافتها.';
+
+  @override
+  String get setupCompleteTitle => 'هومي جاهز';
+
+  @override
+  String get setupScreenError =>
+      'تعذر على هومي تحميل شاشة الإعداد. حاول مرة أخرى.';
+
+  @override
+  String get setupStatusAction => 'تحقق من حالة الإعداد';
+
+  @override
+  String get shareCreate => 'إنشاء';
+
+  @override
+  String get shareExpired => 'منتهية الصلاحية';
+
+  @override
+  String shareExpiresIn(int days) {
+    return 'تنتهي خلال $days أيام';
+  }
+
+  @override
+  String get shareLinkCopied => 'تم نسخ الرابط إلى الحافظة.';
+
+  @override
+  String get shareRevoke => 'إلغاء';
+
+  @override
+  String get sharesEmpty => 'لا توجد روابط مشتركة بعد.';
+
+  @override
+  String get sharesEmptyHint => 'اضغط + لإنشاء رابط مشترك.';
+
+  @override
+  String get sharesTile => 'الروابط المشتركة';
+
+  @override
+  String get sharesTitle => 'الروابط المشتركة';
+
+  @override
+  String get shoppingActionCancel => 'إلغاء';
+
+  @override
+  String get shoppingActionDelete => 'حذف';
+
+  @override
+  String get shoppingActionRetry => 'Retry';
 
   @override
   String shoppingActiveListsSummary(int count) {
@@ -13514,6 +10824,12 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get shoppingActualPrice => 'السعر الفعلي';
+
+  @override
+  String get shoppingActualQuantity => 'الكمية الفعلية';
+
+  @override
   String get shoppingActualTotal => 'الفعلي';
 
   @override
@@ -13522,13 +10838,297 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get shoppingAdd => 'إضافة';
+
+  @override
+  String get shoppingAddItem => 'إضافة عنصر';
+
+  @override
+  String get shoppingAddItemTooltip => 'إضافة عنصر';
+
+  @override
+  String get shoppingAddressLabel => 'العنوان';
+
+  @override
+  String get shoppingAddStore => 'إضافة متجر';
+
+  @override
+  String get shoppingAisleCategoryMapEdit => 'تعديل';
+
+  @override
+  String get shoppingAisleCategoryMapEmpty =>
+      'لا توجد فئات للربط. أضف بعض الفئات أولاً.';
+
+  @override
+  String get shoppingAisleCategoryMapNone => '(بدون)';
+
+  @override
+  String get shoppingAisleCategoryMapSave => 'حفظ الربط';
+
+  @override
+  String get shoppingAisleCategoryMapTitle => 'ربط الفئة بالممر';
+
+  @override
+  String get shoppingAisleDeleted => 'تم حذف الممر.';
+
+  @override
+  String get shoppingAisleDeleteFailed => 'تعذّر حذف الممر. حاول مرة أخرى.';
+
+  @override
+  String shoppingAisleLabel(int position) {
+    return 'الممر $position';
+  }
+
+  @override
+  String get shoppingAisleMappingDescription =>
+      'اضغط على فئة لربطها بممر واحد فقط.';
+
+  @override
+  String get shoppingAisleMappingLoadFailed =>
+      'تعذّر تحميل الفئات. حاول مرة أخرى.';
+
+  @override
+  String get shoppingAisleMappingTitle => 'ربط الفئة بالممر';
+
+  @override
+  String shoppingAislePositionLabel(int position) {
+    return 'الموضع $position';
+  }
+
+  @override
+  String get shoppingAisleReorderFailed =>
+      'تعذّر حفظ ترتيب الممرات. حاول مرة أخرى.';
+
+  @override
+  String shoppingAislesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ممر',
+      many: '$count ممرًا',
+      few: '$count ممرات',
+      two: 'ممران',
+      one: 'ممر واحد',
+      zero: '0 ممر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shoppingAislesTitle => 'الممرات';
+
+  @override
+  String shoppingAnalyticsAverageDays(String days) {
+    return 'بمتوسط مرة كل $days يومًا';
+  }
+
+  @override
+  String get shoppingAnalyticsDonutChartLabel => 'مخطط الإنفاق حسب المتجر';
+
+  @override
+  String get shoppingAnalyticsFrequencyAverageDaysColumn => 'متوسط الأيام';
+
+  @override
+  String get shoppingAnalyticsFrequencyCountColumn => 'المشتريات';
+
+  @override
+  String get shoppingAnalyticsFrequencyItemColumn => 'العنصر';
+
+  @override
+  String get shoppingAnalyticsFrequencyPredictionColumn => 'الشراء التالي';
+
+  @override
+  String shoppingAnalyticsLastBoughtOn(String date) {
+    return 'آخر شراء في $date';
+  }
+
+  @override
+  String get shoppingAnalyticsLastBoughtUnknown => 'تاريخ آخر شراء غير معروف';
+
+  @override
+  String shoppingAnalyticsLineChartSemantics(String summary) {
+    return 'مخطط اتجاه الإنفاق. $summary';
+  }
+
+  @override
+  String get shoppingAnalyticsLoading => 'جارٍ تحميل تحليلات التسوق...';
+
+  @override
+  String get shoppingAnalyticsNoFrequency =>
+      'لا تتوفر بيانات للمشتريات المتكررة بعد.';
+
+  @override
+  String get shoppingAnalyticsNoSeasonal =>
+      'لا تتوفر اقتراحات موسمية لهذا الشهر.';
+
+  @override
+  String get shoppingAnalyticsNoStores =>
+      'لا يتوفر توزيع للإنفاق حسب المتجر لهذه الفترة.';
+
+  @override
+  String get shoppingAnalyticsNoTopItems =>
+      'لا تتوفر بيانات لأكثر العناصر شراءً لهذه الفترة.';
+
+  @override
+  String get shoppingAnalyticsNoTotals =>
+      'لا تتوفر إجماليات إنفاق لهذه الفترة.';
+
+  @override
+  String get shoppingAnalyticsPeriodLabel => 'فترة التحليل';
+
+  @override
+  String get shoppingAnalyticsPeriodMonth => 'شهر';
+
+  @override
+  String get shoppingAnalyticsPeriodWeek => 'أسبوع';
+
+  @override
+  String get shoppingAnalyticsPeriodYear => 'سنة';
+
+  @override
+  String shoppingAnalyticsPredictionInDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'خلال $days يوم',
+      many: 'خلال $days يومًا',
+      few: 'خلال $days أيام',
+      two: 'خلال يومين',
+      one: 'خلال يوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shoppingAnalyticsPredictionOverdue => 'متأخر';
+
+  @override
+  String get shoppingAnalyticsPredictionToday => 'اليوم';
+
+  @override
+  String get shoppingAnalyticsPredictionUnknown => 'غير معروف';
+
+  @override
+  String shoppingAnalyticsPredictionWithDate(String status, String date) {
+    return '$status · $date';
+  }
+
+  @override
+  String get shoppingAnalyticsPurchaseFrequencyTitle => 'تكرار الشراء';
+
+  @override
+  String shoppingAnalyticsPurchasesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عملية شراء',
+      many: '$count عملية شراء',
+      few: '$count عمليات شراء',
+      two: 'عمليتا شراء',
+      one: 'عملية شراء واحدة',
+      zero: 'لا توجد مشتريات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shoppingAnalyticsRankedItemSemantics(
+    String rank,
+    String label,
+    String amount,
+  ) {
+    return 'الترتيب $rank: $label، $amount';
+  }
+
+  @override
+  String get shoppingAnalyticsRefresh => 'تحديث الكل';
+
+  @override
+  String get shoppingAnalyticsRefreshing => 'جارٍ تحديث تحليلات التسوق';
+
+  @override
+  String get shoppingAnalyticsRetry => 'إعادة المحاولة';
+
+  @override
+  String shoppingAnalyticsSeasonalHistory(
+    String lastBought,
+    String yearsBought,
+  ) {
+    return '$lastBought · $yearsBought';
+  }
+
+  @override
+  String get shoppingAnalyticsSeasonalTitle => 'اقتراحات موسمية';
+
+  @override
+  String get shoppingAnalyticsSectionLoadError =>
+      'تعذر تحميل هذا القسم. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get shoppingAnalyticsSemanticSeparator => '، ';
+
+  @override
+  String shoppingAnalyticsSemanticValue(String label, String value) {
+    return '$label، $value';
+  }
+
+  @override
+  String get shoppingAnalyticsSpendingSection => 'الإنفاق';
+
+  @override
+  String get shoppingAnalyticsStaleDataError =>
+      'تعذر تحميل أحدث البيانات. يتم عرض النتائج السابقة.';
+
+  @override
+  String get shoppingAnalyticsStoreBreakdownTitle => 'حسب المتجر';
+
+  @override
+  String get shoppingAnalyticsSubtitle =>
+      'اطّلع على أنماط الإنفاق والمشتريات المتكررة والعناصر الموسمية بسرعة.';
+
+  @override
+  String get shoppingAnalyticsTitle => 'تحليلات التسوق';
+
+  @override
+  String get shoppingAnalyticsTopItemsTitle => 'أكثر العناصر شراءً';
+
+  @override
+  String get shoppingAnalyticsTotalsTitle => 'اتجاه الإنفاق';
+
+  @override
+  String shoppingAnalyticsYearsBought(int years) {
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: 'تم شراؤه في $years سنة',
+      many: 'تم شراؤه في $years سنة',
+      few: 'تم شراؤه في $years سنوات',
+      two: 'تم شراؤه في سنتين',
+      one: 'تم شراؤه في سنة واحدة',
+      zero: 'لا يوجد سجل سنوي',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shoppingArchiveAction => 'أرشفة';
+
+  @override
   String get shoppingBudgetInvalid => 'أدخل ميزانية صالحة.';
+
+  @override
+  String get shoppingBudgetLabel => 'الميزانية';
 
   @override
   String get shoppingBudgetNonNegative => 'لا يمكن أن تكون الميزانية سالبة.';
 
   @override
   String get shoppingBudgetOptionalLabel => 'الميزانية (اختياري)';
+
+  @override
+  String shoppingBudgetPrefix(String amount) {
+    return 'budget $amount';
+  }
 
   @override
   String shoppingBudgetProgressSemantics(String spent, String budget) {
@@ -13541,8 +11141,20 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get shoppingCancel => 'إلغاء';
+
+  @override
   String get shoppingCaptureActualsFailure =>
       'تعذر حفظ الكمية والسعر الفعليين. حاول مرة أخرى.';
+
+  @override
+  String get shoppingCaptureActualsTitle => 'تسجيل الكميات الفعلية';
+
+  @override
+  String get shoppingCaptureSave => 'حفظ';
+
+  @override
+  String get shoppingCaptureSkip => 'تخطي';
 
   @override
   String get shoppingCategoriesLoadFailure =>
@@ -13574,7 +11186,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shoppingClearSelection => 'مسح التحديد';
 
   @override
+  String get shoppingColorLabel => 'اللون';
+
+  @override
   String get shoppingCompleteAnyway => 'إكمال على أي حال';
+
+  @override
+  String get shoppingCompleteListAction => 'إكمال القائمة';
 
   @override
   String get shoppingCompleteListReady =>
@@ -13613,7 +11231,46 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shoppingCreateListTitle => 'قائمة تسوق جديدة';
 
   @override
+  String get shoppingCreateListTooltip => 'Create list';
+
+  @override
   String get shoppingDefaultCategoryLabel => 'فئة العناصر الافتراضية (اختياري)';
+
+  @override
+  String get shoppingDelete => 'حذف';
+
+  @override
+  String get shoppingDeleteAisleContent =>
+      'لن تُجمع العناصر المرتبطة بهذا الممر هنا بعد الآن. لا يمكن التراجع عن هذا الإجراء.';
+
+  @override
+  String shoppingDeleteAisleTitle(String name) {
+    return 'حذف «$name»؟';
+  }
+
+  @override
+  String get shoppingDeleteListAction => 'حذف القائمة';
+
+  @override
+  String get shoppingDeletePhoto => 'حذف الصورة';
+
+  @override
+  String get shoppingDeletePhotoConfirmBody =>
+      'ستتم إزالة الصورة من هذا العنصر.';
+
+  @override
+  String get shoppingDeletePhotoConfirmTitle => 'حذف الصورة؟';
+
+  @override
+  String get shoppingDeleteStore => 'حذف المتجر';
+
+  @override
+  String get shoppingDeleteStoreContent => 'لا يمكن التراجع عن هذا الإجراء.';
+
+  @override
+  String shoppingDeleteStoreTitle(String name) {
+    return 'حذف «$name»؟';
+  }
 
   @override
   String get shoppingDescriptionHint => 'مثال: طعام لعطلة نهاية الأسبوع';
@@ -13626,10 +11283,22 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعذر تحديث هذه القائمة. يتم عرض آخر بيانات تم تحميلها.';
 
   @override
+  String get shoppingDismiss => 'إغلاق';
+
+  @override
   String get shoppingDone => 'تم';
 
   @override
+  String get shoppingEdit => 'تعديل';
+
+  @override
   String get shoppingEditItemTitle => 'تعديل العنصر';
+
+  @override
+  String get shoppingEditStore => 'تعديل المتجر';
+
+  @override
+  String get shoppingEditStoreTitle => 'تعديل المتجر';
 
   @override
   String get shoppingEstimatedPriceLabel => 'السعر التقديري (اختياري)';
@@ -13638,10 +11307,48 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shoppingEstimatedTotal => 'التقديري';
 
   @override
-  String get shoppingItemAddFailure => 'تعذر إضافة العنصر. حاول مرة أخرى.';
+  String get shoppingFilterAllCategories => 'كل الفئات';
+
+  @override
+  String get shoppingFilterAllStores => 'كل المتاجر';
+
+  @override
+  String get shoppingFilterSort => 'ترتيب';
+
+  @override
+  String get shoppingFilterSortCustom => 'ترتيب مخصص';
+
+  @override
+  String get shoppingFilterSortName => 'الاسم';
+
+  @override
+  String get shoppingFilterSortOrigin => 'المصدر';
+
+  @override
+  String get shoppingFilterSortQty => 'الكمية';
+
+  @override
+  String get shoppingFilterStore => 'Store';
+
+  @override
+  String get shoppingGoBack => 'رجوع';
+
+  @override
+  String shoppingHeaderCheckedCount(int checkedCount, int itemCount) {
+    return 'تم تحديد $checkedCount من $itemCount';
+  }
+
+  @override
+  String get shoppingInlineAddHint => 'إضافة إلى القائمة…';
+
+  @override
+  String get shoppingInlineAddTooltip => 'إضافة';
 
   @override
   String get shoppingItemAdded => 'تمت إضافة العنصر';
+
+  @override
+  String get shoppingItemAddFailure => 'تعذر إضافة العنصر. حاول مرة أخرى.';
 
   @override
   String get shoppingItemCategoryLabel => 'الفئة';
@@ -13655,14 +11362,26 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get shoppingItemDeleteFailure => 'تعذر حذف العنصر. حاول مرة أخرى.';
+  String get shoppingItemDeleted => 'تم حذف العنصر';
 
   @override
-  String get shoppingItemDeleted => 'تم حذف العنصر';
+  String get shoppingItemDeleteFailure => 'تعذر حذف العنصر. حاول مرة أخرى.';
 
   @override
   String get shoppingItemLinkSearchFailure =>
       'تعذر البحث في عناصر المخزون. حاول مرة أخرى.';
+
+  @override
+  String get shoppingItemMenuDelete => 'حذف';
+
+  @override
+  String get shoppingItemMenuEdit => 'تعديل';
+
+  @override
+  String get shoppingItemMenuMove => 'نقل';
+
+  @override
+  String get shoppingItemMenuPhoto => 'صورة';
 
   @override
   String shoppingItemMoreActions(String itemName) {
@@ -13686,10 +11405,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعذر تحديث حالة العنصر. حاول مرة أخرى.';
 
   @override
-  String get shoppingItemUpdateFailure => 'تعذر تحديث العنصر. حاول مرة أخرى.';
+  String get shoppingItemUpdated => 'تم تحديث العنصر';
 
   @override
-  String get shoppingItemUpdated => 'تم تحديث العنصر';
+  String get shoppingItemUpdateFailure => 'تعذر تحديث العنصر. حاول مرة أخرى.';
 
   @override
   String get shoppingKeepEditing => 'متابعة التعديل';
@@ -13705,6 +11424,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shoppingLinkToSuppliesItem => 'ربط بعنصر مستلزمات';
 
   @override
+  String get shoppingListArchived => 'تمت أرشفة القائمة';
+
+  @override
+  String get shoppingListArchiveFailure =>
+      'تعذرت أرشفة القائمة. حاول مرة أخرى.';
+
+  @override
   String shoppingListCardSemantics(
     String listName,
     String status,
@@ -13715,13 +11441,37 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get shoppingListCreateFailure => 'تعذر إنشاء القائمة. حاول مرة أخرى.';
+  String get shoppingListComplete => 'إتمام التسوق';
+
+  @override
+  String get shoppingListCompleteFailure =>
+      'تعذر إكمال القائمة. حاول مرة أخرى.';
 
   @override
   String get shoppingListCreated => 'تم إنشاء القائمة';
 
   @override
+  String get shoppingListCreateFailure => 'تعذر إنشاء القائمة. حاول مرة أخرى.';
+
+  @override
+  String get shoppingListDeleteConfirmBody => 'لا يمكن التراجع عن هذا الإجراء.';
+
+  @override
+  String shoppingListDeleteConfirmTitle(String listName) {
+    return 'حذف «$listName»؟';
+  }
+
+  @override
+  String get shoppingListDeleted => 'تم حذف القائمة';
+
+  @override
   String get shoppingListDeleteFailure => 'تعذر حذف القائمة. حاول مرة أخرى.';
+
+  @override
+  String get shoppingListEmpty => 'القائمة فارغة';
+
+  @override
+  String get shoppingListEmptySubtitle => 'اضغط على + لإضافة أول عنصر.';
 
   @override
   String shoppingListItemsCount(int count) {
@@ -13739,6 +11489,9 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get shoppingListItemsTitle => 'عناصر القائمة';
+
+  @override
   String get shoppingListMarkedComplete => 'تم وضع علامة مكتملة على القائمة';
 
   @override
@@ -13751,8 +11504,92 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shoppingListNameRequired => 'أدخل اسم القائمة.';
 
   @override
+  String get shoppingListNew => 'قائمة جديدة';
+
+  @override
+  String get shoppingListNotFound =>
+      'لم يتم العثور على القائمة. ربما تم حذفها.';
+
+  @override
+  String get shoppingListSaveTemplateFailure =>
+      'تعذر حفظ القالب. حاول مرة أخرى.';
+
+  @override
+  String shoppingListSaveTemplateSuccess(String templateName) {
+    return 'تم الحفظ باسم «$templateName». افتح القوالب لإعادة التسمية.';
+  }
+
+  @override
+  String get shoppingListsLoadFailure =>
+      'Could not load lists. Check your connection and try again.';
+
+  @override
+  String get shoppingListsLoading => 'Loading lists…';
+
+  @override
   String get shoppingListsShowingCachedData =>
       'تعذر تحديث القوائم. يتم عرض آخر بيانات تم تحميلها.';
+
+  @override
+  String get shoppingListsTitle => 'قوائم التسوق';
+
+  @override
+  String get shoppingListSyncFailure =>
+      'تعذر تحميل العناصر الجديدة. حاول مرة أخرى.';
+
+  @override
+  String get shoppingListSyncNoNewItems => 'لا توجد عناصر جديدة للمزامنة.';
+
+  @override
+  String get shoppingListTabActive => 'Active';
+
+  @override
+  String get shoppingListTabArchived => 'Archived';
+
+  @override
+  String get shoppingListTabCompleted => 'Completed';
+
+  @override
+  String get shoppingLoadFailure => 'تعذر تحميل القائمة. اسحب للأسفل للتحديث.';
+
+  @override
+  String get shoppingLoadingList => 'جارٍ تحميل القائمة…';
+
+  @override
+  String get shoppingLoadingRecipes => 'Loading recipes…';
+
+  @override
+  String get shoppingLoadingStore => 'جارٍ تحميل المتجر…';
+
+  @override
+  String get shoppingLoadingStores => 'جارٍ تحميل المتاجر…';
+
+  @override
+  String get shoppingLoadingTrip => 'جارٍ تحميل رحلة التسوق…';
+
+  @override
+  String shoppingMappedCategoriesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count فئة مرتبطة',
+      many: '$count فئة مرتبطة',
+      few: '$count فئات مرتبطة',
+      two: 'فئتان مرتبطتان',
+      one: 'فئة واحدة مرتبطة',
+      zero: 'لا توجد فئات مرتبطة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shoppingMappingSaved => 'تم حفظ الربط.';
+
+  @override
+  String get shoppingMappingSaveFailed => 'تعذّر حفظ الربط.';
+
+  @override
+  String get shoppingModule => 'التسوق';
 
   @override
   String get shoppingMoneyInputHelper =>
@@ -13762,10 +11599,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shoppingMoreActions => 'إجراءات إضافية';
 
   @override
-  String get shoppingMoveItemFailure => 'تعذر نقل العنصر. حاول مرة أخرى.';
+  String get shoppingMoveCurrentList => 'الحالية';
 
   @override
-  String get shoppingMoveItemSubtitle => 'اختر قائمة نشطة أخرى لهذا العنصر.';
+  String get shoppingMoveDown => 'Move down';
 
   @override
   String shoppingMovedToList(String listName) {
@@ -13773,8 +11610,36 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get shoppingNewItemsSyncFailure =>
-      'تعذرت مزامنة العناصر المحددة. حاول مرة أخرى.';
+  String get shoppingMoveItemFailure => 'تعذر نقل العنصر. حاول مرة أخرى.';
+
+  @override
+  String get shoppingMoveItemSubtitle => 'اختر قائمة نشطة أخرى لهذا العنصر.';
+
+  @override
+  String get shoppingMoveToList => 'نقل إلى قائمة';
+
+  @override
+  String get shoppingMoveUp => 'Move up';
+
+  @override
+  String get shoppingNewItemsBody =>
+      'لم تكن هذه العناصر في القالب الأصلي. هل تريد مزامنتها؟';
+
+  @override
+  String shoppingNewItemsSnackbar(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عناصر جديدة منذ القالب',
+      two: 'عنصران جديدان منذ القالب',
+      one: 'عنصر جديد منذ القالب',
+      zero: 'لا توجد عناصر جديدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shoppingNewItemsSync => 'مزامنة مع القالب';
 
   @override
   String shoppingNewItemsSynced(int count) {
@@ -13789,6 +11654,45 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get shoppingNewItemsSyncFailure =>
+      'تعذرت مزامنة العناصر المحددة. حاول مرة أخرى.';
+
+  @override
+  String get shoppingNewItemsTitle => 'عناصر جديدة منذ القالب';
+
+  @override
+  String get shoppingNoActiveListsSubtitle =>
+      'Create a shopping list to get started.';
+
+  @override
+  String get shoppingNoActiveListsTitle => 'No active lists';
+
+  @override
+  String get shoppingNoAislesEditMessage =>
+      'لا توجد ممرات بعد. اضغط على «إضافة» لإنشاء ممر.';
+
+  @override
+  String get shoppingNoAislesMessage =>
+      'لا توجد ممرات بعد. أضف ممرًا لتجميع العناصر حسب موقعها.';
+
+  @override
+  String get shoppingNoAislesToMap => 'لا توجد ممرات للربط. أضف ممرات أولًا.';
+
+  @override
+  String get shoppingNoArchivedListsSubtitle =>
+      'Archived lists will appear here.';
+
+  @override
+  String get shoppingNoArchivedListsTitle => 'No archived lists';
+
+  @override
+  String get shoppingNoCompletedListsSubtitle =>
+      'Completed lists will appear here.';
+
+  @override
+  String get shoppingNoCompletedListsTitle => 'No completed lists';
 
   @override
   String get shoppingNoFoodItemsFound => 'لم يتم العثور على عناصر طعام.';
@@ -13807,20 +11711,33 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shoppingNoNewItemsToSync => 'لا توجد عناصر جديدة للمزامنة.';
 
   @override
+  String get shoppingNoOtherLists => 'لا توجد قوائم أخرى. أنشئ قائمة أولاً.';
+
+  @override
   String get shoppingNoStoresSaved => 'لا توجد متاجر محفوظة.';
+
+  @override
+  String get shoppingNoStoresSubtitle =>
+      'أضف متجرًا لاستخدام وضع التسوق وتجميع العناصر حسب الممر.';
+
+  @override
+  String get shoppingNoStoresTitle => 'لا توجد متاجر محفوظة';
 
   @override
   String get shoppingNoSuppliesItemsFound =>
       'لم يتم العثور على عناصر مستلزمات.';
 
   @override
+  String get shoppingNotesLabel => 'ملاحظات';
+
+  @override
   String get shoppingNotesOptionalLabel => 'ملاحظات (اختياري)';
 
   @override
-  String get shoppingPhotoDeleteFailure => 'تعذر حذف الصورة. حاول مرة أخرى.';
+  String get shoppingPhotoDeleted => 'تم حذف الصورة';
 
   @override
-  String get shoppingPhotoDeleted => 'تم حذف الصورة';
+  String get shoppingPhotoDeleteFailure => 'تعذر حذف الصورة. حاول مرة أخرى.';
 
   @override
   String get shoppingPhotoRequirements =>
@@ -13834,10 +11751,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shoppingPhotoUnsupportedType => 'اختر ملف صورة مدعومًا.';
 
   @override
-  String get shoppingPhotoUploadFailure => 'تعذر رفع الصورة. حاول مرة أخرى.';
+  String get shoppingPhotoUploaded => 'تم رفع الصورة';
 
   @override
-  String get shoppingPhotoUploaded => 'تم رفع الصورة';
+  String get shoppingPhotoUploadFailure => 'تعذر رفع الصورة. حاول مرة أخرى.';
 
   @override
   String get shoppingPriceInvalid => 'أدخل سعرًا صالحًا.';
@@ -13860,6 +11777,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shoppingReorderItem => 'إعادة ترتيب العنصر';
+
+  @override
+  String get shoppingReplacePhoto => 'استبدال الصورة';
+
+  @override
+  String get shoppingRequiredField => 'مطلوب';
 
   @override
   String get shoppingResolveAddToFood => 'إضافة إلى الطعام';
@@ -13888,6 +11811,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shoppingResolveSkip => 'تخطي';
 
   @override
+  String get shoppingRetry => 'إعادة المحاولة';
+
+  @override
+  String get shoppingSave => 'حفظ';
+
+  @override
+  String get shoppingSaveAsTemplate => 'حفظ كقالب';
+
+  @override
+  String get shoppingSaveMapping => 'حفظ الربط';
+
+  @override
   String get shoppingSearchFoodItems => 'البحث في عناصر الطعام…';
 
   @override
@@ -13897,10 +11832,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shoppingSearchSuppliesItems => 'البحث في عناصر المستلزمات…';
 
   @override
-  String get shoppingSelectAll => 'تحديد الكل';
+  String shoppingSeasonalInSeason(String items) {
+    return 'في الموسم: $items';
+  }
 
   @override
-  String get shoppingSelectTemplate => 'اختيار قالب';
+  String get shoppingSelectAll => 'تحديد الكل';
 
   @override
   String shoppingSelectedItemsCount(int count) {
@@ -13918,7 +11855,43 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get shoppingSelectTemplate => 'اختيار قالب';
+
+  @override
+  String get shoppingShareCsv => 'مشاركة بصيغة CSV';
+
+  @override
   String get shoppingShareFailure => 'تعذرت مشاركة هذه القائمة. حاول مرة أخرى.';
+
+  @override
+  String get shoppingShareHeading => 'مشاركة…';
+
+  @override
+  String get shoppingShareJson => 'مشاركة بصيغة JSON';
+
+  @override
+  String shoppingShareReady(String format, int chars) {
+    return '$format ready ($chars chars)';
+  }
+
+  @override
+  String get shoppingShareText => 'مشاركة كنص';
+
+  @override
+  String shoppingShopAtStore(String storeName) {
+    return 'التسوق في $storeName';
+  }
+
+  @override
+  String get shoppingSseConnecting => 'جارٍ الاتصال';
+
+  @override
+  String get shoppingSseLive => 'مباشر';
+
+  @override
+  String shoppingSseOnline(int count) {
+    return '$count متصل';
+  }
 
   @override
   String get shoppingSseStatusConnecting => 'جارٍ توصيل التحديثات المباشرة';
@@ -13932,6 +11905,44 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get shoppingStartFromTemplateSubtitle =>
       'نسخ عناصر القالب إلى هذه القائمة الجديدة.';
+
+  @override
+  String get shoppingStartTripTooltip => 'بدء رحلة التسوق';
+
+  @override
+  String get shoppingStoreAddAisle => 'إضافة';
+
+  @override
+  String get shoppingStoreAddress => 'العنوان';
+
+  @override
+  String get shoppingStoreAddressHint => 'مثال: شارع الملك 123';
+
+  @override
+  String get shoppingStoreAisleDelete => 'حذف';
+
+  @override
+  String shoppingStoreAisleNumber(int number) {
+    return 'الممر $number';
+  }
+
+  @override
+  String get shoppingStoreAisles => 'الممرات';
+
+  @override
+  String shoppingStoreAislesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ممر',
+      many: '$count ممرًا',
+      few: '$count ممرات',
+      two: 'ممران',
+      one: 'ممر واحد',
+      zero: 'لا توجد ممرات',
+    );
+    return '$_temp0';
+  }
 
   @override
   String shoppingStoreCardSemantics(String storeName, int count) {
@@ -13949,14 +11960,237 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get shoppingStoreColor => 'اللون';
+
+  @override
+  String get shoppingStoreCreated => 'تم إنشاء المتجر.';
+
+  @override
+  String get shoppingStoreCreateError => 'تعذّر حفظ المتجر. حاول مرة أخرى.';
+
+  @override
+  String get shoppingStoreDeleted => 'تم حذف المتجر.';
+
+  @override
+  String get shoppingStoreDeleteFailed => 'تعذّر حذف المتجر. حاول مرة أخرى.';
+
+  @override
+  String get shoppingStoreDismiss => 'إغلاق';
+
+  @override
+  String get shoppingStoreManageDescription =>
+      'رتّب الممرات حسب مسارك داخل المتجر.';
+
+  @override
+  String get shoppingStoreName => 'اسم المتجر';
+
+  @override
+  String get shoppingStoreNameHint => 'مثال: كارفور';
+
+  @override
+  String get shoppingStoreNameLabel => 'اسم المتجر';
+
+  @override
+  String get shoppingStoreNew => 'متجر جديد';
+
+  @override
+  String get shoppingStoreNoAisles =>
+      'لا توجد ممرات بعد. اضغط على «إضافة» لإنشاء ممر.';
+
+  @override
+  String get shoppingStoreNotes => 'ملاحظات';
+
+  @override
+  String get shoppingStoreNotesHint => 'ملاحظات اختيارية';
+
+  @override
+  String get shoppingStoreNotFound => 'لم يتم العثور على المتجر.';
+
+  @override
+  String get shoppingStoreRequired => 'مطلوب';
+
+  @override
+  String get shoppingStoreSave => 'حفظ';
+
+  @override
+  String get shoppingStoresDescription => 'نظّم المتاجر والممرات وربط الفئات.';
+
+  @override
+  String get shoppingStoresLoadFailure =>
+      'تعذّر تحميل المتاجر. تحقّق من الاتصال وحاول مرة أخرى.';
+
+  @override
   String get shoppingStoresOptionalLabel => 'المتاجر (اختياري)';
+
+  @override
+  String get shoppingStoresTitle => 'المتاجر';
+
+  @override
+  String get shoppingStoreTitle => 'المتجر';
+
+  @override
+  String get shoppingStoreUpdated => 'تم تحديث المتجر.';
+
+  @override
+  String get shoppingStoreUpdateFailed => 'تعذّر تحديث المتجر. حاول مرة أخرى.';
+
+  @override
+  String get shoppingSyncToTemplate => 'مزامنة العناصر الجديدة مع القالب';
 
   @override
   String get shoppingTemplateRequired => 'اختر قالبًا.';
 
   @override
+  String shoppingTemplatesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count قالب',
+      many: '$count قالبًا',
+      few: '$count قوالب',
+      two: 'قالبان',
+      one: 'قالب واحد',
+      zero: 'لا توجد قوالب',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shoppingTemplatesCreatedSnackbar(String name) {
+    return 'تم إنشاء قائمة جديدة من «$name».';
+  }
+
+  @override
+  String get shoppingTemplatesCreateFailure =>
+      'تعذّر إنشاء قائمة من هذا القالب. حاول مرة أخرى.';
+
+  @override
+  String get shoppingTemplatesCreatingAction => 'جارٍ إنشاء القائمة…';
+
+  @override
+  String shoppingTemplatesDeleteConfirmBody(String name) {
+    return 'سيتم حذف «$name» نهائيًا. لن تتغير القوائم التي أُنشئت منه سابقًا.';
+  }
+
+  @override
+  String get shoppingTemplatesDescription =>
+      'أنشئ قوائم بداية قابلة لإعادة الاستخدام، ثم حوّل أي قالب إلى قائمة تسوق جديدة عند الحاجة.';
+
+  @override
+  String get shoppingTemplatesEmptyBody =>
+      'افتح أي قائمة تسوق واختر «حفظ كقالب» لإنشاء قوائم بداية قابلة لإعادة الاستخدام.';
+
+  @override
   String get shoppingTemplatesLoadFailure =>
       'تعذر تحميل القوالب. حاول مرة أخرى.';
+
+  @override
+  String get shoppingTemplatesLoading => 'جارٍ تحميل القوالب…';
+
+  @override
+  String get shoppingTemplatesMoreActionsTooltip => 'المزيد من إجراءات القالب';
+
+  @override
+  String get shoppingTemplatesRefreshFailed =>
+      'قد لا تكون القوالب محدّثة. اسحب للأسفل للمحاولة مرة أخرى.';
+
+  @override
+  String get shoppingTemplatesTitle => 'قوالب القوائم';
+
+  @override
+  String get shoppingTemplatesUseAction => 'استخدام القالب';
+
+  @override
+  String shoppingTripAisleItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عنصر',
+      many: '$count عنصرًا',
+      few: '$count عناصر',
+      two: 'عنصران',
+      one: 'عنصر واحد',
+      zero: 'لا توجد عناصر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shoppingTripBudgetProgress(String spent, String budget) {
+    return 'تم إنفاق $spent من $budget';
+  }
+
+  @override
+  String get shoppingTripChangeStore => 'تغيير المتجر';
+
+  @override
+  String get shoppingTripChooseStoreSubtitle =>
+      'اختر متجرًا لترتيب هذه الرحلة حسب الممرات.';
+
+  @override
+  String get shoppingTripChooseStoreTitle => 'اختر متجرًا';
+
+  @override
+  String get shoppingTripDefaultListName => 'قائمة التسوق';
+
+  @override
+  String get shoppingTripDone => 'تم';
+
+  @override
+  String get shoppingTripEmptySubtitle =>
+      'أضف عناصر إلى هذه القائمة قبل بدء رحلة التسوق.';
+
+  @override
+  String get shoppingTripEmptyTitle => 'لا توجد عناصر في قائمتك';
+
+  @override
+  String shoppingTripItemQuantity(String quantity, String unit) {
+    return '$quantity $unit';
+  }
+
+  @override
+  String shoppingTripItemSemantic(String name, String quantity) {
+    return '$name، $quantity';
+  }
+
+  @override
+  String get shoppingTripItemUpdating => 'جارٍ تحديث العنصر…';
+
+  @override
+  String get shoppingTripLoadFailure =>
+      'تعذر تحميل رحلة التسوق. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get shoppingTripNoStores =>
+      'لا توجد متاجر محفوظة. أضف متجرًا قبل بدء رحلة التسوق.';
+
+  @override
+  String get shoppingTripRefreshFailure =>
+      'تعذر تحديث رحلة التسوق. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get shoppingTripScanAddFailure =>
+      'تعذر إضافة العنصر الممسوح. حاول مرة أخرى.';
+
+  @override
+  String get shoppingTripScanBarcode => 'مسح الرمز الشريطي';
+
+  @override
+  String get shoppingTripScanInProgress => 'جارٍ إضافة العنصر…';
+
+  @override
+  String get shoppingTripStoreLoadFailure => 'تعذر تحميل المتجر المحدد.';
+
+  @override
+  String get shoppingTripTitle => 'رحلة التسوق';
+
+  @override
+  String get shoppingTripToggleFailure => 'تعذر تحديث العنصر. حاول مرة أخرى.';
+
+  @override
+  String shoppingTripTotalAmount(String amount) {
+    return 'الإجمالي: $amount';
+  }
 
   @override
   String get shoppingUncheckedCheckAll => 'تحديد الكل';
@@ -14004,1011 +12238,2780 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shoppingUnitRequired => 'أدخل وحدة.';
 
   @override
-  String get recipeTagsDescription =>
-      'Erstelle und verwalte Tags, um Rezepte zu ordnen und schneller zu finden.';
+  String get shoppingUnlinkedItemsBody =>
+      'لم يتم ربط هذه العناصر بمخزونك. عالجها الآن.';
 
   @override
-  String get recipeTagsAdd => 'Tag hinzufügen';
+  String get shoppingUnlinkedItemsSave => 'حفظ التحديدات';
 
   @override
-  String recipeTagsCount(int count) {
+  String get shoppingUnlinkedItemsSkipAll => 'تخطي الكل';
+
+  @override
+  String get shoppingUnlinkedItemsTitle => 'عناصر غير مربوطة';
+
+  @override
+  String get shoppingUploadPhoto => 'رفع صورة';
+
+  @override
+  String get shortcutsClose => 'إغلاق';
+
+  @override
+  String get shortcutsEscape => 'إغلاق النافذة المنبثقة أو الحوار';
+
+  @override
+  String get shortcutsHelp => 'عرض اختصارات لوحة المفاتيح';
+
+  @override
+  String get shortcutsNew => 'إنشاء عنصر أو موقع أو وسم جديد';
+
+  @override
+  String get shortcutsSave => 'حفظ النموذج الحالي';
+
+  @override
+  String get shortcutsSearch => 'فتح البحث';
+
+  @override
+  String get shortcutsTitle => 'اختصارات لوحة المفاتيح';
+
+  @override
+  String get showAllFieldsTooltip => 'عرض جميع الحقول';
+
+  @override
+  String get showPassword => 'إظهار كلمة المرور';
+
+  @override
+  String get signIn => 'تسجيل الدخول';
+
+  @override
+  String get signingIn => 'جارٍ تسجيل الدخول...';
+
+  @override
+  String get signInInstead => 'العودة لتسجيل الدخول';
+
+  @override
+  String get signInToHoomi => 'سجّل الدخول إلى هومي';
+
+  @override
+  String get signOut => 'تسجيل الخروج';
+
+  @override
+  String get signOutOfHoomi => 'تسجيل الخروج من هومي';
+
+  @override
+  String get signUp => 'إنشاء حساب';
+
+  @override
+  String get soldDateLabel => 'تاريخ البيع';
+
+  @override
+  String get soldDetailsSection => 'تفاصيل البيع';
+
+  @override
+  String get soldNotesLabel => 'ملاحظات البيع';
+
+  @override
+  String get soldPriceLabel => 'سعر البيع';
+
+  @override
+  String get soldToLabel => 'بيع إلى';
+
+  @override
+  String get sort => 'ترتيب';
+
+  @override
+  String get subItemsSectionLabel => 'Sub-items';
+
+  @override
+  String get subscriptionActive => 'نشط';
+
+  @override
+  String get subscriptionBillingEmpty => 'لا يوجد سجل فواتير.';
+
+  @override
+  String get subscriptionBillingSection => 'سجل الفواتير';
+
+  @override
+  String get subscriptionBillingViewAll => 'عرض الكل';
+
+  @override
+  String get subscriptionCancelBody =>
+      'هل أنت متأكد من رغبتك في الإلغاء؟ ستحتفظ بالوصول حتى نهاية دورة الفوترة.';
+
+  @override
+  String get subscriptionCancelConfirm => 'إلغاء الاشتراك';
+
+  @override
+  String get subscriptionCancelError => 'تعذّر إلغاء الاشتراك. حاول مجددًا.';
+
+  @override
+  String get subscriptionCancelledLabel => 'ملغى في';
+
+  @override
+  String get subscriptionCancelSuccess => 'تم إلغاء الاشتراك.';
+
+  @override
+  String get subscriptionCancelTitle => 'إلغاء الاشتراك';
+
+  @override
+  String get subscriptionCurrentPlan => 'الخطة الحالية';
+
+  @override
+  String get subscriptionExpiresLabel => 'تنتهي في';
+
+  @override
+  String get subscriptionInactive => 'غير نشط';
+
+  @override
+  String get subscriptionLoadError => 'تعذّر تحميل تفاصيل الاشتراك.';
+
+  @override
+  String subscriptionNextBilling(String date) {
+    return 'التالي: $date';
+  }
+
+  @override
+  String get subscriptionPlanFree => 'مجانية';
+
+  @override
+  String get subscriptionPlanPremium => 'مميزة';
+
+  @override
+  String get subscriptionPlanSelfHost => 'استضافة ذاتية';
+
+  @override
+  String get subscriptionRenewsLabel => 'تجديد في';
+
+  @override
+  String get subscriptionRetry => 'إعادة المحاولة';
+
+  @override
+  String get subscriptionsAdd => 'إضافة اشتراك';
+
+  @override
+  String get subscriptionsAll => 'كل الاشتراكات';
+
+  @override
+  String get subscriptionsDashboardSubtitle =>
+      'تتبّع المدفوعات المتكررة والتجديدات والإنفاق الشهري.';
+
+  @override
+  String get subscriptionsEmptySubtitle =>
+      'تتبع مدفوعاتك المتكررة في مكان واحد.';
+
+  @override
+  String get subscriptionsEmptyTitle => 'لا توجد اشتراكات بعد';
+
+  @override
+  String get subscriptionsErrorRefresh =>
+      'تعذر تحميل الاشتراكات. اسحب للتحديث.';
+
+  @override
+  String get subscriptionsExpenses => 'المصروفات';
+
+  @override
+  String get subscriptionsLoading => 'جاري تحميل الاشتراكات...';
+
+  @override
+  String get subscriptionsModule => 'الاشتراكات';
+
+  @override
+  String get subscriptionsMonthlyTotalsByCurrency =>
+      'الإجماليات الشهرية حسب العملة';
+
+  @override
+  String get subscriptionsNoUpcomingSubtitle =>
+      'ستظهر تجديدات اشتراكاتك القادمة هنا.';
+
+  @override
+  String get subscriptionsNoUpcomingTitle => 'لا توجد تجديدات قادمة';
+
+  @override
+  String get subscriptionsOverviewSemantics => 'نظرة عامة على الاشتراكات';
+
+  @override
+  String get subscriptionsPartialErrorTitle => 'تعذر تحميل بعض البيانات';
+
+  @override
+  String get subscriptionsQuickActions => 'إجراءات سريعة';
+
+  @override
+  String get subscriptionsRefresh => 'تحديث';
+
+  @override
+  String get subscriptionsSpendByCategory => 'الإنفاق حسب الفئة';
+
+  @override
+  String get subscriptionsSpendChartSemantics => 'مخطط الإنفاق حسب الفئة';
+
+  @override
+  String get subscriptionStatusActive => 'نشط';
+
+  @override
+  String get subscriptionStatusCancelled => 'ملغى';
+
+  @override
+  String get subscriptionStatusPaused => 'متوقف مؤقتا';
+
+  @override
+  String get subscriptionsTitle => 'الاشتراكات';
+
+  @override
+  String get subscriptionsUpcomingRenewals => 'التجديدات القادمة';
+
+  @override
+  String get subscriptionsUpcomingSemantics => 'تجديدات الاشتراكات القادمة';
+
+  @override
+  String get subscriptionsViewAll => 'عرض الكل';
+
+  @override
+  String get subscriptionTile => 'الاشتراك';
+
+  @override
+  String get subscriptionTitle => 'الاشتراك';
+
+  @override
+  String get subscriptionUpgradeCta => 'ترقية الخطة';
+
+  @override
+  String get subscriptionUsageItems => 'العناصر';
+
+  @override
+  String get subscriptionUsageMembers => 'الأعضاء';
+
+  @override
+  String get subscriptionUsageSection => 'الاستخدام';
+
+  @override
+  String get subscriptionUsageStorage => 'التخزين';
+
+  @override
+  String get subscriptionUsageUnlimited => 'غير محدود';
+
+  @override
+  String subscriptionUsageValue(Object used, Object max) {
+    return '$used / $max';
+  }
+
+  @override
+  String get subTrackerActionsHeader => 'الإجراءات';
+
+  @override
+  String get subTrackerActiveCount => 'نشط';
+
+  @override
+  String get subTrackerActivityEmpty => 'No activity yet.';
+
+  @override
+  String get subTrackerActivityHeader => 'Activity';
+
+  @override
+  String get subTrackerAddDocument => 'Add Document';
+
+  @override
+  String get subTrackerAdditionalInfo => 'معلومات إضافية';
+
+  @override
+  String get subTrackerAddSubscription => 'إضافة اشتراك';
+
+  @override
+  String get subTrackerAllSubscriptions => 'جميع الاشتراكات';
+
+  @override
+  String get subTrackerAmount => 'المبلغ';
+
+  @override
+  String get subTrackerAnnualProjection => 'التوقع السنوي:';
+
+  @override
+  String get subTrackerAutoRenew => 'تجديد تلقائي';
+
+  @override
+  String get subTrackerBillingCycle => 'دورة الفوترة';
+
+  @override
+  String get subTrackerBillingDetails => 'تفاصيل الفاتورة';
+
+  @override
+  String get subTrackerBudgetAdd => 'Add Budget';
+
+  @override
+  String get subTrackerBudgetClearConfirm => 'Clear all budgets?';
+
+  @override
+  String get subTrackerBudgetExceeded => 'Budget exceeded';
+
+  @override
+  String get subTrackerBudgetLimit => 'Limit';
+
+  @override
+  String get subTrackerBudgetMonthlyLimit => 'Monthly limit';
+
+  @override
+  String get subTrackerBudgetsEmpty => 'No budgets yet';
+
+  @override
+  String get subTrackerBudgetSet => 'Set Budget';
+
+  @override
+  String get subTrackerBudgetSpent => 'Spent';
+
+  @override
+  String get subTrackerBudgetsTitle => 'Budgets';
+
+  @override
+  String get subTrackerBulkReminderApply => 'Stamp reminder';
+
+  @override
+  String get subTrackerBulkReminderNote => 'Note (optional)';
+
+  @override
+  String get subTrackerBulkReminderTitle => 'Bulk Reminder';
+
+  @override
+  String get subTrackerByCurrency => 'حسب العملة';
+
+  @override
+  String get subTrackerCalendarEmpty => 'No renewals this month';
+
+  @override
+  String subTrackerCalendarItems(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count Tags',
-      one: '1 Tag',
-      zero: 'Keine Tags',
+      other: '$count items',
+      one: '1 item',
     );
     return '$_temp0';
   }
 
   @override
-  String get recipeTagsListHeading => 'Deine Tags';
+  String get subTrackerCalendarNext => 'Next Month';
 
   @override
-  String recipeTagsRecipeCount(int count) {
+  String get subTrackerCalendarPrev => 'Previous Month';
+
+  @override
+  String get subTrackerCalendarTitle => 'Renewal Calendar';
+
+  @override
+  String get subTrackerCancel => 'إلغاء الاشتراك';
+
+  @override
+  String get subTrackerCancelBy => 'إلغاء قبل';
+
+  @override
+  String get subTrackerCancelConfirmBody =>
+      'سيُعلَّم الاشتراك بأنه ملغى. يمكنك إعادة تفعيله لاحقاً.';
+
+  @override
+  String get subTrackerCancelConfirmCta => 'إلغاء الاشتراك';
+
+  @override
+  String subTrackerCancelConfirmTitleParam(String name) {
+    return 'إلغاء \"$name\"؟';
+  }
+
+  @override
+  String get subTrackerCancelledCount => 'ملغي';
+
+  @override
+  String get subTrackerCancelledSuccess => 'تم إلغاء الاشتراك';
+
+  @override
+  String subTrackerCancelReminder(String date) {
+    return 'Cancel by $date';
+  }
+
+  @override
+  String get subTrackerCategory => 'الفئة';
+
+  @override
+  String get subTrackerCategoryFitness => 'Fitness (AR)';
+
+  @override
+  String get subTrackerCategoryInsurance => 'Insurance (AR)';
+
+  @override
+  String get subTrackerCategoryOther => 'Other (AR)';
+
+  @override
+  String get subTrackerCategorySoftware => 'Software (AR)';
+
+  @override
+  String get subTrackerCategoryStreaming => 'Streaming (AR)';
+
+  @override
+  String get subTrackerCategoryUtilities => 'Utilities (AR)';
+
+  @override
+  String get subTrackerClearCustomDaysNote =>
+      'Switching off custom cycle — change billing cycle too';
+
+  @override
+  String get subTrackerClearFilters => 'Clear filters (AR)';
+
+  @override
+  String get subTrackerColumnAmount => 'Amount (AR)';
+
+  @override
+  String get subTrackerColumnCategory => 'Category (AR)';
+
+  @override
+  String get subTrackerColumnName => 'Name (AR)';
+
+  @override
+  String get subTrackerColumnNextBilling => 'Next Billing (AR)';
+
+  @override
+  String get subTrackerColumns => 'Columns (AR)';
+
+  @override
+  String get subTrackerColumnStatus => 'Status (AR)';
+
+  @override
+  String get subTrackerConfirmCancel =>
+      'هل أنت متأكد من رغبتك في إلغاء هذا الاشتراك؟';
+
+  @override
+  String get subTrackerConfirmDelete =>
+      'هل أنت متأكد من رغبتك في حذف هذا الاشتراك؟';
+
+  @override
+  String get subTrackerContract2yr => 'سنتان';
+
+  @override
+  String get subTrackerContract3yr => '3 سنوات';
+
+  @override
+  String get subTrackerContractDuration => 'مدة العقد';
+
+  @override
+  String get subTrackerContractDurationOptional => 'مدة العقد (اختياري)';
+
+  @override
+  String get subTrackerContractsEndingHeader => 'Contracts Ending';
+
+  @override
+  String get subTrackerCreateTitle => 'إضافة اشتراك';
+
+  @override
+  String get subTrackerCurrency => 'العملة';
+
+  @override
+  String get subTrackerCurrencyAED => 'درهم إماراتي';
+
+  @override
+  String get subTrackerCurrencyCNY => 'يوان صيني';
+
+  @override
+  String get subTrackerCurrencyEGP => 'جنيه مصري';
+
+  @override
+  String get subTrackerCurrencyEUR => 'يورو';
+
+  @override
+  String get subTrackerCurrencyGBP => 'جنيه إسترليني';
+
+  @override
+  String get subTrackerCurrencyINR => 'روبية هندية';
+
+  @override
+  String get subTrackerCurrencyJPY => 'ين ياباني';
+
+  @override
+  String get subTrackerCurrencySAR => 'ريال سعودي';
+
+  @override
+  String get subTrackerCurrencyTRY => 'ليرة تركية';
+
+  @override
+  String get subTrackerCurrencyUSD => 'دولار أمريكي';
+
+  @override
+  String get subTrackerCycleCustom => 'مخصص';
+
+  @override
+  String get subTrackerCycleMonthly => 'شهري';
+
+  @override
+  String get subTrackerCycleQuarterly => 'ربع سنوي';
+
+  @override
+  String get subTrackerCycleWeekly => 'أسبوعي';
+
+  @override
+  String get subTrackerCycleYearly => 'سنوي';
+
+  @override
+  String get subTrackerDashboardTitle => 'الاشتراكات';
+
+  @override
+  String get subTrackerDelete => 'حذف الاشتراك';
+
+  @override
+  String subTrackerDeleteConfirmTitleParam(String name) {
+    return 'حذف \"$name\"؟ لا يمكن التراجع عن هذا.';
+  }
+
+  @override
+  String get subTrackerDeletedSuccess => 'تم حذف الاشتراك';
+
+  @override
+  String get subTrackerDeleteTooltip => 'حذف';
+
+  @override
+  String get subTrackerDetailTitle => 'تفاصيل الاشتراك';
+
+  @override
+  String get subTrackerDismiss => 'تجاهل';
+
+  @override
+  String get subTrackerDocumentNotes => 'Notes';
+
+  @override
+  String subTrackerDocumentsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'In $count Rezepten verwendet',
-      one: 'In 1 Rezept verwendet',
-      zero: 'In keinem Rezept verwendet',
+      other: '$count documents',
+      one: '1 document',
     );
     return '$_temp0';
   }
 
   @override
-  String get recipeTagsEmptyTitle => 'Keine Rezept-Tags';
+  String get subTrackerDocumentsHeader => 'Documents';
 
   @override
-  String get recipeTagsEmptyBody =>
-      'Füge ein Tag hinzu, um deine Rezepte zu organisieren.';
+  String get subTrackerDocumentTitle => 'Title';
 
   @override
-  String get recipeTagsLoading => 'Rezept-Tags werden geladen…';
+  String get subTrackerDocumentUrl => 'URL';
 
   @override
-  String get recipeTagsLoadError =>
-      'Rezept-Tags konnten nicht geladen werden. Versuche es erneut.';
+  String get subTrackerDue => 'Due';
 
   @override
-  String recipeTagsMoreActions(String name) {
-    return 'Weitere Aktionen für $name';
+  String get subTrackerDue30d => 'Next 30 days';
+
+  @override
+  String get subTrackerDue7d => 'Next 7 days';
+
+  @override
+  String get subTrackerDueNone => 'Any time';
+
+  @override
+  String get subTrackerEditTitle => 'تعديل الاشتراك';
+
+  @override
+  String get subTrackerEditTooltip => 'تعديل';
+
+  @override
+  String get subTrackerEmptyBody => 'تتبّع مدفوعاتك المتكررة في مكان واحد.';
+
+  @override
+  String get subTrackerEmptyBodyFiltered => 'حاول تعديل الفلاتر.';
+
+  @override
+  String get subTrackerEmptyBodyList => 'أضف اشتراكك الأول للبدء.';
+
+  @override
+  String get subTrackerEmptyExpensesBody =>
+      'أضف اشتراكات نشطة لعرض سجل إنفاقك.';
+
+  @override
+  String get subTrackerEmptyExpensesTitle => 'لا توجد بيانات مصاريف بعد';
+
+  @override
+  String get subTrackerErrorDashboard =>
+      'تعذّر تحميل الاشتراكات. اسحب للتحديث.';
+
+  @override
+  String get subTrackerErrorDetail => 'تعذّر تحميل الاشتراك. حاول مجدداً.';
+
+  @override
+  String get subTrackerErrorExpenses => 'تعذّر تحميل المصاريف. حاول مجدداً.';
+
+  @override
+  String get subTrackerErrorInvalidNumber => 'الرجاء إدخال رقم صحيح';
+
+  @override
+  String get subTrackerErrorList => 'تعذّر تحميل الاشتراكات. حاول مجدداً.';
+
+  @override
+  String get subTrackerErrorRequired => 'حقل مطلوب';
+
+  @override
+  String get subTrackerExpenses => 'المصاريف';
+
+  @override
+  String get subTrackerExpensesTooltip => 'المصاريف';
+
+  @override
+  String get subTrackerExportCsv => 'تصدير CSV';
+
+  @override
+  String get subTrackerExportFormat => 'Format';
+
+  @override
+  String get subTrackerExportJson => 'تصدير JSON';
+
+  @override
+  String get subTrackerExportPdf => 'تصدير PDF';
+
+  @override
+  String get subTrackerExportScope => 'Scope';
+
+  @override
+  String get subTrackerExportScopeAll => 'All (unbounded)';
+
+  @override
+  String get subTrackerExportScopeCurrent => 'Current view';
+
+  @override
+  String get subTrackerExportScopeSelected => 'Selected';
+
+  @override
+  String get subTrackerExportShare => 'Share file';
+
+  @override
+  String get subTrackerExportTitle => 'Export';
+
+  @override
+  String get subTrackerExportTooltip => 'تصدير';
+
+  @override
+  String get subTrackerFilterActive => 'نشط';
+
+  @override
+  String get subTrackerFilterAll => 'الكل';
+
+  @override
+  String get subTrackerFilterByCategory => 'Filter by Category (AR)';
+
+  @override
+  String get subTrackerFilterByStatus => 'Filter by Status (AR)';
+
+  @override
+  String get subTrackerFilterCancelled => 'ملغي';
+
+  @override
+  String get subTrackerFilterPaused => 'متوقف';
+
+  @override
+  String get subTrackerFilterTooltip => 'Filter subscriptions (AR)';
+
+  @override
+  String get subTrackerGeneralInfo => 'معلومات عامة';
+
+  @override
+  String get subTrackerImportCommit => 'Commit import';
+
+  @override
+  String get subTrackerImportFieldRow => 'Field';
+
+  @override
+  String get subTrackerImportFileTooLarge => 'File exceeds 5 MB';
+
+  @override
+  String get subTrackerImportHeaderRow => 'CSV column';
+
+  @override
+  String get subTrackerImportPickFile => 'Pick CSV file';
+
+  @override
+  String get subTrackerImportPreview => 'Preview mapping';
+
+  @override
+  String subTrackerImportRowError(int row, String message) {
+    return 'Row $row: $message';
   }
 
   @override
-  String get recipeTagsRename => 'Umbenennen';
+  String get subTrackerImportTitle => 'Import CSV';
 
   @override
-  String get recipeTagsDelete => 'Löschen';
+  String get subTrackerInsightsHeader => 'Insights';
 
   @override
-  String get recipeTagsNewTitle => 'Neues Tag';
+  String get subTrackerInsightsLabel => 'Insights';
 
   @override
-  String get recipeTagsNewHelper =>
-      'Verwende einen kurzen, eindeutigen Namen, der in Rezeptfiltern verständlich ist.';
+  String get subTrackerLastMonthsChart => 'آخر 12 شهراً';
 
   @override
-  String get recipeTagsEditTitle => 'Tag umbenennen';
+  String get subTrackerLastMonthTotal => 'الشهر الماضي';
 
   @override
-  String get recipeTagsEditHelper =>
-      'Die Namensänderung wird überall übernommen, wo dieses Tag verwendet wird.';
+  String get subTrackerListTooltip => 'كل الاشتراكات';
 
   @override
-  String get recipeTagsNameLabel => 'Tag-Name';
+  String get subTrackerLoadingDetail => 'جارٍ تحميل الاشتراك...';
 
   @override
-  String get recipeTagsNameHint => 'Zum Beispiel: Unter der Woche';
+  String get subTrackerLoadingExpenses => 'جارٍ تحميل المصاريف...';
 
   @override
-  String get recipeTagsNameRequired => 'Gib einen Tag-Namen ein.';
+  String get subTrackerLoadingSubscriptions => 'جارٍ تحميل الاشتراكات...';
 
   @override
-  String get recipeTagsCreateAction => 'Erstellen';
+  String get subTrackerModule => 'تتبع الاشتراكات';
 
   @override
-  String get recipeTagsSaveAction => 'Speichern';
+  String get subTrackerMonthlyExpensesHeader => 'المصاريف الشهرية';
 
   @override
-  String get recipeTagsCreateError =>
-      'Das Tag konnte nicht erstellt werden. Versuche es erneut.';
+  String get subTrackerMonthlyHistory => 'السجل الشهري';
 
   @override
-  String get recipeTagsRenameError =>
-      'Das Tag konnte nicht umbenannt werden. Versuche es erneut.';
+  String get subTrackerMonthlyTotal => 'الإجمالي الشهري';
 
   @override
-  String recipeTagsDeleteTitle(String name) {
-    return '„$name“ löschen?';
+  String get subTrackerName => 'الاسم';
+
+  @override
+  String get subTrackerNameHint => 'مثال: Netflix';
+
+  @override
+  String get subTrackerNameLabel => 'اسم الاشتراك';
+
+  @override
+  String get subTrackerNextBilling => 'تاريخ الفاتورة التالية';
+
+  @override
+  String get subTrackerNextPaymentLabel => 'التالي:';
+
+  @override
+  String get subTrackerNoMatchesBody =>
+      'Try adjusting your search or filters. (AR)';
+
+  @override
+  String get subTrackerNoMatchesTitle => 'No subscriptions found (AR)';
+
+  @override
+  String get subTrackerNoResults => 'لا توجد اشتراكات مطابقة';
+
+  @override
+  String get subTrackerNoSubscriptions => 'لا توجد اشتراكات بعد';
+
+  @override
+  String get subTrackerNotes => 'ملاحظات';
+
+  @override
+  String get subTrackerNotesOptional => 'ملاحظات (اختياري)';
+
+  @override
+  String get subTrackerNoUpcoming => 'لا توجد تجديدات قادمة';
+
+  @override
+  String get subTrackerOpenTooltip => 'فتح';
+
+  @override
+  String get subTrackerPause => 'إيقاف الاشتراك';
+
+  @override
+  String get subTrackerPauseCta => 'إيقاف الاشتراك مؤقتاً';
+
+  @override
+  String get subTrackerPauseError =>
+      'تعذّر إيقاف الاشتراك مؤقتاً. حاول مجدداً.';
+
+  @override
+  String get subTrackerPauseSubtitle => 'الإيقاف المؤقت يوقف تذكيرات الفوترة.';
+
+  @override
+  String get subTrackerPauseSuccess => 'تم إيقاف الاشتراك مؤقتاً';
+
+  @override
+  String get subTrackerPauseUntil => 'إيقاف حتى';
+
+  @override
+  String get subTrackerPauseUntilToggle => 'إيقاف مؤقت حتى تاريخ';
+
+  @override
+  String get subTrackerPaymentHealthHeader => 'Payment Health';
+
+  @override
+  String get subTrackerPaymentMethod => 'طريقة الدفع';
+
+  @override
+  String get subTrackerPeriod1y => '1 Year';
+
+  @override
+  String get subTrackerPeriod2y => '2 Years';
+
+  @override
+  String get subTrackerPeriod6m => '6 Months';
+
+  @override
+  String get subTrackerPerMonth => '/شهر';
+
+  @override
+  String get subTrackerPerMonthFull => '/ شهر';
+
+  @override
+  String subTrackerPriceHistoryCurrency(String cycle, String currency) {
+    return '$cycle • $currency';
   }
 
   @override
-  String recipeTagsDeleteBody(int count) {
+  String get subTrackerPriceHistoryHeader => 'Price History';
+
+  @override
+  String get subTrackerProvider => 'المزود';
+
+  @override
+  String get subTrackerProviderHint => 'مثال: Netflix Inc.';
+
+  @override
+  String get subTrackerProviderOptional => 'المزوّد (اختياري)';
+
+  @override
+  String get subTrackerReactivate => 'إعادة تفعيل';
+
+  @override
+  String get subTrackerReactivateButton => 'إعادة تفعيل الاشتراك';
+
+  @override
+  String get subTrackerReactivatedSuccess => 'تم إعادة تفعيل الاشتراك';
+
+  @override
+  String subTrackerRenewalAmount(String amount) {
+    return '$amount / month';
+  }
+
+  @override
+  String subTrackerRenewalInDays(int days) {
+    return 'Renewal in $days days';
+  }
+
+  @override
+  String get subTrackerResume => 'استئناف';
+
+  @override
+  String get subTrackerResumeButton => 'استئناف الاشتراك';
+
+  @override
+  String get subTrackerResumeDate => 'الاستئناف في';
+
+  @override
+  String get subTrackerResumedSuccess => 'تم استئناف الاشتراك';
+
+  @override
+  String get subTrackerSavedCreate => 'تمت إضافة الاشتراك';
+
+  @override
+  String get subTrackerSavedEdit => 'تم تحديث الاشتراك';
+
+  @override
+  String get subTrackerSavedViewsApply => 'Apply';
+
+  @override
+  String get subTrackerSavedViewsSaveAs => 'Save current as…';
+
+  @override
+  String get subTrackerSavedViewsTitle => 'Saved Views';
+
+  @override
+  String get subTrackerSaveError => 'تعذّر حفظ الاشتراك. حاول مجدداً.';
+
+  @override
+  String get subTrackerSaveSubscription => 'حفظ الاشتراك';
+
+  @override
+  String get subTrackerSearchHint => 'البحث في الاشتراكات...';
+
+  @override
+  String get subTrackerSortAmount => 'المبلغ (الأعلى)';
+
+  @override
+  String get subTrackerSortBy => 'Sort by';
+
+  @override
+  String get subTrackerSortName => 'الاسم أ–ي';
+
+  @override
+  String get subTrackerSortNextBilling => 'الفوترة التالية (الأقرب)';
+
+  @override
+  String get subTrackerSpendByCategory => 'الإنفاق حسب الفئة';
+
+  @override
+  String get subTrackerStartedAt => 'تاريخ البدء';
+
+  @override
+  String get subTrackerStatusActive => 'نشط';
+
+  @override
+  String get subTrackerStatusCancelled => 'ملغى';
+
+  @override
+  String get subTrackerStatusPaused => 'موقوف مؤقتاً';
+
+  @override
+  String get subTrackerSubscriptionsHeader => 'الاشتراكات';
+
+  @override
+  String get subTrackerTagAdd => 'Add tag';
+
+  @override
+  String get subTrackerTags => 'Tags';
+
+  @override
+  String get subTrackerUpcoming => 'التجديدات القادمة';
+
+  @override
+  String get subTrackerUrl => 'رابط الموقع';
+
+  @override
+  String get subTrackerUrlInvalid => 'URL must start with http:// or https://';
+
+  @override
+  String get subTrackerViewAll => 'عرض الكل';
+
+  @override
+  String get subTrackerViewMode => 'View Mode (AR)';
+
+  @override
+  String get subTrackerVisibilityHidden => 'Hidden';
+
+  @override
+  String get subTrackerVisibilityHome => 'Home';
+
+  @override
+  String get subTrackerVisibilityShared => 'Shared';
+
+  @override
+  String get subTrackerWidgetTitle => 'الاشتراكات';
+
+  @override
+  String get subTrackerYearlyTotal => 'الإجمالي السنوي';
+
+  @override
+  String get suppliesAddItem => 'إضافة عنصر مستلزمات';
+
+  @override
+  String get suppliesCategoriesTitle => 'فئات المستلزمات';
+
+  @override
+  String get suppliesItemsTitle => 'عناصر المستلزمات';
+
+  @override
+  String get suppliesModule => 'المستلزمات';
+
+  @override
+  String get suppliesModuleDescription =>
+      'إدارة المستهلكات غير الغذائية ومستلزمات المنزل';
+
+  @override
+  String get suppliesRestockAction => 'إعادة التخزين';
+
+  @override
+  String get tabActivity => 'النشاط';
+
+  @override
+  String get tabConditionHistory => 'سجل الحالة';
+
+  @override
+  String get tabDetails => 'التفاصيل';
+
+  @override
+  String get tabLending => 'الإعارة';
+
+  @override
+  String get tabMaintenance => 'الصيانة';
+
+  @override
+  String get tagsMenuDelete => 'حذف العلامة';
+
+  @override
+  String get tagsMenuEdit => 'تعديل العلامة';
+
+  @override
+  String get tagsNewTag => 'علامة جديدة';
+
+  @override
+  String get templatesCreateAction => 'إنشاء قالب';
+
+  @override
+  String get templatesCreatedSnackbar => 'تم إنشاء القالب';
+
+  @override
+  String get templatesCreateError => 'تعذّر إنشاء القالب. أعد المحاولة.';
+
+  @override
+  String get templatesCreateItemAction => 'إنشاء عنصر';
+
+  @override
+  String get templatesCreateItemError =>
+      'تعذّر إنشاء عنصر من القالب. أعد المحاولة.';
+
+  @override
+  String get templatesCreateTitle => 'إنشاء قالب';
+
+  @override
+  String get templatesDeleteAction => 'حذف القالب';
+
+  @override
+  String get templatesDeleteConfirmAction => 'حذف القالب';
+
+  @override
+  String templatesDeleteConfirmBody(String name) {
+    return 'سيتم حذف \"$name\" نهائياً.';
+  }
+
+  @override
+  String get templatesDeleteConfirmCancel => 'الاحتفاظ بالقالب';
+
+  @override
+  String get templatesDeleteConfirmTitle => 'حذف القالب؟';
+
+  @override
+  String get templatesDeletedSnackbar => 'تم حذف القالب';
+
+  @override
+  String get templatesDeleteError => 'تعذّر حذف القالب. أعد المحاولة.';
+
+  @override
+  String get templatesDuplicateAction => 'تكرار القالب';
+
+  @override
+  String get templatesDuplicatedSnackbar => 'تم تكرار القالب';
+
+  @override
+  String get templatesDuplicateError => 'تعذّر تكرار القالب. أعد المحاولة.';
+
+  @override
+  String get templatesEditAction => 'تعديل القالب';
+
+  @override
+  String get templatesEditTitle => 'تعديل القالب';
+
+  @override
+  String get templatesEmptyBody =>
+      'تظهر القوالب هنا. أنشئ قالباً لإعادة استخدام إعدادات العناصر.';
+
+  @override
+  String get templatesEmptyTitle => 'لا توجد قوالب';
+
+  @override
+  String get templatesFieldDescription => 'الوصف';
+
+  @override
+  String get templatesFieldName => 'اسم القالب';
+
+  @override
+  String get templatesFieldNameRequired => 'اسم القالب مطلوب.';
+
+  @override
+  String templatesItemCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          'Dieses Tag wird aus $count Rezepten entfernt. Die Rezepte werden nicht gelöscht.',
-      one:
-          'Dieses Tag wird aus 1 Rezept entfernt. Das Rezept wird nicht gelöscht.',
-      zero:
-          'Dieses Tag wird von keinem Rezept verwendet. Das Löschen kann nicht rückgängig gemacht werden.',
+      other: '$count عنصر',
+      many: '$count عنصرًا',
+      few: '$count عناصر',
+      two: 'عنصران',
+      one: 'عنصر واحد',
+      zero: 'لا توجد عناصر',
     );
     return '$_temp0';
   }
 
   @override
-  String get recipeTagsDeleteConfirm => 'Tag löschen';
+  String get templatesItemCreatedSnackbar => 'تم إنشاء عنصر من القالب';
 
   @override
-  String get recipeTagsDeleteKeep => 'Tag behalten';
+  String get templatesLoadError =>
+      'تعذّر تحميل القوالب. اسحب للأسفل للمحاولة مجدداً.';
 
   @override
-  String get recipeTagsDeleteError =>
-      'Das Tag konnte nicht gelöscht werden. Versuche es erneut.';
+  String get templatesLocationPickerBody =>
+      'الموقع اختياري. تخطَّ هذه الخطوة لإنشاء العنصر بدون موقع.';
 
   @override
-  String recipeTagsCreated(String name) {
-    return '„$name“ wurde erstellt.';
-  }
+  String get templatesLocationPickerSkip => 'تخطّي، بدون موقع';
 
   @override
-  String recipeTagsRenamed(String name) {
-    return 'In „$name“ umbenannt.';
-  }
+  String get templatesLocationPickerTitle => 'اختر موقعاً';
 
   @override
-  String recipeTagsDeleted(String name) {
-    return '„$name“ wurde gelöscht.';
-  }
+  String get templatesModule => 'القوالب';
 
   @override
-  String recipeTagsUpdatingSemantics(String name) {
-    return '$name wird aktualisiert';
-  }
+  String get templatesSaveAction => 'حفظ القالب';
 
   @override
-  String get recipeListSubtitle =>
-      'Find a recipe, plan ahead, and start cooking.';
+  String get templatesUpdatedSnackbar => 'تم تحديث القالب';
 
   @override
-  String recipeListResultsCount(int count) {
+  String get templatesUpdateError => 'تعذّر تحديث القالب. أعد المحاولة.';
+
+  @override
+  String get termsOfServiceLabel => 'شروط الخدمة';
+
+  @override
+  String get themeDark => 'داكن';
+
+  @override
+  String get themeLabel => 'المظهر';
+
+  @override
+  String get themeLight => 'فاتح';
+
+  @override
+  String get themeSystem => 'النظام';
+
+  @override
+  String get threeDPrintingModule => 'الطباعة ثلاثية الأبعاد';
+
+  @override
+  String get toastModuleDisabled => 'تم تعطيل الوحدة في الإعدادات → الوحدات';
+
+  @override
+  String get toolsBackupExport => 'تصدير نسخة احتياطية';
+
+  @override
+  String get toolsBackupExportError =>
+      'فشل تصدير النسخة الاحتياطية. حاول مجددًا.';
+
+  @override
+  String get toolsBackupExportFailed => 'Backup export failed.';
+
+  @override
+  String get toolsBackupExporting => 'جارٍ التصدير…';
+
+  @override
+  String get toolsBackupExportSuccess => 'تم تصدير النسخة الاحتياطية.';
+
+  @override
+  String get toolsBackupImport => 'استيراد نسخة احتياطية';
+
+  @override
+  String get toolsBackupImportCta => 'استيراد';
+
+  @override
+  String get toolsBackupImportError =>
+      'فشل استيراد النسخة الاحتياطية. حاول مجددًا.';
+
+  @override
+  String get toolsBackupImporting => 'جارٍ الاستيراد…';
+
+  @override
+  String get toolsBackupImportStrategy => 'استراتيجية الاستيراد';
+
+  @override
+  String get toolsBackupImportSuccess => 'تم استيراد النسخة الاحتياطية.';
+
+  @override
+  String get toolsBackupSelectAll => 'تحديد الكل';
+
+  @override
+  String get toolsBackupSelectModules => 'اختر الوحدات للتصدير';
+
+  @override
+  String get toolsBackupStrategyMerge => 'دمج (إضافة جديد، الاحتفاظ بالموجود)';
+
+  @override
+  String get toolsBackupStrategyReplace => 'استبدال (الكتابة فوق الموجود)';
+
+  @override
+  String get toolsBackupStrategySkip => 'تخطي المكررات';
+
+  @override
+  String get toolsContinue => 'Continue';
+
+  @override
+  String get toolsDeselectAll => 'Deselect All';
+
+  @override
+  String get toolsExport => 'Export';
+
+  @override
+  String get toolsImportFailed => 'Import failed.';
+
+  @override
+  String get toolsImportStrategy => 'Import Strategy';
+
+  @override
+  String get toolsImportStrategyMerge => 'Merge — add new, keep existing';
+
+  @override
+  String get toolsImportStrategyReplace => 'Replace — overwrite all data';
+
+  @override
+  String get toolsImportStrategySkip => 'Skip duplicates — only add new';
+
+  @override
+  String get toolsOperationDone => 'Done.';
+
+  @override
+  String get toolsOperationFailed => 'Operation failed.';
+
+  @override
+  String get toolsSectionBackup => 'النسخ الاحتياطي';
+
+  @override
+  String get toolsSectionCsv => 'استيراد / تصدير CSV';
+
+  @override
+  String get toolsSectionDangerZone => 'منطقة الخطر';
+
+  @override
+  String get toolsSectionUtilities => 'الأدوات المساعدة';
+
+  @override
+  String get toolsSelectAll => 'Select All';
+
+  @override
+  String get toolsSelectModules => 'Select Modules';
+
+  @override
+  String get toolsTile => 'الأدوات';
+
+  @override
+  String get toolsTitle => 'الأدوات';
+
+  @override
+  String get toolsUtilityCreateThumbnails => 'إنشاء الصور المصغرة';
+
+  @override
+  String get toolsUtilityEnsureAssetIds => 'ضمان معرّفات الأصول';
+
+  @override
+  String get toolsUtilityError => 'فشلت الأداة المساعدة. حاول مجددًا.';
+
+  @override
+  String get toolsUtilityRunning => 'جارٍ التشغيل…';
+
+  @override
+  String get toolsUtilitySetPrimaryPhotos => 'تعيين الصور الأساسية';
+
+  @override
+  String get toolsUtilitySuccess => 'اكتملت الأداة المساعدة.';
+
+  @override
+  String get toolsUtilityZeroDatetimes => 'إعادة ضبط التواريخ';
+
+  @override
+  String get toolsWipeBody =>
+      'سيؤدي هذا إلى حذف جميع العناصر والمواقع والبيانات ذات الصلة نهائيًا. لا يمكن التراجع عن هذا الإجراء.';
+
+  @override
+  String get toolsWipeConfirm => 'مسح كل شيء';
+
+  @override
+  String get toolsWipeConfirmLabel => 'اكتب DELETE للتأكيد';
+
+  @override
+  String get toolsWipeError => 'فشل المسح. حاول مجددًا.';
+
+  @override
+  String get toolsWipeFailed => 'Wipe failed.';
+
+  @override
+  String get toolsWipeInventory => 'Inventory wiped.';
+
+  @override
+  String get toolsWipeSuccess => 'تم مسح المخزون.';
+
+  @override
+  String get toolsWipeTitle => 'مسح المخزون';
+
+  @override
+  String get torchToggleSemanticOff => 'إيقاف المصباح';
+
+  @override
+  String get torchToggleSemanticOn => 'تشغيل المصباح';
+
+  @override
+  String totalItems(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count recipes',
-      one: '1 recipe',
-      zero: 'No recipes',
+      other: '$count عنصر',
+      many: '$count عنصرًا',
+      few: '$count عناصر',
+      two: 'عنصران',
+      one: 'عنصر واحد',
+      zero: 'لا توجد عناصر',
     );
     return '$_temp0';
   }
 
   @override
-  String get recipeListRefreshing => 'Refreshing recipes…';
-
-  @override
-  String get recipeListRefreshFailed =>
-      'Recipes could not be refreshed. The previous results are still shown.';
-
-  @override
-  String get recipeListLoadFailed =>
-      'Could not load recipes. Check your connection and try again.';
-
-  @override
-  String get recipeListQueryFailed =>
-      'The search or filters could not be updated.';
-
-  @override
-  String get recipeListClearSearch => 'Clear search';
-
-  @override
-  String get recipeListTagsTooltip => 'Manage recipe tags';
-
-  @override
-  String get recipeListMealPlanTooltip => 'Open meal plan';
-
-  @override
-  String recipeCardSemanticsWithoutReadiness(String name) {
-    return '$name.';
+  String totalValue(String value) {
+    return 'القيمة الإجمالية: $value';
   }
 
   @override
-  String recipeCardSemantics(
-    String name,
-    String readiness,
-    String coverage,
-    String missing,
+  String get trashDeleteForever => 'حذف نهائي';
+
+  @override
+  String get trashDeleteForeverConfirm => 'حذف نهائي';
+
+  @override
+  String get trashDeleteForeverConfirmBody =>
+      'سيُحذف هذا العنصر نهائيًا ولا يمكن استرجاعه.';
+
+  @override
+  String get trashDeleteForeverConfirmTitle => 'حذف نهائي؟';
+
+  @override
+  String get trashDeleteForeverError => 'تعذّر حذف العنصر. حاول مجددًا.';
+
+  @override
+  String get trashDeleteForeverSuccess => 'تم الحذف النهائي للعنصر.';
+
+  @override
+  String get trashEmpty => 'المهملات فارغة.';
+
+  @override
+  String get trashEmptyHint => 'تظهر العناصر المحذوفة هنا ويمكن استعادتها.';
+
+  @override
+  String get trashLoadError => 'تعذّر تحميل المهملات.';
+
+  @override
+  String get trashRestore => 'استعادة';
+
+  @override
+  String get trashRestoreAll => 'استعادة الكل';
+
+  @override
+  String get trashRestoreAllConfirm => 'استعادة الكل';
+
+  @override
+  String get trashRestoreAllConfirmBody =>
+      'سيتم استعادة جميع العناصر في المهملات إلى المخزون.';
+
+  @override
+  String get trashRestoreAllConfirmTitle => 'استعادة جميع العناصر؟';
+
+  @override
+  String get trashRestoreError => 'تعذّرت استعادة العنصر. حاول مجددًا.';
+
+  @override
+  String get trashRestoreSuccess => 'تم استعادة العنصر.';
+
+  @override
+  String get trashRetry => 'إعادة المحاولة';
+
+  @override
+  String get trashTile => 'المهملات';
+
+  @override
+  String get trashTitle => 'المهملات';
+
+  @override
+  String get trashViewBin => 'عرض المهملات';
+
+  @override
+  String get tryLoadingAgain => 'حاول التحميل مرة أخرى';
+
+  @override
+  String get twoFactorBackendError =>
+      'تعذر على هومي التحقق من هذا الرمز. افحصه وحاول مرة أخرى.';
+
+  @override
+  String get twoFactorCodeLabel => 'رمز المصادقة';
+
+  @override
+  String get twoFactorCodeRequired => 'Please enter your verification code';
+
+  @override
+  String get twoFactorLoading => 'جارٍ التحقق من الرمز...';
+
+  @override
+  String get twoFactorSubtitle =>
+      'أدخل الرمز المكون من 6 أرقام من تطبيق المصادقة.';
+
+  @override
+  String get twoFactorTitle => 'التحقق بخطوتين';
+
+  @override
+  String unreviewedConflictsBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count unreviewed conflicts',
+      one: '1 unreviewed conflict',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get updatedAt => 'Updated';
+
+  @override
+  String get updatePassword => 'تحديث كلمة المرور';
+
+  @override
+  String get upgradeToUnlock => 'ترقية لفتح';
+
+  @override
+  String get useAuthenticatorCode => 'استخدم رمز تطبيق المصادقة';
+
+  @override
+  String get useRecoveryCode => 'استخدم رمز الاسترداد';
+
+  @override
+  String get utilities => 'المرافق';
+
+  @override
+  String get utilitiesAddContractCta => 'إضافة عقد';
+
+  @override
+  String get utilitiesAddContractTitle => 'إضافة عقد';
+
+  @override
+  String get utilitiesAddDeviceTooltip => 'إضافة جهاز';
+
+  @override
+  String get utilitiesAddMeterTitle => 'إضافة عدّاد';
+
+  @override
+  String get utilitiesAddMeterTooltip => 'إضافة عدّاد';
+
+  @override
+  String get utilitiesAddReadingTitle => 'إضافة قراءة';
+
+  @override
+  String get utilitiesAddReadingTooltip => 'إضافة قراءة';
+
+  @override
+  String get utilitiesBillingModelAllowance => 'بدل';
+
+  @override
+  String get utilitiesBillingModelAllowanceDesc =>
+      'بدل ثابت مع رسوم على الزيادة فوق الحد المشمول.';
+
+  @override
+  String get utilitiesBillingModelFlatRate => 'سعر موحّد';
+
+  @override
+  String get utilitiesBillingModelFlatRateDesc => 'سعر موحّد لكامل الدورة.';
+
+  @override
+  String get utilitiesBillingModelPerUnit => 'لكل وحدة';
+
+  @override
+  String get utilitiesBillingModelPerUnitDesc => 'فوترة لكل وحدة مستهلكة.';
+
+  @override
+  String utilitiesCardBalance(String value) {
+    return 'Balance $value';
+  }
+
+  @override
+  String get utilitiesCardBalanceOk => 'On track';
+
+  @override
+  String get utilitiesCardBalanceShortfall => 'Shortfall';
+
+  @override
+  String get utilitiesCardBalanceUnknown => '—';
+
+  @override
+  String get utilitiesCardBalanceWarning => 'Low';
+
+  @override
+  String utilitiesCardConsumed(String value, String unit) {
+    return '$value $unit';
+  }
+
+  @override
+  String utilitiesCardCostToDate(String value) {
+    return 'Cost $value';
+  }
+
+  @override
+  String get utilitiesCardLoadingStats => 'Loading stats…';
+
+  @override
+  String get utilitiesClearFilters => 'Clear filters';
+
+  @override
+  String get utilitiesClearSearchTooltip => 'Clear search';
+
+  @override
+  String get utilitiesColorPickerTitle => 'Pick a Color';
+
+  @override
+  String utilitiesComparisonDelta(Object percent) {
+    return '$percent';
+  }
+
+  @override
+  String get utilitiesContractActive => 'نشط';
+
+  @override
+  String utilitiesContractActiveBadgeSemantics(
+    String provider,
+    String billingModel,
+    String cycle,
   ) {
-    return '$name. $readiness. $coverage. $missing.';
+    return '$provider، $billingModel، $cycle، نشط';
   }
 
   @override
-  String get recipeListFilterClose => 'Close filters';
+  String get utilitiesContractAllowanceAmount => 'البدل';
 
   @override
-  String get recipeListFilterApplying => 'Applying…';
+  String get utilitiesContractAllowanceAmountRequired => 'أدخل مبلغ البدل';
 
   @override
-  String get recipeListFilterApplyFailed =>
-      'Could not apply the filters. Try again.';
+  String get utilitiesContractAllowanceHint =>
+      'الوحدات المشمولة في العقد (مثال: كيلوواط/ساعة، م³)';
 
   @override
-  String get recipeListFilterCategoriesLoading => 'Loading categories…';
+  String get utilitiesContractAllowanceUnit => 'الوحدة';
 
   @override
-  String get recipeListFilterCategoriesFailed => 'Could not load categories.';
-
-  @override
-  String get recipeListFilterTagsLoading => 'Loading tags…';
-
-  @override
-  String get recipeListFilterTagsFailed => 'Could not load tags.';
-
-  @override
-  String get recipeListFilterTagsEmpty => 'No tags available.';
-
-  @override
-  String get recipeCreateSubtitle =>
-      'أنشئ وصفة يدويًا أو استوردها من مصدر آخر.';
-
-  @override
-  String get recipeEditSubtitle =>
-      'حدّث تفاصيل الوصفة وأدر مكوناتها وخطواتها ومعرض صورها.';
-
-  @override
-  String get recipeCreateSectionDetails => 'تفاصيل الوصفة';
-
-  @override
-  String get recipeCreateSectionTiming => 'الكمية والوقت';
-
-  @override
-  String get recipeCreateFieldCategory => 'الفئة';
-
-  @override
-  String get recipeCreateFieldNoCategory => 'بلا فئة';
-
-  @override
-  String get recipeCreateCategoryLoading => 'جارٍ تحميل الفئات…';
-
-  @override
-  String get recipeCreateCategoryLoadFailed =>
-      'تعذر تحميل الفئات. تم الاحتفاظ بالاختيار الحالي.';
-
-  @override
-  String get recipeCreateFieldProtein => 'البروتين (غ)';
-
-  @override
-  String get recipeCreateFieldFat => 'الدهون (غ)';
-
-  @override
-  String get recipeCreateFieldCarbs => 'الكربوهيدرات (غ)';
-
-  @override
-  String get recipeCreateFieldFiber => 'الألياف (غ)';
-
-  @override
-  String get recipeCreateFieldSugar => 'السكر (غ)';
-
-  @override
-  String get recipeCreateFieldSodium => 'الصوديوم (ملغ)';
-
-  @override
-  String get recipeCreateValidationWholeNumber => 'أدخل عددًا صحيحًا.';
-
-  @override
-  String get recipeCreateValidationNumber => 'أدخل رقمًا صالحًا.';
-
-  @override
-  String get recipeCreateValidationPositive => 'أدخل رقمًا أكبر من صفر.';
-
-  @override
-  String get recipeCreateValidationNonNegative => 'أدخل صفرًا أو رقمًا موجبًا.';
-
-  @override
-  String get recipeCreateSaving => 'جارٍ الحفظ…';
-
-  @override
-  String get recipeCreatePreviewing => 'جارٍ جلب المعاينة…';
-
-  @override
-  String get recipeCreateUpdatedSuccess => 'تم تحديث الوصفة.';
-
-  @override
-  String get recipeCreateEditSubtitle =>
-      'حدّث تفاصيل الوصفة وأدر مكوناتها وخطواتها وصورها.';
-
-  @override
-  String get recipeCreateUrlSectionTitle => 'الاستيراد من موقع ويب';
-
-  @override
-  String get recipeCreateUrlSectionBody =>
-      'ألصق رابط وصفة عامًا، وراجع التفاصيل المستخرجة، ثم استورد الوصفة.';
-
-  @override
-  String get recipeCreateUrlInvalid => 'أدخل رابط HTTP أو HTTPS صالحًا.';
-
-  @override
-  String get recipeCreateJsonSectionTitle => 'استيراد JSON للوصفة';
-
-  @override
-  String get recipeCreateJsonSectionBody =>
-      'ألصق كائن وصفة صالحًا تم تصديره. لن يتم استيراد البيانات غير الصالحة أو غير المدعومة.';
-
-  @override
-  String get recipeCreateJsonLabel => 'JSON الوصفة';
-
-  @override
-  String get recipeCreateJsonEmpty => 'ألصق كائن JSON لاستيراده.';
-
-  @override
-  String get recipeCreateJsonInvalid =>
-      'ملف JSON غير صالح أو لا يطابق تنسيق الوصفة.';
-
-  @override
-  String get recipeCreateStepsEmpty => 'لا توجد خطوات بعد.';
-
-  @override
-  String get recipeCreateDeleteIngredientTitle => 'حذف المكوّن؟';
-
-  @override
-  String get recipeCreateDeleteIngredientBody =>
-      'ستتم إزالة هذا المكوّن من الوصفة.';
-
-  @override
-  String get recipeCreateDeleteStepTitle => 'حذف الخطوة؟';
-
-  @override
-  String get recipeCreateDeleteStepBody => 'ستتم إزالة هذه الخطوة من الوصفة.';
-
-  @override
-  String get recipeCreateEditIngredientTooltip => 'تعديل المكوّن';
-
-  @override
-  String get recipeCreateDeleteIngredientTooltip => 'حذف المكوّن';
-
-  @override
-  String get recipeCreateEditStepTooltip => 'تعديل الخطوة';
-
-  @override
-  String get recipeCreateDeleteStepTooltip => 'حذف الخطوة';
-
-  @override
-  String get recipeCreateReorderStepTooltip => 'اسحب لإعادة ترتيب الخطوة';
-
-  @override
-  String get recipeCreateMoreActions => 'إجراءات إضافية';
-
-  @override
-  String get recipeDetailActions => 'إجراءات الوصفة';
-
-  @override
-  String get recipeDetailCoverPlaceholder => 'لا توجد صورة غلاف';
-
-  @override
-  String get recipeDetailDeleteFailed => 'تعذر حذف الوصفة. حاول مرة أخرى.';
-
-  @override
-  String recipeDetailDeleteIngredientBody(String name) {
-    return 'ستتم إزالة «$name» من هذه الوصفة.';
+  String utilitiesContractAllowanceWarnDesc(int percent) {
+    return 'تنبيه عند استخدام $percent% من البدل.';
   }
 
   @override
-  String get recipeDetailDeleteIngredientConfirm => 'حذف المكوّن';
+  String get utilitiesContractAllowanceWarnPercent => 'نسبة تنبيه البدل %';
 
   @override
-  String recipeDetailDeleteIngredientTitle(String name) {
-    return 'حذف «$name»؟';
+  String get utilitiesContractAutoRenew => 'تجديد تلقائي';
+
+  @override
+  String get utilitiesContractAutoRenewHelp =>
+      'Whether this contract renews automatically when it expires. Example: Check if it automatically extends for another year.';
+
+  @override
+  String get utilitiesContractBasePrice => 'السعر الأساسي';
+
+  @override
+  String get utilitiesContractBasePriceDesc =>
+      'السعر الأساسي المتكرر لهذا العقد.';
+
+  @override
+  String get utilitiesContractBasePriceHelp =>
+      'The fixed basic cost applied for the billing cycle regardless of usage. Example: A fixed 10 USD per month base fee.';
+
+  @override
+  String get utilitiesContractBillingAnnual => 'سنوي';
+
+  @override
+  String get utilitiesContractBillingCustom => 'مخصص';
+
+  @override
+  String get utilitiesContractBillingCycle => 'دورة الفوترة';
+
+  @override
+  String get utilitiesContractBillingCycleRequired => 'اختر دورة فوترة';
+
+  @override
+  String get utilitiesContractBillingModel => 'نموذج الفوترة';
+
+  @override
+  String get utilitiesContractBillingModelRequired => 'اختر نموذج الفوترة';
+
+  @override
+  String get utilitiesContractBillingMonthly => 'شهري';
+
+  @override
+  String get utilitiesContractBillingQuarterly => 'ربعي';
+
+  @override
+  String get utilitiesContractCancel => 'إلغاء';
+
+  @override
+  String get utilitiesContractCostTierRules => 'قواعد شرائح التكلفة';
+
+  @override
+  String get utilitiesContractCurrency => 'العملة';
+
+  @override
+  String get utilitiesContractCurrencyChf => 'CHF — فرنك سويسري';
+
+  @override
+  String get utilitiesContractCurrencyCustom => 'أخرى — أدخل رمزاً من 3 أحرف';
+
+  @override
+  String get utilitiesContractCurrencyEur => 'EUR — يورو';
+
+  @override
+  String get utilitiesContractCurrencyGbp => 'GBP — جنيه إسترليني';
+
+  @override
+  String get utilitiesContractCurrencyHelp =>
+      'The currency used for billing. Example: \'USD\' or \'EUR\'.';
+
+  @override
+  String get utilitiesContractCurrencyRequired => 'أدخل رمز العملة';
+
+  @override
+  String get utilitiesContractCurrencyUsd => 'USD — دولار أمريكي';
+
+  @override
+  String get utilitiesContractEndDate => 'تاريخ الانتهاء';
+
+  @override
+  String get utilitiesContractEndDateInvalid =>
+      'يجب أن يكون تاريخ الانتهاء بعد تاريخ البدء';
+
+  @override
+  String get utilitiesContractFieldHelpTitle => 'Help';
+
+  @override
+  String get utilitiesContractInactive => 'غير نشط';
+
+  @override
+  String utilitiesContractInactiveBadgeSemantics(
+    String provider,
+    String billingModel,
+    String cycle,
+  ) {
+    return '$provider، $billingModel، $cycle، غير نشط';
   }
 
   @override
-  String recipeDetailDeleteIngredientTooltip(String name) {
-    return 'حذف $name';
+  String get utilitiesContractIncludedUnits => 'الوحدات المشمولة';
+
+  @override
+  String get utilitiesContractIncludedUnitsDesc =>
+      'الوحدات المشمولة قبل احتساب الزيادة.';
+
+  @override
+  String get utilitiesContractIncludedUnitsHelp =>
+      'The amount of usage already included in the base price for each billing cycle. Example: If your billing period is Annually, this might be 1000 kWh per year. If Monthly, 100 kWh per month.';
+
+  @override
+  String get utilitiesContractLoadError => 'تعذّر تحميل العقود. اسحب للتحديث.';
+
+  @override
+  String get utilitiesContractNotes => 'ملاحظات';
+
+  @override
+  String get utilitiesContractNotesHelp =>
+      'Any additional information or reminders regarding this contract. Example: \'Call support before renewal to get a discount\'.';
+
+  @override
+  String get utilitiesContractNotesTooLong => 'الحد الأقصى 500 حرف';
+
+  @override
+  String get utilitiesContractNumber => 'رقم العقد';
+
+  @override
+  String get utilitiesContractNumberHelp =>
+      'Your account or contract number for this utility. Example: \'ACC-123456789\'.';
+
+  @override
+  String get utilitiesContractNumberTooLong => 'الحد الأقصى 64 حرفاً';
+
+  @override
+  String get utilitiesContractOverageRate => 'سعر الزيادة';
+
+  @override
+  String get utilitiesContractOverageRateHelp =>
+      'The cost per unit applied only after you exceed the included units. Example: 0.20 per kWh after the first 100 kWh.';
+
+  @override
+  String get utilitiesContractPeriodKind => 'دورة الفوترة';
+
+  @override
+  String get utilitiesContractPeriodKindHelp =>
+      'How often you are billed. Example: Monthly, Quarterly, or Annually.';
+
+  @override
+  String get utilitiesContractPeriodKindRequired => 'اختر دورة الفوترة';
+
+  @override
+  String get utilitiesContractPeriodStart => 'بداية الدورة';
+
+  @override
+  String get utilitiesContractPeriodStartHelp =>
+      'The date when this billing cycle starts. Example: If you are billed on the 15th of every month, pick the 15th.';
+
+  @override
+  String get utilitiesContractPeriodStartRequired => 'اختر تاريخ بداية الدورة';
+
+  @override
+  String get utilitiesContractPrepayment => 'الدفع المسبق';
+
+  @override
+  String get utilitiesContractPrepaymentCycle => 'دورة الدفع المسبق';
+
+  @override
+  String get utilitiesContractPrepaymentCycleHelp =>
+      'How often your prepayment is made. Example: Monthly or Quarterly.';
+
+  @override
+  String get utilitiesContractPrepaymentDesc =>
+      'قيمة القسط (Abschlag) المدفوع في كل دورة.';
+
+  @override
+  String get utilitiesContractPrepaymentHelp =>
+      'The estimated amount you pay in advance each cycle. Example: 50 USD paid every month.';
+
+  @override
+  String get utilitiesContractProvider => 'المزوّد';
+
+  @override
+  String get utilitiesContractProviderHelp =>
+      'The name of the company supplying this utility. Example: \'Pacific Gas & Electric\' or \'Vodafone\'.';
+
+  @override
+  String get utilitiesContractProviderRequired => 'أدخل اسم المزوّد';
+
+  @override
+  String get utilitiesContractSave => 'حفظ';
+
+  @override
+  String get utilitiesContractSaveChanges => 'حفظ التغييرات';
+
+  @override
+  String get utilitiesContractSavedSuccess => 'تم حفظ العقد';
+
+  @override
+  String get utilitiesContractSaveError => 'تعذّر حفظ العقد. حاول مجدداً.';
+
+  @override
+  String get utilitiesContractSaving => 'جارٍ الحفظ…';
+
+  @override
+  String get utilitiesContractSearchEmpty => 'لا توجد عقود تطابق بحثك';
+
+  @override
+  String get utilitiesContractSearchHint => 'البحث عن طريق المزود أو الرقم...';
+
+  @override
+  String get utilitiesContractSectionBasic => 'Basic Information';
+
+  @override
+  String get utilitiesContractSectionDates => 'Billing & Dates';
+
+  @override
+  String get utilitiesContractSectionOther => 'Other';
+
+  @override
+  String get utilitiesContractSectionRates => 'Rates & Allowances';
+
+  @override
+  String get utilitiesContractsEmpty => 'لا توجد عقود بعد';
+
+  @override
+  String get utilitiesContractsEmptyBody =>
+      'أضف عقداً لتتبع الأسعار والبدلات والرسوم الثابتة لهذا العدّاد.';
+
+  @override
+  String get utilitiesContractsEmptyInline =>
+      'No contracts attached to this meter.';
+
+  @override
+  String get utilitiesContractsManageCta => 'Manage contracts';
+
+  @override
+  String get utilitiesContractsNoContractSelected =>
+      'No contract selected — adjustments and payments are unavailable until you attach a contract.';
+
+  @override
+  String get utilitiesContractsRowLabel => 'العقود';
+
+  @override
+  String get utilitiesContractsSectionTitle => 'Contracts';
+
+  @override
+  String get utilitiesContractStandingCharge => 'الرسوم الثابتة';
+
+  @override
+  String get utilitiesContractStandingChargeCycle => 'دورة الرسوم الثابتة';
+
+  @override
+  String get utilitiesContractStandingChargeCycleHelp =>
+      'How often the standing charge is calculated. Example: Daily or Monthly.';
+
+  @override
+  String get utilitiesContractStandingChargeDesc =>
+      'رسم ثابت متكرر يفرضه المزوّد.';
+
+  @override
+  String get utilitiesContractStandingChargeHelp =>
+      'A fixed fee you pay just to have the service active, regardless of how much you actually use. It\'s like a basic subscription or connection fee for the meter. Example: A fixed charge of 0.50 per day or 15 per month.';
+
+  @override
+  String get utilitiesContractStandingChargeInvalid =>
+      'أدخل رسوماً ثابتة غير سالبة';
+
+  @override
+  String get utilitiesContractStartDate => 'تاريخ البدء';
+
+  @override
+  String get utilitiesContractsTitle => 'العقود';
+
+  @override
+  String get utilitiesContractUnitRate => 'سعر الوحدة';
+
+  @override
+  String get utilitiesContractUnitRateDesc =>
+      'تكلفة كل وحدة إضافية (فوق البدل).';
+
+  @override
+  String get utilitiesContractUnitRateHelp =>
+      'The cost per single unit of usage. Example: 0.15 per kWh.';
+
+  @override
+  String get utilitiesContractUpdatedSuccess => 'تم تحديث العقد';
+
+  @override
+  String get utilitiesContractValidFrom => 'صالح من';
+
+  @override
+  String get utilitiesContractValidFromFutureError =>
+      'لا يمكن أن يكون في المستقبل';
+
+  @override
+  String get utilitiesContractValidFromHelp =>
+      'The date this contract becomes active. Example: The day your service was installed.';
+
+  @override
+  String get utilitiesContractValidFromRequired => 'اختر تاريخ السريان';
+
+  @override
+  String get utilitiesContractValidUntil => 'صالح حتى';
+
+  @override
+  String get utilitiesContractValidUntilHelp =>
+      'The date this contract expires. Example: Dec 31st, 2026. Leave empty if indefinite.';
+
+  @override
+  String get utilitiesContractValidUntilInPastError =>
+      'لا يمكن أن يسبق تاريخ السريان';
+
+  @override
+  String get utilitiesCostBreakdownBase => 'أساسي';
+
+  @override
+  String get utilitiesCostBreakdownOverage => 'زيادة';
+
+  @override
+  String get utilitiesCostBreakdownStanding => 'ثابت';
+
+  @override
+  String get utilitiesCostBreakdownTotal => 'الإجمالي';
+
+  @override
+  String get utilitiesCostEngineConsumed => 'المستهلك';
+
+  @override
+  String get utilitiesCostEngineCost => 'التكلفة';
+
+  @override
+  String utilitiesCostEngineDaysRemaining(int days) {
+    return '~$days يوم متبقٍ';
   }
 
   @override
-  String recipeDetailDeleteStepBody(int number) {
-    return 'ستتم إزالة الخطوة $number من هذه الوصفة.';
+  String get utilitiesCostEngineLoadError =>
+      'تعذّر تحميل محرك التكلفة. اسحب للتحديث.';
+
+  @override
+  String get utilitiesCostEnginePrepayBalance => 'رصيد الدفع المسبق';
+
+  @override
+  String get utilitiesCostEngineProjection => 'متوقع';
+
+  @override
+  String get utilitiesCostEngineRowLabel => 'محرك التكلفة';
+
+  @override
+  String get utilitiesCostEngineTitle => 'محرك التكلفة';
+
+  @override
+  String get utilitiesCreateAddAnother => 'Create and Add Another';
+
+  @override
+  String get utilitiesCsvExportAction => 'تصدير CSV';
+
+  @override
+  String get utilitiesCsvExportError => 'تعذّر تصدير CSV. حاول مجدداً.';
+
+  @override
+  String get utilitiesCsvImportCancelAction => 'Cancel';
+
+  @override
+  String get utilitiesCsvImportDownloadTemplate => 'Download template';
+
+  @override
+  String get utilitiesCsvImportFailure => 'Could not import CSV. Try again.';
+
+  @override
+  String utilitiesCsvImportHeaderMissing(String columns) {
+    return 'Header is missing required column(s): $columns';
   }
 
   @override
-  String get recipeDetailDeleteStepConfirm => 'حذف الخطوة';
+  String get utilitiesCsvImportHeaderValid => 'Header looks good';
 
   @override
-  String recipeDetailDeleteStepTitle(int number) {
-    return 'حذف الخطوة $number؟';
-  }
+  String get utilitiesCsvImportHint =>
+      'Paste CSV with header row: readingAt,value,readingType,source,deviceId,note';
 
   @override
-  String recipeDetailDeleteStepTooltip(int number) {
-    return 'حذف الخطوة $number';
-  }
+  String get utilitiesCsvImportParsing => 'Validating…';
 
   @override
-  String recipeDetailDragStep(int number) {
-    return 'إعادة ترتيب الخطوة $number';
-  }
+  String get utilitiesCsvImportPasteLabel => 'Paste CSV';
 
   @override
-  String recipeDetailEditIngredientTooltip(String name) {
-    return 'تعديل $name';
-  }
+  String get utilitiesCsvImportPreviewTitle => 'Preview (first 10 rows)';
 
   @override
-  String recipeDetailEditStepTooltip(int number) {
-    return 'تعديل الخطوة $number';
-  }
+  String get utilitiesCsvImportResultErrorsTitle => 'Errors';
 
   @override
-  String get recipeDetailFavoriteAdd => 'إضافة إلى المفضلة';
-
-  @override
-  String get recipeDetailFavoriteRemove => 'إزالة من المفضلة';
-
-  @override
-  String get recipeDetailIngredientAvailable => 'متوفر';
-
-  @override
-  String get recipeDetailIngredientMissing => 'مفقود';
-
-  @override
-  String get recipeDetailIngredientPartial => 'متوفر جزئيًا';
-
-  @override
-  String get recipeDetailKeep => 'إبقاء';
-
-  @override
-  String get recipeDetailNotesSaveFailed =>
-      'تعذر حفظ الملاحظات. ما زالت تعديلاتك موجودة.';
-
-  @override
-  String get recipeDetailNotesSaveSuccess => 'تم حفظ الملاحظات';
-
-  @override
-  String get recipeDetailOpenCoverPhoto => 'فتح صورة الغلاف';
-
-  @override
-  String recipeDetailOpenRelatedRecipe(String name) {
-    return 'فتح الوصفة المرتبطة $name';
-  }
-
-  @override
-  String recipeDetailOpenStepPhoto(int number) {
-    return 'فتح صورة الخطوة $number';
-  }
-
-  @override
-  String get recipeDetailRefreshError =>
-      'تعذر تحديث بعض بيانات الوصفة. ما زالت المعلومات المحمّلة سابقًا معروضة.';
-
-  @override
-  String get recipeDetailRelatedEmpty => 'لا توجد وصفات مرتبطة بعد.';
-
-  @override
-  String recipeDetailStepNumber(int number) {
-    return 'الخطوة $number';
-  }
-
-  @override
-  String get recipeDetailStepsEmpty => 'لا توجد خطوات بعد.';
-
-  @override
-  String get recipeLinksSearchError => 'تعذر البحث في الوصفات. حاول مرة أخرى.';
-
-  @override
-  String get recipeLinksLinkError => 'تعذر ربط هذه الوصفة. حاول مرة أخرى.';
-
-  @override
-  String get recipeLinksClearSearch => 'مسح البحث';
-
-  @override
-  String get recipeLinksSearching => 'جارٍ البحث في الوصفات';
-
-  @override
-  String get recipeLinksSearchPrompt => 'ابحث باسم الوصفة لإضافة رابط.';
-
-  @override
-  String get recipeAddToListTitle => 'إضافة المكونات إلى قائمة تسوق';
-
-  @override
-  String get recipeAddToListNoActiveLists =>
-      'لا توجد قوائم تسوق نشطة. أنشئ قائمة أولًا.';
-
-  @override
-  String get recipeAddToListShoppingListLabel => 'قائمة التسوق';
-
-  @override
-  String get recipeAddToListServingsLabel => 'الحصص';
-
-  @override
-  String get recipeAddToListServingsInvalid => 'أدخل عددًا صحيحًا أكبر من صفر.';
-
-  @override
-  String get recipeAddToListModeLabel => 'ما الذي تريد إضافته؟';
-
-  @override
-  String get recipeAddToListIngredientsLabel => 'المكونات';
-
-  @override
-  String get recipeAddToListQuantityLabel => 'الكمية';
-
-  @override
-  String get recipeAddToListQuantityInvalid => 'أدخل صفرًا أو رقمًا موجبًا.';
-
-  @override
-  String get recipeAddToListFailure =>
-      'تعذرت إضافة المكونات. راجع القيم وحاول مرة أخرى.';
-
-  @override
-  String get recipeIngredientAdd => 'إضافة';
-
-  @override
-  String get recipeIngredientAddTitle => 'إضافة مكوّن';
-
-  @override
-  String get recipeIngredientChangeLink => 'تغيير';
-
-  @override
-  String get recipeIngredientEditTitle => 'تعديل المكوّن';
-
-  @override
-  String get recipeIngredientLinkFoodTitle => 'ربط عنصر غذائي';
-
-  @override
-  String get recipeIngredientLinkNoMatches => 'لا توجد عناصر مطابقة.';
-
-  @override
-  String get recipeIngredientLinkSearchPrompt => 'ابحث باسم العنصر.';
-
-  @override
-  String get recipeIngredientLinkSearching => 'جارٍ البحث في العناصر';
-
-  @override
-  String get recipeIngredientLinkSuppliesTitle => 'ربط عنصر من المستلزمات';
-
-  @override
-  String get recipeIngredientLinkTitle => 'الربط بالمخزون';
-
-  @override
-  String get recipeIngredientNameLabel => 'الاسم';
-
-  @override
-  String get recipeIngredientNameRequired => 'أدخل اسم المكوّن.';
-
-  @override
-  String get recipeIngredientNoLinkedItem => 'لم يتم اختيار عنصر';
-
-  @override
-  String get recipeIngredientPickLink => 'اختيار';
-
-  @override
-  String get recipeIngredientQuantityInvalid => 'أدخل صفرًا أو رقمًا موجبًا.';
-
-  @override
-  String get recipeIngredientQuantityLabel => 'الكمية';
-
-  @override
-  String get recipeIngredientSave => 'حفظ';
-
-  @override
-  String get recipeIngredientSaveFailed => 'تعذر حفظ المكوّن. حاول مرة أخرى.';
-
-  @override
-  String get recipeIngredientSearchFoodHint => 'البحث في المواد الغذائية…';
-
-  @override
-  String get recipeIngredientSearchSuppliesHint => 'البحث في المستلزمات…';
-
-  @override
-  String get recipeIngredientUnitLabel => 'الوحدة';
-
-  @override
-  String get recipeIngredientUnlinkedHelp =>
-      'هذا المكوّن غير مرتبط بالمخزون، لذلك قد تتطلب الجاهزية مراجعة يدوية.';
-
-  @override
-  String get recipeIngredientLinkSearchFailed =>
-      'تعذر البحث في عناصر المخزون. حاول مرة أخرى.';
-
-  @override
-  String get recipeStepAdd => 'إضافة';
-
-  @override
-  String get recipeStepAddTitle => 'إضافة خطوة';
-
-  @override
-  String get recipeStepDurationInvalid => 'أدخل صفرًا أو عددًا صحيحًا موجبًا.';
-
-  @override
-  String get recipeStepDurationLabel => 'المدة (بالدقائق)';
-
-  @override
-  String get recipeStepEditTitle => 'تعديل الخطوة';
-
-  @override
-  String get recipeStepInstructionsHelp =>
-      'اختياري عند إضافة خطوة فرعية واحدة على الأقل.';
-
-  @override
-  String get recipeStepInstructionsLabel => 'التعليمات';
-
-  @override
-  String get recipeStepPhotoAttached => 'توجد صورة مرفقة بهذه الخطوة.';
-
-  @override
-  String get recipeStepPhotoUploadFailed =>
-      'تعذر رفع صورة الخطوة. حاول مرة أخرى.';
-
-  @override
-  String get recipeStepPhotoUploadSuccess => 'تم رفع صورة الخطوة';
-
-  @override
-  String recipeStepRemoveSubStep(int number) {
-    return 'إزالة الخطوة الفرعية $number';
-  }
-
-  @override
-  String get recipeStepSave => 'حفظ';
-
-  @override
-  String get recipeStepSaveFailed => 'تعذر حفظ الخطوة. حاول مرة أخرى.';
-
-  @override
-  String recipeStepSubStepNumber(int number) {
-    return 'الخطوة الفرعية $number';
-  }
-
-  @override
-  String get recipeStepSubStepsTitle => 'الخطوات الفرعية';
-
-  @override
-  String get recipeStepTitleLabel => 'العنوان (اختياري)';
-
-  @override
-  String get recipeGalleryCaptionSaveFailed => 'تعذر حفظ وصف الصورة.';
-
-  @override
-  String get recipeGalleryDeleteFailed => 'تعذر حذف الصورة.';
-
-  @override
-  String get recipeGalleryMoveEarlier => 'نقل إلى موضع أسبق';
-
-  @override
-  String get recipeGalleryMoveLater => 'نقل إلى موضع لاحق';
-
-  @override
-  String get recipeGalleryPhotoActions => 'إجراءات الصورة';
-
-  @override
-  String recipeGalleryPhotoLabel(int number) {
-    return 'صورة الوصفة $number';
-  }
-
-  @override
-  String get recipeGalleryReplaceFailed => 'تعذر استبدال الصورة.';
-
-  @override
-  String get recipeGalleryReplaceSuccess => 'تم استبدال الصورة.';
-
-  @override
-  String get recipeGalleryUploadFailed => 'تعذر رفع الصورة.';
-
-  @override
-  String get recipeGalleryUploadSuccess => 'تم رفع الصورة';
-
-  @override
-  String get recipeCreateEditSuccess => 'تم تحديث الوصفة.';
-
-  @override
-  String get recipeCreateImportUrlInvalid => 'أدخل رابط HTTP أو HTTPS صالحًا.';
-
-  @override
-  String get recipeCreateKeep => 'إبقاء';
-
-  @override
-  String get recipeCreateDeleteIngredientAction => 'حذف المكوّن';
-
-  @override
-  String get recipeCreateDeleteStepAction => 'حذف الخطوة';
-
-  @override
-  String get recipeCreateSectionBasics => 'تفاصيل الوصفة';
-
-  @override
-  String get recipeCreateSectionBasicsBody =>
-      'أضف الاسم والوصف وتعليمات الطهي.';
-
-  @override
-  String get recipeCreateSectionTimingBody =>
-      'حدّد عدد الحصص ووقت التحضير ووقت الطهي.';
-
-  @override
-  String get recipeCreateSectionClassification => 'التصنيف';
-
-  @override
-  String get recipeCreateSectionClassificationBody =>
-      'نظّم الوصفة حسب الفئة والمطبخ.';
-
-  @override
-  String get recipeCreateSectionNutritionBody => 'قيم غذائية اختيارية لكل حصة.';
-
-  @override
-  String get recipeCreateSectionNotesBody =>
-      'أضف البدائل أو التنويعات أو أي ملاحظات مفيدة.';
-
-  @override
-  String get recipeCreateCategoryNone => 'بدون فئة';
-
-  @override
-  String get recipeCreateCategoryUnavailable => 'الفئة الحالية';
-
-  @override
-  String get recipeCreateValidationPositiveWholeNumber =>
-      'أدخل عددًا صحيحًا أكبر من 0.';
-
-  @override
-  String get recipeCreateValidationNonNegativeWholeNumber =>
-      'أدخل عددًا صحيحًا يساوي 0 أو أكثر.';
-
-  @override
-  String get recipeCreateValidationNonNegativeNumber =>
-      'أدخل رقمًا يساوي 0 أو أكثر.';
-
-  @override
-  String get recipeCreateRequiredFieldSemantics => 'حقل مطلوب';
-
-  @override
-  String get recipeCreateTagAddAction => 'إضافة وسم';
-
-  @override
-  String get recipeIngredientEditTitleAdd => 'إضافة مكوّن';
-
-  @override
-  String get recipeIngredientEditTitleEdit => 'تعديل المكوّن';
-
-  @override
-  String get recipeIngredientEditName => 'الاسم';
-
-  @override
-  String get recipeIngredientEditQuantity => 'الكمية';
-
-  @override
-  String get recipeIngredientEditUnit => 'الوحدة';
-
-  @override
-  String get recipeIngredientEditQuantityInvalid => 'أدخل كمية أكبر من 0.';
-
-  @override
-  String get recipeIngredientEditLinkTitle => 'الربط بالمخزون';
-
-  @override
-  String get recipeIngredientEditUnlinkedHelp =>
-      'غير مرتبط. ستوضح جاهزية الوصفة أن الربط مطلوب.';
-
-  @override
-  String get recipeIngredientEditNoItemSelected => 'لم يتم تحديد عنصر';
-
-  @override
-  String get recipeIngredientEditPick => 'اختيار';
-
-  @override
-  String get recipeIngredientEditChange => 'تغيير';
-
-  @override
-  String get recipeIngredientEditSaveFailed =>
-      'تعذر حفظ المكوّن. حاول مرة أخرى.';
-
-  @override
-  String get recipeIngredientEditLinkFoodTitle => 'ربط عنصر غذائي';
-
-  @override
-  String get recipeIngredientEditLinkSuppliesTitle => 'ربط عنصر من المستلزمات';
-
-  @override
-  String get recipeIngredientEditSearchFoodHint => 'ابحث في المواد الغذائية…';
-
-  @override
-  String get recipeIngredientEditSearchSuppliesHint => 'ابحث في المستلزمات…';
-
-  @override
-  String get recipeIngredientEditClearSearch => 'مسح البحث';
-
-  @override
-  String get recipeIngredientEditSearchFailed => 'تعذر البحث في عناصر المخزون.';
-
-  @override
-  String get recipeIngredientEditNoMatches => 'لم يتم العثور على عناصر مطابقة.';
-
-  @override
-  String get recipeIngredientEditSearchPrompt =>
-      'أدخل اسمًا للبحث في عناصر المخزون.';
-
-  @override
-  String get recipeIngredientAvailabilityAvailable => 'متوفر';
-
-  @override
-  String get recipeIngredientAvailabilityPartial => 'متوفر جزئيًا';
-
-  @override
-  String get recipeIngredientAvailabilityMissing => 'غير متوفر';
-
-  @override
-  String get recipeStepEditTitleAdd => 'إضافة خطوة';
-
-  @override
-  String get recipeStepEditTitleEdit => 'تعديل الخطوة';
-
-  @override
-  String get recipeStepEditTitleOptional => 'العنوان (اختياري)';
-
-  @override
-  String get recipeStepEditInstructions => 'التعليمات أو الخطوات الفرعية';
-
-  @override
-  String get recipeStepEditDuration => 'المدة (بالدقائق)';
-
-  @override
-  String get recipeStepEditSubSteps => 'الخطوات الفرعية';
-
-  @override
-  String get recipeStepEditSubStepsEmpty => 'لم تتم إضافة خطوات فرعية.';
-
-  @override
-  String get recipeStepEditRemoveSubStep => 'إزالة الخطوة الفرعية';
-
-  @override
-  String get recipeStepEditSaveFailed => 'تعذر حفظ الخطوة. حاول مرة أخرى.';
-
-  @override
-  String get recipeStepEditNoPhoto => 'لا توجد صورة مرفقة بالخطوة.';
-
-  @override
-  String get recipeStepEditPhotoAttached => 'توجد صورة مرفقة بالخطوة.';
-
-  @override
-  String get recipeStepEditPhotoUploaded => 'تم رفع صورة الخطوة.';
-
-  @override
-  String get recipeStepEditPhotoUploadFailed => 'تعذر رفع صورة الخطوة.';
-
-  @override
-  String get recipeGallerySetCoverFailed => 'تعذر تعيين صورة الغلاف.';
-
-  @override
-  String get recipeGalleryMovePrevious => 'نقل الصورة إلى الخلف';
-
-  @override
-  String get recipeGalleryMoveNext => 'نقل الصورة إلى الأمام';
-
-  @override
-  String recipeGalleryPhotoSemantics(int index) {
-    return 'صورة الوصفة $index';
-  }
-
-  @override
-  String get mealPlanSubtitle =>
-      'خطط للوجبات حسب اليوم، ثم أضف الوصفات التي تحتاجها إلى قائمة التسوق.';
-
-  @override
-  String get mealPlanToday => 'اليوم';
-
-  @override
-  String get mealPlanPreviousMonth => 'الشهر السابق';
-
-  @override
-  String get mealPlanNextMonth => 'الشهر التالي';
-
-  @override
-  String get mealPlanLoading => 'جارٍ تحميل خطة الوجبات';
-
-  @override
-  String get mealPlanLegendTitle => 'أنواع الوجبات';
-
-  @override
-  String get mealPlanLoadErrorTitle => 'تعذّر تحميل هذا الشهر';
-
-  @override
-  String get mealPlanLoadErrorBody =>
-      'لا يزال التقويم متاحًا. تحقق من الاتصال وحاول مرة أخرى.';
-
-  @override
-  String get mealPlanRetry => 'حاول مرة أخرى';
-
-  @override
-  String get mealPlanNoMealsThisMonth => 'لا توجد وجبات مخططة لهذا الشهر';
-
-  @override
-  String get mealPlanNoMealsThisMonthBody =>
-      'اختر يومًا من التقويم لإضافة أول وجبة.';
-
-  @override
-  String mealPlanMoreMealsShort(int count) {
-    return '+$count';
-  }
-
-  @override
-  String get mealPlanDaySheetRouteName => 'يوم في خطة الوجبات';
-
-  @override
-  String get mealPlanBulkTitle => 'إضافة الوصفات المخططة إلى قائمة';
-
-  @override
-  String get mealPlanBulkBody => 'اختر نطاقًا زمنيًا. تُضاف كل وصفة مرة واحدة.';
-
-  @override
-  String get mealPlanPickStartDate => 'اختيار تاريخ البدء';
-
-  @override
-  String get mealPlanPickEndDate => 'اختيار تاريخ الانتهاء';
-
-  @override
-  String mealPlanBulkFailed(int count) {
+  String utilitiesCsvImportResultFailed(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'تعذّرت إضافة $count وصفة.',
-      many: 'تعذّرت إضافة $count وصفة.',
-      few: 'تعذّرت إضافة $count وصفات.',
-      two: 'تعذّرت إضافة وصفتين.',
-      one: 'تعذّرت إضافة وصفة واحدة.',
+      other: '$count failed rows',
+      one: '1 failed row',
+      zero: 'No failures',
     );
     return '$_temp0';
   }
 
   @override
-  String mealPlanRecipesInRange(int count) {
+  String utilitiesCsvImportResultImported(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count وصفة في هذا النطاق',
-      many: '$count وصفة في هذا النطاق',
-      few: '$count وصفات في هذا النطاق',
-      two: 'وصفتان في هذا النطاق',
-      one: 'وصفة واحدة في هذا النطاق',
-      zero: 'لا توجد وصفات في هذا النطاق',
+      other: '$count rows imported',
+      one: '1 row imported',
+      zero: 'No rows imported',
     );
     return '$_temp0';
   }
 
   @override
-  String mealPlanMealsForDate(String date) {
-    return 'وجبات $date';
+  String utilitiesCsvImportRowSummary(int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total rows',
+      one: '1 row',
+      zero: 'No rows',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get mealPlanDaySheetSubtitle => 'راجع اليوم أو أضف وصفة أخرى.';
+  String get utilitiesCsvImportSubmitAction => 'Import';
 
   @override
-  String get mealPlanPlannedMeals => 'الوجبات المخططة';
+  String get utilitiesCsvImportSubmitting => 'Importing…';
 
   @override
-  String get mealPlanNoMealsForDay => 'لا توجد وجبات مخططة لهذا اليوم.';
+  String get utilitiesCsvImportSuccess => 'Readings imported';
 
   @override
-  String get mealPlanRecipeLabel => 'الوصفة';
+  String get utilitiesCsvImportTitle => 'Import CSV readings';
 
   @override
-  String get mealPlanRecipeRequired => 'اختر وصفة.';
+  String get utilitiesDeleteContractBody => 'سيتم حذف هذا العقد نهائياً.';
 
   @override
-  String get mealPlanMealTypeLabel => 'نوع الوجبة';
+  String get utilitiesDeleteContractCancel => 'إبقاء العقد';
 
   @override
-  String get mealPlanRecipesLoading => 'جارٍ تحميل الوصفات…';
+  String get utilitiesDeleteContractConfirm => 'حذف العقد';
 
   @override
-  String get mealPlanRecipesLoadFailure =>
-      'تعذّر تحميل الوصفات. تحقق من الاتصال وحاول مرة أخرى.';
+  String get utilitiesDeleteContractError => 'تعذّر حذف العقد. حاول مجدداً.';
 
   @override
-  String get mealPlanNoRecipes => 'أنشئ وصفة قبل إضافتها إلى خطة الوجبات.';
+  String get utilitiesDeleteContractTitle => 'حذف العقد؟';
 
   @override
-  String get mealPlanAssignSuccess => 'تمت إضافة الوجبة إلى الخطة.';
+  String get utilitiesDeleteDeviceBody => 'سيتم حذف هذا الجهاز نهائياً.';
 
   @override
-  String get mealPlanAssignFailure => 'تعذّرت إضافة الوجبة. حاول مرة أخرى.';
+  String get utilitiesDeleteDeviceCancel => 'إبقاء الجهاز';
 
   @override
-  String get mealPlanRemoveTitle => 'إزالة الوجبة المخططة؟';
+  String get utilitiesDeleteDeviceConfirm => 'حذف الجهاز';
 
   @override
-  String mealPlanRemoveBody(String recipeName) {
-    return 'هل تريد إزالة $recipeName من هذا اليوم؟';
+  String get utilitiesDeleteDeviceError => 'تعذّر حذف الجهاز. حاول مجدداً.';
+
+  @override
+  String get utilitiesDeleteDeviceTitle => 'حذف الجهاز؟';
+
+  @override
+  String get utilitiesDeleteMeterBody =>
+      'سيتم حذف هذا العدّاد وجميع قراءاته وأجهزته وعقوده نهائياً. لا يمكن التراجع.';
+
+  @override
+  String get utilitiesDeleteMeterCancel => 'إبقاء العدّاد';
+
+  @override
+  String get utilitiesDeleteMeterConfirm => 'حذف العدّاد';
+
+  @override
+  String get utilitiesDeleteMeterError => 'تعذّر حذف العدّاد. حاول مجدداً.';
+
+  @override
+  String get utilitiesDeleteMeterSuccess => 'تم حذف العدّاد';
+
+  @override
+  String get utilitiesDeleteMeterTooltip => 'حذف العدّاد';
+
+  @override
+  String get utilitiesDetailLoading => 'Loading…';
+
+  @override
+  String get utilitiesDeviceActiveLabel => 'نشِط';
+
+  @override
+  String get utilitiesDeviceAddTitle => 'إضافة جهاز';
+
+  @override
+  String get utilitiesDeviceExternalIdHint =>
+      'اختياري - معرّف كيان HomeAssistant مثلاً';
+
+  @override
+  String get utilitiesDeviceExternalIdLabel => 'المعرّف الخارجي';
+
+  @override
+  String get utilitiesDeviceNameHint => 'مثال: الثلاجة';
+
+  @override
+  String get utilitiesDeviceNameLabel => 'الاسم';
+
+  @override
+  String get utilitiesDeviceNameRequired => 'أدخل اسم الجهاز';
+
+  @override
+  String get utilitiesDeviceNotesHint =>
+      'أي ملاحظات تستحق التذكر عن هذا الجهاز';
+
+  @override
+  String get utilitiesDeviceNotesLabel => 'ملاحظات (اختياري)';
+
+  @override
+  String get utilitiesDevicePowerHint => 'متوسط استهلاك الجهاز بالواط';
+
+  @override
+  String get utilitiesDevicePowerLabel => 'القدرة (واط)';
+
+  @override
+  String get utilitiesDeviceRenameTitle => 'إعادة تسمية الجهاز';
+
+  @override
+  String get utilitiesDeviceSave => 'حفظ';
+
+  @override
+  String get utilitiesDeviceSaveError => 'تعذّر حفظ الجهاز. حاول مجدداً.';
+
+  @override
+  String get utilitiesDevicesEmpty => 'لا توجد أجهزة بعد';
+
+  @override
+  String get utilitiesDevicesEmptyBody =>
+      'أضف الأجهزة المتصلة بهذا العدّاد لتتبع استهلاكها للطاقة.';
+
+  @override
+  String get utilitiesDevicesEmptyInline =>
+      'No devices yet — devices will appear once added.';
+
+  @override
+  String get utilitiesDevicesLoadError => 'تعذّر تحميل الأجهزة. اسحب للتحديث.';
+
+  @override
+  String get utilitiesDevicesRowLabel => 'الأجهزة';
+
+  @override
+  String get utilitiesDevicesSectionTitle => 'Devices';
+
+  @override
+  String get utilitiesDevicesTitle => 'الأجهزة';
+
+  @override
+  String get utilitiesDownloadCsvAction => 'Download CSV';
+
+  @override
+  String get utilitiesEditContractTitle => 'تعديل العقد';
+
+  @override
+  String get utilitiesEditMeterLabel => 'Edit';
+
+  @override
+  String get utilitiesEditMeterTitle => 'تعديل العدّاد';
+
+  @override
+  String get utilitiesEditMeterTooltip => 'تعديل العدّاد';
+
+  @override
+  String get utilitiesEmptyBody =>
+      'أضف عدّاداً لبدء تتبع استهلاك الكهرباء والغاز والماء والتدفئة.';
+
+  @override
+  String get utilitiesEmptyCta => 'إضافة عدّاد';
+
+  @override
+  String get utilitiesEmptyHeading => 'لا توجد عدّادات بعد';
+
+  @override
+  String get utilitiesErrorState => 'تعذّر تحميل المرافق. اسحب للتحديث.';
+
+  @override
+  String get utilitiesFilterByType => 'Filter by type';
+
+  @override
+  String get utilitiesFilterTooltip => 'Filter Utilities';
+
+  @override
+  String get utilitiesHaSectionTitle => 'Home Assistant';
+
+  @override
+  String get utilitiesIconOverrideHint => 'Emoji or icon key';
+
+  @override
+  String get utilitiesIconOverrideLabel => 'Icon Override';
+
+  @override
+  String get utilitiesImportCsvAction => 'Import CSV';
+
+  @override
+  String get utilitiesInlineAddAction => 'Add';
+
+  @override
+  String get utilitiesInlineAmountLabel => 'Amount';
+
+  @override
+  String get utilitiesInlineCancelAction => 'Cancel';
+
+  @override
+  String get utilitiesInlineDateLabel => 'Date';
+
+  @override
+  String get utilitiesInlineDeleteTooltip => 'Delete';
+
+  @override
+  String get utilitiesInlineEditTooltip => 'Edit';
+
+  @override
+  String get utilitiesInlineNoteLabel => 'Note';
+
+  @override
+  String get utilitiesLoadingMeters => 'جارٍ تحميل العدّادات…';
+
+  @override
+  String utilitiesMeterCardSemantics(
+    String meterName,
+    String meterType,
+    String meterUnit,
+  ) {
+    return '$meterName، $meterType، $meterUnit';
   }
 
   @override
-  String get mealPlanRemoveAction => 'إزالة الوجبة';
+  String get utilitiesMeterColorLabel => 'Meter Color';
 
   @override
-  String mealPlanRemoveTooltip(String recipeName) {
-    return 'إزالة $recipeName';
+  String get utilitiesMeterDeleteBody =>
+      'This permanently removes the meter and all its readings, contracts, devices, prepayments, and payments.';
+
+  @override
+  String get utilitiesMeterEmojiPickerTitle => 'Pick an Emoji';
+
+  @override
+  String get utilitiesMeterHeaderDelete => 'Delete meter';
+
+  @override
+  String utilitiesMeterHeaderDeleteTitle(String name) {
+    return 'Delete $name?';
   }
 
   @override
-  String get mealPlanRemoveSuccess => 'تمت إزالة الوجبة من الخطة.';
+  String get utilitiesMeterIconDetailLabel => 'النوع';
 
   @override
-  String get mealPlanRemoveFailure => 'تعذّرت إزالة الوجبة. حاول مرة أخرى.';
+  String get utilitiesMeterIconHelp => 'Choose an icon or emoji for this meter';
+
+  @override
+  String get utilitiesMeterNameHint => 'مثال: كهرباء المطبخ';
+
+  @override
+  String get utilitiesMeterNameLabel => 'الاسم';
+
+  @override
+  String get utilitiesMeterNameRequired => 'أدخل اسم العدّاد';
+
+  @override
+  String get utilitiesMeterNotesDetailLabel => 'ملاحظات';
+
+  @override
+  String get utilitiesMeterNotesHint =>
+      'أي ملاحظات تستحق التذكر عن هذا العدّاد';
+
+  @override
+  String get utilitiesMeterNotesLabel => 'ملاحظات (اختياري)';
+
+  @override
+  String get utilitiesMeterNumberErrorLength =>
+      'Meter number must be 64 characters or less';
+
+  @override
+  String get utilitiesMeterNumberHint => 'e.g. E-123456';
+
+  @override
+  String get utilitiesMeterNumberLabel => 'Meter Number';
+
+  @override
+  String get utilitiesMeterSavedSuccess => 'تم حفظ العدّاد';
+
+  @override
+  String get utilitiesMeterSaveError => 'تعذّر حفظ العدّاد. حاول مجدداً.';
+
+  @override
+  String get utilitiesMeterSelectColor => 'Select Color';
+
+  @override
+  String get utilitiesMeterSelectIcon => 'Select Icon';
+
+  @override
+  String get utilitiesMeterTypeRequired => 'اختر نوع العدّاد';
+
+  @override
+  String get utilitiesMeterUnitDetailLabel => 'الوحدة';
+
+  @override
+  String get utilitiesMeterUnitHint => 'مثال: كيلوواط/ساعة، م³، لتر';
+
+  @override
+  String get utilitiesMeterUnitLabel => 'الوحدة';
+
+  @override
+  String get utilitiesMeterUnitRequired => 'أدخل الوحدة';
+
+  @override
+  String get utilitiesMeterUpdatedSuccess => 'تم تحديث العدّاد';
+
+  @override
+  String get utilitiesNever => 'مطلقاً';
+
+  @override
+  String get utilitiesNoMatchesBody =>
+      'Try clearing filters or adjusting your search.';
+
+  @override
+  String get utilitiesNoMatchesTitle => 'No matching meters';
+
+  @override
+  String get utilitiesPaymentAddCta => 'Add payment';
+
+  @override
+  String get utilitiesPaymentAddError => 'Could not add payment. Try again.';
+
+  @override
+  String get utilitiesPaymentDeleteError =>
+      'Could not remove payment. Try again.';
+
+  @override
+  String get utilitiesPaymentDeleteSuccess => 'Payment removed';
+
+  @override
+  String get utilitiesPaymentEmptyInline => 'No manual payments yet.';
+
+  @override
+  String get utilitiesPaymentSectionTitle => 'Manual payments';
+
+  @override
+  String get utilitiesPaymentTotalLabel => 'Total';
+
+  @override
+  String get utilitiesPaymentUpdateError =>
+      'Could not update payment. Try again.';
+
+  @override
+  String get utilitiesPrepaymentAddCta => 'Add adjustment';
+
+  @override
+  String get utilitiesPrepaymentAddError =>
+      'Could not add adjustment. Try again.';
+
+  @override
+  String get utilitiesPrepaymentDeleteError =>
+      'Could not remove adjustment. Try again.';
+
+  @override
+  String get utilitiesPrepaymentDeleteSuccess => 'Adjustment removed';
+
+  @override
+  String get utilitiesPrepaymentEmptyInline => 'No prepayment adjustments yet.';
+
+  @override
+  String get utilitiesPrepaymentSectionTitle => 'Prepayment adjustments';
+
+  @override
+  String get utilitiesPrepaymentUpdateError =>
+      'Could not update adjustment. Try again.';
+
+  @override
+  String get utilitiesPriorPeriodStripTitle => 'vs prior period';
+
+  @override
+  String utilitiesReadingDeleteBody(String value, String date) {
+    return 'Reading value $value on $date will be removed permanently.';
+  }
+
+  @override
+  String get utilitiesReadingDeleteError =>
+      'Could not delete reading. Try again.';
+
+  @override
+  String get utilitiesReadingDeleteSuccess => 'Reading deleted';
+
+  @override
+  String get utilitiesReadingDeleteTitle => 'Delete this reading?';
+
+  @override
+  String get utilitiesReadingEditError =>
+      'Could not update reading. Try again.';
+
+  @override
+  String get utilitiesReadingEditTitle => 'Edit reading';
+
+  @override
+  String get utilitiesReadingMode => 'الوضع';
+
+  @override
+  String get utilitiesReadingModeCumulative => 'تراكمي';
+
+  @override
+  String get utilitiesReadingModeDelta => 'فارق';
+
+  @override
+  String get utilitiesReadingNotes => 'ملاحظات (اختياري)';
+
+  @override
+  String get utilitiesReadingNotesHint =>
+      'أي ملاحظات تستحق التذكر عن هذه القراءة';
+
+  @override
+  String get utilitiesReadingRowDeleteTooltip => 'Delete reading';
+
+  @override
+  String get utilitiesReadingRowEditTooltip => 'Edit reading';
+
+  @override
+  String get utilitiesReadingSave => 'حفظ القراءة';
+
+  @override
+  String get utilitiesReadingSaveChanges => 'Save changes';
+
+  @override
+  String get utilitiesReadingSaveError => 'تعذّر حفظ القراءة. حاول مجدداً.';
+
+  @override
+  String get utilitiesReadingsEmpty => 'لا توجد قراءات بعد';
+
+  @override
+  String get utilitiesReadingsEmptyBody =>
+      'سجّل أول قراءة لبدء تتبع الاستهلاك لهذا العدّاد.';
+
+  @override
+  String get utilitiesReadingsEmptyInline =>
+      'No readings recorded yet for this meter.';
+
+  @override
+  String get utilitiesReadingsLoadError => 'تعذّر تحميل القراءات. اسحب للتحدث.';
+
+  @override
+  String get utilitiesReadingsLoadingMore => 'تحميل المزيد';
+
+  @override
+  String get utilitiesReadingSource => 'المصدر';
+
+  @override
+  String get utilitiesReadingSourceApi => 'API';
+
+  @override
+  String get utilitiesReadingSourceHomeAssistant => 'HomeAssistant';
+
+  @override
+  String get utilitiesReadingSourceImport => 'Import';
+
+  @override
+  String get utilitiesReadingSourceManual => 'Manual';
+
+  @override
+  String get utilitiesReadingsPageNext => 'Next';
+
+  @override
+  String get utilitiesReadingsPagePrev => 'Previous';
+
+  @override
+  String utilitiesReadingsPagination(Object page, Object pages) {
+    return 'Page $page of $pages';
+  }
+
+  @override
+  String get utilitiesReadingsRowLabel => 'القراءات';
+
+  @override
+  String get utilitiesReadingsSectionTitle => 'Readings';
+
+  @override
+  String get utilitiesReadingsTitle => 'القراءات';
+
+  @override
+  String get utilitiesReadingTimestamp => 'التاريخ والوقت';
+
+  @override
+  String get utilitiesReadingValue => 'القيمة';
+
+  @override
+  String get utilitiesReadingValueHint => '0.00';
+
+  @override
+  String get utilitiesReadingValueRequired => 'أدخل قيمة';
+
+  @override
+  String get utilitiesRefreshAction => 'Refresh Utilities';
+
+  @override
+  String get utilitiesRefreshError => 'تعذّر تحديث المرافق. حاول مجدداً.';
+
+  @override
+  String get utilitiesSaveChanges => 'حفظ التغييرات';
+
+  @override
+  String get utilitiesSaveMeter => 'إضافة العدّاد';
+
+  @override
+  String get utilitiesSearchHint => 'Search meters';
+
+  @override
+  String get utilitiesSectionElectricity => 'الكهرباء';
+
+  @override
+  String get utilitiesSectionGas => 'الغاز';
+
+  @override
+  String get utilitiesSectionHeating => 'التدفئة';
+
+  @override
+  String get utilitiesSectionOther => 'أخرى';
+
+  @override
+  String get utilitiesSectionWater => 'الماء';
+
+  @override
+  String get utilitiesSortAscending => 'Ascending';
+
+  @override
+  String get utilitiesSortBy => 'Sort Utilities';
+
+  @override
+  String get utilitiesStandingChargeCycleDaily => 'يومي';
+
+  @override
+  String get utilitiesStandingChargeCycleNone => 'بلا';
+
+  @override
+  String utilitiesStatsAnomaliesBadge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count شذوذ',
+      many: '$count شذوذاً',
+      few: '$count شذوذات',
+      two: 'شذوذان',
+      one: 'شذوذ واحد',
+      zero: 'لا شذوذ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get utilitiesStatsAnomaliesHeading => 'الشذوذ';
+
+  @override
+  String get utilitiesStatsAnomalyPlusMinus => '±';
+
+  @override
+  String get utilitiesStatsAnomalySigma => 'σ';
+
+  @override
+  String get utilitiesStatsAverageBucket => 'متوسط الحصة';
+
+  @override
+  String get utilitiesStatsBalanceTile => 'Prepayment balance';
+
+  @override
+  String utilitiesStatsBucketCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count حصة',
+      many: '$count حصة',
+      few: '$count حصص',
+      two: 'حِصَتان',
+      one: 'حصة واحدة',
+      zero: 'لا توجد حصص',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get utilitiesStatsComparePrior => 'المقارنة بالفترة السابقة';
+
+  @override
+  String get utilitiesStatsConsumedTile => 'Consumed';
+
+  @override
+  String get utilitiesStatsCustomApply => 'تطبيق';
+
+  @override
+  String get utilitiesStatsCustomFrom => 'من';
+
+  @override
+  String get utilitiesStatsCustomInvalid =>
+      'يجب أن يكون \"من\" قبل \"إلى\" وليس في المستقبل';
+
+  @override
+  String get utilitiesStatsCustomRangeTitle => 'نطاق تاريخ مخصص';
+
+  @override
+  String get utilitiesStatsCustomTo => 'إلى';
+
+  @override
+  String get utilitiesStatsDeltaConsumption => 'الاستهلاك مقارنة بالسابق';
+
+  @override
+  String get utilitiesStatsDeltaCost => 'التكلفة مقارنة بالسابق';
+
+  @override
+  String get utilitiesStatsDeviceBreakdown => 'تفصيل الأجهزة';
+
+  @override
+  String get utilitiesStatsEmpty => 'لا توجد قراءات في هذه الفترة';
+
+  @override
+  String get utilitiesStatsFilterTitle => 'Chart Settings';
+
+  @override
+  String get utilitiesStatsGranularityAuto => 'Auto';
+
+  @override
+  String get utilitiesStatsGranularityDay => 'يوم';
+
+  @override
+  String utilitiesStatsGranularityLabel(String value) {
+    return 'الدقة: $value';
+  }
+
+  @override
+  String get utilitiesStatsGranularityMonth => 'شهر';
+
+  @override
+  String get utilitiesStatsGranularityQuarter => 'ربع سنة';
+
+  @override
+  String get utilitiesStatsGranularityWeek => 'أسبوع';
+
+  @override
+  String get utilitiesStatsGranularityYear => 'سنة';
+
+  @override
+  String get utilitiesStatsInstructionCompare =>
+      'Enable \'Compare to prior period\' to see how your current consumption and costs stack up against the preceding date range.';
+
+  @override
+  String get utilitiesStatsInstructionCost =>
+      'Enable \'Show cost\' to display your estimated monetary cost alongside your consumption usage.';
+
+  @override
+  String get utilitiesStatsInstructionCumulative =>
+      'Show a running total that always goes up, instead of delta spikes.';
+
+  @override
+  String get utilitiesStatsInstructionGranularity =>
+      'Configure your chart\'s period and data grouping (granularity). Adjusting granularity changes how the data is grouped (e.g. daily vs monthly bars).';
+
+  @override
+  String get utilitiesStatsIsCumulative => 'Cumulative Chart';
+
+  @override
+  String get utilitiesStatsLoadError => 'تعذّر تحميل الإحصائيات. اسحب للتحديث.';
+
+  @override
+  String get utilitiesStatsMtdCostTile => 'MTD cost';
+
+  @override
+  String get utilitiesStatsNoAnomalies => 'لم يتم اكتشاف شذوذ في هذه الفترة';
+
+  @override
+  String get utilitiesStatsNoDevices => 'لا يوجد تفصيل للأجهزة';
+
+  @override
+  String utilitiesStatsPeakOn(String value, String date) {
+    return 'ذروة: $value في $date';
+  }
+
+  @override
+  String get utilitiesStatsPeakUsage => 'ذروة الاستهلاك';
+
+  @override
+  String get utilitiesStatsPeriod1d => 'يوم';
+
+  @override
+  String get utilitiesStatsPeriod1m => 'شهر';
+
+  @override
+  String get utilitiesStatsPeriod1y => 'سنة';
+
+  @override
+  String get utilitiesStatsPeriod3m => '٣ أشهر';
+
+  @override
+  String get utilitiesStatsPeriod7d => '٧ أيام';
+
+  @override
+  String get utilitiesStatsPeriodCustom => 'مخصص';
+
+  @override
+  String get utilitiesStatsPeriodMax => 'الحد الأقصى';
+
+  @override
+  String utilitiesStatsPeriodTabSemantics(String label) {
+    return 'فترة $label';
+  }
+
+  @override
+  String get utilitiesStatsPeriodTabsSemantics => 'منتقي الفترة';
+
+  @override
+  String get utilitiesStatsPeriodYear => 'سنة كاملة';
+
+  @override
+  String get utilitiesStatsPrepaidTile => 'Prepaid-to-date';
+
+  @override
+  String get utilitiesStatsProjectionTile => 'Projected settlement';
+
+  @override
+  String get utilitiesStatsRowLabel => 'الإحصائيات';
+
+  @override
+  String get utilitiesStatsSectionTitle => 'Stats';
+
+  @override
+  String get utilitiesStatsShowCost => 'إظهار التكلفة';
+
+  @override
+  String get utilitiesStatsTitle => 'الإحصائيات';
+
+  @override
+  String get utilitiesStatsTotalUsage => 'إجمالي الاستهلاك';
+
+  @override
+  String get utilitiesTableBalance => 'Balance';
+
+  @override
+  String get utilitiesTableConsumed => 'Consumed';
+
+  @override
+  String get utilitiesTableCost => 'Cost';
+
+  @override
+  String get utilitiesTitle => 'المرافق';
+
+  @override
+  String get utilitiesTypeElectricity => 'كهرباء';
+
+  @override
+  String get utilitiesTypeGas => 'غاز';
+
+  @override
+  String get utilitiesTypeHeat => 'حرارة';
+
+  @override
+  String get utilitiesTypeHeating => 'تدفئة';
+
+  @override
+  String utilitiesTypeIconSemantics(String meterType) {
+    return 'عداد $meterType';
+  }
+
+  @override
+  String get utilitiesTypeLabel => 'Type';
+
+  @override
+  String get utilitiesTypeOther => 'أخرى';
+
+  @override
+  String get utilitiesTypeSolar => 'طاقة شمسية';
+
+  @override
+  String get utilitiesTypeWater => 'ماء';
+
+  @override
+  String get utilitiesUsageSectionTitle => 'Usage';
+
+  @override
+  String get utilitiesWidgetBreakdownTitle => 'تفصيل التكلفة';
+
+  @override
+  String get utilitiesWidgetFresh => 'حديثة';
+
+  @override
+  String get utilitiesWidgetHealthTitle => 'حالة الاستيراد';
+
+  @override
+  String get utilitiesWidgetLastReading => 'آخر قراءة';
+
+  @override
+  String get utilitiesWidgetNoData => 'لا توجد بيانات';
+
+  @override
+  String get utilitiesWidgetSectionHeader => 'المرافق';
+
+  @override
+  String get utilitiesWidgetStale => 'قديمة > 24 ساعة';
+
+  @override
+  String get utilitiesWidgetSummaryTitle => 'ملخص العدادات المتعددة';
+
+  @override
+  String get utilitiesWidgetTrendTitle => 'اتجاه الاستهلاك';
+
+  @override
+  String get verifyCode => 'تحقق من الرمز';
+
+  @override
+  String get verifyLoginCode => 'تحقق من رمز الدخول';
+
+  @override
+  String get viewAllFoodItems => 'View all food items';
+
+  @override
+  String get warrantyAlertDaysLabel => 'أيام تنبيه الضمان';
+
+  @override
+  String get warrantyExpiresLabel => 'انتهاء الضمان';
+
+  @override
+  String get warrantySection => 'الضمان';
+
+  @override
+  String get wsConnected => 'متصل';
+
+  @override
+  String get wsDisconnected => 'انقطع الاتصال. قد تكون البيانات قديمة.';
+
+  @override
+  String get wsReconnecting => 'جارٍ إعادة الاتصال...';
+
+  @override
+  String get wsRetry => 'إعادة المحاولة';
 }
