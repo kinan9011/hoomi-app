@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -26,12 +27,9 @@ import 'widgets/subscription_sort_sheet.dart';
 import 'widgets/subscription_table_view.dart';
 
 class SubscriptionTrackerListScreen extends ConsumerStatefulWidget {
-  const SubscriptionTrackerListScreen({
-    super.key,
-    // this.showAppBar = true,
-  });
+  const SubscriptionTrackerListScreen({super.key, this.showAppBar = true});
 
-  // final bool showAppBar;
+  final bool showAppBar;
 
   @override
   ConsumerState<SubscriptionTrackerListScreen> createState() =>
@@ -111,6 +109,19 @@ class _SubscriptionTrackerListScreenState
         .read(subscriptionTrackerListControllerProvider.notifier)
         .setSearchQuery(value);
     setState(() {});
+  }
+
+  void _focusSearch() {
+    _searchFocusNode.requestFocus();
+  }
+
+  void _clearOrDismissSearch() {
+    if (_searchController.text.isNotEmpty) {
+      _searchController.clear();
+      _onSearchChanged('');
+      return;
+    }
+    _searchFocusNode.unfocus();
   }
 
   void _clearFilters() {
@@ -235,89 +246,11 @@ class _SubscriptionTrackerListScreenState
     );
     final density = ref.watch(appearanceNotifierProvider).density;
 
-    if (state.status == SubscriptionTrackerListStatus.loading &&
-        state.allSubscriptions.isEmpty) {
-      return Scaffold(
-        // appBar: widget.showAppBar ? _buildAppBar(context) : null,
-        appBar: AppBar(
-          title: Text(l10n.subTrackerAllSubscriptions),
-          backgroundColor: colors.bgRaised,
-        ),
-        body: HoomiFoldAwarePane(
-          child: SafeArea(
-            child: RefreshIndicator(
-              onRefresh: controller.refresh,
-              child: _buildScrollableSingle(
-                _buildLoadingSkeleton(context, colors),
-              ),
-            ),
-          ),
-        ),
-      );
-    }
-
-    if (state.status == SubscriptionTrackerListStatus.failure &&
-        state.allSubscriptions.isEmpty) {
-      return Scaffold(
-        // appBar: widget.showAppBar ? _buildAppBar(context) : null,
-        appBar: AppBar(
-          title: Text(l10n.subTrackerAllSubscriptions),
-          backgroundColor: colors.bgRaised,
-        ),
-        body: HoomiFoldAwarePane(
-          child: SafeArea(
-            child: RefreshIndicator(
-              onRefresh: controller.refresh,
-              child: _buildScrollableSingle(
-                ErrorView(
-                  message: l10n.subTrackerErrorList,
-                  retryLabel: l10n.retry,
-                  onRetry: controller.load,
-                ),
-              ),
-            ),
-          ),
-        ),
-      );
-    }
-
     final hasActiveFilters =
         state.categoryFilter != null ||
         state.activeFilter != null ||
         state.pausedOnly ||
         state.searchQuery.isNotEmpty;
-
-    if (state.status == SubscriptionTrackerListStatus.empty &&
-        state.allSubscriptions.isEmpty &&
-        !hasActiveFilters) {
-      return Scaffold(
-        // appBar: widget.showAppBar ? _buildAppBar(context) : null,
-        appBar: AppBar(
-          title: Text(l10n.subTrackerAllSubscriptions),
-          backgroundColor: colors.bgRaised,
-        ),
-        body: HoomiFoldAwarePane(
-          child: SafeArea(
-            child: RefreshIndicator(
-              onRefresh: controller.refresh,
-              child: _buildScrollableSingle(
-                EmptyStateView(
-                  icon: Icons.receipt_long_outlined,
-                  title: l10n.subTrackerNoSubscriptions,
-                  subtitle: l10n.subTrackerEmptyBodyList,
-                  action: FilledButton(
-                    onPressed: () =>
-                        context.push(Routes.subscriptionTrackerCreate_),
-                    child: Text(l10n.subTrackerAddSubscription),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-        floatingActionButton: _buildFab(context, l10n, colors),
-      );
-    }
 
     final activeFilterCount = [
       state.categoryFilter != null,
@@ -326,308 +259,363 @@ class _SubscriptionTrackerListScreenState
     ].where((v) => v).length;
 
     final sorted = _sorted(state.filteredSubscriptions);
+    final viewport = MediaQuery.sizeOf(context);
+    final sidePadding = HoomiOneUi.horizontalInset(context);
+    final showExtendedFab =
+        viewport.width >= 840 && !HoomiOneUi.isLargeText(context);
+    final showHeaderAction = !widget.showAppBar && showExtendedFab;
+    final showContentControls =
+        state.allSubscriptions.isNotEmpty || hasActiveFilters;
 
-    return Scaffold(
-      // appBar: widget.showAppBar ? _buildAppBar(context) : null,
-      appBar: AppBar(
-        title: Text(l10n.subTrackerAllSubscriptions),
-        backgroundColor: colors.bgRaised,
-      ),
-      floatingActionButton: _buildFab(context, l10n, colors),
-      body: HoomiFoldAwarePane(
-        child: SafeArea(
-          child: RefreshIndicator(
-            onRefresh: controller.refresh,
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                final width = constraints.maxWidth;
-                final portrait =
-                    MediaQuery.sizeOf(context).height >=
-                    MediaQuery.sizeOf(context).width;
-                final targetWidth = (width * (portrait ? 0.90 : 0.75)).clamp(
-                  0,
-                  HoomiOneUi.defaultMaxContentWidth,
-                );
-                final hPad = width < 600
-                    ? HoomiOneUi.minimumSideMargin
-                    : ((width - targetWidth) / 2).clamp(
-                        HoomiOneUi.minimumSideMargin,
-                        double.infinity,
-                      );
-
-                return CustomScrollView(
+    return CallbackShortcuts(
+      bindings: <ShortcutActivator, VoidCallback>{
+        const SingleActivator(LogicalKeyboardKey.keyF, control: true):
+            _focusSearch,
+        const SingleActivator(LogicalKeyboardKey.keyF, meta: true):
+            _focusSearch,
+        const SingleActivator(LogicalKeyboardKey.escape): _clearOrDismissSearch,
+      },
+      child: FocusTraversalGroup(
+        child: Scaffold(
+          appBar: widget.showAppBar
+              ? AppBar(title: Text(l10n.subTrackerAllSubscriptions))
+              : null,
+          floatingActionButton: showHeaderAction
+              ? null
+              : _buildFab(context, l10n, colors, extended: showExtendedFab),
+          body: HoomiFoldAwarePane(
+            child: SafeArea(
+              top: !widget.showAppBar,
+              child: RefreshIndicator.adaptive(
+                onRefresh: controller.refresh,
+                child: CustomScrollView(
+                  keyboardDismissBehavior:
+                      ScrollViewKeyboardDismissBehavior.onDrag,
                   physics: const AlwaysScrollableScrollPhysics(),
-                  slivers: [
-                    if (state.error != null)
+                  slivers: <Widget>[
+                    if (!widget.showAppBar)
                       SliverToBoxAdapter(
-                        child: Padding(
-                          padding: EdgeInsetsDirectional.fromSTEB(
-                            hPad,
-                            HoomiSpacing.sm,
-                            hPad,
-                            0,
-                          ),
-                          child: HoomiInlineErrorBanner(
-                            message: l10n.subTrackerErrorList,
-                            retryLabel: l10n.retry,
-                            onRetry: controller.load,
-                          ),
-                        ),
-                      ),
-                    SliverToBoxAdapter(
-                      child: Padding(
-                        padding: EdgeInsets.fromLTRB(
-                          hPad,
-                          HoomiSpacing.sm,
-                          hPad,
-                          0,
-                        ),
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: TextField(
-                                controller: _searchController,
-                                focusNode: _searchFocusNode,
-                                onChanged: _onSearchChanged,
-                                textInputAction: TextInputAction.search,
-                                decoration: InputDecoration(
-                                  hintText: l10n.subTrackerSearchHint,
-                                  prefixIcon: const Icon(Icons.search_outlined),
-                                  suffixIcon:
-                                      _searchFocusNode.hasFocus ||
-                                          _searchController.text.isNotEmpty
-                                      ? IconButton(
-                                          icon: const Icon(Icons.clear),
-                                          onPressed: () {
-                                            if (_searchController
-                                                .text
-                                                .isNotEmpty) {
-                                              _searchController.clear();
-                                              _onSearchChanged('');
-                                            } else {
-                                              _searchFocusNode.unfocus();
-                                            }
-                                          },
-                                        )
-                                      : null,
-                                  filled: true,
-                                  fillColor: colors.surfaceAlt,
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(
-                                      HoomiSpacing.radiusMd,
+                        child: HoomiOneUiSliverContent(
+                          maxWidth: HoomiOneUi.defaultMaxContentWidth,
+                          child: HoomiOneUiViewingHeader(
+                            title: l10n.subTrackerAllSubscriptions,
+                            subtitle: l10n.subTrackerSubscriptionsHeader,
+                            action: showHeaderAction
+                                ? FilledButton.icon(
+                                    onPressed: () => context.push(
+                                      Routes.subscriptionTrackerCreate_,
                                     ),
-                                    borderSide: BorderSide.none,
-                                  ),
-                                  contentPadding: const EdgeInsets.symmetric(
-                                    horizontal: HoomiSpacing.sm,
-                                    vertical: HoomiSpacing.sm,
-                                  ),
-                                ),
-                              ),
-                            ),
-                            AnimatedSize(
-                              duration: const Duration(milliseconds: 300),
-                              curve: Curves.easeOutCubic,
-                              child: _searchFocusNode.hasFocus
-                                  ? const SizedBox(width: 0)
-                                  : SingleChildScrollView(
-                                      scrollDirection: Axis.horizontal,
-                                      physics:
-                                          const NeverScrollableScrollPhysics(),
-                                      child: Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          Stack(
-                                            alignment: Alignment.center,
-                                            children: [
-                                              IconButton(
-                                                icon: const Icon(
-                                                  Icons.tune_outlined,
-                                                ),
-                                                tooltip: l10n
-                                                    .subTrackerFilterTooltip,
-                                                onPressed: () =>
-                                                    _showFilterSheet(),
-                                              ),
-                                              if (activeFilterCount > 0)
-                                                Positioned(
-                                                  top: 8,
-                                                  right: 8,
-                                                  child: Container(
-                                                    width: 16,
-                                                    height: 16,
-                                                    decoration: BoxDecoration(
-                                                      color: colors.accent,
-                                                      shape: BoxShape.circle,
-                                                    ),
-                                                    child: Center(
-                                                      child: Text(
-                                                        '$activeFilterCount',
-                                                        style: TextStyle(
-                                                          fontSize: 10,
-                                                          fontWeight:
-                                                              FontWeight.w700,
-                                                          color:
-                                                              colors.accentInk,
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ),
-                                            ],
-                                          ),
-                                          IconButton(
-                                            icon: const Icon(Icons.swap_vert),
-                                            tooltip: l10n.subTrackerSortBy,
-                                            onPressed: _showSortSheet,
-                                          ),
-                                          IconButton(
-                                            icon: const Icon(
-                                              Icons.import_contacts,
-                                            ),
-                                            tooltip: l10n.subTrackerImportTitle,
-                                            onPressed: () => context.push(
-                                              Routes.subscriptionTrackerImport_,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                            ),
-                          ],
+                                    icon: const Icon(Icons.add),
+                                    label: Text(l10n.subTrackerAddSubscription),
+                                  )
+                                : null,
+                          ),
                         ),
                       ),
-                    ),
-                    SliverToBoxAdapter(
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: hPad,
-                          vertical: HoomiSpacing.sm,
-                        ),
-                        child: Row(
-                          children: [
-                            HoomiViewToggle<SubscriptionViewMode>(
-                              options: [
-                                HoomiViewOption(
-                                  value: SubscriptionViewMode.list,
-                                  icon: Icons.format_list_bulleted,
-                                  label: l10n.subTrackerViewList,
-                                ),
-                                HoomiViewOption(
-                                  value: SubscriptionViewMode.grid,
-                                  icon: Icons.grid_view_outlined,
-                                  label: l10n.subTrackerViewGrid,
-                                ),
-                                HoomiViewOption(
-                                  value: SubscriptionViewMode.table,
-                                  icon: Icons.table_chart_outlined,
-                                  label: l10n.subTrackerViewTable,
-                                ),
-                              ],
-                              selected: _viewMode,
-                              showLabels:
-                                  constraints.maxWidth >= 720 ||
-                                  HoomiOneUi.isLargeText(context),
-                              onChanged: (value) {
-                                setState(() => _viewMode = value);
-                                _saveViewMode(value);
-                              },
-                            ),
-                            const Spacer(),
-                            if (_viewMode == SubscriptionViewMode.table)
-                              ActionChip(
-                                onPressed: _showColumnsSheet,
-                                label: Text(l10n.subTrackerColumns),
-                                avatar: const Icon(
-                                  Icons.view_column_outlined,
-                                  size: 18,
-                                ),
-                              ),
-                          ],
+                    if (showContentControls)
+                      SliverToBoxAdapter(
+                        child: HoomiOneUiSliverContent(
+                          maxWidth: HoomiOneUi.defaultMaxContentWidth,
+                          padding: const EdgeInsets.symmetric(
+                            vertical: HoomiOneUi.sectionSpacing,
+                          ),
+                          child: _buildToolbar(
+                            context,
+                            l10n,
+                            colors,
+                            activeFilterCount,
+                          ),
                         ),
                       ),
-                    ),
-                    if (sorted.isEmpty)
+                    if (state.status == SubscriptionTrackerListStatus.loading &&
+                        state.allSubscriptions.isEmpty)
                       SliverFillRemaining(
                         hasScrollBody: false,
-                        child: _buildNoMatchesState(context, l10n, colors),
-                      )
-                    else if (_viewMode == SubscriptionViewMode.grid)
-                      SliverPadding(
-                        padding: EdgeInsets.fromLTRB(
-                          hPad,
-                          HoomiSpacing.xs,
-                          hPad,
-                          0,
+                        child: Semantics(
+                          label: l10n.subTrackerLoadingSubscriptions,
+                          child: _buildLoadingSkeleton(context, colors),
                         ),
-                        sliver: SliverGrid(
-                          gridDelegate:
-                              SliverGridDelegateWithMaxCrossAxisExtent(
-                                maxCrossAxisExtent: 400,
-                                mainAxisExtent: HoomiOneUi.isLargeText(context)
-                                    ? 190
-                                    : 150,
-                                mainAxisSpacing: HoomiSpacing.sm,
-                                crossAxisSpacing: HoomiSpacing.sm,
+                      )
+                    else if (state.status ==
+                            SubscriptionTrackerListStatus.failure &&
+                        state.allSubscriptions.isEmpty)
+                      SliverFillRemaining(
+                        hasScrollBody: false,
+                        child: ErrorView(
+                          message: l10n.subTrackerErrorList,
+                          retryLabel: l10n.retry,
+                          onRetry: controller.load,
+                        ),
+                      )
+                    else if (state.status ==
+                            SubscriptionTrackerListStatus.empty &&
+                        state.allSubscriptions.isEmpty &&
+                        !hasActiveFilters)
+                      SliverFillRemaining(
+                        hasScrollBody: false,
+                        child: EmptyStateView(
+                          icon: Icons.receipt_long_outlined,
+                          title: l10n.subTrackerNoSubscriptions,
+                          subtitle: l10n.subTrackerEmptyBodyList,
+                          action: FilledButton.icon(
+                            onPressed: () =>
+                                context.push(Routes.subscriptionTrackerCreate_),
+                            icon: const Icon(Icons.add),
+                            label: Text(l10n.subTrackerAddSubscription),
+                          ),
+                        ),
+                      )
+                    else ...<Widget>[
+                      if (state.error != null)
+                        SliverToBoxAdapter(
+                          child: HoomiOneUiSliverContent(
+                            maxWidth: HoomiOneUi.defaultMaxContentWidth,
+                            padding: const EdgeInsets.only(
+                              bottom: HoomiOneUi.sectionSpacing,
+                            ),
+                            child: HoomiInlineErrorBanner(
+                              message: l10n.subTrackerErrorList,
+                              retryLabel: l10n.retry,
+                              onRetry: controller.load,
+                            ),
+                          ),
+                        ),
+                      if (sorted.isEmpty)
+                        SliverFillRemaining(
+                          hasScrollBody: false,
+                          child: _buildNoMatchesState(context, l10n, colors),
+                        )
+                      else if (_viewMode == SubscriptionViewMode.grid)
+                        SliverPadding(
+                          padding: EdgeInsetsDirectional.only(
+                            start: sidePadding,
+                            end: sidePadding,
+                          ),
+                          sliver: SliverGrid(
+                            gridDelegate:
+                                SliverGridDelegateWithMaxCrossAxisExtent(
+                                  maxCrossAxisExtent: 400,
+                                  mainAxisExtent:
+                                      HoomiOneUi.isLargeText(context)
+                                      ? 190
+                                      : 150,
+                                  mainAxisSpacing: HoomiSpacing.sm,
+                                  crossAxisSpacing: HoomiSpacing.sm,
+                                ),
+                            delegate: SliverChildBuilderDelegate(
+                              (context, index) => SubscriptionGridCard(
+                                subscription: sorted[index],
+                                onTap: () => context.push(
+                                  Routes.subscriptionTrackerDetail_(
+                                    id: sorted[index].id,
+                                  ),
+                                ),
                               ),
-                          delegate: SliverChildBuilderDelegate(
-                            (context, index) => SubscriptionGridCard(
+                              childCount: sorted.length,
+                            ),
+                          ),
+                        )
+                      else if (_viewMode == SubscriptionViewMode.list)
+                        SliverPadding(
+                          padding: EdgeInsetsDirectional.only(
+                            start: sidePadding,
+                            end: sidePadding,
+                          ),
+                          sliver: SliverList.separated(
+                            itemCount: sorted.length,
+                            separatorBuilder: (_, _) =>
+                                const SizedBox(height: HoomiSpacing.sm),
+                            itemBuilder: (context, index) => SubscriptionCard(
                               subscription: sorted[index],
+                              density: density,
                               onTap: () => context.push(
                                 Routes.subscriptionTrackerDetail_(
                                   id: sorted[index].id,
                                 ),
                               ),
                             ),
-                            childCount: sorted.length,
                           ),
-                        ),
-                      )
-                    else if (_viewMode == SubscriptionViewMode.list)
-                      SliverPadding(
-                        padding: EdgeInsets.fromLTRB(
-                          hPad,
-                          HoomiSpacing.xs,
-                          hPad,
-                          0,
-                        ),
-                        sliver: SliverList.separated(
-                          itemCount: sorted.length,
-                          separatorBuilder: (_, _) =>
-                              const SizedBox(height: HoomiSpacing.sm),
-                          itemBuilder: (context, index) => SubscriptionCard(
-                            subscription: sorted[index],
-                            density: density,
-                            onTap: () => context.push(
-                              Routes.subscriptionTrackerDetail_(
-                                id: sorted[index].id,
+                        )
+                      else
+                        SliverToBoxAdapter(
+                          child: HoomiOneUiResponsiveContent(
+                            child: SubscriptionTableView(
+                              subscriptions: sorted,
+                              visibleColumns: _visibleColumns,
+                              onTap: (id) => context.push(
+                                Routes.subscriptionTrackerDetail_(id: id),
                               ),
                             ),
                           ),
                         ),
-                      )
-                    else
-                      SliverToBoxAdapter(
-                        child: SubscriptionTableView(
-                          subscriptions: sorted,
-                          visibleColumns: _visibleColumns,
-                          onTap: (id) => context.push(
-                            Routes.subscriptionTrackerDetail_(id: id),
-                          ),
-                        ),
-                      ),
-                    const SliverPadding(
-                      padding: EdgeInsets.only(
-                        bottom: HoomiSpacing.xl2 * 2,
-                      ), // Extra padding for FAB
+                    ],
+                    const SliverToBoxAdapter(
+                      child: SizedBox(height: HoomiSpacing.xl2 * 2),
                     ),
                   ],
-                );
-              },
+                ),
+              ),
             ),
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildToolbar(
+    BuildContext context,
+    AppLocalizations l10n,
+    HoomiColors colors,
+    int activeFilterCount,
+  ) {
+    return HoomiOneUiInteractionBlock(
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final stackActions =
+              constraints.maxWidth < 680 || HoomiOneUi.isLargeText(context);
+          final search = TextField(
+            controller: _searchController,
+            focusNode: _searchFocusNode,
+            onChanged: _onSearchChanged,
+            textInputAction: TextInputAction.search,
+            autocorrect: false,
+            decoration: InputDecoration(
+              labelText: l10n.subTrackerSearchHint,
+              prefixIcon: const Icon(Icons.search_outlined),
+              suffixIcon:
+                  _searchFocusNode.hasFocus || _searchController.text.isNotEmpty
+                  ? IconButton(
+                      tooltip: l10n.subTrackerClearFilters,
+                      onPressed: _clearOrDismissSearch,
+                      icon: const Icon(Icons.clear),
+                    )
+                  : null,
+              filled: true,
+              fillColor: colors.surfaceAlt,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                borderSide: BorderSide(color: colors.hairlineSoft),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                borderSide: BorderSide(color: colors.hairlineSoft),
+              ),
+            ),
+          );
+          final actions = _buildToolbarActions(
+            context,
+            l10n,
+            activeFilterCount,
+            expanded: stackActions,
+          );
+
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              if (stackActions) ...<Widget>[
+                search,
+                const SizedBox(height: HoomiSpacing.sm),
+                actions,
+              ] else
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: <Widget>[
+                    Expanded(child: search),
+                    const SizedBox(width: HoomiSpacing.sm),
+                    actions,
+                  ],
+                ),
+              const SizedBox(height: HoomiSpacing.md),
+              Row(
+                children: <Widget>[
+                  Expanded(
+                    child: HoomiViewToggle<SubscriptionViewMode>(
+                      options: [
+                        HoomiViewOption(
+                          value: SubscriptionViewMode.list,
+                          icon: Icons.format_list_bulleted,
+                          label: l10n.subTrackerViewList,
+                        ),
+                        HoomiViewOption(
+                          value: SubscriptionViewMode.grid,
+                          icon: Icons.grid_view_outlined,
+                          label: l10n.subTrackerViewGrid,
+                        ),
+                        HoomiViewOption(
+                          value: SubscriptionViewMode.table,
+                          icon: Icons.table_chart_outlined,
+                          label: l10n.subTrackerViewTable,
+                        ),
+                      ],
+                      selected: _viewMode,
+                      showLabels:
+                          constraints.maxWidth >= 840 &&
+                          !HoomiOneUi.isLargeText(context),
+                      onChanged: (value) {
+                        setState(() => _viewMode = value);
+                        _saveViewMode(value);
+                      },
+                    ),
+                  ),
+                  if (_viewMode == SubscriptionViewMode.table) ...<Widget>[
+                    const SizedBox(width: HoomiSpacing.sm),
+                    ActionChip(
+                      onPressed: _showColumnsSheet,
+                      label: Text(l10n.subTrackerColumns),
+                      avatar: const Icon(Icons.view_column_outlined, size: 18),
+                    ),
+                  ],
+                ],
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _buildToolbarActions(
+    BuildContext context,
+    AppLocalizations l10n,
+    int activeFilterCount, {
+    required bool expanded,
+  }) {
+    final filter = HoomiFilterButton(
+      label: l10n.subTrackerFilterTooltip,
+      activeFilterCount: activeFilterCount,
+      onPressed: _showFilterSheet,
+    );
+    final sort = FilledButton.tonalIcon(
+      onPressed: _showSortSheet,
+      icon: Icon(_sortAsc ? Icons.arrow_upward : Icons.arrow_downward),
+      label: Text(l10n.subTrackerSortBy),
+    );
+    final import = IconButton.filledTonal(
+      tooltip: l10n.subTrackerImportTitle,
+      onPressed: () => context.push(Routes.subscriptionTrackerImport_),
+      icon: const Icon(Icons.file_upload_outlined),
+    );
+
+    if (expanded) {
+      return Row(
+        children: <Widget>[
+          Expanded(child: filter),
+          const SizedBox(width: HoomiSpacing.sm),
+          Expanded(child: sort),
+          const SizedBox(width: HoomiSpacing.sm),
+          import,
+        ],
+      );
+    }
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        filter,
+        const SizedBox(width: HoomiSpacing.sm),
+        sort,
+        const SizedBox(width: HoomiSpacing.sm),
+        import,
+      ],
     );
   }
 
@@ -644,18 +632,6 @@ class _SubscriptionTrackerListScreenState
         onPressed: _clearFilters,
         icon: const Icon(Icons.filter_alt_off_outlined),
         label: Text(l10n.subTrackerClearFilters),
-      ),
-    );
-  }
-
-  Widget _buildScrollableSingle(Widget child) {
-    return LayoutBuilder(
-      builder: (context, constraints) => SingleChildScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: constraints.maxHeight),
-          child: child,
-        ),
       ),
     );
   }
@@ -717,8 +693,19 @@ class _SubscriptionTrackerListScreenState
   Widget _buildFab(
     BuildContext context,
     AppLocalizations l10n,
-    HoomiColors colors,
-  ) {
+    HoomiColors colors, {
+    required bool extended,
+  }) {
+    if (extended) {
+      return FloatingActionButton.extended(
+        tooltip: l10n.subTrackerAddSubscription,
+        backgroundColor: colors.accent,
+        foregroundColor: colors.accentInk,
+        onPressed: () => context.push(Routes.subscriptionTrackerCreate_),
+        icon: const Icon(Icons.add),
+        label: Text(l10n.subTrackerAddSubscription),
+      );
+    }
     return FloatingActionButton(
       tooltip: l10n.subTrackerAddSubscription,
       backgroundColor: colors.accent,
