@@ -22,19 +22,21 @@ class BillingCycleBadge extends StatelessWidget {
     final label = _cycleLabel(billingCycle, l10n);
 
     return Semantics(
-      label: 'Billing: $label',
-      child: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: HoomiSpacing.sm,
-          vertical: HoomiSpacing.xs,
-        ),
-        decoration: BoxDecoration(
-          color: colors.surfaceAlt,
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
-        ),
-        child: Text(
-          label,
-          style: typo.labelStrong.copyWith(color: colors.inkSoft),
+      label: l10n.subTrackerBillingCycleSemantics(label),
+      child: ExcludeSemantics(
+        child: Container(
+          padding: const EdgeInsets.symmetric(
+            horizontal: HoomiSpacing.sm,
+            vertical: HoomiSpacing.xs,
+          ),
+          decoration: BoxDecoration(
+            color: colors.surfaceAlt,
+            borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
+          ),
+          child: Text(
+            label,
+            style: typo.labelStrong.copyWith(color: colors.inkSoft),
+          ),
         ),
       ),
     );

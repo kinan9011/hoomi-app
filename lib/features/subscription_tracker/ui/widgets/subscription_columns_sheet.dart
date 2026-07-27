@@ -93,7 +93,7 @@ class _SubscriptionColumnsSheetState extends State<SubscriptionColumnsSheet> {
                 widget.onApply(_selected);
                 Navigator.pop(context);
               },
-              child: Text('Apply'), // TODO: Localize
+              child: Text(l10n.subTrackerApplyColumns),
             ),
           ],
         ),

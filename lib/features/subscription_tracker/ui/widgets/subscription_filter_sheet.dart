@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/one_ui.dart';
 import '../../../../l10n/app_localizations.dart';
 
 class SubscriptionFilterSheet extends StatefulWidget {
@@ -27,20 +30,23 @@ class SubscriptionFilterSheet extends StatefulWidget {
     bool? pausedOnly,
     DateTime? from,
     DateTime? to,
-  }) onApply;
+  })
+  onApply;
 
   @override
-  State<SubscriptionFilterSheet> createState() => _SubscriptionFilterSheetState();
+  State<SubscriptionFilterSheet> createState() =>
+      _SubscriptionFilterSheetState();
 }
 
 class _SubscriptionFilterSheetState extends State<SubscriptionFilterSheet> {
   String? _category;
-  
+
   /// null = all, true = active, false = cancelled
   bool? _active;
   bool _pausedOnly = false;
   DateTime? _from;
   DateTime? _to;
+  String? _dateRangeError;
 
   static const _categoryValues = [
     'streaming',
@@ -88,23 +94,35 @@ class _SubscriptionFilterSheetState extends State<SubscriptionFilterSheet> {
 
   String _statusLabel(String status, AppLocalizations l10n) {
     switch (status) {
-      case 'all': return l10n.subTrackerFilterAll;
-      case 'active': return l10n.subTrackerFilterActive;
-      case 'paused': return l10n.subTrackerFilterPaused;
-      case 'cancelled': return l10n.subTrackerFilterCancelled;
-      default: return status;
+      case 'all':
+        return l10n.subTrackerFilterAll;
+      case 'active':
+        return l10n.subTrackerFilterActive;
+      case 'paused':
+        return l10n.subTrackerFilterPaused;
+      case 'cancelled':
+        return l10n.subTrackerFilterCancelled;
+      default:
+        return status;
     }
   }
 
   String _categoryLabel(String category, AppLocalizations l10n) {
     switch (category) {
-      case 'streaming': return l10n.subTrackerCategoryStreaming;
-      case 'software': return l10n.subTrackerCategorySoftware;
-      case 'utilities': return l10n.subTrackerCategoryUtilities;
-      case 'insurance': return l10n.subTrackerCategoryInsurance;
-      case 'fitness': return l10n.subTrackerCategoryFitness;
-      case 'other': return l10n.subTrackerCategoryOther;
-      default: return category;
+      case 'streaming':
+        return l10n.subTrackerCategoryStreaming;
+      case 'software':
+        return l10n.subTrackerCategorySoftware;
+      case 'utilities':
+        return l10n.subTrackerCategoryUtilities;
+      case 'insurance':
+        return l10n.subTrackerCategoryInsurance;
+      case 'fitness':
+        return l10n.subTrackerCategoryFitness;
+      case 'other':
+        return l10n.subTrackerCategoryOther;
+      default:
+        return category;
     }
   }
 
@@ -112,22 +130,28 @@ class _SubscriptionFilterSheetState extends State<SubscriptionFilterSheet> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    final dateFormat = DateFormat.yMMMd(locale);
 
     return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.lg),
+      child: SingleChildScrollView(
+        padding: EdgeInsetsDirectional.fromSTEB(
+          HoomiOneUi.minimumSideMargin,
+          HoomiSpacing.lg,
+          HoomiOneUi.minimumSideMargin,
+          MediaQuery.viewInsetsOf(context).bottom + HoomiSpacing.lg,
+        ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final title = Text(
                   l10n.subTrackerFilterTooltip,
-                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-                ),
-                TextButton(
+                  style: HoomiOneUi.title(context),
+                );
+                final clearButton = TextButton(
                   onPressed: () {
                     setState(() {
                       _category = null;
@@ -135,60 +159,114 @@ class _SubscriptionFilterSheetState extends State<SubscriptionFilterSheet> {
                       _pausedOnly = false;
                       _from = null;
                       _to = null;
+                      _dateRangeError = null;
                     });
                   },
                   child: Text(l10n.subTrackerClearFilters),
-                ),
-              ],
+                );
+                if (constraints.maxWidth < 420 ||
+                    HoomiOneUi.isLargeText(context)) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      title,
+                      Align(
+                        alignment: AlignmentDirectional.centerEnd,
+                        child: clearButton,
+                      ),
+                    ],
+                  );
+                }
+                return Row(
+                  children: [
+                    Expanded(child: title),
+                    const SizedBox(width: HoomiSpacing.sm),
+                    clearButton,
+                  ],
+                );
+              },
             ),
             if (widget.showDateRange) ...[
               const SizedBox(height: HoomiSpacing.md),
               Text(
-                'Custom Date Range', // TODO: localize
-                style: const TextStyle(fontWeight: FontWeight.w600),
+                l10n.subTrackerCustomDateRange,
+                style: HoomiOneUi.subheader(context),
               ),
               const SizedBox(height: HoomiSpacing.sm),
-              Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: () async {
-                        final picked = await showDatePicker(
-                          context: context,
-                          initialDate: _from ?? DateTime.now(),
-                          firstDate: DateTime(2000),
-                          lastDate: DateTime(2100),
-                        );
-                        if (picked != null) {
-                          setState(() => _from = picked);
-                        }
-                      },
-                      child: Text(_from == null
-                          ? 'Select Start'
-                          : '${_from!.year}-${_from!.month.toString().padLeft(2, '0')}-${_from!.day.toString().padLeft(2, '0')}'),
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final startButton = OutlinedButton(
+                    onPressed: () async {
+                      final picked = await showDatePicker(
+                        context: context,
+                        initialDate: _from ?? DateTime.now(),
+                        firstDate: DateTime(2000),
+                        lastDate: DateTime(2100),
+                      );
+                      if (picked != null) {
+                        setState(() {
+                          _from = picked;
+                          _dateRangeError = null;
+                        });
+                      }
+                    },
+                    child: Text(
+                      _from == null
+                          ? l10n.subTrackerSelectStartDate
+                          : dateFormat.format(_from!),
                     ),
-                  ),
-                  const SizedBox(width: HoomiSpacing.md),
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: () async {
-                        final picked = await showDatePicker(
-                          context: context,
-                          initialDate: _to ?? DateTime.now(),
-                          firstDate: DateTime(2000),
-                          lastDate: DateTime(2100),
-                        );
-                        if (picked != null) {
-                          setState(() => _to = picked);
-                        }
-                      },
-                      child: Text(_to == null
-                          ? 'Select End'
-                          : '${_to!.year}-${_to!.month.toString().padLeft(2, '0')}-${_to!.day.toString().padLeft(2, '0')}'),
+                  );
+                  final endButton = OutlinedButton(
+                    onPressed: () async {
+                      final picked = await showDatePicker(
+                        context: context,
+                        initialDate: _to ?? DateTime.now(),
+                        firstDate: DateTime(2000),
+                        lastDate: DateTime(2100),
+                      );
+                      if (picked != null) {
+                        setState(() {
+                          _to = picked;
+                          _dateRangeError = null;
+                        });
+                      }
+                    },
+                    child: Text(
+                      _to == null
+                          ? l10n.subTrackerSelectEndDate
+                          : dateFormat.format(_to!),
                     ),
-                  ),
-                ],
+                  );
+                  if (constraints.maxWidth < 520 ||
+                      HoomiOneUi.isLargeText(context)) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        startButton,
+                        const SizedBox(height: HoomiSpacing.sm),
+                        endButton,
+                      ],
+                    );
+                  }
+                  return Row(
+                    children: [
+                      Expanded(child: startButton),
+                      const SizedBox(width: HoomiSpacing.md),
+                      Expanded(child: endButton),
+                    ],
+                  );
+                },
               ),
+              if (_dateRangeError != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: HoomiSpacing.xs),
+                  child: Text(
+                    _dateRangeError!,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                  ),
+                ),
             ],
             const SizedBox(height: HoomiSpacing.md),
             Text(
@@ -236,7 +314,8 @@ class _SubscriptionFilterSheetState extends State<SubscriptionFilterSheet> {
                   selected: isSelected,
                   showCheckmark: false,
                   label: Text(_categoryLabel(cat, l10n)),
-                  onSelected: (_) => setState(() => _category = isSelected ? null : cat),
+                  onSelected: (_) =>
+                      setState(() => _category = isSelected ? null : cat),
                   selectedColor: colors.accent,
                   backgroundColor: colors.surface,
                   labelStyle: TextStyle(
@@ -255,6 +334,12 @@ class _SubscriptionFilterSheetState extends State<SubscriptionFilterSheet> {
             const SizedBox(height: HoomiSpacing.xl2),
             FilledButton(
               onPressed: () {
+                if (_from != null && _to != null && _from!.isAfter(_to!)) {
+                  setState(
+                    () => _dateRangeError = l10n.subTrackerInvalidDateRange,
+                  );
+                  return;
+                }
                 widget.onApply(
                   category: _category,
                   active: _active,
@@ -264,7 +349,7 @@ class _SubscriptionFilterSheetState extends State<SubscriptionFilterSheet> {
                 );
                 Navigator.pop(context);
               },
-              child: const Text('Apply'), // TODO: Localize Apply
+              child: Text(l10n.subTrackerApplyFilters),
             ),
           ],
         ),

@@ -4,6 +4,10 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/fold_aware_pane.dart';
+import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/subscription_tracker_detail_controller.dart';
 import '../data/subscription_tracker_list_controller.dart';
@@ -28,9 +32,14 @@ const _contractDurations = [
 // ─── Screen ───────────────────────────────────────────────────────────────────
 
 class SubscriptionTrackerCreateScreen extends ConsumerStatefulWidget {
-  const SubscriptionTrackerCreateScreen({super.key, this.subscriptionId});
+  const SubscriptionTrackerCreateScreen({
+    super.key,
+    this.subscriptionId,
+    // this.showAppBar = true,
+  });
 
   final String? subscriptionId;
+  // final bool showAppBar;
 
   @override
   ConsumerState<SubscriptionTrackerCreateScreen> createState() =>
@@ -174,7 +183,7 @@ class _SubscriptionTrackerCreateScreenState
   }
 
   Future<void> _submit() async {
-    if (!_formKey.currentState!.validate()) return;
+    if (_isSubmitting || !_formKey.currentState!.validate()) return;
     final l10n = AppLocalizations.of(context)!;
 
     setState(() => _isSubmitting = true);
@@ -206,12 +215,20 @@ class _SubscriptionTrackerCreateScreenState
                 notes: _notesController.text.trim(),
               ),
             );
-        if (mounted) {
-          setState(() => _isSubmitting = false);
+        if (!mounted) return;
+        final result = ref.read(
+          subscriptionTrackerDetailControllerProvider(widget.subscriptionId!),
+        );
+        if (result.mutationStatus ==
+            SubscriptionTrackerDetailMutationStatus.success) {
           ScaffoldMessenger.of(context)
             ..clearSnackBars()
             ..showSnackBar(SnackBar(content: Text(l10n.subTrackerSavedEdit)));
           context.pop();
+        } else {
+          ScaffoldMessenger.of(context)
+            ..clearSnackBars()
+            ..showSnackBar(SnackBar(content: Text(l10n.subTrackerSaveError)));
         }
       } else {
         await ref
@@ -230,37 +247,51 @@ class _SubscriptionTrackerCreateScreenState
                 notes: _notesController.text.trim(),
               ),
             );
-        ref.invalidate(subscriptionTrackerStatsProvider);
-        ref.invalidate(subscriptionTrackerUpcomingProvider);
-        ref.invalidate(subscriptionTrackerListControllerProvider);
-        if (mounted) {
-          setState(() => _isSubmitting = false);
+        if (!mounted) return;
+        final result = ref.read(subscriptionTrackerListControllerProvider);
+        if (result.createStatus == SubscriptionTrackerMutationStatus.success) {
+          ref.invalidate(subscriptionTrackerStatsProvider);
+          ref.invalidate(subscriptionTrackerUpcomingProvider);
           ScaffoldMessenger.of(context)
             ..clearSnackBars()
             ..showSnackBar(SnackBar(content: Text(l10n.subTrackerSavedCreate)));
           context.pop();
+        } else {
+          ScaffoldMessenger.of(context)
+            ..clearSnackBars()
+            ..showSnackBar(SnackBar(content: Text(l10n.subTrackerSaveError)));
         }
       }
     } catch (_) {
       if (mounted) {
-        setState(() => _isSubmitting = false);
         ScaffoldMessenger.of(context)
           ..clearSnackBars()
           ..showSnackBar(SnackBar(content: Text(l10n.subTrackerSaveError)));
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _isSubmitting = false);
       }
     }
   }
 
   // ─── UI Builders ──────────────────────────────────────────────────────────────
 
-  InputDecoration _buildInputDecoration(BuildContext context, String label, {String? hint, Widget? suffixIcon}) {
+  InputDecoration _buildInputDecoration(
+    BuildContext context,
+    String label, {
+    String? hint,
+    Widget? suffixIcon,
+  }) {
     final theme = Theme.of(context);
     return InputDecoration(
       labelText: label,
       hintText: hint,
       suffixIcon: suffixIcon,
       filled: true,
-      fillColor: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
+      fillColor: theme.colorScheme.surfaceContainerHighest.withValues(
+        alpha: 0.3,
+      ),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
         borderSide: BorderSide.none,
@@ -285,29 +316,17 @@ class _SubscriptionTrackerCreateScreenState
     );
   }
 
-  Widget _buildSection({required String title, required List<Widget> children, required BuildContext context}) {
-    final theme = Theme.of(context);
-    return Container(
-      margin: const EdgeInsets.only(bottom: HoomiSpacing.xl),
-      padding: const EdgeInsets.all(HoomiSpacing.md),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: theme.colorScheme.outlineVariant, width: 1),
-      ),
+  Widget _buildSection({
+    required String title,
+    required String description,
+    required List<Widget> children,
+  }) {
+    return HoomiOneUiFormSection(
+      title: title,
+      description: description,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            title,
-            style: theme.textTheme.titleMedium?.copyWith(
-              color: theme.colorScheme.primary,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          const SizedBox(height: HoomiSpacing.md),
-          ...children,
-        ],
+        children: children,
       ),
     );
   }
@@ -318,19 +337,68 @@ class _SubscriptionTrackerCreateScreenState
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
+    final locale = Localizations.localeOf(context).toLanguageTag();
 
-    final categoriesAsync = ref.watch(subscriptionTrackerManagedCategoriesProvider);
+    final categoriesAsync = ref.watch(
+      subscriptionTrackerManagedCategoriesProvider,
+    );
     final categoryList = categoriesAsync.maybeWhen(
       data: (data) => data.map((c) => c.name).toList(),
-      orElse: () => ['streaming', 'software', 'utilities', 'insurance', 'fitness', 'other'],
+      orElse: () => [
+        'streaming',
+        'software',
+        'utilities',
+        'insurance',
+        'fitness',
+        'other',
+      ],
     );
 
     if (_category != null && !categoryList.contains(_category)) {
       categoryList.add(_category!);
     }
 
+    if (_isEditing && !_populated) {
+      final detailState = ref.watch(
+        subscriptionTrackerDetailControllerProvider(widget.subscriptionId!),
+      );
+      if (detailState.status == SubscriptionTrackerDetailStatus.failure) {
+        return Scaffold(
+          // appBar: widget.showAppBar ? _buildAppBar(context) : null,
+          appBar: AppBar(title: Text(l10n.subTrackerEditTitle)),
+          body: HoomiFoldAwarePane(
+            child: SafeArea(
+              child: ErrorView(
+                message: l10n.subTrackerErrorDetail,
+                retryLabel: l10n.retry,
+                onRetry: () => ref
+                    .read(
+                      subscriptionTrackerDetailControllerProvider(
+                        widget.subscriptionId!,
+                      ).notifier,
+                    )
+                    .load(),
+              ),
+            ),
+          ),
+        );
+      }
+      return Scaffold(
+        // appBar: widget.showAppBar ? _buildAppBar(context) : null,
+        appBar: AppBar(title: Text(l10n.subTrackerEditTitle)),
+        body: HoomiFoldAwarePane(
+          child: SafeArea(
+            child: LoadingView(message: l10n.subTrackerLoadingDetail),
+          ),
+        ),
+      );
+    }
+
     return Scaffold(
       backgroundColor: theme.colorScheme.surface,
+      // appBar: widget.showAppBar ? _buildAppBar(context) : null,
+      // When optional app bar support is enabled, this title and close action
+      // must not be duplicated by a page header in the body.
       appBar: AppBar(
         title: Text(
           _isEditing ? l10n.subTrackerEditTitle : l10n.subTrackerCreateTitle,
@@ -343,24 +411,42 @@ class _SubscriptionTrackerCreateScreenState
         elevation: 0,
         scrolledUnderElevation: 1,
       ),
-      body: SafeArea(
-        child: Center(
+      bottomNavigationBar: HoomiFoldAwarePane(
+        child: HoomiOneUiSubmitBar(
+          isSubmitting: _isSubmitting,
+          submitLabel: l10n.subTrackerSaveSubscription,
+          cancelLabel: l10n.subTrackerDismiss,
+          onCancel: _isSubmitting ? null : () => context.pop(),
+          onSubmit: _isSubmitting ? null : _submit,
+        ),
+      ),
+      body: HoomiFoldAwarePane(
+        child: SafeArea(
+          child: HoomiOneUiResponsiveContent(
+            maxWidth: HoomiOneUi.formMaxContentWidth,
             child: Form(
               key: _formKey,
               child: SingleChildScrollView(
-                padding: const EdgeInsets.all(HoomiSpacing.md),
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
+                padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     _buildSection(
-                      context: context,
                       title: l10n.subTrackerGeneralInfo,
+                      description: l10n.subTrackerGeneralInfoDescription,
                       children: [
                         TextFormField(
                           controller: _nameController,
-                          decoration: _buildInputDecoration(context, l10n.subTrackerName),
+                          decoration: _buildInputDecoration(
+                            context,
+                            l10n.subTrackerName,
+                          ),
                           textInputAction: TextInputAction.next,
-                          validator: (v) => (v == null || v.trim().isEmpty) ? l10n.subTrackerErrorRequired : null,
+                          validator: (v) => (v == null || v.trim().isEmpty)
+                              ? l10n.subTrackerErrorRequired
+                              : null,
                         ),
                         const SizedBox(height: HoomiSpacing.md),
                         TextFormField(
@@ -373,167 +459,210 @@ class _SubscriptionTrackerCreateScreenState
                           textInputAction: TextInputAction.next,
                         ),
                         const SizedBox(height: HoomiSpacing.md),
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Expanded(
-                              flex: 2,
-                              child: DropdownButtonFormField<String>(
-                                value: _category,
-                                decoration: _buildInputDecoration(context, l10n.subTrackerCategory),
-                                items: categoryList
-                                    .map((c) => DropdownMenuItem(
-                                          value: c,
-                                          child: Text(_categoryLabel(c, l10n)),
-                                        ))
-                                    .toList(),
-                                onChanged: (v) => setState(() => _category = v),
-                                validator: (v) => v == null ? l10n.subTrackerErrorRequired : null,
-                                icon: const Icon(Icons.keyboard_arrow_down),
+                        LayoutBuilder(
+                          builder: (context, constraints) {
+                            final picker = DropdownButtonFormField<String>(
+                              initialValue: _category,
+                              decoration: _buildInputDecoration(
+                                context,
+                                l10n.subTrackerCategory,
                               ),
-                            ),
-                            const SizedBox(width: HoomiSpacing.md),
-                            if (_category != null) CategoryBadge(category: _category!),
-                          ],
+                              items: categoryList
+                                  .map(
+                                    (category) => DropdownMenuItem(
+                                      value: category,
+                                      child: Text(
+                                        _categoryLabel(category, l10n),
+                                      ),
+                                    ),
+                                  )
+                                  .toList(),
+                              onChanged: (value) =>
+                                  setState(() => _category = value),
+                              validator: (value) => value == null
+                                  ? l10n.subTrackerErrorRequired
+                                  : null,
+                              icon: const Icon(Icons.keyboard_arrow_down),
+                            );
+                            final badge = _category == null
+                                ? null
+                                : CategoryBadge(category: _category!);
+                            if (constraints.maxWidth < 520 ||
+                                HoomiOneUi.isLargeText(context)) {
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  picker,
+                                  if (badge != null) ...[
+                                    const SizedBox(height: HoomiSpacing.sm),
+                                    Align(
+                                      alignment:
+                                          AlignmentDirectional.centerStart,
+                                      child: badge,
+                                    ),
+                                  ],
+                                ],
+                              );
+                            }
+                            return Row(
+                              children: [
+                                Expanded(child: picker),
+                                if (badge != null) ...[
+                                  const SizedBox(width: HoomiSpacing.md),
+                                  badge,
+                                ],
+                              ],
+                            );
+                          },
                         ),
                       ],
                     ),
 
                     _buildSection(
-                      context: context,
                       title: l10n.subTrackerBillingDetails,
+                      description: l10n.subTrackerBillingDetailsDescription,
                       children: [
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(
-                              flex: 2,
-                              child: TextFormField(
-                                controller: _amountController,
-                                decoration: _buildInputDecoration(context, l10n.subTrackerAmount),
-                                keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                                textInputAction: TextInputAction.next,
-                                validator: (v) {
-                                  if (v == null || v.trim().isEmpty) {
-                                    return l10n.subTrackerErrorRequired;
-                                  }
-                                  if (double.tryParse(v.trim()) == null) {
-                                    return l10n.subTrackerErrorInvalidNumber;
-                                  }
-                                  return null;
-                                },
+                        LayoutBuilder(
+                          builder: (context, constraints) {
+                            final amountField = TextFormField(
+                              controller: _amountController,
+                              decoration: _buildInputDecoration(
+                                context,
+                                l10n.subTrackerAmount,
                               ),
-                            ),
-                            const SizedBox(width: HoomiSpacing.md),
-                            Expanded(
-                              flex: 3,
-                              child: CurrencyPickerField(
-                                value: _currency,
-                                decoration: _buildInputDecoration(context, l10n.subTrackerCurrency),
-                                onChanged: (v) => setState(() => _currency = v),
-                                validator: (v) => v == null ? l10n.subTrackerErrorRequired : null,
+                              keyboardType:
+                                  const TextInputType.numberWithOptions(
+                                    decimal: true,
+                                  ),
+                              textInputAction: TextInputAction.next,
+                              validator: (v) {
+                                if (v == null || v.trim().isEmpty) {
+                                  return l10n.subTrackerErrorRequired;
+                                }
+                                final amount = double.tryParse(v.trim());
+                                if (amount == null ||
+                                    !amount.isFinite ||
+                                    amount <= 0) {
+                                  return l10n.subTrackerErrorInvalidNumber;
+                                }
+                                return null;
+                              },
+                            );
+                            final currencyField = CurrencyPickerField(
+                              value: _currency,
+                              decoration: _buildInputDecoration(
+                                context,
+                                l10n.subTrackerCurrency,
                               ),
-                            ),
-                          ],
+                              onChanged: (v) => setState(() => _currency = v),
+                              validator: (v) => v == null
+                                  ? l10n.subTrackerErrorRequired
+                                  : null,
+                            );
+                            if (constraints.maxWidth < 520 ||
+                                HoomiOneUi.isLargeText(context)) {
+                              return Column(
+                                children: [
+                                  amountField,
+                                  const SizedBox(height: HoomiSpacing.md),
+                                  currencyField,
+                                ],
+                              );
+                            }
+                            return Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(flex: 2, child: amountField),
+                                const SizedBox(width: HoomiSpacing.md),
+                                Expanded(flex: 3, child: currencyField),
+                              ],
+                            );
+                          },
                         ),
                         const SizedBox(height: HoomiSpacing.md),
                         DropdownButtonFormField<String>(
-                          // ignore: deprecated_member_use
-                          value: _billingCycle,
-                          decoration: _buildInputDecoration(context, l10n.subTrackerBillingCycle),
+                          initialValue: _billingCycle,
+                          decoration: _buildInputDecoration(
+                            context,
+                            l10n.subTrackerBillingCycle,
+                          ),
                           items: _billingCycles
-                              .map((c) => DropdownMenuItem(
-                                    value: c,
-                                    child: Text(_cycleLabel(c, l10n)),
-                                  ))
+                              .map(
+                                (c) => DropdownMenuItem(
+                                  value: c,
+                                  child: Text(_cycleLabel(c, l10n)),
+                                ),
+                              )
                               .toList(),
                           onChanged: (v) => setState(() => _billingCycle = v!),
                           icon: const Icon(Icons.keyboard_arrow_down),
                         ),
                         const SizedBox(height: HoomiSpacing.md),
                         Semantics(
-                          label: l10n.semanticsOpenSubscription,
+                          label: l10n.subTrackerSelectNextBillingDate,
                           button: true,
-                          child: GestureDetector(
+                          child: InkWell(
                             onTap: _pickNextBillingDate,
-                            child: AbsorbPointer(
-                              child: TextFormField(
-                                decoration: _buildInputDecoration(
-                                  context,
-                                  l10n.subTrackerNextBilling,
-                                  suffixIcon: Icon(Icons.calendar_today_outlined, color: theme.colorScheme.primary),
+                            borderRadius: BorderRadius.circular(12),
+                            child: InputDecorator(
+                              decoration: _buildInputDecoration(
+                                context,
+                                l10n.subTrackerNextBilling,
+                                suffixIcon: Icon(
+                                  Icons.calendar_today_outlined,
+                                  color: theme.colorScheme.primary,
                                 ),
-                                controller: TextEditingController(
-                                  text: DateFormat('MMM d, y').format(_nextBilling),
-                                ),
-                                readOnly: true,
+                              ),
+                              child: Text(
+                                DateFormat.yMMMd(locale).format(_nextBilling),
                               ),
                             ),
                           ),
                         ),
                         const SizedBox(height: HoomiSpacing.md),
                         DropdownButtonFormField<String?>(
-                          // ignore: deprecated_member_use
-                          value: _contractDuration,
-                          decoration: _buildInputDecoration(context, l10n.subTrackerContractDurationOptional),
+                          initialValue: _contractDuration,
+                          decoration: _buildInputDecoration(
+                            context,
+                            l10n.subTrackerContractDurationOptional,
+                          ),
                           items: _contractDurations
-                              .map((d) => DropdownMenuItem<String?>(
-                                    value: d,
-                                    child: Text(_durationLabel(d, l10n)),
-                                  ))
+                              .map(
+                                (d) => DropdownMenuItem<String?>(
+                                  value: d,
+                                  child: Text(_durationLabel(d, l10n)),
+                                ),
+                              )
                               .toList(),
-                          onChanged: (v) => setState(() => _contractDuration = v),
+                          onChanged: (v) =>
+                              setState(() => _contractDuration = v),
                           icon: const Icon(Icons.keyboard_arrow_down),
                         ),
                       ],
                     ),
 
                     _buildSection(
-                      context: context,
                       title: l10n.subTrackerAdditionalInfo,
+                      description: l10n.subTrackerAdditionalInfoDescription,
                       children: [
                         TextFormField(
                           controller: _notesController,
-                          decoration: _buildInputDecoration(context, l10n.subTrackerNotesOptional),
+                          decoration: _buildInputDecoration(
+                            context,
+                            l10n.subTrackerNotesOptional,
+                          ),
                           maxLines: 3,
                           textInputAction: TextInputAction.done,
                         ),
                       ],
                     ),
 
-                    const SizedBox(height: HoomiSpacing.lg),
-
-                    // Submit Button
-                    FilledButton(
-                      onPressed: _isSubmitting ? null : _submit,
-                      style: FilledButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 18),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                      ),
-                      child: _isSubmitting
-                          ? const SizedBox(
-                              width: 24,
-                              height: 24,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: Colors.white,
-                              ),
-                            )
-                          : Text(
-                              l10n.subTrackerSaveSubscription,
-                              style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                    ),
                     const SizedBox(height: HoomiSpacing.xl),
                   ],
                 ),
               ),
             ),
+          ),
         ),
       ),
     );

@@ -15772,4 +15772,153 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wsRetry => 'Retry';
+
+  @override
+  String get subTrackerBudgetEmptyBody =>
+      'Set a monthly limit for each currency you use.';
+
+  @override
+  String get subTrackerBudgetsError =>
+      'Budgets could not be loaded. Try again.';
+
+  @override
+  String subTrackerBudgetSpentOf(String spent, String limit) {
+    return '$spent spent of $limit';
+  }
+
+  @override
+  String get subTrackerGeneralInfoDescription =>
+      'Name the subscription and choose the category used for reporting.';
+
+  @override
+  String get subTrackerBillingDetailsDescription =>
+      'Enter the recurring amount, currency, cycle, and next billing date.';
+
+  @override
+  String get subTrackerAdditionalInfoDescription =>
+      'Add optional notes that help identify this subscription.';
+
+  @override
+  String get subTrackerSelectNextBillingDate => 'Select next billing date';
+
+  @override
+  String get subTrackerMutationError =>
+      'The change could not be saved. Try again.';
+
+  @override
+  String get subTrackerYes => 'Yes';
+
+  @override
+  String get subTrackerNo => 'No';
+
+  @override
+  String get subTrackerViewList => 'List view';
+
+  @override
+  String get subTrackerViewGrid => 'Grid view';
+
+  @override
+  String get subTrackerViewTable => 'Table view';
+
+  @override
+  String get subTrackerCustomDateRange => 'Custom date range';
+
+  @override
+  String get subTrackerSelectStartDate => 'Select start date';
+
+  @override
+  String get subTrackerSelectEndDate => 'Select end date';
+
+  @override
+  String get subTrackerInvalidDateRange =>
+      'The end date must be on or after the start date.';
+
+  @override
+  String get subTrackerApplyFilters => 'Apply filters';
+
+  @override
+  String get subTrackerPauseDateRequired =>
+      'Select a resume date or turn off the date option.';
+
+  @override
+  String get subTrackerImportPathUnavailable =>
+      'This platform cannot provide a file path for importing. Try the desktop or mobile app.';
+
+  @override
+  String get subTrackerImportPreviewError =>
+      'The CSV preview could not be created. Check the file and try again.';
+
+  @override
+  String get subTrackerImportPreviewIncomplete =>
+      'The preview does not contain every row, so it cannot be imported safely.';
+
+  @override
+  String get subTrackerImportMappingIncomplete =>
+      'Every row must map a valid name, category, positive amount, currency, billing cycle, next billing date, and start date.';
+
+  @override
+  String get subTrackerImportCommitError =>
+      'The subscriptions could not be imported. No successful result was confirmed.';
+
+  @override
+  String get subTrackerImportDescription =>
+      'Choose a CSV file up to 5 MB, review every detected column, then import.';
+
+  @override
+  String get subTrackerImportUnmapped => 'Not mapped';
+
+  @override
+  String subTrackerImportRows(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rows detected',
+      one: '1 row detected',
+      zero: 'No rows detected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String subTrackerImportResult(int created, int failed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      created,
+      locale: localeName,
+      other: '$created subscriptions imported',
+      one: '1 subscription imported',
+      zero: 'No subscriptions imported',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      failed,
+      locale: localeName,
+      other: '$failed rows failed',
+      one: '1 row failed',
+      zero: 'No rows failed',
+    );
+    return '$_temp0. $_temp1.';
+  }
+
+  @override
+  String subTrackerBillingCycleSemantics(String cycle) {
+    return 'Billing cycle: $cycle';
+  }
+
+  @override
+  String get subTrackerApplyColumns => 'Apply columns';
+
+  @override
+  String subTrackerCategorySpendSemantics(String category, String amount) {
+    return '$category: $amount per month';
+  }
+
+  @override
+  String get subTrackerDocumentsEmpty => 'No documents attached';
+
+  @override
+  String get subTrackerDocumentsError => 'Documents could not be loaded.';
+
+  @override
+  String subTrackerExportReady(String filename) {
+    return '$filename is ready to share.';
+  }
 }

@@ -11506,7 +11506,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get semanticsAddSpoolMaterial => 'Add spool material';
 
   @override
-  String get semanticsBarChart => 'Bar chart';
+  String get semanticsBarChart => 'Balkendiagramm';
 
   @override
   String get semanticsDonutChart => 'Donut chart';
@@ -11542,7 +11542,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get semanticsOpenTemplate => 'Open template';
 
   @override
-  String get semanticsPauseSubscription => 'Pause subscription';
+  String get semanticsPauseSubscription => 'Abonnement pausieren';
 
   @override
   String get semanticsSelectTag => 'Kategorie auswählen';
@@ -13378,61 +13378,61 @@ class AppLocalizationsDe extends AppLocalizations {
   String get subTrackerActionsHeader => 'Actions';
 
   @override
-  String get subTrackerActiveCount => 'Active';
+  String get subTrackerActiveCount => 'Aktiv';
 
   @override
-  String get subTrackerActivityEmpty => 'No activity yet.';
+  String get subTrackerActivityEmpty => 'Noch keine Aktivität.';
 
   @override
-  String get subTrackerActivityHeader => 'Activity';
+  String get subTrackerActivityHeader => 'Aktivität';
 
   @override
-  String get subTrackerAddDocument => 'Add Document';
+  String get subTrackerAddDocument => 'Dokument hinzufügen';
 
   @override
   String get subTrackerAdditionalInfo => 'Zusätzliche Informationen';
 
   @override
-  String get subTrackerAddSubscription => 'Add subscription';
+  String get subTrackerAddSubscription => 'Abonnement hinzufügen';
 
   @override
-  String get subTrackerAllSubscriptions => 'All Subscriptions';
+  String get subTrackerAllSubscriptions => 'Alle Abonnements';
 
   @override
-  String get subTrackerAmount => 'Amount';
+  String get subTrackerAmount => 'Betrag';
 
   @override
-  String get subTrackerAnnualProjection => 'Annual projection:';
+  String get subTrackerAnnualProjection => 'Jahresprognose:';
 
   @override
-  String get subTrackerAutoRenew => 'Auto Renew';
+  String get subTrackerAutoRenew => 'Automatische Verlängerung';
 
   @override
-  String get subTrackerBillingCycle => 'Billing Cycle';
+  String get subTrackerBillingCycle => 'Abrechnungsintervall';
 
   @override
   String get subTrackerBillingDetails => 'Rechnungsdetails';
 
   @override
-  String get subTrackerBudgetAdd => 'Add Budget';
+  String get subTrackerBudgetAdd => 'Budget hinzufügen';
 
   @override
-  String get subTrackerBudgetClearConfirm => 'Clear all budgets?';
+  String get subTrackerBudgetClearConfirm => 'Alle Budgets löschen?';
 
   @override
-  String get subTrackerBudgetExceeded => 'Budget exceeded';
+  String get subTrackerBudgetExceeded => 'Budget überschritten';
 
   @override
   String get subTrackerBudgetLimit => 'Limit';
 
   @override
-  String get subTrackerBudgetMonthlyLimit => 'Monthly limit';
+  String get subTrackerBudgetMonthlyLimit => 'Monatliches Limit';
 
   @override
-  String get subTrackerBudgetsEmpty => 'No budgets yet';
+  String get subTrackerBudgetsEmpty => 'Noch keine Budgets';
 
   @override
-  String get subTrackerBudgetSet => 'Set Budget';
+  String get subTrackerBudgetSet => 'Budget festlegen';
 
   @override
   String get subTrackerBudgetSpent => 'Spent';
@@ -13441,13 +13441,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get subTrackerBudgetsTitle => 'Budgets';
 
   @override
-  String get subTrackerBulkReminderApply => 'Stamp reminder';
+  String get subTrackerBulkReminderApply => 'Erinnerung setzen';
 
   @override
-  String get subTrackerBulkReminderNote => 'Note (optional)';
+  String get subTrackerBulkReminderNote => 'Notiz (optional)';
 
   @override
-  String get subTrackerBulkReminderTitle => 'Bulk Reminder';
+  String get subTrackerBulkReminderTitle => 'Sammelerinnerung';
 
   @override
   String get subTrackerByCurrency => 'By Currency';
@@ -13460,95 +13460,95 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
-      one: '1 item',
+      other: '$count Einträge',
+      one: '1 Eintrag',
     );
     return '$_temp0';
   }
 
   @override
-  String get subTrackerCalendarNext => 'Next Month';
+  String get subTrackerCalendarNext => 'Nächster Monat';
 
   @override
-  String get subTrackerCalendarPrev => 'Previous Month';
+  String get subTrackerCalendarPrev => 'Vorheriger Monat';
 
   @override
-  String get subTrackerCalendarTitle => 'Renewal Calendar';
+  String get subTrackerCalendarTitle => 'Verlängerungskalender';
 
   @override
-  String get subTrackerCancel => 'Cancel Subscription';
+  String get subTrackerCancel => 'Abonnement kündigen';
 
   @override
-  String get subTrackerCancelBy => 'Cancel By';
+  String get subTrackerCancelBy => 'Kündigen bis';
 
   @override
   String get subTrackerCancelConfirmBody =>
-      'This marks the subscription as cancelled. You can reactivate it later.';
+      'Dadurch wird das Abonnement als gekündigt markiert. Du kannst es später reaktivieren.';
 
   @override
-  String get subTrackerCancelConfirmCta => 'Cancel subscription';
+  String get subTrackerCancelConfirmCta => 'Abonnement kündigen';
 
   @override
   String subTrackerCancelConfirmTitleParam(String name) {
-    return 'Cancel \"$name\"?';
+    return '„$name“ kündigen?';
   }
 
   @override
-  String get subTrackerCancelledCount => 'Cancelled';
+  String get subTrackerCancelledCount => 'Gekündigt';
 
   @override
-  String get subTrackerCancelledSuccess => 'Subscription cancelled';
+  String get subTrackerCancelledSuccess => 'Abonnement gekündigt';
 
   @override
   String subTrackerCancelReminder(String date) {
-    return 'Cancel by $date';
+    return 'Kündigen bis $date';
   }
 
   @override
-  String get subTrackerCategory => 'Category';
+  String get subTrackerCategory => 'Kategorie';
 
   @override
-  String get subTrackerCategoryFitness => 'Fitness (DE)';
+  String get subTrackerCategoryFitness => 'Fitness';
 
   @override
-  String get subTrackerCategoryInsurance => 'Insurance (DE)';
+  String get subTrackerCategoryInsurance => 'Versicherung';
 
   @override
-  String get subTrackerCategoryOther => 'Other (DE)';
+  String get subTrackerCategoryOther => 'Sonstiges';
 
   @override
-  String get subTrackerCategorySoftware => 'Software (DE)';
+  String get subTrackerCategorySoftware => 'Software';
 
   @override
-  String get subTrackerCategoryStreaming => 'Streaming (DE)';
+  String get subTrackerCategoryStreaming => 'Streaming';
 
   @override
-  String get subTrackerCategoryUtilities => 'Utilities (DE)';
+  String get subTrackerCategoryUtilities => 'Versorgung';
 
   @override
   String get subTrackerClearCustomDaysNote =>
       'Switching off custom cycle — change billing cycle too';
 
   @override
-  String get subTrackerClearFilters => 'Clear filters (DE)';
+  String get subTrackerClearFilters => 'Filter zurücksetzen';
 
   @override
-  String get subTrackerColumnAmount => 'Amount (DE)';
+  String get subTrackerColumnAmount => 'Betrag';
 
   @override
-  String get subTrackerColumnCategory => 'Category (DE)';
+  String get subTrackerColumnCategory => 'Kategorie';
 
   @override
-  String get subTrackerColumnName => 'Name (DE)';
+  String get subTrackerColumnName => 'Name';
 
   @override
-  String get subTrackerColumnNextBilling => 'Next Billing (DE)';
+  String get subTrackerColumnNextBilling => 'Nächste Abrechnung';
 
   @override
-  String get subTrackerColumns => 'Columns (DE)';
+  String get subTrackerColumns => 'Spalten';
 
   @override
-  String get subTrackerColumnStatus => 'Status (DE)';
+  String get subTrackerColumnStatus => 'Status';
 
   @override
   String get subTrackerConfirmCancel =>
@@ -13556,7 +13556,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get subTrackerConfirmDelete =>
-      'Are you sure you want to delete this subscription?';
+      'Möchtest du dieses Abonnement wirklich löschen?';
 
   @override
   String get subTrackerContract2yr => '2 Jahre';
@@ -13565,20 +13565,20 @@ class AppLocalizationsDe extends AppLocalizations {
   String get subTrackerContract3yr => '3 Jahre';
 
   @override
-  String get subTrackerContractDuration => 'Contract Duration';
+  String get subTrackerContractDuration => 'Vertragslaufzeit';
 
   @override
   String get subTrackerContractDurationOptional =>
-      'Contract duration (optional)';
+      'Vertragslaufzeit (optional)';
 
   @override
   String get subTrackerContractsEndingHeader => 'Contracts Ending';
 
   @override
-  String get subTrackerCreateTitle => 'Add Subscription';
+  String get subTrackerCreateTitle => 'Abonnement hinzufügen';
 
   @override
-  String get subTrackerCurrency => 'Currency';
+  String get subTrackerCurrency => 'Währung';
 
   @override
   String get subTrackerCurrencyAED => 'AED — VAE-Dirham';
@@ -13611,62 +13611,62 @@ class AppLocalizationsDe extends AppLocalizations {
   String get subTrackerCurrencyUSD => 'USD — US-Dollar';
 
   @override
-  String get subTrackerCycleCustom => 'Custom';
+  String get subTrackerCycleCustom => 'Benutzerdefiniert';
 
   @override
-  String get subTrackerCycleMonthly => 'Monthly';
+  String get subTrackerCycleMonthly => 'Monatlich';
 
   @override
-  String get subTrackerCycleQuarterly => 'Quarterly';
+  String get subTrackerCycleQuarterly => 'Vierteljährlich';
 
   @override
-  String get subTrackerCycleWeekly => 'Weekly';
+  String get subTrackerCycleWeekly => 'Wöchentlich';
 
   @override
-  String get subTrackerCycleYearly => 'Yearly';
+  String get subTrackerCycleYearly => 'Jährlich';
 
   @override
   String get subTrackerDashboardTitle => 'Subscriptions';
 
   @override
-  String get subTrackerDelete => 'Delete Subscription';
+  String get subTrackerDelete => 'Abonnement löschen';
 
   @override
   String subTrackerDeleteConfirmTitleParam(String name) {
-    return 'Delete \"$name\"? This cannot be undone.';
+    return '„$name“ löschen? Dies kann nicht rückgängig gemacht werden.';
   }
 
   @override
-  String get subTrackerDeletedSuccess => 'Subscription deleted';
+  String get subTrackerDeletedSuccess => 'Abonnement gelöscht';
 
   @override
-  String get subTrackerDeleteTooltip => 'Delete';
+  String get subTrackerDeleteTooltip => 'Löschen';
 
   @override
   String get subTrackerDetailTitle => 'Subscription Details';
 
   @override
-  String get subTrackerDismiss => 'Dismiss';
+  String get subTrackerDismiss => 'Schließen';
 
   @override
-  String get subTrackerDocumentNotes => 'Notes';
+  String get subTrackerDocumentNotes => 'Notizen';
 
   @override
   String subTrackerDocumentsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count documents',
-      one: '1 document',
+      other: '$count Dokumente',
+      one: '1 Dokument',
     );
     return '$_temp0';
   }
 
   @override
-  String get subTrackerDocumentsHeader => 'Documents';
+  String get subTrackerDocumentsHeader => 'Dokumente';
 
   @override
-  String get subTrackerDocumentTitle => 'Title';
+  String get subTrackerDocumentTitle => 'Titel';
 
   @override
   String get subTrackerDocumentUrl => 'URL';
@@ -13684,10 +13684,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get subTrackerDueNone => 'Any time';
 
   @override
-  String get subTrackerEditTitle => 'Edit Subscription';
+  String get subTrackerEditTitle => 'Abonnement bearbeiten';
 
   @override
-  String get subTrackerEditTooltip => 'Edit';
+  String get subTrackerEditTooltip => 'Bearbeiten';
 
   @override
   String get subTrackerEmptyBody =>
@@ -13698,115 +13698,118 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get subTrackerEmptyBodyList =>
-      'Add your first subscription to get started.';
+      'Füge dein erstes Abonnement hinzu, um loszulegen.';
 
   @override
   String get subTrackerEmptyExpensesBody =>
-      'Add active subscriptions to see your spending history.';
+      'Füge aktive Abonnements hinzu, um deinen Ausgabenverlauf anzuzeigen.';
 
   @override
-  String get subTrackerEmptyExpensesTitle => 'No expense data yet';
+  String get subTrackerEmptyExpensesTitle => 'Noch keine Ausgabendaten';
 
   @override
   String get subTrackerErrorDashboard =>
       'Could not load subscriptions. Pull to refresh.';
 
   @override
-  String get subTrackerErrorDetail => 'Could not load subscription. Try again.';
+  String get subTrackerErrorDetail =>
+      'Das Abonnement konnte nicht geladen werden. Versuche es erneut.';
 
   @override
-  String get subTrackerErrorExpenses => 'Could not load expenses. Try again.';
+  String get subTrackerErrorExpenses =>
+      'Die Ausgaben konnten nicht geladen werden. Versuche es erneut.';
 
   @override
   String get subTrackerErrorInvalidNumber =>
       'Bitte geben Sie eine gültige Zahl ein';
 
   @override
-  String get subTrackerErrorList => 'Could not load subscriptions. Try again.';
+  String get subTrackerErrorList =>
+      'Die Abonnements konnten nicht geladen werden. Versuche es erneut.';
 
   @override
   String get subTrackerErrorRequired => 'Pflichtfeld';
 
   @override
-  String get subTrackerExpenses => 'Expenses';
+  String get subTrackerExpenses => 'Ausgaben';
 
   @override
   String get subTrackerExpensesTooltip => 'Expenses';
 
   @override
-  String get subTrackerExportCsv => 'Export CSV';
+  String get subTrackerExportCsv => 'CSV exportieren';
 
   @override
   String get subTrackerExportFormat => 'Format';
 
   @override
-  String get subTrackerExportJson => 'Export JSON';
+  String get subTrackerExportJson => 'JSON exportieren';
 
   @override
   String get subTrackerExportPdf => 'Export PDF';
 
   @override
-  String get subTrackerExportScope => 'Scope';
+  String get subTrackerExportScope => 'Umfang';
 
   @override
-  String get subTrackerExportScopeAll => 'All (unbounded)';
+  String get subTrackerExportScopeAll => 'Alle (unbegrenzt)';
 
   @override
-  String get subTrackerExportScopeCurrent => 'Current view';
+  String get subTrackerExportScopeCurrent => 'Aktuelle Ansicht';
 
   @override
   String get subTrackerExportScopeSelected => 'Selected';
 
   @override
-  String get subTrackerExportShare => 'Share file';
+  String get subTrackerExportShare => 'Datei teilen';
 
   @override
-  String get subTrackerExportTitle => 'Export';
+  String get subTrackerExportTitle => 'Exportieren';
 
   @override
-  String get subTrackerExportTooltip => 'Export';
+  String get subTrackerExportTooltip => 'Exportieren';
 
   @override
-  String get subTrackerFilterActive => 'Active';
+  String get subTrackerFilterActive => 'Aktiv';
 
   @override
-  String get subTrackerFilterAll => 'All';
+  String get subTrackerFilterAll => 'Alle';
 
   @override
-  String get subTrackerFilterByCategory => 'Filter by Category (DE)';
+  String get subTrackerFilterByCategory => 'Nach Kategorie filtern';
 
   @override
-  String get subTrackerFilterByStatus => 'Filter by Status (DE)';
+  String get subTrackerFilterByStatus => 'Nach Status filtern';
 
   @override
-  String get subTrackerFilterCancelled => 'Cancelled';
+  String get subTrackerFilterCancelled => 'Gekündigt';
 
   @override
-  String get subTrackerFilterPaused => 'Paused';
+  String get subTrackerFilterPaused => 'Pausiert';
 
   @override
-  String get subTrackerFilterTooltip => 'Filter subscriptions (DE)';
+  String get subTrackerFilterTooltip => 'Abonnements filtern';
 
   @override
   String get subTrackerGeneralInfo => 'Allgemeine Informationen';
 
   @override
-  String get subTrackerImportCommit => 'Commit import';
+  String get subTrackerImportCommit => 'Import ausführen';
 
   @override
   String get subTrackerImportFieldRow => 'Field';
 
   @override
-  String get subTrackerImportFileTooLarge => 'File exceeds 5 MB';
+  String get subTrackerImportFileTooLarge => 'Die Datei ist größer als 5 MB';
 
   @override
   String get subTrackerImportHeaderRow => 'CSV column';
 
   @override
-  String get subTrackerImportPickFile => 'Pick CSV file';
+  String get subTrackerImportPickFile => 'CSV-Datei auswählen';
 
   @override
-  String get subTrackerImportPreview => 'Preview mapping';
+  String get subTrackerImportPreview => 'Zuordnung prüfen';
 
   @override
   String subTrackerImportRowError(int row, String message) {
@@ -13814,13 +13817,13 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get subTrackerImportTitle => 'Import CSV';
+  String get subTrackerImportTitle => 'CSV importieren';
 
   @override
   String get subTrackerInsightsHeader => 'Insights';
 
   @override
-  String get subTrackerInsightsLabel => 'Insights';
+  String get subTrackerInsightsLabel => 'Einblicke';
 
   @override
   String get subTrackerLastMonthsChart => 'Last 12 months';
@@ -13832,25 +13835,25 @@ class AppLocalizationsDe extends AppLocalizations {
   String get subTrackerListTooltip => 'All subscriptions';
 
   @override
-  String get subTrackerLoadingDetail => 'Loading subscription...';
+  String get subTrackerLoadingDetail => 'Abonnement wird geladen …';
 
   @override
-  String get subTrackerLoadingExpenses => 'Loading expenses...';
+  String get subTrackerLoadingExpenses => 'Ausgaben werden geladen …';
 
   @override
   String get subTrackerLoadingSubscriptions => 'Loading subscriptions...';
 
   @override
-  String get subTrackerModule => 'Subscription Tracker';
+  String get subTrackerModule => 'Abonnementverwaltung';
 
   @override
   String get subTrackerMonthlyExpensesHeader => 'Monthly Expenses';
 
   @override
-  String get subTrackerMonthlyHistory => 'Monthly History';
+  String get subTrackerMonthlyHistory => 'Monatlicher Verlauf';
 
   @override
-  String get subTrackerMonthlyTotal => 'Monthly Total';
+  String get subTrackerMonthlyTotal => 'Monatssumme';
 
   @override
   String get subTrackerName => 'Name';
@@ -13862,77 +13865,78 @@ class AppLocalizationsDe extends AppLocalizations {
   String get subTrackerNameLabel => 'Subscription name';
 
   @override
-  String get subTrackerNextBilling => 'Next Billing Date';
+  String get subTrackerNextBilling => 'Nächstes Abrechnungsdatum';
 
   @override
-  String get subTrackerNextPaymentLabel => 'Next:';
+  String get subTrackerNextPaymentLabel => 'Nächste Zahlung:';
 
   @override
-  String get subTrackerNoMatchesBody =>
-      'Try adjusting your search or filters. (DE)';
+  String get subTrackerNoMatchesBody => 'Passe die Suche oder die Filter an.';
 
   @override
-  String get subTrackerNoMatchesTitle => 'No subscriptions found (DE)';
+  String get subTrackerNoMatchesTitle => 'Keine Abonnements gefunden';
 
   @override
   String get subTrackerNoResults => 'No matching subscriptions';
 
   @override
-  String get subTrackerNoSubscriptions => 'No subscriptions found.';
+  String get subTrackerNoSubscriptions => 'Keine Abonnements gefunden.';
 
   @override
-  String get subTrackerNotes => 'Notes';
+  String get subTrackerNotes => 'Notizen';
 
   @override
-  String get subTrackerNotesOptional => 'Notes (optional)';
+  String get subTrackerNotesOptional => 'Notizen (optional)';
 
   @override
   String get subTrackerNoUpcoming => 'No upcoming renewals';
 
   @override
-  String get subTrackerOpenTooltip => 'Open';
+  String get subTrackerOpenTooltip => 'Öffnen';
 
   @override
-  String get subTrackerPause => 'Pause Subscription';
+  String get subTrackerPause => 'Abonnement pausieren';
 
   @override
-  String get subTrackerPauseCta => 'Pause subscription';
+  String get subTrackerPauseCta => 'Abonnement pausieren';
 
   @override
-  String get subTrackerPauseError => 'Could not pause subscription. Try again.';
+  String get subTrackerPauseError =>
+      'Das Abonnement konnte nicht pausiert werden. Versuche es erneut.';
 
   @override
-  String get subTrackerPauseSubtitle => 'Pausing stops billing reminders.';
+  String get subTrackerPauseSubtitle =>
+      'Während der Pause werden keine Abrechnungserinnerungen gesendet.';
 
   @override
-  String get subTrackerPauseSuccess => 'Subscription paused';
+  String get subTrackerPauseSuccess => 'Abonnement pausiert';
 
   @override
   String get subTrackerPauseUntil => 'Pause Until';
 
   @override
-  String get subTrackerPauseUntilToggle => 'Pause until a date';
+  String get subTrackerPauseUntilToggle => 'Bis zu einem Datum pausieren';
 
   @override
-  String get subTrackerPaymentHealthHeader => 'Payment Health';
+  String get subTrackerPaymentHealthHeader => 'Zahlungsstatus';
 
   @override
-  String get subTrackerPaymentMethod => 'Payment Method';
+  String get subTrackerPaymentMethod => 'Zahlungsmethode';
 
   @override
-  String get subTrackerPeriod1y => '1 Year';
+  String get subTrackerPeriod1y => '1 Jahr';
 
   @override
-  String get subTrackerPeriod2y => '2 Years';
+  String get subTrackerPeriod2y => '2 Jahre';
 
   @override
-  String get subTrackerPeriod6m => '6 Months';
+  String get subTrackerPeriod6m => '6 Monate';
 
   @override
   String get subTrackerPerMonth => '/mo';
 
   @override
-  String get subTrackerPerMonthFull => '/ month';
+  String get subTrackerPerMonthFull => '/ Monat';
 
   @override
   String subTrackerPriceHistoryCurrency(String cycle, String currency) {
@@ -13940,53 +13944,53 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get subTrackerPriceHistoryHeader => 'Price History';
+  String get subTrackerPriceHistoryHeader => 'Preisverlauf';
 
   @override
-  String get subTrackerProvider => 'Provider';
+  String get subTrackerProvider => 'Anbieter';
 
   @override
-  String get subTrackerProviderHint => 'e.g. Netflix Inc.';
+  String get subTrackerProviderHint => 'z. B. Netflix GmbH';
 
   @override
   String get subTrackerProviderOptional => 'Provider (optional)';
 
   @override
-  String get subTrackerReactivate => 'Reactivate';
+  String get subTrackerReactivate => 'Reaktivieren';
 
   @override
   String get subTrackerReactivateButton => 'Reactivate Subscription';
 
   @override
-  String get subTrackerReactivatedSuccess => 'Subscription reactivated';
+  String get subTrackerReactivatedSuccess => 'Abonnement reaktiviert';
 
   @override
   String subTrackerRenewalAmount(String amount) {
-    return '$amount / month';
+    return '$amount / Monat';
   }
 
   @override
   String subTrackerRenewalInDays(int days) {
-    return 'Renewal in $days days';
+    return 'Verlängerung in $days Tagen';
   }
 
   @override
-  String get subTrackerResume => 'Resume';
+  String get subTrackerResume => 'Fortsetzen';
 
   @override
   String get subTrackerResumeButton => 'Resume Subscription';
 
   @override
-  String get subTrackerResumeDate => 'Resume on';
+  String get subTrackerResumeDate => 'Fortsetzen am';
 
   @override
-  String get subTrackerResumedSuccess => 'Subscription resumed';
+  String get subTrackerResumedSuccess => 'Abonnement fortgesetzt';
 
   @override
-  String get subTrackerSavedCreate => 'Subscription added';
+  String get subTrackerSavedCreate => 'Abonnement hinzugefügt';
 
   @override
-  String get subTrackerSavedEdit => 'Subscription updated';
+  String get subTrackerSavedEdit => 'Abonnement aktualisiert';
 
   @override
   String get subTrackerSavedViewsApply => 'Apply';
@@ -13995,46 +13999,47 @@ class AppLocalizationsDe extends AppLocalizations {
   String get subTrackerSavedViewsSaveAs => 'Save current as…';
 
   @override
-  String get subTrackerSavedViewsTitle => 'Saved Views';
+  String get subTrackerSavedViewsTitle => 'Gespeicherte Ansichten';
 
   @override
-  String get subTrackerSaveError => 'Could not save subscription. Try again.';
+  String get subTrackerSaveError =>
+      'Das Abonnement konnte nicht gespeichert werden. Versuche es erneut.';
 
   @override
-  String get subTrackerSaveSubscription => 'Save Subscription';
+  String get subTrackerSaveSubscription => 'Abonnement speichern';
 
   @override
-  String get subTrackerSearchHint => 'Search subscriptions...';
+  String get subTrackerSearchHint => 'Abonnements durchsuchen …';
 
   @override
-  String get subTrackerSortAmount => 'Amount';
+  String get subTrackerSortAmount => 'Betrag';
 
   @override
-  String get subTrackerSortBy => 'Sort by';
+  String get subTrackerSortBy => 'Sortieren nach';
 
   @override
   String get subTrackerSortName => 'Name';
 
   @override
-  String get subTrackerSortNextBilling => 'Next billing';
+  String get subTrackerSortNextBilling => 'Nächste Abrechnung';
 
   @override
   String get subTrackerSpendByCategory => 'Spend by Category';
 
   @override
-  String get subTrackerStartedAt => 'Started Date';
+  String get subTrackerStartedAt => 'Startdatum';
 
   @override
-  String get subTrackerStatusActive => 'Active';
+  String get subTrackerStatusActive => 'Aktiv';
 
   @override
-  String get subTrackerStatusCancelled => 'Cancelled';
+  String get subTrackerStatusCancelled => 'Gekündigt';
 
   @override
-  String get subTrackerStatusPaused => 'Paused';
+  String get subTrackerStatusPaused => 'Pausiert';
 
   @override
-  String get subTrackerSubscriptionsHeader => 'Subscriptions';
+  String get subTrackerSubscriptionsHeader => 'Abonnements';
 
   @override
   String get subTrackerTagAdd => 'Add tag';
@@ -14049,7 +14054,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String get subTrackerUrl => 'Website URL';
 
   @override
-  String get subTrackerUrlInvalid => 'URL must start with http:// or https://';
+  String get subTrackerUrlInvalid =>
+      'Die URL muss mit http:// oder https:// beginnen';
 
   @override
   String get subTrackerViewAll => 'View All';
@@ -14067,10 +14073,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get subTrackerVisibilityShared => 'Shared';
 
   @override
-  String get subTrackerWidgetTitle => 'Subscriptions';
+  String get subTrackerWidgetTitle => 'Abonnements';
 
   @override
-  String get subTrackerYearlyTotal => 'Yearly Total';
+  String get subTrackerYearlyTotal => 'Jahressumme';
 
   @override
   String get suppliesAddItem => 'Vorratsartikel hinzufügen';
@@ -15899,4 +15905,155 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get wsRetry => 'Retry';
+
+  @override
+  String get subTrackerBudgetEmptyBody =>
+      'Lege für jede verwendete Währung ein monatliches Limit fest.';
+
+  @override
+  String get subTrackerBudgetsError =>
+      'Die Budgets konnten nicht geladen werden. Versuche es erneut.';
+
+  @override
+  String subTrackerBudgetSpentOf(String spent, String limit) {
+    return '$spent von $limit ausgegeben';
+  }
+
+  @override
+  String get subTrackerGeneralInfoDescription =>
+      'Benenne das Abonnement und wähle die Kategorie für Auswertungen.';
+
+  @override
+  String get subTrackerBillingDetailsDescription =>
+      'Gib Betrag, Währung, Abrechnungsintervall und nächstes Abrechnungsdatum ein.';
+
+  @override
+  String get subTrackerAdditionalInfoDescription =>
+      'Füge optionale Notizen hinzu, um dieses Abonnement leichter zu erkennen.';
+
+  @override
+  String get subTrackerSelectNextBillingDate =>
+      'Nächstes Abrechnungsdatum auswählen';
+
+  @override
+  String get subTrackerMutationError =>
+      'Die Änderung konnte nicht gespeichert werden. Versuche es erneut.';
+
+  @override
+  String get subTrackerYes => 'Ja';
+
+  @override
+  String get subTrackerNo => 'Nein';
+
+  @override
+  String get subTrackerViewList => 'Listenansicht';
+
+  @override
+  String get subTrackerViewGrid => 'Rasteransicht';
+
+  @override
+  String get subTrackerViewTable => 'Tabellenansicht';
+
+  @override
+  String get subTrackerCustomDateRange => 'Benutzerdefinierter Zeitraum';
+
+  @override
+  String get subTrackerSelectStartDate => 'Startdatum auswählen';
+
+  @override
+  String get subTrackerSelectEndDate => 'Enddatum auswählen';
+
+  @override
+  String get subTrackerInvalidDateRange =>
+      'Das Enddatum muss am oder nach dem Startdatum liegen.';
+
+  @override
+  String get subTrackerApplyFilters => 'Filter anwenden';
+
+  @override
+  String get subTrackerPauseDateRequired =>
+      'Wähle ein Fortsetzungsdatum oder deaktiviere die Datumsoption.';
+
+  @override
+  String get subTrackerImportPathUnavailable =>
+      'Diese Plattform kann keinen Dateipfad für den Import bereitstellen. Verwende die Desktop- oder Mobil-App.';
+
+  @override
+  String get subTrackerImportPreviewError =>
+      'Die CSV-Vorschau konnte nicht erstellt werden. Prüfe die Datei und versuche es erneut.';
+
+  @override
+  String get subTrackerImportPreviewIncomplete =>
+      'Die Vorschau enthält nicht alle Zeilen und kann daher nicht sicher importiert werden.';
+
+  @override
+  String get subTrackerImportMappingIncomplete =>
+      'Jede Zeile benötigt einen gültigen Namen, eine Kategorie, einen positiven Betrag, eine Währung, ein Abrechnungsintervall sowie ein nächstes Abrechnungs- und Startdatum.';
+
+  @override
+  String get subTrackerImportCommitError =>
+      'Die Abonnements konnten nicht importiert werden. Es wurde kein erfolgreicher Abschluss bestätigt.';
+
+  @override
+  String get subTrackerImportDescription =>
+      'Wähle eine CSV-Datei bis 5 MB, prüfe jede erkannte Spalte und starte anschließend den Import.';
+
+  @override
+  String get subTrackerImportUnmapped => 'Nicht zugeordnet';
+
+  @override
+  String subTrackerImportRows(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Zeilen erkannt',
+      one: '1 Zeile erkannt',
+      zero: 'Keine Zeilen erkannt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String subTrackerImportResult(int created, int failed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      created,
+      locale: localeName,
+      other: '$created Abonnements importiert',
+      one: '1 Abonnement importiert',
+      zero: 'Keine Abonnements importiert',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      failed,
+      locale: localeName,
+      other: '$failed Zeilen fehlgeschlagen',
+      one: '1 Zeile fehlgeschlagen',
+      zero: 'Keine Zeile fehlgeschlagen',
+    );
+    return '$_temp0. $_temp1.';
+  }
+
+  @override
+  String subTrackerBillingCycleSemantics(String cycle) {
+    return 'Abrechnungsintervall: $cycle';
+  }
+
+  @override
+  String get subTrackerApplyColumns => 'Spalten anwenden';
+
+  @override
+  String subTrackerCategorySpendSemantics(String category, String amount) {
+    return '$category: $amount pro Monat';
+  }
+
+  @override
+  String get subTrackerDocumentsEmpty => 'Keine Dokumente angehängt';
+
+  @override
+  String get subTrackerDocumentsError =>
+      'Die Dokumente konnten nicht geladen werden.';
+
+  @override
+  String subTrackerExportReady(String filename) {
+    return '$filename kann jetzt geteilt werden.';
+  }
 }

@@ -13307,13 +13307,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subTrackerActiveCount => 'نشط';
 
   @override
-  String get subTrackerActivityEmpty => 'No activity yet.';
+  String get subTrackerActivityEmpty => 'لا يوجد نشاط بعد.';
 
   @override
-  String get subTrackerActivityHeader => 'Activity';
+  String get subTrackerActivityHeader => 'النشاط';
 
   @override
-  String get subTrackerAddDocument => 'Add Document';
+  String get subTrackerAddDocument => 'إضافة مستند';
 
   @override
   String get subTrackerAdditionalInfo => 'معلومات إضافية';
@@ -13340,40 +13340,40 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subTrackerBillingDetails => 'تفاصيل الفاتورة';
 
   @override
-  String get subTrackerBudgetAdd => 'Add Budget';
+  String get subTrackerBudgetAdd => 'إضافة ميزانية';
 
   @override
-  String get subTrackerBudgetClearConfirm => 'Clear all budgets?';
+  String get subTrackerBudgetClearConfirm => 'مسح جميع الميزانيات؟';
 
   @override
-  String get subTrackerBudgetExceeded => 'Budget exceeded';
+  String get subTrackerBudgetExceeded => 'تم تجاوز الميزانية';
 
   @override
   String get subTrackerBudgetLimit => 'Limit';
 
   @override
-  String get subTrackerBudgetMonthlyLimit => 'Monthly limit';
+  String get subTrackerBudgetMonthlyLimit => 'الحد الشهري';
 
   @override
-  String get subTrackerBudgetsEmpty => 'No budgets yet';
+  String get subTrackerBudgetsEmpty => 'لا توجد ميزانيات بعد';
 
   @override
-  String get subTrackerBudgetSet => 'Set Budget';
+  String get subTrackerBudgetSet => 'تعيين الميزانية';
 
   @override
   String get subTrackerBudgetSpent => 'Spent';
 
   @override
-  String get subTrackerBudgetsTitle => 'Budgets';
+  String get subTrackerBudgetsTitle => 'الميزانيات';
 
   @override
-  String get subTrackerBulkReminderApply => 'Stamp reminder';
+  String get subTrackerBulkReminderApply => 'تعيين التذكير';
 
   @override
-  String get subTrackerBulkReminderNote => 'Note (optional)';
+  String get subTrackerBulkReminderNote => 'ملاحظة (اختياري)';
 
   @override
-  String get subTrackerBulkReminderTitle => 'Bulk Reminder';
+  String get subTrackerBulkReminderTitle => 'تذكير جماعي';
 
   @override
   String get subTrackerByCurrency => 'حسب العملة';
@@ -13386,20 +13386,24 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count items',
-      one: '1 item',
+      other: '$count عنصر',
+      many: '$count عنصراً',
+      few: '$count عناصر',
+      two: 'عنصران',
+      one: 'عنصر واحد',
+      zero: 'لا توجد عناصر',
     );
     return '$_temp0';
   }
 
   @override
-  String get subTrackerCalendarNext => 'Next Month';
+  String get subTrackerCalendarNext => 'الشهر التالي';
 
   @override
-  String get subTrackerCalendarPrev => 'Previous Month';
+  String get subTrackerCalendarPrev => 'الشهر السابق';
 
   @override
-  String get subTrackerCalendarTitle => 'Renewal Calendar';
+  String get subTrackerCalendarTitle => 'تقويم التجديد';
 
   @override
   String get subTrackerCancel => 'إلغاء الاشتراك';
@@ -13427,54 +13431,54 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String subTrackerCancelReminder(String date) {
-    return 'Cancel by $date';
+    return 'الإلغاء قبل $date';
   }
 
   @override
   String get subTrackerCategory => 'الفئة';
 
   @override
-  String get subTrackerCategoryFitness => 'Fitness (AR)';
+  String get subTrackerCategoryFitness => 'اللياقة';
 
   @override
-  String get subTrackerCategoryInsurance => 'Insurance (AR)';
+  String get subTrackerCategoryInsurance => 'التأمين';
 
   @override
-  String get subTrackerCategoryOther => 'Other (AR)';
+  String get subTrackerCategoryOther => 'أخرى';
 
   @override
-  String get subTrackerCategorySoftware => 'Software (AR)';
+  String get subTrackerCategorySoftware => 'البرامج';
 
   @override
-  String get subTrackerCategoryStreaming => 'Streaming (AR)';
+  String get subTrackerCategoryStreaming => 'البث';
 
   @override
-  String get subTrackerCategoryUtilities => 'Utilities (AR)';
+  String get subTrackerCategoryUtilities => 'الخدمات';
 
   @override
   String get subTrackerClearCustomDaysNote =>
       'Switching off custom cycle — change billing cycle too';
 
   @override
-  String get subTrackerClearFilters => 'Clear filters (AR)';
+  String get subTrackerClearFilters => 'مسح عوامل التصفية';
 
   @override
-  String get subTrackerColumnAmount => 'Amount (AR)';
+  String get subTrackerColumnAmount => 'المبلغ';
 
   @override
-  String get subTrackerColumnCategory => 'Category (AR)';
+  String get subTrackerColumnCategory => 'الفئة';
 
   @override
-  String get subTrackerColumnName => 'Name (AR)';
+  String get subTrackerColumnName => 'الاسم';
 
   @override
-  String get subTrackerColumnNextBilling => 'Next Billing (AR)';
+  String get subTrackerColumnNextBilling => 'الفوترة التالية';
 
   @override
-  String get subTrackerColumns => 'Columns (AR)';
+  String get subTrackerColumns => 'الأعمدة';
 
   @override
-  String get subTrackerColumnStatus => 'Status (AR)';
+  String get subTrackerColumnStatus => 'الحالة';
 
   @override
   String get subTrackerConfirmCancel =>
@@ -13574,27 +13578,31 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subTrackerDismiss => 'تجاهل';
 
   @override
-  String get subTrackerDocumentNotes => 'Notes';
+  String get subTrackerDocumentNotes => 'ملاحظات';
 
   @override
   String subTrackerDocumentsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count documents',
-      one: '1 document',
+      other: '$count مستند',
+      many: '$count مستنداً',
+      few: '$count مستندات',
+      two: 'مستندان',
+      one: 'مستند واحد',
+      zero: 'لا توجد مستندات',
     );
     return '$_temp0';
   }
 
   @override
-  String get subTrackerDocumentsHeader => 'Documents';
+  String get subTrackerDocumentsHeader => 'المستندات';
 
   @override
-  String get subTrackerDocumentTitle => 'Title';
+  String get subTrackerDocumentTitle => 'العنوان';
 
   @override
-  String get subTrackerDocumentUrl => 'URL';
+  String get subTrackerDocumentUrl => 'عنوان URL';
 
   @override
   String get subTrackerDue => 'Due';
@@ -13659,7 +13667,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subTrackerExportCsv => 'تصدير CSV';
 
   @override
-  String get subTrackerExportFormat => 'Format';
+  String get subTrackerExportFormat => 'التنسيق';
 
   @override
   String get subTrackerExportJson => 'تصدير JSON';
@@ -13668,22 +13676,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subTrackerExportPdf => 'تصدير PDF';
 
   @override
-  String get subTrackerExportScope => 'Scope';
+  String get subTrackerExportScope => 'النطاق';
 
   @override
-  String get subTrackerExportScopeAll => 'All (unbounded)';
+  String get subTrackerExportScopeAll => 'الكل (دون حد)';
 
   @override
-  String get subTrackerExportScopeCurrent => 'Current view';
+  String get subTrackerExportScopeCurrent => 'العرض الحالي';
 
   @override
   String get subTrackerExportScopeSelected => 'Selected';
 
   @override
-  String get subTrackerExportShare => 'Share file';
+  String get subTrackerExportShare => 'مشاركة الملف';
 
   @override
-  String get subTrackerExportTitle => 'Export';
+  String get subTrackerExportTitle => 'تصدير';
 
   @override
   String get subTrackerExportTooltip => 'تصدير';
@@ -13695,10 +13703,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subTrackerFilterAll => 'الكل';
 
   @override
-  String get subTrackerFilterByCategory => 'Filter by Category (AR)';
+  String get subTrackerFilterByCategory => 'التصفية حسب الفئة';
 
   @override
-  String get subTrackerFilterByStatus => 'Filter by Status (AR)';
+  String get subTrackerFilterByStatus => 'التصفية حسب الحالة';
 
   @override
   String get subTrackerFilterCancelled => 'ملغي';
@@ -13707,28 +13715,28 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subTrackerFilterPaused => 'متوقف';
 
   @override
-  String get subTrackerFilterTooltip => 'Filter subscriptions (AR)';
+  String get subTrackerFilterTooltip => 'تصفية الاشتراكات';
 
   @override
   String get subTrackerGeneralInfo => 'معلومات عامة';
 
   @override
-  String get subTrackerImportCommit => 'Commit import';
+  String get subTrackerImportCommit => 'تنفيذ الاستيراد';
 
   @override
   String get subTrackerImportFieldRow => 'Field';
 
   @override
-  String get subTrackerImportFileTooLarge => 'File exceeds 5 MB';
+  String get subTrackerImportFileTooLarge => 'يتجاوز حجم الملف 5 ميغابايت';
 
   @override
   String get subTrackerImportHeaderRow => 'CSV column';
 
   @override
-  String get subTrackerImportPickFile => 'Pick CSV file';
+  String get subTrackerImportPickFile => 'اختيار ملف CSV';
 
   @override
-  String get subTrackerImportPreview => 'Preview mapping';
+  String get subTrackerImportPreview => 'معاينة التعيين';
 
   @override
   String subTrackerImportRowError(int row, String message) {
@@ -13736,13 +13744,13 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get subTrackerImportTitle => 'Import CSV';
+  String get subTrackerImportTitle => 'استيراد CSV';
 
   @override
   String get subTrackerInsightsHeader => 'Insights';
 
   @override
-  String get subTrackerInsightsLabel => 'Insights';
+  String get subTrackerInsightsLabel => 'الرؤى';
 
   @override
   String get subTrackerLastMonthsChart => 'آخر 12 شهراً';
@@ -13790,11 +13798,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subTrackerNextPaymentLabel => 'التالي:';
 
   @override
-  String get subTrackerNoMatchesBody =>
-      'Try adjusting your search or filters. (AR)';
+  String get subTrackerNoMatchesBody => 'جرّب تعديل البحث أو عوامل التصفية.';
 
   @override
-  String get subTrackerNoMatchesTitle => 'No subscriptions found (AR)';
+  String get subTrackerNoMatchesTitle => 'لم يتم العثور على اشتراكات';
 
   @override
   String get subTrackerNoResults => 'لا توجد اشتراكات مطابقة';
@@ -13837,19 +13844,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subTrackerPauseUntilToggle => 'إيقاف مؤقت حتى تاريخ';
 
   @override
-  String get subTrackerPaymentHealthHeader => 'Payment Health';
+  String get subTrackerPaymentHealthHeader => 'حالة الدفع';
 
   @override
   String get subTrackerPaymentMethod => 'طريقة الدفع';
 
   @override
-  String get subTrackerPeriod1y => '1 Year';
+  String get subTrackerPeriod1y => 'سنة واحدة';
 
   @override
-  String get subTrackerPeriod2y => '2 Years';
+  String get subTrackerPeriod2y => 'سنتان';
 
   @override
-  String get subTrackerPeriod6m => '6 Months';
+  String get subTrackerPeriod6m => '6 أشهر';
 
   @override
   String get subTrackerPerMonth => '/شهر';
@@ -13863,7 +13870,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get subTrackerPriceHistoryHeader => 'Price History';
+  String get subTrackerPriceHistoryHeader => 'سجل الأسعار';
 
   @override
   String get subTrackerProvider => 'المزود';
@@ -13885,12 +13892,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String subTrackerRenewalAmount(String amount) {
-    return '$amount / month';
+    return '$amount / شهرياً';
   }
 
   @override
   String subTrackerRenewalInDays(int days) {
-    return 'Renewal in $days days';
+    return 'التجديد خلال $days أيام';
   }
 
   @override
@@ -13918,7 +13925,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subTrackerSavedViewsSaveAs => 'Save current as…';
 
   @override
-  String get subTrackerSavedViewsTitle => 'Saved Views';
+  String get subTrackerSavedViewsTitle => 'العروض المحفوظة';
 
   @override
   String get subTrackerSaveError => 'تعذّر حفظ الاشتراك. حاول مجدداً.';
@@ -13933,7 +13940,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subTrackerSortAmount => 'المبلغ (الأعلى)';
 
   @override
-  String get subTrackerSortBy => 'Sort by';
+  String get subTrackerSortBy => 'الترتيب حسب';
 
   @override
   String get subTrackerSortName => 'الاسم أ–ي';
@@ -13972,7 +13979,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subTrackerUrl => 'رابط الموقع';
 
   @override
-  String get subTrackerUrlInvalid => 'URL must start with http:// or https://';
+  String get subTrackerUrlInvalid =>
+      'يجب أن يبدأ عنوان URL بـ http:// أو https://';
 
   @override
   String get subTrackerViewAll => 'عرض الكل';
@@ -15820,4 +15828,159 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wsRetry => 'إعادة المحاولة';
+
+  @override
+  String get subTrackerBudgetEmptyBody => 'حدّد حداً شهرياً لكل عملة تستخدمها.';
+
+  @override
+  String get subTrackerBudgetsError => 'تعذّر تحميل الميزانيات. حاول مرة أخرى.';
+
+  @override
+  String subTrackerBudgetSpentOf(String spent, String limit) {
+    return 'تم إنفاق $spent من $limit';
+  }
+
+  @override
+  String get subTrackerGeneralInfoDescription =>
+      'أدخل اسم الاشتراك واختر الفئة المستخدمة في التقارير.';
+
+  @override
+  String get subTrackerBillingDetailsDescription =>
+      'أدخل المبلغ المتكرر والعملة والدورة وتاريخ الفوترة التالي.';
+
+  @override
+  String get subTrackerAdditionalInfoDescription =>
+      'أضف ملاحظات اختيارية تساعدك على تمييز هذا الاشتراك.';
+
+  @override
+  String get subTrackerSelectNextBillingDate => 'اختيار تاريخ الفوترة التالي';
+
+  @override
+  String get subTrackerMutationError => 'تعذّر حفظ التغيير. حاول مرة أخرى.';
+
+  @override
+  String get subTrackerYes => 'نعم';
+
+  @override
+  String get subTrackerNo => 'لا';
+
+  @override
+  String get subTrackerViewList => 'عرض القائمة';
+
+  @override
+  String get subTrackerViewGrid => 'عرض الشبكة';
+
+  @override
+  String get subTrackerViewTable => 'عرض الجدول';
+
+  @override
+  String get subTrackerCustomDateRange => 'نطاق زمني مخصص';
+
+  @override
+  String get subTrackerSelectStartDate => 'اختيار تاريخ البدء';
+
+  @override
+  String get subTrackerSelectEndDate => 'اختيار تاريخ الانتهاء';
+
+  @override
+  String get subTrackerInvalidDateRange =>
+      'يجب أن يكون تاريخ الانتهاء في تاريخ البدء أو بعده.';
+
+  @override
+  String get subTrackerApplyFilters => 'تطبيق عوامل التصفية';
+
+  @override
+  String get subTrackerPauseDateRequired =>
+      'اختر تاريخ الاستئناف أو عطّل خيار التاريخ.';
+
+  @override
+  String get subTrackerImportPathUnavailable =>
+      'لا يمكن لهذه المنصة توفير مسار ملف للاستيراد. استخدم تطبيق سطح المكتب أو الهاتف.';
+
+  @override
+  String get subTrackerImportPreviewError =>
+      'تعذّر إنشاء معاينة CSV. تحقّق من الملف وحاول مرة أخرى.';
+
+  @override
+  String get subTrackerImportPreviewIncomplete =>
+      'لا تحتوي المعاينة على جميع الصفوف، لذلك لا يمكن استيرادها بأمان.';
+
+  @override
+  String get subTrackerImportMappingIncomplete =>
+      'يجب أن يتضمن كل صف اسماً وفئة ومبلغاً موجباً وعملة ودورة فوترة وتاريخ الفوترة التالي وتاريخ البدء بقيم صالحة.';
+
+  @override
+  String get subTrackerImportCommitError =>
+      'تعذّر استيراد الاشتراكات. لم يتم تأكيد أي نتيجة ناجحة.';
+
+  @override
+  String get subTrackerImportDescription =>
+      'اختر ملف CSV بحجم لا يتجاوز 5 ميغابايت، وراجع كل عمود تم اكتشافه، ثم ابدأ الاستيراد.';
+
+  @override
+  String get subTrackerImportUnmapped => 'غير معيّن';
+
+  @override
+  String subTrackerImportRows(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم اكتشاف $count صف',
+      many: 'تم اكتشاف $count صفاً',
+      few: 'تم اكتشاف $count صفوف',
+      two: 'تم اكتشاف صفين',
+      one: 'تم اكتشاف صف واحد',
+      zero: 'لم يتم اكتشاف أي صفوف',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String subTrackerImportResult(int created, int failed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      created,
+      locale: localeName,
+      other: 'تم استيراد $created اشتراك',
+      many: 'تم استيراد $created اشتراكاً',
+      few: 'تم استيراد $created اشتراكات',
+      two: 'تم استيراد اشتراكين',
+      one: 'تم استيراد اشتراك واحد',
+      zero: 'لم يتم استيراد أي اشتراك',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      failed,
+      locale: localeName,
+      other: 'فشل $failed صف',
+      many: 'فشل $failed صفاً',
+      few: 'فشلت $failed صفوف',
+      two: 'فشل صفان',
+      one: 'فشل صف واحد',
+      zero: 'لم يفشل أي صف',
+    );
+    return '$_temp0. $_temp1.';
+  }
+
+  @override
+  String subTrackerBillingCycleSemantics(String cycle) {
+    return 'دورة الفوترة: $cycle';
+  }
+
+  @override
+  String get subTrackerApplyColumns => 'تطبيق الأعمدة';
+
+  @override
+  String subTrackerCategorySpendSemantics(String category, String amount) {
+    return '$category: $amount شهرياً';
+  }
+
+  @override
+  String get subTrackerDocumentsEmpty => 'لا توجد مستندات مرفقة';
+
+  @override
+  String get subTrackerDocumentsError => 'تعذّر تحميل المستندات.';
+
+  @override
+  String subTrackerExportReady(String filename) {
+    return 'الملف $filename جاهز للمشاركة.';
+  }
 }

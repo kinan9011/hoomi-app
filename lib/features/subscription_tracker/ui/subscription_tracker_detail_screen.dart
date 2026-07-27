@@ -8,7 +8,11 @@ import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/fold_aware_pane.dart';
+import '../../../core/widgets/inline_error_banner.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/meta_chip.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/subscription_tracker_detail_controller.dart';
 import '../models/subscription_tracker_models.dart';
@@ -27,9 +31,11 @@ class SubscriptionTrackerDetailScreen extends ConsumerWidget {
   const SubscriptionTrackerDetailScreen({
     super.key,
     required this.subscriptionId,
+    // this.showAppBar = true,
   });
 
   final String subscriptionId;
+  // final bool showAppBar;
 
   // ─── Status helpers ─────────────────────────────────────────────────────────
 
@@ -100,6 +106,56 @@ class SubscriptionTrackerDetailScreen extends ConsumerWidget {
     }
   }
 
+  String _categoryLabel(String category, AppLocalizations l10n) {
+    return switch (category) {
+      'streaming' => l10n.subTrackerCategoryStreaming,
+      'software' => l10n.subTrackerCategorySoftware,
+      'utilities' => l10n.subTrackerCategoryUtilities,
+      'insurance' => l10n.subTrackerCategoryInsurance,
+      'fitness' => l10n.subTrackerCategoryFitness,
+      _ => l10n.subTrackerCategoryOther,
+    };
+  }
+
+  String _contractLabel(String duration, AppLocalizations l10n) {
+    return switch (duration) {
+      'monthly' => l10n.subTrackerCycleMonthly,
+      'quarterly' => l10n.subTrackerCycleQuarterly,
+      'yearly' => l10n.subTrackerCycleYearly,
+      '2yr' => l10n.subTrackerContract2yr,
+      '3yr' => l10n.subTrackerContract3yr,
+      _ => duration,
+    };
+  }
+
+  bool _mutationSucceeded(WidgetRef ref) {
+    final provider = subscriptionTrackerDetailControllerProvider(
+      subscriptionId,
+    );
+    final succeeded =
+        ref.read(provider).mutationStatus ==
+        SubscriptionTrackerDetailMutationStatus.success;
+    ref.read(provider.notifier).clearMutationFeedback();
+    return succeeded;
+  }
+
+  Future<void> _runMutation(
+    BuildContext context,
+    WidgetRef ref, {
+    required Future<void> Function() mutation,
+    required String successMessage,
+    required String failureMessage,
+  }) async {
+    await mutation();
+    if (!context.mounted) return;
+    final succeeded = _mutationSucceeded(ref);
+    ScaffoldMessenger.of(context)
+      ..clearSnackBars()
+      ..showSnackBar(
+        SnackBar(content: Text(succeeded ? successMessage : failureMessage)),
+      );
+  }
+
   // ─── Sheet helpers ───────────────────────────────────────────────────────────
 
   void _showDeleteSheet(
@@ -121,22 +177,25 @@ class SubscriptionTrackerDetailScreen extends ConsumerWidget {
         description: l10n.subTrackerConfirmDelete,
         destructiveLabel: l10n.subTrackerDelete,
         keepLabel: l10n.subTrackerDismiss,
-        onConfirm: () {
-          ref
+        onConfirm: () async {
+          await ref
               .read(
                 subscriptionTrackerDetailControllerProvider(
                   subscriptionId,
                 ).notifier,
               )
-              .delete()
-              .then((_) {
-                if (context.mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(l10n.subTrackerDeletedSuccess)),
-                  );
-                  context.go(Routes.subscriptionTrackerAll_);
-                }
-              });
+              .delete();
+          if (!context.mounted) return;
+          if (_mutationSucceeded(ref)) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(l10n.subTrackerDeletedSuccess)),
+            );
+            context.go(Routes.subscriptionTrackerAll_);
+          } else {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(l10n.subTrackerMutationError)),
+            );
+          }
         },
       ),
     );
@@ -161,21 +220,25 @@ class SubscriptionTrackerDetailScreen extends ConsumerWidget {
         description: l10n.subTrackerCancelConfirmBody,
         destructiveLabel: l10n.subTrackerCancelConfirmCta,
         keepLabel: l10n.subTrackerDismiss,
-        onConfirm: () {
-          ref
+        onConfirm: () async {
+          await ref
               .read(
                 subscriptionTrackerDetailControllerProvider(
                   subscriptionId,
                 ).notifier,
               )
-              .cancel()
-              .then((_) {
-                if (context.mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(l10n.subTrackerCancelledSuccess)),
-                  );
-                }
-              });
+              .cancel();
+          if (!context.mounted) return;
+          final succeeded = _mutationSucceeded(ref);
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                succeeded
+                    ? l10n.subTrackerCancelledSuccess
+                    : l10n.subTrackerMutationError,
+              ),
+            ),
+          );
         },
       ),
     );
@@ -211,9 +274,12 @@ class SubscriptionTrackerDetailScreen extends ConsumerWidget {
     if (state.status == SubscriptionTrackerDetailStatus.loading &&
         state.detail == null) {
       return Scaffold(
+        // appBar: showAppBar ? _buildAppBar(context) : null,
         appBar: AppBar(backgroundColor: Colors.transparent, elevation: 0),
-        body: SafeArea(
-          child: LoadingView(message: l10n.subTrackerLoadingDetail),
+        body: HoomiFoldAwarePane(
+          child: SafeArea(
+            child: LoadingView(message: l10n.subTrackerLoadingDetail),
+          ),
         ),
       );
     }
@@ -221,12 +287,15 @@ class SubscriptionTrackerDetailScreen extends ConsumerWidget {
     if (state.status == SubscriptionTrackerDetailStatus.failure &&
         state.detail == null) {
       return Scaffold(
+        // appBar: showAppBar ? _buildAppBar(context) : null,
         appBar: AppBar(backgroundColor: Colors.transparent, elevation: 0),
-        body: SafeArea(
-          child: ErrorView(
-            message: l10n.subTrackerErrorDetail,
-            onRetry: () => ref.invalidate(
-              subscriptionTrackerDetailControllerProvider(subscriptionId),
+        body: HoomiFoldAwarePane(
+          child: SafeArea(
+            child: ErrorView(
+              message: l10n.subTrackerErrorDetail,
+              onRetry: () => ref.invalidate(
+                subscriptionTrackerDetailControllerProvider(subscriptionId),
+              ),
             ),
           ),
         ),
@@ -235,6 +304,7 @@ class SubscriptionTrackerDetailScreen extends ConsumerWidget {
 
     if (state.detail == null) {
       return Scaffold(
+        // appBar: showAppBar ? _buildAppBar(context) : null,
         appBar: AppBar(backgroundColor: Colors.transparent, elevation: 0),
         body: const SafeArea(child: SizedBox.shrink()),
       );
@@ -248,9 +318,12 @@ class SubscriptionTrackerDetailScreen extends ConsumerWidget {
     final statusLabel = _statusLabel(status, l10n);
     final isOwner = ref.watch(isOwnerProvider).valueOrNull ?? false;
 
-    final dateFormat = DateFormat('MMM d, y');
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    final dateFormat = DateFormat.yMMMd(locale);
     String fmtDate(DateTime? d) => d != null ? dateFormat.format(d) : '—';
     final amountFormatted = NumberFormat.currency(
+      locale: locale,
+      name: sub.currency,
       symbol: sub.currency.toUpperCase(),
       decimalDigits: 2,
     ).format(sub.amount);
@@ -306,30 +379,11 @@ class SubscriptionTrackerDetailScreen extends ConsumerWidget {
                     ],
                   ),
                 ),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 6,
-                  ),
-                  decoration: BoxDecoration(
-                    color: bannerColor,
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(statusIcon, color: bannerTextColor, size: 16),
-                      const SizedBox(width: 4),
-                      Text(
-                        statusLabel,
-                        style: TextStyle(
-                          color: bannerTextColor,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 12,
-                        ),
-                      ),
-                    ],
-                  ),
+                HoomiStatusPill(
+                  label: statusLabel,
+                  icon: statusIcon,
+                  foreground: bannerTextColor,
+                  background: bannerColor,
                 ),
               ],
             ),
@@ -364,42 +418,41 @@ class SubscriptionTrackerDetailScreen extends ConsumerWidget {
     }
 
     Widget buildQuickStatCard(IconData icon, String label, String value) {
-      return Expanded(
-        child: Container(
-          padding: const EdgeInsets.all(HoomiSpacing.md),
-          decoration: BoxDecoration(
-            color: colors.bgRaised,
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-            border: Border.all(color: colors.ink.withValues(alpha: 0.05)),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: colors.primary.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Icon(icon, color: colors.primary, size: 20),
+      return Container(
+        constraints: const BoxConstraints(minWidth: 220),
+        padding: const EdgeInsets.all(HoomiSpacing.md),
+        decoration: BoxDecoration(
+          color: colors.bgRaised,
+          borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
+          border: Border.all(color: colors.ink.withValues(alpha: 0.05)),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: colors.primary.withValues(alpha: 0.1),
+                borderRadius: BorderRadius.circular(8),
               ),
-              const SizedBox(height: HoomiSpacing.md),
-              Text(
-                label,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+              child: Icon(icon, color: colors.primary, size: 20),
+            ),
+            const SizedBox(height: HoomiSpacing.md),
+            Text(
+              label,
+              style: Theme.of(
+                context,
+              ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              value,
+              style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                color: colors.ink,
+                fontWeight: FontWeight.bold,
               ),
-              const SizedBox(height: 4),
-              Text(
-                value,
-                style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                  color: colors.ink,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       );
     }
@@ -429,7 +482,10 @@ class SubscriptionTrackerDetailScreen extends ConsumerWidget {
                 ),
               ),
             ),
-            _InfoRow(label: l10n.subTrackerCategory, value: sub.category),
+            _InfoRow(
+              label: l10n.subTrackerCategory,
+              value: _categoryLabel(sub.category, l10n),
+            ),
             _InfoRow(
               label: l10n.subTrackerStartedAt,
               value: fmtDate(sub.startedAt),
@@ -442,7 +498,7 @@ class SubscriptionTrackerDetailScreen extends ConsumerWidget {
             if (sub.contractDuration.isNotEmpty)
               _InfoRow(
                 label: l10n.subTrackerContractDuration,
-                value: sub.contractDuration,
+                value: _contractLabel(sub.contractDuration, l10n),
               ),
             if (sub.cancelBy != null)
               _InfoRow(
@@ -541,6 +597,9 @@ class SubscriptionTrackerDetailScreen extends ConsumerWidget {
     }
 
     return Scaffold(
+      // appBar: showAppBar ? _buildAppBar(context) : null,
+      // When optional app bar support is enabled, keep the title and actions
+      // here as the single source and do not duplicate them in the body.
       appBar: AppBar(
         title: Text(
           sub.name,
@@ -567,114 +626,146 @@ class SubscriptionTrackerDetailScreen extends ConsumerWidget {
           const SizedBox(width: HoomiSpacing.xs),
         ],
       ),
-      body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final isDesktop = constraints.maxWidth > 800;
-
-            final content = Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                buildHeaderCard(),
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: HoomiSpacing.md,
-                    vertical: HoomiSpacing.sm,
+      bottomNavigationBar: isOwner
+          ? HoomiFoldAwarePane(
+              child: HoomiOneUiBottomActionBar(
+                maxWidth: HoomiOneUi.detailMaxContentWidth,
+                child: _LifecycleActions(
+                  status: status,
+                  isSubmitting: isSubmitting,
+                  onPause: () => _showPauseSheet(context),
+                  onResume: () => _runMutation(
+                    context,
+                    ref,
+                    mutation: () => ref
+                        .read(
+                          subscriptionTrackerDetailControllerProvider(
+                            subscriptionId,
+                          ).notifier,
+                        )
+                        .resume(),
+                    successMessage: l10n.subTrackerResumedSuccess,
+                    failureMessage: l10n.subTrackerMutationError,
                   ),
-                  child: Row(
-                    children: [
-                      buildQuickStatCard(
-                        Icons.event_rounded,
-                        l10n.subTrackerNextBilling,
-                        fmtDate(sub.nextBilling),
-                      ),
-                      const SizedBox(width: HoomiSpacing.md),
-                      buildQuickStatCard(
-                        Icons.autorenew_rounded,
-                        l10n.subTrackerAutoRenew,
-                        sub.autoRenew ? 'Yes' : 'No',
-                      ),
-                    ],
+                  onCancel: () => _showCancelSheet(context, ref, l10n, sub),
+                  onReactivate: () => _runMutation(
+                    context,
+                    ref,
+                    mutation: () => ref
+                        .read(
+                          subscriptionTrackerDetailControllerProvider(
+                            subscriptionId,
+                          ).notifier,
+                        )
+                        .reactivate(),
+                    successMessage: l10n.subTrackerReactivatedSuccess,
+                    failureMessage: l10n.subTrackerMutationError,
                   ),
                 ),
-                if (isDesktop)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: HoomiSpacing.sm,
-                    ),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(flex: 3, child: buildDetailsList()),
-                        Expanded(flex: 2, child: buildInsightsBundle()),
-                      ],
-                    ),
-                  )
-                else ...[
-                  buildDetailsList(),
-                  buildInsightsBundle(),
-                ],
-                if (isOwner)
-                  Padding(
-                    padding: const EdgeInsets.all(HoomiSpacing.md),
-                    child: _LifecycleActions(
-                      status: status,
-                      isSubmitting: isSubmitting,
-                      onPause: () => _showPauseSheet(context),
-                      onResume: () {
-                        ref
-                            .read(
-                              subscriptionTrackerDetailControllerProvider(
-                                subscriptionId,
-                              ).notifier,
-                            )
-                            .resume()
-                            .then((_) {
-                              if (context.mounted) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text(
-                                      l10n.subTrackerResumedSuccess,
-                                    ),
-                                  ),
-                                );
-                              }
-                            });
-                      },
-                      onCancel: () => _showCancelSheet(context, ref, l10n, sub),
-                      onReactivate: () {
-                        ref
-                            .read(
-                              subscriptionTrackerDetailControllerProvider(
-                                subscriptionId,
-                              ).notifier,
-                            )
-                            .reactivate()
-                            .then((_) {
-                              if (context.mounted) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text(
-                                      l10n.subTrackerReactivatedSuccess,
-                                    ),
-                                  ),
-                                );
-                              }
-                            });
-                      },
-                    ),
-                  ),
-                const SizedBox(height: HoomiSpacing.xl2),
-              ],
-            );
-
-            return Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 1000),
-                child: SingleChildScrollView(child: content),
               ),
-            );
-          },
+            )
+          : null,
+      body: HoomiFoldAwarePane(
+        child: SafeArea(
+          child: HoomiOneUiResponsiveContent(
+            maxWidth: HoomiOneUi.detailMaxContentWidth,
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final isDesktop = constraints.maxWidth > 800;
+
+                final content = Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (state.error != null &&
+                        state.mutationStatus ==
+                            SubscriptionTrackerDetailMutationStatus.failure)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: HoomiSpacing.md,
+                          vertical: HoomiSpacing.sm,
+                        ),
+                        child: HoomiInlineErrorBanner(
+                          message: l10n.subTrackerMutationError,
+                          retryLabel: l10n.retry,
+                          onRetry: () => ref
+                              .read(
+                                subscriptionTrackerDetailControllerProvider(
+                                  subscriptionId,
+                                ).notifier,
+                              )
+                              .load(),
+                        ),
+                      ),
+                    buildHeaderCard(),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: HoomiSpacing.md,
+                        vertical: HoomiSpacing.sm,
+                      ),
+                      child: LayoutBuilder(
+                        builder: (context, constraints) {
+                          final nextBillingCard = buildQuickStatCard(
+                            Icons.event_rounded,
+                            l10n.subTrackerNextBilling,
+                            fmtDate(sub.nextBilling),
+                          );
+                          final renewalCard = buildQuickStatCard(
+                            Icons.autorenew_rounded,
+                            l10n.subTrackerAutoRenew,
+                            sub.autoRenew
+                                ? l10n.subTrackerYes
+                                : l10n.subTrackerNo,
+                          );
+                          if (constraints.maxWidth < 520 ||
+                              HoomiOneUi.isLargeText(context)) {
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                nextBillingCard,
+                                const SizedBox(height: HoomiSpacing.md),
+                                renewalCard,
+                              ],
+                            );
+                          }
+                          return Row(
+                            children: [
+                              Expanded(child: nextBillingCard),
+                              const SizedBox(width: HoomiSpacing.md),
+                              Expanded(child: renewalCard),
+                            ],
+                          );
+                        },
+                      ),
+                    ),
+                    if (isDesktop)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                          vertical: HoomiSpacing.sm,
+                        ),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(flex: 3, child: buildDetailsList()),
+                            Expanded(flex: 2, child: buildInsightsBundle()),
+                          ],
+                        ),
+                      )
+                    else ...[
+                      buildDetailsList(),
+                      buildInsightsBundle(),
+                    ],
+                    const SizedBox(height: HoomiSpacing.xl2),
+                  ],
+                );
+
+                return SingleChildScrollView(
+                  keyboardDismissBehavior:
+                      ScrollViewKeyboardDismissBehavior.onDrag,
+                  child: content,
+                );
+              },
+            ),
+          ),
         ),
       ),
     );
@@ -711,7 +802,7 @@ class _InfoRow extends StatelessWidget {
             flex: 3,
             child: Text(
               value,
-              textAlign: TextAlign.right,
+              textAlign: TextAlign.end,
               style: textTheme.titleSmall?.copyWith(
                 color: colors.ink,
                 fontWeight: FontWeight.w600,
@@ -794,7 +885,7 @@ class _LifecycleActions extends StatelessWidget {
               style: FilledButton.styleFrom(
                 minimumSize: minSize,
                 backgroundColor: colors.primary,
-                foregroundColor: Colors.white,
+                foregroundColor: Theme.of(context).colorScheme.onPrimary,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
                 ),

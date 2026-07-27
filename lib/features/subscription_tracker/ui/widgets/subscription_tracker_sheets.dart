@@ -1,9 +1,5 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:share_plus/share_plus.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
@@ -11,6 +7,7 @@ import '../../../../core/utils/subscription_http_url.dart';
 import '../../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/subscription_tracker_detail_controller.dart';
+import '../../data/export_helper.dart';
 import '../../data/subscription_tracker_repository.dart';
 import '../../models/subscription_tracker_models.dart';
 import 'insights_widgets.dart';
@@ -52,7 +49,7 @@ class SubscriptionDocumentsSheet extends ConsumerWidget {
                 child: docs.isEmpty
                     ? Center(
                         child: Text(
-                          'No documents attached',
+                          l10n.subTrackerDocumentsEmpty,
                           style: TextStyle(color: colors.inkMuted),
                         ),
                       )
@@ -72,7 +69,7 @@ class SubscriptionDocumentsSheet extends ConsumerWidget {
                       ),
               ),
               loading: () => const Center(child: CircularProgressIndicator()),
-              error: (e, _) => Text('$e'),
+              error: (e, _) => Text(l10n.subTrackerDocumentsError),
             ),
             const SizedBox(height: HoomiSpacing.sm),
             FilledButton.icon(
@@ -88,79 +85,103 @@ class SubscriptionDocumentsSheet extends ConsumerWidget {
 
   Future<void> _add(BuildContext context, WidgetRef ref) async {
     final l10n = AppLocalizations.of(context)!;
+    final formKey = GlobalKey<FormState>();
     final titleCtl = TextEditingController();
     final urlCtl = TextEditingController();
     final notesCtl = TextEditingController();
     final ok = await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
-      builder: (ctx) => Padding(
-        padding: EdgeInsets.only(
-          left: HoomiSpacing.md,
-          right: HoomiSpacing.md,
-          top: HoomiSpacing.md,
-          bottom: MediaQuery.of(ctx).viewInsets.bottom + HoomiSpacing.md,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
-              controller: titleCtl,
-              decoration: InputDecoration(
-                labelText: l10n.subTrackerDocumentTitle,
-              ),
+      builder: (ctx) => StatefulBuilder(
+        builder: (context, setModalState) => Padding(
+          padding: EdgeInsetsDirectional.fromSTEB(
+            HoomiSpacing.md,
+            HoomiSpacing.md,
+            HoomiSpacing.md,
+            MediaQuery.viewInsetsOf(ctx).bottom + HoomiSpacing.md,
+          ),
+          child: Form(
+            key: formKey,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextFormField(
+                  controller: titleCtl,
+                  decoration: InputDecoration(
+                    labelText: l10n.subTrackerDocumentTitle,
+                  ),
+                  validator: (value) => value == null || value.trim().isEmpty
+                      ? l10n.subTrackerErrorRequired
+                      : null,
+                ),
+                const SizedBox(height: HoomiSpacing.sm),
+                TextFormField(
+                  controller: urlCtl,
+                  decoration: InputDecoration(
+                    labelText: l10n.subTrackerDocumentUrl,
+                  ),
+                  validator: (value) =>
+                      value != null &&
+                          value.trim().isNotEmpty &&
+                          !SubscriptionHttpUrl.isValid(value.trim())
+                      ? l10n.subTrackerUrlInvalid
+                      : null,
+                  onChanged: (_) => setModalState(() {}),
+                ),
+                const SizedBox(height: HoomiSpacing.sm),
+                TextField(
+                  controller: notesCtl,
+                  decoration: InputDecoration(
+                    labelText: l10n.subTrackerDocumentNotes,
+                  ),
+                ),
+                const SizedBox(height: HoomiSpacing.md),
+                FilledButton(
+                  onPressed: () {
+                    if (formKey.currentState!.validate()) {
+                      Navigator.of(ctx).pop(true);
+                    }
+                  },
+                  child: Text(l10n.subTrackerAddDocument),
+                ),
+              ],
             ),
-            const SizedBox(height: HoomiSpacing.sm),
-            TextField(
-              controller: urlCtl,
-              decoration: InputDecoration(
-                labelText: l10n.subTrackerDocumentUrl,
-                errorText: urlCtl.text.isEmpty
-                    ? null
-                    : SubscriptionHttpUrl.isValid(urlCtl.text)
-                    ? null
-                    : l10n.subTrackerUrlInvalid,
-              ),
-              onChanged: (_) => (ctx as Element).markNeedsBuild(),
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            TextField(
-              controller: notesCtl,
-              decoration: InputDecoration(
-                labelText: l10n.subTrackerDocumentNotes,
-              ),
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            FilledButton(
-              onPressed: () => Navigator.of(ctx).pop(true),
-              child: Text(l10n.subTrackerAddDocument),
-            ),
-          ],
+          ),
         ),
       ),
     );
-    if (ok != true) return;
     final title = titleCtl.text.trim();
-    if (title.isEmpty) return;
-    if (urlCtl.text.isNotEmpty && !SubscriptionHttpUrl.isValid(urlCtl.text)) {
-      return;
+    final url = urlCtl.text.trim();
+    final notes = notesCtl.text.trim();
+    titleCtl.dispose();
+    urlCtl.dispose();
+    notesCtl.dispose();
+    if (ok != true) return;
+    try {
+      await ref
+          .read(subscriptionTrackerRepositoryProvider)
+          .createDocument(
+            subscriptionId,
+            SubscriptionDocumentCreate(
+              title: title,
+              url: url.isEmpty ? null : url,
+              notes: notes,
+            ),
+          );
+      ref.invalidate(subscriptionTrackerDocumentsProvider(subscriptionId));
+      ref
+          .read(
+            subscriptionTrackerDetailControllerProvider(
+              subscriptionId,
+            ).notifier,
+          )
+          .load();
+    } catch (_) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.subTrackerMutationError)));
     }
-    await ref
-        .read(subscriptionTrackerRepositoryProvider)
-        .createDocument(
-          subscriptionId,
-          SubscriptionDocumentCreate(
-            title: title,
-            url: urlCtl.text.trim().isEmpty ? null : urlCtl.text.trim(),
-            notes: notesCtl.text.trim(),
-          ),
-        );
-    ref.invalidate(subscriptionTrackerDocumentsProvider(subscriptionId));
-    ref
-        .read(
-          subscriptionTrackerDetailControllerProvider(subscriptionId).notifier,
-        )
-        .load();
   }
 
   Future<void> _delete(
@@ -169,21 +190,30 @@ class SubscriptionDocumentsSheet extends ConsumerWidget {
     SubscriptionDocumentOut d,
   ) async {
     final l10n = AppLocalizations.of(context)!;
-    final ok = await showModalBottomSheet<bool>(
+    var confirmed = false;
+    await showModalBottomSheet<void>(
       context: context,
       builder: (_) => ConfirmDeleteSheet(
         icon: Icons.delete_outline,
         title: d.title,
         description: l10n.subTrackerConfirmDelete,
         destructiveLabel: l10n.subTrackerDelete,
-        onConfirm: () => Navigator.of(context).pop(true),
+        keepLabel: l10n.subTrackerDismiss,
+        onConfirm: () => confirmed = true,
       ),
     );
-    if (ok != true) return;
-    await ref
-        .read(subscriptionTrackerRepositoryProvider)
-        .deleteDocument(subscriptionId, d.id);
-    ref.invalidate(subscriptionTrackerDocumentsProvider(subscriptionId));
+    if (!confirmed) return;
+    try {
+      await ref
+          .read(subscriptionTrackerRepositoryProvider)
+          .deleteDocument(subscriptionId, d.id);
+      ref.invalidate(subscriptionTrackerDocumentsProvider(subscriptionId));
+    } catch (_) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.subTrackerMutationError)));
+    }
   }
 }
 
@@ -206,6 +236,12 @@ class _SubscriptionBulkReminderSheetState
     extends ConsumerState<SubscriptionBulkReminderSheet> {
   final _noteCtl = TextEditingController();
   bool _saving = false;
+
+  @override
+  void dispose() {
+    _noteCtl.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -381,30 +417,38 @@ class _SubscriptionExportSheetState
           ),
           const SizedBox(height: HoomiSpacing.sm),
           Text(l10n.subTrackerExportFormat),
-          RadioListTile<SubscriptionExportFormat>(
-            title: const Text('CSV'),
-            value: SubscriptionExportFormat.csv,
+          RadioGroup<SubscriptionExportFormat>(
             groupValue: _format,
-            onChanged: (v) => setState(() => _format = v!),
-          ),
-          RadioListTile<SubscriptionExportFormat>(
-            title: const Text('JSON'),
-            value: SubscriptionExportFormat.json,
-            groupValue: _format,
-            onChanged: (v) => setState(() => _format = v!),
+            onChanged: (value) => setState(() => _format = value!),
+            child: Column(
+              children: [
+                RadioListTile<SubscriptionExportFormat>(
+                  title: Text(l10n.subTrackerExportCsv),
+                  value: SubscriptionExportFormat.csv,
+                ),
+                RadioListTile<SubscriptionExportFormat>(
+                  title: Text(l10n.subTrackerExportJson),
+                  value: SubscriptionExportFormat.json,
+                ),
+              ],
+            ),
           ),
           Text(l10n.subTrackerExportScope),
-          RadioListTile<bool>(
-            title: Text(l10n.subTrackerExportScopeCurrent),
-            value: false,
+          RadioGroup<bool>(
             groupValue: _scopeAll,
-            onChanged: (v) => setState(() => _scopeAll = v!),
-          ),
-          RadioListTile<bool>(
-            title: Text(l10n.subTrackerExportScopeAll),
-            value: true,
-            groupValue: _scopeAll,
-            onChanged: (v) => setState(() => _scopeAll = v!),
+            onChanged: (value) => setState(() => _scopeAll = value!),
+            child: Column(
+              children: [
+                RadioListTile<bool>(
+                  title: Text(l10n.subTrackerExportScopeCurrent),
+                  value: false,
+                ),
+                RadioListTile<bool>(
+                  title: Text(l10n.subTrackerExportScopeAll),
+                  value: true,
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: HoomiSpacing.sm),
           FilledButton(
@@ -425,6 +469,7 @@ class _SubscriptionExportSheetState
   }
 
   Future<void> _runExport() async {
+    final l10n = AppLocalizations.of(context)!;
     setState(() => _exporting = true);
     try {
       final req = SubscriptionExportRequest(
@@ -436,12 +481,14 @@ class _SubscriptionExportSheetState
       final resp = await ref
           .read(subscriptionTrackerRepositoryProvider)
           .exportSubscriptions(req);
-      // ponytail: divergence #10 — content is raw text.
-      final dir = await getTemporaryDirectory();
-      final file = File('${dir.path}/${resp.filename}');
-      await file.writeAsString(resp.content);
-      await Share.shareXFiles([XFile(file.path)], subject: resp.filename);
-      if (mounted) setState(() => _result = 'Saved: ${file.path}');
+      await exportAndSaveFile(resp);
+      if (mounted) {
+        setState(() => _result = l10n.subTrackerExportReady(resp.filename));
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(() => _result = l10n.subTrackerSaveError);
+      }
     } finally {
       if (mounted) setState(() => _exporting = false);
     }

@@ -28247,6 +28247,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retry'**
   String get wsRetry;
+
+  /// No description provided for @subTrackerBudgetEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a monthly limit for each currency you use.'**
+  String get subTrackerBudgetEmptyBody;
+
+  /// No description provided for @subTrackerBudgetsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Budgets could not be loaded. Try again.'**
+  String get subTrackerBudgetsError;
+
+  /// No description provided for @subTrackerBudgetSpentOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{spent} spent of {limit}'**
+  String subTrackerBudgetSpentOf(String spent, String limit);
+
+  /// No description provided for @subTrackerGeneralInfoDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Name the subscription and choose the category used for reporting.'**
+  String get subTrackerGeneralInfoDescription;
+
+  /// No description provided for @subTrackerBillingDetailsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the recurring amount, currency, cycle, and next billing date.'**
+  String get subTrackerBillingDetailsDescription;
+
+  /// No description provided for @subTrackerAdditionalInfoDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Add optional notes that help identify this subscription.'**
+  String get subTrackerAdditionalInfoDescription;
+
+  /// No description provided for @subTrackerSelectNextBillingDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Select next billing date'**
+  String get subTrackerSelectNextBillingDate;
+
+  /// No description provided for @subTrackerMutationError.
+  ///
+  /// In en, this message translates to:
+  /// **'The change could not be saved. Try again.'**
+  String get subTrackerMutationError;
+
+  /// No description provided for @subTrackerYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get subTrackerYes;
+
+  /// No description provided for @subTrackerNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get subTrackerNo;
+
+  /// No description provided for @subTrackerViewList.
+  ///
+  /// In en, this message translates to:
+  /// **'List view'**
+  String get subTrackerViewList;
+
+  /// No description provided for @subTrackerViewGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Grid view'**
+  String get subTrackerViewGrid;
+
+  /// No description provided for @subTrackerViewTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Table view'**
+  String get subTrackerViewTable;
+
+  /// No description provided for @subTrackerCustomDateRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom date range'**
+  String get subTrackerCustomDateRange;
+
+  /// No description provided for @subTrackerSelectStartDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Select start date'**
+  String get subTrackerSelectStartDate;
+
+  /// No description provided for @subTrackerSelectEndDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Select end date'**
+  String get subTrackerSelectEndDate;
+
+  /// No description provided for @subTrackerInvalidDateRange.
+  ///
+  /// In en, this message translates to:
+  /// **'The end date must be on or after the start date.'**
+  String get subTrackerInvalidDateRange;
+
+  /// No description provided for @subTrackerApplyFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply filters'**
+  String get subTrackerApplyFilters;
+
+  /// No description provided for @subTrackerPauseDateRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a resume date or turn off the date option.'**
+  String get subTrackerPauseDateRequired;
+
+  /// No description provided for @subTrackerImportPathUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This platform cannot provide a file path for importing. Try the desktop or mobile app.'**
+  String get subTrackerImportPathUnavailable;
+
+  /// No description provided for @subTrackerImportPreviewError.
+  ///
+  /// In en, this message translates to:
+  /// **'The CSV preview could not be created. Check the file and try again.'**
+  String get subTrackerImportPreviewError;
+
+  /// No description provided for @subTrackerImportPreviewIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'The preview does not contain every row, so it cannot be imported safely.'**
+  String get subTrackerImportPreviewIncomplete;
+
+  /// No description provided for @subTrackerImportMappingIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Every row must map a valid name, category, positive amount, currency, billing cycle, next billing date, and start date.'**
+  String get subTrackerImportMappingIncomplete;
+
+  /// No description provided for @subTrackerImportCommitError.
+  ///
+  /// In en, this message translates to:
+  /// **'The subscriptions could not be imported. No successful result was confirmed.'**
+  String get subTrackerImportCommitError;
+
+  /// No description provided for @subTrackerImportDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a CSV file up to 5 MB, review every detected column, then import.'**
+  String get subTrackerImportDescription;
+
+  /// No description provided for @subTrackerImportUnmapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Not mapped'**
+  String get subTrackerImportUnmapped;
+
+  /// No description provided for @subTrackerImportRows.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No rows detected} =1{1 row detected} other{{count} rows detected}}'**
+  String subTrackerImportRows(int count);
+
+  /// No description provided for @subTrackerImportResult.
+  ///
+  /// In en, this message translates to:
+  /// **'{created, plural, =0{No subscriptions imported} =1{1 subscription imported} other{{created} subscriptions imported}}. {failed, plural, =0{No rows failed} =1{1 row failed} other{{failed} rows failed}}.'**
+  String subTrackerImportResult(int created, int failed);
+
+  /// No description provided for @subTrackerBillingCycleSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Billing cycle: {cycle}'**
+  String subTrackerBillingCycleSemantics(String cycle);
+
+  /// No description provided for @subTrackerApplyColumns.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply columns'**
+  String get subTrackerApplyColumns;
+
+  /// No description provided for @subTrackerCategorySpendSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{category}: {amount} per month'**
+  String subTrackerCategorySpendSemantics(String category, String amount);
+
+  /// No description provided for @subTrackerDocumentsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No documents attached'**
+  String get subTrackerDocumentsEmpty;
+
+  /// No description provided for @subTrackerDocumentsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents could not be loaded.'**
+  String get subTrackerDocumentsError;
+
+  /// No description provided for @subTrackerExportReady.
+  ///
+  /// In en, this message translates to:
+  /// **'{filename} is ready to share.'**
+  String subTrackerExportReady(String filename);
 }
 
 class _AppLocalizationsDelegate

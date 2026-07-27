@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/theme/hoomi_typography.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../models/subscription_tracker_models.dart';
 import 'category_badge.dart';
 
@@ -22,7 +23,9 @@ class SpendBreakdownChart extends StatelessWidget {
 
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final typo = Theme.of(context).extension<HoomiTypography>()!;
-    final currencyFmt = NumberFormat.currency(symbol: '', decimalDigits: 2);
+    final l10n = AppLocalizations.of(context)!;
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    final numberFormat = NumberFormat.decimalPattern(locale);
 
     final sorted = [...breakdown]
       ..sort((a, b) => b.monthlyTotal.compareTo(a.monthlyTotal));
@@ -39,7 +42,7 @@ class SpendBreakdownChart extends StatelessWidget {
             children: [
               CategoryBadge(category: sorted[i].category),
               Text(
-                currencyFmt.format(sorted[i].monthlyTotal),
+                numberFormat.format(sorted[i].monthlyTotal),
                 style: typo.valueFigure.copyWith(
                   color: colors.ink,
                   fontWeight: FontWeight.w600,
@@ -49,7 +52,10 @@ class SpendBreakdownChart extends StatelessWidget {
           ),
           const SizedBox(height: HoomiSpacing.xs),
           Semantics(
-            label: '${sorted[i].category}: ${currencyFmt.format(sorted[i].monthlyTotal)}',
+            label: l10n.subTrackerCategorySpendSemantics(
+              _categoryLabel(sorted[i].category, l10n),
+              numberFormat.format(sorted[i].monthlyTotal),
+            ),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(HoomiSpacing.xl),
               child: LinearProgressIndicator(
@@ -62,8 +68,7 @@ class SpendBreakdownChart extends StatelessWidget {
               ),
             ),
           ),
-          if (i < sorted.length - 1)
-            const SizedBox(height: HoomiSpacing.md),
+          if (i < sorted.length - 1) const SizedBox(height: HoomiSpacing.md),
         ],
       ],
     );
@@ -73,11 +78,22 @@ class SpendBreakdownChart extends StatelessWidget {
 /// Returns the Material color for a given subscription category.
 Color _categoryColor(String category, HoomiColors colors) {
   return switch (category.toLowerCase()) {
-    'streaming' => const Color(0xFF9C27B0), // Purple
-    'software' => const Color(0xFF2196F3),  // Blue
-    'utilities' => const Color(0xFF4CAF50), // Green
-    'insurance' => const Color(0xFFFF9800), // Orange
-    'fitness' => const Color(0xFFF44336),   // Red
+    'streaming' => colors.accent,
+    'software' => colors.primary,
+    'utilities' => colors.success,
+    'insurance' => colors.warning,
+    'fitness' => colors.danger,
     _ => colors.inkSoft,
+  };
+}
+
+String _categoryLabel(String category, AppLocalizations l10n) {
+  return switch (category.toLowerCase()) {
+    'streaming' => l10n.subTrackerCategoryStreaming,
+    'software' => l10n.subTrackerCategorySoftware,
+    'utilities' => l10n.subTrackerCategoryUtilities,
+    'insurance' => l10n.subTrackerCategoryInsurance,
+    'fitness' => l10n.subTrackerCategoryFitness,
+    _ => l10n.subTrackerCategoryOther,
   };
 }

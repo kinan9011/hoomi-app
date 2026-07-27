@@ -32,6 +32,7 @@ class SubscriptionTableView extends StatelessWidget {
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: DataTable(
+        showCheckboxColumn: false,
         headingRowColor: WidgetStateProperty.all(colors.surfaceAlt),
         dataRowColor: WidgetStateProperty.resolveWith(
           (states) =>
@@ -45,22 +46,20 @@ class SubscriptionTableView extends StatelessWidget {
                 style: typo.labelStrong.copyWith(color: colors.inkSoft),
               ),
             ),
-          const DataColumn(label: Text('')), // Actions / Arrow
+          const DataColumn(label: SizedBox.shrink()),
         ],
         rows: [
           for (final sub in subscriptions)
             DataRow(
+              onSelectChanged: (_) => onTap(sub.id),
               color: WidgetStateProperty.all(
                 (sub.isPaused || sub.cancelledAt != null)
-                    ? colors.bg.withOpacity(0.5) // ignore: deprecated_member_use
+                    ? colors.bg.withValues(alpha: 0.5)
                     : null,
               ),
               cells: [
                 for (final col in columns)
-                  DataCell(
-                    _buildCellContent(context, col, sub, colors),
-                    onTap: () => onTap(sub.id),
-                  ),
+                  DataCell(_buildCellContent(context, col, sub, colors)),
                 DataCell(
                   Icon(Icons.chevron_right, color: colors.inkMuted),
                   onTap: () => onTap(sub.id),
@@ -78,6 +77,9 @@ class SubscriptionTableView extends StatelessWidget {
     TrackedSubscriptionOut sub,
     HoomiColors colors,
   ) {
+    final l10n = AppLocalizations.of(context)!;
+    final locale = Localizations.localeOf(context).toLanguageTag();
+
     switch (column) {
       case SubscriptionTableColumn.name:
         return Text(
@@ -85,12 +87,14 @@ class SubscriptionTableView extends StatelessWidget {
           style: const TextStyle(fontWeight: FontWeight.w500),
         );
       case SubscriptionTableColumn.category:
-        return Text(sub.category.isNotEmpty ? sub.category : 'other');
+        return Text(_categoryLabel(sub.category, l10n));
       case SubscriptionTableColumn.amount:
         String formattedAmount;
         try {
           formattedAmount = NumberFormat.currency(
-            symbol: sub.currency,
+            locale: locale,
+            name: sub.currency,
+            symbol: sub.currency.toUpperCase(),
             decimalDigits: 2,
           ).format(sub.amount);
         } catch (_) {
@@ -98,12 +102,25 @@ class SubscriptionTableView extends StatelessWidget {
         }
         return Text(formattedAmount);
       case SubscriptionTableColumn.nextBilling:
-        return Text(DateFormat('MMM d, y').format(sub.nextBilling));
+        return Text(DateFormat.yMMMd(locale).format(sub.nextBilling));
       case SubscriptionTableColumn.status:
         final status = sub.cancelledAt != null
-            ? 'cancelled'
-            : (sub.isPaused ? 'paused' : 'active');
+            ? l10n.subTrackerStatusCancelled
+            : (sub.isPaused
+                  ? l10n.subTrackerStatusPaused
+                  : l10n.subTrackerStatusActive);
         return Text(status);
     }
+  }
+
+  String _categoryLabel(String category, AppLocalizations l10n) {
+    return switch (category) {
+      'streaming' => l10n.subTrackerCategoryStreaming,
+      'software' => l10n.subTrackerCategorySoftware,
+      'utilities' => l10n.subTrackerCategoryUtilities,
+      'insurance' => l10n.subTrackerCategoryInsurance,
+      'fitness' => l10n.subTrackerCategoryFitness,
+      _ => l10n.subTrackerCategoryOther,
+    };
   }
 }

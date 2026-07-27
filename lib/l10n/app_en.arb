@@ -10947,5 +10947,68 @@
         "type": "int"
       }
     }
+  },
+  "subTrackerBudgetEmptyBody": "Set a monthly limit for each currency you use.",
+  "subTrackerBudgetsError": "Budgets could not be loaded. Try again.",
+  "subTrackerBudgetSpentOf": "{spent} spent of {limit}",
+  "@subTrackerBudgetSpentOf": {
+    "placeholders": {
+      "spent": {"type": "String"},
+      "limit": {"type": "String"}
+    }
+  },
+  "subTrackerGeneralInfoDescription": "Name the subscription and choose the category used for reporting.",
+  "subTrackerBillingDetailsDescription": "Enter the recurring amount, currency, cycle, and next billing date.",
+  "subTrackerAdditionalInfoDescription": "Add optional notes that help identify this subscription.",
+  "subTrackerSelectNextBillingDate": "Select next billing date",
+  "subTrackerMutationError": "The change could not be saved. Try again.",
+  "subTrackerYes": "Yes",
+  "subTrackerNo": "No",
+  "subTrackerViewList": "List view",
+  "subTrackerViewGrid": "Grid view",
+  "subTrackerViewTable": "Table view",
+  "subTrackerCustomDateRange": "Custom date range",
+  "subTrackerSelectStartDate": "Select start date",
+  "subTrackerSelectEndDate": "Select end date",
+  "subTrackerInvalidDateRange": "The end date must be on or after the start date.",
+  "subTrackerApplyFilters": "Apply filters",
+  "subTrackerPauseDateRequired": "Select a resume date or turn off the date option.",
+  "subTrackerImportPathUnavailable": "This platform cannot provide a file path for importing. Try the desktop or mobile app.",
+  "subTrackerImportPreviewError": "The CSV preview could not be created. Check the file and try again.",
+  "subTrackerImportPreviewIncomplete": "The preview does not contain every row, so it cannot be imported safely.",
+  "subTrackerImportMappingIncomplete": "Every row must map a valid name, category, positive amount, currency, billing cycle, next billing date, and start date.",
+  "subTrackerImportCommitError": "The subscriptions could not be imported. No successful result was confirmed.",
+  "subTrackerImportDescription": "Choose a CSV file up to 5 MB, review every detected column, then import.",
+  "subTrackerImportUnmapped": "Not mapped",
+  "subTrackerImportRows": "{count, plural, =0{No rows detected} =1{1 row detected} other{{count} rows detected}}",
+  "@subTrackerImportRows": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "subTrackerImportResult": "{created, plural, =0{No subscriptions imported} =1{1 subscription imported} other{{created} subscriptions imported}}. {failed, plural, =0{No rows failed} =1{1 row failed} other{{failed} rows failed}}.",
+  "@subTrackerImportResult": {
+    "placeholders": {
+      "created": {"type": "int"},
+      "failed": {"type": "int"}
+    }
+  },
+  "subTrackerBillingCycleSemantics": "Billing cycle: {cycle}",
+  "@subTrackerBillingCycleSemantics": {
+    "placeholders": {"cycle": {"type": "String"}}
+  },
+  "subTrackerApplyColumns": "Apply columns",
+  "subTrackerCategorySpendSemantics": "{category}: {amount} per month",
+  "@subTrackerCategorySpendSemantics": {
+    "placeholders": {
+      "category": {"type": "String"},
+      "amount": {"type": "String"}
+    }
+  },
+  "subTrackerDocumentsEmpty": "No documents attached",
+  "subTrackerDocumentsError": "Documents could not be loaded.",
+  "subTrackerExportReady": "{filename} is ready to share.",
+  "@subTrackerExportReady": {
+    "placeholders": {"filename": {"type": "String"}}
   }
 }
