@@ -3559,19 +3559,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get foodCategoryNoDescription => 'No description';
 
   @override
+  String get foodCategoryNone => 'No category';
+
+  @override
   String get foodCategorySaveError => 'Could not save category. Try again.';
 
   @override
   String get foodCategoryUpdateSuccess => 'Category updated';
 
   @override
-  String get foodCategoryNone => 'No category';
-
-  @override
   String get foodClearDate => 'Clear date';
 
   @override
   String get foodClearFilters => 'Clear search and filters';
+
+  @override
+  String get foodClearIcon => 'Remove icon';
 
   @override
   String get foodColumnsDescription =>
@@ -3582,9 +3585,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get foodColumnsTitle => 'Table columns';
-
-  @override
-  String get foodClearIcon => 'Remove icon';
 
   @override
   String get foodConsumeAction => 'Consume';
@@ -3999,6 +3999,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get foodNameLabel => 'Name';
 
   @override
+  String get foodNameRequired => 'Enter a name';
+
+  @override
   String get foodNoCategory => 'No category';
 
   @override
@@ -4006,9 +4009,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get foodNoExpiryDate => 'No expiry date';
-
-  @override
-  String get foodNameRequired => 'Enter a name';
 
   @override
   String get foodNoExpiryItems => 'No food items with an expiry date.';
@@ -6468,10 +6468,136 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pantrySnapshotTitle => 'Pantry Snapshot';
 
   @override
+  String pantrySuppliesActiveFilters(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count active filters',
+      one: '1 active filter',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pantrySuppliesBatchesEmptyBody =>
+      'Add a batch to track quantities, prices, lots, and manufacturers.';
+
+  @override
+  String get pantrySuppliesBatchesEmptyTitle => 'No supply batches yet';
+
+  @override
+  String get pantrySuppliesBatchesFilterAll => 'All';
+
+  @override
+  String get pantrySuppliesBatchesFilterPriced => 'With price';
+
+  @override
+  String get pantrySuppliesBatchesFilterUnpriced => 'Without price';
+
+  @override
+  String get pantrySuppliesBatchesFilterWithLot => 'With lot number';
+
+  @override
+  String get pantrySuppliesBatchesFilterWithManufacturer => 'With manufacturer';
+
+  @override
+  String get pantrySuppliesBatchesSummaryPriced => 'Priced batches';
+
+  @override
+  String get pantrySuppliesBatchesSummaryTotal => 'Total batches';
+
+  @override
+  String get pantrySuppliesBatchesSummaryWithLot => 'With lot number';
+
+  @override
+  String get pantrySuppliesBatchesSummaryWithManufacturer =>
+      'With manufacturer';
+
+  @override
+  String pantrySuppliesBatchSemantics(String name, String quantity) {
+    return '$name, quantity $quantity';
+  }
+
+  @override
+  String get pantrySuppliesBatchUnnamed => 'Unnamed batch';
+
+  @override
   String get pantrySuppliesCategoriesAction => 'Categories';
 
   @override
+  String pantrySuppliesCategoriesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count categories',
+      one: '1 category',
+      zero: 'No categories',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pantrySuppliesCategoriesFilterAll => 'All';
+
+  @override
+  String get pantrySuppliesCategoriesFilteredEmpty =>
+      'No categories match these filters';
+
+  @override
+  String get pantrySuppliesCategoriesFilteredEmptyBody =>
+      'Try another search or change the description filter.';
+
+  @override
+  String get pantrySuppliesCategoriesFiltersTooltip => 'Filter categories';
+
+  @override
+  String get pantrySuppliesCategoriesFilterWithDescription =>
+      'With description';
+
+  @override
+  String get pantrySuppliesCategoriesFilterWithoutDescription =>
+      'Without description';
+
+  @override
+  String get pantrySuppliesCategoriesRefresh => 'Refresh categories';
+
+  @override
+  String get pantrySuppliesCategoriesSortAscending => 'Sort A to Z';
+
+  @override
+  String get pantrySuppliesCategoriesSortDescending => 'Sort Z to A';
+
+  @override
+  String get pantrySuppliesCategoriesViewTooltip => 'Change category view';
+
+  @override
+  String get pantrySuppliesCategoryCreateSuccess => 'Category added';
+
+  @override
+  String get pantrySuppliesCategoryDeleteError =>
+      'Could not delete the category. Try again.';
+
+  @override
   String get pantrySuppliesCategoryLabel => 'Category';
+
+  @override
+  String get pantrySuppliesCategoryNameRequired => 'Enter a category name.';
+
+  @override
+  String get pantrySuppliesCategoryNoDescription => 'No description';
+
+  @override
+  String get pantrySuppliesCategorySaveError =>
+      'Could not save the category. Try again.';
+
+  @override
+  String get pantrySuppliesCategoryUpdateSuccess => 'Category updated';
+
+  @override
+  String get pantrySuppliesClearFilters => 'Clear search and filters';
+
+  @override
+  String get pantrySuppliesClearSearch => 'Clear supply search';
 
   @override
   String get pantrySuppliesConsumeCta => 'Consume';
@@ -6503,14 +6629,43 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not save supply. Please try again.';
 
   @override
+  String get pantrySuppliesCreateItemSectionBody =>
+      'Name the item and add the details that help identify it.';
+
+  @override
+  String get pantrySuppliesCreateItemSectionTitle => 'Supply details';
+
+  @override
+  String get pantrySuppliesCreateNotesSectionBody =>
+      'Add purchasing, usage, or storage details for your household.';
+
+  @override
+  String get pantrySuppliesCreateNotesSectionTitle => 'Notes';
+
+  @override
   String get pantrySuppliesCreateStockHint =>
       'Stock is added from the item detail screen after you create it.';
+
+  @override
+  String get pantrySuppliesCreateStockSectionTitle =>
+      'Stock is managed separately';
+
+  @override
+  String get pantrySuppliesCreateStorageSectionBody =>
+      'Choose where the item belongs and when low-stock warnings should appear.';
+
+  @override
+  String get pantrySuppliesCreateStorageSectionTitle => 'Storage and tracking';
 
   @override
   String get pantrySuppliesCreateSuccess => 'Supply item added';
 
   @override
   String get pantrySuppliesCreateTitle => 'New supply';
+
+  @override
+  String get pantrySuppliesDeleteError =>
+      'Could not delete the supply item. Try again.';
 
   @override
   String get pantrySuppliesDeleteItemDescription =>
@@ -6619,7 +6774,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pantrySuppliesFilterApply => 'Apply filters';
 
   @override
+  String get pantrySuppliesFilterApplyError =>
+      'Filters could not be applied. Try again.';
+
+  @override
   String get pantrySuppliesFilterCategory => 'Category';
+
+  @override
+  String get pantrySuppliesFilterClearError =>
+      'Search was cleared, but filters could not be reset.';
 
   @override
   String get pantrySuppliesFilteredEmpty => 'No items match your filters';
@@ -6665,10 +6828,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pantrySuppliesFilterTooltip => 'Filter supplies';
 
   @override
+  String pantrySuppliesIconOption(int index) {
+    return 'Icon option $index';
+  }
+
+  @override
   String get pantrySuppliesLoading => 'Loading supplies…';
 
   @override
   String get pantrySuppliesLocationLabel => 'Location';
+
+  @override
+  String get pantrySuppliesLocationsError =>
+      'Could not load locations. Try again.';
 
   @override
   String get pantrySuppliesLocationsLoading => 'Loading locations…';
@@ -6690,6 +6862,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pantrySuppliesNameRequired => 'Name is required';
 
   @override
+  String get pantrySuppliesNoIcon => 'No icon selected';
+
+  @override
+  String get pantrySuppliesNoLocations => 'No locations available';
+
+  @override
+  String get pantrySuppliesNoStockToConsume =>
+      'There is no stock available to consume.';
+
+  @override
   String get pantrySuppliesNotesLabel => 'Notes';
 
   @override
@@ -6697,6 +6879,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pantrySuppliesQuantityLabel => 'Quantity';
+
+  @override
+  String pantrySuppliesQuantityWithUnit(String quantity, String unit) {
+    return '$quantity $unit';
+  }
+
+  @override
+  String get pantrySuppliesQuickFilterAll => 'All';
+
+  @override
+  String get pantrySuppliesRefreshError =>
+      'Supplies could not be refreshed. Try again.';
 
   @override
   String get pantrySuppliesRestockDialogTitle => 'Add stock';
@@ -6709,7 +6903,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pantrySuppliesRestockSuccess => 'Stock added';
 
   @override
+  String get pantrySuppliesSaveChanges => 'Save changes';
+
+  @override
   String get pantrySuppliesSearchHint => 'Search supplies…';
+
+  @override
+  String get pantrySuppliesSearchLabel => 'Search supplies';
+
+  @override
+  String get pantrySuppliesSelectIcon => 'Select supply icon';
 
   @override
   String pantrySuppliesStatsLowStockLabel(int count) {
@@ -6722,6 +6925,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get pantrySuppliesSubtitle =>
+      'Find, filter, and manage household supplies.';
+
+  @override
   String get pantrySuppliesTitle => 'Supplies';
 
   @override
@@ -6732,6 +6939,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pantrySuppliesUnitLabel => 'Unit';
+
+  @override
+  String get pantrySuppliesViewGrid => 'Grid view';
+
+  @override
+  String get pantrySuppliesViewList => 'List view';
+
+  @override
+  String get pantrySuppliesViewTable => 'Table view';
+
+  @override
+  String pantrySuppliesVisibleCount(int count) {
+    return '$count visible';
+  }
 
   @override
   String get password => 'Password';

@@ -6707,6 +6707,12 @@ abstract class AppLocalizations {
   /// **'No description'**
   String get foodCategoryNoDescription;
 
+  /// No description provided for @foodCategoryNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No category'**
+  String get foodCategoryNone;
+
   /// No description provided for @foodCategorySaveError.
   ///
   /// In en, this message translates to:
@@ -6719,12 +6725,6 @@ abstract class AppLocalizations {
   /// **'Category updated'**
   String get foodCategoryUpdateSuccess;
 
-  /// No description provided for @foodCategoryNone.
-  ///
-  /// In en, this message translates to:
-  /// **'No category'**
-  String get foodCategoryNone;
-
   /// No description provided for @foodClearDate.
   ///
   /// In en, this message translates to:
@@ -6736,6 +6736,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear search and filters'**
   String get foodClearFilters;
+
+  /// No description provided for @foodClearIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove icon'**
+  String get foodClearIcon;
 
   /// No description provided for @foodColumnsDescription.
   ///
@@ -6754,12 +6760,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Table columns'**
   String get foodColumnsTitle;
-
-  /// No description provided for @foodClearIcon.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove icon'**
-  String get foodClearIcon;
 
   /// No description provided for @foodConsumeAction.
   ///
@@ -7505,6 +7505,12 @@ abstract class AppLocalizations {
   /// **'Name'**
   String get foodNameLabel;
 
+  /// No description provided for @foodNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name'**
+  String get foodNameRequired;
+
   /// No description provided for @foodNoCategory.
   ///
   /// In en, this message translates to:
@@ -7522,12 +7528,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No expiry date'**
   String get foodNoExpiryDate;
-
-  /// No description provided for @foodNameRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a name'**
-  String get foodNameRequired;
 
   /// No description provided for @foodNoExpiryItems.
   ///
@@ -11855,17 +11855,215 @@ abstract class AppLocalizations {
   /// **'Pantry Snapshot'**
   String get pantrySnapshotTitle;
 
+  /// No description provided for @pantrySuppliesActiveFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 active filter} other{{count} active filters}}'**
+  String pantrySuppliesActiveFilters(int count);
+
+  /// No description provided for @pantrySuppliesBatchesEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a batch to track quantities, prices, lots, and manufacturers.'**
+  String get pantrySuppliesBatchesEmptyBody;
+
+  /// No description provided for @pantrySuppliesBatchesEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No supply batches yet'**
+  String get pantrySuppliesBatchesEmptyTitle;
+
+  /// No description provided for @pantrySuppliesBatchesFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get pantrySuppliesBatchesFilterAll;
+
+  /// No description provided for @pantrySuppliesBatchesFilterPriced.
+  ///
+  /// In en, this message translates to:
+  /// **'With price'**
+  String get pantrySuppliesBatchesFilterPriced;
+
+  /// No description provided for @pantrySuppliesBatchesFilterUnpriced.
+  ///
+  /// In en, this message translates to:
+  /// **'Without price'**
+  String get pantrySuppliesBatchesFilterUnpriced;
+
+  /// No description provided for @pantrySuppliesBatchesFilterWithLot.
+  ///
+  /// In en, this message translates to:
+  /// **'With lot number'**
+  String get pantrySuppliesBatchesFilterWithLot;
+
+  /// No description provided for @pantrySuppliesBatchesFilterWithManufacturer.
+  ///
+  /// In en, this message translates to:
+  /// **'With manufacturer'**
+  String get pantrySuppliesBatchesFilterWithManufacturer;
+
+  /// No description provided for @pantrySuppliesBatchesSummaryPriced.
+  ///
+  /// In en, this message translates to:
+  /// **'Priced batches'**
+  String get pantrySuppliesBatchesSummaryPriced;
+
+  /// No description provided for @pantrySuppliesBatchesSummaryTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total batches'**
+  String get pantrySuppliesBatchesSummaryTotal;
+
+  /// No description provided for @pantrySuppliesBatchesSummaryWithLot.
+  ///
+  /// In en, this message translates to:
+  /// **'With lot number'**
+  String get pantrySuppliesBatchesSummaryWithLot;
+
+  /// No description provided for @pantrySuppliesBatchesSummaryWithManufacturer.
+  ///
+  /// In en, this message translates to:
+  /// **'With manufacturer'**
+  String get pantrySuppliesBatchesSummaryWithManufacturer;
+
+  /// No description provided for @pantrySuppliesBatchSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, quantity {quantity}'**
+  String pantrySuppliesBatchSemantics(String name, String quantity);
+
+  /// No description provided for @pantrySuppliesBatchUnnamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unnamed batch'**
+  String get pantrySuppliesBatchUnnamed;
+
   /// No description provided for @pantrySuppliesCategoriesAction.
   ///
   /// In en, this message translates to:
   /// **'Categories'**
   String get pantrySuppliesCategoriesAction;
 
+  /// No description provided for @pantrySuppliesCategoriesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No categories} =1{1 category} other{{count} categories}}'**
+  String pantrySuppliesCategoriesCount(int count);
+
+  /// No description provided for @pantrySuppliesCategoriesFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get pantrySuppliesCategoriesFilterAll;
+
+  /// No description provided for @pantrySuppliesCategoriesFilteredEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No categories match these filters'**
+  String get pantrySuppliesCategoriesFilteredEmpty;
+
+  /// No description provided for @pantrySuppliesCategoriesFilteredEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another search or change the description filter.'**
+  String get pantrySuppliesCategoriesFilteredEmptyBody;
+
+  /// No description provided for @pantrySuppliesCategoriesFiltersTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter categories'**
+  String get pantrySuppliesCategoriesFiltersTooltip;
+
+  /// No description provided for @pantrySuppliesCategoriesFilterWithDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'With description'**
+  String get pantrySuppliesCategoriesFilterWithDescription;
+
+  /// No description provided for @pantrySuppliesCategoriesFilterWithoutDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Without description'**
+  String get pantrySuppliesCategoriesFilterWithoutDescription;
+
+  /// No description provided for @pantrySuppliesCategoriesRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh categories'**
+  String get pantrySuppliesCategoriesRefresh;
+
+  /// No description provided for @pantrySuppliesCategoriesSortAscending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort A to Z'**
+  String get pantrySuppliesCategoriesSortAscending;
+
+  /// No description provided for @pantrySuppliesCategoriesSortDescending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort Z to A'**
+  String get pantrySuppliesCategoriesSortDescending;
+
+  /// No description provided for @pantrySuppliesCategoriesViewTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Change category view'**
+  String get pantrySuppliesCategoriesViewTooltip;
+
+  /// No description provided for @pantrySuppliesCategoryCreateSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Category added'**
+  String get pantrySuppliesCategoryCreateSuccess;
+
+  /// No description provided for @pantrySuppliesCategoryDeleteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete the category. Try again.'**
+  String get pantrySuppliesCategoryDeleteError;
+
   /// No description provided for @pantrySuppliesCategoryLabel.
   ///
   /// In en, this message translates to:
   /// **'Category'**
   String get pantrySuppliesCategoryLabel;
+
+  /// No description provided for @pantrySuppliesCategoryNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a category name.'**
+  String get pantrySuppliesCategoryNameRequired;
+
+  /// No description provided for @pantrySuppliesCategoryNoDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'No description'**
+  String get pantrySuppliesCategoryNoDescription;
+
+  /// No description provided for @pantrySuppliesCategorySaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the category. Try again.'**
+  String get pantrySuppliesCategorySaveError;
+
+  /// No description provided for @pantrySuppliesCategoryUpdateSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Category updated'**
+  String get pantrySuppliesCategoryUpdateSuccess;
+
+  /// No description provided for @pantrySuppliesClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search and filters'**
+  String get pantrySuppliesClearFilters;
+
+  /// No description provided for @pantrySuppliesClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear supply search'**
+  String get pantrySuppliesClearSearch;
 
   /// No description provided for @pantrySuppliesConsumeCta.
   ///
@@ -11921,11 +12119,53 @@ abstract class AppLocalizations {
   /// **'Could not save supply. Please try again.'**
   String get pantrySuppliesCreateError;
 
+  /// No description provided for @pantrySuppliesCreateItemSectionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Name the item and add the details that help identify it.'**
+  String get pantrySuppliesCreateItemSectionBody;
+
+  /// No description provided for @pantrySuppliesCreateItemSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Supply details'**
+  String get pantrySuppliesCreateItemSectionTitle;
+
+  /// No description provided for @pantrySuppliesCreateNotesSectionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add purchasing, usage, or storage details for your household.'**
+  String get pantrySuppliesCreateNotesSectionBody;
+
+  /// No description provided for @pantrySuppliesCreateNotesSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get pantrySuppliesCreateNotesSectionTitle;
+
   /// No description provided for @pantrySuppliesCreateStockHint.
   ///
   /// In en, this message translates to:
   /// **'Stock is added from the item detail screen after you create it.'**
   String get pantrySuppliesCreateStockHint;
+
+  /// No description provided for @pantrySuppliesCreateStockSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock is managed separately'**
+  String get pantrySuppliesCreateStockSectionTitle;
+
+  /// No description provided for @pantrySuppliesCreateStorageSectionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose where the item belongs and when low-stock warnings should appear.'**
+  String get pantrySuppliesCreateStorageSectionBody;
+
+  /// No description provided for @pantrySuppliesCreateStorageSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage and tracking'**
+  String get pantrySuppliesCreateStorageSectionTitle;
 
   /// No description provided for @pantrySuppliesCreateSuccess.
   ///
@@ -11938,6 +12178,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New supply'**
   String get pantrySuppliesCreateTitle;
+
+  /// No description provided for @pantrySuppliesDeleteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete the supply item. Try again.'**
+  String get pantrySuppliesDeleteError;
 
   /// No description provided for @pantrySuppliesDeleteItemDescription.
   ///
@@ -12119,11 +12365,23 @@ abstract class AppLocalizations {
   /// **'Apply filters'**
   String get pantrySuppliesFilterApply;
 
+  /// No description provided for @pantrySuppliesFilterApplyError.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters could not be applied. Try again.'**
+  String get pantrySuppliesFilterApplyError;
+
   /// No description provided for @pantrySuppliesFilterCategory.
   ///
   /// In en, this message translates to:
   /// **'Category'**
   String get pantrySuppliesFilterCategory;
+
+  /// No description provided for @pantrySuppliesFilterClearError.
+  ///
+  /// In en, this message translates to:
+  /// **'Search was cleared, but filters could not be reset.'**
+  String get pantrySuppliesFilterClearError;
 
   /// No description provided for @pantrySuppliesFilteredEmpty.
   ///
@@ -12209,6 +12467,12 @@ abstract class AppLocalizations {
   /// **'Filter supplies'**
   String get pantrySuppliesFilterTooltip;
 
+  /// No description provided for @pantrySuppliesIconOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon option {index}'**
+  String pantrySuppliesIconOption(int index);
+
   /// No description provided for @pantrySuppliesLoading.
   ///
   /// In en, this message translates to:
@@ -12220,6 +12484,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Location'**
   String get pantrySuppliesLocationLabel;
+
+  /// No description provided for @pantrySuppliesLocationsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load locations. Try again.'**
+  String get pantrySuppliesLocationsError;
 
   /// No description provided for @pantrySuppliesLocationsLoading.
   ///
@@ -12257,6 +12527,24 @@ abstract class AppLocalizations {
   /// **'Name is required'**
   String get pantrySuppliesNameRequired;
 
+  /// No description provided for @pantrySuppliesNoIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'No icon selected'**
+  String get pantrySuppliesNoIcon;
+
+  /// No description provided for @pantrySuppliesNoLocations.
+  ///
+  /// In en, this message translates to:
+  /// **'No locations available'**
+  String get pantrySuppliesNoLocations;
+
+  /// No description provided for @pantrySuppliesNoStockToConsume.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no stock available to consume.'**
+  String get pantrySuppliesNoStockToConsume;
+
   /// No description provided for @pantrySuppliesNotesLabel.
   ///
   /// In en, this message translates to:
@@ -12274,6 +12562,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Quantity'**
   String get pantrySuppliesQuantityLabel;
+
+  /// No description provided for @pantrySuppliesQuantityWithUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} {unit}'**
+  String pantrySuppliesQuantityWithUnit(String quantity, String unit);
+
+  /// No description provided for @pantrySuppliesQuickFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get pantrySuppliesQuickFilterAll;
+
+  /// No description provided for @pantrySuppliesRefreshError.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplies could not be refreshed. Try again.'**
+  String get pantrySuppliesRefreshError;
 
   /// No description provided for @pantrySuppliesRestockDialogTitle.
   ///
@@ -12293,11 +12599,29 @@ abstract class AppLocalizations {
   /// **'Stock added'**
   String get pantrySuppliesRestockSuccess;
 
+  /// No description provided for @pantrySuppliesSaveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get pantrySuppliesSaveChanges;
+
   /// No description provided for @pantrySuppliesSearchHint.
   ///
   /// In en, this message translates to:
   /// **'Search supplies…'**
   String get pantrySuppliesSearchHint;
+
+  /// No description provided for @pantrySuppliesSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search supplies'**
+  String get pantrySuppliesSearchLabel;
+
+  /// No description provided for @pantrySuppliesSelectIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Select supply icon'**
+  String get pantrySuppliesSelectIcon;
 
   /// No description provided for @pantrySuppliesStatsLowStockLabel.
   ///
@@ -12310,6 +12634,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} items'**
   String pantrySuppliesStatsTotalLabel(int count);
+
+  /// No description provided for @pantrySuppliesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find, filter, and manage household supplies.'**
+  String get pantrySuppliesSubtitle;
 
   /// No description provided for @pantrySuppliesTitle.
   ///
@@ -12334,6 +12664,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unit'**
   String get pantrySuppliesUnitLabel;
+
+  /// No description provided for @pantrySuppliesViewGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Grid view'**
+  String get pantrySuppliesViewGrid;
+
+  /// No description provided for @pantrySuppliesViewList.
+  ///
+  /// In en, this message translates to:
+  /// **'List view'**
+  String get pantrySuppliesViewList;
+
+  /// No description provided for @pantrySuppliesViewTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Table view'**
+  String get pantrySuppliesViewTable;
+
+  /// No description provided for @pantrySuppliesVisibleCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} visible'**
+  String pantrySuppliesVisibleCount(int count);
 
   /// No description provided for @password.
   ///

@@ -2218,11 +2218,13 @@
   "foodCategoryEdit": "Edit",
   "foodCategoryNameRequired": "Enter a category name.",
   "foodCategoryNoDescription": "No description",
+  "foodCategoryNone": "No category",
   "foodCategorySaveError": "Could not save category. Try again.",
   "foodCategoryUpdateSuccess": "Category updated",
   "foodCategoryNone": "No category",
   "foodClearDate": "Clear date",
   "foodClearFilters": "Clear search and filters",
+  "foodClearIcon": "Remove icon",
   "foodColumnsDescription": "Choose the information shown in the table.",
   "foodColumnsNameRequired": "The item name is always shown.",
   "foodColumnsTitle": "Table columns",
@@ -2377,6 +2379,7 @@
   "foodItemOptions": "Item options",
   "foodInventorySubtitle": "Search, filter, sort, and switch views without leaving the dashboard.",
   "foodInventoryTitle": "Pantry inventory",
+  "foodItemOptions": "Item options",
   "foodItemsEmpty": "No food items yet",
   "foodItemsEmptyBody": "Tap + to add your first food item.",
   "foodItemsError": "Could not load food items. Check your connection and try again.",
@@ -2417,6 +2420,7 @@
   "foodModule": "Food",
   "foodModuleDescription": "Track your food inventory, expiry dates, and consumption",
   "foodNameLabel": "Name",
+  "foodNameRequired": "Enter a name",
   "foodNoCategory": "No category",
   "foodNoExpiry": "No expiry date",
   "foodNoExpiryDate": "No expiry date",
@@ -3888,8 +3892,65 @@
   "@pantrySnapshotTitle": {
     "description": "Section header for pantry snapshot on dashboard"
   },
+  "pantrySuppliesActiveFilters": "{count, plural, =1{1 active filter} other{{count} active filters}}",
+  "@pantrySuppliesActiveFilters": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pantrySuppliesBatchesEmptyBody": "Add a batch to track quantities, prices, lots, and manufacturers.",
+  "pantrySuppliesBatchesEmptyTitle": "No supply batches yet",
+  "pantrySuppliesBatchesFilterAll": "All",
+  "pantrySuppliesBatchesFilterPriced": "With price",
+  "pantrySuppliesBatchesFilterUnpriced": "Without price",
+  "pantrySuppliesBatchesFilterWithLot": "With lot number",
+  "pantrySuppliesBatchesFilterWithManufacturer": "With manufacturer",
+  "pantrySuppliesBatchesSummaryPriced": "Priced batches",
+  "pantrySuppliesBatchesSummaryTotal": "Total batches",
+  "pantrySuppliesBatchesSummaryWithLot": "With lot number",
+  "pantrySuppliesBatchesSummaryWithManufacturer": "With manufacturer",
+  "pantrySuppliesBatchSemantics": "{name}, quantity {quantity}",
+  "@pantrySuppliesBatchSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "pantrySuppliesBatchUnnamed": "Unnamed batch",
   "pantrySuppliesCategoriesAction": "Categories",
+  "pantrySuppliesCategoriesCount": "{count, plural, =0{No categories} =1{1 category} other{{count} categories}}",
+  "@pantrySuppliesCategoriesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pantrySuppliesCategoriesFilterAll": "All",
+  "pantrySuppliesCategoriesFilteredEmpty": "No categories match these filters",
+  "pantrySuppliesCategoriesFilteredEmptyBody": "Try another search or change the description filter.",
+  "pantrySuppliesCategoriesFiltersTooltip": "Filter categories",
+  "pantrySuppliesCategoriesFilterWithDescription": "With description",
+  "pantrySuppliesCategoriesFilterWithoutDescription": "Without description",
+  "pantrySuppliesCategoriesRefresh": "Refresh categories",
+  "pantrySuppliesCategoriesSortAscending": "Sort A to Z",
+  "pantrySuppliesCategoriesSortDescending": "Sort Z to A",
+  "pantrySuppliesCategoriesViewTooltip": "Change category view",
+  "pantrySuppliesCategoryCreateSuccess": "Category added",
+  "pantrySuppliesCategoryDeleteError": "Could not delete the category. Try again.",
   "pantrySuppliesCategoryLabel": "Category",
+  "pantrySuppliesCategoryNameRequired": "Enter a category name.",
+  "pantrySuppliesCategoryNoDescription": "No description",
+  "pantrySuppliesCategorySaveError": "Could not save the category. Try again.",
+  "pantrySuppliesCategoryUpdateSuccess": "Category updated",
+  "pantrySuppliesClearFilters": "Clear search and filters",
+  "pantrySuppliesClearSearch": "Clear supply search",
   "pantrySuppliesConsumeCta": "Consume",
   "pantrySuppliesConsumeError": "Could not consume stock",
   "pantrySuppliesConsumeQtyLabel": "Quantity",
@@ -3899,9 +3960,17 @@
   "pantrySuppliesCreateBatchSection": "Add initial stock (optional)",
   "pantrySuppliesCreateCta": "Add supply",
   "pantrySuppliesCreateError": "Could not save supply. Please try again.",
+  "pantrySuppliesCreateItemSectionBody": "Name the item and add the details that help identify it.",
+  "pantrySuppliesCreateItemSectionTitle": "Supply details",
+  "pantrySuppliesCreateNotesSectionBody": "Add purchasing, usage, or storage details for your household.",
+  "pantrySuppliesCreateNotesSectionTitle": "Notes",
   "pantrySuppliesCreateStockHint": "Stock is added from the item detail screen after you create it.",
+  "pantrySuppliesCreateStockSectionTitle": "Stock is managed separately",
+  "pantrySuppliesCreateStorageSectionBody": "Choose where the item belongs and when low-stock warnings should appear.",
+  "pantrySuppliesCreateStorageSectionTitle": "Storage and tracking",
   "pantrySuppliesCreateSuccess": "Supply item added",
   "pantrySuppliesCreateTitle": "New supply",
+  "pantrySuppliesDeleteError": "Could not delete the supply item. Try again.",
   "pantrySuppliesDeleteItemDescription": "This will remove the item and all its stock history. This cannot be undone.",
   "pantrySuppliesDeleteItemMenu": "Delete item",
   "pantrySuppliesDeleteItemTitle": "Delete supply item?",
@@ -3949,7 +4018,9 @@
   "pantrySuppliesError": "Could not load supplies. Please try again.",
   "pantrySuppliesExpiryLabel": "Expiry",
   "pantrySuppliesFilterApply": "Apply filters",
+  "pantrySuppliesFilterApplyError": "Filters could not be applied. Try again.",
   "pantrySuppliesFilterCategory": "Category",
+  "pantrySuppliesFilterClearError": "Search was cleared, but filters could not be reset.",
   "pantrySuppliesFilteredEmpty": "No items match your filters",
   "pantrySuppliesFilteredEmptyBody": "Try clearing filters or adjusting your search.",
   "pantrySuppliesFilterLocation": "Location",
@@ -3964,21 +4035,49 @@
   "pantrySuppliesFilterSortQuantity": "Quantity",
   "pantrySuppliesFilterTitle": "Filters",
   "pantrySuppliesFilterTooltip": "Filter supplies",
+  "pantrySuppliesIconOption": "Icon option {index}",
+  "@pantrySuppliesIconOption": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
   "pantrySuppliesLoading": "Loading supplies…",
   "pantrySuppliesLocationLabel": "Location",
+  "pantrySuppliesLocationsError": "Could not load locations. Try again.",
   "pantrySuppliesLocationsLoading": "Loading locations…",
   "pantrySuppliesLowStockChip": "Low stock",
   "pantrySuppliesLowStockThresholdInvalid": "Threshold must be zero or higher",
   "pantrySuppliesLowStockThresholdLabel": "Low stock threshold",
   "pantrySuppliesNameLabel": "Name",
   "pantrySuppliesNameRequired": "Name is required",
+  "pantrySuppliesNoIcon": "No icon selected",
+  "pantrySuppliesNoLocations": "No locations available",
+  "pantrySuppliesNoStockToConsume": "There is no stock available to consume.",
   "pantrySuppliesNotesLabel": "Notes",
   "pantrySuppliesPriceLabel": "Price",
   "pantrySuppliesQuantityLabel": "Quantity",
+  "pantrySuppliesQuantityWithUnit": "{quantity} {unit}",
+  "@pantrySuppliesQuantityWithUnit": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "pantrySuppliesQuickFilterAll": "All",
+  "pantrySuppliesRefreshError": "Supplies could not be refreshed. Try again.",
   "pantrySuppliesRestockDialogTitle": "Add stock",
   "pantrySuppliesRestockError": "Could not add stock. Please try again.",
   "pantrySuppliesRestockSuccess": "Stock added",
+  "pantrySuppliesSaveChanges": "Save changes",
   "pantrySuppliesSearchHint": "Search supplies…",
+  "pantrySuppliesSearchLabel": "Search supplies",
+  "pantrySuppliesSelectIcon": "Select supply icon",
   "pantrySuppliesStatsLowStockLabel": "{count} low",
   "@pantrySuppliesStatsLowStockLabel": {
     "placeholders": {
@@ -3995,10 +4094,22 @@
       }
     }
   },
+  "pantrySuppliesSubtitle": "Find, filter, and manage household supplies.",
   "pantrySuppliesTitle": "Supplies",
   "pantrySuppliesTotalCategoryNone": "None",
   "pantrySuppliesTotalStock": "Total Stock",
   "pantrySuppliesUnitLabel": "Unit",
+  "pantrySuppliesViewGrid": "Grid view",
+  "pantrySuppliesViewList": "List view",
+  "pantrySuppliesViewTable": "Table view",
+  "pantrySuppliesVisibleCount": "{count} visible",
+  "@pantrySuppliesVisibleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "password": "Password",
   "passwordMismatchError": "New password and confirmation do not match.",
   "passwordTooShort": "Password must be at least 8 characters",

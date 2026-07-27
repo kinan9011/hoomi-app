@@ -74,13 +74,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get addItemPhotoTooltip => 'Add photo';
 
   @override
-  String get addSupplyCategory => 'Add category';
+  String get addSupplyCategory => 'Kategorie hinzufügen';
 
   @override
-  String get addSupplyCategoryTooltip => 'Add supply category';
+  String get addSupplyCategoryTooltip => 'Vorratskategorie hinzufügen';
 
   @override
-  String get addSupplyItemTooltip => 'Add supply item';
+  String get addSupplyItemTooltip => 'Vorratsartikel hinzufügen';
 
   @override
   String get adminAddTier => 'Add Tier';
@@ -3566,6 +3566,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get foodCategoryNoDescription => 'Keine Beschreibung';
 
   @override
+  String get foodCategoryNone => 'Keine Kategorie';
+
+  @override
   String get foodCategorySaveError =>
       'Kategorie konnte nicht gespeichert werden. Versuche es erneut.';
 
@@ -3573,13 +3576,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get foodCategoryUpdateSuccess => 'Kategorie aktualisiert';
 
   @override
-  String get foodCategoryNone => 'Keine Kategorie';
-
-  @override
   String get foodClearDate => 'Datum löschen';
 
   @override
   String get foodClearFilters => 'Suche und Filter zurücksetzen';
+
+  @override
+  String get foodClearIcon => 'Symbol entfernen';
 
   @override
   String get foodColumnsDescription =>
@@ -3590,9 +3593,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get foodColumnsTitle => 'Tabellenspalten';
-
-  @override
-  String get foodClearIcon => 'Symbol entfernen';
 
   @override
   String get foodConsumeAction => 'Consume';
@@ -4015,6 +4015,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get foodNameLabel => 'Name';
 
   @override
+  String get foodNameRequired => 'Namen eingeben';
+
+  @override
   String get foodNoCategory => 'Keine Kategorie';
 
   @override
@@ -4022,9 +4025,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get foodNoExpiryDate => 'Kein Ablaufdatum';
-
-  @override
-  String get foodNameRequired => 'Namen eingeben';
 
   @override
   String get foodNoExpiryItems =>
@@ -6443,49 +6443,49 @@ class AppLocalizationsDe extends AppLocalizations {
   String get pantryBatchUpdated => 'Charge aktualisiert';
 
   @override
-  String get pantryCategoriesClearSearch => 'Clear search';
+  String get pantryCategoriesClearSearch => 'Suche löschen';
 
   @override
-  String get pantryCategoriesEmpty => 'No categories yet';
+  String get pantryCategoriesEmpty => 'Noch keine Kategorien';
 
   @override
   String get pantryCategoriesEmptyBody =>
-      'Create a category to organise your supplies.';
+      'Erstelle eine Kategorie, um deine Vorräte zu organisieren.';
 
   @override
   String get pantryCategoriesError =>
-      'Could not load categories. Please try again.';
+      'Kategorien konnten nicht geladen werden. Versuche es erneut.';
 
   @override
-  String get pantryCategoriesLoading => 'Loading categories…';
+  String get pantryCategoriesLoading => 'Kategorien werden geladen…';
 
   @override
   String pantryCategoriesNoResults(String query) {
-    return 'No categories match \"$query\"';
+    return 'Keine Kategorien entsprechen „$query“';
   }
 
   @override
-  String get pantryCategoriesSearchHint => 'Search categories';
+  String get pantryCategoriesSearchHint => 'Kategorien durchsuchen';
 
   @override
-  String get pantryCategoriesSortByName => 'Sort by name';
+  String get pantryCategoriesSortByName => 'Nach Name sortieren';
 
   @override
-  String get pantryCategoriesTitle => 'Supply categories';
+  String get pantryCategoriesTitle => 'Vorratskategorien';
 
   @override
   String pantryCategoryDeleteDescription(String name) {
-    return '\"$name\" will be removed. Items in this category will become uncategorised.';
+    return '„$name“ wird entfernt. Artikel in dieser Kategorie werden anschließend keiner Kategorie zugeordnet.';
   }
 
   @override
-  String get pantryCategoryDeleteSuccess => 'Category deleted';
+  String get pantryCategoryDeleteSuccess => 'Kategorie gelöscht';
 
   @override
-  String get pantryCategoryDeleteTitle => 'Delete category?';
+  String get pantryCategoryDeleteTitle => 'Kategorie löschen?';
 
   @override
-  String get pantryCategoryEdit => 'Edit category';
+  String get pantryCategoryEdit => 'Kategorie bearbeiten';
 
   @override
   String get pantryExpiryEmpty => 'No items expiring soon';
@@ -6500,10 +6500,136 @@ class AppLocalizationsDe extends AppLocalizations {
   String get pantrySnapshotTitle => 'Pantry Snapshot';
 
   @override
-  String get pantrySuppliesCategoriesAction => 'Categories';
+  String pantrySuppliesActiveFilters(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count aktive Filter',
+      one: '1 aktiver Filter',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get pantrySuppliesCategoryLabel => 'Category';
+  String get pantrySuppliesBatchesEmptyBody =>
+      'Füge eine Charge hinzu, um Mengen, Preise, Losnummern und Hersteller zu verfolgen.';
+
+  @override
+  String get pantrySuppliesBatchesEmptyTitle => 'Noch keine Vorratschargen';
+
+  @override
+  String get pantrySuppliesBatchesFilterAll => 'Alle';
+
+  @override
+  String get pantrySuppliesBatchesFilterPriced => 'Mit Preis';
+
+  @override
+  String get pantrySuppliesBatchesFilterUnpriced => 'Ohne Preis';
+
+  @override
+  String get pantrySuppliesBatchesFilterWithLot => 'Mit Losnummer';
+
+  @override
+  String get pantrySuppliesBatchesFilterWithManufacturer => 'Mit Hersteller';
+
+  @override
+  String get pantrySuppliesBatchesSummaryPriced => 'Chargen mit Preis';
+
+  @override
+  String get pantrySuppliesBatchesSummaryTotal => 'Chargen insgesamt';
+
+  @override
+  String get pantrySuppliesBatchesSummaryWithLot => 'Mit Losnummer';
+
+  @override
+  String get pantrySuppliesBatchesSummaryWithManufacturer => 'Mit Hersteller';
+
+  @override
+  String pantrySuppliesBatchSemantics(String name, String quantity) {
+    return '$name, Menge $quantity';
+  }
+
+  @override
+  String get pantrySuppliesBatchUnnamed => 'Unbenannte Charge';
+
+  @override
+  String get pantrySuppliesCategoriesAction => 'Kategorien';
+
+  @override
+  String pantrySuppliesCategoriesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Kategorien',
+      one: '1 Kategorie',
+      zero: 'Keine Kategorien',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pantrySuppliesCategoriesFilterAll => 'Alle';
+
+  @override
+  String get pantrySuppliesCategoriesFilteredEmpty =>
+      'Keine Kategorie entspricht diesen Filtern';
+
+  @override
+  String get pantrySuppliesCategoriesFilteredEmptyBody =>
+      'Versuche eine andere Suche oder ändere den Beschreibungsfilter.';
+
+  @override
+  String get pantrySuppliesCategoriesFiltersTooltip => 'Kategorien filtern';
+
+  @override
+  String get pantrySuppliesCategoriesFilterWithDescription =>
+      'Mit Beschreibung';
+
+  @override
+  String get pantrySuppliesCategoriesFilterWithoutDescription =>
+      'Ohne Beschreibung';
+
+  @override
+  String get pantrySuppliesCategoriesRefresh => 'Kategorien aktualisieren';
+
+  @override
+  String get pantrySuppliesCategoriesSortAscending => 'Von A bis Z sortieren';
+
+  @override
+  String get pantrySuppliesCategoriesSortDescending => 'Von Z bis A sortieren';
+
+  @override
+  String get pantrySuppliesCategoriesViewTooltip => 'Kategorieansicht ändern';
+
+  @override
+  String get pantrySuppliesCategoryCreateSuccess => 'Kategorie hinzugefügt';
+
+  @override
+  String get pantrySuppliesCategoryDeleteError =>
+      'Die Kategorie konnte nicht gelöscht werden. Bitte erneut versuchen.';
+
+  @override
+  String get pantrySuppliesCategoryLabel => 'Kategorie';
+
+  @override
+  String get pantrySuppliesCategoryNameRequired =>
+      'Gib einen Kategorienamen ein.';
+
+  @override
+  String get pantrySuppliesCategoryNoDescription => 'Keine Beschreibung';
+
+  @override
+  String get pantrySuppliesCategorySaveError =>
+      'Die Kategorie konnte nicht gespeichert werden. Bitte erneut versuchen.';
+
+  @override
+  String get pantrySuppliesCategoryUpdateSuccess => 'Kategorie aktualisiert';
+
+  @override
+  String get pantrySuppliesClearFilters => 'Suche und Filter löschen';
+
+  @override
+  String get pantrySuppliesClearSearch => 'Vorratssuche löschen';
 
   @override
   String get pantrySuppliesConsumeCta => 'Verbrauchen';
@@ -6529,50 +6655,80 @@ class AppLocalizationsDe extends AppLocalizations {
   String get pantrySuppliesCreateBatchSection => 'Add initial stock (optional)';
 
   @override
-  String get pantrySuppliesCreateCta => 'Add supply';
+  String get pantrySuppliesCreateCta => 'Vorrat hinzufügen';
 
   @override
   String get pantrySuppliesCreateError =>
-      'Could not save supply. Please try again.';
+      'Vorrat konnte nicht gespeichert werden. Versuche es erneut.';
+
+  @override
+  String get pantrySuppliesCreateItemSectionBody =>
+      'Benenne den Artikel und ergänze Angaben, mit denen er eindeutig erkennbar ist.';
+
+  @override
+  String get pantrySuppliesCreateItemSectionTitle => 'Vorratsdetails';
+
+  @override
+  String get pantrySuppliesCreateNotesSectionBody =>
+      'Ergänze Einkaufs-, Nutzungs- oder Aufbewahrungshinweise für den Haushalt.';
+
+  @override
+  String get pantrySuppliesCreateNotesSectionTitle => 'Notizen';
 
   @override
   String get pantrySuppliesCreateStockHint =>
       'Bestand wird nach dem Anlegen über die Detailansicht hinzugefügt.';
 
   @override
-  String get pantrySuppliesCreateSuccess => 'Supply item added';
+  String get pantrySuppliesCreateStockSectionTitle =>
+      'Bestand wird separat verwaltet';
 
   @override
-  String get pantrySuppliesCreateTitle => 'New supply';
+  String get pantrySuppliesCreateStorageSectionBody =>
+      'Lege Ablageort, Einheit und den Grenzwert für niedrigen Bestand fest.';
+
+  @override
+  String get pantrySuppliesCreateStorageSectionTitle =>
+      'Aufbewahrung und Überwachung';
+
+  @override
+  String get pantrySuppliesCreateSuccess => 'Vorratsartikel hinzugefügt';
+
+  @override
+  String get pantrySuppliesCreateTitle => 'Neuer Vorrat';
+
+  @override
+  String get pantrySuppliesDeleteError =>
+      'Der Vorratsartikel konnte nicht gelöscht werden. Bitte erneut versuchen.';
 
   @override
   String get pantrySuppliesDeleteItemDescription =>
-      'This will remove the item and all its stock history. This cannot be undone.';
+      'Der Artikel und sein gesamter Bestandsverlauf werden gelöscht. Dies kann nicht rückgängig gemacht werden.';
 
   @override
-  String get pantrySuppliesDeleteItemMenu => 'Delete item';
+  String get pantrySuppliesDeleteItemMenu => 'Artikel löschen';
 
   @override
-  String get pantrySuppliesDeleteItemTitle => 'Delete supply item?';
+  String get pantrySuppliesDeleteItemTitle => 'Vorratsartikel löschen?';
 
   @override
-  String get pantrySuppliesDeleteSuccess => 'Supply item deleted';
+  String get pantrySuppliesDeleteSuccess => 'Vorratsartikel gelöscht';
 
   @override
-  String get pantrySuppliesDescriptionLabel => 'Description';
+  String get pantrySuppliesDescriptionLabel => 'Beschreibung';
 
   @override
-  String get pantrySuppliesDetailAddBatch => 'Add restock';
+  String get pantrySuppliesDetailAddBatch => 'Auffüllung hinzufügen';
 
   @override
-  String get pantrySuppliesDetailBatchesSection => 'Stock batches';
+  String get pantrySuppliesDetailBatchesSection => 'Bestandschargen';
 
   @override
   String get pantrySuppliesDetailError =>
-      'Could not load this supply. Please try again.';
+      'Dieser Vorrat konnte nicht geladen werden. Versuche es erneut.';
 
   @override
-  String get pantrySuppliesDetailGoBack => 'Go back';
+  String get pantrySuppliesDetailGoBack => 'Zurück';
 
   @override
   String get pantrySuppliesDetailLastConsumed => 'Zuletzt verbraucht';
@@ -6581,13 +6737,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get pantrySuppliesDetailLastRestocked => 'Zuletzt aufgefüllt';
 
   @override
-  String get pantrySuppliesDetailLoading => 'Loading supply details…';
+  String get pantrySuppliesDetailLoading => 'Vorratsdetails werden geladen…';
 
   @override
   String get pantrySuppliesDetailNever => 'Nie';
 
   @override
-  String get pantrySuppliesDetailNoBatches => 'No stock batches recorded.';
+  String get pantrySuppliesDetailNoBatches => 'Keine Bestandschargen erfasst.';
 
   @override
   String get pantrySuppliesDetailNoLocation => 'Kein Standort';
@@ -6596,11 +6752,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get pantrySuppliesDetailNoNotes => 'Keine Notizen';
 
   @override
-  String get pantrySuppliesDetailNotFound => 'Supply not found';
+  String get pantrySuppliesDetailNotFound => 'Vorrat nicht gefunden';
 
   @override
   String get pantrySuppliesDetailNotFoundBody =>
-      'This item may have been deleted.';
+      'Dieser Artikel wurde möglicherweise gelöscht.';
 
   @override
   String get pantrySuppliesDetailRefresh =>
@@ -6627,49 +6783,58 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get pantrySuppliesEditItemMenu => 'Edit item';
+  String get pantrySuppliesEditItemMenu => 'Artikel bearbeiten';
 
   @override
-  String get pantrySuppliesEditItemTitle => 'Edit supply';
+  String get pantrySuppliesEditItemTitle => 'Vorrat bearbeiten';
 
   @override
   String get pantrySuppliesEditSuccess => 'Vorrat aktualisiert';
 
   @override
-  String get pantrySuppliesEmpty => 'No supplies yet';
+  String get pantrySuppliesEmpty => 'Noch keine Vorräte';
 
   @override
   String get pantrySuppliesEmptyBody =>
-      'Add your first supply item to start tracking stock.';
+      'Füge deinen ersten Vorratsartikel hinzu, um Bestände zu verfolgen.';
 
   @override
   String get pantrySuppliesError =>
-      'Could not load supplies. Please try again.';
+      'Vorräte konnten nicht geladen werden. Versuche es erneut.';
 
   @override
   String get pantrySuppliesExpiryLabel => 'Expiry';
 
   @override
-  String get pantrySuppliesFilterApply => 'Apply filters';
+  String get pantrySuppliesFilterApply => 'Filter anwenden';
 
   @override
-  String get pantrySuppliesFilterCategory => 'Category';
+  String get pantrySuppliesFilterApplyError =>
+      'Die Filter konnten nicht angewendet werden. Bitte erneut versuchen.';
 
   @override
-  String get pantrySuppliesFilteredEmpty => 'No items match your filters';
+  String get pantrySuppliesFilterCategory => 'Kategorie';
+
+  @override
+  String get pantrySuppliesFilterClearError =>
+      'Die Suche wurde gelöscht, aber die Filter konnten nicht zurückgesetzt werden.';
+
+  @override
+  String get pantrySuppliesFilteredEmpty =>
+      'Keine Artikel entsprechen deinen Filtern';
 
   @override
   String get pantrySuppliesFilteredEmptyBody =>
-      'Try clearing filters or adjusting your search.';
+      'Lösche Filter oder passe die Suche an.';
 
   @override
-  String get pantrySuppliesFilterLocation => 'Location';
+  String get pantrySuppliesFilterLocation => 'Standort';
 
   @override
-  String get pantrySuppliesFilterLowStockOnly => 'Low stock only';
+  String get pantrySuppliesFilterLowStockOnly => 'Nur niedriger Bestand';
 
   @override
-  String get pantrySuppliesFilterReset => 'Reset filters';
+  String get pantrySuppliesFilterReset => 'Filter zurücksetzen';
 
   @override
   String get pantrySuppliesFilterSortBy => 'Sort by';
@@ -6693,79 +6858,152 @@ class AppLocalizationsDe extends AppLocalizations {
   String get pantrySuppliesFilterSortQuantity => 'Quantity';
 
   @override
-  String get pantrySuppliesFilterTitle => 'Filters';
+  String get pantrySuppliesFilterTitle => 'Filter';
 
   @override
-  String get pantrySuppliesFilterTooltip => 'Filter supplies';
+  String get pantrySuppliesFilterTooltip => 'Vorräte filtern';
 
   @override
-  String get pantrySuppliesLoading => 'Loading supplies…';
+  String pantrySuppliesIconOption(int index) {
+    return 'Symboloption $index';
+  }
 
   @override
-  String get pantrySuppliesLocationLabel => 'Location';
+  String get pantrySuppliesLoading => 'Vorräte werden geladen…';
+
+  @override
+  String get pantrySuppliesLocationLabel => 'Standort';
+
+  @override
+  String get pantrySuppliesLocationsError =>
+      'Standorte konnten nicht geladen werden. Versuche es erneut.';
 
   @override
   String get pantrySuppliesLocationsLoading => 'Standorte werden geladen…';
 
   @override
-  String get pantrySuppliesLowStockChip => 'Low stock';
+  String get pantrySuppliesLowStockChip => 'Niedriger Bestand';
 
   @override
   String get pantrySuppliesLowStockThresholdInvalid =>
       'Schwelle muss null oder höher sein';
 
   @override
-  String get pantrySuppliesLowStockThresholdLabel => 'Low stock threshold';
+  String get pantrySuppliesLowStockThresholdLabel =>
+      'Grenzwert für niedrigen Bestand';
 
   @override
   String get pantrySuppliesNameLabel => 'Name';
 
   @override
-  String get pantrySuppliesNameRequired => 'Name is required';
+  String get pantrySuppliesNameRequired => 'Name ist erforderlich';
 
   @override
-  String get pantrySuppliesNotesLabel => 'Notes';
+  String get pantrySuppliesNoIcon => 'Kein Symbol ausgewählt';
+
+  @override
+  String get pantrySuppliesNoLocations => 'Keine Standorte verfügbar';
+
+  @override
+  String get pantrySuppliesNoStockToConsume =>
+      'Es ist kein Bestand zum Verbrauchen verfügbar.';
+
+  @override
+  String get pantrySuppliesNotesLabel => 'Notizen';
 
   @override
   String get pantrySuppliesPriceLabel => 'Price';
 
   @override
-  String get pantrySuppliesQuantityLabel => 'Quantity';
+  String get pantrySuppliesQuantityLabel => 'Menge';
 
   @override
-  String get pantrySuppliesRestockDialogTitle => 'Add stock';
+  String pantrySuppliesQuantityWithUnit(String quantity, String unit) {
+    return '$quantity $unit';
+  }
+
+  @override
+  String get pantrySuppliesQuickFilterAll => 'Alle';
+
+  @override
+  String get pantrySuppliesRefreshError =>
+      'Die Vorräte konnten nicht aktualisiert werden. Bitte erneut versuchen.';
+
+  @override
+  String get pantrySuppliesRestockDialogTitle => 'Bestand hinzufügen';
 
   @override
   String get pantrySuppliesRestockError =>
-      'Could not add stock. Please try again.';
+      'Bestand konnte nicht hinzugefügt werden. Versuche es erneut.';
 
   @override
-  String get pantrySuppliesRestockSuccess => 'Stock added';
+  String get pantrySuppliesRestockSuccess => 'Bestand hinzugefügt';
 
   @override
-  String get pantrySuppliesSearchHint => 'Search supplies…';
+  String get pantrySuppliesSaveChanges => 'Änderungen speichern';
+
+  @override
+  String get pantrySuppliesSearchHint => 'Vorräte durchsuchen…';
+
+  @override
+  String get pantrySuppliesSearchLabel => 'Vorräte durchsuchen';
+
+  @override
+  String get pantrySuppliesSelectIcon => 'Vorratssymbol auswählen';
 
   @override
   String pantrySuppliesStatsLowStockLabel(int count) {
-    return '$count low';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count niedrige Bestände',
+      one: '1 niedriger Bestand',
+      zero: 'Kein niedriger Bestand',
+    );
+    return '$_temp0';
   }
 
   @override
   String pantrySuppliesStatsTotalLabel(int count) {
-    return '$count items';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel',
+      one: '1 Artikel',
+      zero: 'Keine Artikel',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get pantrySuppliesTitle => 'Supplies';
+  String get pantrySuppliesSubtitle =>
+      'Haushaltsvorräte suchen, filtern und verwalten.';
 
   @override
-  String get pantrySuppliesTotalCategoryNone => 'None';
+  String get pantrySuppliesTitle => 'Vorräte';
+
+  @override
+  String get pantrySuppliesTotalCategoryNone => 'Keine';
 
   @override
   String get pantrySuppliesTotalStock => 'Gesamtbestand';
 
   @override
-  String get pantrySuppliesUnitLabel => 'Unit';
+  String get pantrySuppliesUnitLabel => 'Einheit';
+
+  @override
+  String get pantrySuppliesViewGrid => 'Rasteransicht';
+
+  @override
+  String get pantrySuppliesViewList => 'Listenansicht';
+
+  @override
+  String get pantrySuppliesViewTable => 'Tabellenansicht';
+
+  @override
+  String pantrySuppliesVisibleCount(int count) {
+    return '$count sichtbar';
+  }
 
   @override
   String get password => 'Password';
@@ -11307,7 +11545,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get semanticsPauseSubscription => 'Pause subscription';
 
   @override
-  String get semanticsSelectTag => 'Select tag';
+  String get semanticsSelectTag => 'Kategorie auswählen';
 
   @override
   String get semanticsSwitchCollection => 'Switch collection';
@@ -12955,7 +13193,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get soldToLabel => 'Sold To';
 
   @override
-  String get sort => 'Sort';
+  String get sort => 'Sortieren';
 
   @override
   String get subItemsSectionLabel => 'Sub-items';
@@ -13835,7 +14073,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get subTrackerYearlyTotal => 'Yearly Total';
 
   @override
-  String get suppliesAddItem => 'Add Supplies Item';
+  String get suppliesAddItem => 'Vorratsartikel hinzufügen';
 
   @override
   String get suppliesCategoriesTitle => 'Supplies Categories';
@@ -13848,10 +14086,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get suppliesModuleDescription =>
-      'Manage non-food consumables and household supplies';
+      'Nicht verderbliche Verbrauchs- und Haushaltsartikel verwalten';
 
   @override
-  String get suppliesRestockAction => 'Restock';
+  String get suppliesRestockAction => 'Auffüllen';
 
   @override
   String get tabActivity => 'Activity';

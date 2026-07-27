@@ -5,6 +5,9 @@
   "actionSearch": "Suchen...",
   "addCategory": "Kategorie hinzufügen",
   "addFoodItemTooltip": "Lebensmittel hinzufügen",
+  "addSupplyCategory": "Kategorie hinzufügen",
+  "addSupplyCategoryTooltip": "Vorratskategorie hinzufügen",
+  "addSupplyItemTooltip": "Vorratsartikel hinzufügen",
   "allFood": "Alle Lebensmittel",
   "appearanceCustomAccentDefault": "[de] Default palette",
   "appearanceCustomAccentReset": "[de] Reset",
@@ -37,6 +40,7 @@
   "dashboardNoActiveShoppingList": "Keine aktive Einkaufsliste",
   "decreaseQuantityTooltip": "Menge verringern",
   "delete": "Löschen",
+  "description": "Beschreibung",
   "desktopLookupEmptyValidation": "Gib einen Barcode- oder QR-Wert ein, um fortzufahren.",
   "desktopScannerBody": "Gib auf diesem Gerät einen Barcode- oder QR-Wert manuell ein.",
   "desktopScannerTitle": "Kamerascannen ist auf Mobilgeräten verfügbar",
@@ -262,6 +266,7 @@
       }
     }
   },
+  "foodCategoriesRefresh": "Kategorien aktualisieren",
   "foodCategoriesSearchHint": "Kategorien durchsuchen",
   "foodCategoriesSortAscending": "Von A bis Z sortieren",
   "foodCategoriesSortDescending": "Von Z bis A sortieren",
@@ -277,6 +282,7 @@
   "foodCategoryEdit": "Bearbeiten",
   "foodCategoryNameRequired": "Gib einen Kategorienamen ein.",
   "foodCategoryNoDescription": "Keine Beschreibung",
+  "foodCategoryNone": "Keine Kategorie",
   "foodCategorySaveError": "Kategorie konnte nicht gespeichert werden. Versuche es erneut.",
   "foodCategoryUpdateSuccess": "Kategorie aktualisiert",
   "foodCategoryNone": "Keine Kategorie",
@@ -814,26 +820,196 @@
   "pantryBatchQtyMustBePositive": "Menge muss größer als null sein",
   "pantryBatchQtyRequired": "Menge ist erforderlich",
   "pantryBatchUpdated": "Charge aktualisiert",
+  "pantryCategoriesClearSearch": "Suche löschen",
+  "pantryCategoriesEmpty": "Noch keine Kategorien",
+  "pantryCategoriesEmptyBody": "Erstelle eine Kategorie, um deine Vorräte zu organisieren.",
+  "pantryCategoriesError": "Kategorien konnten nicht geladen werden. Versuche es erneut.",
+  "pantryCategoriesLoading": "Kategorien werden geladen…",
+  "pantryCategoriesNoResults": "Keine Kategorien entsprechen „{query}“",
+  "pantryCategoriesSearchHint": "Kategorien durchsuchen",
+  "pantryCategoriesSortByName": "Nach Name sortieren",
+  "pantryCategoriesTitle": "Vorratskategorien",
+  "pantryCategoryDeleteDescription": "„{name}“ wird entfernt. Artikel in dieser Kategorie werden anschließend keiner Kategorie zugeordnet.",
+  "pantryCategoryDeleteSuccess": "Kategorie gelöscht",
+  "pantryCategoryDeleteTitle": "Kategorie löschen?",
+  "pantryCategoryEdit": "Kategorie bearbeiten",
+  "pantrySuppliesActiveFilters": "{count, plural, =1{1 aktiver Filter} other{{count} aktive Filter}}",
+  "@pantrySuppliesActiveFilters": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pantrySuppliesBatchesEmptyBody": "Füge eine Charge hinzu, um Mengen, Preise, Losnummern und Hersteller zu verfolgen.",
+  "pantrySuppliesBatchesEmptyTitle": "Noch keine Vorratschargen",
+  "pantrySuppliesBatchesFilterAll": "Alle",
+  "pantrySuppliesBatchesFilterPriced": "Mit Preis",
+  "pantrySuppliesBatchesFilterUnpriced": "Ohne Preis",
+  "pantrySuppliesBatchesFilterWithLot": "Mit Losnummer",
+  "pantrySuppliesBatchesFilterWithManufacturer": "Mit Hersteller",
+  "pantrySuppliesBatchesSummaryPriced": "Chargen mit Preis",
+  "pantrySuppliesBatchesSummaryTotal": "Chargen insgesamt",
+  "pantrySuppliesBatchesSummaryWithLot": "Mit Losnummer",
+  "pantrySuppliesBatchesSummaryWithManufacturer": "Mit Hersteller",
+  "pantrySuppliesBatchSemantics": "{name}, Menge {quantity}",
+  "@pantrySuppliesBatchSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "pantrySuppliesBatchUnnamed": "Unbenannte Charge",
+  "pantrySuppliesCategoriesAction": "Kategorien",
+  "pantrySuppliesCategoriesCount": "{count, plural, =0{Keine Kategorien} =1{1 Kategorie} other{{count} Kategorien}}",
+  "@pantrySuppliesCategoriesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pantrySuppliesCategoriesFilterAll": "Alle",
+  "pantrySuppliesCategoriesFilteredEmpty": "Keine Kategorie entspricht diesen Filtern",
+  "pantrySuppliesCategoriesFilteredEmptyBody": "Versuche eine andere Suche oder ändere den Beschreibungsfilter.",
+  "pantrySuppliesCategoriesFiltersTooltip": "Kategorien filtern",
+  "pantrySuppliesCategoriesFilterWithDescription": "Mit Beschreibung",
+  "pantrySuppliesCategoriesFilterWithoutDescription": "Ohne Beschreibung",
+  "pantrySuppliesCategoriesRefresh": "Kategorien aktualisieren",
+  "pantrySuppliesCategoriesSortAscending": "Von A bis Z sortieren",
+  "pantrySuppliesCategoriesSortDescending": "Von Z bis A sortieren",
+  "pantrySuppliesCategoriesViewTooltip": "Kategorieansicht ändern",
+  "pantrySuppliesCategoryCreateSuccess": "Kategorie hinzugefügt",
+  "pantrySuppliesCategoryDeleteError": "Die Kategorie konnte nicht gelöscht werden. Bitte erneut versuchen.",
+  "pantrySuppliesCategoryLabel": "Kategorie",
+  "pantrySuppliesCategoryNameRequired": "Gib einen Kategorienamen ein.",
+  "pantrySuppliesCategoryNoDescription": "Keine Beschreibung",
+  "pantrySuppliesCategorySaveError": "Die Kategorie konnte nicht gespeichert werden. Bitte erneut versuchen.",
+  "pantrySuppliesCategoryUpdateSuccess": "Kategorie aktualisiert",
+  "pantrySuppliesClearFilters": "Suche und Filter löschen",
+  "pantrySuppliesClearSearch": "Vorratssuche löschen",
   "pantrySuppliesConsumeCta": "Verbrauchen",
   "pantrySuppliesConsumeError": "Bestand konnte nicht verbraucht werden",
   "pantrySuppliesConsumeQtyLabel": "Menge",
   "pantrySuppliesConsumeQtyRequired": "Gültige Menge eingeben",
   "pantrySuppliesConsumeQtyTooLarge": "Menge überschreitet verfügbaren Bestand",
   "pantrySuppliesConsumeSuccess": "Bestand verbraucht",
+  "pantrySuppliesCreateCta": "Vorrat hinzufügen",
+  "pantrySuppliesCreateError": "Vorrat konnte nicht gespeichert werden. Versuche es erneut.",
+  "pantrySuppliesCreateItemSectionBody": "Benenne den Artikel und ergänze Angaben, mit denen er eindeutig erkennbar ist.",
+  "pantrySuppliesCreateItemSectionTitle": "Vorratsdetails",
+  "pantrySuppliesCreateNotesSectionBody": "Ergänze Einkaufs-, Nutzungs- oder Aufbewahrungshinweise für den Haushalt.",
+  "pantrySuppliesCreateNotesSectionTitle": "Notizen",
   "pantrySuppliesCreateStockHint": "Bestand wird nach dem Anlegen über die Detailansicht hinzugefügt.",
+  "pantrySuppliesCreateStockSectionTitle": "Bestand wird separat verwaltet",
+  "pantrySuppliesCreateStorageSectionBody": "Lege Ablageort, Einheit und den Grenzwert für niedrigen Bestand fest.",
+  "pantrySuppliesCreateStorageSectionTitle": "Aufbewahrung und Überwachung",
+  "pantrySuppliesCreateSuccess": "Vorratsartikel hinzugefügt",
+  "pantrySuppliesCreateTitle": "Neuer Vorrat",
+  "pantrySuppliesDeleteError": "Der Vorratsartikel konnte nicht gelöscht werden. Bitte erneut versuchen.",
+  "pantrySuppliesDeleteItemDescription": "Der Artikel und sein gesamter Bestandsverlauf werden gelöscht. Dies kann nicht rückgängig gemacht werden.",
+  "pantrySuppliesDeleteItemMenu": "Artikel löschen",
+  "pantrySuppliesDeleteItemTitle": "Vorratsartikel löschen?",
+  "pantrySuppliesDeleteSuccess": "Vorratsartikel gelöscht",
+  "pantrySuppliesDescriptionLabel": "Beschreibung",
+  "pantrySuppliesDetailAddBatch": "Auffüllung hinzufügen",
+  "pantrySuppliesDetailBatchesSection": "Bestandschargen",
+  "pantrySuppliesDetailError": "Dieser Vorrat konnte nicht geladen werden. Versuche es erneut.",
+  "pantrySuppliesDetailGoBack": "Zurück",
   "pantrySuppliesDetailLastConsumed": "Zuletzt verbraucht",
   "pantrySuppliesDetailLastRestocked": "Zuletzt aufgefüllt",
+  "pantrySuppliesDetailLoading": "Vorratsdetails werden geladen…",
   "pantrySuppliesDetailNever": "Nie",
+  "pantrySuppliesDetailNoBatches": "Keine Bestandschargen erfasst.",
   "pantrySuppliesDetailNoLocation": "Kein Standort",
   "pantrySuppliesDetailNoNotes": "Keine Notizen",
+  "pantrySuppliesDetailNotFound": "Vorrat nicht gefunden",
+  "pantrySuppliesDetailNotFoundBody": "Dieser Artikel wurde möglicherweise gelöscht.",
   "pantrySuppliesDetailRefresh": "Vorratsdetails werden aktualisiert",
   "pantrySuppliesDetailStockActionsSection": "Bestandsaktionen",
   "pantrySuppliesDetailStockThreshold": "Warnung unter {threshold} {unit}",
   "pantrySuppliesDetailTotalBatches": "{count, plural, =0{Keine Chargen} =1{1 Charge} other{{count} Chargen}}",
+  "pantrySuppliesEditItemMenu": "Artikel bearbeiten",
+  "pantrySuppliesEditItemTitle": "Vorrat bearbeiten",
   "pantrySuppliesEditSuccess": "Vorrat aktualisiert",
+  "pantrySuppliesEmpty": "Noch keine Vorräte",
+  "pantrySuppliesEmptyBody": "Füge deinen ersten Vorratsartikel hinzu, um Bestände zu verfolgen.",
+  "pantrySuppliesError": "Vorräte konnten nicht geladen werden. Versuche es erneut.",
+  "pantrySuppliesFilterApply": "Filter anwenden",
+  "pantrySuppliesFilterApplyError": "Die Filter konnten nicht angewendet werden. Bitte erneut versuchen.",
+  "pantrySuppliesFilterCategory": "Kategorie",
+  "pantrySuppliesFilterClearError": "Die Suche wurde gelöscht, aber die Filter konnten nicht zurückgesetzt werden.",
+  "pantrySuppliesFilteredEmpty": "Keine Artikel entsprechen deinen Filtern",
+  "pantrySuppliesFilteredEmptyBody": "Lösche Filter oder passe die Suche an.",
+  "pantrySuppliesFilterLocation": "Standort",
+  "pantrySuppliesFilterLowStockOnly": "Nur niedriger Bestand",
+  "pantrySuppliesFilterReset": "Filter zurücksetzen",
+  "pantrySuppliesFilterTitle": "Filter",
+  "pantrySuppliesFilterTooltip": "Vorräte filtern",
+  "pantrySuppliesIconOption": "Symboloption {index}",
+  "@pantrySuppliesIconOption": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "pantrySuppliesLoading": "Vorräte werden geladen…",
+  "pantrySuppliesLocationLabel": "Standort",
+  "pantrySuppliesLocationsError": "Standorte konnten nicht geladen werden. Versuche es erneut.",
   "pantrySuppliesLocationsLoading": "Standorte werden geladen…",
+  "pantrySuppliesLowStockChip": "Niedriger Bestand",
   "pantrySuppliesLowStockThresholdInvalid": "Schwelle muss null oder höher sein",
+  "pantrySuppliesLowStockThresholdLabel": "Grenzwert für niedrigen Bestand",
+  "pantrySuppliesNameLabel": "Name",
+  "pantrySuppliesNameRequired": "Name ist erforderlich",
+  "pantrySuppliesNoIcon": "Kein Symbol ausgewählt",
+  "pantrySuppliesNoLocations": "Keine Standorte verfügbar",
+  "pantrySuppliesNoStockToConsume": "Es ist kein Bestand zum Verbrauchen verfügbar.",
+  "pantrySuppliesNotesLabel": "Notizen",
+  "pantrySuppliesQuantityLabel": "Menge",
+  "pantrySuppliesQuantityWithUnit": "{quantity} {unit}",
+  "@pantrySuppliesQuantityWithUnit": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "pantrySuppliesQuickFilterAll": "Alle",
+  "pantrySuppliesRefreshError": "Die Vorräte konnten nicht aktualisiert werden. Bitte erneut versuchen.",
+  "pantrySuppliesRestockDialogTitle": "Bestand hinzufügen",
+  "pantrySuppliesRestockError": "Bestand konnte nicht hinzugefügt werden. Versuche es erneut.",
+  "pantrySuppliesRestockSuccess": "Bestand hinzugefügt",
+  "pantrySuppliesSaveChanges": "Änderungen speichern",
+  "pantrySuppliesSearchHint": "Vorräte durchsuchen…",
+  "pantrySuppliesSearchLabel": "Vorräte durchsuchen",
+  "pantrySuppliesSelectIcon": "Vorratssymbol auswählen",
+  "pantrySuppliesStatsLowStockLabel": "{count, plural, =0{Kein niedriger Bestand} =1{1 niedriger Bestand} other{{count} niedrige Bestände}}",
+  "pantrySuppliesStatsTotalLabel": "{count, plural, =0{Keine Artikel} =1{1 Artikel} other{{count} Artikel}}",
+  "pantrySuppliesSubtitle": "Haushaltsvorräte suchen, filtern und verwalten.",
+  "pantrySuppliesTitle": "Vorräte",
+  "pantrySuppliesTotalCategoryNone": "Keine",
   "pantrySuppliesTotalStock": "Gesamtbestand",
+  "pantrySuppliesUnitLabel": "Einheit",
+  "pantrySuppliesViewGrid": "Rasteransicht",
+  "pantrySuppliesViewList": "Listenansicht",
+  "pantrySuppliesViewTable": "Tabellenansicht",
+  "pantrySuppliesVisibleCount": "{count} sichtbar",
+  "@pantrySuppliesVisibleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "price": "Preis",
   "printingAutoArchiveEmpty": "Leere Spulen automatisch archivieren",
   "printingAutoArchiveExplanation": "Wenn eine Spule leer ist, wird sie automatisch archiviert. Du kannst sie weiterhin manuell zurückholen.",
@@ -1954,10 +2130,14 @@
   "requiresConnectionRetry": "Erneut versuchen",
   "requiresConnectionTitle": "Verbindung erforderlich",
   "retry": "Wiederholen",
+  "save": "Speichern",
+  "scan": "Scannen",
+  "scanBarcode": "Barcode scannen",
   "scanInstruction": "Richte die Kamera auf einen QR-Code oder Barcode",
   "scannerManualEntryHint": "Barcode- oder QR-Wert eingeben",
   "scannerManualEntrySubmit": "Suchen",
   "scanTitle": "Scannen",
+  "semanticsSelectTag": "Kategorie auswählen",
   "save": "Speichern",
   "scan": "Scannen",
   "scanBarcode": "Barcode scannen",
@@ -2816,6 +2996,7 @@
   "@shoppingUploadPhoto": {
     "description": "Upload a photo for a shopping item"
   },
+  "sort": "Sortieren",
   "subscriptionNextBilling": "Nächste: {date}",
   "subscriptionsAdd": "Abonnement hinzufügen",
   "subscriptionsAll": "Alle Abonnements",
@@ -2878,6 +3059,9 @@
   "subTrackerNoMatchesBody": "Try adjusting your search or filters. (DE)",
   "subTrackerNoMatchesTitle": "No subscriptions found (DE)",
   "subTrackerViewMode": "View Mode (DE)",
+  "suppliesAddItem": "Vorratsartikel hinzufügen",
+  "suppliesModuleDescription": "Nicht verderbliche Verbrauchs- und Haushaltsartikel verwalten",
+  "suppliesRestockAction": "Auffüllen",
   "templatesDeleteAction": "Vorlage löschen",
   "templatesDeleteConfirmAction": "Vorlage löschen",
   "templatesDeleteConfirmCancel": "Vorlage behalten",

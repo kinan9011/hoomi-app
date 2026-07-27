@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class SupplyIconPicker extends StatelessWidget {
   const SupplyIconPicker({
@@ -13,52 +14,68 @@ class SupplyIconPicker extends StatelessWidget {
   final ValueChanged<String> onChanged;
 
   static const List<String> _icons = [
-    '\u{1F4E6}', // 📦 package
-    '\u{1F9F4}', // 🧴 lotion bottle
-    '\u{1F9F7}', // 🧷 safety pin
-    '\u{1F9F9}', // 🧹 broom
-    '\u{1F9FA}', // 🧺 basket
-    '\u{1F9FB}', // 🧻 roll of paper
-    '\u{1F9FC}', // 🧼 soap
-    '\u{1F9FD}', // 🧽 sponge
-    '\u{1F527}', // 🔧 wrench
-    '\u{1F528}', // 🔨 hammer
-    '\u{1F529}', // 🧯 fire extinguisher
-    '\u{1F4A1}', // 💡 light bulb
-    '\u{1F526}', // 🔦 flashlight
-    '\u{1F381}', // 🎁 wrapped gift
-    '\u{1F4CE}', // 📎 paperclip
-    '\u{1F4CC}', // 📌 pushpin
-    '\u{1F4D0}', // 📐 triangular ruler
-    '\u{1F4D6}', // 📖 open book
-    '\u{1F4DA}', // 📚 books
-    '\u{1F50B}', // 🔋 battery
-    '\u{1F56F}', // 🕯 candle
-    '\u{1F5DE}', // 🗞 rolled-up newspaper
+    '\u{1F4E6}',
+    '\u{1F9F4}',
+    '\u{1F9F7}',
+    '\u{1F9F9}',
+    '\u{1F9FA}',
+    '\u{1F9FB}',
+    '\u{1F9FC}',
+    '\u{1F9FD}',
+    '\u{1F527}',
+    '\u{1F528}',
+    '\u{1F9EF}',
+    '\u{1F4A1}',
+    '\u{1F526}',
+    '\u{1F381}',
+    '\u{1F4CE}',
+    '\u{1F4CC}',
+    '\u{1F4D0}',
+    '\u{1F4D6}',
+    '\u{1F4DA}',
+    '\u{1F50B}',
+    '\u{1F56F}',
+    '\u{1F5DE}',
   ];
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final hasValue = value.isNotEmpty;
-    final colors = Theme.of(context).colorScheme;
+    final colorScheme = Theme.of(context).colorScheme;
+
     return Semantics(
       button: true,
-      label: 'Icon',
-      child: InkWell(
-        onTap: () => _show(context),
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-        child: Container(
-          width: 56,
-          height: 56,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: hasValue ? colors.surfaceContainerHighest : colors.surface,
-            border: Border.all(color: colors.outlineVariant),
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-          ),
-          child: Text(
-            hasValue ? value : '\u{1F4E6}',
-            style: const TextStyle(fontSize: 28),
+      label: l10n.pantrySuppliesSelectIcon,
+      value: hasValue ? value : l10n.pantrySuppliesNoIcon,
+      child: Tooltip(
+        message: l10n.pantrySuppliesSelectIcon,
+        child: InkWell(
+          onTap: () => _show(context),
+          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minWidth: 56, minHeight: 56),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: hasValue
+                    ? colorScheme.primaryContainer
+                    : colorScheme.surfaceContainerLow,
+                border: Border.all(
+                  color: hasValue
+                      ? colorScheme.primary
+                      : colorScheme.outlineVariant,
+                ),
+                borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+              ),
+              child: Center(
+                child: hasValue
+                    ? Text(value, style: const TextStyle(fontSize: 28))
+                    : Icon(
+                        Icons.add_reaction_outlined,
+                        color: colorScheme.onSurfaceVariant,
+                      ),
+              ),
+            ),
           ),
         ),
       ),
@@ -69,10 +86,9 @@ class SupplyIconPicker extends StatelessWidget {
     final picked = await showModalBottomSheet<String>(
       context: context,
       isScrollControlled: true,
-      constraints: const BoxConstraints(maxWidth: 600),
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
+      useSafeArea: true,
+      constraints: const BoxConstraints(maxWidth: 640),
+      showDragHandle: true,
       builder: (_) => _IconGrid(icons: _icons, selected: value),
     );
     if (picked != null) {
@@ -89,61 +105,114 @@ class _IconGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final colorScheme = Theme.of(context).colorScheme;
+
     return DraggableScrollableSheet(
       expand: false,
-      initialChildSize: 0.6,
-      minChildSize: 0.4,
-      maxChildSize: 0.9,
-      builder: (context, controller) => GridView.builder(
-        controller: controller,
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 6,
-          mainAxisSpacing: HoomiSpacing.sm,
-          crossAxisSpacing: HoomiSpacing.sm,
-        ),
-        itemCount: icons.length + 1,
-        itemBuilder: (_, i) {
-          if (i == 0) {
-            return InkWell(
-              onTap: () => Navigator.of(context).pop(''),
-              borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-              child: Container(
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  border: Border.all(
-                    color: Theme.of(context).colorScheme.outlineVariant,
-                  ),
-                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                ),
-                child: const Icon(Icons.block, size: 24),
+      initialChildSize: 0.62,
+      minChildSize: 0.36,
+      maxChildSize: 0.92,
+      builder: (context, controller) {
+        return CustomScrollView(
+          controller: controller,
+          slivers: [
+            SliverPadding(
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                HoomiSpacing.md,
+                HoomiSpacing.xs,
+                HoomiSpacing.md,
+                HoomiSpacing.sm,
               ),
-            );
-          }
-          final emoji = icons[i - 1];
-          final isSelected = emoji == selected;
-          return InkWell(
-            onTap: () => Navigator.of(context).pop(emoji),
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-            child: Container(
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: isSelected
-                    ? Theme.of(context).colorScheme.primaryContainer
-                    : null,
-                border: Border.all(
-                  color: isSelected
-                      ? Theme.of(context).colorScheme.primary
-                      : Theme.of(context).colorScheme.outlineVariant,
-                  width: isSelected ? 2 : 1,
+              sliver: SliverToBoxAdapter(
+                child: Text(
+                  l10n.foodIconPickerTitle,
+                  style: Theme.of(context).textTheme.headlineSmall,
                 ),
-                borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
               ),
-              child: Text(emoji, style: const TextStyle(fontSize: 28)),
             ),
-          );
-        },
-      ),
+            SliverPadding(
+              padding: const EdgeInsetsDirectional.symmetric(
+                horizontal: HoomiSpacing.md,
+              ),
+              sliver: SliverToBoxAdapter(
+                child: ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: Icon(
+                    selected.isEmpty
+                        ? Icons.check_circle
+                        : Icons.block_outlined,
+                    color: selected.isEmpty
+                        ? colorScheme.primary
+                        : colorScheme.onSurfaceVariant,
+                  ),
+                  title: Text(l10n.foodClearIcon),
+                  onTap: () => Navigator.of(context).pop(''),
+                ),
+              ),
+            ),
+            SliverPadding(
+              padding: const EdgeInsets.all(HoomiSpacing.md),
+              sliver: SliverLayoutBuilder(
+                builder: (context, constraints) {
+                  final crossAxisCount = switch (constraints.crossAxisExtent) {
+                    < 320 => 4,
+                    < 480 => 5,
+                    _ => 7,
+                  };
+                  return SliverGrid(
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: crossAxisCount,
+                      mainAxisSpacing: HoomiSpacing.sm,
+                      crossAxisSpacing: HoomiSpacing.sm,
+                    ),
+                    delegate: SliverChildBuilderDelegate(
+                      (context, index) {
+                        final emoji = icons[index];
+                        final isSelected = emoji == selected;
+                        return Semantics(
+                          button: true,
+                          selected: isSelected,
+                          label: l10n.pantrySuppliesIconOption(index + 1),
+                          child: InkWell(
+                            onTap: () => Navigator.of(context).pop(emoji),
+                            borderRadius: BorderRadius.circular(
+                              HoomiSpacing.radiusMd,
+                            ),
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                color: isSelected
+                                    ? colorScheme.primaryContainer
+                                    : colorScheme.surfaceContainerLow,
+                                border: Border.all(
+                                  color: isSelected
+                                      ? colorScheme.primary
+                                      : colorScheme.outlineVariant,
+                                  width: isSelected ? 2 : 1,
+                                ),
+                                borderRadius: BorderRadius.circular(
+                                  HoomiSpacing.radiusMd,
+                                ),
+                              ),
+                              child: Center(
+                                child: Text(
+                                  emoji,
+                                  style: const TextStyle(fontSize: 28),
+                                ),
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                      childCount: icons.length,
+                    ),
+                  );
+                },
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }

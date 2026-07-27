@@ -173,13 +173,13 @@ final Map<String, ScreenFactory> screenFactories = {
       FoodItemCreateScreen(itemId: s.pathParameters['id']!),
   'pantryFoodItemAudit': (c, s) =>
       FoodAuditScreen(itemId: s.pathParameters['id'], showAppBar: true,),
-  'pantrySupplies': (c, s) => const SuppliesListScreen(),
+  'pantrySupplies': (c, s) => const SuppliesListScreen(showAppBar: false,),
   'pantrySuppliesNew': (c, s) => const SupplyItemCreateScreen(),
-  'pantrySuppliesCategories': (c, s) => const SuppliesCategoriesScreen(),
+  'pantrySuppliesCategories': (c, s) => const SuppliesCategoriesScreen(showAppBar: true,),
   'pantrySuppliesDetail': (c, s) =>
       SupplyItemDetailScreen(itemId: s.pathParameters['id']!),
   'pantrySuppliesBatches': (c, s) =>
-      SuppliesBatchesScreen(itemId: s.pathParameters['id']!),
+      SuppliesBatchesScreen(itemId: s.pathParameters['id']!,showAppBar: true,),
   'pantrySuppliesEdit': (c, s) =>
       SupplyItemCreateScreen(initial: s.extra as SupplyItemOut?),
   'shoppingRoot': (c, s) {

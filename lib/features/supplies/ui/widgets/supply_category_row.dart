@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../../../l10n/app_localizations.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../models/supplies_models.dart';
 
 class SupplyCategoryRow extends StatelessWidget {
@@ -25,133 +25,150 @@ class SupplyCategoryRow extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.extension<HoomiColors>()!;
     final colorScheme = theme.colorScheme;
-    final textTheme = theme.textTheme;
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final isDesktop = constraints.maxWidth > 600;
+        final showInlineActions = constraints.maxWidth >= 720;
 
-        return Card(
-          elevation: 0,
-          margin: const EdgeInsets.symmetric(
-            horizontal: HoomiSpacing.md,
-            vertical: HoomiSpacing.xs,
-          ),
+        return Material(
+          color: colorScheme.surface,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-            side: BorderSide(
-              color: colorScheme.outlineVariant.withOpacity(0.5),
-            ),
+            side: BorderSide(color: colorScheme.outlineVariant),
           ),
           clipBehavior: Clip.antiAlias,
-          color: colorScheme.surface,
           child: InkWell(
             onTap: onTap,
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
-              child: ListTile(
-                leading: CircleAvatar(
-                  backgroundColor: colorScheme.primaryContainer,
-                  foregroundColor: colorScheme.onPrimaryContainer,
-                  child: const Icon(Icons.category_outlined),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 76),
+              child: Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(
+                  HoomiSpacing.md,
+                  HoomiSpacing.sm,
+                  HoomiSpacing.sm,
+                  HoomiSpacing.sm,
                 ),
-                title: Text(
-                  category.name,
-                  style: textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                subtitle: category.description.isNotEmpty
-                    ? Padding(
-                        padding: const EdgeInsets.only(top: HoomiSpacing.xs),
-                        child: Text(
-                          category.description,
-                          style: textTheme.bodySmall?.copyWith(
-                            color: colors.inkSoft,
-                          ),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
+                child: Row(
+                  children: [
+                    Container(
+                      width: 48,
+                      height: 48,
+                      decoration: BoxDecoration(
+                        color: colorScheme.primaryContainer,
+                        borderRadius: BorderRadius.circular(
+                          HoomiSpacing.radiusMd,
                         ),
-                      )
-                    : null,
-                trailing: isDesktop
-                    ? Row(
+                      ),
+                      child: Icon(
+                        Icons.category_outlined,
+                        color: colorScheme.onPrimaryContainer,
+                      ),
+                    ),
+                    const SizedBox(width: HoomiSpacing.md),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          IconButton(
-                            icon: const Icon(Icons.edit_outlined),
-                            tooltip: l10n.pantryCategoryEdit,
-                            onPressed: onEdit,
-                            style: IconButton.styleFrom(
-                              foregroundColor: colorScheme.primary,
+                          Text(
+                            category.name,
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w700,
                             ),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
                           ),
-                          const SizedBox(width: HoomiSpacing.sm),
-                          IconButton(
-                            icon: const Icon(Icons.delete_outline),
-                            tooltip: l10n.pantryCategoryDeleteTitle,
-                            onPressed: onDelete,
-                            style: IconButton.styleFrom(
-                              foregroundColor: colors.danger,
+                          if (category.description.isNotEmpty) ...[
+                            const SizedBox(height: HoomiSpacing.xs),
+                            Text(
+                              category.description,
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                color: colors.inkSoft,
+                              ),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
                             ),
-                          ),
+                          ],
                         ],
-                      )
-                    : PopupMenuButton<_CategoryAction>(
+                      ),
+                    ),
+                    const SizedBox(width: HoomiSpacing.sm),
+                    if (showInlineActions) ...[
+                      IconButton(
+                        icon: const Icon(Icons.edit_outlined),
+                        tooltip: l10n.pantryCategoryEdit,
+                        onPressed: onEdit,
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.delete_outline),
+                        tooltip: l10n.pantryCategoryDeleteTitle,
+                        color: colors.danger,
+                        onPressed: onDelete,
+                      ),
+                    ] else
+                      PopupMenuButton<_CategoryAction>(
+                        tooltip: l10n.actions,
                         icon: const Icon(Icons.more_vert),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(
-                            HoomiSpacing.radiusMd,
-                          ),
-                        ),
                         onSelected: (action) {
                           switch (action) {
                             case _CategoryAction.edit:
                               onEdit();
+                              break;
                             case _CategoryAction.delete:
                               onDelete();
+                              break;
                           }
                         },
                         itemBuilder: (_) => [
                           PopupMenuItem(
                             value: _CategoryAction.edit,
-                            child: Row(
-                              children: [
-                                Icon(
-                                  Icons.edit_outlined,
-                                  size: 20,
-                                  color: colorScheme.onSurface,
-                                ),
-                                const SizedBox(width: HoomiSpacing.sm),
-                                Text(l10n.pantryCategoryEdit),
-                              ],
+                            child: _MenuRow(
+                              icon: Icons.edit_outlined,
+                              label: l10n.pantryCategoryEdit,
                             ),
                           ),
                           PopupMenuItem(
                             value: _CategoryAction.delete,
-                            child: Row(
-                              children: [
-                                Icon(
-                                  Icons.delete_outline,
-                                  size: 20,
-                                  color: colors.danger,
-                                ),
-                                const SizedBox(width: HoomiSpacing.sm),
-                                Text(
-                                  l10n.pantryCategoryDeleteTitle,
-                                  style: TextStyle(color: colors.danger),
-                                ),
-                              ],
+                            child: _MenuRow(
+                              icon: Icons.delete_outline,
+                              label: l10n.pantryCategoryDeleteTitle,
+                              color: colors.danger,
                             ),
                           ),
                         ],
                       ),
+                  ],
+                ),
               ),
             ),
           ),
         );
       },
+    );
+  }
+}
+
+class _MenuRow extends StatelessWidget {
+  const _MenuRow({required this.icon, required this.label, this.color});
+
+  final IconData icon;
+  final String label;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) {
+    final foreground = color ?? Theme.of(context).colorScheme.onSurface;
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 48),
+      child: Row(
+        children: [
+          Icon(icon, size: 20, color: foreground),
+          const SizedBox(width: HoomiSpacing.sm),
+          Expanded(
+            child: Text(label, style: TextStyle(color: foreground)),
+          ),
+        ],
+      ),
     );
   }
 }

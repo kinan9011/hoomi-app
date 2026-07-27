@@ -24,11 +24,115 @@ class _SuppliesColumnsSheetState extends State<SuppliesColumnsSheet> {
   @override
   void initState() {
     super.initState();
-    _selectedColumns = Set.from(widget.initialColumns);
+    _selectedColumns = Set<SupplyTableColumn>.from(widget.initialColumns);
+    _selectedColumns.add(SupplyTableColumn.name);
   }
 
-  String _getColumnName(SupplyTableColumn column) {
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final viewInsets = MediaQuery.viewInsetsOf(context);
+
+    return SafeArea(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 640),
+        child: Padding(
+          padding: EdgeInsetsDirectional.only(bottom: viewInsets.bottom),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(
+                  HoomiSpacing.md,
+                  HoomiSpacing.sm,
+                  HoomiSpacing.sm,
+                  HoomiSpacing.xs,
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        l10n.foodColumnsTitle,
+                        style: Theme.of(context).textTheme.headlineSmall,
+                      ),
+                    ),
+                    IconButton(
+                      tooltip: l10n.commonClose,
+                      icon: const Icon(Icons.close),
+                      onPressed: () => Navigator.of(context).pop(),
+                    ),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsetsDirectional.symmetric(
+                  horizontal: HoomiSpacing.md,
+                ),
+                child: Text(
+                  l10n.foodColumnsDescription,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+              const SizedBox(height: HoomiSpacing.sm),
+              Flexible(
+                child: ListView.builder(
+                  shrinkWrap: true,
+                  padding: const EdgeInsetsDirectional.symmetric(
+                    horizontal: HoomiSpacing.sm,
+                  ),
+                  itemCount: SupplyTableColumn.values.length,
+                  itemBuilder: (context, index) {
+                    final column = SupplyTableColumn.values[index];
+                    final selected = _selectedColumns.contains(column);
+                    final isRequired = column == SupplyTableColumn.name;
+                    return CheckboxListTile(
+                      title: Text(_getColumnName(column, l10n)),
+                      subtitle: isRequired
+                          ? Text(l10n.foodColumnsNameRequired)
+                          : null,
+                      value: selected,
+                      onChanged: isRequired
+                          ? null
+                          : (value) {
+                              setState(() {
+                                if (value == true) {
+                                  _selectedColumns.add(column);
+                                } else {
+                                  _selectedColumns.remove(column);
+                                }
+                              });
+                            },
+                      controlAffinity: ListTileControlAffinity.leading,
+                    );
+                  },
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(HoomiSpacing.md),
+                child: FilledButton(
+                  onPressed: () {
+                    widget.onApply(
+                      Set<SupplyTableColumn>.unmodifiable(_selectedColumns),
+                    );
+                    Navigator.of(context).pop();
+                  },
+                  child: Text(l10n.foodFilterApply),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  String _getColumnName(
+    SupplyTableColumn column,
+    AppLocalizations l10n,
+  ) {
     switch (column) {
       case SupplyTableColumn.name:
         return l10n.name;
@@ -43,74 +147,5 @@ class _SuppliesColumnsSheetState extends State<SuppliesColumnsSheet> {
       case SupplyTableColumn.expiry:
         return l10n.expiry;
     }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return SafeArea(
-      child: Padding(
-        padding: EdgeInsets.only(
-          bottom: MediaQuery.of(context).viewInsets.bottom,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                HoomiSpacing.md,
-                HoomiSpacing.md,
-                HoomiSpacing.md,
-                0,
-              ),
-              child: Row(
-                children: [
-                  Text(
-                    'Select Columns',
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                  const Spacer(),
-                  IconButton(
-                    icon: const Icon(Icons.close),
-                    onPressed: () => Navigator.of(context).pop(),
-                  ),
-                ],
-              ),
-            ),
-            const Divider(),
-            Flexible(
-              child: ListView(
-                shrinkWrap: true,
-                children: SupplyTableColumn.values.map((col) {
-                  return CheckboxListTile(
-                    title: Text(_getColumnName(col)),
-                    value: _selectedColumns.contains(col),
-                    onChanged: (selected) {
-                      setState(() {
-                        if (selected == true) {
-                          _selectedColumns.add(col);
-                        } else if (_selectedColumns.length > 1) {
-                          _selectedColumns.remove(col);
-                        }
-                      });
-                    },
-                  );
-                }).toList(),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(HoomiSpacing.md),
-              child: FilledButton(
-                onPressed: () {
-                  widget.onApply(_selectedColumns);
-                  Navigator.of(context).pop();
-                },
-                child: Text(AppLocalizations.of(context)!.foodFilterApply),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
   }
 }

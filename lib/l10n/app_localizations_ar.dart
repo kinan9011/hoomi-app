@@ -74,13 +74,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get addItemPhotoTooltip => 'إضافة صورة';
 
   @override
-  String get addSupplyCategory => 'Add category';
+  String get addSupplyCategory => 'إضافة فئة';
 
   @override
-  String get addSupplyCategoryTooltip => 'Add supply category';
+  String get addSupplyCategoryTooltip => 'إضافة فئة للمستلزمات';
 
   @override
-  String get addSupplyItemTooltip => 'Add supply item';
+  String get addSupplyItemTooltip => 'إضافة عنصر مستلزمات';
 
   @override
   String get adminAddTier => 'إضافة مستوى';
@@ -3546,19 +3546,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get foodCategoryNoDescription => 'لا يوجد وصف';
 
   @override
+  String get foodCategoryNone => 'بدون فئة';
+
+  @override
   String get foodCategorySaveError => 'تعذّر حفظ الفئة. حاول مرة أخرى.';
 
   @override
   String get foodCategoryUpdateSuccess => 'تم تحديث الفئة';
 
   @override
-  String get foodCategoryNone => 'بدون فئة';
-
-  @override
   String get foodClearDate => 'مسح التاريخ';
 
   @override
   String get foodClearFilters => 'مسح البحث وإعادة ضبط عوامل التصفية';
+
+  @override
+  String get foodClearIcon => 'إزالة الرمز';
 
   @override
   String get foodColumnsDescription => 'اختر المعلومات التي تظهر في الجدول.';
@@ -3568,9 +3571,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get foodColumnsTitle => 'أعمدة الجدول';
-
-  @override
-  String get foodClearIcon => 'إزالة الرمز';
 
   @override
   String get foodConsumeAction => 'استهلاك';
@@ -3984,6 +3984,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get foodNameLabel => 'الاسم';
 
   @override
+  String get foodNameRequired => 'أدخل اسمًا';
+
+  @override
   String get foodNoCategory => 'بدون فئة';
 
   @override
@@ -3991,9 +3994,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get foodNoExpiryDate => 'لا يوجد تاريخ انتهاء';
-
-  @override
-  String get foodNameRequired => 'أدخل اسمًا';
 
   @override
   String get foodNoExpiryItems => 'لا توجد مواد غذائية لها تاريخ انتهاء.';
@@ -6409,49 +6409,47 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pantryBatchUpdated => 'تم تحديث الدفعة';
 
   @override
-  String get pantryCategoriesClearSearch => 'Clear search';
+  String get pantryCategoriesClearSearch => 'مسح البحث';
 
   @override
-  String get pantryCategoriesEmpty => 'No categories yet';
+  String get pantryCategoriesEmpty => 'لا توجد فئات بعد';
 
   @override
-  String get pantryCategoriesEmptyBody =>
-      'Create a category to organise your supplies.';
+  String get pantryCategoriesEmptyBody => 'أنشئ فئة لتنظيم مستلزماتك.';
 
   @override
-  String get pantryCategoriesError =>
-      'Could not load categories. Please try again.';
+  String get pantryCategoriesError => 'تعذر تحميل الفئات. حاول مرة أخرى.';
 
   @override
-  String get pantryCategoriesLoading => 'Loading categories…';
+  String get pantryCategoriesLoading => 'جارٍ تحميل الفئات…';
 
   @override
   String pantryCategoriesNoResults(String query) {
-    return 'No categories match \"$query\"';
+    return 'لا توجد فئات تطابق «$query»';
   }
 
   @override
-  String get pantryCategoriesSearchHint => 'Search categories';
+  String get pantryCategoriesSearchHint => 'البحث في الفئات';
 
   @override
-  String get pantryCategoriesSortByName => 'Sort by name';
+  String get pantryCategoriesSortByName => 'الترتيب حسب الاسم';
 
   @override
-  String get pantryCategoriesTitle => 'Supply categories';
+  String get pantryCategoriesTitle => 'فئات المستلزمات';
 
   @override
   String pantryCategoryDeleteDescription(String name) {
-    return '\"$name\" will be removed. Items in this category will become uncategorised.';
+    return 'ستتم إزالة «$name». وستصبح العناصر في هذه الفئة بلا فئة.';
   }
 
   @override
-  String get pantryCategoryDeleteSuccess => 'Category deleted';
+  String get pantryCategoryDeleteSuccess => 'تم حذف الفئة';
 
   @override
-  String get pantryCategoryDeleteTitle => 'Delete category?';
+  String get pantryCategoryDeleteTitle => 'حذف الفئة؟';
 
   @override
-  String get pantryCategoryEdit => 'Edit category';
+  String get pantryCategoryEdit => 'تعديل الفئة';
 
   @override
   String get pantryExpiryEmpty => 'No items expiring soon';
@@ -6466,10 +6464,140 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pantrySnapshotTitle => 'Pantry Snapshot';
 
   @override
-  String get pantrySuppliesCategoriesAction => 'Categories';
+  String pantrySuppliesActiveFilters(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عامل تصفية نشط',
+      many: '$count عامل تصفية نشط',
+      few: '$count عوامل تصفية نشطة',
+      two: 'عاملا تصفية نشطان',
+      one: 'عامل تصفية نشط واحد',
+      zero: 'لا توجد عوامل تصفية نشطة',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get pantrySuppliesCategoryLabel => 'Category';
+  String get pantrySuppliesBatchesEmptyBody =>
+      'أضف دفعة لتتبع الكميات والأسعار وأرقام التشغيلات والمصنّعين.';
+
+  @override
+  String get pantrySuppliesBatchesEmptyTitle => 'لا توجد دفعات مستلزمات بعد';
+
+  @override
+  String get pantrySuppliesBatchesFilterAll => 'الكل';
+
+  @override
+  String get pantrySuppliesBatchesFilterPriced => 'بسعر';
+
+  @override
+  String get pantrySuppliesBatchesFilterUnpriced => 'بدون سعر';
+
+  @override
+  String get pantrySuppliesBatchesFilterWithLot => 'مع رقم تشغيلة';
+
+  @override
+  String get pantrySuppliesBatchesFilterWithManufacturer => 'مع مصنّع';
+
+  @override
+  String get pantrySuppliesBatchesSummaryPriced => 'دفعات مسعّرة';
+
+  @override
+  String get pantrySuppliesBatchesSummaryTotal => 'إجمالي الدفعات';
+
+  @override
+  String get pantrySuppliesBatchesSummaryWithLot => 'مع رقم تشغيلة';
+
+  @override
+  String get pantrySuppliesBatchesSummaryWithManufacturer => 'مع مصنّع';
+
+  @override
+  String pantrySuppliesBatchSemantics(String name, String quantity) {
+    return '$name، الكمية $quantity';
+  }
+
+  @override
+  String get pantrySuppliesBatchUnnamed => 'دفعة بلا اسم';
+
+  @override
+  String get pantrySuppliesCategoriesAction => 'الفئات';
+
+  @override
+  String pantrySuppliesCategoriesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count فئة',
+      many: '$count فئة',
+      few: '$count فئات',
+      two: 'فئتان',
+      one: 'فئة واحدة',
+      zero: 'لا توجد فئات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pantrySuppliesCategoriesFilterAll => 'الكل';
+
+  @override
+  String get pantrySuppliesCategoriesFilteredEmpty =>
+      'لا توجد فئات تطابق عوامل التصفية';
+
+  @override
+  String get pantrySuppliesCategoriesFilteredEmptyBody =>
+      'جرّب بحثًا آخر أو غيّر عامل تصفية الوصف.';
+
+  @override
+  String get pantrySuppliesCategoriesFiltersTooltip => 'تصفية الفئات';
+
+  @override
+  String get pantrySuppliesCategoriesFilterWithDescription => 'مع وصف';
+
+  @override
+  String get pantrySuppliesCategoriesFilterWithoutDescription => 'بدون وصف';
+
+  @override
+  String get pantrySuppliesCategoriesRefresh => 'تحديث الفئات';
+
+  @override
+  String get pantrySuppliesCategoriesSortAscending => 'الترتيب من أ إلى ي';
+
+  @override
+  String get pantrySuppliesCategoriesSortDescending => 'الترتيب من ي إلى أ';
+
+  @override
+  String get pantrySuppliesCategoriesViewTooltip => 'تغيير عرض الفئات';
+
+  @override
+  String get pantrySuppliesCategoryCreateSuccess => 'تمت إضافة الفئة';
+
+  @override
+  String get pantrySuppliesCategoryDeleteError =>
+      'تعذر حذف الفئة. حاول مرة أخرى.';
+
+  @override
+  String get pantrySuppliesCategoryLabel => 'الفئة';
+
+  @override
+  String get pantrySuppliesCategoryNameRequired => 'أدخل اسم الفئة.';
+
+  @override
+  String get pantrySuppliesCategoryNoDescription => 'لا يوجد وصف';
+
+  @override
+  String get pantrySuppliesCategorySaveError =>
+      'تعذر حفظ الفئة. حاول مرة أخرى.';
+
+  @override
+  String get pantrySuppliesCategoryUpdateSuccess => 'تم تحديث الفئة';
+
+  @override
+  String get pantrySuppliesClearFilters => 'مسح البحث وعوامل التصفية';
+
+  @override
+  String get pantrySuppliesClearSearch => 'مسح بحث المستلزمات';
 
   @override
   String get pantrySuppliesConsumeCta => 'استهلاك';
@@ -6493,50 +6621,79 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pantrySuppliesCreateBatchSection => 'Add initial stock (optional)';
 
   @override
-  String get pantrySuppliesCreateCta => 'Add supply';
+  String get pantrySuppliesCreateCta => 'إضافة مستلزم';
 
   @override
   String get pantrySuppliesCreateError =>
-      'Could not save supply. Please try again.';
+      'تعذر حفظ عنصر المستلزمات. حاول مرة أخرى.';
+
+  @override
+  String get pantrySuppliesCreateItemSectionBody =>
+      'سمِّ العنصر وأضف التفاصيل التي تساعد على التعرف عليه.';
+
+  @override
+  String get pantrySuppliesCreateItemSectionTitle => 'تفاصيل المستلزم';
+
+  @override
+  String get pantrySuppliesCreateNotesSectionBody =>
+      'أضف تفاصيل الشراء أو الاستخدام أو التخزين الخاصة بالمنزل.';
+
+  @override
+  String get pantrySuppliesCreateNotesSectionTitle => 'ملاحظات';
 
   @override
   String get pantrySuppliesCreateStockHint =>
       'تُضاف الكميات من شاشة تفاصيل العنصر بعد إنشائه.';
 
   @override
-  String get pantrySuppliesCreateSuccess => 'Supply item added';
+  String get pantrySuppliesCreateStockSectionTitle =>
+      'تتم إدارة المخزون بشكل منفصل';
 
   @override
-  String get pantrySuppliesCreateTitle => 'New supply';
+  String get pantrySuppliesCreateStorageSectionBody =>
+      'اختر مكان العنصر وحدد متى يظهر تنبيه انخفاض المخزون.';
+
+  @override
+  String get pantrySuppliesCreateStorageSectionTitle => 'التخزين والتتبع';
+
+  @override
+  String get pantrySuppliesCreateSuccess => 'تمت إضافة عنصر المستلزمات';
+
+  @override
+  String get pantrySuppliesCreateTitle => 'مستلزم جديد';
+
+  @override
+  String get pantrySuppliesDeleteError =>
+      'تعذر حذف عنصر المستلزمات. حاول مرة أخرى.';
 
   @override
   String get pantrySuppliesDeleteItemDescription =>
-      'This will remove the item and all its stock history. This cannot be undone.';
+      'سيؤدي هذا إلى حذف العنصر وسجل مخزونه بالكامل. لا يمكن التراجع عن هذا الإجراء.';
 
   @override
-  String get pantrySuppliesDeleteItemMenu => 'Delete item';
+  String get pantrySuppliesDeleteItemMenu => 'حذف العنصر';
 
   @override
-  String get pantrySuppliesDeleteItemTitle => 'Delete supply item?';
+  String get pantrySuppliesDeleteItemTitle => 'حذف عنصر المستلزمات؟';
 
   @override
-  String get pantrySuppliesDeleteSuccess => 'Supply item deleted';
+  String get pantrySuppliesDeleteSuccess => 'تم حذف عنصر المستلزمات';
 
   @override
-  String get pantrySuppliesDescriptionLabel => 'Description';
+  String get pantrySuppliesDescriptionLabel => 'الوصف';
 
   @override
-  String get pantrySuppliesDetailAddBatch => 'Add restock';
+  String get pantrySuppliesDetailAddBatch => 'إضافة إعادة تخزين';
 
   @override
-  String get pantrySuppliesDetailBatchesSection => 'Stock batches';
+  String get pantrySuppliesDetailBatchesSection => 'دفعات المخزون';
 
   @override
   String get pantrySuppliesDetailError =>
-      'Could not load this supply. Please try again.';
+      'تعذر تحميل هذا العنصر. حاول مرة أخرى.';
 
   @override
-  String get pantrySuppliesDetailGoBack => 'Go back';
+  String get pantrySuppliesDetailGoBack => 'رجوع';
 
   @override
   String get pantrySuppliesDetailLastConsumed => 'آخر استهلاك';
@@ -6545,13 +6702,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pantrySuppliesDetailLastRestocked => 'آخر إعادة تخزين';
 
   @override
-  String get pantrySuppliesDetailLoading => 'Loading supply details…';
+  String get pantrySuppliesDetailLoading => 'جارٍ تحميل تفاصيل العنصر…';
 
   @override
   String get pantrySuppliesDetailNever => 'أبدًا';
 
   @override
-  String get pantrySuppliesDetailNoBatches => 'No stock batches recorded.';
+  String get pantrySuppliesDetailNoBatches => 'لم تُسجّل دفعات مخزون.';
 
   @override
   String get pantrySuppliesDetailNoLocation => 'بدون موقع';
@@ -6560,11 +6717,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pantrySuppliesDetailNoNotes => 'بدون ملاحظات';
 
   @override
-  String get pantrySuppliesDetailNotFound => 'Supply not found';
+  String get pantrySuppliesDetailNotFound => 'العنصر غير موجود';
 
   @override
-  String get pantrySuppliesDetailNotFoundBody =>
-      'This item may have been deleted.';
+  String get pantrySuppliesDetailNotFoundBody => 'ربما تم حذف هذا العنصر.';
 
   @override
   String get pantrySuppliesDetailRefresh => 'تحديث تفاصيل العنصر';
@@ -6590,49 +6746,56 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get pantrySuppliesEditItemMenu => 'Edit item';
+  String get pantrySuppliesEditItemMenu => 'تعديل العنصر';
 
   @override
-  String get pantrySuppliesEditItemTitle => 'Edit supply';
+  String get pantrySuppliesEditItemTitle => 'تعديل المستلزم';
 
   @override
   String get pantrySuppliesEditSuccess => 'تم تحديث العنصر';
 
   @override
-  String get pantrySuppliesEmpty => 'No supplies yet';
+  String get pantrySuppliesEmpty => 'لا توجد مستلزمات بعد';
 
   @override
   String get pantrySuppliesEmptyBody =>
-      'Add your first supply item to start tracking stock.';
+      'أضف أول عنصر مستلزمات لبدء تتبع المخزون.';
 
   @override
-  String get pantrySuppliesError =>
-      'Could not load supplies. Please try again.';
+  String get pantrySuppliesError => 'تعذر تحميل المستلزمات. حاول مرة أخرى.';
 
   @override
   String get pantrySuppliesExpiryLabel => 'Expiry';
 
   @override
-  String get pantrySuppliesFilterApply => 'Apply filters';
+  String get pantrySuppliesFilterApply => 'تطبيق عوامل التصفية';
 
   @override
-  String get pantrySuppliesFilterCategory => 'Category';
+  String get pantrySuppliesFilterApplyError =>
+      'تعذر تطبيق عوامل التصفية. حاول مرة أخرى.';
 
   @override
-  String get pantrySuppliesFilteredEmpty => 'No items match your filters';
+  String get pantrySuppliesFilterCategory => 'الفئة';
+
+  @override
+  String get pantrySuppliesFilterClearError =>
+      'تم مسح البحث، لكن تعذر إعادة ضبط عوامل التصفية.';
+
+  @override
+  String get pantrySuppliesFilteredEmpty => 'لا توجد عناصر تطابق عوامل التصفية';
 
   @override
   String get pantrySuppliesFilteredEmptyBody =>
-      'Try clearing filters or adjusting your search.';
+      'امسح بعض عوامل التصفية أو عدّل البحث.';
 
   @override
-  String get pantrySuppliesFilterLocation => 'Location';
+  String get pantrySuppliesFilterLocation => 'الموقع';
 
   @override
-  String get pantrySuppliesFilterLowStockOnly => 'Low stock only';
+  String get pantrySuppliesFilterLowStockOnly => 'المخزون المنخفض فقط';
 
   @override
-  String get pantrySuppliesFilterReset => 'Reset filters';
+  String get pantrySuppliesFilterReset => 'إعادة ضبط عوامل التصفية';
 
   @override
   String get pantrySuppliesFilterSortBy => 'Sort by';
@@ -6656,79 +6819,156 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pantrySuppliesFilterSortQuantity => 'Quantity';
 
   @override
-  String get pantrySuppliesFilterTitle => 'Filters';
+  String get pantrySuppliesFilterTitle => 'عوامل التصفية';
 
   @override
-  String get pantrySuppliesFilterTooltip => 'Filter supplies';
+  String get pantrySuppliesFilterTooltip => 'تصفية المستلزمات';
 
   @override
-  String get pantrySuppliesLoading => 'Loading supplies…';
+  String pantrySuppliesIconOption(int index) {
+    return 'خيار الأيقونة $index';
+  }
 
   @override
-  String get pantrySuppliesLocationLabel => 'Location';
+  String get pantrySuppliesLoading => 'جارٍ تحميل المستلزمات…';
+
+  @override
+  String get pantrySuppliesLocationLabel => 'الموقع';
+
+  @override
+  String get pantrySuppliesLocationsError =>
+      'تعذر تحميل المواقع. حاول مرة أخرى.';
 
   @override
   String get pantrySuppliesLocationsLoading => 'جارٍ تحميل المواقع…';
 
   @override
-  String get pantrySuppliesLowStockChip => 'Low stock';
+  String get pantrySuppliesLowStockChip => 'مخزون منخفض';
 
   @override
   String get pantrySuppliesLowStockThresholdInvalid =>
       'يجب أن تكون العتبة صفرًا أو أكبر';
 
   @override
-  String get pantrySuppliesLowStockThresholdLabel => 'Low stock threshold';
+  String get pantrySuppliesLowStockThresholdLabel => 'حد انخفاض المخزون';
 
   @override
-  String get pantrySuppliesNameLabel => 'Name';
+  String get pantrySuppliesNameLabel => 'الاسم';
 
   @override
-  String get pantrySuppliesNameRequired => 'Name is required';
+  String get pantrySuppliesNameRequired => 'الاسم مطلوب';
 
   @override
-  String get pantrySuppliesNotesLabel => 'Notes';
+  String get pantrySuppliesNoIcon => 'لم تُحدد أيقونة';
+
+  @override
+  String get pantrySuppliesNoLocations => 'لا توجد مواقع متاحة';
+
+  @override
+  String get pantrySuppliesNoStockToConsume => 'لا يوجد مخزون متاح للاستهلاك.';
+
+  @override
+  String get pantrySuppliesNotesLabel => 'ملاحظات';
 
   @override
   String get pantrySuppliesPriceLabel => 'Price';
 
   @override
-  String get pantrySuppliesQuantityLabel => 'Quantity';
+  String get pantrySuppliesQuantityLabel => 'الكمية';
 
   @override
-  String get pantrySuppliesRestockDialogTitle => 'Add stock';
+  String pantrySuppliesQuantityWithUnit(String quantity, String unit) {
+    return '$quantity $unit';
+  }
+
+  @override
+  String get pantrySuppliesQuickFilterAll => 'الكل';
+
+  @override
+  String get pantrySuppliesRefreshError =>
+      'تعذر تحديث المستلزمات. حاول مرة أخرى.';
+
+  @override
+  String get pantrySuppliesRestockDialogTitle => 'إضافة مخزون';
 
   @override
   String get pantrySuppliesRestockError =>
-      'Could not add stock. Please try again.';
+      'تعذرت إضافة المخزون. حاول مرة أخرى.';
 
   @override
-  String get pantrySuppliesRestockSuccess => 'Stock added';
+  String get pantrySuppliesRestockSuccess => 'تمت إضافة المخزون';
 
   @override
-  String get pantrySuppliesSearchHint => 'Search supplies…';
+  String get pantrySuppliesSaveChanges => 'حفظ التغييرات';
+
+  @override
+  String get pantrySuppliesSearchHint => 'البحث في المستلزمات…';
+
+  @override
+  String get pantrySuppliesSearchLabel => 'البحث في المستلزمات';
+
+  @override
+  String get pantrySuppliesSelectIcon => 'اختيار أيقونة للمستلزم';
 
   @override
   String pantrySuppliesStatsLowStockLabel(int count) {
-    return '$count low';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عنصر منخفض المخزون',
+      many: '$count عنصرًا منخفض المخزون',
+      few: '$count عناصر منخفضة المخزون',
+      two: 'عنصران منخفضا المخزون',
+      one: 'عنصر واحد منخفض المخزون',
+      zero: 'لا عناصر منخفضة المخزون',
+    );
+    return '$_temp0';
   }
 
   @override
   String pantrySuppliesStatsTotalLabel(int count) {
-    return '$count items';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عنصر',
+      many: '$count عنصرًا',
+      few: '$count عناصر',
+      two: 'عنصران',
+      one: 'عنصر واحد',
+      zero: 'لا عناصر',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get pantrySuppliesTitle => 'Supplies';
+  String get pantrySuppliesSubtitle =>
+      'ابحث عن المستلزمات المنزلية وقم بتصفيتها وإدارتها.';
 
   @override
-  String get pantrySuppliesTotalCategoryNone => 'None';
+  String get pantrySuppliesTitle => 'المستلزمات';
+
+  @override
+  String get pantrySuppliesTotalCategoryNone => 'بلا فئة';
 
   @override
   String get pantrySuppliesTotalStock => 'إجمالي المخزون';
 
   @override
-  String get pantrySuppliesUnitLabel => 'Unit';
+  String get pantrySuppliesUnitLabel => 'الوحدة';
+
+  @override
+  String get pantrySuppliesViewGrid => 'عرض شبكي';
+
+  @override
+  String get pantrySuppliesViewList => 'عرض قائمة';
+
+  @override
+  String get pantrySuppliesViewTable => 'عرض جدول';
+
+  @override
+  String pantrySuppliesVisibleCount(int count) {
+    return '$count ظاهرة';
+  }
 
   @override
   String get password => 'كلمة المرور';
@@ -13769,7 +14009,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get suppliesModuleDescription =>
-      'إدارة المستهلكات غير الغذائية ومستلزمات المنزل';
+      'إدارة المواد الاستهلاكية غير الغذائية ومستلزمات المنزل';
 
   @override
   String get suppliesRestockAction => 'إعادة التخزين';
