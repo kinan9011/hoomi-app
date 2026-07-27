@@ -12,7 +12,10 @@ import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/filter_controls.dart';
+import '../../../core/widgets/inline_error_banner.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../items/ui/widgets/items_pagination_footer.dart';
 import '../data/food_controller.dart';
@@ -156,9 +159,9 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
     final showInlineHeaderAction = !widget.showAppBar && showHeaderAction;
     final activeFilterCount = _activeFilterCount(state);
     final visibleItems = _sortedItems(_locallyFilteredItems(state.items));
-    final sidePadding = math.max(
-      HoomiSpacing.md,
-      (viewport.width - _maxContentWidth) / 2,
+    final sidePadding = HoomiOneUi.horizontalInset(
+      context,
+      maxWidth: _maxContentWidth,
     );
 
     return CallbackShortcuts(
@@ -198,7 +201,7 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
                 slivers: <Widget>[
                   if (!widget.showAppBar)
                     SliverToBoxAdapter(
-                      child: _CenteredContent(
+                      child: HoomiOneUiSliverContent(
                         maxWidth: _maxContentWidth,
                         padding: const EdgeInsets.fromLTRB(
                           HoomiSpacing.md,
@@ -214,7 +217,7 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
                       ),
                     ),
                   SliverToBoxAdapter(
-                    child: _CenteredContent(
+                    child: HoomiOneUiSliverContent(
                       maxWidth: _maxContentWidth,
                       padding: EdgeInsets.fromLTRB(
                         HoomiSpacing.md,
@@ -258,7 +261,7 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
                   if (state.status == FoodStatus.failure &&
                       state.items.isNotEmpty)
                     SliverToBoxAdapter(
-                      child: _CenteredContent(
+                      child: HoomiOneUiSliverContent(
                         maxWidth: _maxContentWidth,
                         padding: const EdgeInsets.fromLTRB(
                           HoomiSpacing.md,
@@ -266,7 +269,7 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
                           HoomiSpacing.md,
                           HoomiSpacing.md,
                         ),
-                        child: _InlineErrorBanner(
+                        child: HoomiInlineErrorBanner(
                           message: l10n.foodItemsError,
                           retryLabel: l10n.retry,
                           onRetry: _refresh,
@@ -284,7 +287,7 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
                   ),
                   if (state.items.isNotEmpty)
                     SliverToBoxAdapter(
-                      child: _CenteredContent(
+                      child: HoomiOneUiSliverContent(
                         maxWidth: _maxContentWidth,
                         padding: const EdgeInsets.symmetric(
                           horizontal: HoomiSpacing.md,
@@ -1195,14 +1198,10 @@ class _FilterButton extends StatelessWidget {
         ? l10n.foodActiveFiltersCount(activeFilterCount)
         : l10n.foodFilterTitle;
 
-    return FilledButton.tonalIcon(
+    return HoomiFilterButton(
+      label: label,
+      activeFilterCount: activeFilterCount,
       onPressed: onPressed,
-      icon: Badge(
-        isLabelVisible: activeFilterCount > 0,
-        label: Text('$activeFilterCount'),
-        child: const Icon(Icons.tune_outlined),
-      ),
-      label: Text(label),
     );
   }
 }
@@ -1222,110 +1221,27 @@ class _ViewToggle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SegmentedButton<FoodViewMode>(
-      segments: <ButtonSegment<FoodViewMode>>[
-        ButtonSegment<FoodViewMode>(
+    return HoomiViewToggle<FoodViewMode>(
+      options: <HoomiViewOption<FoodViewMode>>[
+        HoomiViewOption<FoodViewMode>(
           value: FoodViewMode.list,
-          icon: const Icon(Icons.view_agenda_outlined),
-          label: showLabels ? Text(l10n.foodViewList) : null,
-          tooltip: l10n.foodViewList,
+          icon: Icons.view_agenda_outlined,
+          label: l10n.foodViewList,
         ),
-        ButtonSegment<FoodViewMode>(
+        HoomiViewOption<FoodViewMode>(
           value: FoodViewMode.grid,
-          icon: const Icon(Icons.grid_view_outlined),
-          label: showLabels ? Text(l10n.foodViewGrid) : null,
-          tooltip: l10n.foodViewGrid,
+          icon: Icons.grid_view_outlined,
+          label: l10n.foodViewGrid,
         ),
-        ButtonSegment<FoodViewMode>(
+        HoomiViewOption<FoodViewMode>(
           value: FoodViewMode.table,
-          icon: const Icon(Icons.table_rows_outlined),
-          label: showLabels ? Text(l10n.foodViewTable) : null,
-          tooltip: l10n.foodViewTable,
+          icon: Icons.table_rows_outlined,
+          label: l10n.foodViewTable,
         ),
       ],
-      selected: <FoodViewMode>{viewMode},
-      onSelectionChanged: (selection) => onChanged(selection.first),
-      showSelectedIcon: false,
-      style: const ButtonStyle(
-        minimumSize: WidgetStatePropertyAll<Size>(Size(48, 48)),
-        visualDensity: VisualDensity.compact,
-      ),
-    );
-  }
-}
-
-class _CenteredContent extends StatelessWidget {
-  const _CenteredContent({
-    required this.maxWidth,
-    required this.padding,
-    required this.child,
-  });
-
-  final double maxWidth;
-  final EdgeInsetsGeometry padding;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: maxWidth),
-        child: Padding(padding: padding, child: child),
-      ),
-    );
-  }
-}
-
-class _InlineErrorBanner extends StatelessWidget {
-  const _InlineErrorBanner({
-    required this.message,
-    required this.retryLabel,
-    required this.onRetry,
-  });
-
-  final String message;
-  final String retryLabel;
-  final Future<void> Function() onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
-    return Semantics(
-      liveRegion: true,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: colorScheme.errorContainer,
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-          border: Border.all(
-            color: colorScheme.error.withValues(alpha: 0.35),
-          ),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(HoomiSpacing.sm),
-          child: Row(
-            children: <Widget>[
-              Icon(Icons.error_outline, color: colorScheme.onErrorContainer),
-              const SizedBox(width: HoomiSpacing.sm),
-              Expanded(
-                child: Text(
-                  message,
-                  style: TextStyle(color: colorScheme.onErrorContainer),
-                ),
-              ),
-              const SizedBox(width: HoomiSpacing.sm),
-              TextButton(
-                onPressed: onRetry,
-                style: TextButton.styleFrom(
-                  foregroundColor: colorScheme.onErrorContainer,
-                  minimumSize: const Size(48, 48),
-                ),
-                child: Text(retryLabel),
-              ),
-            ],
-          ),
-        ),
-      ),
+      selected: viewMode,
+      showLabels: showLabels,
+      onChanged: onChanged,
     );
   }
 }

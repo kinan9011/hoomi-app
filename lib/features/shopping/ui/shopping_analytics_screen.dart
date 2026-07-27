@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/shopping_analytics_controller.dart';
@@ -100,7 +101,8 @@ class _ShoppingAnalyticsScreenState
             );
             final windowClass = _AnalyticsWindowClass.fromWidth(pane.width);
             final horizontalPadding = switch (windowClass) {
-              _AnalyticsWindowClass.compact => HoomiSpacing.md,
+              _AnalyticsWindowClass.compact =>
+                HoomiOneUi.minimumSideMargin,
               _AnalyticsWindowClass.medium => HoomiSpacing.lg,
               _AnalyticsWindowClass.expanded => HoomiSpacing.xl2,
             };

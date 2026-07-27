@@ -10,13 +10,15 @@ import '../../../core/theme/appearance_notifier.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/fold_aware_pane.dart';
+import '../../../core/widgets/inline_error_banner.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/shopping_lists_controller.dart';
 import '../models/shopping_models.dart';
 import 'widgets/shopping_create_list_sheet.dart';
 import 'widgets/shopping_list_card.dart';
-import 'widgets/shopping_ui_helpers.dart';
 
 class ShoppingListsScreen extends ConsumerStatefulWidget {
   const ShoppingListsScreen({
@@ -93,7 +95,7 @@ class _ShoppingListsScreenState extends ConsumerState<ShoppingListsScreen>
     return Scaffold(
       appBar: widget.showAppBar ? _buildAppBar(context) : null,
       body: SafeArea(
-        child: ShoppingHingeAwarePane(
+        child: HoomiFoldAwarePane(
           child: LayoutBuilder(
             builder: (context, constraints) {
               final widthClass = _ShoppingWindowClass.fromWidth(
@@ -111,9 +113,9 @@ class _ShoppingListsScreenState extends ConsumerState<ShoppingListsScreen>
                   ),
                   Padding(
                     padding: EdgeInsetsDirectional.fromSTEB(
-                      isCompact ? HoomiSpacing.md : HoomiSpacing.lg,
+                      HoomiOneUi.minimumSideMargin,
                       HoomiSpacing.xs,
-                      isCompact ? HoomiSpacing.md : HoomiSpacing.lg,
+                      HoomiOneUi.minimumSideMargin,
                       HoomiSpacing.sm,
                     ),
                     child: Material(
@@ -211,7 +213,7 @@ class _ListsHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
-    final horizontal = isCompact ? HoomiSpacing.md : HoomiSpacing.lg;
+    const horizontal = HoomiOneUi.minimumSideMargin;
 
     return Padding(
       padding: EdgeInsetsDirectional.fromSTEB(
@@ -406,9 +408,10 @@ class _ListsTab extends ConsumerWidget {
 
     final density = ref.watch(appearanceNotifierProvider).density;
     final scale = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 2.0);
-    final horizontalPadding = widthClass == _ShoppingWindowClass.compact
-        ? density.cardPad
-        : HoomiSpacing.lg;
+    final horizontalPadding = math.max(
+      HoomiOneUi.minimumSideMargin,
+      density.cardPad,
+    );
     final cardHeight = math.max(176.0, 168.0 * scale);
 
     return RefreshIndicator(
@@ -417,7 +420,22 @@ class _ListsTab extends ConsumerWidget {
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [
           if (state.status == ShoppingListsStatus.failure)
-            SliverToBoxAdapter(child: _InlineLoadWarning(onRetry: onRetry)),
+            SliverPadding(
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                HoomiSpacing.lg,
+                HoomiSpacing.xs,
+                HoomiSpacing.lg,
+                HoomiSpacing.xs,
+              ),
+              sliver: SliverToBoxAdapter(
+                child: HoomiInlineErrorBanner(
+                  message: l10n.shoppingListsShowingCachedData,
+                  retryLabel: l10n.shoppingRetry,
+                  onRetry: onRetry,
+                  icon: Icons.cloud_off_outlined,
+                ),
+              ),
+            ),
           SliverPadding(
             padding: EdgeInsetsDirectional.fromSTEB(
               horizontalPadding,
@@ -456,57 +474,6 @@ class _ListsTab extends ConsumerWidget {
       key: ValueKey(list.id),
       list: list,
       onTap: () => context.push(Routes.shoppingListDetail_(id: list.id)),
-    );
-  }
-}
-
-class _InlineLoadWarning extends StatelessWidget {
-  const _InlineLoadWarning({required this.onRetry});
-
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final l10n = AppLocalizations.of(context)!;
-
-    return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(
-        HoomiSpacing.md,
-        HoomiSpacing.xs,
-        HoomiSpacing.md,
-        HoomiSpacing.xs,
-      ),
-      child: Material(
-        color: theme.colorScheme.errorContainer,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-        child: Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(
-            HoomiSpacing.md,
-            HoomiSpacing.sm,
-            HoomiSpacing.sm,
-            HoomiSpacing.sm,
-          ),
-          child: Row(
-            children: [
-              Icon(
-                Icons.cloud_off_outlined,
-                color: theme.colorScheme.onErrorContainer,
-              ),
-              const SizedBox(width: HoomiSpacing.sm),
-              Expanded(
-                child: Text(
-                  l10n.shoppingListsShowingCachedData,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.onErrorContainer,
-                  ),
-                ),
-              ),
-              TextButton(onPressed: onRetry, child: Text(l10n.shoppingRetry)),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }

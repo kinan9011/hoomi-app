@@ -14,7 +14,9 @@ import '../../../core/theme/appearance_notifier.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/fold_aware_pane.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/shopping_analytics_controller.dart';
 import '../data/shopping_detail_controller.dart';
@@ -723,7 +725,7 @@ class _ShoppingListDetailScreenState
             )
           : null,
       body: SafeArea(
-        child: ShoppingHingeAwarePane(
+        child: HoomiFoldAwarePane(
           child: LayoutBuilder(
             builder: (context, constraints) {
               final expanded = constraints.maxWidth >= 840;
@@ -751,11 +753,9 @@ class _ShoppingListDetailScreenState
                       isTemplateDerived: isTemplateDerived,
                     );
 
-              return Center(
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(maxWidth: expanded ? 1440 : 820),
-                  child: content,
-                ),
+              return HoomiOneUiResponsiveContent(
+                maxWidth: expanded ? 1440 : 820,
+                child: content,
               );
             },
           ),

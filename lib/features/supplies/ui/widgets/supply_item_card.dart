@@ -4,7 +4,7 @@ import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/supplies_models.dart';
 import 'supplies_formatters.dart';
-import 'supplies_one_ui.dart';
+import '../../../../core/widgets/one_ui.dart';
 
 class SupplyItemCard extends StatelessWidget {
   const SupplyItemCard({
@@ -50,7 +50,7 @@ class SupplyItemCard extends StatelessWidget {
                   constraints: const BoxConstraints(minHeight: 92),
                   child: Padding(
                     padding: const EdgeInsetsDirectional.fromSTEB(
-                      SuppliesOneUi.internalPadding,
+                      HoomiOneUi.internalPadding,
                       14,
                       8,
                       14,
@@ -68,7 +68,7 @@ class SupplyItemCard extends StatelessWidget {
                                 item.name,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: SuppliesOneUi.mainList(context),
+                                style: HoomiOneUi.mainList(context),
                               ),
                               const SizedBox(height: 5),
                               Wrap(
@@ -98,13 +98,12 @@ class SupplyItemCard extends StatelessWidget {
                                       quantity,
                                       unit,
                                     ),
-                                    style: SuppliesOneUi.body(context)
-                                        ?.copyWith(
-                                          color: lowStock
-                                              ? colors.warning
-                                              : colorScheme.onSurface,
-                                          fontWeight: FontWeight.w500,
-                                        ),
+                                    style: HoomiOneUi.body(context)?.copyWith(
+                                      color: lowStock
+                                          ? colors.warning
+                                          : colorScheme.onSurface,
+                                      fontWeight: FontWeight.w500,
+                                    ),
                                   ),
                                   if (lowStock)
                                     _StatusLabel(
@@ -202,7 +201,7 @@ class _ItemIcon extends StatelessWidget {
     } else if (name.isNotEmpty) {
       content = Text(
         name.characters.first.toUpperCase(),
-        style: SuppliesOneUi.title(context)?.copyWith(
+        style: HoomiOneUi.title(context)?.copyWith(
           color: colorScheme.onPrimaryContainer,
           fontWeight: FontWeight.w500,
         ),
@@ -220,9 +219,7 @@ class _ItemIcon extends StatelessWidget {
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: colorScheme.primaryContainer,
-        borderRadius: BorderRadius.circular(
-          SuppliesOneUi.compactThumbnailRadius,
-        ),
+        borderRadius: BorderRadius.circular(HoomiOneUi.compactThumbnailRadius),
       ),
       child: content,
     );
@@ -249,7 +246,7 @@ class _MetaValue extends StatelessWidget {
             label,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: SuppliesOneUi.subList(context)?.copyWith(color: color),
+            style: HoomiOneUi.subList(context)?.copyWith(color: color),
           ),
         ),
       ],
@@ -280,7 +277,7 @@ class _StatusLabel extends StatelessWidget {
           const SizedBox(width: 4),
           Text(
             label,
-            style: SuppliesOneUi.subList(
+            style: HoomiOneUi.subList(
               context,
             )?.copyWith(color: tone, fontWeight: FontWeight.w500),
           ),
@@ -347,7 +344,7 @@ class _MenuRow extends StatelessWidget {
     final foreground = color ?? Theme.of(context).colorScheme.onSurface;
     return ConstrainedBox(
       constraints: const BoxConstraints(
-        minHeight: SuppliesOneUi.minimumTouchTarget,
+        minHeight: HoomiOneUi.minimumTouchTarget,
       ),
       child: Row(
         children: [
@@ -356,7 +353,7 @@ class _MenuRow extends StatelessWidget {
           Expanded(
             child: Text(
               label,
-              style: SuppliesOneUi.body(context)?.copyWith(color: foreground),
+              style: HoomiOneUi.body(context)?.copyWith(color: foreground),
             ),
           ),
         ],

@@ -4,14 +4,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/fold_aware_pane.dart';
+import '../../../core/widgets/inline_error_banner.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/shopping_lists_controller.dart' show ShoppingMutationStatus;
 import '../data/shopping_stores_controller.dart';
 import '../models/shopping_models.dart';
 import 'widgets/shopping_aisle_row.dart';
-import 'widgets/shopping_fold_aware_pane.dart';
 import 'widgets/shopping_store_form_sheet.dart';
 import 'widgets/shopping_store_header_card.dart';
 import 'widgets/store_aisle_category_map_sheet.dart';
@@ -65,18 +67,17 @@ class _ShoppingStoreDetailScreenState
 
     return Scaffold(
       appBar: widget.showAppBar ? _buildAppBar(context, l10n, state.status) : null,
-      body: ShoppingFoldAwarePane(
+      body: HoomiFoldAwarePane(
         child: SafeArea(
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 1200),
-              child: RefreshIndicator(
+          top: !widget.showAppBar,
+          child: HoomiOneUiResponsiveContent(
+            maxWidth: 1200,
+            child: RefreshIndicator(
                 onRefresh: _loadStore,
                 child: CustomScrollView(
                   physics: const AlwaysScrollableScrollPhysics(),
                   slivers: _buildSlivers(context, state.status, store),
                 ),
-              ),
             ),
           ),
         ),
@@ -200,7 +201,7 @@ class _ShoppingStoreDetailScreenState
             HoomiSpacing.md,
           ),
           sliver: SliverToBoxAdapter(
-            child: _InlineLoadFailure(
+            child: HoomiInlineErrorBanner(
               message: l10n.shoppingStoresLoadFailure,
               retryLabel: l10n.shoppingRetry,
               onRetry: _loadStore,
@@ -720,51 +721,6 @@ class _MappingPanel extends StatelessWidget {
               onPressed: onEdit,
               icon: const Icon(Icons.tune),
               label: Text(l10n.shoppingEdit),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _InlineLoadFailure extends StatelessWidget {
-  const _InlineLoadFailure({
-    required this.message,
-    required this.retryLabel,
-    required this.onRetry,
-  });
-
-  final String message;
-  final String retryLabel;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: colors.danger.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-        border: Border.all(color: colors.danger.withValues(alpha: 0.24)),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(Icons.error_outline, color: colors.danger),
-                const SizedBox(width: HoomiSpacing.sm),
-                Expanded(child: Text(message)),
-              ],
-            ),
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: TextButton(onPressed: onRetry, child: Text(retryLabel)),
             ),
           ],
         ),

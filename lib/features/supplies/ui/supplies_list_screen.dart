@@ -14,6 +14,8 @@ import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/filter_controls.dart';
+import '../../../core/widgets/inline_error_banner.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../features/items/ui/widgets/items_pagination_footer.dart';
 import '../../../l10n/app_localizations.dart';
@@ -23,7 +25,7 @@ import 'supply_item_create_screen.dart';
 import 'widgets/supplies_columns_sheet.dart';
 import 'widgets/supplies_filter_sheet.dart';
 import 'widgets/supplies_list_enums.dart';
-import 'widgets/supplies_one_ui.dart';
+import '../../../core/widgets/one_ui.dart';
 import 'widgets/supplies_sort_sheet.dart';
 import 'widgets/supply_item_card.dart';
 import 'widgets/supply_item_grid_card.dart';
@@ -156,14 +158,14 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
     final isDesktop = viewport.width >= _desktopBreakpoint;
     final showHeaderAction =
         viewport.width >= _headerActionBreakpoint &&
-        !SuppliesOneUi.isLargeText(context);
+        !HoomiOneUi.isLargeText(context);
     final showInlineHeaderAction = !widget.showAppBar && showHeaderAction;
     final activeFilterCount = _activeFilterCount(state);
     final visibleItems = _sortedItems(
       _locallyFilteredItems(state.items),
       state,
     );
-    final sidePadding = SuppliesOneUi.horizontalInset(
+    final sidePadding = HoomiOneUi.horizontalInset(
       context,
       maxWidth: _maxContentWidth,
     );
@@ -204,12 +206,12 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
                 slivers: <Widget>[
                   if (!widget.showAppBar)
                     SliverToBoxAdapter(
-                      child: _CenteredContent(
+                      child: HoomiOneUiSliverContent(
                         maxWidth: _maxContentWidth,
                         padding: const EdgeInsets.fromLTRB(
-                          SuppliesOneUi.minimumSideMargin,
+                          HoomiOneUi.minimumSideMargin,
                           0,
-                          SuppliesOneUi.minimumSideMargin,
+                          HoomiOneUi.minimumSideMargin,
                           0,
                         ),
                         child: _SuppliesPageHeader(
@@ -220,13 +222,13 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
                       ),
                     ),
                   SliverToBoxAdapter(
-                    child: _CenteredContent(
+                    child: HoomiOneUiSliverContent(
                       maxWidth: _maxContentWidth,
                       padding: EdgeInsets.fromLTRB(
-                        SuppliesOneUi.minimumSideMargin,
-                        widget.showAppBar ? SuppliesOneUi.sectionSpacing : 0,
-                        SuppliesOneUi.minimumSideMargin,
-                        SuppliesOneUi.sectionSpacing,
+                        HoomiOneUi.minimumSideMargin,
+                        widget.showAppBar ? HoomiOneUi.sectionSpacing : 0,
+                        HoomiOneUi.minimumSideMargin,
+                        HoomiOneUi.sectionSpacing,
                       ),
                       child: _SuppliesToolbar(
                         l10n: l10n,
@@ -263,15 +265,15 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
                   if (state.status == SuppliesStatus.failure &&
                       state.items.isNotEmpty)
                     SliverToBoxAdapter(
-                      child: _CenteredContent(
+                      child: HoomiOneUiSliverContent(
                         maxWidth: _maxContentWidth,
                         padding: const EdgeInsets.fromLTRB(
-                          SuppliesOneUi.minimumSideMargin,
+                          HoomiOneUi.minimumSideMargin,
                           0,
-                          SuppliesOneUi.minimumSideMargin,
-                          SuppliesOneUi.sectionSpacing,
+                          HoomiOneUi.minimumSideMargin,
+                          HoomiOneUi.sectionSpacing,
                         ),
-                        child: _InlineErrorBanner(
+                        child: HoomiInlineErrorBanner(
                           message: l10n.pantrySuppliesError,
                           retryLabel: l10n.retry,
                           onRetry: _refresh,
@@ -289,10 +291,10 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
                   ),
                   if (state.items.isNotEmpty)
                     SliverToBoxAdapter(
-                      child: _CenteredContent(
+                      child: HoomiOneUiSliverContent(
                         maxWidth: _maxContentWidth,
                         padding: const EdgeInsets.symmetric(
-                          horizontal: SuppliesOneUi.minimumSideMargin,
+                          horizontal: HoomiOneUi.minimumSideMargin,
                         ),
                         child: ItemsPaginationFooter(
                           hasMore: state.hasMore,
@@ -737,7 +739,7 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
       constraints: const BoxConstraints(maxWidth: 620),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
-          top: Radius.circular(SuppliesOneUi.focusBlockRadius),
+          top: Radius.circular(HoomiOneUi.focusBlockRadius),
         ),
       ),
       builder: (_) => ConfirmDeleteSheet(
@@ -807,7 +809,7 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
       constraints: const BoxConstraints(maxWidth: 720),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
-          top: Radius.circular(SuppliesOneUi.focusBlockRadius),
+          top: Radius.circular(HoomiOneUi.focusBlockRadius),
         ),
       ),
       builder: (_) => SuppliesFilterSheet(
@@ -838,7 +840,7 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
           constraints: const BoxConstraints(maxWidth: 620),
           shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.vertical(
-              top: Radius.circular(SuppliesOneUi.focusBlockRadius),
+              top: Radius.circular(HoomiOneUi.focusBlockRadius),
             ),
           ),
           builder: (_) => SuppliesSortSheet(
@@ -861,7 +863,7 @@ class _SuppliesListScreenState extends ConsumerState<SuppliesListScreen> {
       constraints: const BoxConstraints(maxWidth: 620),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
-          top: Radius.circular(SuppliesOneUi.focusBlockRadius),
+          top: Radius.circular(HoomiOneUi.focusBlockRadius),
         ),
       ),
       builder: (_) => SuppliesColumnsSheet(
@@ -889,7 +891,7 @@ class _SuppliesPageHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SuppliesOneUiViewingHeader(
+    return HoomiOneUiViewingHeader(
       title: l10n.pantrySuppliesTitle,
       subtitle: l10n.pantrySuppliesSubtitle,
       action: showAction
@@ -951,7 +953,7 @@ class _SuppliesToolbar extends StatelessWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
-    return SuppliesOneUiInteractionBlock(
+    return HoomiOneUiInteractionBlock(
       child: LayoutBuilder(
         builder: (context, constraints) {
           final compactActions = constraints.maxWidth < 680;
@@ -1068,7 +1070,7 @@ class _SuppliesToolbar extends StatelessWidget {
                     ),
                   ),
                   AnimatedSwitcher(
-                    duration: SuppliesOneUi.motionDuration(
+                    duration: HoomiOneUi.motionDuration(
                       context,
                       const Duration(milliseconds: 180),
                     ),
@@ -1111,7 +1113,7 @@ class _SuppliesToolbar extends StatelessWidget {
                         onChanged: onViewModeChanged,
                       ),
                       AnimatedSwitcher(
-                        duration: SuppliesOneUi.motionDuration(
+                        duration: HoomiOneUi.motionDuration(
                           context,
                           const Duration(milliseconds: 180),
                         ),
@@ -1258,14 +1260,11 @@ class _FilterButton extends StatelessWidget {
       Localizations.localeOf(context).toString(),
     ).format(activeFilterCount);
 
-    return FilledButton.tonalIcon(
+    return HoomiFilterButton(
+      label: label,
+      activeFilterCount: activeFilterCount,
+      badgeLabel: localizedCount,
       onPressed: onPressed,
-      icon: Badge(
-        isLabelVisible: activeFilterCount > 0,
-        label: Text(localizedCount),
-        child: const Icon(Icons.tune_outlined),
-      ),
-      label: Text(label),
     );
   }
 }
@@ -1285,111 +1284,27 @@ class _ViewToggle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SegmentedButton<SupplyViewMode>(
-      segments: <ButtonSegment<SupplyViewMode>>[
-        ButtonSegment<SupplyViewMode>(
+    return HoomiViewToggle<SupplyViewMode>(
+      options: <HoomiViewOption<SupplyViewMode>>[
+        HoomiViewOption<SupplyViewMode>(
           value: SupplyViewMode.list,
-          icon: const Icon(Icons.view_agenda_outlined),
-          label: showLabels ? Text(l10n.pantrySuppliesViewList) : null,
-          tooltip: l10n.pantrySuppliesViewList,
+          icon: Icons.view_agenda_outlined,
+          label: l10n.pantrySuppliesViewList,
         ),
-        ButtonSegment<SupplyViewMode>(
+        HoomiViewOption<SupplyViewMode>(
           value: SupplyViewMode.grid,
-          icon: const Icon(Icons.grid_view_outlined),
-          label: showLabels ? Text(l10n.pantrySuppliesViewGrid) : null,
-          tooltip: l10n.pantrySuppliesViewGrid,
+          icon: Icons.grid_view_outlined,
+          label: l10n.pantrySuppliesViewGrid,
         ),
-        ButtonSegment<SupplyViewMode>(
+        HoomiViewOption<SupplyViewMode>(
           value: SupplyViewMode.table,
-          icon: const Icon(Icons.table_rows_outlined),
-          label: showLabels ? Text(l10n.pantrySuppliesViewTable) : null,
-          tooltip: l10n.pantrySuppliesViewTable,
+          icon: Icons.table_rows_outlined,
+          label: l10n.pantrySuppliesViewTable,
         ),
       ],
-      selected: <SupplyViewMode>{viewMode},
-      onSelectionChanged: (selection) => onChanged(selection.first),
-      showSelectedIcon: false,
-      style: const ButtonStyle(
-        minimumSize: WidgetStatePropertyAll<Size>(Size(48, 48)),
-        visualDensity: VisualDensity.compact,
-      ),
-    );
-  }
-}
-
-class _CenteredContent extends StatelessWidget {
-  const _CenteredContent({
-    required this.maxWidth,
-    required this.padding,
-    required this.child,
-  });
-
-  final double maxWidth;
-  final EdgeInsetsGeometry padding;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    final resolved = padding.resolve(Directionality.of(context));
-    return SuppliesOneUiResponsiveContent(
-      maxWidth: maxWidth,
-      padding: EdgeInsets.only(top: resolved.top, bottom: resolved.bottom),
-      child: child,
-    );
-  }
-}
-
-class _InlineErrorBanner extends StatelessWidget {
-  const _InlineErrorBanner({
-    required this.message,
-    required this.retryLabel,
-    required this.onRetry,
-  });
-
-  final String message;
-  final String retryLabel;
-  final Future<void> Function() onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
-    return Semantics(
-      liveRegion: true,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: colorScheme.errorContainer,
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-          border: Border.all(color: colorScheme.error.withValues(alpha: 0.35)),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(HoomiSpacing.sm),
-          child: Row(
-            children: <Widget>[
-              Icon(Icons.error_outline, color: colorScheme.onErrorContainer),
-              const SizedBox(width: HoomiSpacing.sm),
-              Expanded(
-                child: Text(
-                  message,
-                  style: TextStyle(color: colorScheme.onErrorContainer),
-                ),
-              ),
-              const SizedBox(width: HoomiSpacing.sm),
-              FilledButton.tonal(
-                onPressed: onRetry,
-                style: FilledButton.styleFrom(
-                  foregroundColor: colorScheme.onErrorContainer,
-                  minimumSize: const Size(
-                    SuppliesOneUi.minimumTouchTarget,
-                    SuppliesOneUi.minimumTouchTarget,
-                  ),
-                ),
-                child: Text(retryLabel),
-              ),
-            ],
-          ),
-        ),
-      ),
+      selected: viewMode,
+      showLabels: showLabels,
+      onChanged: onChanged,
     );
   }
 }

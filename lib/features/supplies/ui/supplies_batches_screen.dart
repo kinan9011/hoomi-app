@@ -7,12 +7,14 @@ import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/inline_error_banner.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/meta_chip.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/supplies_batches_controller.dart';
 import '../models/supplies_models.dart';
 import 'widgets/supplies_formatters.dart';
-import 'widgets/supplies_one_ui.dart';
+import '../../../core/widgets/one_ui.dart';
 
 enum _BatchViewMode { list, grid, table }
 
@@ -127,11 +129,12 @@ class _SuppliesBatchesScreenState extends ConsumerState<SuppliesBatchesScreen> {
               child: LinearProgressIndicator(minHeight: 2),
             ),
           SliverToBoxAdapter(
-            child: _ResponsiveContent(
+            child: HoomiOneUiResponsiveContent(
+              maxWidth: 1440,
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(
                   0,
-                  SuppliesOneUi.sectionSpacing,
+                  HoomiOneUi.sectionSpacing,
                   0,
                   0,
                 ),
@@ -145,11 +148,12 @@ class _SuppliesBatchesScreenState extends ConsumerState<SuppliesBatchesScreen> {
             ),
           ),
           SliverToBoxAdapter(
-            child: _ResponsiveContent(
+            child: HoomiOneUiResponsiveContent(
+              maxWidth: 1440,
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(
                   0,
-                  SuppliesOneUi.sectionSpacing,
+                  HoomiOneUi.sectionSpacing,
                   0,
                   0,
                 ),
@@ -164,7 +168,8 @@ class _SuppliesBatchesScreenState extends ConsumerState<SuppliesBatchesScreen> {
           ),
           if (state.status == SuppliesBatchesStatus.failure)
             SliverToBoxAdapter(
-              child: _ResponsiveContent(
+              child: HoomiOneUiResponsiveContent(
+                maxWidth: 1440,
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(
                     HoomiSpacing.md,
@@ -172,7 +177,11 @@ class _SuppliesBatchesScreenState extends ConsumerState<SuppliesBatchesScreen> {
                     HoomiSpacing.md,
                     0,
                   ),
-                  child: _InlineLoadError(onRetry: controller.load),
+                  child: HoomiInlineErrorBanner(
+                    message: l10n.pantryBatchesError,
+                    retryLabel: l10n.retry,
+                    onRetry: controller.load,
+                  ),
                 ),
               ),
             ),
@@ -299,10 +308,10 @@ class _SuppliesBatchesScreenState extends ConsumerState<SuppliesBatchesScreen> {
     SuppliesBatchesController controller,
   ) {
     final effectiveViewMode =
-        SuppliesOneUi.isLargeText(context) && _viewMode == _BatchViewMode.grid
+        HoomiOneUi.isLargeText(context) && _viewMode == _BatchViewMode.grid
         ? _BatchViewMode.list
         : _viewMode;
-    final horizontalPadding = SuppliesOneUi.horizontalInset(
+    final horizontalPadding = HoomiOneUi.horizontalInset(
       context,
       maxWidth: 1440,
     );
@@ -313,7 +322,7 @@ class _SuppliesBatchesScreenState extends ConsumerState<SuppliesBatchesScreen> {
           SliverPadding(
             padding: EdgeInsetsDirectional.fromSTEB(
               horizontalPadding,
-              SuppliesOneUi.sectionSpacing,
+              HoomiOneUi.sectionSpacing,
               horizontalPadding,
               0,
             ),
@@ -339,7 +348,7 @@ class _SuppliesBatchesScreenState extends ConsumerState<SuppliesBatchesScreen> {
           SliverPadding(
             padding: EdgeInsetsDirectional.fromSTEB(
               horizontalPadding,
-              SuppliesOneUi.sectionSpacing,
+              HoomiOneUi.sectionSpacing,
               horizontalPadding,
               0,
             ),
@@ -367,11 +376,12 @@ class _SuppliesBatchesScreenState extends ConsumerState<SuppliesBatchesScreen> {
       case _BatchViewMode.table:
         return [
           SliverToBoxAdapter(
-            child: _ResponsiveContent(
+            child: HoomiOneUiResponsiveContent(
+              maxWidth: 1440,
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(
                   0,
-                  SuppliesOneUi.sectionSpacing,
+                  HoomiOneUi.sectionSpacing,
                   0,
                   0,
                 ),
@@ -451,7 +461,7 @@ class _SuppliesBatchesScreenState extends ConsumerState<SuppliesBatchesScreen> {
           constraints: const BoxConstraints(maxWidth: 620),
           shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.vertical(
-              top: Radius.circular(SuppliesOneUi.focusBlockRadius),
+              top: Radius.circular(HoomiOneUi.focusBlockRadius),
             ),
           ),
           builder: (_) => _BatchSortSheet(
@@ -478,7 +488,7 @@ class _SuppliesBatchesScreenState extends ConsumerState<SuppliesBatchesScreen> {
       constraints: const BoxConstraints(maxWidth: 640),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
-          top: Radius.circular(SuppliesOneUi.focusBlockRadius),
+          top: Radius.circular(HoomiOneUi.focusBlockRadius),
         ),
       ),
       builder: (sheetContext) => PantryBatchFormSheet(
@@ -508,7 +518,7 @@ class _SuppliesBatchesScreenState extends ConsumerState<SuppliesBatchesScreen> {
       constraints: const BoxConstraints(maxWidth: 640),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
-          top: Radius.circular(SuppliesOneUi.focusBlockRadius),
+          top: Radius.circular(HoomiOneUi.focusBlockRadius),
         ),
       ),
       builder: (sheetContext) => PantryBatchFormSheet(
@@ -550,7 +560,7 @@ class _SuppliesBatchesScreenState extends ConsumerState<SuppliesBatchesScreen> {
       constraints: const BoxConstraints(maxWidth: 620),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
-          top: Radius.circular(SuppliesOneUi.focusBlockRadius),
+          top: Radius.circular(HoomiOneUi.focusBlockRadius),
         ),
       ),
       builder: (_) => ConfirmDeleteSheet(
@@ -562,17 +572,6 @@ class _SuppliesBatchesScreenState extends ConsumerState<SuppliesBatchesScreen> {
         onConfirm: () => controller.deleteBatch(batch.id),
       ),
     );
-  }
-}
-
-class _ResponsiveContent extends StatelessWidget {
-  const _ResponsiveContent({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return SuppliesOneUiResponsiveContent(maxWidth: 1440, child: child);
   }
 }
 
@@ -619,7 +618,7 @@ class _BatchSummary extends StatelessWidget {
       ),
     ];
 
-    return SuppliesOneUiFocusBlock(
+    return HoomiOneUiFocusBlock(
       child: LayoutBuilder(
         builder: (context, constraints) {
           final columns = constraints.maxWidth >= 860
@@ -629,11 +628,11 @@ class _BatchSummary extends StatelessWidget {
               : 1;
           final width =
               (constraints.maxWidth -
-                  (columns - 1) * SuppliesOneUi.internalPadding) /
+                  (columns - 1) * HoomiOneUi.internalPadding) /
               columns;
           return Wrap(
-            spacing: SuppliesOneUi.internalPadding,
-            runSpacing: SuppliesOneUi.internalPadding,
+            spacing: HoomiOneUi.internalPadding,
+            runSpacing: HoomiOneUi.internalPadding,
             children: [
               for (final entry in entries)
                 SizedBox(
@@ -679,12 +678,10 @@ class _SummaryMetric extends StatelessWidget {
       label: '$label, $formatted',
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(
-          SuppliesOneUi.compactThumbnailRadius,
-        ),
+        borderRadius: BorderRadius.circular(HoomiOneUi.compactThumbnailRadius),
         child: ConstrainedBox(
           constraints: const BoxConstraints(
-            minHeight: SuppliesOneUi.minimumTouchTarget,
+            minHeight: HoomiOneUi.minimumTouchTarget,
           ),
           child: Padding(
             padding: const EdgeInsets.all(8),
@@ -697,7 +694,7 @@ class _SummaryMetric extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: colorScheme.primaryContainer,
                     borderRadius: BorderRadius.circular(
-                      SuppliesOneUi.compactThumbnailRadius,
+                      HoomiOneUi.compactThumbnailRadius,
                     ),
                   ),
                   child: Icon(icon, color: colorScheme.onPrimaryContainer),
@@ -710,7 +707,7 @@ class _SummaryMetric extends StatelessWidget {
                     children: [
                       Text(
                         formatted,
-                        style: SuppliesOneUi.title(
+                        style: HoomiOneUi.title(
                           context,
                         )?.copyWith(fontWeight: FontWeight.w500),
                       ),
@@ -718,7 +715,7 @@ class _SummaryMetric extends StatelessWidget {
                         label,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: SuppliesOneUi.subList(
+                        style: HoomiOneUi.subList(
                           context,
                         )?.copyWith(color: colorScheme.onSurfaceVariant),
                       ),
@@ -831,8 +828,8 @@ class _BatchCard extends StatelessWidget {
         : batch.batchNumber.trim();
     final quantity = NumberFormat.decimalPattern(locale).format(batch.quantity);
     final radius = compact
-        ? SuppliesOneUi.focusBlockRadius
-        : SuppliesOneUi.mediumGridRadius;
+        ? HoomiOneUi.focusBlockRadius
+        : HoomiOneUi.mediumGridRadius;
 
     return Semantics(
       container: true,
@@ -848,7 +845,7 @@ class _BatchCard extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.all(SuppliesOneUi.internalPadding),
+            padding: const EdgeInsets.all(HoomiOneUi.internalPadding),
             child: compact
                 ? Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -876,18 +873,16 @@ class _BatchCard extends StatelessWidget {
                                   name,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: SuppliesOneUi.mainList(
+                                  style: HoomiOneUi.mainList(
                                     context,
                                   )?.copyWith(fontWeight: FontWeight.w500),
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
                                   l10n.pantryBatchesQuantityValue(quantity),
-                                  style: SuppliesOneUi.subList(context)
-                                      ?.copyWith(
-                                        color:
-                                            theme.colorScheme.onSurfaceVariant,
-                                      ),
+                                  style: HoomiOneUi.subList(context)?.copyWith(
+                                    color: theme.colorScheme.onSurfaceVariant,
+                                  ),
                                 ),
                               ],
                             ),
@@ -920,9 +915,7 @@ class _BatchLeadingIcon extends StatelessWidget {
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: theme.colorScheme.primaryContainer,
-        borderRadius: BorderRadius.circular(
-          SuppliesOneUi.compactThumbnailRadius,
-        ),
+        borderRadius: BorderRadius.circular(HoomiOneUi.compactThumbnailRadius),
       ),
       child: Icon(
         Icons.inventory_2_outlined,
@@ -958,7 +951,7 @@ class _BatchDetails extends StatelessWidget {
             name,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: SuppliesOneUi.mainList(
+            style: HoomiOneUi.mainList(
               context,
             )?.copyWith(fontWeight: FontWeight.w500),
           ),
@@ -968,12 +961,12 @@ class _BatchDetails extends StatelessWidget {
           spacing: HoomiSpacing.xs,
           runSpacing: HoomiSpacing.xs,
           children: [
-            _MetaChip(
+            HoomiMetaChip(
               icon: Icons.scale_outlined,
               label: l10n.pantryBatchesQuantityValue(quantity),
             ),
             if (batch.price != null)
-              _MetaChip(
+              HoomiMetaChip(
                 icon: Icons.payments_outlined,
                 label: formatSupplyPrice(
                   context,
@@ -1061,46 +1054,6 @@ class _BatchActions extends StatelessWidget {
   }
 }
 
-class _MetaChip extends StatelessWidget {
-  const _MetaChip({required this.icon, required this.label});
-
-  final IconData icon;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: HoomiSpacing.sm,
-        vertical: HoomiSpacing.xs,
-      ),
-      decoration: BoxDecoration(
-        color: colors.surfaceAlt,
-        border: Border.all(color: colors.hairlineSoft),
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 14, color: colors.inkSoft),
-          const SizedBox(width: HoomiSpacing.xs),
-          Flexible(
-            child: Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: SuppliesOneUi.subList(
-                context,
-              )?.copyWith(color: colors.inkSoft, fontWeight: FontWeight.w500),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class _BatchTable extends StatelessWidget {
   const _BatchTable({
     required this.batches,
@@ -1126,7 +1079,7 @@ class _BatchTable extends StatelessWidget {
       elevation: 0,
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(SuppliesOneUi.mediumGridRadius),
+        borderRadius: BorderRadius.circular(HoomiOneUi.mediumGridRadius),
         side: BorderSide(color: colors.hairlineSoft),
       ),
       child: SingleChildScrollView(
@@ -1258,10 +1211,10 @@ class _BatchSortSheetState extends State<_BatchSortSheet> {
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(
-        SuppliesOneUi.minimumSideMargin,
+        HoomiOneUi.minimumSideMargin,
         0,
-        SuppliesOneUi.minimumSideMargin,
-        SuppliesOneUi.sectionSpacing,
+        HoomiOneUi.minimumSideMargin,
+        HoomiOneUi.sectionSpacing,
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -1431,34 +1384,6 @@ class _NoResultsState extends StatelessWidget {
               icon: const Icon(Icons.filter_alt_off_outlined),
               label: Text(l10n.pantryBatchesClearFilters),
             ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _InlineLoadError extends StatelessWidget {
-  const _InlineLoadError({required this.onRetry});
-
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-
-    return Material(
-      color: colors.danger.withValues(alpha: 0.08),
-      borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: Row(
-          children: [
-            Icon(Icons.error_outline_rounded, color: colors.danger),
-            const SizedBox(width: HoomiSpacing.sm),
-            Expanded(child: Text(l10n.pantryBatchesError)),
-            FilledButton.tonal(onPressed: onRetry, child: Text(l10n.retry)),
           ],
         ),
       ),

@@ -6,11 +6,12 @@ import 'package:hoomi_app/core/theme/hoomi_spacing.dart';
 import 'package:hoomi_app/core/widgets/confirm_delete_sheet.dart';
 import 'package:hoomi_app/core/widgets/empty_state_view.dart';
 import 'package:hoomi_app/core/widgets/error_view.dart';
+import 'package:hoomi_app/core/widgets/inline_error_banner.dart';
 import 'package:hoomi_app/core/widgets/loading_view.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 import '../data/supplies_categories_controller.dart';
 import '../models/supplies_models.dart';
-import 'widgets/supplies_one_ui.dart';
+import '../../../core/widgets/one_ui.dart';
 import 'widgets/supply_category_row.dart';
 
 enum _CategoryViewMode { list, grid, table }
@@ -89,7 +90,7 @@ class _SuppliesCategoriesScreenState
             ),
       body: SafeArea(
         top: !widget.showAppBar,
-        child: SuppliesOneUiResponsiveContent(
+        child: HoomiOneUiResponsiveContent(
           maxWidth: _contentMaxWidth,
           child: _buildBody(
             context: context,
@@ -158,7 +159,7 @@ class _SuppliesCategoriesScreenState
         if (state.status == SuppliesCategoriesStatus.loading)
           const LinearProgressIndicator(minHeight: 2),
         if (state.status == SuppliesCategoriesStatus.failure)
-          _InlineLoadError(
+          HoomiInlineErrorBanner(
             message: l10n.pantryCategoriesError,
             retryLabel: l10n.retry,
             onRetry: onLoad,
@@ -184,11 +185,11 @@ class _SuppliesCategoriesScreenState
         ),
         Expanded(
           child: AnimatedSwitcher(
-            duration: SuppliesOneUi.motionDuration(
+            duration: HoomiOneUi.motionDuration(
               context,
               const Duration(milliseconds: 220),
             ),
-            reverseDuration: SuppliesOneUi.motionDuration(
+            reverseDuration: HoomiOneUi.motionDuration(
               context,
               const Duration(milliseconds: 160),
             ),
@@ -345,7 +346,7 @@ class _SuppliesCategoriesScreenState
       showDragHandle: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
-          top: Radius.circular(SuppliesOneUi.focusBlockRadius),
+          top: Radius.circular(HoomiOneUi.focusBlockRadius),
         ),
       ),
       builder: (_) => form,
@@ -363,7 +364,7 @@ class _SuppliesCategoriesScreenState
       showDragHandle: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
-          top: Radius.circular(SuppliesOneUi.focusBlockRadius),
+          top: Radius.circular(HoomiOneUi.focusBlockRadius),
         ),
       ),
       builder: (_) => ConfirmDeleteSheet(
@@ -440,7 +441,7 @@ class _CategoriesToolbar extends StatelessWidget {
         return Padding(
           padding: const EdgeInsets.fromLTRB(
             0,
-            SuppliesOneUi.sectionSpacing,
+            HoomiOneUi.sectionSpacing,
             0,
             8,
           ),
@@ -607,21 +608,15 @@ class _SearchField extends StatelessWidget {
             filled: true,
             fillColor: colors.surfaceAlt,
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(
-                SuppliesOneUi.mediumGridRadius,
-              ),
+              borderRadius: BorderRadius.circular(HoomiOneUi.mediumGridRadius),
               borderSide: BorderSide(color: colors.hairlineSoft),
             ),
             enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(
-                SuppliesOneUi.mediumGridRadius,
-              ),
+              borderRadius: BorderRadius.circular(HoomiOneUi.mediumGridRadius),
               borderSide: BorderSide(color: colors.hairlineSoft),
             ),
             focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(
-                SuppliesOneUi.mediumGridRadius,
-              ),
+              borderRadius: BorderRadius.circular(HoomiOneUi.mediumGridRadius),
               borderSide: BorderSide(color: colors.accent, width: 1.5),
             ),
           ),
@@ -895,12 +890,7 @@ class _CategoryListView extends StatelessWidget {
       child: ListView.builder(
         key: const PageStorageKey('supply-category-list'),
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(
-          0,
-          4,
-          0,
-          SuppliesOneUi.sectionSpacing,
-        ),
+        padding: const EdgeInsets.fromLTRB(0, 4, 0, HoomiOneUi.sectionSpacing),
         itemCount: categories.length,
         itemBuilder: (context, index) {
           final category = categories[index];
@@ -938,12 +928,7 @@ class _CategoryGridView extends StatelessWidget {
       child: GridView.builder(
         key: const PageStorageKey('supply-category-grid'),
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(
-          0,
-          4,
-          0,
-          SuppliesOneUi.sectionSpacing,
-        ),
+        padding: const EdgeInsets.fromLTRB(0, 4, 0, HoomiOneUi.sectionSpacing),
         gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
           maxCrossAxisExtent: 360,
           mainAxisExtent: 184,
@@ -997,7 +982,7 @@ class _CategoryGridCard extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         color: colorScheme.surface,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(SuppliesOneUi.mediumGridRadius),
+          borderRadius: BorderRadius.circular(HoomiOneUi.mediumGridRadius),
           side: BorderSide(color: colorScheme.outlineVariant),
         ),
         child: InkWell(
@@ -1033,7 +1018,7 @@ class _CategoryGridCard extends StatelessWidget {
                   category.name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: SuppliesOneUi.mainList(
+                  style: HoomiOneUi.mainList(
                     context,
                   )?.copyWith(fontWeight: FontWeight.w500),
                 ),
@@ -1101,7 +1086,7 @@ class _CategoryTableView extends StatelessWidget {
               0,
               4,
               0,
-              SuppliesOneUi.sectionSpacing,
+              HoomiOneUi.sectionSpacing,
             ),
             child: SingleChildScrollView(
               key: const PageStorageKey('supply-category-table-horizontal'),
@@ -1114,7 +1099,7 @@ class _CategoryTableView extends StatelessWidget {
                   clipBehavior: Clip.antiAlias,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(
-                      SuppliesOneUi.mediumGridRadius,
+                      HoomiOneUi.mediumGridRadius,
                     ),
                     side: BorderSide(color: colorScheme.outlineVariant),
                   ),
@@ -1326,40 +1311,6 @@ class _FilteredEmptyState extends StatelessWidget {
   }
 }
 
-class _InlineLoadError extends StatelessWidget {
-  const _InlineLoadError({
-    required this.message,
-    required this.retryLabel,
-    required this.onRetry,
-  });
-
-  final String message;
-  final String retryLabel;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    return Material(
-      color: colors.danger.withValues(alpha: 0.08),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: HoomiSpacing.md,
-          vertical: HoomiSpacing.sm,
-        ),
-        child: Row(
-          children: [
-            Icon(Icons.error_outline, color: colors.danger),
-            const SizedBox(width: HoomiSpacing.sm),
-            Expanded(child: Text(message)),
-            FilledButton.tonal(onPressed: onRetry, child: Text(retryLabel)),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
 class _CategoryForm extends StatefulWidget {
   const _CategoryForm({
     required this.title,
@@ -1440,7 +1391,7 @@ class _CategoryFormState extends State<_CategoryForm> {
     final viewInsets = MediaQuery.viewInsetsOf(context);
 
     return AnimatedPadding(
-      duration: SuppliesOneUi.motionDuration(
+      duration: HoomiOneUi.motionDuration(
         context,
         const Duration(milliseconds: 180),
       ),
@@ -1448,10 +1399,10 @@ class _CategoryFormState extends State<_CategoryForm> {
       padding: EdgeInsets.only(bottom: viewInsets.bottom),
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(
-          SuppliesOneUi.minimumSideMargin,
+          HoomiOneUi.minimumSideMargin,
           8,
-          SuppliesOneUi.minimumSideMargin,
-          SuppliesOneUi.sectionSpacing,
+          HoomiOneUi.minimumSideMargin,
+          HoomiOneUi.sectionSpacing,
         ),
         child: Form(
           key: _formKey,

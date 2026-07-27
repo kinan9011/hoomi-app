@@ -6,7 +6,9 @@ import 'package:hoomi_app/core/theme/hoomi_spacing.dart';
 import 'package:hoomi_app/core/widgets/confirm_delete_sheet.dart';
 import 'package:hoomi_app/core/widgets/empty_state_view.dart';
 import 'package:hoomi_app/core/widgets/error_view.dart';
+import 'package:hoomi_app/core/widgets/inline_error_banner.dart';
 import 'package:hoomi_app/core/widgets/loading_view.dart';
+import 'package:hoomi_app/core/widgets/one_ui.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 import '../data/food_categories_controller.dart';
 import '../models/food_models.dart';
@@ -87,19 +89,18 @@ class _FoodCategoriesScreenState extends ConsumerState<FoodCategoriesScreen> {
               child: const Icon(Icons.add),
             ),
       body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: _contentMaxWidth),
-            child: _buildBody(
-              context: context,
-              l10n: l10n,
-              state: state,
-              onLoad: controller.load,
-              onSetSearch: controller.setSearch,
-              onToggleNameSort: controller.toggleNameSort,
-              visibleCategories: visibleCategories,
-              showDesktopAddButton: showDesktopAddButton,
-            ),
+        top: !widget.showAppBar,
+        child: HoomiOneUiResponsiveContent(
+          maxWidth: _contentMaxWidth,
+          child: _buildBody(
+            context: context,
+            l10n: l10n,
+            state: state,
+            onLoad: controller.load,
+            onSetSearch: controller.setSearch,
+            onToggleNameSort: controller.toggleNameSort,
+            visibleCategories: visibleCategories,
+            showDesktopAddButton: showDesktopAddButton,
           ),
         ),
       ),
@@ -161,7 +162,7 @@ class _FoodCategoriesScreenState extends ConsumerState<FoodCategoriesScreen> {
         if (state.status == FoodCategoriesStatus.loading)
           const LinearProgressIndicator(minHeight: 2),
         if (state.status == FoodCategoriesStatus.failure)
-          _InlineLoadError(
+          HoomiInlineErrorBanner(
             message: l10n.foodCategoriesError,
             retryLabel: l10n.retry,
             onRetry: onLoad,
@@ -187,8 +188,14 @@ class _FoodCategoriesScreenState extends ConsumerState<FoodCategoriesScreen> {
         ),
         Expanded(
           child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 220),
-            reverseDuration: const Duration(milliseconds: 160),
+            duration: HoomiOneUi.motionDuration(
+              context,
+              const Duration(milliseconds: 220),
+            ),
+            reverseDuration: HoomiOneUi.motionDuration(
+              context,
+              const Duration(milliseconds: 160),
+            ),
             switchInCurve: Curves.easeOutCubic,
             switchOutCurve: Curves.easeInCubic,
             transitionBuilder: (child, animation) {
@@ -1321,41 +1328,6 @@ class _FilteredEmptyState extends StatelessWidget {
   }
 }
 
-class _InlineLoadError extends StatelessWidget {
-  const _InlineLoadError({
-    required this.message,
-    required this.retryLabel,
-    required this.onRetry,
-  });
-
-  final String message;
-  final String retryLabel;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-
-    return Material(
-      color: colors.danger.withValues(alpha: 0.08),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: HoomiSpacing.md,
-          vertical: HoomiSpacing.sm,
-        ),
-        child: Row(
-          children: [
-            Icon(Icons.error_outline, color: colors.danger),
-            const SizedBox(width: HoomiSpacing.sm),
-            Expanded(child: Text(message)),
-            TextButton(onPressed: onRetry, child: Text(retryLabel)),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
 class _CategoryForm extends StatefulWidget {
   const _CategoryForm({
     required this.title,
@@ -1456,7 +1428,10 @@ class _CategoryFormState extends State<_CategoryForm> {
                     child: Text(
                       widget.title,
                       style: Theme.of(context).textTheme.headlineSmall
-                          ?.copyWith(color: Theme.of(context).colorScheme.onSurface ,fontWeight: FontWeight.w700),
+                          ?.copyWith(
+                            color: Theme.of(context).colorScheme.onSurface,
+                            fontWeight: FontWeight.w700,
+                          ),
                     ),
                   ),
                   if (widget.isDialog)

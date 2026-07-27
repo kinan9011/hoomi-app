@@ -6,7 +6,10 @@ import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/inline_error_banner.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/meta_chip.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/food_audit_controller.dart';
 
@@ -157,16 +160,19 @@ class _FoodAuditScreenState extends ConsumerState<FoodAuditScreen> {
                         ),
                       if (state.error != null && entries.isNotEmpty)
                         SliverPadding(
-                          padding: const EdgeInsets.fromLTRB(
-                            HoomiSpacing.md,
-                            HoomiSpacing.sm,
-                            HoomiSpacing.md,
-                            0,
+                        padding: const EdgeInsets.fromLTRB(
+                          HoomiOneUi.minimumSideMargin,
+                          HoomiSpacing.sm,
+                          HoomiOneUi.minimumSideMargin,
+                          0,
+                        ),
+                        sliver: SliverToBoxAdapter(
+                          child: HoomiInlineErrorBanner(
+                            message: l10n.foodAuditRefreshError,
+                            retryLabel: l10n.commonRetry,
+                            onRetry: controller.refresh,
+                            icon: Icons.cloud_off_outlined,
                           ),
-                          sliver: SliverToBoxAdapter(
-                            child: _InlineErrorBanner(
-                              onRetry: controller.refresh,
-                            ),
                           ),
                         ),
                       if (entries.isEmpty)
@@ -848,17 +854,17 @@ class _AuditListCard extends StatelessWidget {
                       spacing: HoomiSpacing.sm,
                       runSpacing: HoomiSpacing.xs,
                       children: [
-                        _MetaChip(
+                        HoomiMetaChip(
                           icon: Icons.scale_outlined,
                           label: quantity,
                         ),
                         if (entry.categoryName.isNotEmpty)
-                          _MetaChip(
+                          HoomiMetaChip(
                             icon: Icons.category_outlined,
                             label: entry.categoryName,
                           ),
                         if (entry.locationName.isNotEmpty)
-                          _MetaChip(
+                          HoomiMetaChip(
                             icon: Icons.place_outlined,
                             label: entry.locationName,
                           ),
@@ -1083,46 +1089,6 @@ class _ActionAvatar extends StatelessWidget {
   }
 }
 
-class _MetaChip extends StatelessWidget {
-  const _MetaChip({required this.icon, required this.label});
-
-  final IconData icon;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    return Container(
-      constraints: const BoxConstraints(maxWidth: 280),
-      padding: const EdgeInsets.symmetric(
-        horizontal: HoomiSpacing.sm,
-        vertical: HoomiSpacing.xs,
-      ),
-      decoration: BoxDecoration(
-        color: colors.surfaceAlt,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 14, color: colors.inkMuted),
-          const SizedBox(width: HoomiSpacing.xs),
-          Flexible(
-            child: Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                color: colors.inkSoft,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
 
 class _IconTextRow extends StatelessWidget {
   const _IconTextRow({required this.icon, required this.text});
@@ -1180,48 +1146,6 @@ class _AnimatedAuditEntry extends StatelessWidget {
   }
 }
 
-class _InlineErrorBanner extends StatelessWidget {
-  const _InlineErrorBanner({required this.onRetry});
-
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final colorScheme = Theme.of(context).colorScheme;
-    return Material(
-      color: colorScheme.errorContainer,
-      borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-      child: Padding(
-        padding: const EdgeInsetsDirectional.fromSTEB(
-          HoomiSpacing.md,
-          HoomiSpacing.sm,
-          HoomiSpacing.sm,
-          HoomiSpacing.sm,
-        ),
-        child: Row(
-          children: [
-            Icon(Icons.cloud_off_outlined, color: colorScheme.onErrorContainer),
-            const SizedBox(width: HoomiSpacing.sm),
-            Expanded(
-              child: Text(
-                l10n.foodAuditRefreshError,
-                style: TextStyle(color: colorScheme.onErrorContainer),
-              ),
-            ),
-            TextButton(
-              onPressed: onRetry,
-              style: TextButton.styleFrom(
-                foregroundColor: colorScheme.onErrorContainer,
-              ),
-              child: Text(l10n.commonRetry),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
 
 class _FilteredEmptyState extends StatelessWidget {
   const _FilteredEmptyState({required this.onClear});

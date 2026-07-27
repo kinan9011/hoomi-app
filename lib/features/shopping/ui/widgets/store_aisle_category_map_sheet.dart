@@ -11,7 +11,7 @@ import '../../../food/models/food_models.dart';
 import '../../data/shopping_lists_controller.dart' show ShoppingMutationStatus;
 import '../../data/shopping_stores_controller.dart';
 import '../../models/shopping_models.dart';
-import 'shopping_fold_aware_pane.dart';
+import '../../../../core/widgets/fold_aware_pane.dart';
 
 class StoreAisleCategoryMapSheet extends ConsumerStatefulWidget {
   const StoreAisleCategoryMapSheet({super.key, required this.store});
@@ -151,7 +151,7 @@ class _StoreAisleCategoryMapSheetState
       ),
     );
 
-    return ShoppingFoldAwarePane(
+    return HoomiFoldAwarePane(
       child: Padding(
         padding: EdgeInsets.only(bottom: mediaQuery.viewInsets.bottom),
         child: SafeArea(

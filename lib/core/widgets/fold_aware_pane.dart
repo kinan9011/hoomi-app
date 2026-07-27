@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 
-class ShoppingFoldAwarePane extends StatelessWidget {
-  const ShoppingFoldAwarePane({super.key, required this.child});
+/// Keeps content in the largest usable pane around fold and hinge features.
+///
+/// This is feature-neutral so any responsive screen can share the same
+/// foldable behavior.
+class HoomiFoldAwarePane extends StatelessWidget {
+  const HoomiFoldAwarePane({super.key, required this.child});
 
   final Widget child;
 
@@ -20,9 +24,7 @@ class ShoppingFoldAwarePane extends StatelessWidget {
 
     return Stack(
       fit: StackFit.expand,
-      children: [
-        Positioned.fromRect(rect: pane, child: child),
-      ],
+      children: [Positioned.fromRect(rect: pane, child: child)],
     );
   }
 }
@@ -42,12 +44,7 @@ Rect _largestAvailablePane(MediaQueryData mediaQuery) {
         bounds.height >= size.height * 0.5) {
       candidates.addAll([
         Rect.fromLTWH(0, 0, bounds.left, size.height),
-        Rect.fromLTWH(
-          bounds.right,
-          0,
-          size.width - bounds.right,
-          size.height,
-        ),
+        Rect.fromLTWH(bounds.right, 0, size.width - bounds.right, size.height),
       ]);
     } else if (bounds.height > 0 &&
         bounds.width > bounds.height &&

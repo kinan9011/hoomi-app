@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../l10n/app_localizations.dart';
 import 'supplies_list_enums.dart';
-import 'supplies_one_ui.dart';
+import '../../../../core/widgets/one_ui.dart';
 
 class SuppliesColumnsSheet extends StatefulWidget {
   const SuppliesColumnsSheet({
@@ -37,7 +37,7 @@ class _SuppliesColumnsSheetState extends State<SuppliesColumnsSheet> {
 
     return SafeArea(
       child: AnimatedPadding(
-        duration: SuppliesOneUi.motionDuration(
+        duration: HoomiOneUi.motionDuration(
           context,
           const Duration(milliseconds: 180),
         ),
@@ -47,10 +47,10 @@ class _SuppliesColumnsSheetState extends State<SuppliesColumnsSheet> {
           constraints: const BoxConstraints(maxWidth: 620),
           child: Padding(
             padding: const EdgeInsetsDirectional.fromSTEB(
-              SuppliesOneUi.minimumSideMargin,
+              HoomiOneUi.minimumSideMargin,
               8,
-              SuppliesOneUi.minimumSideMargin,
-              SuppliesOneUi.sectionSpacing,
+              HoomiOneUi.minimumSideMargin,
+              HoomiOneUi.sectionSpacing,
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -80,7 +80,7 @@ class _SuppliesColumnsSheetState extends State<SuppliesColumnsSheet> {
                         controlAffinity: ListTileControlAffinity.leading,
                         title: Text(
                           _columnName(column, l10n),
-                          style: SuppliesOneUi.body(context),
+                          style: HoomiOneUi.body(context),
                         ),
                         onChanged: lastSelected
                             ? null

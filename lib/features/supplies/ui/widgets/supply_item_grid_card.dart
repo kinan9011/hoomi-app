@@ -5,7 +5,7 @@ import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/supplies_models.dart';
 import 'supplies_formatters.dart';
-import 'supplies_one_ui.dart';
+import '../../../../core/widgets/one_ui.dart';
 
 class SupplyItemGridCard extends StatelessWidget {
   const SupplyItemGridCard({
@@ -35,8 +35,8 @@ class SupplyItemGridCard extends StatelessWidget {
         item.lowStockThreshold > 0 && item.quantity <= item.lowStockThreshold;
     final quantity = formatSupplyQuantity(context, item.quantity);
     final cardRadius = MediaQuery.sizeOf(context).width < 600
-        ? SuppliesOneUi.focusBlockRadius
-        : SuppliesOneUi.mediumGridRadius;
+        ? HoomiOneUi.focusBlockRadius
+        : HoomiOneUi.mediumGridRadius;
     final unit = l10n.foodUnitName(item.unit.name);
 
     return Material(
@@ -116,7 +116,7 @@ class SupplyItemGridCard extends StatelessWidget {
                 item.name,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: SuppliesOneUi.mainList(
+                style: HoomiOneUi.mainList(
                   context,
                 )?.copyWith(fontWeight: FontWeight.w500),
               ),
@@ -124,7 +124,7 @@ class SupplyItemGridCard extends StatelessWidget {
               if (item.category != null)
                 Text(
                   item.category!.name,
-                  style: SuppliesOneUi.subList(
+                  style: HoomiOneUi.subList(
                     context,
                   )?.copyWith(color: colors.inkMuted),
                   maxLines: 1,
@@ -143,7 +143,7 @@ class SupplyItemGridCard extends StatelessWidget {
                     Expanded(
                       child: Text(
                         item.location!.name,
-                        style: SuppliesOneUi.subList(
+                        style: HoomiOneUi.subList(
                           context,
                         )?.copyWith(color: colors.inkSoft),
                         maxLines: 1,
@@ -161,7 +161,7 @@ class SupplyItemGridCard extends StatelessWidget {
                 children: [
                   Text(
                     l10n.pantrySuppliesQuantityWithUnit(quantity, unit),
-                    style: SuppliesOneUi.body(context)?.copyWith(
+                    style: HoomiOneUi.body(context)?.copyWith(
                       color: isLowStock ? colors.warning : colors.ink,
                       fontWeight: FontWeight.w500,
                     ),
@@ -180,7 +180,7 @@ class SupplyItemGridCard extends StatelessWidget {
                         const SizedBox(width: 4),
                         Text(
                           l10n.pantrySuppliesLowStockChip,
-                          style: SuppliesOneUi.subList(context)?.copyWith(
+                          style: HoomiOneUi.subList(context)?.copyWith(
                             color: colors.warning,
                             fontWeight: FontWeight.w500,
                           ),
@@ -231,9 +231,7 @@ class _GridIcon extends StatelessWidget {
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: colors.surfaceAlt,
-        borderRadius: BorderRadius.circular(
-          SuppliesOneUi.compactThumbnailRadius,
-        ),
+        borderRadius: BorderRadius.circular(HoomiOneUi.compactThumbnailRadius),
       ),
       child: content,
     );
@@ -257,7 +255,7 @@ class _ExpiryLine extends StatelessWidget {
         Expanded(
           child: Text(
             formatSupplyDate(context, date),
-            style: SuppliesOneUi.subList(
+            style: HoomiOneUi.subList(
               context,
             )?.copyWith(color: colors.inkMuted),
             maxLines: 1,
@@ -281,7 +279,7 @@ class _GridMenuRow extends StatelessWidget {
     final foreground = color ?? Theme.of(context).colorScheme.onSurface;
     return ConstrainedBox(
       constraints: const BoxConstraints(
-        minHeight: SuppliesOneUi.minimumTouchTarget,
+        minHeight: HoomiOneUi.minimumTouchTarget,
       ),
       child: Row(
         children: [
@@ -290,7 +288,7 @@ class _GridMenuRow extends StatelessWidget {
           Expanded(
             child: Text(
               label,
-              style: SuppliesOneUi.body(context)?.copyWith(color: foreground),
+              style: HoomiOneUi.body(context)?.copyWith(color: foreground),
             ),
           ),
         ],

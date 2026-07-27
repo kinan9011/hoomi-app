@@ -7,11 +7,13 @@ import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/fold_aware_pane.dart';
+import '../../../core/widgets/inline_error_banner.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/shopping_stores_controller.dart';
 import '../models/shopping_models.dart';
-import 'widgets/shopping_fold_aware_pane.dart';
 import 'widgets/shopping_store_card.dart';
 import 'widgets/shopping_store_form_sheet.dart';
 
@@ -24,7 +26,7 @@ class ShoppingStoresScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(shoppingStoresControllerProvider);
     final l10n = AppLocalizations.of(context)!;
-    final isCompact = ShoppingFoldAwarePane.effectiveWidth(context) < 600;
+    final isCompact = HoomiFoldAwarePane.effectiveWidth(context) < 600;
 
     return Scaffold(
       appBar: showAppBar ? _buildAppBar(context) : null,
@@ -36,12 +38,12 @@ class ShoppingStoresScreen extends ConsumerWidget {
               label: Text(l10n.shoppingAddStore),
             )
           : null,
-      body: ShoppingFoldAwarePane(
+      body: HoomiFoldAwarePane(
         child: SafeArea(
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 1200),
-              child: RefreshIndicator(
+          top: !showAppBar,
+          child: HoomiOneUiResponsiveContent(
+            maxWidth: 1200,
+            child: RefreshIndicator(
                 onRefresh: () =>
                     ref.read(shoppingStoresControllerProvider.notifier).retry(),
                 child: CustomScrollView(
@@ -77,7 +79,7 @@ class ShoppingStoresScreen extends ConsumerWidget {
                           HoomiSpacing.md,
                         ),
                         sliver: SliverToBoxAdapter(
-                          child: _InlineLoadFailure(
+                          child: HoomiInlineErrorBanner(
                             message: l10n.shoppingStoresLoadFailure,
                             retryLabel: l10n.shoppingRetry,
                             onRetry: () => ref
@@ -97,7 +99,6 @@ class ShoppingStoresScreen extends ConsumerWidget {
                     ),
                   ],
                 ),
-              ),
             ),
           ),
         ),
@@ -278,52 +279,6 @@ class _StoresPageHeader extends StatelessWidget {
           ),
         ],
       ],
-    );
-  }
-}
-
-class _InlineLoadFailure extends StatelessWidget {
-  const _InlineLoadFailure({
-    required this.message,
-    required this.retryLabel,
-    required this.onRetry,
-  });
-
-  final String message;
-  final String retryLabel;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
-
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: colors.danger.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-        border: Border.all(color: colors.danger.withValues(alpha: 0.24)),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(Icons.error_outline, color: colors.danger),
-                const SizedBox(width: HoomiSpacing.sm),
-                Expanded(child: Text(message)),
-              ],
-            ),
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: TextButton(onPressed: onRetry, child: Text(retryLabel)),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

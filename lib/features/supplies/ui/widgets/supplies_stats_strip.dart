@@ -5,7 +5,7 @@ import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/supplies_stats_provider.dart';
-import 'supplies_one_ui.dart';
+import '../../../../core/widgets/one_ui.dart';
 
 class SuppliesStatsStrip extends ConsumerWidget {
   const SuppliesStatsStrip({super.key});
@@ -18,9 +18,9 @@ class SuppliesStatsStrip extends ConsumerWidget {
 
     return Padding(
       padding: const EdgeInsetsDirectional.fromSTEB(
-        SuppliesOneUi.minimumSideMargin,
+        HoomiOneUi.minimumSideMargin,
         4,
-        SuppliesOneUi.minimumSideMargin,
+        HoomiOneUi.minimumSideMargin,
         8,
       ),
       child: stats.when(
@@ -94,7 +94,7 @@ class _StatChip extends StatelessWidget {
             Flexible(
               child: Text(
                 label,
-                style: SuppliesOneUi.subList(
+                style: HoomiOneUi.subList(
                   context,
                 )?.copyWith(fontWeight: FontWeight.w500, color: foreground),
               ),

@@ -6,7 +6,10 @@ import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/fold_aware_pane.dart';
+import '../../../core/widgets/inline_error_banner.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/shopping_lists_controller.dart';
 import '../models/shopping_models.dart';
@@ -156,24 +159,27 @@ class _ShoppingTemplatesScreenState
     return Scaffold(
       appBar: widget.showAppBar ? _buildAppBar(context) : null,
       body: SafeArea(
-        child: _FoldAwareBody(
-          childBuilder: (context, availableWidth) {
-            final compactPadding = density.cardPad < HoomiSpacing.md
-                ? HoomiSpacing.md
-                : density.cardPad;
-            final horizontalPadding = availableWidth < 600
-                ? compactPadding
-                : HoomiSpacing.lg;
-            final maxPageWidth = availableWidth >= 840 ? 1040.0 : 760.0;
+        top: !widget.showAppBar,
+        child: HoomiFoldAwarePane(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final availableWidth = constraints.maxWidth;
+              final compactPadding = density.cardPad < HoomiSpacing.md
+                  ? HoomiSpacing.md
+                  : density.cardPad;
+              final horizontalPadding = availableWidth < 600
+                  ? compactPadding
+                  : HoomiSpacing.lg;
+              final maxPageWidth = availableWidth >= 840 ? 1040.0 : 760.0;
 
-            return Align(
-              alignment: Alignment.topCenter,
-              child: ConstrainedBox(
-                constraints: BoxConstraints(maxWidth: maxPageWidth),
+              return HoomiOneUiResponsiveContent(
+                maxWidth: maxPageWidth,
                 child: _TemplatesContent(
                   state: state,
                   templates: templates,
-                  horizontalPadding: horizontalPadding,
+                  horizontalPadding: horizontalPadding > HoomiSpacing.md
+                      ? HoomiSpacing.md
+                      : 0,
                   creatingTemplateIds: _creatingTemplateIds,
                   deletingTemplateIds: _deletingTemplateIds,
                   interactionsLocked: _hasActiveMutation,
@@ -184,9 +190,9 @@ class _ShoppingTemplatesScreenState
                   onUseTemplate: _useTemplate,
                   onDeleteTemplate: _requestDelete,
                 ),
-              ),
-            );
-          },
+              );
+            },
+          ),
         ),
       ),
     );
@@ -261,10 +267,11 @@ class _TemplatesContent extends StatelessWidget {
                 HoomiSpacing.md,
               ),
               sliver: SliverToBoxAdapter(
-                child: _InlineErrorBanner(
+                child: HoomiInlineErrorBanner(
                   message: l10n.shoppingTemplatesRefreshFailed,
                   retryLabel: l10n.shoppingRetry,
                   onRetry: onRetry,
+                  icon: Icons.cloud_off_outlined,
                 ),
               ),
             ),
@@ -598,138 +605,6 @@ class _TemplateMetadata extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-class _InlineErrorBanner extends StatelessWidget {
-  const _InlineErrorBanner({
-    required this.message,
-    required this.retryLabel,
-    required this.onRetry,
-  });
-
-  final String message;
-  final String retryLabel;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: theme.colorScheme.errorContainer,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final stackContent =
-                constraints.maxWidth < 520 ||
-                MediaQuery.textScalerOf(context).scale(16) / 16 > 1.3;
-            final messageContent = Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(
-                  Icons.cloud_off_outlined,
-                  color: theme.colorScheme.onErrorContainer,
-                ),
-                const SizedBox(width: HoomiSpacing.sm),
-                Expanded(
-                  child: Text(
-                    message,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: theme.colorScheme.onErrorContainer,
-                    ),
-                  ),
-                ),
-              ],
-            );
-            final retryButton = TextButton(
-              style: TextButton.styleFrom(
-                foregroundColor: theme.colorScheme.onErrorContainer,
-              ),
-              onPressed: onRetry,
-              child: Text(retryLabel),
-            );
-
-            if (stackContent) {
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  messageContent,
-                  const SizedBox(height: HoomiSpacing.sm),
-                  Align(
-                    alignment: AlignmentDirectional.centerEnd,
-                    child: retryButton,
-                  ),
-                ],
-              );
-            }
-
-            return Row(
-              children: [
-                Expanded(child: messageContent),
-                const SizedBox(width: HoomiSpacing.sm),
-                retryButton,
-              ],
-            );
-          },
-        ),
-      ),
-    );
-  }
-}
-
-class _FoldAwareBody extends StatelessWidget {
-  const _FoldAwareBody({required this.childBuilder});
-
-  final Widget Function(BuildContext context, double availableWidth)
-  childBuilder;
-
-  @override
-  Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        Rect? verticalObstruction;
-        for (final feature in MediaQuery.displayFeaturesOf(context)) {
-          final bounds = feature.bounds;
-          final spansMostOfHeight =
-              bounds.height >= constraints.maxHeight * 0.7;
-          if (bounds.width > 0 && spansMostOfHeight) {
-            verticalObstruction = bounds;
-            break;
-          }
-        }
-
-        if (verticalObstruction == null) {
-          return childBuilder(context, constraints.maxWidth);
-        }
-
-        final leftPaneWidth = verticalObstruction.left
-            .clamp(0.0, constraints.maxWidth)
-            .toDouble();
-        final rightPaneWidth =
-            (constraints.maxWidth - verticalObstruction.right)
-                .clamp(0.0, constraints.maxWidth)
-                .toDouble();
-        final useLeftPane = leftPaneWidth >= rightPaneWidth;
-        final paneWidth = useLeftPane ? leftPaneWidth : rightPaneWidth;
-
-        if (paneWidth < 320) {
-          return childBuilder(context, constraints.maxWidth);
-        }
-
-        return Align(
-          alignment: useLeftPane ? Alignment.topLeft : Alignment.topRight,
-          child: SizedBox(
-            width: paneWidth,
-            child: childBuilder(context, paneWidth),
-          ),
-        );
-      },
     );
   }
 }

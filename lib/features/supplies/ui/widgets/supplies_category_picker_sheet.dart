@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../l10n/app_localizations.dart';
 import '../../data/supplies_categories_controller.dart';
-import 'supplies_one_ui.dart';
+import '../../../../core/widgets/one_ui.dart';
 
 class SuppliesCategoryPickerSheet extends ConsumerWidget {
   const SuppliesCategoryPickerSheet({
@@ -25,18 +25,19 @@ class SuppliesCategoryPickerSheet extends ConsumerWidget {
     );
 
     final list = ListView.builder(
-      padding: const EdgeInsets.only(bottom: SuppliesOneUi.sectionSpacing),
+      padding: const EdgeInsets.only(bottom: HoomiOneUi.sectionSpacing),
       itemCount: categories.length + 1,
       itemBuilder: (context, index) {
         if (index == 0) {
-          return _CategoryOption(
+          return HoomiOneUiSelectionOption(
+            icon: Icons.block_outlined,
             selected: selectedCategoryId == null,
             title: l10n.pantrySuppliesTotalCategoryNone,
             onTap: () => _select(context, null),
           );
         }
         final category = categories[index - 1];
-        return _CategoryOption(
+        return HoomiOneUiSelectionOption(
           selected: selectedCategoryId == category.id,
           title: category.name,
           subtitle: category.description.isEmpty ? null : category.description,
@@ -52,9 +53,9 @@ class SuppliesCategoryPickerSheet extends ConsumerWidget {
           children: [
             Padding(
               padding: const EdgeInsetsDirectional.fromSTEB(
-                SuppliesOneUi.minimumSideMargin,
-                SuppliesOneUi.sectionSpacing,
-                SuppliesOneUi.minimumSideMargin,
+                HoomiOneUi.minimumSideMargin,
+                HoomiOneUi.sectionSpacing,
+                HoomiOneUi.minimumSideMargin,
                 8,
               ),
               child: Text(
@@ -84,9 +85,9 @@ class SuppliesCategoryPickerSheet extends ConsumerWidget {
             children: [
               Padding(
                 padding: const EdgeInsetsDirectional.fromSTEB(
-                  SuppliesOneUi.minimumSideMargin,
+                  HoomiOneUi.minimumSideMargin,
                   8,
-                  SuppliesOneUi.minimumSideMargin,
+                  HoomiOneUi.minimumSideMargin,
                   4,
                 ),
                 child: Text(
@@ -100,19 +101,20 @@ class SuppliesCategoryPickerSheet extends ConsumerWidget {
                 child: ListView.builder(
                   controller: controller,
                   padding: const EdgeInsets.only(
-                    bottom: SuppliesOneUi.sectionSpacing,
+                    bottom: HoomiOneUi.sectionSpacing,
                   ),
                   itemCount: categories.length + 1,
                   itemBuilder: (context, index) {
                     if (index == 0) {
-                      return _CategoryOption(
+                      return HoomiOneUiSelectionOption(
+                        icon: Icons.block_outlined,
                         selected: selectedCategoryId == null,
                         title: l10n.pantrySuppliesTotalCategoryNone,
                         onTap: () => _select(context, null),
                       );
                     }
                     final category = categories[index - 1];
-                    return _CategoryOption(
+                    return HoomiOneUiSelectionOption(
                       selected: selectedCategoryId == category.id,
                       title: category.name,
                       subtitle: category.description.isEmpty
@@ -133,46 +135,5 @@ class SuppliesCategoryPickerSheet extends ConsumerWidget {
   void _select(BuildContext context, String? id) {
     onSelected(id);
     Navigator.of(context).pop();
-  }
-}
-
-class _CategoryOption extends StatelessWidget {
-  const _CategoryOption({
-    required this.selected,
-    required this.title,
-    required this.onTap,
-    this.subtitle,
-  });
-
-  final bool selected;
-  final String title;
-  final String? subtitle;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    return Semantics(
-      selected: selected,
-      child: ListTile(
-        contentPadding: const EdgeInsetsDirectional.symmetric(
-          horizontal: SuppliesOneUi.minimumSideMargin,
-        ),
-        leading: Icon(
-          selected ? Icons.check_circle : Icons.circle_outlined,
-          color: selected ? colorScheme.primary : colorScheme.onSurfaceVariant,
-        ),
-        title: Text(title, style: SuppliesOneUi.mainList(context)),
-        subtitle: subtitle == null
-            ? null
-            : Text(
-                subtitle!,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: SuppliesOneUi.subList(context),
-              ),
-        onTap: onTap,
-      ),
-    );
   }
 }

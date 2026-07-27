@@ -7,7 +7,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../models/supplies_models.dart';
 import 'supplies_formatters.dart';
 import 'supplies_list_enums.dart';
-import 'supplies_one_ui.dart';
+import '../../../../core/widgets/one_ui.dart';
 
 class SupplyTableView extends StatelessWidget {
   const SupplyTableView({
@@ -69,7 +69,7 @@ class SupplyTableView extends StatelessWidget {
         if (constraints.maxWidth < 600) {
           return Padding(
             padding: const EdgeInsetsDirectional.symmetric(
-              horizontal: SuppliesOneUi.minimumSideMargin,
+              horizontal: HoomiOneUi.minimumSideMargin,
             ),
             child: Column(
               children: [
@@ -93,7 +93,7 @@ class SupplyTableView extends StatelessWidget {
 
         return Padding(
           padding: const EdgeInsetsDirectional.symmetric(
-            horizontal: SuppliesOneUi.minimumSideMargin,
+            horizontal: HoomiOneUi.minimumSideMargin,
           ),
           child: Scrollbar(
             child: SingleChildScrollView(
@@ -279,9 +279,7 @@ class SupplyTableItemCard extends StatelessWidget {
     return Material(
       color: theme.colorScheme.surface,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(
-          SuppliesOneUi.compactThumbnailRadius,
-        ),
+        borderRadius: BorderRadius.circular(HoomiOneUi.compactThumbnailRadius),
         side: BorderSide(color: theme.colorScheme.outlineVariant),
       ),
       clipBehavior: Clip.antiAlias,
@@ -302,7 +300,7 @@ class SupplyTableItemCard extends StatelessWidget {
                   Expanded(
                     child: Text(
                       item.name,
-                      style: SuppliesOneUi.mainList(
+                      style: HoomiOneUi.mainList(
                         context,
                       )?.copyWith(fontWeight: FontWeight.w500),
                       maxLines: 2,
@@ -445,7 +443,7 @@ class _MobileDetail extends StatelessWidget {
           Flexible(
             child: Text(
               value,
-              style: SuppliesOneUi.subList(context)?.copyWith(
+              style: HoomiOneUi.subList(context)?.copyWith(
                 color: foreground,
                 fontWeight: isLowStock && column == SupplyTableColumn.quantity
                     ? FontWeight.w700
@@ -521,7 +519,7 @@ class _ActionRow extends StatelessWidget {
     final foreground = color ?? Theme.of(context).colorScheme.onSurface;
     return ConstrainedBox(
       constraints: const BoxConstraints(
-        minHeight: SuppliesOneUi.minimumTouchTarget,
+        minHeight: HoomiOneUi.minimumTouchTarget,
       ),
       child: Row(
         children: [
@@ -530,7 +528,7 @@ class _ActionRow extends StatelessWidget {
           Expanded(
             child: Text(
               label,
-              style: SuppliesOneUi.body(context)?.copyWith(color: foreground),
+              style: HoomiOneUi.body(context)?.copyWith(color: foreground),
             ),
           ),
         ],

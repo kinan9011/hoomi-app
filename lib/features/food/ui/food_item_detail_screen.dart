@@ -13,6 +13,7 @@ import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/hoomi_card.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/meta_chip.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/food_detail_controller.dart';
 import '../models/food_models.dart';
@@ -120,7 +121,9 @@ class FoodItemDetailScreen extends ConsumerWidget {
     final compactActions = MediaQuery.sizeOf(context).width < 600;
 
     return Scaffold(
-      appBar: showAppBar ? _buildAppBar(context, compactActions, l10n, item.name, ref) : null,
+      appBar: showAppBar
+          ? _buildAppBar(context, compactActions, l10n, item.name, ref)
+          : null,
       body: SafeArea(
         // top: false,
         child: RefreshIndicator(
@@ -149,11 +152,13 @@ class FoodItemDetailScreen extends ConsumerWidget {
     );
   }
 
-  PreferredSizeWidget _buildAppBar(BuildContext context,
-      bool compactActions,
-      AppLocalizations l10n,
-      String title,
-      WidgetRef ref) {
+  PreferredSizeWidget _buildAppBar(
+    BuildContext context,
+    bool compactActions,
+    AppLocalizations l10n,
+    String title,
+    WidgetRef ref,
+  ) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     return AppBar(
       leading: const BackButton(),
@@ -534,11 +539,11 @@ class _ItemOverviewCard extends StatelessWidget {
                       runSpacing: HoomiSpacing.xs,
                       children: [
                         if (item.category != null)
-                          _MetaChip(
+                          HoomiMetaChip(
                             icon: Icons.category_outlined,
                             label: item.category!.name,
                           ),
-                        _MetaChip(
+                        HoomiMetaChip(
                           icon: Icons.place_outlined,
                           label:
                               item.location?.name ?? l10n.foodDetailNoLocation,
@@ -614,49 +619,6 @@ class _ItemIcon extends StatelessWidget {
                   fontWeight: FontWeight.w800,
                 ),
               ),
-      ),
-    );
-  }
-}
-
-class _MetaChip extends StatelessWidget {
-  const _MetaChip({required this.icon, required this.label});
-
-  final IconData icon;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final foreground = colors.inkSoft;
-
-    return Container(
-      constraints: const BoxConstraints(maxWidth: 280),
-      padding: const EdgeInsets.symmetric(
-        horizontal: HoomiSpacing.sm,
-        vertical: HoomiSpacing.xs,
-      ),
-      decoration: BoxDecoration(
-        color: colors.surfaceAlt,
-        border: Border.all(color: colors.hairlineSoft),
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 16, color: foreground),
-          const SizedBox(width: HoomiSpacing.xs),
-          Flexible(
-            child: Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: Theme.of(
-                context,
-              ).textTheme.labelMedium?.copyWith(color: foreground),
-            ),
-          ),
-        ],
       ),
     );
   }
@@ -897,7 +859,6 @@ class _StockActionsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
 
     return HoomiCard(
       padding: const EdgeInsets.all(HoomiSpacing.lg),

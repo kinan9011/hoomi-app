@@ -7,7 +7,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../data/supplies_categories_controller.dart';
 import '../../data/supplies_controller.dart';
 import '../../models/supplies_models.dart';
-import 'supplies_one_ui.dart';
+import '../../../../core/widgets/one_ui.dart';
 
 final _suppliesLocationsProvider =
     FutureProvider.autoDispose<List<LocationSummary>>((ref) {
@@ -66,7 +66,7 @@ class _SuppliesFilterSheetState extends ConsumerState<SuppliesFilterSheet> {
 
     return SafeArea(
       child: AnimatedPadding(
-        duration: SuppliesOneUi.motionDuration(
+        duration: HoomiOneUi.motionDuration(
           context,
           const Duration(milliseconds: 180),
         ),
@@ -76,10 +76,10 @@ class _SuppliesFilterSheetState extends ConsumerState<SuppliesFilterSheet> {
           constraints: const BoxConstraints(maxWidth: 720),
           child: Padding(
             padding: const EdgeInsetsDirectional.fromSTEB(
-              SuppliesOneUi.minimumSideMargin,
+              HoomiOneUi.minimumSideMargin,
               8,
-              SuppliesOneUi.minimumSideMargin,
-              SuppliesOneUi.sectionSpacing,
+              HoomiOneUi.minimumSideMargin,
+              HoomiOneUi.sectionSpacing,
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -104,13 +104,13 @@ class _SuppliesFilterSheetState extends ConsumerState<SuppliesFilterSheet> {
                         showing.visible,
                         showing.total,
                       ),
-                      style: SuppliesOneUi.subList(
+                      style: HoomiOneUi.subList(
                         context,
                       )?.copyWith(color: colorScheme.onSurfaceVariant),
                     ),
                   ],
                 ),
-                const SizedBox(height: SuppliesOneUi.sectionSpacing),
+                const SizedBox(height: HoomiOneUi.sectionSpacing),
                 Flexible(
                   child: SingleChildScrollView(
                     child: Column(
@@ -121,7 +121,7 @@ class _SuppliesFilterSheetState extends ConsumerState<SuppliesFilterSheet> {
                           child: categories.isEmpty
                               ? Text(
                                   l10n.pantryCategoriesEmpty,
-                                  style: SuppliesOneUi.body(context)?.copyWith(
+                                  style: HoomiOneUi.body(context)?.copyWith(
                                     color: colorScheme.onSurfaceVariant,
                                   ),
                                 )
@@ -147,7 +147,7 @@ class _SuppliesFilterSheetState extends ConsumerState<SuppliesFilterSheet> {
                                   ],
                                 ),
                         ),
-                        const SizedBox(height: SuppliesOneUi.sectionSpacing),
+                        const SizedBox(height: HoomiOneUi.sectionSpacing),
                         _FilterSection(
                           title: l10n.pantrySuppliesFilterLocation,
                           child: locationsAsync.when(
@@ -163,7 +163,7 @@ class _SuppliesFilterSheetState extends ConsumerState<SuppliesFilterSheet> {
                                 Expanded(
                                   child: Text(
                                     l10n.pantrySuppliesLocationsLoading,
-                                    style: SuppliesOneUi.body(context),
+                                    style: HoomiOneUi.body(context),
                                   ),
                                 ),
                               ],
@@ -181,7 +181,7 @@ class _SuppliesFilterSheetState extends ConsumerState<SuppliesFilterSheet> {
                                   Expanded(
                                     child: Text(
                                       l10n.pantrySuppliesLocationsError,
-                                      style: SuppliesOneUi.body(
+                                      style: HoomiOneUi.body(
                                         context,
                                       )?.copyWith(color: colorScheme.error),
                                     ),
@@ -200,10 +200,9 @@ class _SuppliesFilterSheetState extends ConsumerState<SuppliesFilterSheet> {
                             data: (locations) => locations.isEmpty
                                 ? Text(
                                     l10n.pantrySuppliesNoLocations,
-                                    style: SuppliesOneUi.body(context)
-                                        ?.copyWith(
-                                          color: colorScheme.onSurfaceVariant,
-                                        ),
+                                    style: HoomiOneUi.body(context)?.copyWith(
+                                      color: colorScheme.onSurfaceVariant,
+                                    ),
                                   )
                                 : Wrap(
                                     spacing: 8,
@@ -229,12 +228,12 @@ class _SuppliesFilterSheetState extends ConsumerState<SuppliesFilterSheet> {
                                   ),
                           ),
                         ),
-                        const SizedBox(height: SuppliesOneUi.sectionSpacing),
+                        const SizedBox(height: HoomiOneUi.sectionSpacing),
                         SwitchListTile(
                           contentPadding: EdgeInsets.zero,
                           title: Text(
                             l10n.pantrySuppliesFilterLowStockOnly,
-                            style: SuppliesOneUi.body(context),
+                            style: HoomiOneUi.body(context),
                           ),
                           secondary: const Icon(Icons.warning_amber_outlined),
                           value: _lowStockOnly,
@@ -336,7 +335,7 @@ class _FilterSection extends StatelessWidget {
       children: [
         Text(
           title,
-          style: SuppliesOneUi.subheader(
+          style: HoomiOneUi.subheader(
             context,
           )?.copyWith(color: colorScheme.onSurfaceVariant),
         ),

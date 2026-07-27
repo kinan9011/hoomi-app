@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/meta_chip.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/food_models.dart';
 
@@ -74,10 +75,11 @@ class FoodItemCard extends StatelessWidget {
                                     item.name,
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
-                                    style: theme.textTheme.titleMedium?.copyWith(
-                                      fontWeight: FontWeight.w700,
-                                      height: 1.2,
-                                    ),
+                                    style: theme.textTheme.titleMedium
+                                        ?.copyWith(
+                                          fontWeight: FontWeight.w700,
+                                          height: 1.2,
+                                        ),
                                   ),
                                 ),
                                 if (isBusy) ...<Widget>[
@@ -116,7 +118,8 @@ class FoodItemCard extends StatelessWidget {
                                   const SizedBox(height: HoomiSpacing.xs),
                                   _MetaLine(
                                     icon: Icons.place_outlined,
-                                    label: item.location?.name ??
+                                    label:
+                                        item.location?.name ??
                                         l10n.foodDetailNoLocation,
                                   ),
                                 ],
@@ -134,7 +137,8 @@ class FoodItemCard extends StatelessWidget {
                                   Expanded(
                                     child: _MetaLine(
                                       icon: Icons.place_outlined,
-                                      label: item.location?.name ??
+                                      label:
+                                          item.location?.name ??
                                           l10n.foodDetailNoLocation,
                                     ),
                                   ),
@@ -178,12 +182,14 @@ class _FoodAvatar extends StatelessWidget {
       child: hasIcon
           ? Text(item.icon, style: const TextStyle(fontSize: 27))
           : Text(
-        item.name.trim().isEmpty ? '?' : item.name.trim()[0].toUpperCase(),
-        style: Theme.of(context).textTheme.titleLarge?.copyWith(
-          color: colorScheme.onPrimaryContainer,
-          fontWeight: FontWeight.w800,
-        ),
-      ),
+              item.name.trim().isEmpty
+                  ? '?'
+                  : item.name.trim()[0].toUpperCase(),
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                color: colorScheme.onPrimaryContainer,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
     );
   }
 }
@@ -230,7 +236,7 @@ class _ExpiryBadge extends StatelessWidget {
     final locale = Localizations.localeOf(context).toString();
 
     if (expiryDate == null) {
-      return _StatusPill(
+      return HoomiStatusPill(
         icon: Icons.event_outlined,
         label: l10n.foodNoExpiry,
         foreground: colorScheme.onSurfaceVariant,
@@ -275,57 +281,11 @@ class _ExpiryBadge extends StatelessWidget {
       background = colorScheme.secondaryContainer;
     }
 
-    return _StatusPill(
+    return HoomiStatusPill(
       icon: icon,
       label: label,
       foreground: foreground,
       background: background,
-    );
-  }
-}
-
-class _StatusPill extends StatelessWidget {
-  const _StatusPill({
-    required this.icon,
-    required this.label,
-    required this.foreground,
-    required this.background,
-  });
-
-  final IconData icon;
-  final String label;
-  final Color foreground;
-  final Color background;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: HoomiSpacing.sm,
-        vertical: HoomiSpacing.xs,
-      ),
-      decoration: BoxDecoration(
-        color: background,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          Icon(icon, size: 15, color: foreground),
-          const SizedBox(width: HoomiSpacing.xs),
-          Flexible(
-            child: Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                color: foreground,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

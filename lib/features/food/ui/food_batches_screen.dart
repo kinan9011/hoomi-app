@@ -7,7 +7,10 @@ import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/hoomi_card.dart';
+import '../../../core/widgets/inline_error_banner.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/meta_chip.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/food_batches_controller.dart';
 import '../models/food_models.dart';
@@ -112,7 +115,8 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
           if (state.status == FoodBatchesStatus.loading)
             const SliverToBoxAdapter(child: LinearProgressIndicator()),
           SliverToBoxAdapter(
-            child: _ResponsiveContent(
+            child: HoomiOneUiResponsiveContent(
+              maxWidth: 1440,
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(
                   HoomiSpacing.md,
@@ -130,7 +134,8 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
             ),
           ),
           SliverToBoxAdapter(
-            child: _ResponsiveContent(
+            child: HoomiOneUiResponsiveContent(
+              maxWidth: 1440,
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(
                   HoomiSpacing.md,
@@ -149,7 +154,8 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
           ),
           if (state.status == FoodBatchesStatus.failure)
             SliverToBoxAdapter(
-              child: _ResponsiveContent(
+              child: HoomiOneUiResponsiveContent(
+                maxWidth: 1440,
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(
                     HoomiSpacing.md,
@@ -157,7 +163,11 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
                     HoomiSpacing.md,
                     0,
                   ),
-                  child: _InlineLoadError(onRetry: controller.load),
+                  child: HoomiInlineErrorBanner(
+                    message: l10n.pantryBatchesError,
+                    retryLabel: l10n.retry,
+                    onRetry: controller.load,
+                  ),
                 ),
               ),
             ),
@@ -359,7 +369,8 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
       case _BatchViewMode.table:
         return [
           SliverToBoxAdapter(
-            child: _ResponsiveContent(
+            child: HoomiOneUiResponsiveContent(
+              maxWidth: 1440,
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(
                   HoomiSpacing.md,
@@ -559,21 +570,6 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
   }
 }
 
-class _ResponsiveContent extends StatelessWidget {
-  const _ResponsiveContent({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 1440),
-        child: child,
-      ),
-    );
-  }
-}
 
 class _BatchSummary extends StatelessWidget {
   const _BatchSummary({
@@ -962,7 +958,7 @@ class _BatchDetails extends StatelessWidget {
           spacing: HoomiSpacing.xs,
           runSpacing: HoomiSpacing.xs,
           children: [
-            _MetaChip(
+            HoomiMetaChip(
               icon: Icons.scale_outlined,
               label: l10n.pantryBatchesQuantityValue(quantity),
               color: colors.inkSoft,
@@ -970,7 +966,7 @@ class _BatchDetails extends StatelessWidget {
             if (batch.expiryDate != null)
               _ExpiryChip(expiryDate: batch.expiryDate!),
             if (batch.price != null)
-              _MetaChip(
+              HoomiMetaChip(
                 icon: Icons.payments_outlined,
                 label: NumberFormat.simpleCurrency(
                   locale: locale,
@@ -978,7 +974,7 @@ class _BatchDetails extends StatelessWidget {
                 color: colors.inkSoft,
               ),
             if (batch.consumedAt != null)
-              _MetaChip(
+              HoomiMetaChip(
                 icon: Icons.check_circle_outline_rounded,
                 label: l10n.foodBatchConsumed,
                 color: colors.inkMuted,
@@ -1087,7 +1083,7 @@ class _ExpiryChip extends StatelessWidget {
         ? colors.warning
         : colors.success;
 
-    return _MetaChip(
+    return HoomiMetaChip(
       icon: days < 0 ? Icons.event_busy_outlined : Icons.event_outlined,
       label: label,
       color: color,
@@ -1095,52 +1091,6 @@ class _ExpiryChip extends StatelessWidget {
   }
 }
 
-class _MetaChip extends StatelessWidget {
-  const _MetaChip({
-    required this.icon,
-    required this.label,
-    required this.color,
-  });
-
-  final IconData icon;
-  final String label;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    final foreground = _semanticForeground(context, color);
-
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: HoomiSpacing.sm,
-        vertical: HoomiSpacing.xs,
-      ),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.1),
-        border: Border.all(color: color.withValues(alpha: 0.28)),
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 14, color: foreground),
-          const SizedBox(width: HoomiSpacing.xs),
-          Flexible(
-            child: Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                color: foreground,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
 
 class _BatchTable extends StatelessWidget {
   const _BatchTable({
@@ -1481,33 +1431,6 @@ class _NoResultsState extends StatelessWidget {
   }
 }
 
-class _InlineLoadError extends StatelessWidget {
-  const _InlineLoadError({required this.onRetry});
-
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-
-    return Material(
-      color: colors.danger.withValues(alpha: 0.08),
-      borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: Row(
-          children: [
-            Icon(Icons.error_outline_rounded, color: colors.danger),
-            const SizedBox(width: HoomiSpacing.sm),
-            Expanded(child: Text(l10n.pantryBatchesError)),
-            TextButton(onPressed: onRetry, child: Text(l10n.retry)),
-          ],
-        ),
-      ),
-    );
-  }
-}
 
 int? _daysUntilExpiry(DateTime? value) {
   if (value == null) return null;

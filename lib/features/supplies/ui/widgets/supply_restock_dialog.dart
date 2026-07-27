@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../l10n/app_localizations.dart';
 import 'supplies_formatters.dart';
-import 'supplies_one_ui.dart';
+import '../../../../core/widgets/one_ui.dart';
 
 /// Returns the restock quantity chosen by the user, or null if cancelled.
 ///
@@ -22,7 +22,7 @@ class SupplyRestockDialog extends StatefulWidget {
       constraints: const BoxConstraints(maxWidth: 620),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
-          top: Radius.circular(SuppliesOneUi.focusBlockRadius),
+          top: Radius.circular(HoomiOneUi.focusBlockRadius),
         ),
       ),
       builder: (_) => SupplyRestockDialog(itemName: itemName),
@@ -75,7 +75,7 @@ class _SupplyRestockDialogState extends State<SupplyRestockDialog> {
     final viewInsets = MediaQuery.viewInsetsOf(context);
 
     return AnimatedPadding(
-      duration: SuppliesOneUi.motionDuration(
+      duration: HoomiOneUi.motionDuration(
         context,
         const Duration(milliseconds: 180),
       ),
@@ -83,10 +83,10 @@ class _SupplyRestockDialogState extends State<SupplyRestockDialog> {
       padding: EdgeInsets.only(bottom: viewInsets.bottom),
       child: SingleChildScrollView(
         padding: const EdgeInsetsDirectional.fromSTEB(
-          SuppliesOneUi.minimumSideMargin,
+          HoomiOneUi.minimumSideMargin,
           8,
-          SuppliesOneUi.minimumSideMargin,
-          SuppliesOneUi.sectionSpacing,
+          HoomiOneUi.minimumSideMargin,
+          HoomiOneUi.sectionSpacing,
         ),
         child: Form(
           key: _formKey,
@@ -107,11 +107,11 @@ class _SupplyRestockDialogState extends State<SupplyRestockDialog> {
                 widget.itemName,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: SuppliesOneUi.body(context)?.copyWith(
+                style: HoomiOneUi.body(context)?.copyWith(
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
               ),
-              const SizedBox(height: SuppliesOneUi.sectionSpacing),
+              const SizedBox(height: HoomiOneUi.sectionSpacing),
               TextFormField(
                 controller: _controller,
                 autofocus: true,

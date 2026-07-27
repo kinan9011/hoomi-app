@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/one_ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/food_categories_controller.dart';
 
@@ -44,14 +45,14 @@ class _FoodCategoryPickerSheetState
     final filtered = normalizedQuery.isEmpty
         ? categories
         : categories
-        .where(
-          (category) =>
-      category.name.toLowerCase().contains(normalizedQuery) ||
-          category.description.toLowerCase().contains(
-            normalizedQuery,
-          ),
-    )
-        .toList(growable: false);
+              .where(
+                (category) =>
+                    category.name.toLowerCase().contains(normalizedQuery) ||
+                    category.description.toLowerCase().contains(
+                      normalizedQuery,
+                    ),
+              )
+              .toList(growable: false);
 
     return SafeArea(
       top: false,
@@ -109,13 +110,13 @@ class _FoodCategoryPickerSheetState
                 suffixIcon: _query.isEmpty
                     ? null
                     : IconButton(
-                  tooltip: l10n.foodCategoriesClearSearch,
-                  onPressed: () {
-                    _searchController.clear();
-                    setState(() => _query = '');
-                  },
-                  icon: const Icon(Icons.close),
-                ),
+                        tooltip: l10n.foodCategoriesClearSearch,
+                        onPressed: () {
+                          _searchController.clear();
+                          setState(() => _query = '');
+                        },
+                        icon: const Icon(Icons.close),
+                      ),
               ),
               onChanged: (value) => setState(() => _query = value),
             ),
@@ -123,9 +124,9 @@ class _FoodCategoryPickerSheetState
             Expanded(
               child: ListView(
                 keyboardDismissBehavior:
-                ScrollViewKeyboardDismissBehavior.onDrag,
+                    ScrollViewKeyboardDismissBehavior.onDrag,
                 children: [
-                  _CategoryOption(
+                  HoomiOneUiSelectionOption(
                     title: l10n.foodCategoryNone,
                     icon: Icons.block_outlined,
                     selected: widget.selectedCategoryId == null,
@@ -147,14 +148,14 @@ class _FoodCategoryPickerSheetState
                     for (var index = 0; index < filtered.length; index++) ...[
                       if (index > 0)
                         Divider(height: 1, color: colors.hairlineSoft),
-                      _CategoryOption(
+                      HoomiOneUiSelectionOption(
                         title: filtered[index].name,
                         subtitle: filtered[index].description.isEmpty
                             ? null
                             : filtered[index].description,
                         icon: Icons.category_outlined,
                         selected:
-                        widget.selectedCategoryId == filtered[index].id,
+                            widget.selectedCategoryId == filtered[index].id,
                         onTap: () => _select(filtered[index].id),
                       ),
                     ],
@@ -170,53 +171,5 @@ class _FoodCategoryPickerSheetState
   void _select(String? id) {
     widget.onSelected(id);
     Navigator.of(context).pop();
-  }
-}
-
-class _CategoryOption extends StatelessWidget {
-  const _CategoryOption({
-    required this.title,
-    required this.icon,
-    required this.selected,
-    required this.onTap,
-    this.subtitle,
-  });
-
-  final String title;
-  final String? subtitle;
-  final IconData icon;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    return ListTile(
-      leading: CircleAvatar(
-        backgroundColor: selected
-            ? colorScheme.primaryContainer
-            : colorScheme.surfaceContainerHighest,
-        foregroundColor: selected
-            ? colorScheme.onPrimaryContainer
-            : colorScheme.onSurfaceVariant,
-        child: Icon(icon),
-      ),
-      title: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
-      subtitle: subtitle == null
-          ? null
-          : Text(subtitle!, maxLines: 2, overflow: TextOverflow.ellipsis),
-      trailing: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 160),
-        child: selected
-            ? Icon(
-          Icons.check_circle,
-          key: const ValueKey(true),
-          color: colorScheme.primary,
-        )
-            : const SizedBox.shrink(key: ValueKey(false)),
-      ),
-      selected: selected,
-      onTap: onTap,
-    );
   }
 }

@@ -9,6 +9,8 @@ import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/pantry/pantry_enums.dart';
 import 'package:hoomi_app/core/pantry/widgets/pantry_unit_dropdown.dart';
 import 'package:hoomi_app/core/theme/hoomi_spacing.dart';
+import 'package:hoomi_app/core/widgets/inline_error_banner.dart';
+import 'package:hoomi_app/core/widgets/one_ui.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 import '../../locations/data/locations_repository.dart';
 import '../../locations/models/location_models.dart';
@@ -146,7 +148,6 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
     final categories = ref.watch(foodCategoriesControllerProvider).categories;
     final createSubmitting = ref.watch(
       foodControllerProvider.select(
@@ -193,14 +194,13 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
     return Scaffold(
       appBar: widget.showAppBar ? _buildAppBar(context, widget.isEditMode, l10n) : null,
       body: SafeArea(
+        top: !widget.showAppBar,
         child: Form(
           key: _formKey,
           autovalidateMode: AutovalidateMode.onUserInteraction,
           child: LayoutBuilder(
             builder: (context, constraints) {
               final isWide = constraints.maxWidth >= _wideLayoutBreakpoint;
-              final pagePadding = isWide ? HoomiSpacing.lg : HoomiSpacing.md;
-
               return Scrollbar(
                 controller: _scrollController,
                 thumbVisibility: isWide,
@@ -208,18 +208,13 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
                   controller: _scrollController,
                   keyboardDismissBehavior:
                   ScrollViewKeyboardDismissBehavior.onDrag,
-                  padding: EdgeInsets.fromLTRB(
-                    pagePadding,
-                    HoomiSpacing.md,
-                    pagePadding,
-                    HoomiSpacing.xl2,
+                  padding: const EdgeInsets.only(
+                    top: HoomiOneUi.sectionSpacing,
+                    bottom: HoomiOneUi.largeSectionSpacing,
                   ),
-                  child: Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(
-                        maxWidth: _contentMaxWidth,
-                      ),
-                      child: isWide
+                  child: HoomiOneUiResponsiveContent(
+                    maxWidth: _contentMaxWidth,
+                    child: isWide
                           ? Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -270,8 +265,7 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
                             _buildBatchSection(context, l10n),
                           ],
                         ],
-                      ),
-                    ),
+                            ),
                   ),
                 ),
               );
@@ -279,7 +273,7 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
           ),
         ),
       ),
-      bottomNavigationBar: _SubmitBar(
+      bottomNavigationBar: HoomiOneUiSubmitBar(
         isSubmitting: isSubmitting,
         submitLabel: widget.isEditMode
             ? l10n.foodSaveChanges
@@ -287,7 +281,6 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
         cancelLabel: l10n.cancel,
         onCancel: isSubmitting ? null : () => context.pop(),
         onSubmit: isSubmitting ? null : _doSubmit,
-        colorScheme: theme.colorScheme,
       ),
     );
   }
@@ -304,7 +297,8 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
       BuildContext context,
       AppLocalizations l10n,
       ) {
-    return _FormSection(
+    return HoomiOneUiFormSection(
+      focus: true,
       title: l10n.foodCreateProductSectionTitle,
       description: l10n.foodCreateProductSectionBody,
       child: Column(
@@ -373,7 +367,8 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
       AppLocalizations l10n,
       String categoryName,
       ) {
-    return _FormSection(
+    return HoomiOneUiFormSection(
+      focus: true,
       title: l10n.foodCreateStorageSectionTitle,
       description: l10n.foodCreateStorageSectionBody,
       child: Column(
@@ -462,7 +457,7 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
       BuildContext context,
       AppLocalizations l10n,
       ) {
-    return _FormSection(
+    return HoomiOneUiFormSection(
       title: l10n.foodCreateNotesSectionTitle,
       description: l10n.foodCreateNotesSectionBody,
       child: TextFormField(
@@ -902,56 +897,6 @@ final _decimalInputFormatter = FilteringTextInputFormatter.allow(
   RegExp(r'[0-9,.]'),
 );
 
-class _FormSection extends StatelessWidget {
-  const _FormSection({
-    required this.title,
-    required this.description,
-    required this.child,
-  });
-
-  final String title;
-  final String description;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-
-    return Card(
-      elevation: 0,
-      margin: EdgeInsets.zero,
-      color: colorScheme.surfaceContainerLow,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-        side: BorderSide(color: colorScheme.outlineVariant),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              title,
-              style: theme.textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            const SizedBox(height: HoomiSpacing.xs),
-            Text(
-              description,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: colorScheme.onSurfaceVariant,
-              ),
-            ),
-            const SizedBox(height: HoomiSpacing.lg),
-            child,
-          ],
-        ),
-      ),
-    );
-  }
-}
 
 class _DatePickerField extends StatelessWidget {
   const _DatePickerField({
@@ -1122,7 +1067,7 @@ class _LocationSelectorState extends ConsumerState<_LocationSelector> {
         }
 
         if (snapshot.hasError) {
-          return _InlineLoadError(
+          return HoomiInlineErrorBanner(
             message: l10n.locationsLoadError,
             retryLabel: l10n.locationsReloadAction,
             onRetry: _retry,
@@ -1136,123 +1081,5 @@ class _LocationSelectorState extends ConsumerState<_LocationSelector> {
         );
       },
     );
-  }
-}
-
-class _InlineLoadError extends StatelessWidget {
-  const _InlineLoadError({
-    required this.message,
-    required this.retryLabel,
-    required this.onRetry,
-  });
-
-  final String message;
-  final String retryLabel;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    return Container(
-      padding: const EdgeInsets.all(HoomiSpacing.md),
-      decoration: BoxDecoration(
-        color: colorScheme.errorContainer,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-      ),
-      child: Row(
-        children: [
-          Icon(Icons.error_outline, color: colorScheme.onErrorContainer),
-          const SizedBox(width: HoomiSpacing.sm),
-          Expanded(
-            child: Text(
-              message,
-              style: TextStyle(color: colorScheme.onErrorContainer),
-            ),
-          ),
-          TextButton(onPressed: onRetry, child: Text(retryLabel)),
-        ],
-      ),
-    );
-  }
-}
-
-class _SubmitBar extends StatelessWidget {
-  const _SubmitBar({
-    required this.isSubmitting,
-    required this.submitLabel,
-    required this.cancelLabel,
-    required this.onCancel,
-    required this.onSubmit,
-    required this.colorScheme,
-  });
-
-  final bool isSubmitting;
-  final String submitLabel;
-  final String cancelLabel;
-  final VoidCallback? onCancel;
-  final VoidCallback? onSubmit;
-  final ColorScheme colorScheme;
-
-  @override
-  Widget build(BuildContext context) {
-    return SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.all(HoomiSpacing.md),
-          child: Center(
-            heightFactor: 1,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 1120),
-              child: LayoutBuilder(
-                builder: (context, constraints) {
-                  final isWide = constraints.maxWidth >= 720;
-                  final cancelButton = OutlinedButton(
-                    onPressed: onCancel,
-                    child: Text(cancelLabel),
-                  );
-                  final submitButton = FilledButton(
-                    onPressed: onSubmit,
-                    child: AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 180),
-                      child: isSubmitting
-                          ? SizedBox.square(
-                        key: const ValueKey('progress'),
-                        dimension: 20,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: colorScheme.onPrimary,
-                        ),
-                      )
-                          : Text(
-                        submitLabel,
-                        key: const ValueKey('label'),
-                      ),
-                    ),
-                  );
-
-                  if (isWide) {
-                    return Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        SizedBox(width: 160, child: cancelButton),
-                        const SizedBox(width: HoomiSpacing.md),
-                        SizedBox(width: 240, child: submitButton),
-                      ],
-                    );
-                  }
-
-                  return Row(
-                    children: [
-                      Expanded(child: cancelButton),
-                      const SizedBox(width: HoomiSpacing.md),
-                      Expanded(flex: 2, child: submitButton),
-                    ],
-                  );
-                },
-              ),
-            ),
-          ),
-        ),
-      );
   }
 }

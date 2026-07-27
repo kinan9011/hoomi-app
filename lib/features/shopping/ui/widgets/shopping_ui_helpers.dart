@@ -1,6 +1,3 @@
-import 'dart:math' as math;
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -43,9 +40,7 @@ int? parseShoppingMajorAmountToMinorUnits(String raw, Locale locale) {
 
   if (normalizedDigits.isEmpty) return null;
 
-  final symbols = NumberFormat.decimalPattern(
-    locale.toLanguageTag(),
-  ).symbols;
+  final symbols = NumberFormat.decimalPattern(locale.toLanguageTag()).symbols;
   var value = normalizedDigits;
   final lastDot = value.lastIndexOf('.');
   final lastComma = value.lastIndexOf(',');
@@ -85,42 +80,5 @@ IconData shoppingForwardIcon(BuildContext context) {
 
 BoxConstraints shoppingModalConstraints(BuildContext context) {
   final size = MediaQuery.sizeOf(context);
-  return BoxConstraints(
-    maxWidth: 640,
-    maxHeight: size.height * 0.92,
-  );
-}
-
-class ShoppingHingeAwarePane extends StatelessWidget {
-  const ShoppingHingeAwarePane({super.key, required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    final size = MediaQuery.sizeOf(context);
-    final features = MediaQuery.displayFeaturesOf(context);
-    DisplayFeature? verticalObstruction;
-
-    for (final feature in features) {
-      final bounds = feature.bounds;
-      if (bounds.height >= size.height * 0.8 && bounds.width > 0) {
-        verticalObstruction = feature;
-        break;
-      }
-    }
-
-    if (verticalObstruction == null) return child;
-
-    final bounds = verticalObstruction.bounds;
-    final leadingWidth = bounds.left;
-    final trailingWidth = size.width - bounds.right;
-    final useLeading = leadingWidth >= trailingWidth;
-    final paneWidth = math.max(0.0, useLeading ? leadingWidth : trailingWidth);
-
-    return Align(
-      alignment: useLeading ? Alignment.centerLeft : Alignment.centerRight,
-      child: SizedBox(width: paneWidth, child: child),
-    );
-  }
+  return BoxConstraints(maxWidth: 640, maxHeight: size.height * 0.92);
 }

@@ -10,6 +10,8 @@ import 'package:go_router/go_router.dart';
 import 'package:hoomi_app/core/pantry/pantry_enums.dart';
 import 'package:hoomi_app/core/pantry/widgets/pantry_unit_dropdown.dart';
 import 'package:hoomi_app/core/theme/hoomi_spacing.dart';
+import 'package:hoomi_app/core/widgets/inline_error_banner.dart';
+import 'package:hoomi_app/core/widgets/one_ui.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 import '../../food/ui/widgets/food_location_picker.dart';
 import '../../locations/data/locations_repository.dart';
@@ -19,7 +21,6 @@ import '../data/supplies_controller.dart';
 import '../data/supplies_detail_controller.dart';
 import '../models/supplies_models.dart';
 import 'widgets/supplies_category_picker_sheet.dart';
-import 'widgets/supplies_one_ui.dart';
 import 'widgets/supply_icon_picker.dart';
 
 class SupplyItemCreateScreen extends ConsumerStatefulWidget {
@@ -88,7 +89,6 @@ class _SupplyItemCreateScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
     final categories = ref.watch(
       suppliesCategoriesControllerProvider.select((state) => state.categories),
     );
@@ -123,10 +123,10 @@ class _SupplyItemCreateScreenState
                   keyboardDismissBehavior:
                       ScrollViewKeyboardDismissBehavior.onDrag,
                   padding: const EdgeInsets.only(
-                    top: SuppliesOneUi.sectionSpacing,
-                    bottom: SuppliesOneUi.largeSectionSpacing,
+                    top: HoomiOneUi.sectionSpacing,
+                    bottom: HoomiOneUi.largeSectionSpacing,
                   ),
-                  child: SuppliesOneUiResponsiveContent(
+                  child: HoomiOneUiResponsiveContent(
                     maxWidth: _contentMaxWidth,
                     child: isWide
                         ? Row(
@@ -177,7 +177,7 @@ class _SupplyItemCreateScreenState
           ),
         ),
       ),
-      bottomNavigationBar: _SubmitBar(
+      bottomNavigationBar: HoomiOneUiSubmitBar(
         isSubmitting: isSubmitting,
         submitLabel: widget.isEditMode
             ? l10n.pantrySuppliesSaveChanges
@@ -185,7 +185,6 @@ class _SupplyItemCreateScreenState
         cancelLabel: l10n.cancel,
         onCancel: isSubmitting ? null : () => context.pop(),
         onSubmit: isSubmitting ? null : _submit,
-        colorScheme: theme.colorScheme,
       ),
     );
   }
@@ -202,7 +201,7 @@ class _SupplyItemCreateScreenState
   }
 
   Widget _buildItemSection(BuildContext context, AppLocalizations l10n) {
-    return _FormSection(
+    return HoomiOneUiFormSection(
       focus: true,
       title: l10n.pantrySuppliesCreateItemSectionTitle,
       description: l10n.pantrySuppliesCreateItemSectionBody,
@@ -247,7 +246,7 @@ class _SupplyItemCreateScreenState
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   iconPicker,
-                  const SizedBox(width: SuppliesOneUi.sectionSpacing),
+                  const SizedBox(width: HoomiOneUi.sectionSpacing),
                   Expanded(child: nameField),
                 ],
               );
@@ -276,7 +275,7 @@ class _SupplyItemCreateScreenState
     AppLocalizations l10n,
     String categoryName,
   ) {
-    return _FormSection(
+    return HoomiOneUiFormSection(
       focus: true,
       title: l10n.pantrySuppliesCreateStorageSectionTitle,
       description: l10n.pantrySuppliesCreateStorageSectionBody,
@@ -350,7 +349,7 @@ class _SupplyItemCreateScreenState
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(child: unitField),
-                  const SizedBox(width: SuppliesOneUi.sectionSpacing),
+                  const SizedBox(width: HoomiOneUi.sectionSpacing),
                   Expanded(child: thresholdField),
                 ],
               );
@@ -362,7 +361,7 @@ class _SupplyItemCreateScreenState
   }
 
   Widget _buildNotesSection(BuildContext context, AppLocalizations l10n) {
-    return _FormSection(
+    return HoomiOneUiFormSection(
       title: l10n.pantrySuppliesCreateNotesSectionTitle,
       description: l10n.pantrySuppliesCreateNotesSectionBody,
       child: TextFormField(
@@ -382,7 +381,7 @@ class _SupplyItemCreateScreenState
 
   Widget _buildStockInformation(BuildContext context, AppLocalizations l10n) {
     final colorScheme = Theme.of(context).colorScheme;
-    return SuppliesOneUiInteractionBlock(
+    return HoomiOneUiInteractionBlock(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -394,14 +393,14 @@ class _SupplyItemCreateScreenState
               children: [
                 Text(
                   l10n.pantrySuppliesCreateStockSectionTitle,
-                  style: SuppliesOneUi.subheader(
+                  style: HoomiOneUi.subheader(
                     context,
                   )?.copyWith(color: colorScheme.onSurfaceVariant),
                 ),
                 const SizedBox(height: HoomiSpacing.xs),
                 Text(
                   l10n.pantrySuppliesCreateStockHint,
-                  style: SuppliesOneUi.subList(
+                  style: HoomiOneUi.subList(
                     context,
                   )?.copyWith(color: colorScheme.onSurfaceVariant),
                 ),
@@ -422,7 +421,7 @@ class _SupplyItemCreateScreenState
       constraints: const BoxConstraints(maxWidth: 620),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
-          top: Radius.circular(SuppliesOneUi.focusBlockRadius),
+          top: Radius.circular(HoomiOneUi.focusBlockRadius),
         ),
       ),
       builder: (_) => ConstrainedBox(
@@ -527,51 +526,6 @@ class _SupplyItemCreateScreenState
   }
 }
 
-class _FormSection extends StatelessWidget {
-  const _FormSection({
-    required this.title,
-    required this.description,
-    required this.child,
-    this.focus = false,
-  });
-
-  final String title;
-  final String description;
-  final Widget child;
-  final bool focus;
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final content = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(title, style: SuppliesOneUi.title(context)),
-        const SizedBox(height: 6),
-        Text(
-          description,
-          style: SuppliesOneUi.subList(
-            context,
-          )?.copyWith(color: colorScheme.onSurfaceVariant),
-        ),
-        const SizedBox(height: SuppliesOneUi.sectionSpacing),
-        child,
-      ],
-    );
-
-    if (focus) {
-      return SuppliesOneUiFocusBlock(child: content);
-    }
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(
-        vertical: SuppliesOneUi.internalPadding,
-      ),
-      child: content,
-    );
-  }
-}
-
 class _LocationSelector extends ConsumerStatefulWidget {
   const _LocationSelector({
     required this.selectedLocationId,
@@ -625,7 +579,7 @@ class _LocationSelectorState extends ConsumerState<_LocationSelector> {
         }
 
         if (snapshot.hasError) {
-          return _InlineLoadError(
+          return HoomiInlineErrorBanner(
             message: l10n.pantrySuppliesLocationsError,
             retryLabel: l10n.retry,
             onRetry: _retry,
@@ -638,115 +592,6 @@ class _LocationSelectorState extends ConsumerState<_LocationSelector> {
           onSelected: widget.onChanged,
         );
       },
-    );
-  }
-}
-
-class _InlineLoadError extends StatelessWidget {
-  const _InlineLoadError({
-    required this.message,
-    required this.retryLabel,
-    required this.onRetry,
-  });
-
-  final String message;
-  final String retryLabel;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    return Container(
-      padding: const EdgeInsets.all(HoomiSpacing.md),
-      decoration: BoxDecoration(
-        color: colorScheme.errorContainer,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-      ),
-      child: Row(
-        children: [
-          Icon(Icons.error_outline, color: colorScheme.onErrorContainer),
-          const SizedBox(width: HoomiSpacing.sm),
-          Expanded(
-            child: Text(
-              message,
-              style: TextStyle(color: colorScheme.onErrorContainer),
-            ),
-          ),
-          FilledButton.tonal(onPressed: onRetry, child: Text(retryLabel)),
-        ],
-      ),
-    );
-  }
-}
-
-class _SubmitBar extends StatelessWidget {
-  const _SubmitBar({
-    required this.isSubmitting,
-    required this.submitLabel,
-    required this.cancelLabel,
-    required this.onCancel,
-    required this.onSubmit,
-    required this.colorScheme,
-  });
-
-  final bool isSubmitting;
-  final String submitLabel;
-  final String cancelLabel;
-  final VoidCallback? onCancel;
-  final VoidCallback? onSubmit;
-  final ColorScheme colorScheme;
-
-  @override
-  Widget build(BuildContext context) {
-    return SuppliesOneUiBottomActionBar(
-      maxWidth: SuppliesOneUi.formMaxContentWidth,
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final isWide = constraints.maxWidth >= 720;
-          final cancelButton = FilledButton.tonal(
-            onPressed: onCancel,
-            child: Text(cancelLabel),
-          );
-          final submitButton = FilledButton(
-            onPressed: onSubmit,
-            child: AnimatedSwitcher(
-              duration: SuppliesOneUi.motionDuration(
-                context,
-                const Duration(milliseconds: 180),
-              ),
-              child: isSubmitting
-                  ? SizedBox.square(
-                      key: const ValueKey('progress'),
-                      dimension: 20,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: colorScheme.onPrimary,
-                      ),
-                    )
-                  : Text(submitLabel, key: const ValueKey('label')),
-            ),
-          );
-
-          if (isWide) {
-            return Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                SizedBox(width: 160, child: cancelButton),
-                const SizedBox(width: SuppliesOneUi.sectionSpacing),
-                SizedBox(width: 240, child: submitButton),
-              ],
-            );
-          }
-
-          return Row(
-            children: [
-              Expanded(child: cancelButton),
-              const SizedBox(width: SuppliesOneUi.sectionSpacing),
-              Expanded(flex: 2, child: submitButton),
-            ],
-          );
-        },
-      ),
     );
   }
 }

@@ -5,6 +5,7 @@ import '../../../../core/pantry/pantry_enums.dart';
 import '../../../../core/theme/appearance_notifier.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/meta_chip.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/shopping_models.dart';
 import 'shopping_ui_helpers.dart';
@@ -81,7 +82,7 @@ class ShoppingListCard extends ConsumerWidget {
                         ),
                       ),
                       const SizedBox(width: HoomiSpacing.sm),
-                      _StatusPill(label: statusLabel, color: statusColor),
+                      HoomiStatusPill(label: statusLabel, color: statusColor),
                     ],
                   ),
                   if (list.description.isNotEmpty) ...[
@@ -97,11 +98,14 @@ class ShoppingListCard extends ConsumerWidget {
                   ],
                   const Spacer(),
                   ClipRRect(
-                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
+                    borderRadius: BorderRadius.circular(
+                      HoomiSpacing.radiusFull,
+                    ),
                     child: LinearProgressIndicator(
                       value: progress,
                       minHeight: 6,
-                      backgroundColor: theme.colorScheme.surfaceContainerHighest,
+                      backgroundColor:
+                          theme.colorScheme.surfaceContainerHighest,
                       valueColor: AlwaysStoppedAnimation<Color>(
                         theme.colorScheme.primary,
                       ),
@@ -149,35 +153,6 @@ class ShoppingListCard extends ConsumerWidget {
               ),
             ),
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _StatusPill extends StatelessWidget {
-  const _StatusPill({required this.label, required this.color});
-
-  final String label;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: HoomiSpacing.sm,
-        vertical: HoomiSpacing.xs,
-      ),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
-        border: Border.all(color: color.withValues(alpha: 0.26)),
-      ),
-      child: Text(
-        label,
-        style: Theme.of(context).textTheme.labelMedium?.copyWith(
-          color: color,
-          fontWeight: FontWeight.w700,
         ),
       ),
     );

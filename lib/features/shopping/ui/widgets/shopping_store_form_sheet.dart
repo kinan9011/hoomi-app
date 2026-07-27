@@ -11,7 +11,7 @@ import '../../data/shopping_lists_controller.dart' show ShoppingMutationStatus;
 import '../../data/shopping_stores_controller.dart';
 import '../../models/shopping_models.dart';
 import 'shopping_color_picker.dart';
-import 'shopping_fold_aware_pane.dart';
+import '../../../../core/widgets/fold_aware_pane.dart';
 
 class ShoppingStoreFormSheet extends ConsumerStatefulWidget {
   const ShoppingStoreFormSheet.create({super.key}) : store = null;
@@ -221,7 +221,7 @@ class _ShoppingStoreFormSheetState
       ),
     );
 
-    return ShoppingFoldAwarePane(
+    return HoomiFoldAwarePane(
       child: Padding(
         padding: EdgeInsets.only(bottom: mediaQuery.viewInsets.bottom),
         child: SafeArea(

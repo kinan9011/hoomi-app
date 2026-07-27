@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../l10n/app_localizations.dart';
 import '../../models/supplies_models.dart';
-import 'supplies_one_ui.dart';
+import '../../../../core/widgets/one_ui.dart';
 
 class SupplyCategoryRow extends StatelessWidget {
   const SupplyCategoryRow({
@@ -26,7 +26,7 @@ class SupplyCategoryRow extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final showInlineActions =
-            constraints.maxWidth >= 720 && !SuppliesOneUi.isLargeText(context);
+            constraints.maxWidth >= 720 && !HoomiOneUi.isLargeText(context);
 
         return Material(
           color: colorScheme.surface,
@@ -38,7 +38,7 @@ class SupplyCategoryRow extends StatelessWidget {
                   constraints: const BoxConstraints(minHeight: 80),
                   child: Padding(
                     padding: const EdgeInsetsDirectional.fromSTEB(
-                      SuppliesOneUi.internalPadding,
+                      HoomiOneUi.internalPadding,
                       12,
                       8,
                       12,
@@ -52,7 +52,7 @@ class SupplyCategoryRow extends StatelessWidget {
                           decoration: BoxDecoration(
                             color: colorScheme.primaryContainer,
                             borderRadius: BorderRadius.circular(
-                              SuppliesOneUi.compactThumbnailRadius,
+                              HoomiOneUi.compactThumbnailRadius,
                             ),
                           ),
                           child: Icon(
@@ -70,7 +70,7 @@ class SupplyCategoryRow extends StatelessWidget {
                                 category.name,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: SuppliesOneUi.mainList(context),
+                                style: HoomiOneUi.mainList(context),
                               ),
                               if (category.description.isNotEmpty) ...[
                                 const SizedBox(height: 4),
@@ -78,10 +78,9 @@ class SupplyCategoryRow extends StatelessWidget {
                                   category.description,
                                   maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
-                                  style: SuppliesOneUi.subList(context)
-                                      ?.copyWith(
-                                        color: colorScheme.onSurfaceVariant,
-                                      ),
+                                  style: HoomiOneUi.subList(context)?.copyWith(
+                                    color: colorScheme.onSurfaceVariant,
+                                  ),
                                 ),
                               ],
                             ],
@@ -161,7 +160,7 @@ class _MenuRow extends StatelessWidget {
     final foreground = color ?? Theme.of(context).colorScheme.onSurface;
     return ConstrainedBox(
       constraints: const BoxConstraints(
-        minHeight: SuppliesOneUi.minimumTouchTarget,
+        minHeight: HoomiOneUi.minimumTouchTarget,
       ),
       child: Row(
         children: [
@@ -170,7 +169,7 @@ class _MenuRow extends StatelessWidget {
           Expanded(
             child: Text(
               label,
-              style: SuppliesOneUi.body(context)?.copyWith(color: foreground),
+              style: HoomiOneUi.body(context)?.copyWith(color: foreground),
             ),
           ),
         ],

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../l10n/app_localizations.dart';
 import '../../data/supplies_controller.dart';
-import 'supplies_one_ui.dart';
+import '../../../../core/widgets/one_ui.dart';
 
 class SuppliesSortSheet extends StatefulWidget {
   const SuppliesSortSheet({
@@ -36,7 +36,7 @@ class _SuppliesSortSheetState extends State<SuppliesSortSheet> {
 
     return SafeArea(
       child: AnimatedPadding(
-        duration: SuppliesOneUi.motionDuration(
+        duration: HoomiOneUi.motionDuration(
           context,
           const Duration(milliseconds: 180),
         ),
@@ -46,10 +46,10 @@ class _SuppliesSortSheetState extends State<SuppliesSortSheet> {
           constraints: const BoxConstraints(maxWidth: 620),
           child: Padding(
             padding: const EdgeInsetsDirectional.fromSTEB(
-              SuppliesOneUi.minimumSideMargin,
+              HoomiOneUi.minimumSideMargin,
               8,
-              SuppliesOneUi.minimumSideMargin,
-              SuppliesOneUi.sectionSpacing,
+              HoomiOneUi.minimumSideMargin,
+              HoomiOneUi.sectionSpacing,
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -82,7 +82,7 @@ class _SuppliesSortSheetState extends State<SuppliesSortSheet> {
                                       ListTileControlAffinity.leading,
                                   title: Text(
                                     _labelFor(key, l10n),
-                                    style: SuppliesOneUi.body(context),
+                                    style: HoomiOneUi.body(context),
                                   ),
                                 ),
                             ],
@@ -100,7 +100,7 @@ class _SuppliesSortSheetState extends State<SuppliesSortSheet> {
                                 contentPadding: EdgeInsets.zero,
                                 title: Text(
                                   l10n.foodSortAscending,
-                                  style: SuppliesOneUi.body(context),
+                                  style: HoomiOneUi.body(context),
                                 ),
                               ),
                               RadioListTile<bool>(
@@ -108,7 +108,7 @@ class _SuppliesSortSheetState extends State<SuppliesSortSheet> {
                                 contentPadding: EdgeInsets.zero,
                                 title: Text(
                                   l10n.foodSortDescending,
-                                  style: SuppliesOneUi.body(context),
+                                  style: HoomiOneUi.body(context),
                                 ),
                               ),
                             ],

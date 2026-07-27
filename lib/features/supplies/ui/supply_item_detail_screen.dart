@@ -12,11 +12,12 @@ import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/meta_chip.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/supplies_detail_controller.dart';
 import '../models/supplies_models.dart';
 import 'widgets/supplies_formatters.dart';
-import 'widgets/supplies_one_ui.dart';
+import '../../../core/widgets/one_ui.dart';
 
 class SupplyItemDetailScreen extends ConsumerWidget {
   const SupplyItemDetailScreen({
@@ -197,7 +198,7 @@ class SupplyItemDetailScreen extends ConsumerWidget {
       useRootNavigator: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
-          top: Radius.circular(SuppliesOneUi.focusBlockRadius),
+          top: Radius.circular(HoomiOneUi.focusBlockRadius),
         ),
       ),
       builder: (_) => ConfirmDeleteSheet(
@@ -228,7 +229,7 @@ class SupplyItemDetailScreen extends ConsumerWidget {
       useRootNavigator: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
-          top: Radius.circular(SuppliesOneUi.focusBlockRadius),
+          top: Radius.circular(HoomiOneUi.focusBlockRadius),
         ),
       ),
       builder: (_) => _RestockSheetWrapper(
@@ -252,7 +253,7 @@ class SupplyItemDetailScreen extends ConsumerWidget {
       constraints: const BoxConstraints(maxWidth: 620),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
-          top: Radius.circular(SuppliesOneUi.focusBlockRadius),
+          top: Radius.circular(HoomiOneUi.focusBlockRadius),
         ),
       ),
       builder: (sheetContext) => _ConsumeStockSheet(
@@ -289,7 +290,7 @@ class SupplyItemDetailScreen extends ConsumerWidget {
       useRootNavigator: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
-          top: Radius.circular(SuppliesOneUi.focusBlockRadius),
+          top: Radius.circular(HoomiOneUi.focusBlockRadius),
         ),
       ),
       builder: (_) => _EditBatchSheetWrapper(itemId: item.id, batch: batch),
@@ -305,7 +306,7 @@ class SupplyItemDetailScreen extends ConsumerWidget {
       useRootNavigator: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
-          top: Radius.circular(SuppliesOneUi.focusBlockRadius),
+          top: Radius.circular(HoomiOneUi.focusBlockRadius),
         ),
       ),
       builder: (_) => ConfirmDeleteSheet(
@@ -345,9 +346,9 @@ class _Body extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final horizontalPadding = SuppliesOneUi.horizontalInset(
+    final horizontalPadding = HoomiOneUi.horizontalInset(
       context,
-      maxWidth: SuppliesOneUi.detailMaxContentWidth,
+      maxWidth: HoomiOneUi.detailMaxContentWidth,
     );
     final isRefreshing =
         state.status == SuppliesDetailStatus.loading && state.detail != null;
@@ -370,7 +371,7 @@ class _Body extends StatelessWidget {
           sliver: SliverList.list(
             children: [
               _OverviewLayout(item: item),
-              const SizedBox(height: SuppliesOneUi.largeSectionSpacing),
+              const SizedBox(height: HoomiOneUi.largeSectionSpacing),
               _BatchesSectionHeader(
                 count: item.batches.length,
                 onAdd: () => onShowRestockSheet(1),
@@ -455,7 +456,7 @@ class _HeroCard extends StatelessWidget {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final hasDetails = item.description.isNotEmpty || item.notes.isNotEmpty;
 
-    return SuppliesOneUiFocusBlock(
+    return HoomiOneUiFocusBlock(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -472,7 +473,7 @@ class _HeroCard extends StatelessWidget {
                       item.name,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: SuppliesOneUi.title(context)?.copyWith(
+                      style: HoomiOneUi.title(context)?.copyWith(
                         fontWeight: FontWeight.w500,
                         color: Theme.of(context).colorScheme.onSurface,
                         height: 1.15,
@@ -484,11 +485,11 @@ class _HeroCard extends StatelessWidget {
                       runSpacing: HoomiSpacing.xs,
                       children: [
                         if (item.category != null)
-                          _MetaChip(
+                          HoomiMetaChip(
                             label: item.category!.name,
                             icon: Icons.category_outlined,
                           ),
-                        _MetaChip(
+                        HoomiMetaChip(
                           label:
                               item.location?.name ??
                               l10n.pantrySuppliesDetailNoLocation,
@@ -510,7 +511,7 @@ class _HeroCard extends StatelessWidget {
             const SizedBox(height: HoomiSpacing.md),
             Text(
               item.description,
-              style: SuppliesOneUi.body(
+              style: HoomiOneUi.body(
                 context,
               )?.copyWith(color: colors.ink, height: 1.45),
             ),
@@ -519,7 +520,7 @@ class _HeroCard extends StatelessWidget {
             const SizedBox(height: HoomiSpacing.sm),
             Text(
               item.notes,
-              style: SuppliesOneUi.body(
+              style: HoomiOneUi.body(
                 context,
               )?.copyWith(color: colors.inkSoft, height: 1.4),
             ),
@@ -565,59 +566,11 @@ class _ItemIconBubble extends StatelessWidget {
         decoration: BoxDecoration(
           color: colors.accentSoft,
           borderRadius: BorderRadius.circular(
-            SuppliesOneUi.compactThumbnailRadius,
+            HoomiOneUi.compactThumbnailRadius,
           ),
           border: Border.all(color: colors.hairlineSoft),
         ),
         child: content,
-      ),
-    );
-  }
-}
-
-class _MetaChip extends StatelessWidget {
-  const _MetaChip({
-    required this.label,
-    required this.icon,
-    this.muted = false,
-  });
-
-  final String label;
-  final IconData icon;
-  final bool muted;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final foreground = muted ? colors.inkMuted : colors.inkSoft;
-
-    return Container(
-      constraints: const BoxConstraints(maxWidth: 280),
-      padding: const EdgeInsets.symmetric(
-        horizontal: HoomiSpacing.sm,
-        vertical: HoomiSpacing.xs,
-      ),
-      decoration: BoxDecoration(
-        color: colors.surfaceAlt,
-        border: Border.all(color: colors.hairlineSoft),
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 16, color: foreground),
-          const SizedBox(width: HoomiSpacing.xs),
-          Flexible(
-            child: Text(
-              label,
-              style: Theme.of(
-                context,
-              ).textTheme.labelMedium?.copyWith(color: foreground),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-        ],
       ),
     );
   }
@@ -645,8 +598,8 @@ class _StockStatusCard extends StatelessWidget {
     final reduceMotion =
         MediaQuery.maybeOf(context)?.disableAnimations ?? false;
 
-    return SuppliesOneUiInteractionBlock(
-      padding: const EdgeInsets.all(SuppliesOneUi.sectionSpacing),
+    return HoomiOneUiInteractionBlock(
+      padding: const EdgeInsets.all(HoomiOneUi.sectionSpacing),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -738,7 +691,7 @@ class _StockStatusCard extends StatelessWidget {
                 item.price,
                 unavailable: l10n.foodAuditNotAvailable,
               ),
-              style: SuppliesOneUi.body(
+              style: HoomiOneUi.body(
                 context,
               )?.copyWith(color: colors.ink, fontWeight: FontWeight.w700),
             ),
@@ -849,12 +802,12 @@ class _DetailActionBar extends StatelessWidget {
     final restocking = state.restockStatus == SuppliesMutationStatus.submitting;
     final consuming = state.consumeStatus == SuppliesMutationStatus.submitting;
 
-    return SuppliesOneUiBottomActionBar(
-      maxWidth: SuppliesOneUi.detailMaxContentWidth,
+    return HoomiOneUiBottomActionBar(
+      maxWidth: HoomiOneUi.detailMaxContentWidth,
       child: LayoutBuilder(
         builder: (context, constraints) {
           final stack =
-              constraints.maxWidth < 420 || SuppliesOneUi.isLargeText(context);
+              constraints.maxWidth < 420 || HoomiOneUi.isLargeText(context);
           final restock = FilledButton.icon(
             onPressed: restocking ? null : onRestock,
             icon: restocking
@@ -886,7 +839,7 @@ class _DetailActionBar extends StatelessWidget {
           return Row(
             children: [
               Expanded(child: restock),
-              const SizedBox(width: SuppliesOneUi.sectionSpacing),
+              const SizedBox(width: HoomiOneUi.sectionSpacing),
               Expanded(child: consume),
             ],
           );
@@ -912,7 +865,7 @@ class _ConsumeStockSheet extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final viewInsets = MediaQuery.viewInsetsOf(context);
     return AnimatedPadding(
-      duration: SuppliesOneUi.motionDuration(
+      duration: HoomiOneUi.motionDuration(
         context,
         const Duration(milliseconds: 180),
       ),
@@ -920,10 +873,10 @@ class _ConsumeStockSheet extends StatelessWidget {
       padding: EdgeInsets.only(bottom: viewInsets.bottom),
       child: SingleChildScrollView(
         padding: const EdgeInsetsDirectional.fromSTEB(
-          SuppliesOneUi.minimumSideMargin,
+          HoomiOneUi.minimumSideMargin,
           8,
-          SuppliesOneUi.minimumSideMargin,
-          SuppliesOneUi.sectionSpacing,
+          HoomiOneUi.minimumSideMargin,
+          HoomiOneUi.sectionSpacing,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -936,7 +889,7 @@ class _ConsumeStockSheet extends StatelessWidget {
                 fontWeight: FontWeight.w500,
               ),
             ),
-            const SizedBox(height: SuppliesOneUi.sectionSpacing),
+            const SizedBox(height: HoomiOneUi.sectionSpacing),
             _Stepper(
               available: available,
               isSubmitting: isSubmitting,
@@ -1081,7 +1034,7 @@ class _StepperState extends State<_Stepper> {
               errorText: _error,
               isDense: true,
             ),
-            style: SuppliesOneUi.title(context),
+            style: HoomiOneUi.title(context),
             onChanged: (_) {
               if (_error != null) setState(() => _error = null);
             },
@@ -1104,7 +1057,7 @@ class _StepperState extends State<_Stepper> {
       style: FilledButton.styleFrom(
         backgroundColor: colorScheme.error,
         foregroundColor: colorScheme.onError,
-        minimumSize: const Size(0, SuppliesOneUi.minimumTouchTarget),
+        minimumSize: const Size(0, HoomiOneUi.minimumTouchTarget),
       ),
       icon: disabled
           ? const SizedBox.square(
@@ -1121,7 +1074,7 @@ class _StepperState extends State<_Stepper> {
       child: LayoutBuilder(
         builder: (context, constraints) {
           final stack =
-              constraints.maxWidth < 430 || SuppliesOneUi.isLargeText(context);
+              constraints.maxWidth < 430 || HoomiOneUi.isLargeText(context);
           if (stack) {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1280,7 +1233,7 @@ class _EmptyBatchesCard extends StatelessWidget {
       label: Text(l10n.pantrySuppliesDetailAddBatch),
     );
 
-    return SuppliesOneUiInteractionBlock(
+    return HoomiOneUiInteractionBlock(
       child: LayoutBuilder(
         builder: (context, constraints) {
           final stack =

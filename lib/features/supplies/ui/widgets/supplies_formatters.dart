@@ -30,9 +30,7 @@ String formatSupplyPrice(
 }) {
   if (minorUnits == null || minorUnits == 0) return unavailable;
   final locale = Localizations.localeOf(context).toLanguageTag();
-  return NumberFormat.simpleCurrency(
-    locale: locale,
-  ).format(minorUnits / 100);
+  return NumberFormat.simpleCurrency(locale: locale).format(minorUnits / 100);
 }
 
 String formatSupplyDate(BuildContext context, DateTime date) {

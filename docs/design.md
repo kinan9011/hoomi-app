@@ -1347,6 +1347,26 @@ semantic_color_roles:
 
 Every role must be defined separately for light and dark mode.
 
+### 17.1 Shared Flutter implementation
+
+Feature UIs must consume the shared implementation instead of creating
+feature-prefixed copies of these patterns:
+
+- `lib/core/widgets/one_ui.dart` — One UI spacing, typography, responsive
+  content, viewing and interaction blocks, selection rows, form sections, and
+  bottom actions;
+- `lib/core/widgets/inline_error_banner.dart` — accessible, non-blocking
+  recoverable errors;
+- `lib/core/widgets/filter_controls.dart` — filter actions and minimum-target
+  view toggles;
+- `lib/core/widgets/meta_chip.dart` — metadata chips and status pills;
+- `lib/core/widgets/fold_aware_pane.dart` — fold, hinge, and display-feature
+  avoidance.
+
+Keep business models, localized labels, and callbacks in the owning feature.
+Move a widget into `lib/core/widgets` when its inputs can be expressed with
+Flutter primitives and it is useful in more than one feature.
+
 ## 18. Accessibility Implementation
 
 In Flutter:
